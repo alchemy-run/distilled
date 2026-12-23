@@ -206,14 +206,16 @@ export interface TrailMergeSubmitResponse {
   mergedTrails?: TrailMergeSubmitResponseMergedTrailsList | null | undefined;
   ok: boolean;
 }
-export type SubmitChangeApprovalRequestEvent = "approve" | "request_changes";
+/** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
+export type SubmitChangeApprovalRequestEvent = "approve" | "request_changes" | "withdraw";
 export interface SubmitChangeApprovalRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
   repo_id: string;
   /** Trail number */
   number: string;
-  /** Required and non-blank for request_changes. */
+  /** Required and non-blank for request_changes; optional otherwise. */
   body?: string | undefined;
+  /** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
   event: SubmitChangeApprovalRequestEvent | (string & {});
   /** The full SHA of the head commit the caller reviewed. When set, the decision is recorded only if the Trail branch's head is still this commit, and it is recorded on this commit; otherwise the request fails with 409 approval_head_mismatch, 422 head_unresolved when the branch has no head, or 503 service_unavailable when the head cannot be read right now. Omitted records the decision on whatever the head is. */
   expected_head_sha?: string | undefined;
@@ -238,7 +240,8 @@ export interface TrailApprovalSubmitResponse {
   gates: TrailGatesResponse;
   ok: boolean;
 }
-export type SubmitTrailApprovalBySlugRequestEvent = "approve" | "request_changes";
+/** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
+export type SubmitTrailApprovalBySlugRequestEvent = "approve" | "request_changes" | "withdraw";
 export interface SubmitTrailApprovalBySlugRequest {
   /** Forge host slug (gh or et) */
   host: string;
@@ -248,8 +251,9 @@ export interface SubmitTrailApprovalBySlugRequest {
   repo: string;
   /** Trail number */
   number: string;
-  /** Required and non-blank for request_changes. */
+  /** Required and non-blank for request_changes; optional otherwise. */
   body?: string | undefined;
+  /** withdraw takes back the caller's own approval: it is accepted only when the caller's latest decision on the Trail is an approval, and otherwise fails with 409 no_approval_to_withdraw. A repository whose code host keeps its own reviews answers 422 forge_unsupported. */
   event: SubmitTrailApprovalBySlugRequestEvent | (string & {});
   /** The full SHA of the head commit the caller reviewed. When set, the decision is recorded only if the Trail branch's head is still this commit, and it is recorded on this commit; otherwise the request fails with 409 approval_head_mismatch, 422 head_unresolved when the branch has no head, or 503 service_unavailable when the head cannot be read right now. Omitted records the decision on whatever the head is. */
   expected_head_sha?: string | undefined;
@@ -309,7 +313,7 @@ export const listTrailApprovalsBySlug: API.OperationMethod<
 }));
 
 export type MergeChangeError = EntireOpError;
-/** Merge a Change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Merging a Trail that has stack members beneath it merges them too, bottom first, onto the stack's base: all of them land or none. Each Trail beneath must be open and pass its own gates; `bypass` covers only the merged Trail. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `merge_head_mismatch` (the branch or its base moved, or expectedHeadSha is stale), `merge_stack_changed`, `merge_pending` (the code host is still merging), `branch_conflict` (the base conflicts with the branch; resolve it manually), `upstream_refused` (the repository's upstream rejected the update) or `merge_in_progress` (this Trail or one below it is being merged). 422: `merge_not_mergeable`, `behind` (the branch must first be updated from its base), `merge_gates_pending`, `merge_gates_failed`, `merge_stack_diverged` (native only: a Trail in the stack has commits the Trail above it lacks), `merge_stack_too_large` (native only: the stack has more Trails than one merge takes; merge its bottom Trail first), `branch_not_found`, `head_unresolved`, `invalid_request` (the merge was asked for without what the forge needs), `no_linked_branch`, `no_linked_pr` (a GitHub-backed Trail has no pull request yet), `no_base_branch` or `trail_not_open`. 403: `merge_forbidden`, or `merge_gates_bypass_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `repo_not_synced`, or `service_unavailable` (Entire's own services, including storage that is not configured and a mirror syncing or frozen; `Retry-After` when known). 502: `provider_error`, the code host or a mirror's upstream failed, or `comparison_unavailable`, the branch and base could not be compared. A 500 has no `code`. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository push permission (contents:write for plugin installations). Accounts and automation principals may call it; a plugin installation's writes are credited to the installation, so refreshed tokens keep authorship. Trails must be enabled. Send requests to the repository's primary API region. Merge additionally enforces current merge policy, gates and any bypass authorization. */
+/** Merge a Change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Merging a Trail that has stack members beneath it merges them too, bottom first, onto the stack's base: all of them land or none. Each Trail beneath must be open and pass its own gates; `bypass` covers only the merged Trail. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `merge_head_mismatch` (the branch or its base moved, or expectedHeadSha is stale), `merge_stack_changed`, `merge_pending` (the code host is still merging), `branch_conflict` (the base conflicts with the branch; resolve it manually), `upstream_refused` (the repository's upstream rejected the update) or `merge_in_progress` (this Trail or one below it is being merged). 422: `merge_not_mergeable`, `behind` (the branch must first be updated from its base), `merge_gates_pending`, `merge_gates_failed`, `merge_stack_diverged` (native only: a Trail in the stack has commits the Trail above it lacks), `merge_stack_too_large` (native only: the stack has more Trails than one merge takes; merge its bottom Trail first), `branch_not_found`, `head_unresolved`, `invalid_request` (the merge was asked for without what the forge needs), `no_linked_branch`, `no_linked_pr` (a GitHub-backed Trail has no pull request yet), `no_base_branch` or `trail_not_open`. 403: `merge_forbidden`, `upstream_permission_refused` (the upstream repository refused the push), or `merge_gates_bypass_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `repo_not_synced`, or `service_unavailable` (Entire's own services, including storage that is not configured and a mirror syncing or frozen; `Retry-After` when known). 502: `provider_error`, the code host or a mirror's upstream failed, or `comparison_unavailable`, the branch and base could not be compared. A 500 has no `code`. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository push permission (contents:write for plugin installations). Accounts and automation principals may call it; a plugin installation's writes are credited to the installation, so refreshed tokens keep authorship. Trails must be enabled. Send requests to the repository's primary API region. Merge additionally enforces current merge policy, gates and any bypass authorization. */
 export const mergeChange: API.OperationMethod<
   MergeChangeRequest,
   TrailMergeSubmitResponse,

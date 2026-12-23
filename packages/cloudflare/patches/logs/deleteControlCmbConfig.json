@@ -2,16 +2,6 @@
   "description": "Align logs#ControlCmbConfigDelete with distilled cloudflare/logs deleteControlCmbConfig",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.logs#DeleteControlCmbConfig/input/target",
-      "value": "com.cloudflare.logs#DeleteControlCmbConfigRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.logs#DeleteControlCmbConfig/output/target",
-      "value": "com.cloudflare.logs#DeleteControlCmbConfigResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.logs#DeleteControlCmbConfig/errors",
       "value": [

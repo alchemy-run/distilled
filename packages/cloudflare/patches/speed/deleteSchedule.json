@@ -2,16 +2,6 @@
   "description": "Align speed#ScheduleDelete with distilled cloudflare/speed deleteSchedule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.speed#DeleteSchedule/input/target",
-      "value": "com.cloudflare.speed#DeleteScheduleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.speed#DeleteSchedule/output/target",
-      "value": "com.cloudflare.speed#DeleteScheduleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.speed#DeleteSchedule/errors",
       "value": [

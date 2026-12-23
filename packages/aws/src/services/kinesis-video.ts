@@ -271,10 +271,10 @@ export type SyncStatus =
   | (string & {});
 export type FailedStatusDetails = string;
 export type HubDeviceArn = string;
-export type MediaUriSecretArn = string | redacted.Redacted<string>;
+export type MediaUriSecretArn = redacted.Redacted<string>;
 export type MediaUriType = "RTSP_URI" | "FILE_URI" | (string & {});
 export interface MediaSourceConfig {
-  MediaUriSecretArn: string | redacted.Redacted<string>;
+  MediaUriSecretArn: redacted.Redacted<string>;
   MediaUriType: MediaUriType;
 }
 export type ScheduleExpression = string;

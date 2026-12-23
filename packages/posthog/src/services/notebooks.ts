@@ -259,6 +259,10 @@ export interface CancelNotebooksWidgetRequest {
   generation_id: string;
 }
 export interface CancelNotebooksWidgetResponse {}
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type CreateNotebookRequestTagsList = Array<string>;
+/** * `add` - add * `remove` - remove * `set` - set */
+export type BulkUpdateTagsActionEnum = "add" | "remove" | "set";
 /** One notebook-level variable. Shared by the notebook's own `variables` field and a run body. */
 export interface NotebookVariable {
   /** Identifier the cell reads: `{name}` in a SQL cell, a plain global in a Python cell. */
@@ -375,6 +379,10 @@ export interface CreateNotebookRequest {
   version?: number | undefined;
   /** Whether the notebook has been soft-deleted. */
   deleted?: boolean | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: CreateNotebookRequestTagsList | undefined;
+  /** On update, 'set' (the default) replaces every tag, 'add' adds `tags`, and 'remove' removes them. 'add' and 'remove' apply to the tags the notebook has when the write lands. * `add` - add * `remove` - remove * `set` - set */
+  tags_action?: BulkUpdateTagsActionEnum | (string & {}) | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: CreateNotebookRequestVariablesList | undefined;
   restore_previous_app_release?: boolean | undefined;
@@ -421,6 +429,8 @@ export interface NotebookOutputParentResource {
   type: NotebookOutputParentResourceType;
   id: string;
 }
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type NotebookOutputTagsList = Array<string>;
 /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
 export type NotebookOutputVariablesList = Array<NotebookVariable>;
 export interface NotebookOutput {
@@ -446,6 +456,8 @@ export interface NotebookOutput {
   user_access_level?: string | null | undefined;
   /** Parent resource this notebook is attached to, or `null`. Returns `{type: 'account', id: <uuid>}` for account-linked notebooks; used by the frontend to route breadcrumbs back to the resource's list. */
   parent_resource?: NotebookOutputParentResource | null | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: NotebookOutputTagsList | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: NotebookOutputVariablesList | undefined;
   /** Editable app layout. Does not change the published layout. */
@@ -722,6 +734,8 @@ export interface CreateNotebooksSharingPasswordRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export interface SharePassword {
   id?: number | undefined;
@@ -735,7 +749,7 @@ export type SharingConfigurationSharePasswordsList = Array<SharePassword>;
 export interface SharingConfiguration {
   created_at?: string | undefined;
   enabled?: boolean | undefined;
-  access_token?: string | Redacted.Redacted<string> | null | undefined;
+  access_token?: Redacted.Redacted<string> | null | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
   share_passwords?: SharingConfigurationSharePasswordsList | undefined;
@@ -743,6 +757,8 @@ export interface SharingConfiguration {
   user_access_level?: string | null | undefined;
   /** Whether the project has configured access controls for shared content or its underlying data. */
   has_relevant_access_controls: boolean;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 /** * `hogql` - hogql * `python` - python */
 export type NotebookSQLV2NodeTypeEnum = "hogql" | "python";
@@ -1334,6 +1350,8 @@ export interface NotebooksDestroyRequest {
   short_id: string;
 }
 export interface NotebooksDestroyResponse {}
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type NotebooksKernelExecuteCreateRequestTagsList = Array<string>;
 /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
 export type NotebooksKernelExecuteCreateRequestVariablesList = Array<NotebookVariable>;
 export interface NotebooksKernelExecuteCreateRequest {
@@ -1350,6 +1368,10 @@ export interface NotebooksKernelExecuteCreateRequest {
   version?: number | undefined;
   /** Whether the notebook has been soft-deleted. */
   deleted?: boolean | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: NotebooksKernelExecuteCreateRequestTagsList | undefined;
+  /** On update, 'set' (the default) replaces every tag, 'add' adds `tags`, and 'remove' removes them. 'add' and 'remove' apply to the tags the notebook has when the write lands. * `add` - add * `remove` - remove * `set` - set */
+  tags_action?: BulkUpdateTagsActionEnum | (string & {}) | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: NotebooksKernelExecuteCreateRequestVariablesList | undefined;
   restore_previous_app_release?: boolean | undefined;
@@ -1362,6 +1384,8 @@ export interface NotebooksKernelExecuteCreateRequest {
   _create_in_folder?: string | undefined;
 }
 export interface NotebooksKernelExecuteCreateResponse {}
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type NotebooksKernelRestartCreateRequestTagsList = Array<string>;
 /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
 export type NotebooksKernelRestartCreateRequestVariablesList = Array<NotebookVariable>;
 export interface NotebooksKernelRestartCreateRequest {
@@ -1378,6 +1402,10 @@ export interface NotebooksKernelRestartCreateRequest {
   version?: number | undefined;
   /** Whether the notebook has been soft-deleted. */
   deleted?: boolean | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: NotebooksKernelRestartCreateRequestTagsList | undefined;
+  /** On update, 'set' (the default) replaces every tag, 'add' adds `tags`, and 'remove' removes them. 'add' and 'remove' apply to the tags the notebook has when the write lands. * `add` - add * `remove` - remove * `set` - set */
+  tags_action?: BulkUpdateTagsActionEnum | (string & {}) | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: NotebooksKernelRestartCreateRequestVariablesList | undefined;
   restore_previous_app_release?: boolean | undefined;
@@ -1390,6 +1418,8 @@ export interface NotebooksKernelRestartCreateRequest {
   _create_in_folder?: string | undefined;
 }
 export interface NotebooksKernelRestartCreateResponse {}
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type NotebooksKernelStartCreateRequestTagsList = Array<string>;
 /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
 export type NotebooksKernelStartCreateRequestVariablesList = Array<NotebookVariable>;
 export interface NotebooksKernelStartCreateRequest {
@@ -1406,6 +1436,10 @@ export interface NotebooksKernelStartCreateRequest {
   version?: number | undefined;
   /** Whether the notebook has been soft-deleted. */
   deleted?: boolean | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: NotebooksKernelStartCreateRequestTagsList | undefined;
+  /** On update, 'set' (the default) replaces every tag, 'add' adds `tags`, and 'remove' removes them. 'add' and 'remove' apply to the tags the notebook has when the write lands. * `add` - add * `remove` - remove * `set` - set */
+  tags_action?: BulkUpdateTagsActionEnum | (string & {}) | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: NotebooksKernelStartCreateRequestVariablesList | undefined;
   restore_previous_app_release?: boolean | undefined;
@@ -1418,6 +1452,8 @@ export interface NotebooksKernelStartCreateRequest {
   _create_in_folder?: string | undefined;
 }
 export interface NotebooksKernelStartCreateResponse {}
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type NotebooksKernelStopCreateRequestTagsList = Array<string>;
 /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
 export type NotebooksKernelStopCreateRequestVariablesList = Array<NotebookVariable>;
 export interface NotebooksKernelStopCreateRequest {
@@ -1434,6 +1470,10 @@ export interface NotebooksKernelStopCreateRequest {
   version?: number | undefined;
   /** Whether the notebook has been soft-deleted. */
   deleted?: boolean | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: NotebooksKernelStopCreateRequestTagsList | undefined;
+  /** On update, 'set' (the default) replaces every tag, 'add' adds `tags`, and 'remove' removes them. 'add' and 'remove' apply to the tags the notebook has when the write lands. * `add` - add * `remove` - remove * `set` - set */
+  tags_action?: BulkUpdateTagsActionEnum | (string & {}) | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: NotebooksKernelStopCreateRequestVariablesList | undefined;
   restore_previous_app_release?: boolean | undefined;
@@ -1460,6 +1500,8 @@ export interface NotebooksSharingRefreshCreateRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export interface NotebooksWidgetFrameRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -1726,6 +1768,8 @@ export interface PublishNotebooksWidgetSnapshotRequest {
   /** Title for a new dashboard widget. */
   name?: string | undefined;
 }
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type UpdateNotebookRequestTagsList = Array<string>;
 /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
 export type UpdateNotebookRequestVariablesList = Array<NotebookVariable>;
 export interface UpdateNotebookRequest {
@@ -1742,6 +1786,10 @@ export interface UpdateNotebookRequest {
   version?: number | undefined;
   /** Whether the notebook has been soft-deleted. */
   deleted?: boolean | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: UpdateNotebookRequestTagsList | undefined;
+  /** On update, 'set' (the default) replaces every tag, 'add' adds `tags`, and 'remove' removes them. 'add' and 'remove' apply to the tags the notebook has when the write lands. * `add` - add * `remove` - remove * `set` - set */
+  tags_action?: BulkUpdateTagsActionEnum | (string & {}) | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: UpdateNotebookRequestVariablesList | undefined;
   restore_previous_app_release?: boolean | undefined;
@@ -1753,6 +1801,8 @@ export interface UpdateNotebookRequest {
   app_revision?: number | undefined;
   _create_in_folder?: string | undefined;
 }
+/** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+export type UpdateNotebooksPartialRequestTagsList = Array<string>;
 /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
 export type UpdateNotebooksPartialRequestVariablesList = Array<NotebookVariable>;
 export interface UpdateNotebooksPartialRequest {
@@ -1769,6 +1819,10 @@ export interface UpdateNotebooksPartialRequest {
   version?: number | undefined;
   /** Whether the notebook has been soft-deleted. */
   deleted?: boolean | undefined;
+  /** Tag names on the notebook. On update, `tags_action` says how they combine with the notebook's tags. */
+  tags?: UpdateNotebooksPartialRequestTagsList | undefined;
+  /** On update, 'set' (the default) replaces every tag, 'add' adds `tags`, and 'remove' removes them. 'add' and 'remove' apply to the tags the notebook has when the write lands. * `add` - add * `remove` - remove * `set` - set */
+  tags_action?: BulkUpdateTagsActionEnum | (string & {}) | undefined;
   /** Notebook-level variables, in display order. A SQL cell reads one as a `{name}` placeholder and a Python cell as a global. Names must be unique. */
   variables?: UpdateNotebooksPartialRequestVariablesList | undefined;
   restore_previous_app_release?: boolean | undefined;
@@ -3094,6 +3148,7 @@ function __c12(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3129,6 +3184,7 @@ function __c13(j: number): any {
           share_passwords: S.optional(__S(105, __c13, 1)),
           user_access_level: S.optional(S.NullOr(S.String)),
           has_relevant_access_controls: S.Boolean,
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SharingConfiguration" });
   }
@@ -3954,6 +4010,8 @@ function __c45(j: number): any {
           text_content: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
+          tags: S.optional(__S(336, __c42, 0)),
+          tags_action: S.optional(S.String),
           variables: S.optional(__S(553, __c69, 1)),
           restore_previous_app_release: S.optional(S.Boolean),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
@@ -3982,6 +4040,8 @@ function __c46(j: number): any {
           text_content: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
+          tags: S.optional(__S(336, __c42, 0)),
+          tags_action: S.optional(S.String),
           variables: S.optional(__S(553, __c69, 1)),
           restore_previous_app_release: S.optional(S.Boolean),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
@@ -4010,6 +4070,8 @@ function __c47(j: number): any {
           text_content: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
+          tags: S.optional(__S(336, __c42, 0)),
+          tags_action: S.optional(S.String),
           variables: S.optional(__S(553, __c69, 1)),
           restore_previous_app_release: S.optional(S.Boolean),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
@@ -4038,6 +4100,8 @@ function __c48(j: number): any {
           text_content: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
+          tags: S.optional(__S(336, __c42, 0)),
+          tags_action: S.optional(S.String),
           variables: S.optional(__S(553, __c69, 1)),
           restore_previous_app_release: S.optional(S.Boolean),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
@@ -4082,6 +4146,7 @@ function __c50(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4411,6 +4476,8 @@ function __c63(j: number): any {
           text_content: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
+          tags: S.optional(__S(336, __c42, 0)),
+          tags_action: S.optional(S.String),
           variables: S.optional(__S(553, __c69, 1)),
           restore_previous_app_release: S.optional(S.Boolean),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
@@ -4439,6 +4506,8 @@ function __c64(j: number): any {
           text_content: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
+          tags: S.optional(__S(336, __c42, 0)),
+          tags_action: S.optional(S.String),
           variables: S.optional(__S(553, __c69, 1)),
           restore_previous_app_release: S.optional(S.Boolean),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
@@ -4466,6 +4535,8 @@ function __c65(j: number): any {
           text_content: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
           deleted: S.optional(S.Boolean),
+          tags: S.optional(__S(336, __c42, 0)),
+          tags_action: S.optional(S.String),
           variables: S.optional(__S(553, __c69, 1)),
           restore_previous_app_release: S.optional(S.Boolean),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
@@ -4524,6 +4595,7 @@ function __c67(j: number): any {
           last_modified_by: S.optional(S.NullOr(__S(529, __c66, 1))),
           user_access_level: S.optional(S.NullOr(S.String)),
           parent_resource: S.optional(S.NullOr(__S(536, __c67, 0))),
+          tags: S.optional(__S(336, __c42, 0)),
           variables: S.optional(__S(553, __c69, 1)),
           app_draft: S.optional(S.NullOr(__S(568, __c71, 0))),
           app_published: S.optional(S.NullOr(__S(568, __c71, 0))),

@@ -2,16 +2,6 @@
   "description": "Align workflows#InstancesGet with distilled cloudflare/workflows getInstance",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#GetInstance/input/target",
-      "value": "com.cloudflare.workflows#GetInstanceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#GetInstance/output/target",
-      "value": "com.cloudflare.workflows#GetInstanceResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#GetInstance/errors",
       "value": [

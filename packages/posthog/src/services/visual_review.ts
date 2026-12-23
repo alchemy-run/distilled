@@ -172,7 +172,7 @@ export interface QuarantinedIdentifierEntry {
   created_by?: UserBasicInfo | null | undefined;
   /** Run whose failing snapshot prompted this quarantine. Null when quarantine was created without run context. */
   source_run?: QuarantineSourceRun | null | undefined;
-  /** Why visual review lifted this quarantine by itself, for example after 500 clean default-branch runs. Empty when a person, an agent, a merged fix, or the expiry ended it, and while it is active. */
+  /** Why visual review lifted this quarantine by itself, for example after 14 clean days on the default branch. Empty when a person, an agent, a merged fix, or the expiry ended it, and while it is active. */
   lift_reason: string;
   id?: string | undefined;
   identifier?: string | undefined;
@@ -799,6 +799,26 @@ export interface GetVisualReviewRunsCountRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
+export interface GetVisualReviewRunsStorybookPreviewRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  commit_sha: string;
+  github_repo_id: number;
+  github_run_id: string;
+  pr_number: number;
+  repo_id: string;
+}
+export interface StorybookChange {
+  id: string;
+  identifier: string;
+  result: string;
+}
+export type StorybookPreviewChangesList = Array<StorybookChange>;
+export interface StorybookPreview {
+  changes: StorybookPreviewChangesList;
+  run_id: string;
+  total: number;
+}
 export interface ListVisualReviewReposRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1018,7 +1038,7 @@ export interface UpdateVisualReviewReposPartialRequest {
   enable_pr_comments?: boolean | null | undefined;
   /** Post the visual review debt digest to the Slack channels of the teams that own the snapshots. Off by default. The digest goes out every Monday morning. */
   debt_digest_enabled?: boolean | null | undefined;
-  /** Quarantine a snapshot that full runs on the default branch or in the merge queue prove flaky, and lift a quarantine once the last 500 default-branch runs render the snapshot unchanged. `off` (the default) does nothing. `preview` logs each finding and changes nothing. `on` quarantines the snapshot for 14 days and notifies the owning team, and lifts clean quarantines. * `off` - off * `preview` - preview * `on` - on */
+  /** Quarantine a snapshot that full runs on the default branch or in the merge queue prove flaky, and lift a quarantine once default-branch runs render the snapshot unchanged for 14 days. `off` (the default) does nothing. `preview` logs each finding and changes nothing. `on` quarantines the snapshot for 14 days and notifies the owning team, and lifts clean quarantines. * `off` - off * `preview` - preview * `on` - on */
   auto_quarantine_mode?: AutoQuarantineModeEnum | (string & {}) | null | undefined;
 }
 export type VisualReviewRunsAddSnapshotsCreateRequestSnapshotsList = Array<SnapshotManifestItem>;
@@ -1150,8 +1170,8 @@ export const createVisualReviewRepos: API.OperationMethod<
   CreateVisualReviewReposError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<CreateVisualReviewReposRequest>,
-  output: __S(322, __c40, 2) as any as S.Schema<Repo>,
+  input: __S(320, __c40, 0) as any as S.Schema<CreateVisualReviewReposRequest>,
+  output: __S(330, __c41, 2) as any as S.Schema<Repo>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1172,8 +1192,8 @@ export const createVisualReviewReposQuarantine: API.OperationMethod<
   CreateVisualReviewReposQuarantineError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<CreateVisualReviewReposQuarantineRequest>,
-  output: __S(352, __c44, 0) as any as S.Schema<QuarantinedIdentifierEntry>,
+  input: __S(344, __c43, 0) as any as S.Schema<CreateVisualReviewReposQuarantineRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<QuarantinedIdentifierEntry>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1194,8 +1214,8 @@ export const createVisualReviewReposQuarantineExpire: API.OperationMethod<
   CreateVisualReviewReposQuarantineExpireError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<CreateVisualReviewReposQuarantineExpireRequest>,
-  output: __S(368, __c46, 0) as any as S.Schema<CreateVisualReviewReposQuarantineExpireResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<CreateVisualReviewReposQuarantineExpireRequest>,
+  output: __S(376, __c47, 0) as any as S.Schema<CreateVisualReviewReposQuarantineExpireResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1212,8 +1232,8 @@ export const createVisualReviewRun: API.OperationMethod<
   CreateVisualReviewRunError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<CreateVisualReviewRunRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<CreateRunResult>,
+  input: __S(384, __c48, 0) as any as S.Schema<CreateVisualReviewRunRequest>,
+  output: __S(385, __c48, 1) as any as S.Schema<CreateRunResult>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1230,8 +1250,8 @@ export const createVisualReviewRunsClear: API.OperationMethod<
   CreateVisualReviewRunsClearError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<CreateVisualReviewRunsClearRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<DecisionResult>,
+  input: __S(408, __c51, 0) as any as S.Schema<CreateVisualReviewRunsClearRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<DecisionResult>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1248,8 +1268,8 @@ export const createVisualReviewRunsComplete: API.OperationMethod<
   CreateVisualReviewRunsCompleteError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<CreateVisualReviewRunsCompleteRequest>,
-  output: __S(419, __c52, 3) as any as S.Schema<Run>,
+  input: __S(432, __c54, 0) as any as S.Schema<CreateVisualReviewRunsCompleteRequest>,
+  output: __S(427, __c53, 3) as any as S.Schema<Run>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1361,7 +1381,7 @@ export const getVisualReviewRepos: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(104, __c13, 0) as any as S.Schema<GetVisualReviewReposRequest>,
-  output: __S(322, __c40, 2) as any as S.Schema<Repo>,
+  output: __S(330, __c41, 2) as any as S.Schema<Repo>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1433,7 +1453,7 @@ export const getVisualReviewReposThumbnail: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<GetVisualReviewReposThumbnailRequest>,
-  output: __S(368, __c46, 0) as any as S.Schema<GetVisualReviewReposThumbnailResponse>,
+  output: __S(376, __c47, 0) as any as S.Schema<GetVisualReviewReposThumbnailResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1469,7 +1489,7 @@ export const getVisualReviewRun: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(168, __c21, 0) as any as S.Schema<GetVisualReviewRunRequest>,
-  output: __S(419, __c52, 3) as any as S.Schema<Run>,
+  output: __S(427, __c53, 3) as any as S.Schema<Run>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1496,6 +1516,24 @@ export const getVisualReviewRunsCount: API.OperationMethod<
   span: "GetVisualReviewRunsCount",
 }));
 
+export type GetVisualReviewRunsStorybookPreviewError = PosthogOpError;
+/** List up to eight new or changed stories for the workflow that tested this PR head. */
+export const getVisualReviewRunsStorybookPreview: API.OperationMethod<
+  GetVisualReviewRunsStorybookPreviewRequest,
+  StorybookPreview,
+  GetVisualReviewRunsStorybookPreviewError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(184, __c23, 0) as any as S.Schema<GetVisualReviewRunsStorybookPreviewRequest>,
+  output: __S(187, __c23, 3) as any as S.Schema<StorybookPreview>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVisualReviewRunsStorybookPreview",
+}));
+
 export type ListVisualReviewReposError = BadRequest | Forbidden | NotFound | PosthogOpError;
 /** List all projects for the team. */
 export const listVisualReviewRepos: API.OperationMethod<
@@ -1504,8 +1542,8 @@ export const listVisualReviewRepos: API.OperationMethod<
   ListVisualReviewReposError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<ListVisualReviewReposRequest>,
-  output: __S(186, __c23, 2) as any as S.Schema<PaginatedRepoList>,
+  input: __S(192, __c24, 0) as any as S.Schema<ListVisualReviewReposRequest>,
+  output: __S(194, __c24, 2) as any as S.Schema<PaginatedRepoList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1526,8 +1564,8 @@ export const listVisualReviewReposQuarantine: API.OperationMethod<
   ListVisualReviewReposQuarantineError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<ListVisualReviewReposQuarantineRequest>,
-  output: __S(194, __c24, 2) as any as S.Schema<PaginatedQuarantinedIdentifierEntryList>,
+  input: __S(200, __c25, 0) as any as S.Schema<ListVisualReviewReposQuarantineRequest>,
+  output: __S(202, __c25, 2) as any as S.Schema<PaginatedQuarantinedIdentifierEntryList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1544,8 +1582,8 @@ export const listVisualReviewReposRuns: API.OperationMethod<
   ListVisualReviewReposRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ListVisualReviewReposRunsRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<PaginatedRunList>,
+  input: __S(208, __c26, 0) as any as S.Schema<ListVisualReviewReposRunsRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<PaginatedRunList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1562,8 +1600,8 @@ export const listVisualReviewReposSnapshots: API.OperationMethod<
   ListVisualReviewReposSnapshotsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<ListVisualReviewReposSnapshotsRequest>,
-  output: __S(226, __c28, 2) as any as S.Schema<PaginatedSnapshotHistoryEntryList>,
+  input: __S(224, __c28, 0) as any as S.Schema<ListVisualReviewReposSnapshotsRequest>,
+  output: __S(234, __c29, 2) as any as S.Schema<PaginatedSnapshotHistoryEntryList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1580,8 +1618,8 @@ export const listVisualReviewRuns: API.OperationMethod<
   ListVisualReviewRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<ListVisualReviewRunsRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<PaginatedRunList>,
+  input: __S(240, __c30, 0) as any as S.Schema<ListVisualReviewRunsRequest>,
+  output: __S(217, __c27, 1) as any as S.Schema<PaginatedRunList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1598,8 +1636,8 @@ export const listVisualReviewRunsQuarantineLifts: API.OperationMethod<
   ListVisualReviewRunsQuarantineLiftsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<ListVisualReviewRunsQuarantineLiftsRequest>,
-  output: __S(242, __c30, 2) as any as S.Schema<ListVisualReviewRunsQuarantineLiftsResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<ListVisualReviewRunsQuarantineLiftsRequest>,
+  output: __S(250, __c31, 2) as any as S.Schema<ListVisualReviewRunsQuarantineLiftsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1620,8 +1658,8 @@ export const listVisualReviewRunsSnapshotHistory: API.OperationMethod<
   ListVisualReviewRunsSnapshotHistoryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<ListVisualReviewRunsSnapshotHistoryRequest>,
-  output: __S(226, __c28, 2) as any as S.Schema<PaginatedSnapshotHistoryEntryList>,
+  input: __S(256, __c32, 0) as any as S.Schema<ListVisualReviewRunsSnapshotHistoryRequest>,
+  output: __S(234, __c29, 2) as any as S.Schema<PaginatedSnapshotHistoryEntryList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1638,8 +1676,8 @@ export const listVisualReviewRunsSnapshots: API.OperationMethod<
   ListVisualReviewRunsSnapshotsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<ListVisualReviewRunsSnapshotsRequest>,
-  output: __S(258, __c32, 2) as any as S.Schema<PaginatedSnapshotList>,
+  input: __S(264, __c33, 0) as any as S.Schema<ListVisualReviewRunsSnapshotsRequest>,
+  output: __S(266, __c33, 2) as any as S.Schema<PaginatedSnapshotList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1660,8 +1698,8 @@ export const listVisualReviewRunsToleratedHashes: API.OperationMethod<
   ListVisualReviewRunsToleratedHashesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<ListVisualReviewRunsToleratedHashesRequest>,
-  output: __S(267, __c33, 3) as any as S.Schema<PaginatedToleratedHashEntryList>,
+  input: __S(272, __c34, 0) as any as S.Schema<ListVisualReviewRunsToleratedHashesRequest>,
+  output: __S(275, __c34, 3) as any as S.Schema<PaginatedToleratedHashEntryList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1682,8 +1720,8 @@ export const updateVisualReviewReposPartial: API.OperationMethod<
   UpdateVisualReviewReposPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<UpdateVisualReviewReposPartialRequest>,
-  output: __S(322, __c40, 2) as any as S.Schema<Repo>,
+  input: __S(280, __c35, 0) as any as S.Schema<UpdateVisualReviewReposPartialRequest>,
+  output: __S(330, __c41, 2) as any as S.Schema<Repo>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1704,8 +1742,8 @@ export const visualReviewRunsAddSnapshotsCreate: API.OperationMethod<
   VisualReviewRunsAddSnapshotsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<VisualReviewRunsAddSnapshotsCreateRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<AddSnapshotsResult>,
+  input: __S(288, __c36, 0) as any as S.Schema<VisualReviewRunsAddSnapshotsCreateRequest>,
+  output: __S(289, __c36, 1) as any as S.Schema<AddSnapshotsResult>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1722,8 +1760,8 @@ export const visualReviewRunsApproveCreate: API.OperationMethod<
   VisualReviewRunsApproveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(290, __c36, 2) as any as S.Schema<VisualReviewRunsApproveCreateRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<DecisionResult>,
+  input: __S(298, __c37, 2) as any as S.Schema<VisualReviewRunsApproveCreateRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<DecisionResult>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1740,10 +1778,10 @@ export const visualReviewRunsQuarantineLiftsCancelCreate: API.OperationMethod<
   VisualReviewRunsQuarantineLiftsCancelCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<VisualReviewRunsQuarantineLiftsCancelCreateRequest>,
+  input: __S(304, __c38, 0) as any as S.Schema<VisualReviewRunsQuarantineLiftsCancelCreateRequest>,
   output: __S(
-    368,
-    __c46,
+    376,
+    __c47,
     0,
   ) as any as S.Schema<VisualReviewRunsQuarantineLiftsCancelCreateResponse>,
   errors: [],
@@ -1762,8 +1800,8 @@ export const visualReviewRunsRejectCreate: API.OperationMethod<
   VisualReviewRunsRejectCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(306, __c38, 2) as any as S.Schema<VisualReviewRunsRejectCreateRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<DecisionResult>,
+  input: __S(314, __c39, 2) as any as S.Schema<VisualReviewRunsRejectCreateRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<DecisionResult>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1882,9 +1920,9 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          progress: S.optional(S.NullOr(__S(416, __c52, 0))),
+          progress: S.optional(S.NullOr(__S(424, __c53, 0))),
           approvers: __S(42, __c5, 2),
-          run: __S(419, __c52, 3),
+          run: __S(427, __c53, 3),
           baseline_content: S.String,
         }),
       ).annotate({ identifier: "FinalizeResult" });
@@ -1952,7 +1990,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          run: S.optional(__S(419, __c52, 3)),
+          run: S.optional(__S(427, __c53, 3)),
           counts_changed: S.optional(S.Boolean),
           unresolved: S.optional(S.Number),
           ci_rerun_triggered: S.optional(S.Boolean),
@@ -2115,7 +2153,7 @@ function __c12(j: number): any {
           reviewed_at: S.optional(S.NullOr(S.String)),
           approved_hash: S.optional(S.String),
           tolerated_hash_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(392, __c49, 0)),
+          metadata: S.optional(__S(400, __c50, 0)),
           ssim_score: S.optional(S.NullOr(S.Number)),
           change_kind: S.optional(S.String),
           size_mismatch: S.optional(S.Boolean),
@@ -2204,7 +2242,7 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created_by: S.optional(S.NullOr(__S(16, __c2, 0))),
-          source_run: S.optional(S.NullOr(__S(344, __c43, 0))),
+          source_run: S.optional(S.NullOr(__S(352, __c44, 0))),
           id: S.String,
           reason: S.String,
           source: S.String,
@@ -2425,6 +2463,45 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          commit_sha: S.String.pipe(T.Query()),
+          github_repo_id: S.Number.pipe(T.Query()),
+          github_run_id: S.String.pipe(T.Query()),
+          pr_number: S.Number.pipe(T.Query()),
+          repo_id: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/visual_review/runs/storybook_preview/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetVisualReviewRunsStorybookPreviewRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          identifier: S.String,
+          result: S.String,
+        }),
+      ).annotate({ identifier: "StorybookChange" });
+    case 2:
+      return S.Array(__S(185, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          changes: __S(186, __c23, 2),
+          run_id: S.String,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "StorybookPreview" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -2436,19 +2513,19 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListVisualReviewReposRequest" });
     case 1:
-      return S.Array(__S(322, __c40, 2));
+      return S.Array(__S(330, __c41, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(185, __c23, 1)),
+          results: S.optional(__S(193, __c24, 1)),
         }),
       ).annotate({ identifier: "PaginatedRepoList" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2468,19 +2545,19 @@ function __c24(j: number): any {
         ),
       ).annotate({ identifier: "ListVisualReviewReposQuarantineRequest" });
     case 1:
-      return S.Array(__S(352, __c44, 0));
+      return S.Array(__S(360, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(193, __c24, 1)),
+          results: S.optional(__S(201, __c25, 1)),
         }),
       ).annotate({ identifier: "PaginatedQuarantinedIdentifierEntryList" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2501,22 +2578,22 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ListVisualReviewReposRunsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(419, __c52, 3));
+      return S.Array(__S(427, __c53, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(208, __c26, 0)),
+          results: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "PaginatedRunList" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2537,7 +2614,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "ListVisualReviewReposSnapshotsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2560,19 +2637,19 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "SnapshotHistoryEntry" });
     case 1:
-      return S.Array(__S(224, __c28, 0));
+      return S.Array(__S(232, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(225, __c28, 1)),
+          results: S.optional(__S(233, __c29, 1)),
         }),
       ).annotate({ identifier: "PaginatedSnapshotHistoryEntryList" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2595,7 +2672,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ListVisualReviewRunsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2613,12 +2690,12 @@ function __c30(j: number): any {
     case 1:
       return S.Array(__S(56, __c7, 0));
     case 2:
-      return S.suspend(() => __S(241, __c30, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(249, __c31, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListVisualReviewRunsQuarantineLiftsResponse",
       });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2638,7 +2715,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ListVisualReviewRunsSnapshotHistoryRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2668,13 +2745,13 @@ function __c32(j: number): any {
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(257, __c32, 1)),
+          results: S.optional(__S(265, __c33, 1)),
           quarantined_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PaginatedSnapshotList" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2705,26 +2782,26 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "ToleratedHashEntry" });
     case 2:
-      return S.Array(__S(265, __c33, 1));
+      return S.Array(__S(273, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(266, __c33, 2)),
+          results: S.optional(__S(274, __c34, 2)),
         }),
       ).annotate({ identifier: "PaginatedToleratedHashEntryList" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          baseline_file_paths: S.optional(S.NullOr(__S(328, __c41, 0))),
+          baseline_file_paths: S.optional(S.NullOr(__S(336, __c42, 0))),
           enable_pr_comments: S.optional(S.NullOr(S.Boolean)),
           debt_digest_enabled: S.optional(S.NullOr(S.Boolean)),
           auto_quarantine_mode: S.optional(S.NullOr(S.String)),
@@ -2738,15 +2815,15 @@ function __c34(j: number): any {
       ).annotate({ identifier: "UpdateVisualReviewReposPartialRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          snapshots: S.optional(__S(385, __c48, 1)),
-          baseline_hashes: S.optional(__S(328, __c41, 0)),
+          snapshots: S.optional(__S(393, __c49, 1)),
+          baseline_hashes: S.optional(__S(336, __c42, 0)),
           story_index_hash: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -2759,14 +2836,14 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          story_index_upload: S.optional(S.NullOr(__S(386, __c48, 2))),
+          story_index_upload: S.optional(S.NullOr(__S(394, __c49, 2))),
           added: S.optional(S.Number),
-          uploads: S.optional(__S(387, __c48, 3)),
+          uploads: S.optional(__S(395, __c49, 3)),
         }),
       ).annotate({ identifier: "AddSnapshotsResult" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2777,13 +2854,13 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "ApproveSnapshotInput" });
     case 1:
-      return S.Array(__S(288, __c36, 0));
+      return S.Array(__S(296, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          snapshots: __S(289, __c36, 1),
+          snapshots: __S(297, __c37, 1),
           expected_seq: S.optional(S.NullOr(S.Number)),
           override_rejection: S.optional(S.Boolean),
         }).pipe(
@@ -2796,7 +2873,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "VisualReviewRunsApproveCreateRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2814,7 +2891,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "VisualReviewRunsQuarantineLiftsCancelCreateRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2826,13 +2903,13 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "RejectSnapshotInput" });
     case 1:
-      return S.Array(__S(304, __c38, 0));
+      return S.Array(__S(312, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          snapshots: __S(305, __c38, 1),
+          snapshots: __S(313, __c39, 1),
           expected_seq: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
@@ -2844,7 +2921,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "VisualReviewRunsRejectCreateRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2862,7 +2939,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "CreateVisualReviewReposRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2872,16 +2949,16 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "GitHubRepoName" });
     case 1:
-      return S.Array(__S(320, __c40, 0));
+      return S.Array(__S(328, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          github_repos: S.optional(__S(321, __c40, 1)),
+          github_repos: S.optional(__S(329, __c41, 1)),
           id: S.optional(S.String),
           team_id: S.optional(S.Number),
           repo_external_id: S.optional(S.Number),
           repo_full_name: S.optional(S.String),
-          baseline_file_paths: S.optional(__S(328, __c41, 0)),
+          baseline_file_paths: S.optional(__S(336, __c42, 0)),
           enable_pr_comments: S.optional(S.Boolean),
           debt_digest_enabled: S.optional(S.Boolean),
           auto_quarantine_mode: S.String,
@@ -2890,13 +2967,13 @@ function __c40(j: number): any {
       ).annotate({ identifier: "Repo" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2919,7 +2996,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateVisualReviewReposQuarantineRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2934,13 +3011,13 @@ function __c43(j: number): any {
       ).annotate({ identifier: "QuarantineSourceRun" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           created_by: S.optional(S.NullOr(__S(16, __c2, 0))),
-          source_run: S.optional(S.NullOr(__S(344, __c43, 0))),
+          source_run: S.optional(S.NullOr(__S(352, __c44, 0))),
           lift_reason: S.String,
           id: S.optional(S.String),
           identifier: S.optional(S.String),
@@ -2954,7 +3031,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "QuarantinedIdentifierEntry" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2973,7 +3050,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CreateVisualReviewReposQuarantineExpireRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -2981,7 +3058,7 @@ function __c46(j: number): any {
       });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2992,13 +3069,13 @@ function __c47(j: number): any {
           run_type: S.optional(S.String),
           commit_sha: S.optional(S.String),
           branch: S.optional(S.String),
-          snapshots: S.optional(__S(385, __c48, 1)),
+          snapshots: S.optional(__S(393, __c49, 1)),
           pr_number: S.optional(S.NullOr(S.Number)),
-          baseline_hashes: S.optional(__S(328, __c41, 0)),
+          baseline_hashes: S.optional(__S(336, __c42, 0)),
           unchanged_count: S.optional(S.Number),
           removed_identifiers: S.optional(__S(24, __c3, 0)),
           purpose: S.optional(S.String),
-          metadata: S.optional(__S(392, __c49, 0)),
+          metadata: S.optional(__S(400, __c50, 0)),
           is_partial: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -3012,12 +3089,12 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           run_id: S.optional(S.String),
-          uploads: S.optional(__S(387, __c48, 3)),
+          uploads: S.optional(__S(395, __c49, 3)),
         }),
       ).annotate({ identifier: "CreateRunResult" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3026,30 +3103,30 @@ function __c48(j: number): any {
           content_hash: S.optional(S.String),
           width: S.optional(S.NullOr(S.Number)),
           height: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(__S(392, __c49, 0)),
+          metadata: S.optional(__S(400, __c50, 0)),
         }),
       ).annotate({ identifier: "SnapshotManifestItem" });
     case 1:
-      return S.Array(__S(384, __c48, 0));
+      return S.Array(__S(392, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           content_hash: S.optional(S.String),
           url: S.optional(S.String),
-          fields: S.optional(__S(328, __c41, 0)),
+          fields: S.optional(__S(336, __c42, 0)),
         }),
       ).annotate({ identifier: "UploadTarget" });
     case 3:
-      return S.Array(__S(386, __c48, 2));
+      return S.Array(__S(394, __c49, 2));
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3069,20 +3146,20 @@ function __c50(j: number): any {
       ).annotate({ identifier: "CreateVisualReviewRunsClearRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          run: __S(419, __c52, 3),
-          head_run: __S(417, __c52, 1),
-          progress: __S(416, __c52, 0),
+          run: __S(427, __c53, 3),
+          head_run: __S(425, __c53, 1),
+          progress: __S(424, __c53, 0),
           already_decided: __S(24, __c3, 0),
         }),
       ).annotate({ identifier: "DecisionResult" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3122,8 +3199,8 @@ function __c52(j: number): any {
         S.Struct({
           approved_by: S.optional(S.NullOr(__S(16, __c2, 0))),
           github_repo_id: S.optional(S.NullOr(S.Number)),
-          progress: S.optional(S.NullOr(__S(416, __c52, 0))),
-          head_run: S.optional(S.NullOr(__S(417, __c52, 1))),
+          progress: S.optional(S.NullOr(__S(424, __c53, 0))),
+          head_run: S.optional(S.NullOr(__S(425, __c53, 1))),
           can_finalize: S.optional(S.Boolean),
           purpose: S.optional(S.String),
           search_match_type: S.optional(S.NullOr(S.String)),
@@ -3140,18 +3217,18 @@ function __c52(j: number): any {
           pr_number: S.optional(S.NullOr(S.Number)),
           approved: S.optional(S.Boolean),
           approved_at: S.optional(S.NullOr(S.String)),
-          summary: S.optional(__S(418, __c52, 2)),
+          summary: S.optional(__S(426, __c53, 2)),
           error_message: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
           completed_at: S.optional(S.NullOr(S.String)),
           is_stale: S.optional(S.Boolean),
           superseded_by_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(392, __c49, 0)),
+          metadata: S.optional(__S(400, __c50, 0)),
         }),
       ).annotate({ identifier: "Run" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

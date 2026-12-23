@@ -129,7 +129,7 @@ export interface ProjectSecretAPIKey {
   /** Project-wide API scopes granted to this key. Project secret API keys do not honor object-level access controls, so a scope can access resources of that type even when per-resource RBAC would hide them from an individual user. */
   scopes?: ProjectSecretAPIKeyScopesList | undefined;
   /** Value the AI gateway stamps as $ai_credential on generations made with this key, so gateway spend can be grouped by key. Derived from the key's hash, so it changes when the key is rolled. */
-  ai_credential: string | Redacted.Redacted<string> | null;
+  ai_credential: Redacted.Redacted<string> | null;
 }
 export interface CreateProjectSecretApiKeysRollRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */

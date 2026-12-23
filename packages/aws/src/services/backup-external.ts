@@ -180,13 +180,13 @@ export interface CreateApplianceInput {
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface CreateApplianceOutput {
   ApplianceArn: string;
   CreatedAt: Date;
-  Image?: string | redacted.Redacted<string> | undefined;
-  AwsOvaImageRootCertificateDownloadUrl?: string | redacted.Redacted<string> | undefined;
-  ActivationToken: string | redacted.Redacted<string>;
+  Image?: redacted.Redacted<string> | undefined;
+  AwsOvaImageRootCertificateDownloadUrl?: redacted.Redacted<string> | undefined;
+  ActivationToken: redacted.Redacted<string>;
   ActivationTokenExpiresAt: Date;
 }
 export type ResourceName = string;
@@ -321,16 +321,16 @@ export type ServerFilesystemBackupConsistency =
   | "CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT"
   | (string & {});
 export type StringMax256 = string;
-export type ServerFilesystemBackupScriptPath = string | redacted.Redacted<string>;
+export type ServerFilesystemBackupScriptPath = redacted.Redacted<string>;
 export interface ServerFilesystemPostBackupScript {
   ScriptParams?: string | undefined;
-  ScriptPath: string | redacted.Redacted<string>;
+  ScriptPath: redacted.Redacted<string>;
   TimeoutInMinutes?: number | undefined;
 }
 export interface ServerFilesystemPreBackupScript {
   ContinueBackupOnScriptFailure: boolean;
   ScriptParams?: string | undefined;
-  ScriptPath: string | redacted.Redacted<string>;
+  ScriptPath: redacted.Redacted<string>;
   TimeoutInMinutes?: number | undefined;
 }
 export interface ResourceTargetConfigurationForServerFilesystem {
@@ -422,10 +422,10 @@ export interface GetActivationCredentialsInput {
   ApplianceArn: string;
 }
 export interface GetActivationCredentialsOutput {
-  Image?: string | redacted.Redacted<string> | undefined;
-  AwsOvaImageRootCertificateDownloadUrl?: string | redacted.Redacted<string> | undefined;
+  Image?: redacted.Redacted<string> | undefined;
+  AwsOvaImageRootCertificateDownloadUrl?: redacted.Redacted<string> | undefined;
   ActivationTokenExpiresAt: Date;
-  ActivationToken: string | redacted.Redacted<string>;
+  ActivationToken: redacted.Redacted<string>;
 }
 export type AgentPlatform =
   | "WINDOWS"
@@ -439,10 +439,10 @@ export interface GetAgentDownloadInput {
   Platform: AgentPlatform;
 }
 export interface GetAgentDownloadOutput {
-  AgentDownloadUrl: string | redacted.Redacted<string>;
+  AgentDownloadUrl: redacted.Redacted<string>;
   AgentVersion: string;
-  SigningCertificateDownloadUrl?: string | redacted.Redacted<string> | undefined;
-  AgentCertificateBundleDownloadUrl?: string | redacted.Redacted<string> | undefined;
+  SigningCertificateDownloadUrl?: redacted.Redacted<string> | undefined;
+  AgentCertificateBundleDownloadUrl?: redacted.Redacted<string> | undefined;
 }
 export interface GetAgentUpgradeSettingsInput {
   ApplianceArn: string;

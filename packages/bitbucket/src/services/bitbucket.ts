@@ -1149,7 +1149,7 @@ export interface CreateDeploymentVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -1161,7 +1161,7 @@ export interface CreateDeploymentVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -1538,7 +1538,7 @@ export interface PipelineVariable {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
   [key: string]: unknown;
@@ -1641,7 +1641,7 @@ export interface CreatePipelineVariableForWorkspaceRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -1653,7 +1653,7 @@ export interface CreatePipelineVariableForWorkspaceResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -2544,7 +2544,7 @@ export interface CreateRepositoryHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events: WebhookSubscriptionEventsList;
 }
@@ -2583,7 +2583,7 @@ export interface WebhookSubscription {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
   [key: string]: unknown;
 }
@@ -2716,7 +2716,7 @@ export interface DeploymentVariable {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
   [key: string]: unknown;
@@ -2850,7 +2850,7 @@ export type PipelineSshKeyPairType = "pipeline_ssh_key_pair";
 export interface PipelineSshKeyPair {
   type: PipelineSshKeyPairType;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
   [key: string]: unknown;
@@ -3056,7 +3056,7 @@ export interface PipelineImage {
   /** The username needed to authenticate with the Docker registry. Only required when using a private Docker image. */
   username?: string | undefined;
   /** The password needed to authenticate with the Docker registry. Only required when using a private Docker image. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The email needed to authenticate with the Docker registry. Only required when using a private Docker image. */
   email?: string | undefined;
 }
@@ -3129,7 +3129,7 @@ export interface PipelineRunnerOauthClient {
   /** The OAuth client ID. */
   id?: string | undefined;
   /** The OAuth client secret. This is an optional element that is only provided once. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The OAuth token endpoint URL. */
   token_endpoint?: string | undefined;
   /** The intended audience for the OAuth token. */
@@ -3641,7 +3641,7 @@ export interface CreateRepositoryHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export type CreateRepositoryPipelineKnownHostRequestType = "pipeline_known_host";
@@ -3717,7 +3717,7 @@ export interface CreateRepositoryPipelineVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -3729,7 +3729,7 @@ export interface CreateRepositoryPipelineVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -3865,7 +3865,7 @@ export interface CreateWorkspaceHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events: WebhookSubscriptionEventsList;
 }
@@ -3924,7 +3924,7 @@ export interface CreateWorkspaceHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface CreateWorkspaceRunnerRequest {
@@ -5623,7 +5623,7 @@ export interface GetPipelineVariableForWorkspaceResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -6459,7 +6459,7 @@ export interface GetRepositoryHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface GetRepositoryOverrideSettingsRequest {
@@ -6663,7 +6663,7 @@ export type GetRepositoryPipelineSshKeyPairResponseType = "pipeline_ssh_key_pair
 export interface GetRepositoryPipelineSshKeyPairResponse {
   type: GetRepositoryPipelineSshKeyPairResponseType;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
 }
@@ -6683,7 +6683,7 @@ export interface GetRepositoryPipelineVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -7105,7 +7105,7 @@ export interface GetWorkspaceHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface GetWorkspaceMemberRequest {
@@ -9015,7 +9015,7 @@ export interface UpdateDeploymentVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9027,7 +9027,7 @@ export interface UpdateDeploymentVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9052,7 +9052,7 @@ export interface UpdatePipelineVariableForWorkspaceRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9064,7 +9064,7 @@ export interface UpdatePipelineVariableForWorkspaceResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9813,7 +9813,7 @@ export interface UpdateRepositoryHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events?: WebhookSubscriptionEventsList | undefined;
 }
@@ -9872,7 +9872,7 @@ export interface UpdateRepositoryHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export type UpdateRepositoryPipelineConfigRequestType = "pipelines_config";
@@ -9901,7 +9901,7 @@ export interface UpdateRepositoryPipelineKeyPairRequest {
   repo_slug: string;
   type?: UpdateRepositoryPipelineKeyPairRequestType | (string & {}) | undefined;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
 }
@@ -9909,7 +9909,7 @@ export type UpdateRepositoryPipelineKeyPairResponseType = "pipeline_ssh_key_pair
 export interface UpdateRepositoryPipelineKeyPairResponse {
   type: UpdateRepositoryPipelineKeyPairResponseType;
   /** The SSH private key. This value will be empty when retrieving the SSH key pair. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The SSH public key. */
   public_key?: string | undefined;
 }
@@ -9978,7 +9978,7 @@ export interface UpdateRepositoryPipelineVariableRequest {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -9990,7 +9990,7 @@ export interface UpdateRepositoryPipelineVariableResponse {
   /** The unique name of the variable. */
   key?: string | undefined;
   /** The value of the variable. If the variable is secured, this will be empty. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If true, this variable will be treated as secured. The value will never be exposed in the logs or the REST API. */
   secured?: boolean | undefined;
 }
@@ -10162,7 +10162,7 @@ export interface UpdateWorkspaceHookRequest {
   /** Whether the webhook delivers events. */
   active?: boolean | undefined;
   /** Key for the HMAC digest Bitbucket sends in the `X-Hub-Signature` header of each delivery. `null`, empty or left out leaves the secret unset. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The events this webhook subscribes to. */
   events?: WebhookSubscriptionEventsList | undefined;
 }
@@ -10221,7 +10221,7 @@ export interface UpdateWorkspaceHookResponse {
   /** Indicates whether or not the hook has an associated secret. It is not possible to see the hook's secret. This field is ignored during updates. */
   secret_set?: boolean | undefined;
   /** The secret to associate with the hook. The secret is never returned via the API. As such, this field is only used during updates. The secret can be set to `null`` or `""`` to remove the secret (or create a hook with no secret). Leaving out the secret field during updates will leave the secret unchanged. Leaving out the secret during creation will create a hook with no secret. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   links?: WebhooksSubscriptionLinks | undefined;
 }
 export interface UpdateWorkspaceRunnerRequest {
@@ -15195,7 +15195,7 @@ export const resolvePullRequestCommentThread: API.OperationMethod<
 }));
 
 export type SearchWorkspaceCodeError = BadRequest | Forbidden | NotFound | BitbucketOpError;
-/** Search code in a workspace Search code across repositories in a workspace. Results are limited to the repositories that the calling user can access. #### Supported authentication The endpoint requires a credential that identifies the calling user. The following authentication modes are accepted: - Browser session cookie (Bitbucket web UI) - Atlassian API token (Basic auth using your email and a scoped API token that includes both `repository:read` and `workspace:read`) - OAuth 2.0 via Forge or an Atlassian app (3LO or 2LO, with both `repository:read` and `workspace:read` granted to the app) - Bitbucket repository, project, or workspace access tokens Authentication modes that **do not** identify the user, including Atlassian Connect JWT, legacy Bitbucket OAuth not migrated to identity, app passwords, and API keys, are rejected with a `403`. #### Request body Requires `Content-Type: application/json`. Anything else returns `415`. `query.search_term` is required. These fields are accepted: - `query.search_term`: non-blank, at most 1024 characters - `query.filters` - `config.max_results`: a JSON integer (a string or float is rejected), 1 to 100, default 50 - `config.search_mode`: `LEXICAL` or omitted - `request_id` and `pagination.next_cursor`: see "Pagination" Any other field is ignored. ```json { "query": { "search_term": "logr", "filters": { "attribute": "language", "eq": "go" } }, "config": { "max_results": 10 } } ``` #### Search mode This endpoint performs lexical code search only. `config.search_mode` is fixed to `LEXICAL` server-side, so callers may omit the field or set it explicitly to `LEXICAL`. Any other value returns a `400`. #### Filters Use `query.filters` to narrow a search. For example, to search for `logr` only in Go files whose path matches `cmd/*\/main.go`: ```json { "query": { "search_term": "logr", "filters": { "and": [ { "attribute": "language", "eq": "go" }, { "attribute": "path", "wildcard": "cmd/*\/main.go" } ] } } } ``` A filter names an `attribute` and exactly one operator: * `eq` matches a value, and works with every attribute. Values are not case-sensitive. * `wildcard` matches a pattern, and works only with `path` and `repository`. In a pattern, `*` matches any run of characters and `?` matches one character. A pattern must match the whole value. On `repository` it ignores case, and on `path` it is case-sensitive. Setting both `eq` and `wildcard` on one filter returns `400`. These attributes are supported: * `repository`: a repository slug, such as `my-repo`. Use a wildcard such as `my-*` to match every slug that starts with `my-`. * `path`: with `eq`, a value such as `src/main` matches any path that contains those folder or file names in that order, such as `app/src/main/App.java`. Each name must match in full. With `wildcard`, the pattern must match the whole file path, such as `*\/main.go`. * `language`: a language name, such as `go`, `python`, or `javascript`. To filter by file extension, use `extension`. * `extension`: a file extension without the dot, such as `go` or `py`. * `project`: a project key or name. * `scm`: the source control host of the repository. * `branches`: searches run on the default branch only. Set `branches` to `"true"` to search all indexed branches. * `forks`: by default, results include repositories that are forks. Set `forks` to `"true"` to get results from forks only, or to `"false"` to get results from repositories that are not forks. `branches` only accepts the value `"true"`. `branches` and `forks` only work when they are the whole of `query.filters`. You cannot combine them with other filters. Combine filters with `and`, `or`, and `not`. Filters can nest up to 5 levels deep, and the workspace filter this endpoint adds uses one of them. That leaves 3 levels of `and`, `or`, or `not` around a filter. Deeper filters return `400`. This filter uses all 3 levels: ```json { "and": [ { "or": [ { "not": { "attribute": "language", "eq": "python" } } ] }, { "attribute": "extension", "eq": "go" } ] } ``` #### Workspace scoping The endpoint always applies a `namespace = <workspace_slug>` filter and passes the workspace's wrapped UUID as `scope.workspace_ids`. Callers must **not** include a `namespace` filter in `query.filters` (anywhere in the tree, including nested AND/OR/NOT). Doing so returns `400`. A `scope.workspace_ids` value in the request body is ignored. The workspace in the URL always sets the scope. #### Pagination Pagination uses a cursor. To page beyond the first result set, include the `id` from the previous response as `request_id`, and the previous response's `pagination.next_cursor` as `pagination.next_cursor`. `request_id` is required whenever `pagination` is sent. Repeat until `pagination.has_more` is `false`. On every page, `query.search_term` and `query.filters` must be the same as on the first page, including the order of items inside `and`/`or`. A different value returns `400`. `config.max_results` may change between pages. ```json { "query": { "search_term": "logr" }, "config": { "max_results": 10 }, "request_id": "550e8400-e29b-41d4-a716-446655440000", "pagination": { "next_cursor": "eyJlbnRyaWVzIjpbeyJsZXhpY2FsS2V5Ijoi..." } } ``` #### Response You can rely on these fields: - `id`, `pagination.next_cursor`, `pagination.has_more` - `repositories[]`: `url`, `host`, `ns`, `name` - `matched_files[]`: `path`, `name`, `language`, `url`, `repositoryId`, `version` (the commit hash), `branch_or_tag_name`, `is_default_branch` - `matched_files[].matched_chunks[]`: `source_code`, `line_range`, `matched_line_numbers`, `matched_ranges` - `metadata.total_count`: an approximate size, meaningful on page 1 only `branch_or_tag_name` and `is_default_branch` are left out when not known, and `language` can be `null`. Line numbers start at 1, and `line_range.end` is the last line of the chunk. Each `matched_ranges` entry is `[line, start_column, end_column]`, where `line` is the line number in the file, the columns start at 0, and `end_column` is exclusive. `matched_line_numbers` and `matched_ranges` mark where a search term appears as a whole word in the chunk. They can be empty even when the chunk matched. Other fields can change or be removed without notice, so ignore any field not listed here. Treat ids and `pagination.next_cursor` as opaque. Errors from this endpoint, including errors from the search backend, use the standard Bitbucket error envelope: `{"type": "error", "error": {"message": ..., "code": ...}}`. A backend error keeps its status code, except that a backend 5xx is returned as `502 Bad Gateway`. The backend's own error code, when there is one, is in `error.detail.upstream_code`. A `429` includes the backend's `Retry-After` header when the backend sends one. */
+/** Search code in a workspace Search code across the repositories in a workspace. Results only include repositories that you have access to. ``` curl https://api.bitbucket.org/2.0/workspaces/my-workspace/codesearch \ -u my-email:my-api-token \ --request POST \ --header 'Content-Type: application/json' \ --data '{ "query": { "search_term": "logr", "filters": { "attribute": "language", "eq": "go" } }, "config": { "max_results": 10 } }' ``` #### Request body Send the request body as JSON, with `Content-Type: application/json`. * `query.search_term` (required): the text to search for. It can't be blank and can be up to 1024 characters. * `query.filters`: narrows the search. See "Filters". * `config.max_results`: the maximum number of results per page, as an integer from 1 to 100. The default is 50. * `request_id` and `pagination.next_cursor`: get the next page of results. See "Pagination". #### Filters Use `query.filters` to narrow a search. For example, to search for `logr` only in Go files whose path matches `cmd/*\/main.go`: ``` { "query": { "search_term": "logr", "filters": { "and": [ { "attribute": "language", "eq": "go" }, { "attribute": "path", "wildcard": "cmd/*\/main.go" } ] } } } ``` A filter names an `attribute` and exactly one operator: * `eq` matches a value. It works with every attribute and isn't case-sensitive. * `wildcard` matches a pattern, and works only with `path` and `repository`. In a pattern, `*` matches any run of characters and `?` matches one character. A pattern must match the whole value. It's case-sensitive on `path`, but not on `repository`. These attributes are supported: * `repository`: a repository slug, such as `my-repo`. Use a wildcard such as `my-*` to match every slug that starts with `my-`. * `path`: with `eq`, a value such as `src/main` matches any path that contains those folder or file names in that order, such as `app/src/main/App.java`. Each name must match in full. With `wildcard`, the pattern must match the whole file path, such as `*\/main.go`. * `language`: a language name, such as `go`, `python`, or `javascript`. To filter by file extension, use `extension`. * `extension`: a file extension without the dot, such as `go` or `py`. * `project`: a project key or name. * `branches`: by default, only the default branch is searched. Set `branches` to `"true"` to search all indexed branches. `"true"` is the only accepted value. * `forks`: by default, results include forks. Set `forks` to `"true"` to get results from forks only, or to `"false"` to leave forks out. `branches` and `forks` must be the only filter in `query.filters`. You can't combine them with other filters. Combine filters with `and`, `or`, and `not`, nested up to 3 levels deep. This filter uses all 3 levels: ``` { "and": [ { "or": [ { "not": { "attribute": "language", "eq": "python" } } ] }, { "attribute": "extension", "eq": "go" } ] } ``` #### Pagination To get the next page of results, repeat the request with the same `query.search_term` and `query.filters`, and add: * `request_id`: the `id` from the previous response. * `pagination.next_cursor`: the `pagination.next_cursor` from the previous response. If `query.search_term` or `query.filters` changes, including the order of items inside `and` and `or`, the request returns `400`. You can change `config.max_results` between pages. Repeat until `pagination.has_more` is `false`. ``` { "query": { "search_term": "logr" }, "config": { "max_results": 10 }, "request_id": "550e8400-e29b-41d4-a716-446655440000", "pagination": { "next_cursor": "eyJlbnRyaWVzIjpbeyJsZXhpY2FsS2V5Ijoi..." } } ``` #### Response The response contains these fields: * `id`, `pagination.next_cursor`, `pagination.has_more` * `repositories[]`: `url`, `host`, `ns`, `name` * `matched_files[]`: `path`, `name`, `language`, `url`, `repositoryId`, `version` (the commit hash), `branch_or_tag_name`, `is_default_branch` * `matched_files[].matched_chunks[]`: `source_code`, `line_range`, `matched_line_numbers`, `matched_ranges` * `metadata.total_count`: an approximate number of results. Only the first page has a usable value. `branch_or_tag_name` and `is_default_branch` are left out when they aren't known, and `language` can be `null`. Line numbers start at 1, and `line_range.end` is the last line of the chunk. Each `matched_ranges` entry is `[line, start_column, end_column]`, where `line` is the line number in the file, the columns start at 0, and `end_column` is exclusive. `matched_line_numbers` and `matched_ranges` mark where a search term appears as a whole word in the chunk. They can be empty even when the chunk matched. Fields not listed here can change without notice. Treat `id` and `pagination.next_cursor` as opaque values. */
 export const searchWorkspaceCode: API.OperationMethod<
   SearchWorkspaceCodeRequest,
   SearchWorkspaceCodeResponse,

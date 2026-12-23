@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsSippyGet with distilled cloudflare/r2 getBucketSippy",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketSippy/input/target",
-      "value": "com.cloudflare.r2#GetBucketSippyRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketSippy/output/target",
-      "value": "com.cloudflare.r2#GetBucketSippyResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#GetBucketSippy/errors",
       "value": [

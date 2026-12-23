@@ -4,7 +4,12 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { NpmServiceErrors } from "../errors.ts";
-import { NpmProtocol, type NpmOpError, type NpmOpContext } from "../protocol.ts";
+import {
+  NpmPublicProtocol,
+  type NpmPublicOpContext,
+  type NpmOpError,
+  type NpmOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -96,13 +101,13 @@ export const bulkAudit: API.OperationMethod<
   BulkAuditRequest,
   BulkAuditResponse,
   BulkAuditError,
-  NpmOpContext
+  NpmPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10, __c1, 2) as any as S.Schema<BulkAuditRequest>,
   output: __S(15, __c1, 7) as any as S.Schema<BulkAuditResponse>,
   errors: [BadRequest],
   serviceErrors: NpmServiceErrors,
-  protocol: NpmProtocol,
+  protocol: NpmPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "BulkAudit",

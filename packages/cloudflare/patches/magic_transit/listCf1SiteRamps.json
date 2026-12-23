@@ -2,16 +2,6 @@
   "description": "Align magic_transit#Cf1SitesRampsList with distilled cloudflare/magic-transit listCf1SiteRamps",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#ListCf1SiteRamps/input/target",
-      "value": "com.cloudflare.magic_transit#ListCf1SiteRampsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#ListCf1SiteRamps/output/target",
-      "value": "com.cloudflare.magic_transit#ListCf1SiteRampsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#ListCf1SiteRamps/traits/smithy.api#paginated",
       "value": {

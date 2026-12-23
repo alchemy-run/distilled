@@ -2,13 +2,8 @@
   "description": "Align rulesets#DeleteForZone with distilled cloudflare/rulesets deleteRulesetForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#DeleteRulesetForZone/input/target",
-      "value": "com.cloudflare.rulesets#DeleteRulesetForZoneRequest"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.rulesets#DeleteRulesetForZone/errors",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteZoneRuleset/errors",
       "value": [
         {
           "target": "com.cloudflare.rulesets#RulesetNotFound"

@@ -88,7 +88,8 @@ export type OSSKU =
   | "Ubuntu2204"
   | "Windows2025"
   | "Ubuntu2404"
-  | "AzureContainerLinux";
+  | "AzureContainerLinux"
+  | "Ubuntu2604";
 /** Describes how VMs are added to or removed from Agent Pools. See [billing states](https://docs.microsoft.com/azure/virtual-machines/states-billing). */
 export type ScaleDownMode = "Delete" | "Deallocate";
 /** The type of Agent Pool. */
@@ -2849,7 +2850,7 @@ export interface ManagedClusterWindowsProfile {
   /** Specifies the name of the administrator account. <br><br> **Restriction:** Cannot end in "." <br><br> **Disallowed values:** "administrator", "admin", "user", "user1", "test", "user2", "test1", "user3", "admin1", "1", "123", "a", "actuser", "adm", "admin2", "aspnet", "backup", "console", "david", "guest", "john", "owner", "root", "server", "sql", "support", "support_388945a0", "sys", "test2", "test3", "user4", "user5". <br><br> **Minimum-length:** 1 character <br><br> **Max-length:** 20 characters */
   adminUsername: string;
   /** Specifies the password of the administrator account. <br><br> **Minimum-length:** 8 characters <br><br> **Max-length:** 123 characters <br><br> **Complexity requirements:** 3 out of 4 conditions below need to be fulfilled <br> Has lower characters <br>Has upper characters <br> Has a digit <br> Has a special character (Regex match [\W_]) <br><br> **Disallowed values:** "abc@123", "P@$$w0rd", "P@ssw0rd", "P@ssword123", "Pa$$word", "pass@word1", "Password!", "Password1", "Password22", "iloveyou!" */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** The license type to use for Windows VMs. See [Azure Hybrid User Benefits](https://azure.microsoft.com/pricing/hybrid-benefit/faq/) for more details. */
   licenseType?: LicenseType | (string & {}) | undefined;
   /** Whether to enable CSI proxy. For more details on CSI proxy, see the [CSI proxy GitHub repo](https://github.com/kubernetes-csi/csi-proxy). */
@@ -2862,7 +2863,7 @@ export interface ManagedClusterServicePrincipalProfile {
   /** The ID for the service principal. */
   clientId: string;
   /** The secret password associated with the service principal in plain text. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Key-value pairs for configuring an add-on. */
 export type ManagedClusterAddonProfileConfigMap = { [key: string]: string | undefined };
@@ -3198,7 +3199,7 @@ export interface ManagedClusterAADProfile {
   /** (DEPRECATED) The server AAD application ID. Learn more at https://aka.ms/aks/aad-legacy. */
   serverAppID?: string | undefined;
   /** (DEPRECATED) The server AAD application secret. Learn more at https://aka.ms/aks/aad-legacy. */
-  serverAppSecret?: string | Redacted.Redacted<string> | undefined;
+  serverAppSecret?: Redacted.Redacted<string> | undefined;
   /** The AAD tenant ID to use for authentication. If not specified, will use the tenant of the deployment subscription. */
   tenantID?: string | undefined;
 }
@@ -3724,6 +3725,13 @@ export interface ManagedClusterHostedSystemProfile {
   /** The ID of the subnet that will be joined by worker nodes managed by node auto provisioner for running workload pods in your tenant. This must be provided together with `systemNodeSubnetID` and `apiserverAccessProfile.subnetId`, and all three subnet IDs must be in the same VNet. If you don't specify it, AKS will create a subnet in the managed resource group using a default /16 CIDR. */
   nodeSubnetID?: string | undefined;
 }
+/** The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. */
+export type ControlPlaneScalingSize = "H2" | "H4" | "H8" | "Disabled";
+/** Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later. */
+export interface ManagedClusterControlPlaneScalingProfile {
+  /** The scaling size of the control plane. Scaling sizes offer guaranteed capacity and predictable Kubernetes performance beyond standard tier defaults. Higher H sizes provide increased performance guarantees. See https://aka.ms/aks/hyperscale for performance metrics details for each size. */
+  scalingSize: ControlPlaneScalingSize | (string & {});
+}
 /** The error details. */
 export type ManagedClusterStatusProvisioningErrorDetailsList = Array<ErrorDetail>;
 /** The error additional info. */
@@ -3842,6 +3850,8 @@ export interface ManagedClusterProperties {
   schedulerProfile?: SchedulerProfile | undefined;
   /** Settings for hosted system addons. For more information, see https://aka.ms/aks/automatic/systemcomponents. */
   hostedSystemProfile?: ManagedClusterHostedSystemProfile | undefined;
+  /** Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later. */
+  controlPlaneScalingProfile?: ManagedClusterControlPlaneScalingProfile | undefined;
   /** Contains read-only information about the Managed Cluster. */
   status?: ManagedClusterStatus | undefined;
 }
@@ -4759,7 +4769,7 @@ export interface FleetCredentialResult {
   /** The name of the credential. */
   name?: string | undefined;
   /** Base64-encoded Kubernetes configuration file. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Array of base64-encoded Kubernetes configuration files. */
 export type FleetCredentialResultsKubeconfigsList = Array<FleetCredentialResult>;
@@ -5990,6 +6000,8 @@ export interface ManagedClusterPropertiesInput {
   schedulerProfile?: SchedulerProfile | undefined;
   /** Settings for hosted system addons. For more information, see https://aka.ms/aks/automatic/systemcomponents. */
   hostedSystemProfile?: ManagedClusterHostedSystemProfile | undefined;
+  /** Profile for providing scaled and performance guaranteed control plane capacity to deliver consistent performance under high workload. Requires Kubernetes version 1.33.0 or later. */
+  controlPlaneScalingProfile?: ManagedClusterControlPlaneScalingProfile | undefined;
   /** Contains read-only information about the Managed Cluster. */
   status?: AgentPoolStatusInput | undefined;
 }
@@ -6161,7 +6173,7 @@ export interface ResetManagedClusterServicePrincipalProfileRequest {
   /** The ID for the service principal. */
   clientId: string;
   /** The secret password associated with the service principal in plain text. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetManagedClusterServicePrincipalProfileResponse {
   /** The Location header contains the URL where the status of the long running operation can be checked. */
@@ -6209,7 +6221,7 @@ export interface RunManagedClusterCommandRequest {
   /** A base64 encoded zip file containing the files required by the command. */
   context?: string | undefined;
   /** AuthToken issued for AKS AAD Server App. */
-  clusterToken?: string | Redacted.Redacted<string> | undefined;
+  clusterToken?: Redacted.Redacted<string> | undefined;
 }
 /** Resource tags. */
 export type SnapshotsCreateOrUpdateRequestTagsMap = { [key: string]: string | undefined };
@@ -9150,7 +9162,7 @@ function __c0(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/abort",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "AbortAgentPoolLatestOperationRequest" });
@@ -9181,7 +9193,7 @@ function __c2(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/abort",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "AbortManagedClusterLatestOperationRequest" });
@@ -9204,7 +9216,7 @@ function __c3(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteAgentPoolRequest" });
@@ -9252,7 +9264,7 @@ function __c5(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/trustedAccessRoleBindings/{trustedAccessRoleBindingName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "TrustedAccessRoleBindingsCreateOrUpdateRequest" });
@@ -9537,7 +9549,7 @@ function __c10(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "UpdateManagedClusterTagsRequest" });
@@ -9550,11 +9562,11 @@ function __c10(j: number): any {
           systemData: S.optional(__S(960, __c30, 0)),
           tags: S.optional(__S(1120, __c35, 0)),
           location: S.String,
-          properties: S.optional(__S(3057, __c95, 17)),
+          properties: S.optional(__S(3058, __c95, 18)),
           eTag: S.optional(S.String),
-          sku: S.optional(__S(3058, __c95, 18)),
-          extendedLocation: S.optional(__S(3059, __c95, 19)),
-          identity: S.optional(__S(3062, __c95, 22)),
+          sku: S.optional(__S(3059, __c95, 19)),
+          extendedLocation: S.optional(__S(3060, __c95, 20)),
+          identity: S.optional(__S(3063, __c95, 23)),
           kind: S.optional(S.String),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
@@ -9578,7 +9590,7 @@ function __c11(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/managedNamespaces/{managedNamespaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "UpdateManagedNamespaceRequest" });
@@ -9606,7 +9618,7 @@ function __c12(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "UpdatePrivateEndpointConnectionRequest" });
@@ -9684,7 +9696,7 @@ function __c14(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/deleteMachines",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteAgentPoolMachinesRequest" });
@@ -9734,7 +9746,7 @@ function __c16(j: number): any {
             method: "PATCH",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/snapshots/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "UpdateSnapshotTagsRequest" });
@@ -9901,7 +9913,7 @@ function __c25(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/identityBindings/{identityBindingName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteIdentityBindingRequest" });
@@ -9979,7 +9991,7 @@ function __c26(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "AgentPoolsCreateOrUpdateRequest" });
@@ -10380,7 +10392,7 @@ function __c36(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/maintenanceConfigurations/{configName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteMaintenanceConfigurationRequest" });
@@ -10399,7 +10411,7 @@ function __c37(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteManagedClusterRequest" });
@@ -10419,7 +10431,7 @@ function __c38(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/managedNamespaces/{managedNamespaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteManagedNamespaceRequest" });
@@ -10439,7 +10451,7 @@ function __c39(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeletePrivateEndpointConnectionRequest" });
@@ -10465,7 +10477,7 @@ function __c40(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/snapshots/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteSnapshotRequest" });
@@ -10485,7 +10497,7 @@ function __c41(j: number): any {
             method: "DELETE",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/trustedAccessRoleBindings/{trustedAccessRoleBindingName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "DeleteTrustedAccessRoleBindingRequest" });
@@ -10963,7 +10975,7 @@ function __c54(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/upgradeNodeImageVersion",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "AgentPoolsUpgradeNodeImageVersionRequest" });
@@ -10983,7 +10995,7 @@ function __c55(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetAgentPoolRequest" });
@@ -11016,7 +11028,7 @@ function __c57(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/availableAgentPoolVersions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetAgentPoolAvailableAgentPoolVersionsRequest" });
@@ -11061,7 +11073,7 @@ function __c58(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/upgradeProfiles/default",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetAgentPoolUpgradeProfileRequest" });
@@ -11509,7 +11521,7 @@ function __c80(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/identityBindings/{identityBindingName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetIdentityBindingRequest" });
@@ -11572,7 +11584,7 @@ function __c83(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/machines/{machineName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetMachineRequest" });
@@ -11629,7 +11641,7 @@ function __c85(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/maintenanceConfigurations/{configName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetMaintenanceConfigurationRequest" });
@@ -11747,7 +11759,7 @@ function __c87(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetManagedClusterRequest" });
@@ -11780,11 +11792,11 @@ function __c90(j: number): any {
           systemData: S.optional(__S(960, __c30, 0)),
           tags: S.optional(__S(1120, __c35, 0)),
           location: S.String,
-          properties: S.optional(__S(3057, __c95, 17)),
+          properties: S.optional(__S(3058, __c95, 18)),
           eTag: S.optional(S.String),
-          sku: S.optional(__S(3058, __c95, 18)),
-          extendedLocation: S.optional(__S(3059, __c95, 19)),
-          identity: S.optional(__S(3062, __c95, 22)),
+          sku: S.optional(__S(3059, __c95, 19)),
+          extendedLocation: S.optional(__S(3060, __c95, 20)),
+          identity: S.optional(__S(3063, __c95, 23)),
           kind: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetManagedClusterResponse" });
@@ -12497,6 +12509,12 @@ function __c95(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
+          scalingSize: S.String,
+        }),
+      ).annotate({ identifier: "ManagedClusterControlPlaneScalingProfile" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
           provisioningState: S.optional(S.String),
           powerState: S.optional(__S(897, __c28, 1)),
           maxAgentPools: S.optional(S.Number),
@@ -12544,24 +12562,25 @@ function __c95(j: number): any {
           aiToolchainOperatorProfile: S.optional(__S(912, __c28, 16)),
           schedulerProfile: S.optional(__S(3055, __c95, 15)),
           hostedSystemProfile: S.optional(__S(3056, __c95, 16)),
+          controlPlaneScalingProfile: S.optional(__S(3057, __c95, 17)),
           status: S.optional(__S(922, __c28, 26)),
         }),
       ).annotate({ identifier: "ManagedClusterProperties" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           tier: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedClusterSKU" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExtendedLocation" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           resourceId: S.optional(S.String),
@@ -12570,15 +12589,15 @@ function __c95(j: number): any {
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagedClusterIdentityDelegatedResourcesValue" });
-    case 21:
-      return S.Record(S.String, __S(3060, __c95, 20));
     case 22:
+      return S.Record(S.String, __S(3061, __c95, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           principalId: S.optional(S.String),
           tenantId: S.optional(S.String),
           type: S.optional(S.String),
-          delegatedResources: S.optional(__S(3061, __c95, 21)),
+          delegatedResources: S.optional(__S(3062, __c95, 22)),
           userAssignedIdentities: S.optional(__S(1537, __c48, 1)),
         }),
       ).annotate({ identifier: "ManagedClusterIdentity" });
@@ -12598,7 +12617,7 @@ function __c96(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/commandResults/{commandId}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetManagedClusterCommandResultRequest" });
@@ -12641,7 +12660,7 @@ function __c98(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.ContainerService/locations/{location}/meshRevisionProfiles/{mode}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetManagedClusterMeshRevisionProfileRequest" });
@@ -12704,7 +12723,7 @@ function __c101(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/meshUpgradeProfiles/{mode}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetManagedClusterMeshUpgradeProfileRequest" });
@@ -12737,7 +12756,7 @@ function __c103(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/upgradeProfiles/default",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetManagedClusterUpgradeProfileRequest" });
@@ -12785,7 +12804,7 @@ function __c104(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/managedNamespaces/{managedNamespaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetManagedNamespaceRequest" });
@@ -12867,7 +12886,7 @@ function __c108(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetPrivateEndpointConnectionRequest" });
@@ -12915,7 +12934,7 @@ function __c110(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/snapshots/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetSnapshotRequest" });
@@ -12964,7 +12983,7 @@ function __c112(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/trustedAccessRoleBindings/{trustedAccessRoleBindingName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "GetTrustedAccessRoleBindingRequest" });
@@ -13181,7 +13200,7 @@ function __c118(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/identityBindings/{identityBindingName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "IdentityBindingsCreateOrUpdateRequest" });
@@ -13215,7 +13234,7 @@ function __c119(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -13640,7 +13659,7 @@ function __c134(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/identityBindings",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -13671,7 +13690,7 @@ function __c135(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/agentPools/{agentPoolName}/machines",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -13701,7 +13720,7 @@ function __c136(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/maintenanceConfigurations",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -13730,7 +13749,7 @@ function __c137(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -13803,7 +13822,7 @@ function __c140(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/listClusterAdminCredential",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ListManagedClusterClusterAdminCredentialsRequest" });
@@ -13823,7 +13842,7 @@ function __c141(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/listClusterMonitoringUserCredential",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ListManagedClusterClusterMonitoringUserCredentialsRequest" });
@@ -13844,7 +13863,7 @@ function __c142(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/listClusterUserCredential",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ListManagedClusterClusterUserCredentialsRequest" });
@@ -13862,7 +13881,7 @@ function __c143(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.ContainerService/locations/{location}/kubernetesVersions",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ListManagedClusterKubernetesVersionsRequest" });
@@ -13913,7 +13932,7 @@ function __c144(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.ContainerService/locations/{location}/meshRevisionProfiles",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -13943,7 +13962,7 @@ function __c145(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/meshUpgradeProfiles",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -13973,7 +13992,7 @@ function __c146(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/outboundNetworkDependenciesEndpoints",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14028,7 +14047,7 @@ function __c147(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.ContainerService/managedClusters",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14049,7 +14068,7 @@ function __c148(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/managedNamespaces",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14079,7 +14098,7 @@ function __c149(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/managedNamespaces/{managedNamespaceName}/listCredential",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ListManagedNamespaceCredentialRequest" });
@@ -14149,7 +14168,7 @@ function __c152(j: number): any {
             method: "GET",
             uri: "/providers/Microsoft.ContainerService/operations",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14196,7 +14215,7 @@ function __c153(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/privateEndpointConnections",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14226,7 +14245,7 @@ function __c154(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/privateLinkResources",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14253,7 +14272,7 @@ function __c155(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/snapshots",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14285,7 +14304,7 @@ function __c157(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.ContainerService/snapshots",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14306,7 +14325,7 @@ function __c158(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/trustedAccessRoleBindings",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14335,7 +14354,7 @@ function __c159(j: number): any {
             method: "GET",
             uri: "/subscriptions/{subscriptionId}/providers/Microsoft.ContainerService/locations/{location}/trustedAccessRoles",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
             nextLink: "nextLink",
           }),
         ),
@@ -14418,7 +14437,7 @@ function __c161(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/maintenanceConfigurations/{configName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "MaintenanceConfigurationsCreateOrUpdateRequest" });
@@ -14604,6 +14623,7 @@ function __c162(j: number): any {
           aiToolchainOperatorProfile: S.optional(__S(912, __c28, 16)),
           schedulerProfile: S.optional(__S(3055, __c95, 15)),
           hostedSystemProfile: S.optional(__S(3056, __c95, 16)),
+          controlPlaneScalingProfile: S.optional(__S(3057, __c95, 17)),
           status: S.optional(__S(1088, __c34, 0)),
         }),
       ).annotate({ identifier: "ManagedClusterPropertiesInput" });
@@ -14611,7 +14631,7 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          delegatedResources: S.optional(__S(3061, __c95, 21)),
+          delegatedResources: S.optional(__S(3062, __c95, 22)),
           userAssignedIdentities: S.optional(__S(1600, __c50, 0)),
         }),
       ).annotate({ identifier: "ManagedClusterIdentityInput" });
@@ -14624,8 +14644,8 @@ function __c162(j: number): any {
           tags: S.optional(__S(1120, __c35, 0)),
           location: S.String,
           properties: S.optional(__S(5194, __c162, 10)),
-          sku: S.optional(__S(3058, __c95, 18)),
-          extendedLocation: S.optional(__S(3059, __c95, 19)),
+          sku: S.optional(__S(3059, __c95, 19)),
+          extendedLocation: S.optional(__S(3060, __c95, 20)),
           identity: S.optional(__S(5195, __c162, 11)),
           kind: S.optional(S.String),
         }).pipe(
@@ -14633,7 +14653,7 @@ function __c162(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ManagedClustersCreateOrUpdateRequest" });
@@ -14646,11 +14666,11 @@ function __c162(j: number): any {
           systemData: S.optional(__S(960, __c30, 0)),
           tags: S.optional(__S(1120, __c35, 0)),
           location: S.String,
-          properties: S.optional(__S(3057, __c95, 17)),
+          properties: S.optional(__S(3058, __c95, 18)),
           eTag: S.optional(S.String),
-          sku: S.optional(__S(3058, __c95, 18)),
-          extendedLocation: S.optional(__S(3059, __c95, 19)),
-          identity: S.optional(__S(3062, __c95, 22)),
+          sku: S.optional(__S(3059, __c95, 19)),
+          extendedLocation: S.optional(__S(3060, __c95, 20)),
+          identity: S.optional(__S(3063, __c95, 23)),
           kind: S.optional(S.String),
           azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
@@ -14777,7 +14797,7 @@ function __c166(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/managedNamespaces/{managedNamespaceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ManagedNamespacesCreateOrUpdateRequest" });
@@ -14816,7 +14836,7 @@ function __c167(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/resolvePrivateLinkServiceId",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "PostResolvePrivateLinkServiceIdRequest" });
@@ -14837,7 +14857,7 @@ function __c168(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/resetServicePrincipalProfile",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "ResetManagedClusterServicePrincipalProfileRequest" });
@@ -14856,7 +14876,7 @@ function __c169(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/rotateClusterCertificates",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "RotateManagedClusterClusterCertificatesRequest" });
@@ -14875,7 +14895,7 @@ function __c170(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/rotateServiceAccountSigningKeys",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "RotateManagedClusterServiceAccountSigningKeysRequest" });
@@ -14897,7 +14917,7 @@ function __c171(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/runCommand",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "RunManagedClusterCommandRequest" });
@@ -14926,7 +14946,7 @@ function __c172(j: number): any {
             method: "PUT",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/snapshots/{resourceName}",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "SnapshotsCreateOrUpdateRequest" });
@@ -14945,7 +14965,7 @@ function __c173(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/start",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "StartManagedClusterRequest" });
@@ -15001,7 +15021,7 @@ function __c176(j: number): any {
             method: "POST",
             uri: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/managedClusters/{resourceName}/stop",
             code: 200,
-            apiVersion: "2026-09-01",
+            apiVersion: "2026-10-01",
           }),
         ),
       ).annotate({ identifier: "StopManagedClusterRequest" });

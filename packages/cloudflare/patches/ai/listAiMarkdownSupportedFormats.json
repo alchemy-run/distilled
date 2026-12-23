@@ -1,0 +1,13 @@
+{
+  "description": "Align ai#ToMarkdownSupported with distilled cloudflare/ai supportedToMarkdown",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai#ListAiMarkdownSupportedFormats/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

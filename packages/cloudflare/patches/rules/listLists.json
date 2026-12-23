@@ -2,16 +2,6 @@
   "description": "Align rules#ListsList with distilled cloudflare/rules listLists",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#ListLists/input/target",
-      "value": "com.cloudflare.rules#ListListsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#ListLists/output/target",
-      "value": "com.cloudflare.rules#ListListsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rules#ListLists/traits/smithy.api#paginated",
       "value": {

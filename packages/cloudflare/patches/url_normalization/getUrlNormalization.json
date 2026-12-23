@@ -2,16 +2,6 @@
   "description": "Align url_normalization#Get with distilled cloudflare/url-normalization getUrlNormalization",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.url_normalization#GetUrlNormalization/input/target",
-      "value": "com.cloudflare.url_normalization#GetUrlNormalizationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.url_normalization#GetUrlNormalization/output/target",
-      "value": "com.cloudflare.url_normalization#GetUrlNormalizationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.url_normalization#GetUrlNormalization/errors",
       "value": [

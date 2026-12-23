@@ -2,16 +2,6 @@
   "description": "Align ai_search#NamespacesDelete with distilled cloudflare/aisearch deleteNamespace",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#DeleteNamespace/input/target",
-      "value": "com.cloudflare.ai_search#DeleteNamespaceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#DeleteNamespace/output/target",
-      "value": "com.cloudflare.ai_search#DeleteNamespaceResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_search#DeleteNamespace/errors",
       "value": [

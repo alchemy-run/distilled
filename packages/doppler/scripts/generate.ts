@@ -20,14 +20,6 @@ const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 
-/** Operations served without credentials — see `DopplerPublicProtocol`. */
-const PUBLIC_OPERATIONS = new Set([
-  "AuthOidc",
-  "GenerateCliAuth",
-  "AuthorizeCliAuth",
-  "RevokeCliAuth",
-]);
-
 /** Doppler's provider spec for the shared smithy→SDK compiler. */
 const dopplerSpec: SdkSpec = {
   nullableTrait: NULLABLE_TRAIT,
@@ -44,16 +36,12 @@ const dopplerSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (tokens, secrets, API keys): the schema member
-  // carries T.SensitiveValue; the REST protocol delivers Redacted values
-  // and accepts string | Redacted on input.
+  // Sensitive strings (tokens, secrets, API keys): the schema member carries
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -79,25 +67,13 @@ const dopplerSpec: SdkSpec = {
     serviceErrors: "DopplerServiceErrors",
     protocol: "DopplerProtocol",
     retry: "Retry.Retry",
-    // The browser-login endpoints are public (`security: []` in the
-    // OpenAPI patch); they must never resolve or send a bearer token.
-    overrides: (ctx) =>
-      PUBLIC_OPERATIONS.has(ctx.opName)
-        ? {
-            protocol: "DopplerPublicProtocol",
-            contextType: "DopplerPublicOpContext",
-          }
-        : undefined,
+    noAuth: { protocol: "DopplerPublicProtocol", contextType: "DopplerPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-doppler)",
 
   // Sensitive member types reference Redacted; pull the import in when used.
-  postProcess: (source) => {
-    const code = source.replace(
-      `  DopplerProtocol,`,
-      `  DopplerProtocol,\n  DopplerPublicProtocol,\n  type DopplerPublicOpContext,`,
-    );
+  postProcess: (code) => {
     return code.includes("Redacted.Redacted<")
       ? code.replace(
           `import * as S from "@distilled.cloud/core/schema-lite";\n`,

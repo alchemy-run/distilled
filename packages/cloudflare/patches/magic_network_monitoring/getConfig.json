@@ -2,16 +2,6 @@
   "description": "Align magic_network_monitoring#ConfigsGet with distilled cloudflare/magic-network-monitoring getConfig",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#GetConfig/input/target",
-      "value": "com.cloudflare.magic_network_monitoring#GetConfigRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#GetConfig/output/target",
-      "value": "com.cloudflare.magic_network_monitoring#GetConfigResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_network_monitoring#GetConfig/errors",
       "value": [

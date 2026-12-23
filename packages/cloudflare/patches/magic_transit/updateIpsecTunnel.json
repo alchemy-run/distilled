@@ -2,16 +2,6 @@
   "description": "Align magic_transit#IpsecTunnelsUpdate with distilled cloudflare/magic-transit updateIpsecTunnel",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#UpdateIpsecTunnel/input/target",
-      "value": "com.cloudflare.magic_transit#UpdateIpsecTunnelRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#UpdateIpsecTunnel/output/target",
-      "value": "com.cloudflare.magic_transit#UpdateIpsecTunnelResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#UpdateIpsecTunnel/errors",
       "value": [

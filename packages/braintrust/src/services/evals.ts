@@ -732,7 +732,7 @@ export interface EvalLaunchRequestRepoInfo {
 export type EvalLaunchRequestTagsList = Array<string>;
 export interface EvalLaunchRequestMcpAuthValue {
   /** The OAuth token to use */
-  oauth_token?: string | Redacted.Redacted<string> | undefined;
+  oauth_token?: Redacted.Redacted<string> | undefined;
 }
 export type EvalLaunchRequestMcpAuthMap = {
   [key: string]: EvalLaunchRequestMcpAuthValue | undefined;
@@ -773,7 +773,7 @@ export interface EvalLaunchRequest {
   /** If true, throw an error if one of the variables in the prompt is not present in the input */
   strict?: boolean | null | undefined;
   /** The token to stop the run */
-  stop_token?: string | Redacted.Redacted<string> | null | undefined;
+  stop_token?: Redacted.Redacted<string> | null | undefined;
   /** A template path of extra messages to append to the conversion. These messages will be appended to the end of the conversation, after the last message. */
   extra_messages?: string | undefined;
   /** Optional tags that will be added to the experiment. */

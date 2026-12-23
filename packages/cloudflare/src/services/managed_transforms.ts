@@ -64,107 +64,98 @@ export interface ListManagedTransformsRequest {
   zoneId: string;
 }
 /** The Managed Transforms that this Managed Transform conflicts with. */
-export type ListManagedTransformsResponseManagedRequestHeadersItemConflictsWithList = Array<string>;
-export interface ListManagedTransformsResponseManagedRequestHeadersItem {
+export type ListManagedTransformsResponseConflictsWith = Array<string>;
+export interface ListManagedTransformsResponseManagedRequestHeader {
   /** The Managed Transforms that this Managed Transform conflicts with. */
-  conflictsWith?:
-    | ListManagedTransformsResponseManagedRequestHeadersItemConflictsWithList
-    | null
-    | undefined;
+  conflictsWith?: ListManagedTransformsResponseConflictsWith | null | undefined;
   /** Whether the Managed Transform is enabled. */
   enabled: boolean;
   /** Whether the Managed Transform conflicts with the currently-enabled Managed Transforms. */
   hasConflict: boolean;
+  /** The human-readable identifier of the Managed Transform. */
   id: string;
 }
 /** The list of Managed Request Transforms. */
-export type ListManagedTransformsResponseManagedRequestHeadersList =
-  Array<ListManagedTransformsResponseManagedRequestHeadersItem>;
+export type ListManagedTransformsResponseManagedRequestHeaders =
+  Array<ListManagedTransformsResponseManagedRequestHeader>;
 /** The Managed Transforms that this Managed Transform conflicts with. */
-export type ListManagedTransformsResponseManagedResponseHeadersItemConflictsWithList =
-  Array<string>;
-export interface ListManagedTransformsResponseManagedResponseHeadersItem {
+export type ListManagedTransformsManagedResponseHeaderConflictsWith = Array<string>;
+export interface ListManagedTransformsResponseManagedResponseHeader {
   /** The Managed Transforms that this Managed Transform conflicts with. */
-  conflictsWith?:
-    | ListManagedTransformsResponseManagedResponseHeadersItemConflictsWithList
-    | null
-    | undefined;
+  conflictsWith?: ListManagedTransformsManagedResponseHeaderConflictsWith | null | undefined;
   /** Whether the Managed Transform is enabled. */
   enabled: boolean;
   /** Whether the Managed Transform conflicts with the currently-enabled Managed Transforms. */
   hasConflict: boolean;
+  /** The human-readable identifier of the Managed Transform. */
   id: string;
 }
 /** The list of Managed Response Transforms. */
-export type ListManagedTransformsResponseManagedResponseHeadersList =
-  Array<ListManagedTransformsResponseManagedResponseHeadersItem>;
+export type ListManagedTransformsResponseManagedResponseHeaders =
+  Array<ListManagedTransformsResponseManagedResponseHeader>;
 export interface ListManagedTransformsResponse {
   /** The list of Managed Request Transforms. */
-  managedRequestHeaders: ListManagedTransformsResponseManagedRequestHeadersList;
+  managedRequestHeaders: ListManagedTransformsResponseManagedRequestHeaders;
   /** The list of Managed Response Transforms. */
-  managedResponseHeaders: ListManagedTransformsResponseManagedResponseHeadersList;
+  managedResponseHeaders: ListManagedTransformsResponseManagedResponseHeaders;
 }
-export interface PatchManagedTransformRequestManagedRequestHeadersItem {
+export interface UpdateManagedTransformRequestManagedRequestHeader {
   /** Whether the Managed Transform is enabled. */
   enabled: boolean;
+  /** The human-readable identifier of the Managed Transform. */
   id: string;
 }
 /** The list of Managed Request Transforms. */
-export type PatchManagedTransformRequestManagedRequestHeadersList =
-  Array<PatchManagedTransformRequestManagedRequestHeadersItem>;
-export type PatchManagedTransformRequestManagedResponseHeadersItem =
-  PatchManagedTransformRequestManagedRequestHeadersItem;
+export type UpdateManagedTransformRequestManagedRequestHeaders =
+  Array<UpdateManagedTransformRequestManagedRequestHeader>;
+export type UpdateManagedTransformRequestManagedResponseHeader =
+  UpdateManagedTransformRequestManagedRequestHeader;
 /** The list of Managed Response Transforms. */
-export type PatchManagedTransformRequestManagedResponseHeadersList =
-  Array<PatchManagedTransformRequestManagedRequestHeadersItem>;
-export interface PatchManagedTransformRequest {
+export type UpdateManagedTransformRequestManagedResponseHeaders =
+  Array<UpdateManagedTransformRequestManagedRequestHeader>;
+export interface UpdateManagedTransformRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** The list of Managed Request Transforms. */
-  managedRequestHeaders?: PatchManagedTransformRequestManagedRequestHeadersList | undefined;
+  managedRequestHeaders?: UpdateManagedTransformRequestManagedRequestHeaders | undefined;
   /** The list of Managed Response Transforms. */
-  managedResponseHeaders?: PatchManagedTransformRequestManagedResponseHeadersList | undefined;
+  managedResponseHeaders?: UpdateManagedTransformRequestManagedResponseHeaders | undefined;
 }
 /** The Managed Transforms that this Managed Transform conflicts with. */
-export type PatchManagedTransformResponseManagedRequestHeadersItemConflictsWithList = Array<string>;
-export interface PatchManagedTransformResponseManagedRequestHeadersItem {
+export type UpdateManagedTransformResponseConflictsWith = Array<string>;
+export interface UpdateManagedTransformResponseManagedRequestHeader {
   /** The Managed Transforms that this Managed Transform conflicts with. */
-  conflictsWith?:
-    | PatchManagedTransformResponseManagedRequestHeadersItemConflictsWithList
-    | null
-    | undefined;
+  conflictsWith?: UpdateManagedTransformResponseConflictsWith | null | undefined;
   /** Whether the Managed Transform is enabled. */
   enabled: boolean;
   /** Whether the Managed Transform conflicts with the currently-enabled Managed Transforms. */
   hasConflict: boolean;
+  /** The human-readable identifier of the Managed Transform. */
   id: string;
 }
 /** The list of Managed Request Transforms. */
-export type PatchManagedTransformResponseManagedRequestHeadersList =
-  Array<PatchManagedTransformResponseManagedRequestHeadersItem>;
+export type UpdateManagedTransformResponseManagedRequestHeaders =
+  Array<UpdateManagedTransformResponseManagedRequestHeader>;
 /** The Managed Transforms that this Managed Transform conflicts with. */
-export type PatchManagedTransformResponseManagedResponseHeadersItemConflictsWithList =
-  Array<string>;
-export interface PatchManagedTransformResponseManagedResponseHeadersItem {
+export type UpdateManagedTransformManagedResponseHeaderConflictsWith = Array<string>;
+export interface UpdateManagedTransformResponseManagedResponseHeader {
   /** The Managed Transforms that this Managed Transform conflicts with. */
-  conflictsWith?:
-    | PatchManagedTransformResponseManagedResponseHeadersItemConflictsWithList
-    | null
-    | undefined;
+  conflictsWith?: UpdateManagedTransformManagedResponseHeaderConflictsWith | null | undefined;
   /** Whether the Managed Transform is enabled. */
   enabled: boolean;
   /** Whether the Managed Transform conflicts with the currently-enabled Managed Transforms. */
   hasConflict: boolean;
+  /** The human-readable identifier of the Managed Transform. */
   id: string;
 }
 /** The list of Managed Response Transforms. */
-export type PatchManagedTransformResponseManagedResponseHeadersList =
-  Array<PatchManagedTransformResponseManagedResponseHeadersItem>;
-export interface PatchManagedTransformResponse {
+export type UpdateManagedTransformResponseManagedResponseHeaders =
+  Array<UpdateManagedTransformResponseManagedResponseHeader>;
+export interface UpdateManagedTransformResponse {
   /** The list of Managed Request Transforms. */
-  managedRequestHeaders: PatchManagedTransformResponseManagedRequestHeadersList;
+  managedRequestHeaders: UpdateManagedTransformResponseManagedRequestHeaders;
   /** The list of Managed Response Transforms. */
-  managedResponseHeaders: PatchManagedTransformResponseManagedResponseHeadersList;
+  managedResponseHeaders: UpdateManagedTransformResponseManagedResponseHeaders;
 }
 export type DeleteManagedTransformError = Forbidden | CloudflareOpError;
 /** Delete Managed Transforms Disables all Managed Transforms for a zone. */
@@ -202,22 +193,22 @@ export const listManagedTransforms: API.OperationMethod<
   span: "ListManagedTransforms",
 }));
 
-export type PatchManagedTransformError = Forbidden | CloudflareOpError;
+export type UpdateManagedTransformError = Forbidden | CloudflareOpError;
 /** Update Managed Transforms Updates the enabled state of one or more Managed Transforms for a zone. Returns the available Managed Transforms and their updated state, grouped by request and response headers. */
-export const patchManagedTransform: API.OperationMethod<
-  PatchManagedTransformRequest,
-  PatchManagedTransformResponse,
-  PatchManagedTransformError,
+export const updateManagedTransform: API.OperationMethod<
+  UpdateManagedTransformRequest,
+  UpdateManagedTransformResponse,
+  UpdateManagedTransformError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14, __c3, 2) as any as S.Schema<PatchManagedTransformRequest>,
-  output: __S(11, __c2, 3) as any as S.Schema<PatchManagedTransformResponse>,
+  input: __S(14, __c3, 2) as any as S.Schema<UpdateManagedTransformRequest>,
+  output: __S(11, __c2, 3) as any as S.Schema<UpdateManagedTransformResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchManagedTransform",
+  span: "UpdateManagedTransform",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -261,7 +252,7 @@ function __c2(j: number): any {
           hasConflict: S.Boolean.pipe(T.Body("has_conflict")),
           id: S.String,
         }),
-      ).annotate({ identifier: "ListManagedTransformsResponseManagedRequestHeadersItem" });
+      ).annotate({ identifier: "ListManagedTransformsResponseManagedRequestHeader" });
     case 2:
       return S.Array(__S(9, __c2, 1));
     case 3:
@@ -281,7 +272,7 @@ function __c3(j: number): any {
           enabled: S.Boolean,
           id: S.String,
         }),
-      ).annotate({ identifier: "PatchManagedTransformRequestManagedRequestHeadersItem" });
+      ).annotate({ identifier: "UpdateManagedTransformRequestManagedRequestHeader" });
     case 1:
       return S.Array(__S(12, __c3, 0));
     case 2:
@@ -297,7 +288,7 @@ function __c3(j: number): any {
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/managed_headers", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchManagedTransformRequest" });
+      ).annotate({ identifier: "UpdateManagedTransformRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#SeatsEdit with distilled cloudflare/zero-trust patchSeat",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#EditSeat/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

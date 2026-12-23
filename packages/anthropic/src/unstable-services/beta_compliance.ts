@@ -26,7 +26,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -73,26 +74,17 @@ export type AnthropicBetaCase1 =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "thinking-display-titles-2026-12-01"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
 export type GetReviewCaseRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetReviewCaseRequest {
@@ -614,7 +606,27 @@ export interface BetaResponseMCPToolUseBlock {
   server_name: string;
   type: string;
 }
-export type BetaResponseMCPToolResultBlockContentCase1List = Array<BetaResponseTextBlock>;
+export type BetaBase64ImageSourceMediaType =
+  | "image/jpeg"
+  | "image/png"
+  | "image/gif"
+  | "image/webp";
+export interface BetaBase64ImageSource {
+  data: string;
+  media_type: BetaBase64ImageSourceMediaType;
+  type: string;
+}
+/** An image that an MCP tool returned. A `text` block takes the place of an image that is left out. */
+export interface BetaResponseMCPImageBlock {
+  /** The image's media type and base64 data. */
+  source: BetaBase64ImageSource;
+  type: string;
+}
+export type BetaResponseMCPToolResultBlockContentCase1Item =
+  | BetaResponseTextBlock
+  | BetaResponseMCPImageBlock;
+export type BetaResponseMCPToolResultBlockContentCase1List =
+  Array<BetaResponseMCPToolResultBlockContentCase1Item>;
 export type BetaResponseMCPToolResultBlockContent =
   | string
   | BetaResponseMCPToolResultBlockContentCase1List;
@@ -1151,17 +1163,14 @@ export type BetaWebFetchUrlSourceAll = BetaComplianceReviewCaseOpen;
 /** The ``url_sources`` variant under which a source contributes nothing: no result of the tool filter's source, or no user input. */
 export type BetaWebFetchUrlSourceNone = BetaComplianceReviewCaseOpen;
 /** One entry of a tool filter's ``tools``: it must name a tool declared in this request's ``tools[]``. */
-export interface BetaWebFetchUrlSourceToolReference {
-  name: unknown;
-  type: unknown;
-}
-export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceToolReference = BetaResponseToolChangeToolReference;
+export type BetaWebFetchUrlSourceOnlyToolsList = Array<BetaResponseToolChangeToolReference>;
 /** The tool filter variant under which only the named tools' results contribute. */
 export interface BetaWebFetchUrlSourceOnly {
   tools: BetaWebFetchUrlSourceOnlyToolsList;
   type: string;
 }
-export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaWebFetchUrlSourceToolReference>;
+export type BetaWebFetchUrlSourceExceptToolsList = Array<BetaResponseToolChangeToolReference>;
 /** The tool filter variant under which every result but the named tools' contributes. */
 export interface BetaWebFetchUrlSourceExcept {
   tools: BetaWebFetchUrlSourceExceptToolsList;
@@ -1358,7 +1367,29 @@ export interface BetaWebFetchTool20260318 {
 }
 export type BetaAdvisorTool20260301AllowedCallersList = Array<BetaAllowedCaller>;
 /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type Model = unknown | string;
+export type Model =
+  | "claude-opus-5-6"
+  | "claude-sonnet-5-6"
+  | "claude-fable-5-2"
+  | "claude-mythos-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-fable-5-1"
+  | "claude-opus-5-5"
+  | "claude-mythos-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-mythos-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export interface BetaAdvisorTool20260301 {
   allowed_callers?: BetaAdvisorTool20260301AllowedCallersList | undefined;
   /** Create a cache control breakpoint at this content block. */
@@ -1517,15 +1548,15 @@ export type BetaResponseCompactionBlockToolChangesItem =
   | BetaResponseToolRemovalBlock;
 export type BetaResponseCompactionBlockToolChangesList =
   Array<BetaResponseCompactionBlockToolChangesItem>;
-/** A compaction block returned when autocompact is triggered. When content is None, it indicates the compaction failed to produce a valid summary (e.g., malformed output from the model). Clients may round-trip compaction blocks with null content; the server treats them as no-ops. */
+/** A summary that stands in for the messages it summarizes. A block that carries a `signature` (the compact-2026-09-04 beta) never has null content. A block without a `signature` has null content when no summary was produced. A block with null content can be sent back as returned, and the server ignores it. */
 export interface BetaResponseCompactionBlock {
-  /** Summary of compacted content, or null if compaction failed */
+  /** The summary text, or null when no summary was produced. Never null on a block that carries a `signature`. */
   content: string | null;
   /** Opaque metadata from prior compaction, to be round-tripped verbatim */
   encrypted_content: string | null;
   /** Signature over the summary, to be sent back with the block verbatim */
   signature?: string | null | undefined;
-  /** The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged. */
+  /** Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent. */
   tool_changes?: BetaResponseCompactionBlockToolChangesList | null | undefined;
   type: string;
 }
@@ -1592,7 +1623,8 @@ export type BetaStopReason =
   | "pause_turn"
   | "compaction"
   | "refusal"
-  | "model_context_window_exceeded";
+  | "model_context_window_exceeded"
+  | "schema_enforcement_failed";
 /** Structured information about a refusal. */
 export interface BetaRefusalStopDetails {
   /** The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category. */
@@ -1600,7 +1632,7 @@ export interface BetaRefusalStopDetails {
   /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
   explanation: string | null;
   /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal -- which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way -- if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
-  fallback_credit_token: string | Redacted.Redacted<string> | null;
+  fallback_credit_token: Redacted.Redacted<string> | null;
   /** Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on `fallback_credit_token`), with the token attached. `false`: retry by resending the original request body unchanged, with the token attached -- the appended-assistant form is not available for this refusal (no continuable partial content, or the request uses `output_format` or a `tool_choice` that forces tool use). One exception: when the request used `output_format` or a forced `tool_choice` and the refusal arrived after server tools (including MCP connector tools) had already executed, the token may not be redeemable by either retry form; if the exact-body retry is then rejected with a 400 saying the token must be redeemed by continuing the partial response, discard the token and retry without it. Advisory: if an appended-assistant retry is rejected with a 400 despite `true`, fall back to resending the original request body with the token. */
   fallback_has_prefill_claim: boolean | null;
   /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
@@ -1871,7 +1903,7 @@ export interface BetaMessage {
   /** Content generated by the model. This is an array of content blocks, each of which has a `type` that determines its shape. Example: ```json [{"type": "text", "text": "Hi, I'm Claude."}] ``` If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output. For example, if the input `messages` were: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("} ] ``` Then the response `content` might be: ```json [{"type": "text", "text": "B)"}] ``` */
   content: BetaMessageContentList;
   model: Model;
-  /** The reason that we stopped. This may be one the following values: * `"end_turn"`: the model reached a natural stopping point * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated * `"tool_use"`: the model invoked one or more tools * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue. * `"refusal"`: when streaming classifiers intervene to handle potential policy violations * `"model_context_window_exceeded"`: we exceeded the model's context window In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise. */
+  /** The reason the response stopped. Possible values: * `"end_turn"`: The model reached a natural stopping point. * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum. * `"stop_sequence"`: The model generated one of your `stop_sequences`. * `"tool_use"`: The model called one or more tools. * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request. * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation. * `"model_context_window_exceeded"`: The model reached its context window limit. * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls. This value is null only in the `message_start` event of a streaming response. */
   stop_reason: BetaStopReason | null;
   /** Which custom stop sequence was generated, if any. This value will be a non-null string if one of your custom stop sequences was generated. */
   stop_sequence: string | null;
@@ -2110,7 +2142,7 @@ export const getReviewCase: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetReviewCaseRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<BetaComplianceReviewCase>,
+  output: __S(98, __c3, 2) as any as S.Schema<BetaComplianceReviewCase>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2120,7 +2152,7 @@ export const getReviewCase: API.OperationMethod<
 }));
 
 export type GetReviewItemError = AnthropicOpError;
-/** Get Review Item Read one message that Anthropic flagged for your organization to review, with its request and response. A message that the API key can't read, or that isn't flagged, returns the same 404 as one that doesn't exist. For a message recorded with a user profile, send that profile's ID in the `anthropic-user-profile-id` header. A flagged message can also return 404 if it belongs to another organization than the key's own, or to your end customer's user profile or Workspace. If your encryption key or storage bucket refuses the read, the API returns a 400 with `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed` in `error.details.error_code`. The API key must have the `read:compliance_review_items`, `read:compliance_user_data` or `read:org_audit` scope. A key of an organization with no parent organization must have `read:compliance_review_items`. */
+/** Get Review Item Get a message that Anthropic flagged for your organization to review, including its request and response. If the message was recorded with a user profile, send the profile's ID in the `anthropic-user-profile-id` header. In a Claude Console organization, use an OAuth token with the `flagged_messages:read` scope. Its user or service account must have the Admin role. For a Compliance Access Key, use the `read:compliance_review_items` scope. If the key belongs to a parent organization or to an organization under one, you can use `read:compliance_user_data` or `read:org_audit` instead. You'll get the same 404 whether the message doesn't exist, isn't flagged or can't be read with your credential. You may also get a 404 if a flagged message is outside your credential's organization or belongs to your end customer's user profile or Workspace. If your encryption key or storage bucket refuses the read, you'll get a 400 with `error.details.error_code` set to `cmek_key_disabled`, `storage_bucket_unreadable` or `customer_storage_refusal_unattributed`. */
 export const getReviewItem: API.OperationMethod<
   GetReviewItemRequest,
   BetaComplianceReviewItem,
@@ -2204,7 +2236,7 @@ export const respondToReviewCase: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(226, __c7, 2) as any as S.Schema<RespondToReviewCaseRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<BetaComplianceReviewCase>,
+  output: __S(98, __c3, 2) as any as S.Schema<BetaComplianceReviewCase>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2229,7 +2261,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -2245,17 +2277,15 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           item_id: S.String,
           user_profile_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaComplianceReviewTranscript" });
+    case 1:
+      return S.Array(__S(96, __c3, 0));
     case 2:
-      return S.Array(__S(97, __c3, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -2265,9 +2295,9 @@ function __c3(j: number): any {
           created_at: S.String,
           updated_at: S.String,
           workspace_id: S.NullOr(S.String),
-          policy_categories: __S(96, __c3, 0),
+          policy_categories: __S(32, __c1, 0),
           enforcement_action: S.NullOr(__S(64, __c2, 0)),
-          transcripts: __S(98, __c3, 2),
+          transcripts: __S(97, __c3, 1),
         }),
       ).annotate({ identifier: "BetaComplianceReviewCase" });
   }
@@ -2384,7 +2414,7 @@ function __c4(j: number): any {
           type: S.String,
           role: S.String,
           content: __S(130, __c4, 2),
-          model: S.Unknown,
+          model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
           stop_details: S.NullOr(__S(131, __c4, 3)),
@@ -2453,7 +2483,7 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/compliance/review/cases", code: 200 })),
       ).annotate({ identifier: "ListReviewCasesRequest" });
     case 1:
-      return S.Array(__S(99, __c3, 3));
+      return S.Array(__S(98, __c3, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2531,7 +2561,7 @@ function __c7(j: number): any {
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicBeta: S.optional(__S(32, __c1, 0).pipe(T.Header("anthropic-beta"))),
           determination: S.String,
-          policy_categories: S.optional(__S(96, __c3, 0)),
+          policy_categories: S.optional(__S(32, __c1, 0)),
           verdicts: S.optional(__S(225, __c7, 1)),
         }).pipe(
           T.Http({

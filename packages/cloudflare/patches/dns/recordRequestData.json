@@ -74,7 +74,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#PatchRecordRequest/members/data",
+      "path": "/shapes/com.cloudflare.dns#EditRecordRequest/members/data",
       "value": {
         "target": "com.cloudflare.dns#DnsRecordsRecordInputData",
         "traits": {

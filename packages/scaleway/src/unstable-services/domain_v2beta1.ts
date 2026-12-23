@@ -82,7 +82,7 @@ export interface SSLCertificate {
   dns_zone?: string | undefined;
   alternative_dns_zones?: SSLCertificateAlternativeDnsZonesList | undefined;
   status?: SSLCertificateStatus | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   certificate_chain?: string | undefined;
   /** (RFC 3339 format) */
   created_at?: string | null | undefined;
@@ -264,7 +264,7 @@ export interface GetSSLCertificateRequest {
   dns_zone: string;
 }
 export interface ImportProviderDNSZoneRequestOnlineV1 {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ImportProviderDNSZoneRequest {
   dns_zone: string;

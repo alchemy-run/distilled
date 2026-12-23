@@ -2,16 +2,6 @@
   "description": "Align cloudforce_one#RequestsAssetsCreate with distilled cloudflare/cloudforce-one createRequestAsset",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cloudforce_one#CreateRequestAsset/input/target",
-      "value": "com.cloudflare.cloudforce_one#CreateRequestAssetRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cloudforce_one#CreateRequestAsset/output/target",
-      "value": "com.cloudflare.cloudforce_one#CreateRequestAssetResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.cloudforce_one#CreateRequestAsset/traits/smithy.api#paginated",
       "value": {

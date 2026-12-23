@@ -133,7 +133,11 @@ export interface BackupClusterResponse {
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Deployment environment. */
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export type RedisConfig5_0MaxmemoryPolicy =
   | "MAXMEMORY_POLICY_UNSPECIFIED"
   | "VOLATILE_LRU"
@@ -143,7 +147,8 @@ export type RedisConfig5_0MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export interface RedisConfig5_0ClientOutputBufferLimit {
   /** Total limit in bytes. */
   hardLimit?: string | undefined;
@@ -155,11 +160,11 @@ export interface RedisConfig5_0ClientOutputBufferLimit {
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig5_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig5_0MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig5_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -182,16 +187,17 @@ export type RedisConfig6_0MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfig6_0ClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig6_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig6_0MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig6_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -214,16 +220,17 @@ export type RedisConfig6_2MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfig6_2ClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig6_2 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig6_2MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig6_2MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -248,16 +255,17 @@ export type RedisConfig7_0MaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfig7_0ClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig7_0 {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfig7_0MaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfig7_0MaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -307,16 +315,17 @@ export type RedisConfigMaxmemoryPolicy =
   | "VOLATILE_RANDOM"
   | "ALLKEYS_RANDOM"
   | "VOLATILE_TTL"
-  | "NOEVICTION";
+  | "NOEVICTION"
+  | (string & {});
 export type RedisConfigClientOutputBufferLimit = RedisConfig5_0ClientOutputBufferLimit;
 /** Fields and structure of `RedisConfig` reflect Valkey configuration file parameters. */
 export interface RedisConfig {
   /** Valkey key eviction policy for a dataset that reaches maximum memory, available to the host. Valkey maxmemory setting depends on Managed Service for Valkey [host class](/docs/managed-redis/concepts/instance-types). All policies are described in detail in [Redis documentation](https://redis.io/topics/lru-cache). */
-  maxmemoryPolicy?: RedisConfigMaxmemoryPolicy | (string & {}) | undefined;
+  maxmemoryPolicy?: RedisConfigMaxmemoryPolicy | undefined;
   /** Time that Valkey keeps the connection open while the client is idle. If no new command is sent during that time, the connection is closed. */
   timeout?: string | undefined;
   /** Authentication password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of database buckets on a single redis-server process. */
   databases?: string | undefined;
   /** Threshold for logging slow requests to server in microseconds (log only slower than it). */
@@ -475,7 +484,7 @@ export interface ConfigSpec {
   moniumLogs?: MoniumLogs | undefined;
 }
 export type StringList = Array<string>;
-export type ClusterPersistenceMode = "ON" | "OFF" | "ON_REPLICAS";
+export type ClusterPersistenceMode = "ON" | "OFF" | "ON_REPLICAS" | (string & {});
 export interface AnytimeMaintenanceWindow {}
 export type WeeklyMaintenanceWindowWeekDay =
   | "WEEK_DAY_UNSPECIFIED"
@@ -485,11 +494,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weelky maintenance window settings. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
   hour?: string | undefined;
 }
@@ -514,20 +524,24 @@ export interface Permissions {
   /** Databases parameter. */
   databases?: string | undefined;
 }
-export type AuthType = "AUTH_TYPE_UNSPECIFIED" | "AUTH_TYPE_PASSWORD" | "AUTH_TYPE_IAM";
+export type AuthType =
+  | "AUTH_TYPE_UNSPECIFIED"
+  | "AUTH_TYPE_PASSWORD"
+  | "AUTH_TYPE_IAM"
+  | (string & {});
 export interface UserSpec {
   /** Name of the Valkey user. */
   name?: string | undefined;
   /** Password of the Valkey user. */
-  passwords?: string | Redacted.Redacted<string> | undefined;
+  passwords?: StringList | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: Permissions | undefined;
   /** Is Valkey user enabled */
   enabled?: boolean | undefined;
   /** Generate password using Connection Manager */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Authentication type for the user */
-  authType?: AuthType | (string & {}) | undefined;
+  authType?: AuthType | undefined;
 }
 export type UserSpecList = Array<UserSpec>;
 export type AnytimeMaintenanceWindow2 = AnytimeMaintenanceWindow;
@@ -540,10 +554,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -573,7 +588,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the Valkey cluster as `key:value` pairs. Maximum 64 per cluster. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the Valkey cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration and resources for hosts that should be created for the Valkey cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Individual configurations for hosts that should be created for the Valkey cluster. */
@@ -589,7 +604,7 @@ export interface CreateClusterRequest {
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
   /** Persistence mode */
-  persistenceMode?: ClusterPersistenceMode | (string & {}) | undefined;
+  persistenceMode?: ClusterPersistenceMode | undefined;
   /** Enable FQDN instead of ip */
   announceHostnames?: boolean | undefined;
   /** Deprecated. Use maintenance_windows instead. Window of maintenance operations. */
@@ -811,7 +826,7 @@ export interface ClusterConfig {
   /** Monium logs shipping settings */
   moniumLogs?: MoniumLogs | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -820,7 +835,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 /** A planned maintenance operation. */
 export interface MaintenanceOperation {
   /** Information about this maintenance operation. */
@@ -930,7 +946,7 @@ export interface ListBackupsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
+export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL" | (string & {});
 /** Description of a Valkey backup. For more information, see the Managed Service for Valkey [documentation](/docs/managed-redis/concepts/backup). */
 export interface Backup {
   /** ID of the backup. */
@@ -1031,10 +1047,15 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA";
-export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
-export type ServiceType = "TYPE_UNSPECIFIED" | "REDIS" | "ARBITER" | "REDIS_CLUSTER";
-export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD";
+export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA" | (string & {});
+export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
+export type ServiceType =
+  | "TYPE_UNSPECIFIED"
+  | "REDIS"
+  | "ARBITER"
+  | "REDIS_CLUSTER"
+  | (string & {});
+export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. If the field has default value, it is not returned in the response. */
   type: ServiceType;
@@ -1076,14 +1097,15 @@ export interface ListHostsResponse {
 export type ListClusterLogsRequestServiceType =
   | "SERVICE_TYPE_UNSPECIFIED"
   | "REDIS"
-  | "VALKEY_AUDIT";
+  | "VALKEY_AUDIT"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the Valkey cluster to request logs for. To get the Valkey cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from the logs table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
@@ -1225,12 +1247,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the Valkey cluster to reschedule the maintenance operation for. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if [reschedule_type.IMMEDIATE] reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -1290,7 +1313,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the Valkey cluster as `` key:value `` pairs. Maximum 64 per cluster. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new Valkey cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the Valkey cluster to be created. */
   configSpec?: ConfigSpec | undefined;
   /** Configurations for Valkey hosts that should be created for the cluster that is being created from the backup. If left empty, the hosts are taken from the source cluster of the backup. */
@@ -1304,7 +1327,7 @@ export interface RestoreClusterRequest {
   /** TLS port and functionality on\off */
   tlsEnabled?: boolean | undefined;
   /** Persistence mode */
-  persistenceMode?: ClusterPersistenceMode | (string & {}) | undefined;
+  persistenceMode?: ClusterPersistenceMode | undefined;
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
   /** Enable FQDN instead of ip */
@@ -1396,14 +1419,15 @@ export type StartClusterFailoverRequestFailoverType =
   | "FAILOVER_TYPE_UNSPECIFIED"
   | "SWITCH_TO_HOSTNAMES"
   | "SWITCH_FROM_HOSTNAMES"
-  | "SWITCH_FROM_ZONE";
+  | "SWITCH_FROM_ZONE"
+  | (string & {});
 export interface StartFailoverRequest {
   /** ID of the Valkey cluster to start failover on. */
   clusterId: string;
   /** List of hostnames. Can be empty for sentinel clusters or can contain multiple hosts for sharded clusters. */
   hostNames?: StringList | undefined;
   /** The type of failover request. */
-  failoverType?: StartClusterFailoverRequestFailoverType | (string & {}) | undefined;
+  failoverType?: StartClusterFailoverRequestFailoverType | undefined;
   /** ZoneID to switch hosts from. */
   zoneId?: string | undefined;
 }
@@ -1451,10 +1475,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -1505,7 +1533,7 @@ export interface UpdateClusterRequest {
   /** Deletion Protection inhibits deletion of the cluster */
   deletionProtection?: boolean | undefined;
   /** Persistence mode */
-  persistenceMode?: ClusterPersistenceMode | (string & {}) | undefined;
+  persistenceMode?: ClusterPersistenceMode | undefined;
   /** ID of the network to move the cluster to. */
   networkId?: string | undefined;
   /** Enable FQDN instead of ip */
@@ -2190,20 +2218,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -2266,8 +2294,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(160, __c5, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(160, __c5, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -2283,16 +2311,16 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(192, __c6, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2317,13 +2345,13 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          sourceShardNames: __S(928, __c29, 0),
-          type: S.String,
+          sourceShardNames: __S(928, __c29, 0).pipe(S.withDecodingDefaultKey([])),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -2331,8 +2359,8 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(226, __c7, 2),
-          nextPageToken: S.String,
+          backups: __S(226, __c7, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -2360,8 +2388,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(257, __c8, 1),
-          nextPageToken: S.String,
+          clusters: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -2386,8 +2414,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          health: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -2395,17 +2423,17 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
-          subnetId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(960, __c30, 0)),
-          role: S.String,
-          health: S.String,
-          services: __S(290, __c9, 2),
-          shardName: S.String,
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNKNOWN")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          services: __S(290, __c9, 2).pipe(S.withDecodingDefaultKey([])),
+          shardName: S.String.pipe(S.withDecodingDefaultKey("")),
           replicaPriority: S.optional(S.String),
-          assignPublicIp: S.Boolean,
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Host" });
     case 4:
@@ -2413,8 +2441,8 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(292, __c9, 4),
-          nextPageToken: S.String,
+          hosts: __S(292, __c9, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -2447,7 +2475,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(992, __c31, 0),
+          message: __S(992, __c31, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2455,8 +2483,8 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(322, __c10, 2),
-          nextPageToken: S.String,
+          logs: __S(322, __c10, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2483,8 +2511,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(353, __c11, 1),
-          nextPageToken: S.String,
+          operations: __S(353, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2511,8 +2539,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shards: __S(385, __c12, 1),
-          nextPageToken: S.String,
+          shards: __S(385, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListShardsResponse" });
   }
@@ -2898,9 +2926,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -2924,13 +2952,17 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          maxmemoryPolicy: S.optional(S.String),
+          maxmemoryPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MAXMEMORY_POLICY_UNSPECIFIED"),
+          ),
           timeout: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           databases: S.optional(S.String),
           slowlogLogSlowerThan: S.optional(S.String),
           slowlogMaxLen: S.optional(S.String),
-          notifyKeyspaceEvents: S.optional(S.String),
+          notifyKeyspaceEvents: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clientOutputBufferLimitPubsub: S.optional(__S(1024, __c32, 0)),
           clientOutputBufferLimitNormal: S.optional(__S(1024, __c32, 0)),
         }),
@@ -2938,13 +2970,17 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxmemoryPolicy: S.optional(S.String),
+          maxmemoryPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MAXMEMORY_POLICY_UNSPECIFIED"),
+          ),
           timeout: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           databases: S.optional(S.String),
           slowlogLogSlowerThan: S.optional(S.String),
           slowlogMaxLen: S.optional(S.String),
-          notifyKeyspaceEvents: S.optional(S.String),
+          notifyKeyspaceEvents: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clientOutputBufferLimitPubsub: S.optional(__S(1024, __c32, 0)),
           clientOutputBufferLimitNormal: S.optional(__S(1024, __c32, 0)),
           maxmemoryPercent: S.optional(S.String),
@@ -2953,29 +2989,33 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          maxmemoryPolicy: S.optional(S.String),
+          maxmemoryPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MAXMEMORY_POLICY_UNSPECIFIED"),
+          ),
           timeout: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           databases: S.optional(S.String),
           slowlogLogSlowerThan: S.optional(S.String),
           slowlogMaxLen: S.optional(S.String),
-          notifyKeyspaceEvents: S.optional(S.String),
+          notifyKeyspaceEvents: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           clientOutputBufferLimitPubsub: S.optional(__S(1024, __c32, 0)),
           clientOutputBufferLimitNormal: S.optional(__S(1024, __c32, 0)),
           maxmemoryPercent: S.optional(S.String),
@@ -3014,17 +3054,17 @@ function __c32(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           readerThreads: S.optional(S.String),
           writerThreads: S.optional(S.String),
-          version: S.optional(S.String),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ValkeySearch" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          version: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ValkeyJson" });
     case 9:
@@ -3045,9 +3085,9 @@ function __c32(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          minShards: S.optional(S.String),
-          maxShards: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          minShards: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxShards: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           cpuThreshold: S.optional(__S(1034, __c32, 10)),
           memoryThreshold: S.optional(__S(1034, __c32, 10)),
           networkThreshold: S.optional(__S(1034, __c32, 10)),
@@ -3057,7 +3097,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          project: S.optional(S.String),
+          project: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MoniumLogs" });
     case 13:
@@ -3065,8 +3105,8 @@ function __c32(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 15:
@@ -3079,10 +3119,10 @@ function __c32(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(1027, __c32, 3)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 17:
@@ -3090,7 +3130,7 @@ function __c32(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(1041, __c32, 17)),
+          slots: S.optional(__S(1041, __c32, 17)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 19:
@@ -3194,9 +3234,9 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -3228,7 +3268,7 @@ function __c38(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           redisConfig50: S.optional(__S(1218, __c38, 2).pipe(T.Body("redisConfig_5_0"))),
           redisConfig60: S.optional(__S(1218, __c38, 2).pipe(T.Body("redisConfig_6_0"))),
           redisConfig62: S.optional(__S(1219, __c38, 3).pipe(T.Body("redisConfig_6_2"))),
@@ -3240,7 +3280,7 @@ function __c38(j: number): any {
           diskSizeAutoscaling: S.optional(__S(1030, __c32, 6)),
           backupRetainPeriodDays: S.optional(S.String),
           modules: S.optional(__S(1033, __c32, 9)),
-          fullVersion: S.String,
+          fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           tieredStorageEnabled: S.optional(S.Boolean),
           shardAutoscalingSettings: S.optional(__S(1035, __c32, 11)),
           moniumLogs: S.optional(__S(1036, __c32, 12)),
@@ -3249,36 +3289,36 @@ function __c38(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(992, __c31, 0),
-          environment: S.String,
-          monitoring: __S(1217, __c38, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(992, __c31, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(1217, __c38, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(1221, __c38, 5)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
-          sharded: S.Boolean,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          sharded: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindow: S.optional(__S(1039, __c32, 15)),
           plannedOperation: S.optional(__S(1222, __c38, 6)),
-          securityGroupIds: __S(928, __c29, 0),
-          tlsEnabled: S.Boolean,
-          deletionProtection: S.Boolean,
-          persistenceMode: S.String,
-          announceHostnames: S.Boolean,
-          authSentinel: S.Boolean,
+          securityGroupIds: __S(928, __c29, 0).pipe(S.withDecodingDefaultKey([])),
+          tlsEnabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          persistenceMode: S.String.pipe(S.withDecodingDefaultKey("ON")),
+          announceHostnames: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          authSentinel: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           diskEncryptionKeyId: S.optional(S.String),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindows: S.optional(__S(1043, __c32, 19)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
@@ -3307,9 +3347,9 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          isHa: S.Boolean,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetShardResponse" });
   }

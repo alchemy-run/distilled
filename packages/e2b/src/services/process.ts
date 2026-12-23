@@ -77,10 +77,10 @@ export interface SendInputRequest {
   input?: ProcessInput | undefined;
 }
 export interface SendInputResponse {}
-export type Signal = "SIGNAL_UNSPECIFIED" | "SIGNAL_SIGTERM" | "SIGNAL_SIGKILL";
+export type Signal = "SIGNAL_UNSPECIFIED" | "SIGNAL_SIGTERM" | "SIGNAL_SIGKILL" | (string & {});
 export interface SendSignalRequest {
   process?: ProcessSelector | undefined;
-  signal?: Signal | (string & {}) | undefined;
+  signal?: Signal | undefined;
 }
 export interface SendSignalResponse {}
 export interface PTYSize {
@@ -228,9 +228,9 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cmd: S.String,
-          args: __S(17, __c2, 1),
-          envs: __S(18, __c2, 2),
+          cmd: S.String.pipe(S.withDecodingDefaultKey("")),
+          args: __S(17, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          envs: __S(18, __c2, 2).pipe(S.withDecodingDefaultKey({})),
           cwd: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProcessConfig" });
@@ -238,7 +238,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           config: S.optional(__S(19, __c2, 3)),
-          pid: S.Number,
+          pid: S.Number.pipe(S.withDecodingDefaultKey(0)),
           tag: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProcessInfo" });
@@ -247,7 +247,7 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          processes: __S(21, __c2, 5),
+          processes: __S(21, __c2, 5).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListResponse" });
   }

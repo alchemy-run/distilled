@@ -2,16 +2,6 @@
   "description": "Align firewall#UaRulesCreate with distilled cloudflare/firewall createUaRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateUaRule/input/target",
-      "value": "com.cloudflare.firewall#CreateUaRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateUaRule/output/target",
-      "value": "com.cloudflare.firewall#CreateUaRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#CreateUaRule/errors",
       "value": [

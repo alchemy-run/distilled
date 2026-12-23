@@ -102,11 +102,11 @@ export type ArchiveAiGatewayBudgetRequestScopeType = "team" | "project" | "user"
 export interface ArchiveAiGatewayBudgetRequest {
   /** The budget scope to archive. */
   scopeType: ArchiveAiGatewayBudgetRequestScopeType | (string & {});
-  /** Required when scopeType is \"project\". */
+  /** Required when scopeType is "project". */
   projectId?: string | undefined;
-  /** Required when scopeType is \"user\". */
+  /** Required when scopeType is "user". */
   userId?: string | undefined;
-  /** Required when scopeType is \"app\". The id of a Vercel App (`cl_...`). */
+  /** Required when scopeType is "app". The id of a Vercel App (`cl_...`). */
   appId?: string | undefined;
   /** Why the budget is being changed, up to 500 characters. Recorded in the activity log and audit log drains, and sent in the ai-gateway.budget.updated webhook. */
   justification?: string | undefined;
@@ -835,7 +835,7 @@ export type ListAiGatewayByokCredentialsResponseCredentialsItemModelMappingsList
 export interface ListAiGatewayByokCredentialsResponseCredentialsItem {
   active: boolean;
   createdAt: number;
-  credential: string | Redacted.Redacted<string> | null;
+  credential: Redacted.Redacted<string> | null;
   credentialId: string;
   deleted: boolean;
   lastFourChars: string;
@@ -1438,7 +1438,7 @@ export interface APIKey {
   /** The ID of the app that created the API key, if any */
   createdByAppId: string | null;
   quota?: APIKeyQuota | undefined;
-  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`. */
+  /** Generic metadata attached to the API key. The accepted shape depends on the key's `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key's team. Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to its other budgets. */
   metadata?: unknown | undefined;
 }
 export interface UpdateApiKeyQuotaResponse {
@@ -1458,11 +1458,11 @@ export interface UpsertAiGatewayBudgetRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
   scopeType: UpsertAiGatewayBudgetRequestScopeType | (string & {});
-  /** Required when scopeType is \"project\". */
+  /** Required when scopeType is "project". */
   projectId?: string | undefined;
-  /** Required when scopeType is \"user\". */
+  /** Required when scopeType is "user". */
   userId?: string | undefined;
-  /** Required when scopeType is \"app\". The id of a Vercel App (`cl_...`). */
+  /** Required when scopeType is "app". The id of a Vercel App (`cl_...`). */
   appId?: string | undefined;
   /** Budget limit in dollars. Provide this or `increaseBy`, not both. */
   limitAmount?: number | undefined;
@@ -1470,7 +1470,7 @@ export interface UpsertAiGatewayBudgetRequest {
   increaseBy?: number | undefined;
   /** Defaults to monthly with `limitAmount`; `increaseBy` keeps the current period. Ignored for a member's own change that lapses (`expiresAt`): it takes the user default's period. */
   refreshPeriod?: UpsertAiGatewayBudgetRequestRefreshPeriod | (string & {}) | undefined;
-  /** Whether BYOK usage counts toward this budget. */
+  /** Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`. */
   includeByokInQuota?: boolean | undefined;
   alertThresholds?: UpsertAiGatewayBudgetRequestAlertThresholdsList | undefined;
   /** Why the budget is being changed, up to 500 characters. Recorded in the activity log and audit log drains, and sent in the ai-gateway.budget.updated webhook. */
@@ -2458,7 +2458,7 @@ function __c19(j: number): any {
           archived: S.optional(S.Boolean),
           alertThresholds: S.optional(__S(320, __c20, 0)),
           justification: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/api-keys/{apiKeyID}/quota", code: 200 })),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/api-keys/{apiKeyID}/quota", code: 200 })),
       ).annotate({ identifier: "UpdateApiKeyQuotaRequest" });
     case 1:
       return S.suspend(() =>

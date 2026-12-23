@@ -164,153 +164,220 @@ export class WorkerScriptNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface AccountRulesListForAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Page number of paginated results. */
-  page?: number | undefined;
-  /** Maximum number of results per page. */
-  perPage?: number | undefined;
-  /** Filter by enabled routing rules. */
-  enabled?: boolean | undefined;
-}
-/** Type of supported action. */
-export type EmailRuleActionType = "drop" | "forward" | "worker";
-/** List of values for the action. Currently limited to a single value. */
-export type EmailRuleActionValueList = Array<string>;
-/** Actions pattern. */
-export interface EmailRuleAction {
-  /** Type of supported action. */
-  type: EmailRuleActionType | (string & {});
-  /** List of values for the action. Currently limited to a single value. */
-  value?: EmailRuleActionValueList | null | undefined;
-}
-/** List actions patterns. */
-export type EmailRuleActions = Array<EmailRuleAction>;
-/** Field for type matcher. Required for `literal` matchers, and must be `to`. */
-export type EmailRuleMatcherField = "to";
-/** Type of matcher. */
-export type EmailRuleMatcherType = "all" | "literal";
-/** Matching pattern to forward your actions. */
-export interface EmailRuleMatcher {
-  /** Field for type matcher. Required for `literal` matchers, and must be `to`. */
-  field?: EmailRuleMatcherField | (string & {}) | null | undefined;
-  /** Type of matcher. */
-  type: EmailRuleMatcherType | (string & {});
-  /** Value for matcher. */
-  value?: string | null | undefined;
-}
-/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
-export type EmailRuleMatchers = Array<EmailRuleMatcher>;
-/** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
-export type EmailRuleSource = "api" | "wrangler";
-/** Zone information for the routing rule. */
-export interface EmailAccountRuleZone {
-  /** Zone name. */
-  name?: string | null | undefined;
-  /** Zone tag. */
-  tag?: string | null | undefined;
-}
-export interface EmailAccountRule {
-  actions?: EmailRuleActions | null | undefined;
-  enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-  matchers?: EmailRuleMatchers | null | undefined;
-  name?: string | null | undefined;
-  priority?: number | null | undefined;
-  source?: EmailRuleSource | null | undefined;
-  tag?: string | null | undefined;
-  /** Zone information for the routing rule. */
-  zone?: EmailAccountRuleZone | null | undefined;
-}
-export type AccountRulesListForAccountResponseBodyList = Array<EmailAccountRule>;
-export interface AccountRulesListForAccountResponse {
-  result: AccountRulesListForAccountResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface AccountRulesListForZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Page number of paginated results. */
-  page?: number | undefined;
-  /** Maximum number of results per page. */
-  perPage?: number | undefined;
-  /** Filter by enabled routing rules. */
-  enabled?: boolean | undefined;
-}
-export interface EmailRuleProperties {
-  actions?: EmailRuleActions | null | undefined;
-  enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-  matchers?: EmailRuleMatchers | null | undefined;
-  name?: string | null | undefined;
-  priority?: number | null | undefined;
-  source?: EmailRuleSource | null | undefined;
-  tag?: string | null | undefined;
-}
-export type AccountRulesListForZoneResponseBodyList = Array<EmailRuleProperties>;
-export interface AccountRulesListForZoneResponse {
-  result: AccountRulesListForZoneResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
 export interface CreateAddressRequest {
   /** Identifier. */
   accountId: string;
+  /** The contact email address of the user. */
   email: string;
 }
 export interface CreateAddressResponse {
+  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Destination address identifier. */
   id?: string | null | undefined;
+  /** The date and time the destination address was last modified. */
   modified?: string | null | undefined;
+  /** Destination address tag. (Deprecated, replaced by destination address identifier) */
   tag?: string | null | undefined;
+  /** The date and time the destination address has been verified. Null means not verified yet. */
   verified?: string | null | undefined;
 }
 export interface CreateDnsRequest {
   /** Identifier. */
   zoneId: string;
+  /** Domain of your zone. */
   name?: string | undefined;
 }
 /** Show the state of your account, and the type or configuration error. */
-export type EmailEmailSettingStatus =
+export type EmailSettingStatus =
   | "ready"
   | "unconfigured"
   | "misconfigured"
   | "misconfigured/locked"
   | "unlocked";
 export interface CreateDnsResponse {
+  /** The date and time the settings have been created. */
   created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
   enabled: boolean;
+  /** Email Routing settings identifier. */
   id: string;
+  /** The date and time the settings have been modified. */
   modified?: string | null | undefined;
+  /** Domain of your zone. */
   name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
   skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
   supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
   tag?: string | null | undefined;
 }
+/** Type of supported action. */
+export type RuleActionType = "drop" | "forward" | "worker";
+/** List of values for the action. Currently limited to a single value. */
+export type RuleActionValue = Array<string>;
+/** Actions pattern. */
+export interface RuleAction {
+  /** Type of supported action. */
+  type: RuleActionType | (string & {});
+  /** List of values for the action. Currently limited to a single value. */
+  value?: RuleActionValue | null | undefined;
+}
+/** List actions patterns. */
+export type RuleActions = Array<RuleAction>;
+/** Field for type matcher. Required for `literal` matchers, and must be `to`. */
+export type RuleMatcherField = "to";
+/** Type of matcher. */
+export type RuleMatcherType = "all" | "literal";
+/** Matching pattern to forward your actions. */
+export interface RuleMatcher {
+  /** Field for type matcher. Required for `literal` matchers, and must be `to`. */
+  field?: RuleMatcherField | (string & {}) | null | undefined;
+  /** Type of matcher. */
+  type: RuleMatcherType | (string & {});
+  /** Value for matcher. */
+  value?: string | null | undefined;
+}
+/** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+export type RuleMatchers = Array<RuleMatcher>;
+/** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+export type RuleSource = "api" | "wrangler";
 export interface CreateRuleRequest {
   /** Identifier. */
   zoneId: string;
-  actions: EmailRuleActions;
+  /** List actions patterns. */
+  actions: RuleActions;
+  /** Routing rule status. */
   enabled?: boolean | undefined;
-  matchers: EmailRuleMatchers;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers: RuleMatchers;
+  /** Routing rule name. */
   name?: string | undefined;
+  /** Public tag (script_tag) of the Worker that owns this rule. Required when `source` is `wrangler`. */
   ownerWorkerTag?: string | undefined;
+  /** Priority of the routing rule. */
   priority?: number | undefined;
-  source?: EmailRuleSource | (string & {}) | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | (string & {}) | undefined;
 }
 export interface CreateRuleResponse {
-  actions?: EmailRuleActions | null | undefined;
+  /** List actions patterns. */
+  actions?: RuleActions | null | undefined;
+  /** Routing rule status. */
   enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
   id?: string | null | undefined;
-  matchers?: EmailRuleMatchers | null | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers?: RuleMatchers | null | undefined;
+  /** Routing rule name. */
   name?: string | null | undefined;
+  /** Priority of the routing rule. */
   priority?: number | null | undefined;
-  source?: EmailRuleSource | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
   tag?: string | null | undefined;
+}
+/** Type of action for catch-all rule. */
+export type RuleCatchallActionType = "drop" | "forward" | "worker";
+/** List of values for the action. Currently limited to a single value. */
+export type RuleCatchallActionValue = Array<string>;
+/** Action for the catch-all routing rule. */
+export interface RuleCatchallAction {
+  /** Type of action for catch-all rule. */
+  type: RuleCatchallActionType | (string & {});
+  /** List of values for the action. Currently limited to a single value. */
+  value?: RuleCatchallActionValue | null | undefined;
+}
+/** List actions for the catch-all routing rule. */
+export type RuleCatchallActions = Array<RuleCatchallAction>;
+/** Type of matcher. Default is 'all'. */
+export type RuleCatchallMatcherType = "all";
+/** Matcher for catch-all routing rule. */
+export interface RuleCatchallMatcher {
+  /** Type of matcher. Default is 'all'. */
+  type: RuleCatchallMatcherType | (string & {});
+}
+/** List of matchers for the catch-all routing rule. */
+export type RuleCatchallMatchers = Array<RuleCatchallMatcher>;
+export interface AccountRulesPlanCatchAllRule {
+  /** List actions for the catch-all routing rule. */
+  actions: RuleCatchallActions;
+  /** Routing rule status. */
+  enabled?: boolean | undefined;
+  /** List of matchers for the catch-all routing rule. */
+  matchers: RuleCatchallMatchers;
+}
+export interface AccountRulesPlanCatchAllEntry {
+  rule: AccountRulesPlanCatchAllRule;
+  /** Catch-all target to plan for, using the `*@domain` shape. */
+  target: string;
+}
+/** Desired catch-all Email Routing rules managed by the deploying Worker. */
+export type CreateRulePlanRequestCatchAllRules = Array<AccountRulesPlanCatchAllEntry>;
+export interface AccountRulesPlanRule {
+  /** List actions patterns. */
+  actions: RuleActions;
+  /** Routing rule status. */
+  enabled?: boolean | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers: RuleMatchers;
+}
+/** Desired normal Email Routing rules managed by the deploying Worker. */
+export type CreateRulePlanRequestRules = Array<AccountRulesPlanRule>;
+export interface CreateRulePlanRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Desired catch-all Email Routing rules managed by the deploying Worker. */
+  catchAllRules?: CreateRulePlanRequestCatchAllRules | undefined;
+  /** Public tag (script_tag) of the Worker that owns this rule. Required when `source` is `wrangler`. */
+  ownerWorkerTag: string;
+  /** Desired normal Email Routing rules managed by the deploying Worker. */
+  rules?: CreateRulePlanRequestRules | undefined;
+}
+export interface AccountRulesPlanRemoteRule {
+  /** List actions patterns. */
+  actions?: RuleActions | null | undefined;
+  /** Routing rule status. */
+  enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
+  id?: string | null | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers?: RuleMatchers | null | undefined;
+  /** Name of the Wrangler-owned Worker that owns the remote rule, when available for display. */
+  ownerWorkerName?: string | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+}
+/** Planned change type. */
+export type AccountRulesPlanChangeType = "added" | "updated" | "deleted" | "conflict";
+export interface AccountRulesPlanChange {
+  remote?: AccountRulesPlanRemoteRule | null | undefined;
+  /** Canonical recipient address or catch-all target. */
+  target?: string | null | undefined;
+  /** Planned change type. */
+  type?: AccountRulesPlanChangeType | null | undefined;
+}
+/** Rule changes planned for this zone. */
+export type AccountRulesPlanZoneChanges = Array<AccountRulesPlanChange>;
+export interface AccountRulesPlanZone {
+  /** Rule changes planned for this zone. */
+  changes?: AccountRulesPlanZoneChanges | null | undefined;
+  /** Identifier. */
+  zoneId?: string | null | undefined;
+  /** Zone name. */
+  zoneName?: string | null | undefined;
+}
+/** Per-zone diff between the desired rules and the account's current Email Routing rules. */
+export type CreateRulePlanResponseZones = Array<AccountRulesPlanZone>;
+export interface CreateRulePlanResponse {
+  /** Per-zone diff between the desired rules and the account's current Email Routing rules. */
+  zones?: CreateRulePlanResponseZones | null | undefined;
 }
 export interface DeleteAddressRequest {
   /** Identifier. */
@@ -319,27 +386,43 @@ export interface DeleteAddressRequest {
   destinationAddressIdentifier: string;
 }
 export interface DeleteAddressResponse {
+  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Destination address identifier. */
   id?: string | null | undefined;
+  /** The date and time the destination address was last modified. */
   modified?: string | null | undefined;
+  /** Destination address tag. (Deprecated, replaced by destination address identifier) */
   tag?: string | null | undefined;
+  /** The date and time the destination address has been verified. Null means not verified yet. */
   verified?: string | null | undefined;
 }
 export interface DeleteDnsRequest {
   /** Identifier. */
   zoneId: string;
+  /** Domain of your zone. */
   name?: string | undefined;
 }
 export interface DeleteDnsResponse {
+  /** The date and time the settings have been created. */
   created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
   enabled: boolean;
+  /** Email Routing settings identifier. */
   id: string;
+  /** The date and time the settings have been modified. */
   modified?: string | null | undefined;
+  /** Domain of your zone. */
   name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
   skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
   supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
   tag?: string | null | undefined;
 }
 export interface DeleteRuleRequest {
@@ -349,13 +432,21 @@ export interface DeleteRuleRequest {
   ruleIdentifier: string;
 }
 export interface DeleteRuleResponse {
-  actions?: EmailRuleActions | null | undefined;
+  /** List actions patterns. */
+  actions?: RuleActions | null | undefined;
+  /** Routing rule status. */
   enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
   id?: string | null | undefined;
-  matchers?: EmailRuleMatchers | null | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers?: RuleMatchers | null | undefined;
+  /** Routing rule name. */
   name?: string | null | undefined;
+  /** Priority of the routing rule. */
   priority?: number | null | undefined;
-  source?: EmailRuleSource | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
   tag?: string | null | undefined;
 }
 export interface DisableEmailRoutingRequest {
@@ -363,35 +454,23 @@ export interface DisableEmailRoutingRequest {
   zoneId: string;
 }
 export interface DisableEmailRoutingResponse {
+  /** The date and time the settings have been created. */
   created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
   enabled: boolean;
+  /** Email Routing settings identifier. */
   id: string;
+  /** The date and time the settings have been modified. */
   modified?: string | null | undefined;
+  /** Domain of your zone. */
   name: string;
-  skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
-  supportSubaddress?: boolean | null | undefined;
-  tag?: string | null | undefined;
-}
-export interface EditRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** State of your zone Email Routing settings. No-op on this endpoint - use `POST`/`DELETE /zones/{zone_id}/email/routing/dns`. */
-  enabled?: boolean | undefined;
   /** Flag to check if the user skipped the configuration wizard. */
-  skipWizard?: boolean | undefined;
-  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
-  supportSubaddress?: boolean | undefined;
-}
-export interface EditResponse {
-  created?: string | null | undefined;
-  enabled: boolean;
-  id: string;
-  modified?: string | null | undefined;
-  name: string;
   skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
   supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
   tag?: string | null | undefined;
 }
 /** Destination address status. Non-admin callers may only set verified addresses back to unverified; setting to verified requires admin privileges. */
@@ -405,26 +484,71 @@ export interface EditAddressRequest {
   status: EditAddressRequestStatus | (string & {});
 }
 export interface EditAddressResponse {
+  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Destination address identifier. */
   id?: string | null | undefined;
+  /** The date and time the destination address was last modified. */
   modified?: string | null | undefined;
+  /** Destination address tag. (Deprecated, replaced by destination address identifier) */
   tag?: string | null | undefined;
+  /** The date and time the destination address has been verified. Null means not verified yet. */
   verified?: string | null | undefined;
+}
+export interface EditSettingsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** State of your zone Email Routing settings. No-op on this endpoint - use `POST`/`DELETE /zones/{zone_id}/email/routing/dns`. */
+  enabled?: boolean | undefined;
+  /** Flag to check if the user skipped the configuration wizard. */
+  skipWizard?: boolean | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
+  supportSubaddress?: boolean | undefined;
+}
+export interface EditSettingsResponse {
+  /** The date and time the settings have been created. */
+  created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
+  enabled: boolean;
+  /** Email Routing settings identifier. */
+  id: string;
+  /** The date and time the settings have been modified. */
+  modified?: string | null | undefined;
+  /** Domain of your zone. */
+  name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
+  skipWizard?: boolean | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
+  supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
+  tag?: string | null | undefined;
 }
 export interface EnableEmailRoutingRequest {
   /** Identifier. */
   zoneId: string;
 }
 export interface EnableEmailRoutingResponse {
+  /** The date and time the settings have been created. */
   created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
   enabled: boolean;
+  /** Email Routing settings identifier. */
   id: string;
+  /** The date and time the settings have been modified. */
   modified?: string | null | undefined;
+  /** Domain of your zone. */
   name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
   skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
   supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
   tag?: string | null | undefined;
 }
 export interface GetAddressRequest {
@@ -434,11 +558,17 @@ export interface GetAddressRequest {
   destinationAddressIdentifier: string;
 }
 export interface GetAddressResponse {
+  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Destination address identifier. */
   id?: string | null | undefined;
+  /** The date and time the destination address was last modified. */
   modified?: string | null | undefined;
+  /** Destination address tag. (Deprecated, replaced by destination address identifier) */
   tag?: string | null | undefined;
+  /** The date and time the destination address has been verified. Null means not verified yet. */
   verified?: string | null | undefined;
 }
 export interface GetDnsRequest {
@@ -447,11 +577,11 @@ export interface GetDnsRequest {
   /** Deprecated. When supplied, the response shape differs from the documented default and is not modeled in generated SDKs. Do not rely on this parameter. */
   subdomain?: string | undefined;
 }
-export type EmailDnsRecordTtlCase1 = 1;
+export type DnsRecordTtl1 = 1;
 /** Time to live, in seconds, of the DNS record. Must be between 60 and 86400, or 1 for 'automatic'. */
-export type EmailDnsRecordTtl = number | EmailDnsRecordTtlCase1;
+export type DnsRecordTtl = number | DnsRecordTtl1;
 /** DNS record type. */
-export type EmailDnsRecordType =
+export type DnsRecordType =
   | "A"
   | "AAAA"
   | "CNAME"
@@ -471,7 +601,7 @@ export type EmailDnsRecordType =
   | "TLSA"
   | "URI";
 /** List of records needed to enable an Email Routing zone. */
-export interface EmailDnsRecord {
+export interface DnsRecord {
   /** DNS record content. */
   content?: string | null | undefined;
   /** DNS record name (or @ for the zone apex). */
@@ -479,27 +609,12 @@ export interface EmailDnsRecord {
   /** Required for MX, SRV and URI records. Unused by other record types. Records with lower priorities are preferred. */
   priority?: number | null | undefined;
   /** Time to live, in seconds, of the DNS record. Must be between 60 and 86400, or 1 for 'automatic'. */
-  ttl?: EmailDnsRecordTtl | null | undefined;
+  ttl?: DnsRecordTtl | null | undefined;
   /** DNS record type. */
-  type?: EmailDnsRecordType | null | undefined;
+  type?: DnsRecordType | null | undefined;
 }
-export type GetDnsResponseBodyList = Array<EmailDnsRecord>;
-export type GetDnsResponse = GetDnsResponseBodyList;
-export interface GetEmailRoutingRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-export interface GetEmailRoutingResponse {
-  created?: string | null | undefined;
-  enabled: boolean;
-  id: string;
-  modified?: string | null | undefined;
-  name: string;
-  skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
-  supportSubaddress?: boolean | null | undefined;
-  tag?: string | null | undefined;
-}
+export type GetDnsResponseResult = Array<DnsRecord>;
+export type GetDnsResponse = GetDnsResponseResult;
 export interface GetRuleRequest {
   /** Identifier. */
   zoneId: string;
@@ -507,48 +622,65 @@ export interface GetRuleRequest {
   ruleIdentifier: string;
 }
 export interface GetRuleResponse {
-  actions?: EmailRuleActions | null | undefined;
+  /** List actions patterns. */
+  actions?: RuleActions | null | undefined;
+  /** Routing rule status. */
   enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
   id?: string | null | undefined;
-  matchers?: EmailRuleMatchers | null | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers?: RuleMatchers | null | undefined;
+  /** Routing rule name. */
   name?: string | null | undefined;
+  /** Priority of the routing rule. */
   priority?: number | null | undefined;
-  source?: EmailRuleSource | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
   tag?: string | null | undefined;
 }
 export interface GetRuleCatchAllRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Type of action for catch-all rule. */
-export type EmailRuleCatchallActionType = "drop" | "forward" | "worker";
-/** List of values for the action. Currently limited to a single value. */
-export type EmailRuleCatchallActionValueList = Array<string>;
-/** Action for the catch-all routing rule. */
-export interface EmailRuleCatchallAction {
-  /** Type of action for catch-all rule. */
-  type: EmailRuleCatchallActionType | (string & {});
-  /** List of values for the action. Currently limited to a single value. */
-  value?: EmailRuleCatchallActionValueList | null | undefined;
-}
-/** List actions for the catch-all routing rule. */
-export type EmailRuleCatchallActions = Array<EmailRuleCatchallAction>;
-/** Type of matcher. Default is 'all'. */
-export type EmailRuleCatchallMatcherType = "all";
-/** Matcher for catch-all routing rule. */
-export interface EmailRuleCatchallMatcher {
-  /** Type of matcher. Default is 'all'. */
-  type: EmailRuleCatchallMatcherType | (string & {});
-}
-/** List of matchers for the catch-all routing rule. */
-export type EmailRuleCatchallMatchers = Array<EmailRuleCatchallMatcher>;
 export interface GetRuleCatchAllResponse {
-  actions?: EmailRuleCatchallActions | null | undefined;
+  /** List actions for the catch-all routing rule. */
+  actions?: RuleCatchallActions | null | undefined;
+  /** Routing rule status. */
   enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
   id?: string | null | undefined;
-  matchers?: EmailRuleCatchallMatchers | null | undefined;
+  /** List of matchers for the catch-all routing rule. */
+  matchers?: RuleCatchallMatchers | null | undefined;
+  /** Routing rule name. */
   name?: string | null | undefined;
-  source?: EmailRuleSource | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
+  tag?: string | null | undefined;
+}
+export interface GetSettingsRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+export interface GetSettingsResponse {
+  /** The date and time the settings have been created. */
+  created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
+  enabled: boolean;
+  /** Email Routing settings identifier. */
+  id: string;
+  /** The date and time the settings have been modified. */
+  modified?: string | null | undefined;
+  /** Domain of your zone. */
+  name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
+  skipWizard?: boolean | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
+  supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
   tag?: string | null | undefined;
 }
 /** Sorts results in an ascending or descending order. */
@@ -565,133 +697,104 @@ export interface ListAddressesRequest {
   /** Filter by verified destination addresses. */
   verified?: boolean | undefined;
 }
-export interface EmailDestinationAddressProperties {
+export interface DestinationAddressProperties {
+  /** The date and time the destination address has been created. */
   created?: string | null | undefined;
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Destination address identifier. */
   id?: string | null | undefined;
+  /** The date and time the destination address was last modified. */
   modified?: string | null | undefined;
+  /** Destination address tag. (Deprecated, replaced by destination address identifier) */
   tag?: string | null | undefined;
+  /** The date and time the destination address has been verified. Null means not verified yet. */
   verified?: string | null | undefined;
 }
-export type ListAddressesResponseBodyList = Array<EmailDestinationAddressProperties>;
+export type ListAddressesResponseResult = Array<DestinationAddressProperties>;
 export interface ListAddressesResponse {
-  result: ListAddressesResponseBodyList;
+  result: ListAddressesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface PatchDnsRequest {
-  /** Identifier. */
-  zoneId: string;
-  name?: string | undefined;
-}
-export interface PatchDnsResponse {
-  created?: string | null | undefined;
-  enabled: boolean;
-  id: string;
-  modified?: string | null | undefined;
-  name: string;
-  skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
-  supportSubaddress?: boolean | null | undefined;
-  tag?: string | null | undefined;
-}
-export interface PutRuleCatchAllRequest {
-  /** Identifier. */
-  zoneId: string;
-  actions: EmailRuleCatchallActions;
-  enabled?: boolean | undefined;
-  matchers: EmailRuleCatchallMatchers;
-  name?: string | undefined;
-  ownerWorkerTag?: string | undefined;
-  source?: EmailRuleSource | (string & {}) | undefined;
-}
-export interface PutRuleCatchAllResponse {
-  actions?: EmailRuleCatchallActions | null | undefined;
-  enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-  matchers?: EmailRuleCatchallMatchers | null | undefined;
-  name?: string | null | undefined;
-  source?: EmailRuleSource | null | undefined;
-  tag?: string | null | undefined;
-}
-export interface EmailAccountRulesPlanCatchAllRule {
-  actions: EmailRuleCatchallActions;
-  enabled?: boolean | undefined;
-  matchers: EmailRuleCatchallMatchers;
-}
-export interface EmailAccountRulesPlanCatchAllEntry {
-  rule: EmailAccountRulesPlanCatchAllRule;
-  /** Catch-all target to plan for, using the `*@domain` shape. */
-  target: string;
-}
-/** Desired catch-all Email Routing rules managed by the deploying Worker. */
-export type RulesPlanRequestCatchAllRulesList = Array<EmailAccountRulesPlanCatchAllEntry>;
-export interface EmailAccountRulesPlanRule {
-  actions: EmailRuleActions;
-  enabled?: boolean | undefined;
-  matchers: EmailRuleMatchers;
-}
-/** Desired normal Email Routing rules managed by the deploying Worker. */
-export type RulesPlanRequestRulesList = Array<EmailAccountRulesPlanRule>;
-export interface RulesPlanRequest {
+export interface ListRulesForAccountRequest {
   /** Identifier. */
   accountId: string;
-  /** Desired catch-all Email Routing rules managed by the deploying Worker. */
-  catchAllRules?: RulesPlanRequestCatchAllRulesList | undefined;
-  ownerWorkerTag: string;
-  /** Desired normal Email Routing rules managed by the deploying Worker. */
-  rules?: RulesPlanRequestRulesList | undefined;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Maximum number of results per page. */
+  perPage?: number | undefined;
+  /** Filter by enabled routing rules. */
+  enabled?: boolean | undefined;
 }
-export interface EmailAccountRulesPlanRemoteRule {
-  actions?: EmailRuleActions | null | undefined;
-  enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-  matchers?: EmailRuleMatchers | null | undefined;
-  /** Name of the Wrangler-owned Worker that owns the remote rule, when available for display. */
-  ownerWorkerName?: string | null | undefined;
-  source?: EmailRuleSource | null | undefined;
-}
-/** Planned change type. */
-export type EmailAccountRulesPlanChangeType = "added" | "updated" | "deleted" | "conflict";
-export interface EmailAccountRulesPlanChange {
-  remote?: EmailAccountRulesPlanRemoteRule | null | undefined;
-  /** Canonical recipient address or catch-all target. */
-  target?: string | null | undefined;
-  /** Planned change type. */
-  type?: EmailAccountRulesPlanChangeType | null | undefined;
-}
-/** Rule changes planned for this zone. */
-export type EmailAccountRulesPlanZoneChangesList = Array<EmailAccountRulesPlanChange>;
-export interface EmailAccountRulesPlanZone {
-  /** Rule changes planned for this zone. */
-  changes?: EmailAccountRulesPlanZoneChangesList | null | undefined;
-  zoneId?: string | null | undefined;
+/** Zone information for the routing rule. */
+export interface AccountRuleZone {
   /** Zone name. */
-  zoneName?: string | null | undefined;
-}
-/** Per-zone diff between the desired rules and the account's current Email Routing rules. */
-export type RulesPlanResponseZonesList = Array<EmailAccountRulesPlanZone>;
-export interface RulesPlanResponse {
-  /** Per-zone diff between the desired rules and the account's current Email Routing rules. */
-  zones?: RulesPlanResponseZonesList | null | undefined;
-}
-export interface UnlockRequest {
-  /** Identifier. */
-  zoneId: string;
-  name?: string | undefined;
-}
-export interface UnlockResponse {
-  created?: string | null | undefined;
-  enabled: boolean;
-  id: string;
-  modified?: string | null | undefined;
-  name: string;
-  skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
-  supportSubaddress?: boolean | null | undefined;
+  name?: string | null | undefined;
+  /** Zone tag. */
   tag?: string | null | undefined;
 }
-export interface UpdateRequest {
+export interface AccountRule {
+  /** List actions patterns. */
+  actions?: RuleActions | null | undefined;
+  /** Routing rule status. */
+  enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
+  id?: string | null | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers?: RuleMatchers | null | undefined;
+  /** Routing rule name. */
+  name?: string | null | undefined;
+  /** Priority of the routing rule. */
+  priority?: number | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
+  tag?: string | null | undefined;
+  /** Zone information for the routing rule. */
+  zone?: AccountRuleZone | null | undefined;
+}
+export type ListRulesForAccountResponseResult = Array<AccountRule>;
+export interface ListRulesForAccountResponse {
+  result: ListRulesForAccountResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListRulesForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Maximum number of results per page. */
+  perPage?: number | undefined;
+  /** Filter by enabled routing rules. */
+  enabled?: boolean | undefined;
+}
+export interface RuleProperties {
+  /** List actions patterns. */
+  actions?: RuleActions | null | undefined;
+  /** Routing rule status. */
+  enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
+  id?: string | null | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers?: RuleMatchers | null | undefined;
+  /** Routing rule name. */
+  name?: string | null | undefined;
+  /** Priority of the routing rule. */
+  priority?: number | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
+  tag?: string | null | undefined;
+}
+export type ListRulesForZoneResponseResult = Array<RuleProperties>;
+export interface ListRulesForZoneResponse {
+  result: ListRulesForZoneResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ReplaceSettingsRequest {
   /** Identifier. */
   zoneId: string;
   /** State of your zone Email Routing settings. No-op on this endpoint - use `POST`/`DELETE /zones/{zone_id}/email/routing/dns`. */
@@ -701,15 +804,76 @@ export interface UpdateRequest {
   /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
   supportSubaddress?: boolean | undefined;
 }
-export interface UpdateResponse {
+export interface ReplaceSettingsResponse {
+  /** The date and time the settings have been created. */
   created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
   enabled: boolean;
+  /** Email Routing settings identifier. */
   id: string;
+  /** The date and time the settings have been modified. */
   modified?: string | null | undefined;
+  /** Domain of your zone. */
   name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
   skipWizard?: boolean | null | undefined;
-  status?: EmailEmailSettingStatus | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
   supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
+  tag?: string | null | undefined;
+}
+export interface UnlockDnsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Domain of your zone. */
+  name?: string | undefined;
+}
+export interface UnlockDnsResponse {
+  /** The date and time the settings have been created. */
+  created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
+  enabled: boolean;
+  /** Email Routing settings identifier. */
+  id: string;
+  /** The date and time the settings have been modified. */
+  modified?: string | null | undefined;
+  /** Domain of your zone. */
+  name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
+  skipWizard?: boolean | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
+  supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
+  tag?: string | null | undefined;
+}
+export interface UnlockEmailRoutingRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Domain of your zone. */
+  name?: string | undefined;
+}
+export interface UnlockEmailRoutingResponse {
+  /** The date and time the settings have been created. */
+  created?: string | null | undefined;
+  /** State of the zone settings for Email Routing. */
+  enabled: boolean;
+  /** Email Routing settings identifier. */
+  id: string;
+  /** The date and time the settings have been modified. */
+  modified?: string | null | undefined;
+  /** Domain of your zone. */
+  name: string;
+  /** Flag to check if the user skipped the configuration wizard. */
+  skipWizard?: boolean | null | undefined;
+  /** Show the state of your account, and the type or configuration error. */
+  status?: EmailSettingStatus | null | undefined;
+  /** Whether subaddressing (plus-addressing) is honored when matching incoming mail against routing rules. */
+  supportSubaddress?: boolean | null | undefined;
+  /** Email Routing settings tag. (Deprecated, replaced by Email Routing settings identifier) */
   tag?: string | null | undefined;
 }
 export interface UpdateRuleRequest {
@@ -717,82 +881,71 @@ export interface UpdateRuleRequest {
   zoneId: string;
   /** Routing rule identifier. */
   ruleIdentifier: string;
-  actions: EmailRuleActions;
+  /** List actions patterns. */
+  actions: RuleActions;
+  /** Routing rule status. */
   enabled?: boolean | undefined;
-  matchers: EmailRuleMatchers;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers: RuleMatchers;
+  /** Routing rule name. */
   name?: string | undefined;
+  /** Public tag (script_tag) of the Worker that owns this rule. Required when `source` is `wrangler`. */
   ownerWorkerTag?: string | undefined;
+  /** Priority of the routing rule. */
   priority?: number | undefined;
-  source?: EmailRuleSource | (string & {}) | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | (string & {}) | undefined;
 }
 export interface UpdateRuleResponse {
-  actions?: EmailRuleActions | null | undefined;
+  /** List actions patterns. */
+  actions?: RuleActions | null | undefined;
+  /** Routing rule status. */
   enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
   id?: string | null | undefined;
-  matchers?: EmailRuleMatchers | null | undefined;
+  /** Matching patterns to forward to your actions. Creating or updating a rule requires exactly one matcher. */
+  matchers?: RuleMatchers | null | undefined;
+  /** Routing rule name. */
   name?: string | null | undefined;
+  /** Priority of the routing rule. */
   priority?: number | null | undefined;
-  source?: EmailRuleSource | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
   tag?: string | null | undefined;
 }
-export type AccountRulesListForAccountError = CloudflareOpError;
-/** List account routing rules Lists existing routing rules across all zones in the account. */
-export const accountRulesListForAccount: API.PaginatedOperationMethod<
-  AccountRulesListForAccountRequest,
-  AccountRulesListForAccountResponse,
-  AccountRulesListForAccountError,
-  CloudflareOpContext,
-  EmailAccountRule
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(400, __c25, 0) as any as S.Schema<AccountRulesListForAccountRequest>,
-    output: __S(404, __c25, 4) as any as S.Schema<AccountRulesListForAccountResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "AccountRulesListForAccount",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type AccountRulesListForZoneError = CloudflareOpError;
-/** List routing rules Lists the routing rules that match incoming messages for a zone. */
-export const accountRulesListForZone: API.PaginatedOperationMethod<
-  AccountRulesListForZoneRequest,
-  AccountRulesListForZoneResponse,
-  AccountRulesListForZoneError,
-  CloudflareOpContext,
-  EmailRuleProperties
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(448, __c28, 0) as any as S.Schema<AccountRulesListForZoneRequest>,
-    output: __S(451, __c28, 3) as any as S.Schema<AccountRulesListForZoneResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "AccountRulesListForZone",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
+export interface UpdateRuleCatchAllRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** List actions for the catch-all routing rule. */
+  actions: RuleCatchallActions;
+  /** Routing rule status. */
+  enabled?: boolean | undefined;
+  /** List of matchers for the catch-all routing rule. */
+  matchers: RuleCatchallMatchers;
+  /** Routing rule name. */
+  name?: string | undefined;
+  /** Public tag (script_tag) of the Worker that owns this rule. Required when `source` is `wrangler`. */
+  ownerWorkerTag?: string | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | (string & {}) | undefined;
+}
+export interface UpdateRuleCatchAllResponse {
+  /** List actions for the catch-all routing rule. */
+  actions?: RuleCatchallActions | null | undefined;
+  /** Routing rule status. */
+  enabled?: boolean | null | undefined;
+  /** Routing rule identifier. */
+  id?: string | null | undefined;
+  /** List of matchers for the catch-all routing rule. */
+  matchers?: RuleCatchallMatchers | null | undefined;
+  /** Routing rule name. */
+  name?: string | null | undefined;
+  /** Who manages the rule. `api` covers dashboard, generic API, and Terraform; `wrangler` means the rule is managed by a Worker's wrangler.jsonc. Defaults to `api` when omitted on write. */
+  source?: RuleSource | null | undefined;
+  /** Routing rule tag. (Deprecated, replaced by routing rule identifier) */
+  tag?: string | null | undefined;
+}
 export type CreateAddressError = CloudflareOpError;
 /** Create a destination address Create a destination address to forward your emails to. Destination addresses need to be verified before they can be used. */
 export const createAddress: API.OperationMethod<
@@ -801,8 +954,8 @@ export const createAddress: API.OperationMethod<
   CreateAddressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<CreateAddressRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<CreateAddressResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<CreateAddressRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<CreateAddressResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -819,8 +972,8 @@ export const createDns: API.OperationMethod<
   CreateDnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateDnsRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreateDnsResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<CreateDnsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<CreateDnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -837,14 +990,32 @@ export const createRule: API.OperationMethod<
   CreateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CreateRuleRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<CreateRuleResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<CreateRuleRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<CreateRuleResponse>,
   errors: [WorkerScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRule",
+}));
+
+export type CreateRulePlanError = CloudflareOpError;
+/** Plan account routing rule changes Computes the Email Routing rule changes that would be needed to reconcile a Wrangler-managed desired ruleset. This endpoint is read-only and does not create, update, or delete rules. */
+export const createRulePlan: API.OperationMethod<
+  CreateRulePlanRequest,
+  CreateRulePlanResponse,
+  CreateRulePlanError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5, __c0, 5) as any as S.Schema<CreateRulePlanRequest>,
+  output: __S(11, __c0, 11) as any as S.Schema<CreateRulePlanResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateRulePlan",
 }));
 
 export type DeleteAddressError =
@@ -858,8 +1029,8 @@ export const deleteAddress: API.OperationMethod<
   DeleteAddressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DeleteAddressRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<DeleteAddressResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<DeleteAddressRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<DeleteAddressResponse>,
   errors: [EmailAddressNotFound, EmailAddressCreatedTooRecently],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -876,8 +1047,8 @@ export const deleteDns: API.OperationMethod<
   DeleteDnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DeleteDnsRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeleteDnsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<DeleteDnsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeleteDnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -894,8 +1065,8 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<DeleteRuleResponse>,
   errors: [EmailRoutingRuleNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -912,8 +1083,8 @@ export const disableEmailRouting: API.OperationMethod<
   DisableEmailRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DisableEmailRoutingRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DisableEmailRoutingResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<DisableEmailRoutingRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DisableEmailRoutingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -921,20 +1092,6 @@ export const disableEmailRouting: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "DisableEmailRouting",
 }));
-
-export type EditError = CloudflareOpError;
-/** Update Email Routing settings Update the settings for your Email Routing zone. */
-export const edit: API.OperationMethod<EditRequest, EditResponse, EditError, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(128, __c8, 0) as any as S.Schema<EditRequest>,
-    output: __S(16, __c1, 0) as any as S.Schema<EditResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Edit",
-  }));
 
 export type EditAddressError = CloudflareOpError;
 /** Update destination address Updates the status of a specific destination address. */
@@ -944,14 +1101,32 @@ export const editAddress: API.OperationMethod<
   EditAddressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<EditAddressRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<EditAddressResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<EditAddressRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<EditAddressResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EditAddress",
+}));
+
+export type EditSettingsError = CloudflareOpError;
+/** Update Email Routing settings Update the settings for your Email Routing zone. */
+export const editSettings: API.OperationMethod<
+  EditSettingsRequest,
+  EditSettingsResponse,
+  EditSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<EditSettingsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<EditSettingsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSettings",
 }));
 
 export type EnableEmailRoutingError = Forbidden | CloudflareOpError;
@@ -962,8 +1137,8 @@ export const enableEmailRouting: API.OperationMethod<
   EnableEmailRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<EnableEmailRoutingRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<EnableEmailRoutingResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<EnableEmailRoutingRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<EnableEmailRoutingResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -980,8 +1155,8 @@ export const getAddress: API.OperationMethod<
   GetAddressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetAddressRequest>,
-  output: __S(480, __c30, 0) as any as S.Schema<GetAddressResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetAddressRequest>,
+  output: __S(384, __c24, 0) as any as S.Schema<GetAddressResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -998,32 +1173,14 @@ export const getDns: API.OperationMethod<
   GetDnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetDnsRequest>,
-  output: __S(196, __c12, 4) as any as S.Schema<GetDnsResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetDnsRequest>,
+  output: __S(164, __c10, 4) as any as S.Schema<GetDnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDns",
-}));
-
-export type GetEmailRoutingError = Forbidden | CloudflareOpError;
-/** Get Email Routing settings Get information about the settings for your Email Routing zone. */
-export const getEmailRouting: API.OperationMethod<
-  GetEmailRoutingRequest,
-  GetEmailRoutingResponse,
-  GetEmailRoutingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetEmailRoutingRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetEmailRoutingResponse>,
-  errors: [Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetEmailRouting",
 }));
 
 export type GetRuleError = Forbidden | EmailRoutingRuleNotFound | CloudflareOpError;
@@ -1034,8 +1191,8 @@ export const getRule: API.OperationMethod<
   GetRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<GetRuleResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetRuleRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<GetRuleResponse>,
   errors: [Forbidden, EmailRoutingRuleNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1052,14 +1209,32 @@ export const getRuleCatchAll: API.OperationMethod<
   GetRuleCatchAllError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetRuleCatchAllRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<GetRuleCatchAllResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetRuleCatchAllRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<GetRuleCatchAllResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRuleCatchAll",
+}));
+
+export type GetSettingsError = Forbidden | CloudflareOpError;
+/** Get Email Routing settings Get information about the settings for your Email Routing zone. */
+export const getSettings: API.OperationMethod<
+  GetSettingsRequest,
+  GetSettingsResponse,
+  GetSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetSettingsResponse>,
+  errors: [Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSettings",
 }));
 
 export type ListAddressesError = CloudflareOpError;
@@ -1069,11 +1244,11 @@ export const listAddresses: API.PaginatedOperationMethod<
   ListAddressesResponse,
   ListAddressesError,
   CloudflareOpContext,
-  EmailDestinationAddressProperties
+  DestinationAddressProperties
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListAddressesRequest>,
-    output: __S(291, __c18, 3) as any as S.Schema<ListAddressesResponse>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListAddressesRequest>,
+    output: __S(243, __c15, 3) as any as S.Schema<ListAddressesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1091,98 +1266,116 @@ export const listAddresses: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchDnsError = EmailRoutingSubdomainNotFound | CloudflareOpError;
-/** Unlock Email Routing DNS records Unlock MX Records previously locked by Email Routing. */
-export const patchDns: API.OperationMethod<
-  PatchDnsRequest,
-  PatchDnsResponse,
-  PatchDnsError,
+export type ListRulesForAccountError = CloudflareOpError;
+/** List account routing rules Lists existing routing rules across all zones in the account. */
+export const listRulesForAccount: API.PaginatedOperationMethod<
+  ListRulesForAccountRequest,
+  ListRulesForAccountResponse,
+  ListRulesForAccountError,
+  CloudflareOpContext,
+  AccountRule
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(256, __c16, 0) as any as S.Schema<ListRulesForAccountRequest>,
+    output: __S(260, __c16, 4) as any as S.Schema<ListRulesForAccountResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListRulesForAccount",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListRulesForZoneError = CloudflareOpError;
+/** List routing rules Lists the routing rules that match incoming messages for a zone. */
+export const listRulesForZone: API.PaginatedOperationMethod<
+  ListRulesForZoneRequest,
+  ListRulesForZoneResponse,
+  ListRulesForZoneError,
+  CloudflareOpContext,
+  RuleProperties
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(272, __c17, 0) as any as S.Schema<ListRulesForZoneRequest>,
+    output: __S(275, __c17, 3) as any as S.Schema<ListRulesForZoneResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListRulesForZone",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ReplaceSettingsError = CloudflareOpError;
+/** Apply Email Routing settings Apply the provided settings to your Email Routing zone. Omitted settings retain their current values, as with PATCH. */
+export const replaceSettings: API.OperationMethod<
+  ReplaceSettingsRequest,
+  ReplaceSettingsResponse,
+  ReplaceSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<PatchDnsRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<PatchDnsResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ReplaceSettingsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<ReplaceSettingsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceSettings",
+}));
+
+export type UnlockDnsError = EmailRoutingSubdomainNotFound | CloudflareOpError;
+/** Unlock Email Routing DNS records Unlock MX Records previously locked by Email Routing. */
+export const unlockDns: API.OperationMethod<
+  UnlockDnsRequest,
+  UnlockDnsResponse,
+  UnlockDnsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c19, 0) as any as S.Schema<UnlockDnsRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UnlockDnsResponse>,
   errors: [EmailRoutingSubdomainNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchDns",
+  span: "UnlockDns",
 }));
 
-export type PutRuleCatchAllError =
-  | Forbidden
-  | DestinationNotVerified
-  | WorkerScriptNotFound
-  | CloudflareOpError;
-/** Update catch-all rule Enable or disable catch-all routing rule, or change action to forward to a specific destination address. Forward actions require exactly one verified destination address. */
-export const putRuleCatchAll: API.OperationMethod<
-  PutRuleCatchAllRequest,
-  PutRuleCatchAllResponse,
-  PutRuleCatchAllError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<PutRuleCatchAllRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<PutRuleCatchAllResponse>,
-  errors: [Forbidden, DestinationNotVerified, WorkerScriptNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutRuleCatchAll",
-}));
-
-export type RulesPlanError = CloudflareOpError;
-/** Plan account routing rule changes Computes the Email Routing rule changes that would be needed to reconcile a Wrangler-managed desired ruleset. This endpoint is read-only and does not create, update, or delete rules. */
-export const rulesPlan: API.OperationMethod<
-  RulesPlanRequest,
-  RulesPlanResponse,
-  RulesPlanError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(341, __c21, 5) as any as S.Schema<RulesPlanRequest>,
-  output: __S(347, __c21, 11) as any as S.Schema<RulesPlanResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RulesPlan",
-}));
-
-export type UnlockError = CloudflareOpError;
+export type UnlockEmailRoutingError = CloudflareOpError;
 /** Unlock Email Routing Unlock MX records previously locked by Email Routing. Deprecated - use PATCH /zones/{zone_id}/email/routing/dns instead. */
-export const unlock: API.OperationMethod<
-  UnlockRequest,
-  UnlockResponse,
-  UnlockError,
+export const unlockEmailRouting: API.OperationMethod<
+  UnlockEmailRoutingRequest,
+  UnlockEmailRoutingResponse,
+  UnlockEmailRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<UnlockRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<UnlockResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<UnlockEmailRoutingRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UnlockEmailRoutingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Unlock",
-}));
-
-export type UpdateError = CloudflareOpError;
-/** Apply Email Routing settings Apply the provided settings to your Email Routing zone. Omitted settings retain their current values, as with PATCH. */
-export const update: API.OperationMethod<
-  UpdateRequest,
-  UpdateResponse,
-  UpdateError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<UpdateRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<UpdateResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Update",
+  span: "UnlockEmailRouting",
 }));
 
 export type UpdateRuleError = WorkerScriptNotFound | CloudflareOpError;
@@ -1193,8 +1386,8 @@ export const updateRule: API.OperationMethod<
   UpdateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<UpdateRuleRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<UpdateRuleResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<UpdateRuleRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<UpdateRuleResponse>,
   errors: [WorkerScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1203,18 +1396,112 @@ export const updateRule: API.OperationMethod<
   span: "UpdateRule",
 }));
 
+export type UpdateRuleCatchAllError =
+  | Forbidden
+  | DestinationNotVerified
+  | WorkerScriptNotFound
+  | CloudflareOpError;
+/** Update catch-all rule Enable or disable catch-all routing rule, or change action to forward to a specific destination address. Forward actions require exactly one verified destination address. */
+export const updateRuleCatchAll: API.OperationMethod<
+  UpdateRuleCatchAllRequest,
+  UpdateRuleCatchAllResponse,
+  UpdateRuleCatchAllError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c22, 0) as any as S.Schema<UpdateRuleCatchAllRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<UpdateRuleCatchAllResponse>,
+  errors: [Forbidden, DestinationNotVerified, WorkerScriptNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateRuleCatchAll",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          name: S.optional(S.String),
+          actions: __S(450, __c28, 2),
+          enabled: S.optional(S.Boolean),
+          matchers: __S(17, __c1, 1),
+        }),
+      ).annotate({ identifier: "AccountRulesPlanCatchAllRule" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          rule: __S(0, __c0, 0),
+          target: S.String,
+        }),
+      ).annotate({ identifier: "AccountRulesPlanCatchAllEntry" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(450, __c28, 2),
+          enabled: S.optional(S.Boolean),
+          matchers: __S(465, __c29, 1),
+        }),
+      ).annotate({ identifier: "AccountRulesPlanRule" });
+    case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          catchAllRules: S.optional(__S(2, __c0, 2).pipe(T.Body("catch_all_rules"))),
+          ownerWorkerTag: S.String.pipe(T.Body("owner_worker_tag")),
+          rules: S.optional(__S(4, __c0, 4)),
         })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/email/routing/dns", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/email/routing/rules/plan",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDnsRequest" });
+      ).annotate({ identifier: "CreateRulePlanRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(S.NullOr(__S(450, __c28, 2))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+          matchers: S.optional(S.NullOr(__S(465, __c29, 1))),
+          ownerWorkerName: S.optional(S.NullOr(S.String).pipe(T.Body("owner_worker_name"))),
+          source: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccountRulesPlanRemoteRule" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          remote: S.optional(S.NullOr(__S(6, __c0, 6))),
+          target: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccountRulesPlanChange" });
+    case 8:
+      return S.Array(__S(7, __c0, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          changes: S.optional(S.NullOr(__S(8, __c0, 8))),
+          zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
+          zoneName: S.optional(S.NullOr(S.String).pipe(T.Body("zone_name"))),
+        }),
+      ).annotate({ identifier: "AccountRulesPlanZone" });
+    case 10:
+      return S.Array(__S(9, __c0, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          zones: S.optional(S.NullOr(__S(10, __c0, 10))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateRulePlanResponse" });
   }
 }
 function __c1(j: number): any {
@@ -1222,56 +1509,14 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          id: S.String,
-          modified: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          skipWizard: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_wizard"))),
-          status: S.optional(S.NullOr(S.String)),
-          supportSubaddress: S.optional(S.NullOr(S.Boolean).pipe(T.Body("support_subaddress"))),
-          tag: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDnsResponse" });
+          type: S.String,
+        }),
+      ).annotate({ identifier: "RuleCatchallMatcher" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
   }
 }
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          actions: __S(418, __c26, 2),
-          enabled: S.optional(S.Boolean),
-          matchers: __S(433, __c27, 1),
-          name: S.optional(S.String),
-          ownerWorkerTag: S.optional(S.String.pipe(T.Body("owner_worker_tag"))),
-          priority: S.optional(S.Number),
-          source: S.optional(S.String),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/email/routing/rules", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateRuleRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(S.NullOr(__S(418, __c26, 2))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-          matchers: S.optional(S.NullOr(__S(433, __c27, 1))),
-          name: S.optional(S.NullOr(S.String)),
-          priority: S.optional(S.NullOr(S.Number)),
-          source: S.optional(S.NullOr(S.String)),
-          tag: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateRuleResponse" });
-  }
-}
-function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1290,7 +1535,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteAddressRequest" });
   }
 }
-function __c5(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1303,7 +1548,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteDnsRequest" });
   }
 }
-function __c6(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1322,7 +1567,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteRuleRequest" });
   }
 }
-function __c7(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1336,22 +1581,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "DisableEmailRoutingRequest" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.optional(S.Boolean),
-          skipWizard: S.optional(S.Boolean.pipe(T.Body("skip_wizard"))),
-          supportSubaddress: S.optional(S.Boolean.pipe(T.Body("support_subaddress"))),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/email/routing", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditRequest" });
-  }
-}
-function __c9(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1371,7 +1601,22 @@ function __c9(j: number): any {
       ).annotate({ identifier: "EditAddressRequest" });
   }
 }
-function __c10(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          enabled: S.optional(S.Boolean),
+          skipWizard: S.optional(S.Boolean.pipe(T.Body("skip_wizard"))),
+          supportSubaddress: S.optional(S.Boolean.pipe(T.Body("support_subaddress"))),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/email/routing", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1383,7 +1628,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "EnableEmailRoutingRequest" });
   }
 }
-function __c11(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1402,7 +1647,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetAddressRequest" });
   }
 }
-function __c12(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1421,31 +1666,19 @@ function __c12(j: number): any {
           content: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           priority: S.optional(S.NullOr(S.Number)),
-          ttl: S.optional(S.NullOr(__S(193, __c12, 1))),
+          ttl: S.optional(S.NullOr(__S(161, __c10, 1))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailDnsRecord" });
+      ).annotate({ identifier: "DnsRecord" });
     case 3:
-      return S.Array(__S(194, __c12, 2));
+      return S.Array(__S(162, __c10, 2));
     case 4:
       return S.suspend(() =>
-        __S(195, __c12, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(163, __c10, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDnsResponse" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/email/routing", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEmailRoutingRequest" });
-  }
-}
-function __c14(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1464,7 +1697,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetRuleRequest" });
   }
 }
-function __c15(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1482,15 +1715,15 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetRuleCatchAllRequest" });
   }
 }
-function __c16(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: S.optional(S.NullOr(__S(418, __c26, 2))),
+          actions: S.optional(S.NullOr(__S(450, __c28, 2))),
           enabled: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
-          matchers: S.optional(S.NullOr(__S(273, __c17, 1))),
+          matchers: S.optional(S.NullOr(__S(17, __c1, 1))),
           name: S.optional(S.NullOr(S.String)),
           source: S.optional(S.NullOr(S.String)),
           tag: S.optional(S.NullOr(S.String)),
@@ -1498,19 +1731,19 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetRuleCatchAllResponse" });
   }
 }
-function __c17(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "EmailRuleCatchallMatcher" });
-    case 1:
-      return S.Array(__S(272, __c17, 0));
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/email/routing", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSettingsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1540,16 +1773,115 @@ function __c18(j: number): any {
           tag: S.optional(S.NullOr(S.String)),
           verified: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailDestinationAddressProperties" });
+      ).annotate({ identifier: "DestinationAddressProperties" });
     case 2:
-      return S.Array(__S(289, __c18, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(290, __c18, 2).pipe(T.EnvelopePayload()),
+          result: __S(242, __c15, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAddressesResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          enabled: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/email/routing/rules", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRulesForAccountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          tag: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccountRuleZone" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(S.NullOr(__S(450, __c28, 2))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+          matchers: S.optional(S.NullOr(__S(465, __c29, 1))),
+          name: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.Number)),
+          source: S.optional(S.NullOr(S.String)),
+          tag: S.optional(S.NullOr(S.String)),
+          zone: S.optional(S.NullOr(__S(257, __c16, 1))),
+        }),
+      ).annotate({ identifier: "AccountRule" });
+    case 3:
+      return S.Array(__S(258, __c16, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(259, __c16, 3).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRulesForAccountResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          enabled: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/email/routing/rules", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRulesForZoneRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(S.NullOr(__S(450, __c28, 2))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+          matchers: S.optional(S.NullOr(__S(465, __c29, 1))),
+          name: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.Number)),
+          source: S.optional(S.NullOr(S.String)),
+          tag: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RuleProperties" });
+    case 2:
+      return S.Array(__S(273, __c17, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(274, __c17, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRulesForZoneResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          enabled: S.optional(S.Boolean),
+          skipWizard: S.optional(S.Boolean.pipe(T.Body("skip_wizard"))),
+          supportSubaddress: S.optional(S.Boolean.pipe(T.Body("support_subaddress"))),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/email/routing", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ReplaceSettingsRequest" });
   }
 }
 function __c19(j: number): any {
@@ -1562,119 +1894,10 @@ function __c19(j: number): any {
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/email/routing/dns", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchDnsRequest" });
+      ).annotate({ identifier: "UnlockDnsRequest" });
   }
 }
 function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          actions: __S(418, __c26, 2),
-          enabled: S.optional(S.Boolean),
-          matchers: __S(273, __c17, 1),
-          name: S.optional(S.String),
-          ownerWorkerTag: S.optional(S.String.pipe(T.Body("owner_worker_tag"))),
-          source: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/zones/{zone_id}/email/routing/rules/catch_all",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutRuleCatchAllRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          actions: __S(418, __c26, 2),
-          enabled: S.optional(S.Boolean),
-          matchers: __S(273, __c17, 1),
-        }),
-      ).annotate({ identifier: "EmailAccountRulesPlanCatchAllRule" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          rule: __S(336, __c21, 0),
-          target: S.String,
-        }),
-      ).annotate({ identifier: "EmailAccountRulesPlanCatchAllEntry" });
-    case 2:
-      return S.Array(__S(337, __c21, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          actions: __S(418, __c26, 2),
-          enabled: S.optional(S.Boolean),
-          matchers: __S(433, __c27, 1),
-        }),
-      ).annotate({ identifier: "EmailAccountRulesPlanRule" });
-    case 4:
-      return S.Array(__S(339, __c21, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          catchAllRules: S.optional(__S(338, __c21, 2).pipe(T.Body("catch_all_rules"))),
-          ownerWorkerTag: S.String.pipe(T.Body("owner_worker_tag")),
-          rules: S.optional(__S(340, __c21, 4)),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/email/routing/rules/plan",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RulesPlanRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(S.NullOr(__S(418, __c26, 2))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-          matchers: S.optional(S.NullOr(__S(433, __c27, 1))),
-          ownerWorkerName: S.optional(S.NullOr(S.String).pipe(T.Body("owner_worker_name"))),
-          source: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "EmailAccountRulesPlanRemoteRule" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          remote: S.optional(S.NullOr(__S(342, __c21, 6))),
-          target: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "EmailAccountRulesPlanChange" });
-    case 8:
-      return S.Array(__S(343, __c21, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          changes: S.optional(S.NullOr(__S(344, __c21, 8))),
-          zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
-          zoneName: S.optional(S.NullOr(S.String).pipe(T.Body("zone_name"))),
-        }),
-      ).annotate({ identifier: "EmailAccountRulesPlanZone" });
-    case 10:
-      return S.Array(__S(345, __c21, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          zones: S.optional(S.NullOr(__S(346, __c21, 10))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RulesPlanResponse" });
-  }
-}
-function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1684,34 +1907,19 @@ function __c22(j: number): any {
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/email/routing/unlock", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UnlockRequest" });
+      ).annotate({ identifier: "UnlockEmailRoutingRequest" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.optional(S.Boolean),
-          skipWizard: S.optional(S.Boolean.pipe(T.Body("skip_wizard"))),
-          supportSubaddress: S.optional(S.Boolean.pipe(T.Body("support_subaddress"))),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/email/routing", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateRequest" });
-  }
-}
-function __c24(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           ruleIdentifier: S.String.pipe(T.Label("rule_identifier")),
-          actions: __S(418, __c26, 2),
+          actions: __S(450, __c28, 2),
           enabled: S.optional(S.Boolean),
-          matchers: __S(433, __c27, 1),
+          matchers: __S(465, __c29, 1),
           name: S.optional(S.String),
           ownerWorkerTag: S.optional(S.String.pipe(T.Body("owner_worker_tag"))),
           priority: S.optional(S.Number),
@@ -1728,120 +1936,31 @@ function __c24(j: number): any {
       ).annotate({ identifier: "UpdateRuleRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          enabled: S.optional(S.Boolean.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/email/routing/rules", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AccountRulesListForAccountRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          tag: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "EmailAccountRuleZone" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(S.NullOr(__S(418, __c26, 2))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-          matchers: S.optional(S.NullOr(__S(433, __c27, 1))),
-          name: S.optional(S.NullOr(S.String)),
-          priority: S.optional(S.NullOr(S.Number)),
-          source: S.optional(S.NullOr(S.String)),
-          tag: S.optional(S.NullOr(S.String)),
-          zone: S.optional(S.NullOr(__S(401, __c25, 1))),
-        }),
-      ).annotate({ identifier: "EmailAccountRule" });
-    case 3:
-      return S.Array(__S(402, __c25, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(403, __c25, 3).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AccountRulesListForAccountResponse" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.optional(S.NullOr(__S(416, __c26, 0))),
-        }),
-      ).annotate({ identifier: "EmailRuleAction" });
-    case 2:
-      return S.Array(__S(417, __c26, 1));
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.optional(S.NullOr(S.String)),
-          type: S.String,
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "EmailRuleMatcher" });
-    case 1:
-      return S.Array(__S(432, __c27, 0));
-  }
-}
-function __c28(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          enabled: S.optional(S.Boolean.pipe(T.Query())),
+          actions: __S(450, __c28, 2),
+          enabled: S.optional(S.Boolean),
+          matchers: __S(17, __c1, 1),
+          name: S.optional(S.String),
+          ownerWorkerTag: S.optional(S.String.pipe(T.Body("owner_worker_tag"))),
+          source: S.optional(S.String),
         })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/email/routing/rules", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/zones/{zone_id}/email/routing/rules/catch_all",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AccountRulesListForZoneRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(S.NullOr(__S(418, __c26, 2))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-          matchers: S.optional(S.NullOr(__S(433, __c27, 1))),
-          name: S.optional(S.NullOr(S.String)),
-          priority: S.optional(S.NullOr(S.Number)),
-          source: S.optional(S.NullOr(S.String)),
-          tag: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "EmailRuleProperties" });
-    case 2:
-      return S.Array(__S(449, __c28, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(450, __c28, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AccountRulesListForZoneResponse" });
+      ).annotate({ identifier: "UpdateRuleCatchAllRequest" });
   }
 }
-function __c29(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1860,7 +1979,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateAddressRequest" });
   }
 }
-function __c30(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1873,6 +1992,102 @@ function __c30(j: number): any {
           verified: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAddressResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          name: S.optional(S.String),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/email/routing/dns", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDnsRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          id: S.String,
+          modified: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          skipWizard: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_wizard"))),
+          status: S.optional(S.NullOr(S.String)),
+          supportSubaddress: S.optional(S.NullOr(S.Boolean).pipe(T.Body("support_subaddress"))),
+          tag: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDnsResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          actions: __S(450, __c28, 2),
+          enabled: S.optional(S.Boolean),
+          matchers: __S(465, __c29, 1),
+          name: S.optional(S.String),
+          ownerWorkerTag: S.optional(S.String.pipe(T.Body("owner_worker_tag"))),
+          priority: S.optional(S.Number),
+          source: S.optional(S.String),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/email/routing/rules", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateRuleRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.optional(S.NullOr(__S(448, __c28, 0))),
+        }),
+      ).annotate({ identifier: "RuleAction" });
+    case 2:
+      return S.Array(__S(449, __c28, 1));
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RuleMatcher" });
+    case 1:
+      return S.Array(__S(464, __c29, 0));
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actions: S.optional(S.NullOr(__S(450, __c28, 2))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+          matchers: S.optional(S.NullOr(__S(465, __c29, 1))),
+          name: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.Number)),
+          source: S.optional(S.NullOr(S.String)),
+          tag: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateRuleResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

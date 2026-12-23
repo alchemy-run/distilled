@@ -248,6 +248,7 @@ export type EnvironmentType =
   | "ARM_EC2"
   | "WINDOWS_EC2"
   | "MAC_ARM"
+  | "ARM_LAMBDA_MICROVM"
   | (string & {});
 export type ComputeType =
   | "BUILD_GENERAL1_SMALL"
@@ -262,6 +263,11 @@ export type ComputeType =
   | "BUILD_LAMBDA_10GB"
   | "ATTRIBUTE_BASED_COMPUTE"
   | "CUSTOM_INSTANCE_TYPE"
+  | "BUILD_MICROVM_BASE_512MB"
+  | "BUILD_MICROVM_BASE_1GB"
+  | "BUILD_MICROVM_BASE_2GB"
+  | "BUILD_MICROVM_BASE_4GB"
+  | "BUILD_MICROVM_BASE_8GB"
   | (string & {});
 export type MachineType = "GENERAL" | "NVME" | (string & {});
 export interface ComputeConfiguration {
@@ -531,7 +537,7 @@ export interface BatchGetCommandExecutionsInput {
   sandboxId: string;
   commandExecutionIds: string[];
 }
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type CommandType = "SHELL" | (string & {});
 export interface CommandExecution {
   id?: string | undefined;
@@ -540,11 +546,11 @@ export interface CommandExecution {
   startTime?: Date | undefined;
   endTime?: Date | undefined;
   status?: string | undefined;
-  command?: string | redacted.Redacted<string> | undefined;
+  command?: redacted.Redacted<string> | undefined;
   type?: CommandType | undefined;
   exitCode?: string | undefined;
-  standardOutputContent?: string | redacted.Redacted<string> | undefined;
-  standardErrContent?: string | redacted.Redacted<string> | undefined;
+  standardOutputContent?: redacted.Redacted<string> | undefined;
+  standardErrContent?: redacted.Redacted<string> | undefined;
   logs?: LogsLocation | undefined;
   sandboxArn?: string | undefined;
 }
@@ -1125,7 +1131,7 @@ export type AuthType =
   | (string & {});
 export interface ImportSourceCredentialsInput {
   username?: string | undefined;
-  token: string | redacted.Redacted<string>;
+  token: redacted.Redacted<string>;
   serverType: ServerType;
   authType: AuthType;
   shouldOverwrite?: boolean | undefined;
@@ -1178,19 +1184,25 @@ export interface ListBuildsForProjectOutput {
   ids?: string[] | undefined;
   nextToken?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface ListCommandExecutionsForSandboxInput {
   sandboxId: string;
   maxResults?: number | undefined;
   sortOrder?: SortOrderType | undefined;
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListCommandExecutionsForSandboxOutput {
   commandExecutions?: CommandExecution[] | undefined;
   nextToken?: string | undefined;
 }
 export interface ListCuratedEnvironmentImagesInput {}
-export type PlatformType = "DEBIAN" | "AMAZON_LINUX" | "UBUNTU" | "WINDOWS_SERVER" | (string & {});
+export type PlatformType =
+  | "DEBIAN"
+  | "AMAZON_LINUX"
+  | "UBUNTU"
+  | "WINDOWS_SERVER"
+  | "ARM_LAMBDA_MICROVM"
+  | (string & {});
 export type LanguageType =
   | "JAVA"
   | "PYTHON"
@@ -1225,7 +1237,7 @@ export interface ListCuratedEnvironmentImagesOutput {
 }
 export type FleetSortByType = "NAME" | "CREATED_TIME" | "LAST_MODIFIED_TIME" | (string & {});
 export interface ListFleetsInput {
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
   maxResults?: number | undefined;
   sortOrder?: SortOrderType | undefined;
   sortBy?: FleetSortByType | undefined;
@@ -1293,7 +1305,7 @@ export interface ListSandboxesForProjectInput {
   projectName: string;
   maxResults?: number | undefined;
   sortOrder?: SortOrderType | undefined;
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
 }
 export interface ListSandboxesForProjectOutput {
   ids?: string[] | undefined;
@@ -1432,7 +1444,7 @@ export interface StartBuildBatchOutput {
 }
 export interface StartCommandExecutionInput {
   sandboxId: string;
-  command: string | redacted.Redacted<string>;
+  command: redacted.Redacted<string>;
   type?: CommandType | undefined;
 }
 export interface StartCommandExecutionOutput {
@@ -1440,7 +1452,7 @@ export interface StartCommandExecutionOutput {
 }
 export interface StartSandboxInput {
   projectName?: string | undefined;
-  idempotencyToken?: string | redacted.Redacted<string> | undefined;
+  idempotencyToken?: redacted.Redacted<string> | undefined;
 }
 export interface StartSandboxOutput {
   sandbox?: Sandbox | undefined;

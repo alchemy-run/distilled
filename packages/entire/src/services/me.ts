@@ -323,32 +323,6 @@ export interface MeRecapOutputBody {
   until: string;
   updated_at: string;
 }
-export interface GetUserChatTurnRequest {
-  /** The turn's ULID. */
-  turn_id: string;
-}
-/** pending while the reply is generated; succeeded with a reply; failed with an error_code. */
-export type UserChatTurnWireStatus = "pending" | "succeeded" | "failed";
-export interface UserChatTurnWire {
-  /** A URL to the JSON Schema for this object. */
-  _schema?: string | undefined;
-  /** The account that sent the prompt. */
-  author_id: string;
-  /** When the reply or failure was recorded, if known. */
-  completed_at?: string | undefined;
-  /** When the account sent the prompt. */
-  created_at: string;
-  /** Why no reply was produced: model_error, usage_cap, empty_reply or interrupted. Present when status is failed. */
-  error_code?: string | undefined;
-  /** The turn's ULID. */
-  id: string;
-  /** What the account sent. */
-  prompt: string;
-  /** The model's reply as plain text. Present when status is succeeded. */
-  reply?: string | undefined;
-  /** pending while the reply is generated; succeeded with a reply; failed with an error_code. */
-  status: UserChatTurnWireStatus;
-}
 export interface ListDispatchSetupRunsRequest {
   setupId: string;
   /** Page size, clamped to 1..100 */
@@ -582,6 +556,8 @@ export interface MeTrailPerson {
 export type MeProjectTrailAssigneeProfilesList = Array<MeTrailPerson>;
 export type MeProjectTrailAssigneesList = Array<string>;
 export interface MeProjectTrailCapabilities {
+  /** Whether the caller may open or close this Trail by setting status: can_edit and no linked Changes, including Changes the caller cannot see. */
+  can_change_status: boolean;
   can_edit: boolean;
   can_manage_scope: boolean;
 }
@@ -642,9 +618,10 @@ export interface MeProjectTrailChange {
   title: string;
   updated_at: string;
 }
-/** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
+/** Readable, enabled, processing-local Changes: readiness for building Trails; stored summaries for complete and closed Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
 export type MeProjectTrailChangesList = Array<MeProjectTrailChange>;
 export type MeProjectTrailMetadataMap = { [key: string]: unknown | undefined };
+/** Derived lifecycle, as on project Trail responses: from visible Changes, otherwise closed for a dismissed plan and planning for an open one. */
 export type MeProjectTrailPhase = "planning" | "building" | "complete" | "closed";
 export type MeProjectTrailPriority = "urgent" | "high" | "medium" | "low" | "none";
 export type MeTrailProjectProvider = "github" | "entire";
@@ -673,7 +650,7 @@ export interface MeProjectTrail {
   /** Legacy alias for intent */
   body: string;
   capabilities: MeProjectTrailCapabilities;
-  /** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
+  /** Readable, enabled, processing-local Changes: readiness for building Trails; stored summaries for complete and closed Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
   changes: MeProjectTrailChangesList | null;
   closed_at: string | null;
   created_at: string;
@@ -687,10 +664,12 @@ export interface MeProjectTrail {
   metadata: MeProjectTrailMetadataMap;
   metadata_updated_at: string;
   number: number;
+  /** Derived lifecycle, as on project Trail responses: from visible Changes, otherwise closed for a dismissed plan and planning for an open one. */
   phase: MeProjectTrailPhase;
   priority: MeProjectTrailPriority;
   project: MeTrailProject;
   repository_ids: MeProjectTrailRepositoryIdsList | null;
+  /** Stored plan status; only decides phase while the Trail has no Changes, where closed means the plan was dismissed. */
   status: string;
   title: string;
   type: MeProjectTrailType;
@@ -775,28 +754,6 @@ export interface MeSessionsOutputBody {
   timeframe: string;
   updated_at: string;
 }
-export interface ListUserChatTurnsRequest {
-  /** next_cursor from the previous page; omitted for the newest turns. */
-  cursor?: string | undefined;
-  /** Turns per page (default 30, max 100). */
-  per_page?: number | undefined;
-}
-/** Newest first. */
-export type UserChatListOutputBodyTurnsList = Array<UserChatTurnWire>;
-export interface UserChatListOutputBody {
-  /** A URL to the JSON Schema for this object. */
-  _schema?: string | undefined;
-  /** Present when older turns remain. */
-  next_cursor?: string | undefined;
-  /** Newest first. */
-  turns: UserChatListOutputBodyTurnsList | null;
-}
-export interface SendUserChatTurnRequest {
-  /** Required. Reuse it, with the same prompt, to retry a send: the retry returns the turn the first attempt started and starts no other. The same key with a different prompt returns 409. Scoped to the account; it does not expire. */
-  idempotencyKey?: string | undefined;
-  /** The message, at most 8000 characters. */
-  prompt: string;
-}
 export interface UpdateDispatchSetupRequest {
   setupId: string;
   isPinned?: boolean | undefined;
@@ -847,8 +804,8 @@ export const generateDispatch: API.OperationMethod<
   GenerateDispatchError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GenerateDispatchRequest>,
-  output: __S(392, __c12, 8) as any as S.Schema<DispatchDetailWire>,
+  input: __S(256, __c8, 0) as any as S.Schema<GenerateDispatchRequest>,
+  output: __S(296, __c9, 8) as any as S.Schema<DispatchDetailWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -865,8 +822,8 @@ export const getDispatch: API.OperationMethod<
   GetDispatchError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetDispatchRequest>,
-  output: __S(392, __c12, 8) as any as S.Schema<DispatchDetailWire>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetDispatchRequest>,
+  output: __S(296, __c9, 8) as any as S.Schema<DispatchDetailWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -883,8 +840,8 @@ export const getDispatchSetup: API.OperationMethod<
   GetDispatchSetupError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetDispatchSetupRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<DispatchSetupWire>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetDispatchSetupRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DispatchSetupWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -901,8 +858,8 @@ export const getMyActivity: API.OperationMethod<
   GetMyActivityError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetMyActivityRequest>,
-  output: __S(649, __c20, 9) as any as S.Schema<MeActivityOutputBody>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetMyActivityRequest>,
+  output: __S(553, __c17, 9) as any as S.Schema<MeActivityOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -919,32 +876,14 @@ export const getMyRecap: API.OperationMethod<
   GetMyRecapError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetMyRecapRequest>,
-  output: __S(691, __c21, 19) as any as S.Schema<MeRecapOutputBody>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetMyRecapRequest>,
+  output: __S(595, __c18, 19) as any as S.Schema<MeRecapOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMyRecap",
-}));
-
-export type GetUserChatTurnError = EntireOpError;
-/** One chat turn One turn of the signed-in account's private chat. Read it until status is succeeded or failed after sending. A turn of another account is not found. */
-export const getUserChatTurn: API.OperationMethod<
-  GetUserChatTurnRequest,
-  UserChatTurnWire,
-  GetUserChatTurnError,
-  EntireOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetUserChatTurnRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UserChatTurnWire>,
-  errors: [],
-  serviceErrors: EntireServiceErrors,
-  protocol: EntireCellProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUserChatTurn",
 }));
 
 export type ListDispatchSetupRunsError = EntireOpError;
@@ -957,8 +896,8 @@ export const listDispatchSetupRuns: API.PaginatedOperationMethod<
   DispatchSummaryWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(768, __c24, 0) as any as S.Schema<ListDispatchSetupRunsRequest>,
-    output: __S(769, __c24, 1) as any as S.Schema<DispatchRunListOutputBody>,
+    input: __S(608, __c19, 0) as any as S.Schema<ListDispatchSetupRunsRequest>,
+    output: __S(609, __c19, 1) as any as S.Schema<DispatchRunListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -985,8 +924,8 @@ export const listDispatchSetups: API.PaginatedOperationMethod<
   DispatchSetupWire
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(800, __c25, 0) as any as S.Schema<ListDispatchSetupsRequest>,
-    output: __S(802, __c25, 2) as any as S.Schema<DispatchSetupListOutputBody>,
+    input: __S(640, __c20, 0) as any as S.Schema<ListDispatchSetupsRequest>,
+    output: __S(642, __c20, 2) as any as S.Schema<DispatchSetupListOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1011,8 +950,8 @@ export const listMyCheckpoints: API.OperationMethod<
   ListMyCheckpointsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<ListMyCheckpointsRequest>,
-  output: __S(99, __c3, 3) as any as S.Schema<MeCheckpointsOutputBody>,
+  input: __S(672, __c21, 0) as any as S.Schema<ListMyCheckpointsRequest>,
+  output: __S(675, __c21, 3) as any as S.Schema<MeCheckpointsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1029,8 +968,8 @@ export const listMyCommits: API.OperationMethod<
   ListMyCommitsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<ListMyCommitsRequest>,
-  output: __S(133, __c4, 5) as any as S.Schema<MeCommitsOutputBody>,
+  input: __S(96, __c3, 0) as any as S.Schema<ListMyCommitsRequest>,
+  output: __S(101, __c3, 5) as any as S.Schema<MeCommitsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1049,8 +988,8 @@ export const listMyProjectTrails: API.PaginatedOperationMethod<
   MeProjectTrail
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c5, 0) as any as S.Schema<ListMyProjectTrailsRequest>,
-    output: __S(179, __c5, 19) as any as S.Schema<MeProjectTrailsResponse>,
+    input: __S(128, __c4, 0) as any as S.Schema<ListMyProjectTrailsRequest>,
+    output: __S(147, __c4, 19) as any as S.Schema<MeProjectTrailsResponse>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCellProtocol,
@@ -1075,60 +1014,14 @@ export const listMySessions: API.OperationMethod<
   ListMySessionsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ListMySessionsRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<MeSessionsOutputBody>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListMySessionsRequest>,
+  output: __S(195, __c6, 3) as any as S.Schema<MeSessionsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMySessions",
-}));
-
-export type ListUserChatTurnsError = EntireOpError;
-/** The account's chat turns The signed-in account's private chat, newest turn first. Each turn is a prompt and, once generated, the model's reply. A turn still pending well past its generation timeout reads as failed with error_code interrupted. Only accounts the chat is enabled for can see these routes; for anyone else they are not found. */
-export const listUserChatTurns: API.PaginatedOperationMethod<
-  ListUserChatTurnsRequest,
-  UserChatListOutputBody,
-  ListUserChatTurnsError,
-  EntireOpContext,
-  UserChatTurnWire
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(256, __c8, 0) as any as S.Schema<ListUserChatTurnsRequest>,
-    output: __S(258, __c8, 2) as any as S.Schema<UserChatListOutputBody>,
-    errors: [],
-    serviceErrors: EntireServiceErrors,
-    protocol: EntireCellProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListUserChatTurns",
-    pagination: {
-      inputToken: "cursor",
-      outputToken: "next_cursor",
-      items: "turns",
-      pageSize: "per_page",
-    } as const,
-  }),
-  paginateCursor,
-) as any;
-
-export type SendUserChatTurnError = EntireOpError;
-/** Send a chat message Sends a message to the signed-in account's private chat and returns 202 with the pending turn; the reply is generated and stored even if the client disconnects. Idempotency-Key is required: a retry with the same key and prompt returns the turn the first send started, with Idempotency-Replayed: true. One turn is pending at a time (409 while a reply is generated) and an account starts at most 50 turns per 24 hours (429). The reply comes from one model with no tools: no repository, file, network or account access. */
-export const sendUserChatTurn: API.OperationMethod<
-  SendUserChatTurnRequest,
-  UserChatTurnWire,
-  SendUserChatTurnError,
-  EntireOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<SendUserChatTurnRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UserChatTurnWire>,
-  errors: [],
-  serviceErrors: EntireServiceErrors,
-  protocol: EntireCellProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SendUserChatTurn",
 }));
 
 export type UpdateDispatchSetupError = EntireOpError;
@@ -1139,8 +1032,8 @@ export const updateDispatchSetup: API.OperationMethod<
   UpdateDispatchSetupError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<UpdateDispatchSetupRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<DispatchSetupWire>,
+  input: __S(224, __c7, 0) as any as S.Schema<UpdateDispatchSetupRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<DispatchSetupWire>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1185,67 +1078,13 @@ function __c3(j: number): any {
         S.Struct({
           timeframe: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/checkpoints", code: 200 })),
-      ).annotate({ identifier: "ListMyCheckpointsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          additions: S.Number,
-          branch: S.String,
-          checkpoint_id: S.String,
-          commit_author_github_id: S.NullOr(S.Number),
-          commit_body: S.NullOr(S.String),
-          commit_date: S.NullOr(S.String),
-          commit_message: S.NullOr(S.String),
-          commit_sha: S.String,
-          commit_subject: S.NullOr(S.String),
-          dead_session_indices: S.NullOr(__S(448, __c14, 0)),
-          deletions: S.Number,
-          files_changed: S.Number,
-          input_tokens: S.Number,
-          is_private: S.Boolean,
-          output_tokens: S.Number,
-          payload_hydration_state: S.optional(S.String),
-          prompt: S.NullOr(S.String),
-          repo_full_name: S.String,
-          repo_id: S.String,
-          session_count: S.Number,
-          session_ids: S.NullOr(__S(416, __c13, 0)),
-          sessions: S.Unknown,
-          steps: S.Number,
-        }),
-      ).annotate({ identifier: "MeUserCheckpoint" });
-    case 2:
-      return S.Array(__S(97, __c3, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          checkpoints: S.NullOr(__S(98, __c3, 2)),
-          cliRepoEnablePendingAccess: S.Boolean,
-          cliRepoEnabled: S.Boolean,
-          hasCheckpoints: S.Boolean,
-          syncing: S.Boolean,
-          timeframe: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "MeCheckpointsOutputBody" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          timeframe: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/commits", code: 200 })),
       ).annotate({ identifier: "ListMyCommitsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           agent: S.String,
-          agents: S.NullOr(__S(416, __c13, 0)),
+          agents: S.NullOr(__S(320, __c10, 0)),
           checkpoint_id: S.String,
           prompt: S.NullOr(S.String),
           session_count: S.Number,
@@ -1253,13 +1092,13 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "MeCommitCheckpoint" });
     case 2:
-      return S.Array(__S(129, __c4, 1));
+      return S.Array(__S(97, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           additions: S.Number,
           checkpoint_repo_full_name: S.NullOr(S.String),
-          checkpoints: S.NullOr(__S(130, __c4, 2)),
+          checkpoints: S.NullOr(__S(98, __c3, 2)),
           commit_author_avatar_url: S.optional(S.String),
           commit_author_username: S.NullOr(S.String),
           commit_body: S.NullOr(S.String),
@@ -1275,36 +1114,36 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "MeCommit" });
     case 4:
-      return S.Array(__S(131, __c4, 3));
+      return S.Array(__S(99, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          commits: S.NullOr(__S(132, __c4, 4)),
+          commits: S.NullOr(__S(100, __c3, 4)),
           timeframe: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "MeCommitsOutputBody" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          project_id: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          status: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          status_not: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          phase: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          phase_not: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          priority: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          priority_not: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          type: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          type_not: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          author: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          author_not: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          assignee: S.optional(__S(416, __c13, 0).pipe(T.Query())),
-          assignee_not: S.optional(__S(416, __c13, 0).pipe(T.Query())),
+          project_id: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          status: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          status_not: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          phase: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          phase_not: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          priority: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          priority_not: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          type: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          type_not: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          author: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          author_not: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          assignee: S.optional(__S(320, __c10, 0).pipe(T.Query())),
+          assignee_not: S.optional(__S(320, __c10, 0).pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
@@ -1337,16 +1176,16 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "IdentityHandle" });
     case 5:
-      return S.Array(__S(164, __c5, 4));
+      return S.Array(__S(132, __c4, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          agent: S.optional(__S(162, __c5, 2)),
-          automation: S.optional(__S(163, __c5, 3)),
+          agent: S.optional(__S(130, __c4, 2)),
+          automation: S.optional(__S(131, __c4, 3)),
           avatar_url: S.NullOr(S.String),
           display_name: S.NullOr(S.String),
-          handles: S.NullOr(__S(165, __c5, 5)),
+          handles: S.NullOr(__S(133, __c4, 5)),
           kind: S.String,
           run_id: S.optional(S.String),
           username: S.optional(S.String),
@@ -1358,16 +1197,17 @@ function __c5(j: number): any {
           account_id: S.optional(S.String),
           avatar_url: S.optional(S.String),
           display_name: S.String,
-          identity: __S(166, __c5, 6),
+          identity: __S(134, __c4, 6),
           login: S.String,
           username: S.optional(S.String),
         }),
       ).annotate({ identifier: "MeTrailPerson" });
     case 8:
-      return S.Array(__S(167, __c5, 7));
+      return S.Array(__S(135, __c4, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
+          can_change_status: S.Boolean,
           can_edit: S.Boolean,
           can_manage_scope: S.Boolean,
         }),
@@ -1376,7 +1216,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          identity: __S(166, __c5, 6),
+          identity: __S(134, __c4, 6),
           login: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MeProjectTrailChangeAutoMergeEnabledBy" });
@@ -1386,7 +1226,7 @@ function __c5(j: number): any {
           available: S.Boolean,
           enabled: S.Boolean,
           enabled_at: S.NullOr(S.String),
-          enabled_by: __S(170, __c5, 10),
+          enabled_by: __S(138, __c4, 10),
           source: S.NullOr(S.String),
           unavailable_reason: S.NullOr(S.String),
         }),
@@ -1404,13 +1244,13 @@ function __c5(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          auto_merge: __S(171, __c5, 11),
+          auto_merge: __S(139, __c4, 11),
           branch: S.String,
           created_at: S.String,
           has_code_changes: S.Boolean,
           id: S.String,
           last_activity_at: S.String,
-          mergeability: __S(172, __c5, 12),
+          mergeability: __S(140, __c4, 12),
           number: S.Number,
           readiness: S.String,
           ready_for_review: S.Boolean,
@@ -1422,7 +1262,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "MeProjectTrailChange" });
     case 14:
-      return S.Array(__S(173, __c5, 13));
+      return S.Array(__S(141, __c4, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -1438,20 +1278,20 @@ function __c5(j: number): any {
           jurisdiction: S.String,
           name: S.String,
           provider: S.String,
-          reference: __S(175, __c5, 15),
+          reference: __S(143, __c4, 15),
         }),
       ).annotate({ identifier: "MeTrailProject" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          assignee_account_ids: S.NullOr(__S(161, __c5, 1)),
-          assignee_profiles: S.NullOr(__S(168, __c5, 8)),
-          assignees: S.NullOr(__S(416, __c13, 0)),
-          author: S.optional(__S(167, __c5, 7)),
+          assignee_account_ids: S.NullOr(__S(129, __c4, 1)),
+          assignee_profiles: S.NullOr(__S(136, __c4, 8)),
+          assignees: S.NullOr(__S(320, __c10, 0)),
+          author: S.optional(__S(135, __c4, 7)),
           author_account_id: S.String,
           body: S.String,
-          capabilities: __S(169, __c5, 9),
-          changes: S.NullOr(__S(174, __c5, 14)),
+          capabilities: __S(137, __c4, 9),
+          changes: S.NullOr(__S(142, __c4, 14)),
           closed_at: S.NullOr(S.String),
           created_at: S.String,
           id: S.String,
@@ -1459,13 +1299,13 @@ function __c5(j: number): any {
           is_possibly_partial: S.Boolean,
           last_activity_at: S.String,
           last_visited_at: S.NullOr(S.String),
-          metadata: __S(576, __c18, 0),
+          metadata: __S(480, __c15, 0),
           metadata_updated_at: S.String,
           number: S.Number,
           phase: S.String,
           priority: S.String,
-          project: __S(176, __c5, 16),
-          repository_ids: S.NullOr(__S(416, __c13, 0)),
+          project: __S(144, __c4, 16),
+          repository_ids: S.NullOr(__S(320, __c10, 0)),
           status: S.String,
           title: S.String,
           type: S.String,
@@ -1473,32 +1313,32 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "MeProjectTrail" });
     case 18:
-      return S.Array(__S(177, __c5, 17));
+      return S.Array(__S(145, __c4, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(178, __c5, 18)),
+          items: S.NullOr(__S(146, __c4, 18)),
           jurisdiction: S.String,
-          meta: __S(192, __c6, 0),
+          meta: __S(160, __c5, 0),
           next_cursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "MeProjectTrailsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           degraded: S.optional(S.String),
-          partial: S.optional(S.NullOr(__S(416, __c13, 0))),
+          partial: S.optional(S.NullOr(__S(320, __c10, 0))),
           server_time: S.String,
         }),
       ).annotate({ identifier: "Meta" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1507,7 +1347,7 @@ function __c7(j: number): any {
           since: S.optional(S.String.pipe(T.Query())),
           until: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          kind_ne_: S.optional(__S(416, __c13, 0).pipe(T.Query("kind[ne]"))),
+          kind_ne_: S.optional(__S(320, __c10, 0).pipe(T.Query("kind[ne]"))),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/sessions", code: 200 })),
       ).annotate({ identifier: "ListMySessionsRequest" });
     case 1:
@@ -1546,54 +1386,20 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "MeUserSession" });
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          meta: __S(192, __c6, 0),
-          sessions: S.NullOr(__S(226, __c7, 2)),
+          meta: __S(160, __c5, 0),
+          sessions: S.NullOr(__S(194, __c6, 2)),
           timeframe: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "MeSessionsOutputBody" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cursor: S.optional(S.String.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/chat/turns", code: 200 })),
-      ).annotate({ identifier: "ListUserChatTurnsRequest" });
-    case 1:
-      return S.Array(__S(736, __c23, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          next_cursor: S.optional(S.String),
-          turns: S.NullOr(__S(257, __c8, 1)),
-        }),
-      ).annotate({ identifier: "UserChatListOutputBody" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idempotencyKey: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-          prompt: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/api/v1/me/chat/turns", code: 200 })),
-      ).annotate({ identifier: "SendUserChatTurnRequest" });
-  }
-}
-function __c10(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1607,14 +1413,14 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateDispatchSetupRequest" });
   }
 }
-function __c11(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           branches: S.optional(S.Unknown),
-          orgs: S.optional(S.NullOr(__S(416, __c13, 0))),
-          repos: S.optional(S.NullOr(__S(416, __c13, 0))),
+          orgs: S.optional(S.NullOr(__S(320, __c10, 0))),
+          repos: S.optional(S.NullOr(__S(320, __c10, 0))),
           since: S.optional(S.String),
           until: S.optional(S.String),
           voice: S.optional(S.String),
@@ -1622,7 +1428,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GenerateDispatchRequest" });
   }
 }
-function __c12(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1630,31 +1436,31 @@ function __c12(j: number): any {
           branch: S.String,
           checkpointId: S.String,
           createdAt: S.String,
-          labels: S.NullOr(__S(416, __c13, 0)),
+          labels: S.NullOr(__S(320, __c10, 0)),
           source: S.String,
           text: S.String,
         }),
       ).annotate({ identifier: "DispatchBulletWire" });
     case 1:
-      return S.Array(__S(384, __c12, 0));
+      return S.Array(__S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bullets: S.NullOr(__S(385, __c12, 1)),
+          bullets: S.NullOr(__S(289, __c9, 1)),
           label: S.String,
         }),
       ).annotate({ identifier: "DispatchSectionWire" });
     case 3:
-      return S.Array(__S(386, __c12, 2));
+      return S.Array(__S(290, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           fullName: S.String,
-          sections: S.NullOr(__S(387, __c12, 3)),
+          sections: S.NullOr(__S(291, __c9, 3)),
         }),
       ).annotate({ identifier: "DispatchRepoGroupWire" });
     case 5:
-      return S.Array(__S(388, __c12, 4));
+      return S.Array(__S(292, __c9, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1677,42 +1483,42 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          branches: S.NullOr(__S(416, __c13, 0)),
+          branches: S.NullOr(__S(320, __c10, 0)),
           completedAt: S.NullOr(S.String),
-          coveredRepoGithubIds: S.NullOr(__S(448, __c14, 0)),
-          coveredRepoOrigins: S.NullOr(__S(416, __c13, 0)),
-          coveredRepoUlids: S.NullOr(__S(416, __c13, 0)),
-          coveredRepos: S.NullOr(__S(416, __c13, 0)),
+          coveredRepoGithubIds: S.NullOr(__S(352, __c11, 0)),
+          coveredRepoOrigins: S.NullOr(__S(320, __c10, 0)),
+          coveredRepoUlids: S.NullOr(__S(320, __c10, 0)),
+          coveredRepos: S.NullOr(__S(320, __c10, 0)),
           createdAt: S.String,
           errorMessage: S.NullOr(S.String),
           generatedMarkdown: S.String,
           id: S.String,
           isPersisted: S.Boolean,
-          repos: S.NullOr(__S(389, __c12, 5)),
+          repos: S.NullOr(__S(293, __c9, 5)),
           setupId: S.String,
           status: S.String,
           title: S.NullOr(S.String),
-          totals: __S(390, __c12, 6),
+          totals: __S(294, __c9, 6),
           updatedAt: S.String,
           voice: S.NullOr(S.String),
-          window: __S(391, __c12, 7),
+          window: __S(295, __c9, 7),
         }),
       ).annotate({ identifier: "DispatchDetailWire" });
   }
 }
-function __c13(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c14(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c15(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1722,7 +1528,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetDispatchRequest" });
   }
 }
-function __c16(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1732,16 +1538,16 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetDispatchSetupRequest" });
   }
 }
-function __c17(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           completedAt: S.NullOr(S.String),
-          coveredRepoGithubIds: S.NullOr(__S(448, __c14, 0)),
-          coveredRepoOrigins: S.NullOr(__S(416, __c13, 0)),
-          coveredRepoUlids: S.NullOr(__S(416, __c13, 0)),
-          coveredRepos: S.NullOr(__S(416, __c13, 0)),
+          coveredRepoGithubIds: S.NullOr(__S(352, __c11, 0)),
+          coveredRepoOrigins: S.NullOr(__S(320, __c10, 0)),
+          coveredRepoUlids: S.NullOr(__S(320, __c10, 0)),
+          coveredRepos: S.NullOr(__S(320, __c10, 0)),
           createdAt: S.String,
           id: S.String,
           setupId: S.String,
@@ -1755,34 +1561,34 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "DispatchSummaryWire" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(448, __c14, 0));
   }
 }
-function __c18(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c19(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          config: __S(576, __c18, 0),
+          config: __S(480, __c15, 0),
           createdAt: S.String,
           id: S.String,
           isPinned: S.Boolean,
           lastDispatchedAt: S.NullOr(S.String),
           name: S.NullOr(S.String),
-          recentDispatches: S.NullOr(__S(545, __c17, 1)),
+          recentDispatches: S.NullOr(__S(449, __c14, 1)),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "DispatchSetupWire" });
   }
 }
-function __c20(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1813,12 +1619,12 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(641, __c20, 1),
+          agents: __S(545, __c17, 1),
           date: S.String,
         }),
       ).annotate({ identifier: "MeDailyContribution" });
     case 3:
-      return S.Array(__S(642, __c20, 2));
+      return S.Array(__S(546, __c17, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1829,17 +1635,17 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "MeHourlyContribution" });
     case 5:
-      return S.Array(__S(644, __c20, 4));
+      return S.Array(__S(548, __c17, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          agents: __S(641, __c20, 1),
+          agents: __S(545, __c17, 1),
           repo: S.String,
           total: S.Number,
         }),
       ).annotate({ identifier: "MeRepoContribution" });
     case 7:
-      return S.Array(__S(646, __c20, 6));
+      return S.Array(__S(550, __c17, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -1858,16 +1664,16 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          daily_contributions: S.NullOr(__S(643, __c20, 3)),
-          hourly_commit_contributions: S.NullOr(__S(645, __c20, 5)),
-          hourly_contributions: S.NullOr(__S(645, __c20, 5)),
-          repos: S.NullOr(__S(647, __c20, 7)),
-          stats: __S(648, __c20, 8),
+          daily_contributions: S.NullOr(__S(547, __c17, 3)),
+          hourly_commit_contributions: S.NullOr(__S(549, __c17, 5)),
+          hourly_contributions: S.NullOr(__S(549, __c17, 5)),
+          repos: S.NullOr(__S(551, __c17, 7)),
+          stats: __S(552, __c17, 8),
         }),
       ).annotate({ identifier: "MeActivityOutputBody" });
   }
 }
-function __c21(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1887,7 +1693,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "MeLabelCount" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(577, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1896,7 +1702,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "MeMcpCount" });
     case 4:
-      return S.Array(__S(675, __c21, 3));
+      return S.Array(__S(579, __c18, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1905,7 +1711,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "MeSkillCount" });
     case 6:
-      return S.Array(__S(677, __c21, 5));
+      return S.Array(__S(581, __c18, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1922,12 +1728,12 @@ function __c21(j: number): any {
         S.Struct({
           checkpoints: S.Number,
           filesChanged: S.Number,
-          labels: S.NullOr(__S(674, __c21, 2)),
-          mcpServers: S.NullOr(__S(676, __c21, 4)),
+          labels: S.NullOr(__S(578, __c18, 2)),
+          mcpServers: S.NullOr(__S(580, __c18, 4)),
           sessions: S.Number,
-          skills: S.NullOr(__S(678, __c21, 6)),
+          skills: S.NullOr(__S(582, __c18, 6)),
           tokens: S.Number,
-          toolMix: __S(679, __c21, 7),
+          toolMix: __S(583, __c18, 7),
           transcriptTokens: S.Number,
         }),
       ).annotate({ identifier: "MeAgentAggregate" });
@@ -1936,12 +1742,12 @@ function __c21(j: number): any {
         S.Struct({
           agentId: S.String,
           agentLabel: S.String,
-          contributors: __S(680, __c21, 8),
-          me: __S(680, __c21, 8),
+          contributors: __S(584, __c18, 8),
+          me: __S(584, __c18, 8),
         }),
       ).annotate({ identifier: "MeRecapAgentEntry" });
     case 10:
-      return S.Record(S.String, __S(681, __c21, 9));
+      return S.Record(S.String, __S(585, __c18, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -1958,7 +1764,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "MeDailyCount" });
     case 13:
-      return S.Array(__S(684, __c21, 12));
+      return S.Array(__S(588, __c18, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -1986,32 +1792,32 @@ function __c21(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          me: __S(688, __c21, 16),
-          team: __S(688, __c21, 16),
+          me: __S(592, __c18, 16),
+          team: __S(592, __c18, 16),
         }),
       ).annotate({ identifier: "MeRecapSummaryTranscriptsStruct" });
     case 18:
       return S.suspend(() =>
         S.Struct({
           activeDays: S.Number,
-          analysis: __S(686, __c21, 14),
-          me: __S(687, __c21, 15),
+          analysis: __S(590, __c18, 14),
+          me: __S(591, __c18, 15),
           repoCount: S.Number,
-          team: __S(687, __c21, 15),
-          transcripts: __S(689, __c21, 17),
+          team: __S(591, __c18, 15),
+          transcripts: __S(593, __c18, 17),
         }),
       ).annotate({ identifier: "MeRecapSummary" });
     case 19:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          agents: __S(682, __c21, 10),
-          contributors: __S(683, __c21, 11),
-          daily: S.NullOr(__S(685, __c21, 13)),
+          agents: __S(586, __c18, 10),
+          contributors: __S(587, __c18, 11),
+          daily: S.NullOr(__S(589, __c18, 13)),
           repo: S.NullOr(S.String),
-          repos: S.NullOr(__S(416, __c13, 0)),
+          repos: S.NullOr(__S(320, __c10, 0)),
           since: S.String,
-          summary: __S(690, __c21, 18),
+          summary: __S(594, __c18, 18),
           timeframe: S.String,
           until: S.String,
           updated_at: S.String,
@@ -2019,35 +1825,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "MeRecapOutputBody" });
   }
 }
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          turn_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/chat/turns/{turn_id}", code: 200 })),
-      ).annotate({ identifier: "GetUserChatTurnRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          author_id: S.String,
-          completed_at: S.optional(S.String),
-          created_at: S.String,
-          error_code: S.optional(S.String),
-          id: S.String,
-          prompt: S.String,
-          reply: S.optional(S.String),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "UserChatTurnWire" });
-  }
-}
-function __c24(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2067,13 +1845,13 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(545, __c17, 1)),
+          items: S.NullOr(__S(449, __c14, 1)),
           nextPageToken: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DispatchRunListOutputBody" });
   }
 }
-function __c25(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2083,15 +1861,69 @@ function __c25(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/dispatch-setups", code: 200 })),
       ).annotate({ identifier: "ListDispatchSetupsRequest" });
     case 1:
-      return S.Array(__S(608, __c19, 0));
+      return S.Array(__S(512, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: S.NullOr(__S(801, __c25, 1)),
+          items: S.NullOr(__S(641, __c20, 1)),
           nextPageToken: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DispatchSetupListOutputBody" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          timeframe: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/me/checkpoints", code: 200 })),
+      ).annotate({ identifier: "ListMyCheckpointsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          additions: S.Number,
+          branch: S.String,
+          checkpoint_id: S.String,
+          commit_author_github_id: S.NullOr(S.Number),
+          commit_body: S.NullOr(S.String),
+          commit_date: S.NullOr(S.String),
+          commit_message: S.NullOr(S.String),
+          commit_sha: S.String,
+          commit_subject: S.NullOr(S.String),
+          dead_session_indices: S.NullOr(__S(352, __c11, 0)),
+          deletions: S.Number,
+          files_changed: S.Number,
+          input_tokens: S.Number,
+          is_private: S.Boolean,
+          output_tokens: S.Number,
+          payload_hydration_state: S.optional(S.String),
+          prompt: S.NullOr(S.String),
+          repo_full_name: S.String,
+          repo_id: S.String,
+          session_count: S.Number,
+          session_ids: S.NullOr(__S(320, __c10, 0)),
+          sessions: S.Unknown,
+          steps: S.Number,
+        }),
+      ).annotate({ identifier: "MeUserCheckpoint" });
+    case 2:
+      return S.Array(__S(673, __c21, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          checkpoints: S.NullOr(__S(674, __c21, 2)),
+          cliRepoEnablePendingAccess: S.Boolean,
+          cliRepoEnabled: S.Boolean,
+          hasCheckpoints: S.Boolean,
+          syncing: S.Boolean,
+          timeframe: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "MeCheckpointsOutputBody" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

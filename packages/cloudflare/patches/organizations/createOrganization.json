@@ -2,16 +2,6 @@
   "description": "Align organizations#Create with distilled cloudflare/organizations createOrganization",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#CreateOrganization/input/target",
-      "value": "com.cloudflare.organizations#CreateOrganizationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#CreateOrganization/output/target",
-      "value": "com.cloudflare.organizations#CreateOrganizationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.organizations#CreateOrganization/errors",
       "value": [

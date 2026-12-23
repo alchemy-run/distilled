@@ -2,16 +2,6 @@
   "description": "Align ssl#CertificatePacksGet with distilled cloudflare/ssl getCertificatePack",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ssl#GetCertificatePack/input/target",
-      "value": "com.cloudflare.ssl#GetCertificatePackRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ssl#GetCertificatePack/output/target",
-      "value": "com.cloudflare.ssl#GetCertificatePackResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ssl#GetCertificatePack/errors",
       "value": [

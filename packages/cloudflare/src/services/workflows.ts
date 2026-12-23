@@ -20,9 +20,116 @@ export type { CloudflareOpError, CloudflareOpContext };
 
 /** Fallback camelCase->wire mapping for opaque content (mined from the distilled SDK). */
 const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
-  catchBlock: "catch_block",
+  abrLevel: "abr_level",
+  allowedDestinationAddresses: "allowed_destination_addresses",
+  allowedSenderAddresses: "allowed_sender_addresses",
+  appId: "app_id",
+  authorEmail: "author_email",
+  authorId: "author_id",
+  bodyPart: "body_part",
+  bucketName: "bucket_name",
+  bytesRead: "bytes_read",
+  cacheOptions: "cache_options",
+  capnpSchema: "capnp_schema",
+  certId: "cert_id",
+  certificateId: "certificate_id",
   className: "class_name",
+  compatibilityDate: "compatibility_date",
+  compatibilityFlags: "compatibility_flags",
+  contentBase64: "content_base64",
+  contentType: "content_type",
+  cpuMs: "cpu_ms",
   createdOn: "created_on",
+  crossAccountGrant: "cross_account_grant",
+  crossVersionCache: "cross_version_cache",
+  databaseId: "database_id",
+  defaultUsageModel: "default_usage_model",
+  deletedClasses: "deleted_classes",
+  deliveryDelay: "delivery_delay",
+  destinationAddress: "destination_address",
+  destinationConf: "destination_conf",
+  dispatchNamespace: "dispatch_namespace",
+  documentationUrl: "documentation_url",
+  enableTimer: "enable_timer",
+  entryPoint: "entry_point",
+  environmentIsDefault: "environment_is_default",
+  environmentName: "environment_name",
+  errorMessage: "error_message",
+  exchangeUrl: "exchange_url",
+  expiresAt: "expires_at",
+  fromScript: "from_script",
+  greenCompute: "green_compute",
+  hasAssets: "has_assets",
+  hasModules: "has_modules",
+  headSamplingRate: "head_sampling_rate",
+  htmlHandling: "html_handling",
+  indexName: "index_name",
+  instanceName: "instance_name",
+  internalEnv: "internal_env",
+  invocationLogs: "invocation_logs",
+  keepAssets: "keep_assets",
+  keepBindings: "keep_bindings",
+  keyBase64: "key_base64",
+  keyJwk: "key_jwk",
+  lastAnalyzedAt: "last_analyzed_at",
+  lastComplete: "last_complete",
+  lastDeployedFrom: "last_deployed_from",
+  lastError: "last_error",
+  mainModule: "main_module",
+  migrationTag: "migration_tag",
+  minimalMode: "minimal_mode",
+  mitigationTimeout: "mitigation_timeout",
+  modifiedOn: "modified_on",
+  namedHandlers: "named_handlers",
+  namespaceId: "namespace_id",
+  networkId: "network_id",
+  newClasses: "new_classes",
+  newSqliteClasses: "new_sqlite_classes",
+  newTag: "new_tag",
+  notFoundHandling: "not_found_handling",
+  oldName: "old_name",
+  oldTag: "old_tag",
+  perPage: "per_page",
+  placementMode: "placement_mode",
+  placementStatus: "placement_status",
+  previewToken: "preview_token",
+  previewsEnabled: "previews_enabled",
+  propagationPolicy: "propagation_policy",
+  queueName: "queue_name",
+  renamedClasses: "renamed_classes",
+  renamedTo: "renamed_to",
+  resultInfo: "result_info",
+  rowsRead: "rows_read",
+  runWorkerFirst: "run_worker_first",
+  scriptName: "script_name",
+  scriptRuntime: "script_runtime",
+  secretName: "secret_name",
+  serveDirectly: "serve_directly",
+  serviceId: "service_id",
+  serviceName: "service_name",
+  startupTimeMs: "startup_time_ms",
+  storeId: "store_id",
+  streamingTailConsumers: "streaming_tail_consumers",
+  tailConsumers: "tail_consumers",
+  tailUrl: "tail_url",
+  totalCount: "total_count",
+  transferFrom: "transfer_from",
+  transferredClasses: "transferred_classes",
+  transferredTo: "transferred_to",
+  tunnelId: "tunnel_id",
+  usageModel: "usage_model",
+  versionId: "version_id",
+  versionTags: "version_tags",
+  workersAlias: "workers/alias",
+  workersDev: "workers_dev",
+  workersMessage: "workers/message",
+  workersTag: "workers/tag",
+  workersTriggeredBy: "workers/triggered_by",
+  workflowName: "workflow_name",
+  wranglerSessionConfig: "wrangler-session-config",
+  zoneId: "zone_id",
+  zoneName: "zone_name",
+  catchBlock: "catch_block",
   endedOn: "ended_on",
   errorRetention: "error_retention",
   eventType: "event_type",
@@ -31,20 +138,14 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   instanceId: "instance_id",
   instanceRetention: "instance_retention",
   isDeleted: "is_deleted",
-  modifiedOn: "modified_on",
   nextInstance: "next_instance",
-  perPage: "per_page",
-  resultInfo: "result_info",
-  scriptName: "script_name",
   startedOn: "started_on",
   stepCount: "step_count",
   successRetention: "success_retention",
   terminatorRunning: "terminator_running",
-  totalCount: "total_count",
   triggerSource: "trigger_source",
   triggeredOn: "triggered_on",
   tryBlock: "try_block",
-  versionId: "version_id",
   workflowId: "workflow_id",
 };
 
@@ -61,6 +162,23 @@ const TELEMETRY = {
   labels: "cloudflare",
   propagate: "w3c",
 } as const;
+
+export class EventTriggerWorkflowNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<EventTriggerWorkflowNotFound>()("EventTriggerWorkflowNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10200, message: { includes: "workflow.not_found" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InstanceAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -122,6 +240,23 @@ export class InvalidBody
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10002 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class InvalidEventTriggers
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidEventTriggers>()("InvalidEventTriggers", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10002, message: { includes: "workflows.api.error.body" } }],
   )
 {
   declare readonly code: number;
@@ -198,70 +333,48 @@ export class WorkflowNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-export type BulkInstanceRequestBodyItemInstanceRetentionErrorRetention = number | string;
-/** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-export type BulkInstanceRequestBodyItemInstanceRetentionSuccessRetention = number | string;
-export interface BulkInstanceRequestBodyItemInstanceRetention {
-  /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-  errorRetention?: BulkInstanceRequestBodyItemInstanceRetentionErrorRetention | undefined;
-  /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-  successRetention?: BulkInstanceRequestBodyItemInstanceRetentionSuccessRetention | undefined;
-}
-export type BulkInstanceRequestBodyItemLocationHint =
-  | "wnam"
-  | "weur"
-  | "enam"
-  | "eeur"
-  | "apac"
-  | "apac-ne"
-  | "apac-se"
-  | "oc"
-  | "sam"
-  | "afr"
-  | "me";
-export interface BulkInstanceRequestBodyItem {
-  /** The system reserves IDs that consist of the `cf_` prefix and exactly 64 lowercase hexadecimal characters. */
-  instanceId?: string | undefined;
-  instanceRetention?: BulkInstanceRequestBodyItemInstanceRetention | undefined;
-  locationHint?: BulkInstanceRequestBodyItemLocationHint | (string & {}) | undefined;
-  /** JSON-encoded event payload passed into the new instance. */
-  params?: unknown | undefined;
-}
-export type BulkInstanceRequestBodyList = Array<BulkInstanceRequestBodyItem>;
-export interface BulkInstanceRequest {
-  accountId: string;
+export type AddTriggerRequestBodyItemFilterValue = string | number | boolean;
+export type AddTriggerRequestBodyItemFilter = {
+  [key: string]: AddTriggerRequestBodyItemFilterValue | undefined;
+};
+export type AddTriggerRequestBodyItemTargetType = "workflow";
+export interface AddTriggerRequestBodyItemTarget {
+  scriptName: string;
+  type: AddTriggerRequestBodyItemTargetType | (string & {});
   workflowName: string;
-  body: BulkInstanceRequestBodyList;
 }
-export type BulkInstanceResponseBodyItemStatus =
-  | "queued"
-  | "running"
-  | "paused"
-  | "errored"
-  | "terminated"
-  | "complete"
-  | "waitingForPause"
-  | "waiting"
-  | "rollingBack";
-export type BulkInstanceResponseBodyItemTriggerSource =
-  | "unknown"
-  | "api"
-  | "binding"
-  | "event"
-  | "cron";
-export interface BulkInstanceResponseBodyItem {
-  id: string;
-  status: BulkInstanceResponseBodyItemStatus;
-  triggerSource?: BulkInstanceResponseBodyItemTriggerSource | null | undefined;
-  versionId: string;
-  workflowId: string;
+export type AddTriggerRequestBodyItemTargets = Array<AddTriggerRequestBodyItemTarget>;
+export interface AddTriggerRequestBodyItem {
+  filter?: AddTriggerRequestBodyItemFilter | undefined;
+  targets: AddTriggerRequestBodyItemTargets;
+  type: string;
 }
-export type BulkInstanceResponseBodyList = Array<BulkInstanceResponseBodyItem>;
-export interface BulkInstanceResponse {
-  result: BulkInstanceResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
+export type AddTriggerRequestBody = Array<AddTriggerRequestBodyItem>;
+export interface AddTriggerRequest {
+  accountId: string;
+  scriptName: string;
+  body: AddTriggerRequestBody;
+}
+export type AddTriggerResponseTriggerFilterValue = string | number | boolean;
+export type AddTriggerResponseTriggerFilter = {
+  [key: string]: AddTriggerResponseTriggerFilterValue | undefined;
+};
+export type AddTriggerResponseTriggerTargetType = "workflow";
+export interface AddTriggerResponseTriggerTarget {
+  scriptName: string;
+  type: AddTriggerResponseTriggerTargetType;
+  workflowName: string;
+}
+export type AddTriggerResponseTriggerTargets = Array<AddTriggerResponseTriggerTarget>;
+export interface AddTriggerResponseTrigger {
+  filter?: AddTriggerResponseTriggerFilter | null | undefined;
+  targets: AddTriggerResponseTriggerTargets;
+  type: string;
+}
+export type AddTriggerResponseTriggers = Array<AddTriggerResponseTrigger>;
+export interface AddTriggerResponse {
+  scriptName: string;
+  triggers: AddTriggerResponseTriggers;
 }
 /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
 export type CreateInstanceRequestInstanceRetentionErrorRetention = number | string;
@@ -313,17 +426,70 @@ export interface CreateInstanceResponse {
   versionId: string;
   workflowId: string;
 }
-export interface CreateInstanceEventRequest {
+/** Specifies the duration in milliseconds or as a string like '5 minutes'. */
+export type CreateInstanceBatchRequestInstanceRetentionErrorRetention = number | string;
+/** Specifies the duration in milliseconds or as a string like '5 minutes'. */
+export type CreateInstanceBatchRequestInstanceRetentionSuccessRetention = number | string;
+export interface CreateInstanceBatchRequestBodyItemInstanceRetention {
+  /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
+  errorRetention?: CreateInstanceBatchRequestInstanceRetentionErrorRetention | undefined;
+  /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
+  successRetention?: CreateInstanceBatchRequestInstanceRetentionSuccessRetention | undefined;
+}
+export type CreateInstanceBatchRequestBodyItemLocationHint =
+  | "wnam"
+  | "weur"
+  | "enam"
+  | "eeur"
+  | "apac"
+  | "apac-ne"
+  | "apac-se"
+  | "oc"
+  | "sam"
+  | "afr"
+  | "me";
+export interface CreateInstanceBatchRequestBodyItem {
+  /** The system reserves IDs that consist of the `cf_` prefix and exactly 64 lowercase hexadecimal characters. */
+  instanceId?: string | undefined;
+  instanceRetention?: CreateInstanceBatchRequestBodyItemInstanceRetention | undefined;
+  locationHint?: CreateInstanceBatchRequestBodyItemLocationHint | (string & {}) | undefined;
+  /** JSON-encoded event payload passed into the new instance. */
+  params?: unknown | undefined;
+}
+export type CreateInstanceBatchRequestBody = Array<CreateInstanceBatchRequestBodyItem>;
+export interface CreateInstanceBatchRequest {
   accountId: string;
   workflowName: string;
-  /** Instance identifier. User-created instances match `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. */
-  instanceId: string;
-  eventType: string;
+  body: CreateInstanceBatchRequestBody;
 }
-export interface CreateInstanceEventResponse {
-  instanceId: string;
-  /** Accepts ISO 8601 with no timezone offsets and in UTC. */
-  timestamp: string;
+export type CreateInstanceBatchResponseResultItemStatus =
+  | "queued"
+  | "running"
+  | "paused"
+  | "errored"
+  | "terminated"
+  | "complete"
+  | "waitingForPause"
+  | "waiting"
+  | "rollingBack";
+export type CreateInstanceBatchResponseResultItemTriggerSource =
+  | "unknown"
+  | "api"
+  | "binding"
+  | "event"
+  | "cron";
+export interface CreateInstanceBatchResponseResultItem {
+  id: string;
+  status: CreateInstanceBatchResponseResultItemStatus;
+  triggerSource?: CreateInstanceBatchResponseResultItemTriggerSource | null | undefined;
+  versionId: string;
+  workflowId: string;
+}
+export type CreateInstanceBatchResponseResult = Array<CreateInstanceBatchResponseResultItem>;
+export interface CreateInstanceBatchResponse {
+  result: CreateInstanceBatchResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
 export interface DeleteInstanceRequest {
   accountId: string;
@@ -336,25 +502,32 @@ export interface DeleteInstanceResponse {
   /** Accepts ISO 8601 with no timezone offsets and in UTC. */
   timestamp: string;
 }
-export type DeleteInstanceBatchRequestInstancesList = Array<string>;
+export type DeleteInstanceBatchRequestInstances = Array<string>;
 export interface DeleteInstanceBatchRequest {
   accountId: string;
   workflowName: string;
-  instances: DeleteInstanceBatchRequestInstancesList;
+  instances: DeleteInstanceBatchRequestInstances;
 }
 export interface DeleteInstanceBatchResponseDeletedItem {
   id: string;
 }
-export type DeleteInstanceBatchResponseDeletedList = Array<DeleteInstanceBatchResponseDeletedItem>;
-export interface DeleteInstanceBatchResponseErrorsItem {
+export type DeleteInstanceBatchResponseDeleted = Array<DeleteInstanceBatchResponseDeletedItem>;
+export interface DeleteInstanceBatchResponseError {
   code: number;
   id: string;
   message: string;
 }
-export type DeleteInstanceBatchResponseErrorsList = Array<DeleteInstanceBatchResponseErrorsItem>;
+export type DeleteInstanceBatchResponseErrors = Array<DeleteInstanceBatchResponseError>;
 export interface DeleteInstanceBatchResponse {
-  deleted: DeleteInstanceBatchResponseDeletedList;
-  errors: DeleteInstanceBatchResponseErrorsList;
+  deleted: DeleteInstanceBatchResponseDeleted;
+  errors: DeleteInstanceBatchResponseErrors;
+}
+export interface DeleteTriggerRequest {
+  accountId: string;
+  scriptName: string;
+}
+export interface DeleteTriggerResponse {
+  deleted: number;
 }
 export interface DeleteWorkflowRequest {
   accountId: string;
@@ -364,6 +537,40 @@ export type DeleteWorkflowResponseStatus = "ok";
 export interface DeleteWorkflowResponse {
   status: DeleteWorkflowResponseStatus;
   success: boolean | null;
+}
+export type EditInstanceStatusRequestStatus = "pause" | "resume" | "terminate" | "restart";
+export type EditInstanceStatusRequestFromType = "do" | "sleep" | "waitForEvent";
+/** Step to restart from. */
+export interface EditInstanceStatusRequestFrom {
+  count?: number | undefined;
+  name: string;
+  type?: EditInstanceStatusRequestFromType | (string & {}) | undefined;
+}
+export interface EditInstanceStatusRequest {
+  accountId: string;
+  workflowName: string;
+  /** Instance identifier. User-created instances match `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. */
+  instanceId: string;
+  status?: EditInstanceStatusRequestStatus | (string & {}) | undefined;
+  /** Run rollback before terminating. */
+  rollback?: boolean | undefined;
+  /** Step to restart from. */
+  from?: EditInstanceStatusRequestFrom | undefined;
+}
+export type EditInstanceStatusResponseStatus =
+  | "queued"
+  | "running"
+  | "paused"
+  | "errored"
+  | "terminated"
+  | "complete"
+  | "waitingForPause"
+  | "waiting"
+  | "rollingBack";
+export interface EditInstanceStatusResponse {
+  status: EditInstanceStatusResponseStatus;
+  /** Accepts ISO 8601 with no timezone offsets and in UTC. */
+  timestamp: string;
 }
 /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
 export type EditSettingsRequestDefaultRetentionErrorRetention = number | string;
@@ -426,70 +633,69 @@ export type GetInstanceResponseStatus =
   | "waitingForPause"
   | "waiting"
   | "rollingBack";
-export type GetInstanceResponseStepsItemCase0AttemptsItemError = GetInstanceResponseError;
-export interface GetInstanceResponseStepsItemCase0AttemptsItem {
+export type GetInstanceResponseStepAttemptError = GetInstanceResponseError;
+export interface GetInstanceResponseStepAttempt {
   end: string | null;
   error: GetInstanceResponseError | null;
   start: string;
   success: boolean | null;
 }
-export type GetInstanceResponseStepsItemCase0AttemptsList =
-  Array<GetInstanceResponseStepsItemCase0AttemptsItem>;
-export type GetInstanceResponseStepsItemCase0ConfigRetriesBackoff =
+export type GetInstanceResponseStepAttempts = Array<GetInstanceResponseStepAttempt>;
+export type GetInstanceResponseStepAttemptsConfigRetriesBackoff =
   | "constant"
   | "linear"
   | "exponential";
 /** Specifies the delay duration. The value '[dynamic]' means that a user-supplied function computes the delay. */
-export type GetInstanceResponseStepsItemCase0ConfigRetriesDelay = string | number;
-export interface GetInstanceResponseStepsItemCase0ConfigRetries {
-  backoff?: GetInstanceResponseStepsItemCase0ConfigRetriesBackoff | null | undefined;
+export type GetInstanceResponseStepAttemptsConfigRetriesDelay = string | number;
+export interface GetInstanceResponseStepAttemptsConfigRetries {
+  backoff?: GetInstanceResponseStepAttemptsConfigRetriesBackoff | null | undefined;
   /** Specifies the delay duration. The value '[dynamic]' means that a user-supplied function computes the delay. */
-  delay: GetInstanceResponseStepsItemCase0ConfigRetriesDelay;
+  delay: GetInstanceResponseStepAttemptsConfigRetriesDelay;
   limit: number;
 }
 /** When set to 'output', step output is redacted from log and step output responses. */
-export type GetInstanceResponseStepsItemCase0ConfigSensitive = "output";
+export type GetInstanceResponseStepAttemptsConfigSensitive = "output";
 /** Specifies the timeout duration. */
-export type GetInstanceResponseStepsItemCase0ConfigTimeout = string | number;
-export interface GetInstanceResponseStepsItemCase0Config {
-  retries: GetInstanceResponseStepsItemCase0ConfigRetries;
+export type GetInstanceResponseStepAttemptsConfigTimeout = string | number;
+export interface GetInstanceResponseStepAttemptsConfig {
+  retries: GetInstanceResponseStepAttemptsConfigRetries;
   /** When set to 'output', step output is redacted from log and step output responses. */
-  sensitive?: GetInstanceResponseStepsItemCase0ConfigSensitive | null | undefined;
+  sensitive?: GetInstanceResponseStepAttemptsConfigSensitive | null | undefined;
   /** Specifies the timeout duration. */
-  timeout: GetInstanceResponseStepsItemCase0ConfigTimeout;
+  timeout: GetInstanceResponseStepAttemptsConfigTimeout;
 }
-export type GetInstanceResponseStepsItemCase0Type = "step" | "rollback";
-export interface GetInstanceResponseStepsItemCase0 {
-  attempts: GetInstanceResponseStepsItemCase0AttemptsList;
-  config: GetInstanceResponseStepsItemCase0Config;
+export type GetInstanceResponseStepAttemptsType = "step" | "rollback";
+export interface GetInstanceResponseAttempts {
+  attempts: GetInstanceResponseStepAttempts;
+  config: GetInstanceResponseStepAttemptsConfig;
   end: string | null;
   name: string;
   output: string | null;
   start: string;
   success: boolean | null;
-  type: GetInstanceResponseStepsItemCase0Type;
+  type: GetInstanceResponseStepAttemptsType;
 }
-export type GetInstanceResponseStepsItemCase1Error = GetInstanceResponseError;
-export type GetInstanceResponseStepsItemCase1Type = "sleep";
-export interface GetInstanceResponseStepsItemCase1 {
+export type GetInstanceResponseStepSleepError = GetInstanceResponseError;
+export type GetInstanceResponseStepSleepType = "sleep";
+export interface GetInstanceResponseStepSleep {
   end: string;
   error: GetInstanceResponseError | null;
   finished: boolean;
   name: string;
   start: string;
-  type: GetInstanceResponseStepsItemCase1Type;
+  type: GetInstanceResponseStepSleepType;
 }
-export interface GetInstanceResponseStepsItemCase2Trigger {
+export interface GetInstanceResponseStepTerminationTrigger {
   source: string;
 }
-export type GetInstanceResponseStepsItemCase2Type = "termination";
-export interface GetInstanceResponseStepsItemCase2 {
-  trigger: GetInstanceResponseStepsItemCase2Trigger;
-  type: GetInstanceResponseStepsItemCase2Type;
+export type GetInstanceResponseStepTerminationType = "termination";
+export interface GetInstanceResponseStepTermination {
+  trigger: GetInstanceResponseStepTerminationTrigger;
+  type: GetInstanceResponseStepTerminationType;
 }
-export type GetInstanceResponseStepsItemCase3Error = GetInstanceResponseError;
-export type GetInstanceResponseStepsItemCase3Type = "waitForEvent";
-export interface GetInstanceResponseStepsItemCase3 {
+export type GetInstanceResponseStepWaitForEventError = GetInstanceResponseError;
+export type GetInstanceResponseStepWaitForEventType = "waitForEvent";
+export interface GetInstanceResponseStepWaitForEvent {
   end?: string | null | undefined;
   error: GetInstanceResponseError | null;
   eventType?: string | null | undefined;
@@ -497,14 +703,14 @@ export interface GetInstanceResponseStepsItemCase3 {
   name: string;
   output?: string | null | undefined;
   start: string;
-  type: GetInstanceResponseStepsItemCase3Type;
+  type: GetInstanceResponseStepWaitForEventType;
 }
-export type GetInstanceResponseStepsItem =
-  | GetInstanceResponseStepsItemCase0
-  | GetInstanceResponseStepsItemCase1
-  | GetInstanceResponseStepsItemCase2
-  | GetInstanceResponseStepsItemCase3;
-export type GetInstanceResponseStepsList = Array<GetInstanceResponseStepsItem>;
+export type GetInstanceResponseStep =
+  | GetInstanceResponseAttempts
+  | GetInstanceResponseStepSleep
+  | GetInstanceResponseStepTermination
+  | GetInstanceResponseStepWaitForEvent;
+export type GetInstanceResponseSteps = Array<GetInstanceResponseStep>;
 export type GetInstanceResponseTriggerSource = "unknown" | "api" | "binding" | "event" | "cron";
 export interface GetInstanceResponseTrigger {
   source: GetInstanceResponseTriggerSource;
@@ -520,10 +726,52 @@ export interface GetInstanceResponse {
   start: string | null;
   status: GetInstanceResponseStatus;
   stepCount: number;
-  steps: GetInstanceResponseStepsList;
+  steps: GetInstanceResponseSteps;
   success: boolean | null;
   trigger: GetInstanceResponseTrigger;
   versionId: string;
+}
+export interface GetInstanceBatchTerminationStatusRequest {
+  accountId: string;
+  workflowName: string;
+}
+export type GetInstanceBatchTerminationStatusResponseStatus = "running" | "not_running";
+export interface GetInstanceBatchTerminationStatusResponse {
+  status: GetInstanceBatchTerminationStatusResponseStatus;
+}
+export type GetInstanceStepRequestType = "step" | "waitForEvent";
+export interface GetInstanceStepRequest {
+  accountId: string;
+  workflowName: string;
+  /** Instance identifier. User-created instances match `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. */
+  instanceId: string;
+  /** Exact step name from the instance logs response, including the generated counter suffix. */
+  name: string;
+  /** Step type to disambiguate step.do and waitForEvent entries that share the same name. */
+  type: GetInstanceStepRequestType | (string & {});
+  /** Specific attempt number to retrieve output or error for. */
+  attempt?: number | undefined;
+}
+/** Error details when status='errored'; null otherwise. */
+export type GetInstanceStepResponseError = GetInstanceResponseError;
+export type GetInstanceStepResponseStatus =
+  | "queued"
+  | "running"
+  | "paused"
+  | "errored"
+  | "terminated"
+  | "complete"
+  | "waitingForPause"
+  | "waiting"
+  | "rollingBack";
+export interface GetInstanceStepResponse {
+  /** Error details when status='errored'; null otherwise. */
+  error: GetInstanceResponseError | null;
+  /** The event type the step is waiting on, as supplied to step.waitForEvent. Only present when type='waitForEvent'. */
+  eventType?: string | null | undefined;
+  /** Contains the full step output or waitForEvent payload without truncation. Uses '[REDACTED]' for sensitive outputs. Contains a value when status='complete'. May contain a ReadableStream when step.do returns one; the response serves stream outputs as application/octet-stream rather than JSON. */
+  output?: unknown | null | undefined;
+  status: GetInstanceStepResponseStatus;
 }
 export interface GetSettingsRequest {
   accountId: string;
@@ -531,6 +779,31 @@ export interface GetSettingsRequest {
 export type GetSettingsResponseDefaultRetention = EditSettingsResponseDefaultRetention;
 export interface GetSettingsResponse {
   defaultRetention?: EditSettingsResponseDefaultRetention | null | undefined;
+}
+export interface GetTriggerRequest {
+  accountId: string;
+  scriptName: string;
+}
+export type GetTriggerResponseTriggerFilterValue = string | number | boolean;
+export type GetTriggerResponseTriggerFilter = {
+  [key: string]: GetTriggerResponseTriggerFilterValue | undefined;
+};
+export type GetTriggerResponseTriggerTargetType = "workflow";
+export interface GetTriggerResponseTriggerTarget {
+  scriptName: string;
+  type: GetTriggerResponseTriggerTargetType;
+  workflowName: string;
+}
+export type GetTriggerResponseTriggerTargets = Array<GetTriggerResponseTriggerTarget>;
+export interface GetTriggerResponseTrigger {
+  filter?: GetTriggerResponseTriggerFilter | null | undefined;
+  targets: GetTriggerResponseTriggerTargets;
+  type: string;
+}
+export type GetTriggerResponseTriggers = Array<GetTriggerResponseTrigger>;
+export interface GetTriggerResponse {
+  scriptName: string;
+  triggers: GetTriggerResponseTriggers;
 }
 export interface GetVersionRequest {
   accountId: string;
@@ -560,438 +833,432 @@ export interface GetVersionResponse {
   modifiedOn: string;
   workflowId: string;
 }
-export interface GetWorkflowRequest {
+export interface GetVersionDagRequest {
   accountId: string;
   workflowName: string;
+  versionId: string;
 }
-export type GetWorkflowResponseInstancesMap = { [key: string]: number | undefined };
-/** Jurisdiction where instances of this workflow run and store data. Can only be set when the workflow is created and cannot be changed afterwards; omit it to keep the existing jurisdiction. */
-export type WorkflowJurisdiction = "eu" | "fedramp" | "us";
-export interface GetWorkflowResponseSchedulesItem {
-  cron: string;
-  nextInstance: string;
-}
-export type GetWorkflowResponseSchedulesList = Array<GetWorkflowResponseSchedulesItem>;
-export interface GetWorkflowResponse {
+export interface GetVersionDagResponse {
   className: string;
   createdOn: string;
+  dag: unknown | null;
   id: string;
-  instances: GetWorkflowResponseInstancesMap;
-  /** Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed. */
-  jurisdiction?: WorkflowJurisdiction | null | undefined;
   modifiedOn: string;
-  name: string;
-  schedules?: GetWorkflowResponseSchedulesList | null | undefined;
-  /** Whether the bound Worker was deleted, leaving this Workflow inactive. */
-  scriptDeleted?: boolean | null | undefined;
-  scriptName: string;
-  triggeredOn: string | null;
+  workflowId: string;
 }
-export interface GraphVersionRequest {
+export interface GetVersionGraphRequest {
   accountId: string;
   workflowName: string;
   versionId: string;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowFunctionsValueNodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowFunctionsValueType = "function_def";
-export interface GraphVersionResponseGraphWorkflowFunctionsValue {
+export type GetVersionGraphResponseGraphWorkflowFunctionNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowFunctionType = "function_def";
+export interface GetVersionGraphResponseGraphWorkflowFunction {
   name: string;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowFunctionsValueNodesList;
-  type: GraphVersionResponseGraphWorkflowFunctionsValueType;
+  nodes: GetVersionGraphResponseGraphWorkflowFunctionNodes;
+  type: GetVersionGraphResponseGraphWorkflowFunctionType;
 }
-export type GraphVersionResponseGraphWorkflowFunctionsMap = {
-  [key: string]: GraphVersionResponseGraphWorkflowFunctionsValue | undefined;
+export type GetVersionGraphResponseGraphWorkflowFunctions = {
+  [key: string]: GetVersionGraphResponseGraphWorkflowFunction | undefined;
 };
 /** Duration as milliseconds (number) or human-readable string. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase0Duration = number | string;
-export type GraphVersionResponseGraphWorkflowNodesItemCase0Type = "step_sleep";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase0 {
+export type GetVersionGraphResponseGraphWorkflowNodeStepSleepDuration = number | string;
+export type GetVersionGraphResponseGraphWorkflowNodeStepSleepType = "step_sleep";
+export interface GetVersionGraphResponseGraphWorkflowNodeStepSleep {
   /** Duration as milliseconds (number) or human-readable string. */
-  duration: GraphVersionResponseGraphWorkflowNodesItemCase0Duration;
+  duration: GetVersionGraphResponseGraphWorkflowNodeStepSleepDuration;
   name: string;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase0Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeStepSleepType;
 }
 /** Backoff strategy for step retries. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase1ConfigRetriesBackoff =
+export type GetVersionGraphResponseNodeStepDoConfigRetriesBackoff =
   | "constant"
   | "linear"
   | "exponential";
 /** Duration as milliseconds (number) or human-readable string. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase1ConfigRetriesDelay = number | string;
+export type GetVersionGraphResponseWorkflowNodeStepDoConfigRetriesDelay = number | string;
 /** Retry policy for a step. */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase1ConfigRetries {
+export interface GetVersionGraphResponseGraphWorkflowNodeStepDoConfigRetries {
   /** Backoff strategy for step retries. */
-  backoff: GraphVersionResponseGraphWorkflowNodesItemCase1ConfigRetriesBackoff;
+  backoff: GetVersionGraphResponseNodeStepDoConfigRetriesBackoff;
   /** Duration as milliseconds (number) or human-readable string. */
-  delay: GraphVersionResponseGraphWorkflowNodesItemCase1ConfigRetriesDelay;
+  delay: GetVersionGraphResponseWorkflowNodeStepDoConfigRetriesDelay;
   limit: number;
 }
 /** Duration as milliseconds (number) or human-readable string. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase1ConfigTimeout = number | string;
+export type GetVersionGraphResponseGraphWorkflowNodeStepDoConfigTimeout = number | string;
 /** Configuration for a step (retries and timeout). */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase1Config {
+export interface GetVersionGraphResponseGraphWorkflowNodeStepDoConfig {
   /** Retry policy for a step. */
-  retries: GraphVersionResponseGraphWorkflowNodesItemCase1ConfigRetries;
+  retries: GetVersionGraphResponseGraphWorkflowNodeStepDoConfigRetries;
   /** Duration as milliseconds (number) or human-readable string. */
-  timeout: GraphVersionResponseGraphWorkflowNodesItemCase1ConfigTimeout;
+  timeout: GetVersionGraphResponseGraphWorkflowNodeStepDoConfigTimeout;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase1NodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase1Type = "step_do";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase1 {
+export type GetVersionGraphResponseGraphWorkflowNodeStepDoNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeStepDoType = "step_do";
+export interface GetVersionGraphResponseGraphWorkflowNodeStepDo {
   /** Configuration for a step (retries and timeout). */
-  config: GraphVersionResponseGraphWorkflowNodesItemCase1Config;
+  config: GetVersionGraphResponseGraphWorkflowNodeStepDoConfig;
   name: string;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase1NodesList;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeStepDoNodes;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase1Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeStepDoType;
 }
 /** Duration as milliseconds (number) or human-readable string. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase2OptionsTimeout = number | string;
+export type GetVersionGraphResponseNodeStepWaitForEventOptionsTimeout = number | string;
 /** Options for a waitForEvent step. */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase2Options {
+export interface GetVersionGraphResponseWorkflowNodeStepWaitForEventOptions {
   eventType: string;
   /** Duration as milliseconds (number) or human-readable string. */
-  timeout: GraphVersionResponseGraphWorkflowNodesItemCase2OptionsTimeout;
+  timeout: GetVersionGraphResponseNodeStepWaitForEventOptionsTimeout;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase0Type = "unknown";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase0 {
-  type: GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase0Type;
+export type GetVersionGraphResponseStepWaitForEventPayloadUnknownType = "unknown";
+export interface GetVersionGraphResponseNodeStepWaitForEventPayloadUnknown {
+  type: GetVersionGraphResponseStepWaitForEventPayloadUnknownType;
 }
 /** Nested JsonShape fields (recursive structure). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase1FieldsMap = {
+export type GetVersionGraphResponseStepWaitForEventPayloadObjectFields = {
   [key: string]: unknown | undefined;
 };
-export type GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase1Type = "object";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase1 {
+export type GetVersionGraphResponseNodeStepWaitForEventPayloadObjectType = "object";
+export interface GetVersionGraphResponseNodeStepWaitForEventPayloadObject {
   /** Nested JsonShape fields (recursive structure). */
-  fields: GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase1FieldsMap;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase1Type;
+  fields: GetVersionGraphResponseStepWaitForEventPayloadObjectFields;
+  type: GetVersionGraphResponseNodeStepWaitForEventPayloadObjectType;
 }
 /** Shape descriptor for JSON payloads. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase2Payload =
-  | GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase0
-  | GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase1;
-export type GraphVersionResponseGraphWorkflowNodesItemCase2Type = "step_wait_for_event";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase2 {
+export type GetVersionGraphResponseWorkflowNodeStepWaitForEventPayload =
+  | GetVersionGraphResponseNodeStepWaitForEventPayloadUnknown
+  | GetVersionGraphResponseNodeStepWaitForEventPayloadObject;
+export type GetVersionGraphResponseGraphWorkflowNodeStepWaitForEventType = "step_wait_for_event";
+export interface GetVersionGraphResponseGraphWorkflowNodeStepWaitForEvent {
   name: string;
   /** Options for a waitForEvent step. */
-  options: GraphVersionResponseGraphWorkflowNodesItemCase2Options | null;
+  options: GetVersionGraphResponseWorkflowNodeStepWaitForEventOptions | null;
   /** Shape descriptor for JSON payloads. */
-  payload?: GraphVersionResponseGraphWorkflowNodesItemCase2Payload | null | undefined;
+  payload?: GetVersionGraphResponseWorkflowNodeStepWaitForEventPayload | null | undefined;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase2Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeStepWaitForEventType;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase3Type = "step_sleep_until";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase3 {
+export type GetVersionGraphResponseGraphWorkflowNodeStepSleepUntilType = "step_sleep_until";
+export interface GetVersionGraphResponseGraphWorkflowNodeStepSleepUntil {
   name: string;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
   timestamp: string;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase3Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeStepSleepUntilType;
 }
 /** Backoff strategy for step retries. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase4ConfigRetriesBackoff =
+export type GetVersionGraphResponseNodeStepRunnerConfigRetriesBackoff =
   | "constant"
   | "linear"
   | "exponential";
 /** Duration as milliseconds (number) or human-readable string. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase4ConfigRetriesDelay = number | string;
+export type GetVersionGraphResponseNodeStepRunnerConfigRetriesDelay = number | string;
 /** Retry policy for a step. */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase4ConfigRetries {
+export interface GetVersionGraphResponseWorkflowNodeStepRunnerConfigRetries {
   /** Backoff strategy for step retries. */
-  backoff: GraphVersionResponseGraphWorkflowNodesItemCase4ConfigRetriesBackoff;
+  backoff: GetVersionGraphResponseNodeStepRunnerConfigRetriesBackoff;
   /** Duration as milliseconds (number) or human-readable string. */
-  delay: GraphVersionResponseGraphWorkflowNodesItemCase4ConfigRetriesDelay;
+  delay: GetVersionGraphResponseNodeStepRunnerConfigRetriesDelay;
   limit: number;
 }
 /** Duration as milliseconds (number) or human-readable string. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase4ConfigTimeout = number | string;
+export type GetVersionGraphResponseWorkflowNodeStepRunnerConfigTimeout = number | string;
 /** Configuration for a step (retries and timeout). */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase4Config {
+export interface GetVersionGraphResponseGraphWorkflowNodeStepRunnerConfig {
   /** Retry policy for a step. */
-  retries: GraphVersionResponseGraphWorkflowNodesItemCase4ConfigRetries;
+  retries: GetVersionGraphResponseWorkflowNodeStepRunnerConfigRetries;
   /** Duration as milliseconds (number) or human-readable string. */
-  timeout: GraphVersionResponseGraphWorkflowNodesItemCase4ConfigTimeout;
+  timeout: GetVersionGraphResponseWorkflowNodeStepRunnerConfigTimeout;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase4OptionsOutputsList = Array<string>;
+export type GetVersionGraphResponseWorkflowNodeStepRunnerOptionsOutputs = Array<string>;
 /** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase4Options {
+export interface GetVersionGraphResponseGraphWorkflowNodeStepRunnerOptions {
   allowFailure: boolean | null;
   command: string | null;
   image: string | null;
   instanceSize: string | null;
-  outputs: GraphVersionResponseGraphWorkflowNodesItemCase4OptionsOutputsList;
+  outputs: GetVersionGraphResponseWorkflowNodeStepRunnerOptionsOutputs;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase4Type = "step_runner";
+export type GetVersionGraphResponseGraphWorkflowNodeStepRunnerType = "step_runner";
 /** A step.runner() call (managed CI): a shell command run in a container as one durable step. */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase4 {
+export interface GetVersionGraphResponseGraphWorkflowNodeStepRunner {
   /** Configuration for a step (retries and timeout). */
-  config: GraphVersionResponseGraphWorkflowNodesItemCase4Config;
+  config: GetVersionGraphResponseGraphWorkflowNodeStepRunnerConfig;
   name: string;
   /** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). */
-  options: GraphVersionResponseGraphWorkflowNodesItemCase4Options;
+  options: GetVersionGraphResponseGraphWorkflowNodeStepRunnerOptions;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase4Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeStepRunnerType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase5NodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase5Type = "step_dynamic";
+export type GetVersionGraphResponseGraphWorkflowNodeStepDynamicNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeStepDynamicType = "step_dynamic";
 /** A step.dynamic() call (managed CI): runs a workflow bundle in a dynamic Worker. The steps of the child workflow are not known statically, so nodes is empty. */
-export interface GraphVersionResponseGraphWorkflowNodesItemCase5 {
+export interface GetVersionGraphResponseGraphWorkflowNodeStepDynamic {
   entrypoint: string | null;
   isolationKey: string | null;
   name: string;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase5NodesList;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeStepDynamicNodes;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase5Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeStepDynamicType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase6NodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase6Type = "loop";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase6 {
+export type GetVersionGraphResponseGraphWorkflowNodeLoopNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeLoopType = "loop";
+export interface GetVersionGraphResponseGraphWorkflowNodeLoop {
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase6NodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase6Type;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeLoopNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeLoopType;
 }
 /** Parallel execution strategy. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase7Kind =
+export type GetVersionGraphResponseGraphWorkflowNodeParallelKind =
   | "all"
   | "any"
   | "all_settled"
   | "race";
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase7NodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase7Type = "parallel";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase7 {
+export type GetVersionGraphResponseGraphWorkflowNodeParallelNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeParallelType = "parallel";
+export interface GetVersionGraphResponseGraphWorkflowNodeParallel {
   /** Parallel execution strategy. */
-  kind: GraphVersionResponseGraphWorkflowNodesItemCase7Kind;
+  kind: GetVersionGraphResponseGraphWorkflowNodeParallelKind;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase7NodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase7Type;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeParallelNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeParallelType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase8CatchBlockNodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase8CatchBlockType = "block";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase8CatchBlock {
+export type GetVersionGraphResponseGraphWorkflowNodeTryCatchBlockNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeTryCatchBlockType = "block";
+export interface GetVersionGraphResponseGraphWorkflowNodeTryCatchBlock {
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase8CatchBlockNodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase8CatchBlockType;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeTryCatchBlockNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeTryCatchBlockType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase8FinallyBlockNodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase8FinallyBlockType = "block";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase8FinallyBlock {
+export type GetVersionGraphResponseGraphWorkflowNodeTryFinallyBlockNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeTryFinallyBlockType = "block";
+export interface GetVersionGraphResponseGraphWorkflowNodeTryFinallyBlock {
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase8FinallyBlockNodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase8FinallyBlockType;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeTryFinallyBlockNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeTryFinallyBlockType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase8TryBlockNodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase8TryBlockType = "block";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase8TryBlock {
+export type GetVersionGraphResponseGraphWorkflowNodeTryBlockNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeTryBlockType = "block";
+export interface GetVersionGraphResponseGraphWorkflowNodeTryBlock {
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase8TryBlockNodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase8TryBlockType;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeTryBlockNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeTryBlockType;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase8Type = "try";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase8 {
-  catchBlock: GraphVersionResponseGraphWorkflowNodesItemCase8CatchBlock | null;
-  finallyBlock: GraphVersionResponseGraphWorkflowNodesItemCase8FinallyBlock | null;
-  tryBlock: GraphVersionResponseGraphWorkflowNodesItemCase8TryBlock | null;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase8Type;
+export type GetVersionGraphResponseGraphWorkflowNodeTryType = "try";
+export interface GetVersionGraphResponseGraphWorkflowNodeTry {
+  catchBlock: GetVersionGraphResponseGraphWorkflowNodeTryCatchBlock | null;
+  finallyBlock: GetVersionGraphResponseGraphWorkflowNodeTryFinallyBlock | null;
+  tryBlock: GetVersionGraphResponseGraphWorkflowNodeTryBlock | null;
+  type: GetVersionGraphResponseGraphWorkflowNodeTryType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase9NodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase9Type = "block";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase9 {
+export type GetVersionGraphResponseGraphWorkflowNodeBlockNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeBlockType = "block";
+export interface GetVersionGraphResponseGraphWorkflowNodeBlock {
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase9NodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase9Type;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeBlockNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeBlockType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase10BranchesItemNodesList = Array<unknown>;
-export interface GraphVersionResponseGraphWorkflowNodesItemCase10BranchesItem {
+export type GetVersionGraphResponseGraphWorkflowNodeIfBranchNodes = Array<unknown>;
+export interface GetVersionGraphResponseGraphWorkflowNodeIfBranch {
   condition: string | null;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase10BranchesItemNodesList;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeIfBranchNodes;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase10BranchesList =
-  Array<GraphVersionResponseGraphWorkflowNodesItemCase10BranchesItem>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase10Type = "if";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase10 {
-  branches: GraphVersionResponseGraphWorkflowNodesItemCase10BranchesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase10Type;
+export type GetVersionGraphResponseGraphWorkflowNodeIfBranches =
+  Array<GetVersionGraphResponseGraphWorkflowNodeIfBranch>;
+export type GetVersionGraphResponseGraphWorkflowNodeIfType = "if";
+export interface GetVersionGraphResponseGraphWorkflowNodeIf {
+  branches: GetVersionGraphResponseGraphWorkflowNodeIfBranches;
+  type: GetVersionGraphResponseGraphWorkflowNodeIfType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase11BranchesItemNodesList = Array<unknown>;
-export interface GraphVersionResponseGraphWorkflowNodesItemCase11BranchesItem {
+export type GetVersionGraphResponseGraphWorkflowNodeSwitchBranchNodes = Array<unknown>;
+export interface GetVersionGraphResponseGraphWorkflowNodeSwitchBranch {
   condition: string | null;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase11BranchesItemNodesList;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeSwitchBranchNodes;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase11BranchesList =
-  Array<GraphVersionResponseGraphWorkflowNodesItemCase11BranchesItem>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase11Type = "switch";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase11 {
-  branches: GraphVersionResponseGraphWorkflowNodesItemCase11BranchesList;
+export type GetVersionGraphResponseGraphWorkflowNodeSwitchBranches =
+  Array<GetVersionGraphResponseGraphWorkflowNodeSwitchBranch>;
+export type GetVersionGraphResponseGraphWorkflowNodeSwitchType = "switch";
+export interface GetVersionGraphResponseGraphWorkflowNodeSwitch {
+  branches: GetVersionGraphResponseGraphWorkflowNodeSwitchBranches;
   discriminant: string;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase11Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeSwitchType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsValueNodesList =
-  Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsValueType = "function_def";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsValue {
+export type GetVersionGraphResponseGraphWorkflowNodeStartFunctionNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeStartFunctionType = "function_def";
+export interface GetVersionGraphResponseGraphWorkflowNodeStartFunction {
   name: string;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsValueNodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsValueType;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeStartFunctionNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeStartFunctionType;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsMap = {
-  [key: string]: GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsValue | undefined;
+export type GetVersionGraphResponseGraphWorkflowNodeStartFunctions = {
+  [key: string]: GetVersionGraphResponseGraphWorkflowNodeStartFunction | undefined;
 };
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase12NodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase0Type = "unknown";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase0 {
-  type: GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase0Type;
+export type GetVersionGraphResponseGraphWorkflowNodeStartNodes = Array<unknown>;
+export type GetVersionGraphResponseWorkflowNodeStartPayloadUnknownType = "unknown";
+export interface GetVersionGraphResponseGraphWorkflowNodeStartPayloadUnknown {
+  type: GetVersionGraphResponseWorkflowNodeStartPayloadUnknownType;
 }
 /** Nested JsonShape fields (recursive structure). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase1FieldsMap = {
+export type GetVersionGraphResponseWorkflowNodeStartPayloadObjectFields = {
   [key: string]: unknown | undefined;
 };
-export type GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase1Type = "object";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase1 {
+export type GetVersionGraphResponseWorkflowNodeStartPayloadObjectType = "object";
+export interface GetVersionGraphResponseGraphWorkflowNodeStartPayloadObject {
   /** Nested JsonShape fields (recursive structure). */
-  fields: GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase1FieldsMap;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase1Type;
+  fields: GetVersionGraphResponseWorkflowNodeStartPayloadObjectFields;
+  type: GetVersionGraphResponseWorkflowNodeStartPayloadObjectType;
 }
 /** Shape descriptor for JSON payloads. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase12Payload =
-  | GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase0
-  | GraphVersionResponseGraphWorkflowNodesItemCase12PayloadCase1;
-export type GraphVersionResponseGraphWorkflowNodesItemCase12Type = "start";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase12 {
+export type GetVersionGraphResponseGraphWorkflowNodeStartPayload =
+  | GetVersionGraphResponseGraphWorkflowNodeStartPayloadUnknown
+  | GetVersionGraphResponseGraphWorkflowNodeStartPayloadObject;
+export type GetVersionGraphResponseGraphWorkflowNodeStartType = "start";
+export interface GetVersionGraphResponseGraphWorkflowNodeStart {
   className: string;
-  functions: GraphVersionResponseGraphWorkflowNodesItemCase12FunctionsMap;
+  functions: GetVersionGraphResponseGraphWorkflowNodeStartFunctions;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase12NodesList;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeStartNodes;
   /** Shape descriptor for JSON payloads. */
-  payload?: GraphVersionResponseGraphWorkflowNodesItemCase12Payload | null | undefined;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase12Type;
+  payload?: GetVersionGraphResponseGraphWorkflowNodeStartPayload | null | undefined;
+  type: GetVersionGraphResponseGraphWorkflowNodeStartType;
 }
-export type GraphVersionResponseGraphWorkflowNodesItemCase13Type = "function_call";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase13 {
+export type GetVersionGraphResponseGraphWorkflowNodeFunctionCallType = "function_call";
+export interface GetVersionGraphResponseGraphWorkflowNodeFunctionCall {
   name: string;
   resolves?: number | null | undefined;
   starts?: number | null | undefined;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase13Type;
+  type: GetVersionGraphResponseGraphWorkflowNodeFunctionCallType;
 }
 /** Child nodes (recursive). */
-export type GraphVersionResponseGraphWorkflowNodesItemCase14NodesList = Array<unknown>;
-export type GraphVersionResponseGraphWorkflowNodesItemCase14Type = "function_def";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase14 {
+export type GetVersionGraphResponseGraphWorkflowNodeFunctionDefNodes = Array<unknown>;
+export type GetVersionGraphResponseGraphWorkflowNodeFunctionDefType = "function_def";
+export interface GetVersionGraphResponseGraphWorkflowNodeFunctionDef {
   name: string;
   /** Child nodes (recursive). */
-  nodes: GraphVersionResponseGraphWorkflowNodesItemCase14NodesList;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase14Type;
+  nodes: GetVersionGraphResponseGraphWorkflowNodeFunctionDefNodes;
+  type: GetVersionGraphResponseGraphWorkflowNodeFunctionDefType;
 }
 /** Break or return from a loop. */
-export type GraphVersionResponseGraphWorkflowNodesItemCase15Kind = "break" | "return";
-export type GraphVersionResponseGraphWorkflowNodesItemCase15Type = "break";
-export interface GraphVersionResponseGraphWorkflowNodesItemCase15 {
+export type GetVersionGraphResponseGraphWorkflowNodeBreakKind = "break" | "return";
+export type GetVersionGraphResponseGraphWorkflowNodeBreakType = "break";
+export interface GetVersionGraphResponseGraphWorkflowNodeBreak {
   /** Break or return from a loop. */
-  kind: GraphVersionResponseGraphWorkflowNodesItemCase15Kind;
-  type: GraphVersionResponseGraphWorkflowNodesItemCase15Type;
+  kind: GetVersionGraphResponseGraphWorkflowNodeBreakKind;
+  type: GetVersionGraphResponseGraphWorkflowNodeBreakType;
 }
-export type GraphVersionResponseGraphWorkflowNodesItem =
-  | GraphVersionResponseGraphWorkflowNodesItemCase0
-  | GraphVersionResponseGraphWorkflowNodesItemCase1
-  | GraphVersionResponseGraphWorkflowNodesItemCase2
-  | GraphVersionResponseGraphWorkflowNodesItemCase3
-  | GraphVersionResponseGraphWorkflowNodesItemCase4
-  | GraphVersionResponseGraphWorkflowNodesItemCase5
-  | GraphVersionResponseGraphWorkflowNodesItemCase6
-  | GraphVersionResponseGraphWorkflowNodesItemCase7
-  | GraphVersionResponseGraphWorkflowNodesItemCase8
-  | GraphVersionResponseGraphWorkflowNodesItemCase9
-  | GraphVersionResponseGraphWorkflowNodesItemCase10
-  | GraphVersionResponseGraphWorkflowNodesItemCase11
-  | GraphVersionResponseGraphWorkflowNodesItemCase12
-  | GraphVersionResponseGraphWorkflowNodesItemCase13
-  | GraphVersionResponseGraphWorkflowNodesItemCase14
-  | GraphVersionResponseGraphWorkflowNodesItemCase15;
-export type GraphVersionResponseGraphWorkflowNodesList =
-  Array<GraphVersionResponseGraphWorkflowNodesItem>;
-export type GraphVersionResponseGraphWorkflowPayloadCase0Type = "unknown";
-export interface GraphVersionResponseGraphWorkflowPayloadCase0 {
-  type: GraphVersionResponseGraphWorkflowPayloadCase0Type;
+export type GetVersionGraphResponseGraphWorkflowNode =
+  | GetVersionGraphResponseGraphWorkflowNodeStepSleep
+  | GetVersionGraphResponseGraphWorkflowNodeStepDo
+  | GetVersionGraphResponseGraphWorkflowNodeStepWaitForEvent
+  | GetVersionGraphResponseGraphWorkflowNodeStepSleepUntil
+  | GetVersionGraphResponseGraphWorkflowNodeStepRunner
+  | GetVersionGraphResponseGraphWorkflowNodeStepDynamic
+  | GetVersionGraphResponseGraphWorkflowNodeLoop
+  | GetVersionGraphResponseGraphWorkflowNodeParallel
+  | GetVersionGraphResponseGraphWorkflowNodeTry
+  | GetVersionGraphResponseGraphWorkflowNodeBlock
+  | GetVersionGraphResponseGraphWorkflowNodeIf
+  | GetVersionGraphResponseGraphWorkflowNodeSwitch
+  | GetVersionGraphResponseGraphWorkflowNodeStart
+  | GetVersionGraphResponseGraphWorkflowNodeFunctionCall
+  | GetVersionGraphResponseGraphWorkflowNodeFunctionDef
+  | GetVersionGraphResponseGraphWorkflowNodeBreak;
+export type GetVersionGraphResponseGraphWorkflowNodes =
+  Array<GetVersionGraphResponseGraphWorkflowNode>;
+export type GetVersionGraphResponseGraphWorkflowPayloadUnknownType = "unknown";
+export interface GetVersionGraphResponseGraphWorkflowPayloadUnknown {
+  type: GetVersionGraphResponseGraphWorkflowPayloadUnknownType;
 }
 /** Nested JsonShape fields (recursive structure). */
-export type GraphVersionResponseGraphWorkflowPayloadCase1FieldsMap = {
+export type GetVersionGraphResponseGraphWorkflowPayloadObjectFields = {
   [key: string]: unknown | undefined;
 };
-export type GraphVersionResponseGraphWorkflowPayloadCase1Type = "object";
-export interface GraphVersionResponseGraphWorkflowPayloadCase1 {
+export type GetVersionGraphResponseGraphWorkflowPayloadObjectType = "object";
+export interface GetVersionGraphResponseGraphWorkflowPayloadObject {
   /** Nested JsonShape fields (recursive structure). */
-  fields: GraphVersionResponseGraphWorkflowPayloadCase1FieldsMap;
-  type: GraphVersionResponseGraphWorkflowPayloadCase1Type;
+  fields: GetVersionGraphResponseGraphWorkflowPayloadObjectFields;
+  type: GetVersionGraphResponseGraphWorkflowPayloadObjectType;
 }
 /** Shape descriptor for JSON payloads. */
-export type GraphVersionResponseGraphWorkflowPayload =
-  | GraphVersionResponseGraphWorkflowPayloadCase0
-  | GraphVersionResponseGraphWorkflowPayloadCase1;
+export type GetVersionGraphResponseGraphWorkflowPayload =
+  | GetVersionGraphResponseGraphWorkflowPayloadUnknown
+  | GetVersionGraphResponseGraphWorkflowPayloadObject;
 /** A parsed workflow entrypoint with its step graph. */
-export interface GraphVersionResponseGraphWorkflow {
+export interface GetVersionGraphResponseGraphWorkflow {
   className: string;
-  functions: GraphVersionResponseGraphWorkflowFunctionsMap;
-  nodes: GraphVersionResponseGraphWorkflowNodesList;
+  functions: GetVersionGraphResponseGraphWorkflowFunctions;
+  nodes: GetVersionGraphResponseGraphWorkflowNodes;
   /** Shape descriptor for JSON payloads. */
-  payload?: GraphVersionResponseGraphWorkflowPayload | null | undefined;
+  payload?: GetVersionGraphResponseGraphWorkflowPayload | null | undefined;
 }
 /** Versioned workflow graph payload. */
-export interface GraphVersionResponseGraph {
+export interface GetVersionGraphResponseGraph {
   version: number;
   /** A parsed workflow entrypoint with its step graph. */
-  workflow: GraphVersionResponseGraphWorkflow;
+  workflow: GetVersionGraphResponseGraphWorkflow;
 }
-export interface GraphVersionResponse {
+export interface GetVersionGraphResponse {
   className: string;
   createdOn: string;
   /** Versioned workflow graph payload. */
-  graph: GraphVersionResponseGraph | null;
+  graph: GetVersionGraphResponseGraph | null;
   id: string;
   modifiedOn: string;
   workflowId: string;
 }
-export interface InstancesBatchTerminationStatusRequest {
+export interface GetWorkflowRequest {
   accountId: string;
   workflowName: string;
 }
-export type InstancesBatchTerminationStatusResponseStatus = "running" | "not_running";
-export interface InstancesBatchTerminationStatusResponse {
-  status: InstancesBatchTerminationStatusResponseStatus;
+export type GetWorkflowResponseInstances = { [key: string]: number | undefined };
+/** Jurisdiction where instances of this workflow run and store data. Can only be set when the workflow is created and cannot be changed afterwards; omit it to keep the existing jurisdiction. */
+export type WorkflowJurisdiction = "eu" | "fedramp" | "us";
+export interface GetWorkflowResponseSchedule {
+  cron: string;
+  nextInstance: string;
 }
-export interface InstancesSubscribeTokenRequest {
-  accountId: string;
-  workflowName: string;
-  /** Instance identifier. User-created instances match `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. */
-  instanceId: string;
-}
-export interface InstancesSubscribeTokenResponse {
-  token: string | Redacted.Redacted<string>;
-  websocketUrl: string;
+export type GetWorkflowResponseSchedules = Array<GetWorkflowResponseSchedule>;
+export interface GetWorkflowResponse {
+  className: string;
+  createdOn: string;
+  id: string;
+  instances: GetWorkflowResponseInstances;
+  /** Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed. */
+  jurisdiction?: WorkflowJurisdiction | null | undefined;
+  modifiedOn: string;
+  name: string;
+  schedules?: GetWorkflowResponseSchedules | null | undefined;
+  /** Whether the bound Worker was deleted, leaving this Workflow inactive. */
+  scriptDeleted?: boolean | null | undefined;
+  scriptName: string;
+  triggeredOn: string | null;
 }
 export type ListInstancesRequestDirection = "asc" | "desc";
 export type ListInstancesRequestStatus =
@@ -1020,7 +1287,7 @@ export interface ListInstancesRequest {
   /** Accepts ISO 8601 with no timezone offsets and in UTC. */
   dateEnd?: string | undefined;
 }
-export type ListInstancesResponseBodyItemStatus =
+export type ListInstancesResponseResultItemStatus =
   | "queued"
   | "running"
   | "paused"
@@ -1030,26 +1297,26 @@ export type ListInstancesResponseBodyItemStatus =
   | "waitingForPause"
   | "waiting"
   | "rollingBack";
-export type ListInstancesResponseBodyItemTriggerSource =
+export type ListInstancesResponseResultItemTriggerSource =
   | "unknown"
   | "api"
   | "binding"
   | "event"
   | "cron";
-export interface ListInstancesResponseBodyItem {
+export interface ListInstancesResponseResultItem {
   createdOn: string;
   endedOn: string | null;
   id: string;
   modifiedOn: string;
   startedOn: string | null;
-  status: ListInstancesResponseBodyItemStatus;
-  triggerSource?: ListInstancesResponseBodyItemTriggerSource | null | undefined;
+  status: ListInstancesResponseResultItemStatus;
+  triggerSource?: ListInstancesResponseResultItemTriggerSource | null | undefined;
   versionId: string;
   workflowId: string;
 }
-export type ListInstancesResponseBodyList = Array<ListInstancesResponseBodyItem>;
+export type ListInstancesResponseResult = Array<ListInstancesResponseResultItem>;
 export interface ListInstancesResponse {
-  result: ListInstancesResponseBodyList;
+  result: ListInstancesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1059,12 +1326,12 @@ export interface ListVersionsRequest {
   perPage?: number | undefined;
   page?: number | undefined;
 }
-export type ListVersionsResponseBodyItemConcurrency = GetVersionResponseConcurrency;
-export type ListVersionsResponseBodyItemDefaultRetention = EditSettingsResponseDefaultRetention;
+export type ListVersionsResponseResultItemConcurrency = GetVersionResponseConcurrency;
+export type ListVersionsResponseResultItemDefaultRetention = EditSettingsResponseDefaultRetention;
 /** The programming language of the workflow implementation. */
-export type ListVersionsResponseBodyItemLanguage = "javascript" | "python";
-export type ListVersionsResponseBodyItemLimits = GetVersionResponseLimits;
-export interface ListVersionsResponseBodyItem {
+export type ListVersionsResponseResultItemLanguage = "javascript" | "python";
+export type ListVersionsResponseResultItemLimits = GetVersionResponseLimits;
+export interface ListVersionsResponseResultItem {
   className: string;
   concurrency?: GetVersionResponseConcurrency | null | undefined;
   createdOn: string;
@@ -1072,14 +1339,14 @@ export interface ListVersionsResponseBodyItem {
   hasDag: boolean;
   id: string;
   /** The programming language of the workflow implementation. */
-  language: ListVersionsResponseBodyItemLanguage;
+  language: ListVersionsResponseResultItemLanguage;
   limits?: GetVersionResponseLimits | null | undefined;
   modifiedOn: string;
   workflowId: string;
 }
-export type ListVersionsResponseBodyList = Array<ListVersionsResponseBodyItem>;
+export type ListVersionsResponseResult = Array<ListVersionsResponseResultItem>;
 export interface ListVersionsResponse {
-  result: ListVersionsResponseBodyList;
+  result: ListVersionsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1090,100 +1357,142 @@ export interface ListWorkflowsRequest {
   /** Allows filtering workflows` name. */
   search?: string | undefined;
 }
-export type ListWorkflowsResponseBodyItemInstancesMap = { [key: string]: number | undefined };
-export type ListWorkflowsResponseBodyItemSchedulesItem = GetWorkflowResponseSchedulesItem;
-export type ListWorkflowsResponseBodyItemSchedulesList = Array<GetWorkflowResponseSchedulesItem>;
-export interface ListWorkflowsResponseBodyItem {
+export type ListWorkflowsResponseResultItemInstances = { [key: string]: number | undefined };
+export type ListWorkflowsResponseResultItemSchedule = GetWorkflowResponseSchedule;
+export type ListWorkflowsResponseResultItemSchedules = Array<GetWorkflowResponseSchedule>;
+export interface ListWorkflowsResponseResultItem {
   className: string;
   createdOn: string;
   id: string;
-  instances: ListWorkflowsResponseBodyItemInstancesMap;
+  instances: ListWorkflowsResponseResultItemInstances;
   /** Jurisdiction where instances of this workflow run and store data. Set when the workflow is created and cannot be changed. */
   jurisdiction?: WorkflowJurisdiction | null | undefined;
   modifiedOn: string;
   name: string;
-  schedules?: ListWorkflowsResponseBodyItemSchedulesList | null | undefined;
+  schedules?: ListWorkflowsResponseResultItemSchedules | null | undefined;
   /** Whether the bound Worker was deleted, leaving this Workflow inactive. */
   scriptDeleted?: boolean | null | undefined;
   scriptName: string;
   triggeredOn: string | null;
 }
-export type ListWorkflowsResponseBodyList = Array<ListWorkflowsResponseBodyItem>;
+export type ListWorkflowsResponseResult = Array<ListWorkflowsResponseResultItem>;
 export interface ListWorkflowsResponse {
-  result: ListWorkflowsResponseBodyList;
+  result: ListWorkflowsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type PatchInstanceStatusRequestStatus = "pause" | "resume" | "terminate" | "restart";
-export type PatchInstanceStatusRequestFromType = "do" | "sleep" | "waitForEvent";
-/** Step to restart from. */
-export interface PatchInstanceStatusRequestFrom {
-  count?: number | undefined;
-  name: string;
-  type?: PatchInstanceStatusRequestFromType | (string & {}) | undefined;
+export type ReplaceTriggerRequestBodyItemFilterValue = string | number | boolean;
+export type ReplaceTriggerRequestBodyItemFilter = {
+  [key: string]: ReplaceTriggerRequestBodyItemFilterValue | undefined;
+};
+export type ReplaceTriggerRequestBodyItemTargetType = "workflow";
+export interface ReplaceTriggerRequestBodyItemTarget {
+  scriptName: string;
+  type: ReplaceTriggerRequestBodyItemTargetType | (string & {});
+  workflowName: string;
 }
-export interface PatchInstanceStatusRequest {
+export type ReplaceTriggerRequestBodyItemTargets = Array<ReplaceTriggerRequestBodyItemTarget>;
+export interface ReplaceTriggerRequestBodyItem {
+  filter?: ReplaceTriggerRequestBodyItemFilter | undefined;
+  targets: ReplaceTriggerRequestBodyItemTargets;
+  type: string;
+}
+export type ReplaceTriggerRequestBody = Array<ReplaceTriggerRequestBodyItem>;
+export interface ReplaceTriggerRequest {
+  accountId: string;
+  scriptName: string;
+  body: ReplaceTriggerRequestBody;
+}
+export type ReplaceTriggerResponseTriggerFilterValue = string | number | boolean;
+export type ReplaceTriggerResponseTriggerFilter = {
+  [key: string]: ReplaceTriggerResponseTriggerFilterValue | undefined;
+};
+export type ReplaceTriggerResponseTriggerTargetType = "workflow";
+export interface ReplaceTriggerResponseTriggerTarget {
+  scriptName: string;
+  type: ReplaceTriggerResponseTriggerTargetType;
+  workflowName: string;
+}
+export type ReplaceTriggerResponseTriggerTargets = Array<ReplaceTriggerResponseTriggerTarget>;
+export interface ReplaceTriggerResponseTrigger {
+  filter?: ReplaceTriggerResponseTriggerFilter | null | undefined;
+  targets: ReplaceTriggerResponseTriggerTargets;
+  type: string;
+}
+export type ReplaceTriggerResponseTriggers = Array<ReplaceTriggerResponseTrigger>;
+export interface ReplaceTriggerResponse {
+  scriptName: string;
+  triggers: ReplaceTriggerResponseTriggers;
+}
+export interface SendInstanceEventRequest {
   accountId: string;
   workflowName: string;
   /** Instance identifier. User-created instances match `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. */
   instanceId: string;
-  status?: PatchInstanceStatusRequestStatus | (string & {}) | undefined;
-  /** Run rollback before terminating. */
-  rollback?: boolean | undefined;
-  /** Step to restart from. */
-  from?: PatchInstanceStatusRequestFrom | undefined;
+  eventType: string;
 }
-export type PatchInstanceStatusResponseStatus =
-  | "queued"
-  | "running"
-  | "paused"
-  | "errored"
-  | "terminated"
-  | "complete"
-  | "waitingForPause"
-  | "waiting"
-  | "rollingBack";
-export interface PatchInstanceStatusResponse {
-  status: PatchInstanceStatusResponseStatus;
+export interface SendInstanceEventResponse {
+  instanceId: string;
   /** Accepts ISO 8601 with no timezone offsets and in UTC. */
   timestamp: string;
 }
-export interface PutWorkflowRequestConcurrency {
+export interface SubscribeInstanceTokenRequest {
+  accountId: string;
+  workflowName: string;
+  /** Instance identifier. User-created instances match `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. */
+  instanceId: string;
+}
+export interface SubscribeInstanceTokenResponse {
+  token: Redacted.Redacted<string>;
+  websocketUrl: string;
+}
+export type TerminateInstanceBatchRequestBody = Array<string>;
+export interface TerminateInstanceBatchRequest {
+  accountId: string;
+  workflowName: string;
+  body: TerminateInstanceBatchRequestBody;
+}
+export type TerminateInstanceBatchResponseStatus = "ok" | "already_running";
+export interface TerminateInstanceBatchResponse {
+  instancesTerminated: number;
+  status: TerminateInstanceBatchResponseStatus;
+}
+export interface UpdateWorkflowRequestConcurrency {
   /** Maximum number of instances of this workflow that can run concurrently. Additional instances are queued and started as running instances complete. Must not exceed the account concurrency limit. */
   limit?: number | undefined;
 }
 /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-export type PutWorkflowRequestDefaultRetentionErrorRetention = number | string;
+export type UpdateWorkflowRequestDefaultRetentionErrorRetention = number | string;
 /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-export type PutWorkflowRequestDefaultRetentionSuccessRetention = number | string;
+export type UpdateWorkflowRequestDefaultRetentionSuccessRetention = number | string;
 /** Default retention applied to instances of this version when they do not set their own retention. */
-export interface PutWorkflowRequestDefaultRetention {
+export interface UpdateWorkflowRequestDefaultRetention {
   /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-  errorRetention?: PutWorkflowRequestDefaultRetentionErrorRetention | undefined;
+  errorRetention?: UpdateWorkflowRequestDefaultRetentionErrorRetention | undefined;
   /** Specifies the duration in milliseconds or as a string like '5 minutes'. */
-  successRetention?: PutWorkflowRequestDefaultRetentionSuccessRetention | undefined;
+  successRetention?: UpdateWorkflowRequestDefaultRetentionSuccessRetention | undefined;
 }
-export interface PutWorkflowRequestLimits {
+export interface UpdateWorkflowRequestLimits {
   steps?: number | undefined;
 }
-export interface PutWorkflowRequestSchedulesItem {
+export interface UpdateWorkflowRequestSchedule {
   cron: string;
 }
-export type PutWorkflowRequestSchedulesList = Array<PutWorkflowRequestSchedulesItem>;
-export interface PutWorkflowRequest {
+export type UpdateWorkflowRequestSchedules = Array<UpdateWorkflowRequestSchedule>;
+export interface UpdateWorkflowRequest {
   accountId: string;
   workflowName: string;
   className: string;
-  concurrency?: PutWorkflowRequestConcurrency | undefined;
+  concurrency?: UpdateWorkflowRequestConcurrency | undefined;
   /** Default retention applied to instances of this version when they do not set their own retention. */
-  defaultRetention?: PutWorkflowRequestDefaultRetention | undefined;
+  defaultRetention?: UpdateWorkflowRequestDefaultRetention | undefined;
   /** Jurisdiction where instances of this workflow run and store data. Can only be set when the workflow is created and cannot be changed afterwards; omit it to keep the existing jurisdiction. */
   jurisdiction?: WorkflowJurisdiction | (string & {}) | undefined;
-  limits?: PutWorkflowRequestLimits | undefined;
-  schedules?: PutWorkflowRequestSchedulesList | undefined;
+  limits?: UpdateWorkflowRequestLimits | undefined;
+  schedules?: UpdateWorkflowRequestSchedules | undefined;
   scriptName: string;
 }
-export interface PutWorkflowResponse {
+export interface UpdateWorkflowResponse {
   className: string;
   createdOn: string;
   id: string;
@@ -1197,91 +1506,23 @@ export interface PutWorkflowResponse {
   triggeredOn: string | null;
   versionId: string;
 }
-export type StepInstanceRequestType = "step" | "waitForEvent";
-export interface StepInstanceRequest {
-  accountId: string;
-  workflowName: string;
-  /** Instance identifier. User-created instances match `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression. */
-  instanceId: string;
-  /** Exact step name from the instance logs response, including the generated counter suffix. */
-  name: string;
-  /** Step type to disambiguate step.do and waitForEvent entries that share the same name. */
-  type: StepInstanceRequestType | (string & {});
-  /** Specific attempt number to retrieve output or error for. */
-  attempt?: number | undefined;
-}
-/** Error details when status='errored'; null otherwise. */
-export type StepInstanceResponseError = GetInstanceResponseError;
-export type StepInstanceResponseStatus =
-  | "queued"
-  | "running"
-  | "paused"
-  | "errored"
-  | "terminated"
-  | "complete"
-  | "waitingForPause"
-  | "waiting"
-  | "rollingBack";
-export interface StepInstanceResponse {
-  /** Error details when status='errored'; null otherwise. */
-  error: GetInstanceResponseError | null;
-  /** The event type the step is waiting on, as supplied to step.waitForEvent. Only present when type='waitForEvent'. */
-  eventType?: string | null | undefined;
-  /** Contains the full step output or waitForEvent payload without truncation. Uses '[REDACTED]' for sensitive outputs. Contains a value when status='complete'. May contain a ReadableStream when step.do returns one; the response serves stream outputs as application/octet-stream rather than JSON. */
-  output?: unknown | null | undefined;
-  status: StepInstanceResponseStatus;
-}
-export type TerminateInstanceBatchRequestBodyList = Array<string>;
-export interface TerminateInstanceBatchRequest {
-  accountId: string;
-  workflowName: string;
-  body: TerminateInstanceBatchRequestBodyList;
-}
-export type TerminateInstanceBatchResponseStatus = "ok" | "already_running";
-export interface TerminateInstanceBatchResponse {
-  instancesTerminated: number;
-  status: TerminateInstanceBatchResponseStatus;
-}
-export interface VersionsDagRequest {
-  accountId: string;
-  workflowName: string;
-  versionId: string;
-}
-export interface VersionsDagResponse {
-  className: string;
-  createdOn: string;
-  dag: unknown | null;
-  id: string;
-  modifiedOn: string;
-  workflowId: string;
-}
-export type BulkInstanceError =
-  | WorkflowNotFound
-  | InstanceAlreadyExists
-  | InvalidRoute
-  | InvalidBody
-  | CloudflareOpError;
-/** Batch create new Workflow instances Creates multiple workflow instances in a single batch operation. */
-export const bulkInstance: API.PaginatedOperationMethod<
-  BulkInstanceRequest,
-  BulkInstanceResponse,
-  BulkInstanceError,
-  CloudflareOpContext,
-  BulkInstanceResponseBodyItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(898, __c28, 2) as any as S.Schema<BulkInstanceRequest>,
-    output: __S(901, __c28, 5) as any as S.Schema<BulkInstanceResponse>,
-    errors: [WorkflowNotFound, InstanceAlreadyExists, InvalidRoute, InvalidBody],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "BulkInstance",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
+export type AddTriggerError = CloudflareOpError;
+/** Add script triggers Adds event trigger declarations without removing existing declarations owned by the script. */
+export const addTrigger: API.OperationMethod<
+  AddTriggerRequest,
+  AddTriggerResponse,
+  AddTriggerError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AddTriggerRequest>,
+  output: __S(38, __c1, 6) as any as S.Schema<AddTriggerResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddTrigger",
+}));
 
 export type CreateInstanceError =
   | WorkflowNotFound
@@ -1297,8 +1538,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<CreateInstanceResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(97, __c3, 1) as any as S.Schema<CreateInstanceResponse>,
   errors: [
     WorkflowNotFound,
     InstanceAlreadyExists,
@@ -1313,28 +1554,33 @@ export const createInstance: API.OperationMethod<
   span: "CreateInstance",
 }));
 
-export type CreateInstanceEventError =
+export type CreateInstanceBatchError =
   | WorkflowNotFound
+  | InstanceAlreadyExists
   | InvalidRoute
-  | InstanceNotFound
   | InvalidBody
   | CloudflareOpError;
-/** Send event to instance Sends an event to a running workflow instance to trigger state transitions. */
-export const createInstanceEvent: API.OperationMethod<
-  CreateInstanceEventRequest,
-  CreateInstanceEventResponse,
-  CreateInstanceEventError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateInstanceEventRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<CreateInstanceEventResponse>,
-  errors: [WorkflowNotFound, InvalidRoute, InstanceNotFound, InvalidBody],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateInstanceEvent",
-}));
+/** Batch create new Workflow instances Creates multiple workflow instances in a single batch operation. */
+export const createInstanceBatch: API.PaginatedOperationMethod<
+  CreateInstanceBatchRequest,
+  CreateInstanceBatchResponse,
+  CreateInstanceBatchError,
+  CloudflareOpContext,
+  CreateInstanceBatchResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(194, __c6, 2) as any as S.Schema<CreateInstanceBatchRequest>,
+    output: __S(197, __c6, 5) as any as S.Schema<CreateInstanceBatchResponse>,
+    errors: [WorkflowNotFound, InstanceAlreadyExists, InvalidRoute, InvalidBody],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "CreateInstanceBatch",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type DeleteInstanceError = CloudflareOpError;
 /** Delete a workflow instance Deletes a workflow instance and its stored state. */
@@ -1344,8 +1590,8 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteInstanceResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<DeleteInstanceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<DeleteInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1362,14 +1608,32 @@ export const deleteInstanceBatch: API.OperationMethod<
   DeleteInstanceBatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<DeleteInstanceBatchRequest>,
-  output: __S(101, __c3, 5) as any as S.Schema<DeleteInstanceBatchResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<DeleteInstanceBatchRequest>,
+  output: __S(293, __c9, 5) as any as S.Schema<DeleteInstanceBatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteInstanceBatch",
+}));
+
+export type DeleteTriggerError = CloudflareOpError;
+/** Delete script triggers Deletes all event trigger declarations owned by a Worker script. */
+export const deleteTrigger: API.OperationMethod<
+  DeleteTriggerRequest,
+  DeleteTriggerResponse,
+  DeleteTriggerError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c11, 0) as any as S.Schema<DeleteTriggerRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<DeleteTriggerResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteTrigger",
 }));
 
 export type DeleteWorkflowError = WorkflowNotFound | InvalidRoute | CloudflareOpError;
@@ -1380,14 +1644,44 @@ export const deleteWorkflow: API.OperationMethod<
   DeleteWorkflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<DeleteWorkflowRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<DeleteWorkflowResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<DeleteWorkflowRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<DeleteWorkflowResponse>,
   errors: [WorkflowNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteWorkflow",
+}));
+
+export type EditInstanceStatusError =
+  | WorkflowNotFound
+  | InvalidRoute
+  | InstanceNotFound
+  | InstanceCannotTerminate
+  | WorkflowInternalError
+  | CloudflareOpError;
+/** Change status of instance Changes the execution status of a workflow instance (e.g., pause, resume, terminate). */
+export const editInstanceStatus: API.OperationMethod<
+  EditInstanceStatusRequest,
+  EditInstanceStatusResponse,
+  EditInstanceStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(417, __c13, 1) as any as S.Schema<EditInstanceStatusRequest>,
+  output: __S(418, __c13, 2) as any as S.Schema<EditInstanceStatusResponse>,
+  errors: [
+    WorkflowNotFound,
+    InvalidRoute,
+    InstanceNotFound,
+    InstanceCannotTerminate,
+    WorkflowInternalError,
+  ],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditInstanceStatus",
 }));
 
 export type EditSettingsError = CloudflareOpError;
@@ -1398,8 +1692,8 @@ export const editSettings: API.OperationMethod<
   EditSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<EditSettingsRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<EditSettingsResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<EditSettingsRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<EditSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1421,14 +1715,50 @@ export const getInstance: API.OperationMethod<
   GetInstanceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetInstanceRequest>,
-  output: __S(304, __c9, 16) as any as S.Schema<GetInstanceResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetInstanceRequest>,
+  output: __S(560, __c17, 16) as any as S.Schema<GetInstanceResponse>,
   errors: [WorkflowNotFound, InvalidRoute, InstanceNotFound, WorkflowInternalError],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstance",
+}));
+
+export type GetInstanceBatchTerminationStatusError = CloudflareOpError;
+/** Get status of the job responsible for terminate all instances of a workflow Gets the status of a bulk workflow instance termination job. */
+export const getInstanceBatchTerminationStatus: API.OperationMethod<
+  GetInstanceBatchTerminationStatusRequest,
+  GetInstanceBatchTerminationStatusResponse,
+  GetInstanceBatchTerminationStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c19, 0) as any as S.Schema<GetInstanceBatchTerminationStatusRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<GetInstanceBatchTerminationStatusResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceBatchTerminationStatus",
+}));
+
+export type GetInstanceStepError = CloudflareOpError;
+/** Get full step output from instance Retrieves the full, untruncated output for a specific step on a workflow instance. Returns a flat status-shaped JSON body with step `status` ('running' | 'waiting' | 'complete' | 'errored'), `error` (nullable), and `output` (the step value, or null while running/waiting/errored). When the step returned a ReadableStream from step.do, the response is served as 'application/octet-stream' with the raw bytes as the body instead of JSON. A `status='running'` response with non-null `error` indicates the step is currently retrying after a prior attempt failed. */
+export const getInstanceStep: API.OperationMethod<
+  GetInstanceStepRequest,
+  GetInstanceStepResponse,
+  GetInstanceStepError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<GetInstanceStepRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<GetInstanceStepResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceStep",
 }));
 
 export type GetSettingsError = CloudflareOpError;
@@ -1439,14 +1769,32 @@ export const getSettings: API.OperationMethod<
   GetSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetSettingsRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<GetSettingsResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(480, __c15, 0) as any as S.Schema<GetSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSettings",
+}));
+
+export type GetTriggerError = CloudflareOpError;
+/** Get script triggers Returns the event trigger declarations owned by a Worker script. */
+export const getTrigger: API.OperationMethod<
+  GetTriggerRequest,
+  GetTriggerResponse,
+  GetTriggerError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c22, 0) as any as S.Schema<GetTriggerRequest>,
+  output: __S(38, __c1, 6) as any as S.Schema<GetTriggerResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTrigger",
 }));
 
 export type GetVersionError = WorkflowNotFound | InvalidRoute | VersionNotFound | CloudflareOpError;
@@ -1457,14 +1805,50 @@ export const getVersion: API.OperationMethod<
   GetVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetVersionRequest>,
-  output: __S(385, __c12, 1) as any as S.Schema<GetVersionResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetVersionRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetVersionResponse>,
   errors: [WorkflowNotFound, InvalidRoute, VersionNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVersion",
+}));
+
+export type GetVersionDagError = CloudflareOpError;
+/** Get Workflow version dag Retrieves the directed acyclic graph (DAG) representation of a workflow version. */
+export const getVersionDag: API.OperationMethod<
+  GetVersionDagRequest,
+  GetVersionDagResponse,
+  GetVersionDagError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(800, __c25, 0) as any as S.Schema<GetVersionDagRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<GetVersionDagResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVersionDag",
+}));
+
+export type GetVersionGraphError = CloudflareOpError;
+/** Get Workflow version graph Retrieves the graph visualization of a workflow version. */
+export const getVersionGraph: API.OperationMethod<
+  GetVersionGraphRequest,
+  GetVersionGraphResponse,
+  GetVersionGraphError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(832, __c26, 0) as any as S.Schema<GetVersionGraphRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<GetVersionGraphResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetVersionGraph",
 }));
 
 export type GetWorkflowError = WorkflowNotFound | InvalidRoute | CloudflareOpError;
@@ -1475,68 +1859,14 @@ export const getWorkflow: API.OperationMethod<
   GetWorkflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetWorkflowRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<GetWorkflowResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetWorkflowRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<GetWorkflowResponse>,
   errors: [WorkflowNotFound, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetWorkflow",
-}));
-
-export type GraphVersionError = CloudflareOpError;
-/** Get Workflow version graph Retrieves the graph visualization of a workflow version. */
-export const graphVersion: API.OperationMethod<
-  GraphVersionRequest,
-  GraphVersionResponse,
-  GraphVersionError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GraphVersionRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<GraphVersionResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GraphVersion",
-}));
-
-export type InstancesBatchTerminationStatusError = CloudflareOpError;
-/** Get status of the job responsible for terminate all instances of a workflow Gets the status of a bulk workflow instance termination job. */
-export const instancesBatchTerminationStatus: API.OperationMethod<
-  InstancesBatchTerminationStatusRequest,
-  InstancesBatchTerminationStatusResponse,
-  InstancesBatchTerminationStatusError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<InstancesBatchTerminationStatusRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<InstancesBatchTerminationStatusResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "InstancesBatchTerminationStatus",
-}));
-
-export type InstancesSubscribeTokenError = CloudflareOpError;
-/** Create a workflow instance event subscription token Creates a short-lived token for connecting to the workflow instance event WebSocket. */
-export const instancesSubscribeToken: API.OperationMethod<
-  InstancesSubscribeTokenRequest,
-  InstancesSubscribeTokenResponse,
-  InstancesSubscribeTokenError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<InstancesSubscribeTokenRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<InstancesSubscribeTokenResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "InstancesSubscribeToken",
 }));
 
 export type ListInstancesError =
@@ -1551,11 +1881,11 @@ export const listInstances: API.PaginatedOperationMethod<
   ListInstancesResponse,
   ListInstancesError,
   CloudflareOpContext,
-  ListInstancesResponseBodyItem
+  ListInstancesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c20, 0) as any as S.Schema<ListInstancesRequest>,
-    output: __S(643, __c20, 3) as any as S.Schema<ListInstancesResponse>,
+    input: __S(960, __c30, 0) as any as S.Schema<ListInstancesRequest>,
+    output: __S(963, __c30, 3) as any as S.Schema<ListInstancesResponse>,
     errors: [WorkflowNotFound, WorkflowInternalError, InvalidRoute, InvalidBody],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1580,11 +1910,11 @@ export const listVersions: API.PaginatedOperationMethod<
   ListVersionsResponse,
   ListVersionsError,
   CloudflareOpContext,
-  ListVersionsResponseBodyItem
+  ListVersionsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListVersionsRequest>,
-    output: __S(675, __c21, 3) as any as S.Schema<ListVersionsResponse>,
+    input: __S(992, __c31, 0) as any as S.Schema<ListVersionsRequest>,
+    output: __S(995, __c31, 3) as any as S.Schema<ListVersionsResponse>,
     errors: [WorkflowNotFound, InvalidRoute],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1609,11 +1939,11 @@ export const listWorkflows: API.PaginatedOperationMethod<
   ListWorkflowsResponse,
   ListWorkflowsError,
   CloudflareOpContext,
-  ListWorkflowsResponseBodyItem
+  ListWorkflowsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c22, 0) as any as S.Schema<ListWorkflowsRequest>,
-    output: __S(707, __c22, 3) as any as S.Schema<ListWorkflowsResponse>,
+    input: __S(1024, __c32, 0) as any as S.Schema<ListWorkflowsRequest>,
+    output: __S(1027, __c32, 3) as any as S.Schema<ListWorkflowsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1631,70 +1961,66 @@ export const listWorkflows: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchInstanceStatusError =
+export type ReplaceTriggerError =
+  | EventTriggerWorkflowNotFound
+  | InvalidEventTriggers
+  | CloudflareOpError;
+/** Replace script triggers Replaces all event trigger declarations owned by a Worker script. */
+export const replaceTrigger: API.OperationMethod<
+  ReplaceTriggerRequest,
+  ReplaceTriggerResponse,
+  ReplaceTriggerError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1056, __c33, 0) as any as S.Schema<ReplaceTriggerRequest>,
+  output: __S(38, __c1, 6) as any as S.Schema<ReplaceTriggerResponse>,
+  errors: [EventTriggerWorkflowNotFound, InvalidEventTriggers],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReplaceTrigger",
+}));
+
+export type SendInstanceEventError =
   | WorkflowNotFound
   | InvalidRoute
   | InstanceNotFound
-  | InstanceCannotTerminate
-  | WorkflowInternalError
+  | InvalidBody
   | CloudflareOpError;
-/** Change status of instance Changes the execution status of a workflow instance (e.g., pause, resume, terminate). */
-export const patchInstanceStatus: API.OperationMethod<
-  PatchInstanceStatusRequest,
-  PatchInstanceStatusResponse,
-  PatchInstanceStatusError,
+/** Send event to instance Sends an event to a running workflow instance to trigger state transitions. */
+export const sendInstanceEvent: API.OperationMethod<
+  SendInstanceEventRequest,
+  SendInstanceEventResponse,
+  SendInstanceEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(737, __c23, 1) as any as S.Schema<PatchInstanceStatusRequest>,
-  output: __S(738, __c23, 2) as any as S.Schema<PatchInstanceStatusResponse>,
-  errors: [
-    WorkflowNotFound,
-    InvalidRoute,
-    InstanceNotFound,
-    InstanceCannotTerminate,
-    WorkflowInternalError,
-  ],
+  input: __S(1088, __c34, 0) as any as S.Schema<SendInstanceEventRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<SendInstanceEventResponse>,
+  errors: [WorkflowNotFound, InvalidRoute, InstanceNotFound, InvalidBody],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchInstanceStatus",
+  span: "SendInstanceEvent",
 }));
 
-export type PutWorkflowError = WorkflowInternalError | InvalidRoute | CloudflareOpError;
-/** Create/modify Workflow Creates a new workflow or updates an existing workflow definition. */
-export const putWorkflow: API.OperationMethod<
-  PutWorkflowRequest,
-  PutWorkflowResponse,
-  PutWorkflowError,
+export type SubscribeInstanceTokenError = CloudflareOpError;
+/** Create a workflow instance event subscription token Creates a short-lived token for connecting to the workflow instance event WebSocket. */
+export const subscribeInstanceToken: API.OperationMethod<
+  SubscribeInstanceTokenRequest,
+  SubscribeInstanceTokenResponse,
+  SubscribeInstanceTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(772, __c24, 4) as any as S.Schema<PutWorkflowRequest>,
-  output: __S(773, __c24, 5) as any as S.Schema<PutWorkflowResponse>,
-  errors: [WorkflowInternalError, InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutWorkflow",
-}));
-
-export type StepInstanceError = CloudflareOpError;
-/** Get full step output from instance Retrieves the full, untruncated output for a specific step on a workflow instance. Returns a flat status-shaped JSON body with step `status` ('running' | 'waiting' | 'complete' | 'errored'), `error` (nullable), and `output` (the step value, or null while running/waiting/errored). When the step returned a ReadableStream from step.do, the response is served as 'application/octet-stream' with the raw bytes as the body instead of JSON. A `status='running'` response with non-null `error` indicates the step is currently retrying after a prior attempt failed. */
-export const stepInstance: API.OperationMethod<
-  StepInstanceRequest,
-  StepInstanceResponse,
-  StepInstanceError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<StepInstanceRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<StepInstanceResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<SubscribeInstanceTokenRequest>,
+  output: __S(1121, __c35, 1) as any as S.Schema<SubscribeInstanceTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "StepInstance",
+  span: "SubscribeInstanceToken",
 }));
 
 export type TerminateInstanceBatchError = CloudflareOpError;
@@ -1705,8 +2031,8 @@ export const terminateInstanceBatch: API.OperationMethod<
   TerminateInstanceBatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<TerminateInstanceBatchRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<TerminateInstanceBatchResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<TerminateInstanceBatchRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<TerminateInstanceBatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1715,22 +2041,22 @@ export const terminateInstanceBatch: API.OperationMethod<
   span: "TerminateInstanceBatch",
 }));
 
-export type VersionsDagError = CloudflareOpError;
-/** Get Workflow version dag Retrieves the directed acyclic graph (DAG) representation of a workflow version. */
-export const versionsDag: API.OperationMethod<
-  VersionsDagRequest,
-  VersionsDagResponse,
-  VersionsDagError,
+export type UpdateWorkflowError = WorkflowInternalError | InvalidRoute | CloudflareOpError;
+/** Create/modify Workflow Creates a new workflow or updates an existing workflow definition. */
+export const updateWorkflow: API.OperationMethod<
+  UpdateWorkflowRequest,
+  UpdateWorkflowResponse,
+  UpdateWorkflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<VersionsDagRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<VersionsDagResponse>,
-  errors: [],
+  input: __S(1188, __c37, 4) as any as S.Schema<UpdateWorkflowRequest>,
+  output: __S(1189, __c37, 5) as any as S.Schema<UpdateWorkflowResponse>,
+  errors: [WorkflowInternalError, InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "VersionsDag",
+  span: "UpdateWorkflow",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1740,33 +2066,170 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-          instanceId: S.String.pipe(T.Label("instance_id")),
-          eventType: S.String.pipe(T.Label("event_type")),
+          scriptName: S.String.pipe(T.Label("script_name")),
+          body: __S(65, __c2, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/events/{event_type}",
+              method: "PATCH",
+              uri: "/accounts/{account_id}/triggers/{script_name}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateInstanceEventRequest" });
+      ).annotate({ identifier: "AddTriggerRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Union([S.String, S.Number, S.Boolean]);
+    case 1:
+      return S.Record(S.String, __S(32, __c1, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          instanceId: S.String,
-          timestamp: S.String,
+          scriptName: S.String.pipe(T.Body("script_name")),
+          type: S.String,
+          workflowName: S.String.pipe(T.Body("workflow_name")),
+        }),
+      ).annotate({ identifier: "AddTriggerRequestBodyItemTarget" });
+    case 3:
+      return S.Array(__S(34, __c1, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(S.NullOr(__S(33, __c1, 1))),
+          targets: __S(35, __c1, 3),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AddTriggerResponseTrigger" });
+    case 5:
+      return S.Array(__S(36, __c1, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          scriptName: S.String.pipe(T.Body("script_name")),
+          triggers: __S(37, __c1, 5),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateInstanceEventResponse" });
+      ).annotate({ identifier: "AddTriggerResponse" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(__S(33, __c1, 1)),
+          targets: __S(35, __c1, 3),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "AddTriggerRequestBodyItem" });
+    case 1:
+      return S.Array(__S(64, __c2, 0));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+          instanceId: S.optional(S.String.pipe(T.Body("instance_id"))),
+          instanceRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("instance_retention"))),
+          locationHint: S.optional(S.String.pipe(T.Body("location_hint"))),
+          params: S.optional(S.Unknown),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateInstanceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          status: S.String,
+          triggerSource: S.optional(S.NullOr(S.String).pipe(T.Body("trigger_source"))),
+          versionId: S.String.pipe(T.Body("version_id")),
+          workflowId: S.String.pipe(T.Body("workflow_id")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateInstanceResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Number, S.String]);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          errorRetention: S.optional(__S(128, __c4, 0).pipe(T.Body("error_retention"))),
+          successRetention: S.optional(__S(128, __c4, 0).pipe(T.Body("success_retention"))),
+        }),
+      ).annotate({ identifier: "CreateInstanceRequestInstanceRetention" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceId: S.optional(S.String.pipe(T.Body("instance_id"))),
+          instanceRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("instance_retention"))),
+          locationHint: S.optional(S.String.pipe(T.Body("location_hint"))),
+          params: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateInstanceBatchRequestBodyItem" });
+    case 1:
+      return S.Array(__S(192, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+          body: __S(193, __c6, 1).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/batch",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateInstanceBatchRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          status: S.String,
+          triggerSource: S.optional(S.NullOr(S.String).pipe(T.Body("trigger_source"))),
+          versionId: S.String.pipe(T.Body("version_id")),
+          workflowId: S.String.pipe(T.Body("workflow_id")),
+        }),
+      ).annotate({ identifier: "CreateInstanceBatchResponseResultItem" });
+    case 4:
+      return S.Array(__S(195, __c6, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(196, __c6, 4).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateInstanceBatchResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1786,14 +2249,25 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteInstanceRequest" });
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceId: S.String,
+          timestamp: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteInstanceResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
-          instances: __S(128, __c4, 0),
+          instances: __S(320, __c10, 0),
         })
           .pipe(
             T.Http({
@@ -1811,7 +2285,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "DeleteInstanceBatchResponseDeletedItem" });
     case 2:
-      return S.Array(__S(97, __c3, 1));
+      return S.Array(__S(289, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1819,25 +2293,50 @@ function __c3(j: number): any {
           id: S.String,
           message: S.String,
         }),
-      ).annotate({ identifier: "DeleteInstanceBatchResponseErrorsItem" });
+      ).annotate({ identifier: "DeleteInstanceBatchResponseError" });
     case 4:
-      return S.Array(__S(99, __c3, 3));
+      return S.Array(__S(291, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          deleted: __S(98, __c3, 2),
-          errors: __S(100, __c3, 4),
+          deleted: __S(290, __c9, 2),
+          errors: __S(292, __c9, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteInstanceBatchResponse" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          scriptName: S.String.pipe(T.Label("script_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/triggers/{script_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteTriggerRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteTriggerResponse" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1863,13 +2362,51 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteWorkflowResponse" });
   }
 }
-function __c6(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          name: S.String,
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "EditInstanceStatusRequestFrom" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+          instanceId: S.String.pipe(T.Label("instance_id")),
+          status: S.optional(S.String),
+          rollback: S.optional(S.Boolean),
+          from: S.optional(__S(416, __c13, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/status",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditInstanceStatusRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          timestamp: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditInstanceStatusResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          defaultRetention: S.optional(__S(960, __c30, 0).pipe(T.Body("default_retention"))),
+          defaultRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("default_retention"))),
         })
           .pipe(
             T.Http({
@@ -1882,19 +2419,19 @@ function __c6(j: number): any {
       ).annotate({ identifier: "EditSettingsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           defaultRetention: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("default_retention")),
+            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("default_retention")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditSettingsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1905,7 +2442,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "EditSettingsResponseDefaultRetention" });
   }
 }
-function __c9(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1930,7 +2467,7 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          error: S.NullOr(__S(320, __c10, 0)),
+          error: S.NullOr(__S(576, __c18, 0)),
           outcome: S.String,
         }),
       ).annotate({ identifier: "GetInstanceResponseRollback" });
@@ -1945,34 +2482,34 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.NullOr(S.String),
-          error: S.NullOr(__S(320, __c10, 0)),
+          error: S.NullOr(__S(576, __c18, 0)),
           start: S.String,
           success: S.NullOr(S.Boolean),
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase0AttemptsItem" });
+      ).annotate({ identifier: "GetInstanceResponseStepAttempt" });
     case 5:
-      return S.Array(__S(292, __c9, 4));
+      return S.Array(__S(548, __c17, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           backoff: S.optional(S.NullOr(S.String)),
-          delay: __S(289, __c9, 1),
+          delay: __S(545, __c17, 1),
           limit: S.Number,
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase0ConfigRetries" });
+      ).annotate({ identifier: "GetInstanceResponseStepAttemptsConfigRetries" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          retries: __S(294, __c9, 6),
+          retries: __S(550, __c17, 6),
           sensitive: S.optional(S.NullOr(S.String)),
-          timeout: __S(289, __c9, 1),
+          timeout: __S(545, __c17, 1),
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase0Config" });
+      ).annotate({ identifier: "GetInstanceResponseStepAttemptsConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          attempts: __S(293, __c9, 5),
-          config: __S(295, __c9, 7),
+          attempts: __S(549, __c17, 5),
+          config: __S(551, __c17, 7),
           end: S.NullOr(S.String),
           name: S.String,
           output: S.NullOr(S.String),
@@ -1980,36 +2517,36 @@ function __c9(j: number): any {
           success: S.NullOr(S.Boolean),
           type: S.String,
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase0" });
+      ).annotate({ identifier: "GetInstanceResponseAttempts" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           end: S.String,
-          error: S.NullOr(__S(320, __c10, 0)),
+          error: S.NullOr(__S(576, __c18, 0)),
           finished: S.Boolean,
           name: S.String,
           start: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase1" });
+      ).annotate({ identifier: "GetInstanceResponseStepSleep" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           source: S.String,
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase2Trigger" });
+      ).annotate({ identifier: "GetInstanceResponseStepTerminationTrigger" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          trigger: __S(298, __c9, 10),
+          trigger: __S(554, __c17, 10),
           type: S.String,
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase2" });
+      ).annotate({ identifier: "GetInstanceResponseStepTermination" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           end: S.optional(S.NullOr(S.String)),
-          error: S.NullOr(__S(320, __c10, 0)),
+          error: S.NullOr(__S(576, __c18, 0)),
           eventType: S.optional(S.NullOr(S.String).pipe(T.Body("event_type"))),
           finished: S.Boolean,
           name: S.String,
@@ -2017,16 +2554,16 @@ function __c9(j: number): any {
           start: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "GetInstanceResponseStepsItemCase3" });
+      ).annotate({ identifier: "GetInstanceResponseStepWaitForEvent" });
     case 13:
       return S.Union([
-        __S(296, __c9, 8),
-        __S(297, __c9, 9),
-        __S(299, __c9, 11),
-        __S(300, __c9, 12),
+        __S(552, __c17, 8),
+        __S(553, __c17, 9),
+        __S(555, __c17, 11),
+        __S(556, __c17, 12),
       ]);
     case 14:
-      return S.Array(__S(301, __c9, 13));
+      return S.Array(__S(557, __c17, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -2037,24 +2574,24 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           end: S.NullOr(S.String),
-          error: S.NullOr(__S(320, __c10, 0)),
-          output: __S(289, __c9, 1),
+          error: S.NullOr(__S(576, __c18, 0)),
+          output: __S(545, __c17, 1),
           params: S.Unknown,
           queued: S.String,
-          rollback: S.NullOr(__S(290, __c9, 2)),
-          schedule: S.optional(S.NullOr(__S(291, __c9, 3))),
+          rollback: S.NullOr(__S(546, __c17, 2)),
+          schedule: S.optional(S.NullOr(__S(547, __c17, 3))),
           start: S.NullOr(S.String),
           status: S.String,
           stepCount: S.Number.pipe(T.Body("step_count")),
-          steps: __S(302, __c9, 14),
+          steps: __S(558, __c17, 14),
           success: S.NullOr(S.Boolean),
-          trigger: __S(303, __c9, 15),
+          trigger: __S(559, __c17, 15),
           versionId: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetInstanceResponse" });
   }
 }
-function __c10(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2065,7 +2602,64 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetInstanceResponseError" });
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/terminate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInstanceBatchTerminationStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInstanceBatchTerminationStatusResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+          instanceId: S.String.pipe(T.Label("instance_id")),
+          name: S.String.pipe(T.Query()),
+          type: S.String.pipe(T.Query()),
+          attempt: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/step",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInstanceStepRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.NullOr(__S(576, __c18, 0)),
+          eventType: S.optional(S.NullOr(S.String).pipe(T.Body("event_type"))),
+          output: S.optional(S.NullOr(S.Unknown)),
+          status: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInstanceStepResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2079,7 +2673,26 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetSettingsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          scriptName: S.String.pipe(T.Label("script_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/triggers/{script_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTriggerRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2101,22 +2714,22 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
-          concurrency: S.optional(S.NullOr(__S(416, __c13, 0))),
+          concurrency: S.optional(S.NullOr(__S(768, __c24, 0))),
           createdOn: S.String.pipe(T.Body("created_on")),
           defaultRetention: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("default_retention")),
+            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("default_retention")),
           ),
           hasDag: S.Boolean.pipe(T.Body("has_dag")),
           id: S.String,
           language: S.String,
-          limits: S.optional(S.NullOr(__S(417, __c13, 1))),
+          limits: S.optional(S.NullOr(__S(769, __c24, 1))),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           workflowId: S.String.pipe(T.Body("workflow_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetVersionResponse" });
   }
 }
-function __c13(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2132,7 +2745,310 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetVersionResponseLimits" });
   }
 }
-function __c14(j: number): any {
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+          versionId: S.String.pipe(T.Label("version_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/dag",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetVersionDagRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.String.pipe(T.Body("class_name")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          dag: S.NullOr(S.Unknown),
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          workflowId: S.String.pipe(T.Body("workflow_id")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetVersionDagResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+          versionId: S.String.pipe(T.Label("version_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/graph",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetVersionGraphRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          nodes: __S(833, __c26, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowFunction" });
+    case 3:
+      return S.Record(S.String, __S(834, __c26, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          duration: __S(128, __c4, 0),
+          name: S.String,
+          resolves: S.optional(S.NullOr(S.Number)),
+          starts: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepSleep" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          backoff: S.String,
+          delay: __S(128, __c4, 0),
+          limit: S.Number,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepDoConfigRetries" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          retries: __S(837, __c26, 5),
+          timeout: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepDoConfig" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(838, __c26, 6),
+          name: S.String,
+          nodes: __S(833, __c26, 1),
+          resolves: S.optional(S.NullOr(S.Number)),
+          starts: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepDo" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          eventType: S.String.pipe(T.Body("event_type")),
+          timeout: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseWorkflowNodeStepWaitForEventOptions" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseNodeStepWaitForEventPayloadUnknown" });
+    case 10:
+      return S.Record(S.String, S.Unknown);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(842, __c26, 10),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseNodeStepWaitForEventPayloadObject" });
+    case 12:
+      return S.Union([__S(841, __c26, 9), __S(843, __c26, 11)]);
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          options: S.NullOr(__S(840, __c26, 8)),
+          payload: S.optional(S.NullOr(__S(844, __c26, 12))),
+          resolves: S.optional(S.NullOr(S.Number)),
+          starts: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepWaitForEvent" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          resolves: S.optional(S.NullOr(S.Number)),
+          starts: S.optional(S.NullOr(S.Number)),
+          timestamp: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepSleepUntil" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          allowFailure: S.NullOr(S.Boolean).pipe(T.Body("allow_failure")),
+          command: S.NullOr(S.String),
+          image: S.NullOr(S.String),
+          instanceSize: S.NullOr(S.String).pipe(T.Body("instance_size")),
+          outputs: __S(320, __c10, 0),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepRunnerOptions" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(838, __c26, 6),
+          name: S.String,
+          options: __S(847, __c26, 15),
+          resolves: S.optional(S.NullOr(S.Number)),
+          starts: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepRunner" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.NullOr(S.String),
+          isolationKey: S.NullOr(S.String).pipe(T.Body("isolation_key")),
+          name: S.String,
+          nodes: __S(833, __c26, 1),
+          resolves: S.optional(S.NullOr(S.Number)),
+          starts: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStepDynamic" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          nodes: __S(833, __c26, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeLoop" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          nodes: __S(833, __c26, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeParallel" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          catchBlock: S.NullOr(__S(850, __c26, 18)).pipe(T.Body("catch_block")),
+          finallyBlock: S.NullOr(__S(850, __c26, 18)).pipe(T.Body("finally_block")),
+          tryBlock: S.NullOr(__S(850, __c26, 18)).pipe(T.Body("try_block")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeTry" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          condition: S.NullOr(S.String),
+          nodes: __S(833, __c26, 1),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeIfBranch" });
+    case 22:
+      return S.Array(__S(853, __c26, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          branches: __S(854, __c26, 22),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeIf" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          branches: __S(854, __c26, 22),
+          discriminant: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeSwitch" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.String.pipe(T.Body("class_name")),
+          functions: __S(835, __c26, 3),
+          nodes: __S(833, __c26, 1),
+          payload: S.optional(S.NullOr(__S(844, __c26, 12))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeStart" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          resolves: S.optional(S.NullOr(S.Number)),
+          starts: S.optional(S.NullOr(S.Number)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeFunctionCall" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflowNodeBreak" });
+    case 28:
+      return S.Union([
+        __S(836, __c26, 4),
+        __S(839, __c26, 7),
+        __S(845, __c26, 13),
+        __S(846, __c26, 14),
+        __S(848, __c26, 16),
+        __S(849, __c26, 17),
+        __S(850, __c26, 18),
+        __S(851, __c26, 19),
+        __S(852, __c26, 20),
+        __S(850, __c26, 18),
+        __S(855, __c26, 23),
+        __S(856, __c26, 24),
+        __S(857, __c26, 25),
+        __S(858, __c26, 26),
+        __S(834, __c26, 2),
+        __S(859, __c26, 27),
+      ]);
+    case 29:
+      return S.Array(__S(860, __c26, 28));
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.String.pipe(T.Body("class_name")),
+          functions: __S(835, __c26, 3),
+          nodes: __S(861, __c26, 29),
+          payload: S.optional(S.NullOr(__S(844, __c26, 12))),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraphWorkflow" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.Number,
+          workflow: __S(862, __c26, 30),
+        }),
+      ).annotate({ identifier: "GetVersionGraphResponseGraph" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.String.pipe(T.Body("class_name")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          graph: S.NullOr(__S(863, __c26, 31)),
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          workflowId: S.String.pipe(T.Body("workflow_id")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetVersionGraphResponse" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2155,11 +3071,11 @@ function __c14(j: number): any {
           className: S.String.pipe(T.Body("class_name")),
           createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
-          instances: __S(480, __c15, 0),
+          instances: __S(928, __c29, 0),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          schedules: S.optional(S.NullOr(__S(482, __c15, 2))),
+          schedules: S.optional(S.NullOr(__S(930, __c29, 2))),
           scriptDeleted: S.optional(S.NullOr(S.Boolean).pipe(T.Body("script_deleted"))),
           scriptName: S.String.pipe(T.Body("script_name")),
           triggeredOn: S.NullOr(S.String).pipe(T.Body("triggered_on")),
@@ -2167,7 +3083,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetWorkflowResponse" });
   }
 }
-function __c15(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
@@ -2177,336 +3093,12 @@ function __c15(j: number): any {
           cron: S.String,
           nextInstance: S.String.pipe(T.Body("next_instance")),
         }),
-      ).annotate({ identifier: "GetWorkflowResponseSchedulesItem" });
+      ).annotate({ identifier: "GetWorkflowResponseSchedule" });
     case 2:
-      return S.Array(__S(481, __c15, 1));
+      return S.Array(__S(929, __c29, 1));
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-          versionId: S.String.pipe(T.Label("version_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/graph",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GraphVersionRequest" });
-    case 1:
-      return S.Array(S.Unknown);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          nodes: __S(513, __c16, 1),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowFunctionsValue" });
-    case 3:
-      return S.Record(S.String, __S(514, __c16, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          duration: __S(928, __c29, 0),
-          name: S.String,
-          resolves: S.optional(S.NullOr(S.Number)),
-          starts: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase0" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          backoff: S.String,
-          delay: __S(928, __c29, 0),
-          limit: S.Number,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase1ConfigRetries" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          retries: __S(517, __c16, 5),
-          timeout: __S(928, __c29, 0),
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase1Config" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(518, __c16, 6),
-          name: S.String,
-          nodes: __S(513, __c16, 1),
-          resolves: S.optional(S.NullOr(S.Number)),
-          starts: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase1" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          eventType: S.String.pipe(T.Body("event_type")),
-          timeout: __S(928, __c29, 0),
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase2Options" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase0" });
-    case 10:
-      return S.Record(S.String, S.Unknown);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          fields: __S(522, __c16, 10),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase2PayloadCase1" });
-    case 12:
-      return S.Union([__S(521, __c16, 9), __S(523, __c16, 11)]);
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          options: S.NullOr(__S(520, __c16, 8)),
-          payload: S.optional(S.NullOr(__S(524, __c16, 12))),
-          resolves: S.optional(S.NullOr(S.Number)),
-          starts: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase2" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          resolves: S.optional(S.NullOr(S.Number)),
-          starts: S.optional(S.NullOr(S.Number)),
-          timestamp: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase3" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          allowFailure: S.NullOr(S.Boolean).pipe(T.Body("allow_failure")),
-          command: S.NullOr(S.String),
-          image: S.NullOr(S.String),
-          instanceSize: S.NullOr(S.String).pipe(T.Body("instance_size")),
-          outputs: __S(128, __c4, 0),
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase4Options" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(518, __c16, 6),
-          name: S.String,
-          options: __S(527, __c16, 15),
-          resolves: S.optional(S.NullOr(S.Number)),
-          starts: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase4" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          entrypoint: S.NullOr(S.String),
-          isolationKey: S.NullOr(S.String).pipe(T.Body("isolation_key")),
-          name: S.String,
-          nodes: __S(513, __c16, 1),
-          resolves: S.optional(S.NullOr(S.Number)),
-          starts: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase5" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          nodes: __S(513, __c16, 1),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase6" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          nodes: __S(513, __c16, 1),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase7" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          catchBlock: S.NullOr(__S(530, __c16, 18)).pipe(T.Body("catch_block")),
-          finallyBlock: S.NullOr(__S(530, __c16, 18)).pipe(T.Body("finally_block")),
-          tryBlock: S.NullOr(__S(530, __c16, 18)).pipe(T.Body("try_block")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase8" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          condition: S.NullOr(S.String),
-          nodes: __S(513, __c16, 1),
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase10BranchesItem" });
-    case 22:
-      return S.Array(__S(533, __c16, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          branches: __S(534, __c16, 22),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase10" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          branches: __S(534, __c16, 22),
-          discriminant: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase11" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.String.pipe(T.Body("class_name")),
-          functions: __S(515, __c16, 3),
-          nodes: __S(513, __c16, 1),
-          payload: S.optional(S.NullOr(__S(524, __c16, 12))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase12" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          resolves: S.optional(S.NullOr(S.Number)),
-          starts: S.optional(S.NullOr(S.Number)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase13" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflowNodesItemCase15" });
-    case 28:
-      return S.Union([
-        __S(516, __c16, 4),
-        __S(519, __c16, 7),
-        __S(525, __c16, 13),
-        __S(526, __c16, 14),
-        __S(528, __c16, 16),
-        __S(529, __c16, 17),
-        __S(530, __c16, 18),
-        __S(531, __c16, 19),
-        __S(532, __c16, 20),
-        __S(530, __c16, 18),
-        __S(535, __c16, 23),
-        __S(536, __c16, 24),
-        __S(537, __c16, 25),
-        __S(538, __c16, 26),
-        __S(514, __c16, 2),
-        __S(539, __c16, 27),
-      ]);
-    case 29:
-      return S.Array(__S(540, __c16, 28));
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.String.pipe(T.Body("class_name")),
-          functions: __S(515, __c16, 3),
-          nodes: __S(541, __c16, 29),
-          payload: S.optional(S.NullOr(__S(524, __c16, 12))),
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraphWorkflow" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.Number,
-          workflow: __S(542, __c16, 30),
-        }),
-      ).annotate({ identifier: "GraphVersionResponseGraph" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.String.pipe(T.Body("class_name")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          graph: S.NullOr(__S(543, __c16, 31)),
-          id: S.String,
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          workflowId: S.String.pipe(T.Body("workflow_id")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GraphVersionResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/terminate",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InstancesBatchTerminationStatusRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InstancesBatchTerminationStatusResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-          instanceId: S.String.pipe(T.Label("instance_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/subscribe/token",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InstancesSubscribeTokenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          token: S.String.pipe(T.SensitiveValue({})),
-          websocketUrl: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InstancesSubscribeTokenResponse" });
-  }
-}
-function __c20(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2543,19 +3135,19 @@ function __c20(j: number): any {
           versionId: S.String.pipe(T.Body("version_id")),
           workflowId: S.String.pipe(T.Body("workflow_id")),
         }),
-      ).annotate({ identifier: "ListInstancesResponseBodyItem" });
+      ).annotate({ identifier: "ListInstancesResponseResultItem" });
     case 2:
-      return S.Array(__S(641, __c20, 1));
+      return S.Array(__S(961, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(642, __c20, 2).pipe(T.EnvelopePayload()),
+          result: __S(962, __c30, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInstancesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2578,31 +3170,31 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
-          concurrency: S.optional(S.NullOr(__S(416, __c13, 0))),
+          concurrency: S.optional(S.NullOr(__S(768, __c24, 0))),
           createdOn: S.String.pipe(T.Body("created_on")),
           defaultRetention: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("default_retention")),
+            S.NullOr(__S(512, __c16, 0)).pipe(T.Body("default_retention")),
           ),
           hasDag: S.Boolean.pipe(T.Body("has_dag")),
           id: S.String,
           language: S.String,
-          limits: S.optional(S.NullOr(__S(417, __c13, 1))),
+          limits: S.optional(S.NullOr(__S(769, __c24, 1))),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           workflowId: S.String.pipe(T.Body("workflow_id")),
         }),
-      ).annotate({ identifier: "ListVersionsResponseBodyItem" });
+      ).annotate({ identifier: "ListVersionsResponseResultItem" });
     case 2:
-      return S.Array(__S(673, __c21, 1));
+      return S.Array(__S(993, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(674, __c21, 2).pipe(T.EnvelopePayload()),
+          result: __S(994, __c31, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2621,128 +3213,48 @@ function __c22(j: number): any {
           className: S.String.pipe(T.Body("class_name")),
           createdOn: S.String.pipe(T.Body("created_on")),
           id: S.String,
-          instances: __S(480, __c15, 0),
+          instances: __S(928, __c29, 0),
           jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          schedules: S.optional(S.NullOr(__S(482, __c15, 2))),
+          schedules: S.optional(S.NullOr(__S(930, __c29, 2))),
           scriptDeleted: S.optional(S.NullOr(S.Boolean).pipe(T.Body("script_deleted"))),
           scriptName: S.String.pipe(T.Body("script_name")),
           triggeredOn: S.NullOr(S.String).pipe(T.Body("triggered_on")),
         }),
-      ).annotate({ identifier: "ListWorkflowsResponseBodyItem" });
+      ).annotate({ identifier: "ListWorkflowsResponseResultItem" });
     case 2:
-      return S.Array(__S(705, __c22, 1));
+      return S.Array(__S(1025, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(706, __c22, 2).pipe(T.EnvelopePayload()),
+          result: __S(1026, __c32, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWorkflowsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.Number),
-          name: S.String,
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PatchInstanceStatusRequestFrom" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-          instanceId: S.String.pipe(T.Label("instance_id")),
-          status: S.optional(S.String),
-          rollback: S.optional(S.Boolean),
-          from: S.optional(__S(736, __c23, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/status",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchInstanceStatusRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-          timestamp: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchInstanceStatusResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PutWorkflowRequestConcurrency" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          steps: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "PutWorkflowRequestLimits" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cron: S.String,
-        }),
-      ).annotate({ identifier: "PutWorkflowRequestSchedulesItem" });
-    case 3:
-      return S.Array(__S(770, __c24, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-          className: S.String.pipe(T.Body("class_name")),
-          concurrency: S.optional(__S(768, __c24, 0)),
-          defaultRetention: S.optional(__S(960, __c30, 0).pipe(T.Body("default_retention"))),
-          jurisdiction: S.optional(S.String),
-          limits: S.optional(__S(769, __c24, 1)),
-          schedules: S.optional(__S(771, __c24, 3)),
-          scriptName: S.String.pipe(T.Body("script_name")),
+          scriptName: S.String.pipe(T.Label("script_name")),
+          body: __S(65, __c2, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
               method: "PUT",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}",
+              uri: "/accounts/{account_id}/triggers/{script_name}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutWorkflowRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.String.pipe(T.Body("class_name")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          isDeleted: S.Number.pipe(T.Body("is_deleted")),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          name: S.String,
-          scriptName: S.String.pipe(T.Body("script_name")),
-          terminatorRunning: S.Number.pipe(T.Body("terminator_running")),
-          triggeredOn: S.NullOr(S.String).pipe(T.Body("triggered_on")),
-          versionId: S.String.pipe(T.Body("version_id")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutWorkflowResponse" });
+      ).annotate({ identifier: "ReplaceTriggerRequest" });
   }
 }
-function __c25(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2750,38 +3262,54 @@ function __c25(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
           instanceId: S.String.pipe(T.Label("instance_id")),
-          name: S.String.pipe(T.Query()),
-          type: S.String.pipe(T.Query()),
-          attempt: S.optional(S.Number.pipe(T.Query())),
+          eventType: S.String.pipe(T.Label("event_type")),
         })
           .pipe(
             T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/step",
+              method: "POST",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/events/{event_type}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "StepInstanceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.NullOr(__S(320, __c10, 0)),
-          eventType: S.optional(S.NullOr(S.String).pipe(T.Body("event_type"))),
-          output: S.optional(S.NullOr(S.Unknown)),
-          status: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "StepInstanceResponse" });
+      ).annotate({ identifier: "SendInstanceEventRequest" });
   }
 }
-function __c26(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
-          body: __S(128, __c4, 0).pipe(T.HttpBody()),
+          instanceId: S.String.pipe(T.Label("instance_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/subscribe/token",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubscribeInstanceTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          websocketUrl: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubscribeInstanceTokenResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workflowName: S.String.pipe(T.Label("workflow_name")),
+          body: __S(320, __c10, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -2801,135 +3329,66 @@ function __c26(j: number): any {
       ).annotate({ identifier: "TerminateInstanceBatchResponse" });
   }
 }
-function __c27(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          limit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateWorkflowRequestConcurrency" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          steps: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateWorkflowRequestLimits" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          cron: S.String,
+        }),
+      ).annotate({ identifier: "UpdateWorkflowRequestSchedule" });
+    case 3:
+      return S.Array(__S(1186, __c37, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workflowName: S.String.pipe(T.Label("workflow_name")),
-          versionId: S.String.pipe(T.Label("version_id")),
+          className: S.String.pipe(T.Body("class_name")),
+          concurrency: S.optional(__S(1184, __c37, 0)),
+          defaultRetention: S.optional(__S(160, __c5, 0).pipe(T.Body("default_retention"))),
+          jurisdiction: S.optional(S.String),
+          limits: S.optional(__S(1185, __c37, 1)),
+          schedules: S.optional(__S(1187, __c37, 3)),
+          scriptName: S.String.pipe(T.Body("script_name")),
         })
           .pipe(
             T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/dag",
+              method: "PUT",
+              uri: "/accounts/{account_id}/workflows/{workflow_name}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "VersionsDagRequest" });
-    case 1:
+      ).annotate({ identifier: "UpdateWorkflowRequest" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          dag: S.NullOr(S.Unknown),
           id: S.String,
+          isDeleted: S.Number.pipe(T.Body("is_deleted")),
+          jurisdiction: S.optional(S.NullOr(S.String)),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
-          workflowId: S.String.pipe(T.Body("workflow_id")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "VersionsDagResponse" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceId: S.optional(S.String.pipe(T.Body("instance_id"))),
-          instanceRetention: S.optional(__S(960, __c30, 0).pipe(T.Body("instance_retention"))),
-          locationHint: S.optional(S.String.pipe(T.Body("location_hint"))),
-          params: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "BulkInstanceRequestBodyItem" });
-    case 1:
-      return S.Array(__S(896, __c28, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-          body: __S(897, __c28, 1).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances/batch",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkInstanceRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          status: S.String,
-          triggerSource: S.optional(S.NullOr(S.String).pipe(T.Body("trigger_source"))),
+          name: S.String,
+          scriptName: S.String.pipe(T.Body("script_name")),
+          terminatorRunning: S.Number.pipe(T.Body("terminator_running")),
+          triggeredOn: S.NullOr(S.String).pipe(T.Body("triggered_on")),
           versionId: S.String.pipe(T.Body("version_id")),
-          workflowId: S.String.pipe(T.Body("workflow_id")),
-        }),
-      ).annotate({ identifier: "BulkInstanceResponseBodyItem" });
-    case 4:
-      return S.Array(__S(899, __c28, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(900, __c28, 4).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkInstanceResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.Number, S.String]);
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          errorRetention: S.optional(__S(928, __c29, 0).pipe(T.Body("error_retention"))),
-          successRetention: S.optional(__S(928, __c29, 0).pipe(T.Body("success_retention"))),
-        }),
-      ).annotate({ identifier: "BulkInstanceRequestBodyItemInstanceRetention" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workflowName: S.String.pipe(T.Label("workflow_name")),
-          instanceId: S.optional(S.String.pipe(T.Body("instance_id"))),
-          instanceRetention: S.optional(__S(960, __c30, 0).pipe(T.Body("instance_retention"))),
-          locationHint: S.optional(S.String.pipe(T.Body("location_hint"))),
-          params: S.optional(S.Unknown),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workflows/{workflow_name}/instances",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateInstanceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          status: S.String,
-          triggerSource: S.optional(S.NullOr(S.String).pipe(T.Body("trigger_source"))),
-          versionId: S.String.pipe(T.Body("version_id")),
-          workflowId: S.String.pipe(T.Body("workflow_id")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateInstanceResponse" });
+      ).annotate({ identifier: "UpdateWorkflowResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

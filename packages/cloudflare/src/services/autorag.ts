@@ -31,23 +31,23 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type FilesRequestStatus = "completed" | "queued" | "running" | "error";
-export interface FilesRequest {
+export type GetAutoragFilesRequestStatus = "completed" | "queued" | "running" | "error";
+export interface GetAutoragFilesRequest {
   accountId: string;
   /** rag id */
   id: string;
   page?: number | undefined;
   perPage?: number | undefined;
   search?: string | undefined;
-  status?: FilesRequestStatus | (string & {}) | undefined;
+  status?: GetAutoragFilesRequestStatus | (string & {}) | undefined;
 }
-export interface FilesResponseBodyItem {
+export interface GetAutoragFilesResponseResultItem {
   error: string;
   key: string;
 }
-export type FilesResponseBodyList = Array<FilesResponseBodyItem>;
-export interface FilesResponse {
-  result: FilesResponseBodyList;
+export type GetAutoragFilesResponseResult = Array<GetAutoragFilesResponseResultItem>;
+export interface GetAutoragFilesResponse {
+  result: GetAutoragFilesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -66,7 +66,7 @@ export interface GetJobResponse {
   source: GetJobResponseSource;
   startedAt?: string | null | undefined;
 }
-export interface JobsLogsRequest {
+export interface GetJobLogsRequest {
   accountId: string;
   /** rag id */
   id: string;
@@ -74,15 +74,15 @@ export interface JobsLogsRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export interface JobsLogsResponseBodyItem {
+export interface GetJobLogsResponseResultItem {
   createdAt: number;
   id: number;
   message: string;
   messageType: number;
 }
-export type JobsLogsResponseBodyList = Array<JobsLogsResponseBodyItem>;
-export interface JobsLogsResponse {
-  result: JobsLogsResponseBodyList;
+export type GetJobLogsResponseResult = Array<GetJobLogsResponseResultItem>;
+export interface GetJobLogsResponse {
+  result: GetJobLogsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -93,110 +93,106 @@ export interface ListJobsRequest {
   page?: number | undefined;
   perPage?: number | undefined;
 }
-export type ListJobsResponseBodyItemSource = "user" | "schedule";
-export interface ListJobsResponseBodyItem {
+export type ListJobsResponseResultItemSource = "user" | "schedule";
+export interface ListJobsResponseResultItem {
   endReason?: string | null | undefined;
   endedAt?: string | null | undefined;
   id: string;
   lastSeenAt?: string | null | undefined;
-  source: ListJobsResponseBodyItemSource;
+  source: ListJobsResponseResultItemSource;
   startedAt?: string | null | undefined;
 }
-export type ListJobsResponseBodyList = Array<ListJobsResponseBodyItem>;
+export type ListJobsResponseResult = Array<ListJobsResponseResultItem>;
 export interface ListJobsResponse {
-  result: ListJobsResponseBodyList;
+  result: ListJobsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SearchRequestFiltersCase0Type = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
-export type SearchRequestFiltersCase0Value = string | number | boolean;
-export interface SearchRequestFiltersCase0 {
+export type SearchAutoragRequestFiltersKeyType = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
+export type SearchAutoragRequestFiltersKeyValue = string | number | boolean;
+export interface SearchAutoragRequestFiltersKey {
   key: string;
-  type: SearchRequestFiltersCase0Type | (string & {});
-  value: SearchRequestFiltersCase0Value;
+  type: SearchAutoragRequestFiltersKeyType | (string & {});
+  value: SearchAutoragRequestFiltersKeyValue;
 }
-export type SearchRequestFiltersCase1FiltersItemType = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
-export type SearchRequestFiltersCase1FiltersItemValue = string | number | boolean;
-export interface SearchRequestFiltersCase1FiltersItem {
+export type SearchAutoragRequestFilterType = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
+export type SearchAutoragRequestFilterValue = string | number | boolean;
+export interface SearchAutoragRequestFilter {
   key: string;
-  type: SearchRequestFiltersCase1FiltersItemType | (string & {});
-  value: SearchRequestFiltersCase1FiltersItemValue;
+  type: SearchAutoragRequestFilterType | (string & {});
+  value: SearchAutoragRequestFilterValue;
 }
-export type SearchRequestFiltersCase1FiltersList = Array<SearchRequestFiltersCase1FiltersItem>;
-export type SearchRequestFiltersCase1Type = "and" | "or";
-export interface SearchRequestFiltersCase1 {
-  filters: SearchRequestFiltersCase1FiltersList;
-  type: SearchRequestFiltersCase1Type | (string & {});
+export type SearchAutoragRequestFilters = Array<SearchAutoragRequestFilter>;
+export type SearchAutoragRequestFiltersType = "and" | "or";
+export interface SearchAutoragFilters {
+  filters: SearchAutoragRequestFilters;
+  type: SearchAutoragRequestFiltersType | (string & {});
 }
-export type SearchRequestFilters = SearchRequestFiltersCase0 | SearchRequestFiltersCase1;
-export interface SearchRequestRankingOptions {
+export type SearchAutoragRequestFilters2 = SearchAutoragRequestFiltersKey | SearchAutoragFilters;
+export interface SearchAutoragRequestRankingOptions {
   ranker?: string | undefined;
   scoreThreshold?: number | undefined;
 }
-export type SearchRequestRerankingModelCase0 = "@cf/baai/bge-reranker-base";
-export type SearchRequestRerankingModelCase1 = "";
-export type SearchRequestRerankingModel =
-  | SearchRequestRerankingModelCase0
-  | (string & {})
-  | SearchRequestRerankingModelCase1
-  | (string & {});
-export interface SearchRequestReranking {
+export type SearchAutoragRequestRerankingModel = "@cf/baai/bge-reranker-base" | "";
+export interface SearchAutoragRequestReranking {
   enabled?: boolean | undefined;
-  model?: SearchRequestRerankingModel | undefined;
+  model?: SearchAutoragRequestRerankingModel | (string & {}) | undefined;
 }
-export interface SearchRequest {
+export interface SearchAutoragRequest {
   accountId: string;
   /** rag id */
   id: string;
-  filters?: SearchRequestFilters | undefined;
+  filters?: SearchAutoragRequestFilters2 | undefined;
   maxNumResults?: number | undefined;
   query: string;
-  rankingOptions?: SearchRequestRankingOptions | undefined;
-  reranking?: SearchRequestReranking | undefined;
+  rankingOptions?: SearchAutoragRequestRankingOptions | undefined;
+  reranking?: SearchAutoragRequestReranking | undefined;
   rewriteQuery?: boolean | undefined;
 }
-export interface SearchResponseDataItemContentItem {
+export interface SearchAutoragResponseDataItemContentItem {
   text?: string | null | undefined;
   type?: string | null | undefined;
 }
-export type SearchResponseDataItemContentList = Array<SearchResponseDataItemContentItem>;
-export interface SearchResponseDataItem {
+export type SearchAutoragResponseDataItemContent = Array<SearchAutoragResponseDataItemContentItem>;
+export interface SearchAutoragResponseDataItem {
   attributes?: unknown | null | undefined;
-  content?: SearchResponseDataItemContentList | null | undefined;
+  content?: SearchAutoragResponseDataItemContent | null | undefined;
   fileId?: string | null | undefined;
   filename?: string | null | undefined;
   score: number;
 }
-export type SearchResponseDataList = Array<SearchResponseDataItem>;
-export interface SearchResponse {
-  data?: SearchResponseDataList | null | undefined;
+export type SearchAutoragResponseData = Array<SearchAutoragResponseDataItem>;
+export interface SearchAutoragResponse {
+  data?: SearchAutoragResponseData | null | undefined;
   hasMore?: boolean | null | undefined;
   nextPage?: string | null | undefined;
   object?: string | null | undefined;
   searchQuery: string;
 }
-export type SearchAiRequestFiltersCase0Type = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
-export type SearchAiRequestFiltersCase0Value = string | number | boolean;
-export interface SearchAiRequestFiltersCase0 {
+export type SearchAutoragAiRequestFiltersKeyType = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
+export type SearchAutoragAiRequestFiltersKeyValue = string | number | boolean;
+export interface SearchAutoragAiRequestFiltersKey {
   key: string;
-  type: SearchAiRequestFiltersCase0Type | (string & {});
-  value: SearchAiRequestFiltersCase0Value;
+  type: SearchAutoragAiRequestFiltersKeyType | (string & {});
+  value: SearchAutoragAiRequestFiltersKeyValue;
 }
-export type SearchAiRequestFiltersCase1FiltersItemType = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
-export type SearchAiRequestFiltersCase1FiltersItemValue = string | number | boolean;
-export interface SearchAiRequestFiltersCase1FiltersItem {
+export type SearchAutoragAiRequestFilterType = "eq" | "ne" | "gt" | "gte" | "lt" | "lte";
+export type SearchAutoragAiRequestFilterValue = string | number | boolean;
+export interface SearchAutoragAiRequestFilter {
   key: string;
-  type: SearchAiRequestFiltersCase1FiltersItemType | (string & {});
-  value: SearchAiRequestFiltersCase1FiltersItemValue;
+  type: SearchAutoragAiRequestFilterType | (string & {});
+  value: SearchAutoragAiRequestFilterValue;
 }
-export type SearchAiRequestFiltersCase1FiltersList = Array<SearchAiRequestFiltersCase1FiltersItem>;
-export type SearchAiRequestFiltersCase1Type = "and" | "or";
-export interface SearchAiRequestFiltersCase1 {
-  filters: SearchAiRequestFiltersCase1FiltersList;
-  type: SearchAiRequestFiltersCase1Type | (string & {});
+export type SearchAutoragAiRequestFilters = Array<SearchAutoragAiRequestFilter>;
+export type SearchAutoragAiRequestFiltersType = "and" | "or";
+export interface SearchAutoragAiFilters {
+  filters: SearchAutoragAiRequestFilters;
+  type: SearchAutoragAiRequestFiltersType | (string & {});
 }
-export type SearchAiRequestFilters = SearchAiRequestFiltersCase0 | SearchAiRequestFiltersCase1;
-export type SearchAiRequestModelCase0 =
+export type SearchAutoragAiRequestFilters2 =
+  | SearchAutoragAiRequestFiltersKey
+  | SearchAutoragAiFilters;
+export type SearchAutoragAiRequestModel =
   | "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   | "@cf/meta/llama-3.1-8b-instruct-fast"
   | "@cf/meta/llama-3.1-8b-instruct-fp8"
@@ -221,83 +217,73 @@ export type SearchAiRequestModelCase0 =
   | "groq/llama-3.1-8b-instant"
   | "openai/gpt-5"
   | "openai/gpt-5-mini"
-  | "openai/gpt-5-nano";
-export type SearchAiRequestModelCase1 = "";
-export type SearchAiRequestModel =
-  | SearchAiRequestModelCase0
-  | (string & {})
-  | SearchAiRequestModelCase1
-  | (string & {});
-export type SearchAiRequestRankingOptions = SearchRequestRankingOptions;
-export type SearchAiRequestRerankingModelCase0 = "@cf/baai/bge-reranker-base";
-export type SearchAiRequestRerankingModelCase1 = "";
-export type SearchAiRequestRerankingModel =
-  | SearchAiRequestRerankingModelCase0
-  | (string & {})
-  | SearchAiRequestRerankingModelCase1
-  | (string & {});
-export interface SearchAiRequestReranking {
+  | "openai/gpt-5-nano"
+  | "";
+export type SearchAutoragAiRequestRankingOptions = SearchAutoragRequestRankingOptions;
+export type SearchAutoragAiRequestRerankingModel = "@cf/baai/bge-reranker-base" | "";
+export interface SearchAutoragAiRequestReranking {
   enabled?: boolean | undefined;
-  model?: SearchAiRequestRerankingModel | undefined;
+  model?: SearchAutoragAiRequestRerankingModel | (string & {}) | undefined;
 }
-export interface SearchAiRequest {
+export interface SearchAutoragAiRequest {
   accountId: string;
   /** rag id */
   id: string;
-  filters?: SearchAiRequestFilters | undefined;
+  filters?: SearchAutoragAiRequestFilters2 | undefined;
   maxNumResults?: number | undefined;
-  model?: SearchAiRequestModel | undefined;
+  model?: SearchAutoragAiRequestModel | (string & {}) | undefined;
   query: string;
-  rankingOptions?: SearchRequestRankingOptions | undefined;
-  reranking?: SearchAiRequestReranking | undefined;
+  rankingOptions?: SearchAutoragRequestRankingOptions | undefined;
+  reranking?: SearchAutoragAiRequestReranking | undefined;
   rewriteQuery?: boolean | undefined;
   stream?: boolean | undefined;
   systemPrompt?: string | undefined;
 }
-export type SearchAiResponseDataItemContentItem = SearchResponseDataItemContentItem;
-export type SearchAiResponseDataItemContentList = Array<SearchResponseDataItemContentItem>;
-export interface SearchAiResponseDataItem {
+export type SearchAutoragAiResponseDataItemContentItem = SearchAutoragResponseDataItemContentItem;
+export type SearchAutoragAiResponseDataItemContent =
+  Array<SearchAutoragResponseDataItemContentItem>;
+export interface SearchAutoragAiResponseDataItem {
   attributes?: unknown | null | undefined;
-  content?: SearchAiResponseDataItemContentList | null | undefined;
+  content?: SearchAutoragAiResponseDataItemContent | null | undefined;
   fileId?: string | null | undefined;
   filename?: string | null | undefined;
   score: number;
 }
-export type SearchAiResponseDataList = Array<SearchAiResponseDataItem>;
-export interface SearchAiResponse {
-  data?: SearchAiResponseDataList | null | undefined;
+export type SearchAutoragAiResponseData = Array<SearchAutoragAiResponseDataItem>;
+export interface SearchAutoragAiResponse {
+  data?: SearchAutoragAiResponseData | null | undefined;
   hasMore?: boolean | null | undefined;
   nextPage?: string | null | undefined;
   object?: string | null | undefined;
   response: string;
   searchQuery: string;
 }
-export interface SyncRequest {
+export interface SyncAutoragRequest {
   accountId: string;
   /** rag id */
   id: string;
 }
-export interface SyncResponse {
+export interface SyncAutoragResponse {
   jobId: string;
 }
-export type FilesError = CloudflareOpError;
+export type GetAutoragFilesError = CloudflareOpError;
 /** Files Lists files indexed by an AutoRAG. */
-export const files: API.PaginatedOperationMethod<
-  FilesRequest,
-  FilesResponse,
-  FilesError,
+export const getAutoragFiles: API.PaginatedOperationMethod<
+  GetAutoragFilesRequest,
+  GetAutoragFilesResponse,
+  GetAutoragFilesError,
   CloudflareOpContext,
-  FilesResponseBodyItem
+  GetAutoragFilesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<FilesRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<FilesResponse>,
+    input: __S(0, __c0, 0) as any as S.Schema<GetAutoragFilesRequest>,
+    output: __S(3, __c0, 3) as any as S.Schema<GetAutoragFilesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "Files",
+    span: "GetAutoragFiles",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -327,24 +313,24 @@ export const getJob: API.OperationMethod<
   span: "GetJob",
 }));
 
-export type JobsLogsError = CloudflareOpError;
+export type GetJobLogsError = CloudflareOpError;
 /** List Job Logs Lists logs for an AutoRAG job. */
-export const jobsLogs: API.PaginatedOperationMethod<
-  JobsLogsRequest,
-  JobsLogsResponse,
-  JobsLogsError,
+export const getJobLogs: API.PaginatedOperationMethod<
+  GetJobLogsRequest,
+  GetJobLogsResponse,
+  GetJobLogsError,
   CloudflareOpContext,
-  JobsLogsResponseBodyItem
+  GetJobLogsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c3, 0) as any as S.Schema<JobsLogsRequest>,
-    output: __S(51, __c3, 3) as any as S.Schema<JobsLogsResponse>,
+    input: __S(48, __c3, 0) as any as S.Schema<GetJobLogsRequest>,
+    output: __S(51, __c3, 3) as any as S.Schema<GetJobLogsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "JobsLogs",
+    span: "GetJobLogs",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -363,7 +349,7 @@ export const listJobs: API.PaginatedOperationMethod<
   ListJobsResponse,
   ListJobsError,
   CloudflareOpContext,
-  ListJobsResponseBodyItem
+  ListJobsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c4, 0) as any as S.Schema<ListJobsRequest>,
@@ -385,55 +371,59 @@ export const listJobs: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type SearchError = CloudflareOpError;
+export type SearchAutoragError = CloudflareOpError;
 /** Search Searches an AutoRAG. */
-export const search: API.OperationMethod<
-  SearchRequest,
-  SearchResponse,
-  SearchError,
+export const searchAutorag: API.OperationMethod<
+  SearchAutoragRequest,
+  SearchAutoragResponse,
+  SearchAutoragError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<SearchRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<SearchResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<SearchAutoragRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<SearchAutoragResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Search",
+  span: "SearchAutorag",
 }));
 
-export type SearchAiError = CloudflareOpError;
+export type SearchAutoragAiError = CloudflareOpError;
 /** AI Search Runs an AI Search query against an AutoRAG. */
-export const searchAi: API.OperationMethod<
-  SearchAiRequest,
-  SearchAiResponse,
-  SearchAiError,
+export const searchAutoragAi: API.OperationMethod<
+  SearchAutoragAiRequest,
+  SearchAutoragAiResponse,
+  SearchAutoragAiError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<SearchAiRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<SearchAiResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<SearchAutoragAiRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<SearchAutoragAiResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "SearchAi",
+  span: "SearchAutoragAi",
 }));
 
-export type SyncError = CloudflareOpError;
+export type SyncAutoragError = CloudflareOpError;
 /** Sync Starts synchronization for an AutoRAG. */
-export const sync: API.OperationMethod<SyncRequest, SyncResponse, SyncError, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(128, __c8, 0) as any as S.Schema<SyncRequest>,
-    output: __S(129, __c8, 1) as any as S.Schema<SyncResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Sync",
-  }));
+export const syncAutorag: API.OperationMethod<
+  SyncAutoragRequest,
+  SyncAutoragResponse,
+  SyncAutoragError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<SyncAutoragRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<SyncAutoragResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SyncAutorag",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -454,14 +444,14 @@ function __c0(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "FilesRequest" });
+      ).annotate({ identifier: "GetAutoragFilesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           error: S.String,
           key: S.String,
         }),
-      ).annotate({ identifier: "FilesResponseBodyItem" });
+      ).annotate({ identifier: "GetAutoragFilesResponseResultItem" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -470,7 +460,7 @@ function __c0(j: number): any {
           result: __S(2, __c0, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }),
-      ).annotate({ identifier: "FilesResponse" });
+      ).annotate({ identifier: "GetAutoragFilesResponse" });
   }
 }
 function __c1(j: number): any {
@@ -523,7 +513,7 @@ function __c3(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "JobsLogsRequest" });
+      ).annotate({ identifier: "GetJobLogsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -532,7 +522,7 @@ function __c3(j: number): any {
           message: S.String,
           messageType: S.Number.pipe(T.Body("message_type")),
         }),
-      ).annotate({ identifier: "JobsLogsResponseBodyItem" });
+      ).annotate({ identifier: "GetJobLogsResponseResultItem" });
     case 2:
       return S.Array(__S(49, __c3, 1));
     case 3:
@@ -541,7 +531,7 @@ function __c3(j: number): any {
           result: __S(50, __c3, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }),
-      ).annotate({ identifier: "JobsLogsResponse" });
+      ).annotate({ identifier: "GetJobLogsResponse" });
   }
 }
 function __c4(j: number): any {
@@ -583,7 +573,7 @@ function __c5(j: number): any {
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
           query: S.String,
           rankingOptions: S.optional(__S(101, __c6, 5).pipe(T.Body("ranking_options"))),
-          reranking: S.optional(__S(103, __c6, 7)),
+          reranking: S.optional(__S(102, __c6, 6)),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
         }).pipe(
           T.Http({
@@ -592,17 +582,17 @@ function __c5(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "SearchRequest" });
+      ).annotate({ identifier: "SearchAutoragRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(107, __c6, 11))),
+          data: S.optional(S.NullOr(__S(106, __c6, 10))),
           hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
           nextPage: S.optional(S.NullOr(S.String).pipe(T.Body("next_page"))),
           object: S.optional(S.NullOr(S.String)),
           searchQuery: S.String.pipe(T.Body("search_query")),
         }),
-      ).annotate({ identifier: "SearchResponse" });
+      ).annotate({ identifier: "SearchAutoragResponse" });
   }
 }
 function __c6(j: number): any {
@@ -616,7 +606,7 @@ function __c6(j: number): any {
           type: S.String,
           value: __S(96, __c6, 0),
         }),
-      ).annotate({ identifier: "SearchRequestFiltersCase0" });
+      ).annotate({ identifier: "SearchAutoragRequestFiltersKey" });
     case 2:
       return S.Array(__S(97, __c6, 1));
     case 3:
@@ -625,7 +615,7 @@ function __c6(j: number): any {
           filters: __S(98, __c6, 2),
           type: S.String,
         }),
-      ).annotate({ identifier: "SearchRequestFiltersCase1" });
+      ).annotate({ identifier: "SearchAutoragFilters" });
     case 4:
       return S.Union([__S(97, __c6, 1), __S(99, __c6, 3)]);
     case 5:
@@ -634,37 +624,35 @@ function __c6(j: number): any {
           ranker: S.optional(S.String),
           scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
         }),
-      ).annotate({ identifier: "SearchRequestRankingOptions" });
+      ).annotate({ identifier: "SearchAutoragRequestRankingOptions" });
     case 6:
-      return S.Union([S.String, S.String]);
-    case 7:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          model: S.optional(__S(102, __c6, 6)),
+          model: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SearchRequestReranking" });
-    case 8:
+      ).annotate({ identifier: "SearchAutoragRequestReranking" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           text: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SearchResponseDataItemContentItem" });
+      ).annotate({ identifier: "SearchAutoragResponseDataItemContentItem" });
+    case 8:
+      return S.Array(__S(103, __c6, 7));
     case 9:
-      return S.Array(__S(104, __c6, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
           attributes: S.optional(S.NullOr(S.Unknown)),
-          content: S.optional(S.NullOr(__S(105, __c6, 9))),
+          content: S.optional(S.NullOr(__S(104, __c6, 8))),
           fileId: S.optional(S.NullOr(S.String).pipe(T.Body("file_id"))),
           filename: S.optional(S.NullOr(S.String)),
           score: S.Number,
         }),
-      ).annotate({ identifier: "SearchResponseDataItem" });
-    case 11:
-      return S.Array(__S(106, __c6, 10));
+      ).annotate({ identifier: "SearchAutoragResponseDataItem" });
+    case 10:
+      return S.Array(__S(105, __c6, 9));
   }
 }
 function __c7(j: number): any {
@@ -676,10 +664,10 @@ function __c7(j: number): any {
           id: S.String.pipe(T.Label()),
           filters: S.optional(__S(100, __c6, 4)),
           maxNumResults: S.optional(S.Number.pipe(T.Body("max_num_results"))),
-          model: S.optional(__S(102, __c6, 6)),
+          model: S.optional(S.String),
           query: S.String,
           rankingOptions: S.optional(__S(101, __c6, 5).pipe(T.Body("ranking_options"))),
-          reranking: S.optional(__S(103, __c6, 7)),
+          reranking: S.optional(__S(102, __c6, 6)),
           rewriteQuery: S.optional(S.Boolean.pipe(T.Body("rewrite_query"))),
           stream: S.optional(S.Boolean),
           systemPrompt: S.optional(S.String.pipe(T.Body("system_prompt"))),
@@ -690,18 +678,18 @@ function __c7(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "SearchAiRequest" });
+      ).annotate({ identifier: "SearchAutoragAiRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(107, __c6, 11))),
+          data: S.optional(S.NullOr(__S(106, __c6, 10))),
           hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
           nextPage: S.optional(S.NullOr(S.String).pipe(T.Body("next_page"))),
           object: S.optional(S.NullOr(S.String)),
           response: S.String,
           searchQuery: S.String.pipe(T.Body("search_query")),
         }),
-      ).annotate({ identifier: "SearchAiResponse" });
+      ).annotate({ identifier: "SearchAutoragAiResponse" });
   }
 }
 function __c8(j: number): any {
@@ -718,13 +706,13 @@ function __c8(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "SyncRequest" });
+      ).annotate({ identifier: "SyncAutoragRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           jobId: S.String.pipe(T.Body("job_id")),
         }),
-      ).annotate({ identifier: "SyncResponse" });
+      ).annotate({ identifier: "SyncAutoragResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

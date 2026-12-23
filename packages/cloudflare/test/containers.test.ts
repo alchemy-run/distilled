@@ -5,12 +5,12 @@ import { describe, expect, test } from "vitest";
 import { credentials } from "../src/credentials.ts";
 import * as Retry from "../src/retry.ts";
 import {
-  createContainerApplication,
-  getContainerApplication,
-  listContainerApplications,
-  updateContainerApplication,
+  createApplication,
+  getApplication,
+  listApplications,
+  editApplication,
 } from "../src/services/containers.ts";
-import { putScript } from "../src/services/workers.ts";
+import { updateLegacyScript } from "../src/services/workers.ts";
 
 const envelope = (result: unknown) =>
   JSON.stringify({ success: true, errors: [], messages: [], result });
@@ -87,7 +87,7 @@ const scheduledDecoded = {
   health: { errors: [], instances: { active: 1, assigned: 1 } },
 };
 
-const get = getContainerApplication({ accountId: "account", applicationId: "app" }).pipe(
+const get = getApplication({ accountId: "account", applicationId: "app" }).pipe(
   Retry.none,
   withCredentials,
 );
@@ -115,7 +115,7 @@ describe("Container applications, one response type per scheduling policy", () =
 
   test("lists both kinds of application", async () => {
     const { strict } = await runValidationModes(
-      listContainerApplications({ accountId: "account" }).pipe(Retry.none, withCredentials),
+      listApplications({ accountId: "account" }).pipe(Retry.none, withCredentials),
       { body: envelope([durableObjectApp, scheduledApp]) },
     );
     expect(strict).toMatchObject({
@@ -127,7 +127,7 @@ describe("Container applications, one response type per scheduling policy", () =
   test("sends a durable_object create without scheduler fields", async () => {
     let sent: unknown;
     const { strict } = await runValidationModes(
-      createContainerApplication({
+      createApplication({
         accountId: "account",
         name: "native-example",
         schedulingPolicy: "durable_object",
@@ -152,7 +152,7 @@ describe("Container applications, one response type per scheduling policy", () =
   test("sends a scheduled create in wire names", async () => {
     let sent: unknown;
     await runValidationModes(
-      createContainerApplication({
+      createApplication({
         accountId: "account",
         name: "fleet",
         schedulingPolicy: "default",
@@ -187,7 +187,7 @@ describe("Container applications, one response type per scheduling policy", () =
     let sent: { configuration?: unknown } | undefined;
     const network = { assign_ipv4: "none", assign_ipv6: "none", mode: "private" };
     const { strict } = await runValidationModes(
-      createContainerApplication({
+      createApplication({
         accountId: "account",
         name: "fleet",
         schedulingPolicy: "default",
@@ -224,7 +224,7 @@ describe("Container application rollout grace period", () => {
   test("sends rollout_active_grace_period on create", async () => {
     let sent: unknown;
     await runValidationModes(
-      createContainerApplication({
+      createApplication({
         accountId: "account",
         name: "fleet",
         schedulingPolicy: "default",
@@ -243,7 +243,7 @@ describe("Container application rollout grace period", () => {
   test("sends rollout_active_grace_period on update", async () => {
     let sent: unknown;
     await runValidationModes(
-      updateContainerApplication({
+      editApplication({
         accountId: "account",
         applicationId: "scheduled",
         rolloutActiveGracePeriod: 0,
@@ -263,7 +263,7 @@ describe("Worker container metadata", () => {
   test("keeps the named image map's keys unchanged", async () => {
     let metadata: unknown;
     await runValidationModes(
-      putScript({
+      updateLegacyScript({
         accountId: "account",
         scriptName: "worker",
         metadata: {

@@ -2,16 +2,6 @@
   "description": "Align organizations#Update with distilled cloudflare/organizations updateOrganization",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#UpdateOrganization/input/target",
-      "value": "com.cloudflare.organizations#UpdateOrganizationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#UpdateOrganization/output/target",
-      "value": "com.cloudflare.organizations#UpdateOrganizationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.organizations#UpdateOrganization/errors",
       "value": [

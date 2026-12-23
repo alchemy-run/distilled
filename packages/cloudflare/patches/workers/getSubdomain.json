@@ -2,16 +2,6 @@
   "description": "Align workers#SubdomainsGet with distilled cloudflare/workers getSubdomain",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetSubdomain/input/target",
-      "value": "com.cloudflare.workers#GetSubdomainRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetSubdomain/output/target",
-      "value": "com.cloudflare.workers#GetSubdomainResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#GetSubdomain/errors",
       "value": [

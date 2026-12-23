@@ -163,11 +163,11 @@ export interface AcceptRule {
   rule?: AcceptRuleBehavior | undefined;
   threshold?: number | undefined;
 }
-export type EditedValue = string | redacted.Redacted<string>;
+export type EditedValue = redacted.Redacted<string>;
 export interface AcceptChoice {
   predictionTarget?: string | undefined;
   predictionChoice?: number | undefined;
-  editedValue?: string | redacted.Redacted<string> | undefined;
+  editedValue?: redacted.Redacted<string> | undefined;
 }
 export type AcceptChoices = AcceptChoice[];
 export type ClientToken = string;
@@ -186,7 +186,7 @@ export interface AcceptPredictionsOutput {
   revision: string;
 }
 export type SubscriptionRequestId = string;
-export type DecisionComment = string | redacted.Redacted<string>;
+export type DecisionComment = redacted.Redacted<string>;
 export type FilterId = string;
 export type FilterIds = string[];
 export interface AcceptedAssetScope {
@@ -205,7 +205,7 @@ export type AssetPermissions = AssetPermission[];
 export interface AcceptSubscriptionRequestInput {
   domainIdentifier: string;
   identifier: string;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   assetScopes?: AcceptedAssetScope[] | undefined;
   assetPermissions?: AssetPermission[] | undefined;
 }
@@ -214,12 +214,12 @@ export type UpdatedBy = string;
 export type SubscriptionRequestStatus = "PENDING" | "ACCEPTED" | "REJECTED" | (string & {});
 export type CreatedAt = Date;
 export type UpdatedAt = Date;
-export type RequestReason = string | redacted.Redacted<string>;
+export type RequestReason = redacted.Redacted<string>;
 export type ProjectId = string;
-export type ProjectName = string | redacted.Redacted<string>;
+export type ProjectName = redacted.Redacted<string>;
 export interface SubscribedProject {
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
 }
 export type UserProfileId = string;
 export interface IamUserProfileDetails {
@@ -228,13 +228,13 @@ export interface IamUserProfileDetails {
   sessionName?: string | undefined;
   groupProfileId?: string | undefined;
 }
-export type UserProfileName = string | redacted.Redacted<string>;
-export type FirstName = string | redacted.Redacted<string>;
-export type LastName = string | redacted.Redacted<string>;
+export type UserProfileName = redacted.Redacted<string>;
+export type FirstName = redacted.Redacted<string>;
+export type LastName = redacted.Redacted<string>;
 export interface SsoUserProfileDetails {
-  username?: string | redacted.Redacted<string> | undefined;
-  firstName?: string | redacted.Redacted<string> | undefined;
-  lastName?: string | redacted.Redacted<string> | undefined;
+  username?: redacted.Redacted<string> | undefined;
+  firstName?: redacted.Redacted<string> | undefined;
+  lastName?: redacted.Redacted<string> | undefined;
 }
 export type UserProfileDetails =
   | { iam: IamUserProfileDetails; sso?: undefined }
@@ -244,10 +244,10 @@ export interface SubscribedUser {
   details?: UserProfileDetails | undefined;
 }
 export type GroupProfileId = string;
-export type GroupProfileName = string | redacted.Redacted<string>;
+export type GroupProfileName = redacted.Redacted<string>;
 export interface SubscribedGroup {
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
 }
 export type IamPrincipalArn = string;
 export interface SubscribedIamPrincipal {
@@ -261,14 +261,14 @@ export type SubscribedPrincipal =
 export type SubscribedPrincipals = SubscribedPrincipal[];
 export type ListingId = string;
 export type ListingName = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type TypeName = string;
 export type Forms = string;
-export type GlossaryTermName = string | redacted.Redacted<string>;
-export type ShortDescription = string | redacted.Redacted<string>;
+export type GlossaryTermName = redacted.Redacted<string>;
+export type ShortDescription = redacted.Redacted<string>;
 export interface DetailedGlossaryTerm {
-  name?: string | redacted.Redacted<string> | undefined;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
 }
 export type DetailedGlossaryTerms = DetailedGlossaryTerm[];
 export interface AssetScope {
@@ -308,7 +308,7 @@ export interface SubscribedListing {
   id: string;
   revision?: string | undefined;
   name: string;
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   item: SubscribedListingItem;
   ownerProjectId: string;
   ownerProjectName?: string | undefined;
@@ -316,10 +316,10 @@ export interface SubscribedListing {
 export type SubscribedListings = SubscribedListing[];
 export type SubscriptionId = string;
 export type FormName = string;
-export type FormTypeName = string | redacted.Redacted<string>;
+export type FormTypeName = redacted.Redacted<string>;
 export interface FormOutput {
   formName: string;
-  typeName?: string | redacted.Redacted<string> | undefined;
+  typeName?: redacted.Redacted<string> | undefined;
   typeRevision?: string | undefined;
   content?: string | undefined;
 }
@@ -338,11 +338,11 @@ export interface AcceptSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
@@ -819,14 +819,14 @@ export interface CancelSubscriptionOutput {
   retainPermissions?: boolean | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
-export type AccountPoolName = string | redacted.Redacted<string>;
+export type AccountPoolName = redacted.Redacted<string>;
 export type ResolutionStrategy = "MANUAL" | (string & {});
 export type AwsRegionList = string[];
-export type AwsAccountName = string | redacted.Redacted<string>;
+export type AwsAccountName = redacted.Redacted<string>;
 export interface AccountInfo {
   awsAccountId: string;
   supportedRegions: string[];
-  awsAccountName?: string | redacted.Redacted<string> | undefined;
+  awsAccountName?: redacted.Redacted<string> | undefined;
 }
 export type AccountInfoList = AccountInfo[];
 export type LambdaFunctionArn = string;
@@ -840,17 +840,17 @@ export type AccountSource =
   | { accounts?: undefined; customAccountPoolHandler: CustomAccountPoolHandler };
 export interface CreateAccountPoolInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy: ResolutionStrategy;
   accountSource: AccountSource;
 }
 export type AccountPoolId = string;
 export interface CreateAccountPoolOutput {
   domainId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource: AccountSource;
   createdBy: string;
@@ -859,7 +859,7 @@ export interface CreateAccountPoolOutput {
   updatedBy?: string | undefined;
   domainUnitId?: string | undefined;
 }
-export type AssetName = string | redacted.Redacted<string>;
+export type AssetName = redacted.Redacted<string>;
 export type ExternalIdentifier = string;
 export type AssetTypeIdentifier = string;
 export type GlossaryTerms = string[];
@@ -870,12 +870,12 @@ export interface PredictionConfiguration {
   businessNameGeneration?: BusinessNameGenerationConfiguration | undefined;
 }
 export interface CreateAssetInput {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   domainIdentifier: string;
   externalIdentifier?: string | undefined;
   typeIdentifier: string;
   typeRevision?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   formsInput?: FormInput[] | undefined;
   owningProjectIdentifier: string;
@@ -900,12 +900,12 @@ export interface TimeSeriesDataPointSummaryFormOutput {
 export type TimeSeriesDataPointSummaryFormOutputList = TimeSeriesDataPointSummaryFormOutput[];
 export interface CreateAssetOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -920,7 +920,7 @@ export interface CreateAssetOutput {
   latestTimeSeriesDataPointFormsOutput?: TimeSeriesDataPointSummaryFormOutput[] | undefined;
   predictionConfiguration?: PredictionConfiguration | undefined;
 }
-export type FilterName = string | redacted.Redacted<string>;
+export type FilterName = redacted.Redacted<string>;
 export type ColumnNameList = string[];
 export interface ColumnFilterConfiguration {
   includedColumnNames?: string[] | undefined;
@@ -1156,8 +1156,8 @@ export type AssetFilterConfiguration =
 export interface CreateAssetFilterInput {
   domainIdentifier: string;
   assetIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   configuration: AssetFilterConfiguration;
   clientToken?: string | undefined;
 }
@@ -1166,8 +1166,8 @@ export interface CreateAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
   createdAt?: Date | undefined;
@@ -1176,11 +1176,11 @@ export interface CreateAssetFilterOutput {
   effectiveRowFilter?: string | undefined;
 }
 export interface CreateAssetRevisionInput {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   domainIdentifier: string;
   identifier: string;
   typeRevision?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   formsInput?: FormInput[] | undefined;
   predictionConfiguration?: PredictionConfiguration | undefined;
@@ -1188,12 +1188,12 @@ export interface CreateAssetRevisionInput {
 }
 export interface CreateAssetRevisionOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -1217,12 +1217,12 @@ export type FormsInputMap = { [key: string]: FormEntryInput | undefined };
 export interface CreateAssetTypeInput {
   domainIdentifier: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsInput: { [key: string]: FormEntryInput | undefined };
   owningProjectIdentifier: string;
 }
 export interface FormEntryOutput {
-  typeName: string | redacted.Redacted<string>;
+  typeName: redacted.Redacted<string>;
   typeRevision: string;
   required?: boolean | undefined;
 }
@@ -1231,7 +1231,7 @@ export interface CreateAssetTypeOutput {
   domainId: string;
   name: string;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsOutput: { [key: string]: FormEntryOutput | undefined };
   owningProjectId?: string | undefined;
   originDomainId?: string | undefined;
@@ -1360,10 +1360,10 @@ export interface IamPropertiesInput {
 export type RedshiftStorageProperties =
   | { clusterName: string; workgroupName?: undefined }
   | { clusterName?: undefined; workgroupName: string };
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export type Username = string;
 export interface UsernamePassword {
-  password: string | redacted.Redacted<string>;
+  password: redacted.Redacted<string>;
   username: string;
 }
 export type RedshiftCredentials =
@@ -1834,7 +1834,7 @@ export interface CreateConnectionInput {
   awsLocation?: AwsLocation | undefined;
   clientToken?: string | undefined;
   configurations?: Configuration[] | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainIdentifier: string;
   environmentIdentifier?: string | undefined;
   name: string;
@@ -2336,7 +2336,7 @@ export type ConnectionPropertiesOutput =
 export interface CreateConnectionOutput {
   connectionId: string;
   configurations?: Configuration[] | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   domainUnitId: string;
   environmentId?: string | undefined;
@@ -2347,8 +2347,8 @@ export interface CreateConnectionOutput {
   type: ConnectionType;
   scope?: ConnectionScope | undefined;
 }
-export type DataProductName = string | redacted.Redacted<string>;
-export type DataProductDescription = string | redacted.Redacted<string>;
+export type DataProductName = redacted.Redacted<string>;
+export type DataProductDescription = redacted.Redacted<string>;
 export type DataProductItemType = "ASSET" | (string & {});
 export type ItemGlossaryTerms = string[];
 export interface DataProductItem {
@@ -2360,9 +2360,9 @@ export interface DataProductItem {
 export type DataProductItems = DataProductItem[];
 export interface CreateDataProductInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectIdentifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   formsInput?: FormInput[] | undefined;
   items?: DataProductItem[] | undefined;
@@ -2375,9 +2375,9 @@ export interface CreateDataProductOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: DataProductStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsOutput?: FormOutput[] | undefined;
@@ -2389,8 +2389,8 @@ export interface CreateDataProductOutput {
 export interface CreateDataProductRevisionInput {
   domainIdentifier: string;
   identifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsInput?: FormInput[] | undefined;
@@ -2401,9 +2401,9 @@ export interface CreateDataProductRevisionOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: DataProductStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsOutput?: FormOutput[] | undefined;
@@ -2412,7 +2412,7 @@ export interface CreateDataProductRevisionOutput {
   firstRevisionCreatedAt?: Date | undefined;
   firstRevisionCreatedBy?: string | undefined;
 }
-export type Name = string | redacted.Redacted<string>;
+export type Name = redacted.Redacted<string>;
 export type DataSourceType = string;
 export type FilterExpressionType = "INCLUDE" | "EXCLUDE" | (string & {});
 export interface FilterExpression {
@@ -2483,8 +2483,8 @@ export interface ScheduleConfiguration {
   schedule?: string | undefined;
 }
 export interface CreateDataSourceInput {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainIdentifier: string;
   projectIdentifier: string;
   environmentIdentifier?: string | undefined;
@@ -2570,8 +2570,8 @@ export interface CreateDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -2594,7 +2594,7 @@ export type CedarDesignationPolicy = string;
 export interface CreateDesignationInput {
   domainIdentifier: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   policy: string;
   deletionProtection?: boolean | undefined;
 }
@@ -2603,7 +2603,7 @@ export interface CreateDesignationOutput {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType: DesignationType;
   policy: string;
   deletionProtection: boolean;
@@ -2657,13 +2657,13 @@ export interface CreateDomainOutput {
   domainVersion?: DomainVersion | undefined;
   serviceRole?: string | undefined;
 }
-export type DomainUnitName = string | redacted.Redacted<string>;
-export type DomainUnitDescription = string | redacted.Redacted<string>;
+export type DomainUnitName = redacted.Redacted<string>;
+export type DomainUnitDescription = redacted.Redacted<string>;
 export interface CreateDomainUnitInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   parentDomainUnitIdentifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface DomainUnitUserProperties {
@@ -2680,9 +2680,9 @@ export type DomainUnitIds = string[];
 export interface CreateDomainUnitOutput {
   id: string;
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   parentDomainUnitId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   owners: DomainUnitOwnerProperties[];
   ancestorDomainUnitIds: string[];
   createdAt?: Date | undefined;
@@ -2694,7 +2694,7 @@ export interface EnvironmentParameter {
   value?: string | undefined;
 }
 export type EnvironmentParametersList = EnvironmentParameter[];
-export type EnvironmentConfigurationName = string | redacted.Redacted<string>;
+export type EnvironmentConfigurationName = redacted.Redacted<string>;
 export interface CreateEnvironmentInput {
   projectIdentifier: string;
   domainIdentifier: string;
@@ -2708,9 +2708,9 @@ export interface CreateEnvironmentInput {
   environmentBlueprintIdentifier?: string | undefined;
   deploymentOrder?: number | undefined;
   environmentConfigurationId?: string | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
-export type EnvironmentName = string | redacted.Redacted<string>;
+export type EnvironmentName = redacted.Redacted<string>;
 export interface Resource {
   provider?: string | undefined;
   name?: string | undefined;
@@ -2747,7 +2747,7 @@ export interface ConfigurableEnvironmentAction {
 export type EnvironmentActionList = ConfigurableEnvironmentAction[];
 export interface CustomParameter {
   keyName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   fieldType: string;
   defaultValue?: string | undefined;
   isEditable?: boolean | undefined;
@@ -2787,7 +2787,7 @@ export interface DeploymentProperties {
   endTimeoutMinutes?: number | undefined;
 }
 export type EnvironmentBlueprintId = string;
-export type EnvironmentConfigurationId = string | redacted.Redacted<string>;
+export type EnvironmentConfigurationId = redacted.Redacted<string>;
 export interface CreateEnvironmentOutput {
   projectId: string;
   id?: string | undefined;
@@ -2795,8 +2795,8 @@ export interface CreateEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
@@ -2810,8 +2810,8 @@ export interface CreateEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface AwsConsoleLinkParameters {
   uri?: string | undefined;
@@ -2838,7 +2838,7 @@ export type BlueprintCategory = "TOOLING" | (string & {});
 export interface CreateEnvironmentBlueprintInput {
   domainIdentifier: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provisioningProperties: ProvisioningProperties;
   userParameters?: CustomParameter[] | undefined;
   blueprintCategory?: BlueprintCategory | undefined;
@@ -2846,7 +2846,7 @@ export interface CreateEnvironmentBlueprintInput {
 export interface CreateEnvironmentBlueprintOutput {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   deploymentProperties?: DeploymentProperties | undefined;
@@ -2856,11 +2856,11 @@ export interface CreateEnvironmentBlueprintOutput {
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
 }
-export type EnvironmentProfileName = string | redacted.Redacted<string>;
+export type EnvironmentProfileName = redacted.Redacted<string>;
 export interface CreateEnvironmentProfileInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintIdentifier: string;
   projectIdentifier: string;
   userParameters?: EnvironmentParameter[] | undefined;
@@ -2875,8 +2875,8 @@ export interface CreateEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
   userParameters?: CustomParameter[] | undefined;
@@ -2886,31 +2886,31 @@ export type Model = { smithy: string };
 export type FormTypeStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateFormTypeInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   model: Model;
   owningProjectIdentifier: string;
   status?: FormTypeStatus | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface CreateFormTypeOutput {
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   owningProjectId?: string | undefined;
   originDomainId?: string | undefined;
   originProjectId?: string | undefined;
 }
-export type GlossaryName = string | redacted.Redacted<string>;
-export type GlossaryDescription = string | redacted.Redacted<string>;
+export type GlossaryName = redacted.Redacted<string>;
+export type GlossaryDescription = redacted.Redacted<string>;
 export type GlossaryStatus = "DISABLED" | "ENABLED" | (string & {});
 export type GlossaryUsageRestriction = "ASSET_GOVERNED_TERMS" | (string & {});
 export type GlossaryUsageRestrictions = GlossaryUsageRestriction[];
 export interface CreateGlossaryInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectIdentifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
   clientToken?: string | undefined;
@@ -2919,14 +2919,14 @@ export type GlossaryId = string;
 export interface CreateGlossaryOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
 export type GlossaryTermStatus = "ENABLED" | "DISABLED" | (string & {});
-export type LongDescription = string | redacted.Redacted<string>;
+export type LongDescription = redacted.Redacted<string>;
 export interface TermRelations {
   isA?: string[] | undefined;
   classifies?: string[] | undefined;
@@ -2934,10 +2934,10 @@ export interface TermRelations {
 export interface CreateGlossaryTermInput {
   domainIdentifier: string;
   glossaryIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status?: GlossaryTermStatus | undefined;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   clientToken?: string | undefined;
 }
@@ -2945,10 +2945,10 @@ export interface CreateGlossaryTermOutput {
   id: string;
   domainId: string;
   glossaryId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: GlossaryTermStatus;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
@@ -2963,7 +2963,7 @@ export interface CreateGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -2982,21 +2982,21 @@ export interface CreateListingChangeSetOutput {
   listingRevision: string;
   status: ListingStatus;
 }
-export type NotebookName = string | redacted.Redacted<string>;
+export type NotebookName = redacted.Redacted<string>;
 export type NotebookType = "DATA" | "SQL" | (string & {});
 export type MetadataKey = string;
-export type MetadataValue = string | redacted.Redacted<string>;
-export type Metadata = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type MetadataValue = redacted.Redacted<string>;
+export type Metadata = { [key: string]: redacted.Redacted<string> | undefined };
 export type ParameterKey = string;
 export type ParameterValue = string;
 export type Parameters = { [key: string]: string | undefined };
 export interface CreateNotebookInput {
   domainIdentifier: string;
   owningProjectIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
 }
@@ -3023,29 +3023,29 @@ export interface NotebookError {
   message: string;
 }
 export type GitConnectionId = string;
-export type GitRepository = string | redacted.Redacted<string>;
-export type GitBranch = string | redacted.Redacted<string>;
+export type GitRepository = redacted.Redacted<string>;
+export type GitBranch = redacted.Redacted<string>;
 export type CommitHash = string;
 export type FileName = string;
-export type CommitMessage = string | redacted.Redacted<string>;
+export type CommitMessage = redacted.Redacted<string>;
 export interface GitMetadata {
   connectionId: string;
-  repository: string | redacted.Redacted<string>;
-  branch: string | redacted.Redacted<string>;
+  repository: redacted.Redacted<string>;
+  branch: redacted.Redacted<string>;
   commitHash: string;
   fileName?: string | undefined;
   committedAt?: Date | undefined;
-  commitMessage?: string | redacted.Redacted<string> | undefined;
+  commitMessage?: redacted.Redacted<string> | undefined;
 }
 export interface CreateNotebookOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -3054,7 +3054,7 @@ export interface CreateNotebookOutput {
   lockedAt?: Date | undefined;
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
@@ -3070,7 +3070,7 @@ export interface EnvironmentConfigurationUserParameter {
   environmentId?: string | undefined;
   environmentBlueprintId?: string | undefined;
   environmentResolvedAccount?: EnvironmentResolvedAccount | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
   environmentParameters?: EnvironmentParameter[] | undefined;
 }
 export type EnvironmentConfigurationUserParametersList = EnvironmentConfigurationUserParameter[];
@@ -3093,8 +3093,8 @@ export interface ProjectMembershipAssignment {
 export type ProjectMembershipAssignments = ProjectMembershipAssignment[];
 export interface CreateProjectInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   resourceTags?: { [key: string]: string | undefined } | undefined;
   glossaryTerms?: string[] | undefined;
   domainUnitId?: string | undefined;
@@ -3140,8 +3140,8 @@ export interface EnvironmentDeploymentDetails {
 export interface CreateProjectOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -3163,7 +3163,7 @@ export interface CreateProjectMembershipInput {
   userCreatedDesignationId?: string | undefined;
 }
 export interface CreateProjectMembershipOutput {}
-export type ProjectProfileName = string | redacted.Redacted<string>;
+export type ProjectProfileName = redacted.Redacted<string>;
 export type Status = "ENABLED" | "DISABLED" | (string & {});
 export interface ResourceTagParameter {
   key: string;
@@ -3196,10 +3196,10 @@ export type Region =
 const Region = /*@__PURE__*/ __L.at(__c268, 0);
 export type DeploymentOrder = number;
 export interface EnvironmentConfiguration {
-  name: string | redacted.Redacted<string>;
-  id?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  id?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   deploymentMode?: DeploymentMode | undefined;
   configurationParameters?: EnvironmentConfigurationParametersDetails | undefined;
   awsAccount?: AwsAccount | undefined;
@@ -3210,31 +3210,31 @@ export interface EnvironmentConfiguration {
 export type EnvironmentConfigurationsList = EnvironmentConfiguration[];
 export interface CreateProjectProfileInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   domainUnitIdentifier?: string | undefined;
 }
 export interface CreateProjectProfileOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
   domainUnitId?: string | undefined;
 }
-export type RuleName = string | redacted.Redacted<string>;
+export type RuleName = redacted.Redacted<string>;
 export interface DomainUnitTarget {
   domainUnitId: string;
   includeChildDomainUnits?: boolean | undefined;
@@ -3283,12 +3283,12 @@ export type RuleDetail =
     };
 export interface CreateRuleInput {
   domainIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export type RuleId = string;
@@ -3296,14 +3296,14 @@ export type RuleType = "METADATA_FORM_ENFORCEMENT" | "GLOSSARY_TERM_ENFORCEMENT"
 export type RuleTargetType = "DOMAIN_UNIT" | (string & {});
 export interface CreateRuleOutput {
   identifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
   targetType?: RuleTargetType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   createdBy: string;
 }
@@ -3411,7 +3411,7 @@ export interface CreateSubscriptionRequestInput {
   domainIdentifier: string;
   subscribedPrincipals: SubscribedPrincipalInput[];
   subscribedListings: SubscribedListingInput[];
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   clientToken?: string | undefined;
   metadataForms?: FormInput[] | undefined;
   assetPermissions?: AssetPermission[] | undefined;
@@ -3426,16 +3426,16 @@ export interface CreateSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
-export type SubscriptionTargetName = string | redacted.Redacted<string>;
+export type SubscriptionTargetName = redacted.Redacted<string>;
 export interface SubscriptionTargetForm {
   formName: string;
   content: string;
@@ -3449,7 +3449,7 @@ export type SubscriptionGrantCreationMode = "AUTOMATIC" | "MANUAL" | (string & {
 export interface CreateSubscriptionTargetInput {
   domainIdentifier: string;
   environmentIdentifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   subscriptionTargetConfig: SubscriptionTargetForm[];
   authorizedPrincipals: string[];
@@ -3465,7 +3465,7 @@ export interface CreateSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -3571,8 +3571,8 @@ export interface DeleteDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -3758,9 +3758,9 @@ export interface GetAccountPoolInput {
 }
 export interface GetAccountPoolOutput {
   domainId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource: AccountSource;
   createdBy: string;
@@ -3784,12 +3784,12 @@ export interface AssetOwnershipTransfer {
 }
 export interface GetAssetOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -3813,8 +3813,8 @@ export interface GetAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
   createdAt?: Date | undefined;
@@ -3831,7 +3831,7 @@ export interface GetAssetTypeOutput {
   domainId: string;
   name: string;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsOutput: { [key: string]: FormEntryOutput | undefined };
   owningProjectId: string;
   originDomainId?: string | undefined;
@@ -3848,15 +3848,15 @@ export interface GetConnectionInput {
 }
 export interface ConnectionCredentials {
   accessKeyId?: string | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
 }
 export interface GetConnectionOutput {
   connectionCredentials?: ConnectionCredentials | undefined;
   configurations?: Configuration[] | undefined;
   connectionId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   domainUnitId: string;
   environmentId?: string | undefined;
@@ -3894,9 +3894,9 @@ export interface GetDataProductOutput {
   id: string;
   revision: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: DataProductStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   items?: DataProductItem[] | undefined;
   formsOutput?: FormOutput[] | undefined;
@@ -3913,8 +3913,8 @@ export interface GetDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -3980,7 +3980,7 @@ export interface GetDesignationOutput {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType: DesignationType;
   policy: string;
   deletionProtection: boolean;
@@ -4025,9 +4025,9 @@ export interface GetDomainUnitInput {
 export interface GetDomainUnitOutput {
   id: string;
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   parentDomainUnitId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   owners: DomainUnitOwnerProperties[];
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
@@ -4045,8 +4045,8 @@ export interface GetEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
@@ -4060,8 +4060,8 @@ export interface GetEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface GetEnvironmentActionInput {
   domainIdentifier: string;
@@ -4083,7 +4083,7 @@ export interface GetEnvironmentBlueprintInput {
 export interface GetEnvironmentBlueprintOutput {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   deploymentProperties?: DeploymentProperties | undefined;
@@ -4142,8 +4142,8 @@ export interface GetEnvironmentCredentialsInput {
 }
 export interface GetEnvironmentCredentialsOutput {
   accessKeyId?: string | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: Date | undefined;
 }
 export interface GetEnvironmentProfileInput {
@@ -4158,8 +4158,8 @@ export interface GetEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
   userParameters?: CustomParameter[] | undefined;
@@ -4170,13 +4170,13 @@ export interface GetFormTypeInput {
   revision?: string | undefined;
 }
 export interface Import {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
 }
 export type ImportList = Import[];
 export interface GetFormTypeOutput {
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
   model: Model;
   owningProjectId?: string | undefined;
@@ -4185,7 +4185,7 @@ export interface GetFormTypeOutput {
   status?: FormTypeStatus | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   imports?: Import[] | undefined;
 }
 export interface GetGlossaryInput {
@@ -4196,8 +4196,8 @@ export interface GetGlossaryOutput {
   domainId: string;
   id: string;
   owningProjectId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status: GlossaryStatus;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
@@ -4213,9 +4213,9 @@ export interface GetGlossaryTermOutput {
   domainId: string;
   glossaryId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   status: GlossaryTermStatus;
   createdAt?: Date | undefined;
@@ -4232,7 +4232,7 @@ export interface GetGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -4375,7 +4375,7 @@ export interface GetListingOutput {
   updatedBy?: string | undefined;
   item?: ListingItem | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: ListingStatus | undefined;
 }
 export type MetadataGenerationRunType =
@@ -4427,13 +4427,13 @@ export interface GetNotebookInput {
 }
 export interface GetNotebookOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -4442,7 +4442,7 @@ export interface GetNotebookOutput {
   lockedAt?: Date | undefined;
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
@@ -4455,9 +4455,9 @@ export interface GetNotebookExportInput {
 }
 export type FileFormat = "PDF" | "IPYNB" | (string & {});
 export type NotebookExportStatus = "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | (string & {});
-export type NotebookS3Uri = string | redacted.Redacted<string>;
+export type NotebookS3Uri = redacted.Redacted<string>;
 export interface S3Destination {
-  uri?: string | redacted.Redacted<string> | undefined;
+  uri?: redacted.Redacted<string> | undefined;
 }
 export type OutputLocation = { s3: S3Destination };
 export interface NotebookExportError {
@@ -4543,7 +4543,7 @@ export interface GetNotebookRunOutput {
   scheduleId?: string | undefined;
   status: NotebookRunStatus;
   cellOrder?: CellInformation[] | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   computeConfiguration?: ComputeConfig | undefined;
   networkConfiguration?: NetworkConfig | undefined;
@@ -4567,8 +4567,8 @@ export interface GetProjectInput {
 export interface GetProjectOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -4589,12 +4589,12 @@ export interface GetProjectProfileInput {
 export interface GetProjectProfileOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
@@ -4609,14 +4609,14 @@ export interface GetRuleInput {
 export interface GetRuleOutput {
   identifier: string;
   revision: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
   targetType?: RuleTargetType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
   createdBy: string;
@@ -4672,11 +4672,11 @@ export interface GetSubscriptionRequestDetailsOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
@@ -4692,7 +4692,7 @@ export interface GetSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -4746,7 +4746,7 @@ export type PaginationToken = string;
 export type MaxResults = number;
 export interface ListAccountPoolsInput {
   domainIdentifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   sortBy?: SortFieldAccountPool | undefined;
   sortOrder?: SortOrder | undefined;
   nextToken?: string | undefined;
@@ -4755,7 +4755,7 @@ export interface ListAccountPoolsInput {
 export interface AccountPoolSummary {
   domainId?: string | undefined;
   id?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   domainUnitId?: string | undefined;
   createdBy?: string | undefined;
@@ -4787,8 +4787,8 @@ export interface AssetFilterSummary {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   effectiveColumnNames?: string[] | undefined;
   effectiveRowFilter?: string | undefined;
@@ -4891,13 +4891,13 @@ export interface LineageInfo {
   errorMessage?: string | undefined;
 }
 export interface DataSourceRunActivity {
-  database: string | redacted.Redacted<string>;
+  database: redacted.Redacted<string>;
   dataSourceRunId: string;
-  technicalName: string | redacted.Redacted<string>;
+  technicalName: redacted.Redacted<string>;
   dataAssetStatus: DataAssetActivityStatus;
   projectId: string;
   dataAssetId?: string | undefined;
-  technicalDescription?: string | redacted.Redacted<string> | undefined;
+  technicalDescription?: redacted.Redacted<string> | undefined;
   errorMessage?: DataSourceErrorMessage | undefined;
   lineageSummary?: LineageInfo | undefined;
   createdAt: Date;
@@ -4941,7 +4941,7 @@ export interface ListDataSourcesInput {
   connectionIdentifier?: string | undefined;
   type?: string | undefined;
   status?: DataSourceStatus | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
 }
@@ -4950,7 +4950,7 @@ export interface DataSourceSummary {
   environmentId?: string | undefined;
   connectionId?: string | undefined;
   dataSourceId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   status: DataSourceStatus;
   enableSetting?: EnableSetting | undefined;
@@ -4961,7 +4961,7 @@ export interface DataSourceSummary {
   lastRunAssetCount?: number | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type DataSourceSummaries = DataSourceSummary[];
 export interface ListDataSourcesOutput {
@@ -4978,7 +4978,7 @@ export interface DesignationSummary {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType?: DesignationType | undefined;
   deletionProtection: boolean;
   createdBy: string;
@@ -4996,12 +4996,12 @@ export interface ListDomainsInput {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
-export type DomainName = string | redacted.Redacted<string>;
-export type DomainDescription = string | redacted.Redacted<string>;
+export type DomainName = redacted.Redacted<string>;
+export type DomainDescription = redacted.Redacted<string>;
 export interface DomainSummary {
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   arn: string;
   managedAccountId: string;
   status: DomainStatus;
@@ -5106,7 +5106,7 @@ export interface ListEnvironmentBlueprintsInput {
 export interface EnvironmentBlueprintSummary {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   createdAt?: Date | undefined;
@@ -5124,7 +5124,7 @@ export interface ListEnvironmentProfilesInput {
   awsAccountRegion?: string | undefined;
   environmentBlueprintIdentifier?: string | undefined;
   projectIdentifier?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
 }
@@ -5136,8 +5136,8 @@ export interface EnvironmentProfileSummary {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
 }
@@ -5166,15 +5166,15 @@ export interface EnvironmentSummary {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
   provider: string;
   status?: EnvironmentStatus | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export type EnvironmentSummaries = EnvironmentSummary[];
 export interface ListEnvironmentsOutput {
@@ -5348,12 +5348,12 @@ export interface ListNotebooksInput {
 }
 export interface NotebookSummary {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -5396,19 +5396,19 @@ export interface Topic {
   resource: NotificationResource;
   role: NotificationRole;
 }
-export type Title = string | redacted.Redacted<string>;
-export type Message = string | redacted.Redacted<string>;
-export type ActionLink = string | redacted.Redacted<string>;
+export type Title = redacted.Redacted<string>;
+export type Message = redacted.Redacted<string>;
+export type ActionLink = redacted.Redacted<string>;
 export type MetadataMap = { [key: string]: string | undefined };
 export interface NotificationOutput {
   identifier: string;
   domainIdentifier: string;
   type: NotificationType;
   topic: Topic;
-  title: string | redacted.Redacted<string>;
-  message: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
   status?: TaskStatus | undefined;
-  actionLink: string | redacted.Redacted<string>;
+  actionLink: redacted.Redacted<string>;
   creationTimestamp: Date;
   lastUpdatedTimestamp: Date;
   metadata?: { [key: string]: string | undefined } | undefined;
@@ -5468,7 +5468,7 @@ export interface ListProjectMembershipsOutput {
 }
 export interface ListProjectProfilesInput {
   domainIdentifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   sortBy?: SortFieldProject | undefined;
   sortOrder?: SortOrder | undefined;
   nextToken?: string | undefined;
@@ -5477,8 +5477,8 @@ export interface ListProjectProfilesInput {
 export interface ProjectProfileSummary {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
@@ -5494,7 +5494,7 @@ export interface ListProjectsInput {
   domainIdentifier: string;
   userIdentifier?: string | undefined;
   groupIdentifier?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   projectCategory?: string | undefined;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
@@ -5502,8 +5502,8 @@ export interface ListProjectsInput {
 export interface ProjectSummary {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -5536,7 +5536,7 @@ export interface RuleSummary {
   identifier?: string | undefined;
   revision?: string | undefined;
   ruleType?: RuleType | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   targetType?: RuleTargetType | undefined;
   target?: RuleTarget | undefined;
   action?: RuleAction | undefined;
@@ -5603,7 +5603,7 @@ export interface ListSubscriptionRequestsInput {
 }
 export interface MetadataFormSummary {
   formName?: string | undefined;
-  typeName: string | redacted.Redacted<string>;
+  typeName: redacted.Redacted<string>;
   typeRevision: string;
 }
 export type MetadataFormsSummary = MetadataFormSummary[];
@@ -5615,11 +5615,11 @@ export interface SubscriptionRequestSummary {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataFormsSummary?: MetadataFormSummary[] | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
@@ -5678,7 +5678,7 @@ export interface SubscriptionTargetSummary {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;
@@ -5884,7 +5884,7 @@ export interface RejectPredictionsOutput {
 export interface RejectSubscriptionRequestInput {
   domainIdentifier: string;
   identifier: string;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
 }
 export interface RejectSubscriptionRequestOutput {
   id: string;
@@ -5894,11 +5894,11 @@ export interface RejectSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
@@ -5992,9 +5992,9 @@ export interface GlossaryItemAdditionalAttributes {
 export interface GlossaryItem {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: GlossaryStatus;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
   createdAt?: Date | undefined;
@@ -6010,10 +6010,10 @@ export interface GlossaryTermItem {
   domainId: string;
   glossaryId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  shortDescription?: redacted.Redacted<string> | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   status: GlossaryTermStatus;
   createdAt?: Date | undefined;
@@ -6031,11 +6031,11 @@ export interface AssetItemAdditionalAttributes {
 export interface AssetItem {
   domainId: string;
   identifier: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   typeIdentifier: string;
   typeRevision: string;
   externalIdentifier?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   firstRevisionCreatedAt?: Date | undefined;
@@ -6051,9 +6051,9 @@ export interface DataProductItemAdditionalAttributes {
 export interface DataProductResultItem {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   glossaryTerms?: string[] | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
@@ -6097,11 +6097,11 @@ export type GroupSearchType =
   | "DATAZONE_SSO_GROUP"
   | "IAM_ROLE_SESSION_GROUP"
   | (string & {});
-export type GroupSearchText = string | redacted.Redacted<string>;
+export type GroupSearchText = redacted.Redacted<string>;
 export interface SearchGroupProfilesInput {
   domainIdentifier: string;
   groupType: GroupSearchType;
-  searchText?: string | redacted.Redacted<string> | undefined;
+  searchText?: redacted.Redacted<string> | undefined;
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
@@ -6109,7 +6109,7 @@ export interface GroupProfileSummary {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
@@ -6143,11 +6143,11 @@ export interface AssetListingItemAdditionalAttributes {
 export interface AssetListingItem {
   listingId?: string | undefined;
   listingRevision?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   entityId?: string | undefined;
   entityRevision?: string | undefined;
   entityType?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   listingCreatedBy?: string | undefined;
   listingUpdatedBy?: string | undefined;
@@ -6169,10 +6169,10 @@ export type ListingSummaryItems = ListingSummaryItem[];
 export interface DataProductListingItem {
   listingId?: string | undefined;
   listingRevision?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   entityId?: string | undefined;
   entityRevision?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   listingCreatedBy?: string | undefined;
   listingUpdatedBy?: string | undefined;
@@ -6221,7 +6221,7 @@ export interface AssetTypeItem {
   domainId: string;
   name: string;
   revision: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   formsOutput: { [key: string]: FormEntryOutput | undefined };
   owningProjectId: string;
   originDomainId?: string | undefined;
@@ -6233,7 +6233,7 @@ export interface AssetTypeItem {
 }
 export interface FormTypeData {
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   revision: string;
   model?: Model | undefined;
   status?: FormTypeStatus | undefined;
@@ -6242,7 +6242,7 @@ export interface FormTypeData {
   originProjectId?: string | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   imports?: Import[] | undefined;
 }
 export interface LineageNodeTypeItem {
@@ -6276,11 +6276,11 @@ export type UserSearchType =
   | "DATAZONE_SSO_USER"
   | "DATAZONE_IAM_USER"
   | (string & {});
-export type UserSearchText = string | redacted.Redacted<string>;
+export type UserSearchText = redacted.Redacted<string>;
 export interface SearchUserProfilesInput {
   domainIdentifier: string;
   userType: UserSearchType;
-  searchText?: string | redacted.Redacted<string> | undefined;
+  searchText?: redacted.Redacted<string> | undefined;
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
@@ -6351,26 +6351,26 @@ export interface StartNotebookExportOutput {
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
 }
-export type S3SourceLocation = string | redacted.Redacted<string>;
-export type S3BucketName = string | redacted.Redacted<string>;
-export type S3ObjectKey = string | redacted.Redacted<string>;
+export type S3SourceLocation = redacted.Redacted<string>;
+export type S3BucketName = redacted.Redacted<string>;
+export type S3ObjectKey = redacted.Redacted<string>;
 export interface S3File {
-  key: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
 }
 export type S3FileList = S3File[];
 export interface S3FilesLocation {
-  bucket: string | redacted.Redacted<string>;
+  bucket: redacted.Redacted<string>;
   fileList: S3File[];
 }
 export type SourceLocation =
-  | { s3: string | redacted.Redacted<string>; s3Files?: undefined }
+  | { s3: redacted.Redacted<string>; s3Files?: undefined }
   | { s3?: undefined; s3Files: S3FilesLocation };
 export interface StartNotebookImportInput {
   domainIdentifier: string;
   owningProjectIdentifier: string;
   sourceLocation: SourceLocation;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   clientToken?: string | undefined;
 }
@@ -6379,8 +6379,8 @@ export interface StartNotebookImportOutput {
   status?: NotebookStatus | undefined;
   domainId?: string | undefined;
   owningProjectId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   type?: NotebookType | undefined;
   sourceLocation?: SourceLocation | undefined;
   createdAt?: Date | undefined;
@@ -6396,7 +6396,7 @@ export interface StartNotebookRunInput {
   timeoutConfiguration?: TimeoutConfig | undefined;
   notificationConfiguration?: NotificationConfig | undefined;
   triggerSource?: TriggerSource | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
 }
@@ -6408,7 +6408,7 @@ export interface StartNotebookRunOutput {
   scheduleId?: string | undefined;
   status: NotebookRunStatus;
   cellOrder?: CellInformation[] | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   computeConfiguration?: ComputeConfig | undefined;
   networkConfiguration?: NetworkConfig | undefined;
@@ -6431,8 +6431,8 @@ export interface StartNotebookSyncInput {
   sourceLocation: SourceLocation;
   gitMetadata?: GitMetadata | undefined;
   notebookId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface StartNotebookSyncOutput {
@@ -6442,8 +6442,8 @@ export interface StartNotebookSyncOutput {
   owningProjectId?: string | undefined;
   sourceLocation?: SourceLocation | undefined;
   gitMetadata?: GitMetadata | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
 }
@@ -6472,16 +6472,16 @@ export interface UntagResourceResponse {}
 export interface UpdateAccountPoolInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource?: AccountSource | undefined;
 }
 export interface UpdateAccountPoolOutput {
   domainId?: string | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resolutionStrategy?: ResolutionStrategy | undefined;
   accountSource: AccountSource;
   createdBy: string;
@@ -6495,15 +6495,15 @@ export interface UpdateAssetFilterInput {
   assetIdentifier: string;
   identifier: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   configuration?: AssetFilterConfiguration | undefined;
 }
 export interface UpdateAssetFilterOutput {
   id: string;
   domainId: string;
   assetId: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: FilterStatus | undefined;
   configuration: AssetFilterConfiguration;
   createdAt?: Date | undefined;
@@ -6773,14 +6773,14 @@ export interface UpdateConnectionInput {
   configurations?: Configuration[] | undefined;
   domainIdentifier: string;
   identifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   awsLocation?: AwsLocation | undefined;
   props?: ConnectionPropertiesPatch | undefined;
 }
 export interface UpdateConnectionOutput {
   configurations?: Configuration[] | undefined;
   connectionId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   domainUnitId: string;
   environmentId?: string | undefined;
@@ -6794,8 +6794,8 @@ export interface UpdateConnectionOutput {
 export interface UpdateDataSourceInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   enableSetting?: EnableSetting | undefined;
   publishOnImport?: boolean | undefined;
   assetFormsInput?: FormInput[] | undefined;
@@ -6808,8 +6808,8 @@ export interface UpdateDataSourceOutput {
   id: string;
   status?: DataSourceStatus | undefined;
   type?: string | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   domainId: string;
   projectId: string;
   environmentId?: string | undefined;
@@ -6833,7 +6833,7 @@ export interface UpdateDesignationInput {
   domainIdentifier: string;
   identifier: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   policy?: string | undefined;
   deletionProtection?: boolean | undefined;
 }
@@ -6841,7 +6841,7 @@ export interface UpdateDesignationOutput {
   domainId: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   designationType: DesignationType;
   policy: string;
   deletionProtection: boolean;
@@ -6871,15 +6871,15 @@ export interface UpdateDomainOutput {
 export interface UpdateDomainUnitInput {
   domainIdentifier: string;
   identifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateDomainUnitOutput {
   id: string;
   domainId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owners: DomainUnitOwnerProperties[];
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   parentDomainUnitId?: string | undefined;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
@@ -6894,7 +6894,7 @@ export interface UpdateEnvironmentInput {
   glossaryTerms?: string[] | undefined;
   blueprintVersion?: string | undefined;
   userParameters?: EnvironmentParameter[] | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateEnvironmentOutput {
   projectId: string;
@@ -6903,8 +6903,8 @@ export interface UpdateEnvironmentOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentProfileId?: string | undefined;
   awsAccountId?: string | undefined;
   awsAccountRegion?: string | undefined;
@@ -6918,8 +6918,8 @@ export interface UpdateEnvironmentOutput {
   provisioningProperties?: ProvisioningProperties | undefined;
   deploymentProperties?: DeploymentProperties | undefined;
   environmentBlueprintId?: string | undefined;
-  environmentConfigurationId?: string | redacted.Redacted<string> | undefined;
-  environmentConfigurationName?: string | redacted.Redacted<string> | undefined;
+  environmentConfigurationId?: redacted.Redacted<string> | undefined;
+  environmentConfigurationName?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateEnvironmentActionInput {
   domainIdentifier: string;
@@ -6948,7 +6948,7 @@ export interface UpdateEnvironmentBlueprintInput {
 export interface UpdateEnvironmentBlueprintOutput {
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   provider: string;
   provisioningProperties: ProvisioningProperties;
   deploymentProperties?: DeploymentProperties | undefined;
@@ -6961,7 +6961,7 @@ export interface UpdateEnvironmentBlueprintOutput {
 export interface UpdateEnvironmentProfileInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   description?: string | undefined;
   userParameters?: EnvironmentParameter[] | undefined;
   awsAccountId?: string | undefined;
@@ -6975,8 +6975,8 @@ export interface UpdateEnvironmentProfileOutput {
   createdBy: string;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   environmentBlueprintId: string;
   projectId?: string | undefined;
   userParameters?: CustomParameter[] | undefined;
@@ -6984,17 +6984,17 @@ export interface UpdateEnvironmentProfileOutput {
 export interface UpdateGlossaryInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateGlossaryOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: GlossaryStatus | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
@@ -7002,9 +7002,9 @@ export interface UpdateGlossaryTermInput {
   domainIdentifier: string;
   glossaryIdentifier?: string | undefined;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   status?: GlossaryTermStatus | undefined;
 }
@@ -7012,10 +7012,10 @@ export interface UpdateGlossaryTermOutput {
   id: string;
   domainId: string;
   glossaryId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: GlossaryTermStatus;
-  shortDescription?: string | redacted.Redacted<string> | undefined;
-  longDescription?: string | redacted.Redacted<string> | undefined;
+  shortDescription?: redacted.Redacted<string> | undefined;
+  longDescription?: redacted.Redacted<string> | undefined;
   termRelations?: TermRelations | undefined;
   usageRestrictions?: GlossaryUsageRestriction[] | undefined;
 }
@@ -7028,32 +7028,32 @@ export interface UpdateGroupProfileOutput {
   domainId?: string | undefined;
   id?: string | undefined;
   status?: GroupProfileStatus | undefined;
-  groupName?: string | redacted.Redacted<string> | undefined;
+  groupName?: redacted.Redacted<string> | undefined;
   rolePrincipalArn?: string | undefined;
   rolePrincipalId?: string | undefined;
 }
 export interface UpdateNotebookInput {
   domainIdentifier: string;
   identifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: NotebookStatus | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   cellOrder?: CellInformation[] | undefined;
   type?: NotebookType | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateNotebookOutput {
   id: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   owningProjectId: string;
   domainId: string;
   cellOrder: CellInformation[];
   status: NotebookStatus;
   type?: NotebookType | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   createdBy?: string | undefined;
   updatedAt?: Date | undefined;
@@ -7062,7 +7062,7 @@ export interface UpdateNotebookOutput {
   lockedAt?: Date | undefined;
   lockExpiresAt?: Date | undefined;
   computeId?: string | undefined;
-  metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   parameters?: { [key: string]: string | undefined } | undefined;
   environmentConfiguration?: EnvironmentConfig | undefined;
   error?: NotebookError | undefined;
@@ -7072,8 +7072,8 @@ export type ProjectProfileAction = "DISASSOCIATE" | (string & {});
 export interface UpdateProjectInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resourceTags?: { [key: string]: string | undefined } | undefined;
   glossaryTerms?: string[] | undefined;
   domainUnitId?: string | undefined;
@@ -7085,8 +7085,8 @@ export interface UpdateProjectInput {
 export interface UpdateProjectOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   projectStatus?: ProjectStatus | undefined;
   failureReasons?: ProjectDeletionError[] | undefined;
   createdBy: string;
@@ -7103,24 +7103,24 @@ export interface UpdateProjectOutput {
 export interface UpdateProjectProfileInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   domainUnitIdentifier?: string | undefined;
 }
 export interface UpdateProjectProfileOutput {
   domainId: string;
   id: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status?: Status | undefined;
   projectResourceTags?: ResourceTagParameter[] | undefined;
   allowCustomProjectResourceTags?: boolean | undefined;
-  projectResourceTagsDescription?: string | redacted.Redacted<string> | undefined;
+  projectResourceTagsDescription?: redacted.Redacted<string> | undefined;
   environmentConfigurations?: EnvironmentConfiguration[] | undefined;
   createdBy: string;
   createdAt?: Date | undefined;
@@ -7137,8 +7137,8 @@ export interface UpdateRootDomainUnitOwnerOutput {}
 export interface UpdateRuleInput {
   domainIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   scope?: RuleScope | undefined;
   detail?: RuleDetail | undefined;
   includeChildDomainUnits?: boolean | undefined;
@@ -7146,13 +7146,13 @@ export interface UpdateRuleInput {
 export interface UpdateRuleOutput {
   identifier: string;
   revision: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   ruleType: RuleType;
   target: RuleTarget;
   action: RuleAction;
   scope: RuleScope;
   detail: RuleDetail;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
   createdBy: string;
@@ -7185,7 +7185,7 @@ export interface UpdateSubscriptionGrantStatusOutput {
 export interface UpdateSubscriptionRequestInput {
   domainIdentifier: string;
   identifier: string;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
 }
 export interface UpdateSubscriptionRequestOutput {
   id: string;
@@ -7195,11 +7195,11 @@ export interface UpdateSubscriptionRequestOutput {
   status: SubscriptionRequestStatus;
   createdAt: Date;
   updatedAt: Date;
-  requestReason: string | redacted.Redacted<string>;
+  requestReason: redacted.Redacted<string>;
   subscribedPrincipals: SubscribedPrincipal[];
   subscribedListings: SubscribedListing[];
   reviewerId?: string | undefined;
-  decisionComment?: string | redacted.Redacted<string> | undefined;
+  decisionComment?: redacted.Redacted<string> | undefined;
   existingSubscriptionId?: string | undefined;
   metadataForms?: FormOutput[] | undefined;
   defaultSubscribedLocation?: SubscribedLocation | undefined;
@@ -7208,7 +7208,7 @@ export interface UpdateSubscriptionTargetInput {
   domainIdentifier: string;
   environmentIdentifier: string;
   identifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   authorizedPrincipals?: string[] | undefined;
   applicableAssetTypes?: string[] | undefined;
   subscriptionTargetConfig?: SubscriptionTargetForm[] | undefined;
@@ -7222,7 +7222,7 @@ export interface UpdateSubscriptionTargetOutput {
   domainId: string;
   projectId: string;
   environmentId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   type: string;
   createdBy: string;
   updatedBy?: string | undefined;

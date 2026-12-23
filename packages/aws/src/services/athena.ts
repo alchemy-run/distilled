@@ -500,10 +500,10 @@ export type SessionId = string;
 export interface CreatePresignedNotebookUrlRequest {
   SessionId: string;
 }
-export type AuthToken = string | redacted.Redacted<string>;
+export type AuthToken = redacted.Redacted<string>;
 export interface CreatePresignedNotebookUrlResponse {
   NotebookUrl: string;
-  AuthToken: string | redacted.Redacted<string>;
+  AuthToken: redacted.Redacted<string>;
   AuthTokenExpirationTime: number;
 }
 export type SystemTableName = "ALL" | (string & {});
@@ -942,10 +942,10 @@ export interface GetSessionResponse {
 export interface GetSessionEndpointRequest {
   SessionId: string;
 }
-export type SessionEndpointAuthToken = string | redacted.Redacted<string>;
+export type SessionEndpointAuthToken = redacted.Redacted<string>;
 export interface GetSessionEndpointResponse {
   EndpointUrl: string;
-  AuthToken: string | redacted.Redacted<string>;
+  AuthToken: redacted.Redacted<string>;
   AuthTokenExpirationTime: Date;
 }
 export interface GetSessionStatusRequest {

@@ -2,16 +2,6 @@
   "description": "Align addressing#AddressMapsCreate with distilled cloudflare/addressing createAddressMap",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#CreateAddressMap/input/target",
-      "value": "com.cloudflare.addressing#CreateAddressMapRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#CreateAddressMap/output/target",
-      "value": "com.cloudflare.addressing#CreateAddressMapResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.addressing#CreateAddressMap/errors",
       "value": [

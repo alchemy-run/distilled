@@ -2,16 +2,6 @@
   "description": "Align flagship#AppsUpdate with distilled cloudflare/flagship updateApp",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#UpdateApp/input/target",
-      "value": "com.cloudflare.flagship#UpdateAppRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#UpdateApp/output/target",
-      "value": "com.cloudflare.flagship#UpdateAppResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.flagship#UpdateApp/errors",
       "value": [

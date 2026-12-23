@@ -2,16 +2,6 @@
   "description": "Align diagnostics#TraceroutesCreate with distilled cloudflare/diagnostics createTraceroute",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.diagnostics#CreateTraceroute/input/target",
-      "value": "com.cloudflare.diagnostics#CreateTracerouteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.diagnostics#CreateTraceroute/output/target",
-      "value": "com.cloudflare.diagnostics#CreateTracerouteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.diagnostics#CreateTraceroute/traits/smithy.api#paginated",
       "value": {

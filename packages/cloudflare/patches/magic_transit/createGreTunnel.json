@@ -2,16 +2,6 @@
   "description": "Align magic_transit#GreTunnelsCreate with distilled cloudflare/magic-transit createGreTunnel",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateGreTunnel/input/target",
-      "value": "com.cloudflare.magic_transit#CreateGreTunnelRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateGreTunnel/output/target",
-      "value": "com.cloudflare.magic_transit#CreateGreTunnelResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#CreateGreTunnel/errors",
       "value": [

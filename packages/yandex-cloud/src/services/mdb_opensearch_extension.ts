@@ -32,7 +32,8 @@ const TELEMETRY = {
 export type ExtensionType =
   | "EXTENSION_TYPE_UNSPECIFIED"
   | "EXTENSION_TYPE_SYNONYMS"
-  | "EXTENSION_TYPE_STOPWORDS";
+  | "EXTENSION_TYPE_STOPWORDS"
+  | (string & {});
 export interface ExtensionSpec {
   /** Name of the extension. */
   name?: string | undefined;
@@ -41,7 +42,7 @@ export interface ExtensionSpec {
   /** Flag indicating whether the extension is disabled. */
   disabled?: boolean | undefined;
   /** Extension type */
-  type?: ExtensionType | (string & {}) | undefined;
+  type?: ExtensionType | undefined;
 }
 export interface CreateExtensionRequest {
   /** Required. ID of the cluster. */
@@ -315,20 +316,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -377,12 +378,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          id: S.String,
-          clusterId: S.String,
-          version: S.String,
-          active: S.Boolean,
-          type: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("0")),
+          active: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          type: S.String.pipe(S.withDecodingDefaultKey("EXTENSION_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetExtensionResponse" });
   }
@@ -409,8 +410,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          extensions: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          extensions: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListExtensionsResponse" });
   }

@@ -58,10 +58,13 @@ await runOpenApiConvert({
       options: {
         namespace: "com.convex.deployment",
         serviceName: "ConvexDeployment",
+        binaryTypes: true,
         operationNames: {
           "GET /deployment_info": "getDeploymentInfo",
           "POST /data/sync": "startDataSync",
           "GET /data/sync/{sync_id}": "getActiveSync",
+          "PATCH /environment_variables": "patchEnvironmentVariables",
+          "POST /imports/{id}/confirm": "confirmImportJob",
         },
       },
     },

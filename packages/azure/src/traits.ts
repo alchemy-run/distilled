@@ -103,8 +103,6 @@ export interface HttpTrait extends Omit<CoreHttpTrait, "method"> {
   readonly audienceByHost?: Readonly<Record<string, string>>;
   /** The service mints its own tokens through this exchange (`"acr"`). */
   readonly tokenExchange?: string;
-  /** The endpoint is unauthenticated: send no token (Confidential Ledger identity). */
-  readonly anonymous?: boolean;
   /**
    * The request body is XML under this root element (Storage's
    * `QueueMessage`, `BlockList`, `StorageServiceProperties`). The body

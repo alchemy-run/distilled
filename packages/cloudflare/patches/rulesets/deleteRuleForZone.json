@@ -2,16 +2,6 @@
   "description": "Align rulesets#RulesDeleteForZone with distilled cloudflare/rulesets deleteRuleForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#DeleteRuleForZone/input/target",
-      "value": "com.cloudflare.rulesets#DeleteRuleForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#DeleteRuleForZone/output/target",
-      "value": "com.cloudflare.rulesets#DeleteRuleForZoneResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rulesets#RulesetRuleNotFound",
       "value": {
@@ -40,7 +30,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.rulesets#DeleteRuleForZone/errors",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteZoneRulesetRule/errors",
       "value": [
         {
           "target": "com.cloudflare.rulesets#RulesetRuleNotFound"

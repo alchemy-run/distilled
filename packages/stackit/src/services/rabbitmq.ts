@@ -126,7 +126,7 @@ export interface Credentials {
   http_api_uris?: CredentialsHttpApiUrisList | undefined;
   management?: string | undefined;
   mqtt?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port?: number | undefined;
   stomp?: string | undefined;
   uri?: string | undefined;
@@ -486,7 +486,7 @@ export interface UpdateBackupsConfigRequest {
   regionId: string;
   /** Instance id */
   instanceId: string;
-  encryption_key?: string | Redacted.Redacted<string> | undefined;
+  encryption_key?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateBackupsConfigResponse {
   message: string;

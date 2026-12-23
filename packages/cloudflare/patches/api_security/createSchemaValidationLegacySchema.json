@@ -1,0 +1,17 @@
+{
+  "description": "Align api_gateway#UserSchemasCreate with distilled cloudflare/api-gateway createUserSchema",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#CreateSchemaValidationLegacySchema/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

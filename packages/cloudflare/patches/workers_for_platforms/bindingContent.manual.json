@@ -19,12 +19,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptSettingResponse/members/bindings/target",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#GetDispatchNamespaceScriptSettingsResponse/members/bindings/target",
       "value": "com.cloudflare.workers_for_platforms#WorkersBindingsOutput"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers_for_platforms#PatchDispatchNamespaceScriptSettingResponse/members/bindings/target",
+      "path": "/shapes/com.cloudflare.workers_for_platforms#EditDispatchNamespaceScriptSettingsResponse/members/bindings/target",
       "value": "com.cloudflare.workers_for_platforms#WorkersBindingsOutput"
     },
     {

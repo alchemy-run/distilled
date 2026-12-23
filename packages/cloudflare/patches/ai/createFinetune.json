@@ -2,16 +2,6 @@
   "description": "Align ai#FinetunesCreate with distilled cloudflare/ai createFinetune",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai#CreateFinetune/input/target",
-      "value": "com.cloudflare.ai#CreateFinetuneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai#CreateFinetune/output/target",
-      "value": "com.cloudflare.ai#CreateFinetuneResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai#CreateFinetune/errors",
       "value": [

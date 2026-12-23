@@ -2,16 +2,6 @@
   "description": "Align ai#FinetunesList with distilled cloudflare/ai listFinetunes",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai#ListFinetunes/input/target",
-      "value": "com.cloudflare.ai#ListFinetunesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai#ListFinetunes/output/target",
-      "value": "com.cloudflare.ai#ListFinetunesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai#ListFinetunes/errors",
       "value": [

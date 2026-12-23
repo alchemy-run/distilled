@@ -2,16 +2,6 @@
   "description": "Align intel#IndicatorFeedsGet with distilled cloudflare/intel getIndicatorFeed",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.intel#GetIndicatorFeed/input/target",
-      "value": "com.cloudflare.intel#GetIndicatorFeedRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.intel#GetIndicatorFeed/output/target",
-      "value": "com.cloudflare.intel#GetIndicatorFeedResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.intel#GetIndicatorFeed/errors",
       "value": [

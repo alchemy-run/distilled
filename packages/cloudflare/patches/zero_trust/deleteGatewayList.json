@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayListsDelete with distilled cloudflare/zero-trust deleteGatewayList",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayList/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteGatewayListRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayList/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteGatewayListResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayList/errors",
       "value": [

@@ -568,7 +568,7 @@ export interface CreateServerResponse {
   action: CreateServerResponseAction;
   next_actions: CreateServerResponseNextActionsList;
   /** Root password when no SSH keys have been specified. */
-  root_password: string | Redacted.Redacted<string> | null;
+  root_password: Redacted.Redacted<string> | null;
 }
 export interface DeleteServerRequest {
   /** ID of the Server. */

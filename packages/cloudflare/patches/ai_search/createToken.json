@@ -2,16 +2,6 @@
   "description": "Align ai_search#TokensCreate with distilled cloudflare/aisearch createToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#CreateToken/input/target",
-      "value": "com.cloudflare.ai_search#CreateTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#CreateToken/output/target",
-      "value": "com.cloudflare.ai_search#CreateTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_search#CreateToken/errors",
       "value": [

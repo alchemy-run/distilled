@@ -396,7 +396,7 @@ export interface AWSRegistry {
   /** AWS Access Key ID for ECR authentication */
   awsAccessKeyId: string;
   /** AWS Secret Access Key for ECR authentication */
-  awsSecretAccessKey: string | Redacted.Redacted<string>;
+  awsSecretAccessKey: Redacted.Redacted<string>;
   /** AWS Region where the ECR registry is located */
   awsRegion: string;
 }
@@ -406,7 +406,7 @@ export interface GCPRegistry {
   /** Type of registry authentication */
   type: GCPRegistryType;
   /** Service Account JSON for GCP authentication */
-  serviceAccountJson: string | Redacted.Redacted<string>;
+  serviceAccountJson: Redacted.Redacted<string>;
 }
 /** Type of registry authentication */
 export type GeneralRegistryType = "registry";
@@ -416,7 +416,7 @@ export interface GeneralRegistry {
   /** Username to use for the registry */
   username: string;
   /** Password to use for the registry */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type FromImageRegistry = AWSRegistry | GCPRegistry | GeneralRegistry;
 /** Arguments for the step */
@@ -763,8 +763,8 @@ function __c2(j: number): any {
           templateID: S.String.pipe(T.Label()),
           nextToken: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          tags: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          statuses: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          tags: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/templates/{templateID}/builds", code: 200 })),
       ).annotate({ identifier: "ListTemplateBuildsRequest" });
     case 2:

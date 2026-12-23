@@ -2,18 +2,8 @@
   "description": "Align logpush#JobsGetForAccount with distilled cloudflare/logpush getJobForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.logpush#GetJobForAccount/input/target",
-      "value": "com.cloudflare.logpush#GetJobForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.logpush#GetJobForAccount/output/target",
-      "value": "com.cloudflare.logpush#GetJobForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.logpush#GetJobForAccount/errors",
+      "path": "/shapes/com.cloudflare.logpush#GetAccountsAccountIdLogpushJobsJobId/errors",
       "value": [
         {
           "target": "com.cloudflare.logpush#JobNotFound"

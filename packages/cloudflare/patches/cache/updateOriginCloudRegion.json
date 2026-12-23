@@ -1,0 +1,14 @@
+{
+  "description": "Align cache#OriginCloudRegionsUpdate with distilled cloudflare/cache putOriginCloudRegion",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.cache#UpdateOriginCloudRegion/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.cache#Forbidden"
+        }
+      ]
+    }
+  ]
+}

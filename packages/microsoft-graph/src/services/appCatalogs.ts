@@ -906,8 +906,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamsAppId: S.String.pipe(T.Label()),
-          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/appCatalogs/teamsApps/{teamsAppId}", code: 200 })),
       ).annotate({ identifier: "GetTeamsAppsRequest" });
   }
@@ -923,9 +923,9 @@ function __c5(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(128, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(128, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -957,9 +957,9 @@ function __c6(j: number): any {
           search: S.optional(S.String.pipe(T.Query("$search"))),
           filter: S.optional(S.String.pipe(T.Query("$filter"))),
           count: S.optional(S.Boolean.pipe(T.Query("$count"))),
-          orderby: S.optional(__S(128, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited({}))),
-          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          orderby: S.optional(__S(128, __c16, 0).pipe(T.Query("$orderby"), T.CommaDelimited())),
+          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/appCatalogs/teamsApps", code: 200 })),
       ).annotate({ identifier: "ListTeamsAppsRequest" });
@@ -1108,8 +1108,8 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/appCatalogs", code: 200 })),
       ).annotate({ identifier: "GetAppCatalogsRequest" });
   }
@@ -1138,8 +1138,8 @@ function __c18(j: number): any {
         S.Struct({
           teamsAppId: S.String.pipe(T.Label()),
           teamsAppDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1175,8 +1175,8 @@ function __c20(j: number): any {
         S.Struct({
           teamsAppId: S.String.pipe(T.Label()),
           teamsAppDefinitionId: S.String.pipe(T.Label()),
-          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          select: S.optional(__S(128, __c16, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          expand: S.optional(__S(128, __c16, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",

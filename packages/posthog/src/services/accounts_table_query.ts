@@ -357,7 +357,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -599,6 +599,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -965,8 +967,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value?: number | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =

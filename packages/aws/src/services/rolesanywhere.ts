@@ -132,11 +132,11 @@ export type ResourceName = string;
 export type RoleArn = string;
 export type RoleArnList = string[];
 export type ManagedPolicyList = string[];
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  key: string | redacted.Redacted<string>;
-  value: string | redacted.Redacted<string>;
+  key: redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export type AliasName = string;
@@ -403,10 +403,10 @@ export interface TagResourceRequest {
   tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
   resourceArn: string;
-  tagKeys: (string | redacted.Redacted<string>)[];
+  tagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateCrlRequest {

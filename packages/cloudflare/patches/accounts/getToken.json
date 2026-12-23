@@ -2,16 +2,6 @@
   "description": "Align accounts#TokensGet with distilled cloudflare/accounts getToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetToken/input/target",
-      "value": "com.cloudflare.accounts#GetTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetToken/output/target",
-      "value": "com.cloudflare.accounts#GetTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#GetToken/errors",
       "value": [

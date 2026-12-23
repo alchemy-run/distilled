@@ -2,16 +2,6 @@
   "description": "Align firewall#LockdownsCreate with distilled cloudflare/firewall createLockdown",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateLockdown/input/target",
-      "value": "com.cloudflare.firewall#CreateLockdownRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateLockdown/output/target",
-      "value": "com.cloudflare.firewall#CreateLockdownResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#CreateLockdown/errors",
       "value": [

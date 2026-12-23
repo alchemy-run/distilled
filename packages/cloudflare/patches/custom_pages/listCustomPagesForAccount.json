@@ -2,18 +2,8 @@
   "description": "Align custom_pages#ListForAccount with distilled cloudflare/custom-pages listCustomPagesForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_pages#ListCustomPagesForAccount/input/target",
-      "value": "com.cloudflare.custom_pages#ListCustomPagesForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_pages#ListCustomPagesForAccount/output/target",
-      "value": "com.cloudflare.custom_pages#ListCustomPagesForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.custom_pages#ListCustomPagesForAccount/traits/smithy.api#paginated",
+      "path": "/shapes/com.cloudflare.custom_pages#CustomPagesForAnAccountListCustomPages/traits/smithy.api#paginated",
       "value": {
         "mode": "single",
         "items": "result"

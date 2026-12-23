@@ -1,0 +1,70 @@
+{
+  "description": "openapi.json now has Worker event triggers (GET and PUT /accounts/{account_id}/triggers/{script_name}). The typed errors stay, confirmed on the live API 2026-10-03 against a throwaway script and Workflow: on PUT, a target Workflow that does not exist is 404 code 10200 `workflows.api.error.workflow.not_found`, and an unknown event type is 400 code 10002 `workflows.api.error.body`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workflows#EventTriggerWorkflowNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10200,
+              "message": {
+                "includes": "workflow.not_found"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workflows#InvalidEventTriggers",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10002,
+              "message": {
+                "includes": "workflows.api.error.body"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workflows#ReplaceTrigger/errors",
+      "before": "traits",
+      "value": [
+        {
+          "target": "com.cloudflare.workflows#EventTriggerWorkflowNotFound"
+        },
+        {
+          "target": "com.cloudflare.workflows#InvalidEventTriggers"
+        }
+      ]
+    }
+  ]
+}

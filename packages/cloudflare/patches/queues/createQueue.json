@@ -2,16 +2,6 @@
   "description": "Align queues#Create with distilled cloudflare/queues createQueue",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#CreateQueue/input/target",
-      "value": "com.cloudflare.queues#CreateQueueRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#CreateQueue/output/target",
-      "value": "com.cloudflare.queues#CreateQueueResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#CreateQueue/errors",
       "value": [

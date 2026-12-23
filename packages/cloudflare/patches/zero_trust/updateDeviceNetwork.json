@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DevicesNetworksUpdate with distilled cloudflare/zero-trust updateDeviceNetwork",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateDeviceNetwork/input/target",
-      "value": "com.cloudflare.zero_trust#UpdateDeviceNetworkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateDeviceNetwork/output/target",
-      "value": "com.cloudflare.zero_trust#UpdateDeviceNetworkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateDeviceNetwork/errors",
       "value": [

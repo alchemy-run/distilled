@@ -108,13 +108,13 @@ export type CreateTokenRequestPackagesAndScopesPermission =
 export type CreateTokenRequestOrgsPermission = "read-only" | "read-write" | "no-access";
 export interface CreateTokenRequest {
   /** One-time password for two-factor authentication. Always required for this endpoint. **How to obtain the OTP:** - If 2FA is enabled on your account, provide the OTP from your configured 2FA method - If 2FA is not enabled, an email OTP will be sent and must be provided (format: `<8-digit-otp-from-email>`) - For WebAuthn users, the OTP is returned by polling the `doneUrl` which returns an OTP code after hardware authentication (format: `<16-digit-otp>`) */
-  npmOtp: string | Redacted.Redacted<string>;
+  npmOtp: Redacted.Redacted<string>;
   /** Authentication type for web-based flow. When set to "web", enables browser-based authentication flow for WebAuthn users. */
   npmAuthType?: CreateTokenRequestNpmAuthType | (string & {}) | undefined;
   /** Command context for the request. When set to "token", indicates this is a token creation command. */
   npmCommand?: CreateTokenRequestNpmCommand | (string & {}) | undefined;
   /** User password for authentication */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Human-readable name for the token */
   name: string;
   /** Detailed description of token purpose */
@@ -165,7 +165,7 @@ export interface CreateTokenResponse {
   /** Detailed description of token purpose. */
   description?: string | null | undefined;
   /** The full token value. IMPORTANT: This is the only time you will see the complete token - store it securely. Format: npm_<40 characters> */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The expiration date of the token in ISO 8601 format. */
   expiry?: string | null | undefined;
   /** List of CIDR ranges that can use this token. */
@@ -189,9 +189,9 @@ export type DeleteTokenRequestNpmAuthType = "web";
 export type DeleteTokenRequestNpmCommand = "token";
 export interface DeleteTokenRequest {
   /** The token identifier to delete. Can be: - A UUID (e.g., `12345678-1234-1234-1234-123456789abc`) - An npm token (e.g., `npm_abcdefghijklmnopqrstuvwxyz0123456789`) */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** One-time password for two-factor authentication. Required if the user has 2FA enabled. */
-  npmOtp?: string | Redacted.Redacted<string> | undefined;
+  npmOtp?: Redacted.Redacted<string> | undefined;
   /** Authentication type for web-based flow. When set to "web", enables browser-based authentication flow for WebAuthn users. */
   npmAuthType?: DeleteTokenRequestNpmAuthType | (string & {}) | undefined;
   /** Command context for the request. When set to "token", indicates this is a token deletion command. */
@@ -234,7 +234,7 @@ export interface ListTokensResponseObjectsItem {
   /** The token ID. */
   key?: string | undefined;
   /** Redacted token in format: npm_aBcD...7890 (first 8 chars + ... + last 4 chars) */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Indicates if the token has readonly permissions */
   readonly?: boolean | undefined;
   /** Indicates if the token can bypass 2FA requirements for automation flows. When `true`, the token is rejected (`403 Forbidden`) by account, token, and org/team/package governance write endpoints. */

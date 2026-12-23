@@ -93,9 +93,7 @@ export interface InstanceResourcesRequest {
 /** Your own key/value pairs. Stored, never interpreted. */
 export type CreateInstanceRequestMetadataMap = { [key: string]: string | undefined };
 /** Environment variables for the container, as string key/value pairs. Set once at create and replayed on every restart, update, and wake. Any number of entries, each under 128 KB and 256 KB in total; keys are uppercase letters, digits, and underscores starting with a letter; values are strings. See Environment variables. */
-export type CreateInstanceRequestEnvMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type CreateInstanceRequestEnvMap = { [key: string]: Redacted.Redacted<string> | undefined };
 export interface InstancePublicPortSpec {
   port: number;
   prefix?: string | undefined;
@@ -171,7 +169,7 @@ export interface InstancePublicPort {
   /** The container port the URL routes to. */
   port: number;
   /** The public HTTPS URL. With no `prefix`, the hostname is a server-minted 20-character random slug: unguessable, so the URL itself is the only credential. Treat it like one: it leaks the way any URL leaks (Referer headers, browser history, logs). */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** The same URL mirrored under each of your workspace's active custom domains; empty until a domain is active. */
   domain_urls: InstancePublicPortDomainUrlsList;
   /** Echoes the prefix you chose, or `null` for a slug URL. */
@@ -297,12 +295,10 @@ export interface CreateInstanceSignedUrlRequest {
   embed?: boolean | undefined;
 }
 /** The same link on each of the workspace's active custom domains, oldest first. The token is bound to the label, not the host, so every entry works. Empty without one. */
-export type CreateInstanceSignedUrlResponseDomainUrlsList = Array<
-  string | Redacted.Redacted<string>
->;
+export type CreateInstanceSignedUrlResponseDomainUrlsList = Array<Redacted.Redacted<string>>;
 export interface CreateInstanceSignedUrlResponse {
   /** The browser-openable URL. The first request promotes the token to a cookie that expires with it, so the page's own assets and WebSocket connections authenticate without it. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** The same link on each of the workspace's active custom domains, oldest first. The token is bound to the label, not the host, so every entry works. Empty without one. */
   domain_urls: CreateInstanceSignedUrlResponseDomainUrlsList;
   /** The port the URL routes to. */
@@ -331,7 +327,7 @@ export interface SshKey {
 /** The login for the image's registry when it is private: `{ "username": "...", "password": "..." }` (on GHCR, a personal access token with `read:packages` as the password). The platform uses it once for the copy into private storage and does not store it, so a later `PATCH` that changes `image_ref` sends it again. Not accepted for `ghcr.io/agent37-platform/` images, which are public. */
 export interface TemplateRegistryAuth {
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The command the instance runs, replacing the image's own `ENTRYPOINT` and `CMD`. Exactly what `docker run --entrypoint` does. An array of arguments, not a shell line: `["/bin/sh", "-c", "node server.js"]`. Omitted, the image decides, which is what you want for an image you built. Set it to run a stock image you did not build, like `node:24-slim`, whose own command opens a REPL and exits. Changing it publishes a new revision, so a pin freezes the command along with the image. */
 export type CreateTemplateRequestEntrypointList = Array<string>;
@@ -412,7 +408,7 @@ export interface CreateTemplateBuildResponse {
   name: string;
   status: TemplateBuildStatus;
   /** A presigned `PUT` URL for the gzipped context, valid for one hour. It is a bearer credential: send no Agent37 key to it, and do not log or share it. */
-  upload_url: string | Redacted.Redacted<string>;
+  upload_url: Redacted.Redacted<string>;
   /** When `upload_url` expires, in epoch seconds. */
   expires_at: number;
   /** The context cap: exactly `1,000,000,000` bytes (1 GB). */
@@ -434,7 +430,7 @@ export interface CreateWebhookResponse {
   /** The URL you registered. */
   url: string;
   /** The signing secret, used to verify that an event came from Agent37. It is returned in this response only, so save it. To rotate it, delete the webhook and register it again. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   last_failure: WebhookFailure | null;
   /** Unix seconds when the webhook was registered. */
   created: number;
@@ -503,7 +499,7 @@ export interface DeleteWebhookResponse {
 /** Your key/value pairs, up to 4 KB serialized. The keys you send are merged into the stored object: a key it already has takes the new value, and the rest stay. `null` or `{}` clears the whole object. */
 export type EditInstanceRequestMetadataMap = { [key: string]: string | null | undefined };
 export type EditInstanceRequestEnvMap = {
-  [key: string]: string | Redacted.Redacted<string> | null | undefined;
+  [key: string]: Redacted.Redacted<string> | null | undefined;
 };
 export interface EditInstanceRequest {
   /** The instance id, returned when you create an instance. */
@@ -1087,7 +1083,7 @@ export interface SignupResponse {
   /** The workspace the key belongs to. Everything the key creates is owned by it. */
   workspace_id: string;
   /** Your `sk_live_` key, shown once and never again. The account has no other key until you mint one. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The address the account was created on, lowercased. */
   email: string;
   /** Always `0`. Fund the wallet before creating an instance. */
@@ -1097,7 +1093,7 @@ export interface SignupResponse {
   /** The amount `top_up_url` charges. */
   top_up_usd: number;
   /** An admin invitation link for `email`, so a human can take over the workspace in the dashboard. Give it to the person who owns that address. See The email, and who owns the account. */
-  claim_url: string | Redacted.Redacted<string>;
+  claim_url: Redacted.Redacted<string>;
 }
 export interface SleepInstanceRequest {
   /** The instance id, returned when you create an instance. */
@@ -1123,7 +1119,7 @@ export interface StartInstanceRequest {
 }
 /** Build secrets, `{ "<id>": "<value>" }`. Each id (1 to 64 letters, digits, `_`, `.` or `-`, starting with a letter or `_`) is mounted for `RUN --mount=type=secret,id=<id>` steps at `/run/secrets/<id>` during that step only and never written into the image. Up to 32 entries, 256 KB in total. */
 export type StartTemplateBuildRequestSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type TemplateBuildRegistryAuth = TemplateRegistryAuth;
 /** Registry logins for `FROM`, keyed by host: `{ "registry.acme.com": { "username": "...", "password": "..." } }`. Up to 8 registries. */

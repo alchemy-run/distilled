@@ -224,10 +224,10 @@ export interface DestroyCacheVolumeRequest {
 }
 export interface DestroyCacheVolumeResponse {}
 export type StringList = Array<string>;
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
 export interface DestroyPersistentVolumesRequest {
   /** Matcher for volume ID. At least one of id or tag must be specified. */
@@ -261,11 +261,13 @@ export type VolumeMetadataState =
   | "STATE_IN_USE"
   | "STATE_AT_REST"
   | "STATE_EXPIRED"
-  | "STATE_ABANDONED";
+  | "STATE_ABANDONED"
+  | (string & {});
 export type VolumeMetadataGenerationReason =
   | "GENERATION_REASON_UNSPECIFIED"
   | "RESERVATION_NOT_MET"
-  | "OTHER";
+  | "OTHER"
+  | (string & {});
 export interface VolumeMetadata {
   /** The timestamp of when the volume was created (in UTC). */
   createdAt?: string | undefined;
@@ -806,7 +808,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          destroyedVolumes: __S(17, __c2, 1),
+          destroyedVolumes: __S(17, __c2, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "DestroyPersistentVolumesResponse" });
   }
@@ -883,19 +885,21 @@ function __c5(j: number): any {
         S.Struct({
           createdAt: S.optional(S.String),
           destroyedAt: S.optional(S.String),
-          sizeMb: S.Number,
-          state: S.String,
-          generationReason: S.String,
+          sizeMb: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNKNOWN")),
+          generationReason: S.String.pipe(
+            S.withDecodingDefaultKey("GENERATION_REASON_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "VolumeMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          imageRef: S.String,
-          namespace: S.String,
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
+          namespace: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          sizeBytes: S.String,
+          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CachedImage" });
     case 2:
@@ -903,18 +907,18 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          cachedImages: __S(42, __c5, 2),
-          garbageCollectedImages: __S(42, __c5, 2),
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          cachedImages: __S(42, __c5, 2).pipe(S.withDecodingDefaultKey([])),
+          garbageCollectedImages: __S(42, __c5, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ContainerImageCache" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cacheFramework: S.String,
-          mountTarget: __S(8, __c1, 0),
-          source: S.String,
-          utilizationMb: S.String,
+          cacheFramework: S.String.pipe(S.withDecodingDefaultKey("")),
+          mountTarget: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          source: S.String.pipe(S.withDecodingDefaultKey("")),
+          utilizationMb: S.String.pipe(S.withDecodingDefaultKey("0")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PathUtilization" });
@@ -923,22 +927,22 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          attachedTo: S.String,
+          attachedTo: S.String.pipe(S.withDecodingDefaultKey("")),
           lastAttachedAt: S.optional(S.String),
           lastDetachedAt: S.optional(S.String),
           attachedAt: S.optional(S.String),
-          usedMbWhenAttached: S.Number,
+          usedMbWhenAttached: S.Number.pipe(S.withDecodingDefaultKey(0)),
           detachedAt: S.optional(S.String),
-          usedMbWhenDetached: S.Number,
+          usedMbWhenDetached: S.Number.pipe(S.withDecodingDefaultKey(0)),
           containerImageCache: S.optional(__S(43, __c5, 3)),
-          pathUtilization: __S(45, __c5, 5),
+          pathUtilization: __S(45, __c5, 5).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "VolumeAttachment" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          tag: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
           metadata: S.optional(__S(40, __c5, 0)),
           attachment: S.optional(__S(46, __c5, 6)),
         }),
@@ -978,11 +982,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tag: S.String,
-          sizeMb: S.Number,
-          atRest: __S(56, __c7, 0),
-          inUse: __S(56, __c7, 0),
-          generations: __S(56, __c7, 0),
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
+          sizeMb: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          atRest: __S(56, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          inUse: __S(56, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          generations: __S(56, __c7, 0).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "TagSummary" });
@@ -1003,7 +1007,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cacheVolume: __S(56, __c7, 0),
+          cacheVolume: __S(56, __c7, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListCacheVolumesResponse" });
   }
@@ -1028,8 +1032,8 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          volumes: __S(17, __c2, 1),
-          paginationCursor: S.String,
+          volumes: __S(17, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPersistentVolumesResponse" });
   }
@@ -1055,7 +1059,7 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(89, __c11, 1),
+          snapshots: __S(89, __c11, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListPersistentVolumeSnapshotsResponse" });
   }
@@ -1077,7 +1081,7 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          summaries: __S(97, __c12, 1),
+          summaries: __S(97, __c12, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListVolumeTagSummariesResponse" });
   }
@@ -1111,15 +1115,15 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          tag: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          tag: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           destroyedAt: S.optional(S.String),
-          sizeMb: S.Number,
-          attachedTo: S.String,
+          sizeMb: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          attachedTo: S.String.pipe(S.withDecodingDefaultKey("")),
           releasedAt: S.optional(S.String),
-          releasedReason: S.String,
-          site: S.String,
+          releasedReason: S.String.pipe(S.withDecodingDefaultKey("")),
+          site: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PersistentVolume" });
   }
@@ -1143,12 +1147,12 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          snapshotBlobId: S.String,
-          pageCount: S.String,
-          pageBytes: S.String,
-          allocatedBlockCount: S.String,
-          blockSizeBytes: S.String,
-          allocatedBytes: S.String,
+          snapshotBlobId: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          pageBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          allocatedBlockCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          blockSizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          allocatedBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PersistentVolumeSnapshotUsage" });
     case 2:
@@ -1165,17 +1169,17 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          usedBytes: S.String,
-          snapshotFrom: S.String,
-          completedSnapshot: S.String,
-          netNewUsedBytes: S.String,
-          attachedInstanceId: S.String,
+          usedBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          snapshotFrom: S.String.pipe(S.withDecodingDefaultKey("")),
+          completedSnapshot: S.String.pipe(S.withDecodingDefaultKey("")),
+          netNewUsedBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          attachedInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           releasedAt: S.optional(S.String),
-          releasedReason: S.String,
+          releasedReason: S.String.pipe(S.withDecodingDefaultKey("")),
           abandonedAt: S.optional(S.String),
-          metadataVersion: S.String,
+          metadataVersion: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PersistentVolumeSnapshot" });
   }

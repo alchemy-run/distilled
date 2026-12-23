@@ -87,6 +87,7 @@ export interface CloudConnectorRule {
   id?: string | null | undefined;
   /** Parameters of Cloud Connector Rule */
   parameters?: CloudConnectorRuleParameters | null | undefined;
+  /** Cloud Provider type */
   provider?: CloudConnectorProvider | (string & {}) | null | undefined;
 }
 /** List of Cloud Connector rules */
@@ -96,13 +97,13 @@ export interface ListRulesResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type PutRuleRequestBodyList = Array<CloudConnectorRule>;
-export interface PutRuleRequest {
+export type UpdateRuleRequestBody = Array<CloudConnectorRule>;
+export interface UpdateRuleRequest {
   /** Identifier. */
   zoneId: string;
-  body: PutRuleRequestBodyList;
+  body: UpdateRuleRequestBody;
 }
-export interface PutRuleResponse {
+export interface UpdateRuleResponse {
   result: CloudConnectorRules;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
@@ -130,24 +131,24 @@ export const listRules: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PutRuleError = Forbidden | CloudflareOpError;
+export type UpdateRuleError = Forbidden | CloudflareOpError;
 /** Put Rules Updates Cloud Connector rules for a zone, replacing the existing rule configuration. */
-export const putRule: API.PaginatedOperationMethod<
-  PutRuleRequest,
-  PutRuleResponse,
-  PutRuleError,
+export const updateRule: API.PaginatedOperationMethod<
+  UpdateRuleRequest,
+  UpdateRuleResponse,
+  UpdateRuleError,
   CloudflareOpContext,
   CloudConnectorRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c2, 0) as any as S.Schema<PutRuleRequest>,
-    output: __S(7, __c1, 3) as any as S.Schema<PutRuleResponse>,
+    input: __S(8, __c2, 0) as any as S.Schema<UpdateRuleRequest>,
+    output: __S(7, __c1, 3) as any as S.Schema<UpdateRuleResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "PutRule",
+    span: "UpdateRule",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -206,7 +207,7 @@ function __c2(j: number): any {
         }).pipe(
           T.Http({ method: "PUT", uri: "/zones/{zone_id}/cloud_connector/rules", code: 200 }),
         ),
-      ).annotate({ identifier: "PutRuleRequest" });
+      ).annotate({ identifier: "UpdateRuleRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

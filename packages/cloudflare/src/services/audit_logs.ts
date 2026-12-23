@@ -74,20 +74,20 @@ export interface ListAuditLogsRequest {
   actor?: ListAuditLogsRequestActor | undefined;
   zone?: ListAuditLogsRequestZone | undefined;
 }
-export interface AaaMessagesItem {
+export interface AaaMessage {
   code: number;
   message: string;
 }
-export type AaaMessages = Array<AaaMessagesItem>;
-export interface AaaAuditLogsAction {
+export type AaaMessages = Array<AaaMessage>;
+export interface AuditLogsAction {
   /** A boolean that indicates if the action attempted was successful. */
   result?: boolean | null | undefined;
   /** A short string that describes the action that was performed. */
   type?: string | null | undefined;
 }
 /** The type of actor, whether a User, Cloudflare Admin, or an Automated System. */
-export type AaaAuditLogsActorType = "user" | "admin" | "Cloudflare";
-export interface AaaAuditLogsActor {
+export type AuditLogsActorType = "user" | "admin" | "Cloudflare";
+export interface AuditLogsActor {
   /** The email of the user that performed the action. */
   email?: string | null | undefined;
   /** The ID of the actor that performed the action. If a user performed the action, this will be their User ID. */
@@ -95,20 +95,21 @@ export interface AaaAuditLogsActor {
   /** The IP address of the request that performed the action. */
   ip?: string | null | undefined;
   /** The type of actor, whether a User, Cloudflare Admin, or an Automated System. */
-  type?: AaaAuditLogsActorType | null | undefined;
+  type?: AuditLogsActorType | null | undefined;
 }
-export interface AaaAuditLogsOwner {
+export interface AuditLogsOwner {
+  /** Identifier */
   id?: string | null | undefined;
 }
-export interface AaaAuditLogsResource {
+export interface AuditLogsResource {
   /** An identifier for the resource that was affected by the action. */
   id?: string | null | undefined;
   /** A short string that describes the resource that was affected by the action. */
   type?: string | null | undefined;
 }
 export interface AaaAuditLogs {
-  action?: AaaAuditLogsAction | null | undefined;
-  actor?: AaaAuditLogsActor | null | undefined;
+  action?: AuditLogsAction | null | undefined;
+  actor?: AuditLogsActor | null | undefined;
   /** A string that uniquely identifies the audit log. */
   id?: string | null | undefined;
   /** The source of the event. */
@@ -119,29 +120,27 @@ export interface AaaAuditLogs {
   newValue?: string | null | undefined;
   /** The value of the resource before it was modified. */
   oldValue?: string | null | undefined;
-  owner?: AaaAuditLogsOwner | null | undefined;
-  resource?: AaaAuditLogsResource | null | undefined;
+  owner?: AuditLogsOwner | null | undefined;
+  resource?: AuditLogsResource | null | undefined;
   /** A UTC RFC3339 timestamp that specifies when the action being logged occured. */
   when?: string | null | undefined;
 }
-export type AaaAuditLogsResponseCollectionCase0ResultList = Array<AaaAuditLogs>;
-export interface AaaAuditLogsResponseCollectionCase0 {
+export type AuditLogsResponseCollectionResult = Array<AaaAuditLogs>;
+export interface AuditLogsResponseCollectionResult2 {
   errors?: AaaMessages | null | undefined;
   messages?: AaaMessages | null | undefined;
-  result?: AaaAuditLogsResponseCollectionCase0ResultList | null | undefined;
+  result?: AuditLogsResponseCollectionResult | null | undefined;
   success?: boolean | null | undefined;
 }
-export interface AaaApiResponseCommon {
+export interface ApiResponseCommon {
   errors: AaaMessages;
   messages: AaaMessages;
   /** Whether the API call was successful */
   success: boolean;
 }
-export type AaaAuditLogsResponseCollection =
-  | AaaAuditLogsResponseCollectionCase0
-  | AaaApiResponseCommon;
+export type AuditLogsResponseCollection = AuditLogsResponseCollectionResult2 | ApiResponseCommon;
 export interface ListAuditLogsResponse {
-  result: AaaAuditLogsResponseCollection;
+  result: AuditLogsResponseCollection;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -220,7 +219,7 @@ function __c0(j: number): any {
           code: S.Number,
           message: S.String,
         }),
-      ).annotate({ identifier: "AaaMessagesItem" });
+      ).annotate({ identifier: "AaaMessage" });
     case 5:
       return S.Array(__S(4, __c0, 4));
     case 6:
@@ -229,7 +228,7 @@ function __c0(j: number): any {
           result: S.optional(S.NullOr(S.Boolean)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsAction" });
+      ).annotate({ identifier: "AuditLogsAction" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -238,20 +237,20 @@ function __c0(j: number): any {
           ip: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsActor" });
+      ).annotate({ identifier: "AuditLogsActor" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsOwner" });
+      ).annotate({ identifier: "AuditLogsOwner" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsResource" });
+      ).annotate({ identifier: "AuditLogsResource" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -277,7 +276,7 @@ function __c0(j: number): any {
           result: S.optional(S.NullOr(__S(11, __c0, 11))),
           success: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "AaaAuditLogsResponseCollectionCase0" });
+      ).annotate({ identifier: "AuditLogsResponseCollectionResult2" });
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -285,7 +284,7 @@ function __c0(j: number): any {
           messages: __S(5, __c0, 5),
           success: S.Boolean,
         }),
-      ).annotate({ identifier: "AaaApiResponseCommon" });
+      ).annotate({ identifier: "ApiResponseCommon" });
     case 14:
       return S.Union([__S(12, __c0, 12), __S(13, __c0, 13)]);
     case 15:

@@ -271,57 +271,21 @@ export interface TokenRedeem {
   type: TokenRedeemType;
   destination: string;
 }
-export type DecentRedeemType = "decent";
-/** Amount of the token on the destination chain you will be receiving */
-export interface DecentRedeemCost {
-  /** Whether or not the token is the native token for the chain (ex: Ethereum - ETH, Polygon - POL). If native dstToken should be the 0 address (0x00...) */
-  isNative: boolean;
-  /** This is the raw amount of the token ex: 50000000000000n */
-  amount: string;
-}
-/** If your contract exists on a chain supported by Decent, pass this object in order to call it. */
-export interface DecentRedeem {
-  /** Whether the UI should wait for the transaction to be sent and the hash to be returned. */
-  waitForHash?: boolean | undefined;
-  type: DecentRedeemType;
-  /** ID of the destination chain you will be using Find your chain ID here: https://chainlist.org/ */
-  dstChainId: number;
-  /** Address on that chain of the token you will be receiving */
-  dstToken: string | Redacted.Redacted<string>;
-  /** The contract address which will be called on the destination chain */
-  contractAddress: string;
-  contractData: string;
-  /** Amount of the token on the destination chain you will be receiving */
-  cost: DecentRedeemCost;
-}
 /** (EVM only) if you want to execute an EVM transaction on a successful purchase, you can pass a transaction request here. Gas fees for the transaction will be automatically calculated and added to the total charged to the customer. Optionally the merchant can opt to pay for these gas fees. */
 export type EvmTransactionData =
   | SafeMintRedeem
   | ReturnedTokenIdRedeem
   | KnownTokenIdRedeem
   | NormalRedeem
-  | TokenRedeem
-  | DecentRedeem;
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
+  | TokenRedeem;
 export interface GetEvmCreditsAuthMsgRequest {
   /** The ID of the merchant requesting redemption. */
   merchantId: string;
   subtotal: Subtotal;
   transactionData: EvmTransactionData;
   usdcAmount?: Cents | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 /** For retrieving the typed-data (EIP-712) that a user must sign to authorize credits usage. */
 export interface GetCreditsAuthMessageResponse {
@@ -396,7 +360,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string | Redacted.Redacted<string>;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -432,13 +396,11 @@ export interface GetMerchantWalletRedeemTransactionRequest {
   /** If this purchase is for a seller/submerchant where the marketplace takes a fee, this is the % fee which is taken from the subtotal amount. */
   feePercentage?: number | undefined;
   /** This is a token encoding the parameters for the request. Allows purchase parameters to be verified to prevent manipulation when the checkout page is presented to the user. */
-  jwtToken?: string | Redacted.Redacted<string> | undefined;
+  jwtToken?: Redacted.Redacted<string> | undefined;
   redeemAmount?: Cents | undefined;
   subtotal: Cents;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface RedeemResponse {
   /** Transaction for the users wallet to sign and send. Solana - base 58 encoded transaction, recover using: `Transaction.from(base58.decode(transaction))` Near - Base 64 encoded stringified transaction, recover using: `JSON.parse(Buffer.from(transaction, 'base64').toString());` Evm - Base 64 encoded stringified transaction, recover using: `JSON.parse(Buffer.from(transaction, 'base64').toString());` */
@@ -493,10 +455,8 @@ export interface GetRedeemTransactionRequest {
   rent?: LamportsAmount | undefined;
   nativeSolToConvert?: LamportsAmount | undefined;
   skipBalanceCheck?: boolean | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface SendEvmCreditsGaslessTxRequest {
   /** Optional device identifier provided in the request header. */
@@ -512,10 +472,8 @@ export interface SendEvmCreditsGaslessTxRequest {
   validBefore: string;
   nonce: string;
   creditsRawAmount: number;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 export interface RedeemSendEvmCreditsGaslessTxResponse200 {
   hash: string;
@@ -607,8 +565,10 @@ function __c0(j: number): any {
           subtotal: S.Unknown,
           transactionData: S.Unknown,
           usdcAmount: S.optional(__S(8, __c1, 0)),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/redeem/evm/creditsAuthMsg", code: 200 })),
       ).annotate({ identifier: "GetEvmCreditsAuthMsgRequest" });
     case 1:
@@ -646,8 +606,10 @@ function __c2(j: number): any {
           jwtToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           redeemAmount: S.optional(__S(8, __c1, 0)),
           subtotal: __S(8, __c1, 0),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/redeem/merchant", code: 200 })),
       ).annotate({ identifier: "GetMerchantWalletRedeemTransactionRequest" });
   }
@@ -744,8 +706,10 @@ function __c5(j: number): any {
           rent: S.optional(__S(40, __c5, 0)),
           nativeSolToConvert: S.optional(__S(40, __c5, 0)),
           skipBalanceCheck: S.optional(S.Boolean),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/redeem", code: 200 })),
       ).annotate({ identifier: "GetRedeemTransactionRequest" });
   }
@@ -803,8 +767,10 @@ function __c7(j: number): any {
           validBefore: S.String,
           nonce: S.String,
           creditsRawAmount: S.Number,
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/redeem/evm/sendGaslessTx", code: 200 })),
       ).annotate({ identifier: "SendEvmCreditsGaslessTxRequest" });
     case 1:

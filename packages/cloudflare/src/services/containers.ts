@@ -112,7 +112,7 @@ export class BadRequest
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: CcV4BaseErrorResponse | string;
+  declare readonly body?: Error400Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -185,7 +185,7 @@ export class ContainerImagePreparationInvalidImage
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: CcV4BaseErrorResponse | string;
+  declare readonly body?: Error400Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -245,7 +245,7 @@ export class DurableObjectNamespaceNotFound
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: CcV4BaseErrorResponse | string;
+  declare readonly body?: Error400Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -285,7 +285,7 @@ export class Forbidden
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: CcV4BaseErrorResponse | string;
+  declare readonly body?: Error400Body | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -307,25 +307,27 @@ export class InvalidRoute
 }
 
 /** User-provided SSH public key. */
-export interface CcUserSSHPublicKey {
+export interface UserSSHPublicKey {
   /** Optional human readable name for this key. */
   name?: string | null | undefined;
+  /** An SSH public key. */
   publicKey: string;
 }
-export type CcModifyUserDeploymentConfigurationAuthorizedKeysList = Array<CcUserSSHPublicKey>;
+export type ModifyUserDeploymentConfigurationAuthorizedKeys = Array<UserSSHPublicKey>;
 /** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image. */
 export type CcCommand = Array<string>;
 /** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults. */
 export type CcEntrypoint = Array<string>;
 /** An environment variable with a value set. */
-export interface CcEnvironmentVariable {
+export interface EnvironmentVariable {
+  /** An environment variable name. */
   name: string;
+  /** An environment variable value. */
   value: string;
 }
 /** Container environment variables. */
-export type CcModifyUserDeploymentConfigurationEnvironmentVariablesList =
-  Array<CcEnvironmentVariable>;
-export type CcInstanceType =
+export type ModifyUserDeploymentConfigurationEnvironmentVariables = Array<EnvironmentVariable>;
+export type InstanceType =
   | "lite"
   | "dev"
   | "basic"
@@ -335,12 +337,13 @@ export type CcInstanceType =
   | "standard-3"
   | "standard-4";
 /** Observability logging settings. */
-export interface CcObservabilityLogs {
+export interface ObservabilityLogs {
   enabled?: boolean | null | undefined;
 }
 /** Settings for deployment observability such as logging. */
-export interface CcDeploymentObservability {
-  logs?: CcObservabilityLogs | null | undefined;
+export interface DeploymentObservability {
+  /** Observability logging settings. */
+  logs?: ObservabilityLogs | null | undefined;
 }
 export type ContainerDocumentList = Array<unknown>;
 export type ContainerNetworkAssignIp = "none" | "predefined";
@@ -356,23 +359,25 @@ export interface ContainerNetwork {
 }
 export type ContainerStringList = Array<string>;
 /** Configuration properties for connecting with SSH to a container using Wrangler. */
-export interface CcWranglerSSHConfig {
+export interface WranglerSSHConfig {
   enabled?: boolean | null | undefined;
   port?: number | null | undefined;
 }
 /** User-specified container configuration changes. */
-export interface CcModifyUserDeploymentConfiguration {
-  authorizedKeys?: CcModifyUserDeploymentConfigurationAuthorizedKeysList | null | undefined;
+export interface ModifyUserDeploymentConfiguration {
+  authorizedKeys?: ModifyUserDeploymentConfigurationAuthorizedKeys | null | undefined;
+  /** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image. */
   command?: CcCommand | null | undefined;
+  /** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults. */
   entrypoint?: CcEntrypoint | null | undefined;
   /** Container environment variables. */
-  environmentVariables?:
-    | CcModifyUserDeploymentConfigurationEnvironmentVariablesList
-    | null
-    | undefined;
+  environmentVariables?: ModifyUserDeploymentConfigurationEnvironmentVariables | null | undefined;
+  /** Image url. */
   image?: string | null | undefined;
-  instanceType?: CcInstanceType | (string & {}) | null | undefined;
-  observability?: CcDeploymentObservability | null | undefined;
+  /** The instance type configures vCPU, memory, and disk. - "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk - "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk - "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk - "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk - "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk - "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk */
+  instanceType?: InstanceType | (string & {}) | null | undefined;
+  /** Settings for deployment observability such as logging. */
+  observability?: DeploymentObservability | null | undefined;
   /** Number of vCPUs. Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
   vcpu?: number | null | undefined;
   /** Memory as a size string (for example `4GB`). Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
@@ -396,45 +401,46 @@ export interface CcModifyUserDeploymentConfiguration {
   /** IDs of SSH public keys to authorize. Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
   sshPublicKeyIds?: ContainerStringList | null | undefined;
   /** SSH access through `wrangler containers ssh`. Not in the API reference for this configuration; Wrangler's UserDeploymentConfiguration has it. */
-  wranglerSsh?: CcWranglerSSHConfig | null | undefined;
+  wranglerSsh?: WranglerSSHConfig | null | undefined;
   /** Experimental feature flags. Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
   experimentalFlags?: ContainerStringList | null | undefined;
 }
-export type CcApplicationConstraintsRegionsList = Array<string>;
-export interface CcApplicationConstraints {
+export type ApplicationConstraintsRegions = Array<string>;
+export interface ApplicationConstraints {
+  /** Restricts placement to datacenters in the selected jurisdiction. Choose "eu", "fedramp", or "us". When combined with regions, EU supports EEUR and WEUR while FedRAMP and US support ENAM and WNAM. */
   jurisdiction?: string | null | undefined;
-  regions?: CcApplicationConstraintsRegionsList | null | undefined;
+  regions?: ApplicationConstraintsRegions | null | undefined;
   /** Placement tier. Not in the API reference; Wrangler's ApplicationConstraints has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ApplicationConstraints.ts). */
   tier?: number | null | undefined;
 }
 /** Durable object configuration using a namespace ID. */
-export interface CcDurableObjectsConfigurationNamespaceId {
+export interface DurableObjectsConfigurationNamespaceId {
   /** The namespace ID of the durable object namespace to use for this application. */
   namespaceId: string;
 }
 /** Durable object configuration using script and class names. */
-export interface CcDurableObjectsConfigurationScriptAndClass {
+export interface DurableObjectsConfigurationScriptAndClass {
   /** The class name of the durable object. */
   className: string;
   /** The script name where the durable object class is defined. */
   scriptName: string;
 }
 /** Associates this scheduler-backed application with a Durable Object namespace. Required for default scheduling on private-network-only accounts unless the account has a temporary standalone-application exception. */
-export type CreateContainerApplicationRequestDurableObjects =
-  | CcDurableObjectsConfigurationNamespaceId
-  | CcDurableObjectsConfigurationScriptAndClass;
+export type CreateApplicationRequestDurableObjects =
+  | DurableObjectsConfigurationNamespaceId
+  | DurableObjectsConfigurationScriptAndClass;
 /** Settings for application observability such as logging. Supported fields depend on the application's scheduling policy. Durable Object-managed applications accept only `logs.enabled`. */
-export type CcApplicationObservability = CcDeploymentObservability;
+export type ApplicationObservability = DeploymentObservability;
 /** Selects a scheduler-backed application. Use `default` when the Containers scheduler should maintain the requested number of instances and manage deployment configuration, placement, scaling, versions, and rollouts. */
-export type CreateContainerApplicationRequestSchedulingPolicy = "default" | "durable_object";
-export interface CreateContainerApplicationRequest {
+export type CreateApplicationRequestSchedulingPolicy = "default" | "durable_object";
+export interface CreateApplicationRequest {
   /** Account identifier. */
   accountId: string;
   /** Container configuration. Required with an `image` when `scheduling_policy` is `default`; optional for a `durable_object` application. */
-  configuration?: CcModifyUserDeploymentConfiguration | undefined;
-  constraints?: CcApplicationConstraints | undefined;
+  configuration?: ModifyUserDeploymentConfiguration | undefined;
+  constraints?: ApplicationConstraints | undefined;
   /** Associates this scheduler-backed application with a Durable Object namespace. Required for default scheduling on private-network-only accounts unless the account has a temporary standalone-application exception. */
-  durableObjects?: CreateContainerApplicationRequestDurableObjects | undefined;
+  durableObjects?: CreateApplicationRequestDurableObjects | undefined;
   /** The initial number of deployments to create. */
   instances?: number | undefined;
   /** Sets the maximum number of instances that the application can run. */
@@ -442,26 +448,32 @@ export interface CreateContainerApplicationRequest {
   /** The name for this application. */
   name: string;
   /** Top-level observability settings for the application. This field is mutually exclusive with configuration.observability. */
-  observability?: CcDeploymentObservability | undefined;
+  observability?: DeploymentObservability | undefined;
+  /** Grace period for active instances to stay alive before becoming eligible for shutdown signal due to a rollout, in seconds. Defaults to 0. */
   rolloutActiveGracePeriod?: number | undefined;
   /** Selects a scheduler-backed application. Use `default` when the Containers scheduler should maintain the requested number of instances and manage deployment configuration, placement, scaling, versions, and rollouts. */
-  schedulingPolicy: CreateContainerApplicationRequestSchedulingPolicy | (string & {});
+  schedulingPolicy: CreateApplicationRequestSchedulingPolicy | (string & {});
   /** Placement affinities. Not in the API reference; Wrangler's CreateApplicationRequest has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/CreateApplicationRequest.ts). */
   affinities?: unknown | undefined;
 }
-export type CcUserDeploymentConfigurationAuthorizedKeysList = Array<CcUserSSHPublicKey>;
+export type UserDeploymentConfigurationAuthorizedKeys = Array<UserSSHPublicKey>;
 /** Container environment variables. */
-export type CcUserDeploymentConfigurationEnvironmentVariablesList = Array<CcEnvironmentVariable>;
+export type UserDeploymentConfigurationEnvironmentVariables = Array<EnvironmentVariable>;
 /** User-specified container configuration. */
-export interface CcUserDeploymentConfiguration {
-  authorizedKeys?: CcUserDeploymentConfigurationAuthorizedKeysList | null | undefined;
+export interface UserDeploymentConfiguration {
+  authorizedKeys?: UserDeploymentConfigurationAuthorizedKeys | null | undefined;
+  /** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image. */
   command?: CcCommand | null | undefined;
+  /** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults. */
   entrypoint?: CcEntrypoint | null | undefined;
   /** Container environment variables. */
-  environmentVariables?: CcUserDeploymentConfigurationEnvironmentVariablesList | null | undefined;
+  environmentVariables?: UserDeploymentConfigurationEnvironmentVariables | null | undefined;
+  /** Image url. */
   image: string;
-  instanceType?: CcInstanceType | null | undefined;
-  observability?: CcDeploymentObservability | null | undefined;
+  /** The instance type configures vCPU, memory, and disk. - "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk - "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk - "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk - "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk - "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk - "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk */
+  instanceType?: InstanceType | null | undefined;
+  /** Settings for deployment observability such as logging. */
+  observability?: DeploymentObservability | null | undefined;
   /** Number of vCPUs. Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
   vcpu?: number | null | undefined;
   /** Memory as a size string (for example `4GB`). Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
@@ -485,13 +497,13 @@ export interface CcUserDeploymentConfiguration {
   /** IDs of SSH public keys to authorize. Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
   sshPublicKeyIds?: ContainerStringList | null | undefined;
   /** SSH access through `wrangler containers ssh`. Not in the API reference for this configuration; Wrangler's UserDeploymentConfiguration has it. */
-  wranglerSsh?: CcWranglerSSHConfig | null | undefined;
+  wranglerSsh?: WranglerSSHConfig | null | undefined;
   /** Experimental feature flags. Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
   experimentalFlags?: ContainerStringList | null | undefined;
 }
-export type CcPlacementEventDetailsMap = { [key: string]: unknown | undefined };
+export type PlacementEventDetails = { [key: string]: unknown | undefined };
 /** Name of the event that describes the kind event that happened. - SchedulerPlaced: It's the first event that creates a container placement. It happens when the Containers runtime was able to retrieve deployment resources and start verifying everything is correct. - NetworkingIPAssigned: It's sent when the Containers runtime maps the IP to the container. - VMStarted: It's sent when the Containers runtime starts the VM. The container might remain unhealthy at this point. - ImagePulled: It's sent when the Containers runtime pulls the image successfully. - ImagePullError: It's sent when the Containers runtime is having issues pulling the image. The message and details have more information on what happened for debugging. - VMFailedToStart: It's sent when the Containers runtime was unable to boot the VM. - VMStopping: It's sent when the scheduler is stopping the VM. - VMStopped: It's sent when the VM finally exits. - VMFailed: It's sent when the scheduling of the VM failed in the current location. - RuntimeStartFailed: It's sent when the runtime hits an internal error. - SSHStarted: It's sent when the container gains network connectivity and opens the SSH port. Containers only send this event when SSH keys exist. - CheckUpdate: Sent when the status of a health or readiness check changes. This may also affect the health status of the placement. - DurableObjectConnected: Sent when a durable object instance connects and gains control of the deployment. This event is only sent for durable object deployments. It is sent after VMStarted. - ContainerStarted: It's sent when the container starts running. */
-export type CcEventName =
+export type EventName =
   | "SchedulerPlaced"
   | "NetworkingIPAssigned"
   | "VMStarted"
@@ -509,165 +521,194 @@ export type CcEventName =
   | "CheckUpdate"
   | "DurableObjectConnected"
   | "ContainerStarted";
-export type CcPlacementEventStatusChangeMap = { [key: string]: unknown | undefined };
-export type CcEventType = "Info" | "Error" | "Warn" | "UserError" | "SystemError";
+export type PlacementEventStatusChange = { [key: string]: unknown | undefined };
+export type EventType = "Info" | "Error" | "Warn" | "UserError" | "SystemError";
 /** An event within a Placement. */
-export interface CcPlacementEvent {
-  details: CcPlacementEventDetailsMap;
+export interface PlacementEvent {
+  details: PlacementEventDetails;
   id: string;
   message: string;
-  name: CcEventName;
-  statusChange: CcPlacementEventStatusChangeMap;
+  /** Name of the event that describes the kind event that happened. - SchedulerPlaced: It's the first event that creates a container placement. It happens when the Containers runtime was able to retrieve deployment resources and start verifying everything is correct. - NetworkingIPAssigned: It's sent when the Containers runtime maps the IP to the container. - VMStarted: It's sent when the Containers runtime starts the VM. The container might remain unhealthy at this point. - ImagePulled: It's sent when the Containers runtime pulls the image successfully. - ImagePullError: It's sent when the Containers runtime is having issues pulling the image. The message and details have more information on what happened for debugging. - VMFailedToStart: It's sent when the Containers runtime was unable to boot the VM. - VMStopping: It's sent when the scheduler is stopping the VM. - VMStopped: It's sent when the VM finally exits. - VMFailed: It's sent when the scheduling of the VM failed in the current location. - RuntimeStartFailed: It's sent when the runtime hits an internal error. - SSHStarted: It's sent when the container gains network connectivity and opens the SSH port. Containers only send this event when SSH keys exist. - CheckUpdate: Sent when the status of a health or readiness check changes. This may also affect the health status of the placement. - DurableObjectConnected: Sent when a durable object instance connects and gains control of the deployment. This event is only sent for durable object deployments. It is sent after VMStarted. - ContainerStarted: It's sent when the container starts running. */
+  name: EventName;
+  statusChange: PlacementEventStatusChange;
+  /** UTC timestamp string in ISO 8601 format. */
   time: string;
-  type: CcEventType;
+  type: EventType;
 }
-export interface CcApplicationHealthError {
-  event: CcPlacementEvent;
+export interface ApplicationHealthError {
+  /** An event within a Placement. */
+  event: PlacementEvent;
+  /** An instance ID represents an identifier of an instance configuration that maintains an underlying placement. */
   instanceId: string;
 }
-export type CcApplicationHealthErrors = Array<CcApplicationHealthError>;
+export type ApplicationHealthErrors = Array<ApplicationHealthError>;
 /** Shows a count of application instance states. */
-export interface CcApplicationHealthInstances {
+export interface ApplicationHealthInstances {
   /** Number of instances whose runtime reports the container as running (container_status = "running"). This is a subset of the placements that remain up: an instance that is already bound to a Durable Object and serving traffic is counted under "assigned" until its container_status catches up to "running", so container_status can briefly lag Durable Object attachment under churn. To estimate running, Durable-Object-bound instances, sum "active" + "assigned" rather than reading "active" alone. */
   active: number;
   /** Number of instances bound to a Durable Object with a running placement whose container_status remains behind "running". These count as live, serving instances; "active" + "assigned" approximates the running, Durable-Object-bound count. */
   assigned: number;
 }
 /** High-level health assessment. Only populated for "new_instances" strategy. Based on a sample of target-version instances rather than a full count. - "pending": Zero target-version instances exist yet. - "healthy": Every sampled target-version instance reports running or active. - "degraded": Some sampled instances remain starting or scheduling. - "unhealthy": One or more sampled instances have failed. */
-export type CcApplicationHealthSummary = "healthy" | "degraded" | "unhealthy" | "pending";
-export interface CcApplicationHealth {
-  errors: CcApplicationHealthErrors;
-  instances: CcApplicationHealthInstances;
+export type ApplicationHealthSummary = "healthy" | "degraded" | "unhealthy" | "pending";
+export interface ApplicationHealth {
+  errors: ApplicationHealthErrors;
+  /** Shows a count of application instance states. */
+  instances: ApplicationHealthInstances;
   /** High-level health assessment. Only populated for "new_instances" strategy. Based on a sample of target-version instances rather than a full count. - "pending": Zero target-version instances exist yet. - "healthy": Every sampled target-version instance reports running or active. - "degraded": Some sampled instances remain starting or scheduling. - "unhealthy": One or more sampled instances have failed. */
-  summary?: CcApplicationHealthSummary | null | undefined;
+  summary?: ApplicationHealthSummary | null | undefined;
 }
 /** The scheduling policy to use for an application. */
-export type CcSchedulingPolicy = "default" | "durable_object";
+export type SchedulingPolicy = "default" | "durable_object";
 /** The Containers scheduler manages this application's instances, configuration, versions, and rollouts. */
-export interface CcScheduledApplication {
+export interface ScheduledApplication {
+  /** A unique identifier for the user's account. */
   accountId: string;
+  /** An identifier for a specific rollout within an application. */
   activeRolloutId?: string | null | undefined;
-  configuration: CcUserDeploymentConfiguration;
-  constraints?: CcApplicationConstraints | null | undefined;
+  /** User-specified container configuration. */
+  configuration: UserDeploymentConfiguration;
+  constraints?: ApplicationConstraints | null | undefined;
+  /** UTC timestamp string in ISO 8601 format. */
   createdAt: string;
-  durableObjects?: CcDurableObjectsConfigurationNamespaceId | null | undefined;
-  health?: CcApplicationHealth | null | undefined;
+  /** Durable object configuration stored on and returned from a Cloudchamber application. */
+  durableObjects?: DurableObjectsConfigurationNamespaceId | null | undefined;
+  health?: ApplicationHealth | null | undefined;
+  /** An Application ID represents an identifier of an application. */
   id: string;
   /** Number of deployments to create. */
   instances: number;
   /** Maximum number of instances the application allows. This is relevant for applications that auto-scale. */
   maxInstances?: number | null | undefined;
+  /** The application name. */
   name: string;
   /** Top-level observability settings for the application. This field is mutually exclusive with configuration.observability. */
-  observability?: CcDeploymentObservability | null | undefined;
+  observability?: DeploymentObservability | null | undefined;
+  /** Grace period for active instances to stay alive before becoming eligible for shutdown signal due to a rollout, in seconds. Defaults to 0. */
   rolloutActiveGracePeriod?: number | null | undefined;
-  schedulingPolicy: CcSchedulingPolicy;
+  /** The scheduling policy to use for an application. */
+  schedulingPolicy: SchedulingPolicy;
+  /** UTC timestamp string in ISO 8601 format. */
   updatedAt: string;
   version: number;
   /** Placement affinities. Not in the API reference; Wrangler's Application has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/Application.ts). */
   affinities?: unknown | null | undefined;
 }
-export type CcDurableObjectApplicationConfigurationAuthorizedKeysList = Array<CcUserSSHPublicKey>;
+export type DurableObjectApplicationConfigurationAuthorizedKeys = Array<UserSSHPublicKey>;
 /** Default disk allocation. Cannot be combined with instance_type. */
-export interface CcDurableObjectApplicationConfigurationDisk {
+export interface DurableObjectApplicationConfigurationDisk {
   sizeMb: number;
 }
 /** Container environment variables. Start options override matching application variable names. */
-export type CcDurableObjectApplicationConfigurationEnvironmentVariablesList =
-  Array<CcEnvironmentVariable>;
+export type DurableObjectApplicationConfigurationEnvironmentVariables = Array<EnvironmentVariable>;
 /** Application-wide settings for a Durable Object-managed application. */
-export interface CcDurableObjectApplicationConfiguration {
-  authorizedKeys?: CcDurableObjectApplicationConfigurationAuthorizedKeysList | null | undefined;
+export interface DurableObjectApplicationConfiguration {
+  authorizedKeys?: DurableObjectApplicationConfigurationAuthorizedKeys | null | undefined;
+  /** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image. */
   command?: CcCommand | null | undefined;
   /** Default disk allocation. Cannot be combined with instance_type. */
-  disk?: CcDurableObjectApplicationConfigurationDisk | null | undefined;
+  disk?: DurableObjectApplicationConfigurationDisk | null | undefined;
+  /** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults. */
   entrypoint?: CcEntrypoint | null | undefined;
   /** Container environment variables. Start options override matching application variable names. */
   environmentVariables?:
-    | CcDurableObjectApplicationConfigurationEnvironmentVariablesList
+    | DurableObjectApplicationConfigurationEnvironmentVariables
     | null
     | undefined;
   /** Default image for a container started without an explicit image or guest snapshot. */
   image?: string | null | undefined;
   /** Default resource allocation for a container started without an explicit instance. */
-  instanceType?: CcInstanceType | null | undefined;
+  instanceType?: InstanceType | null | undefined;
   /** Default memory allocation, in MiB. Cannot be combined with instance_type. */
   memoryMib?: number | null | undefined;
   /** Default vCPU allocation. Cannot be combined with instance_type. */
   vcpu?: number | null | undefined;
-  wranglerSsh?: CcWranglerSSHConfig | null | undefined;
+  /** Configuration properties for connecting with SSH to a container using Wrangler. */
+  wranglerSsh?: WranglerSSHConfig | null | undefined;
   /** Experimental feature flags. Not in the API reference; Wrangler's UserDeploymentConfiguration has it. */
   experimentalFlags?: ContainerStringList | null | undefined;
 }
-export type CcDurableObjectApplicationConstraintsJurisdiction = "eu" | "fedramp" | "us";
+export type DurableObjectApplicationConstraintsJurisdiction = "eu" | "fedramp" | "us";
 /** The jurisdiction of a Durable Object-managed application's primary control-plane object. Set this when creating the application; it cannot be changed afterwards. Other placement constraints are not supported by this scheduling policy. */
-export interface CcDurableObjectApplicationConstraints {
-  jurisdiction: CcDurableObjectApplicationConstraintsJurisdiction;
+export interface DurableObjectApplicationConstraints {
+  jurisdiction: DurableObjectApplicationConstraintsJurisdiction;
 }
 /** Counts of observed non-terminal instances. */
-export interface CcDurableObjectApplicationHealthInstances {
+export interface DurableObjectApplicationHealthInstances {
   /** Number of instances whose runtime reports running or stopping. */
   active: number;
   /** Number of instances whose runtime reports starting. */
   starting: number;
 }
 /** Present as pending until the first activity sweep completes; omitted afterward. */
-export type CcDurableObjectApplicationHealthSummary = "pending";
+export type DurableObjectApplicationHealthSummary = "pending";
 /** Aggregate current activity for the latest observed placement of each instance. Runtime snapshots feed periodic background sweeps. Counts refresh after each complete sweep. Instance listings retain their separate three-month history for failure discovery. */
-export interface CcDurableObjectApplicationHealth {
+export interface DurableObjectApplicationHealth {
   /** Counts of observed non-terminal instances. */
-  instances: CcDurableObjectApplicationHealthInstances;
+  instances: DurableObjectApplicationHealthInstances;
   /** Present as pending until the first activity sweep completes; omitted afterward. */
-  summary?: CcDurableObjectApplicationHealthSummary | null | undefined;
+  summary?: DurableObjectApplicationHealthSummary | null | undefined;
 }
 /** Application-wide logging settings. */
-export type CcDurableObjectApplicationObservabilityLogs = CcObservabilityLogs;
+export type DurableObjectApplicationObservabilityLogs = ObservabilityLogs;
 /** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. */
-export interface CcDurableObjectApplicationObservability {
+export interface DurableObjectApplicationObservability {
   /** Application-wide logging settings. */
-  logs?: CcObservabilityLogs | null | undefined;
+  logs?: ObservabilityLogs | null | undefined;
 }
 /** Selects a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Configure application-wide observability settings here. Deployment configuration, scaling, placement constraints, versions, and rollouts do not apply. */
-export type CcDurableObjectApplicationSchedulingPolicy = "durable_object";
+export type DurableObjectApplicationSchedulingPolicy = "durable_object";
 /** Each Durable Object creates and manages the lifecycle of its container instance. */
-export interface CcDurableObjectApplication {
+export interface DurableObjectApplication {
+  /** A unique identifier for the user's account. */
   accountId: string;
+  /** An identifier for a specific rollout within an application. */
   activeRolloutId?: string | null | undefined;
-  configuration?: CcDurableObjectApplicationConfiguration | null | undefined;
-  constraints?: CcDurableObjectApplicationConstraints | null | undefined;
+  /** Application-wide settings for a Durable Object-managed application. */
+  configuration?: DurableObjectApplicationConfiguration | null | undefined;
+  /** The jurisdiction of a Durable Object-managed application's primary control-plane object. Set this when creating the application; it cannot be changed afterwards. Other placement constraints are not supported by this scheduling policy. */
+  constraints?: DurableObjectApplicationConstraints | null | undefined;
+  /** UTC timestamp string in ISO 8601 format. */
   createdAt: string;
-  durableObjects: CcDurableObjectsConfigurationNamespaceId;
-  health?: CcDurableObjectApplicationHealth | null | undefined;
+  /** Durable object configuration using a namespace ID. */
+  durableObjects: DurableObjectsConfigurationNamespaceId;
+  /** Aggregate current activity for the latest observed placement of each instance. Runtime snapshots feed periodic background sweeps. Counts refresh after each complete sweep. Instance listings retain their separate three-month history for failure discovery. */
+  health?: DurableObjectApplicationHealth | null | undefined;
+  /** An Application ID represents an identifier of an application. */
   id: string;
+  /** The application name. */
   name: string;
-  observability?: CcDurableObjectApplicationObservability | null | undefined;
-  schedulingPolicy: CcDurableObjectApplicationSchedulingPolicy;
+  /** Application-wide logging settings for a Durable Object-managed application. The application publishes these settings to its runtime metadata. Updating them does not create a deployment or rollout. */
+  observability?: DurableObjectApplicationObservability | null | undefined;
+  /** Selects a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Configure application-wide observability settings here. Deployment configuration, scaling, placement constraints, versions, and rollouts do not apply. */
+  schedulingPolicy: DurableObjectApplicationSchedulingPolicy;
+  /** UTC timestamp string in ISO 8601 format. */
   updatedAt: string;
   /** The latest application configuration version. */
   version?: number | null | undefined;
 }
 /** The public Containers API returns an application. */
-export type CcContainersApplicationResponse = CcScheduledApplication | CcDurableObjectApplication;
-export type CreateContainerApplicationResponse = CcContainersApplicationResponse;
+export type ContainersApplicationResponse = ScheduledApplication | DurableObjectApplication;
+export type CreateApplicationResponse = ContainersApplicationResponse;
 /** Kind of the rollout process. Defaults to "full_auto". - "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed. - "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action parameter. */
-export type CreateContainerApplicationRolloutRequestKind = "full_auto" | "full_manual";
+export type CreateApplicationRolloutRequestKind = "full_auto" | "full_manual";
 /** Percentage of rollout to increase in each step when "steps" is absent. Applicable values: 5, 10, 20, 25, 50, 100. These create rollouts with 20, 10, 5, 4, 2, 1 steps respectively. Only valid for "rolling" strategy. */
-export type CreateContainerApplicationRolloutRequestStepPercentage = 5 | 10 | 20 | 25 | 50 | 100;
-export interface CcRolloutStepRequestStepSize {
+export type CreateApplicationRolloutRequestStepPercentage = 5 | 10 | 20 | 25 | 50 | 100;
+export interface RolloutStepRequestStepSize {
   /** Percentage of instances affected in this step. Min 10% and Max 100%. */
   percentage: number;
 }
 /** Steps defining the rollout process. */
-export interface CcRolloutStepRequest {
+export interface RolloutStepRequest {
   /** Description of the rollout step. */
   description: string;
-  stepSize: CcRolloutStepRequestStepSize;
+  stepSize: RolloutStepRequestStepSize;
 }
 /** Steps defining the rollout process, used when "step_percentage" is absent. Specify only one of "step_percentage" or "steps" when creating a rollout. "steps" allow granular control over each step. Only valid for "rolling" strategy. */
-export type CreateContainerApplicationRolloutRequestStepsList = Array<CcRolloutStepRequest>;
+export type CreateApplicationRolloutRequestSteps = Array<RolloutStepRequest>;
 /** Strategy used for the rollout. - "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage. - "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. The "full_auto" kind advances through fixed percentage targets after target-version health is observed. */
-export type CreateContainerApplicationRolloutRequestStrategy = "rolling" | "new_instances";
-export interface CreateContainerApplicationRolloutRequest {
+export type CreateApplicationRolloutRequestStrategy = "rolling" | "new_instances";
+export interface CreateApplicationRolloutRequest {
   /** Account identifier. */
   accountId: string;
   /** An Application ID represents an identifier of an application. */
@@ -675,27 +716,25 @@ export interface CreateContainerApplicationRolloutRequest {
   /** Description of the rollout process. */
   description: string;
   /** Kind of the rollout process. Defaults to "full_auto". - "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed. - "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action parameter. */
-  kind?: CreateContainerApplicationRolloutRequestKind | (string & {}) | undefined;
+  kind?: CreateApplicationRolloutRequestKind | (string & {}) | undefined;
   /** Initial target version percentage (0-100). Version sync actively replaces instances to match. Required when strategy is "new_instances" and kind is "full_manual". When strategy is "new_instances" and kind is "full_auto", omitted percentage starts at 10% or the smallest percentage that targets at least one instance. Unused for "rolling". */
   percentage?: number | undefined;
   /** Percentage of rollout to increase in each step when "steps" is absent. Applicable values: 5, 10, 20, 25, 50, 100. These create rollouts with 20, 10, 5, 4, 2, 1 steps respectively. Only valid for "rolling" strategy. */
-  stepPercentage?:
-    | CreateContainerApplicationRolloutRequestStepPercentage
-    | (number & {})
-    | undefined;
+  stepPercentage?: CreateApplicationRolloutRequestStepPercentage | (number & {}) | undefined;
   /** Steps defining the rollout process, used when "step_percentage" is absent. Specify only one of "step_percentage" or "steps" when creating a rollout. "steps" allow granular control over each step. Only valid for "rolling" strategy. */
-  steps?: CreateContainerApplicationRolloutRequestStepsList | undefined;
+  steps?: CreateApplicationRolloutRequestSteps | undefined;
   /** Strategy used for the rollout. - "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage. - "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. The "full_auto" kind advances through fixed percentage targets after target-version health is observed. */
-  strategy: CreateContainerApplicationRolloutRequestStrategy | (string & {});
-  targetConfiguration: CcModifyUserDeploymentConfiguration;
+  strategy: CreateApplicationRolloutRequestStrategy | (string & {});
+  /** User-specified container configuration changes. */
+  targetConfiguration: ModifyUserDeploymentConfiguration;
 }
 /** Kind of the rollout process. - "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed. - "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action paramater. - "durable_objects_auto": Default when the application is a DO application. */
-export type CreateContainerApplicationRolloutResponseKind =
+export type CreateApplicationRolloutResponseKind =
   | "full_auto"
   | "full_manual"
   | "durable_objects_auto";
 /** Expected distribution of instances per version, based on the current percentage split. Populated during active rollouts. Values derive from the version percentage weights rather than actual running instance counts. */
-export interface CcApplicationRolloutProgressVersionDistribution {
+export interface ApplicationRolloutProgressVersionDistribution {
   /** Expected number of instances remaining on the current (old) version based on the current percentage split. Only populated for "rolling" strategy. */
   currentVersionInstances?: number | null | undefined;
   /** The percentage of new instances being scheduled on the current version (100 - target_version_percentage). Only populated for "new_instances" strategy. */
@@ -706,7 +745,7 @@ export interface CcApplicationRolloutProgressVersionDistribution {
   targetVersionPercentage?: number | null | undefined;
 }
 /** Progress details of an application rollout. */
-export interface CcApplicationRolloutProgress {
+export interface ApplicationRolloutProgress {
   /** Current step being executed in the rollout process. Initialized to 0. */
   currentStep: number;
   /** Total number of instances the rollout affects. */
@@ -716,25 +755,21 @@ export interface CcApplicationRolloutProgress {
   /** Number of instances updated in the rollout process. */
   updatedInstances: number;
   /** Expected distribution of instances per version, based on the current percentage split. Populated during active rollouts. Values derive from the version percentage weights rather than actual running instance counts. */
-  versionDistribution?: CcApplicationRolloutProgressVersionDistribution | null | undefined;
+  versionDistribution?: ApplicationRolloutProgressVersionDistribution | null | undefined;
 }
 /** Current status of the rollout. */
-export type CreateContainerApplicationRolloutResponseStatus =
+export type CreateApplicationRolloutResponseStatus =
   | "pending"
   | "progressing"
   | "completed"
   | "reverted"
   | "replaced";
 /** Status of the rollout step. */
-export type CcRolloutStepStatus =
-  | "pending"
-  | "progressing"
-  | "reverting"
-  | "completed"
-  | "reverted";
-export type CcRolloutStepStepSize = CcRolloutStepRequestStepSize;
+export type RolloutStepStatus = "pending" | "progressing" | "reverting" | "completed" | "reverted";
+export type RolloutStepSize = RolloutStepRequestStepSize;
 /** Steps within the rollout process. */
-export interface CcRolloutStep {
+export interface RolloutStep {
+  /** UTC timestamp string in ISO 8601 format. */
   completedAt?: string | null | undefined;
   /** Description of the rollout step. */
   description: string;
@@ -742,101 +777,159 @@ export interface CcRolloutStep {
   id: number;
   /** Reason for the step's current status. */
   reason?: string | null | undefined;
+  /** UTC timestamp string in ISO 8601 format. */
   startedAt?: string | null | undefined;
   /** Status of the rollout step. */
-  status: CcRolloutStepStatus;
-  stepSize: CcRolloutStepRequestStepSize;
+  status: RolloutStepStatus;
+  stepSize: RolloutStepRequestStepSize;
 }
-export type CreateContainerApplicationRolloutResponseStepsList = Array<CcRolloutStep>;
+export type CreateApplicationRolloutResponseSteps = Array<RolloutStep>;
 /** The rollout strategy. - "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage. Response includes steps and progress. - "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. "full_auto" ramps through fixed percentage targets after target-version health is observed. Response includes percentage, version_distribution, and health.summary. */
-export type CreateContainerApplicationRolloutResponseStrategy = "rolling" | "new_instances";
+export type CreateApplicationRolloutResponseStrategy = "rolling" | "new_instances";
 /** Version percentage distribution. Only present for "new_instances" strategy. For "rolling" strategy, see progress.version_distribution instead. */
-export interface CreateContainerApplicationRolloutResponseVersionDistribution {
+export interface CreateApplicationRolloutResponseVersionDistribution {
   /** Percentage of instances on the current (old) version. */
   currentVersionPercentage: number;
   /** Percentage of instances on the target (new) version. */
   targetVersionPercentage: number;
 }
-export interface CreateContainerApplicationRolloutResponse {
+export interface CreateApplicationRolloutResponse {
+  /** UTC timestamp string in ISO 8601 format. */
   createdAt: string;
-  currentConfiguration: CcModifyUserDeploymentConfiguration;
+  /** User-specified container configuration changes. */
+  currentConfiguration: ModifyUserDeploymentConfiguration;
   /** Current application version before the rollout. */
   currentVersion: number;
   description: string;
-  health: CcApplicationHealth;
+  health: ApplicationHealth;
+  /** An identifier for a specific rollout within an application. */
   id: string;
   /** Kind of the rollout process. - "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed. - "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action paramater. - "durable_objects_auto": Default when the application is a DO application. */
-  kind: CreateContainerApplicationRolloutResponseKind;
+  kind: CreateApplicationRolloutResponseKind;
   /** Timestamp of the most recent update to status, health, or progress. */
   lastUpdatedAt: string;
   /** Current target version percentage (0-100). Only present for "new_instances" strategy. */
   percentage?: number | null | undefined;
-  progress?: CcApplicationRolloutProgress | null | undefined;
+  /** Progress details of an application rollout. */
+  progress?: ApplicationRolloutProgress | null | undefined;
   /** Timestamp when the rollout started. */
   startedAt?: string | null | undefined;
   /** Current status of the rollout. */
-  status: CreateContainerApplicationRolloutResponseStatus;
-  steps?: CreateContainerApplicationRolloutResponseStepsList | null | undefined;
+  status: CreateApplicationRolloutResponseStatus;
+  steps?: CreateApplicationRolloutResponseSteps | null | undefined;
   /** The rollout strategy. - "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage. Response includes steps and progress. - "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. "full_auto" ramps through fixed percentage targets after target-version health is observed. Response includes percentage, version_distribution, and health.summary. */
-  strategy: CreateContainerApplicationRolloutResponseStrategy;
-  targetConfiguration: CcModifyUserDeploymentConfiguration;
+  strategy: CreateApplicationRolloutResponseStrategy;
+  /** User-specified container configuration changes. */
+  targetConfiguration: ModifyUserDeploymentConfiguration;
   /** Target application version after the rollout is complete and applied to all current instances. */
   targetVersion: number;
   /** Version percentage distribution. Only present for "new_instances" strategy. For "rolling" strategy, see progress.version_distribution instead. */
-  versionDistribution?:
-    | CreateContainerApplicationRolloutResponseVersionDistribution
-    | null
-    | undefined;
+  versionDistribution?: CreateApplicationRolloutResponseVersionDistribution | null | undefined;
 }
 /** Identifies an existing secret in [Secrets Store](https://developers.cloudflare.com/secrets-store/). This reference does not contain or upload the secret value. */
-export interface CcSecretsStoreRef {
+export interface SecretsStoreRef {
   /** Name of the secret within the store. */
   secretName: string;
   /** Identifier of the Secrets Store containing the secret. */
   storeId: string;
 }
 /** Credentials for authenticating to a private external image registry. Store the private credential in [Secrets Store](https://developers.cloudflare.com/secrets-store/) before calling the API. Refer to [Image management](https://developers.cloudflare.com/containers/platform-details/image-management/) for the credential required by each supported registry provider. */
-export interface CcContainersImageRegistryAuth {
+export interface ContainersImageRegistryAuth {
   /** A reference to the private registry credential in Secrets Store. The referenced secret must have the `containers` scope. Raw secret values are not accepted. */
-  privateCredential: CcSecretsStoreRef;
+  privateCredential: SecretsStoreRef;
   /** The non-secret part of the registry credential: an AWS access key ID for ECR, a username for Docker Hub, or a service account email for Google Artifact Registry. */
   publicCredential: string;
 }
 /** Registry provider. This must match `domain`: `DockerHub` for `docker.io`, `ECR` for AWS ECR, or `GAR` for Google Artifact Registry. */
-export type CreateContainerRegistryRequestKind = "ECR" | "DockerHub" | "GAR";
-export interface CreateContainerRegistryRequest {
+export type CreateRegistryRequestKind = "ECR" | "DockerHub" | "GAR";
+export interface CreateRegistryRequest {
   /** Account identifier. */
   accountId: string;
-  auth: CcContainersImageRegistryAuth;
+  /** Credentials for authenticating to a private external image registry. Store the private credential in [Secrets Store](https://developers.cloudflare.com/secrets-store/) before calling the API. Refer to [Image management](https://developers.cloudflare.com/containers/platform-details/image-management/) for the credential required by each supported registry provider. */
+  auth: ContainersImageRegistryAuth;
   /** Hostname of the private registry, without a scheme or image path. Supported hostnames are `docker.io`, AWS ECR hostnames, and Google Artifact Registry `*-docker.pkg.dev` hostnames. */
   domain: string;
   /** Omit this field or set it to `false`. Public Docker Hub images do not require registry configuration and cannot be added with this endpoint. */
   isPublic?: boolean | undefined;
   /** Registry provider. This must match `domain`: `DockerHub` for `docker.io`, `ECR` for AWS ECR, or `GAR` for Google Artifact Registry. */
-  kind: CreateContainerRegistryRequestKind | (string & {});
+  kind: CreateRegistryRequestKind | (string & {});
 }
-/** The type of external registry that is being configured. */
-export type CcExternalRegistryKind = "ECR" | "DockerHub" | "GAR";
-export type CcDefaultImageRegistryKind = "default";
 /** The type of registry that is being configured. */
-export type CreateContainerRegistryResponseKind =
-  | CcExternalRegistryKind
-  | CcDefaultImageRegistryKind;
-export interface CreateContainerRegistryResponse {
+export type CreateRegistryResponseKind = "ECR" | "DockerHub" | "GAR" | "default";
+export interface CreateRegistryResponse {
+  /** UTC timestamp string in ISO 8601 format. */
   createdAt: string;
+  /** A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc/rfc1034.txt). Consider that the limit of a domain name is min 3 and max 253 ASCII characters. */
   domain: string;
   /** The type of registry that is being configured. */
-  kind?: CreateContainerRegistryResponseKind | null | undefined;
+  kind?: CreateRegistryResponseKind | null | undefined;
   /** Public component of the registry credentials. For managed registries this is a base64-encoded public key; for external registries the format depends on the registry provider. */
   publicKey?: string | null | undefined;
 }
+export interface DeleteApplicationRequest {
+  /** Account identifier. */
+  accountId: string;
+  /** An Application ID represents an identifier of an application. */
+  applicationId: string;
+}
+export interface DeleteApplicationResponse {
+  message?: string | null | undefined;
+}
+export interface DeleteRegistryRequest {
+  /** Account identifier. */
+  accountId: string;
+  /** The domain to delete. */
+  domain: string;
+}
+export interface DeleteRegistryResponse {
+  /** A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc/rfc1034.txt). Consider that the limit of a domain name is min 3 and max 253 ASCII characters. */
+  domain: string;
+}
+/** The jurisdiction of a managed registry. */
+export type SnapshotRegistryJurisdiction = "eu" | "fedramp" | "us";
+export interface DeleteSnapshotRequest {
+  /** Account identifier. */
+  accountId: string;
+  /** The ID of a snapshot. */
+  snapshotId: string;
+  /** The jurisdiction of the managed registry that holds the snapshot. Without it, the snapshot is deleted from the default managed registry. */
+  jurisdiction?: SnapshotRegistryJurisdiction | (string & {}) | undefined;
+}
+export interface DeleteSnapshotResponse {
+  /** The bytes of snapshot data this deletion removed from the registry. Data still used by another snapshot or image is kept and not counted. */
+  bytesReclaimed: number;
+  /** The ID of a snapshot. */
+  id: string;
+}
+export interface EditApplicationRequest {
+  /** Account identifier. */
+  accountId: string;
+  /** An Application ID represents an identifier of an application. */
+  applicationId: string;
+  /** Configuration fields to change. */
+  configuration?: ModifyUserDeploymentConfiguration | undefined;
+  constraints?: ApplicationConstraints | undefined;
+  /** Maximum number of instances that an autoscaling application can run. */
+  maxInstances?: number | undefined;
+  /** Top-level application observability settings. Scheduler-backed applications hot-reload these settings across existing instances. An existing Durable Object-managed application accepts only `logs.enabled` and publishes these settings to runtime metadata without creating deployments or rollouts. */
+  observability?: DeploymentObservability | undefined;
+  /** Grace period for active instances to stay alive before becoming eligible for shutdown signal due to a rollout, in seconds. Defaults to 0. */
+  rolloutActiveGracePeriod?: number | undefined;
+  /** Number of instances. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts). */
+  instances?: number | undefined;
+  /** Scheduling policy. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts). */
+  schedulingPolicy?: SchedulingPolicy | (string & {}) | undefined;
+  /** Placement affinities. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts). */
+  affinities?: unknown | undefined;
+}
+export type EditApplicationResponse = ContainersApplicationResponse;
 /** Specifies what permissions the credentials carry. */
 export type CreateContainerRegistryCredentialsRequestPermissionsItem = "pull" | "push" | "list";
 /** The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries. */
-export type CreateContainerRegistryCredentialsRequestPermissionsList = Array<
+export type GenerateRegistryCredentialsRequestPermissions = Array<
   CreateContainerRegistryCredentialsRequestPermissionsItem | (string & {})
 >;
-export interface CreateContainerRegistryCredentialsRequest {
+export interface GenerateRegistryCredentialsRequest {
   /** Account identifier. */
   accountId: string;
   /** The domain to get credentials for. */
@@ -844,59 +937,26 @@ export interface CreateContainerRegistryCredentialsRequest {
   /** The number of minutes Cloudflare managed registry credentials stay valid. Required for managed registries and must remain positive. Cloudflare ignores this value for external registries. */
   expirationMinutes?: number | undefined;
   /** The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries. */
-  permissions?: CreateContainerRegistryCredentialsRequestPermissionsList | undefined;
+  permissions?: GenerateRegistryCredentialsRequestPermissions | undefined;
 }
-export interface CreateContainerRegistryCredentialsResponse {
+export interface GenerateRegistryCredentialsResponse {
+  /** A unique identifier for the user's account. */
   accountId: string;
   /** The password to use when authenticating to the image registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The domain of the image registry these credentials target. */
   registryHost: string;
   /** The username to use when authenticating to the image registry. */
   username: string;
 }
-export interface DeleteContainerApplicationRequest {
+export interface GetApplicationRequest {
   /** Account identifier. */
   accountId: string;
   /** An Application ID represents an identifier of an application. */
   applicationId: string;
 }
-export interface DeleteContainerApplicationResponse {
-  message?: string | null | undefined;
-}
-export interface DeleteContainerRegistryRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** The domain to delete. */
-  domain: string;
-}
-export interface DeleteContainerRegistryResponse {
-  /** A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc/rfc1034.txt). Consider that the limit of a domain name is min 3 and max 253 ASCII characters. */
-  domain: string;
-}
-/** The jurisdiction of a managed registry. */
-export type CcSnapshotRegistryJurisdiction = "eu" | "fedramp" | "us";
-export interface DeleteSnapshotRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** The ID of a snapshot. */
-  snapshotId: string;
-  /** The jurisdiction of the managed registry that holds the snapshot. Without it, the snapshot is deleted from the default managed registry. */
-  jurisdiction?: CcSnapshotRegistryJurisdiction | (string & {}) | undefined;
-}
-export interface DeleteSnapshotResponse {
-  /** The bytes of snapshot data this deletion removed from the registry. Data still used by another snapshot or image is kept and not counted. */
-  bytesReclaimed: number;
-  id: string;
-}
-export interface GetContainerApplicationRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** An Application ID represents an identifier of an application. */
-  applicationId: string;
-}
-export type GetContainerApplicationResponse = CcContainersApplicationResponse;
-export interface GetContainerApplicationInstanceRequest {
+export type GetApplicationResponse = ContainersApplicationResponse;
+export interface GetApplicationInstanceRequest {
   /** Account identifier. */
   accountId: string;
   /** An Application ID represents an identifier of an application. */
@@ -914,16 +974,17 @@ export interface ContainerInstanceResources {
   vcpu: number;
 }
 /** The last successful caller signal request. This does not establish that the signal caused termination. */
-export interface CcContainerInstanceTerminationLastSignal {
+export interface ContainerInstanceTerminationLastSignal {
+  /** UTC timestamp string in ISO 8601 format. */
   requestedAt: string;
   signal: number;
 }
 /** The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable. */
-export interface CcContainerInstanceTermination {
+export interface ContainerInstanceTermination {
   /** The reported process exit code. Omitted when unknown. */
   exitCode?: number | null | undefined;
   /** The last successful caller signal request. This does not establish that the signal caused termination. */
-  lastSignal?: CcContainerInstanceTerminationLastSignal | null | undefined;
+  lastSignal?: ContainerInstanceTerminationLastSignal | null | undefined;
   placementId: string;
   /** The runtime stop reason requested by the host, before compatibility mapping. */
   requestedStopReason?: string | null | undefined;
@@ -933,11 +994,14 @@ export interface CcContainerInstanceTermination {
   shutdownSignal?: number | null | undefined;
   /** The observed request that initiated runtime shutdown, when known. */
   shutdownTrigger?: string | null | undefined;
+  /** UTC timestamp string in ISO 8601 format. */
   stoppedAt: string;
 }
 /** The location of the instance's current container placement. */
 export interface ContainerInstanceLocation {
+  /** Unique location code used to identify locations on a logical level. */
   name: string;
+  /** Represents a group of datacenters. Choose one of "AFR", "APAC", "EEUR", "ENAM", "WNAM", "ME", "OC", "SAM", or "WEUR". */
   region: string;
 }
 /** The current lifecycle state of a container instance. */
@@ -954,38 +1018,84 @@ export type ContainerInstanceState =
 export interface ContainerInstanceStatus {
   /** The process exit code, when the runtime reports one. */
   exitCode?: number | null | undefined;
+  /** The current lifecycle state of a container instance. */
   state: ContainerInstanceState;
+  /** UTC timestamp string in ISO 8601 format. */
   updatedAt: string;
 }
-export interface GetContainerApplicationInstanceResponse {
+export interface GetApplicationInstanceResponse {
+  /** An Application ID represents an identifier of an application. */
   applicationId: string;
+  /** The resources allocated to the container instance. */
   configuration?: ContainerInstanceResources | null | undefined;
+  /** A container instance ID (64-character hex Durable Object actor ID). */
   id: string;
   /** The image for the current container placement, when one is available. */
   image: string;
-  lastTermination?: CcContainerInstanceTermination | null | undefined;
+  /** The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable. */
+  lastTermination?: ContainerInstanceTermination | null | undefined;
+  /** The location of the instance's current container placement. */
   location?: ContainerInstanceLocation | null | undefined;
   /** The customer-provided instance name, when available. Its UTF-8 encoding uses at most 1,024 bytes. */
   name?: string | null | undefined;
   /** The time at which the current container placement started, when one exists. */
   startedAt?: string | null | undefined;
+  /** The latest known status of a container instance. */
   status: ContainerInstanceStatus;
 }
 export interface GetContainerIdentityRequest {
   accountId: string;
 }
 export type GetContainerIdentityResponse = unknown;
+export interface GetContainerUsageRequest {
+  /** Account identifier. */
+  accountId: string;
+}
+/** Lists account limits for the resources reported in usage. */
+export interface AccountUsageMaximum {
+  /** Maximum disk in MB for the account. */
+  diskMb: number;
+  /** Maximum memory in MiB for the account. */
+  memoryMib: number;
+  /** Maximum vCPU for the account. */
+  vcpus: number;
+}
+/** Lists current resource consumption for active and assigned instances. */
+export interface AccountUsageResources {
+  diskMb: number;
+  instances: number;
+  memoryMib: number;
+  vcpus: number;
+}
+/** Live resource utilization percentages. A value of 100 represents full utilization. Values can exceed 100 when usage exceeds quota. The API omits fields whose corresponding maximum is zero. */
+export interface AccountUsageUtilization {
+  /** Live disk usage as a percentage of maximum disk. */
+  diskMb?: number | null | undefined;
+  /** Live memory usage as a percentage of maximum memory. */
+  memoryMib?: number | null | undefined;
+  /** Live vCPU usage as a percentage of maximum vCPU. */
+  vcpus?: number | null | undefined;
+}
+export interface GetContainerUsageResponse {
+  /** Lists account limits for the resources reported in usage. */
+  maximum: AccountUsageMaximum;
+  /** Lists current resource consumption for active and assigned instances. */
+  usage: AccountUsageResources;
+  /** Live resource utilization percentages. A value of 100 represents full utilization. Values can exceed 100 when usage exceeds quota. The API omits fields whose corresponding maximum is zero. */
+  utilization: AccountUsageUtilization;
+}
 export interface GetSnapshotRequest {
   /** Account identifier. */
   accountId: string;
   /** The ID of a snapshot. */
   snapshotId: string;
   /** The jurisdiction of the managed registry that holds the snapshot. Without it, the default managed registry is read. */
-  jurisdiction?: CcSnapshotRegistryJurisdiction | (string & {}) | undefined;
+  jurisdiction?: SnapshotRegistryJurisdiction | (string & {}) | undefined;
 }
 /** A snapshot of a container's root filesystem, or of one of its directories. */
 export type GetSnapshotResponseSnapshotType = "rootfs" | "directory";
 export interface GetSnapshotResponse {
+  /** An Application ID represents an identifier of an application. */
   applicationId: string;
   /** The size of the snapshot's own data, without its parents. */
   blobSizeBytes: number;
@@ -993,6 +1103,7 @@ export interface GetSnapshotResponse {
   createdAt: string;
   /** The directory a directory snapshot is of. Null for a rootfs snapshot. */
   dirId: string | null;
+  /** The ID of a snapshot. */
   id: string;
   /** The digest of the image a rootfs snapshot was taken from. Null for a directory snapshot. */
   imageDigest: string | null;
@@ -1004,7 +1115,7 @@ export interface GetSnapshotResponse {
   snapshotType: GetSnapshotResponseSnapshotType;
 }
 export type ContainerInstanceStateFilter = "active" | "not-active";
-export interface ListContainerApplicationInstancesRequest {
+export interface ListApplicationInstancesRequest {
   /** Account identifier. */
   accountId: string;
   /** An Application ID represents an identifier of an application. */
@@ -1020,27 +1131,52 @@ export interface ListContainerApplicationInstancesRequest {
 }
 /** A container instance belonging to an application. */
 export interface ContainerInstance {
+  /** An Application ID represents an identifier of an application. */
   applicationId: string;
+  /** The resources allocated to the container instance. */
   configuration?: ContainerInstanceResources | null | undefined;
+  /** A container instance ID (64-character hex Durable Object actor ID). */
   id: string;
   /** The image for the current container placement, when one is available. */
   image: string;
-  lastTermination?: CcContainerInstanceTermination | null | undefined;
+  /** The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable. */
+  lastTermination?: ContainerInstanceTermination | null | undefined;
+  /** The location of the instance's current container placement. */
   location?: ContainerInstanceLocation | null | undefined;
   /** The customer-provided instance name, when available. Its UTF-8 encoding uses at most 1,024 bytes. */
   name?: string | null | undefined;
   /** The time at which the current container placement started, when one exists. */
   startedAt?: string | null | undefined;
+  /** The latest known status of a container instance. */
   status: ContainerInstanceStatus;
 }
 /** Container instances belonging to an application. */
 export type ContainerInstanceList = Array<ContainerInstance>;
-export interface ListContainerApplicationInstancesResponse {
+export interface ListApplicationInstancesResponse {
   result: ContainerInstanceList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListContainerApplicationsRequest {
+export type ListApplicationInstancesV1RequestState = "active" | "not-active";
+export interface ListApplicationInstancesV1Request {
+  /** Account identifier. */
+  accountId: string;
+  /** An Application ID represents an identifier of an application. */
+  applicationId: string;
+  /** Maximum number of instances to return per page. Defaults to all. */
+  perPage?: number | undefined;
+  /** Opaque token from a previous response to retrieve the next page. */
+  pageToken?: string | undefined;
+  /** Filters instances by lifecycle state. `active` includes provisioning, running, and stopping instances; `not-active` includes stopped and failed instances. When omitted, all instances are returned. */
+  state?: ListApplicationInstancesV1RequestState | (string & {}) | undefined;
+  /** Filter instances by a case-sensitive name prefix, falling back to the actor ID when no name is known. Keep the same prefix when using a page token. */
+  namePrefix?: string | undefined;
+}
+export type ListApplicationInstancesV1ResponseInstances = Array<ContainerInstance>;
+export interface ListApplicationInstancesV1Response {
+  instances: ListApplicationInstancesV1ResponseInstances;
+}
+export interface ListApplicationsRequest {
   /** Account identifier. */
   accountId: string;
   /** Maximum number of applications to return per page. Defaults to all, or 100 when `page_token` is set. */
@@ -1053,32 +1189,34 @@ export interface ListContainerApplicationsRequest {
   image?: string | undefined;
 }
 /** The public Containers API returns a list of applications. */
-export type CcContainersListApplications = Array<CcContainersApplicationResponse>;
-export type ListContainerApplicationsResponse = CcContainersListApplications;
-export interface ListContainerApplicationVersionsRequest {
+export type ContainersListApplications = Array<ContainersApplicationResponse>;
+export type ListApplicationsResponse = ContainersListApplications;
+export interface ListApplicationVersionsRequest {
   /** Account identifier. */
   accountId: string;
   /** An Application ID represents an identifier of an application. */
   applicationId: string;
 }
 /** An application with the configuration of its version. */
-export interface CcApplicationVersion {
-  configuration: CcModifyUserDeploymentConfiguration;
+export interface ApplicationVersion {
+  /** User-specified container configuration changes. */
+  configuration: ModifyUserDeploymentConfiguration;
   percentage: number;
   version: number;
 }
-export type ListContainerApplicationVersionsResponseBodyList = Array<CcApplicationVersion>;
-export type ListContainerApplicationVersionsResponse =
-  ListContainerApplicationVersionsResponseBodyList;
-export interface ListContainerRegistriesRequest {
+export type ListApplicationVersionsResponseResult = Array<ApplicationVersion>;
+export type ListApplicationVersionsResponse = ListApplicationVersionsResponseResult;
+export interface ListRegistriesRequest {
   /** Account identifier. */
   accountId: string;
 }
 /** The type of registry that is being configured. */
-export type ContainerRegistryKind = CcExternalRegistryKind | CcDefaultImageRegistryKind;
+export type ContainerRegistryKind = "ECR" | "DockerHub" | "GAR" | "default";
 /** An image registry added in a customer account. */
 export interface ContainerRegistry {
+  /** UTC timestamp string in ISO 8601 format. */
   createdAt: string;
+  /** A string representation of a domain name. See RFC-1034 (https://www.ietf.org/rfc/rfc1034.txt). Consider that the limit of a domain name is min 3 and max 253 ASCII characters. */
   domain: string;
   /** The type of registry that is being configured. */
   kind?: ContainerRegistryKind | null | undefined;
@@ -1086,7 +1224,7 @@ export interface ContainerRegistry {
   publicKey?: string | null | undefined;
 }
 export type ContainerRegistryList = Array<ContainerRegistry>;
-export type ListContainerRegistriesResponse = ContainerRegistryList;
+export type ListRegistriesResponse = ContainerRegistryList;
 export interface ListSnapshotsRequest {
   /** Account identifier. */
   accountId: string;
@@ -1097,11 +1235,12 @@ export interface ListSnapshotsRequest {
   /** Opaque token from a previous response to retrieve the next page. */
   pageToken?: string | undefined;
   /** The jurisdiction of the managed registry to list. Without it, the default managed registry is listed. */
-  jurisdiction?: CcSnapshotRegistryJurisdiction | (string & {}) | undefined;
+  jurisdiction?: SnapshotRegistryJurisdiction | (string & {}) | undefined;
 }
 /** A snapshot of a container's root filesystem, or of one of its directories. */
-export type CcSnapshotSnapshotType = "rootfs" | "directory";
+export type CcSnapshotType = "rootfs" | "directory";
 export interface CcSnapshot {
+  /** An Application ID represents an identifier of an application. */
   applicationId: string;
   /** The size of the snapshot's own data, without its parents. */
   blobSizeBytes: number;
@@ -1109,6 +1248,7 @@ export interface CcSnapshot {
   createdAt: string;
   /** The directory a directory snapshot is of. Null for a rootfs snapshot. */
   dirId: string | null;
+  /** The ID of a snapshot. */
   id: string;
   /** The digest of the image a rootfs snapshot was taken from. Null for a directory snapshot. */
   imageDigest: string | null;
@@ -1117,99 +1257,47 @@ export interface CcSnapshot {
   /** The snapshot this one is built on. Restoring it also needs its parent. Null for the first snapshot of a chain. */
   parentSnapshotId: string | null;
   /** A snapshot of a container's root filesystem, or of one of its directories. */
-  snapshotType: CcSnapshotSnapshotType;
+  snapshotType: CcSnapshotType;
 }
 /** A page of snapshots. */
 export type CcListSnapshots = Array<CcSnapshot>;
 export type ListSnapshotsResponse = CcListSnapshots;
-export interface PrepareContainerImageRequest {
+export interface PrepareImageRequest {
   /** Account identifier. */
   accountId: string;
+  /** Image url. */
   image: string;
 }
 /** Current durable preparation state for a container image. */
 export type ContainerImagePreparationStatus = "pending" | "ready" | "error";
-export interface PrepareContainerImageResponse {
+export interface PrepareImageResponse {
   /** Digest of the prepared runtime artifact when status is ready. */
   artifactDigest?: string | null | undefined;
+  /** Image url. */
   image: string;
   /** Human-readable pending or terminal error detail. */
   reason?: string | null | undefined;
+  /** Current durable preparation state for a container image. */
   status: ContainerImagePreparationStatus;
 }
-export interface UpdateContainerApplicationRequest {
-  /** Account identifier. */
-  accountId: string;
-  /** An Application ID represents an identifier of an application. */
-  applicationId: string;
-  /** Configuration fields to change. */
-  configuration?: CcModifyUserDeploymentConfiguration | undefined;
-  constraints?: CcApplicationConstraints | undefined;
-  /** Maximum number of instances that an autoscaling application can run. */
-  maxInstances?: number | undefined;
-  /** Top-level application observability settings. Scheduler-backed applications hot-reload these settings across existing instances. An existing Durable Object-managed application accepts only `logs.enabled` and publishes these settings to runtime metadata without creating deployments or rollouts. */
-  observability?: CcDeploymentObservability | undefined;
-  rolloutActiveGracePeriod?: number | undefined;
-  /** Number of instances. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts). */
-  instances?: number | undefined;
-  /** Scheduling policy. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts). */
-  schedulingPolicy?: CcSchedulingPolicy | (string & {}) | undefined;
-  /** Placement affinities. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts). */
-  affinities?: unknown | undefined;
-}
-export type UpdateContainerApplicationResponse = CcContainersApplicationResponse;
-export interface UsageRequest {
-  /** Account identifier. */
-  accountId: string;
-}
-/** Lists account limits for the resources reported in usage. */
-export interface CcAccountUsageMaximum {
-  /** Maximum disk in MB for the account. */
-  diskMb: number;
-  /** Maximum memory in MiB for the account. */
-  memoryMib: number;
-  /** Maximum vCPU for the account. */
-  vcpus: number;
-}
-/** Lists current resource consumption for active and assigned instances. */
-export interface CcAccountUsageResources {
-  diskMb: number;
-  instances: number;
-  memoryMib: number;
-  vcpus: number;
-}
-/** Live resource utilization percentages. A value of 100 represents full utilization. Values can exceed 100 when usage exceeds quota. The API omits fields whose corresponding maximum is zero. */
-export interface CcAccountUsageUtilization {
-  /** Live disk usage as a percentage of maximum disk. */
-  diskMb?: number | null | undefined;
-  /** Live memory usage as a percentage of maximum memory. */
-  memoryMib?: number | null | undefined;
-  /** Live vCPU usage as a percentage of maximum vCPU. */
-  vcpus?: number | null | undefined;
-}
-export interface UsageResponse {
-  maximum: CcAccountUsageMaximum;
-  usage: CcAccountUsageResources;
-  utilization: CcAccountUsageUtilization;
-}
-export interface CcMessagesItemSource {
+export interface CcMessageSource {
   pointer?: string | undefined;
 }
-export interface CcMessagesItem {
+export interface CcMessage {
   code: number;
   documentationUrl?: string | undefined;
   message: string;
-  source?: CcMessagesItemSource | undefined;
+  source?: CcMessageSource | undefined;
 }
-export type CcMessages = Array<CcMessagesItem>;
-export interface CcV4BaseErrorResponse {
+export type CcMessages = Array<CcMessage>;
+export interface Error400Body {
   errors: CcMessages;
   messages: CcMessages;
   result: unknown | null;
   /** Whether the API call was successful. */
   success: boolean;
 }
-export type CreateContainerApplicationError =
+export type CreateApplicationError =
   | InvalidRoute
   | DurableObjectAlreadyHasApplication
   | DurableObjectNotContainerEnabled
@@ -1218,14 +1306,14 @@ export type CreateContainerApplicationError =
   | ContainerApplicationCreateUnavailable
   | CloudflareOpError;
 /** Create a new application Create a Containers application. Use `scheduling_policy: "default"` for a scheduler-backed application. The Containers scheduler maintains the requested instance count and manages deployment configuration, placement, scaling, versions, and rollouts. Use `scheduling_policy: "durable_object"` for a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Supply `name`, `scheduling_policy`, and `durable_objects`, with optional `configuration` and optional top-level `observability` settings. Deployment configuration, scaling, constraints, versions, and rollouts do not apply. */
-export const createContainerApplication: API.OperationMethod<
-  CreateContainerApplicationRequest,
-  CreateContainerApplicationResponse,
-  CreateContainerApplicationError,
+export const createApplication: API.OperationMethod<
+  CreateApplicationRequest,
+  CreateApplicationResponse,
+  CreateApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c1, 2) as any as S.Schema<CreateContainerApplicationRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<CreateContainerApplicationResponse>,
+  input: __S(18, __c1, 2) as any as S.Schema<CreateApplicationRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<CreateApplicationResponse>,
   errors: [
     InvalidRoute,
     DurableObjectAlreadyHasApplication,
@@ -1238,103 +1326,85 @@ export const createContainerApplication: API.OperationMethod<
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateContainerApplication",
+  span: "CreateApplication",
 }));
 
-export type CreateContainerApplicationRolloutError =
+export type CreateApplicationRolloutError =
   | InvalidRoute
   | ContainerApplicationNotFound
   | CloudflareOpError;
 /** Create a new rollout for an application Creates a rollout to update the application's configuration across instances with minimal downtime. Rollouts apply only to scheduler-backed applications with `scheduling_policy: "default"`. Versions and rollouts do not apply to applications with `scheduling_policy: "durable_object"`. */
-export const createContainerApplicationRollout: API.OperationMethod<
-  CreateContainerApplicationRolloutRequest,
-  CreateContainerApplicationRolloutResponse,
-  CreateContainerApplicationRolloutError,
+export const createApplicationRollout: API.OperationMethod<
+  CreateApplicationRolloutRequest,
+  CreateApplicationRolloutResponse,
+  CreateApplicationRolloutError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(115, __c7, 3) as any as S.Schema<CreateContainerApplicationRolloutRequest>,
-  output: __S(121, __c7, 9) as any as S.Schema<CreateContainerApplicationRolloutResponse>,
+  input: __S(115, __c7, 3) as any as S.Schema<CreateApplicationRolloutRequest>,
+  output: __S(121, __c7, 9) as any as S.Schema<CreateApplicationRolloutResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateContainerApplicationRollout",
+  span: "CreateApplicationRollout",
 }));
 
-export type CreateContainerRegistryError = CloudflareOpError;
+export type CreateRegistryError = CloudflareOpError;
 /** Configure a private external image registry Registers credentials for a supported private external image registry so Containers can pull images from it. This endpoint does not create a registry or upload an image. Public Docker Hub images and images in the Cloudflare managed registry do not require this configuration. Refer to [Image management](https://developers.cloudflare.com/containers/platform-details/image-management/) for supported registries and instructions for storing registry credentials. */
-export const createContainerRegistry: API.OperationMethod<
-  CreateContainerRegistryRequest,
-  CreateContainerRegistryResponse,
-  CreateContainerRegistryError,
+export const createRegistry: API.OperationMethod<
+  CreateRegistryRequest,
+  CreateRegistryResponse,
+  CreateRegistryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(130, __c8, 2) as any as S.Schema<CreateContainerRegistryRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<CreateContainerRegistryResponse>,
+  input: __S(130, __c8, 2) as any as S.Schema<CreateRegistryRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<CreateRegistryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateContainerRegistry",
+  span: "CreateRegistry",
 }));
 
-export type CreateContainerRegistryCredentialsError = InvalidRoute | CloudflareOpError;
-/** Generate a JWT to interact with the specified image registry. Generates credentials for accessing a configured container image registry. */
-export const createContainerRegistryCredentials: API.OperationMethod<
-  CreateContainerRegistryCredentialsRequest,
-  CreateContainerRegistryCredentialsResponse,
-  CreateContainerRegistryCredentialsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(161, __c10, 1) as any as S.Schema<CreateContainerRegistryCredentialsRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<CreateContainerRegistryCredentialsResponse>,
-  errors: [InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateContainerRegistryCredentials",
-}));
-
-export type DeleteContainerApplicationError =
+export type DeleteApplicationError =
   | InvalidRoute
   | ContainerApplicationNotFound
   | CloudflareOpError;
 /** Delete a single application by id Deletes a single application by id. */
-export const deleteContainerApplication: API.OperationMethod<
-  DeleteContainerApplicationRequest,
-  DeleteContainerApplicationResponse,
-  DeleteContainerApplicationError,
+export const deleteApplication: API.OperationMethod<
+  DeleteApplicationRequest,
+  DeleteApplicationResponse,
+  DeleteApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteContainerApplicationRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<DeleteContainerApplicationResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DeleteApplicationRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<DeleteApplicationResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteContainerApplication",
+  span: "DeleteApplication",
 }));
 
-export type DeleteContainerRegistryError = CloudflareOpError;
+export type DeleteRegistryError = CloudflareOpError;
 /** Delete a registry from the account Delete a registry from the account, this will prevent Containers from pulling images from the registry. */
-export const deleteContainerRegistry: API.OperationMethod<
-  DeleteContainerRegistryRequest,
-  DeleteContainerRegistryResponse,
-  DeleteContainerRegistryError,
+export const deleteRegistry: API.OperationMethod<
+  DeleteRegistryRequest,
+  DeleteRegistryResponse,
+  DeleteRegistryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteContainerRegistryRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<DeleteContainerRegistryResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteRegistryRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<DeleteRegistryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteContainerRegistry",
+  span: "DeleteRegistry",
 }));
 
 export type DeleteSnapshotError = CloudflareOpError;
@@ -1345,8 +1415,8 @@ export const deleteSnapshot: API.OperationMethod<
   DeleteSnapshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteSnapshotRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<DeleteSnapshotResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteSnapshotRequest>,
+  output: __S(177, __c11, 1) as any as S.Schema<DeleteSnapshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1355,43 +1425,76 @@ export const deleteSnapshot: API.OperationMethod<
   span: "DeleteSnapshot",
 }));
 
-export type GetContainerApplicationError =
-  | InvalidRoute
-  | ContainerApplicationNotFound
-  | CloudflareOpError;
-/** Get a single application by id Returns a single application by id. */
-export const getContainerApplication: API.OperationMethod<
-  GetContainerApplicationRequest,
-  GetContainerApplicationResponse,
-  GetContainerApplicationError,
+export type EditApplicationError = InvalidRoute | ContainerApplicationNotFound | CloudflareOpError;
+/** Modify an application Modifies a single application by id. Durable Object-managed application settings are published to runtime metadata without creating deployments or rollouts. Top-level `observability` for these applications supports only `logs.enabled`. The supported fields depend on the existing application's scheduling policy. For scheduler-backed applications, changes that replace instance deployment configuration, including the image, require a rollout. */
+export const editApplication: API.OperationMethod<
+  EditApplicationRequest,
+  EditApplicationResponse,
+  EditApplicationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetContainerApplicationRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<GetContainerApplicationResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<EditApplicationRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<EditApplicationResponse>,
   errors: [InvalidRoute, ContainerApplicationNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetContainerApplication",
+  span: "EditApplication",
 }));
 
-export type GetContainerApplicationInstanceError = CloudflareOpError;
-/** Get a container instance Returns a container instance belonging to an application. */
-export const getContainerApplicationInstance: API.OperationMethod<
-  GetContainerApplicationInstanceRequest,
-  GetContainerApplicationInstanceResponse,
-  GetContainerApplicationInstanceError,
+export type GenerateRegistryCredentialsError = InvalidRoute | CloudflareOpError;
+/** Generate a JWT to interact with the specified image registry. Generates credentials for accessing a configured container image registry. */
+export const generateRegistryCredentials: API.OperationMethod<
+  GenerateRegistryCredentialsRequest,
+  GenerateRegistryCredentialsResponse,
+  GenerateRegistryCredentialsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetContainerApplicationInstanceRequest>,
-  output: __S(241, __c15, 1) as any as S.Schema<GetContainerApplicationInstanceResponse>,
+  input: __S(209, __c13, 1) as any as S.Schema<GenerateRegistryCredentialsRequest>,
+  output: __S(210, __c13, 2) as any as S.Schema<GenerateRegistryCredentialsResponse>,
+  errors: [InvalidRoute],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GenerateRegistryCredentials",
+}));
+
+export type GetApplicationError = InvalidRoute | ContainerApplicationNotFound | CloudflareOpError;
+/** Get a single application by id Returns a single application by id. */
+export const getApplication: API.OperationMethod<
+  GetApplicationRequest,
+  GetApplicationResponse,
+  GetApplicationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<GetApplicationRequest>,
+  output: __S(80, __c5, 0) as any as S.Schema<GetApplicationResponse>,
+  errors: [InvalidRoute, ContainerApplicationNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApplication",
+}));
+
+export type GetApplicationInstanceError = CloudflareOpError;
+/** Get a container instance Returns a container instance belonging to an application. */
+export const getApplicationInstance: API.OperationMethod<
+  GetApplicationInstanceRequest,
+  GetApplicationInstanceResponse,
+  GetApplicationInstanceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<GetApplicationInstanceRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<GetApplicationInstanceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetContainerApplicationInstance",
+  span: "GetApplicationInstance",
 }));
 
 export type GetContainerIdentityError = InvalidRoute | CloudflareOpError;
@@ -1411,6 +1514,24 @@ export const getContainerIdentity: API.OperationMethod<
   span: "GetContainerIdentity",
 }));
 
+export type GetContainerUsageError = CloudflareOpError;
+/** Get live account usage Get current live resource usage and maximum limits for your account. Usage includes active and assigned instances. */
+export const getContainerUsage: API.OperationMethod<
+  GetContainerUsageRequest,
+  GetContainerUsageResponse,
+  GetContainerUsageError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c18, 0) as any as S.Schema<GetContainerUsageRequest>,
+  output: __S(292, __c18, 4) as any as S.Schema<GetContainerUsageResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetContainerUsage",
+}));
+
 export type GetSnapshotError = CloudflareOpError;
 /** Get a snapshot Returns a snapshot from the managed registry it was saved in. */
 export const getSnapshot: API.OperationMethod<
@@ -1419,8 +1540,8 @@ export const getSnapshot: API.OperationMethod<
   GetSnapshotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetSnapshotRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<GetSnapshotResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetSnapshotRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetSnapshotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1429,27 +1550,27 @@ export const getSnapshot: API.OperationMethod<
   span: "GetSnapshot",
 }));
 
-export type ListContainerApplicationInstancesError =
+export type ListApplicationInstancesError =
   | InvalidRoute
   | ContainerApplicationNotFound
   | CloudflareOpError;
 /** List container instances Lists container instances belonging to an application. */
-export const listContainerApplicationInstances: API.PaginatedOperationMethod<
-  ListContainerApplicationInstancesRequest,
-  ListContainerApplicationInstancesResponse,
-  ListContainerApplicationInstancesError,
+export const listApplicationInstances: API.PaginatedOperationMethod<
+  ListApplicationInstancesRequest,
+  ListApplicationInstancesResponse,
+  ListApplicationInstancesError,
   CloudflareOpContext,
   ContainerInstance
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c19, 0) as any as S.Schema<ListContainerApplicationInstancesRequest>,
-    output: __S(307, __c19, 3) as any as S.Schema<ListContainerApplicationInstancesResponse>,
+    input: __S(320, __c20, 0) as any as S.Schema<ListApplicationInstancesRequest>,
+    output: __S(321, __c20, 1) as any as S.Schema<ListApplicationInstancesResponse>,
     errors: [InvalidRoute, ContainerApplicationNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListContainerApplicationInstances",
+    span: "ListApplicationInstances",
     pagination: {
       mode: "cursor",
       inputToken: "pageToken",
@@ -1461,61 +1582,79 @@ export const listContainerApplicationInstances: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListContainerApplicationsError = InvalidRoute | CloudflareOpError;
-/** List Applications associated with your account Lists all the applications that are associated with your account. */
-export const listContainerApplications: API.OperationMethod<
-  ListContainerApplicationsRequest,
-  ListContainerApplicationsResponse,
-  ListContainerApplicationsError,
+export type ListApplicationInstancesV1Error = CloudflareOpError;
+/** List container instances (deprecated) Deprecated: use `instances-v2` instead. Lists container instances belonging to an application. */
+export const listApplicationInstancesV1: API.OperationMethod<
+  ListApplicationInstancesV1Request,
+  ListApplicationInstancesV1Response,
+  ListApplicationInstancesV1Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ListContainerApplicationsRequest>,
-  output: __S(322, __c20, 2) as any as S.Schema<ListContainerApplicationsResponse>,
-  errors: [InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListContainerApplications",
-}));
-
-export type ListContainerApplicationVersionsError =
-  | InvalidRoute
-  | ContainerApplicationNotFound
-  | CloudflareOpError;
-/** List all application versions Returns configuration history for applications with `scheduling_policy: "default"` and for Durable Object applications with versioning enabled. */
-export const listContainerApplicationVersions: API.OperationMethod<
-  ListContainerApplicationVersionsRequest,
-  ListContainerApplicationVersionsResponse,
-  ListContainerApplicationVersionsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<ListContainerApplicationVersionsRequest>,
-  output: __S(339, __c21, 3) as any as S.Schema<ListContainerApplicationVersionsResponse>,
-  errors: [InvalidRoute, ContainerApplicationNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListContainerApplicationVersions",
-}));
-
-export type ListContainerRegistriesError = CloudflareOpError;
-/** Get the list of configured registries in the account Get the list of configured registries in the account. */
-export const listContainerRegistries: API.OperationMethod<
-  ListContainerRegistriesRequest,
-  ListContainerRegistriesResponse,
-  ListContainerRegistriesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ListContainerRegistriesRequest>,
-  output: __S(355, __c22, 3) as any as S.Schema<ListContainerRegistriesResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<ListApplicationInstancesV1Request>,
+  output: __S(353, __c22, 1) as any as S.Schema<ListApplicationInstancesV1Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListContainerRegistries",
+  span: "ListApplicationInstancesV1",
+}));
+
+export type ListApplicationsError = InvalidRoute | CloudflareOpError;
+/** List Applications associated with your account Lists all the applications that are associated with your account. */
+export const listApplications: API.OperationMethod<
+  ListApplicationsRequest,
+  ListApplicationsResponse,
+  ListApplicationsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<ListApplicationsRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<ListApplicationsResponse>,
+  errors: [InvalidRoute],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListApplications",
+}));
+
+export type ListApplicationVersionsError =
+  | InvalidRoute
+  | ContainerApplicationNotFound
+  | CloudflareOpError;
+/** List all application versions Returns configuration history for applications with `scheduling_policy: "default"` and for Durable Object applications with versioning enabled. */
+export const listApplicationVersions: API.OperationMethod<
+  ListApplicationVersionsRequest,
+  ListApplicationVersionsResponse,
+  ListApplicationVersionsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<ListApplicationVersionsRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<ListApplicationVersionsResponse>,
+  errors: [InvalidRoute, ContainerApplicationNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListApplicationVersions",
+}));
+
+export type ListRegistriesError = CloudflareOpError;
+/** Get the list of configured registries in the account Get the list of configured registries in the account. */
+export const listRegistries: API.OperationMethod<
+  ListRegistriesRequest,
+  ListRegistriesResponse,
+  ListRegistriesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(400, __c25, 0) as any as S.Schema<ListRegistriesRequest>,
+  output: __S(403, __c25, 3) as any as S.Schema<ListRegistriesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListRegistries",
 }));
 
 export type ListSnapshotsError = CloudflareOpError;
@@ -1526,8 +1665,8 @@ export const listSnapshots: API.OperationMethod<
   ListSnapshotsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ListSnapshotsRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<ListSnapshotsResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<ListSnapshotsRequest>,
+  output: __S(419, __c26, 3) as any as S.Schema<ListSnapshotsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1536,65 +1675,26 @@ export const listSnapshots: API.OperationMethod<
   span: "ListSnapshots",
 }));
 
-export type PrepareContainerImageError =
+export type PrepareImageError =
   | ContainerImagePreparationInvalidImage
   | BadRequest
   | Forbidden
   | CloudflareOpError;
 /** Prepare a container image Idempotently starts or observes preparation of the runtime artifacts required to run one digest-pinned managed container image on Cloudflare's network. Returns 202 while durable preparation continues and 200 when the image is ready or preparation has reached a terminal error. */
-export const prepareContainerImage: API.OperationMethod<
-  PrepareContainerImageRequest,
-  PrepareContainerImageResponse,
-  PrepareContainerImageError,
+export const prepareImage: API.OperationMethod<
+  PrepareImageRequest,
+  PrepareImageResponse,
+  PrepareImageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<PrepareContainerImageRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<PrepareContainerImageResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<PrepareImageRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<PrepareImageResponse>,
   errors: [ContainerImagePreparationInvalidImage, BadRequest, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PrepareContainerImage",
-}));
-
-export type UpdateContainerApplicationError =
-  | InvalidRoute
-  | ContainerApplicationNotFound
-  | CloudflareOpError;
-/** Modify an application Modifies a single application by id. Durable Object-managed application settings are published to runtime metadata without creating deployments or rollouts. Top-level `observability` for these applications supports only `logs.enabled`. The supported fields depend on the existing application's scheduling policy. For scheduler-backed applications, changes that replace instance deployment configuration, including the image, require a rollout. */
-export const updateContainerApplication: API.OperationMethod<
-  UpdateContainerApplicationRequest,
-  UpdateContainerApplicationResponse,
-  UpdateContainerApplicationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<UpdateContainerApplicationRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<UpdateContainerApplicationResponse>,
-  errors: [InvalidRoute, ContainerApplicationNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateContainerApplication",
-}));
-
-export type UsageError = CloudflareOpError;
-/** Get live account usage Get current live resource usage and maximum limits for your account. Usage includes active and assigned instances. */
-export const usage: API.OperationMethod<
-  UsageRequest,
-  UsageResponse,
-  UsageError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<UsageRequest>,
-  output: __S(420, __c26, 4) as any as S.Schema<UsageResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Usage",
+  span: "PrepareImage",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1605,7 +1705,7 @@ function __c0(j: number): any {
         S.Struct({
           pointer: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CcMessagesItemSource" });
+      ).annotate({ identifier: "CcMessageSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1614,7 +1714,7 @@ function __c0(j: number): any {
           message: S.String,
           source: S.optional(__S(0, __c0, 0)),
         }),
-      ).annotate({ identifier: "CcMessagesItem" });
+      ).annotate({ identifier: "CcMessage" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -1625,7 +1725,7 @@ function __c0(j: number): any {
           result: S.NullOr(S.Unknown),
           success: S.Boolean,
         }),
-      ).annotate({ identifier: "CcV4BaseErrorResponse" });
+      ).annotate({ identifier: "Error400Body" });
   }
 }
 function __c1(j: number): any {
@@ -1636,20 +1736,20 @@ function __c1(j: number): any {
           className: S.String.pipe(T.Body("class_name")),
           scriptName: S.String.pipe(T.Body("script_name")),
         }),
-      ).annotate({ identifier: "CcDurableObjectsConfigurationScriptAndClass" });
+      ).annotate({ identifier: "DurableObjectsConfigurationScriptAndClass" });
     case 1:
-      return S.Union([__S(81, __c5, 1), __S(16, __c1, 0)]);
+      return S.Union([__S(97, __c6, 1), __S(16, __c1, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           configuration: S.optional(__S(64, __c4, 0)),
-          constraints: S.optional(__S(80, __c5, 0)),
+          constraints: S.optional(__S(96, __c6, 0)),
           durableObjects: S.optional(__S(17, __c1, 1).pipe(T.Body("durable_objects"))),
           instances: S.optional(S.Number),
           maxInstances: S.optional(S.Number.pipe(T.Body("max_instances"))),
           name: S.String,
-          observability: S.optional(__S(38, __c2, 6)),
+          observability: S.optional(__S(54, __c3, 6)),
           rolloutActiveGracePeriod: S.optional(
             S.Number.pipe(T.Body("rollout_active_grace_period")),
           ),
@@ -1664,10 +1764,52 @@ function __c1(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerApplicationRequest" });
+      ).annotate({ identifier: "CreateApplicationRequest" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          details: __S(32, __c2, 0),
+          id: S.String,
+          message: S.String,
+          name: S.String,
+          statusChange: __S(32, __c2, 0),
+          time: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PlacementEvent" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          event: __S(33, __c2, 1),
+          instanceId: S.String.pipe(T.Body("instance_id")),
+        }),
+      ).annotate({ identifier: "ApplicationHealthError" });
+    case 3:
+      return S.Array(__S(34, __c2, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.Number,
+          assigned: S.Number,
+        }),
+      ).annotate({ identifier: "ApplicationHealthInstances" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(35, __c2, 3),
+          instances: __S(36, __c2, 4),
+          summary: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ApplicationHealth" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1675,9 +1817,9 @@ function __c2(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           publicKey: S.String.pipe(T.Body("public_key")),
         }),
-      ).annotate({ identifier: "CcUserSSHPublicKey" });
+      ).annotate({ identifier: "UserSSHPublicKey" });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(48, __c3, 0));
     case 2:
       return S.Array(S.String);
     case 3:
@@ -1686,21 +1828,21 @@ function __c2(j: number): any {
           name: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "CcEnvironmentVariable" });
+      ).annotate({ identifier: "EnvironmentVariable" });
     case 4:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(51, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "CcObservabilityLogs" });
+      ).annotate({ identifier: "ObservabilityLogs" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          logs: S.optional(S.NullOr(__S(37, __c2, 5))),
+          logs: S.optional(S.NullOr(__S(53, __c3, 5))),
         }),
-      ).annotate({ identifier: "CcDeploymentObservability" });
+      ).annotate({ identifier: "DeploymentObservability" });
     case 7:
       return S.Array(S.Unknown);
     case 8:
@@ -1717,49 +1859,7 @@ function __c2(j: number): any {
           enabled: S.optional(S.NullOr(S.Boolean)),
           port: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CcWranglerSSHConfig" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          details: __S(48, __c3, 0),
-          id: S.String,
-          message: S.String,
-          name: S.String,
-          statusChange: __S(48, __c3, 0),
-          time: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CcPlacementEvent" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          event: __S(49, __c3, 1),
-          instanceId: S.String.pipe(T.Body("instance_id")),
-        }),
-      ).annotate({ identifier: "CcApplicationHealthError" });
-    case 3:
-      return S.Array(__S(50, __c3, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          active: S.Number,
-          assigned: S.Number,
-        }),
-      ).annotate({ identifier: "CcApplicationHealthInstances" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(51, __c3, 3),
-          instances: __S(52, __c3, 4),
-          summary: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CcApplicationHealth" });
+      ).annotate({ identifier: "WranglerSSHConfig" });
   }
 }
 function __c4(j: number): any {
@@ -1767,98 +1867,106 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          authorizedKeys: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("authorized_keys"))),
-          command: S.optional(S.NullOr(__S(34, __c2, 2))),
-          entrypoint: S.optional(S.NullOr(__S(34, __c2, 2))),
+          authorizedKeys: S.optional(S.NullOr(__S(49, __c3, 1)).pipe(T.Body("authorized_keys"))),
+          command: S.optional(S.NullOr(__S(50, __c3, 2))),
+          entrypoint: S.optional(S.NullOr(__S(50, __c3, 2))),
           environmentVariables: S.optional(
-            S.NullOr(__S(36, __c2, 4)).pipe(T.Body("environment_variables")),
+            S.NullOr(__S(52, __c3, 4)).pipe(T.Body("environment_variables")),
           ),
           image: S.optional(S.NullOr(S.String)),
           instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
-          observability: S.optional(S.NullOr(__S(38, __c2, 6))),
+          observability: S.optional(S.NullOr(__S(54, __c3, 6))),
           vcpu: S.optional(S.NullOr(S.Number)),
           memory: S.optional(S.NullOr(S.String)),
           memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
           disk: S.optional(S.NullOr(S.Unknown)),
-          secrets: S.optional(S.NullOr(__S(39, __c2, 7))),
-          labels: S.optional(S.NullOr(__S(39, __c2, 7))),
-          ports: S.optional(S.NullOr(__S(39, __c2, 7))),
-          network: S.optional(S.NullOr(__S(40, __c2, 8))),
-          checks: S.optional(S.NullOr(__S(39, __c2, 7))),
+          secrets: S.optional(S.NullOr(__S(55, __c3, 7))),
+          labels: S.optional(S.NullOr(__S(55, __c3, 7))),
+          ports: S.optional(S.NullOr(__S(55, __c3, 7))),
+          network: S.optional(S.NullOr(__S(56, __c3, 8))),
+          checks: S.optional(S.NullOr(__S(55, __c3, 7))),
           dns: S.optional(S.NullOr(S.Unknown)),
           sshPublicKeyIds: S.optional(
-            S.NullOr(__S(34, __c2, 2)).pipe(T.Body("ssh_public_key_ids")),
+            S.NullOr(__S(50, __c3, 2)).pipe(T.Body("ssh_public_key_ids")),
           ),
-          wranglerSsh: S.optional(S.NullOr(__S(41, __c2, 9)).pipe(T.Body("wrangler_ssh"))),
+          wranglerSsh: S.optional(S.NullOr(__S(57, __c3, 9)).pipe(T.Body("wrangler_ssh"))),
           experimentalFlags: S.optional(
-            S.NullOr(__S(34, __c2, 2)).pipe(T.Body("experimental_flags")),
+            S.NullOr(__S(50, __c3, 2)).pipe(T.Body("experimental_flags")),
           ),
         }),
-      ).annotate({ identifier: "CcModifyUserDeploymentConfiguration" });
+      ).annotate({ identifier: "ModifyUserDeploymentConfiguration" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        __S(106, __c6, 10).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateApplicationResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           jurisdiction: S.optional(S.NullOr(S.String)),
-          regions: S.optional(S.NullOr(__S(34, __c2, 2))),
+          regions: S.optional(S.NullOr(__S(50, __c3, 2))),
           tier: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CcApplicationConstraints" });
+      ).annotate({ identifier: "ApplicationConstraints" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           namespaceId: S.String.pipe(T.Body("namespace_id")),
         }),
-      ).annotate({ identifier: "CcDurableObjectsConfigurationNamespaceId" });
+      ).annotate({ identifier: "DurableObjectsConfigurationNamespaceId" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authorizedKeys: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("authorized_keys"))),
-          command: S.optional(S.NullOr(__S(34, __c2, 2))),
-          entrypoint: S.optional(S.NullOr(__S(34, __c2, 2))),
+          authorizedKeys: S.optional(S.NullOr(__S(49, __c3, 1)).pipe(T.Body("authorized_keys"))),
+          command: S.optional(S.NullOr(__S(50, __c3, 2))),
+          entrypoint: S.optional(S.NullOr(__S(50, __c3, 2))),
           environmentVariables: S.optional(
-            S.NullOr(__S(36, __c2, 4)).pipe(T.Body("environment_variables")),
+            S.NullOr(__S(52, __c3, 4)).pipe(T.Body("environment_variables")),
           ),
           image: S.String,
           instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
-          observability: S.optional(S.NullOr(__S(38, __c2, 6))),
+          observability: S.optional(S.NullOr(__S(54, __c3, 6))),
           vcpu: S.optional(S.NullOr(S.Number)),
           memory: S.optional(S.NullOr(S.String)),
           memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
           disk: S.optional(S.NullOr(S.Unknown)),
-          secrets: S.optional(S.NullOr(__S(39, __c2, 7))),
-          labels: S.optional(S.NullOr(__S(39, __c2, 7))),
-          ports: S.optional(S.NullOr(__S(39, __c2, 7))),
-          network: S.optional(S.NullOr(__S(40, __c2, 8))),
-          checks: S.optional(S.NullOr(__S(39, __c2, 7))),
+          secrets: S.optional(S.NullOr(__S(55, __c3, 7))),
+          labels: S.optional(S.NullOr(__S(55, __c3, 7))),
+          ports: S.optional(S.NullOr(__S(55, __c3, 7))),
+          network: S.optional(S.NullOr(__S(56, __c3, 8))),
+          checks: S.optional(S.NullOr(__S(55, __c3, 7))),
           dns: S.optional(S.NullOr(S.Unknown)),
           sshPublicKeyIds: S.optional(
-            S.NullOr(__S(34, __c2, 2)).pipe(T.Body("ssh_public_key_ids")),
+            S.NullOr(__S(50, __c3, 2)).pipe(T.Body("ssh_public_key_ids")),
           ),
-          wranglerSsh: S.optional(S.NullOr(__S(41, __c2, 9)).pipe(T.Body("wrangler_ssh"))),
+          wranglerSsh: S.optional(S.NullOr(__S(57, __c3, 9)).pipe(T.Body("wrangler_ssh"))),
           experimentalFlags: S.optional(
-            S.NullOr(__S(34, __c2, 2)).pipe(T.Body("experimental_flags")),
+            S.NullOr(__S(50, __c3, 2)).pipe(T.Body("experimental_flags")),
           ),
         }),
-      ).annotate({ identifier: "CcUserDeploymentConfiguration" });
+      ).annotate({ identifier: "UserDeploymentConfiguration" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Body("account_id")),
           activeRolloutId: S.optional(S.NullOr(S.String).pipe(T.Body("active_rollout_id"))),
-          configuration: __S(82, __c5, 2),
-          constraints: S.optional(S.NullOr(__S(80, __c5, 0))),
+          configuration: __S(98, __c6, 2),
+          constraints: S.optional(S.NullOr(__S(96, __c6, 0))),
           createdAt: S.String.pipe(T.Body("created_at")),
-          durableObjects: S.optional(S.NullOr(__S(81, __c5, 1)).pipe(T.Body("durable_objects"))),
-          health: S.optional(S.NullOr(__S(53, __c3, 5))),
+          durableObjects: S.optional(S.NullOr(__S(97, __c6, 1)).pipe(T.Body("durable_objects"))),
+          health: S.optional(S.NullOr(__S(37, __c2, 5))),
           id: S.String,
           instances: S.Number,
           maxInstances: S.optional(S.NullOr(S.Number).pipe(T.Body("max_instances"))),
           name: S.String,
-          observability: S.optional(S.NullOr(__S(38, __c2, 6))),
+          observability: S.optional(S.NullOr(__S(54, __c3, 6))),
           rolloutActiveGracePeriod: S.optional(
             S.NullOr(S.Number).pipe(T.Body("rollout_active_grace_period")),
           ),
@@ -1867,81 +1975,73 @@ function __c5(j: number): any {
           version: S.Number,
           affinities: S.optional(S.NullOr(S.Unknown)),
         }),
-      ).annotate({ identifier: "CcScheduledApplication" });
+      ).annotate({ identifier: "ScheduledApplication" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           sizeMb: S.Number.pipe(T.Body("size_mb")),
         }),
-      ).annotate({ identifier: "CcDurableObjectApplicationConfigurationDisk" });
+      ).annotate({ identifier: "DurableObjectApplicationConfigurationDisk" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          authorizedKeys: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("authorized_keys"))),
-          command: S.optional(S.NullOr(__S(34, __c2, 2))),
-          disk: S.optional(S.NullOr(__S(84, __c5, 4))),
-          entrypoint: S.optional(S.NullOr(__S(34, __c2, 2))),
+          authorizedKeys: S.optional(S.NullOr(__S(49, __c3, 1)).pipe(T.Body("authorized_keys"))),
+          command: S.optional(S.NullOr(__S(50, __c3, 2))),
+          disk: S.optional(S.NullOr(__S(100, __c6, 4))),
+          entrypoint: S.optional(S.NullOr(__S(50, __c3, 2))),
           environmentVariables: S.optional(
-            S.NullOr(__S(36, __c2, 4)).pipe(T.Body("environment_variables")),
+            S.NullOr(__S(52, __c3, 4)).pipe(T.Body("environment_variables")),
           ),
           image: S.optional(S.NullOr(S.String)),
           instanceType: S.optional(S.NullOr(S.String).pipe(T.Body("instance_type"))),
           memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
           vcpu: S.optional(S.NullOr(S.Number)),
-          wranglerSsh: S.optional(S.NullOr(__S(41, __c2, 9)).pipe(T.Body("wrangler_ssh"))),
+          wranglerSsh: S.optional(S.NullOr(__S(57, __c3, 9)).pipe(T.Body("wrangler_ssh"))),
           experimentalFlags: S.optional(
-            S.NullOr(__S(34, __c2, 2)).pipe(T.Body("experimental_flags")),
+            S.NullOr(__S(50, __c3, 2)).pipe(T.Body("experimental_flags")),
           ),
         }),
-      ).annotate({ identifier: "CcDurableObjectApplicationConfiguration" });
+      ).annotate({ identifier: "DurableObjectApplicationConfiguration" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           jurisdiction: S.String,
         }),
-      ).annotate({ identifier: "CcDurableObjectApplicationConstraints" });
+      ).annotate({ identifier: "DurableObjectApplicationConstraints" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           active: S.Number,
           starting: S.Number,
         }),
-      ).annotate({ identifier: "CcDurableObjectApplicationHealthInstances" });
+      ).annotate({ identifier: "DurableObjectApplicationHealthInstances" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          instances: __S(87, __c5, 7),
+          instances: __S(103, __c6, 7),
           summary: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CcDurableObjectApplicationHealth" });
+      ).annotate({ identifier: "DurableObjectApplicationHealth" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Body("account_id")),
           activeRolloutId: S.optional(S.NullOr(S.String).pipe(T.Body("active_rollout_id"))),
-          configuration: S.optional(S.NullOr(__S(85, __c5, 5))),
-          constraints: S.optional(S.NullOr(__S(86, __c5, 6))),
+          configuration: S.optional(S.NullOr(__S(101, __c6, 5))),
+          constraints: S.optional(S.NullOr(__S(102, __c6, 6))),
           createdAt: S.String.pipe(T.Body("created_at")),
-          durableObjects: __S(81, __c5, 1).pipe(T.Body("durable_objects")),
-          health: S.optional(S.NullOr(__S(88, __c5, 8))),
+          durableObjects: __S(97, __c6, 1).pipe(T.Body("durable_objects")),
+          health: S.optional(S.NullOr(__S(104, __c6, 8))),
           id: S.String,
           name: S.String,
-          observability: S.optional(S.NullOr(__S(38, __c2, 6))),
+          observability: S.optional(S.NullOr(__S(54, __c3, 6))),
           schedulingPolicy: S.String.pipe(T.Body("scheduling_policy")),
           updatedAt: S.String.pipe(T.Body("updated_at")),
           version: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CcDurableObjectApplication" });
+      ).annotate({ identifier: "DurableObjectApplication" });
     case 10:
-      return S.Union([__S(83, __c5, 3), __S(89, __c5, 9)]);
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        __S(90, __c5, 10).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerApplicationResponse" });
+      return S.Union([__S(99, __c6, 3), __S(105, __c6, 9)]);
   }
 }
 function __c7(j: number): any {
@@ -1951,14 +2051,14 @@ function __c7(j: number): any {
         S.Struct({
           percentage: S.Number,
         }),
-      ).annotate({ identifier: "CcRolloutStepRequestStepSize" });
+      ).annotate({ identifier: "RolloutStepRequestStepSize" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           description: S.String,
           stepSize: __S(112, __c7, 0).pipe(T.Body("step_size")),
         }),
-      ).annotate({ identifier: "CcRolloutStepRequest" });
+      ).annotate({ identifier: "RolloutStepRequest" });
     case 2:
       return S.Array(__S(113, __c7, 1));
     case 3:
@@ -1982,7 +2082,7 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerApplicationRolloutRequest" });
+      ).annotate({ identifier: "CreateApplicationRolloutRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1999,7 +2099,7 @@ function __c7(j: number): any {
             S.NullOr(S.Number).pipe(T.Body("target_version_percentage")),
           ),
         }),
-      ).annotate({ identifier: "CcApplicationRolloutProgressVersionDistribution" });
+      ).annotate({ identifier: "ApplicationRolloutProgressVersionDistribution" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2011,7 +2111,7 @@ function __c7(j: number): any {
             S.NullOr(__S(116, __c7, 4)).pipe(T.Body("version_distribution")),
           ),
         }),
-      ).annotate({ identifier: "CcApplicationRolloutProgress" });
+      ).annotate({ identifier: "ApplicationRolloutProgress" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2023,7 +2123,7 @@ function __c7(j: number): any {
           status: S.String,
           stepSize: __S(112, __c7, 0).pipe(T.Body("step_size")),
         }),
-      ).annotate({ identifier: "CcRolloutStep" });
+      ).annotate({ identifier: "RolloutStep" });
     case 7:
       return S.Array(__S(118, __c7, 6));
     case 8:
@@ -2032,7 +2132,7 @@ function __c7(j: number): any {
           currentVersionPercentage: S.Number.pipe(T.Body("current_version_percentage")),
           targetVersionPercentage: S.Number.pipe(T.Body("target_version_percentage")),
         }),
-      ).annotate({ identifier: "CreateContainerApplicationRolloutResponseVersionDistribution" });
+      ).annotate({ identifier: "CreateApplicationRolloutResponseVersionDistribution" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -2040,7 +2140,7 @@ function __c7(j: number): any {
           currentConfiguration: __S(64, __c4, 0).pipe(T.Body("current_configuration")),
           currentVersion: S.Number.pipe(T.Body("current_version")),
           description: S.String,
-          health: __S(53, __c3, 5),
+          health: __S(37, __c2, 5),
           id: S.String,
           kind: S.String,
           lastUpdatedAt: S.String.pipe(T.Body("last_updated_at")),
@@ -2056,7 +2156,7 @@ function __c7(j: number): any {
             S.NullOr(__S(120, __c7, 8)).pipe(T.Body("version_distribution")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerApplicationRolloutResponse" });
+      ).annotate({ identifier: "CreateApplicationRolloutResponse" });
   }
 }
 function __c8(j: number): any {
@@ -2067,14 +2167,14 @@ function __c8(j: number): any {
           secretName: S.String.pipe(T.Body("secret_name")),
           storeId: S.String.pipe(T.Body("store_id")),
         }),
-      ).annotate({ identifier: "CcSecretsStoreRef" });
+      ).annotate({ identifier: "SecretsStoreRef" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           privateCredential: __S(128, __c8, 0).pipe(T.Body("private_credential")),
           publicCredential: S.String.pipe(T.Body("public_credential")),
         }),
-      ).annotate({ identifier: "CcContainersImageRegistryAuth" });
+      ).annotate({ identifier: "ContainersImageRegistryAuth" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2092,57 +2192,19 @@ function __c8(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerRegistryRequest" });
+      ).annotate({ identifier: "CreateRegistryRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
           domain: S.String,
-          kind: S.optional(S.NullOr(__S(144, __c9, 0))),
+          kind: S.optional(S.NullOr(S.String)),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerRegistryResponse" });
+      ).annotate({ identifier: "CreateRegistryResponse" });
   }
 }
 function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([S.String, S.String]);
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          domain: S.String.pipe(T.Label()),
-          expirationMinutes: S.optional(S.Number.pipe(T.Body("expiration_minutes"))),
-          permissions: S.optional(__S(160, __c10, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/containers/registries/{domain}/credentials",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerRegistryCredentialsRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Body("account_id")),
-          password: S.String.pipe(T.SensitiveValue({})),
-          registryHost: S.String.pipe(T.Body("registry_host")),
-          username: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateContainerRegistryCredentialsResponse" });
-  }
-}
-function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2158,16 +2220,16 @@ function __c11(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteContainerApplicationRequest" });
+      ).annotate({ identifier: "DeleteApplicationRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteContainerApplicationResponse" });
+      ).annotate({ identifier: "DeleteApplicationResponse" });
   }
 }
-function __c12(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2183,16 +2245,16 @@ function __c12(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteContainerRegistryRequest" });
+      ).annotate({ identifier: "DeleteRegistryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           domain: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteContainerRegistryResponse" });
+      ).annotate({ identifier: "DeleteRegistryResponse" });
   }
 }
-function __c13(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2219,6 +2281,67 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteSnapshotResponse" });
   }
 }
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          applicationId: S.String.pipe(T.Label("application_id")),
+          configuration: S.optional(__S(64, __c4, 0)),
+          constraints: S.optional(__S(96, __c6, 0)),
+          maxInstances: S.optional(S.Number.pipe(T.Body("max_instances"))),
+          observability: S.optional(__S(54, __c3, 6)),
+          rolloutActiveGracePeriod: S.optional(
+            S.Number.pipe(T.Body("rollout_active_grace_period")),
+          ),
+          instances: S.optional(S.Number),
+          schedulingPolicy: S.optional(S.String.pipe(T.Body("scheduling_policy"))),
+          affinities: S.optional(S.Unknown),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/containers/applications/{application_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditApplicationRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          domain: S.String.pipe(T.Label()),
+          expirationMinutes: S.optional(S.Number.pipe(T.Body("expiration_minutes"))),
+          permissions: S.optional(__S(208, __c13, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/containers/registries/{domain}/credentials",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GenerateRegistryCredentialsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Body("account_id")),
+          password: S.String.pipe(T.SensitiveValue({})),
+          registryHost: S.String.pipe(T.Body("registry_host")),
+          username: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GenerateRegistryCredentialsResponse" });
+  }
+}
 function __c14(j: number): any {
   switch (j) {
     case 0:
@@ -2235,7 +2358,7 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetContainerApplicationRequest" });
+      ).annotate({ identifier: "GetApplicationRequest" });
   }
 }
 function __c15(j: number): any {
@@ -2255,7 +2378,7 @@ function __c15(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetContainerApplicationInstanceRequest" });
+      ).annotate({ identifier: "GetApplicationInstanceRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2271,7 +2394,7 @@ function __c15(j: number): any {
           startedAt: S.optional(S.NullOr(S.String).pipe(T.Body("started_at"))),
           status: __S(260, __c16, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetContainerApplicationInstanceResponse" });
+      ).annotate({ identifier: "GetApplicationInstanceResponse" });
   }
 }
 function __c16(j: number): any {
@@ -2290,7 +2413,7 @@ function __c16(j: number): any {
           requestedAt: S.String.pipe(T.Body("requested_at")),
           signal: S.Number,
         }),
-      ).annotate({ identifier: "CcContainerInstanceTerminationLastSignal" });
+      ).annotate({ identifier: "ContainerInstanceTerminationLastSignal" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2303,7 +2426,7 @@ function __c16(j: number): any {
           shutdownTrigger: S.optional(S.NullOr(S.String).pipe(T.Body("shutdown_trigger"))),
           stoppedAt: S.String.pipe(T.Body("stopped_at")),
         }),
-      ).annotate({ identifier: "CcContainerInstanceTermination" });
+      ).annotate({ identifier: "ContainerInstanceTermination" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2343,6 +2466,53 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/containers/usage", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetContainerUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          diskMb: S.Number.pipe(T.Body("disk_mb")),
+          memoryMib: S.Number.pipe(T.Body("memory_mib")),
+          vcpus: S.Number,
+        }),
+      ).annotate({ identifier: "AccountUsageMaximum" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          diskMb: S.Number.pipe(T.Body("disk_mb")),
+          instances: S.Number,
+          memoryMib: S.Number.pipe(T.Body("memory_mib")),
+          vcpus: S.Number,
+        }),
+      ).annotate({ identifier: "AccountUsageResources" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          diskMb: S.optional(S.NullOr(S.Number).pipe(T.Body("disk_mb"))),
+          memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
+          vcpus: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "AccountUsageUtilization" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          maximum: __S(289, __c18, 1),
+          usage: __S(290, __c18, 2),
+          utilization: __S(291, __c18, 3),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetContainerUsageResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           snapshotId: S.String.pipe(T.Label("snapshot_id")),
           jurisdiction: S.optional(S.String.pipe(T.Query())),
         })
@@ -2371,7 +2541,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetSnapshotResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2391,8 +2561,19 @@ function __c19(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerApplicationInstancesRequest" });
+      ).annotate({ identifier: "ListApplicationInstancesRequest" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(337, __c21, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListApplicationInstancesResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           applicationId: S.String.pipe(T.Body("application_id")),
@@ -2408,18 +2589,40 @@ function __c19(j: number): any {
           status: __S(260, __c16, 4),
         }),
       ).annotate({ identifier: "ContainerInstance" });
-    case 2:
-      return S.Array(__S(305, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(306, __c19, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerApplicationInstancesResponse" });
+    case 1:
+      return S.Array(__S(336, __c21, 0));
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          applicationId: S.String.pipe(T.Label("application_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          pageToken: S.optional(S.String.pipe(T.Query("page_token"))),
+          state: S.optional(S.String.pipe(T.Query())),
+          namePrefix: S.optional(S.String.pipe(T.Query("name_prefix"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/containers/applications/{application_id}/instances",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListApplicationInstancesV1Request" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          instances: __S(337, __c21, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListApplicationInstancesV1Response" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2438,16 +2641,16 @@ function __c20(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerApplicationsRequest" });
+      ).annotate({ identifier: "ListApplicationsRequest" });
     case 1:
-      return S.Array(__S(90, __c5, 10));
+      return S.Array(__S(106, __c6, 10));
     case 2:
       return S.suspend(() =>
-        __S(321, __c20, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerApplicationsResponse" });
+        __S(369, __c23, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListApplicationsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2463,7 +2666,7 @@ function __c21(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerApplicationVersionsRequest" });
+      ).annotate({ identifier: "ListApplicationVersionsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2471,16 +2674,16 @@ function __c21(j: number): any {
           percentage: S.Number,
           version: S.Number,
         }),
-      ).annotate({ identifier: "CcApplicationVersion" });
+      ).annotate({ identifier: "ApplicationVersion" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
-        __S(338, __c21, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerApplicationVersionsResponse" });
+        __S(386, __c24, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListApplicationVersionsResponse" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2495,25 +2698,25 @@ function __c22(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerRegistriesRequest" });
+      ).annotate({ identifier: "ListRegistriesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String.pipe(T.Body("created_at")),
           domain: S.String,
-          kind: S.optional(S.NullOr(__S(144, __c9, 0))),
+          kind: S.optional(S.NullOr(S.String)),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
         }),
       ).annotate({ identifier: "ContainerRegistry" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
-        __S(354, __c22, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListContainerRegistriesResponse" });
+        __S(402, __c25, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRegistriesResponse" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2548,14 +2751,14 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "CcSnapshot" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(417, __c26, 1));
     case 3:
       return S.suspend(() =>
-        __S(370, __c23, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(418, __c26, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2571,7 +2774,7 @@ function __c24(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PrepareContainerImageRequest" });
+      ).annotate({ identifier: "PrepareImageRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2580,83 +2783,7 @@ function __c24(j: number): any {
           reason: S.optional(S.NullOr(S.String)),
           status: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PrepareContainerImageResponse" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          applicationId: S.String.pipe(T.Label("application_id")),
-          configuration: S.optional(__S(64, __c4, 0)),
-          constraints: S.optional(__S(80, __c5, 0)),
-          maxInstances: S.optional(S.Number.pipe(T.Body("max_instances"))),
-          observability: S.optional(__S(38, __c2, 6)),
-          rolloutActiveGracePeriod: S.optional(
-            S.Number.pipe(T.Body("rollout_active_grace_period")),
-          ),
-          instances: S.optional(S.Number),
-          schedulingPolicy: S.optional(S.String.pipe(T.Body("scheduling_policy"))),
-          affinities: S.optional(S.Unknown),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/containers/applications/{application_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateContainerApplicationRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/containers/usage", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UsageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          diskMb: S.Number.pipe(T.Body("disk_mb")),
-          memoryMib: S.Number.pipe(T.Body("memory_mib")),
-          vcpus: S.Number,
-        }),
-      ).annotate({ identifier: "CcAccountUsageMaximum" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          diskMb: S.Number.pipe(T.Body("disk_mb")),
-          instances: S.Number,
-          memoryMib: S.Number.pipe(T.Body("memory_mib")),
-          vcpus: S.Number,
-        }),
-      ).annotate({ identifier: "CcAccountUsageResources" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          diskMb: S.optional(S.NullOr(S.Number).pipe(T.Body("disk_mb"))),
-          memoryMib: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mib"))),
-          vcpus: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "CcAccountUsageUtilization" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          maximum: __S(417, __c26, 1),
-          usage: __S(418, __c26, 2),
-          utilization: __S(419, __c26, 3),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UsageResponse" });
+      ).annotate({ identifier: "PrepareImageResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsEventNotificationsGet with distilled cloudflare/r2 getBucketEventNotification",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketEventNotification/input/target",
-      "value": "com.cloudflare.r2#GetBucketEventNotificationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketEventNotification/output/target",
-      "value": "com.cloudflare.r2#GetBucketEventNotificationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#GetBucketEventNotification/errors",
       "value": [

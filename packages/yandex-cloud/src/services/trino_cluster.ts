@@ -78,7 +78,7 @@ export interface FileSystemExternalS3FileSystem {
   /** AWS access key. */
   awsAccessKey?: string | undefined;
   /** AWS secret key. */
-  awsSecretKey?: string | Redacted.Redacted<string> | undefined;
+  awsSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS endpoint. */
   awsEndpoint?: string | undefined;
   /** AWS region. */
@@ -103,11 +103,11 @@ export type IcebergConnector = HiveConnector;
 export type DeltaLakeConnector = HiveConnector;
 export interface PostgresqlConnectionOnPremise {
   /** Connection to the Postgresql. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Postgresql user. */
   userName?: string | undefined;
   /** Password of the Postgresql user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface PostgresqlConnectionConnectionManager {
   /** Connection ID. */
@@ -131,11 +131,11 @@ export interface PostgresqlConnector {
 }
 export interface ClickhouseConnectionOnPremise {
   /** Connection to the Clickhouse. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Clickhouse user. */
   userName?: string | undefined;
   /** Password of the Clickhouse user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ClickhouseConnectionConnectionManager = PostgresqlConnectionConnectionManager;
 export interface ClickhouseConnection {
@@ -157,11 +157,11 @@ export interface TPCHConnector {
 export type TPCDSConnector = TPCHConnector;
 export interface OracleConnectionOnPremise {
   /** Connection to the Oracle. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Oracle user. */
   userName?: string | undefined;
   /** Password of the Oracle user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface OracleConnection {
   /** Connection configured manually. */
@@ -175,11 +175,11 @@ export interface OracleConnector {
 }
 export interface SQLServerConnectionOnPremise {
   /** Connection to the SQLServer. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the SQLServer user. */
   userName?: string | undefined;
   /** Password of the SQLServer user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface SQLServerConnection {
   /** Connection configured manually. */
@@ -194,11 +194,11 @@ export interface SQLServerConnector {
 export type HudiConnector = HiveConnector;
 export interface MysqlConnectionOnPremise {
   /** Connection to the MySQL. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the MySQL user. */
   userName?: string | undefined;
   /** Password of the MySQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MysqlConnectionConnectionManager {
   /** Connection ID. */
@@ -220,11 +220,11 @@ export interface MysqlConnector {
 }
 export interface GreenplumConnectionOnPremise {
   /** Connection to the Greenplum/Cloudberry. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Greenplum/Cloudberry user. */
   userName?: string | undefined;
   /** Password of the Greenplum/Cloudberry user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type GreenplumConnectionConnectionManager = PostgresqlConnectionConnectionManager;
 export interface GreenplumConnection {
@@ -308,7 +308,11 @@ export interface WorkerConfig {
   /** Configuration for scaling policy for worker instances. */
   scalePolicy?: WorkerConfigWorkerScalePolicy | undefined;
 }
-export type RetryPolicyConfigRetryPolicy = "RETRY_POLICY_UNSPECIFIED" | "QUERY" | "TASK";
+export type RetryPolicyConfigRetryPolicy =
+  | "RETRY_POLICY_UNSPECIFIED"
+  | "QUERY"
+  | "TASK"
+  | (string & {});
 export type ExchangeManagerStorageServiceS3 = MetastoreHiveMetastoreProtocolThrift;
 export interface ExchangeManagerStorageS3 {
   /** Name of the bucket to be used as the spool destination for exchange manager. */
@@ -328,7 +332,7 @@ export interface ExchangeManagerConfig {
 }
 export interface RetryPolicyConfig {
   /** Retry policy level. */
-  policy?: RetryPolicyConfigRetryPolicy | (string & {}) | undefined;
+  policy?: RetryPolicyConfigRetryPolicy | undefined;
   /** Configuration for exchange manager. */
   exchangeManager?: ExchangeManagerConfig | undefined;
   /** Additional properties. */
@@ -351,7 +355,12 @@ export interface CatalogAccessRuleMatcher {
   /** Catalog names rule is applied to. */
   names?: CatalogAccessRuleMatcherCatalogNames | undefined;
 }
-export type CatalogAccessRulePermission = "PERMISSION_UNSPECIFIED" | "NONE" | "ALL" | "READ_ONLY";
+export type CatalogAccessRulePermission =
+  | "PERMISSION_UNSPECIFIED"
+  | "NONE"
+  | "ALL"
+  | "READ_ONLY"
+  | (string & {});
 export interface CatalogAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -360,7 +369,7 @@ export interface CatalogAccessRule {
   /** Catalog matcher specifying what catalogs the rule is applied to. */
   catalog?: CatalogAccessRuleMatcher | undefined;
   /** Permission granted by the rule. */
-  permission?: CatalogAccessRulePermission | (string & {}) | undefined;
+  permission?: CatalogAccessRulePermission | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
@@ -375,7 +384,7 @@ export interface SchemaAccessRuleMatcher {
   /** Schema names the rule is applied to. */
   names?: SchemaAccessRuleMatcherSchemaNames | undefined;
 }
-export type SchemaAccessRuleOwner = "OWNER_UNSPECIFIED" | "NO" | "YES";
+export type SchemaAccessRuleOwner = "OWNER_UNSPECIFIED" | "NO" | "YES" | (string & {});
 export interface SchemaAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -386,7 +395,7 @@ export interface SchemaAccessRule {
   /** Schema matcher specifying what schemas the rule is applied to. */
   schema?: SchemaAccessRuleMatcher | undefined;
   /** Ownership granted by the rule. */
-  owner?: SchemaAccessRuleOwner | (string & {}) | undefined;
+  owner?: SchemaAccessRuleOwner | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
@@ -405,14 +414,19 @@ export type TableAccessRulePrivilege =
   | "DELETE"
   | "UPDATE"
   | "OWNERSHIP"
-  | "GRANT_SELECT";
-export type TableAccessRulePrivilegeList = Array<TableAccessRulePrivilege | (string & {})>;
-export type TableAccessRuleColumnAccessMode = "ACCESS_MODE_UNSPECIFIED" | "NONE" | "ALL";
+  | "GRANT_SELECT"
+  | (string & {});
+export type TableAccessRulePrivilegeList = Array<TableAccessRulePrivilege>;
+export type TableAccessRuleColumnAccessMode =
+  | "ACCESS_MODE_UNSPECIFIED"
+  | "NONE"
+  | "ALL"
+  | (string & {});
 export interface TableAccessRuleColumn {
   /** Column name. */
   name?: string | undefined;
   /** Column access mode. */
-  access?: TableAccessRuleColumnAccessMode | (string & {}) | undefined;
+  access?: TableAccessRuleColumnAccessMode | undefined;
   /** SQL expression mask to evaluate instead of original column values. Mask should have the same type as original column. */
   mask?: string | undefined;
 }
@@ -452,8 +466,9 @@ export type FunctionAccessRulePrivilege =
   | "PRIVILEGE_UNSPECIFIED"
   | "EXECUTE"
   | "GRANT_EXECUTE"
-  | "OWNERSHIP";
-export type FunctionAccessRulePrivilegeList = Array<FunctionAccessRulePrivilege | (string & {})>;
+  | "OWNERSHIP"
+  | (string & {});
+export type FunctionAccessRulePrivilegeList = Array<FunctionAccessRulePrivilege>;
 export interface FunctionAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -481,8 +496,8 @@ export interface ProcedureAccessRuleMatcher {
   /** Procedure names the rule is applied to. */
   names?: ProcedureAccessRuleMatcherProcedureNames | undefined;
 }
-export type ProcedureAccessRulePrivilege = "PRIVILEGE_UNSPECIFIED" | "EXECUTE";
-export type ProcedureAccessRulePrivilegeList = Array<ProcedureAccessRulePrivilege | (string & {})>;
+export type ProcedureAccessRulePrivilege = "PRIVILEGE_UNSPECIFIED" | "EXECUTE" | (string & {});
+export type ProcedureAccessRulePrivilegeList = Array<ProcedureAccessRulePrivilege>;
 export interface ProcedureAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -500,8 +515,13 @@ export interface ProcedureAccessRule {
   description?: string | undefined;
 }
 export type ProcedureAccessRuleList = Array<ProcedureAccessRule>;
-export type QueryAccessRulePrivilege = "PRIVILEGE_UNSPECIFIED" | "VIEW" | "EXECUTE" | "KILL";
-export type QueryAccessRulePrivilegeList = Array<QueryAccessRulePrivilege | (string & {})>;
+export type QueryAccessRulePrivilege =
+  | "PRIVILEGE_UNSPECIFIED"
+  | "VIEW"
+  | "EXECUTE"
+  | "KILL"
+  | (string & {});
+export type QueryAccessRulePrivilegeList = Array<QueryAccessRulePrivilege>;
 export interface QueryAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -525,7 +545,11 @@ export interface PropertyAccessRuleMatcher {
   /** Property names the rule is applied to. */
   names?: PropertyAccessRuleMatcherPropertyNames | undefined;
 }
-export type SystemSessionPropertyAccessRuleAllow = "ALLOW_UNSPECIFIED" | "NO" | "YES";
+export type SystemSessionPropertyAccessRuleAllow =
+  | "ALLOW_UNSPECIFIED"
+  | "NO"
+  | "YES"
+  | (string & {});
 export interface SystemSessionPropertyAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -534,12 +558,16 @@ export interface SystemSessionPropertyAccessRule {
   /** Property matcher specifying what properties the rule is applied to. */
   property?: PropertyAccessRuleMatcher | undefined;
   /** Whether the rule allows setting the property. */
-  allow?: SystemSessionPropertyAccessRuleAllow | (string & {}) | undefined;
+  allow?: SystemSessionPropertyAccessRuleAllow | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
 export type SystemSessionPropertyAccessRuleList = Array<SystemSessionPropertyAccessRule>;
-export type CatalogSessionPropertyAccessRuleAllow = "ALLOW_UNSPECIFIED" | "NO" | "YES";
+export type CatalogSessionPropertyAccessRuleAllow =
+  | "ALLOW_UNSPECIFIED"
+  | "NO"
+  | "YES"
+  | (string & {});
 export interface CatalogSessionPropertyAccessRule {
   /** IAM user IDs the rule is applied to. */
   users?: StringList | undefined;
@@ -550,7 +578,7 @@ export interface CatalogSessionPropertyAccessRule {
   /** Property matcher specifying what properties the rule is applied to. */
   property?: PropertyAccessRuleMatcher | undefined;
   /** Whether the rule allows setting the property. */
-  allow?: CatalogSessionPropertyAccessRuleAllow | (string & {}) | undefined;
+  allow?: CatalogSessionPropertyAccessRuleAllow | undefined;
   /** Rule description. */
   description?: string | undefined;
 }
@@ -578,7 +606,8 @@ export type ResourceGroupConfigSchedulingPolicy =
   | "FAIR"
   | "WEIGHTED"
   | "WEIGHTED_FAIR"
-  | "QUERY_PRIORITY";
+  | "QUERY_PRIORITY"
+  | (string & {});
 export interface ResourceGroupConfig {
   /** Resource group name. */
   name?: string | undefined;
@@ -595,7 +624,7 @@ export interface ResourceGroupConfig {
   /** Maximum CPU time per period this group can use. */
   hardCpuLimit?: string | undefined;
   /** Policy for selecting queued queries and sub-group eligibility. */
-  schedulingPolicy?: ResourceGroupConfigSchedulingPolicy | (string & {}) | undefined;
+  schedulingPolicy?: ResourceGroupConfigSchedulingPolicy | undefined;
   /** Weight for weighted and weighted_fair scheduling policies. */
   schedulingWeight?: string | undefined;
   /** List of sub-groups. */
@@ -613,7 +642,8 @@ export type SelectorRuleConfigQueryType =
   | "DELETE"
   | "ANALYZE"
   | "DATA_DEFINITION"
-  | "ALTER_TABLE_EXECUTE";
+  | "ALTER_TABLE_EXECUTE"
+  | (string & {});
 export interface SelectorRuleConfig {
   /** Regex to match against username. */
   user?: string | undefined;
@@ -622,7 +652,7 @@ export interface SelectorRuleConfig {
   /** Regex to match against query source. */
   source?: string | undefined;
   /** Type of query to match. */
-  queryType?: SelectorRuleConfigQueryType | (string & {}) | undefined;
+  queryType?: SelectorRuleConfigQueryType | undefined;
   /** Tags that must all be present in the query's client tags. */
   clientTags?: StringList | undefined;
   /** Target resource group name. */
@@ -698,7 +728,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LoggingConfig {
   /** Logs should be written to default log group for specified folder. */
   folderId?: string | undefined;
@@ -707,7 +738,7 @@ export interface LoggingConfig {
   /** Logs generated by the Trino components are delivered to Cloud Logging. */
   enabled?: boolean | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export type AnytimeMaintenanceWindow = MetastoreHiveMetastoreProtocolThrift;
 export type WeeklyMaintenanceWindowWeekDay =
@@ -718,10 +749,11 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 export interface WeeklyMaintenanceWindow {
   /** Day of the week when maintenance can occur. */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC when the maintenance window starts. */
   hour?: string | undefined;
 }
@@ -741,7 +773,8 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
 export interface TimeOfDay {
   /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
@@ -755,7 +788,7 @@ export interface TimeOfDay {
 }
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -888,7 +921,7 @@ export interface TrinoConfig {
   /** Additional properties. */
   additionalProperties: StringMap;
 }
-export type Health = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type Health = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -897,7 +930,8 @@ export type ClusterStatus =
   | "STOPPING"
   | "STOPPED"
   | "STARTING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 export interface MaintenanceOperation {
   /** Information about the maintenance operation. */
   info: string;
@@ -1142,10 +1176,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -1689,20 +1727,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1715,8 +1753,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subnetIds: S.optional(__S(108, __c3, 12)),
-          securityGroupIds: S.optional(__S(108, __c3, 12)),
+          subnetIds: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          securityGroupIds: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           privateAccess: S.optional(__S(141, __c4, 13)),
         }),
       ).annotate({ identifier: "NetworkConfig" });
@@ -1733,7 +1771,7 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
     case 3:
@@ -1745,14 +1783,14 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
+          count: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "FixedScalePolicy" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          minCount: S.optional(S.String),
-          maxCount: S.optional(S.String),
+          minCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AutoScalePolicy" });
     case 6:
@@ -1772,7 +1810,7 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          bucket: S.optional(S.String),
+          bucket: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExchangeManagerStorageS3" });
     case 9:
@@ -1785,16 +1823,16 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          additionalProperties: S.optional(__S(96, __c3, 0)),
+          additionalProperties: S.optional(__S(96, __c3, 0)).pipe(S.withDecodingDefaultKey({})),
           storage: S.optional(__S(105, __c3, 9)),
         }),
       ).annotate({ identifier: "ExchangeManagerConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(S.String),
+          policy: S.optional(S.String).pipe(S.withDecodingDefaultKey("RETRY_POLICY_UNSPECIFIED")),
           exchangeManager: S.optional(__S(106, __c3, 10)),
-          additionalProperties: S.optional(__S(96, __c3, 0)),
+          additionalProperties: S.optional(__S(96, __c3, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "RetryPolicyConfig" });
     case 12:
@@ -1802,7 +1840,7 @@ function __c3(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          any: S.optional(__S(108, __c3, 12)),
+          any: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CatalogAccessRuleMatcherCatalogIds" });
     case 14:
@@ -1816,11 +1854,11 @@ function __c3(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           catalog: S.optional(__S(110, __c3, 14)),
-          permission: S.optional(S.String),
-          description: S.optional(S.String),
+          permission: S.optional(S.String).pipe(S.withDecodingDefaultKey("PERMISSION_UNSPECIFIED")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CatalogAccessRule" });
     case 16:
@@ -1835,12 +1873,12 @@ function __c3(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           catalog: S.optional(__S(110, __c3, 14)),
           schema: S.optional(__S(113, __c3, 17)),
-          owner: S.optional(S.String),
-          description: S.optional(S.String),
+          owner: S.optional(S.String).pipe(S.withDecodingDefaultKey("OWNER_UNSPECIFIED")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SchemaAccessRule" });
     case 19:
@@ -1850,9 +1888,9 @@ function __c3(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          access: S.optional(S.String),
-          mask: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          access: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACCESS_MODE_UNSPECIFIED")),
+          mask: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TableAccessRuleColumn" });
     case 22:
@@ -1860,15 +1898,15 @@ function __c3(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           catalog: S.optional(__S(110, __c3, 14)),
           schema: S.optional(__S(113, __c3, 17)),
           table: S.optional(__S(113, __c3, 17)),
-          privileges: S.optional(__S(116, __c3, 20)),
-          columns: S.optional(__S(118, __c3, 22)),
-          filter: S.optional(S.String),
-          description: S.optional(S.String),
+          privileges: S.optional(__S(116, __c3, 20)).pipe(S.withDecodingDefaultKey([])),
+          columns: S.optional(__S(118, __c3, 22)).pipe(S.withDecodingDefaultKey([])),
+          filter: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TableAccessRule" });
     case 24:
@@ -1876,13 +1914,13 @@ function __c3(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           catalog: S.optional(__S(110, __c3, 14)),
           schema: S.optional(__S(113, __c3, 17)),
           function: S.optional(__S(113, __c3, 17)),
-          privileges: S.optional(__S(116, __c3, 20)),
-          description: S.optional(S.String),
+          privileges: S.optional(__S(116, __c3, 20)).pipe(S.withDecodingDefaultKey([])),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "FunctionAccessRule" });
     case 26:
@@ -1890,13 +1928,13 @@ function __c3(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           catalog: S.optional(__S(110, __c3, 14)),
           schema: S.optional(__S(113, __c3, 17)),
           procedure: S.optional(__S(113, __c3, 17)),
-          privileges: S.optional(__S(116, __c3, 20)),
-          description: S.optional(S.String),
+          privileges: S.optional(__S(116, __c3, 20)).pipe(S.withDecodingDefaultKey([])),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProcedureAccessRule" });
     case 28:
@@ -1904,11 +1942,11 @@ function __c3(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
-          queryOwners: S.optional(__S(108, __c3, 12)),
-          privileges: S.optional(__S(116, __c3, 20)),
-          description: S.optional(S.String),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          queryOwners: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          privileges: S.optional(__S(116, __c3, 20)).pipe(S.withDecodingDefaultKey([])),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "QueryAccessRule" });
     case 30:
@@ -1916,11 +1954,11 @@ function __c3(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           property: S.optional(__S(113, __c3, 17)),
-          allow: S.optional(S.String),
-          description: S.optional(S.String),
+          allow: S.optional(S.String).pipe(S.withDecodingDefaultKey("ALLOW_UNSPECIFIED")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SystemSessionPropertyAccessRule" });
   }
@@ -1932,12 +1970,12 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(108, __c3, 12)),
-          groups: S.optional(__S(108, __c3, 12)),
+          users: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          groups: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
           catalog: S.optional(__S(110, __c3, 14)),
           property: S.optional(__S(113, __c3, 17)),
-          allow: S.optional(S.String),
-          description: S.optional(S.String),
+          allow: S.optional(S.String).pipe(S.withDecodingDefaultKey("ALLOW_UNSPECIFIED")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CatalogSessionPropertyAccessRule" });
     case 2:
@@ -1945,29 +1983,35 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          catalogs: S.optional(__S(112, __c3, 16)),
-          schemas: S.optional(__S(115, __c3, 19)),
-          tables: S.optional(__S(120, __c3, 24)),
-          functions: S.optional(__S(122, __c3, 26)),
-          procedures: S.optional(__S(124, __c3, 28)),
-          queries: S.optional(__S(126, __c3, 30)),
-          systemSessionProperties: S.optional(__S(128, __c4, 0)),
-          catalogSessionProperties: S.optional(__S(130, __c4, 2)),
+          catalogs: S.optional(__S(112, __c3, 16)).pipe(S.withDecodingDefaultKey([])),
+          schemas: S.optional(__S(115, __c3, 19)).pipe(S.withDecodingDefaultKey([])),
+          tables: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
+          functions: S.optional(__S(122, __c3, 26)).pipe(S.withDecodingDefaultKey([])),
+          procedures: S.optional(__S(124, __c3, 28)).pipe(S.withDecodingDefaultKey([])),
+          queries: S.optional(__S(126, __c3, 30)).pipe(S.withDecodingDefaultKey([])),
+          systemSessionProperties: S.optional(__S(128, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
+          catalogSessionProperties: S.optional(__S(130, __c4, 2)).pipe(
+            S.withDecodingDefaultKey([]),
+          ),
         }),
       ).annotate({ identifier: "AccessControlConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          maxQueued: S.optional(S.String),
-          softConcurrencyLimit: S.optional(S.String),
-          hardConcurrencyLimit: S.optional(S.String),
-          softMemoryLimit: S.optional(S.String),
-          softCpuLimit: S.optional(S.String),
-          hardCpuLimit: S.optional(S.String),
-          schedulingPolicy: S.optional(S.String),
-          schedulingWeight: S.optional(S.String),
-          subGroups: S.optional(S.suspend(() => __S(133, __c4, 5))),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          maxQueued: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          softConcurrencyLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          hardConcurrencyLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          softMemoryLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          softCpuLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          hardCpuLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          schedulingPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SCHEDULING_POLICY_UNSPECIFIED"),
+          ),
+          schedulingWeight: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          subGroups: S.optional(S.suspend(() => __S(133, __c4, 5))).pipe(
+            S.withDecodingDefaultKey([]),
+          ),
         }),
       ).annotate({ identifier: "ResourceGroupConfig" });
     case 5:
@@ -1975,12 +2019,12 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(S.String),
-          userGroup: S.optional(S.String),
-          source: S.optional(S.String),
-          queryType: S.optional(S.String),
-          clientTags: S.optional(__S(108, __c3, 12)),
-          group: S.optional(S.String),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          userGroup: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          source: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          queryType: S.optional(S.String).pipe(S.withDecodingDefaultKey("QUERY_TYPE_UNSPECIFIED")),
+          clientTags: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          group: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SelectorRuleConfig" });
     case 7:
@@ -1988,15 +2032,15 @@ function __c4(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          rootGroups: S.optional(__S(133, __c4, 5)),
-          selectors: S.optional(__S(135, __c4, 7)),
-          cpuQuotaPeriod: S.optional(S.String),
+          rootGroups: S.optional(__S(133, __c4, 5)).pipe(S.withDecodingDefaultKey([])),
+          selectors: S.optional(__S(135, __c4, 7)).pipe(S.withDecodingDefaultKey([])),
+          cpuQuotaPeriod: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResourceGroupsConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(96, __c3, 0)),
+          properties: S.optional(__S(96, __c3, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "QueryConfig" });
     case 10:
@@ -2009,7 +2053,7 @@ function __c4(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          trustedCertificates: S.optional(__S(108, __c3, 12)),
+          trustedCertificates: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TLSConfig" });
     case 12:
@@ -2021,7 +2065,7 @@ function __c4(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "PrivateAccessConfig" });
     case 14:
@@ -2029,15 +2073,15 @@ function __c4(j: number): any {
         S.Struct({
           folderId: S.optional(S.String),
           logGroupId: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          minLevel: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          minLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LoggingConfig" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 16:
@@ -2050,19 +2094,19 @@ function __c4(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(145, __c4, 17)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 19:
@@ -2070,7 +2114,7 @@ function __c4(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(147, __c4, 19)),
+          slots: S.optional(__S(147, __c4, 19)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 21:
@@ -2171,9 +2215,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -2183,19 +2227,19 @@ function __c8(j: number): any {
         S.Struct({
           coordinatorConfig: S.optional(__S(99, __c3, 3)),
           workerConfig: S.optional(__S(103, __c3, 7)),
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           retryPolicy: S.optional(__S(107, __c3, 11)),
           accessControl: S.optional(__S(131, __c4, 3)),
           resourceManagement: S.optional(__S(138, __c4, 10)),
           tls: S.optional(__S(139, __c4, 11)),
           eventListeners: S.optional(__S(140, __c4, 12)),
-          additionalProperties: __S(96, __c3, 0),
+          additionalProperties: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "TrinoConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
           latestMaintenanceTime: S.optional(S.String),
           nextMaintenanceWindowTime: S.optional(S.String),
@@ -2204,21 +2248,21 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(96, __c3, 0),
-          monitoring: __S(257, __c8, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          monitoring: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
           trino: S.optional(__S(258, __c8, 2)),
-          health: S.String,
-          status: S.String,
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           network: S.optional(__S(64, __c2, 0)),
-          deletionProtection: S.Boolean,
-          serviceAccountId: S.String,
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
           logging: S.optional(__S(142, __c4, 14)),
-          coordinatorUrl: S.String,
+          coordinatorUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           maintenanceWindow: S.optional(__S(144, __c4, 16)),
           plannedOperation: S.optional(__S(259, __c8, 3)),
           maintenanceWindows: S.optional(__S(149, __c4, 21)),
@@ -2246,8 +2290,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(320, __c10, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(320, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -2263,16 +2307,16 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(352, __c11, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2300,8 +2344,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(385, __c12, 1),
-          nextPageToken: S.String,
+          clusters: __S(385, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -2328,8 +2372,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(417, __c13, 1),
-          nextPageToken: S.String,
+          operations: __S(417, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

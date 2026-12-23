@@ -2,16 +2,6 @@
   "description": "Align iam#UserGroupsMembersDelete with distilled cloudflare/iam deleteUserGroupMember",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#DeleteUserGroupMember/input/target",
-      "value": "com.cloudflare.iam#DeleteUserGroupMemberRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#DeleteUserGroupMember/output/target",
-      "value": "com.cloudflare.iam#DeleteUserGroupMemberResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.iam#DeleteUserGroupMember/errors",
       "value": [

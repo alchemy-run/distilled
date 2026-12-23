@@ -87,7 +87,7 @@ export type EnsureSensitiveActionVerifiedResponse = unknown;
 export interface GetSensitiveActionMethodsRequest {}
 export type GetSensitiveActionMethodsResponse = unknown;
 export interface VerifySensitiveActionPasswordRequest {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   totpCode?: string | undefined;
 }
 export type VerifySensitiveActionPasswordResponse = unknown;

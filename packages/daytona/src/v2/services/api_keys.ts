@@ -180,21 +180,37 @@ export class RateLimited
   declare readonly retryAfter?: Duration.Duration;
 }
 
+/** The project permissions the key may grant to the project API keys it creates. Required with `service_account_id`, and not allowed without it. */
+export type CreateOrgApiKeyRequestAssignableProjectPermissionsList = Array<string>;
 /** The organization permissions the key holds. Required, with at least one entry: a key never gets a default or implied permission set. A project permission is not a valid value here. */
 export type CreateOrgApiKeyRequestOrgPermissionsList = Array<string>;
 export interface CreateOrgApiKeyRequest {
   /** The organization ID */
   org_id: string;
-  /** Optional expiry; must be in the future. Absent means it never expires. */
+  /** The project permissions the key may grant to the project API keys it creates. Required with `service_account_id`, and not allowed without it. */
+  assignable_project_permissions?:
+    | CreateOrgApiKeyRequestAssignableProjectPermissionsList
+    | null
+    | undefined;
+  /** Future expiration time. Required for `copy:images` and for keys owned by service accounts. A service account key must expire within 365 days. Other keys never expire if omitted. */
   expires_at?: string | null | undefined;
   /** The key's display name: at most 128 characters after trimming, with no control characters. */
   name: string;
   /** The organization permissions the key holds. Required, with at least one entry: a key never gets a default or implied permission set. A project permission is not a valid value here. */
   org_permissions: CreateOrgApiKeyRequestOrgPermissionsList;
+  /** The service account that owns the key. A key owned by a service account can also create projects for that service account and manage project API keys in the projects it is a member of. Creating one also requires permission to manage service accounts. */
+  service_account_id?: string | null | undefined;
 }
+/** The project permissions the API key may grant to the project API keys it creates, or null for a key a person owns. */
+export type CreateOrgApiKeyResponseAssignableProjectPermissionsList = Array<string>;
 /** The organization permissions granted to the API key. */
 export type CreateOrgApiKeyResponseOrgPermissionsList = Array<string>;
 export interface CreateOrgApiKeyResponse {
+  /** The project permissions the API key may grant to the project API keys it creates, or null for a key a person owns. */
+  assignable_project_permissions?:
+    | CreateOrgApiKeyResponseAssignableProjectPermissionsList
+    | null
+    | undefined;
   /** When the API key was created. */
   created_at: string;
   /** The user who created the API key, when visible. */
@@ -209,6 +225,8 @@ export interface CreateOrgApiKeyResponse {
   key_suffix?: string | null | undefined;
   /** When the API key was last used, or null when unknown. */
   last_used_at?: string | null | undefined;
+  /** How many active project API keys this key created, or null for a key a person owns. */
+  minted_key_count?: number | null | undefined;
   /** The API key name. */
   name: string;
   /** The organization ID. */
@@ -217,8 +235,10 @@ export interface CreateOrgApiKeyResponse {
   org_permissions: CreateOrgApiKeyResponseOrgPermissionsList;
   /** When the API key was revoked, or null while active. */
   revoked_at?: string | null | undefined;
+  /** The service account that owns the API key, or null for a key a person owns. A key owned by a service account can create projects and API keys for that service account. */
+  service_account_id?: string | null | undefined;
   /** The secret token, returned only when the key is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The project permissions the key holds. Required, with at least one entry: a key never gets a default or implied permission set. */
 export type CreateProjectApiKeyRequestProjectPermissionsList = Array<string>;
@@ -270,7 +290,7 @@ export interface CreateProjectApiKeyResponse {
   /** Whether the v0 <-> v2 key sync copies this key to Daytona v0 (for an organization that is kept in sync with Daytona v0). `true` for a live key a person minted in the organization's `default` project unless it was opted out by updating the API key, and always for a live key imported from Daytona v0. `false` for every key the sync never copies: keys in other projects, service-account keys, the dashboard's own key named `default`, and revoked or expired keys. A Daytona v0 copy can read every sandbox, snapshot and registry of the organization on Daytona v0, which has no read permissions. */
   sync_to_v0: boolean;
   /** The secret token, returned only when the key is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetCurrentApiKeyRequest {}
 /** The project permissions granted to the API key. */
@@ -322,10 +342,17 @@ export interface GetCurrentOrgApiKeyRequest {
   /** The organization ID */
   org_id: string;
 }
+/** The project permissions the API key may grant to the project API keys it creates, or null for a key a person owns. */
+export type OrganizationApiKeyAssignableProjectPermissionsList = Array<string>;
 /** The organization permissions granted to the API key. */
 export type OrganizationApiKeyOrgPermissionsList = Array<string>;
 /** An organization API key without its secret token. */
 export interface OrganizationApiKey {
+  /** The project permissions the API key may grant to the project API keys it creates, or null for a key a person owns. */
+  assignable_project_permissions?:
+    | OrganizationApiKeyAssignableProjectPermissionsList
+    | null
+    | undefined;
   /** When the API key was created. */
   created_at: string;
   /** The user who created the API key, when visible. */
@@ -340,6 +367,8 @@ export interface OrganizationApiKey {
   key_suffix?: string | null | undefined;
   /** When the API key was last used, or null when unknown. */
   last_used_at?: string | null | undefined;
+  /** How many active project API keys this key created, or null for a key a person owns. */
+  minted_key_count?: number | null | undefined;
   /** The API key name. */
   name: string;
   /** The organization ID. */
@@ -348,6 +377,8 @@ export interface OrganizationApiKey {
   org_permissions: OrganizationApiKeyOrgPermissionsList;
   /** When the API key was revoked, or null while active. */
   revoked_at?: string | null | undefined;
+  /** The service account that owns the API key, or null for a key a person owns. A key owned by a service account can create projects and API keys for that service account. */
+  service_account_id?: string | null | undefined;
 }
 export interface GetOrgApiKeyRequest {
   /** The organization ID */
@@ -435,6 +466,8 @@ export interface RevokeOrgApiKeyRequest {
   org_id: string;
   /** The API key ID */
   key_id: string;
+  /** Also revoke every active project API key this key created. Only for a key owned by a service account, and also requires permission to delete service accounts. Works on a key that is already revoked or expired. */
+  revoke_minted_keys?: boolean | undefined;
 }
 export interface RevokeOrgApiKeyResponse {}
 export interface RevokeProjectApiKeyRequest {
@@ -473,6 +506,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
@@ -624,7 +658,7 @@ export type CreateOrgApiKeyError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Create an organization API key Only some organization permissions can be held by an organization API key, and only ones the current member holds; a request that names any other is refused, naming the permissions at fault. */
+/** Create an organization API key Keys can hold only eligible permissions their creator holds. Only an Admin can grant `copy:images` on an expiring person-owned key, which covers restricted projects and is revoked if the creator loses Admin. Service account keys must expire within 365 days, are limited to the account's permissions and require a creator who can manage service accounts and is either an Admin or a member of all the account's projects except the default project. */
 export const createOrgApiKey: API.OperationMethod<
   CreateOrgApiKeyRequest,
   CreateOrgApiKeyResponse,
@@ -647,7 +681,7 @@ export type CreateProjectApiKeyError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Create a project API key The requested project permissions must be grantable by the current member. A service-account key is also limited by that account's permissions. */
+/** Create a project API key The requested project permissions must be grantable by the current member. A service-account key is also limited by that account's permissions. With an organization API key owned by a service account, the new key belongs to that service account, must be named, and is limited by the organization API key's assignable project permissions and the service account's permissions. */
 export const createProjectApiKey: API.OperationMethod<
   CreateProjectApiKeyRequest,
   CreateProjectApiKeyResponse,
@@ -830,7 +864,7 @@ export type RevokeOrgApiKeyError =
   | LimitExceeded
   | DeleteLockTimeout
   | DaytonaOpError;
-/** Revoke an organization API key */
+/** Revoke an organization API key Revoking a key that a service account owns can also revoke every active project API key that key created, for example after a leak. That option works on a key that is already revoked or expired. */
 export const revokeOrgApiKey: API.OperationMethod<
   RevokeOrgApiKeyRequest,
   RevokeOrgApiKeyResponse,
@@ -1022,6 +1056,7 @@ function __c6(j: number): any {
         S.Struct({
           org_id: S.String.pipe(T.Label()),
           key_id: S.String.pipe(T.Label()),
+          revoke_minted_keys: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/orgs/{org_id}/api-keys/{key_id}", code: 200 })),
       ).annotate({ identifier: "RevokeOrgApiKeyRequest" });
   }
@@ -1065,14 +1100,17 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org_id: S.String.pipe(T.Label()),
+          assignable_project_permissions: S.optional(S.NullOr(__S(44, __c11, 0))),
           expires_at: S.optional(S.NullOr(S.String)),
           name: S.String,
           org_permissions: __S(44, __c11, 0),
+          service_account_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/orgs/{org_id}/api-keys", code: 200 })),
       ).annotate({ identifier: "CreateOrgApiKeyRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          assignable_project_permissions: S.optional(S.NullOr(__S(44, __c11, 0))),
           created_at: S.String,
           created_by: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
@@ -1080,10 +1118,12 @@ function __c10(j: number): any {
           key_prefix: S.optional(S.NullOr(S.String)),
           key_suffix: S.optional(S.NullOr(S.String)),
           last_used_at: S.optional(S.NullOr(S.String)),
+          minted_key_count: S.optional(S.NullOr(S.Number)),
           name: S.String,
           org_id: S.String,
           org_permissions: __S(44, __c11, 0),
           revoked_at: S.optional(S.NullOr(S.String)),
+          service_account_id: S.optional(S.NullOr(S.String)),
           token: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateOrgApiKeyResponse" });
@@ -1183,6 +1223,7 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          assignable_project_permissions: S.optional(S.NullOr(__S(44, __c11, 0))),
           created_at: S.String,
           created_by: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
@@ -1190,10 +1231,12 @@ function __c15(j: number): any {
           key_prefix: S.optional(S.NullOr(S.String)),
           key_suffix: S.optional(S.NullOr(S.String)),
           last_used_at: S.optional(S.NullOr(S.String)),
+          minted_key_count: S.optional(S.NullOr(S.Number)),
           name: S.String,
           org_id: S.String,
           org_permissions: __S(44, __c11, 0),
           revoked_at: S.optional(S.NullOr(S.String)),
+          service_account_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "OrganizationApiKey" });
   }

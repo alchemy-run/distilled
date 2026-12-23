@@ -2,16 +2,6 @@
   "description": "Align pipelines#SinksDelete with distilled cloudflare/pipelines deleteSink",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#DeleteSink/input/target",
-      "value": "com.cloudflare.pipelines#DeleteSinkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#DeleteSink/output/target",
-      "value": "com.cloudflare.pipelines#DeleteSinkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.pipelines#DeleteSink/errors",
       "value": [

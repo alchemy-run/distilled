@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessApplicationsDeleteForAccount with distilled cloudflare/zero-trust deleteAccessApplicationForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationForAccount/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessApplicationForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationForAccount/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessApplicationForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessApplicationForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsDeleteAnAccessApplication/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessApplicationNotFound"

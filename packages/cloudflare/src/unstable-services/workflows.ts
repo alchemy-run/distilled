@@ -19,9 +19,116 @@ export type { CloudflareOpError, CloudflareOpContext };
 
 /** Fallback camelCase->wire mapping for opaque content (mined from the distilled SDK). */
 const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
-  catchBlock: "catch_block",
+  abrLevel: "abr_level",
+  allowedDestinationAddresses: "allowed_destination_addresses",
+  allowedSenderAddresses: "allowed_sender_addresses",
+  appId: "app_id",
+  authorEmail: "author_email",
+  authorId: "author_id",
+  bodyPart: "body_part",
+  bucketName: "bucket_name",
+  bytesRead: "bytes_read",
+  cacheOptions: "cache_options",
+  capnpSchema: "capnp_schema",
+  certId: "cert_id",
+  certificateId: "certificate_id",
   className: "class_name",
+  compatibilityDate: "compatibility_date",
+  compatibilityFlags: "compatibility_flags",
+  contentBase64: "content_base64",
+  contentType: "content_type",
+  cpuMs: "cpu_ms",
   createdOn: "created_on",
+  crossAccountGrant: "cross_account_grant",
+  crossVersionCache: "cross_version_cache",
+  databaseId: "database_id",
+  defaultUsageModel: "default_usage_model",
+  deletedClasses: "deleted_classes",
+  deliveryDelay: "delivery_delay",
+  destinationAddress: "destination_address",
+  destinationConf: "destination_conf",
+  dispatchNamespace: "dispatch_namespace",
+  documentationUrl: "documentation_url",
+  enableTimer: "enable_timer",
+  entryPoint: "entry_point",
+  environmentIsDefault: "environment_is_default",
+  environmentName: "environment_name",
+  errorMessage: "error_message",
+  exchangeUrl: "exchange_url",
+  expiresAt: "expires_at",
+  fromScript: "from_script",
+  greenCompute: "green_compute",
+  hasAssets: "has_assets",
+  hasModules: "has_modules",
+  headSamplingRate: "head_sampling_rate",
+  htmlHandling: "html_handling",
+  indexName: "index_name",
+  instanceName: "instance_name",
+  internalEnv: "internal_env",
+  invocationLogs: "invocation_logs",
+  keepAssets: "keep_assets",
+  keepBindings: "keep_bindings",
+  keyBase64: "key_base64",
+  keyJwk: "key_jwk",
+  lastAnalyzedAt: "last_analyzed_at",
+  lastComplete: "last_complete",
+  lastDeployedFrom: "last_deployed_from",
+  lastError: "last_error",
+  mainModule: "main_module",
+  migrationTag: "migration_tag",
+  minimalMode: "minimal_mode",
+  mitigationTimeout: "mitigation_timeout",
+  modifiedOn: "modified_on",
+  namedHandlers: "named_handlers",
+  namespaceId: "namespace_id",
+  networkId: "network_id",
+  newClasses: "new_classes",
+  newSqliteClasses: "new_sqlite_classes",
+  newTag: "new_tag",
+  notFoundHandling: "not_found_handling",
+  oldName: "old_name",
+  oldTag: "old_tag",
+  perPage: "per_page",
+  placementMode: "placement_mode",
+  placementStatus: "placement_status",
+  previewToken: "preview_token",
+  previewsEnabled: "previews_enabled",
+  propagationPolicy: "propagation_policy",
+  queueName: "queue_name",
+  renamedClasses: "renamed_classes",
+  renamedTo: "renamed_to",
+  resultInfo: "result_info",
+  rowsRead: "rows_read",
+  runWorkerFirst: "run_worker_first",
+  scriptName: "script_name",
+  scriptRuntime: "script_runtime",
+  secretName: "secret_name",
+  serveDirectly: "serve_directly",
+  serviceId: "service_id",
+  serviceName: "service_name",
+  startupTimeMs: "startup_time_ms",
+  storeId: "store_id",
+  streamingTailConsumers: "streaming_tail_consumers",
+  tailConsumers: "tail_consumers",
+  tailUrl: "tail_url",
+  totalCount: "total_count",
+  transferFrom: "transfer_from",
+  transferredClasses: "transferred_classes",
+  transferredTo: "transferred_to",
+  tunnelId: "tunnel_id",
+  usageModel: "usage_model",
+  versionId: "version_id",
+  versionTags: "version_tags",
+  workersAlias: "workers/alias",
+  workersDev: "workers_dev",
+  workersMessage: "workers/message",
+  workersTag: "workers/tag",
+  workersTriggeredBy: "workers/triggered_by",
+  workflowName: "workflow_name",
+  wranglerSessionConfig: "wrangler-session-config",
+  zoneId: "zone_id",
+  zoneName: "zone_name",
+  catchBlock: "catch_block",
   endedOn: "ended_on",
   errorRetention: "error_retention",
   eventType: "event_type",
@@ -30,20 +137,14 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   instanceId: "instance_id",
   instanceRetention: "instance_retention",
   isDeleted: "is_deleted",
-  modifiedOn: "modified_on",
   nextInstance: "next_instance",
-  perPage: "per_page",
-  resultInfo: "result_info",
-  scriptName: "script_name",
   startedOn: "started_on",
   stepCount: "step_count",
   successRetention: "success_retention",
   terminatorRunning: "terminator_running",
-  totalCount: "total_count",
   triggerSource: "trigger_source",
   triggeredOn: "triggered_on",
   tryBlock: "try_block",
-  versionId: "version_id",
   workflowId: "workflow_id",
 };
 
@@ -114,13 +215,13 @@ export interface GetConcurrencyRequest {
   /** Identifier of the concurrency key. */
   keyId: string;
 }
-export interface GetConcurrencyResponseReferencingWorkflowsItem {
+export interface GetConcurrencyResponseReferencingWorkflow {
   versionId: string;
   workflowName: string;
 }
 /** Workflows whose latest deployed version references this key. Blocks deletion while non-empty. */
-export type GetConcurrencyResponseReferencingWorkflowsList =
-  Array<GetConcurrencyResponseReferencingWorkflowsItem>;
+export type GetConcurrencyResponseReferencingWorkflows =
+  Array<GetConcurrencyResponseReferencingWorkflow>;
 export interface GetConcurrencyResponse {
   createdOn: string;
   /** Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes. */
@@ -132,14 +233,14 @@ export interface GetConcurrencyResponse {
   /** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. */
   name: string;
   /** Workflows whose latest deployed version references this key. Blocks deletion while non-empty. */
-  referencingWorkflows: GetConcurrencyResponseReferencingWorkflowsList;
+  referencingWorkflows: GetConcurrencyResponseReferencingWorkflows;
 }
 export interface ListConcurrencyRequest {
   accountId: string;
   perPage?: number | undefined;
   page?: number | undefined;
 }
-export interface ListConcurrencyResponseBodyItem {
+export interface ListConcurrencyResponseResultItem {
   createdOn: string;
   /** Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes. */
   grouped: boolean;
@@ -150,9 +251,9 @@ export interface ListConcurrencyResponseBodyItem {
   /** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. */
   name: string;
 }
-export type ListConcurrencyResponseBodyList = Array<ListConcurrencyResponseBodyItem>;
+export type ListConcurrencyResponseResult = Array<ListConcurrencyResponseResultItem>;
 export interface ListConcurrencyResponse {
-  result: ListConcurrencyResponseBodyList;
+  result: ListConcurrencyResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -235,7 +336,7 @@ export const listConcurrency: API.PaginatedOperationMethod<
   ListConcurrencyResponse,
   ListConcurrencyError,
   CloudflareOpContext,
-  ListConcurrencyResponseBodyItem
+  ListConcurrencyResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListConcurrencyRequest>,
@@ -362,7 +463,7 @@ function __c4(j: number): any {
           versionId: S.String.pipe(T.Body("version_id")),
           workflowName: S.String.pipe(T.Body("workflow_name")),
         }),
-      ).annotate({ identifier: "GetConcurrencyResponseReferencingWorkflowsItem" });
+      ).annotate({ identifier: "GetConcurrencyResponseReferencingWorkflow" });
     case 2:
       return S.Array(__S(17, __c4, 1));
     case 3:
@@ -405,7 +506,7 @@ function __c5(j: number): any {
           limit: S.Number,
           name: S.String,
         }),
-      ).annotate({ identifier: "ListConcurrencyResponseBodyItem" });
+      ).annotate({ identifier: "ListConcurrencyResponseResultItem" });
     case 2:
       return S.Array(__S(21, __c5, 1));
     case 3:

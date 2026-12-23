@@ -181,7 +181,8 @@ export type ImageBlueprintState =
   | "STATE_READY"
   | "STATE_NEEDS_BUILDING"
   | "STATE_BUILDING"
-  | "STATE_FAILED";
+  | "STATE_FAILED"
+  | (string & {});
 /** Build state for a specific deployment site. */
 export interface ImageBlueprintStatePerSite {
   /** The build state at this site. */
@@ -465,8 +466,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paginationCursor: S.String,
-          blueprints: __S(1, __c0, 1),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
+          blueprints: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListBlueprintsResponse" });
   }
@@ -509,7 +510,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           blueprint: S.optional(__S(57, __c3, 9)),
-          imageRef: S.String,
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BuildResponse" });
   }
@@ -519,14 +520,14 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
+          content: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BlueprintSpecDockerfile" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          id: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BlueprintRef" });
     case 2:
@@ -542,7 +543,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           baseImage: S.optional(__S(50, __c3, 2)),
-          aptPackages: S.optional(__S(51, __c3, 3)),
+          aptPackages: S.optional(__S(51, __c3, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BlueprintSpecAptBasedImage" });
     case 5:
@@ -555,9 +556,9 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          state: S.String,
-          instanceId: S.String,
-          imageRef: S.String,
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNKNOWN")),
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ImageBlueprintStatePerSite" });
     case 7:
@@ -566,23 +567,23 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           builtAt: S.optional(S.String),
-          imageRef: S.String,
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
           lastAttemptAt: S.optional(S.String),
-          builderRef: S.String,
-          error: S.String,
+          builderRef: S.String.pipe(S.withDecodingDefaultKey("")),
+          error: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ImageBlueprintStatus" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           replacedAt: S.optional(S.String),
           spec: S.optional(__S(53, __c3, 5)),
-          creatorId: S.String,
-          state: __S(55, __c3, 7),
-          metadataVersion: S.String,
+          creatorId: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: __S(55, __c3, 7).pipe(S.withDecodingDefaultKey({})),
+          metadataVersion: S.String.pipe(S.withDecodingDefaultKey("0")),
           status: S.optional(__S(56, __c3, 8)),
           statusUpdatedAt: S.optional(S.String),
         }),

@@ -2,16 +2,6 @@
   "description": "Align cloud_connector#RulesList with distilled cloudflare/cloud-connector listRules",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cloud_connector#ListRules/input/target",
-      "value": "com.cloudflare.cloud_connector#ListRulesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cloud_connector#ListRules/output/target",
-      "value": "com.cloudflare.cloud_connector#ListRulesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.cloud_connector#ListRules/traits/smithy.api#paginated",
       "value": {

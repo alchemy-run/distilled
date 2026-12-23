@@ -147,15 +147,49 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export class InvalidRoute
+export class PreviewAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<InvalidRoute>()("InvalidRoute", {
+    /*@__PURE__*/ S.TaggedError<PreviewAlreadyExists>()("PreviewAlreadyExists", {
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
-    [{ code: 7003 }, { code: 7003, message: { includes: "Could not route" } }],
+    [{ status: 409, message: { includes: "already exists" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class PreviewDeploymentNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<PreviewDeploymentNotFound>()("PreviewDeploymentNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10222 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class PreviewNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<PreviewNotFound>()("PreviewNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10025 }, { status: 404, message: { includes: "preview" } }],
   )
 {
   declare readonly code: number;
@@ -198,629 +232,313 @@ export class WorkerNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export class WorkerVersionNotFound
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<WorkerVersionNotFound>()("WorkerVersionNotFound", {
-      code: S.Number,
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }),
-    [{ code: 10071 }],
-  )
-{
-  declare readonly code: number;
-  declare readonly message: string;
-  declare readonly body?: unknown;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
-export type BetaWorkersVersionsProfileRequestProfileType = "cpu" | "heap";
-export interface BetaWorkersVersionsProfileRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifies the Worker by ID or name. */
-  workerId: string;
-  /** Identifies the version by UUID or UUID prefix with a minimum length of eight characters. Use "latest" to select the most recently created version, which may not be deployed. Use "latest-deployed" to profile a version in the active deployment. Versions are tried in order of traffic share until one has a loaded isolate. */
-  versionId: string;
-  /** Identifies the exact Durable Object actor to profile. Must be specified together with namespace_id. The actor must currently be active and running the requested version. */
-  actorId?: string | undefined;
-  /** Profile duration in milliseconds. */
-  durationMs: number;
-  /** Identifies the Durable Object namespace containing the actor to profile. Must be specified together with actor_id. */
-  namespaceId?: string | undefined;
-  profileType?: BetaWorkersVersionsProfileRequestProfileType | (string & {}) | undefined;
-}
-export interface BetaWorkersVersionsProfileResponse {
-  result?: string | File | Blob | undefined;
-}
-/** Real-time Issues settings for the Worker. */
-export interface CreateBetaWorkerRequestObservabilityIssues {
-  /** Whether real-time Issues are enabled for the Worker. */
+/** Real-time Issues settings for the Preview. */
+export interface CreatePreviewRequestObservabilityIssues {
+  /** Whether real-time Issues are enabled for the Preview. */
   enabled?: boolean | undefined;
 }
 /** A list of destinations where logs will be exported to. */
-export type CreateBetaWorkerRequestObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface CreateBetaWorkerRequestObservabilityLogs {
+export type CreatePreviewRequestObservabilityLogsDestinations = Array<string>;
+/** Log settings for the Preview. */
+export interface CreatePreviewRequestObservabilityLogs {
   /** A list of destinations where logs will be exported to. */
-  destinations?: CreateBetaWorkerRequestObservabilityLogsDestinationsList | undefined;
-  /** Whether logs are enabled for the Worker. */
+  destinations?: CreatePreviewRequestObservabilityLogsDestinations | undefined;
+  /** Whether logs are enabled for the Preview. */
   enabled?: boolean | undefined;
   /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
+  /** Whether invocation logs are enabled for the Preview. */
   invocationLogs?: boolean | undefined;
-  /** Whether log persistence is enabled for the Worker. */
+  /** Whether log persistence is enabled for the Preview. */
   persist?: boolean | undefined;
 }
 /** A list of destinations where traces will be exported to. */
-export type CreateBetaWorkerRequestObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type CreateBetaWorkerRequestObservabilityTracesPropagationPolicy =
-  | "authenticated"
-  | "accept";
-/** Trace settings for the Worker. */
-export interface CreateBetaWorkerRequestObservabilityTraces {
+export type CreatePreviewRequestObservabilityTracesDestinations = Array<string>;
+/** Trace settings for the Preview. */
+export interface CreatePreviewRequestObservabilityTraces {
   /** A list of destinations where traces will be exported to. */
-  destinations?: CreateBetaWorkerRequestObservabilityTracesDestinationsList | undefined;
-  /** Whether traces are enabled for the Worker. */
+  destinations?: CreatePreviewRequestObservabilityTracesDestinations | undefined;
+  /** Whether traces are enabled for the Preview. */
   enabled?: boolean | undefined;
   /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
+  /** Whether trace persistence is enabled for the Preview. */
   persist?: boolean | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | CreateBetaWorkerRequestObservabilityTracesPropagationPolicy
-    | (string & {})
-    | null
-    | undefined;
 }
-/** Observability settings for the Worker. */
-export interface CreateBetaWorkerRequestObservability {
-  /** Whether observability is enabled for the Worker. */
+/** Observability settings for the Preview. */
+export interface CreatePreviewRequestObservability {
+  /** Whether observability is enabled for the Preview. */
   enabled?: boolean | undefined;
   /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: CreateBetaWorkerRequestObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: CreateBetaWorkerRequestObservabilityLogs | undefined;
+  /** Real-time Issues settings for the Preview. */
+  issues?: CreatePreviewRequestObservabilityIssues | null | undefined;
+  /** Log settings for the Preview. */
+  logs?: CreatePreviewRequestObservabilityLogs | undefined;
   /** Whether query strings are removed from request URLs in logs and traces. */
   redactQueryString?: boolean | undefined;
-  /** Trace settings for the Worker. */
-  traces?: CreateBetaWorkerRequestObservabilityTraces | undefined;
+  /** Trace settings for the Preview. */
+  traces?: CreatePreviewRequestObservabilityTraces | undefined;
 }
-/** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
-export interface WorkersCacheOptions {
-  /** Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on. */
-  crossVersionCache?: boolean | null | undefined;
-  /** Whether caching is enabled for this Worker. */
-  enabled: boolean;
-}
-/** A single entry in the `env` map. An entry holds the same payload as an entry of `bindings` without the `name` property, because the map key supplies the name. See `binding_item` for the payload of each binding kind. */
-export interface WorkersEnvBindingItem {
-  /** The kind of resource that the binding provides. */
-  type: string;
-  [key: string]: unknown;
-}
-/** Bindings attached to a Worker, keyed by binding name. `bindings` carries the same information as an array of objects that each name themselves, and an upload can use one form or the other. */
-export type WorkersEnv = { [key: string]: WorkersEnvBindingItem | undefined };
-/** Limits to apply for this Worker. */
-export interface WorkersLimits {
-  /** The amount of CPU time this Worker can use in milliseconds. */
-  cpuMs?: number | null | undefined;
-  /** The number of subrequests this Worker can make per request. */
-  subrequests?: number | null | undefined;
-}
-/** Real-time Issues settings for the Worker. */
-export interface WorkersObservabilityIssues {
-  /** Whether real-time Issues are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-}
-/** A list of destinations where logs will be exported to. */
-export type WorkersObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface WorkersObservabilityLogs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: WorkersObservabilityLogsDestinationsList | null | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs?: boolean | null | undefined;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-}
-/** A list of destinations where traces will be exported to. */
-export type WorkersObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type WorkersObservabilityTracesPropagationPolicy = "authenticated" | "accept";
-/** Trace settings for the Worker. */
-export interface WorkersObservabilityTraces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: WorkersObservabilityTracesDestinationsList | null | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | WorkersObservabilityTracesPropagationPolicy
-    | (string & {})
-    | null
-    | undefined;
-}
-/** Agents observability settings for the Worker. */
-export interface WorkersObservabilityAgents {
-  /** Whether Agents observability is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate. */
-  headSamplingRate?: number | null | undefined;
-  /** Whether Agents observability data is persisted for the Worker. */
-  persist?: boolean | null | undefined;
-}
-/** Observability settings for the Worker. */
-export interface WorkersObservability {
-  /** Whether observability is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: WorkersObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: WorkersObservabilityLogs | null | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | null | undefined;
-  /** Trace settings for the Worker. */
-  traces?: WorkersObservabilityTraces | null | undefined;
-  agents?: WorkersObservabilityAgents | null | undefined;
-}
-/** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type WorkersPreviewsBaseConfigPlacementCase0Mode = "smart";
-export interface WorkersPreviewsBaseConfigPlacementCase0 {
-  /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  mode: WorkersPreviewsBaseConfigPlacementCase0Mode;
-}
-export interface WorkersPreviewsBaseConfigPlacementCase1 {
-  /** Cloud region for targeted placement in format 'provider:region'. */
-  region: string;
-}
-export interface WorkersPreviewsBaseConfigPlacementCase2 {
-  /** HTTP hostname for targeted placement. */
-  hostname: string;
-}
-export interface WorkersPreviewsBaseConfigPlacementCase3 {
-  /** TCP host and port for targeted placement. */
-  host: string;
-}
-/** Targeted placement mode. */
-export type WorkersPreviewsBaseConfigPlacementCase4Mode = "targeted";
-export interface WorkersPreviewsBaseConfigPlacementCase4 {
-  /** Targeted placement mode. */
-  mode: WorkersPreviewsBaseConfigPlacementCase4Mode;
-  /** Cloud region for targeted placement in format 'provider:region'. */
-  region: string;
-}
-/** Targeted placement mode. */
-export type WorkersPreviewsBaseConfigPlacementCase5Mode = "targeted";
-export interface WorkersPreviewsBaseConfigPlacementCase5 {
-  /** HTTP hostname for targeted placement. */
-  hostname: string;
-  /** Targeted placement mode. */
-  mode: WorkersPreviewsBaseConfigPlacementCase5Mode;
-}
-/** Targeted placement mode. */
-export type WorkersPreviewsBaseConfigPlacementCase6Mode = "targeted";
-export interface WorkersPreviewsBaseConfigPlacementCase6 {
-  /** TCP host and port for targeted placement. */
-  host: string;
-  /** Targeted placement mode. */
-  mode: WorkersPreviewsBaseConfigPlacementCase6Mode;
-}
-/** Targeted placement mode. */
-export type WorkersPreviewsBaseConfigPlacementCase7Mode = "targeted";
-export interface WorkersPlacementTargetCase0 {
-  /** Cloud region in format 'provider:region'. */
-  region: string;
-}
-export type WorkersPlacementTargetCase1 = WorkersPreviewsBaseConfigPlacementCase2;
-export interface WorkersPlacementTargetCase2 {
-  /** TCP host:port for targeted placement. */
-  host: string;
-}
-/** A target to run your Worker near. */
-export type WorkersPlacementTarget =
-  | WorkersPlacementTargetCase0
-  | WorkersPreviewsBaseConfigPlacementCase2
-  | WorkersPlacementTargetCase2;
-/** Array of placement targets (currently limited to single target). */
-export type WorkersPreviewsBaseConfigPlacementCase7TargetList = Array<WorkersPlacementTarget>;
-export interface WorkersPreviewsBaseConfigPlacementCase7 {
-  /** Targeted placement mode. */
-  mode: WorkersPreviewsBaseConfigPlacementCase7Mode;
-  /** Array of placement targets (currently limited to single target). */
-  target: WorkersPreviewsBaseConfigPlacementCase7TargetList;
-}
-/** Placement configuration used when creating new Previews. */
-export type WorkersPreviewsBaseConfigPlacement =
-  | WorkersPreviewsBaseConfigPlacementCase0
-  | WorkersPreviewsBaseConfigPlacementCase1
-  | WorkersPreviewsBaseConfigPlacementCase2
-  | WorkersPreviewsBaseConfigPlacementCase3
-  | WorkersPreviewsBaseConfigPlacementCase4
-  | WorkersPreviewsBaseConfigPlacementCase5
-  | WorkersPreviewsBaseConfigPlacementCase6
-  | WorkersPreviewsBaseConfigPlacementCase7;
-export interface WorkersPreviewsBaseConfigTailConsumersItem {
+/** Tags associated with the Preview. */
+export type CreatePreviewRequestTags = Array<string>;
+export interface CreatePreviewRequestTailConsumer {
   /** Name of the consumer Worker. */
   name: string;
 }
-/** Other Workers that should consume logs from newly created Previews. */
-export type WorkersPreviewsBaseConfigTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface WorkersPreviewsBaseConfig {
-  /** Cache options used when creating new Previews. */
-  cacheOptions?: WorkersCacheOptions | null | undefined;
-  /** Bindings used when creating new Previews, keyed by binding name. */
-  env?: WorkersEnv | null | undefined;
-  /** Resource limits enforced at runtime for newly created Previews. */
-  limits?: WorkersLimits | null | undefined;
-  /** Whether logpush is enabled when creating new Previews. */
-  logpush?: boolean | null | undefined;
-  /** Observability settings used when creating new Previews. */
-  observability?: WorkersObservability | null | undefined;
-  /** Placement configuration used when creating new Previews. */
-  placement?: WorkersPreviewsBaseConfigPlacement | null | undefined;
-  /** Other Workers that should consume logs from newly created Previews. */
-  tailConsumers?: WorkersPreviewsBaseConfigTailConsumersList | null | undefined;
-}
-/** Subdomain settings for the Worker. */
-export interface CreateBetaWorkerRequestSubdomain {
-  /** Whether the *.workers.dev subdomain is enabled for the Worker. */
-  enabled?: boolean | undefined;
-  /** Whether [preview URLs](https://developers.cloudflare.com/workers/configuration/previews/) are enabled for the Worker. */
-  previewsEnabled?: boolean | undefined;
-}
-/** Tags associated with the Worker. */
-export type CreateBetaWorkerRequestTagsList = Array<string>;
-export type CreateBetaWorkerRequestTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type CreateBetaWorkerRequestTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface CreateBetaWorkerRequest {
+/** Other Workers that should consume logs from the Preview. */
+export type CreatePreviewRequestTailConsumers = Array<CreatePreviewRequestTailConsumer>;
+export interface CreatePreviewRequest {
   /** Identifier. */
   accountId: string;
-  /** Whether logpush is enabled for the Worker. */
-  logpush: boolean;
-  /** Name of the Worker. */
+  /** Identifier for the Worker, which can be ID or name. */
+  workerId: string;
+  /** If true, preview base config from the parent Worker is ignored. */
+  ignoreBaseConfig?: boolean | undefined;
+  /** Whether logpush is enabled for the Preview. */
+  logpush?: boolean | undefined;
+  /** Human-readable name of the Preview. */
   name: string;
-  /** Observability settings for the Worker. */
-  observability: CreateBetaWorkerRequestObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | undefined;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerRequestSubdomain;
-  /** Tags associated with the Worker. */
-  tags: CreateBetaWorkerRequestTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: CreateBetaWorkerRequestTailConsumersList;
+  /** Observability settings for the Preview. */
+  observability?: CreatePreviewRequestObservability | undefined;
+  /** Tags associated with the Preview. */
+  tags?: CreatePreviewRequestTags | undefined;
+  /** Other Workers that should consume logs from the Preview. */
+  tailConsumers?: CreatePreviewRequestTailConsumers | undefined;
 }
-/** Real-time Issues settings for the Worker. */
-export type CreateBetaWorkerResponseObservabilityIssues = WorkersObservabilityIssues;
+/** Real-time Issues settings for the Preview. */
+export interface CreatePreviewResponseObservabilityIssues {
+  /** Whether real-time Issues are enabled for the Preview. */
+  enabled?: boolean | null | undefined;
+}
 /** A list of destinations where logs will be exported to. */
-export type CreateBetaWorkerResponseObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface CreateBetaWorkerResponseObservabilityLogs {
+export type CreatePreviewResponseObservabilityLogsDestinations = Array<string>;
+/** Log settings for the Preview. */
+export interface CreatePreviewResponseObservabilityLogs {
   /** A list of destinations where logs will be exported to. */
-  destinations?: CreateBetaWorkerResponseObservabilityLogsDestinationsList | null | undefined;
-  /** Whether logs are enabled for the Worker. */
+  destinations?: CreatePreviewResponseObservabilityLogsDestinations | null | undefined;
+  /** Whether logs are enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | null | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
+  /** Whether invocation logs are enabled for the Preview. */
   invocationLogs?: boolean | null | undefined;
-  /** Whether log persistence is enabled for the Worker. */
+  /** Whether log persistence is enabled for the Preview. */
   persist?: boolean | null | undefined;
 }
 /** A list of destinations where traces will be exported to. */
-export type CreateBetaWorkerResponseObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type CreateBetaWorkerResponseObservabilityTracesPropagationPolicy =
-  | "authenticated"
-  | "accept";
-/** Trace settings for the Worker. */
-export interface CreateBetaWorkerResponseObservabilityTraces {
+export type CreatePreviewResponseObservabilityTracesDestinations = Array<string>;
+/** Trace settings for the Preview. */
+export interface CreatePreviewResponseObservabilityTraces {
   /** A list of destinations where traces will be exported to. */
-  destinations?: CreateBetaWorkerResponseObservabilityTracesDestinationsList | null | undefined;
-  /** Whether traces are enabled for the Worker. */
+  destinations?: CreatePreviewResponseObservabilityTracesDestinations | null | undefined;
+  /** Whether traces are enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | null | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
+  /** Whether trace persistence is enabled for the Preview. */
   persist?: boolean | null | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | CreateBetaWorkerResponseObservabilityTracesPropagationPolicy
-    | null
-    | undefined;
 }
-/** Observability settings for the Worker. */
-export interface CreateBetaWorkerResponseObservability {
-  /** Whether observability is enabled for the Worker. */
+/** Observability settings for the Preview. */
+export interface CreatePreviewResponseObservability {
+  /** Whether observability is enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | null | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: WorkersObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: CreateBetaWorkerResponseObservabilityLogs | null | undefined;
+  /** Real-time Issues settings for the Preview. */
+  issues?: CreatePreviewResponseObservabilityIssues | null | undefined;
+  /** Log settings for the Preview. */
+  logs?: CreatePreviewResponseObservabilityLogs | null | undefined;
   /** Whether query strings are removed from request URLs in logs and traces. */
   redactQueryString?: boolean | null | undefined;
-  /** Trace settings for the Worker. */
-  traces?: CreateBetaWorkerResponseObservabilityTraces | null | undefined;
+  /** Trace settings for the Preview. */
+  traces?: CreatePreviewResponseObservabilityTraces | null | undefined;
 }
-export interface CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem {
-  /** ID of the dispatch namespace. */
-  namespaceId: string;
-  /** Name of the dispatch namespace. */
-  namespaceName: string;
-  /** ID of the Worker using the dispatch namespace. */
-  workerId: string;
-  /** Name of the Worker using the dispatch namespace. */
-  workerName: string;
-}
-/** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-export type CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsList =
-  Array<CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem>;
-export interface CreateBetaWorkerResponseReferencesDomainsItem {
-  /** ID of the TLS certificate issued for the custom domain. */
-  certificateId: string;
-  /** Full hostname of the custom domain, including the zone name. */
-  hostname: string;
-  /** ID of the custom domain. */
-  id: string;
-  /** ID of the zone. */
-  zoneId: string;
-  /** Name of the zone. */
-  zoneName: string;
-}
-/** Custom domains connected to the Worker. */
-export type CreateBetaWorkerResponseReferencesDomainsList =
-  Array<CreateBetaWorkerResponseReferencesDomainsItem>;
-export interface CreateBetaWorkerResponseReferencesDurableObjectsItem {
-  /** ID of the Durable Object namespace being used. */
-  namespaceId: string;
-  /** Name of the Durable Object namespace being used. */
-  namespaceName: string;
-  /** ID of the Worker using the Durable Object implementation. */
-  workerId: string;
-  /** Name of the Worker using the Durable Object implementation. */
-  workerName: string;
-}
-/** Other Workers that reference Durable Object classes implemented by the Worker. */
-export type CreateBetaWorkerResponseReferencesDurableObjectsList =
-  Array<CreateBetaWorkerResponseReferencesDurableObjectsItem>;
-export interface CreateBetaWorkerResponseReferencesQueuesItem {
-  /** ID of the queue consumer configuration. */
-  queueConsumerId: string;
-  /** ID of the queue. */
-  queueId: string;
-  /** Name of the queue. */
-  queueName: string;
-}
-/** Queues that send messages to the Worker. */
-export type CreateBetaWorkerResponseReferencesQueuesList =
-  Array<CreateBetaWorkerResponseReferencesQueuesItem>;
-export interface CreateBetaWorkerResponseReferencesWorkersItem {
-  /** ID of the referencing Worker. */
-  id: string;
-  /** Name of the referencing Worker. */
-  name: string;
-}
-/** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-export type CreateBetaWorkerResponseReferencesWorkersList =
-  Array<CreateBetaWorkerResponseReferencesWorkersItem>;
-/** Other resources that reference the Worker and depend on it existing. */
-export interface CreateBetaWorkerResponseReferences {
-  /** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-  dispatchNamespaceOutbounds: CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsList;
-  /** Custom domains connected to the Worker. */
-  domains: CreateBetaWorkerResponseReferencesDomainsList;
-  /** Other Workers that reference Durable Object classes implemented by the Worker. */
-  durableObjects: CreateBetaWorkerResponseReferencesDurableObjectsList;
-  /** Queues that send messages to the Worker. */
-  queues: CreateBetaWorkerResponseReferencesQueuesList;
-  /** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-  workers: CreateBetaWorkerResponseReferencesWorkersList;
-}
-/** Subdomain settings for the Worker. */
-export interface CreateBetaWorkerResponseSubdomain {
-  /** Whether the *.workers.dev subdomain is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** Prepend a version or preview prefix to this host suffix to form the *.workers.dev [preview URL](https://developers.cloudflare.com/workers/configuration/previews/) the Worker would serve on once previews are enabled, e.g. `https://<prefix>-my-worker.my-subdomain.workers.dev`. Present whenever the account owns a workers.dev subdomain, regardless of whether `previews_enabled` is true, so presence does not imply preview URLs are currently live. Absent only when the account owns no workers.dev subdomain. */
-  previewUrlSuffix?: string | null | undefined;
-  /** Whether [preview URLs](https://developers.cloudflare.com/workers/configuration/previews/) are enabled for the Worker. */
-  previewsEnabled?: boolean | null | undefined;
-  /** The address the Worker would serve on once its *.workers.dev subdomain is enabled. Present whenever the account owns a workers.dev subdomain, regardless of whether `enabled` is true, so presence does not imply the Worker is currently live at this URL. Absent only when the account owns no workers.dev subdomain. */
-  url?: string | null | undefined;
-}
-/** Tags associated with the Worker. */
-export type CreateBetaWorkerResponseTagsList = Array<string>;
-export type CreateBetaWorkerResponseTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type CreateBetaWorkerResponseTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface CreateBetaWorkerResponse {
-  /** When the Worker was created. */
+/** Tags associated with the Preview. */
+export type CreatePreviewResponseTags = Array<string>;
+export type CreatePreviewResponseTailConsumer = CreatePreviewRequestTailConsumer;
+/** Other Workers that should consume logs from the Preview. */
+export type CreatePreviewResponseTailConsumers = Array<CreatePreviewRequestTailConsumer>;
+/** Routable URLs for the Preview. */
+export type CreatePreviewResponseUrls = Array<string>;
+export interface CreatePreviewResponse {
+  /** When the Preview was created. */
   createdOn: string;
-  /** When the Worker's most recent deployment was created. `null` if the Worker has never been deployed. */
+  /** When the Preview's most recent deployment was created. `null` if the Preview has never been deployed. */
   deployedOn?: string | null | undefined;
-  /** Immutable ID of the Worker. */
+  /** Immutable ID of the Preview. */
   id: string;
-  /** Whether logpush is enabled for the Worker. */
+  /** Whether logpush is enabled for the Preview. */
   logpush: boolean;
-  /** Name of the Worker. */
+  /** Human-readable name of the Preview. */
   name: string;
-  /** Observability settings for the Worker. */
-  observability: CreateBetaWorkerResponseObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | null | undefined;
-  /** Other resources that reference the Worker and depend on it existing. */
-  references: CreateBetaWorkerResponseReferences;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerResponseSubdomain;
-  /** Tags associated with the Worker. */
-  tags: CreateBetaWorkerResponseTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: CreateBetaWorkerResponseTailConsumersList;
-  /** When the Worker was most recently updated. */
+  /** Observability settings for the Preview. */
+  observability: CreatePreviewResponseObservability;
+  /** Immutable URL-safe identifier for the Preview. */
+  slug: string;
+  /** Tags associated with the Preview. */
+  tags: CreatePreviewResponseTags;
+  /** Other Workers that should consume logs from the Preview. */
+  tailConsumers: CreatePreviewResponseTailConsumers;
+  /** When the Preview was most recently updated. */
   updatedOn: string;
+  /** Routable URLs for the Preview. */
+  urls: CreatePreviewResponseUrls;
+  /** Name of the Worker this Preview belongs to. */
+  workerName: string;
 }
-/** Metadata about the version. */
-export interface CreateBetaWorkerVersionRequestAnnotations {
-  /** Human-readable message about the version. Truncated to 1000 bytes if longer. */
+/** Metadata about the deployment. */
+export interface CreatePreviewDeploymentRequestAnnotations {
+  /** Full commit SHA associated with the deployment, detected from the CI environment. Maximum 64 bytes. */
+  workersCommitSha?: string | undefined;
+  /** Human-readable message about the deployment. Truncated to 1000 bytes if longer. */
   workersMessage?: string | undefined;
-  /** User-provided identifier for the version. Maximum 100 bytes. */
+  /** Number of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 20 bytes. */
+  workersPullRequestNumber?: string | undefined;
+  /** Title of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
+  workersPullRequestTitle?: string | undefined;
+  /** URL of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
+  workersPullRequestUrl?: string | undefined;
+  /** URL of the source repository the deployment was built from, detected from the CI environment. Maximum 512 bytes. */
+  workersRepositoryUrl?: string | undefined;
+  /** User-provided identifier for the deployment. Maximum 100 bytes. */
   workersTag?: string | undefined;
 }
 /** Determines the redirects and rewrites of requests for HTML content. */
-export type CreateBetaWorkerVersionRequestAssetsConfigHtmlHandling =
+export type WorkersAssetsConfigHtmlHandling =
   | "auto-trailing-slash"
   | "force-trailing-slash"
   | "drop-trailing-slash"
   | "none";
 /** Determines the response when a request does not match a static asset, and there is no Worker script. */
-export type CreateBetaWorkerVersionRequestAssetsConfigNotFoundHandling =
-  | "none"
-  | "404-page"
-  | "single-page-application";
+export type WorkersAssetsConfigNotFoundHandling = "none" | "404-page" | "single-page-application";
 /** Contains a list path rules to control routing to either the Worker or assets. Glob (*) and negative (!) rules are supported. Rules must start with either '/' or '!/'. At least one non-negative rule must be provided, and negative rules have higher precedence than non-negative rules. */
-export type CreateBetaWorkerVersionRequestAssetsConfigRunWorkerFirstCase0List = Array<string>;
-export type CreateBetaWorkerVersionRequestAssetsConfigRunWorkerFirst =
-  | CreateBetaWorkerVersionRequestAssetsConfigRunWorkerFirstCase0List
-  | boolean;
+export type WorkersAssetsConfigRunWorkerFirstList = Array<string>;
+export type WorkersAssetsConfigRunWorkerFirst = WorkersAssetsConfigRunWorkerFirstList | boolean;
 /** Configuration for assets within a Worker. */
-export interface CreateBetaWorkerVersionRequestAssetsConfig {
+export interface WorkersAssetsConfig {
   /** The public URL path prefix under which assets are served. A null request value resets it to `/`; responses represent the root as `/`. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%. */
   basePath?: string | null | undefined;
   /** Determines the redirects and rewrites of requests for HTML content. */
-  htmlHandling?: CreateBetaWorkerVersionRequestAssetsConfigHtmlHandling | (string & {}) | undefined;
+  htmlHandling?: WorkersAssetsConfigHtmlHandling | (string & {}) | null | undefined;
   /** Determines the response when a request does not match a static asset, and there is no Worker script. */
-  notFoundHandling?:
-    | CreateBetaWorkerVersionRequestAssetsConfigNotFoundHandling
-    | (string & {})
-    | undefined;
-  runWorkerFirst?: CreateBetaWorkerVersionRequestAssetsConfigRunWorkerFirst | undefined;
+  notFoundHandling?: WorkersAssetsConfigNotFoundHandling | (string & {}) | null | undefined;
+  runWorkerFirst?: WorkersAssetsConfigRunWorkerFirst | null | undefined;
 }
 /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export interface CreateBetaWorkerVersionRequestAssets {
+export interface WorkersAssets {
   /** Configuration for assets within a Worker. */
-  config?: CreateBetaWorkerVersionRequestAssetsConfig | undefined;
+  config?: WorkersAssetsConfig | null | undefined;
   /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindAiType = "ai";
-export interface WorkersBindingKindAi {
+export type BindingKindAiType = "ai";
+export interface BindingKindAi {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAiType;
+  type: BindingKindAiType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindAiSearchType = "ai_search";
-export interface WorkersBindingKindAiSearch {
+export type BindingKindAiSearchType = "ai_search";
+export interface BindingKindAiSearch {
   /** The user-chosen instance name. Must exist at deploy time. The worker can search, chat, update, and manage items/jobs on this instance. */
   instanceName: string;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The namespace the instance belongs to. Defaults to "default" if omitted. Customers who don't use namespaces can simply omit this field. */
   namespace?: string | null | undefined;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAiSearchType;
+  type: BindingKindAiSearchType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindAiSearchNamespaceType = "ai_search_namespace";
-export interface WorkersBindingKindAiSearchNamespace {
+export type BindingKindAiSearchNamespaceType = "ai_search_namespace";
+export interface BindingKindAiSearchNamespace {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The user-chosen namespace name. Must exist before deploy -- Wrangler handles auto-creation on deploy failure (R2 bucket pattern). The "default" namespace is auto-created by config-api for new accounts. Grants full access (CRUD + search + chat) to all instances within the namespace. */
   namespace: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAiSearchNamespaceType;
+  type: BindingKindAiSearchNamespaceType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindMessagingType = "messaging";
-export interface WorkersBindingKindMessaging {
+export type BindingKindMessagingType = "messaging";
+export interface BindingKindMessaging {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The Messaging namespace to bind to. */
   namespace: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindMessagingType;
+  type: BindingKindMessagingType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindAnalyticsEngineType = "analytics_engine";
-export interface WorkersBindingKindAnalyticsEngine {
+export type BindingKindAnalyticsEngineType = "analytics_engine";
+export interface BindingKindAnalyticsEngine {
   /** The name of the dataset to bind to. */
   dataset: string;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAnalyticsEngineType;
+  type: BindingKindAnalyticsEngineType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindArtifactsType = "artifacts";
-export interface WorkersBindingKindArtifacts {
+export type BindingKindArtifactsType = "artifacts";
+export interface BindingKindArtifacts {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The Artifacts namespace exposed to the Worker in the Worker's account. Must be 2-63 characters, start with an ASCII alphanumeric character, contain only ASCII alphanumeric characters, dots, underscores, and hyphens, and must not end with a hyphen. The namespace does not need to be created before binding it. */
   namespace: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindArtifactsType;
+  type: BindingKindArtifactsType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindAssetsType = "assets";
-export interface WorkersBindingKindAssets {
+export type BindingKindAssetsType = "assets";
+export interface BindingKindAssets {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAssetsType;
+  type: BindingKindAssetsType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindBrowserType = "browser";
-export interface WorkersBindingKindBrowser {
+export type BindingKindBrowserType = "browser";
+export interface BindingKindBrowser {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindBrowserType;
+  type: BindingKindBrowserType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindD1Type = "d1";
-export interface WorkersBindingKindD1 {
+export type BindingKindD1Type = "d1";
+export interface BindingKindD1 {
   /** Identifier of the D1 database to bind to. */
   databaseId: string;
   /** Identifier of the D1 database to bind to. */
   id?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindD1Type;
+  type: BindingKindD1Type;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindDataBlobType = "data_blob";
-export interface WorkersBindingKindDataBlob {
+export type BindingKindDataBlobType = "data_blob";
+export interface BindingKindDataBlob {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The name of the file containing the data content. Only accepted for `service worker syntax` Workers. */
   part: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindDataBlobType;
+  type: BindingKindDataBlobType;
 }
-export interface WorkersBindingKindDispatchNamespaceOutboundParamsItem {
+export interface BindingKindDispatchNamespaceOutboundParam {
   /** Name of the parameter. */
   name: string;
 }
 /** Pass information from the Dispatch Worker to the Outbound Worker through the parameters. */
-export type WorkersBindingKindDispatchNamespaceOutboundParamsList =
-  Array<WorkersBindingKindDispatchNamespaceOutboundParamsItem>;
+export type BindingKindDispatchNamespaceOutboundParams =
+  Array<BindingKindDispatchNamespaceOutboundParam>;
 /** Outbound worker. */
-export interface WorkersBindingKindDispatchNamespaceOutboundWorker {
+export interface BindingKindDispatchNamespaceOutboundWorker {
   /** Entrypoint to invoke on the outbound worker. */
   entrypoint?: string | null | undefined;
   /** Environment of the outbound worker. */
@@ -829,140 +547,153 @@ export interface WorkersBindingKindDispatchNamespaceOutboundWorker {
   service?: string | null | undefined;
 }
 /** Outbound worker. */
-export interface WorkersBindingKindDispatchNamespaceOutbound {
+export interface BindingKindDispatchNamespaceOutbound {
   /** Pass information from the Dispatch Worker to the Outbound Worker through the parameters. */
-  params?: WorkersBindingKindDispatchNamespaceOutboundParamsList | null | undefined;
+  params?: BindingKindDispatchNamespaceOutboundParams | null | undefined;
   /** Outbound worker. */
-  worker?: WorkersBindingKindDispatchNamespaceOutboundWorker | null | undefined;
+  worker?: BindingKindDispatchNamespaceOutboundWorker | null | undefined;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindDispatchNamespaceType = "dispatch_namespace";
-export interface WorkersBindingKindDispatchNamespace {
+export type BindingKindDispatchNamespaceType = "dispatch_namespace";
+export interface BindingKindDispatchNamespace {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The name of the dispatch namespace. */
   namespace: string;
   /** Outbound worker. */
-  outbound?: WorkersBindingKindDispatchNamespaceOutbound | null | undefined;
+  outbound?: BindingKindDispatchNamespaceOutbound | null | undefined;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindDispatchNamespaceType;
+  type: BindingKindDispatchNamespaceType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindDurableObjectNamespaceType = "durable_object_namespace";
-export interface WorkersBindingKindDurableObjectNamespace {
+export type BindingKindDurableObjectNamespaceType = "durable_object_namespace";
+export interface BindingKindDurableObjectNamespace {
   /** The exported class name of the Durable Object. */
   className?: string | null | undefined;
   /** The dispatch namespace the Durable Object script belongs to. */
   dispatchNamespace?: string | null | undefined;
   /** The environment of the script_name to bind to. */
   environment?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Namespace identifier tag. */
   namespaceId?: string | null | undefined;
   /** The script where the Durable Object is defined, if it is external to this Worker. */
   scriptName?: string | null | undefined;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindDurableObjectNamespaceType;
+  type: BindingKindDurableObjectNamespaceType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindHyperdriveType = "hyperdrive";
-export interface WorkersBindingKindHyperdrive {
+export type BindingKindHyperdriveType = "hyperdrive";
+export interface BindingKindHyperdrive {
   /** Identifier of the Hyperdrive connection to bind to. */
   id: string;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindHyperdriveType;
+  type: BindingKindHyperdriveType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindInheritType = "inherit";
-export interface WorkersBindingKindInherit {
+export type BindingKindInheritType = "inherit";
+export interface BindingKindInherit {
   /** The name of the inherited binding. */
   name: string;
   /** The old name of the inherited binding. If set, the binding will be renamed from `old_name` to `name` in the new version. If not set, the binding will keep the same name between versions. */
   oldName?: string | null | undefined;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindInheritType;
+  type: BindingKindInheritType;
   /** Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under `/accounts/{account_id}/workers/workers/{worker_id}/versions` accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057. */
   versionId?: string | null | undefined;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindImagesType = "images";
-export interface WorkersBindingKindImages {
+export type BindingKindImagesType = "images";
+export interface BindingKindImages {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindImagesType;
+  type: BindingKindImagesType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindJsonType = "json";
-export interface WorkersBindingKindJson {
+export type BindingKindJsonType = "json";
+export interface BindingKindJson {
   /** JSON data to use. */
   json: unknown;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindJsonType;
+  type: BindingKindJsonType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindKvNamespaceType = "kv_namespace";
-export interface WorkersBindingKindKvNamespace {
+export type BindingKindKvNamespaceType = "kv_namespace";
+export interface BindingKindKvNamespace {
+  /** A JavaScript variable name for the binding. */
   name: string;
+  /** Namespace identifier tag. */
   namespaceId: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindKvNamespaceType;
+  type: BindingKindKvNamespaceType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindMediaType = "media";
-export interface WorkersBindingKindMedia {
+export type BindingKindMediaType = "media";
+export interface BindingKindMedia {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindMediaType;
+  type: BindingKindMediaType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindMtlsCertificateType = "mtls_certificate";
-export interface WorkersBindingKindMtlsCertificate {
+export type BindingKindMtlsCertificateType = "mtls_certificate";
+export interface BindingKindMtlsCertificate {
   /** Identifier of the certificate to bind to. */
   certificateId: string;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindMtlsCertificateType;
+  type: BindingKindMtlsCertificateType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindPlainTextType = "plain_text";
-export interface WorkersBindingKindPlainText {
+export type BindingKindPlainTextType = "plain_text";
+export interface BindingKindPlainText {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The text value to use. */
   text: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindPlainTextType;
+  type: BindingKindPlainTextType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindPipelinesType = "pipelines";
-export interface WorkersBindingKindPipelines {
+export type BindingKindPipelinesType = "pipelines";
+export interface BindingKindPipelines {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Name of the Pipeline to bind to. */
   pipeline: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindPipelinesType;
+  type: BindingKindPipelinesType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindK2Type = "k2";
+export type BindingKindK2Type = "k2";
 /** A K2 stream binding. Available only to accounts enabled for K2. */
-export interface WorkersBindingKindK2 {
+export interface BindingKindK2 {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** ID of a K2 stream owned by the account deploying the Worker. */
   stream: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindK2Type;
+  type: BindingKindK2Type;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindQueueType = "queue";
-export interface WorkersBindingKindQueue {
+export type BindingKindQueueType = "queue";
+export interface BindingKindQueue {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Name of the Queue to bind to. */
   queueName: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindQueueType;
+  type: BindingKindQueueType;
 }
 /** The rate limit configuration. */
-export interface WorkersBindingKindRatelimitSimple {
+export interface BindingKindRatelimitSimple {
   /** The limit (requests per period). */
   limit: number;
   /** Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero. */
@@ -971,123 +702,130 @@ export interface WorkersBindingKindRatelimitSimple {
   period: number;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindRatelimitType = "ratelimit";
-export interface WorkersBindingKindRatelimit {
+export type BindingKindRatelimitType = "ratelimit";
+export interface BindingKindRatelimit {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Identifier of the rate limit namespace to bind to. */
   namespaceId: string;
   /** The rate limit configuration. */
-  simple: WorkersBindingKindRatelimitSimple;
+  simple: BindingKindRatelimitSimple;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindRatelimitType;
+  type: BindingKindRatelimitType;
 }
 /** The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket. */
-export type WorkersBindingKindR2BucketJurisdiction = "eu" | "fedramp" | "fedramp-high" | "us";
+export type BindingKindR2BucketJurisdiction = "eu" | "fedramp" | "fedramp-high" | "us";
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindR2BucketType = "r2_bucket";
-export interface WorkersBindingKindR2Bucket {
+export type BindingKindR2BucketType = "r2_bucket";
+export interface BindingKindR2Bucket {
   /** R2 bucket to bind to. */
   bucketName: string;
   /** The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket. */
-  jurisdiction?: WorkersBindingKindR2BucketJurisdiction | (string & {}) | null | undefined;
+  jurisdiction?: BindingKindR2BucketJurisdiction | (string & {}) | null | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindR2BucketType;
+  type: BindingKindR2BucketType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretTextType = "secret_text";
-export interface WorkersBindingKindSecretText {
+export type BindingKindSecretTextType = "secret_text";
+export interface BindingKindSecretText {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The secret value to use. */
-  text: string | Redacted.Redacted<string>;
+  text: Redacted.Redacted<string>;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretTextType;
+  type: BindingKindSecretTextType;
 }
 /** List of allowed destination addresses. */
-export type WorkersBindingKindSendEmailAllowedDestinationAddressesList = Array<string>;
+export type BindingKindSendEmailAllowedDestinationAddresses = Array<string>;
 /** List of allowed sender addresses. */
-export type WorkersBindingKindSendEmailAllowedSenderAddressesList = Array<string>;
+export type BindingKindSendEmailAllowedSenderAddresses = Array<string>;
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSendEmailType = "send_email";
-export interface WorkersBindingKindSendEmail {
+export type BindingKindSendEmailType = "send_email";
+export interface BindingKindSendEmail {
   /** List of allowed destination addresses. */
-  allowedDestinationAddresses?:
-    | WorkersBindingKindSendEmailAllowedDestinationAddressesList
-    | null
-    | undefined;
+  allowedDestinationAddresses?: BindingKindSendEmailAllowedDestinationAddresses | null | undefined;
   /** List of allowed sender addresses. */
-  allowedSenderAddresses?: WorkersBindingKindSendEmailAllowedSenderAddressesList | null | undefined;
+  allowedSenderAddresses?: BindingKindSendEmailAllowedSenderAddresses | null | undefined;
   /** Destination address for the email. */
   destinationAddress?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSendEmailType;
+  type: BindingKindSendEmailType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindServiceType = "service";
-export interface WorkersBindingKindService {
+export type BindingKindServiceType = "service";
+export interface BindingKindService {
   /** Entrypoint to invoke on the target Worker. */
   entrypoint?: string | null | undefined;
   /** Optional environment if the Worker utilizes one. */
   environment?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Name of Worker to bind to. */
   service: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindServiceType;
+  type: BindingKindServiceType;
   /** JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written. */
   props?: unknown | null | undefined;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindTextBlobType = "text_blob";
-export interface WorkersBindingKindTextBlob {
+export type BindingKindTextBlobType = "text_blob";
+export interface BindingKindTextBlob {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The name of the file containing the text content. Only accepted for `service worker syntax` Workers. */
   part: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindTextBlobType;
+  type: BindingKindTextBlobType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindVectorizeType = "vectorize";
-export interface WorkersBindingKindVectorize {
+export type BindingKindVectorizeType = "vectorize";
+export interface BindingKindVectorize {
   /** Name of the Vectorize index to bind to. */
   indexName: string;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVectorizeType;
+  type: BindingKindVectorizeType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindVersionMetadataType = "version_metadata";
-export interface WorkersBindingKindVersionMetadata {
+export type BindingKindVersionMetadataType = "version_metadata";
+export interface BindingKindVersionMetadata {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVersionMetadataType;
+  type: BindingKindVersionMetadataType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretsStoreSecretType = "secrets_store_secret";
-export interface WorkersBindingKindSecretsStoreSecret {
+export type BindingKindSecretsStoreSecretType = "secrets_store_secret";
+export interface BindingKindSecretsStoreSecret {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Name of the secret in the store. */
   secretName: string;
   /** ID of the store containing the secret. */
   storeId: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretsStoreSecretType;
+  type: BindingKindSecretsStoreSecretType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindFlagshipType = "flagship";
-export interface WorkersBindingKindFlagship {
+export type BindingKindFlagshipType = "flagship";
+export interface BindingKindFlagship {
   /** ID of the Flagship app to bind to for feature flag evaluation. */
   appId: string;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindFlagshipType;
+  type: BindingKindFlagshipType;
 }
 /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-export type WorkersBindingKindSecretKeyFormat = "raw" | "pkcs8" | "spki" | "jwk";
+export type BindingKindSecretKeyFormat = "raw" | "pkcs8" | "spki" | "jwk";
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretKeyType = "secret_key";
-export type WorkersBindingKindSecretKeyUsagesItem =
+export type BindingKindSecretKeyType = "secret_key";
+export type BindingKindSecretKeyUsage =
   | "encrypt"
   | "decrypt"
   | "sign"
@@ -1097,238 +835,595 @@ export type WorkersBindingKindSecretKeyUsagesItem =
   | "wrapKey"
   | "unwrapKey";
 /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-export type WorkersBindingKindSecretKeyUsagesList = Array<
-  WorkersBindingKindSecretKeyUsagesItem | (string & {})
->;
-export interface WorkersBindingKindSecretKey {
+export type BindingKindSecretKeyUsages = Array<BindingKindSecretKeyUsage | (string & {})>;
+export interface BindingKindSecretKey {
   /** Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). */
   algorithm: unknown;
   /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-  format: WorkersBindingKindSecretKeyFormat | (string & {});
+  format: BindingKindSecretKeyFormat | (string & {});
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
-  keyBase64?: string | Redacted.Redacted<string> | undefined;
+  keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
-  keyJwk?: unknown | undefined;
+  keyJwk?: Redacted.Redacted<unknown> | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretKeyType;
+  type: BindingKindSecretKeyType;
   /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-  usages: WorkersBindingKindSecretKeyUsagesList;
+  usages: BindingKindSecretKeyUsages;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindWorkflowType = "workflow";
-export interface WorkersBindingKindWorkflow {
+export type BindingKindWorkflowType = "workflow";
+export interface BindingKindWorkflow {
   /** Class name of the Workflow. Should only be provided if the Workflow belongs to this script. */
   className?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Script name that contains the Workflow. If not provided, defaults to this script name. */
   scriptName?: string | null | undefined;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindWorkflowType;
+  type: BindingKindWorkflowType;
   /** Name of the Workflow to bind to. */
   workflowName: string;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindWasmModuleType = "wasm_module";
-export interface WorkersBindingKindWasmModule {
+export type BindingKindWasmModuleType = "wasm_module";
+export interface BindingKindWasmModule {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The name of the file containing the WebAssembly module content. Only accepted for `service worker syntax` Workers. */
   part: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindWasmModuleType;
+  type: BindingKindWasmModuleType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindVpcServiceType = "vpc_service";
-export interface WorkersBindingKindVpcService {
+export type BindingKindVpcServiceType = "vpc_service";
+export interface BindingKindVpcService {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Identifier of the VPC service to bind to. */
   serviceId: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVpcServiceType;
+  type: BindingKindVpcServiceType;
 }
 /** Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id. */
-export type WorkersBindingKindVpcNetworkIdentity = "runtime-email-alpha";
+export type BindingKindVpcNetworkIdentity = "runtime-email-alpha";
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindVpcNetworkType = "vpc_network";
-export interface WorkersBindingKindVpcNetwork {
+export type BindingKindVpcNetworkType = "vpc_network";
+export interface BindingKindVpcNetwork {
   /** Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id. */
-  identity?: WorkersBindingKindVpcNetworkIdentity | (string & {}) | null | undefined;
+  identity?: BindingKindVpcNetworkIdentity | (string & {}) | null | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** Identifier of the network to bind to. Use "cf1:network" to select the account's default virtual network at runtime, or "cf1:vnet:<UUID>" to select an explicit virtual network in the Worker's account. Mutually exclusive with tunnel_id. */
   networkId?: string | null | undefined;
   /** UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id. */
   tunnelId?: string | null | undefined;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVpcNetworkType;
+  type: BindingKindVpcNetworkType;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindWorkerLoaderType = "worker_loader";
-export interface WorkersBindingKindWorkerLoader {
+export type BindingKindWorkerLoaderType = "worker_loader";
+export interface BindingKindWorkerLoader {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindWorkerLoaderType;
+  type: BindingKindWorkerLoaderType;
 }
 /** A binding to allow the Worker to communicate with resources. */
-export type WorkersBindingItem =
-  | WorkersBindingKindAi
-  | WorkersBindingKindAiSearch
-  | WorkersBindingKindAiSearchNamespace
-  | WorkersBindingKindMessaging
-  | WorkersBindingKindAnalyticsEngine
-  | WorkersBindingKindArtifacts
-  | WorkersBindingKindAssets
-  | WorkersBindingKindBrowser
-  | WorkersBindingKindD1
-  | WorkersBindingKindDataBlob
-  | WorkersBindingKindDispatchNamespace
-  | WorkersBindingKindDurableObjectNamespace
-  | WorkersBindingKindHyperdrive
-  | WorkersBindingKindInherit
-  | WorkersBindingKindImages
-  | WorkersBindingKindJson
-  | WorkersBindingKindKvNamespace
-  | WorkersBindingKindMedia
-  | WorkersBindingKindMtlsCertificate
-  | WorkersBindingKindPlainText
-  | WorkersBindingKindPipelines
-  | WorkersBindingKindK2
-  | WorkersBindingKindQueue
-  | WorkersBindingKindRatelimit
-  | WorkersBindingKindR2Bucket
-  | WorkersBindingKindSecretText
-  | WorkersBindingKindSendEmail
-  | WorkersBindingKindService
-  | WorkersBindingKindTextBlob
-  | WorkersBindingKindVectorize
-  | WorkersBindingKindVersionMetadata
-  | WorkersBindingKindSecretsStoreSecret
-  | WorkersBindingKindFlagship
-  | WorkersBindingKindSecretKey
-  | WorkersBindingKindWorkflow
-  | WorkersBindingKindWasmModule
-  | WorkersBindingKindVpcService
-  | WorkersBindingKindVpcNetwork
-  | WorkersBindingKindWorkerLoader;
+export type BindingItem =
+  | BindingKindAi
+  | BindingKindAiSearch
+  | BindingKindAiSearchNamespace
+  | BindingKindMessaging
+  | BindingKindAnalyticsEngine
+  | BindingKindArtifacts
+  | BindingKindAssets
+  | BindingKindBrowser
+  | BindingKindD1
+  | BindingKindDataBlob
+  | BindingKindDispatchNamespace
+  | BindingKindDurableObjectNamespace
+  | BindingKindHyperdrive
+  | BindingKindInherit
+  | BindingKindImages
+  | BindingKindJson
+  | BindingKindKvNamespace
+  | BindingKindMedia
+  | BindingKindMtlsCertificate
+  | BindingKindPlainText
+  | BindingKindPipelines
+  | BindingKindK2
+  | BindingKindQueue
+  | BindingKindRatelimit
+  | BindingKindR2Bucket
+  | BindingKindSecretText
+  | BindingKindSendEmail
+  | BindingKindService
+  | BindingKindTextBlob
+  | BindingKindVectorize
+  | BindingKindVersionMetadata
+  | BindingKindSecretsStoreSecret
+  | BindingKindFlagship
+  | BindingKindSecretKey
+  | BindingKindWorkflow
+  | BindingKindWasmModule
+  | BindingKindVpcService
+  | BindingKindVpcNetwork
+  | BindingKindWorkerLoader;
 /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
-export type WorkersBindings = Array<WorkersBindingItem>;
+export type WorkersBindings = Array<BindingItem>;
+/** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+export interface CacheOptions {
+  /** Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on. */
+  crossVersionCache?: boolean | null | undefined;
+  /** Whether caching is enabled for this Worker. */
+  enabled: boolean;
+}
 /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
-export type WorkersCompatibilityFlags = Array<string>;
+export type CompatibilityFlags = Array<string>;
 export type ContainerImageMap = { [key: string]: string | undefined };
 /** Container configuration for a Worker. */
-export interface WorkersContainerItem {
+export interface ContainerItem {
   /** Select which Durable Object class should get this container attached. */
   className: string;
   name?: string | null | undefined;
   images?: ContainerImageMap | null | undefined;
 }
 /** List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script. */
-export type WorkersContainers = Array<WorkersContainerItem>;
+export type WorkersContainers = Array<ContainerItem>;
+/** A single entry in the `env` map. An entry holds the same payload as an entry of `bindings` without the `name` property, because the map key supplies the name. See `binding_item` for the payload of each binding kind. */
+export interface EnvBindingItem {
+  /** The kind of resource that the binding provides. */
+  type: string;
+  [key: string]: unknown;
+}
+/** Bindings attached to a Worker, keyed by binding name. `bindings` carries the same information as an array of objects that each name themselves, and an upload can use one form or the other. */
+export type WorkersEnv = { [key: string]: EnvBindingItem | undefined };
+export type PutScriptMetadataExportType = "worker" | "durable-object";
+export interface PutScriptMetadataCache {
+  enabled?: boolean | undefined;
+  crossVersionCache?: boolean | undefined;
+}
+export type PutScriptMetadataExportState =
+  | "created"
+  | "deleted"
+  | "renamed"
+  | "transferred"
+  | "expecting-transfer";
+export interface PutScriptMetadataExport {
+  type?: PutScriptMetadataExportType | (string & {}) | undefined;
+  cache?: PutScriptMetadataCache | undefined;
+  storage?: string | undefined;
+  container?: string | undefined;
+  state?: PutScriptMetadataExportState | (string & {}) | undefined;
+  renamedTo?: string | undefined;
+  transferredTo?: string | undefined;
+  transferFrom?: string | undefined;
+}
+export type PutScriptMetadataExports = { [key: string]: PutScriptMetadataExport | undefined };
+/** Resource limits enforced at runtime. */
+export interface CreatePreviewDeploymentRequestLimits {
+  /** CPU time limit in milliseconds. */
+  cpuMs?: number | undefined;
+  /** Subrequest limit per request. */
+  subrequests?: number | undefined;
+}
+/** A list of classes to delete Durable Object namespaces from. */
+export type SingleStepMigrationsDeletedClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces from. */
+export type SingleStepMigrationsNewClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces with SQLite from. */
+export type SingleStepMigrationsNewSqliteClasses = Array<string>;
+export interface SingleStepMigrationsRenamedClass {
+  from?: string | undefined;
+  to?: string | undefined;
+}
+/** A list of classes with Durable Object namespaces that were renamed. */
+export type SingleStepMigrationsRenamedClasses = Array<SingleStepMigrationsRenamedClass>;
+export interface SingleStepMigrationsTransferredClass {
+  from?: string | undefined;
+  fromScript?: string | undefined;
+  to?: string | undefined;
+}
+/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+export type SingleStepMigrationsTransferredClasses = Array<SingleStepMigrationsTransferredClass>;
+/** A single set of migrations to apply. */
+export interface SingleStepMigrations {
+  /** Tag to set as the latest migration tag. */
+  newTag?: string | undefined;
+  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
+  oldTag?: string | undefined;
+  /** A list of classes to delete Durable Object namespaces from. */
+  deletedClasses?: SingleStepMigrationsDeletedClasses | undefined;
+  /** A list of classes to create Durable Object namespaces from. */
+  newClasses?: SingleStepMigrationsNewClasses | undefined;
+  /** A list of classes to create Durable Object namespaces with SQLite from. */
+  newSqliteClasses?: SingleStepMigrationsNewSqliteClasses | undefined;
+  /** A list of classes with Durable Object namespaces that were renamed. */
+  renamedClasses?: SingleStepMigrationsRenamedClasses | undefined;
+  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+  transferredClasses?: SingleStepMigrationsTransferredClasses | undefined;
+}
+/** A list of classes to delete Durable Object namespaces from. */
+export type MigrationStepDeletedClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces from. */
+export type MigrationStepNewClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces with SQLite from. */
+export type MigrationStepNewSqliteClasses = Array<string>;
+export type MigrationStepRenamedClass = SingleStepMigrationsRenamedClass;
+/** A list of classes with Durable Object namespaces that were renamed. */
+export type MigrationStepRenamedClasses = Array<SingleStepMigrationsRenamedClass>;
+export type MigrationStepTransferredClass = SingleStepMigrationsTransferredClass;
+/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+export type MigrationStepTransferredClasses = Array<SingleStepMigrationsTransferredClass>;
+export interface MigrationStep {
+  /** A list of classes to delete Durable Object namespaces from. */
+  deletedClasses?: MigrationStepDeletedClasses | undefined;
+  /** A list of classes to create Durable Object namespaces from. */
+  newClasses?: MigrationStepNewClasses | undefined;
+  /** A list of classes to create Durable Object namespaces with SQLite from. */
+  newSqliteClasses?: MigrationStepNewSqliteClasses | undefined;
+  /** A list of classes with Durable Object namespaces that were renamed. */
+  renamedClasses?: MigrationStepRenamedClasses | undefined;
+  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+  transferredClasses?: MigrationStepTransferredClasses | undefined;
+}
+/** Migrations to apply in order. */
+export type MultipleStepMigrationsSteps = Array<MigrationStep>;
+export interface MultipleStepMigrations {
+  /** Tag to set as the latest migration tag. */
+  newTag?: string | undefined;
+  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
+  oldTag?: string | undefined;
+  /** Migrations to apply in order. */
+  steps?: MultipleStepMigrationsSteps | undefined;
+}
+/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+export type CreatePreviewDeploymentRequestMigrations =
+  | SingleStepMigrations
+  | MultipleStepMigrations;
+/** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+export type PlacementInfoNoStatusSmartMode = "smart";
+export interface PlacementInfoNoStatusSmart {
+  /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  mode: PlacementInfoNoStatusSmartMode;
+}
+export interface PlacementInfoNoStatusObject {
+  /** Cloud region for targeted placement in format 'provider:region'. */
+  region: string;
+}
+export interface PlacementInfoNoStatusObject2 {
+  /** HTTP hostname for targeted placement. */
+  hostname: string;
+}
+export interface PlacementInfoNoStatusObject3 {
+  /** TCP host and port for targeted placement. */
+  host: string;
+}
+/** Targeted placement mode. */
+export type PlacementInfoNoStatusTargetedMode = "targeted";
+export interface PlacementInfoNoStatusTargeted {
+  /** Targeted placement mode. */
+  mode: PlacementInfoNoStatusTargetedMode;
+  /** Cloud region for targeted placement in format 'provider:region'. */
+  region: string;
+}
+/** Targeted placement mode. */
+export type PlacementInfoNoStatusMode = "targeted";
+export interface PlacementInfoNoStatusTargeted2 {
+  /** HTTP hostname for targeted placement. */
+  hostname: string;
+  /** Targeted placement mode. */
+  mode: PlacementInfoNoStatusMode;
+}
+/** Targeted placement mode. */
+export type PlacementInfoNoStatusTargetedMode2 = "targeted";
+export interface PlacementInfoNoStatusTargeted3 {
+  /** TCP host and port for targeted placement. */
+  host: string;
+  /** Targeted placement mode. */
+  mode: PlacementInfoNoStatusTargetedMode2;
+}
+/** Targeted placement mode. */
+export type PlacementInfoNoStatusTargetedMode3 = "targeted";
+export interface PlacementTargetRegion {
+  /** Cloud region in format 'provider:region'. */
+  region: string;
+}
+export type PlacementTargetHostname = PlacementInfoNoStatusObject2;
+export interface PlacementTargetHost {
+  /** TCP host:port for targeted placement. */
+  host: string;
+}
+/** A target to run your Worker near. */
+export type PlacementTarget =
+  | PlacementTargetRegion
+  | PlacementInfoNoStatusObject2
+  | PlacementTargetHost;
+/** Array of placement targets (currently limited to single target). */
+export type PlacementInfoNoStatusTargetedTarget = Array<PlacementTarget>;
+export interface PlacementInfoNoStatusTargeted4 {
+  /** Targeted placement mode. */
+  mode: PlacementInfoNoStatusTargetedMode3;
+  /** Array of placement targets (currently limited to single target). */
+  target: PlacementInfoNoStatusTargetedTarget;
+}
+/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+export type PlacementInfoNoStatus =
+  | PlacementInfoNoStatusSmart
+  | PlacementInfoNoStatusObject
+  | PlacementInfoNoStatusObject2
+  | PlacementInfoNoStatusObject3
+  | PlacementInfoNoStatusTargeted
+  | PlacementInfoNoStatusTargeted2
+  | PlacementInfoNoStatusTargeted3
+  | PlacementInfoNoStatusTargeted4;
+/** Usage model for the deployment. */
+export type CreatePreviewDeploymentRequestUsageModel = "standard" | "bundled" | "unbound";
+/** The deployment configuration (workers_PreviewDeploymentConfig), sent as the `metadata` part. */
+export interface CreatePreviewDeploymentMetadata {
+  /** Metadata about the deployment. */
+  annotations?: CreatePreviewDeploymentRequestAnnotations | undefined;
+  assets?: WorkersAssets | undefined;
+  /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
+  bindings?: WorkersBindings | undefined;
+  cacheOptions?: CacheOptions | undefined;
+  compatibilityDate?: string | undefined;
+  compatibilityFlags?: CompatibilityFlags | undefined;
+  containers?: WorkersContainers | undefined;
+  /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
+  env?: WorkersEnv | undefined;
+  /** Per-export settings keyed by the verbatim export name (default for the default export). */
+  exports?: PutScriptMetadataExports | undefined;
+  /** Resource limits enforced at runtime. */
+  limits?: CreatePreviewDeploymentRequestLimits | undefined;
+  /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
+  mainModule?: string | undefined;
+  /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+  migrations?: CreatePreviewDeploymentRequestMigrations | undefined;
+  placement?: PlacementInfoNoStatus | undefined;
+  /** Usage model for the deployment. */
+  usageModel?: CreatePreviewDeploymentRequestUsageModel | (string & {}) | undefined;
+}
+export interface CreatePreviewDeploymentRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for the Worker, which can be ID or name. */
+  workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
+  metadata: CreatePreviewDeploymentMetadata;
+  /** Code, sourcemaps, and other content used at runtime. Each part's filename is the module name. Sourcemaps use `application/source-map`. */
+  files?: File | Blob | (File | Blob)[] | undefined;
+}
+/** Metadata about the deployment. */
+export interface CreatePreviewDeploymentResponseAnnotations {
+  /** Full commit SHA associated with the deployment, detected from the CI environment. Maximum 64 bytes. */
+  workersCommitSha?: string | null | undefined;
+  /** Human-readable message about the deployment. Truncated to 1000 bytes if longer. */
+  workersMessage?: string | null | undefined;
+  /** Number of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 20 bytes. */
+  workersPullRequestNumber?: string | null | undefined;
+  /** Title of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
+  workersPullRequestTitle?: string | null | undefined;
+  /** URL of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
+  workersPullRequestUrl?: string | null | undefined;
+  /** URL of the source repository the deployment was built from, detected from the CI environment. Maximum 512 bytes. */
+  workersRepositoryUrl?: string | null | undefined;
+  /** User-provided identifier for the deployment. Maximum 100 bytes. */
+  workersTag?: string | null | undefined;
+  /** Operation that triggered the creation of the deployment. */
+  workersTriggeredBy?: string | null | undefined;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindSecretTextOutputType = "secret_text";
+export interface BindingKindSecretTextOutput {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindSecretTextOutputType;
+}
+/** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
+export type BindingKindSecretKeyOutputFormat = "raw" | "pkcs8" | "spki" | "jwk";
+/** The kind of resource that the binding provides. */
+export type BindingKindSecretKeyOutputType = "secret_key";
+export type BindingKindSecretKeyOutputUsage =
+  | "encrypt"
+  | "decrypt"
+  | "sign"
+  | "verify"
+  | "deriveKey"
+  | "deriveBits"
+  | "wrapKey"
+  | "unwrapKey";
+/** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
+export type BindingKindSecretKeyOutputUsages = Array<BindingKindSecretKeyOutputUsage>;
+export interface BindingKindSecretKeyOutput {
+  /** Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). */
+  algorithm: unknown;
+  /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
+  format: BindingKindSecretKeyOutputFormat;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindSecretKeyOutputType;
+  /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
+  usages: BindingKindSecretKeyOutputUsages;
+}
+/** A binding to allow the Worker to communicate with resources. */
+export type BindingItemOutput =
+  | BindingKindAi
+  | BindingKindAiSearch
+  | BindingKindAiSearchNamespace
+  | BindingKindMessaging
+  | BindingKindAnalyticsEngine
+  | BindingKindArtifacts
+  | BindingKindAssets
+  | BindingKindBrowser
+  | BindingKindD1
+  | BindingKindDataBlob
+  | BindingKindDispatchNamespace
+  | BindingKindDurableObjectNamespace
+  | BindingKindHyperdrive
+  | BindingKindInherit
+  | BindingKindImages
+  | BindingKindJson
+  | BindingKindKvNamespace
+  | BindingKindMedia
+  | BindingKindMtlsCertificate
+  | BindingKindPlainText
+  | BindingKindPipelines
+  | BindingKindK2
+  | BindingKindQueue
+  | BindingKindRatelimit
+  | BindingKindR2Bucket
+  | BindingKindSecretTextOutput
+  | BindingKindSendEmail
+  | BindingKindService
+  | BindingKindTextBlob
+  | BindingKindVectorize
+  | BindingKindVersionMetadata
+  | BindingKindSecretsStoreSecret
+  | BindingKindFlagship
+  | BindingKindSecretKeyOutput
+  | BindingKindWorkflow
+  | BindingKindWasmModule
+  | BindingKindVpcService
+  | BindingKindVpcNetwork
+  | BindingKindWorkerLoader;
+/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
+export type WorkersBindingsOutput = Array<BindingItemOutput>;
 /** CacheW configuration for a single `type: worker` entrypoint. When present it overrides the Worker's global `cache_options.enabled` for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. */
-export interface WorkersEntrypointCacheOptions {
+export interface EntrypointCacheOptions {
   /** Whether caching is enabled for this entrypoint. */
   enabled: boolean;
 }
 /** Live export. May be omitted; defaults to `created`. */
-export type WorkersWorkerExportState = "created";
+export type WorkerExportState = "created";
 /** Marks this entry as a Worker entrypoint export. */
-export type WorkersWorkerExportType = "worker";
+export type WorkerExportType = "worker";
 /** A named Worker entrypoint export (`type: worker`). Worker entrypoints are always live (`state: created`) and carry no storage or lifecycle fields. The optional `cache` block overrides the Worker's global `cache_options.enabled` for this entrypoint. */
-export interface WorkersWorkerExport {
+export interface WorkerExport {
   /** Cache override for this entrypoint. Overrides the Worker's global `cache_options.enabled` for this entrypoint only. */
-  cache?: WorkersEntrypointCacheOptions | null | undefined;
+  cache?: EntrypointCacheOptions | null | undefined;
   /** Live export. May be omitted; defaults to `created`. */
-  state?: WorkersWorkerExportState | (string & {}) | null | undefined;
+  state?: WorkerExportState | (string & {}) | null | undefined;
   /** Marks this entry as a Worker entrypoint export. */
-  type: WorkersWorkerExportType;
+  type: WorkerExportType;
 }
 /** Live export. May be omitted; defaults to `created`. */
-export type WorkersDurableObjectExportState = "created";
+export type DurableObjectExportState = "created";
 /** Durable Object storage backend. `sqlite` is the recommended (and only) backend for new namespaces. `legacy-kv` is accepted only for a class whose namespace already exists as KV-backed; the `exports` flow never provisions a new `legacy-kv` namespace. */
-export type WorkersExportStorage = "sqlite" | "legacy-kv";
+export type ExportStorage = "sqlite" | "legacy-kv";
 /** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectExportType = "durable-object";
+export type DurableObjectExportType = "durable-object";
 /** A live Durable Object export (`state: created`, the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. `storage` is required; `renamed_to`, `transferred_to` and `transfer_from` are not allowed on a live entry. */
-export interface WorkersDurableObjectExport {
+export interface DurableObjectExport {
   /** Name of the container (declared in the upload's `metadata.containers`) that backs this Durable Object. When set, the namespace is container-enabled. Valid only on live entries. */
   container?: string | null | undefined;
   /** Live export. May be omitted; defaults to `created`. */
-  state?: WorkersDurableObjectExportState | (string & {}) | null | undefined;
-  storage: WorkersExportStorage | (string & {});
+  state?: DurableObjectExportState | (string & {}) | null | undefined;
+  /** Durable Object storage backend. `sqlite` is the recommended (and only) backend for new namespaces. `legacy-kv` is accepted only for a class whose namespace already exists as KV-backed; the `exports` flow never provisions a new `legacy-kv` namespace. */
+  storage: ExportStorage | (string & {});
   /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectExportType;
+  type: DurableObjectExportType;
 }
 /** Tombstone that deletes the namespace. */
-export type WorkersDurableObjectDeletedExportState = "deleted";
+export type DurableObjectDeletedExportState = "deleted";
 /** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectDeletedExportType = "durable-object";
+export type DurableObjectDeletedExportType = "durable-object";
 /** A `deleted` tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. */
-export interface WorkersDurableObjectDeletedExport {
+export interface DurableObjectDeletedExport {
   /** Tombstone that deletes the namespace. */
-  state: WorkersDurableObjectDeletedExportState;
+  state: DurableObjectDeletedExportState;
   /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectDeletedExportType;
+  type: DurableObjectDeletedExportType;
 }
 /** Tombstone that renames the namespace's class. */
-export type WorkersDurableObjectRenamedExportState = "renamed";
+export type DurableObjectRenamedExportOutputState = "renamed";
 /** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectRenamedExportType = "durable-object";
+export type DurableObjectRenamedExportOutputType = "durable-object";
 /** A `renamed` tombstone: rewrites the provisioned namespace's class name from this map key to `renamed_to`. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `transferred_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectRenamedExport {
-  /** The destination class name. Must differ from the source class (the map key) and must be declared as a live (`created`) entry in the same `exports` map. Write-only: never present in GET responses. */
-  renamedTo: string;
+export interface DurableObjectRenamedExportOutput {
   /** Tombstone that renames the namespace's class. */
-  state: WorkersDurableObjectRenamedExportState;
+  state: DurableObjectRenamedExportOutputState;
   /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectRenamedExportType;
+  type: DurableObjectRenamedExportOutputType;
 }
 /** Tombstone that transfers the namespace to another script. */
-export type WorkersDurableObjectTransferredExportState = "transferred";
+export type DurableObjectTransferredExportOutputState = "transferred";
 /** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectTransferredExportType = "durable-object";
+export type DurableObjectTransferredExportOutputType = "durable-object";
 /** A `transferred` tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by `transferred_to`. The target must have already deployed a matching `expecting-transfer` entry. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `renamed_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectTransferredExport {
+export interface DurableObjectTransferredExportOutput {
   /** Tombstone that transfers the namespace to another script. */
-  state: WorkersDurableObjectTransferredExportState;
-  /** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses. */
-  transferredTo: string;
+  state: DurableObjectTransferredExportOutputState;
   /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectTransferredExportType;
+  type: DurableObjectTransferredExportOutputType;
 }
 /** Target side of a two-phase transfer. */
-export type WorkersDurableObjectExpectingTransferExportState = "expecting-transfer";
+export type DurableObjectExpectingTransferExportState = "expecting-transfer";
 /** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectExpectingTransferExportType = "durable-object";
+export type DurableObjectExpectingTransferExportType = "durable-object";
 /** The target side of a two-phase transfer (`state: expecting-transfer`). Declares that this script expects to receive a namespace for this class from the `transfer_from` script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a `transferred` tombstone. `storage` and `transfer_from` are required; `renamed_to` and `transferred_to` are not allowed. */
-export interface WorkersDurableObjectExpectingTransferExport {
+export interface DurableObjectExpectingTransferExport {
   /** Name of the container (declared in the upload's `metadata.containers`) that backs this Durable Object once the transfer settles. Valid only on live entries. */
   container?: string | null | undefined;
   /** Target side of a two-phase transfer. */
-  state: WorkersDurableObjectExpectingTransferExportState;
-  storage: WorkersExportStorage | (string & {});
+  state: DurableObjectExpectingTransferExportState;
+  /** Durable Object storage backend. `sqlite` is the recommended (and only) backend for new namespaces. `legacy-kv` is accepted only for a class whose namespace already exists as KV-backed; the `exports` flow never provisions a new `legacy-kv` namespace. */
+  storage: ExportStorage | (string & {});
   /** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for `expecting-transfer` entries. */
   transferFrom: string;
   /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectExpectingTransferExportType;
+  type: DurableObjectExpectingTransferExportType;
 }
 /** Any Durable Object export entry (`type: durable-object`), across all lifecycle states. The optional `state` field selects the variant (default `created`); the tombstone states (`deleted`, `renamed`, `transferred`) and the live transfer target (`expecting-transfer`) are the alternatives. The server validates the exact per-state field combinations; fields not listed for a variant are rejected. */
-export type WorkersDurableObjectExportVariants =
-  | WorkersDurableObjectExport
-  | WorkersDurableObjectDeletedExport
-  | WorkersDurableObjectRenamedExport
-  | WorkersDurableObjectTransferredExport
-  | WorkersDurableObjectExpectingTransferExport;
+export type DurableObjectExportVariantsOutput =
+  | DurableObjectExport
+  | DurableObjectDeletedExport
+  | DurableObjectRenamedExportOutput
+  | DurableObjectTransferredExportOutput
+  | DurableObjectExpectingTransferExport;
 /** A single entry in the `exports` map, keyed by export name (a `WorkerEntrypoint` class name, a Durable Object class name, or `default` for the Worker's default export). The `type` discriminator selects the top-level shape: `worker` entrypoint entries may carry `cache` configuration, while `durable-object` entries are further refined by the optional `state` field (default `created`). Tombstone states (`deleted`, `renamed`, `transferred`) express destructive lifecycle operations declaratively; `expecting-transfer` is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. */
-export type WorkersExportConfig = WorkersWorkerExport | WorkersDurableObjectExportVariants;
+export type ExportConfigOutput = WorkerExport | DurableObjectExportVariantsOutput;
 /** Declarative exports for the Worker, keyed by export name. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. Durable Object entries (`type: durable-object`) are also configured here and drive namespace reconciliation. At most 100 entries; class names are at most 128 characters. */
-export type WorkersExportsConfigMap = { [key: string]: WorkersExportConfig | undefined };
+export type ExportsConfigMapOutput = { [key: string]: ExportConfigOutput | undefined };
+/** Resource limits enforced at runtime. */
+export interface CreatePreviewDeploymentResponseLimits {
+  /** CPU time limit in milliseconds. */
+  cpuMs?: number | null | undefined;
+  /** Subrequest limit per request. */
+  subrequests?: number | null | undefined;
+}
+/** A single set of migrations to apply. */
+export interface SingleStepMigrationsOutput {}
+export type MultipleStepMigrationsOutput = SingleStepMigrationsOutput;
+/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+export type CreatePreviewDeploymentResponseMigrations =
+  | SingleStepMigrationsOutput
+  | SingleStepMigrationsOutput;
+/** Usage model for the deployment. */
+export type CreatePreviewDeploymentResponseUsageModel = "standard" | "bundled" | "unbound";
+export interface CreatePreviewDeploymentResponseModule {
+  /** The base64-encoded module content. */
+  contentBase64: string;
+  /** The content type of the module. */
+  contentType: string;
+  /** The name of the module. */
+  name: string;
+}
+/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+export type CreatePreviewDeploymentResponseModules = Array<CreatePreviewDeploymentResponseModule>;
 /** Class names for which a new namespace was provisioned. */
-export type WorkersExportsReconciliationResultInputCreatedList = Array<string>;
+export type ExportsReconciliationResultCreated = Array<string>;
 /** Class names whose namespace was deleted by a `deleted` tombstone. */
-export type WorkersExportsReconciliationResultInputDeletedList = Array<string>;
+export type ExportsReconciliationResultDeleted = Array<string>;
 /** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove -- redeploy these Workers with bindings re-pointed first. */
-export type WorkersExportsReconciliationInfoReferencingScriptsList = Array<string>;
+export type ExportsReconciliationInfoReferencingScripts = Array<string>;
 /** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`. */
-export type WorkersExportsReconciliationScenario =
+export type ExportsReconciliationScenario =
   | "code_class_not_in_exports"
   | "provisioned_class_missing_from_config"
   | "config_export_not_in_code"
@@ -1363,7 +1458,7 @@ export type WorkersExportsReconciliationScenario =
   | "transfer_receive_already_applied"
   | "transfer_receive_cleanup_complete";
 /** A non-blocking reconciliation info entry. Emitted for stale tombstones (a no-op on this deploy) and for tombstones applied with the source class still in code (the supported zero-downtime rollout pattern). */
-export interface WorkersExportsReconciliationInfo {
+export interface ExportsReconciliationInfo {
   /** The class name the info entry is about. */
   class: string;
   /** Human-readable explanation. */
@@ -1371,752 +1466,115 @@ export interface WorkersExportsReconciliationInfo {
   /** The provisioned namespace the entry relates to, when applicable. */
   namespaceId?: string | null | undefined;
   /** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove -- redeploy these Workers with bindings re-pointed first. */
-  referencingScripts?: WorkersExportsReconciliationInfoReferencingScriptsList | null | undefined;
-  scenario: WorkersExportsReconciliationScenario | (string & {});
+  referencingScripts?: ExportsReconciliationInfoReferencingScripts | null | undefined;
+  /** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`. */
+  scenario: ExportsReconciliationScenario;
 }
 /** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-export type WorkersExportsReconciliationResultInputInfoList =
-  Array<WorkersExportsReconciliationInfo>;
+export type ExportsReconciliationResultInfo = Array<ExportsReconciliationInfo>;
 /** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-export type WorkersExportsReconciliationResultInputRemovableEntriesList = Array<string>;
+export type ExportsReconciliationResultRemovableEntries = Array<string>;
 /** A single applied `renamed` tombstone. */
-export interface WorkersExportsReconciliationRename {
+export interface ExportsReconciliationRename {
   /** The original (source) class name. */
   from: string;
   /** The new class name (`renamed_to`). */
   to: string;
 }
 /** Applied `renamed` tombstones. */
-export type WorkersExportsReconciliationResultInputRenamedList =
-  Array<WorkersExportsReconciliationRename>;
+export type ExportsReconciliationResultRenamed = Array<ExportsReconciliationRename>;
 /** A single phase-1 transfer hint recorded on the target side (a live `expecting-transfer` entry). */
-export interface WorkersExportsReconciliationTransferPending {
+export interface ExportsReconciliationTransferPending {
   /** The target-side class name awaiting transfer. */
   class: string;
   /** The source script the namespace will be transferred from. */
   from: string;
 }
 /** Phase-1 transfer hints recorded on the target side. */
-export type WorkersExportsReconciliationResultInputTransferPendingList =
-  Array<WorkersExportsReconciliationTransferPending>;
+export type ExportsReconciliationResultTransferPending =
+  Array<ExportsReconciliationTransferPending>;
 /** The transfer phase. Currently always `committed`. */
-export type WorkersExportsReconciliationTransferPhase = "committed";
+export type ExportsReconciliationTransferPhase = "committed";
 /** A single committed `transferred` tombstone (phase-2 commit). */
-export interface WorkersExportsReconciliationTransfer {
+export interface ExportsReconciliationTransfer {
   /** The source class name that was transferred. */
   class: string;
   /** The transfer phase. Currently always `committed`. */
-  phase: WorkersExportsReconciliationTransferPhase | (string & {});
+  phase: ExportsReconciliationTransferPhase;
   /** The destination script that now owns the namespace. */
   to: string;
 }
 /** Committed `transferred` tombstones (phase-2). */
-export type WorkersExportsReconciliationResultInputTransferredList =
-  Array<WorkersExportsReconciliationTransfer>;
+export type ExportsReconciliationResultTransferred = Array<ExportsReconciliationTransfer>;
 /** Class names whose provisioned namespace was mutated in place. */
-export type WorkersExportsReconciliationResultInputUpdatedList = Array<string>;
+export type ExportsReconciliationResultUpdated = Array<string>;
 /** A non-blocking reconciliation warning. Reserved: no scenario populates this array today (`code_class_not_in_exports` is surfaced as info and `provisioned_class_missing_from_config` is a hard error). Clients should still surface any entries that appear. */
-export interface WorkersExportsReconciliationWarning {
+export interface ExportsReconciliationWarning {
   /** The class name the warning is about. */
   class: string;
   /** Human-readable explanation of the warning. */
   message: string;
   /** The provisioned namespace the warning relates to, when applicable. */
   namespaceId?: string | null | undefined;
-  scenario: WorkersExportsReconciliationScenario | (string & {});
+  /** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`. */
+  scenario: ExportsReconciliationScenario;
 }
 /** Non-blocking warnings. See `exports_reconciliation_warning`. */
-export type WorkersExportsReconciliationResultInputWarningsList =
-  Array<WorkersExportsReconciliationWarning>;
+export type ExportsReconciliationResultWarnings = Array<ExportsReconciliationWarning>;
 /** Summary of what the declarative exports reconciliation did on this upload. Present only on uploads that included an `exports` block. Reconciliation acts on Durable Object entries; `type: worker` entries in the same map do not participate. Every array is always present (possibly empty) so clients can iterate unconditionally. Clients should surface `warnings` prominently, render `info` at lower visibility, and use `removable_entries` as the "safe to delete from your config" hint. */
-export interface WorkersExportsReconciliationResultInput {
+export interface ExportsReconciliationResult {
   /** Class names for which a new namespace was provisioned. */
-  created: WorkersExportsReconciliationResultInputCreatedList;
+  created: ExportsReconciliationResultCreated;
   /** Class names whose namespace was deleted by a `deleted` tombstone. */
-  deleted: WorkersExportsReconciliationResultInputDeletedList;
+  deleted: ExportsReconciliationResultDeleted;
   /** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-  info: WorkersExportsReconciliationResultInputInfoList;
+  info: ExportsReconciliationResultInfo;
   /** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-  removableEntries: WorkersExportsReconciliationResultInputRemovableEntriesList;
+  removableEntries: ExportsReconciliationResultRemovableEntries;
   /** Applied `renamed` tombstones. */
-  renamed: WorkersExportsReconciliationResultInputRenamedList;
+  renamed: ExportsReconciliationResultRenamed;
   /** Phase-1 transfer hints recorded on the target side. */
-  transferPending: WorkersExportsReconciliationResultInputTransferPendingList;
+  transferPending: ExportsReconciliationResultTransferPending;
   /** Committed `transferred` tombstones (phase-2). */
-  transferred: WorkersExportsReconciliationResultInputTransferredList;
+  transferred: ExportsReconciliationResultTransferred;
   /** Class names whose provisioned namespace was mutated in place. */
-  updated: WorkersExportsReconciliationResultInputUpdatedList;
+  updated: ExportsReconciliationResultUpdated;
   /** Non-blocking warnings. See `exports_reconciliation_warning`. */
-  warnings: WorkersExportsReconciliationResultInputWarningsList;
+  warnings: ExportsReconciliationResultWarnings;
 }
-/** Resource limits enforced at runtime. */
-export interface CreateBetaWorkerVersionRequestLimits {
-  /** CPU time limit in milliseconds. */
-  cpuMs?: number | undefined;
-  /** Subrequest limit per request. */
-  subrequests?: number | undefined;
-}
-/** A list of classes to delete Durable Object namespaces from. */
-export type WorkersSingleStepMigrationsDeletedClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces from. */
-export type WorkersSingleStepMigrationsNewClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces with SQLite from. */
-export type WorkersSingleStepMigrationsNewSqliteClassesList = Array<string>;
-export interface WorkersSingleStepMigrationsRenamedClassesItem {
-  from?: string | undefined;
-  to?: string | undefined;
-}
-/** A list of classes with Durable Object namespaces that were renamed. */
-export type WorkersSingleStepMigrationsRenamedClassesList =
-  Array<WorkersSingleStepMigrationsRenamedClassesItem>;
-export interface WorkersSingleStepMigrationsTransferredClassesItem {
-  from?: string | undefined;
-  fromScript?: string | undefined;
-  to?: string | undefined;
-}
-/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-export type WorkersSingleStepMigrationsTransferredClassesList =
-  Array<WorkersSingleStepMigrationsTransferredClassesItem>;
-/** A single set of migrations to apply. */
-export interface WorkersSingleStepMigrations {
-  /** Tag to set as the latest migration tag. */
-  newTag?: string | undefined;
-  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
-  oldTag?: string | undefined;
-  /** A list of classes to delete Durable Object namespaces from. */
-  deletedClasses?: WorkersSingleStepMigrationsDeletedClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces from. */
-  newClasses?: WorkersSingleStepMigrationsNewClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces with SQLite from. */
-  newSqliteClasses?: WorkersSingleStepMigrationsNewSqliteClassesList | undefined;
-  /** A list of classes with Durable Object namespaces that were renamed. */
-  renamedClasses?: WorkersSingleStepMigrationsRenamedClassesList | undefined;
-  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-  transferredClasses?: WorkersSingleStepMigrationsTransferredClassesList | undefined;
-}
-/** A list of classes to delete Durable Object namespaces from. */
-export type WorkersMigrationStepDeletedClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces from. */
-export type WorkersMigrationStepNewClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces with SQLite from. */
-export type WorkersMigrationStepNewSqliteClassesList = Array<string>;
-export type WorkersMigrationStepRenamedClassesItem = WorkersSingleStepMigrationsRenamedClassesItem;
-/** A list of classes with Durable Object namespaces that were renamed. */
-export type WorkersMigrationStepRenamedClassesList =
-  Array<WorkersSingleStepMigrationsRenamedClassesItem>;
-export type WorkersMigrationStepTransferredClassesItem =
-  WorkersSingleStepMigrationsTransferredClassesItem;
-/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-export type WorkersMigrationStepTransferredClassesList =
-  Array<WorkersSingleStepMigrationsTransferredClassesItem>;
-export interface WorkersMigrationStep {
-  /** A list of classes to delete Durable Object namespaces from. */
-  deletedClasses?: WorkersMigrationStepDeletedClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces from. */
-  newClasses?: WorkersMigrationStepNewClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces with SQLite from. */
-  newSqliteClasses?: WorkersMigrationStepNewSqliteClassesList | undefined;
-  /** A list of classes with Durable Object namespaces that were renamed. */
-  renamedClasses?: WorkersMigrationStepRenamedClassesList | undefined;
-  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-  transferredClasses?: WorkersMigrationStepTransferredClassesList | undefined;
-}
-/** Migrations to apply in order. */
-export type WorkersMultipleStepMigrationsStepsList = Array<WorkersMigrationStep>;
-export interface WorkersMultipleStepMigrations {
-  /** Tag to set as the latest migration tag. */
-  newTag?: string | undefined;
-  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
-  oldTag?: string | undefined;
-  /** Migrations to apply in order. */
-  steps?: WorkersMultipleStepMigrationsStepsList | undefined;
-}
-/** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-export type CreateBetaWorkerVersionRequestMigrations =
-  | WorkersSingleStepMigrations
-  | WorkersMultipleStepMigrations;
-export interface CreateBetaWorkerVersionRequestModulesItem {
-  /** The base64-encoded module content. */
-  contentBase64: string;
-  /** The content type of the module. */
-  contentType: string;
-  /** The name of the module. */
-  name: string;
-}
-/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export type CreateBetaWorkerVersionRequestModulesList =
-  Array<CreateBetaWorkerVersionRequestModulesItem>;
-export interface CreateBetaWorkerVersionRequestPackageDependenciesItem {
-  /** The exact version that was resolved and installed by the package manager. */
-  installedVersion: string;
-  /** The npm package name. */
-  name: string;
-  /** The version constraint as written in package.json. */
-  packageJsonVersion: string;
-}
-/** The list of npm packages that were installed and used when this Worker version was built. */
-export type CreateBetaWorkerVersionRequestPackageDependenciesList =
-  Array<CreateBetaWorkerVersionRequestPackageDependenciesItem>;
-/** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type WorkersPlacementInfoNoStatusCase0Mode = "smart";
-export interface WorkersPlacementInfoNoStatusCase0 {
-  /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  mode: WorkersPlacementInfoNoStatusCase0Mode;
-}
-export type WorkersPlacementInfoNoStatusCase1 = WorkersPreviewsBaseConfigPlacementCase1;
-export type WorkersPlacementInfoNoStatusCase2 = WorkersPreviewsBaseConfigPlacementCase2;
-export type WorkersPlacementInfoNoStatusCase3 = WorkersPreviewsBaseConfigPlacementCase3;
-/** Targeted placement mode. */
-export type WorkersPlacementInfoNoStatusCase4Mode = "targeted";
-export interface WorkersPlacementInfoNoStatusCase4 {
-  /** Targeted placement mode. */
-  mode: WorkersPlacementInfoNoStatusCase4Mode;
-  /** Cloud region for targeted placement in format 'provider:region'. */
-  region: string;
-}
-/** Targeted placement mode. */
-export type WorkersPlacementInfoNoStatusCase5Mode = "targeted";
-export interface WorkersPlacementInfoNoStatusCase5 {
-  /** HTTP hostname for targeted placement. */
-  hostname: string;
-  /** Targeted placement mode. */
-  mode: WorkersPlacementInfoNoStatusCase5Mode;
-}
-/** Targeted placement mode. */
-export type WorkersPlacementInfoNoStatusCase6Mode = "targeted";
-export interface WorkersPlacementInfoNoStatusCase6 {
-  /** TCP host and port for targeted placement. */
-  host: string;
-  /** Targeted placement mode. */
-  mode: WorkersPlacementInfoNoStatusCase6Mode;
-}
-/** Targeted placement mode. */
-export type WorkersPlacementInfoNoStatusCase7Mode = "targeted";
-/** Array of placement targets (currently limited to single target). */
-export type WorkersPlacementInfoNoStatusCase7TargetList = Array<WorkersPlacementTarget>;
-export interface WorkersPlacementInfoNoStatusCase7 {
-  /** Targeted placement mode. */
-  mode: WorkersPlacementInfoNoStatusCase7Mode;
-  /** Array of placement targets (currently limited to single target). */
-  target: WorkersPlacementInfoNoStatusCase7TargetList;
-}
-/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-export type WorkersPlacementInfoNoStatus =
-  | WorkersPlacementInfoNoStatusCase0
-  | WorkersPreviewsBaseConfigPlacementCase1
-  | WorkersPreviewsBaseConfigPlacementCase2
-  | WorkersPreviewsBaseConfigPlacementCase3
-  | WorkersPlacementInfoNoStatusCase4
-  | WorkersPlacementInfoNoStatusCase5
-  | WorkersPlacementInfoNoStatusCase6
-  | WorkersPlacementInfoNoStatusCase7;
-/** Usage model for the version. */
-export type CreateBetaWorkerVersionRequestUsageModel = "standard" | "bundled" | "unbound";
-export interface CreateBetaWorkerVersionRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** If true, a deployment will be created that sends 100% of traffic to the new version. */
-  deploy?: boolean | undefined;
-  /** Metadata about the version. */
-  annotations?: CreateBetaWorkerVersionRequestAnnotations | undefined;
-  /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  assets?: CreateBetaWorkerVersionRequestAssets | undefined;
-  /** Bindings attached to the version, as an array of objects that each name themselves. A create or patch request can send `bindings` or `env`, and a read returns both. A request that sends both fails with error 10021. */
-  bindings?: WorkersBindings | undefined;
-  cacheOptions?: WorkersCacheOptions | undefined;
-  compatibilityDate?: string | undefined;
-  /** Enables or disables specific Workers runtime features, such as upcoming features or changes outside the `compatibility_date`. Responses list only the flags this version sets explicitly and exclude behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags. */
-  compatibilityFlags?: WorkersCompatibilityFlags | undefined;
-  containers?: WorkersContainers | undefined;
-  /** Bindings attached to the version, as a map from binding name to binding. Each value holds the same payload as the matching `bindings` entry, without `name`. Reads derive `env` from `bindings`, so the two fields always list the same bindings and `env` carries nothing extra. Reads omit secret values in both fields. A create or patch request can send `env` or `bindings`, and a request that sends both fails with error 10021. To copy a version, drop `env` from the read before sending it back, and use `inherit` bindings for secrets. In a patch, `env` entries merge one binding at a time: set an entry to `null` to remove that binding, while a `bindings` array replaces the whole set. */
-  env?: WorkersEnv | undefined;
-  /** Declarative exports for the version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
-  exports?: WorkersExportsConfigMap | undefined;
-  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResultInput | undefined;
-  /** Resource limits enforced at runtime. */
-  limits?: CreateBetaWorkerVersionRequestLimits | undefined;
-  /** The name of the main module in the `modules` array (e.g. the name of the module that exports a `fetch` handler). */
-  mainModule?: string | undefined;
-  /** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-  migrations?: CreateBetaWorkerVersionRequestMigrations | undefined;
-  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  modules?: CreateBetaWorkerVersionRequestModulesList | undefined;
-  /** The list of npm packages that were installed and used when this Worker version was built. */
-  packageDependencies?: CreateBetaWorkerVersionRequestPackageDependenciesList | undefined;
-  placement?: WorkersPlacementInfoNoStatus | undefined;
-  /** Usage model for the version. */
-  usageModel?: CreateBetaWorkerVersionRequestUsageModel | (string & {}) | undefined;
-}
-/** Metadata about the version. */
-export interface CreateBetaWorkerVersionResponseAnnotations {
-  /** Human-readable message about the version. Truncated to 1000 bytes if longer. */
-  workersMessage?: string | null | undefined;
-  /** User-provided identifier for the version. Maximum 100 bytes. */
-  workersTag?: string | null | undefined;
-  /** Operation that triggered the creation of the version. */
-  workersTriggeredBy?: string | null | undefined;
-}
-/** Determines the redirects and rewrites of requests for HTML content. */
-export type CreateBetaWorkerVersionResponseAssetsConfigHtmlHandling =
-  | "auto-trailing-slash"
-  | "force-trailing-slash"
-  | "drop-trailing-slash"
-  | "none";
-/** Determines the response when a request does not match a static asset, and there is no Worker script. */
-export type CreateBetaWorkerVersionResponseAssetsConfigNotFoundHandling =
-  | "none"
-  | "404-page"
-  | "single-page-application";
-/** Contains a list path rules to control routing to either the Worker or assets. Glob (*) and negative (!) rules are supported. Rules must start with either '/' or '!/'. At least one non-negative rule must be provided, and negative rules have higher precedence than non-negative rules. */
-export type CreateBetaWorkerVersionResponseAssetsConfigRunWorkerFirstCase0List = Array<string>;
-export type CreateBetaWorkerVersionResponseAssetsConfigRunWorkerFirst =
-  | CreateBetaWorkerVersionResponseAssetsConfigRunWorkerFirstCase0List
-  | boolean;
-/** Configuration for assets within a Worker. */
-export interface CreateBetaWorkerVersionResponseAssetsConfig {
-  /** The public URL path prefix under which assets are served. A null request value resets it to `/`; responses represent the root as `/`. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%. */
-  basePath?: string | null | undefined;
-  /** Determines the redirects and rewrites of requests for HTML content. */
-  htmlHandling?: CreateBetaWorkerVersionResponseAssetsConfigHtmlHandling | null | undefined;
-  /** Determines the response when a request does not match a static asset, and there is no Worker script. */
-  notFoundHandling?: CreateBetaWorkerVersionResponseAssetsConfigNotFoundHandling | null | undefined;
-  runWorkerFirst?: CreateBetaWorkerVersionResponseAssetsConfigRunWorkerFirst | null | undefined;
-}
-/** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export interface CreateBetaWorkerVersionResponseAssets {
-  /** Configuration for assets within a Worker. */
-  config?: CreateBetaWorkerVersionResponseAssetsConfig | null | undefined;
-  /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretTextOutputType = "secret_text";
-export interface WorkersBindingKindSecretTextOutput {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretTextOutputType;
-}
-/** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-export type WorkersBindingKindSecretKeyOutputFormat = "raw" | "pkcs8" | "spki" | "jwk";
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretKeyOutputType = "secret_key";
-export type WorkersBindingKindSecretKeyOutputUsagesItem =
-  | "encrypt"
-  | "decrypt"
-  | "sign"
-  | "verify"
-  | "deriveKey"
-  | "deriveBits"
-  | "wrapKey"
-  | "unwrapKey";
-/** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-export type WorkersBindingKindSecretKeyOutputUsagesList =
-  Array<WorkersBindingKindSecretKeyOutputUsagesItem>;
-export interface WorkersBindingKindSecretKeyOutput {
-  /** Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). */
-  algorithm: unknown;
-  /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-  format: WorkersBindingKindSecretKeyOutputFormat;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretKeyOutputType;
-  /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-  usages: WorkersBindingKindSecretKeyOutputUsagesList;
-}
-/** A binding to allow the Worker to communicate with resources. */
-export type WorkersBindingItemOutput =
-  | WorkersBindingKindAi
-  | WorkersBindingKindAiSearch
-  | WorkersBindingKindAiSearchNamespace
-  | WorkersBindingKindMessaging
-  | WorkersBindingKindAnalyticsEngine
-  | WorkersBindingKindArtifacts
-  | WorkersBindingKindAssets
-  | WorkersBindingKindBrowser
-  | WorkersBindingKindD1
-  | WorkersBindingKindDataBlob
-  | WorkersBindingKindDispatchNamespace
-  | WorkersBindingKindDurableObjectNamespace
-  | WorkersBindingKindHyperdrive
-  | WorkersBindingKindInherit
-  | WorkersBindingKindImages
-  | WorkersBindingKindJson
-  | WorkersBindingKindKvNamespace
-  | WorkersBindingKindMedia
-  | WorkersBindingKindMtlsCertificate
-  | WorkersBindingKindPlainText
-  | WorkersBindingKindPipelines
-  | WorkersBindingKindK2
-  | WorkersBindingKindQueue
-  | WorkersBindingKindRatelimit
-  | WorkersBindingKindR2Bucket
-  | WorkersBindingKindSecretTextOutput
-  | WorkersBindingKindSendEmail
-  | WorkersBindingKindService
-  | WorkersBindingKindTextBlob
-  | WorkersBindingKindVectorize
-  | WorkersBindingKindVersionMetadata
-  | WorkersBindingKindSecretsStoreSecret
-  | WorkersBindingKindFlagship
-  | WorkersBindingKindSecretKeyOutput
-  | WorkersBindingKindWorkflow
-  | WorkersBindingKindWasmModule
-  | WorkersBindingKindVpcService
-  | WorkersBindingKindVpcNetwork
-  | WorkersBindingKindWorkerLoader;
-/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
-export type WorkersBindingsOutput = Array<WorkersBindingItemOutput>;
-/** Tombstone that renames the namespace's class. */
-export type WorkersDurableObjectRenamedExportOutputState = "renamed";
-/** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectRenamedExportOutputType = "durable-object";
-/** A `renamed` tombstone: rewrites the provisioned namespace's class name from this map key to `renamed_to`. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `transferred_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectRenamedExportOutput {
-  /** Tombstone that renames the namespace's class. */
-  state: WorkersDurableObjectRenamedExportOutputState;
-  /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectRenamedExportOutputType;
-}
-/** Tombstone that transfers the namespace to another script. */
-export type WorkersDurableObjectTransferredExportOutputState = "transferred";
-/** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectTransferredExportOutputType = "durable-object";
-/** A `transferred` tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by `transferred_to`. The target must have already deployed a matching `expecting-transfer` entry. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `renamed_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectTransferredExportOutput {
-  /** Tombstone that transfers the namespace to another script. */
-  state: WorkersDurableObjectTransferredExportOutputState;
-  /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectTransferredExportOutputType;
-}
-/** Any Durable Object export entry (`type: durable-object`), across all lifecycle states. The optional `state` field selects the variant (default `created`); the tombstone states (`deleted`, `renamed`, `transferred`) and the live transfer target (`expecting-transfer`) are the alternatives. The server validates the exact per-state field combinations; fields not listed for a variant are rejected. */
-export type WorkersDurableObjectExportVariantsOutput =
-  | WorkersDurableObjectExport
-  | WorkersDurableObjectDeletedExport
-  | WorkersDurableObjectRenamedExportOutput
-  | WorkersDurableObjectTransferredExportOutput
-  | WorkersDurableObjectExpectingTransferExport;
-/** A single entry in the `exports` map, keyed by export name (a `WorkerEntrypoint` class name, a Durable Object class name, or `default` for the Worker's default export). The `type` discriminator selects the top-level shape: `worker` entrypoint entries may carry `cache` configuration, while `durable-object` entries are further refined by the optional `state` field (default `created`). Tombstone states (`deleted`, `renamed`, `transferred`) express destructive lifecycle operations declaratively; `expecting-transfer` is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. */
-export type WorkersExportConfigOutput =
-  | WorkersWorkerExport
-  | WorkersDurableObjectExportVariantsOutput;
-/** Declarative exports for the Worker, keyed by export name. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. Durable Object entries (`type: durable-object`) are also configured here and drive namespace reconciliation. At most 100 entries; class names are at most 128 characters. */
-export type WorkersExportsConfigMapOutput = {
-  [key: string]: WorkersExportConfigOutput | undefined;
-};
-/** Class names for which a new namespace was provisioned. */
-export type WorkersExportsReconciliationResultCreatedList = Array<string>;
-/** Class names whose namespace was deleted by a `deleted` tombstone. */
-export type WorkersExportsReconciliationResultDeletedList = Array<string>;
-/** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-export type WorkersExportsReconciliationResultInfoList = Array<WorkersExportsReconciliationInfo>;
-/** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-export type WorkersExportsReconciliationResultRemovableEntriesList = Array<string>;
-/** Applied `renamed` tombstones. */
-export type WorkersExportsReconciliationResultRenamedList =
-  Array<WorkersExportsReconciliationRename>;
-/** Phase-1 transfer hints recorded on the target side. */
-export type WorkersExportsReconciliationResultTransferPendingList =
-  Array<WorkersExportsReconciliationTransferPending>;
-/** Committed `transferred` tombstones (phase-2). */
-export type WorkersExportsReconciliationResultTransferredList =
-  Array<WorkersExportsReconciliationTransfer>;
-/** Class names whose provisioned namespace was mutated in place. */
-export type WorkersExportsReconciliationResultUpdatedList = Array<string>;
-/** Non-blocking warnings. See `exports_reconciliation_warning`. */
-export type WorkersExportsReconciliationResultWarningsList =
-  Array<WorkersExportsReconciliationWarning>;
-/** Summary of what the declarative exports reconciliation did on this upload. Present only on uploads that included an `exports` block. Reconciliation acts on Durable Object entries; `type: worker` entries in the same map do not participate. Every array is always present (possibly empty) so clients can iterate unconditionally. Clients should surface `warnings` prominently, render `info` at lower visibility, and use `removable_entries` as the "safe to delete from your config" hint. */
-export interface WorkersExportsReconciliationResult {
-  /** Class names for which a new namespace was provisioned. */
-  created: WorkersExportsReconciliationResultCreatedList;
-  /** Class names whose namespace was deleted by a `deleted` tombstone. */
-  deleted: WorkersExportsReconciliationResultDeletedList;
-  /** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-  info: WorkersExportsReconciliationResultInfoList;
-  /** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-  removableEntries: WorkersExportsReconciliationResultRemovableEntriesList;
-  /** Applied `renamed` tombstones. */
-  renamed: WorkersExportsReconciliationResultRenamedList;
-  /** Phase-1 transfer hints recorded on the target side. */
-  transferPending: WorkersExportsReconciliationResultTransferPendingList;
-  /** Committed `transferred` tombstones (phase-2). */
-  transferred: WorkersExportsReconciliationResultTransferredList;
-  /** Class names whose provisioned namespace was mutated in place. */
-  updated: WorkersExportsReconciliationResultUpdatedList;
-  /** Non-blocking warnings. See `exports_reconciliation_warning`. */
-  warnings: WorkersExportsReconciliationResultWarningsList;
-}
-/** Resource limits enforced at runtime. */
-export interface CreateBetaWorkerVersionResponseLimits {
-  /** CPU time limit in milliseconds. */
-  cpuMs?: number | null | undefined;
-  /** Subrequest limit per request. */
-  subrequests?: number | null | undefined;
-}
-/** A single set of migrations to apply. */
-export interface WorkersSingleStepMigrationsOutput {}
-export type WorkersMultipleStepMigrationsOutput = WorkersSingleStepMigrationsOutput;
-/** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-export type CreateBetaWorkerVersionResponseMigrations =
-  | WorkersSingleStepMigrationsOutput
-  | WorkersSingleStepMigrationsOutput;
-export type CreateBetaWorkerVersionResponseModulesItem = CreateBetaWorkerVersionRequestModulesItem;
-/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export type CreateBetaWorkerVersionResponseModulesList =
-  Array<CreateBetaWorkerVersionRequestModulesItem>;
-export type CreateBetaWorkerVersionResponsePackageDependenciesItem =
-  CreateBetaWorkerVersionRequestPackageDependenciesItem;
-/** The list of npm packages that were installed and used when this Worker version was built. */
-export type CreateBetaWorkerVersionResponsePackageDependenciesList =
-  Array<CreateBetaWorkerVersionRequestPackageDependenciesItem>;
-/** All routable URLs that always point to this version. Does not include alias URLs, since aliases can be updated to point to a different version. */
-export type CreateBetaWorkerVersionResponseUrlsList = Array<string>;
-/** Usage model for the version. */
-export type CreateBetaWorkerVersionResponseUsageModel = "standard" | "bundled" | "unbound";
-export interface CreateBetaWorkerVersionResponse {
-  /** Metadata about the version. */
-  annotations?: CreateBetaWorkerVersionResponseAnnotations | null | undefined;
-  /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  assets?: CreateBetaWorkerVersionResponseAssets | null | undefined;
-  /** Email of the user who created the version. */
-  authorEmail?: string | null | undefined;
-  /** Identifier of the user who created the version. */
-  authorId?: string | null | undefined;
-  /** Bindings attached to the version, as an array of objects that each name themselves. A create or patch request can send `bindings` or `env`, and a read returns both. A request that sends both fails with error 10021. */
-  bindings?: WorkersBindingsOutput | null | undefined;
-  cacheOptions?: WorkersCacheOptions | null | undefined;
-  compatibilityDate?: string | null | undefined;
-  /** Enables or disables specific Workers runtime features, such as upcoming features or changes outside the `compatibility_date`. Responses list only the flags this version sets explicitly and exclude behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags. */
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
-  containers?: WorkersContainers | null | undefined;
-  /** When the version was created. */
-  createdOn: string;
-  /** Bindings attached to the version, as a map from binding name to binding. Each value holds the same payload as the matching `bindings` entry, without `name`. Reads derive `env` from `bindings`, so the two fields always list the same bindings and `env` carries nothing extra. Reads omit secret values in both fields. A create or patch request can send `env` or `bindings`, and a request that sends both fails with error 10021. To copy a version, drop `env` from the read before sending it back, and use `inherit` bindings for secrets. In a patch, `env` entries merge one binding at a time: set an entry to `null` to remove that binding, while a `bindings` array replaces the whole set. */
-  env?: WorkersEnv | null | undefined;
-  /** Declarative exports for the version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
-  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResult | null | undefined;
-  /** Version identifier. */
-  id: string;
-  /** Resource limits enforced at runtime. */
-  limits?: CreateBetaWorkerVersionResponseLimits | null | undefined;
-  /** The name of the main module in the `modules` array (e.g. the name of the module that exports a `fetch` handler). */
-  mainModule?: string | null | undefined;
-  /** Durable Object migration tag. Set when the version is deployed. Omitted if the version has not been deployed or the Worker does not use Durable Objects. */
-  migrationTag?: string | null | undefined;
-  /** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-  migrations?: CreateBetaWorkerVersionResponseMigrations | null | undefined;
-  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  modules?: CreateBetaWorkerVersionResponseModulesList | null | undefined;
-  /** The integer version number, starting from one. */
-  number: number;
-  /** The list of npm packages that were installed and used when this Worker version was built. */
-  packageDependencies?: CreateBetaWorkerVersionResponsePackageDependenciesList | null | undefined;
-  placement?: WorkersPlacementInfoNoStatus | null | undefined;
-  /** The client used to create the version. */
-  source?: string | null | undefined;
-  /** Time in milliseconds spent on [Worker startup](https://developers.cloudflare.com/workers/platform/limits/#worker-startup-time). */
-  startupTimeMs?: number | null | undefined;
-  /** All routable URLs that always point to this version. Does not include alias URLs, since aliases can be updated to point to a different version. */
-  urls: CreateBetaWorkerVersionResponseUrlsList;
-  /** Usage model for the version. */
-  usageModel?: CreateBetaWorkerVersionResponseUsageModel | null | undefined;
-}
-export interface DeleteBetaWorkerRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** If true, delete the Worker even when other Workers still reference it. Service bindings in those Workers may be left broken. Durable Object namespaces implemented by the deleted Worker are deleted even if other Workers reference them. */
-  force?: boolean | undefined;
-}
-export interface WorkersMessagesItemSource {
-  pointer?: string | null | undefined;
-}
-export interface WorkersMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: WorkersMessagesItemSource | null | undefined;
-}
-export type WorkersMessages = Array<WorkersMessagesItem>;
-export interface WorkersApiResponseCommon {
-  errors: WorkersMessages;
-  messages: WorkersMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
-export interface DeleteBetaWorkerVersionRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** Identifier for the version, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to operate on the most recently created version. */
-  versionId: string;
-}
-export interface DeletePreviewsDeploymentRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
-  previewId: string;
-  /** Identifier for the deployment, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to operate on the most recently created deployment. */
-  deploymentId: string;
-}
-/** Metadata about the deployment. */
-export interface EditPreviewsDeploymentRequestAnnotations {
-  /** Full commit SHA associated with the deployment, detected from the CI environment. Maximum 64 bytes. */
-  workersCommitSha?: string | undefined;
-  /** Human-readable message about the deployment. Truncated to 1000 bytes if longer. */
-  workersMessage?: string | undefined;
-  /** Number of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 20 bytes. */
-  workersPullRequestNumber?: string | undefined;
-  /** Title of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
-  workersPullRequestTitle?: string | undefined;
-  /** URL of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
-  workersPullRequestUrl?: string | undefined;
-  /** URL of the source repository the deployment was built from, detected from the CI environment. Maximum 512 bytes. */
-  workersRepositoryUrl?: string | undefined;
-  /** User-provided identifier for the deployment. Maximum 100 bytes. */
-  workersTag?: string | undefined;
-}
-/** Determines the redirects and rewrites of requests for HTML content. */
-export type WorkersAssetsConfigHtmlHandling =
-  | "auto-trailing-slash"
-  | "force-trailing-slash"
-  | "drop-trailing-slash"
-  | "none";
-/** Determines the response when a request does not match a static asset, and there is no Worker script. */
-export type WorkersAssetsConfigNotFoundHandling = "none" | "404-page" | "single-page-application";
-/** Contains a list path rules to control routing to either the Worker or assets. Glob (*) and negative (!) rules are supported. Rules must start with either '/' or '!/'. At least one non-negative rule must be provided, and negative rules have higher precedence than non-negative rules. */
-export type WorkersAssetsConfigRunWorkerFirstCase0List = Array<string>;
-export type WorkersAssetsConfigRunWorkerFirst =
-  | WorkersAssetsConfigRunWorkerFirstCase0List
-  | boolean;
-/** Configuration for assets within a Worker. */
-export interface WorkersAssetsConfig {
-  /** The public URL path prefix under which assets are served. A null request value resets it to `/`; responses represent the root as `/`. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%. */
-  basePath?: string | null | undefined;
-  /** Determines the redirects and rewrites of requests for HTML content. */
-  htmlHandling?: WorkersAssetsConfigHtmlHandling | (string & {}) | null | undefined;
-  /** Determines the response when a request does not match a static asset, and there is no Worker script. */
-  notFoundHandling?: WorkersAssetsConfigNotFoundHandling | (string & {}) | null | undefined;
-  runWorkerFirst?: WorkersAssetsConfigRunWorkerFirst | null | undefined;
-}
-/** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export interface WorkersAssets {
-  /** Configuration for assets within a Worker. */
-  config?: WorkersAssetsConfig | null | undefined;
-  /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
-}
-/** Resource limits enforced at runtime. */
-export type EditPreviewsDeploymentRequestLimits = CreateBetaWorkerVersionRequestLimits;
-/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
-export type EditPreviewsDeploymentRequestMigrations =
-  | WorkersSingleStepMigrations
-  | WorkersMultipleStepMigrations;
-/** Usage model for the deployment. */
-export type EditPreviewsDeploymentRequestUsageModel = "standard" | "bundled" | "unbound";
-export type EditPreviewsDeploymentRequestModulesItem = CreateBetaWorkerVersionRequestModulesItem;
-/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
-export type EditPreviewsDeploymentRequestModulesList =
-  Array<CreateBetaWorkerVersionRequestModulesItem>;
-export interface EditPreviewsDeploymentRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
-  previewId: string;
-  /** Metadata about the deployment. */
-  annotations?: EditPreviewsDeploymentRequestAnnotations | undefined;
-  assets?: WorkersAssets | undefined;
-  /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
-  bindings?: WorkersBindings | undefined;
-  cacheOptions?: WorkersCacheOptions | undefined;
-  compatibilityDate?: string | undefined;
-  compatibilityFlags?: WorkersCompatibilityFlags | undefined;
-  containers?: WorkersContainers | undefined;
-  /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
-  env?: WorkersEnv | undefined;
-  /** Declarative exports for the deployment, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
-  exports?: WorkersExportsConfigMap | undefined;
-  /** Resource limits enforced at runtime. */
-  limits?: CreateBetaWorkerVersionRequestLimits | undefined;
-  /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
-  mainModule?: string | undefined;
-  /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
-  migrations?: EditPreviewsDeploymentRequestMigrations | undefined;
-  placement?: WorkersPlacementInfoNoStatus | undefined;
-  /** Usage model for the deployment. */
-  usageModel?: EditPreviewsDeploymentRequestUsageModel | (string & {}) | undefined;
-  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
-  modules?: EditPreviewsDeploymentRequestModulesList | undefined;
-}
-/** Metadata about the deployment. */
-export interface EditPreviewsDeploymentResponseAnnotations {
-  /** Full commit SHA associated with the deployment, detected from the CI environment. Maximum 64 bytes. */
-  workersCommitSha?: string | null | undefined;
-  /** Human-readable message about the deployment. Truncated to 1000 bytes if longer. */
-  workersMessage?: string | null | undefined;
-  /** Number of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 20 bytes. */
-  workersPullRequestNumber?: string | null | undefined;
-  /** Title of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
-  workersPullRequestTitle?: string | null | undefined;
-  /** URL of the pull or merge request associated with the deployment, detected from the CI environment. Maximum 512 bytes. */
-  workersPullRequestUrl?: string | null | undefined;
-  /** URL of the source repository the deployment was built from, detected from the CI environment. Maximum 512 bytes. */
-  workersRepositoryUrl?: string | null | undefined;
-  /** User-provided identifier for the deployment. Maximum 100 bytes. */
-  workersTag?: string | null | undefined;
-  /** Operation that triggered the creation of the deployment. */
-  workersTriggeredBy?: string | null | undefined;
-}
-/** Resource limits enforced at runtime. */
-export type EditPreviewsDeploymentResponseLimits = CreateBetaWorkerVersionResponseLimits;
-/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
-export type EditPreviewsDeploymentResponseMigrations =
-  | WorkersSingleStepMigrationsOutput
-  | WorkersSingleStepMigrationsOutput;
-/** Usage model for the deployment. */
-export type EditPreviewsDeploymentResponseUsageModel = "standard" | "bundled" | "unbound";
-export type EditPreviewsDeploymentResponseModulesItem = CreateBetaWorkerVersionRequestModulesItem;
-/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
-export type EditPreviewsDeploymentResponseModulesList =
-  Array<CreateBetaWorkerVersionRequestModulesItem>;
 /** All routable URLs that always point to this deployment. */
-export type EditPreviewsDeploymentResponseUrlsList = Array<string>;
-export interface EditPreviewsDeploymentResponse {
+export type CreatePreviewDeploymentResponseUrls = Array<string>;
+export interface CreatePreviewDeploymentResponse {
   /** Metadata about the deployment. */
-  annotations?: EditPreviewsDeploymentResponseAnnotations | null | undefined;
+  annotations?: CreatePreviewDeploymentResponseAnnotations | null | undefined;
+  /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
   assets?: WorkersAssets | null | undefined;
   /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
   bindings?: WorkersBindingsOutput | null | undefined;
-  cacheOptions?: WorkersCacheOptions | null | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
   compatibilityDate?: string | null | undefined;
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | null | undefined;
+  /** List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script. */
   containers?: WorkersContainers | null | undefined;
   /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
   env?: WorkersEnv | null | undefined;
   /** Declarative exports for the deployment, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
+  exports?: ExportsConfigMapOutput | null | undefined;
   /** Resource limits enforced at runtime. */
-  limits?: CreateBetaWorkerVersionResponseLimits | null | undefined;
+  limits?: CreatePreviewDeploymentResponseLimits | null | undefined;
   /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
   mainModule?: string | null | undefined;
   /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
-  migrations?: EditPreviewsDeploymentResponseMigrations | null | undefined;
-  placement?: WorkersPlacementInfoNoStatus | null | undefined;
+  migrations?: CreatePreviewDeploymentResponseMigrations | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: PlacementInfoNoStatus | null | undefined;
   /** Usage model for the deployment. */
-  usageModel?: EditPreviewsDeploymentResponseUsageModel | null | undefined;
+  usageModel?: CreatePreviewDeploymentResponseUsageModel | null | undefined;
   /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
-  modules?: EditPreviewsDeploymentResponseModulesList | null | undefined;
+  modules?: CreatePreviewDeploymentResponseModules | null | undefined;
   /** Email of the user who created the deployment. May be empty for deployments created using an API token. */
   authorEmail: string;
   /** Identifier of the user who created the deployment. */
@@ -2124,7 +1582,7 @@ export interface EditPreviewsDeploymentResponse {
   /** When the deployment was created. */
   createdOn: string;
   /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResult | null | undefined;
+  exportsReconciliation?: ExportsReconciliationResult | null | undefined;
   /** Deployment identifier. */
   id: string;
   /** Durable Object migration tag. Omitted if the Preview does not use Durable Objects. */
@@ -2136,532 +1594,622 @@ export interface EditPreviewsDeploymentResponse {
   /** Time in milliseconds spent on Worker startup. */
   startupTimeMs?: number | null | undefined;
   /** All routable URLs that always point to this deployment. */
-  urls: EditPreviewsDeploymentResponseUrlsList;
+  urls: CreatePreviewDeploymentResponseUrls;
 }
-export interface GetBetaWorkerRequest {
+export type CreatePreviewDeploymentProfileRequestProfileType = "cpu" | "heap";
+export interface CreatePreviewDeploymentProfileRequest {
   /** Identifier. */
   accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
+  /** Identifies the Worker by ID or name. */
   workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
+  /** Identifier for the deployment, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to select the most recently created deployment. */
+  deploymentId: string;
+  /** Identifies the exact Durable Object actor to profile. Must be specified together with namespace_id. The actor must currently be active and running the requested version. */
+  actorId?: string | undefined;
+  /** Profile duration in milliseconds. */
+  durationMs: number;
+  /** Identifies the Durable Object namespace containing the actor to profile. Must be specified together with actor_id. */
+  namespaceId?: string | undefined;
+  profileType?: CreatePreviewDeploymentProfileRequestProfileType | (string & {}) | undefined;
 }
-/** Real-time Issues settings for the Worker. */
-export type GetBetaWorkerResponseObservabilityIssues = WorkersObservabilityIssues;
-/** A list of destinations where logs will be exported to. */
-export type GetBetaWorkerResponseObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface GetBetaWorkerResponseObservabilityLogs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: GetBetaWorkerResponseObservabilityLogsDestinationsList | null | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs?: boolean | null | undefined;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
+export interface CreatePreviewDeploymentProfileResponse {
+  result?: string | File | Blob | undefined;
 }
-/** A list of destinations where traces will be exported to. */
-export type GetBetaWorkerResponseObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type GetBetaWorkerResponseObservabilityTracesPropagationPolicy = "authenticated" | "accept";
-/** Trace settings for the Worker. */
-export interface GetBetaWorkerResponseObservabilityTraces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: GetBetaWorkerResponseObservabilityTracesDestinationsList | null | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?: GetBetaWorkerResponseObservabilityTracesPropagationPolicy | null | undefined;
-}
-/** Observability settings for the Worker. */
-export interface GetBetaWorkerResponseObservability {
-  /** Whether observability is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: WorkersObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: GetBetaWorkerResponseObservabilityLogs | null | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | null | undefined;
-  /** Trace settings for the Worker. */
-  traces?: GetBetaWorkerResponseObservabilityTraces | null | undefined;
-}
-export type GetBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem =
-  CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem;
-/** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-export type GetBetaWorkerResponseReferencesDispatchNamespaceOutboundsList =
-  Array<CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem>;
-export type GetBetaWorkerResponseReferencesDomainsItem =
-  CreateBetaWorkerResponseReferencesDomainsItem;
-/** Custom domains connected to the Worker. */
-export type GetBetaWorkerResponseReferencesDomainsList =
-  Array<CreateBetaWorkerResponseReferencesDomainsItem>;
-export type GetBetaWorkerResponseReferencesDurableObjectsItem =
-  CreateBetaWorkerResponseReferencesDurableObjectsItem;
-/** Other Workers that reference Durable Object classes implemented by the Worker. */
-export type GetBetaWorkerResponseReferencesDurableObjectsList =
-  Array<CreateBetaWorkerResponseReferencesDurableObjectsItem>;
-export type GetBetaWorkerResponseReferencesQueuesItem =
-  CreateBetaWorkerResponseReferencesQueuesItem;
-/** Queues that send messages to the Worker. */
-export type GetBetaWorkerResponseReferencesQueuesList =
-  Array<CreateBetaWorkerResponseReferencesQueuesItem>;
-export type GetBetaWorkerResponseReferencesWorkersItem =
-  CreateBetaWorkerResponseReferencesWorkersItem;
-/** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-export type GetBetaWorkerResponseReferencesWorkersList =
-  Array<CreateBetaWorkerResponseReferencesWorkersItem>;
-/** Other resources that reference the Worker and depend on it existing. */
-export interface GetBetaWorkerResponseReferences {
-  /** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-  dispatchNamespaceOutbounds: GetBetaWorkerResponseReferencesDispatchNamespaceOutboundsList;
-  /** Custom domains connected to the Worker. */
-  domains: GetBetaWorkerResponseReferencesDomainsList;
-  /** Other Workers that reference Durable Object classes implemented by the Worker. */
-  durableObjects: GetBetaWorkerResponseReferencesDurableObjectsList;
-  /** Queues that send messages to the Worker. */
-  queues: GetBetaWorkerResponseReferencesQueuesList;
-  /** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-  workers: GetBetaWorkerResponseReferencesWorkersList;
-}
-/** Subdomain settings for the Worker. */
-export type GetBetaWorkerResponseSubdomain = CreateBetaWorkerResponseSubdomain;
-/** Tags associated with the Worker. */
-export type GetBetaWorkerResponseTagsList = Array<string>;
-export type GetBetaWorkerResponseTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type GetBetaWorkerResponseTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface GetBetaWorkerResponse {
-  /** When the Worker was created. */
-  createdOn: string;
-  /** When the Worker's most recent deployment was created. `null` if the Worker has never been deployed. */
-  deployedOn?: string | null | undefined;
-  /** Immutable ID of the Worker. */
-  id: string;
-  /** Whether logpush is enabled for the Worker. */
-  logpush: boolean;
-  /** Name of the Worker. */
-  name: string;
-  /** Observability settings for the Worker. */
-  observability: GetBetaWorkerResponseObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | null | undefined;
-  /** Other resources that reference the Worker and depend on it existing. */
-  references: GetBetaWorkerResponseReferences;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerResponseSubdomain;
-  /** Tags associated with the Worker. */
-  tags: GetBetaWorkerResponseTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: GetBetaWorkerResponseTailConsumersList;
-  /** When the Worker was most recently updated. */
-  updatedOn: string;
-}
-/** Optional properties to include in the response. `modules` includes the `modules` property, which contains code and may add several megabytes to the response size. `modules,sourcemaps` also includes the version's source maps in `modules`. */
-export type GetBetaWorkerVersionRequestInclude = "modules" | "modules,sourcemaps";
-export interface GetBetaWorkerVersionRequest {
+export type CreateVersionProfileRequestProfileType = "cpu" | "heap";
+export interface CreateVersionProfileRequest {
   /** Identifier. */
   accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
+  /** Identifies the Worker by ID or name. */
   workerId: string;
-  /** Identifier for the version, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to operate on the most recently created version. */
+  /** Identifies the version by UUID or UUID prefix with a minimum length of eight characters. Use "latest" to select the most recently created version, which may not be deployed. Use "latest-deployed" to profile a version in the active deployment. Versions are tried in order of traffic share until one has a loaded isolate. */
   versionId: string;
-  /** Optional properties to include in the response. `modules` includes the `modules` property, which contains code and may add several megabytes to the response size. `modules,sourcemaps` also includes the version's source maps in `modules`. */
-  include?: GetBetaWorkerVersionRequestInclude | (string & {}) | undefined;
+  /** Identifies the exact Durable Object actor to profile. Must be specified together with namespace_id. The actor must currently be active and running the requested version. */
+  actorId?: string | undefined;
+  /** Profile duration in milliseconds. */
+  durationMs: number;
+  /** Identifies the Durable Object namespace containing the actor to profile. Must be specified together with actor_id. */
+  namespaceId?: string | undefined;
+  profileType?: CreateVersionProfileRequestProfileType | (string & {}) | undefined;
 }
-/** Metadata about the version. */
-export type GetBetaWorkerVersionResponseAnnotations = CreateBetaWorkerVersionResponseAnnotations;
-/** Determines the redirects and rewrites of requests for HTML content. */
-export type GetBetaWorkerVersionResponseAssetsConfigHtmlHandling =
-  | "auto-trailing-slash"
-  | "force-trailing-slash"
-  | "drop-trailing-slash"
-  | "none";
-/** Determines the response when a request does not match a static asset, and there is no Worker script. */
-export type GetBetaWorkerVersionResponseAssetsConfigNotFoundHandling =
-  | "none"
-  | "404-page"
-  | "single-page-application";
-/** Contains a list path rules to control routing to either the Worker or assets. Glob (*) and negative (!) rules are supported. Rules must start with either '/' or '!/'. At least one non-negative rule must be provided, and negative rules have higher precedence than non-negative rules. */
-export type GetBetaWorkerVersionResponseAssetsConfigRunWorkerFirstCase0List = Array<string>;
-export type GetBetaWorkerVersionResponseAssetsConfigRunWorkerFirst =
-  | GetBetaWorkerVersionResponseAssetsConfigRunWorkerFirstCase0List
-  | boolean;
-/** Configuration for assets within a Worker. */
-export interface GetBetaWorkerVersionResponseAssetsConfig {
-  /** The public URL path prefix under which assets are served. A null request value resets it to `/`; responses represent the root as `/`. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%. */
-  basePath?: string | null | undefined;
-  /** Determines the redirects and rewrites of requests for HTML content. */
-  htmlHandling?: GetBetaWorkerVersionResponseAssetsConfigHtmlHandling | null | undefined;
-  /** Determines the response when a request does not match a static asset, and there is no Worker script. */
-  notFoundHandling?: GetBetaWorkerVersionResponseAssetsConfigNotFoundHandling | null | undefined;
-  runWorkerFirst?: GetBetaWorkerVersionResponseAssetsConfigRunWorkerFirst | null | undefined;
+export interface CreateVersionProfileResponse {
+  result?: string | File | Blob | undefined;
 }
-/** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export interface GetBetaWorkerVersionResponseAssets {
-  /** Configuration for assets within a Worker. */
-  config?: GetBetaWorkerVersionResponseAssetsConfig | null | undefined;
-  /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
-}
-/** Resource limits enforced at runtime. */
-export type GetBetaWorkerVersionResponseLimits = CreateBetaWorkerVersionResponseLimits;
-/** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-export type GetBetaWorkerVersionResponseMigrations =
-  | WorkersSingleStepMigrationsOutput
-  | WorkersSingleStepMigrationsOutput;
-export type GetBetaWorkerVersionResponseModulesItem = CreateBetaWorkerVersionRequestModulesItem;
-/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export type GetBetaWorkerVersionResponseModulesList =
-  Array<CreateBetaWorkerVersionRequestModulesItem>;
-export type GetBetaWorkerVersionResponsePackageDependenciesItem =
-  CreateBetaWorkerVersionRequestPackageDependenciesItem;
-/** The list of npm packages that were installed and used when this Worker version was built. */
-export type GetBetaWorkerVersionResponsePackageDependenciesList =
-  Array<CreateBetaWorkerVersionRequestPackageDependenciesItem>;
-/** All routable URLs that always point to this version. Does not include alias URLs, since aliases can be updated to point to a different version. */
-export type GetBetaWorkerVersionResponseUrlsList = Array<string>;
-/** Usage model for the version. */
-export type GetBetaWorkerVersionResponseUsageModel = "standard" | "bundled" | "unbound";
-export interface GetBetaWorkerVersionResponse {
-  /** Metadata about the version. */
-  annotations?: CreateBetaWorkerVersionResponseAnnotations | null | undefined;
-  /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  assets?: GetBetaWorkerVersionResponseAssets | null | undefined;
-  /** Email of the user who created the version. */
-  authorEmail?: string | null | undefined;
-  /** Identifier of the user who created the version. */
-  authorId?: string | null | undefined;
-  /** Bindings attached to the version, as an array of objects that each name themselves. A create or patch request can send `bindings` or `env`, and a read returns both. A request that sends both fails with error 10021. */
-  bindings?: WorkersBindingsOutput | null | undefined;
-  cacheOptions?: WorkersCacheOptions | null | undefined;
-  compatibilityDate?: string | null | undefined;
-  /** Enables or disables specific Workers runtime features, such as upcoming features or changes outside the `compatibility_date`. Responses list only the flags this version sets explicitly and exclude behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags. */
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
-  containers?: WorkersContainers | null | undefined;
-  /** When the version was created. */
-  createdOn: string;
-  /** Bindings attached to the version, as a map from binding name to binding. Each value holds the same payload as the matching `bindings` entry, without `name`. Reads derive `env` from `bindings`, so the two fields always list the same bindings and `env` carries nothing extra. Reads omit secret values in both fields. A create or patch request can send `env` or `bindings`, and a request that sends both fails with error 10021. To copy a version, drop `env` from the read before sending it back, and use `inherit` bindings for secrets. In a patch, `env` entries merge one binding at a time: set an entry to `null` to remove that binding, while a `bindings` array replaces the whole set. */
-  env?: WorkersEnv | null | undefined;
-  /** Declarative exports for the version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
-  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResult | null | undefined;
-  /** Version identifier. */
-  id: string;
-  /** Resource limits enforced at runtime. */
-  limits?: CreateBetaWorkerVersionResponseLimits | null | undefined;
-  /** The name of the main module in the `modules` array (e.g. the name of the module that exports a `fetch` handler). */
-  mainModule?: string | null | undefined;
-  /** Durable Object migration tag. Set when the version is deployed. Omitted if the version has not been deployed or the Worker does not use Durable Objects. */
-  migrationTag?: string | null | undefined;
-  /** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-  migrations?: GetBetaWorkerVersionResponseMigrations | null | undefined;
-  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  modules?: GetBetaWorkerVersionResponseModulesList | null | undefined;
-  /** The integer version number, starting from one. */
-  number: number;
-  /** The list of npm packages that were installed and used when this Worker version was built. */
-  packageDependencies?: GetBetaWorkerVersionResponsePackageDependenciesList | null | undefined;
-  placement?: WorkersPlacementInfoNoStatus | null | undefined;
-  /** The client used to create the version. */
-  source?: string | null | undefined;
-  /** Time in milliseconds spent on [Worker startup](https://developers.cloudflare.com/workers/platform/limits/#worker-startup-time). */
-  startupTimeMs?: number | null | undefined;
-  /** All routable URLs that always point to this version. Does not include alias URLs, since aliases can be updated to point to a different version. */
-  urls: GetBetaWorkerVersionResponseUrlsList;
-  /** Usage model for the version. */
-  usageModel?: GetBetaWorkerVersionResponseUsageModel | null | undefined;
-}
-export interface GetUsageLimitRequest {
-  /** Your Cloudflare account ID. */
-  accountId: string;
-}
-/** The unit the daily limit is counted in. */
-export type GetUsageLimitResponseLimitUnit = "events" | "bytes";
-/** The plan's daily limit. */
-export interface GetUsageLimitResponseLimit {
-  /** The plan's daily limit, in events or bytes as given by unit, counted from 00:00 UTC. */
-  daily: number;
-  /** The unit the daily limit is counted in. */
-  unit: GetUsageLimitResponseLimitUnit;
-}
-/** free: the account has no Workers Paid or Enterprise plan. paid: it has one of them. */
-export type GetUsageLimitResponsePlan = "free" | "paid";
-/** Whether telemetry is being dropped, and why. More values may be added; treat unknown values like normal. - normal: every event is kept. - limited: the account passed its daily limit and keeps only sample_rate of its events. A free account keeps none until resets_at; a paid one keeps about 10 events a second and is brought back in stages after 00:00 UTC. - restricted: the account keeps only sample_rate of its events for another reason. Contact support. */
-export type GetUsageLimitResponseStatus = "normal" | "limited" | "restricted";
-export interface GetUsageLimitResponse {
-  /** The plan's daily limit. */
-  limit: GetUsageLimitResponseLimit;
-  /** free: the account has no Workers Paid or Enterprise plan. paid: it has one of them. */
-  plan: GetUsageLimitResponsePlan;
-  /** When a limited free account starts keeping events again, at the daily limit reset. null otherwise, including for paid accounts, which are brought back in stages. */
-  resetsAt: string | null;
-  /** Share of the account's events being kept, from 0 to 1. */
-  sampleRate: number;
-  /** Whether telemetry is being dropped, and why. More values may be added; treat unknown values like normal. - normal: every event is kept. - limited: the account passed its daily limit and keeps only sample_rate of its events. A free account keeps none until resets_at; a paid one keeps about 10 events a second and is brought back in stages after 00:00 UTC. - restricted: the account keeps only sample_rate of its events for another reason. Contact support. */
-  status: GetUsageLimitResponseStatus;
-}
-export type ListBetaWorkersRequestOrderBy = "deployed_on" | "updated_on" | "created_on" | "name";
-export type ListBetaWorkersRequestOrder = "asc" | "desc";
-export interface ListBetaWorkersRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Current page. */
-  page?: number | undefined;
-  /** Items per-page. */
-  perPage?: number | undefined;
-  /** Property to sort results by. */
-  orderBy?: ListBetaWorkersRequestOrderBy | (string & {}) | undefined;
-  /** Sort direction. */
-  order?: ListBetaWorkersRequestOrder | (string & {}) | undefined;
-}
-/** Real-time Issues settings for the Worker. */
-export type WorkersWorkerObservabilityIssues = WorkersObservabilityIssues;
-/** A list of destinations where logs will be exported to. */
-export type WorkersWorkerObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface WorkersWorkerObservabilityLogs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: WorkersWorkerObservabilityLogsDestinationsList | null | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs?: boolean | null | undefined;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-}
-/** A list of destinations where traces will be exported to. */
-export type WorkersWorkerObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type WorkersWorkerObservabilityTracesPropagationPolicy = "authenticated" | "accept";
-/** Trace settings for the Worker. */
-export interface WorkersWorkerObservabilityTraces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: WorkersWorkerObservabilityTracesDestinationsList | null | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?: WorkersWorkerObservabilityTracesPropagationPolicy | null | undefined;
-}
-/** Observability settings for the Worker. */
-export interface WorkersWorkerObservability {
-  /** Whether observability is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: WorkersObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: WorkersWorkerObservabilityLogs | null | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | null | undefined;
-  /** Trace settings for the Worker. */
-  traces?: WorkersWorkerObservabilityTraces | null | undefined;
-}
-export type WorkersWorkerReferencesDispatchNamespaceOutboundsItem =
-  CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem;
-/** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-export type WorkersWorkerReferencesDispatchNamespaceOutboundsList =
-  Array<CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem>;
-export type WorkersWorkerReferencesDomainsItem = CreateBetaWorkerResponseReferencesDomainsItem;
-/** Custom domains connected to the Worker. */
-export type WorkersWorkerReferencesDomainsList =
-  Array<CreateBetaWorkerResponseReferencesDomainsItem>;
-export type WorkersWorkerReferencesDurableObjectsItem =
-  CreateBetaWorkerResponseReferencesDurableObjectsItem;
-/** Other Workers that reference Durable Object classes implemented by the Worker. */
-export type WorkersWorkerReferencesDurableObjectsList =
-  Array<CreateBetaWorkerResponseReferencesDurableObjectsItem>;
-export type WorkersWorkerReferencesQueuesItem = CreateBetaWorkerResponseReferencesQueuesItem;
-/** Queues that send messages to the Worker. */
-export type WorkersWorkerReferencesQueuesList = Array<CreateBetaWorkerResponseReferencesQueuesItem>;
-export type WorkersWorkerReferencesWorkersItem = CreateBetaWorkerResponseReferencesWorkersItem;
-/** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-export type WorkersWorkerReferencesWorkersList =
-  Array<CreateBetaWorkerResponseReferencesWorkersItem>;
-/** Other resources that reference the Worker and depend on it existing. */
-export interface WorkersWorkerReferences {
-  /** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-  dispatchNamespaceOutbounds: WorkersWorkerReferencesDispatchNamespaceOutboundsList;
-  /** Custom domains connected to the Worker. */
-  domains: WorkersWorkerReferencesDomainsList;
-  /** Other Workers that reference Durable Object classes implemented by the Worker. */
-  durableObjects: WorkersWorkerReferencesDurableObjectsList;
-  /** Queues that send messages to the Worker. */
-  queues: WorkersWorkerReferencesQueuesList;
-  /** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-  workers: WorkersWorkerReferencesWorkersList;
-}
-/** Subdomain settings for the Worker. */
-export type WorkersWorkerSubdomain = CreateBetaWorkerResponseSubdomain;
-/** Tags associated with the Worker. */
-export type WorkersWorkerTagsList = Array<string>;
-export type WorkersWorkerTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type WorkersWorkerTailConsumersList = Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface WorkersWorker {
-  /** When the Worker was created. */
-  createdOn: string;
-  /** When the Worker's most recent deployment was created. `null` if the Worker has never been deployed. */
-  deployedOn?: string | null | undefined;
-  /** Immutable ID of the Worker. */
-  id: string;
-  /** Whether logpush is enabled for the Worker. */
-  logpush: boolean;
-  /** Name of the Worker. */
-  name: string;
-  /** Observability settings for the Worker. */
-  observability: WorkersWorkerObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | null | undefined;
-  /** Other resources that reference the Worker and depend on it existing. */
-  references: WorkersWorkerReferences;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerResponseSubdomain;
-  /** Tags associated with the Worker. */
-  tags: WorkersWorkerTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: WorkersWorkerTailConsumersList;
-  /** When the Worker was most recently updated. */
-  updatedOn: string;
-}
-export type ListBetaWorkersResponseBodyList = Array<WorkersWorker>;
-export interface ListBetaWorkersResponse {
-  result: ListBetaWorkersResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListBetaWorkerVersionsRequest {
+export interface DeletePreviewDeploymentRequest {
   /** Identifier. */
   accountId: string;
   /** Identifier for the Worker, which can be ID or name. */
   workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
+  /** Identifier for the deployment, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to operate on the most recently created deployment. */
+  deploymentId: string;
+}
+export interface WorkersMessageSource {
+  pointer?: string | null | undefined;
+}
+export interface WorkersMessage {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: WorkersMessageSource | null | undefined;
+}
+export type WorkersMessages = Array<WorkersMessage>;
+export interface DeleteDomainResponse {
+  errors: WorkersMessages;
+  messages: WorkersMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
+/** Real-time Issues settings for the Preview. */
+export type EditPreviewRequestObservabilityIssues = CreatePreviewRequestObservabilityIssues;
+/** A list of destinations where logs will be exported to. */
+export type EditPreviewRequestObservabilityLogsDestinations = Array<string>;
+/** Log settings for the Preview. */
+export interface EditPreviewRequestObservabilityLogs {
+  /** A list of destinations where logs will be exported to. */
+  destinations?: EditPreviewRequestObservabilityLogsDestinations | undefined;
+  /** Whether logs are enabled for the Preview. */
+  enabled?: boolean | undefined;
+  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | undefined;
+  /** Whether invocation logs are enabled for the Preview. */
+  invocationLogs?: boolean | undefined;
+  /** Whether log persistence is enabled for the Preview. */
+  persist?: boolean | undefined;
+}
+/** A list of destinations where traces will be exported to. */
+export type EditPreviewRequestObservabilityTracesDestinations = Array<string>;
+/** Trace settings for the Preview. */
+export interface EditPreviewRequestObservabilityTraces {
+  /** A list of destinations where traces will be exported to. */
+  destinations?: EditPreviewRequestObservabilityTracesDestinations | undefined;
+  /** Whether traces are enabled for the Preview. */
+  enabled?: boolean | undefined;
+  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | undefined;
+  /** Whether trace persistence is enabled for the Preview. */
+  persist?: boolean | undefined;
+}
+/** Observability settings for the Preview. */
+export interface EditPreviewRequestObservability {
+  /** Whether observability is enabled for the Preview. */
+  enabled?: boolean | undefined;
+  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | undefined;
+  /** Real-time Issues settings for the Preview. */
+  issues?: CreatePreviewRequestObservabilityIssues | null | undefined;
+  /** Log settings for the Preview. */
+  logs?: EditPreviewRequestObservabilityLogs | undefined;
+  /** Whether query strings are removed from request URLs in logs and traces. */
+  redactQueryString?: boolean | undefined;
+  /** Trace settings for the Preview. */
+  traces?: EditPreviewRequestObservabilityTraces | undefined;
+}
+/** Tags associated with the Preview. */
+export type EditPreviewRequestTags = Array<string>;
+export type EditPreviewRequestTailConsumer = CreatePreviewRequestTailConsumer;
+/** Other Workers that should consume logs from the Preview. */
+export type EditPreviewRequestTailConsumers = Array<CreatePreviewRequestTailConsumer>;
+export interface EditPreviewRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for the Worker, which can be ID or name. */
+  workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
+  /** Whether logpush is enabled for the Preview. */
+  logpush?: boolean | undefined;
+  /** Human-readable name of the Preview. */
+  name?: string | undefined;
+  /** Observability settings for the Preview. */
+  observability?: EditPreviewRequestObservability | undefined;
+  /** Tags associated with the Preview. */
+  tags?: EditPreviewRequestTags | undefined;
+  /** Other Workers that should consume logs from the Preview. */
+  tailConsumers?: EditPreviewRequestTailConsumers | undefined;
+}
+/** Real-time Issues settings for the Preview. */
+export type EditPreviewResponseObservabilityIssues = CreatePreviewResponseObservabilityIssues;
+/** A list of destinations where logs will be exported to. */
+export type EditPreviewResponseObservabilityLogsDestinations = Array<string>;
+/** Log settings for the Preview. */
+export interface EditPreviewResponseObservabilityLogs {
+  /** A list of destinations where logs will be exported to. */
+  destinations?: EditPreviewResponseObservabilityLogsDestinations | null | undefined;
+  /** Whether logs are enabled for the Preview. */
+  enabled?: boolean | null | undefined;
+  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | null | undefined;
+  /** Whether invocation logs are enabled for the Preview. */
+  invocationLogs?: boolean | null | undefined;
+  /** Whether log persistence is enabled for the Preview. */
+  persist?: boolean | null | undefined;
+}
+/** A list of destinations where traces will be exported to. */
+export type EditPreviewResponseObservabilityTracesDestinations = Array<string>;
+/** Trace settings for the Preview. */
+export interface EditPreviewResponseObservabilityTraces {
+  /** A list of destinations where traces will be exported to. */
+  destinations?: EditPreviewResponseObservabilityTracesDestinations | null | undefined;
+  /** Whether traces are enabled for the Preview. */
+  enabled?: boolean | null | undefined;
+  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | null | undefined;
+  /** Whether trace persistence is enabled for the Preview. */
+  persist?: boolean | null | undefined;
+}
+/** Observability settings for the Preview. */
+export interface EditPreviewResponseObservability {
+  /** Whether observability is enabled for the Preview. */
+  enabled?: boolean | null | undefined;
+  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | null | undefined;
+  /** Real-time Issues settings for the Preview. */
+  issues?: CreatePreviewResponseObservabilityIssues | null | undefined;
+  /** Log settings for the Preview. */
+  logs?: EditPreviewResponseObservabilityLogs | null | undefined;
+  /** Whether query strings are removed from request URLs in logs and traces. */
+  redactQueryString?: boolean | null | undefined;
+  /** Trace settings for the Preview. */
+  traces?: EditPreviewResponseObservabilityTraces | null | undefined;
+}
+/** Tags associated with the Preview. */
+export type EditPreviewResponseTags = Array<string>;
+export type EditPreviewResponseTailConsumer = CreatePreviewRequestTailConsumer;
+/** Other Workers that should consume logs from the Preview. */
+export type EditPreviewResponseTailConsumers = Array<CreatePreviewRequestTailConsumer>;
+/** Routable URLs for the Preview. */
+export type EditPreviewResponseUrls = Array<string>;
+export interface EditPreviewResponse {
+  /** When the Preview was created. */
+  createdOn: string;
+  /** When the Preview's most recent deployment was created. `null` if the Preview has never been deployed. */
+  deployedOn?: string | null | undefined;
+  /** Immutable ID of the Preview. */
+  id: string;
+  /** Whether logpush is enabled for the Preview. */
+  logpush: boolean;
+  /** Human-readable name of the Preview. */
+  name: string;
+  /** Observability settings for the Preview. */
+  observability: EditPreviewResponseObservability;
+  /** Immutable URL-safe identifier for the Preview. */
+  slug: string;
+  /** Tags associated with the Preview. */
+  tags: EditPreviewResponseTags;
+  /** Other Workers that should consume logs from the Preview. */
+  tailConsumers: EditPreviewResponseTailConsumers;
+  /** When the Preview was most recently updated. */
+  updatedOn: string;
+  /** Routable URLs for the Preview. */
+  urls: EditPreviewResponseUrls;
+  /** Name of the Worker this Preview belongs to. */
+  workerName: string;
+}
+/** Metadata about the deployment. */
+export type EditPreviewDeploymentRequestAnnotations = CreatePreviewDeploymentRequestAnnotations;
+/** Tombstone that renames the namespace's class. */
+export type DurableObjectRenamedExportState = "renamed";
+/** Marks this entry as a Durable Object export. */
+export type DurableObjectRenamedExportType = "durable-object";
+/** A `renamed` tombstone: rewrites the provisioned namespace's class name from this map key to `renamed_to`. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `transferred_to` and `transfer_from` are not allowed. */
+export interface DurableObjectRenamedExport {
+  /** The destination class name. Must differ from the source class (the map key) and must be declared as a live (`created`) entry in the same `exports` map. Write-only: never present in GET responses. */
+  renamedTo: string;
+  /** Tombstone that renames the namespace's class. */
+  state: DurableObjectRenamedExportState;
+  /** Marks this entry as a Durable Object export. */
+  type: DurableObjectRenamedExportType;
+}
+/** Tombstone that transfers the namespace to another script. */
+export type DurableObjectTransferredExportState = "transferred";
+/** Marks this entry as a Durable Object export. */
+export type DurableObjectTransferredExportType = "durable-object";
+/** A `transferred` tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by `transferred_to`. The target must have already deployed a matching `expecting-transfer` entry. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `renamed_to` and `transfer_from` are not allowed. */
+export interface DurableObjectTransferredExport {
+  /** Tombstone that transfers the namespace to another script. */
+  state: DurableObjectTransferredExportState;
+  /** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses. */
+  transferredTo: string;
+  /** Marks this entry as a Durable Object export. */
+  type: DurableObjectTransferredExportType;
+}
+/** Any Durable Object export entry (`type: durable-object`), across all lifecycle states. The optional `state` field selects the variant (default `created`); the tombstone states (`deleted`, `renamed`, `transferred`) and the live transfer target (`expecting-transfer`) are the alternatives. The server validates the exact per-state field combinations; fields not listed for a variant are rejected. */
+export type DurableObjectExportVariants =
+  | DurableObjectExport
+  | DurableObjectDeletedExport
+  | DurableObjectRenamedExport
+  | DurableObjectTransferredExport
+  | DurableObjectExpectingTransferExport;
+/** A single entry in the `exports` map, keyed by export name (a `WorkerEntrypoint` class name, a Durable Object class name, or `default` for the Worker's default export). The `type` discriminator selects the top-level shape: `worker` entrypoint entries may carry `cache` configuration, while `durable-object` entries are further refined by the optional `state` field (default `created`). Tombstone states (`deleted`, `renamed`, `transferred`) express destructive lifecycle operations declaratively; `expecting-transfer` is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. */
+export type ExportConfig = WorkerExport | DurableObjectExportVariants;
+/** Declarative exports for the Worker, keyed by export name. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. Durable Object entries (`type: durable-object`) are also configured here and drive namespace reconciliation. At most 100 entries; class names are at most 128 characters. */
+export type ExportsConfigMap = { [key: string]: ExportConfig | undefined };
+/** Resource limits enforced at runtime. */
+export type EditPreviewDeploymentRequestLimits = CreatePreviewDeploymentRequestLimits;
+/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+export type EditPreviewDeploymentRequestMigrations = SingleStepMigrations | MultipleStepMigrations;
+/** Usage model for the deployment. */
+export type EditPreviewDeploymentRequestUsageModel = "standard" | "bundled" | "unbound";
+export type EditPreviewDeploymentRequestModule = CreatePreviewDeploymentResponseModule;
+/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+export type EditPreviewDeploymentRequestModules = Array<CreatePreviewDeploymentResponseModule>;
+export interface EditPreviewDeploymentRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for the Worker, which can be ID or name. */
+  workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
+  /** Metadata about the deployment. */
+  annotations?: CreatePreviewDeploymentRequestAnnotations | undefined;
+  /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
+  assets?: WorkersAssets | undefined;
+  /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
+  bindings?: WorkersBindings | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
+  compatibilityDate?: string | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | undefined;
+  /** List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script. */
+  containers?: WorkersContainers | undefined;
+  /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
+  env?: WorkersEnv | undefined;
+  /** Declarative exports for the deployment, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
+  exports?: ExportsConfigMap | undefined;
+  /** Resource limits enforced at runtime. */
+  limits?: CreatePreviewDeploymentRequestLimits | undefined;
+  /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
+  mainModule?: string | undefined;
+  /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+  migrations?: EditPreviewDeploymentRequestMigrations | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: PlacementInfoNoStatus | undefined;
+  /** Usage model for the deployment. */
+  usageModel?: EditPreviewDeploymentRequestUsageModel | (string & {}) | undefined;
+  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+  modules?: EditPreviewDeploymentRequestModules | undefined;
+}
+/** Metadata about the deployment. */
+export type EditPreviewDeploymentResponseAnnotations = CreatePreviewDeploymentResponseAnnotations;
+/** Resource limits enforced at runtime. */
+export type EditPreviewDeploymentResponseLimits = CreatePreviewDeploymentResponseLimits;
+/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+export type EditPreviewDeploymentResponseMigrations =
+  | SingleStepMigrationsOutput
+  | SingleStepMigrationsOutput;
+/** Usage model for the deployment. */
+export type EditPreviewDeploymentResponseUsageModel = "standard" | "bundled" | "unbound";
+export type EditPreviewDeploymentResponseModule = CreatePreviewDeploymentResponseModule;
+/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+export type EditPreviewDeploymentResponseModules = Array<CreatePreviewDeploymentResponseModule>;
+/** All routable URLs that always point to this deployment. */
+export type EditPreviewDeploymentResponseUrls = Array<string>;
+export interface EditPreviewDeploymentResponse {
+  /** Metadata about the deployment. */
+  annotations?: CreatePreviewDeploymentResponseAnnotations | null | undefined;
+  /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
+  assets?: WorkersAssets | null | undefined;
+  /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
+  bindings?: WorkersBindingsOutput | null | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
+  compatibilityDate?: string | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | null | undefined;
+  /** List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script. */
+  containers?: WorkersContainers | null | undefined;
+  /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
+  env?: WorkersEnv | null | undefined;
+  /** Declarative exports for the deployment, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
+  exports?: ExportsConfigMapOutput | null | undefined;
+  /** Resource limits enforced at runtime. */
+  limits?: CreatePreviewDeploymentResponseLimits | null | undefined;
+  /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
+  mainModule?: string | null | undefined;
+  /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+  migrations?: EditPreviewDeploymentResponseMigrations | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: PlacementInfoNoStatus | null | undefined;
+  /** Usage model for the deployment. */
+  usageModel?: EditPreviewDeploymentResponseUsageModel | null | undefined;
+  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+  modules?: EditPreviewDeploymentResponseModules | null | undefined;
+  /** Email of the user who created the deployment. May be empty for deployments created using an API token. */
+  authorEmail: string;
+  /** Identifier of the user who created the deployment. */
+  authorId: string;
+  /** When the deployment was created. */
+  createdOn: string;
+  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
+  exportsReconciliation?: ExportsReconciliationResult | null | undefined;
+  /** Deployment identifier. */
+  id: string;
+  /** Durable Object migration tag. Omitted if the Preview does not use Durable Objects. */
+  migrationTag?: string | null | undefined;
+  /** The integer deployment number, starting from one. */
+  number: number;
+  /** The client used to create the deployment. */
+  source?: string | null | undefined;
+  /** Time in milliseconds spent on Worker startup. */
+  startupTimeMs?: number | null | undefined;
+  /** All routable URLs that always point to this deployment. */
+  urls: EditPreviewDeploymentResponseUrls;
+}
+export interface GetPreviewRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for the Worker, which can be ID or name. */
+  workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
+}
+/** Real-time Issues settings for the Preview. */
+export type GetPreviewResponseObservabilityIssues = CreatePreviewResponseObservabilityIssues;
+/** A list of destinations where logs will be exported to. */
+export type GetPreviewResponseObservabilityLogsDestinations = Array<string>;
+/** Log settings for the Preview. */
+export interface GetPreviewResponseObservabilityLogs {
+  /** A list of destinations where logs will be exported to. */
+  destinations?: GetPreviewResponseObservabilityLogsDestinations | null | undefined;
+  /** Whether logs are enabled for the Preview. */
+  enabled?: boolean | null | undefined;
+  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | null | undefined;
+  /** Whether invocation logs are enabled for the Preview. */
+  invocationLogs?: boolean | null | undefined;
+  /** Whether log persistence is enabled for the Preview. */
+  persist?: boolean | null | undefined;
+}
+/** A list of destinations where traces will be exported to. */
+export type GetPreviewResponseObservabilityTracesDestinations = Array<string>;
+/** Trace settings for the Preview. */
+export interface GetPreviewResponseObservabilityTraces {
+  /** A list of destinations where traces will be exported to. */
+  destinations?: GetPreviewResponseObservabilityTracesDestinations | null | undefined;
+  /** Whether traces are enabled for the Preview. */
+  enabled?: boolean | null | undefined;
+  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | null | undefined;
+  /** Whether trace persistence is enabled for the Preview. */
+  persist?: boolean | null | undefined;
+}
+/** Observability settings for the Preview. */
+export interface GetPreviewResponseObservability {
+  /** Whether observability is enabled for the Preview. */
+  enabled?: boolean | null | undefined;
+  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
+  headSamplingRate?: number | null | undefined;
+  /** Real-time Issues settings for the Preview. */
+  issues?: CreatePreviewResponseObservabilityIssues | null | undefined;
+  /** Log settings for the Preview. */
+  logs?: GetPreviewResponseObservabilityLogs | null | undefined;
+  /** Whether query strings are removed from request URLs in logs and traces. */
+  redactQueryString?: boolean | null | undefined;
+  /** Trace settings for the Preview. */
+  traces?: GetPreviewResponseObservabilityTraces | null | undefined;
+}
+/** Tags associated with the Preview. */
+export type GetPreviewResponseTags = Array<string>;
+export type GetPreviewResponseTailConsumer = CreatePreviewRequestTailConsumer;
+/** Other Workers that should consume logs from the Preview. */
+export type GetPreviewResponseTailConsumers = Array<CreatePreviewRequestTailConsumer>;
+/** Routable URLs for the Preview. */
+export type GetPreviewResponseUrls = Array<string>;
+export interface GetPreviewResponse {
+  /** When the Preview was created. */
+  createdOn: string;
+  /** When the Preview's most recent deployment was created. `null` if the Preview has never been deployed. */
+  deployedOn?: string | null | undefined;
+  /** Immutable ID of the Preview. */
+  id: string;
+  /** Whether logpush is enabled for the Preview. */
+  logpush: boolean;
+  /** Human-readable name of the Preview. */
+  name: string;
+  /** Observability settings for the Preview. */
+  observability: GetPreviewResponseObservability;
+  /** Immutable URL-safe identifier for the Preview. */
+  slug: string;
+  /** Tags associated with the Preview. */
+  tags: GetPreviewResponseTags;
+  /** Other Workers that should consume logs from the Preview. */
+  tailConsumers: GetPreviewResponseTailConsumers;
+  /** When the Preview was most recently updated. */
+  updatedOn: string;
+  /** Routable URLs for the Preview. */
+  urls: GetPreviewResponseUrls;
+  /** Name of the Worker this Preview belongs to. */
+  workerName: string;
+}
+/** Optional properties to include in the response. `modules` includes the `modules` property, which contains code and may add several megabytes to the response size. `modules,sourcemaps` also includes the deployment's source maps in `modules`. */
+export type GetPreviewDeploymentRequestInclude = "modules" | "modules,sourcemaps";
+export interface GetPreviewDeploymentRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for the Worker, which can be ID or name. */
+  workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
+  /** Identifier for the deployment, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to operate on the most recently created deployment. */
+  deploymentId: string;
+  /** Optional properties to include in the response. `modules` includes the `modules` property, which contains code and may add several megabytes to the response size. `modules,sourcemaps` also includes the deployment's source maps in `modules`. */
+  include?: GetPreviewDeploymentRequestInclude | (string & {}) | undefined;
+}
+/** Metadata about the deployment. */
+export type GetPreviewDeploymentResponseAnnotations = CreatePreviewDeploymentResponseAnnotations;
+/** Resource limits enforced at runtime. */
+export type GetPreviewDeploymentResponseLimits = CreatePreviewDeploymentResponseLimits;
+/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+export type GetPreviewDeploymentResponseMigrations =
+  | SingleStepMigrationsOutput
+  | SingleStepMigrationsOutput;
+/** Usage model for the deployment. */
+export type GetPreviewDeploymentResponseUsageModel = "standard" | "bundled" | "unbound";
+export type GetPreviewDeploymentResponseModule = CreatePreviewDeploymentResponseModule;
+/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+export type GetPreviewDeploymentResponseModules = Array<CreatePreviewDeploymentResponseModule>;
+/** All routable URLs that always point to this deployment. */
+export type GetPreviewDeploymentResponseUrls = Array<string>;
+export interface GetPreviewDeploymentResponse {
+  /** Metadata about the deployment. */
+  annotations?: CreatePreviewDeploymentResponseAnnotations | null | undefined;
+  /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
+  assets?: WorkersAssets | null | undefined;
+  /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
+  bindings?: WorkersBindingsOutput | null | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
+  compatibilityDate?: string | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | null | undefined;
+  /** List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script. */
+  containers?: WorkersContainers | null | undefined;
+  /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
+  env?: WorkersEnv | null | undefined;
+  /** Declarative exports for the deployment, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
+  exports?: ExportsConfigMapOutput | null | undefined;
+  /** Resource limits enforced at runtime. */
+  limits?: CreatePreviewDeploymentResponseLimits | null | undefined;
+  /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
+  mainModule?: string | null | undefined;
+  /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+  migrations?: GetPreviewDeploymentResponseMigrations | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: PlacementInfoNoStatus | null | undefined;
+  /** Usage model for the deployment. */
+  usageModel?: GetPreviewDeploymentResponseUsageModel | null | undefined;
+  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+  modules?: GetPreviewDeploymentResponseModules | null | undefined;
+  /** Email of the user who created the deployment. May be empty for deployments created using an API token. */
+  authorEmail: string;
+  /** Identifier of the user who created the deployment. */
+  authorId: string;
+  /** When the deployment was created. */
+  createdOn: string;
+  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
+  exportsReconciliation?: ExportsReconciliationResult | null | undefined;
+  /** Deployment identifier. */
+  id: string;
+  /** Durable Object migration tag. Omitted if the Preview does not use Durable Objects. */
+  migrationTag?: string | null | undefined;
+  /** The integer deployment number, starting from one. */
+  number: number;
+  /** The client used to create the deployment. */
+  source?: string | null | undefined;
+  /** Time in milliseconds spent on Worker startup. */
+  startupTimeMs?: number | null | undefined;
+  /** All routable URLs that always point to this deployment. */
+  urls: GetPreviewDeploymentResponseUrls;
+}
+export interface ListPreviewDeploymentsRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for the Worker, which can be ID or name. */
+  workerId: string;
+  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
+  previewId: string;
   /** Current page. */
   page?: number | undefined;
   /** Items per-page. */
   perPage?: number | undefined;
 }
-/** Metadata about the version. */
-export type WorkersVersionOutputAnnotations = CreateBetaWorkerVersionResponseAnnotations;
-/** Determines the redirects and rewrites of requests for HTML content. */
-export type WorkersVersionOutputAssetsConfigHtmlHandling =
-  | "auto-trailing-slash"
-  | "force-trailing-slash"
-  | "drop-trailing-slash"
-  | "none";
-/** Determines the response when a request does not match a static asset, and there is no Worker script. */
-export type WorkersVersionOutputAssetsConfigNotFoundHandling =
-  | "none"
-  | "404-page"
-  | "single-page-application";
-/** Contains a list path rules to control routing to either the Worker or assets. Glob (*) and negative (!) rules are supported. Rules must start with either '/' or '!/'. At least one non-negative rule must be provided, and negative rules have higher precedence than non-negative rules. */
-export type WorkersVersionOutputAssetsConfigRunWorkerFirstCase0List = Array<string>;
-export type WorkersVersionOutputAssetsConfigRunWorkerFirst =
-  | WorkersVersionOutputAssetsConfigRunWorkerFirstCase0List
-  | boolean;
-/** Configuration for assets within a Worker. */
-export interface WorkersVersionOutputAssetsConfig {
-  /** The public URL path prefix under which assets are served. A null request value resets it to `/`; responses represent the root as `/`. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%. */
-  basePath?: string | null | undefined;
-  /** Determines the redirects and rewrites of requests for HTML content. */
-  htmlHandling?: WorkersVersionOutputAssetsConfigHtmlHandling | null | undefined;
-  /** Determines the response when a request does not match a static asset, and there is no Worker script. */
-  notFoundHandling?: WorkersVersionOutputAssetsConfigNotFoundHandling | null | undefined;
-  runWorkerFirst?: WorkersVersionOutputAssetsConfigRunWorkerFirst | null | undefined;
-}
-/** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export interface WorkersVersionOutputAssets {
-  /** Configuration for assets within a Worker. */
-  config?: WorkersVersionOutputAssetsConfig | null | undefined;
-  /** Token provided upon successful upload of all files from a registered manifest. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
-}
+/** Metadata about the deployment. */
+export type PreviewDeploymentOutputAnnotations = CreatePreviewDeploymentResponseAnnotations;
 /** Resource limits enforced at runtime. */
-export type WorkersVersionOutputLimits = CreateBetaWorkerVersionResponseLimits;
-/** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-export type WorkersVersionOutputMigrations =
-  | WorkersSingleStepMigrationsOutput
-  | WorkersSingleStepMigrationsOutput;
-export type WorkersVersionOutputModulesItem = CreateBetaWorkerVersionRequestModulesItem;
-/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-export type WorkersVersionOutputModulesList = Array<CreateBetaWorkerVersionRequestModulesItem>;
-export type WorkersVersionOutputPackageDependenciesItem =
-  CreateBetaWorkerVersionRequestPackageDependenciesItem;
-/** The list of npm packages that were installed and used when this Worker version was built. */
-export type WorkersVersionOutputPackageDependenciesList =
-  Array<CreateBetaWorkerVersionRequestPackageDependenciesItem>;
-/** All routable URLs that always point to this version. Does not include alias URLs, since aliases can be updated to point to a different version. */
-export type WorkersVersionOutputUrlsList = Array<string>;
-/** Usage model for the version. */
-export type WorkersVersionOutputUsageModel = "standard" | "bundled" | "unbound";
-export interface WorkersVersionOutput {
-  /** Metadata about the version. */
-  annotations?: CreateBetaWorkerVersionResponseAnnotations | null | undefined;
+export type PreviewDeploymentOutputLimits = CreatePreviewDeploymentResponseLimits;
+/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+export type PreviewDeploymentOutputMigrations =
+  | SingleStepMigrationsOutput
+  | SingleStepMigrationsOutput;
+/** Usage model for the deployment. */
+export type PreviewDeploymentOutputUsageModel = "standard" | "bundled" | "unbound";
+export type PreviewDeploymentOutputModule = CreatePreviewDeploymentResponseModule;
+/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+export type PreviewDeploymentOutputModules = Array<CreatePreviewDeploymentResponseModule>;
+/** All routable URLs that always point to this deployment. */
+export type PreviewDeploymentOutputUrls = Array<string>;
+export interface PreviewDeploymentOutput {
+  /** Metadata about the deployment. */
+  annotations?: CreatePreviewDeploymentResponseAnnotations | null | undefined;
   /** Configuration for assets within a Worker. [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  assets?: WorkersVersionOutputAssets | null | undefined;
-  /** Email of the user who created the version. */
-  authorEmail?: string | null | undefined;
-  /** Identifier of the user who created the version. */
-  authorId?: string | null | undefined;
-  /** Bindings attached to the version, as an array of objects that each name themselves. A create or patch request can send `bindings` or `env`, and a read returns both. A request that sends both fails with error 10021. */
+  assets?: WorkersAssets | null | undefined;
+  /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
   bindings?: WorkersBindingsOutput | null | undefined;
-  cacheOptions?: WorkersCacheOptions | null | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
   compatibilityDate?: string | null | undefined;
-  /** Enables or disables specific Workers runtime features, such as upcoming features or changes outside the `compatibility_date`. Responses list only the flags this version sets explicitly and exclude behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags. */
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | null | undefined;
+  /** List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script. */
   containers?: WorkersContainers | null | undefined;
-  /** When the version was created. */
-  createdOn: string;
-  /** Bindings attached to the version, as a map from binding name to binding. Each value holds the same payload as the matching `bindings` entry, without `name`. Reads derive `env` from `bindings`, so the two fields always list the same bindings and `env` carries nothing extra. Reads omit secret values in both fields. A create or patch request can send `env` or `bindings`, and a request that sends both fails with error 10021. To copy a version, drop `env` from the read before sending it back, and use `inherit` bindings for secrets. In a patch, `env` entries merge one binding at a time: set an entry to `null` to remove that binding, while a `bindings` array replaces the whole set. */
+  /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
   env?: WorkersEnv | null | undefined;
-  /** Declarative exports for the version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
-  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResult | null | undefined;
-  /** Version identifier. */
-  id: string;
+  /** Declarative exports for the deployment, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
+  exports?: ExportsConfigMapOutput | null | undefined;
   /** Resource limits enforced at runtime. */
-  limits?: CreateBetaWorkerVersionResponseLimits | null | undefined;
-  /** The name of the main module in the `modules` array (e.g. the name of the module that exports a `fetch` handler). */
+  limits?: CreatePreviewDeploymentResponseLimits | null | undefined;
+  /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
   mainModule?: string | null | undefined;
-  /** Durable Object migration tag. Set when the version is deployed. Omitted if the version has not been deployed or the Worker does not use Durable Objects. */
+  /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
+  migrations?: PreviewDeploymentOutputMigrations | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: PlacementInfoNoStatus | null | undefined;
+  /** Usage model for the deployment. */
+  usageModel?: PreviewDeploymentOutputUsageModel | null | undefined;
+  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
+  modules?: PreviewDeploymentOutputModules | null | undefined;
+  /** Email of the user who created the deployment. May be empty for deployments created using an API token. */
+  authorEmail: string;
+  /** Identifier of the user who created the deployment. */
+  authorId: string;
+  /** When the deployment was created. */
+  createdOn: string;
+  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
+  exportsReconciliation?: ExportsReconciliationResult | null | undefined;
+  /** Deployment identifier. */
+  id: string;
+  /** Durable Object migration tag. Omitted if the Preview does not use Durable Objects. */
   migrationTag?: string | null | undefined;
-  /** Migrations for Durable Objects associated with the version. Migrations are applied when the version is deployed. */
-  migrations?: WorkersVersionOutputMigrations | null | undefined;
-  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. This includes [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers) and [`_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) files used to configure [Static Assets](https://developers.cloudflare.com/workers/static-assets/). `_headers` and `_redirects` files should be included as modules named `_headers` and `_redirects` with content type `text/plain`. */
-  modules?: WorkersVersionOutputModulesList | null | undefined;
-  /** The integer version number, starting from one. */
+  /** The integer deployment number, starting from one. */
   number: number;
-  /** The list of npm packages that were installed and used when this Worker version was built. */
-  packageDependencies?: WorkersVersionOutputPackageDependenciesList | null | undefined;
-  placement?: WorkersPlacementInfoNoStatus | null | undefined;
-  /** The client used to create the version. */
+  /** The client used to create the deployment. */
   source?: string | null | undefined;
-  /** Time in milliseconds spent on [Worker startup](https://developers.cloudflare.com/workers/platform/limits/#worker-startup-time). */
+  /** Time in milliseconds spent on Worker startup. */
   startupTimeMs?: number | null | undefined;
-  /** All routable URLs that always point to this version. Does not include alias URLs, since aliases can be updated to point to a different version. */
-  urls: WorkersVersionOutputUrlsList;
-  /** Usage model for the version. */
-  usageModel?: WorkersVersionOutputUsageModel | null | undefined;
+  /** All routable URLs that always point to this deployment. */
+  urls: PreviewDeploymentOutputUrls;
 }
-export type ListBetaWorkerVersionsResponseBodyList = Array<WorkersVersionOutput>;
-export interface ListBetaWorkerVersionsResponse {
-  result: ListBetaWorkerVersionsResponseBodyList;
+export type ListPreviewDeploymentsResponseResult = Array<PreviewDeploymentOutput>;
+export interface ListPreviewDeploymentsResponse {
+  result: ListPreviewDeploymentsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -2691,16 +2239,13 @@ export interface ListPreviewsRequest {
   name?: string | undefined;
 }
 /** Real-time Issues settings for the Preview. */
-export interface WorkersPreviewObservabilityIssues {
-  /** Whether real-time Issues are enabled for the Preview. */
-  enabled?: boolean | null | undefined;
-}
+export type WorkersPreviewObservabilityIssues = CreatePreviewResponseObservabilityIssues;
 /** A list of destinations where logs will be exported to. */
-export type WorkersPreviewObservabilityLogsDestinationsList = Array<string>;
+export type WorkersPreviewObservabilityLogsDestinations = Array<string>;
 /** Log settings for the Preview. */
 export interface WorkersPreviewObservabilityLogs {
   /** A list of destinations where logs will be exported to. */
-  destinations?: WorkersPreviewObservabilityLogsDestinationsList | null | undefined;
+  destinations?: WorkersPreviewObservabilityLogsDestinations | null | undefined;
   /** Whether logs are enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
@@ -2711,11 +2256,11 @@ export interface WorkersPreviewObservabilityLogs {
   persist?: boolean | null | undefined;
 }
 /** A list of destinations where traces will be exported to. */
-export type WorkersPreviewObservabilityTracesDestinationsList = Array<string>;
+export type WorkersPreviewObservabilityTracesDestinations = Array<string>;
 /** Trace settings for the Preview. */
 export interface WorkersPreviewObservabilityTraces {
   /** A list of destinations where traces will be exported to. */
-  destinations?: WorkersPreviewObservabilityTracesDestinationsList | null | undefined;
+  destinations?: WorkersPreviewObservabilityTracesDestinations | null | undefined;
   /** Whether traces are enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
@@ -2730,7 +2275,7 @@ export interface WorkersPreviewObservability {
   /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | null | undefined;
   /** Real-time Issues settings for the Preview. */
-  issues?: WorkersPreviewObservabilityIssues | null | undefined;
+  issues?: CreatePreviewResponseObservabilityIssues | null | undefined;
   /** Log settings for the Preview. */
   logs?: WorkersPreviewObservabilityLogs | null | undefined;
   /** Whether query strings are removed from request URLs in logs and traces. */
@@ -2739,12 +2284,12 @@ export interface WorkersPreviewObservability {
   traces?: WorkersPreviewObservabilityTraces | null | undefined;
 }
 /** Tags associated with the Preview. */
-export type WorkersPreviewTagsList = Array<string>;
-export type WorkersPreviewTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
+export type WorkersPreviewTags = Array<string>;
+export type WorkersPreviewTailConsumer = CreatePreviewRequestTailConsumer;
 /** Other Workers that should consume logs from the Preview. */
-export type WorkersPreviewTailConsumersList = Array<WorkersPreviewsBaseConfigTailConsumersItem>;
+export type WorkersPreviewTailConsumers = Array<CreatePreviewRequestTailConsumer>;
 /** Routable URLs for the Preview. */
-export type WorkersPreviewUrlsList = Array<string>;
+export type WorkersPreviewUrls = Array<string>;
 export interface WorkersPreview {
   /** When the Preview was created. */
   createdOn: string;
@@ -2761,548 +2306,28 @@ export interface WorkersPreview {
   /** Immutable URL-safe identifier for the Preview. */
   slug: string;
   /** Tags associated with the Preview. */
-  tags: WorkersPreviewTagsList;
+  tags: WorkersPreviewTags;
   /** Other Workers that should consume logs from the Preview. */
-  tailConsumers: WorkersPreviewTailConsumersList;
+  tailConsumers: WorkersPreviewTailConsumers;
   /** When the Preview was most recently updated. */
   updatedOn: string;
   /** Routable URLs for the Preview. */
-  urls: WorkersPreviewUrlsList;
+  urls: WorkersPreviewUrls;
 }
-export type ListPreviewsResponseBodyList = Array<WorkersPreview>;
+export type ListPreviewsResponseResult = Array<WorkersPreview>;
 export interface ListPreviewsResponse {
-  result: ListPreviewsResponseBodyList;
+  result: ListPreviewsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListPreviewsDeploymentsRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
-  previewId: string;
-  /** Current page. */
-  page?: number | undefined;
-  /** Items per-page. */
-  perPage?: number | undefined;
-}
-/** Metadata about the deployment. */
-export type WorkersPreviewDeploymentOutputAnnotations = EditPreviewsDeploymentResponseAnnotations;
-/** Resource limits enforced at runtime. */
-export type WorkersPreviewDeploymentOutputLimits = CreateBetaWorkerVersionResponseLimits;
-/** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
-export type WorkersPreviewDeploymentOutputMigrations =
-  | WorkersSingleStepMigrationsOutput
-  | WorkersSingleStepMigrationsOutput;
-/** Usage model for the deployment. */
-export type WorkersPreviewDeploymentOutputUsageModel = "standard" | "bundled" | "unbound";
-export type WorkersPreviewDeploymentOutputModulesItem = CreateBetaWorkerVersionRequestModulesItem;
-/** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
-export type WorkersPreviewDeploymentOutputModulesList =
-  Array<CreateBetaWorkerVersionRequestModulesItem>;
-/** All routable URLs that always point to this deployment. */
-export type WorkersPreviewDeploymentOutputUrlsList = Array<string>;
-export interface WorkersPreviewDeploymentOutput {
-  /** Metadata about the deployment. */
-  annotations?: EditPreviewsDeploymentResponseAnnotations | null | undefined;
-  assets?: WorkersAssets | null | undefined;
-  /** Bindings attached to the deployment, as an array of objects that each name themselves. An upload can send `env` or `bindings`, and a read returns both. Uploads to a Preview whose parent Worker has a previews base config must use `env`. */
-  bindings?: WorkersBindingsOutput | null | undefined;
-  cacheOptions?: WorkersCacheOptions | null | undefined;
-  compatibilityDate?: string | null | undefined;
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
-  containers?: WorkersContainers | null | undefined;
-  /** Bindings attached to the deployment, keyed by binding name. An upload can send `env` or `bindings`, and a read returns both. */
-  env?: WorkersEnv | null | undefined;
-  /** Declarative exports for the deployment, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. On reads, tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. `exports` and `migrations` are mutually exclusive on upload. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
-  /** Resource limits enforced at runtime. */
-  limits?: CreateBetaWorkerVersionResponseLimits | null | undefined;
-  /** The name of the module that exports a `fetch` handler. Multipart uploads reference the file part by filename. */
-  mainModule?: string | null | undefined;
-  /** Migrations for Durable Objects associated with the deployment. Migrations are applied when the deployment is created. */
-  migrations?: WorkersPreviewDeploymentOutputMigrations | null | undefined;
-  placement?: WorkersPlacementInfoNoStatus | null | undefined;
-  /** Usage model for the deployment. */
-  usageModel?: WorkersPreviewDeploymentOutputUsageModel | null | undefined;
-  /** Code, sourcemaps, and other content used at runtime. Source maps use content type `application/source-map`. Responses include them only when requested with `include=modules,sourcemaps`. Workers stores the source map fields used to remap stack traces, so a returned source map is equivalent to the uploaded file but not byte-identical. */
-  modules?: WorkersPreviewDeploymentOutputModulesList | null | undefined;
-  /** Email of the user who created the deployment. May be empty for deployments created using an API token. */
-  authorEmail: string;
-  /** Identifier of the user who created the deployment. */
-  authorId: string;
-  /** When the deployment was created. */
-  createdOn: string;
-  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResult | null | undefined;
-  /** Deployment identifier. */
-  id: string;
-  /** Durable Object migration tag. Omitted if the Preview does not use Durable Objects. */
-  migrationTag?: string | null | undefined;
-  /** The integer deployment number, starting from one. */
-  number: number;
-  /** The client used to create the deployment. */
-  source?: string | null | undefined;
-  /** Time in milliseconds spent on Worker startup. */
-  startupTimeMs?: number | null | undefined;
-  /** All routable URLs that always point to this deployment. */
-  urls: WorkersPreviewDeploymentOutputUrlsList;
-}
-export type ListPreviewsDeploymentsResponseBodyList = Array<WorkersPreviewDeploymentOutput>;
-export interface ListPreviewsDeploymentsResponse {
-  result: ListPreviewsDeploymentsResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-/** Real-time Issues settings for the Worker. */
-export type PatchBetaWorkerRequestObservabilityIssues = CreateBetaWorkerRequestObservabilityIssues;
-/** A list of destinations where logs will be exported to. */
-export type PatchBetaWorkerRequestObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface PatchBetaWorkerRequestObservabilityLogs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: PatchBetaWorkerRequestObservabilityLogsDestinationsList | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled?: boolean | undefined;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs?: boolean | undefined;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | undefined;
-}
-/** A list of destinations where traces will be exported to. */
-export type PatchBetaWorkerRequestObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type PatchBetaWorkerRequestObservabilityTracesPropagationPolicy = "authenticated" | "accept";
-/** Trace settings for the Worker. */
-export interface PatchBetaWorkerRequestObservabilityTraces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: PatchBetaWorkerRequestObservabilityTracesDestinationsList | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | PatchBetaWorkerRequestObservabilityTracesPropagationPolicy
-    | (string & {})
-    | null
-    | undefined;
-}
-/** Observability settings for the Worker. */
-export interface PatchBetaWorkerRequestObservability {
-  /** Whether observability is enabled for the Worker. */
-  enabled?: boolean | undefined;
-  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: CreateBetaWorkerRequestObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: PatchBetaWorkerRequestObservabilityLogs | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | undefined;
-  /** Trace settings for the Worker. */
-  traces?: PatchBetaWorkerRequestObservabilityTraces | undefined;
-}
-/** Subdomain settings for the Worker. */
-export type PatchBetaWorkerRequestSubdomain = CreateBetaWorkerRequestSubdomain;
-/** Tags associated with the Worker. */
-export type PatchBetaWorkerRequestTagsList = Array<string>;
-export type PatchBetaWorkerRequestTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type PatchBetaWorkerRequestTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface PatchBetaWorkerRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** Whether logpush is enabled for the Worker. */
-  logpush: boolean;
-  /** Name of the Worker. */
-  name: string;
-  /** Observability settings for the Worker. */
-  observability: PatchBetaWorkerRequestObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | undefined;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerRequestSubdomain;
-  /** Tags associated with the Worker. */
-  tags: PatchBetaWorkerRequestTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: PatchBetaWorkerRequestTailConsumersList;
-}
-/** Real-time Issues settings for the Worker. */
-export type PatchBetaWorkerResponseObservabilityIssues = WorkersObservabilityIssues;
-/** A list of destinations where logs will be exported to. */
-export type PatchBetaWorkerResponseObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface PatchBetaWorkerResponseObservabilityLogs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: PatchBetaWorkerResponseObservabilityLogsDestinationsList | null | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs?: boolean | null | undefined;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-}
-/** A list of destinations where traces will be exported to. */
-export type PatchBetaWorkerResponseObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type PatchBetaWorkerResponseObservabilityTracesPropagationPolicy =
-  | "authenticated"
-  | "accept";
-/** Trace settings for the Worker. */
-export interface PatchBetaWorkerResponseObservabilityTraces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: PatchBetaWorkerResponseObservabilityTracesDestinationsList | null | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | PatchBetaWorkerResponseObservabilityTracesPropagationPolicy
-    | null
-    | undefined;
-}
-/** Observability settings for the Worker. */
-export interface PatchBetaWorkerResponseObservability {
-  /** Whether observability is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: WorkersObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: PatchBetaWorkerResponseObservabilityLogs | null | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | null | undefined;
-  /** Trace settings for the Worker. */
-  traces?: PatchBetaWorkerResponseObservabilityTraces | null | undefined;
-}
-export type PatchBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem =
-  CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem;
-/** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-export type PatchBetaWorkerResponseReferencesDispatchNamespaceOutboundsList =
-  Array<CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem>;
-export type PatchBetaWorkerResponseReferencesDomainsItem =
-  CreateBetaWorkerResponseReferencesDomainsItem;
-/** Custom domains connected to the Worker. */
-export type PatchBetaWorkerResponseReferencesDomainsList =
-  Array<CreateBetaWorkerResponseReferencesDomainsItem>;
-export type PatchBetaWorkerResponseReferencesDurableObjectsItem =
-  CreateBetaWorkerResponseReferencesDurableObjectsItem;
-/** Other Workers that reference Durable Object classes implemented by the Worker. */
-export type PatchBetaWorkerResponseReferencesDurableObjectsList =
-  Array<CreateBetaWorkerResponseReferencesDurableObjectsItem>;
-export type PatchBetaWorkerResponseReferencesQueuesItem =
-  CreateBetaWorkerResponseReferencesQueuesItem;
-/** Queues that send messages to the Worker. */
-export type PatchBetaWorkerResponseReferencesQueuesList =
-  Array<CreateBetaWorkerResponseReferencesQueuesItem>;
-export type PatchBetaWorkerResponseReferencesWorkersItem =
-  CreateBetaWorkerResponseReferencesWorkersItem;
-/** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-export type PatchBetaWorkerResponseReferencesWorkersList =
-  Array<CreateBetaWorkerResponseReferencesWorkersItem>;
-/** Other resources that reference the Worker and depend on it existing. */
-export interface PatchBetaWorkerResponseReferences {
-  /** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-  dispatchNamespaceOutbounds: PatchBetaWorkerResponseReferencesDispatchNamespaceOutboundsList;
-  /** Custom domains connected to the Worker. */
-  domains: PatchBetaWorkerResponseReferencesDomainsList;
-  /** Other Workers that reference Durable Object classes implemented by the Worker. */
-  durableObjects: PatchBetaWorkerResponseReferencesDurableObjectsList;
-  /** Queues that send messages to the Worker. */
-  queues: PatchBetaWorkerResponseReferencesQueuesList;
-  /** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-  workers: PatchBetaWorkerResponseReferencesWorkersList;
-}
-/** Subdomain settings for the Worker. */
-export type PatchBetaWorkerResponseSubdomain = CreateBetaWorkerResponseSubdomain;
-/** Tags associated with the Worker. */
-export type PatchBetaWorkerResponseTagsList = Array<string>;
-export type PatchBetaWorkerResponseTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type PatchBetaWorkerResponseTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface PatchBetaWorkerResponse {
-  /** When the Worker was created. */
-  createdOn: string;
-  /** When the Worker's most recent deployment was created. `null` if the Worker has never been deployed. */
-  deployedOn?: string | null | undefined;
-  /** Immutable ID of the Worker. */
-  id: string;
-  /** Whether logpush is enabled for the Worker. */
-  logpush: boolean;
-  /** Name of the Worker. */
-  name: string;
-  /** Observability settings for the Worker. */
-  observability: PatchBetaWorkerResponseObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | null | undefined;
-  /** Other resources that reference the Worker and depend on it existing. */
-  references: PatchBetaWorkerResponseReferences;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerResponseSubdomain;
-  /** Tags associated with the Worker. */
-  tags: PatchBetaWorkerResponseTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: PatchBetaWorkerResponseTailConsumersList;
-  /** When the Worker was most recently updated. */
-  updatedOn: string;
-}
-export type PreviewsDeploymentsProfileRequestProfileType = "cpu" | "heap";
-export interface PreviewsDeploymentsProfileRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifies the Worker by ID or name. */
-  workerId: string;
-  /** Identifier for the Preview, which can be ID, slug, or URL-encoded name. */
-  previewId: string;
-  /** Identifier for the deployment, which can be a UUID, a UUID prefix (minimum length 8), or the literal "latest" to select the most recently created deployment. */
-  deploymentId: string;
-  /** Identifies the exact Durable Object actor to profile. Must be specified together with namespace_id. The actor must currently be active and running the requested version. */
-  actorId?: string | undefined;
-  /** Profile duration in milliseconds. */
-  durationMs: number;
-  /** Identifies the Durable Object namespace containing the actor to profile. Must be specified together with actor_id. */
-  namespaceId?: string | undefined;
-  profileType?: PreviewsDeploymentsProfileRequestProfileType | (string & {}) | undefined;
-}
-export interface PreviewsDeploymentsProfileResponse {
-  result?: string | File | Blob | undefined;
-}
-/** Real-time Issues settings for the Worker. */
-export type UpdateBetaWorkerRequestObservabilityIssues = CreateBetaWorkerRequestObservabilityIssues;
-/** A list of destinations where logs will be exported to. */
-export type UpdateBetaWorkerRequestObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface UpdateBetaWorkerRequestObservabilityLogs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: UpdateBetaWorkerRequestObservabilityLogsDestinationsList | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled?: boolean | undefined;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs?: boolean | undefined;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | undefined;
-}
-/** A list of destinations where traces will be exported to. */
-export type UpdateBetaWorkerRequestObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type UpdateBetaWorkerRequestObservabilityTracesPropagationPolicy =
-  | "authenticated"
-  | "accept";
-/** Trace settings for the Worker. */
-export interface UpdateBetaWorkerRequestObservabilityTraces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: UpdateBetaWorkerRequestObservabilityTracesDestinationsList | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | UpdateBetaWorkerRequestObservabilityTracesPropagationPolicy
-    | (string & {})
-    | null
-    | undefined;
-}
-/** Observability settings for the Worker. */
-export interface UpdateBetaWorkerRequestObservability {
-  /** Whether observability is enabled for the Worker. */
-  enabled?: boolean | undefined;
-  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: CreateBetaWorkerRequestObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: UpdateBetaWorkerRequestObservabilityLogs | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | undefined;
-  /** Trace settings for the Worker. */
-  traces?: UpdateBetaWorkerRequestObservabilityTraces | undefined;
-}
-/** Subdomain settings for the Worker. */
-export type UpdateBetaWorkerRequestSubdomain = CreateBetaWorkerRequestSubdomain;
-/** Tags associated with the Worker. */
-export type UpdateBetaWorkerRequestTagsList = Array<string>;
-export type UpdateBetaWorkerRequestTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type UpdateBetaWorkerRequestTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface UpdateBetaWorkerRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for the Worker, which can be ID or name. */
-  workerId: string;
-  /** Whether logpush is enabled for the Worker. */
-  logpush: boolean;
-  /** Name of the Worker. */
-  name: string;
-  /** Observability settings for the Worker. */
-  observability: UpdateBetaWorkerRequestObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | undefined;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerRequestSubdomain;
-  /** Tags associated with the Worker. */
-  tags: UpdateBetaWorkerRequestTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: UpdateBetaWorkerRequestTailConsumersList;
-}
-/** Real-time Issues settings for the Worker. */
-export type UpdateBetaWorkerResponseObservabilityIssues = WorkersObservabilityIssues;
-/** A list of destinations where logs will be exported to. */
-export type UpdateBetaWorkerResponseObservabilityLogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface UpdateBetaWorkerResponseObservabilityLogs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: UpdateBetaWorkerResponseObservabilityLogsDestinationsList | null | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs?: boolean | null | undefined;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-}
-/** A list of destinations where traces will be exported to. */
-export type UpdateBetaWorkerResponseObservabilityTracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type UpdateBetaWorkerResponseObservabilityTracesPropagationPolicy =
-  | "authenticated"
-  | "accept";
-/** Trace settings for the Worker. */
-export interface UpdateBetaWorkerResponseObservabilityTraces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: UpdateBetaWorkerResponseObservabilityTracesDestinationsList | null | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | UpdateBetaWorkerResponseObservabilityTracesPropagationPolicy
-    | null
-    | undefined;
-}
-/** Observability settings for the Worker. */
-export interface UpdateBetaWorkerResponseObservability {
-  /** Whether observability is enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
-  headSamplingRate?: number | null | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: WorkersObservabilityIssues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: UpdateBetaWorkerResponseObservabilityLogs | null | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | null | undefined;
-  /** Trace settings for the Worker. */
-  traces?: UpdateBetaWorkerResponseObservabilityTraces | null | undefined;
-}
-export type UpdateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem =
-  CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem;
-/** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-export type UpdateBetaWorkerResponseReferencesDispatchNamespaceOutboundsList =
-  Array<CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem>;
-export type UpdateBetaWorkerResponseReferencesDomainsItem =
-  CreateBetaWorkerResponseReferencesDomainsItem;
-/** Custom domains connected to the Worker. */
-export type UpdateBetaWorkerResponseReferencesDomainsList =
-  Array<CreateBetaWorkerResponseReferencesDomainsItem>;
-export type UpdateBetaWorkerResponseReferencesDurableObjectsItem =
-  CreateBetaWorkerResponseReferencesDurableObjectsItem;
-/** Other Workers that reference Durable Object classes implemented by the Worker. */
-export type UpdateBetaWorkerResponseReferencesDurableObjectsList =
-  Array<CreateBetaWorkerResponseReferencesDurableObjectsItem>;
-export type UpdateBetaWorkerResponseReferencesQueuesItem =
-  CreateBetaWorkerResponseReferencesQueuesItem;
-/** Queues that send messages to the Worker. */
-export type UpdateBetaWorkerResponseReferencesQueuesList =
-  Array<CreateBetaWorkerResponseReferencesQueuesItem>;
-export type UpdateBetaWorkerResponseReferencesWorkersItem =
-  CreateBetaWorkerResponseReferencesWorkersItem;
-/** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-export type UpdateBetaWorkerResponseReferencesWorkersList =
-  Array<CreateBetaWorkerResponseReferencesWorkersItem>;
-/** Other resources that reference the Worker and depend on it existing. */
-export interface UpdateBetaWorkerResponseReferences {
-  /** Other Workers that reference the Worker as an outbound for a dispatch namespace. */
-  dispatchNamespaceOutbounds: UpdateBetaWorkerResponseReferencesDispatchNamespaceOutboundsList;
-  /** Custom domains connected to the Worker. */
-  domains: UpdateBetaWorkerResponseReferencesDomainsList;
-  /** Other Workers that reference Durable Object classes implemented by the Worker. */
-  durableObjects: UpdateBetaWorkerResponseReferencesDurableObjectsList;
-  /** Queues that send messages to the Worker. */
-  queues: UpdateBetaWorkerResponseReferencesQueuesList;
-  /** Other Workers that reference the Worker using [service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). */
-  workers: UpdateBetaWorkerResponseReferencesWorkersList;
-}
-/** Subdomain settings for the Worker. */
-export type UpdateBetaWorkerResponseSubdomain = CreateBetaWorkerResponseSubdomain;
-/** Tags associated with the Worker. */
-export type UpdateBetaWorkerResponseTagsList = Array<string>;
-export type UpdateBetaWorkerResponseTailConsumersItem = WorkersPreviewsBaseConfigTailConsumersItem;
-/** Other Workers that should consume logs from the Worker. */
-export type UpdateBetaWorkerResponseTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface UpdateBetaWorkerResponse {
-  /** When the Worker was created. */
-  createdOn: string;
-  /** When the Worker's most recent deployment was created. `null` if the Worker has never been deployed. */
-  deployedOn?: string | null | undefined;
-  /** Immutable ID of the Worker. */
-  id: string;
-  /** Whether logpush is enabled for the Worker. */
-  logpush: boolean;
-  /** Name of the Worker. */
-  name: string;
-  /** Observability settings for the Worker. */
-  observability: UpdateBetaWorkerResponseObservability;
-  /** Template configuration used when creating new Previews for this Worker. */
-  previewsBaseConfig?: WorkersPreviewsBaseConfig | null | undefined;
-  /** Other resources that reference the Worker and depend on it existing. */
-  references: UpdateBetaWorkerResponseReferences;
-  /** Subdomain settings for the Worker. */
-  subdomain: CreateBetaWorkerResponseSubdomain;
-  /** Tags associated with the Worker. */
-  tags: UpdateBetaWorkerResponseTagsList;
-  /** Other Workers that should consume logs from the Worker. */
-  tailConsumers: UpdateBetaWorkerResponseTailConsumersList;
-  /** When the Worker was most recently updated. */
-  updatedOn: string;
 }
 /** Real-time Issues settings for the Preview. */
-export interface UpdatePreviewForAccountRequestObservabilityIssues {
-  /** Whether real-time Issues are enabled for the Preview. */
-  enabled?: boolean | undefined;
-}
+export type UpdatePreviewRequestObservabilityIssues = CreatePreviewRequestObservabilityIssues;
 /** A list of destinations where logs will be exported to. */
-export type UpdatePreviewForAccountRequestObservabilityLogsDestinationsList = Array<string>;
+export type UpdatePreviewRequestObservabilityLogsDestinations = Array<string>;
 /** Log settings for the Preview. */
-export interface UpdatePreviewForAccountRequestObservabilityLogs {
+export interface UpdatePreviewRequestObservabilityLogs {
   /** A list of destinations where logs will be exported to. */
-  destinations?: UpdatePreviewForAccountRequestObservabilityLogsDestinationsList | undefined;
+  destinations?: UpdatePreviewRequestObservabilityLogsDestinations | undefined;
   /** Whether logs are enabled for the Preview. */
   enabled?: boolean | undefined;
   /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
@@ -3313,11 +2338,11 @@ export interface UpdatePreviewForAccountRequestObservabilityLogs {
   persist?: boolean | undefined;
 }
 /** A list of destinations where traces will be exported to. */
-export type UpdatePreviewForAccountRequestObservabilityTracesDestinationsList = Array<string>;
+export type UpdatePreviewRequestObservabilityTracesDestinations = Array<string>;
 /** Trace settings for the Preview. */
-export interface UpdatePreviewForAccountRequestObservabilityTraces {
+export interface UpdatePreviewRequestObservabilityTraces {
   /** A list of destinations where traces will be exported to. */
-  destinations?: UpdatePreviewForAccountRequestObservabilityTracesDestinationsList | undefined;
+  destinations?: UpdatePreviewRequestObservabilityTracesDestinations | undefined;
   /** Whether traces are enabled for the Preview. */
   enabled?: boolean | undefined;
   /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
@@ -3326,28 +2351,26 @@ export interface UpdatePreviewForAccountRequestObservabilityTraces {
   persist?: boolean | undefined;
 }
 /** Observability settings for the Preview. */
-export interface UpdatePreviewForAccountRequestObservability {
+export interface UpdatePreviewRequestObservability {
   /** Whether observability is enabled for the Preview. */
   enabled?: boolean | undefined;
   /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | undefined;
   /** Real-time Issues settings for the Preview. */
-  issues?: UpdatePreviewForAccountRequestObservabilityIssues | null | undefined;
+  issues?: CreatePreviewRequestObservabilityIssues | null | undefined;
   /** Log settings for the Preview. */
-  logs?: UpdatePreviewForAccountRequestObservabilityLogs | undefined;
+  logs?: UpdatePreviewRequestObservabilityLogs | undefined;
   /** Whether query strings are removed from request URLs in logs and traces. */
   redactQueryString?: boolean | undefined;
   /** Trace settings for the Preview. */
-  traces?: UpdatePreviewForAccountRequestObservabilityTraces | undefined;
+  traces?: UpdatePreviewRequestObservabilityTraces | undefined;
 }
 /** Tags associated with the Preview. */
-export type UpdatePreviewForAccountRequestTagsList = Array<string>;
-export type UpdatePreviewForAccountRequestTailConsumersItem =
-  WorkersPreviewsBaseConfigTailConsumersItem;
+export type UpdatePreviewRequestTags = Array<string>;
+export type UpdatePreviewRequestTailConsumer = CreatePreviewRequestTailConsumer;
 /** Other Workers that should consume logs from the Preview. */
-export type UpdatePreviewForAccountRequestTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
-export interface UpdatePreviewForAccountRequest {
+export type UpdatePreviewRequestTailConsumers = Array<CreatePreviewRequestTailConsumer>;
+export interface UpdatePreviewRequest {
   /** Identifier. */
   accountId: string;
   /** Identifier for the Worker, which can be ID or name. */
@@ -3361,23 +2384,20 @@ export interface UpdatePreviewForAccountRequest {
   /** Human-readable name of the Preview. */
   name: string;
   /** Observability settings for the Preview. */
-  observability: UpdatePreviewForAccountRequestObservability;
+  observability: UpdatePreviewRequestObservability;
   /** Tags associated with the Preview. */
-  tags: UpdatePreviewForAccountRequestTagsList;
+  tags: UpdatePreviewRequestTags;
   /** Other Workers that should consume logs from the Preview. */
-  tailConsumers: UpdatePreviewForAccountRequestTailConsumersList;
+  tailConsumers: UpdatePreviewRequestTailConsumers;
 }
 /** Real-time Issues settings for the Preview. */
-export type UpdatePreviewForAccountResponseObservabilityIssues = WorkersPreviewObservabilityIssues;
+export type UpdatePreviewResponseObservabilityIssues = CreatePreviewResponseObservabilityIssues;
 /** A list of destinations where logs will be exported to. */
-export type UpdatePreviewForAccountResponseObservabilityLogsDestinationsList = Array<string>;
+export type UpdatePreviewResponseObservabilityLogsDestinations = Array<string>;
 /** Log settings for the Preview. */
-export interface UpdatePreviewForAccountResponseObservabilityLogs {
+export interface UpdatePreviewResponseObservabilityLogs {
   /** A list of destinations where logs will be exported to. */
-  destinations?:
-    | UpdatePreviewForAccountResponseObservabilityLogsDestinationsList
-    | null
-    | undefined;
+  destinations?: UpdatePreviewResponseObservabilityLogsDestinations | null | undefined;
   /** Whether logs are enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). */
@@ -3388,14 +2408,11 @@ export interface UpdatePreviewForAccountResponseObservabilityLogs {
   persist?: boolean | null | undefined;
 }
 /** A list of destinations where traces will be exported to. */
-export type UpdatePreviewForAccountResponseObservabilityTracesDestinationsList = Array<string>;
+export type UpdatePreviewResponseObservabilityTracesDestinations = Array<string>;
 /** Trace settings for the Preview. */
-export interface UpdatePreviewForAccountResponseObservabilityTraces {
+export interface UpdatePreviewResponseObservabilityTraces {
   /** A list of destinations where traces will be exported to. */
-  destinations?:
-    | UpdatePreviewForAccountResponseObservabilityTracesDestinationsList
-    | null
-    | undefined;
+  destinations?: UpdatePreviewResponseObservabilityTracesDestinations | null | undefined;
   /** Whether traces are enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). */
@@ -3404,30 +2421,28 @@ export interface UpdatePreviewForAccountResponseObservabilityTraces {
   persist?: boolean | null | undefined;
 }
 /** Observability settings for the Preview. */
-export interface UpdatePreviewForAccountResponseObservability {
+export interface UpdatePreviewResponseObservability {
   /** Whether observability is enabled for the Preview. */
   enabled?: boolean | null | undefined;
   /** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%). */
   headSamplingRate?: number | null | undefined;
   /** Real-time Issues settings for the Preview. */
-  issues?: WorkersPreviewObservabilityIssues | null | undefined;
+  issues?: CreatePreviewResponseObservabilityIssues | null | undefined;
   /** Log settings for the Preview. */
-  logs?: UpdatePreviewForAccountResponseObservabilityLogs | null | undefined;
+  logs?: UpdatePreviewResponseObservabilityLogs | null | undefined;
   /** Whether query strings are removed from request URLs in logs and traces. */
   redactQueryString?: boolean | null | undefined;
   /** Trace settings for the Preview. */
-  traces?: UpdatePreviewForAccountResponseObservabilityTraces | null | undefined;
+  traces?: UpdatePreviewResponseObservabilityTraces | null | undefined;
 }
 /** Tags associated with the Preview. */
-export type UpdatePreviewForAccountResponseTagsList = Array<string>;
-export type UpdatePreviewForAccountResponseTailConsumersItem =
-  WorkersPreviewsBaseConfigTailConsumersItem;
+export type UpdatePreviewResponseTags = Array<string>;
+export type UpdatePreviewResponseTailConsumer = CreatePreviewRequestTailConsumer;
 /** Other Workers that should consume logs from the Preview. */
-export type UpdatePreviewForAccountResponseTailConsumersList =
-  Array<WorkersPreviewsBaseConfigTailConsumersItem>;
+export type UpdatePreviewResponseTailConsumers = Array<CreatePreviewRequestTailConsumer>;
 /** Routable URLs for the Preview. */
-export type UpdatePreviewForAccountResponseUrlsList = Array<string>;
-export interface UpdatePreviewForAccountResponse {
+export type UpdatePreviewResponseUrls = Array<string>;
+export interface UpdatePreviewResponse {
   /** When the Preview was created. */
   createdOn: string;
   /** When the Preview's most recent deployment was created. `null` if the Preview has never been deployed. */
@@ -3439,253 +2454,208 @@ export interface UpdatePreviewForAccountResponse {
   /** Human-readable name of the Preview. */
   name: string;
   /** Observability settings for the Preview. */
-  observability: UpdatePreviewForAccountResponseObservability;
+  observability: UpdatePreviewResponseObservability;
   /** Immutable URL-safe identifier for the Preview. */
   slug: string;
   /** Tags associated with the Preview. */
-  tags: UpdatePreviewForAccountResponseTagsList;
+  tags: UpdatePreviewResponseTags;
   /** Other Workers that should consume logs from the Preview. */
-  tailConsumers: UpdatePreviewForAccountResponseTailConsumersList;
+  tailConsumers: UpdatePreviewResponseTailConsumers;
   /** When the Preview was most recently updated. */
   updatedOn: string;
   /** Routable URLs for the Preview. */
-  urls: UpdatePreviewForAccountResponseUrlsList;
+  urls: UpdatePreviewResponseUrls;
   /** Name of the Worker this Preview belongs to. */
   workerName: string;
 }
-export type BetaWorkersVersionsProfileError = CloudflareOpError;
-/** Profile Worker Version Captures a CPU or heap profile from a recently active isolate running the specified Worker version. This endpoint requires the Worker profiling feature to be enabled for the account. */
-export const betaWorkersVersionsProfile: API.OperationMethod<
-  BetaWorkersVersionsProfileRequest,
-  BetaWorkersVersionsProfileResponse,
-  BetaWorkersVersionsProfileError,
+export type CreatePreviewError = WorkerNotFound | PreviewAlreadyExists | CloudflareOpError;
+/** Create Preview Create a new Preview for a Worker. */
+export const createPreview: API.OperationMethod<
+  CreatePreviewRequest,
+  CreatePreviewResponse,
+  CreatePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<BetaWorkersVersionsProfileRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<BetaWorkersVersionsProfileResponse>,
-  errors: [],
+  input: __S(224, __c7, 0) as any as S.Schema<CreatePreviewRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<CreatePreviewResponse>,
+  errors: [WorkerNotFound, PreviewAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BetaWorkersVersionsProfile",
+  span: "CreatePreview",
 }));
 
-export type CreateBetaWorkerError = InvalidRoute | CloudflareOpError;
-/** Create Worker Create a new Worker. */
-export const createBetaWorker: API.OperationMethod<
-  CreateBetaWorkerRequest,
-  CreateBetaWorkerResponse,
-  CreateBetaWorkerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateBetaWorkerRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<CreateBetaWorkerResponse>,
-  errors: [InvalidRoute],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateBetaWorker",
-}));
-
-export type CreateBetaWorkerVersionError =
+export type CreatePreviewDeploymentError =
+  | PreviewNotFound
   | WorkerNotFound
   | UnknownWorkerEntrypoint
   | CloudflareOpError;
-/** Create Worker Version Create a new version for a Worker. */
-export const createBetaWorkerVersion: API.OperationMethod<
-  CreateBetaWorkerVersionRequest,
-  CreateBetaWorkerVersionResponse,
-  CreateBetaWorkerVersionError,
+/** Create Preview Deployment Create a new deployment for a Preview. */
+export const createPreviewDeployment: API.OperationMethod<
+  CreatePreviewDeploymentRequest,
+  CreatePreviewDeploymentResponse,
+  CreatePreviewDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(771, __c24, 3) as any as S.Schema<CreateBetaWorkerVersionRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<CreateBetaWorkerVersionResponse>,
-  errors: [WorkerNotFound, UnknownWorkerEntrypoint],
+  input: __S(388, __c12, 4) as any as S.Schema<CreatePreviewDeploymentRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<CreatePreviewDeploymentResponse>,
+  errors: [PreviewNotFound, WorkerNotFound, UnknownWorkerEntrypoint],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateBetaWorkerVersion",
+  span: "CreatePreviewDeployment",
 }));
 
-export type DeleteBetaWorkerError = WorkerNotFound | CloudflareOpError;
-/** Delete Worker Delete a Worker and all its associated resources (versions, deployments, etc.). */
-export const deleteBetaWorker: API.OperationMethod<
-  DeleteBetaWorkerRequest,
-  WorkersApiResponseCommon,
-  DeleteBetaWorkerError,
+export type CreatePreviewDeploymentProfileError = CloudflareOpError;
+/** Profile Preview Deployment Captures a CPU or heap profile from a recently active isolate running the specified Preview deployment. This endpoint requires the Worker Preview profiling feature to be enabled for the account. If the deployment's bundle is identical to another deployed Worker version in the account, the profile may be captured from an isolate running that version. */
+export const createPreviewDeploymentProfile: API.OperationMethod<
+  CreatePreviewDeploymentProfileRequest,
+  CreatePreviewDeploymentProfileResponse,
+  CreatePreviewDeploymentProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteBetaWorkerRequest>,
-  output: __S(995, __c31, 3) as any as S.Schema<WorkersApiResponseCommon>,
-  errors: [WorkerNotFound],
+  input: __S(576, __c18, 0) as any as S.Schema<CreatePreviewDeploymentProfileRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<CreatePreviewDeploymentProfileResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteBetaWorker",
+  span: "CreatePreviewDeploymentProfile",
 }));
 
-export type DeleteBetaWorkerVersionError =
-  | WorkerNotFound
-  | WorkerVersionNotFound
-  | CloudflareOpError;
-/** Delete Worker Version Delete a Worker version. */
-export const deleteBetaWorkerVersion: API.OperationMethod<
-  DeleteBetaWorkerVersionRequest,
-  WorkersApiResponseCommon,
-  DeleteBetaWorkerVersionError,
+export type CreateVersionProfileError = CloudflareOpError;
+/** Profile Worker Version Captures a CPU or heap profile from a recently active isolate running the specified Worker version. This endpoint requires the Worker profiling feature to be enabled for the account. */
+export const createVersionProfile: API.OperationMethod<
+  CreateVersionProfileRequest,
+  CreateVersionProfileResponse,
+  CreateVersionProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteBetaWorkerVersionRequest>,
-  output: __S(995, __c31, 3) as any as S.Schema<WorkersApiResponseCommon>,
-  errors: [WorkerNotFound, WorkerVersionNotFound],
+  input: __S(640, __c20, 0) as any as S.Schema<CreateVersionProfileRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<CreateVersionProfileResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteBetaWorkerVersion",
+  span: "CreateVersionProfile",
 }));
 
-export type DeletePreviewsDeploymentError = CloudflareOpError;
+export type DeletePreviewDeploymentError = CloudflareOpError;
 /** Delete Preview Deployment Delete a preview deployment. */
-export const deletePreviewsDeployment: API.OperationMethod<
-  DeletePreviewsDeploymentRequest,
-  WorkersApiResponseCommon,
-  DeletePreviewsDeploymentError,
+export const deletePreviewDeployment: API.OperationMethod<
+  DeletePreviewDeploymentRequest,
+  DeleteDomainResponse,
+  DeletePreviewDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeletePreviewsDeploymentRequest>,
-  output: __S(995, __c31, 3) as any as S.Schema<WorkersApiResponseCommon>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeletePreviewDeploymentRequest>,
+  output: __S(676, __c21, 4) as any as S.Schema<DeleteDomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeletePreviewsDeployment",
+  span: "DeletePreviewDeployment",
 }));
 
-export type EditPreviewsDeploymentError = CloudflareOpError;
+export type EditPreviewError = PreviewNotFound | WorkerNotFound | CloudflareOpError;
+/** Edit Preview Perform a partial update on a Preview, where omitted properties are left unchanged. */
+export const editPreview: API.OperationMethod<
+  EditPreviewRequest,
+  EditPreviewResponse,
+  EditPreviewError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<EditPreviewRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<EditPreviewResponse>,
+  errors: [PreviewNotFound, WorkerNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditPreview",
+}));
+
+export type EditPreviewDeploymentError = CloudflareOpError;
 /** Patch Latest Preview Deployment Only `/deployments/latest` is supported. Creates a new preview deployment by applying a JSON Merge Patch (RFC 7396) to the latest deployment. Patching a specific deployment ID is not supported. Omitted fields are inherited from the latest deployment. Preview base config is used for the first deployment. */
-export const editPreviewsDeployment: API.OperationMethod<
-  EditPreviewsDeploymentRequest,
-  EditPreviewsDeploymentResponse,
-  EditPreviewsDeploymentError,
+export const editPreviewDeployment: API.OperationMethod<
+  EditPreviewDeploymentRequest,
+  EditPreviewDeploymentResponse,
+  EditPreviewDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1, __c0, 1) as any as S.Schema<EditPreviewsDeploymentRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<EditPreviewsDeploymentResponse>,
+  input: __S(37, __c1, 5) as any as S.Schema<EditPreviewDeploymentRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<EditPreviewDeploymentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "EditPreviewsDeployment",
+  span: "EditPreviewDeployment",
 }));
 
-export type GetBetaWorkerError = WorkerNotFound | InvalidRoute | CloudflareOpError;
-/** Get Worker Get details about a specific Worker. */
-export const getBetaWorker: API.OperationMethod<
-  GetBetaWorkerRequest,
-  GetBetaWorkerResponse,
-  GetBetaWorkerError,
+export type GetPreviewError = PreviewNotFound | WorkerNotFound | CloudflareOpError;
+/** Get Preview Get details about a specific Preview. */
+export const getPreview: API.OperationMethod<
+  GetPreviewRequest,
+  GetPreviewResponse,
+  GetPreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<GetBetaWorkerRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<GetBetaWorkerResponse>,
-  errors: [WorkerNotFound, InvalidRoute],
+  input: __S(64, __c2, 0) as any as S.Schema<GetPreviewRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<GetPreviewResponse>,
+  errors: [PreviewNotFound, WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetBetaWorker",
+  span: "GetPreview",
 }));
 
-export type GetBetaWorkerVersionError = WorkerNotFound | WorkerVersionNotFound | CloudflareOpError;
-/** Get Worker Version Get details about a specific Worker version. */
-export const getBetaWorkerVersion: API.OperationMethod<
-  GetBetaWorkerVersionRequest,
-  GetBetaWorkerVersionResponse,
-  GetBetaWorkerVersionError,
+export type GetPreviewDeploymentError =
+  | PreviewNotFound
+  | PreviewDeploymentNotFound
+  | WorkerNotFound
+  | CloudflareOpError;
+/** Get Preview Deployment Get details about a specific preview deployment. */
+export const getPreviewDeployment: API.OperationMethod<
+  GetPreviewDeploymentRequest,
+  GetPreviewDeploymentResponse,
+  GetPreviewDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetBetaWorkerVersionRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<GetBetaWorkerVersionResponse>,
-  errors: [WorkerNotFound, WorkerVersionNotFound],
+  input: __S(96, __c3, 0) as any as S.Schema<GetPreviewDeploymentRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<GetPreviewDeploymentResponse>,
+  errors: [PreviewNotFound, PreviewDeploymentNotFound, WorkerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetBetaWorkerVersion",
+  span: "GetPreviewDeployment",
 }));
 
-export type GetUsageLimitError = CloudflareOpError;
-/** Get usage limit status Whether Workers Observability is keeping fewer of the account's events, because it passed its daily limit or for another reason, and what that limit is. Daily limits reset at 00:00 UTC; paid accounts are brought back in stages over the following hours. */
-export const getUsageLimit: API.OperationMethod<
-  GetUsageLimitRequest,
-  GetUsageLimitResponse,
-  GetUsageLimitError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetUsageLimitRequest>,
-  output: __S(130, __c4, 2) as any as S.Schema<GetUsageLimitResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUsageLimit",
-}));
-
-export type ListBetaWorkersError = InvalidRoute | CloudflareOpError;
-/** List Workers List all Workers for an account. */
-export const listBetaWorkers: API.PaginatedOperationMethod<
-  ListBetaWorkersRequest,
-  ListBetaWorkersResponse,
-  ListBetaWorkersError,
+export type ListPreviewDeploymentsError = CloudflareOpError;
+/** List Preview Deployments List all deployments for a Preview. */
+export const listPreviewDeployments: API.PaginatedOperationMethod<
+  ListPreviewDeploymentsRequest,
+  ListPreviewDeploymentsResponse,
+  ListPreviewDeploymentsError,
   CloudflareOpContext,
-  WorkersWorker
+  PreviewDeploymentOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c5, 0) as any as S.Schema<ListBetaWorkersRequest>,
-    output: __S(163, __c5, 3) as any as S.Schema<ListBetaWorkersResponse>,
-    errors: [InvalidRoute],
+    input: __S(128, __c4, 0) as any as S.Schema<ListPreviewDeploymentsRequest>,
+    output: __S(131, __c4, 3) as any as S.Schema<ListPreviewDeploymentsResponse>,
+    errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListBetaWorkers",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListBetaWorkerVersionsError = WorkerNotFound | CloudflareOpError;
-/** List Worker Versions List all versions for a Worker. */
-export const listBetaWorkerVersions: API.PaginatedOperationMethod<
-  ListBetaWorkerVersionsRequest,
-  ListBetaWorkerVersionsResponse,
-  ListBetaWorkerVersionsError,
-  CloudflareOpContext,
-  WorkersVersionOutput
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(192, __c6, 0) as any as S.Schema<ListBetaWorkerVersionsRequest>,
-    output: __S(195, __c6, 3) as any as S.Schema<ListBetaWorkerVersionsResponse>,
-    errors: [WorkerNotFound],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListBetaWorkerVersions",
+    span: "ListPreviewDeployments",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -3707,8 +2677,8 @@ export const listPreviews: API.PaginatedOperationMethod<
   WorkersPreview
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c7, 0) as any as S.Schema<ListPreviewsRequest>,
-    output: __S(227, __c7, 3) as any as S.Schema<ListPreviewsResponse>,
+    input: __S(160, __c5, 0) as any as S.Schema<ListPreviewsRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<ListPreviewsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3726,105 +2696,22 @@ export const listPreviews: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListPreviewsDeploymentsError = CloudflareOpError;
-/** List Preview Deployments List all deployments for a Preview. */
-export const listPreviewsDeployments: API.PaginatedOperationMethod<
-  ListPreviewsDeploymentsRequest,
-  ListPreviewsDeploymentsResponse,
-  ListPreviewsDeploymentsError,
-  CloudflareOpContext,
-  WorkersPreviewDeploymentOutput
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(288, __c9, 0) as any as S.Schema<ListPreviewsDeploymentsRequest>,
-    output: __S(291, __c9, 3) as any as S.Schema<ListPreviewsDeploymentsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListPreviewsDeployments",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type PatchBetaWorkerError = WorkerNotFound | CloudflareOpError;
-/** Edit Worker Perform a partial update on a Worker, where omitted properties are left unchanged from their current values. */
-export const patchBetaWorker: API.OperationMethod<
-  PatchBetaWorkerRequest,
-  PatchBetaWorkerResponse,
-  PatchBetaWorkerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<PatchBetaWorkerRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<PatchBetaWorkerResponse>,
-  errors: [WorkerNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchBetaWorker",
-}));
-
-export type PreviewsDeploymentsProfileError = CloudflareOpError;
-/** Profile Preview Deployment Captures a CPU or heap profile from a recently active isolate running the specified Preview deployment. This endpoint requires the Worker Preview profiling feature to be enabled for the account. If the deployment's bundle is identical to another deployed Worker version in the account, the profile may be captured from an isolate running that version. */
-export const previewsDeploymentsProfile: API.OperationMethod<
-  PreviewsDeploymentsProfileRequest,
-  PreviewsDeploymentsProfileResponse,
-  PreviewsDeploymentsProfileError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<PreviewsDeploymentsProfileRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<PreviewsDeploymentsProfileResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PreviewsDeploymentsProfile",
-}));
-
-export type UpdateBetaWorkerError = WorkerNotFound | CloudflareOpError;
-/** Update Worker Perform a complete replacement of a Worker, where omitted properties are set to their default values. This is the exact same as the Create Worker endpoint, but operates on an existing Worker. To perform a partial update instead, use the Edit Worker endpoint. */
-export const updateBetaWorker: API.OperationMethod<
-  UpdateBetaWorkerRequest,
-  UpdateBetaWorkerResponse,
-  UpdateBetaWorkerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<UpdateBetaWorkerRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<UpdateBetaWorkerResponse>,
-  errors: [WorkerNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateBetaWorker",
-}));
-
-export type UpdatePreviewForAccountError = CloudflareOpError;
+export type UpdatePreviewError = CloudflareOpError;
 /** Update Preview Perform a complete replacement of a Preview, where omitted properties are set to defaults. */
-export const updatePreviewForAccount: API.OperationMethod<
-  UpdatePreviewForAccountRequest,
-  UpdatePreviewForAccountResponse,
-  UpdatePreviewForAccountError,
+export const updatePreview: API.OperationMethod<
+  UpdatePreviewRequest,
+  UpdatePreviewResponse,
+  UpdatePreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(418, __c13, 2) as any as S.Schema<UpdatePreviewForAccountRequest>,
-  output: __S(419, __c13, 3) as any as S.Schema<UpdatePreviewForAccountResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<UpdatePreviewRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<UpdatePreviewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdatePreviewForAccount",
+  span: "UpdatePreview",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -3833,38 +2720,77 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workersCommitSha: S.optional(S.String.pipe(T.Body("workers/commit_sha"))),
-          workersMessage: S.optional(S.String.pipe(T.Body("workers/message"))),
-          workersPullRequestNumber: S.optional(
-            S.String.pipe(T.Body("workers/pull_request_number")),
-          ),
-          workersPullRequestTitle: S.optional(S.String.pipe(T.Body("workers/pull_request_title"))),
-          workersPullRequestUrl: S.optional(S.String.pipe(T.Body("workers/pull_request_url"))),
-          workersRepositoryUrl: S.optional(S.String.pipe(T.Body("workers/repository_url"))),
-          workersTag: S.optional(S.String.pipe(T.Body("workers/tag"))),
+          accountId: S.String.pipe(T.Label("account_id")),
+          workerId: S.String.pipe(T.Label("worker_id")),
+          previewId: S.String.pipe(T.Label("preview_id")),
+          logpush: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          observability: S.optional(__S(323, __c10, 3)),
+          tags: S.optional(__S(352, __c11, 0)),
+          tailConsumers: S.optional(__S(354, __c11, 2).pipe(T.Body("tail_consumers"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPreviewRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          renamedTo: S.String.pipe(T.Body("renamed_to")),
+          state: S.String,
+          type: S.String,
         }),
-      ).annotate({ identifier: "EditPreviewsDeploymentRequestAnnotations" });
+      ).annotate({ identifier: "DurableObjectRenamedExport" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          transferredTo: S.String.pipe(T.Body("transferred_to")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectTransferredExport" });
+    case 2:
+      return S.Union([
+        __S(537, __c16, 25),
+        __S(538, __c16, 26),
+        __S(32, __c1, 0),
+        __S(33, __c1, 1),
+        __S(539, __c16, 27),
+      ]);
+    case 3:
+      return S.Union([__S(536, __c16, 24), __S(34, __c1, 2)]);
+    case 4:
+      return S.Record(S.String, __S(35, __c1, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
           previewId: S.String.pipe(T.Label("preview_id")),
-          annotations: S.optional(__S(0, __c0, 0)),
-          assets: S.optional(__S(886, __c27, 22)),
-          bindings: S.optional(__S(803, __c25, 3)),
-          cacheOptions: S.optional(__S(736, __c23, 0).pipe(T.Body("cache_options"))),
+          annotations: S.optional(__S(416, __c13, 0)),
+          assets: S.optional(__S(482, __c15, 2)),
+          bindings: S.optional(__S(420, __c13, 4)),
+          cacheOptions: S.optional(__S(514, __c16, 2).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(704, __c22, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(866, __c27, 2)),
-          env: S.optional(__S(738, __c23, 2)),
-          exports: S.optional(__S(808, __c25, 8)),
-          limits: S.optional(__S(809, __c25, 9)),
+          compatibilityFlags: S.optional(__S(352, __c11, 0).pipe(T.Body("compatibility_flags"))),
+          containers: S.optional(__S(517, __c16, 5)),
+          env: S.optional(__S(519, __c16, 7)),
+          exports: S.optional(__S(36, __c1, 4)),
+          limits: S.optional(__S(421, __c13, 5)),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(818, __c25, 18)),
-          placement: S.optional(__S(750, __c23, 14)),
+          migrations: S.optional(__S(430, __c13, 14)),
+          placement: S.optional(__S(530, __c16, 18)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          modules: S.optional(__S(884, __c27, 20)),
+          modules: S.optional(__S(547, __c17, 3)),
         })
           .pipe(
             T.Http({
@@ -3874,66 +2800,7 @@ function __c0(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditPreviewsDeploymentRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: S.optional(S.NullOr(__S(32, __c1, 0))),
-          assets: S.optional(S.NullOr(__S(886, __c27, 22))),
-          bindings: S.optional(S.NullOr(__S(889, __c27, 25))),
-          cacheOptions: S.optional(S.NullOr(__S(736, __c23, 0)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          containers: S.optional(S.NullOr(__S(866, __c27, 2))),
-          env: S.optional(S.NullOr(__S(738, __c23, 2))),
-          exports: S.optional(S.NullOr(__S(892, __c27, 28))),
-          limits: S.optional(S.NullOr(__S(739, __c23, 3))),
-          mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrations: S.optional(S.NullOr(__S(894, __c27, 30))),
-          placement: S.optional(S.NullOr(__S(750, __c23, 14))),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          modules: S.optional(S.NullOr(__S(884, __c27, 20))),
-          authorEmail: S.String.pipe(T.Body("author_email")),
-          authorId: S.String.pipe(T.Body("author_id")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          exportsReconciliation: S.optional(
-            S.NullOr(__S(882, __c27, 18)).pipe(T.Body("exports_reconciliation")),
-          ),
-          id: S.String,
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          number: S.Number,
-          source: S.optional(S.NullOr(S.String)),
-          startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
-          urls: __S(704, __c22, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditPreviewsDeploymentResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workersCommitSha: S.optional(S.NullOr(S.String).pipe(T.Body("workers/commit_sha"))),
-          workersMessage: S.optional(S.NullOr(S.String).pipe(T.Body("workers/message"))),
-          workersPullRequestNumber: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers/pull_request_number")),
-          ),
-          workersPullRequestTitle: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers/pull_request_title")),
-          ),
-          workersPullRequestUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers/pull_request_url")),
-          ),
-          workersRepositoryUrl: S.optional(
-            S.NullOr(S.String).pipe(T.Body("workers/repository_url")),
-          ),
-          workersTag: S.optional(S.NullOr(S.String).pipe(T.Body("workers/tag"))),
-          workersTriggeredBy: S.optional(S.NullOr(S.String).pipe(T.Body("workers/triggered_by"))),
-        }),
-      ).annotate({ identifier: "EditPreviewsDeploymentResponseAnnotations" });
+      ).annotate({ identifier: "EditPreviewDeploymentRequest" });
   }
 }
 function __c2(j: number): any {
@@ -3943,16 +2810,17 @@ function __c2(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
+          previewId: S.String.pipe(T.Label("preview_id")),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}",
+              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBetaWorkerRequest" });
+      ).annotate({ identifier: "GetPreviewRequest" });
   }
 }
 function __c3(j: number): any {
@@ -3962,18 +2830,19 @@ function __c3(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
-          versionId: S.String.pipe(T.Label("version_id")),
+          previewId: S.String.pipe(T.Label("preview_id")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
           include: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}",
+              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBetaWorkerVersionRequest" });
+      ).annotate({ identifier: "GetPreviewDeploymentRequest" });
   }
 }
 function __c4(j: number): any {
@@ -3982,147 +2851,66 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          workerId: S.String.pipe(T.Label("worker_id")),
+          previewId: S.String.pipe(T.Label("preview_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/observability/usage/limit",
+              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageLimitRequest" });
+      ).annotate({ identifier: "ListPreviewDeploymentsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          daily: S.Number,
-          unit: S.String,
+          annotations: S.optional(S.NullOr(__S(531, __c16, 19))),
+          assets: S.optional(S.NullOr(__S(482, __c15, 2))),
+          bindings: S.optional(S.NullOr(__S(534, __c16, 22))),
+          cacheOptions: S.optional(S.NullOr(__S(514, __c16, 2)).pipe(T.Body("cache_options"))),
+          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("compatibility_flags")),
+          ),
+          containers: S.optional(S.NullOr(__S(517, __c16, 5))),
+          env: S.optional(S.NullOr(__S(519, __c16, 7))),
+          exports: S.optional(S.NullOr(__S(542, __c16, 30))),
+          limits: S.optional(S.NullOr(__S(543, __c16, 31))),
+          mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
+          migrations: S.optional(S.NullOr(__S(545, __c17, 1))),
+          placement: S.optional(S.NullOr(__S(530, __c16, 18))),
+          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
+          modules: S.optional(S.NullOr(__S(547, __c17, 3))),
+          authorEmail: S.String.pipe(T.Body("author_email")),
+          authorId: S.String.pipe(T.Body("author_id")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          exportsReconciliation: S.optional(
+            S.NullOr(__S(558, __c17, 14)).pipe(T.Body("exports_reconciliation")),
+          ),
+          id: S.String,
+          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
+          number: S.Number,
+          source: S.optional(S.NullOr(S.String)),
+          startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
+          urls: __S(352, __c11, 0),
         }),
-      ).annotate({ identifier: "GetUsageLimitResponseLimit" });
+      ).annotate({ identifier: "PreviewDeploymentOutput" });
     case 2:
+      return S.Array(__S(129, __c4, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          limit: __S(129, __c4, 1),
-          plan: S.String,
-          resetsAt: S.NullOr(S.String).pipe(T.Body("resets_at")),
-          sampleRate: S.Number.pipe(T.Body("sample_rate")),
-          status: S.String,
+          result: __S(130, __c4, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageLimitResponse" });
+      ).annotate({ identifier: "ListPreviewDeploymentsResponse" });
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          orderBy: S.optional(S.String.pipe(T.Query("order_by"))),
-          order: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/workers/workers", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBetaWorkersRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
-          id: S.String,
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(580, __c18, 4),
-          previewsBaseConfig: S.optional(
-            S.NullOr(__S(579, __c18, 3)).pipe(T.Body("previews_base_config")),
-          ),
-          references: __S(589, __c18, 13),
-          subdomain: __S(590, __c18, 14),
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
-          updatedOn: S.String.pipe(T.Body("updated_on")),
-        }),
-      ).annotate({ identifier: "WorkersWorker" });
-    case 2:
-      return S.Array(__S(161, __c5, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(162, __c5, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBetaWorkersResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workerId: S.String.pipe(T.Label("worker_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}/versions",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBetaWorkerVersionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: S.optional(S.NullOr(__S(930, __c29, 2))),
-          assets: S.optional(S.NullOr(__S(886, __c27, 22))),
-          authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
-          authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(889, __c27, 25))),
-          cacheOptions: S.optional(S.NullOr(__S(736, __c23, 0)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          containers: S.optional(S.NullOr(__S(866, __c27, 2))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          env: S.optional(S.NullOr(__S(738, __c23, 2))),
-          exports: S.optional(S.NullOr(__S(892, __c27, 28))),
-          exportsReconciliation: S.optional(
-            S.NullOr(__S(882, __c27, 18)).pipe(T.Body("exports_reconciliation")),
-          ),
-          id: S.String,
-          limits: S.optional(S.NullOr(__S(739, __c23, 3))),
-          mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          migrations: S.optional(S.NullOr(__S(894, __c27, 30))),
-          modules: S.optional(S.NullOr(__S(884, __c27, 20))),
-          number: S.Number,
-          packageDependencies: S.optional(
-            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("package_dependencies")),
-          ),
-          placement: S.optional(S.NullOr(__S(750, __c23, 14))),
-          source: S.optional(S.NullOr(S.String)),
-          startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
-          urls: __S(704, __c22, 0),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-        }),
-      ).annotate({ identifier: "WorkersVersionOutput" });
-    case 2:
-      return S.Array(__S(193, __c6, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(194, __c6, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBetaWorkerVersionsResponse" });
-  }
-}
-function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4153,50 +2941,26 @@ function __c7(j: number): any {
           id: S.String,
           logpush: S.Boolean,
           name: S.String,
-          observability: __S(257, __c8, 1),
+          observability: __S(259, __c8, 3),
           slug: S.String,
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
+          tags: __S(352, __c11, 0),
+          tailConsumers: __S(354, __c11, 2).pipe(T.Body("tail_consumers")),
           updatedOn: S.String.pipe(T.Body("updated_on")),
-          urls: __S(704, __c22, 0),
+          urls: __S(352, __c11, 0),
         }),
       ).annotate({ identifier: "WorkersPreview" });
     case 2:
-      return S.Array(__S(225, __c7, 1));
+      return S.Array(__S(161, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(226, __c7, 2).pipe(T.EnvelopePayload()),
+          result: __S(162, __c5, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPreviewsResponse" });
   }
 }
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(S.NullOr(__S(704, __c22, 0))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "WorkersPreviewObservabilityTraces" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(544, __c17, 0))),
-          logs: S.optional(S.NullOr(__S(545, __c17, 1))),
-          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(256, __c8, 0))),
-        }),
-      ).annotate({ identifier: "WorkersPreviewObservability" });
-  }
-}
-function __c9(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4204,61 +2968,108 @@ function __c9(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           workerId: S.String.pipe(T.Label("worker_id")),
           previewId: S.String.pipe(T.Label("preview_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          ignoreBaseConfig: S.optional(S.Boolean.pipe(T.Query("ignore_base_config"))),
+          logpush: S.Boolean,
+          name: S.String,
+          observability: __S(323, __c10, 3),
+          tags: __S(352, __c11, 0),
+          tailConsumers: __S(354, __c11, 2).pipe(T.Body("tail_consumers")),
         })
           .pipe(
             T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments",
+              method: "PUT",
+              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPreviewsDeploymentsRequest" });
+      ).annotate({ identifier: "UpdatePreviewRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workerId: S.String.pipe(T.Label("worker_id")),
+          ignoreBaseConfig: S.optional(S.Boolean.pipe(T.Query("ignore_base_config"))),
+          logpush: S.optional(S.Boolean),
+          name: S.String,
+          observability: S.optional(__S(323, __c10, 3)),
+          tags: S.optional(__S(352, __c11, 0)),
+          tailConsumers: S.optional(__S(354, __c11, 2).pipe(T.Body("tail_consumers"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePreviewRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CreatePreviewResponseObservabilityIssues" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(S.NullOr(__S(32, __c1, 0))),
-          assets: S.optional(S.NullOr(__S(886, __c27, 22))),
-          bindings: S.optional(S.NullOr(__S(889, __c27, 25))),
-          cacheOptions: S.optional(S.NullOr(__S(736, __c23, 0)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          containers: S.optional(S.NullOr(__S(866, __c27, 2))),
-          env: S.optional(S.NullOr(__S(738, __c23, 2))),
-          exports: S.optional(S.NullOr(__S(892, __c27, 28))),
-          limits: S.optional(S.NullOr(__S(739, __c23, 3))),
-          mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrations: S.optional(S.NullOr(__S(894, __c27, 30))),
-          placement: S.optional(S.NullOr(__S(750, __c23, 14))),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-          modules: S.optional(S.NullOr(__S(884, __c27, 20))),
-          authorEmail: S.String.pipe(T.Body("author_email")),
-          authorId: S.String.pipe(T.Body("author_id")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          exportsReconciliation: S.optional(
-            S.NullOr(__S(882, __c27, 18)).pipe(T.Body("exports_reconciliation")),
-          ),
-          id: S.String,
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          number: S.Number,
-          source: S.optional(S.NullOr(S.String)),
-          startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
-          urls: __S(704, __c22, 0),
+          destinations: S.optional(S.NullOr(__S(352, __c11, 0))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          invocationLogs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("invocation_logs"))),
+          persist: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "WorkersPreviewDeploymentOutput" });
+      ).annotate({ identifier: "CreatePreviewResponseObservabilityLogs" });
     case 2:
-      return S.Array(__S(289, __c9, 1));
+      return S.suspend(() =>
+        S.Struct({
+          destinations: S.optional(S.NullOr(__S(352, __c11, 0))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          persist: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CreatePreviewResponseObservabilityTraces" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(290, __c9, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          issues: S.optional(S.NullOr(__S(256, __c8, 0))),
+          logs: S.optional(S.NullOr(__S(257, __c8, 1))),
+          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
+          traces: S.optional(S.NullOr(__S(258, __c8, 2))),
+        }),
+      ).annotate({ identifier: "CreatePreviewResponseObservability" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
+          id: S.String,
+          logpush: S.Boolean,
+          name: S.String,
+          observability: __S(259, __c8, 3),
+          slug: S.String,
+          tags: __S(352, __c11, 0),
+          tailConsumers: __S(354, __c11, 2).pipe(T.Body("tail_consumers")),
+          updatedOn: S.String.pipe(T.Body("updated_on")),
+          urls: __S(352, __c11, 0),
+          workerName: S.String.pipe(T.Body("worker_name")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPreviewsDeploymentsResponse" });
+      ).annotate({ identifier: "CreatePreviewResponse" });
   }
 }
 function __c10(j: number): any {
@@ -4266,28 +3077,906 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workerId: S.String.pipe(T.Label("worker_id")),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(641, __c20, 1),
-          previewsBaseConfig: S.optional(__S(579, __c18, 3).pipe(T.Body("previews_base_config"))),
-          subdomain: __S(642, __c20, 2),
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchBetaWorkerRequest" });
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreatePreviewRequestObservabilityIssues" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          destinations: S.optional(__S(352, __c11, 0)),
+          enabled: S.optional(S.Boolean),
+          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
+          invocationLogs: S.optional(S.Boolean.pipe(T.Body("invocation_logs"))),
+          persist: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreatePreviewRequestObservabilityLogs" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          destinations: S.optional(__S(352, __c11, 0)),
+          enabled: S.optional(S.Boolean),
+          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
+          persist: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreatePreviewRequestObservabilityTraces" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
+          issues: S.optional(S.NullOr(__S(320, __c10, 0))),
+          logs: S.optional(__S(321, __c10, 1)),
+          redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
+          traces: S.optional(__S(322, __c10, 2)),
+        }),
+      ).annotate({ identifier: "CreatePreviewRequestObservability" });
   }
 }
 function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "CreatePreviewRequestTailConsumer" });
+    case 2:
+      return S.Array(__S(353, __c11, 1));
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          crossVersionCache: S.optional(S.Boolean.pipe(T.Body("cross_version_cache"))),
+        }),
+      ).annotate({ identifier: "PutScriptMetadataCache" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          cache: S.optional(__S(384, __c12, 0)),
+          storage: S.optional(S.String),
+          container: S.optional(S.String),
+          state: S.optional(S.String),
+          renamedTo: S.optional(S.String.pipe(T.Body("renamed_to"))),
+          transferredTo: S.optional(S.String.pipe(T.Body("transferred_to"))),
+          transferFrom: S.optional(S.String.pipe(T.Body("transfer_from"))),
+        }),
+      ).annotate({ identifier: "PutScriptMetadataExport" });
+    case 2:
+      return S.Record(S.String, __S(385, __c12, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          annotations: S.optional(__S(416, __c13, 0)),
+          assets: S.optional(__S(482, __c15, 2)),
+          bindings: S.optional(__S(420, __c13, 4)),
+          cacheOptions: S.optional(__S(514, __c16, 2).pipe(T.Body("cache_options"))),
+          compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(__S(352, __c11, 0).pipe(T.Body("compatibility_flags"))),
+          containers: S.optional(__S(517, __c16, 5)),
+          env: S.optional(__S(519, __c16, 7)),
+          exports: S.optional(__S(386, __c12, 2).pipe(T.KeyDictionary({}))),
+          limits: S.optional(__S(421, __c13, 5)),
+          mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
+          migrations: S.optional(__S(430, __c13, 14)),
+          placement: S.optional(__S(530, __c16, 18)),
+          usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
+        }),
+      ).annotate({ identifier: "CreatePreviewDeploymentMetadata" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          workerId: S.String.pipe(T.Label("worker_id")),
+          previewId: S.String.pipe(T.Label("preview_id")),
+          metadata: __S(387, __c12, 3),
+          files: S.optional(S.Unknown.pipe(T.FormDataFile())),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePreviewDeploymentRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          workersCommitSha: S.optional(S.String.pipe(T.Body("workers/commit_sha"))),
+          workersMessage: S.optional(S.String.pipe(T.Body("workers/message"))),
+          workersPullRequestNumber: S.optional(
+            S.String.pipe(T.Body("workers/pull_request_number")),
+          ),
+          workersPullRequestTitle: S.optional(S.String.pipe(T.Body("workers/pull_request_title"))),
+          workersPullRequestUrl: S.optional(S.String.pipe(T.Body("workers/pull_request_url"))),
+          workersRepositoryUrl: S.optional(S.String.pipe(T.Body("workers/repository_url"))),
+          workersTag: S.optional(S.String.pipe(T.Body("workers/tag"))),
+        }),
+      ).annotate({ identifier: "CreatePreviewDeploymentRequestAnnotations" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          text: S.String.pipe(T.SensitiveValue({})),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindSecretText" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.Unknown,
+          format: S.String,
+          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"), T.SensitiveValue({}))),
+          name: S.String,
+          type: S.String,
+          usages: __S(510, __c15, 30),
+        }),
+      ).annotate({ identifier: "BindingKindSecretKey" });
+    case 3:
+      return S.Union([
+        __S(483, __c15, 3),
+        __S(484, __c15, 4),
+        __S(485, __c15, 5),
+        __S(485, __c15, 5),
+        __S(486, __c15, 6),
+        __S(485, __c15, 5),
+        __S(483, __c15, 3),
+        __S(483, __c15, 3),
+        __S(487, __c15, 7),
+        __S(488, __c15, 8),
+        __S(491, __c15, 11),
+        __S(492, __c15, 12),
+        __S(493, __c15, 13),
+        __S(494, __c15, 14),
+        __S(483, __c15, 3),
+        __S(495, __c15, 15),
+        __S(496, __c15, 16),
+        __S(483, __c15, 3),
+        __S(497, __c15, 17),
+        __S(498, __c15, 18),
+        __S(499, __c15, 19),
+        __S(500, __c15, 20),
+        __S(501, __c15, 21),
+        __S(503, __c15, 23),
+        __S(504, __c15, 24),
+        __S(417, __c13, 1),
+        __S(505, __c15, 25),
+        __S(506, __c15, 26),
+        __S(488, __c15, 8),
+        __S(507, __c15, 27),
+        __S(483, __c15, 3),
+        __S(508, __c15, 28),
+        __S(509, __c15, 29),
+        __S(418, __c13, 2),
+        __S(511, __c15, 31),
+        __S(488, __c15, 8),
+        __S(512, __c16, 0),
+        __S(513, __c16, 1),
+        __S(483, __c15, 3),
+      ]);
+    case 4:
+      return S.Array(__S(419, __c13, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          cpuMs: S.optional(S.Number.pipe(T.Body("cpu_ms"))),
+          subrequests: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreatePreviewDeploymentRequestLimits" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          to: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SingleStepMigrationsRenamedClass" });
+    case 7:
+      return S.Array(__S(422, __c13, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          fromScript: S.optional(S.String.pipe(T.Body("from_script"))),
+          to: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SingleStepMigrationsTransferredClass" });
+    case 9:
+      return S.Array(__S(424, __c13, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          deletedClasses: S.optional(__S(352, __c11, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(352, __c11, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(352, __c11, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(423, __c13, 7).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(425, __c13, 9).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({ identifier: "SingleStepMigrations" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(__S(352, __c11, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(352, __c11, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(352, __c11, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(423, __c13, 7).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(425, __c13, 9).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({ identifier: "MigrationStep" });
+    case 12:
+      return S.Array(__S(427, __c13, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          steps: S.optional(__S(428, __c13, 12)),
+        }),
+      ).annotate({ identifier: "MultipleStepMigrations" });
+    case 14:
+      return S.Union([__S(426, __c13, 10), __S(429, __c13, 13)]);
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          annotations: S.optional(S.NullOr(__S(531, __c16, 19))),
+          assets: S.optional(S.NullOr(__S(482, __c15, 2))),
+          bindings: S.optional(S.NullOr(__S(534, __c16, 22))),
+          cacheOptions: S.optional(S.NullOr(__S(514, __c16, 2)).pipe(T.Body("cache_options"))),
+          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("compatibility_flags")),
+          ),
+          containers: S.optional(S.NullOr(__S(517, __c16, 5))),
+          env: S.optional(S.NullOr(__S(519, __c16, 7))),
+          exports: S.optional(S.NullOr(__S(542, __c16, 30))),
+          limits: S.optional(S.NullOr(__S(543, __c16, 31))),
+          mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
+          migrations: S.optional(S.NullOr(__S(545, __c17, 1))),
+          placement: S.optional(S.NullOr(__S(530, __c16, 18))),
+          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
+          modules: S.optional(S.NullOr(__S(547, __c17, 3))),
+          authorEmail: S.String.pipe(T.Body("author_email")),
+          authorId: S.String.pipe(T.Body("author_id")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          exportsReconciliation: S.optional(
+            S.NullOr(__S(558, __c17, 14)).pipe(T.Body("exports_reconciliation")),
+          ),
+          id: S.String,
+          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
+          number: S.Number,
+          source: S.optional(S.NullOr(S.String)),
+          startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
+          urls: __S(352, __c11, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePreviewDeploymentResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(352, __c11, 0), S.Boolean]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
+          htmlHandling: S.optional(S.NullOr(S.String).pipe(T.Body("html_handling"))),
+          notFoundHandling: S.optional(S.NullOr(S.String).pipe(T.Body("not_found_handling"))),
+          runWorkerFirst: S.optional(S.NullOr(__S(480, __c15, 0)).pipe(T.Body("run_worker_first"))),
+        }),
+      ).annotate({ identifier: "WorkersAssetsConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          config: S.optional(S.NullOr(__S(481, __c15, 1))),
+          jwt: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "WorkersAssets" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindAi" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          instanceName: S.String.pipe(T.Body("instance_name")),
+          name: S.String,
+          namespace: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindAiSearch" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindAiSearchNamespace" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          dataset: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindAnalyticsEngine" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          databaseId: S.String.pipe(T.Body("database_id")),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindD1" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          part: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindDataBlob" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.NullOr(S.String)),
+          environment: S.optional(S.NullOr(S.String)),
+          service: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BindingKindDispatchNamespaceOutboundWorker" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          params: S.optional(S.NullOr(__S(354, __c11, 2))),
+          worker: S.optional(S.NullOr(__S(489, __c15, 9))),
+        }),
+      ).annotate({ identifier: "BindingKindDispatchNamespaceOutbound" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          outbound: S.optional(S.NullOr(__S(490, __c15, 10))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindDispatchNamespace" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
+          dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
+          environment: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindDurableObjectNamespace" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindHyperdrive" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          oldName: S.optional(S.NullOr(S.String).pipe(T.Body("old_name"))),
+          type: S.String,
+          versionId: S.optional(S.NullOr(S.String).pipe(T.Body("version_id"))),
+        }),
+      ).annotate({ identifier: "BindingKindInherit" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          json: S.Unknown.pipe(T.KeyDictionary({})),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindJson" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindKvNamespace" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          certificateId: S.String.pipe(T.Body("certificate_id")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindMtlsCertificate" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindPlainText" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          pipeline: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindPipelines" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          stream: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindK2" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          queueName: S.String.pipe(T.Body("queue_name")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindQueue" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
+          period: S.Number,
+        }),
+      ).annotate({ identifier: "BindingKindRatelimitSimple" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          simple: __S(502, __c15, 22),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindRatelimit" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          bucketName: S.String.pipe(T.Body("bucket_name")),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindR2Bucket" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          allowedDestinationAddresses: S.optional(
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("allowed_destination_addresses")),
+          ),
+          allowedSenderAddresses: S.optional(
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("allowed_sender_addresses")),
+          ),
+          destinationAddress: S.optional(S.NullOr(S.String).pipe(T.Body("destination_address"))),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindSendEmail" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.NullOr(S.String)),
+          environment: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          service: S.String,
+          type: S.String,
+          props: S.optional(S.NullOr(S.Unknown).pipe(T.KeyDictionary({}))),
+        }),
+      ).annotate({ identifier: "BindingKindService" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          indexName: S.String.pipe(T.Body("index_name")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindVectorize" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secretName: S.String.pipe(T.Body("secret_name")),
+          storeId: S.String.pipe(T.Body("store_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindSecretsStoreSecret" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Body("app_id")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFlagship" });
+    case 30:
+      return S.Array(S.String);
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
+          name: S.String,
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+          type: S.String,
+          workflowName: S.String.pipe(T.Body("workflow_name")),
+        }),
+      ).annotate({ identifier: "BindingKindWorkflow" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          serviceId: S.String.pipe(T.Body("service_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindVpcService" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          identity: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          networkId: S.optional(S.NullOr(S.String).pipe(T.Body("network_id"))),
+          tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindVpcNetwork" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          crossVersionCache: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cross_version_cache"))),
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "CacheOptions" });
+    case 3:
+      return S.Record(S.String, S.String);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.String.pipe(T.Body("class_name")),
+          name: S.optional(S.NullOr(S.String)),
+          images: S.optional(S.NullOr(__S(515, __c16, 3)).pipe(T.KeyDictionary({}))),
+        }),
+      ).annotate({ identifier: "ContainerItem" });
+    case 5:
+      return S.Array(__S(516, __c16, 4));
+    case 6:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "EnvBindingItem" });
+    case 7:
+      return S.Record(S.String, __S(518, __c16, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusSmart" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.String,
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusObject" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusObject2" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusObject3" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          region: S.String,
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusTargeted" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusTargeted2" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusTargeted3" });
+    case 15:
+      return S.Union([__S(521, __c16, 9), __S(522, __c16, 10), __S(523, __c16, 11)]);
+    case 16:
+      return S.Array(__S(527, __c16, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          target: __S(528, __c16, 16),
+        }),
+      ).annotate({ identifier: "PlacementInfoNoStatusTargeted4" });
+    case 18:
+      return S.Union([
+        __S(520, __c16, 8),
+        __S(521, __c16, 9),
+        __S(522, __c16, 10),
+        __S(523, __c16, 11),
+        __S(524, __c16, 12),
+        __S(525, __c16, 13),
+        __S(526, __c16, 14),
+        __S(529, __c16, 17),
+      ]);
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          workersCommitSha: S.optional(S.NullOr(S.String).pipe(T.Body("workers/commit_sha"))),
+          workersMessage: S.optional(S.NullOr(S.String).pipe(T.Body("workers/message"))),
+          workersPullRequestNumber: S.optional(
+            S.NullOr(S.String).pipe(T.Body("workers/pull_request_number")),
+          ),
+          workersPullRequestTitle: S.optional(
+            S.NullOr(S.String).pipe(T.Body("workers/pull_request_title")),
+          ),
+          workersPullRequestUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("workers/pull_request_url")),
+          ),
+          workersRepositoryUrl: S.optional(
+            S.NullOr(S.String).pipe(T.Body("workers/repository_url")),
+          ),
+          workersTag: S.optional(S.NullOr(S.String).pipe(T.Body("workers/tag"))),
+          workersTriggeredBy: S.optional(S.NullOr(S.String).pipe(T.Body("workers/triggered_by"))),
+        }),
+      ).annotate({ identifier: "CreatePreviewDeploymentResponseAnnotations" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.Unknown,
+          format: S.String,
+          name: S.String,
+          type: S.String,
+          usages: __S(510, __c15, 30),
+        }),
+      ).annotate({ identifier: "BindingKindSecretKeyOutput" });
+    case 21:
+      return S.Union([
+        __S(483, __c15, 3),
+        __S(484, __c15, 4),
+        __S(485, __c15, 5),
+        __S(485, __c15, 5),
+        __S(486, __c15, 6),
+        __S(485, __c15, 5),
+        __S(483, __c15, 3),
+        __S(483, __c15, 3),
+        __S(487, __c15, 7),
+        __S(488, __c15, 8),
+        __S(491, __c15, 11),
+        __S(492, __c15, 12),
+        __S(493, __c15, 13),
+        __S(494, __c15, 14),
+        __S(483, __c15, 3),
+        __S(495, __c15, 15),
+        __S(496, __c15, 16),
+        __S(483, __c15, 3),
+        __S(497, __c15, 17),
+        __S(498, __c15, 18),
+        __S(499, __c15, 19),
+        __S(500, __c15, 20),
+        __S(501, __c15, 21),
+        __S(503, __c15, 23),
+        __S(504, __c15, 24),
+        __S(483, __c15, 3),
+        __S(505, __c15, 25),
+        __S(506, __c15, 26),
+        __S(488, __c15, 8),
+        __S(507, __c15, 27),
+        __S(483, __c15, 3),
+        __S(508, __c15, 28),
+        __S(509, __c15, 29),
+        __S(532, __c16, 20),
+        __S(511, __c15, 31),
+        __S(488, __c15, 8),
+        __S(512, __c16, 0),
+        __S(513, __c16, 1),
+        __S(483, __c15, 3),
+      ]);
+    case 22:
+      return S.Array(__S(533, __c16, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "EntrypointCacheOptions" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          cache: S.optional(S.NullOr(__S(535, __c16, 23))),
+          state: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkerExport" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          storage: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectExport" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectDeletedExport" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          storage: S.String,
+          transferFrom: S.String.pipe(T.Body("transfer_from")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectExpectingTransferExport" });
+    case 28:
+      return S.Union([
+        __S(537, __c16, 25),
+        __S(538, __c16, 26),
+        __S(538, __c16, 26),
+        __S(538, __c16, 26),
+        __S(539, __c16, 27),
+      ]);
+    case 29:
+      return S.Union([__S(536, __c16, 24), __S(540, __c16, 28)]);
+    case 30:
+      return S.Record(S.String, __S(541, __c16, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          cpuMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_ms"))),
+          subrequests: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CreatePreviewDeploymentResponseLimits" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "SingleStepMigrationsOutput" });
+    case 1:
+      return S.Union([__S(544, __c17, 0), __S(544, __c17, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          contentBase64: S.String.pipe(T.Body("content_base64")),
+          contentType: S.String.pipe(T.Body("content_type")),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "CreatePreviewDeploymentResponseModule" });
+    case 3:
+      return S.Array(__S(546, __c17, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          message: S.String,
+          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
+          referencingScripts: S.optional(
+            S.NullOr(__S(352, __c11, 0)).pipe(T.Body("referencing_scripts")),
+          ),
+          scenario: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationInfo" });
+    case 5:
+      return S.Array(__S(548, __c17, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationRename" });
+    case 7:
+      return S.Array(__S(550, __c17, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          from: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationTransferPending" });
+    case 9:
+      return S.Array(__S(552, __c17, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          phase: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationTransfer" });
+    case 11:
+      return S.Array(__S(554, __c17, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          message: S.String,
+          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
+          scenario: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationWarning" });
+    case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          created: __S(352, __c11, 0),
+          deleted: __S(352, __c11, 0),
+          info: __S(549, __c17, 5),
+          removableEntries: __S(352, __c11, 0).pipe(T.Body("removable_entries")),
+          renamed: __S(551, __c17, 7),
+          transferPending: __S(553, __c17, 9).pipe(T.Body("transfer_pending")),
+          transferred: __S(555, __c17, 11),
+          updated: __S(352, __c11, 0),
+          warnings: __S(557, __c17, 13),
+        }),
+      ).annotate({ identifier: "ExportsReconciliationResult" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4309,99 +3998,20 @@ function __c11(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PreviewsDeploymentsProfileRequest" });
+      ).annotate({ identifier: "CreatePreviewDeploymentProfileRequest" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workerId: S.String.pipe(T.Label("worker_id")),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(641, __c20, 1),
-          previewsBaseConfig: S.optional(__S(579, __c18, 3).pipe(T.Body("previews_base_config"))),
-          subdomain: __S(642, __c20, 2),
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateBetaWorkerRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(__S(704, __c22, 0)),
-          enabled: S.optional(S.Boolean),
-          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "UpdatePreviewForAccountRequestObservabilityTraces" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(672, __c21, 0))),
-          logs: S.optional(__S(673, __c21, 1)),
-          redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(__S(416, __c13, 0)),
-        }),
-      ).annotate({ identifier: "UpdatePreviewForAccountRequestObservability" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workerId: S.String.pipe(T.Label("worker_id")),
-          previewId: S.String.pipe(T.Label("preview_id")),
-          ignoreBaseConfig: S.optional(S.Boolean.pipe(T.Query("ignore_base_config"))),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(417, __c13, 1),
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdatePreviewForAccountRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
-          id: S.String,
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(257, __c8, 1),
-          slug: S.String,
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
-          updatedOn: S.String.pipe(T.Body("updated_on")),
-          urls: __S(704, __c22, 0),
-          workerName: S.String.pipe(T.Body("worker_name")),
+          result: S.optional(S.String.pipe(T.BinaryResponseBody())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdatePreviewForAccountResponse" });
+      ).annotate({ identifier: "CreatePreviewDeploymentProfileResponse" });
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4422,1209 +4032,10 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BetaWorkersVersionsProfileRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          result: S.optional(S.String.pipe(T.BinaryResponseBody())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BetaWorkersVersionsProfileResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(641, __c20, 1),
-          previewsBaseConfig: S.optional(__S(579, __c18, 3).pipe(T.Body("previews_base_config"))),
-          subdomain: __S(642, __c20, 2),
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/accounts/{account_id}/workers/workers", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBetaWorkerRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "WorkersObservabilityIssues" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(S.NullOr(__S(704, __c22, 0))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          invocationLogs: S.optional(S.NullOr(S.Boolean).pipe(T.Body("invocation_logs"))),
-          persist: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "WorkersObservabilityLogs" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(S.NullOr(__S(704, __c22, 0))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.NullOr(S.Boolean)),
-          propagationPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("propagation_policy"))),
-        }),
-      ).annotate({ identifier: "WorkersObservabilityTraces" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "WorkersObservabilityAgents" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(544, __c17, 0))),
-          logs: S.optional(S.NullOr(__S(545, __c17, 1))),
-          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(576, __c18, 0))),
-          agents: S.optional(S.NullOr(__S(577, __c18, 1))),
-        }),
-      ).annotate({ identifier: "WorkersObservability" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(736, __c23, 0)).pipe(T.Body("cache_options"))),
-          env: S.optional(S.NullOr(__S(738, __c23, 2))),
-          limits: S.optional(S.NullOr(__S(739, __c23, 3))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(578, __c18, 2))),
-          placement: S.optional(S.NullOr(__S(750, __c23, 14))),
-          tailConsumers: S.optional(S.NullOr(__S(706, __c22, 2)).pipe(T.Body("tail_consumers"))),
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfig" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(544, __c17, 0))),
-          logs: S.optional(S.NullOr(__S(545, __c17, 1))),
-          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(576, __c18, 0))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerResponseObservability" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          namespaceId: S.String.pipe(T.Body("namespace_id")),
-          namespaceName: S.String.pipe(T.Body("namespace_name")),
-          workerId: S.String.pipe(T.Body("worker_id")),
-          workerName: S.String.pipe(T.Body("worker_name")),
-        }),
-      ).annotate({
-        identifier: "CreateBetaWorkerResponseReferencesDispatchNamespaceOutboundsItem",
-      });
-    case 6:
-      return S.Array(__S(581, __c18, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          certificateId: S.String.pipe(T.Body("certificate_id")),
-          hostname: S.String,
-          id: S.String,
-          zoneId: S.String.pipe(T.Body("zone_id")),
-          zoneName: S.String.pipe(T.Body("zone_name")),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerResponseReferencesDomainsItem" });
-    case 8:
-      return S.Array(__S(583, __c18, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          queueConsumerId: S.String.pipe(T.Body("queue_consumer_id")),
-          queueId: S.String.pipe(T.Body("queue_id")),
-          queueName: S.String.pipe(T.Body("queue_name")),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerResponseReferencesQueuesItem" });
-    case 10:
-      return S.Array(__S(585, __c18, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerResponseReferencesWorkersItem" });
-    case 12:
-      return S.Array(__S(587, __c18, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          dispatchNamespaceOutbounds: __S(582, __c18, 6).pipe(
-            T.Body("dispatch_namespace_outbounds"),
-          ),
-          domains: __S(584, __c18, 8),
-          durableObjects: __S(582, __c18, 6).pipe(T.Body("durable_objects")),
-          queues: __S(586, __c18, 10),
-          workers: __S(588, __c18, 12),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerResponseReferences" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          previewUrlSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("preview_url_suffix"))),
-          previewsEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("previews_enabled"))),
-          url: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerResponseSubdomain" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deployedOn: S.optional(S.NullOr(S.String).pipe(T.Body("deployed_on"))),
-          id: S.String,
-          logpush: S.Boolean,
-          name: S.String,
-          observability: __S(580, __c18, 4),
-          previewsBaseConfig: S.optional(
-            S.NullOr(__S(579, __c18, 3)).pipe(T.Body("previews_base_config")),
-          ),
-          references: __S(589, __c18, 13),
-          subdomain: __S(590, __c18, 14),
-          tags: __S(704, __c22, 0),
-          tailConsumers: __S(706, __c22, 2).pipe(T.Body("tail_consumers")),
-          updatedOn: S.String.pipe(T.Body("updated_on")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBetaWorkerResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(__S(704, __c22, 0)),
-          enabled: S.optional(S.Boolean),
-          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.Boolean),
-          propagationPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("propagation_policy"))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerRequestObservabilityTraces" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(672, __c21, 0))),
-          logs: S.optional(__S(673, __c21, 1)),
-          redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
-          traces: S.optional(__S(640, __c20, 0)),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerRequestObservability" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          previewsEnabled: S.optional(S.Boolean.pipe(T.Body("previews_enabled"))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerRequestSubdomain" });
+      ).annotate({ identifier: "CreateVersionProfileRequest" });
   }
 }
 function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerRequestObservabilityIssues" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(__S(704, __c22, 0)),
-          enabled: S.optional(S.Boolean),
-          headSamplingRate: S.optional(S.Number.pipe(T.Body("head_sampling_rate"))),
-          invocationLogs: S.optional(S.Boolean.pipe(T.Body("invocation_logs"))),
-          persist: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerRequestObservabilityLogs" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigTailConsumersItem" });
-    case 2:
-      return S.Array(__S(705, __c22, 1));
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          crossVersionCache: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cross_version_cache"))),
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "WorkersCacheOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            type: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "WorkersEnvBindingItem" });
-    case 2:
-      return S.Record(S.String, __S(737, __c23, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          cpuMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_ms"))),
-          subrequests: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "WorkersLimits" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase0" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase1" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          hostname: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase2" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase3" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          region: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase4" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          hostname: S.String,
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase5" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String,
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase6" });
-    case 11:
-      return S.Union([__S(741, __c23, 5), __S(742, __c23, 6), __S(743, __c23, 7)]);
-    case 12:
-      return S.Array(__S(747, __c23, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          target: __S(748, __c23, 12),
-        }),
-      ).annotate({ identifier: "WorkersPreviewsBaseConfigPlacementCase7" });
-    case 14:
-      return S.Union([
-        __S(740, __c23, 4),
-        __S(741, __c23, 5),
-        __S(742, __c23, 6),
-        __S(743, __c23, 7),
-        __S(744, __c23, 8),
-        __S(745, __c23, 9),
-        __S(746, __c23, 10),
-        __S(749, __c23, 13),
-      ]);
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          workersMessage: S.optional(S.String.pipe(T.Body("workers/message"))),
-          workersTag: S.optional(S.String.pipe(T.Body("workers/tag"))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionRequestAnnotations" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
-          htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
-          notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(832, __c26, 0).pipe(T.Body("run_worker_first"))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionRequestAssetsConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(__S(769, __c24, 1)),
-          jwt: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionRequestAssets" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workerId: S.String.pipe(T.Label("worker_id")),
-          deploy: S.optional(S.Boolean.pipe(T.Query())),
-          annotations: S.optional(__S(768, __c24, 0)),
-          assets: S.optional(__S(770, __c24, 2)),
-          bindings: S.optional(__S(803, __c25, 3)),
-          cacheOptions: S.optional(__S(736, __c23, 0).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(704, __c22, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(866, __c27, 2)),
-          env: S.optional(__S(738, __c23, 2)),
-          exports: S.optional(__S(808, __c25, 8)),
-          exportsReconciliation: S.optional(
-            __S(882, __c27, 18).pipe(T.Body("exports_reconciliation")),
-          ),
-          limits: S.optional(__S(809, __c25, 9)),
-          mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(818, __c25, 18)),
-          modules: S.optional(__S(884, __c27, 20)),
-          packageDependencies: S.optional(__S(929, __c29, 1).pipe(T.Body("package_dependencies"))),
-          placement: S.optional(__S(750, __c23, 14)),
-          usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}/versions",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBetaWorkerVersionRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          text: S.String.pipe(T.SensitiveValue({})),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSecretText" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.Unknown,
-          format: S.String,
-          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
-          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
-          name: S.String,
-          type: S.String,
-          usages: __S(860, __c26, 28),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSecretKey" });
-    case 2:
-      return S.Union([
-        __S(833, __c26, 1),
-        __S(834, __c26, 2),
-        __S(835, __c26, 3),
-        __S(835, __c26, 3),
-        __S(836, __c26, 4),
-        __S(835, __c26, 3),
-        __S(833, __c26, 1),
-        __S(833, __c26, 1),
-        __S(837, __c26, 5),
-        __S(838, __c26, 6),
-        __S(841, __c26, 9),
-        __S(842, __c26, 10),
-        __S(843, __c26, 11),
-        __S(844, __c26, 12),
-        __S(833, __c26, 1),
-        __S(845, __c26, 13),
-        __S(846, __c26, 14),
-        __S(833, __c26, 1),
-        __S(847, __c26, 15),
-        __S(848, __c26, 16),
-        __S(849, __c26, 17),
-        __S(850, __c26, 18),
-        __S(851, __c26, 19),
-        __S(853, __c26, 21),
-        __S(854, __c26, 22),
-        __S(800, __c25, 0),
-        __S(855, __c26, 23),
-        __S(856, __c26, 24),
-        __S(838, __c26, 6),
-        __S(857, __c26, 25),
-        __S(833, __c26, 1),
-        __S(858, __c26, 26),
-        __S(859, __c26, 27),
-        __S(801, __c25, 1),
-        __S(861, __c26, 29),
-        __S(838, __c26, 6),
-        __S(862, __c26, 30),
-        __S(863, __c26, 31),
-        __S(833, __c26, 1),
-      ]);
-    case 3:
-      return S.Array(__S(802, __c25, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          renamedTo: S.String.pipe(T.Body("renamed_to")),
-          state: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectRenamedExport" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.String,
-          transferredTo: S.String.pipe(T.Body("transferred_to")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectTransferredExport" });
-    case 6:
-      return S.Union([
-        __S(869, __c27, 5),
-        __S(870, __c27, 6),
-        __S(804, __c25, 4),
-        __S(805, __c25, 5),
-        __S(871, __c27, 7),
-      ]);
-    case 7:
-      return S.Union([__S(868, __c27, 4), __S(806, __c25, 6)]);
-    case 8:
-      return S.Record(S.String, __S(807, __c25, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          cpuMs: S.optional(S.Number.pipe(T.Body("cpu_ms"))),
-          subrequests: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionRequestLimits" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String),
-          to: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkersSingleStepMigrationsRenamedClassesItem" });
-    case 11:
-      return S.Array(__S(810, __c25, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String),
-          fromScript: S.optional(S.String.pipe(T.Body("from_script"))),
-          to: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkersSingleStepMigrationsTransferredClassesItem" });
-    case 13:
-      return S.Array(__S(812, __c25, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          deletedClasses: S.optional(__S(704, __c22, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(704, __c22, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(704, __c22, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(811, __c25, 11).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(813, __c25, 13).pipe(T.Body("transferred_classes"))),
-        }),
-      ).annotate({ identifier: "WorkersSingleStepMigrations" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          deletedClasses: S.optional(__S(704, __c22, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(704, __c22, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(704, __c22, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(811, __c25, 11).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(813, __c25, 13).pipe(T.Body("transferred_classes"))),
-        }),
-      ).annotate({ identifier: "WorkersMigrationStep" });
-    case 16:
-      return S.Array(__S(815, __c25, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          steps: S.optional(__S(816, __c25, 16)),
-        }),
-      ).annotate({ identifier: "WorkersMultipleStepMigrations" });
-    case 18:
-      return S.Union([__S(814, __c25, 14), __S(817, __c25, 17)]);
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([__S(704, __c22, 0), S.Boolean]);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindAi" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          instanceName: S.String.pipe(T.Body("instance_name")),
-          name: S.String,
-          namespace: S.optional(S.NullOr(S.String)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindAiSearch" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespace: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindAiSearchNamespace" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          dataset: S.String,
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindAnalyticsEngine" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          databaseId: S.String.pipe(T.Body("database_id")),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindD1" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          part: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDataBlob" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          entrypoint: S.optional(S.NullOr(S.String)),
-          environment: S.optional(S.NullOr(S.String)),
-          service: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDispatchNamespaceOutboundWorker" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          params: S.optional(S.NullOr(__S(706, __c22, 2))),
-          worker: S.optional(S.NullOr(__S(839, __c26, 7))),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDispatchNamespaceOutbound" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespace: S.String,
-          outbound: S.optional(S.NullOr(__S(840, __c26, 8))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDispatchNamespace" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
-          dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
-          environment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
-          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDurableObjectNamespace" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindHyperdrive" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          oldName: S.optional(S.NullOr(S.String).pipe(T.Body("old_name"))),
-          type: S.String,
-          versionId: S.optional(S.NullOr(S.String).pipe(T.Body("version_id"))),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindInherit" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          json: S.Unknown.pipe(T.KeyDictionary({})),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindJson" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespaceId: S.String.pipe(T.Body("namespace_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindKvNamespace" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          certificateId: S.String.pipe(T.Body("certificate_id")),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindMtlsCertificate" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          text: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindPlainText" });
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          pipeline: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindPipelines" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          stream: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindK2" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          queueName: S.String.pipe(T.Body("queue_name")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindQueue" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.Number,
-          mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
-          period: S.Number,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindRatelimitSimple" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespaceId: S.String.pipe(T.Body("namespace_id")),
-          simple: __S(852, __c26, 20),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindRatelimit" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          bucketName: S.String.pipe(T.Body("bucket_name")),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindR2Bucket" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          allowedDestinationAddresses: S.optional(
-            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("allowed_destination_addresses")),
-          ),
-          allowedSenderAddresses: S.optional(
-            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("allowed_sender_addresses")),
-          ),
-          destinationAddress: S.optional(S.NullOr(S.String).pipe(T.Body("destination_address"))),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSendEmail" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          entrypoint: S.optional(S.NullOr(S.String)),
-          environment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          service: S.String,
-          type: S.String,
-          props: S.optional(S.NullOr(S.Unknown).pipe(T.KeyDictionary({}))),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindService" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          indexName: S.String.pipe(T.Body("index_name")),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindVectorize" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          secretName: S.String.pipe(T.Body("secret_name")),
-          storeId: S.String.pipe(T.Body("store_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSecretsStoreSecret" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Body("app_id")),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindFlagship" });
-    case 28:
-      return S.Array(S.String);
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
-          name: S.String,
-          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
-          type: S.String,
-          workflowName: S.String.pipe(T.Body("workflow_name")),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindWorkflow" });
-    case 30:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          serviceId: S.String.pipe(T.Body("service_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindVpcService" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          identity: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          networkId: S.optional(S.NullOr(S.String).pipe(T.Body("network_id"))),
-          tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindVpcNetwork" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.String.pipe(T.Body("class_name")),
-          name: S.optional(S.NullOr(S.String)),
-          images: S.optional(S.NullOr(__S(864, __c27, 0)).pipe(T.KeyDictionary({}))),
-        }),
-      ).annotate({ identifier: "WorkersContainerItem" });
-    case 2:
-      return S.Array(__S(865, __c27, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "WorkersEntrypointCacheOptions" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          cache: S.optional(S.NullOr(__S(867, __c27, 3))),
-          state: S.optional(S.NullOr(S.String)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersWorkerExport" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          container: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(S.String)),
-          storage: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectExport" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectDeletedExport" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          container: S.optional(S.NullOr(S.String)),
-          state: S.String,
-          storage: S.String,
-          transferFrom: S.String.pipe(T.Body("transfer_from")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectExpectingTransferExport" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          message: S.String,
-          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
-          referencingScripts: S.optional(
-            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("referencing_scripts")),
-          ),
-          scenario: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationInfo" });
-    case 9:
-      return S.Array(__S(872, __c27, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.String,
-          to: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationRename" });
-    case 11:
-      return S.Array(__S(874, __c27, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          from: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationTransferPending" });
-    case 13:
-      return S.Array(__S(876, __c27, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          phase: S.String,
-          to: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationTransfer" });
-    case 15:
-      return S.Array(__S(878, __c27, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          message: S.String,
-          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
-          scenario: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationWarning" });
-    case 17:
-      return S.Array(__S(880, __c27, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          created: __S(704, __c22, 0),
-          deleted: __S(704, __c22, 0),
-          info: __S(873, __c27, 9),
-          removableEntries: __S(704, __c22, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(875, __c27, 11),
-          transferPending: __S(877, __c27, 13).pipe(T.Body("transfer_pending")),
-          transferred: __S(879, __c27, 15),
-          updated: __S(704, __c22, 0),
-          warnings: __S(881, __c27, 17),
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationResultInput" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          contentBase64: S.String.pipe(T.Body("content_base64")),
-          contentType: S.String.pipe(T.Body("content_type")),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionRequestModulesItem" });
-    case 20:
-      return S.Array(__S(883, __c27, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          basePath: S.optional(S.NullOr(S.String).pipe(T.Body("base_path"))),
-          htmlHandling: S.optional(S.NullOr(S.String).pipe(T.Body("html_handling"))),
-          notFoundHandling: S.optional(S.NullOr(S.String).pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(S.NullOr(__S(832, __c26, 0)).pipe(T.Body("run_worker_first"))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionResponseAssetsConfig" });
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          config: S.optional(S.NullOr(__S(885, __c27, 21))),
-          jwt: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionResponseAssets" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.Unknown,
-          format: S.String,
-          name: S.String,
-          type: S.String,
-          usages: __S(860, __c26, 28),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSecretKeyOutput" });
-    case 24:
-      return S.Union([
-        __S(833, __c26, 1),
-        __S(834, __c26, 2),
-        __S(835, __c26, 3),
-        __S(835, __c26, 3),
-        __S(836, __c26, 4),
-        __S(835, __c26, 3),
-        __S(833, __c26, 1),
-        __S(833, __c26, 1),
-        __S(837, __c26, 5),
-        __S(838, __c26, 6),
-        __S(841, __c26, 9),
-        __S(842, __c26, 10),
-        __S(843, __c26, 11),
-        __S(844, __c26, 12),
-        __S(833, __c26, 1),
-        __S(845, __c26, 13),
-        __S(846, __c26, 14),
-        __S(833, __c26, 1),
-        __S(847, __c26, 15),
-        __S(848, __c26, 16),
-        __S(849, __c26, 17),
-        __S(850, __c26, 18),
-        __S(851, __c26, 19),
-        __S(853, __c26, 21),
-        __S(854, __c26, 22),
-        __S(833, __c26, 1),
-        __S(855, __c26, 23),
-        __S(856, __c26, 24),
-        __S(838, __c26, 6),
-        __S(857, __c26, 25),
-        __S(833, __c26, 1),
-        __S(858, __c26, 26),
-        __S(859, __c26, 27),
-        __S(887, __c27, 23),
-        __S(861, __c26, 29),
-        __S(838, __c26, 6),
-        __S(862, __c26, 30),
-        __S(863, __c26, 31),
-        __S(833, __c26, 1),
-      ]);
-    case 25:
-      return S.Array(__S(888, __c27, 24));
-    case 26:
-      return S.Union([
-        __S(869, __c27, 5),
-        __S(870, __c27, 6),
-        __S(870, __c27, 6),
-        __S(870, __c27, 6),
-        __S(871, __c27, 7),
-      ]);
-    case 27:
-      return S.Union([__S(868, __c27, 4), __S(890, __c27, 26)]);
-    case 28:
-      return S.Record(S.String, __S(891, __c27, 27));
-    case 29:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "WorkersSingleStepMigrationsOutput",
-      });
-    case 30:
-      return S.Union([__S(893, __c27, 29), __S(893, __c27, 29)]);
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          annotations: S.optional(S.NullOr(__S(930, __c29, 2))),
-          assets: S.optional(S.NullOr(__S(886, __c27, 22))),
-          authorEmail: S.optional(S.NullOr(S.String).pipe(T.Body("author_email"))),
-          authorId: S.optional(S.NullOr(S.String).pipe(T.Body("author_id"))),
-          bindings: S.optional(S.NullOr(__S(889, __c27, 25))),
-          cacheOptions: S.optional(S.NullOr(__S(736, __c23, 0)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(
-            S.NullOr(__S(704, __c22, 0)).pipe(T.Body("compatibility_flags")),
-          ),
-          containers: S.optional(S.NullOr(__S(866, __c27, 2))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          env: S.optional(S.NullOr(__S(738, __c23, 2))),
-          exports: S.optional(S.NullOr(__S(892, __c27, 28))),
-          exportsReconciliation: S.optional(
-            S.NullOr(__S(882, __c27, 18)).pipe(T.Body("exports_reconciliation")),
-          ),
-          id: S.String,
-          limits: S.optional(S.NullOr(__S(739, __c23, 3))),
-          mainModule: S.optional(S.NullOr(S.String).pipe(T.Body("main_module"))),
-          migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
-          migrations: S.optional(S.NullOr(__S(894, __c27, 30))),
-          modules: S.optional(S.NullOr(__S(884, __c27, 20))),
-          number: S.Number,
-          packageDependencies: S.optional(
-            S.NullOr(__S(929, __c29, 1)).pipe(T.Body("package_dependencies")),
-          ),
-          placement: S.optional(S.NullOr(__S(750, __c23, 14))),
-          source: S.optional(S.NullOr(S.String)),
-          startupTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("startup_time_ms"))),
-          urls: __S(704, __c22, 0),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBetaWorkerVersionResponse" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          installedVersion: S.String,
-          name: S.String,
-          packageJsonVersion: S.String,
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionRequestPackageDependenciesItem" });
-    case 1:
-      return S.Array(__S(928, __c29, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          workersMessage: S.optional(S.NullOr(S.String).pipe(T.Body("workers/message"))),
-          workersTag: S.optional(S.NullOr(S.String).pipe(T.Body("workers/tag"))),
-          workersTriggeredBy: S.optional(S.NullOr(S.String).pipe(T.Body("workers/triggered_by"))),
-        }),
-      ).annotate({ identifier: "CreateBetaWorkerVersionResponseAnnotations" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workerId: S.String.pipe(T.Label("worker_id")),
-          force: S.optional(S.Boolean.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteBetaWorkerRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WorkersMessagesItemSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(992, __c31, 0))),
-        }),
-      ).annotate({ identifier: "WorkersMessagesItem" });
-    case 2:
-      return S.Array(__S(993, __c31, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(994, __c31, 2),
-          messages: __S(994, __c31, 2),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "WorkersApiResponseCommon" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          workerId: S.String.pipe(T.Label("worker_id")),
-          versionId: S.String.pipe(T.Label("version_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteBetaWorkerVersionRequest" });
-  }
-}
-function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5642,7 +4053,32 @@ function __c33(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeletePreviewsDeploymentRequest" });
+      ).annotate({ identifier: "DeletePreviewDeploymentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "WorkersMessageSource" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(673, __c21, 1))),
+        }),
+      ).annotate({ identifier: "WorkersMessage" });
+    case 3:
+      return S.Array(__S(674, __c21, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(675, __c21, 3),
+          messages: __S(675, __c21, 3),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDomainResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

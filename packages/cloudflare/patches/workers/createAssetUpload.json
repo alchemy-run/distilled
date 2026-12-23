@@ -2,16 +2,6 @@
   "description": "Align workers#AssetsUploadCreate with distilled cloudflare/workers createAssetUpload",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#CreateAssetUpload/input/target",
-      "value": "com.cloudflare.workers#CreateAssetUploadRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#CreateAssetUpload/output/target",
-      "value": "com.cloudflare.workers#CreateAssetUploadResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#CreateAssetUpload/errors",
       "value": [

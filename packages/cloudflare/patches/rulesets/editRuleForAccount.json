@@ -1,0 +1,17 @@
+{
+  "description": "Type the rate limit rejections of editRuleForAccount",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateAccountRulesetRule/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.rulesets#GlobalRateLimitNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#InvalidRateLimitCharacteristics"
+        }
+      ]
+    }
+  ]
+}

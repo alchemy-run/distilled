@@ -2,16 +2,6 @@
   "description": "Align email_sending#SubdomainsCreate with distilled cloudflare/email-sending createSubdomain",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_sending#CreateSubdomain/input/target",
-      "value": "com.cloudflare.email_sending#CreateSubdomainRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_sending#CreateSubdomain/output/target",
-      "value": "com.cloudflare.email_sending#CreateSubdomainResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.email_sending#CreateSubdomain/errors",
       "value": [

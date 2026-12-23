@@ -53,7 +53,7 @@ export interface CreateTraceRequestBody {
   /** Arbitrary json as request body */
   json?: unknown | undefined;
   /** Request body as plain text */
-  plainText?: string | Redacted.Redacted<string> | undefined;
+  plainText?: Redacted.Redacted<string> | undefined;
 }
 /** Geodata for tracing request */
 export interface CreateTraceRequestContextGeoloc {
@@ -80,9 +80,9 @@ export interface CreateTraceRequestContext {
   threatScore?: number | undefined;
 }
 /** Cookies added to tracing request */
-export type CreateTraceRequestCookiesMap = { [key: string]: string | undefined };
+export type CreateTraceRequestCookies = { [key: string]: string | undefined };
 /** Headers added to tracing request */
-export type CreateTraceRequestHeadersMap = { [key: string]: string | undefined };
+export type CreateTraceRequestHeaders = { [key: string]: string | undefined };
 export interface CreateTraceRequest {
   /** Identifier. */
   accountId: string;
@@ -90,9 +90,9 @@ export interface CreateTraceRequest {
   /** Additional request parameters */
   context?: CreateTraceRequestContext | undefined;
   /** Cookies added to tracing request */
-  cookies?: CreateTraceRequestCookiesMap | undefined;
+  cookies?: CreateTraceRequestCookies | undefined;
   /** Headers added to tracing request */
-  headers?: CreateTraceRequestHeadersMap | undefined;
+  headers?: CreateTraceRequestHeaders | undefined;
   /** HTTP Method of tracing request */
   method: string;
   /** HTTP Protocol of tracing request */

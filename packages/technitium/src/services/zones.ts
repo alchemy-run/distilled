@@ -37,7 +37,7 @@ export interface AddPrivateKeyRequest {
   keyType: AddPrivateKeyRequestKeyType | (string & {});
   rolloverDays?: number | undefined;
   algorithm: AddPrivateKeyRequestAlgorithm | (string & {});
-  pemPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  pemPrivateKey?: Redacted.Redacted<string> | undefined;
   hashAlgorithm?: AddPrivateKeyRequestHashAlgorithm | (string & {}) | undefined;
   keySize?: number | undefined;
   curve?: AddPrivateKeyRequestCurve | (string & {}) | undefined;
@@ -150,7 +150,7 @@ export interface AddRecordRequest {
   proxyAddress?: string | undefined;
   proxyPort?: number | undefined;
   proxyUsername?: string | undefined;
-  proxyPassword?: string | Redacted.Redacted<string> | undefined;
+  proxyPassword?: Redacted.Redacted<string> | undefined;
   appName?: string | undefined;
   classPath?: string | undefined;
   recordData?: string | undefined;
@@ -370,7 +370,7 @@ export interface CreateZoneRequest {
   proxyAddress?: string | undefined;
   proxyPort?: number | undefined;
   proxyUsername?: string | undefined;
-  proxyPassword?: string | Redacted.Redacted<string> | undefined;
+  proxyPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateZoneResponse {
   domain?: string | undefined;
@@ -727,8 +727,8 @@ export interface SignZoneRequest {
   node?: string | undefined;
   zone: string;
   algorithm: SignZoneRequestAlgorithm | (string & {});
-  pemKskPrivateKey?: string | Redacted.Redacted<string> | undefined;
-  pemZskPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  pemKskPrivateKey?: Redacted.Redacted<string> | undefined;
+  pemZskPrivateKey?: Redacted.Redacted<string> | undefined;
   hashAlgorithm?: SignZoneRequestHashAlgorithm | (string & {}) | undefined;
   kskKeySize?: number | undefined;
   zskKeySize?: number | undefined;
@@ -886,7 +886,7 @@ export interface UpdateRecordRequest {
   proxyAddress?: string | undefined;
   proxyPort?: number | undefined;
   proxyUsername?: string | undefined;
-  proxyPassword?: string | Redacted.Redacted<string> | undefined;
+  proxyPassword?: Redacted.Redacted<string> | undefined;
   appName?: string | undefined;
   classPath?: string | undefined;
   recordData?: string | undefined;

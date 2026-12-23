@@ -2,11 +2,6 @@
   "description": "Align kv#NamespacesDelete with distilled cloudflare/kv deleteNamespace",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#DeleteNamespace/input/target",
-      "value": "com.cloudflare.kv#DeleteNamespaceRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.kv#DeleteNamespace/errors",
       "value": [

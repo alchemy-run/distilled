@@ -409,7 +409,7 @@ export interface AmpConfig {
 /** Published ChatGPT Workspace Agent API channel. Axiom sends {"input": "<monitor summary>"}. */
 export interface ChatGPTWorkspaceAgentConfig {
   /** ChatGPT access token with the Workspace Agents scope */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** API channel trigger ID beginning with agtch_ */
   triggerId: string;
 }
@@ -418,12 +418,12 @@ export interface ClaudeCodeConfig {
   /** Routine ID from a Claude Code API trigger */
   routineId: string;
   /** Bearer token for the routine */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Cursor automation webhook. Axiom sends a fixed context body when the monitor fires. */
 export interface CursorConfig {
   /** Bearer token for the automation webhook */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Automation webhook URL from a Cursor automation */
   webhookUrl: string;
 }
@@ -431,7 +431,7 @@ export interface CursorConfig {
 export type CustomNotifierConfigHeadersMap = { [key: string]: string | undefined };
 /** Sensitive HTTP headers (tokens, keys) that should be masked in logs */
 export type CustomNotifierConfigSecretHeadersMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Configuration for custom webhook notifications with flexible headers and body template. Supports variable substitution in the body template using {{.Variable}} syntax. */
 export interface CustomNotifierConfig {
@@ -456,13 +456,13 @@ export interface DiscordConfig {
   /** Discord channel ID to send notifications */
   discordChannel?: string | undefined;
   /** Discord bot token for authentication */
-  discordToken?: string | Redacted.Redacted<string> | undefined;
+  discordToken?: Redacted.Redacted<string> | undefined;
   messageTemplate?: MessageTemplate | undefined;
 }
 /** Configuration for Discord notifications using webhooks */
 export interface DiscordWebhookConfig {
   /** Discord webhook URL */
-  discordWebhookUrl?: string | Redacted.Redacted<string> | undefined;
+  discordWebhookUrl?: Redacted.Redacted<string> | undefined;
   messageTemplate?: MessageTemplate | undefined;
 }
 /** List of email addresses to receive notifications */
@@ -476,33 +476,33 @@ export interface EmailConfig {
 /** Configuration for Jira Service Management Ops alerts using an API integration */
 export interface JiraServiceManagementConfig {
   /** API key of the Jira Service Management API integration */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 /** Configuration for Microsoft Teams notifications */
 export interface MicrosoftTeamsConfig {
   messageTemplate?: MessageTemplate | undefined;
   /** Microsoft Teams webhook URL */
-  microsoftTeamsUrl?: string | Redacted.Redacted<string> | undefined;
+  microsoftTeamsUrl?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for OpsGenie integration */
 export interface OpsGenieConfig {
   /** OpsGenie API key for authentication */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   /** Whether to use EU region endpoints */
   isEU?: boolean | undefined;
 }
 /** Configuration for PagerDuty integration */
 export interface PagerDutyConfig {
   /** PagerDuty integration key for routing alerts */
-  routingKey?: string | Redacted.Redacted<string> | undefined;
+  routingKey?: Redacted.Redacted<string> | undefined;
   /** PagerDuty API token for additional functionality */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for Slack notifications using incoming webhooks */
 export interface SlackConfig {
   messageTemplate?: MessageTemplate | undefined;
   /** Slack incoming webhook URL */
-  slackUrl?: string | Redacted.Redacted<string> | undefined;
+  slackUrl?: Redacted.Redacted<string> | undefined;
 }
 /** Configuration for simple webhook notifications */
 export interface WebhookConfig {
@@ -1752,7 +1752,7 @@ function __c10(j: number): any {
           exclude: S.optional(S.String.pipe(T.Query())),
           label: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           labelMatch: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/datasets", code: 200 })),
       ).annotate({ identifier: "GetDatasetsRequest" });
     case 1:
@@ -1814,7 +1814,7 @@ function __c12(j: number): any {
           exclude: S.optional(S.String.pipe(T.Query())),
           label: S.optional(__S(832, __c26, 0).pipe(T.Query())),
           labelMatch: S.optional(S.String.pipe(T.Query())),
-          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query())),
+          labelIds: S.optional(__S(832, __c26, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/monitors", code: 200 })),
       ).annotate({ identifier: "GetMonitorsRequest" });
     case 1:

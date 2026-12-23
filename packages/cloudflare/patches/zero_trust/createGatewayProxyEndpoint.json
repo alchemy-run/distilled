@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayProxyEndpointsCreate with distilled cloudflare/zero-trust createGatewayProxyEndpoint",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayProxyEndpoint/input/target",
-      "value": "com.cloudflare.zero_trust#CreateGatewayProxyEndpointRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayProxyEndpoint/output/target",
-      "value": "com.cloudflare.zero_trust#CreateGatewayProxyEndpointResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayProxyEndpoint/errors",
       "value": [

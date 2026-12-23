@@ -43,7 +43,8 @@ export type RefreshTokenProtectionLevel =
   | "PROTECTION_LEVEL_UNSPECIFIED"
   | "NO_PROTECTION"
   | "INSECURE_KEY_DPOP"
-  | "SECURE_KEY_DPOP";
+  | "SECURE_KEY_DPOP"
+  | (string & {});
 export interface RefreshToken {
   /** Refresh Token id. */
   id: string;
@@ -82,7 +83,7 @@ export interface RevokeRefreshTokenRequest {
   /** Identifier of the Refresh Token to be revoked. */
   refreshTokenId?: string | undefined;
   /** The Refresh Token to be revoked. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** The filter for revoking Refresh Token */
   revokeFilter?: RevokeFilter | undefined;
 }
@@ -184,14 +185,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          clientInstanceInfo: S.String,
-          clientId: S.String,
-          subjectId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientInstanceInfo: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           lastUsedAt: S.optional(S.String),
-          protectionLevel: S.String,
+          protectionLevel: S.String.pipe(S.withDecodingDefaultKey("PROTECTION_LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "RefreshToken" });
     case 2:
@@ -199,8 +200,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          refreshTokens: __S(2, __c0, 2),
-          nextPageToken: S.String,
+          refreshTokens: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRefreshTokensResponse" });
   }
@@ -235,20 +236,20 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(10, __c1, 2),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(10, __c1, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(11, __c1, 3)),
           response: S.optional(S.Unknown),

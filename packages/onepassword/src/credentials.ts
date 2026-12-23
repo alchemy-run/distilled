@@ -15,6 +15,7 @@
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -268,12 +269,7 @@ export const exchangeAccessToken = (
   HttpClient.HttpClient
 > =>
   Effect.gen(function* () {
-    let status: number | undefined;
-    const client = HttpClient.tap(yield* HttpClient.HttpClient, (response) =>
-      Effect.sync(() => {
-        status = response.status;
-      }),
-    );
+    const client = yield* HttpClient.HttpClient;
     const token = yield* loadModule(() => import("./services/oauth.ts")).pipe(
       Effect.flatMap((OAuth) =>
         OAuth.requestAccessToken({ grant_type: "client_credentials" }).pipe(
@@ -286,6 +282,7 @@ export const exchangeAccessToken = (
         const code =
           "body" in cause ? (cause.body as { error?: unknown } | null)?.error : undefined;
         const message = cause.message || cause._tag;
+        const status = responseStatusOf(cause);
         return tokenRequestFailed(
           typeof code === "string"
             ? ` with ${status} ${code}${message === code ? "" : `: ${message}`}`
@@ -296,7 +293,7 @@ export const exchangeAccessToken = (
     );
     const accessToken = reveal(token?.access_token);
     if (typeof accessToken !== "string") {
-      return yield* tokenRequestFailed(": the response has no access_token", status);
+      return yield* tokenRequestFailed(": the response has no access_token");
     }
     return {
       accessToken: Redacted.make(accessToken),

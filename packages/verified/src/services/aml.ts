@@ -2579,7 +2579,7 @@ export type CreateWebhookRequestSubscriptionsList = Array<
 >;
 export interface CreateWebhookRequest {
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: CreateWebhookRequestSubscriptionsList;
 }
@@ -2615,7 +2615,7 @@ export interface CreateWebhookResponse {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: CreateWebhookResponseSubscriptionsList;
   verified: boolean;
@@ -7408,7 +7408,7 @@ export interface GetWebhookResponse {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: GetWebhookResponseSubscriptionsList;
   verified: boolean;
@@ -15849,7 +15849,7 @@ export interface ListWebhooksResponseBodyItem {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: ListWebhooksResponseBodyItemSubscriptionsList;
   verified: boolean;
@@ -21521,7 +21521,7 @@ export type PutWebhookRequestSubscriptionsList = Array<
 export interface PutWebhookRequest {
   id: string;
   name?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
   subscriptions?: PutWebhookRequestSubscriptionsList | undefined;
 }
@@ -21557,7 +21557,7 @@ export interface PutWebhookResponse {
   id: string;
   name: string;
   namespace: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
   subscriptions: PutWebhookResponseSubscriptionsList;
   verified: boolean;

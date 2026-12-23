@@ -2,19 +2,15 @@
   "description": "Align rulesets#CreateForZone with distilled cloudflare/rulesets createRulesetForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForZone/input/target",
-      "value": "com.cloudflare.rulesets#CreateRulesetForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForZone/output/target",
-      "value": "com.cloudflare.rulesets#CreateRulesetForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForZone/errors",
+      "path": "/shapes/com.cloudflare.rulesets#CreateZoneRuleset/errors",
       "value": [
+        {
+          "target": "com.cloudflare.rulesets#GlobalRateLimitNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#InvalidRateLimitCharacteristics"
+        },
         {
           "target": "com.cloudflare.rulesets#PhaseNotEntitled"
         },

@@ -2,26 +2,6 @@
   "description": "Align rules#ListsItemsList with distilled cloudflare/rules listListItems",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#ListListItems/input/target",
-      "value": "com.cloudflare.rules#ListListItemsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#ListListItems/output/target",
-      "value": "com.cloudflare.rules#ListListItemsResponse"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.rules#ListListItems/traits/smithy.api#paginated",
-      "value": {
-        "mode": "cursor",
-        "inputToken": "cursor",
-        "outputToken": "resultInfo.cursors.after",
-        "items": "result"
-      }
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rules#ListListItems/errors",
       "value": [

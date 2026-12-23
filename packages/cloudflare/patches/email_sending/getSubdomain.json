@@ -2,16 +2,6 @@
   "description": "Align email_sending#SubdomainsGet with distilled cloudflare/email-sending getSubdomain",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_sending#GetSubdomain/input/target",
-      "value": "com.cloudflare.email_sending#GetSubdomainRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_sending#GetSubdomain/output/target",
-      "value": "com.cloudflare.email_sending#GetSubdomainResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.email_sending#GetSubdomain/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align workers#ScriptsSearch with distilled cloudflare/workers searchScript",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#SearchScript/input/target",
-      "value": "com.cloudflare.workers#SearchScriptRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#SearchScript/output/target",
-      "value": "com.cloudflare.workers#SearchScriptResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#SearchScript/errors",
       "value": [

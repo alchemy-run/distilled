@@ -1,0 +1,16 @@
+{
+  "description": "Align security_center#InsightsListForZone with distilled cloudflare/security-center listInsightsForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.security_insights#GetZoneSecurityCenterInsights/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "resultInfo.page",
+        "items": "result.items",
+        "pageSize": "perPage"
+      }
+    }
+  ]
+}

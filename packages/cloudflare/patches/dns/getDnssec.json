@@ -2,16 +2,6 @@
   "description": "Align dns#DnssecGet with distilled cloudflare/dns getDnssec",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#GetDnssec/input/target",
-      "value": "com.cloudflare.dns#GetDnssecRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#GetDnssec/output/target",
-      "value": "com.cloudflare.dns#GetDnssecResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#GetDnssec/errors",
       "value": [

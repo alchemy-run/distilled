@@ -302,7 +302,7 @@ export interface CreatePayoutRequest {
   /** Whether the parent platform covers the payout fee instead of the account being paid out. Omit to use the platform's configured fee coverage policy; pass `false` to opt out of it. `true` is only accepted for accounts that belong to a platform, and requires the platform's policy to cover this payout method's category or a caller authorized to manage the platform's child account fees. */
   platform_covers_fees?: boolean | undefined;
   /** Required server-signed token from POST /payouts/quotes, matching this payout's owner, method, amount, currency and speed. Submit before expiry. For an uncertain payout, retry with the original token and Idempotency-Key to recover the existing payout. */
-  quote_token: string | Redacted.Redacted<string>;
+  quote_token: Redacted.Redacted<string>;
   /** How fast the funds should arrive. `instant` is only accepted when the account and payout method are eligible; otherwise the payout is rejected. */
   speed?: CreatePayoutRequestSpeed | (string & {}) | undefined;
   /** Payment description sent with the payout, such as an invoice number or what it pays for. Must be 5-80 printable ASCII characters (letters, digits, spaces and punctuation); Whop sends it in upper case. Not all countries and banks show it on the recipient's statement, and it is not the sender name. Set this value when creating the quote; the payout request may omit it but cannot add or change it. */
@@ -479,8 +479,8 @@ export interface CreatePayoutMethodRequest {
   is_default?: boolean | undefined;
   /** A label for the payout method, unique per destination. */
   nickname?: string | undefined;
-  /** The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal holder's name must match the name on the account's payout setup, and the PayPal email address must be confirmed. An account PayPal reports as unverified is saved and flagged on the method's log rather than refused. Single use. Expires 15 minutes after the login. */
-  paypal_link_token?: string | Redacted.Redacted<string> | undefined;
+  /** The token your `return_url` received after a Log in with PayPal session started with `POST /payouts/paypal_link_sessions`. Use it for a PayPal supported payout method instead of `fields`. Sending `fields` or `plaid_public_token` alongside it is rejected, and `nickname` is ignored because Whop names the method after the PayPal email. The PayPal email address must be confirmed. A name match is required for personal balances and business sessions created with `name_match.on_mismatch` set to `reject`. Whop can save an account that PayPal reports as unverified and records that status on the payout method's log. Single use. Expires 15 minutes after the login. */
+  paypal_link_token?: Redacted.Redacted<string> | undefined;
   /** Creates a recipient payout account linked to the funding ledger as a non-default account, then saves the bank method on it. No Whop user, Whop account, or recipient ledger is created. A valid recipient email is required. Recipient methods cannot be default or recurring methods and cannot use Plaid. */
   recipient?: CreatePayoutMethodRequestRecipient | undefined;
   /** The supported payout method to save (a podst_ identifier from a previous listing). */
@@ -663,17 +663,28 @@ export interface CreatePayoutQuoteResponse {
   /** The payout method the quote is for: the one you passed, or the account's default when you omit it. */
   payout_method_id: string;
   /** Server-signed quote token to submit to POST /payouts. */
-  quote_token: string | Redacted.Redacted<string>;
+  quote_token: Redacted.Redacted<string>;
   /** An optional payout method to connect for estimated savings. The quote still uses the requested saved method. */
   recommended_method: CreatePayoutQuoteResponseRecommendedMethod | null;
   /** Server time when the response was prepared, as an ISO 8601 timestamp. Subtract it from `expires_at` to get the remaining quote lifetime without relying on your own clock. */
   server_time: string;
+}
+/** Use `reject` to require a name match or `accept` to skip matching for this session. */
+export type CreatePaypalLinkSessionRequestNameMatchOnMismatch = "reject" | "accept";
+/** Name matching for this PayPal login session on a business account. */
+export interface CreatePaypalLinkSessionRequestNameMatch {
+  /** Minimum name match score on a scale from 0 to 1. Use a higher value for a stricter match. Only applies when `on_mismatch` is `reject`. */
+  minimum_similarity?: number | undefined;
+  /** Use `reject` to require a name match or `accept` to skip matching for this session. */
+  on_mismatch: CreatePaypalLinkSessionRequestNameMatchOnMismatch | (string & {});
 }
 export interface CreatePaypalLinkSessionRequest {
   /** The account that will own the PayPal payout method, prefixed `biz_`. Provide this or `user_id`. */
   account_id?: string | undefined;
   /** Currency the PayPal payout method will deliver payouts in. */
   destination_currency?: string | undefined;
+  /** Name matching for this PayPal login session on a business account. */
+  name_match?: CreatePaypalLinkSessionRequestNameMatch | undefined;
   /** Where to send the holder once the PayPal login finishes. Must be an `https` URL whose host is a domain added to the account, or to its platform, with `POST /domains` and `verification: {}`; the domain doesn't need to finish verifying. Whop's own pages and `https://localhost` are also accepted; they're the only options for a `user_id` session. It receives `paypal_link_token` on success or `error` on failure. */
   return_url: string;
   /** The PayPal supported payout method to connect (a `podst_` identifier whose `supports_paypal_login` is true). */
@@ -1633,15 +1644,15 @@ export type CreatePaypalLinkSessionError =
   | NotFound
   | Conflict
   | WhopOpError;
-/** Create PayPal Link Session Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method saved this way pays the email on the PayPal account. Its holder name must match the name on the account's payout setup. */
+/** Create PayPal Link Session Starts a Log in with PayPal session so PayPal itself can confirm the account holder owns a verified PayPal account. Send the holder to `authorize_url`. After they log in, PayPal returns them to Whop, and Whop redirects the browser to your `return_url`. The redirect adds a `paypal_link_token` query parameter to pass to `POST /payouts/methods`. If the login fails or is canceled, `return_url` receives an `error` query parameter (`paypal_login_canceled` or `paypal_login_failed`) instead. The payout method sends funds to the confirmed PayPal email address. Personal balances always require a name match. For business accounts, set `name_match` to require a match for the session. Omitting `name_match` skips the name check. */
 export const createPaypalLinkSession: API.OperationMethod<
   CreatePaypalLinkSessionRequest,
   CreatePaypalLinkSessionResponse,
   CreatePaypalLinkSessionError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CreatePaypalLinkSessionRequest>,
-  output: __S(273, __c17, 1) as any as S.Schema<CreatePaypalLinkSessionResponse>,
+  input: __S(273, __c17, 1) as any as S.Schema<CreatePaypalLinkSessionRequest>,
+  output: __S(274, __c17, 2) as any as S.Schema<CreatePaypalLinkSessionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -2502,8 +2513,16 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          minimum_similarity: S.optional(S.Number),
+          on_mismatch: S.String,
+        }),
+      ).annotate({ identifier: "CreatePaypalLinkSessionRequestNameMatch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           account_id: S.optional(S.String),
           destination_currency: S.optional(S.String),
+          name_match: S.optional(__S(272, __c17, 0)),
           return_url: S.String,
           supported_payout_method_id: S.String,
           user_id: S.optional(S.String),
@@ -2512,7 +2531,7 @@ function __c17(j: number): any {
           ),
         }).pipe(T.Http({ method: "POST", uri: "/payouts/paypal_link_sessions", code: 200 })),
       ).annotate({ identifier: "CreatePaypalLinkSessionRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           authorize_url: S.String,

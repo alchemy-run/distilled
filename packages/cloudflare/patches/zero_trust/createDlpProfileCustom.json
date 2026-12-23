@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DlpProfilesCustomCreate with distilled cloudflare/zero-trust createDlpProfileCustom",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateDlpProfileCustom/input/target",
-      "value": "com.cloudflare.zero_trust#CreateDlpProfileCustomRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateDlpProfileCustom/output/target",
-      "value": "com.cloudflare.zero_trust#CreateDlpProfileCustomResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#CreateDlpProfileCustom/errors",
       "value": [

@@ -434,6 +434,7 @@ export interface CreateVulFixRequest {
   CreateVulFixTaskQuuids: CreateVulFixTaskQuuidsList;
   SaveDays: number;
   SnapshotName?: string | undefined;
+  SnapshotExceptionQuuids?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -844,7 +845,7 @@ export interface DescribeAgentInstallationTokenRequest {
   region?: string | undefined;
 }
 export interface DescribeAgentInstallationTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeAgentInstallCommandRequest {
@@ -1738,8 +1739,8 @@ export interface AssetUserDetail {
   HomePath?: string | undefined;
   Shell?: string | undefined;
   ShellLoginStatus?: number | undefined;
-  PasswordChangeTime?: string | Redacted.Redacted<string> | undefined;
-  PasswordDueTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordChangeTime?: Redacted.Redacted<string> | undefined;
+  PasswordDueTime?: Redacted.Redacted<string> | undefined;
   PasswordLockDays?: number | undefined;
   Remark?: string | undefined;
   GroupName?: string | undefined;
@@ -1802,8 +1803,8 @@ export interface AssetUserBaseInfo {
   HomePath?: string | undefined;
   Shell?: string | undefined;
   ShellLoginStatus?: number | undefined;
-  PasswordChangeTime?: string | Redacted.Redacted<string> | undefined;
-  PasswordDueTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordChangeTime?: Redacted.Redacted<string> | undefined;
+  PasswordDueTime?: Redacted.Redacted<string> | undefined;
   PasswordLockDays?: number | undefined;
   PasswordStatus?: number | undefined;
   UpdateTime?: string | undefined;
@@ -2968,7 +2969,7 @@ export interface DescribeBaselineWeakPasswordListRequest {
 }
 export interface BaselineWeakPassword {
   PasswordId: number;
-  WeakPassword: string | Redacted.Redacted<string>;
+  WeakPassword: Redacted.Redacted<string>;
   CreateTime?: string | undefined;
   ModifyTime?: string | undefined;
 }
@@ -3391,7 +3392,7 @@ export interface DescribeDirectConnectInstallCommandRequest {
 }
 export interface DescribeDirectConnectInstallCommandResponse {
   Ip?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeEmergencyVulListRequest {
@@ -25539,6 +25540,7 @@ function __c204(j: number): any {
           CreateVulFixTaskQuuids: __S(3265, __c204, 1),
           SaveDays: S.Number,
           SnapshotName: S.optional(S.String),
+          SnapshotExceptionQuuids: S.optional(__S(96, __c6, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cwp", version: "2018-02-28", action: "CreateVulFix" })),
       ).annotate({ identifier: "CreateVulFixRequest" });

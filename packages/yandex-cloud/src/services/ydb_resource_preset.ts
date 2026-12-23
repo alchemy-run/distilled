@@ -125,9 +125,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cores: S.String,
-          memory: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
+          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetResourcePresetResponse" });
   }
@@ -153,8 +153,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourcePresets: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          resourcePresets: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResourcePresetsResponse" });
   }

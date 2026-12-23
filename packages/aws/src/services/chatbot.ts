@@ -311,8 +311,8 @@ export interface AssociateToConfigurationRequest {
   ChatConfiguration: string;
 }
 export interface AssociateToConfigurationResult {}
-export type ChimeWebhookDescription = string | redacted.Redacted<string>;
-export type ChimeWebhookUrl = string | redacted.Redacted<string>;
+export type ChimeWebhookDescription = redacted.Redacted<string>;
+export type ChimeWebhookUrl = redacted.Redacted<string>;
 export type Arn = string;
 export type SnsTopicArnList = string[];
 export type ConfigurationName = string;
@@ -325,8 +325,8 @@ export interface Tag {
 }
 export type Tags = Tag[];
 export interface CreateChimeWebhookConfigurationRequest {
-  WebhookDescription: string | redacted.Redacted<string>;
-  WebhookUrl: string | redacted.Redacted<string>;
+  WebhookDescription: redacted.Redacted<string>;
+  WebhookUrl: redacted.Redacted<string>;
   SnsTopicArns: string[];
   IamRoleArn: string;
   ConfigurationName: string;
@@ -335,7 +335,7 @@ export interface CreateChimeWebhookConfigurationRequest {
 }
 export type ResourceState = string;
 export interface ChimeWebhookConfiguration {
-  WebhookDescription: string | redacted.Redacted<string>;
+  WebhookDescription: redacted.Redacted<string>;
   ChatConfigurationArn: string;
   IamRoleArn: string;
   SnsTopicArns: string[];
@@ -385,17 +385,17 @@ export interface CreateCustomActionResult {
   CustomActionArn: string;
 }
 export type TeamsChannelId = string;
-export type TeamsChannelName = string | redacted.Redacted<string>;
+export type TeamsChannelName = redacted.Redacted<string>;
 export type UUID = string;
-export type TeamName = string | redacted.Redacted<string>;
+export type TeamName = redacted.Redacted<string>;
 export type GuardrailPolicyArn = string;
 export type GuardrailPolicyArnList = string[];
 export type BooleanAccountPreference = boolean;
 export interface CreateTeamsChannelConfigurationRequest {
   ChannelId: string;
-  ChannelName?: string | redacted.Redacted<string> | undefined;
+  ChannelName?: redacted.Redacted<string> | undefined;
   TeamId: string;
-  TeamName?: string | redacted.Redacted<string> | undefined;
+  TeamName?: redacted.Redacted<string> | undefined;
   TenantId: string;
   SnsTopicArns?: string[] | undefined;
   IamRoleArn: string;
@@ -407,9 +407,9 @@ export interface CreateTeamsChannelConfigurationRequest {
 }
 export interface TeamsChannelConfiguration {
   ChannelId: string;
-  ChannelName?: string | redacted.Redacted<string> | undefined;
+  ChannelName?: redacted.Redacted<string> | undefined;
   TeamId: string;
-  TeamName?: string | redacted.Redacted<string> | undefined;
+  TeamName?: redacted.Redacted<string> | undefined;
   TenantId: string;
   ChatConfigurationArn: string;
   IamRoleArn: string;
@@ -427,11 +427,11 @@ export interface CreateTeamsChannelConfigurationResult {
 }
 export type SlackTeamId = string;
 export type SlackChannelId = string;
-export type SlackChannelDisplayName = string | redacted.Redacted<string>;
+export type SlackChannelDisplayName = redacted.Redacted<string>;
 export interface CreateSlackChannelConfigurationRequest {
   SlackTeamId: string;
   SlackChannelId: string;
-  SlackChannelName?: string | redacted.Redacted<string> | undefined;
+  SlackChannelName?: redacted.Redacted<string> | undefined;
   SnsTopicArns?: string[] | undefined;
   IamRoleArn: string;
   ConfigurationName: string;
@@ -445,7 +445,7 @@ export interface SlackChannelConfiguration {
   SlackTeamName: string;
   SlackTeamId: string;
   SlackChannelId: string;
-  SlackChannelName: string | redacted.Redacted<string>;
+  SlackChannelName: redacted.Redacted<string>;
   ChatConfigurationArn: string;
   IamRoleArn: string;
   SnsTopicArns: string[];
@@ -677,8 +677,8 @@ export interface UpdateAccountPreferencesResult {
 }
 export interface UpdateChimeWebhookConfigurationRequest {
   ChatConfigurationArn: string;
-  WebhookDescription?: string | redacted.Redacted<string> | undefined;
-  WebhookUrl?: string | redacted.Redacted<string> | undefined;
+  WebhookDescription?: redacted.Redacted<string> | undefined;
+  WebhookUrl?: redacted.Redacted<string> | undefined;
   SnsTopicArns?: string[] | undefined;
   IamRoleArn?: string | undefined;
   LoggingLevel?: string | undefined;
@@ -698,7 +698,7 @@ export interface UpdateCustomActionResult {
 export interface UpdateTeamsChannelConfigurationRequest {
   ChatConfigurationArn: string;
   ChannelId: string;
-  ChannelName?: string | redacted.Redacted<string> | undefined;
+  ChannelName?: redacted.Redacted<string> | undefined;
   SnsTopicArns?: string[] | undefined;
   IamRoleArn?: string | undefined;
   LoggingLevel?: string | undefined;
@@ -711,7 +711,7 @@ export interface UpdateTeamsChannelConfigurationResult {
 export interface UpdateSlackChannelConfigurationRequest {
   ChatConfigurationArn: string;
   SlackChannelId: string;
-  SlackChannelName?: string | redacted.Redacted<string> | undefined;
+  SlackChannelName?: redacted.Redacted<string> | undefined;
   SnsTopicArns?: string[] | undefined;
   IamRoleArn?: string | undefined;
   LoggingLevel?: string | undefined;

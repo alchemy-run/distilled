@@ -2,16 +2,6 @@
   "description": "Align zones#HoldsCreate with distilled cloudflare/zones createHold",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#CreateHold/input/target",
-      "value": "com.cloudflare.zones#CreateHoldRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#CreateHold/output/target",
-      "value": "com.cloudflare.zones#CreateHoldResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#CreateHold/errors",
       "value": [

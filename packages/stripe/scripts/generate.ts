@@ -58,15 +58,11 @@ const stripeSpec: SdkSpec = {
   ],
 
   // Sensitive strings (client secrets, keys): the schema member carries
-  // T.SensitiveValue; the protocol delivers Redacted values and accepts
-  // string | Redacted on input.
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions (Stripe's pervasive `string | ExpandedObject` anyOfs) surface as
   // TS type unions over an opaque schema — the protocol passes union content

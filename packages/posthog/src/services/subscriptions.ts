@@ -81,7 +81,7 @@ export type CreateSubscriptionRequestDashboardExportInsightsList = Array<number>
 /** * `since_last_sent` - Since last report * `last_n_days` - Last N days * `days_ago_range` - Between X and Y days ago */
 export type SubscriptionAIWindowModeEnum = "since_last_sent" | "last_n_days" | "days_ago_range";
 export interface AIWindowConfig {
-  /** What the report analyzes each run: * `since_last_sent` (default) -- everything since the previous successful scheduled delivery (gap-free; test/manual sends don't move the anchor) * `last_n_days` -- a fixed trailing window of start_days_ago days * `days_ago_range` -- the explicit range from start_days_ago to end_days_ago days ago * `since_last_sent` - Since last report * `last_n_days` - Last N days * `days_ago_range` - Between X and Y days ago */
+  /** What the report analyzes each run: * `since_last_sent` (default) -- everything since the previous successful scheduled delivery (test/manual sends don't move the anchor), unless the prompt names a period, such as 'last 7 days', 'last month' or 'March 2026', which then sets the window * `last_n_days` -- a fixed trailing window of start_days_ago days * `days_ago_range` -- the explicit range from start_days_ago to end_days_ago days ago * `since_last_sent` - Since last report * `last_n_days` - Last N days * `days_ago_range` - Between X and Y days ago */
   mode?: SubscriptionAIWindowModeEnum | (string & {}) | undefined;
   /** Lower bound of the analysis window, in days before the run. Required for 'last_n_days' (the N) and 'days_ago_range'; ignored for 'since_last_sent'. 1-365. */
   start_days_ago?: number | null | undefined;
@@ -89,7 +89,7 @@ export interface AIWindowConfig {
   end_days_ago?: number | null | undefined;
 }
 export interface AIPromptConfig {
-  /** Analysis window for the report. Omitted = 'since_last_sent' (everything since the previous scheduled delivery). */
+  /** Analysis window for the report. Omitted = 'since_last_sent' (everything since the previous scheduled delivery, unless the prompt names a period, such as 'last 7 days', 'last month' or 'March 2026'). 'last_n_days' and 'days_ago_range' always win over the prompt. */
   window?: AIWindowConfig | undefined;
 }
 export interface CreateSubscriptionRequestContextsItemCase0 {
@@ -158,7 +158,7 @@ export interface CreateSubscriptionRequest {
   contexts?: CreateSubscriptionRequestContextsList | undefined;
   /** Delivery channel: email, slack, or teams. * `email` - Email * `slack` - Slack * `teams` - Microsoft Teams */
   target_type: SubscriptionTargetEnum | (string & {});
-  /** Recipient(s): comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
+  /** Recipient(s): up to 50 comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
   target_value: string;
   /** How often to deliver: daily, weekly, monthly, or yearly. * `daily` - Daily * `weekly` - Weekly * `monthly` - Monthly * `yearly` - Yearly */
   frequency: RecurrenceIntervalEnum | (string & {});
@@ -182,7 +182,7 @@ export interface CreateSubscriptionRequest {
   title?: string | null | undefined;
   /** ID of a connected Slack integration. Required when target_type is slack. */
   integration_id?: number | null | undefined;
-  /** Optional message included in the invitation email when adding new recipients. */
+  /** Optional plain-text message included in the invitation email when adding new recipients. The email shows links and HTML as text. */
   invite_message?: string | null | undefined;
   /** Whether to immediately deliver the subscription once on save so the editor can confirm it looks right. Defaults to true on create. When omitted on update, a delivery is sent only if the edit changed what gets delivered (recipient, channel, source) or re-enabled the subscription. The recurring schedule is unaffected. */
   send_test_now?: boolean | undefined;
@@ -278,7 +278,7 @@ export interface SubscriptionOutput {
   ai_query_plan_status?: AIQueryPlanStatusEnum | null | undefined;
   /** Delivery channel: email, slack, or teams. * `email` - Email * `slack` - Slack * `teams` - Microsoft Teams */
   target_type?: SubscriptionTargetEnum | undefined;
-  /** Recipient(s): comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
+  /** Recipient(s): up to 50 comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
   target_value?: string | undefined;
   /** How often to deliver: daily, weekly, monthly, or yearly. * `daily` - Daily * `weekly` - Weekly * `monthly` - Monthly * `yearly` - Yearly */
   frequency?: RecurrenceIntervalEnum | undefined;
@@ -307,7 +307,7 @@ export interface SubscriptionOutput {
   next_delivery_date?: string | null | undefined;
   /** ID of a connected Slack integration. Required when target_type is slack. */
   integration_id?: number | null | undefined;
-  /** Optional message included in the invitation email when adding new recipients. */
+  /** Optional plain-text message included in the invitation email when adding new recipients. The email shows links and HTML as text. */
   invite_message?: string | null | undefined;
   /** Whether to attach an AI-generated summary to each delivery (insight and dashboard subscriptions only). Requires the organization to have approved AI data processing, and is subject to the org's active-summary cap and AI credit budget; otherwise the write is rejected. Not applicable to prompt subscriptions, which are themselves AI-generated. */
   summary_enabled?: boolean | undefined;
@@ -565,7 +565,7 @@ export interface UpdateSubscriptionRequest {
   contexts?: UpdateSubscriptionRequestContextsList | undefined;
   /** Delivery channel: email, slack, or teams. * `email` - Email * `slack` - Slack * `teams` - Microsoft Teams */
   target_type: SubscriptionTargetEnum | (string & {});
-  /** Recipient(s): comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
+  /** Recipient(s): up to 50 comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
   target_value: string;
   /** How often to deliver: daily, weekly, monthly, or yearly. * `daily` - Daily * `weekly` - Weekly * `monthly` - Monthly * `yearly` - Yearly */
   frequency: RecurrenceIntervalEnum | (string & {});
@@ -589,7 +589,7 @@ export interface UpdateSubscriptionRequest {
   title?: string | null | undefined;
   /** ID of a connected Slack integration. Required when target_type is slack. */
   integration_id?: number | null | undefined;
-  /** Optional message included in the invitation email when adding new recipients. */
+  /** Optional plain-text message included in the invitation email when adding new recipients. The email shows links and HTML as text. */
   invite_message?: string | null | undefined;
   /** Whether to immediately deliver the subscription once on save so the editor can confirm it looks right. Defaults to true on create. When omitted on update, a delivery is sent only if the edit changed what gets delivered (recipient, channel, source) or re-enabled the subscription. The recurring schedule is unaffected. */
   send_test_now?: boolean | undefined;
@@ -646,7 +646,7 @@ export interface UpdateSubscriptionsPartialRequest {
   contexts?: UpdateSubscriptionsPartialRequestContextsList | undefined;
   /** Delivery channel: email, slack, or teams. * `email` - Email * `slack` - Slack * `teams` - Microsoft Teams */
   target_type?: SubscriptionTargetEnum | (string & {}) | undefined;
-  /** Recipient(s): comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
+  /** Recipient(s): up to 50 comma-separated email addresses for email, Slack channel name/ID for slack, or a Microsoft Teams webhook URL for teams. A Teams webhook URL is only ever returned as its host, because the URL authorizes a post to the channel by itself. On update, omit the field to keep the stored URL, or send a full URL to replace it. */
   target_value?: string | undefined;
   /** How often to deliver: daily, weekly, monthly, or yearly. * `daily` - Daily * `weekly` - Weekly * `monthly` - Monthly * `yearly` - Yearly */
   frequency?: RecurrenceIntervalEnum | (string & {}) | undefined;
@@ -670,7 +670,7 @@ export interface UpdateSubscriptionsPartialRequest {
   title?: string | null | undefined;
   /** ID of a connected Slack integration. Required when target_type is slack. */
   integration_id?: number | null | undefined;
-  /** Optional message included in the invitation email when adding new recipients. */
+  /** Optional plain-text message included in the invitation email when adding new recipients. The email shows links and HTML as text. */
   invite_message?: string | null | undefined;
   /** Whether to immediately deliver the subscription once on save so the editor can confirm it looks right. Defaults to true on create. When omitted on update, a delivery is sent only if the edit changed what gets delivered (recipient, channel, source) or re-enabled the subscription. The recurring schedule is unaffected. */
   send_test_now?: boolean | undefined;

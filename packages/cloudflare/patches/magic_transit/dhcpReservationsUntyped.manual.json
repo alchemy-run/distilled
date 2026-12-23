@@ -5,46 +5,6 @@
       "op": "replace",
       "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
       "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#MagicLanDhcpServerReservationsMap/value/target",
-      "value": "smithy.api#Document"
     }
   ]
 }

@@ -481,7 +481,7 @@ export interface BMCAccess {
   /** The login to use for the BMC (Baseboard Management Controller) access authentication. */
   login?: string | undefined;
   /** The password to use for the BMC (Baseboard Management Controller) access authentication. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The date after which the BMC (Baseboard Management Controller) access will be closed. (RFC 3339 format) */
   expires_at?: string | null | undefined;
   /** Status of the connection. */
@@ -631,7 +631,7 @@ export interface Rescue {
   /** Login of the rescue. */
   login?: string | undefined;
   /** Password of the rescue. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Protocol of the rescue. */
   protocol?: RescueProtocol | undefined;
 }
@@ -877,11 +877,11 @@ export interface InstallServerRequest {
   /** User to install on the server. */
   user_login?: string | null | undefined;
   /** User password to install on the server. */
-  user_password?: string | Redacted.Redacted<string> | null | undefined;
+  user_password?: Redacted.Redacted<string> | null | undefined;
   /** Panel password to install on the server. */
-  panel_password?: string | Redacted.Redacted<string> | null | undefined;
+  panel_password?: Redacted.Redacted<string> | null | undefined;
   /** Root password to install on the server. */
-  root_password?: string | Redacted.Redacted<string> | null | undefined;
+  root_password?: Redacted.Redacted<string> | null | undefined;
   /** Partitions to install on the server. */
   partitions?: InstallServerRequestPartitionsList | undefined;
   /** SSH key IDs authorized on the server. */
@@ -1282,7 +1282,7 @@ export interface UpdateServerBackupRequest {
   /** Server ID to update backup. */
   server_id: number;
   /** Password of the server backup. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Autologin of the server backup. */
   autologin?: boolean | null | undefined;
   /** Boolean to enable or disable ACL. */

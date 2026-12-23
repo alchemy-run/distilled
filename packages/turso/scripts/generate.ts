@@ -43,11 +43,6 @@ const spec: SdkSpec = {
     // Sensitive strings: Redacted-wrapped on decode by the REST protocol.
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  // ...so their TS type is the Redacted the protocol actually delivers.
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's few oneOf unions (e.g. `Extensions` = "all" | extension list)
   // are plain value alternatives, not key-discriminated object cases — emit

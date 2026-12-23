@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayListsUpdate with distilled cloudflare/zero-trust updateGatewayList",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateGatewayList/input/target",
-      "value": "com.cloudflare.zero_trust#UpdateGatewayListRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateGatewayList/output/target",
-      "value": "com.cloudflare.zero_trust#UpdateGatewayListResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#UpdateGatewayList/errors",
       "value": [

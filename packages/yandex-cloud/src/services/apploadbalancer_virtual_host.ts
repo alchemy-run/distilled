@@ -111,7 +111,8 @@ export type RedirectActionRedirectResponseCode =
   | "FOUND"
   | "SEE_OTHER"
   | "TEMPORARY_REDIRECT"
-  | "PERMANENT_REDIRECT";
+  | "PERMANENT_REDIRECT"
+  | (string & {});
 /** A redirect action resource. */
 export interface RedirectAction {
   /** URI scheme replacement. If `http` or `https` scheme is to be replaced and `80` or `443` port is specified in the original URI, the port is also removed. If not specified, the original scheme and port are used. */
@@ -127,7 +128,7 @@ export interface RedirectAction {
   /** Removes URI query. */
   removeQuery?: boolean | undefined;
   /** HTTP status code to use in redirect responses. */
-  responseCode?: RedirectActionRedirectResponseCode | (string & {}) | undefined;
+  responseCode?: RedirectActionRedirectResponseCode | undefined;
 }
 /** A health check payload resource. */
 export interface Payload {
@@ -181,11 +182,12 @@ export type GrpcStatusResponseActionStatus =
   | "UNAUTHENTICATED"
   | "UNIMPLEMENTED"
   | "INTERNAL"
-  | "UNAVAILABLE";
+  | "UNAVAILABLE"
+  | (string & {});
 /** A gRPC status response action resource. */
 export interface GrpcStatusResponseAction {
   /** gRPC [status code](https://grpc.github.io/grpc/core/md_doc_statuscodes.html) to use in responses. */
-  status?: GrpcStatusResponseActionStatus | (string & {}) | undefined;
+  status?: GrpcStatusResponseActionStatus | undefined;
 }
 /** A gRPC route configuration resource. */
 export interface GrpcRoute {
@@ -210,7 +212,7 @@ export interface HeaderModification {
   rename?: string | undefined;
 }
 export type HeaderModificationList = Array<HeaderModification>;
-export type RBACAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY";
+export type RBACAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY" | (string & {});
 export interface PrincipalHeaderMatcher {
   /** Specifies the name of the header in the request. */
   name?: string | undefined;
@@ -236,7 +238,7 @@ export type PrincipalsList = Array<Principals>;
 /** Role Based Access Control (RBAC) provides router, virtual host, and route access control for the ALB service. Requests are allowed or denied based on the `action` and whether a matching principal is found. For instance, if the action is ALLOW and a matching principal is found the request should be allowed. */
 export interface RBAC {
   /** The action to take if a principal matches. Every action either allows or denies a request. */
-  action?: RBACAction | (string & {}) | undefined;
+  action?: RBACAction | undefined;
   /** Required. A match occurs when at least one matches the request. */
   principals?: PrincipalsList | undefined;
 }
@@ -693,20 +695,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -729,7 +731,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "HttpRouteHeaderMatch" });
@@ -738,10 +740,10 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          httpMethod: S.optional(__S(64, __c2, 0)),
+          httpMethod: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
           path: S.optional(__S(65, __c2, 1)),
-          headers: S.optional(__S(67, __c2, 3)),
-          queryParameters: S.optional(__S(67, __c2, 3)),
+          headers: S.optional(__S(67, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
+          queryParameters: S.optional(__S(67, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "HttpRouteMatch" });
     case 5:
@@ -761,20 +763,20 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          regex: S.optional(S.String),
-          substitute: S.optional(S.String),
+          regex: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          substitute: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RegexMatchAndSubstitute" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          backendGroupId: S.optional(S.String),
+          backendGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           timeout: S.optional(S.String),
           idleTimeout: S.optional(S.String),
           hostRewrite: S.optional(S.String),
           autoHostRewrite: S.optional(S.Boolean),
-          prefixRewrite: S.optional(S.String),
-          upgradeTypes: S.optional(__S(64, __c2, 0)),
+          prefixRewrite: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          upgradeTypes: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
           rateLimit: S.optional(__S(70, __c2, 6)),
           regexRewrite: S.optional(__S(71, __c2, 7)),
         }),
@@ -782,13 +784,13 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          replaceScheme: S.optional(S.String),
-          replaceHost: S.optional(S.String),
-          replacePort: S.optional(S.String),
+          replaceScheme: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          replaceHost: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          replacePort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           replacePath: S.optional(S.String),
           replacePrefix: S.optional(S.String),
-          removeQuery: S.optional(S.Boolean),
-          responseCode: S.optional(S.String),
+          removeQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          responseCode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MOVED_PERMANENTLY")),
         }),
       ).annotate({ identifier: "RedirectAction" });
     case 10:
@@ -800,7 +802,7 @@ function __c2(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
+          status: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           body: S.optional(__S(74, __c2, 10)),
         }),
       ).annotate({ identifier: "DirectResponseAction" });
@@ -822,7 +824,7 @@ function __c2(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          backendGroupId: S.optional(S.String),
+          backendGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           maxTimeout: S.optional(S.String),
           idleTimeout: S.optional(S.String),
           hostRewrite: S.optional(S.String),
@@ -833,7 +835,7 @@ function __c2(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          status: S.optional(S.String),
+          status: S.optional(S.String).pipe(S.withDecodingDefaultKey("OK")),
         }),
       ).annotate({ identifier: "GrpcStatusResponseAction" });
     case 16:
@@ -847,7 +849,7 @@ function __c2(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           append: S.optional(S.String),
           replace: S.optional(S.String),
           remove: S.optional(S.Boolean),
@@ -869,7 +871,7 @@ function __c2(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          andPrincipals: S.optional(__S(84, __c2, 20)),
+          andPrincipals: S.optional(__S(84, __c2, 20)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Principals" });
     case 22:
@@ -877,25 +879,25 @@ function __c2(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          principals: S.optional(__S(86, __c2, 22)),
+          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
+          principals: S.optional(__S(86, __c2, 22)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "RBAC" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          modifyRequestHeaders: S.optional(__S(82, __c2, 18)),
-          modifyResponseHeaders: S.optional(__S(82, __c2, 18)),
+          modifyRequestHeaders: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
+          modifyResponseHeaders: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
           rbac: S.optional(__S(87, __c2, 23)),
-          securityProfileId: S.optional(S.String),
+          securityProfileId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RouteOptions" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          httpHeader: S.optional(S.String),
-          issuerHeaderName: S.optional(S.String),
-          subjectHeaderName: S.optional(S.String),
+          httpHeader: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          issuerHeaderName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subjectHeaderName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClientCertificateForward" });
   }
@@ -905,11 +907,11 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           http: S.optional(__S(76, __c2, 12)),
           grpc: S.optional(__S(80, __c2, 16)),
           routeOptions: S.optional(__S(88, __c2, 24)),
-          disableSecurityProfile: S.optional(S.Boolean),
+          disableSecurityProfile: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           clientCertificateForward: S.optional(__S(89, __c2, 25)),
         }),
       ).annotate({ identifier: "Route" });
@@ -960,15 +962,15 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          authority: __S(64, __c2, 0),
-          routes: __S(97, __c3, 1),
-          modifyRequestHeaders: __S(82, __c2, 18),
-          modifyResponseHeaders: __S(82, __c2, 18),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          authority: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          routes: __S(97, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          modifyRequestHeaders: __S(82, __c2, 18).pipe(S.withDecodingDefaultKey([])),
+          modifyResponseHeaders: __S(82, __c2, 18).pipe(S.withDecodingDefaultKey([])),
           routeOptions: S.optional(__S(88, __c2, 24)),
           rateLimit: S.optional(__S(70, __c2, 6)),
-          labels: __S(98, __c3, 2),
-          description: S.String,
+          labels: __S(98, __c3, 2).pipe(S.withDecodingDefaultKey({})),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetVirtualHostResponse" });
   }
@@ -995,8 +997,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          virtualHosts: __S(225, __c7, 1),
-          nextPageToken: S.String,
+          virtualHosts: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVirtualHostsResponse" });
   }

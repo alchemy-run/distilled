@@ -2,18 +2,8 @@
   "description": "Align kv#NamespacesBulkUpdate with distilled cloudflare/kv bulkPutNamespaces",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkUpdate/input/target",
-      "value": "com.cloudflare.kv#NamespacesKeysBulkUpdateRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkUpdate/output/target",
-      "value": "com.cloudflare.kv#NamespacesKeysBulkUpdateResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkUpdate/errors",
+      "path": "/shapes/com.cloudflare.kv#BulkPutKeys/errors",
       "value": [
         {
           "target": "com.cloudflare.kv#InvalidRequestBody"

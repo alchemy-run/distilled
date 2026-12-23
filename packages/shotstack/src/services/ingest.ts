@@ -529,7 +529,7 @@ export interface UploadResponseAttributes {
   /** The source id. */
   id: string;
   /** The signed URL to use in a PUT request to send the binary file to. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** The time the upload request will expire. The signed URL will expire after one hour. Upload must complete within one hour. */
   expires: string;
 }

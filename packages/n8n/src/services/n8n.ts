@@ -1270,11 +1270,11 @@ export interface CancelTestRunResponse {
   id: string;
   status: CancelTestRunResponseStatus;
 }
-export type ChangeRoleRequestNewRoleNameCase0 =
+export type ChangeRoleRequestNewRoleName =
   | "global:admin"
   | "global:member"
-  | "global:chatUser";
-export type ChangeRoleRequestNewRoleName = ChangeRoleRequestNewRoleNameCase0 | string;
+  | "global:chatUser"
+  | (string & {});
 export interface ChangeRoleRequest {
   /** The ID of the user. */
   userId: string;
@@ -2385,7 +2385,7 @@ export interface CreatePromotionProviderRequestAuthCase1 {
   authType: CreatePromotionProviderRequestAuthCase1AuthType;
   /** Required for plain Git token authentication. For GitLab, the service ignores this field and uses n8n for Git transport. */
   username?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreatePromotionProviderRequestAuth =
   | CreatePromotionProviderRequestAuthCase0
@@ -2506,11 +2506,11 @@ export interface CreateTestRunResponse {
   status: CreateTestRunResponseStatus;
   createdAt: string;
 }
-export type CreateUserRequestBodyItemRoleCase0 =
+export type CreateUserRequestBodyItemRole =
   | "global:admin"
   | "global:member"
-  | "global:chatUser";
-export type CreateUserRequestBodyItemRole = CreateUserRequestBodyItemRoleCase0 | string;
+  | "global:chatUser"
+  | (string & {});
 export interface CreateUserRequestBodyItem {
   email: string;
   role?: CreateUserRequestBodyItemRole | undefined;
@@ -3153,11 +3153,11 @@ export interface DeletePromotionProviderRequest {
   promotionProviderId: string;
 }
 export interface DeletePromotionProviderResponse {}
-export type DeleteRoleRequestReassignRoleSlugCase0 =
+export type DeleteRoleRequestReassignRoleSlug =
   | "global:admin"
   | "global:member"
-  | "global:chatUser";
-export type DeleteRoleRequestReassignRoleSlug = DeleteRoleRequestReassignRoleSlugCase0 | string;
+  | "global:chatUser"
+  | (string & {});
 export interface DeleteRoleRequest {
   /** The slug of the role. */
   roleSlug: string;
@@ -5620,7 +5620,7 @@ export interface LdapConfigurationPublicDtoGenerated {
   /** Label shown on the LDAP login button. */
   loginLabel: string;
   /** LDAP server URL. */
-  connectionUrl: string | Redacted.Redacted<string>;
+  connectionUrl: Redacted.Redacted<string>;
   /** Whether to allow unauthorized (self-signed) certificates. */
   allowUnauthorizedCerts: boolean;
   /** TLS/SSL security mode for the LDAP connection. */
@@ -5632,7 +5632,7 @@ export interface LdapConfigurationPublicDtoGenerated {
   /** DN of the LDAP admin user for binding. */
   bindingAdminDn: string;
   /** Password for the LDAP admin user. Redacted on GET; returns the blanking placeholder when a password is stored, empty string when unset. Send the blanking placeholder from a prior GET to keep the stored password unchanged. */
-  bindingAdminPassword: string | Redacted.Redacted<string>;
+  bindingAdminPassword: Redacted.Redacted<string>;
   /** LDAP attribute mapped to the user's first name. */
   firstNameAttribute: string;
   /** LDAP attribute mapped to the user's last name. */
@@ -6036,7 +6036,7 @@ export interface OidcConfigurationPublicDtoGenerated {
   /** The client ID issued when registering n8n with the OIDC provider. */
   clientId: string;
   /** The client secret issued when registering n8n with the OIDC provider. Redacted on read when set; never echoed back in plaintext. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The OIDC provider's well-known discovery endpoint. */
   discoveryEndpoint: string;
   /** Whether OIDC single sign-on is enabled. */
@@ -7209,7 +7209,7 @@ export interface SamlConfigurationPublicDtoGenerated {
   /** Whether the identity provider must assert that the user's email address is verified before a login is linked to an existing user by email. When disabled, only an explicit negative assertion is rejected. */
   emailVerifiedRequired: boolean;
   /** PEM-encoded private key for signing SAML AuthnRequests. Redacted on read when set; never echoed back in plaintext. Use an empty string when unset. */
-  signingPrivateKey: string | Redacted.Redacted<string>;
+  signingPrivateKey: Redacted.Redacted<string>;
   /** PEM-encoded certificate containing the public key matching the signing private key. Redacted on read when set; never echoed back in plaintext. Use an empty string when unset. */
   signingCertificate: string;
   /** Assertion Consumer Service binding. */
@@ -9947,7 +9947,7 @@ export interface SetOidcConfigurationRequest {
   /** The client ID issued when registering n8n with the OIDC provider. */
   clientId: string;
   /** The client secret issued when registering n8n with the OIDC provider. Submit the redacted sentinel value returned on read to keep the stored secret unchanged. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** The OIDC provider's well-known discovery endpoint. */
   discoveryEndpoint: string;
   /** Whether OIDC single sign-on is enabled. */
@@ -10315,7 +10315,7 @@ export interface UpdateLdapConfigurationRequest {
   /** Label shown on the LDAP login button. */
   loginLabel: string;
   /** LDAP server URL. */
-  connectionUrl: string | Redacted.Redacted<string>;
+  connectionUrl: Redacted.Redacted<string>;
   /** Whether to allow unauthorized (self-signed) certificates. */
   allowUnauthorizedCerts: boolean;
   /** TLS/SSL security mode for the LDAP connection. */
@@ -10327,7 +10327,7 @@ export interface UpdateLdapConfigurationRequest {
   /** DN of the LDAP admin user for binding. */
   bindingAdminDn: string;
   /** Password for the LDAP admin user. To keep an existing password unchanged, submit the blanking placeholder from a prior GET response. Use an empty string to clear the password. */
-  bindingAdminPassword: string | Redacted.Redacted<string>;
+  bindingAdminPassword: Redacted.Redacted<string>;
   /** LDAP attribute mapped to the user's first name. */
   firstNameAttribute: string;
   /** LDAP attribute mapped to the user's last name. */
@@ -10677,7 +10677,7 @@ export interface UpdatePromotionProviderRequestAuthCase1 {
   authType: UpdatePromotionProviderRequestAuthCase1AuthType;
   /** Required for plain Git token authentication. For GitLab, the service ignores this field and uses n8n for Git transport. */
   username?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type UpdatePromotionProviderRequestAuth =
   | UpdatePromotionProviderRequestAuthCase0
@@ -10814,7 +10814,7 @@ export interface UpdateSamlConfigurationRequest {
   /** Whether the identity provider must assert that the user's email address is verified before a login is linked to an existing user by email. When disabled, only an explicit negative assertion is rejected. */
   emailVerifiedRequired: boolean;
   /** PEM-encoded private key for signing SAML AuthnRequests. Use an empty string to clear an existing key, or the redaction placeholder from a prior GET to leave it unchanged. */
-  signingPrivateKey: string | Redacted.Redacted<string>;
+  signingPrivateKey: Redacted.Redacted<string>;
   /** PEM-encoded certificate containing the public key matching the signing private key. Use an empty string when unused or to clear an existing certificate. */
   signingCertificate: string;
   /** Assertion Consumer Service binding. */
@@ -17045,7 +17045,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           userId: S.String.pipe(T.Label()),
-          newRoleName: S.Unknown,
+          newRoleName: S.String,
         }).pipe(T.Http({ method: "PATCH", uri: "/users/{userId}/role", code: 200 })),
       ).annotate({ identifier: "ChangeRoleRequest" });
   }
@@ -19973,7 +19973,7 @@ function __c166(j: number): any {
       return S.suspend(() =>
         S.Struct({
           email: S.String,
-          role: S.optional(S.Unknown),
+          role: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateUserRequestBodyItem" });
     case 1:
@@ -20458,7 +20458,7 @@ function __c186(j: number): any {
       return S.suspend(() =>
         S.Struct({
           roleSlug: S.String.pipe(T.Label()),
-          reassignRoleSlug: S.optional(S.Unknown.pipe(T.Query())),
+          reassignRoleSlug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/roles/{roleSlug}", code: 200 })),
       ).annotate({ identifier: "DeleteRoleRequest" });
   }

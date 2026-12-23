@@ -2,16 +2,6 @@
   "description": "Align magic_transit#AppsList with distilled cloudflare/magic-transit listApps",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#ListApps/input/target",
-      "value": "com.cloudflare.magic_transit#ListAppsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#ListApps/output/target",
-      "value": "com.cloudflare.magic_transit#ListAppsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#ListApps/traits/smithy.api#paginated",
       "value": {

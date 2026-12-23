@@ -2,16 +2,6 @@
   "description": "Align addressing#PrefixesServiceBindingsGet with distilled cloudflare/addressing getPrefixServiceBinding",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#GetPrefixServiceBinding/input/target",
-      "value": "com.cloudflare.addressing#GetPrefixServiceBindingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#GetPrefixServiceBinding/output/target",
-      "value": "com.cloudflare.addressing#GetPrefixServiceBindingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.addressing#GetPrefixServiceBinding/errors",
       "value": [

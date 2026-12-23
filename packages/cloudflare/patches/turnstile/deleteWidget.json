@@ -2,16 +2,6 @@
   "description": "Align turnstile#WidgetsDelete with distilled cloudflare/turnstile deleteWidget",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.turnstile#DeleteWidget/input/target",
-      "value": "com.cloudflare.turnstile#DeleteWidgetRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.turnstile#DeleteWidget/output/target",
-      "value": "com.cloudflare.turnstile#DeleteWidgetResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.turnstile#DeleteWidget/errors",
       "value": [

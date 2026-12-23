@@ -60,9 +60,6 @@ const payloadToString = (payload: WebhookPayload): string => {
   return textDecoder.decode(payloadBytes(payload));
 };
 
-const redactSecret = (secret: WebhookSecret): Redacted.Redacted<string> =>
-  Redacted.isRedacted(secret) ? secret : Redacted.make(secret);
-
 const parseSignatureHeader = (
   signature: string | null | undefined,
 ): ParsedSignatureHeader | StripeWebhookSignatureError => {
@@ -129,7 +126,7 @@ const signedPayloadBytes = (timestamp: string, payload: WebhookPayload): Uint8Ar
 };
 
 const hmacSha256 = (
-  secret: Redacted.Redacted<string>,
+  secret: WebhookSecret,
   timestamp: string,
   payload: WebhookPayload,
 ): Effect.Effect<Uint8Array, StripeWebhookSignatureError> =>
@@ -202,7 +199,7 @@ export const verifySignature = ({
       return yield* Effect.fail(parsed);
     }
 
-    const expectedSignature = yield* hmacSha256(redactSecret(secret), parsed.timestamp, payload);
+    const expectedSignature = yield* hmacSha256(secret, parsed.timestamp, payload);
 
     if (!(yield* hasMatchingSignature(expectedSignature, parsed.signatures))) {
       return yield* Effect.fail(

@@ -1,0 +1,29 @@
+{
+  "description": "Imports. The spec's `ImportJobState` is a oneOf of six objects, each with a one-value `state` enum, and convert keeps only the first (`uploading`); list all six states.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.convex.deployment#GetImportResponseState/members",
+      "value": {
+        "UPLOADING": {
+          "target": "smithy.api#Unit",
+          "traits": { "smithy.api#enumValue": "uploading" }
+        },
+        "PREPARING": {
+          "target": "smithy.api#Unit",
+          "traits": { "smithy.api#enumValue": "preparing" }
+        },
+        "AWAITING_CONFIRMATION": {
+          "target": "smithy.api#Unit",
+          "traits": { "smithy.api#enumValue": "awaiting_confirmation" }
+        },
+        "RUNNING": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "running" } },
+        "COMPLETED": {
+          "target": "smithy.api#Unit",
+          "traits": { "smithy.api#enumValue": "completed" }
+        },
+        "FAILED": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "failed" } }
+      }
+    }
+  ]
+}

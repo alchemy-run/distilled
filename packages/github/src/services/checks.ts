@@ -147,7 +147,8 @@ export type CheckRunConclusion =
   | "cancelled"
   | "skipped"
   | "timed_out"
-  | "action_required";
+  | "action_required"
+  | "stale";
 export interface CheckRunOutput {
   title: string | null;
   summary: string | null;
@@ -523,7 +524,7 @@ export interface MinimalRepository {
   permissions?: MinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;

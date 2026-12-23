@@ -2,18 +2,8 @@
   "description": "Align ai_search#InstancesJobsCreate with distilled cloudflare/aisearch createInstanceJob",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceJob/input/target",
-      "value": "com.cloudflare.ai_search#CreateInstanceJobRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceJob/output/target",
-      "value": "com.cloudflare.ai_search#CreateInstanceJobResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#CreateInstanceJob/errors",
+      "path": "/shapes/com.cloudflare.ai_search#AiSearchInstanceCreateJob/errors",
       "value": [
         {
           "target": "com.cloudflare.ai_search#ValidationError"

@@ -2,11 +2,6 @@
   "description": "Align workers#SubdomainsDelete with distilled cloudflare/workers deleteSubdomain",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#DeleteSubdomain/input/target",
-      "value": "com.cloudflare.workers#DeleteSubdomainRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#DeleteSubdomain/errors",
       "value": [

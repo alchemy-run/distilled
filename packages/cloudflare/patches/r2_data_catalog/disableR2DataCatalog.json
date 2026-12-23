@@ -2,11 +2,6 @@
   "description": "Align r2_data_catalog#Disable with distilled cloudflare/r2-data-catalog disableR2DataCatalog",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2_data_catalog#DisableR2DataCatalog/input/target",
-      "value": "com.cloudflare.r2_data_catalog#DisableR2DataCatalogRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2_data_catalog#DisableR2DataCatalog/errors",
       "value": [

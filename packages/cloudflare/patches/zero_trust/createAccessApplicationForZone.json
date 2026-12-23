@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessApplicationsCreateForZone with distilled cloudflare/zero-trust createAccessApplicationForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForZone/input/target",
-      "value": "com.cloudflare.zero_trust#CreateAccessApplicationForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForZone/output/target",
-      "value": "com.cloudflare.zero_trust#CreateAccessApplicationForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForZone/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessApplicationsAddABookmarkApplication/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessReferenceNotFound"

@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsDomainsCustomCreate with distilled cloudflare/r2 createBucketDomainCustom",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#CreateBucketDomainCustom/input/target",
-      "value": "com.cloudflare.r2#CreateBucketDomainCustomRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#CreateBucketDomainCustom/output/target",
-      "value": "com.cloudflare.r2#CreateBucketDomainCustomResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#CreateBucketDomainCustom/errors",
       "value": [

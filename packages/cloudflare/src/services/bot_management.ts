@@ -72,21 +72,19 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface BotManagementMetricRequests {
+export interface MetricRequests {
   metric: string;
   requests: number;
 }
-export type BotManagementRequestsByAttributeValueList = Array<BotManagementMetricRequests>;
+export type RequestsByAttributeValue = Array<MetricRequests>;
 /** Top attributes contributing to the feedback sample. Keys include topASNs, topCountries, topHosts, topIPs, topJA3Hashes, topJA4s, topPaths, topUserAgents. */
-export type BotManagementRequestsByAttribute = {
-  [key: string]: BotManagementRequestsByAttributeValueList | undefined;
-};
+export type RequestsByAttribute = { [key: string]: RequestsByAttributeValue | undefined };
 /** Map of bot scores (1-99) to request counts. Sum must equal `requests`. */
-export type BotManagementRequestsByScore = { [key: string]: number | undefined };
+export type RequestsByScore = { [key: string]: number | undefined };
 /** Map of score source to request counts. Sum must equal `requests`. */
-export type BotManagementRequestsByScoreSrc = { [key: string]: number | undefined };
+export type RequestsByScoreSrc = { [key: string]: number | undefined };
 /** Type of feedback report. */
-export type BotManagementFeedbackType = "false_positive" | "false_negative";
+export type FeedbackType = "false_positive" | "false_negative";
 export interface CreateFeedbackRequest {
   /** Identifier. */
   zoneId: string;
@@ -96,198 +94,255 @@ export interface CreateFeedbackRequest {
   firstRequestSeenAt: string;
   lastRequestSeenAt: string;
   requests: number;
-  requestsByAttribute: BotManagementRequestsByAttribute;
-  requestsByScore: BotManagementRequestsByScore;
-  requestsByScoreSrc: BotManagementRequestsByScoreSrc;
+  /** Top attributes contributing to the feedback sample. Keys include topASNs, topCountries, topHosts, topIPs, topJA3Hashes, topJA4s, topPaths, topUserAgents. */
+  requestsByAttribute: RequestsByAttribute;
+  /** Map of bot scores (1-99) to request counts. Sum must equal `requests`. */
+  requestsByScore: RequestsByScore;
+  /** Map of score source to request counts. Sum must equal `requests`. */
+  requestsByScoreSrc: RequestsByScoreSrc;
   subtype?: string | undefined;
-  type: BotManagementFeedbackType | (string & {});
+  /** Type of feedback report. */
+  type: FeedbackType | (string & {});
 }
 export interface CreateFeedbackResponse {}
-export interface DiagnoseRequest {}
-/** Version of this response format. */
-export type DiagnoseResponseSchemaVersion = 1;
-/** How to send the finished report. */
-export interface DiagnoseResponseSubmit {
-  /** The HTTP method for sending the report. */
-  method: string;
-  /** Rules for sending, such as asking the user first. */
-  notes: string;
-  /** The path to send the report to. */
-  path: string;
-  /** The `schema_version` to send with the report. */
-  schemaVersion: number;
-  /** The feedback `type` to send with the report. */
-  type: string;
-}
-export interface DiagnoseResponse {
-  /** The prompt for the agent, in Markdown. */
-  instructions: string;
-  /** Version of the prompt in `instructions`. */
-  promptVersion: string;
-  /** Version of this response format. */
-  schemaVersion: DiagnoseResponseSchemaVersion;
-  /** How to send the finished report. */
-  submit: DiagnoseResponseSubmit;
-}
 export interface GetBotManagementRequest {
   /** Identifier. */
   zoneId: string;
 }
 /** Action to apply to one supported personal AI agent. */
-export type BotManagementAiAgentAction = "disabled" | "block" | "only_on_ad_pages";
+export type AiAgentAction = "disabled" | "block" | "only_on_ad_pages";
 /** Configure blocking behavior for supported personal AI agents. */
-export interface BotManagementAiAgents {
-  anthropicAgent?: BotManagementAiAgentAction | (string & {}) | null | undefined;
-  googleAgent?: BotManagementAiAgentAction | (string & {}) | null | undefined;
-  instinct?: BotManagementAiAgentAction | (string & {}) | null | undefined;
-  muse?: BotManagementAiAgentAction | (string & {}) | null | undefined;
-  openaiAgent?: BotManagementAiAgentAction | (string & {}) | null | undefined;
+export interface AiAgents {
+  /** Action to apply to one supported personal AI agent. */
+  anthropicAgent?: AiAgentAction | (string & {}) | null | undefined;
+  /** Action to apply to one supported personal AI agent. */
+  googleAgent?: AiAgentAction | (string & {}) | null | undefined;
+  /** Action to apply to one supported personal AI agent. */
+  instinct?: AiAgentAction | (string & {}) | null | undefined;
+  /** Action to apply to one supported personal AI agent. */
+  muse?: AiAgentAction | (string & {}) | null | undefined;
+  /** Action to apply to one supported personal AI agent. */
+  openaiAgent?: AiAgentAction | (string & {}) | null | undefined;
 }
 /** Enable rule to block AI Scrapers and Crawlers. */
-export type BotManagementAiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
+export type AiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI search bots. */
-export type BotManagementAiSearch = "disabled" | "block" | "only_on_ad_pages";
+export type AiSearch = "disabled" | "block" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI model training bots. */
-export type BotManagementAiTraining = "disabled" | "disallow" | "block" | "only_on_ad_pages";
+export type AiTraining = "disabled" | "disallow" | "block" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI assistant and agent bots. */
-export type BotManagementAiUser = "disabled" | "block" | "only_on_ad_pages";
+export type AiUser = "disabled" | "block" | "only_on_ad_pages";
 /** Specifies the Robots Access Control License variant to use. */
-export type BotManagementCfRobotsVariant = "off" | "policy_only";
+export type CfRobotsVariant = "off" | "policy_only";
 /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
-export type BotManagementContentBotsProtection = "block" | "disabled";
+export type ContentBotsProtection = "block" | "disabled";
 /** Enable rule to punish AI Scrapers and Crawlers via a link maze. */
-export type BotManagementCrawlerProtection = "enabled" | "disabled";
+export type CrawlerProtection = "enabled" | "disabled";
 /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-export interface BotManagementBotFightModeConfigStaleZoneConfiguration {
+export interface BotFightModeConfigStaleZoneConfiguration {
+  /** Indicates that the zone's wordpress optimization for SBFM is turned on. */
   optimizeWordpress?: boolean | null | undefined;
+  /** Indicates that the zone's definitely automated requests are being blocked or challenged. */
   sbfmDefinitelyAutomated?: string | null | undefined;
+  /** Indicates that the zone's likely automated requests are being blocked or challenged. */
   sbfmLikelyAutomated?: string | null | undefined;
+  /** Indicates that the zone's static resource protection is turned on. */
   sbfmStaticResourceProtection?: string | null | undefined;
+  /** Indicates that the zone's verified bot requests are being blocked. */
   sbfmVerifiedBots?: string | null | undefined;
+  /** Indicates that the zone's session score tracking is disabled. */
   suppressSessionScore?: boolean | null | undefined;
 }
-export interface BotManagementBotFightModeConfig {
-  aiAgents?: BotManagementAiAgents | null | undefined;
-  aiBotsProtection?: BotManagementAiBotsProtection | null | undefined;
-  aiSearch?: BotManagementAiSearch | null | undefined;
-  aiTraining?: BotManagementAiTraining | null | undefined;
-  aiUser?: BotManagementAiUser | null | undefined;
+export interface BotFightModeConfig {
+  /** Configure blocking behavior for supported personal AI agents. */
+  aiAgents?: AiAgents | null | undefined;
+  /** Enable rule to block AI Scrapers and Crawlers. */
+  aiBotsProtection?: AiBotsProtection | null | undefined;
+  /** Configure robots.txt policy for AI search bots. */
+  aiSearch?: AiSearch | null | undefined;
+  /** Configure robots.txt policy for AI model training bots. */
+  aiTraining?: AiTraining | null | undefined;
+  /** Configure robots.txt policy for AI assistant and agent bots. */
+  aiUser?: AiUser | null | undefined;
+  /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  cfRobotsVariant?: BotManagementCfRobotsVariant | null | undefined;
-  contentBotsProtection?: BotManagementContentBotsProtection | null | undefined;
-  crawlerProtection?: BotManagementCrawlerProtection | null | undefined;
+  /** Specifies the Robots Access Control License variant to use. */
+  cfRobotsVariant?: CfRobotsVariant | null | undefined;
+  /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
+  contentBotsProtection?: ContentBotsProtection | null | undefined;
+  /** Enable rule to punish AI Scrapers and Crawlers via a link maze. */
+  crawlerProtection?: CrawlerProtection | null | undefined;
+  /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
+  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
   isRobotsTxtManaged?: boolean | null | undefined;
+  /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
+  /** A read-only field that indicates whether the zone currently is running the latest ML model. */
   usingLatestModel?: boolean | null | undefined;
+  /** Whether to enable Bot Fight Mode. */
   fightMode?: boolean | null | undefined;
   /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-  staleZoneConfiguration?: BotManagementBotFightModeConfigStaleZoneConfiguration | null | undefined;
+  staleZoneConfiguration?: BotFightModeConfigStaleZoneConfiguration | null | undefined;
 }
 /** Super Bot Fight Mode (SBFM) action to take on definitely automated requests. */
-export type BotManagementSbfmDefinitelyAutomated = "allow" | "block" | "managed_challenge";
+export type SbfmDefinitelyAutomated = "allow" | "block" | "managed_challenge";
 /** Super Bot Fight Mode (SBFM) action to take on verified bots requests. */
-export type BotManagementSbfmVerifiedBots = "allow" | "block";
+export type SbfmVerifiedBots = "allow" | "block";
 /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-export interface BotManagementSbfmDefinitelyConfigStaleZoneConfiguration {
+export interface SbfmDefinitelyConfigStaleZoneConfiguration {
+  /** Indicates that the zone's Bot Fight Mode is turned on. */
   fightMode?: boolean | null | undefined;
+  /** Indicates that the zone's likely automated requests are being blocked or challenged. */
   sbfmLikelyAutomated?: string | null | undefined;
 }
-export interface BotManagementSbfmDefinitelyConfig {
-  aiAgents?: BotManagementAiAgents | null | undefined;
-  aiBotsProtection?: BotManagementAiBotsProtection | null | undefined;
-  aiSearch?: BotManagementAiSearch | null | undefined;
-  aiTraining?: BotManagementAiTraining | null | undefined;
-  aiUser?: BotManagementAiUser | null | undefined;
+export interface SbfmDefinitelyConfig {
+  /** Configure blocking behavior for supported personal AI agents. */
+  aiAgents?: AiAgents | null | undefined;
+  /** Enable rule to block AI Scrapers and Crawlers. */
+  aiBotsProtection?: AiBotsProtection | null | undefined;
+  /** Configure robots.txt policy for AI search bots. */
+  aiSearch?: AiSearch | null | undefined;
+  /** Configure robots.txt policy for AI model training bots. */
+  aiTraining?: AiTraining | null | undefined;
+  /** Configure robots.txt policy for AI assistant and agent bots. */
+  aiUser?: AiUser | null | undefined;
+  /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  cfRobotsVariant?: BotManagementCfRobotsVariant | null | undefined;
-  contentBotsProtection?: BotManagementContentBotsProtection | null | undefined;
-  crawlerProtection?: BotManagementCrawlerProtection | null | undefined;
+  /** Specifies the Robots Access Control License variant to use. */
+  cfRobotsVariant?: CfRobotsVariant | null | undefined;
+  /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
+  contentBotsProtection?: ContentBotsProtection | null | undefined;
+  /** Enable rule to punish AI Scrapers and Crawlers via a link maze. */
+  crawlerProtection?: CrawlerProtection | null | undefined;
+  /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
+  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
   isRobotsTxtManaged?: boolean | null | undefined;
+  /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
+  /** A read-only field that indicates whether the zone currently is running the latest ML model. */
   usingLatestModel?: boolean | null | undefined;
+  /** Whether to optimize Super Bot Fight Mode protections for Wordpress. */
   optimizeWordpress?: boolean | null | undefined;
-  sbfmDefinitelyAutomated?: BotManagementSbfmDefinitelyAutomated | null | undefined;
+  /** Super Bot Fight Mode (SBFM) action to take on definitely automated requests. */
+  sbfmDefinitelyAutomated?: SbfmDefinitelyAutomated | null | undefined;
+  /** Super Bot Fight Mode (SBFM) to enable static resource protection. Enable if static resources on your application need bot protection. Note: Static resource protection can also result in legitimate traffic being blocked. */
   sbfmStaticResourceProtection?: boolean | null | undefined;
-  sbfmVerifiedBots?: BotManagementSbfmVerifiedBots | null | undefined;
+  /** Super Bot Fight Mode (SBFM) action to take on verified bots requests. */
+  sbfmVerifiedBots?: SbfmVerifiedBots | null | undefined;
   /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-  staleZoneConfiguration?:
-    | BotManagementSbfmDefinitelyConfigStaleZoneConfiguration
-    | null
-    | undefined;
+  staleZoneConfiguration?: SbfmDefinitelyConfigStaleZoneConfiguration | null | undefined;
 }
 /** Super Bot Fight Mode (SBFM) action to take on likely automated requests. */
-export type BotManagementSbfmLikelyAutomated = "allow" | "block" | "managed_challenge";
+export type SbfmLikelyAutomated = "allow" | "block" | "managed_challenge";
 /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-export interface BotManagementSbfmLikelyConfigStaleZoneConfiguration {
+export interface SbfmLikelyConfigStaleZoneConfiguration {
+  /** Indicates that the zone's Bot Fight Mode is turned on. */
   fightMode?: boolean | null | undefined;
 }
-export interface BotManagementSbfmLikelyConfig {
-  aiAgents?: BotManagementAiAgents | null | undefined;
-  aiBotsProtection?: BotManagementAiBotsProtection | null | undefined;
-  aiSearch?: BotManagementAiSearch | null | undefined;
-  aiTraining?: BotManagementAiTraining | null | undefined;
-  aiUser?: BotManagementAiUser | null | undefined;
+export interface SbfmLikelyConfig {
+  /** Configure blocking behavior for supported personal AI agents. */
+  aiAgents?: AiAgents | null | undefined;
+  /** Enable rule to block AI Scrapers and Crawlers. */
+  aiBotsProtection?: AiBotsProtection | null | undefined;
+  /** Configure robots.txt policy for AI search bots. */
+  aiSearch?: AiSearch | null | undefined;
+  /** Configure robots.txt policy for AI model training bots. */
+  aiTraining?: AiTraining | null | undefined;
+  /** Configure robots.txt policy for AI assistant and agent bots. */
+  aiUser?: AiUser | null | undefined;
+  /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  cfRobotsVariant?: BotManagementCfRobotsVariant | null | undefined;
-  contentBotsProtection?: BotManagementContentBotsProtection | null | undefined;
-  crawlerProtection?: BotManagementCrawlerProtection | null | undefined;
+  /** Specifies the Robots Access Control License variant to use. */
+  cfRobotsVariant?: CfRobotsVariant | null | undefined;
+  /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
+  contentBotsProtection?: ContentBotsProtection | null | undefined;
+  /** Enable rule to punish AI Scrapers and Crawlers via a link maze. */
+  crawlerProtection?: CrawlerProtection | null | undefined;
+  /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
+  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
   isRobotsTxtManaged?: boolean | null | undefined;
+  /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
+  /** A read-only field that indicates whether the zone currently is running the latest ML model. */
   usingLatestModel?: boolean | null | undefined;
+  /** Whether to optimize Super Bot Fight Mode protections for Wordpress. */
   optimizeWordpress?: boolean | null | undefined;
-  sbfmDefinitelyAutomated?: BotManagementSbfmDefinitelyAutomated | null | undefined;
-  sbfmLikelyAutomated?: BotManagementSbfmLikelyAutomated | null | undefined;
+  /** Super Bot Fight Mode (SBFM) action to take on definitely automated requests. */
+  sbfmDefinitelyAutomated?: SbfmDefinitelyAutomated | null | undefined;
+  /** Super Bot Fight Mode (SBFM) action to take on likely automated requests. */
+  sbfmLikelyAutomated?: SbfmLikelyAutomated | null | undefined;
+  /** Super Bot Fight Mode (SBFM) to enable static resource protection. Enable if static resources on your application need bot protection. Note: Static resource protection can also result in legitimate traffic being blocked. */
   sbfmStaticResourceProtection?: boolean | null | undefined;
-  sbfmVerifiedBots?: BotManagementSbfmVerifiedBots | null | undefined;
+  /** Super Bot Fight Mode (SBFM) action to take on verified bots requests. */
+  sbfmVerifiedBots?: SbfmVerifiedBots | null | undefined;
   /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-  staleZoneConfiguration?: BotManagementSbfmLikelyConfigStaleZoneConfiguration | null | undefined;
+  staleZoneConfiguration?: SbfmLikelyConfigStaleZoneConfiguration | null | undefined;
 }
 /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-export interface BotManagementBmSubscriptionConfigStaleZoneConfiguration {
+export interface BmSubscriptionConfigStaleZoneConfiguration {
+  /** Indicates that the zone's Bot Fight Mode is turned on. */
   fightMode?: boolean | null | undefined;
+  /** Indicates that the zone's wordpress optimization for SBFM is turned on. */
   optimizeWordpress?: boolean | null | undefined;
+  /** Indicates that the zone's definitely automated requests are being blocked or challenged. */
   sbfmDefinitelyAutomated?: string | null | undefined;
+  /** Indicates that the zone's likely automated requests are being blocked or challenged. */
   sbfmLikelyAutomated?: string | null | undefined;
+  /** Indicates that the zone's static resource protection is turned on. */
   sbfmStaticResourceProtection?: string | null | undefined;
+  /** Indicates that the zone's verified bot requests are being blocked. */
   sbfmVerifiedBots?: string | null | undefined;
 }
-export interface BotManagementBmSubscriptionConfig {
-  aiAgents?: BotManagementAiAgents | null | undefined;
-  aiBotsProtection?: BotManagementAiBotsProtection | null | undefined;
-  aiSearch?: BotManagementAiSearch | null | undefined;
-  aiTraining?: BotManagementAiTraining | null | undefined;
-  aiUser?: BotManagementAiUser | null | undefined;
+export interface BmSubscriptionConfig {
+  /** Configure blocking behavior for supported personal AI agents. */
+  aiAgents?: AiAgents | null | undefined;
+  /** Enable rule to block AI Scrapers and Crawlers. */
+  aiBotsProtection?: AiBotsProtection | null | undefined;
+  /** Configure robots.txt policy for AI search bots. */
+  aiSearch?: AiSearch | null | undefined;
+  /** Configure robots.txt policy for AI model training bots. */
+  aiTraining?: AiTraining | null | undefined;
+  /** Configure robots.txt policy for AI assistant and agent bots. */
+  aiUser?: AiUser | null | undefined;
+  /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | null | undefined;
-  cfRobotsVariant?: BotManagementCfRobotsVariant | null | undefined;
-  contentBotsProtection?: BotManagementContentBotsProtection | null | undefined;
-  crawlerProtection?: BotManagementCrawlerProtection | null | undefined;
+  /** Specifies the Robots Access Control License variant to use. */
+  cfRobotsVariant?: CfRobotsVariant | null | undefined;
+  /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
+  contentBotsProtection?: ContentBotsProtection | null | undefined;
+  /** Enable rule to punish AI Scrapers and Crawlers via a link maze. */
+  crawlerProtection?: CrawlerProtection | null | undefined;
+  /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | null | undefined;
+  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
   isRobotsTxtManaged?: boolean | null | undefined;
+  /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | null | undefined;
+  /** A read-only field that indicates whether the zone currently is running the latest ML model. */
   usingLatestModel?: boolean | null | undefined;
+  /** Automatically update to the newest bot detection models created by Cloudflare as they are released. [Learn more.](https://developers.cloudflare.com/bots/reference/machine-learning-models#model-versions-and-release-notes) */
   autoUpdateModel?: boolean | null | undefined;
+  /** Indicates that the bot management cookie can be placed on end user devices accessing the site. Defaults to true */
   bmCookieEnabled?: boolean | null | undefined;
   /** A read-only field that shows which unauthorized settings are currently active on the zone. These settings typically result from upgrades or downgrades. */
-  staleZoneConfiguration?:
-    | BotManagementBmSubscriptionConfigStaleZoneConfiguration
-    | null
-    | undefined;
+  staleZoneConfiguration?: BmSubscriptionConfigStaleZoneConfiguration | null | undefined;
+  /** Whether to disable tracking the highest bot score for a session in the Bot Management cookie. */
   suppressSessionScore?: boolean | null | undefined;
 }
-export type GetBotManagementResponseBody =
-  | BotManagementBotFightModeConfig
-  | BotManagementSbfmDefinitelyConfig
-  | BotManagementSbfmLikelyConfig
-  | BotManagementBmSubscriptionConfig;
-export type GetBotManagementResponse = GetBotManagementResponseBody;
+export type GetBotManagementResponseResult =
+  | BotFightModeConfig
+  | SbfmDefinitelyConfig
+  | SbfmLikelyConfig
+  | BmSubscriptionConfig;
+export type GetBotManagementResponse = GetBotManagementResponseResult;
 export interface ListFeedbackRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface BotManagementFeedbackReport {
+export interface FeedbackReport {
   createdAt?: string | null | undefined;
   description: string;
   /** Wirefilter expression describing the traffic being reported. */
@@ -295,286 +350,101 @@ export interface BotManagementFeedbackReport {
   firstRequestSeenAt: string;
   lastRequestSeenAt: string;
   requests: number;
-  requestsByAttribute: BotManagementRequestsByAttribute;
-  requestsByScore: BotManagementRequestsByScore;
-  requestsByScoreSrc: BotManagementRequestsByScoreSrc;
+  /** Top attributes contributing to the feedback sample. Keys include topASNs, topCountries, topHosts, topIPs, topJA3Hashes, topJA4s, topPaths, topUserAgents. */
+  requestsByAttribute: RequestsByAttribute;
+  /** Map of bot scores (1-99) to request counts. Sum must equal `requests`. */
+  requestsByScore: RequestsByScore;
+  /** Map of score source to request counts. Sum must equal `requests`. */
+  requestsByScoreSrc: RequestsByScoreSrc;
   subtype?: string | null | undefined;
-  type: BotManagementFeedbackType;
+  /** Type of feedback report. */
+  type: FeedbackType;
 }
-export type ListFeedbackResponseBodyList = Array<BotManagementFeedbackReport>;
-export type ListFeedbackResponse = ListFeedbackResponseBodyList;
+export type ListFeedbackResponseResult = Array<FeedbackReport>;
+export type ListFeedbackResponse = ListFeedbackResponseResult;
 /** Enable rule to block AI Scrapers and Crawlers. */
-export type PutBotManagementRequestAiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
+export type UpdateBotManagementRequestAiBotsProtection = "block" | "disabled" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI search bots. */
-export type PutBotManagementRequestAiSearch = "disabled" | "block" | "only_on_ad_pages";
+export type UpdateBotManagementRequestAiSearch = "disabled" | "block" | "only_on_ad_pages";
 /** Configure robots.txt policy for AI model training bots. */
-export type PutBotManagementRequestAiTraining =
+export type UpdateBotManagementRequestAiTraining =
   | "disabled"
   | "disallow"
   | "block"
   | "only_on_ad_pages";
 /** Configure robots.txt policy for AI assistant and agent bots. */
-export type PutBotManagementRequestAiUser = "disabled" | "block" | "only_on_ad_pages";
+export type UpdateBotManagementRequestAiUser = "disabled" | "block" | "only_on_ad_pages";
 /** Specifies the Robots Access Control License variant to use. */
-export type PutBotManagementRequestCfRobotsVariant = "off" | "policy_only";
+export type UpdateBotManagementRequestCfRobotsVariant = "off" | "policy_only";
 /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
-export type PutBotManagementRequestContentBotsProtection = "block" | "disabled";
+export type UpdateBotManagementRequestContentBotsProtection = "block" | "disabled";
 /** Enable rule to punish AI Scrapers and Crawlers via a link maze. */
-export type PutBotManagementRequestCrawlerProtection = "enabled" | "disabled";
+export type UpdateBotManagementRequestCrawlerProtection = "enabled" | "disabled";
 /** Super Bot Fight Mode (SBFM) action to take on definitely automated requests. */
-export type PutBotManagementRequestSbfmDefinitelyAutomated =
+export type UpdateBotManagementRequestSbfmDefinitelyAutomated =
   | "allow"
   | "block"
   | "managed_challenge";
 /** Super Bot Fight Mode (SBFM) action to take on verified bots requests. */
-export type PutBotManagementRequestSbfmVerifiedBots = "allow" | "block";
-export interface PutBotManagementRequest {
+export type UpdateBotManagementRequestSbfmVerifiedBots = "allow" | "block";
+export interface UpdateBotManagementRequest {
   /** Identifier. */
   zoneId: string;
-  aiAgents?: BotManagementAiAgents | undefined;
+  /** Configure blocking behavior for supported personal AI agents. */
+  aiAgents?: AiAgents | undefined;
   /** Enable rule to block AI Scrapers and Crawlers. */
-  aiBotsProtection?: PutBotManagementRequestAiBotsProtection | (string & {}) | undefined;
+  aiBotsProtection?: UpdateBotManagementRequestAiBotsProtection | (string & {}) | undefined;
   /** Configure robots.txt policy for AI search bots. */
-  aiSearch?: PutBotManagementRequestAiSearch | (string & {}) | undefined;
+  aiSearch?: UpdateBotManagementRequestAiSearch | (string & {}) | undefined;
   /** Configure robots.txt policy for AI model training bots. */
-  aiTraining?: PutBotManagementRequestAiTraining | (string & {}) | undefined;
+  aiTraining?: UpdateBotManagementRequestAiTraining | (string & {}) | undefined;
   /** Configure robots.txt policy for AI assistant and agent bots. */
-  aiUser?: PutBotManagementRequestAiUser | (string & {}) | undefined;
+  aiUser?: UpdateBotManagementRequestAiUser | (string & {}) | undefined;
+  /** Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences. */
   botPreferenceSyncEnabled?: boolean | undefined;
   /** Specifies the Robots Access Control License variant to use. */
-  cfRobotsVariant?: PutBotManagementRequestCfRobotsVariant | (string & {}) | undefined;
+  cfRobotsVariant?: UpdateBotManagementRequestCfRobotsVariant | (string & {}) | undefined;
   /** Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules. */
-  contentBotsProtection?: PutBotManagementRequestContentBotsProtection | (string & {}) | undefined;
+  contentBotsProtection?:
+    | UpdateBotManagementRequestContentBotsProtection
+    | (string & {})
+    | undefined;
   /** Enable rule to punish AI Scrapers and Crawlers via a link maze. */
-  crawlerProtection?: PutBotManagementRequestCrawlerProtection | (string & {}) | undefined;
+  crawlerProtection?: UpdateBotManagementRequestCrawlerProtection | (string & {}) | undefined;
+  /** Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/). */
   enableJs?: boolean | undefined;
+  /** Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt. */
   isRobotsTxtManaged?: boolean | undefined;
+  /** Whether to use JavaScript Detection results submitted through the API for this zone. */
   jsdApiResultsEnabled?: boolean | undefined;
+  /** Whether to enable Bot Fight Mode. */
   fightMode?: boolean | undefined;
+  /** Whether to optimize Super Bot Fight Mode protections for Wordpress. */
   optimizeWordpress?: boolean | undefined;
   /** Super Bot Fight Mode (SBFM) action to take on definitely automated requests. */
   sbfmDefinitelyAutomated?:
-    | PutBotManagementRequestSbfmDefinitelyAutomated
+    | UpdateBotManagementRequestSbfmDefinitelyAutomated
     | (string & {})
     | undefined;
+  /** Super Bot Fight Mode (SBFM) to enable static resource protection. Enable if static resources on your application need bot protection. Note: Static resource protection can also result in legitimate traffic being blocked. */
   sbfmStaticResourceProtection?: boolean | undefined;
   /** Super Bot Fight Mode (SBFM) action to take on verified bots requests. */
-  sbfmVerifiedBots?: PutBotManagementRequestSbfmVerifiedBots | (string & {}) | undefined;
-  sbfmLikelyAutomated?: BotManagementSbfmLikelyAutomated | (string & {}) | undefined;
+  sbfmVerifiedBots?: UpdateBotManagementRequestSbfmVerifiedBots | (string & {}) | undefined;
+  /** Super Bot Fight Mode (SBFM) action to take on likely automated requests. */
+  sbfmLikelyAutomated?: SbfmLikelyAutomated | (string & {}) | undefined;
+  /** Automatically update to the newest bot detection models created by Cloudflare as they are released. [Learn more.](https://developers.cloudflare.com/bots/reference/machine-learning-models#model-versions-and-release-notes) */
   autoUpdateModel?: boolean | undefined;
+  /** Indicates that the bot management cookie can be placed on end user devices accessing the site. Defaults to true */
   bmCookieEnabled?: boolean | undefined;
+  /** Whether to disable tracking the highest bot score for a session in the Bot Management cookie. */
   suppressSessionScore?: boolean | undefined;
 }
-export type PutBotManagementResponseBody =
-  | BotManagementBotFightModeConfig
-  | BotManagementSbfmDefinitelyConfig
-  | BotManagementSbfmLikelyConfig
-  | BotManagementBmSubscriptionConfig;
-export type PutBotManagementResponse = PutBotManagementResponseBody;
-/** The flag names used. */
-export type FeedbackFeedbackAgentCommandsItemFlagsList = Array<string>;
-export interface FeedbackFeedbackAgentCommandsItem {
-  /** The command path. */
-  command: string;
-  /** How long it ran, in milliseconds. */
-  durationMs?: number | undefined;
-  /** The exit code. */
-  exitCode?: number | undefined;
-  /** The flag names used. */
-  flags?: FeedbackFeedbackAgentCommandsItemFlagsList | undefined;
-}
-/** Commands the agent ran. */
-export type FeedbackFeedbackAgentCommandsList = Array<FeedbackFeedbackAgentCommandsItem>;
-/** Documentation the agent read. */
-export type FeedbackFeedbackAgentDocsUrlsList = Array<string>;
-export interface FeedbackFeedbackAgentErrorsItem {
-  /** The error code, such as a Cloudflare API error code. */
-  code?: string | undefined;
-  /** The command that failed. */
-  command?: string | undefined;
-  /** The error message. */
-  message: string;
-}
-/** Errors the agent hit. */
-export type FeedbackFeedbackAgentErrorsList = Array<FeedbackFeedbackAgentErrorsItem>;
-/** Steps to reproduce the problem. */
-export type FeedbackFeedbackAgentReproStepsList = Array<string>;
-/** Counts for the task. */
-export interface FeedbackFeedbackAgentStats {
-  /** How long the task took, in milliseconds. */
-  durationMs?: number | undefined;
-  /** Retries made. */
-  retries?: number | undefined;
-  /** Tool calls made. */
-  toolCalls?: number | undefined;
-  /** Conversation turns. */
-  turns?: number | undefined;
-}
-/** A report from a coding agent, sent with `cf feedback --input-json` or the MCP server. */
-export interface FeedbackFeedbackAgent {
-  /** Commands the agent ran. */
-  commands?: FeedbackFeedbackAgentCommandsList | undefined;
-  /** Documentation the agent read. */
-  docsUrls?: FeedbackFeedbackAgentDocsUrlsList | undefined;
-  /** Errors the agent hit. */
-  errors?: FeedbackFeedbackAgentErrorsList | undefined;
-  /** The model the agent used. */
-  model?: string | undefined;
-  /** The agent's name, such as `claude-code`. */
-  name?: string | undefined;
-  /** Steps to reproduce the problem. */
-  reproSteps?: FeedbackFeedbackAgentReproStepsList | undefined;
-  /** Counts for the task. */
-  stats?: FeedbackFeedbackAgentStats | undefined;
-  /** The agent's version. */
-  version?: string | undefined;
-}
-/** How the CLI was run. */
-export type FeedbackFeedbackClientCliMode = "ci" | "interactive" | "non-interactive";
-/** The error the CLI reported, if any. */
-export interface FeedbackFeedbackClientError {
-  /** The error message. */
-  message?: string | undefined;
-  /** The stack trace. */
-  stack?: string | undefined;
-  /** The error message as recorded by telemetry. */
-  telemetryMessage?: string | undefined;
-}
-/** The flag names used, without values. */
-export type FeedbackFeedbackClientLastCommandArgsUsedList = Array<string>;
-/** Cloudflare API error codes returned. */
-export type FeedbackFeedbackClientLastCommandErrorCodesList = Array<number>;
-/** How the command ended. */
-export type FeedbackFeedbackClientLastCommandOutcome = "success" | "error" | "cancelled";
-/** The last cf command run before the feedback. */
-export interface FeedbackFeedbackClientLastCommand {
-  /** The flag names used, without values. */
-  argsUsed?: FeedbackFeedbackClientLastCommandArgsUsedList | undefined;
-  /** The command path, such as `workers deploy`. */
-  command?: string | undefined;
-  /** Cloudflare API error codes returned. */
-  errorCodes?: FeedbackFeedbackClientLastCommandErrorCodesList | undefined;
-  /** The kind of error, if any. */
-  errorType?: string | undefined;
-  /** The command's exit code. */
-  exitCode?: number | undefined;
-  /** The HTTP status of the failed API call, if any. */
-  httpStatus?: number | undefined;
-  /** How the command ended. */
-  outcome?: FeedbackFeedbackClientLastCommandOutcome | (string & {}) | undefined;
-}
-/** The package manager that installed the CLI. */
-export type FeedbackFeedbackClientPackageManager = "npm" | "pnpm" | "yarn" | "bun" | "unknown";
-/** Context the cf CLI attaches: its version and mode, the platform, the detected agent and the last command. */
-export interface FeedbackFeedbackClient {
-  /** The coding agent the CLI detected, such as `claude-code`. */
-  agentDetected?: string | undefined;
-  /** The model the CLI detected. */
-  agentModelDetected?: string | undefined;
-  /** The CPU architecture. */
-  arch?: string | undefined;
-  /** Whether the command was delegated to another tool. */
-  cliDelegated?: boolean | undefined;
-  /** How the CLI was run. */
-  cliMode?: FeedbackFeedbackClientCliMode | (string & {}) | undefined;
-  /** The cf CLI version. */
-  cliVersion?: string | undefined;
-  /** The error the CLI reported, if any. */
-  error?: FeedbackFeedbackClientError | undefined;
-  /** Whether the CLI ran in CI. */
-  isCi?: boolean | undefined;
-  /** Whether the CLI ran in an interactive terminal. */
-  isInteractive?: boolean | undefined;
-  /** The last cf command run before the feedback. */
-  lastCommand?: FeedbackFeedbackClientLastCommand | undefined;
-  /** The Node.js major version. */
-  nodeMajor?: number | undefined;
-  /** The operating system. */
-  os?: string | undefined;
-  /** The operating system release. */
-  osRelease?: string | undefined;
-  /** The package manager that installed the CLI. */
-  packageManager?: FeedbackFeedbackClientPackageManager | (string & {}) | undefined;
-  /** Whether CLI telemetry was on. */
-  telemetryEnabled?: boolean | undefined;
-}
-/** Any other details as string values, keyed by lowercase names such as `region`. */
-export type SendRequestFieldsMap = { [key: string]: string | undefined };
-/** How much it got in the way. */
-export type SendRequestImpact = "blocked" | "worked_around" | "friction" | "none";
-/** Version of this request format. */
-export type SendRequestSchemaVersion = 1;
-/** The overall sentiment. */
-export type SendRequestSentiment = "positive" | "neutral" | "negative";
-/** What kind of feedback this is. */
-export type SendRequestType = "bug" | "friction" | "feature" | "docs" | "praise" | "other";
-export interface SendRequest {
-  /** Identifies the client. Must start with `cf-cli/<version>` or `cloudflare-mcp`. */
-  userAgent: string;
-  /** What happened instead. */
-  actual?: string | undefined;
-  agent?: FeedbackFeedbackAgent | undefined;
-  /** What was tried. */
-  attempted?: string | undefined;
-  client?: FeedbackFeedbackClient | undefined;
-  /** The cf command it is about, such as `workers deploy`. */
-  command?: string | undefined;
-  /** What was expected to happen. */
-  expected?: string | undefined;
-  /** Any other details as string values, keyed by lowercase names such as `region`. */
-  fields?: SendRequestFieldsMap | undefined;
-  /** How much it got in the way. */
-  impact?: SendRequestImpact | (string & {}) | undefined;
-  /** The feedback, in the user's or agent's words. */
-  message?: string | undefined;
-  /** The Cloudflare product it is about, such as `workers` or `r2`. */
-  product?: string | undefined;
-  /** An overall rating from 1 to 5. */
-  rating?: number | undefined;
-  /** Version of this request format. */
-  schemaVersion: SendRequestSchemaVersion | (number & {});
-  /** When the client sent the feedback. */
-  sentAt?: string | undefined;
-  /** The overall sentiment. */
-  sentiment?: SendRequestSentiment | (string & {}) | undefined;
-  /** A UUID chosen by the client. Retrying with the same ID does not store the feedback twice. */
-  submissionId: string;
-  /** What would have helped. */
-  suggestion?: string | undefined;
-  /** What the user was trying to do. */
-  task?: string | undefined;
-  /** What kind of feedback this is. */
-  type?: SendRequestType | (string & {}) | undefined;
-}
-/** Why the field was not stored as sent. */
-export type FeedbackFeedbackReceiptIgnoredItemReason =
-  | "invalid"
-  | "moved"
-  | "truncated"
-  | "dropped";
-export interface FeedbackFeedbackReceiptIgnoredItem {
-  /** The field, as a schema path. */
-  path: string;
-  /** Why the field was not stored as sent. */
-  reason: FeedbackFeedbackReceiptIgnoredItemReason;
-}
-/** Fields that were not stored as sent. */
-export type FeedbackFeedbackReceiptIgnoredList = Array<FeedbackFeedbackReceiptIgnoredItem>;
-export type FeedbackFeedbackReceiptNoticesItem = "credential_redacted";
-/** Something the client should tell the user, such as a credential having been redacted. */
-export type FeedbackFeedbackReceiptNoticesList = Array<FeedbackFeedbackReceiptNoticesItem>;
-/** The feedback was stored. */
-export type FeedbackFeedbackReceiptStatus = "accepted";
-export interface FeedbackFeedbackReceipt {
-  /** Fields that were not stored as sent. */
-  ignored?: FeedbackFeedbackReceiptIgnoredList | null | undefined;
-  /** Something the client should tell the user, such as a credential having been redacted. */
-  notices?: FeedbackFeedbackReceiptNoticesList | null | undefined;
-  /** The feedback was stored. */
-  status: FeedbackFeedbackReceiptStatus;
-  /** The ID to share with the user. */
-  submissionId: string;
-}
+export type UpdateBotManagementResponseResult =
+  | BotFightModeConfig
+  | SbfmDefinitelyConfig
+  | SbfmLikelyConfig
+  | BmSubscriptionConfig;
+export type UpdateBotManagementResponse = UpdateBotManagementResponseResult;
 export type CreateFeedbackError = CloudflareOpError;
 /** Submit a feedback report Submit a feedback report for the specified zone. Use `type` to indicate whether the report is a false positive (good traffic flagged as bot) or a false negative (bot traffic missed). Furthermore, you can also use `expression` as a wirefilter to identify the affected traffic sample. See more accepted API fields and expression types at https://developers.cloudflare.com/bots/concepts/feedback-loop/#api-fields and https://developers.cloudflare.com/bots/concepts/feedback-loop/#expression-fields, respectively. */
 export const createFeedback: API.OperationMethod<
@@ -593,24 +463,6 @@ export const createFeedback: API.OperationMethod<
   span: "CreateFeedback",
 }));
 
-export type DiagnoseError = CloudflareOpError;
-/** Get the project feedback prompt Returns the Cloudflare team's whole-project feedback prompt. An agent follows `instructions` to review how the user's project uses Cloudflare and write a report on what got in the way, shows the user the full report, and sends it with `POST /feedback/send` once the user approves. */
-export const diagnose: API.OperationMethod<
-  DiagnoseRequest,
-  DiagnoseResponse,
-  DiagnoseError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<DiagnoseRequest>,
-  output: __S(66, __c2, 2) as any as S.Schema<DiagnoseResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Diagnose",
-}));
-
 export type GetBotManagementError = Forbidden | CloudflareOpError;
 /** Get Zone Bot Management Config Retrieve a zone's Bot Management Config */
 export const getBotManagement: API.OperationMethod<
@@ -619,8 +471,8 @@ export const getBotManagement: API.OperationMethod<
   GetBotManagementError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetBotManagementRequest>,
-  output: __S(138, __c4, 10) as any as S.Schema<GetBotManagementResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetBotManagementRequest>,
+  output: __S(58, __c3, 10) as any as S.Schema<GetBotManagementResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -637,8 +489,8 @@ export const listFeedback: API.OperationMethod<
   ListFeedbackError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ListFeedbackRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<ListFeedbackResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<ListFeedbackRequest>,
+  output: __S(67, __c4, 3) as any as S.Schema<ListFeedbackResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -647,40 +499,22 @@ export const listFeedback: API.OperationMethod<
   span: "ListFeedback",
 }));
 
-export type PutBotManagementError = Forbidden | CloudflareOpError;
+export type UpdateBotManagementError = Forbidden | CloudflareOpError;
 /** Update Zone Bot Management Config Updates the Bot Management configuration for a zone. This API is used to update: - **Bot Fight Mode** - **Super Bot Fight Mode** - **Bot Management for Enterprise** See [Bot Plans](https://developers.cloudflare.com/bots/plans/) for more information on the different plans \ If you recently upgraded or downgraded your plan, refer to the following examples to clean up old configurations. Copy and paste the example body to remove old zone configurations based on your current plan. #### Clean up configuration for Bot Fight Mode plan ```json { "sbfm_likely_automated": "allow", "sbfm_definitely_automated": "allow", "sbfm_verified_bots": "allow", "sbfm_static_resource_protection": false, "optimize_wordpress": false, "suppress_session_score": false } ``` #### Clean up configuration for SBFM Pro plan ```json { "sbfm_likely_automated": "allow", "fight_mode": false } ``` #### Clean up configuration for SBFM Biz plan ```json { "fight_mode": false } ``` #### Clean up configuration for BM Enterprise Subscription plan It is strongly recommended that you ensure you have [custom rules](https://developers.cloudflare.com/waf/custom-rules/) in place to protect your zone before disabling the SBFM rules. Without these protections, your zone is vulnerable to attacks. ```json { "sbfm_likely_automated": "allow", "sbfm_definitely_automated": "allow", "sbfm_verified_bots": "allow", "sbfm_static_resource_protection": false, "optimize_wordpress": false, "fight_mode": false } ``` */
-export const putBotManagement: API.OperationMethod<
-  PutBotManagementRequest,
-  PutBotManagementResponse,
-  PutBotManagementError,
+export const updateBotManagement: API.OperationMethod<
+  UpdateBotManagementRequest,
+  UpdateBotManagementResponse,
+  UpdateBotManagementError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<PutBotManagementRequest>,
-  output: __S(138, __c4, 10) as any as S.Schema<PutBotManagementResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<UpdateBotManagementRequest>,
+  output: __S(58, __c3, 10) as any as S.Schema<UpdateBotManagementResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutBotManagement",
-}));
-
-export type SendError = CloudflareOpError;
-/** Send feedback Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`. */
-export const send: API.OperationMethod<
-  SendRequest,
-  FeedbackFeedbackReceipt,
-  SendError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(236, __c7, 12) as any as S.Schema<SendRequest>,
-  output: __S(240, __c7, 16) as any as S.Schema<FeedbackFeedbackReceipt>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Send",
+  span: "UpdateBotManagement",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -695,9 +529,9 @@ function __c0(j: number): any {
           firstRequestSeenAt: S.String.pipe(T.Body("first_request_seen_at")),
           lastRequestSeenAt: S.String.pipe(T.Body("last_request_seen_at")),
           requests: S.Number,
-          requestsByAttribute: __S(34, __c1, 2).pipe(T.Body("requests_by_attribute")),
-          requestsByScore: __S(35, __c1, 3).pipe(T.Body("requests_by_score")),
-          requestsByScoreSrc: __S(35, __c1, 3).pipe(T.Body("requests_by_score_src")),
+          requestsByAttribute: __S(18, __c1, 2).pipe(T.Body("requests_by_attribute")),
+          requestsByScore: __S(19, __c1, 3).pipe(T.Body("requests_by_score")),
+          requestsByScoreSrc: __S(19, __c1, 3).pipe(T.Body("requests_by_score_src")),
           subtype: S.optional(S.String),
           type: S.String,
         })
@@ -720,45 +554,16 @@ function __c1(j: number): any {
           metric: S.String,
           requests: S.Number,
         }),
-      ).annotate({ identifier: "BotManagementMetricRequests" });
+      ).annotate({ identifier: "MetricRequests" });
     case 1:
-      return S.Array(__S(32, __c1, 0));
+      return S.Array(__S(16, __c1, 0));
     case 2:
-      return S.Record(S.String, __S(33, __c1, 1));
+      return S.Record(S.String, __S(17, __c1, 1));
     case 3:
       return S.Record(S.String, S.Number);
   }
 }
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({})
-          .pipe(T.Http({ method: "GET", uri: "/feedback/diagnosis", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DiagnoseRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.String,
-          notes: S.String,
-          path: S.String,
-          schemaVersion: S.Number.pipe(T.Body("schema_version")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "DiagnoseResponseSubmit" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          instructions: S.String,
-          promptVersion: S.String.pipe(T.Body("prompt_version")),
-          schemaVersion: S.Number.pipe(T.Body("schema_version")),
-          submit: __S(65, __c2, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DiagnoseResponse" });
-  }
-}
-function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -770,7 +575,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetBotManagementRequest" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -781,7 +586,7 @@ function __c4(j: number): any {
           muse: S.optional(S.NullOr(S.String)),
           openaiAgent: S.optional(S.NullOr(S.String).pipe(T.Body("openai_agent"))),
         }),
-      ).annotate({ identifier: "BotManagementAiAgents" });
+      ).annotate({ identifier: "AiAgents" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -798,11 +603,11 @@ function __c4(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("suppress_session_score")),
           ),
         }),
-      ).annotate({ identifier: "BotManagementBotFightModeConfigStaleZoneConfiguration" });
+      ).annotate({ identifier: "BotFightModeConfigStaleZoneConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          aiAgents: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("ai_agents"))),
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -823,21 +628,21 @@ function __c4(j: number): any {
           usingLatestModel: S.optional(S.NullOr(S.Boolean).pipe(T.Body("using_latest_model"))),
           fightMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("fight_mode"))),
           staleZoneConfiguration: S.optional(
-            S.NullOr(__S(129, __c4, 1)).pipe(T.Body("stale_zone_configuration")),
+            S.NullOr(__S(49, __c3, 1)).pipe(T.Body("stale_zone_configuration")),
           ),
         }),
-      ).annotate({ identifier: "BotManagementBotFightModeConfig" });
+      ).annotate({ identifier: "BotFightModeConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           fightMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("fight_mode"))),
           sbfmLikelyAutomated: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_likely_automated"))),
         }),
-      ).annotate({ identifier: "BotManagementSbfmDefinitelyConfigStaleZoneConfiguration" });
+      ).annotate({ identifier: "SbfmDefinitelyConfigStaleZoneConfiguration" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          aiAgents: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("ai_agents"))),
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -865,20 +670,20 @@ function __c4(j: number): any {
           ),
           sbfmVerifiedBots: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_verified_bots"))),
           staleZoneConfiguration: S.optional(
-            S.NullOr(__S(131, __c4, 3)).pipe(T.Body("stale_zone_configuration")),
+            S.NullOr(__S(51, __c3, 3)).pipe(T.Body("stale_zone_configuration")),
           ),
         }),
-      ).annotate({ identifier: "BotManagementSbfmDefinitelyConfig" });
+      ).annotate({ identifier: "SbfmDefinitelyConfig" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           fightMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("fight_mode"))),
         }),
-      ).annotate({ identifier: "BotManagementSbfmLikelyConfigStaleZoneConfiguration" });
+      ).annotate({ identifier: "SbfmLikelyConfigStaleZoneConfiguration" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          aiAgents: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("ai_agents"))),
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -907,10 +712,10 @@ function __c4(j: number): any {
           ),
           sbfmVerifiedBots: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_verified_bots"))),
           staleZoneConfiguration: S.optional(
-            S.NullOr(__S(133, __c4, 5)).pipe(T.Body("stale_zone_configuration")),
+            S.NullOr(__S(53, __c3, 5)).pipe(T.Body("stale_zone_configuration")),
           ),
         }),
-      ).annotate({ identifier: "BotManagementSbfmLikelyConfig" });
+      ).annotate({ identifier: "SbfmLikelyConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -925,11 +730,11 @@ function __c4(j: number): any {
           ),
           sbfmVerifiedBots: S.optional(S.NullOr(S.String).pipe(T.Body("sbfm_verified_bots"))),
         }),
-      ).annotate({ identifier: "BotManagementBmSubscriptionConfigStaleZoneConfiguration" });
+      ).annotate({ identifier: "BmSubscriptionConfigStaleZoneConfiguration" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          aiAgents: S.optional(S.NullOr(__S(128, __c4, 0)).pipe(T.Body("ai_agents"))),
+          aiAgents: S.optional(S.NullOr(__S(48, __c3, 0)).pipe(T.Body("ai_agents"))),
           aiBotsProtection: S.optional(S.NullOr(S.String).pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.NullOr(S.String).pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.NullOr(S.String).pipe(T.Body("ai_training"))),
@@ -951,22 +756,22 @@ function __c4(j: number): any {
           autoUpdateModel: S.optional(S.NullOr(S.Boolean).pipe(T.Body("auto_update_model"))),
           bmCookieEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("bm_cookie_enabled"))),
           staleZoneConfiguration: S.optional(
-            S.NullOr(__S(135, __c4, 7)).pipe(T.Body("stale_zone_configuration")),
+            S.NullOr(__S(55, __c3, 7)).pipe(T.Body("stale_zone_configuration")),
           ),
           suppressSessionScore: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("suppress_session_score")),
           ),
         }),
-      ).annotate({ identifier: "BotManagementBmSubscriptionConfig" });
+      ).annotate({ identifier: "BmSubscriptionConfig" });
     case 9:
-      return S.Union([__S(130, __c4, 2), __S(132, __c4, 4), __S(134, __c4, 6), __S(136, __c4, 8)]);
+      return S.Union([__S(50, __c3, 2), __S(52, __c3, 4), __S(54, __c3, 6), __S(56, __c3, 8)]);
     case 10:
       return S.suspend(() =>
-        __S(137, __c4, 9).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(57, __c3, 9).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBotManagementResponse" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -987,28 +792,28 @@ function __c5(j: number): any {
           firstRequestSeenAt: S.String.pipe(T.Body("first_request_seen_at")),
           lastRequestSeenAt: S.String.pipe(T.Body("last_request_seen_at")),
           requests: S.Number,
-          requestsByAttribute: __S(34, __c1, 2).pipe(T.Body("requests_by_attribute")),
-          requestsByScore: __S(35, __c1, 3).pipe(T.Body("requests_by_score")),
-          requestsByScoreSrc: __S(35, __c1, 3).pipe(T.Body("requests_by_score_src")),
+          requestsByAttribute: __S(18, __c1, 2).pipe(T.Body("requests_by_attribute")),
+          requestsByScore: __S(19, __c1, 3).pipe(T.Body("requests_by_score")),
+          requestsByScoreSrc: __S(19, __c1, 3).pipe(T.Body("requests_by_score_src")),
           subtype: S.optional(S.NullOr(S.String)),
           type: S.String,
         }),
-      ).annotate({ identifier: "BotManagementFeedbackReport" });
+      ).annotate({ identifier: "FeedbackReport" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(65, __c4, 1));
     case 3:
       return S.suspend(() =>
-        __S(162, __c5, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(66, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListFeedbackResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          aiAgents: S.optional(__S(128, __c4, 0).pipe(T.Body("ai_agents"))),
+          aiAgents: S.optional(__S(48, __c3, 0).pipe(T.Body("ai_agents"))),
           aiBotsProtection: S.optional(S.String.pipe(T.Body("ai_bots_protection"))),
           aiSearch: S.optional(S.String.pipe(T.Body("ai_search"))),
           aiTraining: S.optional(S.String.pipe(T.Body("ai_training"))),
@@ -1036,146 +841,7 @@ function __c6(j: number): any {
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/bot_management", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutBotManagementRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          command: S.String,
-          durationMs: S.optional(S.Number.pipe(T.Body("duration_ms"))),
-          exitCode: S.optional(S.Number.pipe(T.Body("exit_code"))),
-          flags: S.optional(__S(224, __c7, 0)),
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackAgentCommandsItem" });
-    case 2:
-      return S.Array(__S(225, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.String),
-          command: S.optional(S.String),
-          message: S.String,
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackAgentErrorsItem" });
-    case 4:
-      return S.Array(__S(227, __c7, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          durationMs: S.optional(S.Number.pipe(T.Body("duration_ms"))),
-          retries: S.optional(S.Number),
-          toolCalls: S.optional(S.Number.pipe(T.Body("tool_calls"))),
-          turns: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackAgentStats" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          commands: S.optional(__S(226, __c7, 2)),
-          docsUrls: S.optional(__S(224, __c7, 0).pipe(T.Body("docs_urls"))),
-          errors: S.optional(__S(228, __c7, 4)),
-          model: S.optional(S.String),
-          name: S.optional(S.String),
-          reproSteps: S.optional(__S(224, __c7, 0).pipe(T.Body("repro_steps"))),
-          stats: S.optional(__S(229, __c7, 5)),
-          version: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackAgent" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          stack: S.optional(S.String),
-          telemetryMessage: S.optional(S.String.pipe(T.Body("telemetry_message"))),
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackClientError" });
-    case 8:
-      return S.Array(S.Number);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          argsUsed: S.optional(__S(224, __c7, 0).pipe(T.Body("args_used"))),
-          command: S.optional(S.String),
-          errorCodes: S.optional(__S(232, __c7, 8).pipe(T.Body("error_codes"))),
-          errorType: S.optional(S.String.pipe(T.Body("error_type"))),
-          exitCode: S.optional(S.Number.pipe(T.Body("exit_code"))),
-          httpStatus: S.optional(S.Number.pipe(T.Body("http_status"))),
-          outcome: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackClientLastCommand" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          agentDetected: S.optional(S.String.pipe(T.Body("agent_detected"))),
-          agentModelDetected: S.optional(S.String.pipe(T.Body("agent_model_detected"))),
-          arch: S.optional(S.String),
-          cliDelegated: S.optional(S.Boolean.pipe(T.Body("cli_delegated"))),
-          cliMode: S.optional(S.String.pipe(T.Body("cli_mode"))),
-          cliVersion: S.optional(S.String.pipe(T.Body("cli_version"))),
-          error: S.optional(__S(231, __c7, 7)),
-          isCi: S.optional(S.Boolean.pipe(T.Body("is_ci"))),
-          isInteractive: S.optional(S.Boolean.pipe(T.Body("is_interactive"))),
-          lastCommand: S.optional(__S(233, __c7, 9).pipe(T.Body("last_command"))),
-          nodeMajor: S.optional(S.Number.pipe(T.Body("node_major"))),
-          os: S.optional(S.String),
-          osRelease: S.optional(S.String.pipe(T.Body("os_release"))),
-          packageManager: S.optional(S.String.pipe(T.Body("package_manager"))),
-          telemetryEnabled: S.optional(S.Boolean.pipe(T.Body("telemetry_enabled"))),
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackClient" });
-    case 11:
-      return S.Record(S.String, S.String);
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          userAgent: S.String.pipe(T.Header("User-Agent")),
-          actual: S.optional(S.String),
-          agent: S.optional(__S(230, __c7, 6)),
-          attempted: S.optional(S.String),
-          client: S.optional(__S(234, __c7, 10)),
-          command: S.optional(S.String),
-          expected: S.optional(S.String),
-          fields: S.optional(__S(235, __c7, 11)),
-          impact: S.optional(S.String),
-          message: S.optional(S.String),
-          product: S.optional(S.String),
-          rating: S.optional(S.Number),
-          schemaVersion: S.Number.pipe(T.Body("schema_version")),
-          sentAt: S.optional(S.String.pipe(T.Body("sent_at"))),
-          sentiment: S.optional(S.String),
-          submissionId: S.String.pipe(T.Body("submission_id")),
-          suggestion: S.optional(S.String),
-          task: S.optional(S.String),
-          type: S.optional(S.String),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/feedback/send", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SendRequest" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          reason: S.String,
-        }),
-      ).annotate({ identifier: "FeedbackFeedbackReceiptIgnoredItem" });
-    case 14:
-      return S.Array(__S(237, __c7, 13));
-    case 15:
-      return S.Array(S.String);
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          ignored: S.optional(S.NullOr(__S(238, __c7, 14))),
-          notices: S.optional(S.NullOr(__S(239, __c7, 15))),
-          status: S.String,
-          submissionId: S.String.pipe(T.Body("submission_id")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "FeedbackFeedbackReceipt" });
+      ).annotate({ identifier: "UpdateBotManagementRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

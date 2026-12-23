@@ -164,7 +164,7 @@ export interface EnsureBazelCacheResponse {
   /** The PEM-encoded client certificate that can be used by Bazel to connect to the cache. */
   clientCertPem: string;
   /** The PEM-encoded client key that can be used by Bazel to connect to the cache. */
-  clientKeyPem: string | Redacted.Redacted<string>;
+  clientKeyPem: Redacted.Redacted<string>;
   /** Until when is the returned cache configuration usable. */
   expiresAt?: string | undefined;
   /** For which domains the credential helper should be enabled. An empty list means that we do not use the credential helper. */
@@ -235,17 +235,17 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cacheEndpoint: S.String,
-          httpsMtlsCacheEndpoint: S.String,
-          httpsCacheEndpoint: S.String,
-          serverCaPem: S.String,
-          clientCertPem: S.String,
-          clientKeyPem: S.String.pipe(T.SensitiveValue({})),
+          cacheEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          httpsMtlsCacheEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          httpsCacheEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          serverCaPem: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientCertPem: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientKeyPem: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
-          credentialHelperDomains: __S(1, __c0, 1),
-          buildEventEndpoint: S.String,
-          remoteAssetEndpoint: S.String,
-          useWorkloadMtls: S.Boolean,
+          credentialHelperDomains: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
+          buildEventEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          remoteAssetEndpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          useWorkloadMtls: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "EnsureBazelCacheResponse" });
   }

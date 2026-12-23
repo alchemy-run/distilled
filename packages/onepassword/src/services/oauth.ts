@@ -50,9 +50,9 @@ export interface IntrospectAccessTokenRequest {
   /** The client ID of the OAuth application. Use together with `client_secret` as an alternative to HTTP Basic authentication. */
   client_id?: string | undefined;
   /** The client secret of the OAuth application. Use together with `client_id` as an alternative to HTTP Basic authentication. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The access token to introspect. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A hint about the type of token. Optional; only access tokens are issued. */
   token_type_hint?: IntrospectAccessTokenRequestTokenTypeHint | (string & {}) | undefined;
 }
@@ -78,13 +78,13 @@ export interface RequestAccessTokenRequest {
   /** The client ID of the OAuth application. Use together with `client_secret` as an alternative to HTTP Basic authentication. */
   client_id?: string | undefined;
   /** The client secret of the OAuth application. Use together with `client_id` as an alternative to HTTP Basic authentication. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The OAuth 2.0 grant type. Must be `client_credentials`. */
   grant_type: RequestAccessTokenRequestGrantType | (string & {});
 }
 export interface TokenResponse {
   /** The opaque access token. Include it in the `Authorization` header of Users API requests as `Bearer <access_token>`. Access tokens begin with `op_o_c_`. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The token type. Always `Bearer`. */
   token_type: string;
   /** The lifetime of the access token in seconds. Access tokens expire after 15 minutes (900 seconds). */
@@ -98,9 +98,9 @@ export interface RevokeAccessTokenRequest {
   /** The client ID of the OAuth application. Use together with `client_secret` as an alternative to HTTP Basic authentication. */
   client_id?: string | undefined;
   /** The client secret of the OAuth application. Use together with `client_id` as an alternative to HTTP Basic authentication. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The access token to revoke. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** A hint about the type of token being revoked. Optional; only access tokens are issued. */
   token_type_hint?: RevokeAccessTokenRequestTokenTypeHint | (string & {}) | undefined;
 }

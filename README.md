@@ -28,7 +28,7 @@ Install the provider's package and `effect`:
 npm install @distilled.cloud/cloudflare effect
 ```
 
-Each provider is one package: `@distilled.cloud/aws`, `@distilled.cloud/gcp`,
+Each provider is one package: `@distilled.cloud/aws`, `@distilled.cloud/google`,
 `@distilled.cloud/stripe`, `@distilled.cloud/neon` and the rest. The SDK's own
 README, in `packages/<provider>/`, says which credentials it reads.
 
@@ -64,7 +64,7 @@ program.pipe(Effect.provide(Live), Effect.runPromise);
 |---|---|
 | `packages/core` | The shared runtime: protocols, errors, retries, pagination, credentials helpers |
 | `packages/<provider>` | One SDK. `src/services/` is generated; `patches/` corrects the provider's spec |
-| `packages/dev` | The code generator. It is private and never published |
+| `packages/dev` | The code generator. It is published for SDKs outside this repo |
 | `website` | [distilled.cloud](https://distilled.cloud) |
 | `stacks` | The [Alchemy](https://alchemy.run) stacks that run the repo's infrastructure |
 

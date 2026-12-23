@@ -4,7 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
 import {
-  CloudflareProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -40,37 +41,44 @@ export interface ListIpsRequest {
   networks?: string | undefined;
 }
 /** List of Cloudflare IPv4 CIDR addresses. */
-export type PublicIpIpv4Cidrs = Array<string>;
+export type Ipv4Cidrs = Array<string>;
 /** List of Cloudflare IPv6 CIDR addresses. */
-export type PublicIpIpv6Cidrs = Array<string>;
+export type Ipv6Cidrs = Array<string>;
 export interface PublicIpIps {
+  /** A digest of the IP data. Useful for determining if the data has changed. */
   etag?: string | null | undefined;
-  ipv4Cidrs?: PublicIpIpv4Cidrs | null | undefined;
-  ipv6Cidrs?: PublicIpIpv6Cidrs | null | undefined;
+  /** List of Cloudflare IPv4 CIDR addresses. */
+  ipv4Cidrs?: Ipv4Cidrs | null | undefined;
+  /** List of Cloudflare IPv6 CIDR addresses. */
+  ipv6Cidrs?: Ipv6Cidrs | null | undefined;
 }
 /** List IPv4 and IPv6 CIDRs, only populated if `?networks=jdcloud` is used. */
-export type PublicIpJdcloudCidrs = Array<string>;
-export interface PublicIpIpsJdcloud {
+export type JdcloudCidrs = Array<string>;
+export interface IpsJdcloud {
+  /** A digest of the IP data. Useful for determining if the data has changed. */
   etag?: string | null | undefined;
-  ipv4Cidrs?: PublicIpIpv4Cidrs | null | undefined;
-  ipv6Cidrs?: PublicIpIpv6Cidrs | null | undefined;
-  jdcloudCidrs?: PublicIpJdcloudCidrs | null | undefined;
+  /** List of Cloudflare IPv4 CIDR addresses. */
+  ipv4Cidrs?: Ipv4Cidrs | null | undefined;
+  /** List of Cloudflare IPv6 CIDR addresses. */
+  ipv6Cidrs?: Ipv6Cidrs | null | undefined;
+  /** List IPv4 and IPv6 CIDRs, only populated if `?networks=jdcloud` is used. */
+  jdcloudCidrs?: JdcloudCidrs | null | undefined;
 }
-export type ListIpsResponseBody = PublicIpIps | PublicIpIpsJdcloud;
-export type ListIpsResponse = ListIpsResponseBody;
+export type ListIpsResponseResult = PublicIpIps | IpsJdcloud;
+export type ListIpsResponse = ListIpsResponseResult;
 export type ListIpsError = CloudflareOpError;
 /** Cloudflare/JD Cloud IP Details Get IPs used on the Cloudflare/JD Cloud network, see https://www.cloudflare.com/ips for Cloudflare IPs or https://developers.cloudflare.com/china-network/reference/infrastructure/ for JD Cloud IPs. */
 export const listIps: API.OperationMethod<
   ListIpsRequest,
   ListIpsResponse,
   ListIpsError,
-  CloudflareOpContext
+  CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<ListIpsRequest>,
   output: __S(5, __c0, 5) as any as S.Schema<ListIpsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
+  protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListIps",
@@ -105,7 +113,7 @@ function __c0(j: number): any {
           ipv6Cidrs: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("ipv6_cidrs"))),
           jdcloudCidrs: S.optional(S.NullOr(__S(1, __c0, 1)).pipe(T.Body("jdcloud_cidrs"))),
         }),
-      ).annotate({ identifier: "PublicIpIpsJdcloud" });
+      ).annotate({ identifier: "IpsJdcloud" });
     case 4:
       return S.Union([__S(2, __c0, 2), __S(3, __c0, 3)]);
     case 5:

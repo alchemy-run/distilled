@@ -8,7 +8,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#BulkInstanceRequestBodyItem/members/params/target",
+      "path": "/shapes/com.cloudflare.workflows#CreateInstanceBatchRequestBodyItem/members/params/target",
       "value": "smithy.api#Document"
     }
   ]

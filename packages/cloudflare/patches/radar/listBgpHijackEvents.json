@@ -2,16 +2,6 @@
   "description": "Align radar#BgpHijacksEventsList with distilled cloudflare/radar listBgpHijackEvents",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.radar#ListBgpHijackEvents/input/target",
-      "value": "com.cloudflare.radar#ListBgpHijackEventsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.radar#ListBgpHijackEvents/output/target",
-      "value": "com.cloudflare.radar#ListBgpHijackEventsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.radar#ListBgpHijackEvents/traits/smithy.api#paginated",
       "value": {

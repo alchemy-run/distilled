@@ -23,13 +23,13 @@ import { fromBase64, toBase64Url } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
 import { lenient } from "@distilled.cloud/core/response-validation";
 import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -80,17 +80,7 @@ const exchanging = (
   request: Effect.Effect<CreateIamTokenRequest, TokenRequestFailed>,
 ): Effect.Effect<Effect.Effect<Config, TokenRequestFailed>, never, HttpClient.HttpClient> =>
   Effect.gen(function* () {
-    let status: number | undefined;
-    const client = HttpClient.tap(
-      HttpClient.mapRequest(
-        yield* HttpClient.HttpClient,
-        HttpClientRequest.removeHeader("authorization"),
-      ),
-      (response) =>
-        Effect.sync(() => {
-          status = response.status;
-        }),
-    );
+    const client = yield* HttpClient.HttpClient;
     const mint = Effect.all([
       request,
       loadModule(() => import("./services/iam_iam_token.ts")),
@@ -98,19 +88,21 @@ const exchanging = (
       Effect.flatMap(([input, IamToken]) =>
         IamToken.createIamToken(input).pipe(
           Effect.provide(lenient),
-          Effect.provideService(Credentials, Effect.succeed({ iamToken: Redacted.make("") })),
           Effect.provideService(HttpClient.HttpClient, client),
         ),
       ),
       Effect.mapError((cause) =>
         cause._tag === "TokenRequestFailed"
           ? cause
-          : exchangeFailed(`${cause._tag}${cause.message ? `: ${cause.message}` : ""}`, status),
+          : exchangeFailed(
+              `${cause._tag}${cause.message ? `: ${cause.message}` : ""}`,
+              responseStatusOf(cause),
+            ),
       ),
       Effect.flatMap((issued): Effect.Effect<CachedToken, TokenRequestFailed> => {
         const iamToken = reveal(issued?.iamToken);
         if (typeof iamToken !== "string") {
-          return Effect.fail(exchangeFailed("the response has no iamToken", status));
+          return Effect.fail(exchangeFailed("the response has no iamToken", undefined));
         }
         const now = Date.now();
         const expiresAt = typeof issued.expiresAt === "string" ? Date.parse(issued.expiresAt) : NaN;

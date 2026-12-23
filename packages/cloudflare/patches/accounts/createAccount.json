@@ -2,16 +2,6 @@
   "description": "Align accounts#Create with distilled cloudflare/accounts createAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#CreateAccount/input/target",
-      "value": "com.cloudflare.accounts#CreateAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#CreateAccount/output/target",
-      "value": "com.cloudflare.accounts#CreateAccountResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#CreateAccount/errors",
       "value": [

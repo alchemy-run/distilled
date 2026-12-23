@@ -2,16 +2,6 @@
   "description": "Align user#TokensDelete with distilled cloudflare/user deleteToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#DeleteToken/input/target",
-      "value": "com.cloudflare.user#DeleteTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#DeleteToken/output/target",
-      "value": "com.cloudflare.user#DeleteTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.user#DeleteToken/errors",
       "value": [

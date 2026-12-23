@@ -43,21 +43,6 @@
       "op": "replace",
       "path": "/shapes/com.cloudflare.flagship#UpdateAppFlagResponse/members/variations/target",
       "value": "com.cloudflare.flagship#UntypedVariationsMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#FlagshipFlag/members/variations/target",
-      "value": "com.cloudflare.flagship#UntypedVariationsMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#FlagshipFlag/members/variations/target",
-      "value": "com.cloudflare.flagship#UntypedVariationsMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#FlagshipFlag/members/variations/target",
-      "value": "com.cloudflare.flagship#UntypedVariationsMap"
     }
   ]
 }

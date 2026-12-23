@@ -2,16 +2,6 @@
   "description": "Align custom_hostnames#Delete with distilled cloudflare/custom-hostnames deleteCustomHostname",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#DeleteCustomHostname/input/target",
-      "value": "com.cloudflare.custom_hostnames#DeleteCustomHostnameRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#DeleteCustomHostname/output/target",
-      "value": "com.cloudflare.custom_hostnames#DeleteCustomHostnameResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.custom_hostnames#DeleteCustomHostname/errors",
       "value": [

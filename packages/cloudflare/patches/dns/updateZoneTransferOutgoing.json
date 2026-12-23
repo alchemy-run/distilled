@@ -2,16 +2,6 @@
   "description": "Align dns#ZoneTransfersOutgoingUpdate with distilled cloudflare/dns updateZoneTransferOutgoing",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#UpdateZoneTransferOutgoing/input/target",
-      "value": "com.cloudflare.dns#UpdateZoneTransferOutgoingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#UpdateZoneTransferOutgoing/output/target",
-      "value": "com.cloudflare.dns#UpdateZoneTransferOutgoingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#UpdateZoneTransferOutgoing/errors",
       "value": [

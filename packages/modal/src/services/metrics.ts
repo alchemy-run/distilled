@@ -27,11 +27,12 @@ const TELEMETRY = {
 export type MetricsGetInfoRequestMetricsTargetType =
   | "METRICS_TARGET_TYPE_UNSPECIFIED"
   | "METRICS_TARGET_TYPE_FUNCTION"
-  | "METRICS_TARGET_TYPE_SERVER";
+  | "METRICS_TARGET_TYPE_SERVER"
+  | (string & {});
 export type StringList = Array<string>;
 export interface MetricsGetInfoRequest {
   /** Required; unspecified and unrecognized targets are rejected. */
-  targetType?: MetricsGetInfoRequestMetricsTargetType | (string & {}) | undefined;
+  targetType?: MetricsGetInfoRequestMetricsTargetType | undefined;
   /** Required; rounded down to a UTC bucket boundary. */
   since?: string | undefined;
   /** Required; rounded down; at most 31 days after since. */

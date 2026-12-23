@@ -394,7 +394,7 @@ export interface BranchShortMetadata {
   /** Identifier of the parent branch if this is a derived branch, null otherwise */
   parentID?: string | null | undefined;
   /** Deprecated: retrieve the connection string from the branch credentials endpoint (GET .../branches/{branchID}/credentials) instead. The hostname in this connection string carries a -deprecated marker in its first DNS label. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Geographic region where the branch is deployed */
   region: string;
   /** Whether the branch allows public access without authentication */
@@ -531,7 +531,7 @@ export interface FullAPIKey {
   /** Timestamp of the last time the key was used (null if never) */
   last_used: string | null;
   /** The actual API key token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** ID of the user that created this API key */
   created_by?: string | null | undefined;
   /** ID of the API key that created this API key */
@@ -564,7 +564,7 @@ export interface CreateOrganizationSSOProviderRequest {
   /** OAuth client ID the organization registered with the provider */
   client_id: string;
   /** OAuth client secret. Write-only: it is stored in Keycloak and is never returned by this API. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** An identity provider serving one of the organization's verified domains. The client secret is write-only and is never returned. */
 export interface OrganizationSSOProvider {
@@ -800,7 +800,7 @@ export interface BranchMetadata {
   region: string;
   status: BranchStatus;
   /** Deprecated: retrieve the connection string from the branch credentials endpoint (GET .../branches/{branchID}/credentials) instead. The hostname in this connection string carries a -deprecated marker in its first DNS label. */
-  connectionString: string | Redacted.Redacted<string> | null;
+  connectionString: Redacted.Redacted<string> | null;
   /** Whether the branch allows public access without authentication */
   publicAccess: boolean;
   /** Whether backups are enabled for this branch */
@@ -948,7 +948,7 @@ export interface BranchCredentials {
   /** Username for accessing the branch database */
   username: string;
   /** Password for accessing the branch database */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Hostname for accessing the branch database */
   hostname: string;
   /** Port for accessing the branch database */
@@ -956,7 +956,7 @@ export interface BranchCredentials {
   /** Name of the database to connect to */
   dbname: string;
   /** Database connection string for accessing this branch. It carries no sslmode parameter, clients choose their own TLS settings. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
 }
 export interface GetBranchPostgresConfigRequest {
   /** Unique identifier of the organization containing the project */
@@ -1539,7 +1539,7 @@ export interface Secret {
   /** Environment variable name. */
   name: string;
   /** Default value, used when no per-environment override applies. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Per-environment values that override value for that Vercel environment. */
   environmentOverrides?: SecretEnvironmentOverrides | undefined;
 }
@@ -1832,7 +1832,7 @@ export interface UpdateOrganizationSSOProviderRequest {
   /** OAuth client ID the organization registered with the provider */
   client_id: string;
   /** OAuth client secret. Write-only: it is stored in Keycloak and is never returned by this API. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** Partial configuration update for a project */
 export interface UpdateProjectConfiguration {
@@ -1854,7 +1854,7 @@ export type UpsertInstallationRequestScopesList = Array<string>;
 export type UpsertInstallationRequestAcceptedPoliciesMap = { [key: string]: string | undefined };
 export interface InstallationCredentials {
   /** Installation access token that authenticates our outbound Partner API calls to Vercel. Stored encrypted at rest. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Token type (e.g. "Bearer"). */
   token_type: string;
 }

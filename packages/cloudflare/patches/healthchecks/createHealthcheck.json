@@ -2,16 +2,6 @@
   "description": "Align healthchecks#Create with distilled cloudflare/healthchecks createHealthcheck",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.healthchecks#CreateHealthcheck/input/target",
-      "value": "com.cloudflare.healthchecks#CreateHealthcheckRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.healthchecks#CreateHealthcheck/output/target",
-      "value": "com.cloudflare.healthchecks#CreateHealthcheckResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.healthchecks#CreateHealthcheck/errors",
       "value": [

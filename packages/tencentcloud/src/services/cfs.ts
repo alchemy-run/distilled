@@ -153,6 +153,7 @@ export interface CreateCfsFileSystemRequest {
   CfsVersion?: string | undefined;
   MetaType?: string | undefined;
   Scenario?: string | undefined;
+  CacheSize?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -187,6 +188,7 @@ export interface CreateCfsRuleRequest {
   Priority: number;
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
+  RuleDescription?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -197,6 +199,7 @@ export interface CreateCfsRuleResponse {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateCfsSnapshotRequest {
@@ -217,13 +220,13 @@ export interface CreateDataFlowRequest {
   SourcePath: string;
   TargetPath: string;
   SecretId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   DataFlowName?: string | undefined;
   AutoRefresh?: number | undefined;
   UserKafkaTopic?: string | undefined;
   ServerAddr?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -286,7 +289,7 @@ export interface CreateMigrationTaskRequest {
   MigrationType: number;
   MigrationMode: number;
   SrcSecretId: string;
-  SrcSecretKey: string | Redacted.Redacted<string>;
+  SrcSecretKey: Redacted.Redacted<string>;
   FileSystemId: string;
   FsPath: string;
   CoverType: number;
@@ -560,7 +563,7 @@ export interface DescribeAvailableZoneInfoResponse {
 export interface DescribeBucketListRequest {
   SrcService: string;
   SrcSecretId: string;
-  SrcSecretKey: string | Redacted.Redacted<string>;
+  SrcSecretKey: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -692,6 +695,7 @@ export interface PGroupRuleInfo {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
 }
 export type PGroupRuleInfoList = Array<PGroupRuleInfo>;
 export interface DescribeCfsRulesResponse {
@@ -1061,11 +1065,11 @@ export interface ModifyDataFlowRequest {
   FileSystemId: string;
   DataFlowName?: string | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   UserKafkaTopic?: string | undefined;
   ServerAddr?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   AutoRefresh?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1119,6 +1123,7 @@ export interface InputPermissionGroupRules {
   RWPermission: string;
   UserPermission: string;
   Priority: number;
+  RuleDescription?: string | undefined;
 }
 export type InputPermissionGroupRulesList = Array<InputPermissionGroupRules>;
 export interface OverrideCfsRulesRequest {
@@ -1287,6 +1292,7 @@ export interface UpdateCfsRuleRequest {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1297,6 +1303,7 @@ export interface UpdateCfsRuleResponse {
   RWPermission?: string | undefined;
   UserPermission?: string | undefined;
   Priority?: number | undefined;
+  RuleDescription?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface UpdateCfsSnapshotAttributeRequest {
@@ -3494,6 +3501,7 @@ function __c40(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "PGroupRuleInfo" });
     case 1:
@@ -4225,6 +4233,7 @@ function __c65(j: number): any {
           RWPermission: S.String,
           UserPermission: S.String,
           Priority: S.Number,
+          RuleDescription: S.optional(S.String),
         }),
       ).annotate({ identifier: "InputPermissionGroupRules" });
     case 1:
@@ -4329,6 +4338,7 @@ function __c69(j: number): any {
           CfsVersion: S.optional(S.String),
           MetaType: S.optional(S.String),
           Scenario: S.optional(S.String),
+          CacheSize: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsFileSystem" })),
       ).annotate({ identifier: "CreateCfsFileSystemRequest" });
@@ -4567,6 +4577,7 @@ function __c82(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "UpdateCfsRule" })),
       ).annotate({ identifier: "UpdateCfsRuleRequest" });
@@ -4579,6 +4590,7 @@ function __c82(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateCfsRuleResponse" });
@@ -4627,6 +4639,7 @@ function __c85(j: number): any {
           Priority: S.Number,
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
+          RuleDescription: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsRule" })),
       ).annotate({ identifier: "CreateCfsRuleRequest" });
@@ -4639,6 +4652,7 @@ function __c85(j: number): any {
           RWPermission: S.optional(S.String),
           UserPermission: S.optional(S.String),
           Priority: S.optional(S.Number),
+          RuleDescription: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateCfsRuleResponse" });

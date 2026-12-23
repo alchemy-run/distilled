@@ -2,16 +2,6 @@
   "description": "Align google_tag_gateway#ConfigGet with distilled cloudflare/google-tag-gateway getConfig",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.google_tag_gateway#GetConfig/input/target",
-      "value": "com.cloudflare.google_tag_gateway#GetConfigRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.google_tag_gateway#GetConfig/output/target",
-      "value": "com.cloudflare.google_tag_gateway#GetConfigResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.google_tag_gateway#GetConfig/errors",
       "value": [

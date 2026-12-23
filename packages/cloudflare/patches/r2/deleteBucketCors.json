@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsCorsDelete with distilled cloudflare/r2 deleteBucketCors",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#DeleteBucketCors/input/target",
-      "value": "com.cloudflare.r2#DeleteBucketCorsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#DeleteBucketCors/output/target",
-      "value": "com.cloudflare.r2#DeleteBucketCorsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#DeleteBucketCors/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align queues#ConsumersGet with distilled cloudflare/queues getConsumer",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#GetConsumer/input/target",
-      "value": "com.cloudflare.queues#GetConsumerRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#GetConsumer/output/target",
-      "value": "com.cloudflare.queues#GetConsumerResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#GetConsumer/errors",
       "value": [

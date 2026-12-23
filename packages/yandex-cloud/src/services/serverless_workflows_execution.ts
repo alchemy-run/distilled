@@ -57,7 +57,8 @@ export type ExecutionStatus =
   | "PAUSED"
   | "STOPPED"
   | "FAILED"
-  | "FINISHED";
+  | "FINISHED"
+  | (string & {});
 export interface Execution {
   /** ID of the Workflow execution. Generated at creation time. */
   id: string;
@@ -117,7 +118,8 @@ export type HistoryEntryStatus =
   | "COMPLETED"
   | "FAILED"
   | "CANCEL_REQUESTED"
-  | "CANCELLED";
+  | "CANCELLED"
+  | (string & {});
 export interface HistoryEntry {
   /** ID of the Workflow step. */
   id: string;
@@ -316,12 +318,12 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          workflowId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          workflowId: S.String.pipe(S.withDecodingDefaultKey("")),
           input: S.optional(__S(1, __c0, 1)),
           result: S.optional(__S(2, __c0, 2)),
           error: S.optional(__S(8, __c1, 0)),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
         }),
@@ -339,8 +341,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.String,
-          errorCode: S.String,
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          errorCode: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExecutionError" });
   }
@@ -375,17 +377,17 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          title: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
           input: S.optional(__S(17, __c2, 1)),
           output: S.optional(__S(18, __c2, 2)),
           error: S.optional(__S(8, __c1, 0)),
-          status: S.String,
-          type: S.String,
-          attempts: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          attempts: S.String.pipe(S.withDecodingDefaultKey("0")),
           lastError: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "HistoryEntry" });
@@ -395,7 +397,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           execution: S.optional(__S(24, __c3, 0)),
-          entries: __S(20, __c2, 4),
+          entries: __S(20, __c2, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetHistoryResponse" });
   }
@@ -405,9 +407,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          workflowId: S.String,
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          workflowId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           startedAt: S.optional(S.String),
           duration: S.optional(S.String),
         }),
@@ -437,8 +439,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          executions: __S(33, __c4, 1),
-          nextPageToken: S.String,
+          executions: __S(33, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListExecutionsResponse" });
   }
@@ -465,7 +467,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          executionId: S.String,
+          executionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StopExecutionResponse" });
   }

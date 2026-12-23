@@ -2,16 +2,6 @@
   "description": "Align zero_trust#AccessCustomPagesDelete with distilled cloudflare/zero-trust deleteAccessCustomPage",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCustomPage/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessCustomPageRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCustomPage/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessCustomPageResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCustomPage/errors",
       "value": [

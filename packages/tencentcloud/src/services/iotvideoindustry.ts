@@ -106,7 +106,7 @@ export interface ControlRecordStreamResponse {
 }
 export interface CreateDeviceRequest {
   NickName: string;
-  PassWord: string | Redacted.Redacted<string>;
+  PassWord: Redacted.Redacted<string>;
   DeviceType?: number | undefined;
   GroupId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -616,7 +616,7 @@ export interface DescribeDevicePassWordRequest {
   region?: string | undefined;
 }
 export interface DescribeDevicePassWordResponse {
-  PassWord?: string | Redacted.Redacted<string> | undefined;
+  PassWord?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeDeviceStreamsRequest {
@@ -1460,7 +1460,7 @@ export interface UpdateDeviceGroupResponse {
   RequestId?: string | undefined;
 }
 export interface UpdateDevicePassWordRequest {
-  PassWord: string | Redacted.Redacted<string>;
+  PassWord: Redacted.Redacted<string>;
   DeviceId: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

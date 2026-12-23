@@ -2,16 +2,6 @@
   "description": "Align load_balancers#MonitorGroupsGet with distilled cloudflare/load-balancers getMonitorGroup",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.load_balancers#GetMonitorGroup/input/target",
-      "value": "com.cloudflare.load_balancers#GetMonitorGroupRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.load_balancers#GetMonitorGroup/output/target",
-      "value": "com.cloudflare.load_balancers#GetMonitorGroupResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.load_balancers#GetMonitorGroup/errors",
       "value": [

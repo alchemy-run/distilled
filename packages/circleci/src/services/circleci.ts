@@ -1432,7 +1432,7 @@ export interface CreateProjectEnvironmentVariableRequest {
   /** The id. */
   id: string;
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateProjectEnvironmentVariableResponseDataAttributes {
   name: string;
@@ -1527,7 +1527,7 @@ export interface CreateRunnerTokenRequest {
 export interface CreateRunnerTokenResponseDataAttributes {
   created_at: string;
   nickname: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type CreateRunnerTokenResponseDataReferencesResourceClass =
   AddFactoryPlanCollaboratorResponseDataReferencesFactoryFactory;
@@ -1597,8 +1597,8 @@ export interface CreateSidecarSnapshotResponse {
   data: CreateSidecarSnapshotResponseData;
 }
 export interface CreateSigningCertificateRequestDataAttributes {
-  cert_blob: string | Redacted.Redacted<string>;
-  cert_password: string | Redacted.Redacted<string>;
+  cert_blob: Redacted.Redacted<string>;
+  cert_password: Redacted.Redacted<string>;
   file_name: string;
 }
 export type CreateSigningCertificateRequestDataReferencesOrg = AddGroupMembersRequestUsersItem;
@@ -1668,7 +1668,7 @@ export type CreateTriggerRequestDataAttributesEventVcs =
   CreatePipelineRequestDataAttributesCheckoutVcs;
 export interface CreateTriggerRequestDataAttributesEventWebhook {
   name?: string | null | undefined;
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   source?: string | null | undefined;
 }
 export interface CreateTriggerRequestDataAttributesEvent {
@@ -1786,7 +1786,7 @@ export interface CreateWebhookEndpointRequestDataAttributes {
   name: string;
   scope: string;
   should_verify_tls?: boolean | null | undefined;
-  signing_secret?: string | Redacted.Redacted<string> | null | undefined;
+  signing_secret?: Redacted.Redacted<string> | null | undefined;
   url: string;
 }
 export type CreateWebhookEndpointRequestDataReferencesProject =
@@ -3632,7 +3632,7 @@ export interface HeartbeatFactoryTaskRequest {
   /** The id. */
   id: string;
   plan: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface HeartbeatFactoryTaskResponse {}
 export interface ImportNamespaceRequest {
@@ -5148,7 +5148,7 @@ export interface ReceiveFactoryWorkerTaskResponseDataAttributes {
   detail: string;
   outcomes: ReceiveFactoryWorkerTaskResponseDataAttributesOutcomesMap;
   text?: string | null | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   unit: string;
   upkeep: ReceiveFactoryWorkerTaskResponseDataAttributesUpkeepList;
 }
@@ -6077,7 +6077,7 @@ export interface RotateProviderConnectionWebhookSecretRequest {
   id: string;
 }
 export interface RotateProviderConnectionWebhookSecretResponseDataAttributesWebhook {
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface RotateProviderConnectionWebhookSecretResponseDataAttributes {
   webhook: RotateProviderConnectionWebhookSecretResponseDataAttributesWebhook;
@@ -6255,7 +6255,7 @@ export interface SetContextEnvVarsRequest {
   /** The id. */
   id: string;
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type SetContextEnvVarsResponseDataAttributes = CreateFactoryBlueprintResponseDataAttributes;
 export type SetContextEnvVarsResponseDataReferencesContext =
@@ -6434,7 +6434,7 @@ export interface SetupProviderConnectionResponseDataAttributesOwner {
 export type SetupProviderConnectionResponseDataAttributesWebhookEventsList = Array<string>;
 export interface SetupProviderConnectionResponseDataAttributesWebhook {
   events: SetupProviderConnectionResponseDataAttributesWebhookEventsList;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   url: string;
 }
 export interface SetupProviderConnectionResponseDataAttributes {
@@ -6491,7 +6491,7 @@ export interface SubmitFactoryTaskRequest {
   id: string;
   plan: string;
   result: SubmitFactoryTaskRequestResult;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface SubmitFactoryTaskResponse {}
 export type UnblockFactoryPlanRequestFactoryPlanIdsList = Array<string>;
@@ -6818,7 +6818,7 @@ export interface UpdateWebhookEndpointRequest {
   events?: UpdateWebhookEndpointRequestEventsList | null | undefined;
   name?: string | null | undefined;
   should_verify_tls?: boolean | null | undefined;
-  signing_secret?: string | Redacted.Redacted<string> | null | undefined;
+  signing_secret?: Redacted.Redacted<string> | null | undefined;
   url?: string | null | undefined;
 }
 export type UpdateWebhookEndpointResponseDataAttributesEventsList = Array<string>;

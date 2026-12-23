@@ -2,16 +2,6 @@
   "description": "Align queues#MessagesPull with distilled cloudflare/queues pullMessage",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#PullMessage/input/target",
-      "value": "com.cloudflare.queues#PullMessageRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#PullMessage/output/target",
-      "value": "com.cloudflare.queues#PullMessageResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#PullMessage/errors",
       "value": [

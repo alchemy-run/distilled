@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DlpDataClassesList with distilled cloudflare/zero-trust listDlpDataClasses",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDlpDataClasses/input/target",
-      "value": "com.cloudflare.zero_trust#ListDlpDataClassesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDlpDataClasses/output/target",
-      "value": "com.cloudflare.zero_trust#ListDlpDataClassesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListDlpDataClasses/traits/smithy.api#paginated",
       "value": {

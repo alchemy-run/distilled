@@ -2,16 +2,6 @@
   "description": "Align addressing#PrefixesDelegationsCreate with distilled cloudflare/addressing createPrefixDelegation",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#CreatePrefixDelegation/input/target",
-      "value": "com.cloudflare.addressing#CreatePrefixDelegationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#CreatePrefixDelegation/output/target",
-      "value": "com.cloudflare.addressing#CreatePrefixDelegationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.addressing#CreatePrefixDelegation/errors",
       "value": [

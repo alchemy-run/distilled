@@ -59,7 +59,7 @@ export interface ConfirmVrackTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmVrackTerminationResponse = string;
 export interface CreateVrackChangeContactRequest {
@@ -3042,7 +3042,7 @@ function __c45(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(181, __c45, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(181, __c45, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/vrack", code: 200 })),
       ).annotate({ identifier: "ListVrackRequest" });
   }

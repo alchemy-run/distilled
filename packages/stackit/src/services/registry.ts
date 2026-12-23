@@ -117,7 +117,7 @@ export class NotFound
 /** Credentials for upstream registry */
 export interface Credentials {
   access_key: string;
-  access_secret: string | Redacted.Redacted<string>;
+  access_secret: Redacted.Redacted<string>;
 }
 /** Provide an upstream repository this project is a proxy for */
 export interface CreateProxyRequest {

@@ -2,16 +2,6 @@
   "description": "Align firewall#LockdownsGet with distilled cloudflare/firewall getLockdown",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#GetLockdown/input/target",
-      "value": "com.cloudflare.firewall#GetLockdownRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#GetLockdown/output/target",
-      "value": "com.cloudflare.firewall#GetLockdownResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#GetLockdown/errors",
       "value": [

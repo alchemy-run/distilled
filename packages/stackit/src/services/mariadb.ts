@@ -109,7 +109,7 @@ export interface Credentials {
   host: string;
   hosts?: CredentialsHostsList | undefined;
   name?: string | undefined;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port?: number | undefined;
   uri?: string | undefined;
   username: string;
@@ -438,7 +438,7 @@ export interface UpdateBackupsConfigRequest {
   regionId: string;
   /** Instance id */
   instanceId: string;
-  encryption_key?: string | Redacted.Redacted<string> | undefined;
+  encryption_key?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateBackupsConfigResponse {
   message: string;

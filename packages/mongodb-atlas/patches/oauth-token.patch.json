@@ -1,0 +1,107 @@
+{
+  "description": "The spec names the service-account token endpoint only as the `ServiceAccounts` security scheme's clientCredentials `tokenUrl` (https://cloud.mongodb.com/api/oauth/token) and has no operation for it. MongoDB's docs (https://www.mongodb.com/docs/atlas/api/service-accounts/generate-oauth2-token/) give the call: POST /api/oauth/token with `Authorization: Basic base64(clientId:clientSecret)` and the form body `grant_type=client_credentials`, answered with `{ access_token, expires_in, token_type }`, and 400/401/403/429/500 errors with `{ error, error_description }` bodies. The operation takes no bearer token (`smithy.api#auth: []`): the Basic `Authorization` header with the client ID and secret is the credential, and the docs' curl example sends nothing else.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.mongodbatlas.api#MongodbAtlas/operations/-",
+      "value": {
+        "target": "com.mongodbatlas.api#CreateOAuthToken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.mongodbatlas.api#CreateOAuthTokenRequest",
+      "before": "com.mongodbatlas.api#BadRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "authorization": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpHeader": "Authorization",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "`Basic ` followed by the base64 of `<clientId>:<clientSecret>` of the service account."
+            }
+          },
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#documentation": "Always `client_credentials`."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.mongodbatlas.api#CreateOAuthTokenResponse",
+      "before": "com.mongodbatlas.api#BadRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {},
+              "smithy.api#documentation": "The service account access token for authenticating API requests."
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The mechanism for token authorization, `Bearer`."
+            }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "The duration the access token is valid, in seconds."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.mongodbatlas.api#CreateOAuthToken",
+      "before": "com.mongodbatlas.api#BadRequest",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.mongodbatlas.api#CreateOAuthTokenRequest"
+        },
+        "output": {
+          "target": "com.mongodbatlas.api#CreateOAuthTokenResponse"
+        },
+        "errors": [
+          {
+            "target": "com.mongodbatlas.api#BadRequest"
+          },
+          {
+            "target": "com.mongodbatlas.api#Forbidden"
+          }
+        ],
+        "traits": {
+          "smithy.api#auth": [],
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/api/oauth/token",
+            "code": 200,
+            "contentType": "form-urlencoded",
+            "accept": "application/json"
+          },
+          "smithy.api#documentation": "Generate Service Account Token\n\nExchanges a service account's client ID and secret for an access token (OAuth 2.0 client credentials grant)."
+        }
+      }
+    }
+  ]
+}

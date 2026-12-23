@@ -52,13 +52,14 @@ export type TitleWidgetTitleSize =
   | "TITLE_SIZE_XS"
   | "TITLE_SIZE_S"
   | "TITLE_SIZE_M"
-  | "TITLE_SIZE_L";
+  | "TITLE_SIZE_L"
+  | (string & {});
 /** Title widget. */
 export interface TitleWidget {
   /** Title text. */
   text?: string | undefined;
   /** Title size. */
-  size?: TitleWidgetTitleSize | (string & {}) | undefined;
+  size?: TitleWidgetTitleSize | undefined;
 }
 /** Query target. */
 export interface ChartWidgetQueriesTarget {
@@ -80,13 +81,15 @@ export type DownsamplingGridAggregation =
   | "GRID_AGGREGATION_SUM"
   | "GRID_AGGREGATION_AVG"
   | "GRID_AGGREGATION_LAST"
-  | "GRID_AGGREGATION_COUNT";
+  | "GRID_AGGREGATION_COUNT"
+  | (string & {});
 /** List of available gap filling policy for downsampling. */
 export type DownsamplingGapFilling =
   | "GAP_FILLING_UNSPECIFIED"
   | "GAP_FILLING_NULL"
   | "GAP_FILLING_NONE"
-  | "GAP_FILLING_PREVIOUS";
+  | "GAP_FILLING_PREVIOUS"
+  | (string & {});
 /** List of available aggregate functions for downsampling. */
 export interface Downsampling {
   /** Maximum number of points to be returned. */
@@ -96,9 +99,9 @@ export interface Downsampling {
   /** Disable downsampling. */
   disabled?: boolean | undefined;
   /** Function that is used for downsampling. */
-  gridAggregation?: DownsamplingGridAggregation | (string & {}) | undefined;
+  gridAggregation?: DownsamplingGridAggregation | undefined;
   /** Parameters for filling gaps in data. */
-  gapFilling?: DownsamplingGapFilling | (string & {}) | undefined;
+  gapFilling?: DownsamplingGapFilling | undefined;
 }
 /** Query settings. */
 export interface ChartWidgetQueries {
@@ -118,19 +121,22 @@ export type ChartWidgetVisualizationSettingsVisualizationType =
   | "VISUALIZATION_TYPE_BARS"
   | "VISUALIZATION_TYPE_DISTRIBUTION"
   | "VISUALIZATION_TYPE_HEATMAP"
-  | "VISUALIZATION_TYPE_TABLE";
+  | "VISUALIZATION_TYPE_TABLE"
+  | (string & {});
 export type ChartWidgetVisualizationSettingsInterpolate =
   | "INTERPOLATE_UNSPECIFIED"
   | "INTERPOLATE_LINEAR"
   | "INTERPOLATE_LEFT"
-  | "INTERPOLATE_RIGHT";
+  | "INTERPOLATE_RIGHT"
+  | (string & {});
 export type ChartWidgetVisualizationSettingsSeriesAggregation =
   | "SERIES_AGGREGATION_UNSPECIFIED"
   | "SERIES_AGGREGATION_AVG"
   | "SERIES_AGGREGATION_MIN"
   | "SERIES_AGGREGATION_MAX"
   | "SERIES_AGGREGATION_LAST"
-  | "SERIES_AGGREGATION_SUM";
+  | "SERIES_AGGREGATION_SUM"
+  | (string & {});
 export interface ChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme {}
 export type ChartWidgetVisualizationSettingsColorSchemeSettingsStandardColorScheme =
   ChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme;
@@ -152,12 +158,12 @@ export type ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorSc
   | "AGGREGATION_MIN"
   | "AGGREGATION_MAX"
   | "AGGREGATION_AVG"
-  | "AGGREGATION_SUM";
+  | "AGGREGATION_SUM"
+  | (string & {});
 export interface ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorScheme {
   /** Aggregation */
   aggregation?:
     | ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorSchemeAggregation
-    | (string & {})
     | undefined;
 }
 export interface ChartWidgetVisualizationSettingsColorSchemeSettingsConstantColorScheme {
@@ -192,7 +198,8 @@ export interface ChartWidgetVisualizationSettingsHeatmapSettings {
 export type ChartWidgetVisualizationSettingsYaxisType =
   | "YAXIS_TYPE_UNSPECIFIED"
   | "YAXIS_TYPE_LINEAR"
-  | "YAXIS_TYPE_LOGARITHMIC";
+  | "YAXIS_TYPE_LOGARITHMIC"
+  | (string & {});
 export type UnitFormat =
   | "UNIT_FORMAT_UNSPECIFIED"
   | "UNIT_NONE"
@@ -304,11 +311,12 @@ export type UnitFormat =
   | "UNIT_OHM"
   | "UNIT_KILOOHM"
   | "UNIT_MEGAOHM"
-  | "UNIT_GIGAOHM";
+  | "UNIT_GIGAOHM"
+  | (string & {});
 /** Y axis settings. */
 export interface ChartWidgetVisualizationSettingsYaxis {
   /** Type. */
-  type?: ChartWidgetVisualizationSettingsYaxisType | (string & {}) | undefined;
+  type?: ChartWidgetVisualizationSettingsYaxisType | undefined;
   /** Title or empty. */
   title?: string | undefined;
   /** Min value in extended number format or empty. */
@@ -316,7 +324,7 @@ export interface ChartWidgetVisualizationSettingsYaxis {
   /** Max value in extended number format or empty. */
   max?: string | undefined;
   /** Unit format. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Tick value precision (null as default, 0-7 in other cases). */
   precision?: string | undefined;
 }
@@ -326,16 +334,17 @@ export interface ChartWidgetVisualizationSettingsYaxisSettings {
   /** Right Y axis settings. */
   right?: ChartWidgetVisualizationSettingsYaxis | undefined;
 }
-export type SortOrder = "SORT_ORDER_UNSPECIFIED" | "ASC" | "DESC";
+export type SortOrder = "SORT_ORDER_UNSPECIFIED" | "ASC" | "DESC" | (string & {});
 export type ChartWidgetVisualizationSettingsTilesSettingsSortField =
   | "SORT_FIELD_UNSPECIFIED"
   | "VALUE"
-  | "TITLE";
+  | "TITLE"
+  | (string & {});
 export interface ChartWidgetVisualizationSettingsTilesSettings {
   /** Sorting order. */
-  sortOrder?: SortOrder | (string & {}) | undefined;
+  sortOrder?: SortOrder | undefined;
   /** Field to sort by. */
-  sortField?: ChartWidgetVisualizationSettingsTilesSettingsSortField | (string & {}) | undefined;
+  sortField?: ChartWidgetVisualizationSettingsTilesSettingsSortField | undefined;
   /** Show stat title. */
   showTitle?: boolean | undefined;
   /** Show stat value. */
@@ -346,25 +355,33 @@ export interface ChartWidgetVisualizationSettingsTilesSettings {
 export type BarChartSettingsOrientation =
   | "ORIENTATION_UNSPECIFIED"
   | "ORIENTATION_VERTICAL"
-  | "ORIENTATION_HORIZONTAL";
-export type BarChartSettingsStacking = "STACKING_UNSPECIFIED" | "STACKING_OFF" | "STACKING_NORMAL";
+  | "ORIENTATION_HORIZONTAL"
+  | (string & {});
+export type BarChartSettingsStacking =
+  | "STACKING_UNSPECIFIED"
+  | "STACKING_OFF"
+  | "STACKING_NORMAL"
+  | (string & {});
 export type BarChartSettingsShowValues =
   | "SHOW_VALUES_UNSPECIFIED"
   | "SHOW_VALUES_AUTO"
   | "SHOW_VALUES_ALWAYS"
-  | "SHOW_VALUES_NEVER";
+  | "SHOW_VALUES_NEVER"
+  | (string & {});
 export type BarChartSettingsLabelSpacing =
   | "LABEL_SPACING_UNSPECIFIED"
   | "LABEL_SPACING_NONE"
   | "LABEL_SPACING_SMALL"
   | "LABEL_SPACING_MEDIUM"
-  | "LABEL_SPACING_LARGE";
+  | "LABEL_SPACING_LARGE"
+  | (string & {});
 export type BarChartSettingsSort =
   | "SORT_UNSPECIFIED"
   | "SORT_VALUE_ASC"
   | "SORT_VALUE_DESC"
   | "SORT_CATEGORY_ASC"
-  | "SORT_CATEGORY_DESC";
+  | "SORT_CATEGORY_DESC"
+  | (string & {});
 export type BarChartSettingsAggregation =
   | "AGGREGATION_UNSPECIFIED"
   | "AGGREGATION_AVG"
@@ -372,7 +389,8 @@ export type BarChartSettingsAggregation =
   | "AGGREGATION_MAX"
   | "AGGREGATION_LAST"
   | "AGGREGATION_SUM"
-  | "AGGREGATION_COUNT";
+  | "AGGREGATION_COUNT"
+  | (string & {});
 /** Settings shared by the categorical bar chart (VISUALIZATION_TYPE_BARS) and the distribution chart (VISUALIZATION_TYPE_DISTRIBUTION). A bar value is the aggregation below applied to every series over the window; the widget-level VisualizationSettings.aggregation is not used by these two visualization types. */
 export interface BarChartSettings {
   /** The category (bar group): either a label name, e.g. "code", or a template over several labels, e.g. "{{method}} {{code}}". Series rendering the same value share a category. Empty for BARS: every series is its own category. Empty for DISTRIBUTION: the bin label is auto-detected - "bin" when present, otherwise the single varying label. */
@@ -380,24 +398,30 @@ export interface BarChartSettings {
   /** A bar inside the category group, in the same two forms as category: a label name, e.g. "method", or a template, e.g. "{{method}}". Empty: one bar per query. When several series fall into the same bar, the aggregation applies per series and the results are summed. */
   bar?: string | undefined;
   /** Bars orientation. */
-  orientation?: BarChartSettingsOrientation | (string & {}) | undefined;
+  orientation?: BarChartSettingsOrientation | undefined;
   /** Stacking mode of bars inside a group. */
-  stacking?: BarChartSettingsStacking | (string & {}) | undefined;
+  stacking?: BarChartSettingsStacking | undefined;
   /** Show bar values on the chart. */
-  showValues?: BarChartSettingsShowValues | (string & {}) | undefined;
+  showValues?: BarChartSettingsShowValues | undefined;
   /** Relative bar width, [0..1]; 0 - minimal width; unset - renderer default (0.97). */
   barWidth?: number | undefined;
   /** Category tick label rotation in degrees, [-90..90]; unset - automatic label handling (fit, rotate, hide). */
   labelRotation?: string | undefined;
   /** Minimum spacing between category labels. */
-  labelSpacing?: BarChartSettingsLabelSpacing | (string & {}) | undefined;
+  labelSpacing?: BarChartSettingsLabelSpacing | undefined;
   /** Display order of categories. */
-  sort?: BarChartSettingsSort | (string & {}) | undefined;
+  sort?: BarChartSettingsSort | undefined;
   /** How every series collapses to its bar value over the window. */
-  aggregation?: BarChartSettingsAggregation | (string & {}) | undefined;
+  aggregation?: BarChartSettingsAggregation | undefined;
 }
 /** Fill of the area under a series. Shared by the widget-level setting and by the per-series override, so a single series can carry a fill different from the widget's one. Defined for line series; for other visualization types the behaviour is not defined yet. */
-export type Fill = "FILL_UNSPECIFIED" | "FILL_OFF" | "FILL_SOLID" | "FILL_GRADIENT" | "FILL_HATCH";
+export type Fill =
+  | "FILL_UNSPECIFIED"
+  | "FILL_OFF"
+  | "FILL_SOLID"
+  | "FILL_GRADIENT"
+  | "FILL_HATCH"
+  | (string & {});
 export type TableSettingsAggregation =
   | "AGGREGATION_UNSPECIFIED"
   | "AGGREGATION_AVG"
@@ -405,13 +429,14 @@ export type TableSettingsAggregation =
   | "AGGREGATION_MAX"
   | "AGGREGATION_LAST"
   | "AGGREGATION_SUM"
-  | "AGGREGATION_COUNT";
-export type TableSettingsAggregationList = Array<TableSettingsAggregation | (string & {})>;
+  | "AGGREGATION_COUNT"
+  | (string & {});
+export type TableSettingsAggregationList = Array<TableSettingsAggregation>;
 export interface TableSettingsValueColumn {
   /** Query name, as in QueryMatcher.names. Empty when the column does not belong to one query: a single-query table or an empty group_by. */
   query?: string | undefined;
   /** The aggregation that produced the column; AGGREGATION_UNSPECIFIED reads as AGGREGATION_LAST, as in value_columns. */
-  aggregation?: TableSettingsAggregation | (string & {}) | undefined;
+  aggregation?: TableSettingsAggregation | undefined;
 }
 /** A table column: a label column by label name, or a value column by the query it comes from and the aggregation that produced it. */
 export interface TableSettingsColumnRef {
@@ -425,14 +450,15 @@ export interface TableSettingsSort {
   /** Column. */
   column?: TableSettingsColumnRef | undefined;
   /** Sort direction. */
-  direction?: SortOrder | (string & {}) | undefined;
+  direction?: SortOrder | undefined;
 }
 export type TableSettingsSortList = Array<TableSettingsSort>;
 export type TableSettingsCellDisplayMode =
   | "CELL_DISPLAY_MODE_UNSPECIFIED"
   | "CELL_DISPLAY_MODE_VALUE"
   | "CELL_DISPLAY_MODE_COLORED_BACKGROUND"
-  | "CELL_DISPLAY_MODE_COLORED_TEXT";
+  | "CELL_DISPLAY_MODE_COLORED_TEXT"
+  | (string & {});
 export type StringList = Array<string>;
 /** Settings of the table visualization (VISUALIZATION_TYPE_TABLE). A row is a series; a value column is the aggregation below applied to the series over the window. Every setting here applies to the whole table; the per-column title is an override matched by ColumnMatcher. */
 export interface TableSettings {
@@ -453,22 +479,22 @@ export interface TableSettings {
   /** Keep the footer visible when the table scrolls. */
   freezeFooter?: boolean | undefined;
   /** How value cells are rendered. */
-  cellDisplayMode?: TableSettingsCellDisplayMode | (string & {}) | undefined;
+  cellDisplayMode?: TableSettingsCellDisplayMode | undefined;
   /** Labels that group series into rows, e.g. ["namespace", "pod"]. Series with the same values of every listed label form one row, and every listed label is a label column of the row. Rows of several queries are matched by the label values, and every query contributes its value columns. A value column first collapses every member series over the window with its aggregation, then combines the members with cross_series_aggregation. Empty: no grouping, a row per series of every query, and the queries share the value columns. */
   groupBy?: StringList | undefined;
   /** How member series of a group combine into the cell value. Unspecified: sum, matching BarChartSettings. */
-  crossSeriesAggregation?: TableSettingsAggregation | (string & {}) | undefined;
+  crossSeriesAggregation?: TableSettingsAggregation | undefined;
 }
 /** Visualization settings. */
 export interface ChartWidgetVisualizationSettings {
   /** Visualization type. */
-  type?: ChartWidgetVisualizationSettingsVisualizationType | (string & {}) | undefined;
+  type?: ChartWidgetVisualizationSettingsVisualizationType | undefined;
   /** Normalize. */
   normalize?: boolean | undefined;
   /** Interpolate. */
-  interpolate?: ChartWidgetVisualizationSettingsInterpolate | (string & {}) | undefined;
+  interpolate?: ChartWidgetVisualizationSettingsInterpolate | undefined;
   /** Aggregation. */
-  aggregation?: ChartWidgetVisualizationSettingsSeriesAggregation | (string & {}) | undefined;
+  aggregation?: ChartWidgetVisualizationSettingsSeriesAggregation | undefined;
   /** Color scheme settings. */
   colorSchemeSettings?: ChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Heatmap settings. */
@@ -486,7 +512,7 @@ export interface ChartWidgetVisualizationSettings {
   /** Settings for the categorical bar chart. */
   barChartSettings?: BarChartSettings | undefined;
   /** Fill of the area under a series. Defined for line series; for other visualization types the behaviour is not defined yet. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the renderer uses the default opacity for the selected fill. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Table visualization settings. */
@@ -497,26 +523,31 @@ export type ChartWidgetSeriesOverridesSeriesVisualizationType =
   | "SERIES_VISUALIZATION_TYPE_LINE"
   | "SERIES_VISUALIZATION_TYPE_STACK"
   | "SERIES_VISUALIZATION_TYPE_COLUMN"
-  | "SERIES_VISUALIZATION_TYPE_POINTS";
+  | "SERIES_VISUALIZATION_TYPE_POINTS"
+  | (string & {});
 export type ChartWidgetSeriesOverridesYaxisPosition =
   | "YAXIS_POSITION_UNSPECIFIED"
   | "YAXIS_POSITION_LEFT"
-  | "YAXIS_POSITION_RIGHT";
+  | "YAXIS_POSITION_RIGHT"
+  | (string & {});
 export type ChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle =
   | "LINE_STYLE_UNSPECIFIED"
   | "LINE_STYLE_SOLID"
   | "LINE_STYLE_DASH"
-  | "LINE_STYLE_DOTS";
+  | "LINE_STYLE_DOTS"
+  | (string & {});
 export type ChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType =
   | "LINE_HIDING_TYPE_UNSPECIFIED"
   | "LINE_HIDING_TYPE_HIDE_LEGEND"
   | "LINE_HIDING_TYPE_HIDE_TOOLTIP"
-  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE";
+  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE"
+  | (string & {});
 /** Visibility override settings for a line element. */
 export type ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings =
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_VISIBLE"
-  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN";
+  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN"
+  | (string & {});
 export interface ThresholdsItem {
   /** Color in hexadecimal format */
   color?: string | undefined;
@@ -524,12 +555,15 @@ export interface ThresholdsItem {
   value?: number | undefined;
 }
 export type ThresholdsItemList = Array<ThresholdsItem>;
-export type ThresholdsShowMode = "SHOW_MODE_UNSPECIFIED" | "SHOW_MODE_CONSTANT_LINE";
+export type ThresholdsShowMode =
+  | "SHOW_MODE_UNSPECIFIED"
+  | "SHOW_MODE_CONSTANT_LINE"
+  | (string & {});
 export interface Thresholds {
   /** Thresholds */
   items?: ThresholdsItemList | undefined;
   /** Thresholds visualisation mode */
-  showMode?: ThresholdsShowMode | (string & {}) | undefined;
+  showMode?: ThresholdsShowMode | undefined;
 }
 export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Series name or empty. */
@@ -537,22 +571,19 @@ export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Series color or empty. */
   color?: string | undefined;
   /** Type. */
-  type?: ChartWidgetSeriesOverridesSeriesVisualizationType | (string & {}) | undefined;
+  type?: ChartWidgetSeriesOverridesSeriesVisualizationType | undefined;
   /** Stack name or empty. */
   stackName?: string | undefined;
   /** Stack grow down. */
   growDown?: boolean | undefined;
   /** Yaxis position. */
-  yaxisPosition?: ChartWidgetSeriesOverridesYaxisPosition | (string & {}) | undefined;
+  yaxisPosition?: ChartWidgetSeriesOverridesYaxisPosition | undefined;
   /** Line Border Width */
   lineWidth?: string | undefined;
   /** Linet style settings. */
-  lineStyle?: ChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | (string & {}) | undefined;
+  lineStyle?: ChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | undefined;
   /** Line hiding settings. */
-  lineHidingType?:
-    | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType
-    | (string & {})
-    | undefined;
+  lineHidingType?: ChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType | undefined;
   /** Hide line in legend. */
   lineHidingInLegend?: boolean | undefined;
   /** Hide line in tooltip. */
@@ -562,30 +593,27 @@ export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Line visibility in legend. Replaces line_hiding_in_legend. */
   lineVisibilityInLegend?:
     | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in tooltip. Replaces line_hiding_in_tooltip. */
   lineVisibilityInTooltip?:
     | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in chart. Replaces line_hiding_in_chart. */
   lineVisibilityInChart?:
     | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Fill for this series. FILL_UNSPECIFIED leaves the widget setting in force, any other value overrides it. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the widget setting remains in force. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Unit of the series values; for a table column matched by ColumnMatcher, the unit of the column values. UNIT_FORMAT_UNSPECIFIED leaves the widget setting in force. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Color scheme of the series. For a table column matched by ColumnMatcher, the color scheme of the column cells. If unset, the widget setting remains in force. */
   colorSchemeSettings?: ChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Thresholds for the color scheme of the series. For a table column matched by ColumnMatcher, the thresholds of the column cells. If unset, the widget thresholds remain in force. */
   thresholds?: Thresholds | undefined;
   /** For a table column matched by ColumnMatcher, how the column cells show their values. CELL_DISPLAY_MODE_UNSPECIFIED leaves the widget setting in force. */
-  cellDisplayMode?: TableSettingsCellDisplayMode | (string & {}) | undefined;
+  cellDisplayMode?: TableSettingsCellDisplayMode | undefined;
 }
 export interface ChartWidgetQueryMatcher {
   /** Query names. */
@@ -602,10 +630,11 @@ export interface ChartWidgetRegExpMatcher {
 export type ChartWidgetValuesType =
   | "VALUES_TYPE_UNSPECIFIED"
   | "VALUES_TYPE_ALL_ZEROS"
-  | "VALUES_TYPE_ALL_NULL";
+  | "VALUES_TYPE_ALL_NULL"
+  | (string & {});
 export interface ChartWidgetValueMatcher {
   /** Value type. */
-  valueType?: ChartWidgetValuesType | (string & {}) | undefined;
+  valueType?: ChartWidgetValuesType | undefined;
 }
 /** Table columns, see TableSettings.columns. Of the override settings only name, unit_format, color_scheme_settings, thresholds and cell_display_mode apply: the column title, the unit of its values and the coloring of its cells. */
 export interface ChartWidgetColumnMatcher {
@@ -650,7 +679,8 @@ export type ChartWidgetFreezeDuration =
   | "FREEZE_DURATION_HOUR"
   | "FREEZE_DURATION_DAY"
   | "FREEZE_DURATION_WEEK"
-  | "FREEZE_DURATION_MONTH";
+  | "FREEZE_DURATION_MONTH"
+  | (string & {});
 export interface ChartWidgetRepeatSettings {
   /** Parameters to repeat by. */
   repeatBy?: StringList | undefined;
@@ -676,7 +706,7 @@ export interface ChartWidget {
   /** Enable legend under chart. */
   displayLegend?: boolean | undefined;
   /** Fixed time interval for chart. */
-  freeze?: ChartWidgetFreezeDuration | (string & {}) | undefined;
+  freeze?: ChartWidgetFreezeDuration | undefined;
   /** Setting for repeat panel / repeat row */
   repeat?: ChartWidgetRepeatSettings | undefined;
   /** Threshold settings */
@@ -749,19 +779,22 @@ export type MultiSourceChartWidgetVisualizationSettingsVisualizationType =
   | "VISUALIZATION_TYPE_BARS"
   | "VISUALIZATION_TYPE_DISTRIBUTION"
   | "VISUALIZATION_TYPE_HEATMAP"
-  | "VISUALIZATION_TYPE_TABLE";
+  | "VISUALIZATION_TYPE_TABLE"
+  | (string & {});
 export type MultiSourceChartWidgetVisualizationSettingsInterpolate =
   | "INTERPOLATE_UNSPECIFIED"
   | "INTERPOLATE_LINEAR"
   | "INTERPOLATE_LEFT"
-  | "INTERPOLATE_RIGHT";
+  | "INTERPOLATE_RIGHT"
+  | (string & {});
 export type MultiSourceChartWidgetVisualizationSettingsSeriesAggregation =
   | "SERIES_AGGREGATION_UNSPECIFIED"
   | "SERIES_AGGREGATION_AVG"
   | "SERIES_AGGREGATION_MIN"
   | "SERIES_AGGREGATION_MAX"
   | "SERIES_AGGREGATION_LAST"
-  | "SERIES_AGGREGATION_SUM";
+  | "SERIES_AGGREGATION_SUM"
+  | (string & {});
 export type MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme =
   ChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme;
 export type MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsStandardColorScheme =
@@ -776,12 +809,12 @@ export type MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsThresh
   | "AGGREGATION_MIN"
   | "AGGREGATION_MAX"
   | "AGGREGATION_AVG"
-  | "AGGREGATION_SUM";
+  | "AGGREGATION_SUM"
+  | (string & {});
 export interface MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorScheme {
   /** Aggregation */
   aggregation?:
     | MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorSchemeAggregation
-    | (string & {})
     | undefined;
 }
 export interface MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsConstantColorScheme {
@@ -812,11 +845,12 @@ export type MultiSourceChartWidgetVisualizationSettingsHeatmapSettings =
 export type MultiSourceChartWidgetVisualizationSettingsYaxisType =
   | "YAXIS_TYPE_UNSPECIFIED"
   | "YAXIS_TYPE_LINEAR"
-  | "YAXIS_TYPE_LOGARITHMIC";
+  | "YAXIS_TYPE_LOGARITHMIC"
+  | (string & {});
 /** Y axis settings. */
 export interface MultiSourceChartWidgetVisualizationSettingsYaxis {
   /** Type. */
-  type?: MultiSourceChartWidgetVisualizationSettingsYaxisType | (string & {}) | undefined;
+  type?: MultiSourceChartWidgetVisualizationSettingsYaxisType | undefined;
   /** Title or empty. */
   title?: string | undefined;
   /** Min value in extended number format or empty. */
@@ -824,7 +858,7 @@ export interface MultiSourceChartWidgetVisualizationSettingsYaxis {
   /** Max value in extended number format or empty. */
   max?: string | undefined;
   /** Unit format. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Tick value precision (null as default, 0-7 in other cases). */
   precision?: string | undefined;
 }
@@ -837,15 +871,13 @@ export interface MultiSourceChartWidgetVisualizationSettingsYaxisSettings {
 export type MultiSourceChartWidgetVisualizationSettingsTilesSettingsSortField =
   | "SORT_FIELD_UNSPECIFIED"
   | "VALUE"
-  | "TITLE";
+  | "TITLE"
+  | (string & {});
 export interface MultiSourceChartWidgetVisualizationSettingsTilesSettings {
   /** Sorting order. */
-  sortOrder?: SortOrder | (string & {}) | undefined;
+  sortOrder?: SortOrder | undefined;
   /** Field to sort by. */
-  sortField?:
-    | MultiSourceChartWidgetVisualizationSettingsTilesSettingsSortField
-    | (string & {})
-    | undefined;
+  sortField?: MultiSourceChartWidgetVisualizationSettingsTilesSettingsSortField | undefined;
   /** Show stat title. */
   showTitle?: boolean | undefined;
   /** Show stat value. */
@@ -856,16 +888,13 @@ export interface MultiSourceChartWidgetVisualizationSettingsTilesSettings {
 /** Visualization settings. */
 export interface MultiSourceChartWidgetVisualizationSettings {
   /** Visualization type. */
-  type?: MultiSourceChartWidgetVisualizationSettingsVisualizationType | (string & {}) | undefined;
+  type?: MultiSourceChartWidgetVisualizationSettingsVisualizationType | undefined;
   /** Normalize. */
   normalize?: boolean | undefined;
   /** Interpolate. */
-  interpolate?: MultiSourceChartWidgetVisualizationSettingsInterpolate | (string & {}) | undefined;
+  interpolate?: MultiSourceChartWidgetVisualizationSettingsInterpolate | undefined;
   /** Aggregation. */
-  aggregation?:
-    | MultiSourceChartWidgetVisualizationSettingsSeriesAggregation
-    | (string & {})
-    | undefined;
+  aggregation?: MultiSourceChartWidgetVisualizationSettingsSeriesAggregation | undefined;
   /** Color scheme settings. */
   colorSchemeSettings?: MultiSourceChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Heatmap settings. */
@@ -883,7 +912,7 @@ export interface MultiSourceChartWidgetVisualizationSettings {
   /** Settings for the categorical bar chart. */
   barChartSettings?: BarChartSettings | undefined;
   /** Fill of the area under a series. Defined for line series; for other visualization types the behaviour is not defined yet. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the renderer uses the default opacity for the selected fill. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Table visualization settings. */
@@ -894,50 +923,51 @@ export type MultiSourceChartWidgetSeriesOverridesSeriesVisualizationType =
   | "SERIES_VISUALIZATION_TYPE_LINE"
   | "SERIES_VISUALIZATION_TYPE_STACK"
   | "SERIES_VISUALIZATION_TYPE_COLUMN"
-  | "SERIES_VISUALIZATION_TYPE_POINTS";
+  | "SERIES_VISUALIZATION_TYPE_POINTS"
+  | (string & {});
 export type MultiSourceChartWidgetSeriesOverridesYaxisPosition =
   | "YAXIS_POSITION_UNSPECIFIED"
   | "YAXIS_POSITION_LEFT"
-  | "YAXIS_POSITION_RIGHT";
+  | "YAXIS_POSITION_RIGHT"
+  | (string & {});
 export type MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle =
   | "LINE_STYLE_UNSPECIFIED"
   | "LINE_STYLE_SOLID"
   | "LINE_STYLE_DASH"
-  | "LINE_STYLE_DOTS";
+  | "LINE_STYLE_DOTS"
+  | (string & {});
 export type MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType =
   | "LINE_HIDING_TYPE_UNSPECIFIED"
   | "LINE_HIDING_TYPE_HIDE_LEGEND"
   | "LINE_HIDING_TYPE_HIDE_TOOLTIP"
-  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE";
+  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE"
+  | (string & {});
 /** Visibility override settings for a line element. */
 export type MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings =
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_VISIBLE"
-  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN";
+  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN"
+  | (string & {});
 export interface MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Series name or empty. */
   name?: string | undefined;
   /** Series color or empty. */
   color?: string | undefined;
   /** Type. */
-  type?: MultiSourceChartWidgetSeriesOverridesSeriesVisualizationType | (string & {}) | undefined;
+  type?: MultiSourceChartWidgetSeriesOverridesSeriesVisualizationType | undefined;
   /** Stack name or empty. */
   stackName?: string | undefined;
   /** Stack grow down. */
   growDown?: boolean | undefined;
   /** Yaxis position. */
-  yaxisPosition?: MultiSourceChartWidgetSeriesOverridesYaxisPosition | (string & {}) | undefined;
+  yaxisPosition?: MultiSourceChartWidgetSeriesOverridesYaxisPosition | undefined;
   /** Line Border Width */
   lineWidth?: string | undefined;
   /** Linet style settings. */
-  lineStyle?:
-    | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle
-    | (string & {})
-    | undefined;
+  lineStyle?: MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | undefined;
   /** Line hiding settings. */
   lineHidingType?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType
-    | (string & {})
     | undefined;
   /** Hide line in legend. */
   lineHidingInLegend?: boolean | undefined;
@@ -948,30 +978,27 @@ export interface MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Line visibility in legend. Replaces line_hiding_in_legend. */
   lineVisibilityInLegend?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in tooltip. Replaces line_hiding_in_tooltip. */
   lineVisibilityInTooltip?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in chart. Replaces line_hiding_in_chart. */
   lineVisibilityInChart?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Fill for this series. FILL_UNSPECIFIED leaves the widget setting in force, any other value overrides it. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the widget setting remains in force. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Unit of the series values; for a table column matched by ColumnMatcher, the unit of the column values. UNIT_FORMAT_UNSPECIFIED leaves the widget setting in force. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Color scheme of the series. For a table column matched by ColumnMatcher, the color scheme of the column cells. If unset, the widget setting remains in force. */
   colorSchemeSettings?: MultiSourceChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Thresholds for the color scheme of the series. For a table column matched by ColumnMatcher, the thresholds of the column cells. If unset, the widget thresholds remain in force. */
   thresholds?: Thresholds | undefined;
   /** For a table column matched by ColumnMatcher, how the column cells show their values. CELL_DISPLAY_MODE_UNSPECIFIED leaves the widget setting in force. */
-  cellDisplayMode?: TableSettingsCellDisplayMode | (string & {}) | undefined;
+  cellDisplayMode?: TableSettingsCellDisplayMode | undefined;
 }
 export type MultiSourceChartWidgetQueryMatcher = ChartWidgetQueryMatcher;
 export type MultiSourceChartWidgetLineMatcher = ChartWidgetLineMatcher;
@@ -979,10 +1006,11 @@ export type MultiSourceChartWidgetRegExpMatcher = ChartWidgetRegExpMatcher;
 export type MultiSourceChartWidgetValuesType =
   | "VALUES_TYPE_UNSPECIFIED"
   | "VALUES_TYPE_ALL_ZEROS"
-  | "VALUES_TYPE_ALL_NULL";
+  | "VALUES_TYPE_ALL_NULL"
+  | (string & {});
 export interface MultiSourceChartWidgetValueMatcher {
   /** Value type. */
-  valueType?: MultiSourceChartWidgetValuesType | (string & {}) | undefined;
+  valueType?: MultiSourceChartWidgetValuesType | undefined;
 }
 /** Table columns, see TableSettings.columns. Of the override settings only name, unit_format, color_scheme_settings, thresholds and cell_display_mode apply: the column title, the unit of its values and the coloring of its cells. */
 export type MultiSourceChartWidgetColumnMatcher = ChartWidgetColumnMatcher;
@@ -1020,7 +1048,8 @@ export type MultiSourceChartWidgetFreezeDuration =
   | "FREEZE_DURATION_HOUR"
   | "FREEZE_DURATION_DAY"
   | "FREEZE_DURATION_WEEK"
-  | "FREEZE_DURATION_MONTH";
+  | "FREEZE_DURATION_MONTH"
+  | (string & {});
 export type MultiSourceChartWidgetRepeatSettings = ChartWidgetRepeatSettings;
 /** Multi-source chart widget. */
 export interface MultiSourceChartWidget {
@@ -1043,7 +1072,7 @@ export interface MultiSourceChartWidget {
   /** Enable legend under chart. */
   displayLegend?: boolean | undefined;
   /** Fixed time interval for chart. */
-  freeze?: MultiSourceChartWidgetFreezeDuration | (string & {}) | undefined;
+  freeze?: MultiSourceChartWidgetFreezeDuration | undefined;
   /** Setting for repeat panel / repeat row */
   repeat?: ChartWidgetRepeatSettings | undefined;
   /** Threshold settings */
@@ -1147,14 +1176,14 @@ export interface IntegerParameter {
   /** Default value. */
   defaultValue?: string | undefined;
   /** Parameter unit. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
 }
 /** Double parameter. */
 export interface DoubleParameter {
   /** Default value. */
   defaultValue?: number | undefined;
   /** Parameter unit. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
 }
 /** Text multiple values parameter. */
 export interface TextValuesParameter {
@@ -1757,20 +1786,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1785,32 +1814,32 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          x: S.optional(S.String),
-          y: S.optional(S.String),
-          w: S.optional(S.String),
-          h: S.optional(S.String),
+          x: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          y: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          w: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          h: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WidgetLayoutPosition" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
+          text: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TextWidget" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
-          size: S.optional(S.String),
+          text: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("TITLE_SIZE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "TitleWidget" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          textMode: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          textMode: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ChartWidgetQueriesTarget" });
     case 5:
@@ -1821,14 +1850,18 @@ function __c2(j: number): any {
           maxPoints: S.optional(S.String),
           gridInterval: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          gridAggregation: S.optional(S.String),
-          gapFilling: S.optional(S.String),
+          gridAggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GRID_AGGREGATION_UNSPECIFIED"),
+          ),
+          gapFilling: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GAP_FILLING_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "Downsampling" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          targets: S.optional(__S(69, __c2, 5)),
+          targets: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           downsampling: S.optional(__S(70, __c2, 6)),
         }),
       ).annotate({ identifier: "ChartWidgetQueries" });
@@ -1839,10 +1872,10 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          greenValue: S.optional(S.String),
-          yellowValue: S.optional(S.String),
-          redValue: S.optional(S.String),
-          violetValue: S.optional(S.String),
+          greenValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          yellowValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          redValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          violetValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({
         identifier: "ChartWidgetVisualizationSettingsColorSchemeSettingsGradientColorScheme",
@@ -1850,7 +1883,9 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          aggregation: S.optional(S.String),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({
         identifier: "ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorScheme",
@@ -1858,7 +1893,7 @@ function __c2(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(S.String),
+          color: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({
         identifier: "ChartWidgetVisualizationSettingsColorSchemeSettingsConstantColorScheme",
@@ -1877,11 +1912,13 @@ function __c2(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          title: S.optional(S.String),
-          min: S.optional(S.String),
-          max: S.optional(S.String),
-          unitFormat: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("YAXIS_TYPE_UNSPECIFIED")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          min: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          max: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
           precision: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChartWidgetVisualizationSettingsYaxis" });
@@ -1895,26 +1932,34 @@ function __c2(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.String),
-          sortField: S.optional(S.String),
-          showTitle: S.optional(S.Boolean),
-          showValue: S.optional(S.Boolean),
-          showSparkline: S.optional(S.Boolean),
+          sortOrder: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_ORDER_UNSPECIFIED")),
+          sortField: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_FIELD_UNSPECIFIED")),
+          showTitle: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          showValue: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          showSparkline: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ChartWidgetVisualizationSettingsTilesSettings" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
-          bar: S.optional(S.String),
-          orientation: S.optional(S.String),
-          stacking: S.optional(S.String),
-          showValues: S.optional(S.String),
+          category: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          bar: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          orientation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("ORIENTATION_UNSPECIFIED"),
+          ),
+          stacking: S.optional(S.String).pipe(S.withDecodingDefaultKey("STACKING_UNSPECIFIED")),
+          showValues: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SHOW_VALUES_UNSPECIFIED"),
+          ),
           barWidth: S.optional(S.Number),
           labelRotation: S.optional(S.String),
-          labelSpacing: S.optional(S.String),
-          sort: S.optional(S.String),
-          aggregation: S.optional(S.String),
+          labelSpacing: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LABEL_SPACING_UNSPECIFIED"),
+          ),
+          sort: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_UNSPECIFIED")),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "BarChartSettings" });
     case 17:
@@ -1922,8 +1967,10 @@ function __c2(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          aggregation: S.optional(S.String),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "TableSettingsValueColumn" });
     case 19:
@@ -1939,7 +1986,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           column: S.optional(__S(83, __c2, 19)),
-          direction: S.optional(S.String),
+          direction: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_ORDER_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "TableSettingsSort" });
     case 22:
@@ -1949,35 +1996,45 @@ function __c2(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          valueColumns: S.optional(__S(81, __c2, 17)),
-          columns: S.optional(__S(84, __c2, 20)),
-          sorts: S.optional(__S(86, __c2, 22)),
-          hideHeader: S.optional(S.Boolean),
-          freezeHeader: S.optional(S.Boolean),
-          showFooter: S.optional(S.Boolean),
-          footerAggregations: S.optional(__S(81, __c2, 17)),
-          freezeFooter: S.optional(S.Boolean),
-          cellDisplayMode: S.optional(S.String),
-          groupBy: S.optional(__S(87, __c2, 23)),
-          crossSeriesAggregation: S.optional(S.String),
+          valueColumns: S.optional(__S(81, __c2, 17)).pipe(S.withDecodingDefaultKey([])),
+          columns: S.optional(__S(84, __c2, 20)).pipe(S.withDecodingDefaultKey([])),
+          sorts: S.optional(__S(86, __c2, 22)).pipe(S.withDecodingDefaultKey([])),
+          hideHeader: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          freezeHeader: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          showFooter: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          footerAggregations: S.optional(__S(81, __c2, 17)).pipe(S.withDecodingDefaultKey([])),
+          freezeFooter: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          cellDisplayMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CELL_DISPLAY_MODE_UNSPECIFIED"),
+          ),
+          groupBy: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          crossSeriesAggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "TableSettings" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          normalize: S.optional(S.Boolean),
-          interpolate: S.optional(S.String),
-          aggregation: S.optional(S.String),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("VISUALIZATION_TYPE_UNSPECIFIED"),
+          ),
+          normalize: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          interpolate: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INTERPOLATE_UNSPECIFIED"),
+          ),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SERIES_AGGREGATION_UNSPECIFIED"),
+          ),
           colorSchemeSettings: S.optional(__S(76, __c2, 12)),
           heatmapSettings: S.optional(__S(73, __c2, 9)),
           yaxisSettings: S.optional(__S(78, __c2, 14)),
-          title: S.optional(S.String),
-          showLabels: S.optional(S.Boolean),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          showLabels: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           tilesSettings: S.optional(__S(79, __c2, 15)),
-          hidePartialData: S.optional(S.Boolean),
+          hidePartialData: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           barChartSettings: S.optional(__S(80, __c2, 16)),
-          fill: S.optional(S.String),
+          fill: S.optional(S.String).pipe(S.withDecodingDefaultKey("FILL_UNSPECIFIED")),
           fillOpacity: S.optional(S.String),
           tableSettings: S.optional(__S(88, __c2, 24)),
         }),
@@ -1985,7 +2042,7 @@ function __c2(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(S.String),
+          color: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ThresholdsItem" });
@@ -1994,46 +2051,62 @@ function __c2(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(91, __c2, 27)),
-          showMode: S.optional(S.String),
+          items: S.optional(__S(91, __c2, 27)).pipe(S.withDecodingDefaultKey([])),
+          showMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("SHOW_MODE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Thresholds" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          color: S.optional(S.String),
-          type: S.optional(S.String),
-          stackName: S.optional(S.String),
-          growDown: S.optional(S.Boolean),
-          yaxisPosition: S.optional(S.String),
-          lineWidth: S.optional(S.String),
-          lineStyle: S.optional(S.String),
-          lineHidingType: S.optional(S.String),
-          lineHidingInLegend: S.optional(S.Boolean),
-          lineHidingInTooltip: S.optional(S.Boolean),
-          lineHidingInChart: S.optional(S.Boolean),
-          lineVisibilityInLegend: S.optional(S.String),
-          lineVisibilityInTooltip: S.optional(S.String),
-          lineVisibilityInChart: S.optional(S.String),
-          fill: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          color: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SERIES_VISUALIZATION_TYPE_UNSPECIFIED"),
+          ),
+          stackName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          growDown: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          yaxisPosition: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("YAXIS_POSITION_UNSPECIFIED"),
+          ),
+          lineWidth: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          lineStyle: S.optional(S.String).pipe(S.withDecodingDefaultKey("LINE_STYLE_UNSPECIFIED")),
+          lineHidingType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_HIDING_TYPE_UNSPECIFIED"),
+          ),
+          lineHidingInLegend: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          lineHidingInTooltip: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          lineHidingInChart: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          lineVisibilityInLegend: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"),
+          ),
+          lineVisibilityInTooltip: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"),
+          ),
+          lineVisibilityInChart: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"),
+          ),
+          fill: S.optional(S.String).pipe(S.withDecodingDefaultKey("FILL_UNSPECIFIED")),
           fillOpacity: S.optional(S.String),
-          unitFormat: S.optional(S.String),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
           colorSchemeSettings: S.optional(__S(76, __c2, 12)),
           thresholds: S.optional(__S(92, __c2, 28)),
-          cellDisplayMode: S.optional(S.String),
+          cellDisplayMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CELL_DISPLAY_MODE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "ChartWidgetSeriesOverridesSeriesOverrideSettings" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(87, __c2, 23)),
+          names: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetQueryMatcher" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          lineIds: S.optional(__S(87, __c2, 23)),
+          lineIds: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetLineMatcher" });
   }
@@ -2043,19 +2116,19 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regExp: S.optional(S.String),
+          regExp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ChartWidgetRegExpMatcher" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          valueType: S.optional(S.String),
+          valueType: S.optional(S.String).pipe(S.withDecodingDefaultKey("VALUES_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "ChartWidgetValueMatcher" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(84, __c2, 20)),
+          columns: S.optional(__S(84, __c2, 20)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetColumnMatcher" });
     case 3:
@@ -2074,7 +2147,7 @@ function __c3(j: number): any {
           name: S.optional(S.String),
           targetIndex: S.optional(S.String),
           settings: S.optional(__S(93, __c2, 29)),
-          overrideName: S.optional(S.String),
+          overrideName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           matcher: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "ChartWidgetSeriesOverrides" });
@@ -2083,29 +2156,31 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          positive: S.optional(S.Boolean),
-          names: S.optional(__S(87, __c2, 23)),
+          positive: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          names: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetNameHidingSettings" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          repeatBy: S.optional(__S(87, __c2, 23)),
-          maxChartsInRow: S.optional(S.String),
+          repeatBy: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          maxChartsInRow: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ChartWidgetRepeatSettings" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           queries: S.optional(__S(71, __c2, 7)),
           visualizationSettings: S.optional(__S(89, __c2, 25)),
-          seriesOverrides: S.optional(__S(101, __c3, 5)),
+          seriesOverrides: S.optional(__S(101, __c3, 5)).pipe(S.withDecodingDefaultKey([])),
           nameHidingSettings: S.optional(__S(102, __c3, 6)),
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-          displayLegend: S.optional(S.Boolean),
-          freeze: S.optional(S.String),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          displayLegend: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          freeze: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FREEZE_DURATION_UNSPECIFIED"),
+          ),
           repeat: S.optional(__S(103, __c3, 7)),
           thresholds: S.optional(__S(92, __c2, 28)),
         }),
@@ -2113,23 +2188,23 @@ function __c3(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
-          query: S.optional(S.String),
-          textMode: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          dataSourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          textMode: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetTargetMonitoringTarget" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
-          workspaceId: S.optional(S.String),
-          query: S.optional(S.String),
-          textMode: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          step: S.optional(S.String),
+          dataSourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          workspaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          textMode: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          step: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetTargetPrometheusTarget" });
     case 11:
@@ -2144,15 +2219,15 @@ function __c3(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           downsampling: S.optional(__S(70, __c2, 6)),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetDataSourceMonitoringDataSource" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          step: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          step: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetDataSourcePrometheusDataSource" });
     case 15:
@@ -2167,16 +2242,18 @@ function __c3(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          targets: S.optional(__S(108, __c3, 12)),
-          dataSources: S.optional(__S(112, __c3, 16)),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          targets: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          dataSources: S.optional(__S(112, __c3, 16)).pipe(S.withDecodingDefaultKey([])),
           visualizationSettings: S.optional(__S(89, __c2, 25)),
-          seriesOverrides: S.optional(__S(101, __c3, 5)),
+          seriesOverrides: S.optional(__S(101, __c3, 5)).pipe(S.withDecodingDefaultKey([])),
           nameHidingSettings: S.optional(__S(102, __c3, 6)),
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-          displayLegend: S.optional(S.Boolean),
-          freeze: S.optional(S.String),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          displayLegend: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          freeze: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FREEZE_DURATION_UNSPECIFIED"),
+          ),
           repeat: S.optional(__S(103, __c3, 7)),
           thresholds: S.optional(__S(92, __c2, 28)),
         }),
@@ -2186,16 +2263,16 @@ function __c3(j: number): any {
         S.Struct({
           projectId: S.optional(S.String),
           folderId: S.optional(S.String),
-          dashboardName: S.optional(S.String),
-          applyTimeRange: S.optional(S.Boolean),
-          parameters: S.optional(__S(64, __c2, 0)),
+          dashboardName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          applyTimeRange: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          parameters: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LinkDashboard" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          openInNewTab: S.optional(S.Boolean),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          openInNewTab: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           url: S.optional(S.String),
           dashboard: S.optional(__S(114, __c3, 18)),
         }),
@@ -2203,8 +2280,8 @@ function __c3(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          items: S.optional(S.suspend(() => __S(118, __c3, 22))),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          items: S.optional(S.suspend(() => __S(118, __c3, 22))).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "LinkItemLinkGroup" });
     case 21:
@@ -2219,8 +2296,8 @@ function __c3(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          links: S.optional(__S(118, __c3, 22)),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          links: S.optional(__S(118, __c3, 22)).pipe(S.withDecodingDefaultKey([])),
           position: S.optional(__S(65, __c2, 1)),
           text: S.optional(__S(66, __c2, 2)),
           title: S.optional(__S(67, __c2, 3)),
@@ -2233,16 +2310,16 @@ function __c3(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          repeatBy: S.optional(__S(87, __c2, 23)),
+          repeatBy: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GroupWidgetRepeatSettings" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          title: S.optional(S.String),
-          collapsed: S.optional(S.Boolean),
-          widgets: S.optional(__S(120, __c3, 24)),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collapsed: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          widgets: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
           repeatSettings: S.optional(__S(121, __c3, 25)),
         }),
       ).annotate({ identifier: "GroupWidget" });
@@ -2255,7 +2332,7 @@ function __c3(j: number): any {
           chart: S.optional(__S(104, __c3, 8)),
           multiSourceChart: S.optional(__S(113, __c3, 17)),
           group: S.optional(__S(122, __c3, 26)),
-          links: S.optional(__S(118, __c3, 22)),
+          links: S.optional(__S(118, __c3, 22)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Widget" });
     case 28:
@@ -2264,24 +2341,24 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          selectors: S.optional(S.String),
-          labelKey: S.optional(S.String),
-          multiselectable: S.optional(S.Boolean),
-          defaultValues: S.optional(__S(87, __c2, 23)),
+          selectors: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          labelKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          multiselectable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "LabelValuesParameter" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(87, __c2, 23)),
-          multiselectable: S.optional(S.Boolean),
-          defaultValues: S.optional(__S(87, __c2, 23)),
+          values: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          multiselectable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CustomParameter" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.String),
+          defaultValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TextParameter" });
   }
@@ -2291,21 +2368,25 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.String),
-          unitFormat: S.optional(S.String),
+          defaultValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "IntegerParameter" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.Number),
-          unitFormat: S.optional(S.String),
+          defaultValue: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "DoubleParameter" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultValues: S.optional(__S(87, __c2, 23)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TextValuesParameter" });
     case 3:
@@ -2313,14 +2394,14 @@ function __c4(j: number): any {
         S.Struct({
           projectId: S.optional(S.String),
           folderId: S.optional(S.String),
-          defaultWorkspaceId: S.optional(S.String),
+          defaultWorkspaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "WorkspaceParameter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          key: S.optional(S.String),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "QueryParameterCustomItem" });
     case 5:
@@ -2328,8 +2409,8 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          find: S.optional(S.String),
-          replace: S.optional(S.String),
+          find: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          replace: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RelabelItem" });
     case 7:
@@ -2337,26 +2418,26 @@ function __c4(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          selectors: S.optional(S.String),
-          labelKey: S.optional(S.String),
+          projectId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          selectors: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          labelKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MonitoringQuerySource" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(__S(87, __c2, 23)),
-          labelKey: S.optional(S.String),
-          workspaceId: S.optional(S.String),
+          match: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          labelKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          workspaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PrometheusQuerySource" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          multiselectable: S.optional(S.Boolean),
-          defaultValues: S.optional(__S(87, __c2, 23)),
-          customItems: S.optional(__S(133, __c4, 5)),
-          relabelItems: S.optional(__S(135, __c4, 7)),
+          multiselectable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          customItems: S.optional(__S(133, __c4, 5)).pipe(S.withDecodingDefaultKey([])),
+          relabelItems: S.optional(__S(135, __c4, 7)).pipe(S.withDecodingDefaultKey([])),
           monitoring: S.optional(__S(136, __c4, 8)),
           prometheus: S.optional(__S(137, __c4, 9)),
         }),
@@ -2364,8 +2445,8 @@ function __c4(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          title: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           labelValues: S.optional(__S(125, __c3, 29)),
           custom: S.optional(__S(126, __c3, 30)),
           text: S.optional(__S(127, __c3, 31)),
@@ -2374,9 +2455,9 @@ function __c4(j: number): any {
           textValues: S.optional(__S(130, __c4, 2)),
           workspaceParameter: S.optional(__S(131, __c4, 3)),
           query: S.optional(__S(138, __c4, 10)),
-          hidden: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          grouped: S.optional(S.Boolean),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          grouped: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Parameter" });
     case 12:
@@ -2384,21 +2465,21 @@ function __c4(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(140, __c4, 12)),
-          selectors: S.optional(S.String),
+          parameters: S.optional(__S(140, __c4, 12)).pipe(S.withDecodingDefaultKey([])),
+          selectors: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Parametrization" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          period: S.optional(S.String),
+          period: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           refreshInterval: S.optional(S.String),
         }),
       ).annotate({ identifier: "Timeline" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          serviceId: S.optional(S.String),
+          serviceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "InfraPresetValue" });
     case 16:
@@ -2406,8 +2487,8 @@ function __c4(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          parameterName: S.optional(S.String),
-          value: S.optional(__S(87, __c2, 23)),
+          parameterName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ParameterPresetValue" });
     case 18:
@@ -2415,7 +2496,7 @@ function __c4(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LogsOverlayPresetValue" });
     case 20:
@@ -2423,13 +2504,13 @@ function __c4(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          infraValues: S.optional(__S(144, __c4, 16)),
-          infraValuesExist: S.optional(S.Boolean),
-          parameterValues: S.optional(__S(146, __c4, 18)),
-          parameterValuesExist: S.optional(S.Boolean),
-          logsOverlayValues: S.optional(__S(148, __c4, 20)),
-          logsOverlayValuesExist: S.optional(S.Boolean),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          infraValues: S.optional(__S(144, __c4, 16)).pipe(S.withDecodingDefaultKey([])),
+          infraValuesExist: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          parameterValues: S.optional(__S(146, __c4, 18)).pipe(S.withDecodingDefaultKey([])),
+          parameterValuesExist: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          logsOverlayValues: S.optional(__S(148, __c4, 20)).pipe(S.withDecodingDefaultKey([])),
+          logsOverlayValuesExist: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "PresetItem" });
     case 22:
@@ -2437,7 +2518,7 @@ function __c4(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          visible: S.optional(S.Boolean),
+          visible: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "AnnotationsSettings" });
   }
@@ -2482,25 +2563,25 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           folderId: S.optional(S.String),
           createdAt: S.optional(S.String),
           modifiedAt: S.optional(S.String),
-          createdBy: S.String,
-          modifiedBy: S.String,
-          name: S.String,
-          description: S.String,
-          labels: __S(64, __c2, 0),
-          title: S.String,
-          widgets: __S(124, __c3, 28),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          modifiedBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          widgets: __S(124, __c3, 28).pipe(S.withDecodingDefaultKey([])),
           parametrization: S.optional(__S(141, __c4, 13)),
-          etag: S.String,
-          managedBy: S.String,
-          managedLink: S.String,
+          etag: S.String.pipe(S.withDecodingDefaultKey("")),
+          managedBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          managedLink: S.String.pipe(S.withDecodingDefaultKey("")),
           timeline: S.optional(__S(142, __c4, 14)),
-          links: __S(118, __c3, 22),
-          presetItems: __S(150, __c4, 22),
-          defaultPresetTitle: S.String,
+          links: __S(118, __c3, 22).pipe(S.withDecodingDefaultKey([])),
+          presetItems: __S(150, __c4, 22).pipe(S.withDecodingDefaultKey([])),
+          defaultPresetTitle: S.String.pipe(S.withDecodingDefaultKey("")),
           annotationsSettings: S.optional(__S(151, __c4, 23)),
         }),
       ).annotate({ identifier: "GetDashboardResponse" });
@@ -2531,8 +2612,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dashboards: __S(257, __c8, 1),
-          nextPageToken: S.String,
+          dashboards: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDashboardsResponse" });
   }
@@ -2559,8 +2640,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(289, __c9, 1),
-          nextPageToken: S.String,
+          operations: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

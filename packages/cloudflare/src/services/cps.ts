@@ -28,16 +28,16 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface GetRequest {}
+export interface GetCpsRequest {}
 /** Email verification status for the user. */
-export interface GetResponseEmail {
+export interface GetCpsResponseEmail {
   /** True when delivery attempts to this email address fail permanently. */
   hardBounce?: boolean | null | undefined;
   /** True when the user verifies their email address. */
   verified?: boolean | null | undefined;
 }
 /** The user's preferred language locale for communications. */
-export type GetResponseLanguageLocale =
+export type GetCpsResponseLanguageLocale =
   | "en-US"
   | "es-ES"
   | "de-DE"
@@ -49,7 +49,7 @@ export type GetResponseLanguageLocale =
   | "zh-CN"
   | "zh-TW";
 /** A single communication preference subscription state. */
-export interface CpsCustomerPreference {
+export interface CustomerPreference {
   /** When this preference first appeared. */
   createdOn?: string | null | undefined;
   /** Whether the user subscribes to this communication type. */
@@ -58,21 +58,21 @@ export interface CpsCustomerPreference {
   updatedOn?: string | null | undefined;
 }
 /** Preference keys mapped to subscription states. Keys use human-readable slugs (e.g. "product_news", "marketing"). */
-export type GetResponsePreferencesMap = { [key: string]: CpsCustomerPreference | undefined };
-export interface GetResponse {
+export type GetCpsResponsePreferences = { [key: string]: CustomerPreference | undefined };
+export interface GetCpsResponse {
   /** Timestamp of the most recently created preference. */
   createdOn: string;
   /** Email verification status for the user. */
-  email: GetResponseEmail;
+  email: GetCpsResponseEmail;
   /** The user's preferred language locale for communications. */
-  languageLocale: GetResponseLanguageLocale;
+  languageLocale: GetCpsResponseLanguageLocale;
   /** Preference keys mapped to subscription states. Keys use human-readable slugs (e.g. "product_news", "marketing"). */
-  preferences: GetResponsePreferencesMap;
+  preferences: GetCpsResponsePreferences;
   /** Timestamp of the most recently updated preference. */
   updatedOn: string;
 }
 /** The user's preferred language locale for communications. If omitted, the language locale does not change. */
-export type UpdateRequestLanguageLocale =
+export type UpdateCpsRequestLanguageLocale =
   | "en-US"
   | "es-ES"
   | "de-DE"
@@ -83,24 +83,22 @@ export type UpdateRequestLanguageLocale =
   | "pt-BR"
   | "zh-CN"
   | "zh-TW";
-export interface UpdateRequestPreferencesValue {
+export interface UpdateCpsRequestPreference {
   /** Whether to subscribe or unsubscribe from this communication type. */
   subscribed: boolean;
 }
 /** Preference keys mapped to subscription states to update. Only the preferences in this map change; others remain unchanged. */
-export type UpdateRequestPreferencesMap = {
-  [key: string]: UpdateRequestPreferencesValue | undefined;
-};
-export interface UpdateRequest {
+export type UpdateCpsRequestPreferences = { [key: string]: UpdateCpsRequestPreference | undefined };
+export interface UpdateCpsRequest {
   /** The user's preferred language locale for communications. If omitted, the language locale does not change. */
-  languageLocale?: UpdateRequestLanguageLocale | (string & {}) | undefined;
+  languageLocale?: UpdateCpsRequestLanguageLocale | (string & {}) | undefined;
   /** Preference keys mapped to subscription states to update. Only the preferences in this map change; others remain unchanged. */
-  preferences?: UpdateRequestPreferencesMap | undefined;
+  preferences?: UpdateCpsRequestPreferences | undefined;
 }
 /** Email verification status for the user. */
-export type UpdateResponseEmail = GetResponseEmail;
+export type UpdateCpsResponseEmail = GetCpsResponseEmail;
 /** The user's preferred language locale for communications. */
-export type UpdateResponseLanguageLocale =
+export type UpdateCpsResponseLanguageLocale =
   | "en-US"
   | "es-ES"
   | "de-DE"
@@ -112,49 +110,53 @@ export type UpdateResponseLanguageLocale =
   | "zh-CN"
   | "zh-TW";
 /** Preference keys mapped to subscription states. Keys use human-readable slugs (e.g. "product_news", "marketing"). */
-export type UpdateResponsePreferencesMap = { [key: string]: CpsCustomerPreference | undefined };
-export interface UpdateResponse {
+export type UpdateCpsResponsePreferences = { [key: string]: CustomerPreference | undefined };
+export interface UpdateCpsResponse {
   /** Timestamp of the most recently created preference. */
   createdOn: string;
   /** Email verification status for the user. */
-  email: GetResponseEmail;
+  email: GetCpsResponseEmail;
   /** The user's preferred language locale for communications. */
-  languageLocale: UpdateResponseLanguageLocale;
+  languageLocale: UpdateCpsResponseLanguageLocale;
   /** Preference keys mapped to subscription states. Keys use human-readable slugs (e.g. "product_news", "marketing"). */
-  preferences: UpdateResponsePreferencesMap;
+  preferences: UpdateCpsResponsePreferences;
   /** Timestamp of the most recently updated preference. */
   updatedOn: string;
 }
-export type GetError = CloudflareOpError;
+export type GetCpsError = CloudflareOpError;
 /** Get communication preferences Retrieve the communication preferences for the authenticated user, including email verification status, marketing subscription opt-in/opt-out state, and language locale. Callers authenticate with standard Cloudflare API tokens or keys. */
-export const get: API.OperationMethod<GetRequest, GetResponse, GetError, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(0, __c0, 0) as any as S.Schema<GetRequest>,
-    output: __S(7, __c1, 3) as any as S.Schema<GetResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Get",
-  }));
-
-export type UpdateError = CloudflareOpError;
-/** Update communication preferences Set one or more communication preferences for the authenticated user. Supply a map of preference keys to subscription states, and an optional language locale. This endpoint does not modify email verification settings. Callers authenticate with standard Cloudflare API tokens or keys. */
-export const update: API.OperationMethod<
-  UpdateRequest,
-  UpdateResponse,
-  UpdateError,
+export const getCps: API.OperationMethod<
+  GetCpsRequest,
+  GetCpsResponse,
+  GetCpsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10, __c2, 2) as any as S.Schema<UpdateRequest>,
-  output: __S(7, __c1, 3) as any as S.Schema<UpdateResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetCpsRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<GetCpsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Update",
+  span: "GetCps",
+}));
+
+export type UpdateCpsError = CloudflareOpError;
+/** Update communication preferences Set one or more communication preferences for the authenticated user. Supply a map of preference keys to subscription states, and an optional language locale. This endpoint does not modify email verification settings. Callers authenticate with standard Cloudflare API tokens or keys. */
+export const updateCps: API.OperationMethod<
+  UpdateCpsRequest,
+  UpdateCpsResponse,
+  UpdateCpsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(10, __c2, 2) as any as S.Schema<UpdateCpsRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<UpdateCpsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateCps",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -165,7 +167,7 @@ function __c0(j: number): any {
         S.Struct({}).pipe(
           T.Http({ method: "GET", uri: "/user/communication_preferences", code: 200 }),
         ),
-      ).annotate({ identifier: "GetRequest" });
+      ).annotate({ identifier: "GetCpsRequest" });
   }
 }
 function __c1(j: number): any {
@@ -176,7 +178,7 @@ function __c1(j: number): any {
           hardBounce: S.optional(S.NullOr(S.Boolean).pipe(T.Body("hard_bounce"))),
           verified: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "GetResponseEmail" });
+      ).annotate({ identifier: "GetCpsResponseEmail" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -184,7 +186,7 @@ function __c1(j: number): any {
           subscribed: S.Boolean,
           updatedOn: S.optional(S.NullOr(S.String).pipe(T.Body("updated_on"))),
         }),
-      ).annotate({ identifier: "CpsCustomerPreference" });
+      ).annotate({ identifier: "CustomerPreference" });
     case 2:
       return S.Record(S.String, __S(5, __c1, 1));
     case 3:
@@ -196,7 +198,7 @@ function __c1(j: number): any {
           preferences: __S(6, __c1, 2),
           updatedOn: S.String.pipe(T.Body("updated_on")),
         }),
-      ).annotate({ identifier: "GetResponse" });
+      ).annotate({ identifier: "GetCpsResponse" });
   }
 }
 function __c2(j: number): any {
@@ -206,7 +208,7 @@ function __c2(j: number): any {
         S.Struct({
           subscribed: S.Boolean,
         }),
-      ).annotate({ identifier: "UpdateRequestPreferencesValue" });
+      ).annotate({ identifier: "UpdateCpsRequestPreference" });
     case 1:
       return S.Record(S.String, __S(8, __c2, 0));
     case 2:
@@ -215,7 +217,7 @@ function __c2(j: number): any {
           languageLocale: S.optional(S.String.pipe(T.Body("language-locale"))),
           preferences: S.optional(__S(9, __c2, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/user/communication_preferences", code: 200 })),
-      ).annotate({ identifier: "UpdateRequest" });
+      ).annotate({ identifier: "UpdateCpsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

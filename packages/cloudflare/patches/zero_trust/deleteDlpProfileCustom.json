@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DlpProfilesCustomDelete with distilled cloudflare/zero-trust deleteDlpProfileCustom",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteDlpProfileCustom/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteDlpProfileCustomRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteDlpProfileCustom/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteDlpProfileCustomResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteDlpProfileCustom/errors",
       "value": [

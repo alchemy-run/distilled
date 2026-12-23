@@ -25,7 +25,6 @@
  */
 
 import { Crypto, hex } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
 import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
@@ -34,6 +33,7 @@ import {
 } from "@distilled.cloud/core/webhooks";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import { BoatWebhookSignatureError } from "./errors.ts";
 
 /** How far from the clock a delivery's timestamp may be, in seconds. */
@@ -74,7 +74,7 @@ const fail = (message: string, cause?: unknown) =>
 export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySignature")(function* (
   options: VerifySignatureOptions,
 ) {
-  const secret = reveal(options.secret);
+  const secret = Redacted.value(options.secret);
   if (secret === "") return yield* fail("The webhook secret is empty");
   const { delivery, timestamp } = options.headers;
   const signature = (options.headers.signature ?? "").replace(/^v1=/, "").toLowerCase();

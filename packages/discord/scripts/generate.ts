@@ -32,7 +32,7 @@ import {
 import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-/** Stamped by patches/discord/001-form-data-files.json — see that file. */
+/** Stamped by patches/discord/001-form-data-files.json — see that file and `memberTsType`. */
 const FORM_DATA_FILE_TRAIT = "com.distilled.discord#formDataFile";
 
 /** Discord's provider spec for the shared smithy→SDK compiler. */
@@ -61,25 +61,22 @@ const spec: SdkSpec = {
       pipe: "T.RawResponse()",
       rootPipe: "T.RawResponseRoot()",
     },
-    {
-      // Binary multipart members (sticker/attachment/target-user uploads).
-      trait: FORM_DATA_FILE_TRAIT,
-      binding: "file",
-      pipe: "T.FormDataFile()",
-      tsType: "File | Blob",
-    },
   ],
 
-  // Sensitive strings (OAuth access/refresh tokens, lobby + partner-SDK
-  // client secrets): the schema member carries T.SensitiveValue; the REST
-  // protocol delivers Redacted values and accepts string | Redacted on input.
+  // Sensitive strings (OAuth access/refresh tokens, lobby + partner-SDK client
+  // secrets): the schema member carries T.SensitiveValue; the protocol wraps
+  // decoded values in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
+
+  // Binary multipart members (sticker/attachment/target-user uploads) stay
+  // plain body members typed `File | Blob`: the REST protocol sends a binary
+  // body member as a part named after the member (`file`), which is what
+  // Discord reads. `T.FormDataFile()` names the part after the file instead
+  // (Cloudflare's convention), and Discord answers 400 code 50046 "Invalid
+  // Asset" (observed live 2026-12-17 on POST /guilds/{guild_id}/stickers).
+  memberTsType: (m) => (FORM_DATA_FILE_TRAIT in m.traits ? "File | Blob" : undefined),
 
   // Discord's `oneOf`/`anyOf` schemas both mean "exactly one of these" (the
   // spec marks them `x-discord-union`) and the response carries only the

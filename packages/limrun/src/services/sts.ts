@@ -83,13 +83,13 @@ export interface ExchangeTokenRequest {
   /** Always `urn:ietf:params:oauth:token-type:jwt`. */
   subject_token_type: ExchangeTokenRequestSubjectTokenType | (string & {});
   /** The external OIDC JWT, without a `Bearer` prefix. */
-  subject_token: string | Redacted.Redacted<string>;
+  subject_token: Redacted.Redacted<string>;
   /** The federation binding ID (`binding_...`). It is a configuration identifier, not a secret, and differs from the `aud` claim inside the JWT. */
   audience: string;
 }
 export interface TokenExchangeResponse {
   /** The Limrun access token, sent as `Authorization: Bearer` on Limrun API requests. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Always `Bearer`. */
   token_type: string;
   /** The type of `access_token`. */

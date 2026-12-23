@@ -49,61 +49,420 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Only matches in this triage state. */
+export type AggregatePriorityIntelligenceMatchRequestTriageState =
+  | "new"
+  | "relevant"
+  | "not_relevant";
+export interface AggregatePriorityIntelligenceMatchRequest {
+  accountId: string;
+  priorityId: string;
+  /** Comma-separated fields to count: tags, attacker, attacker_country, target_industry, indicator, indicator_type. `indicator` is each event's primary indicator, the first one it was created with. */
+  aggregateBy: string;
+  /** Top values returned per field. */
+  limit?: number | undefined;
+  /** Only matches first matched at or after this ISO 8601 time. */
+  since?: string | undefined;
+  /** Only matches in this triage state. */
+  triageState?: AggregatePriorityIntelligenceMatchRequestTriageState | (string & {}) | undefined;
+  /** Include matches from the 30 days before activation. Defaults to true. */
+  includeBackfill?: boolean | undefined;
+}
+export interface AggregatePriorityIntelligenceMatchResponseAttackerBucket {
+  count: number;
+  value: string;
+}
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchResponseAttackerBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchResponseFieldsAttacker {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchResponseAttackerBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchResponseBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchResponseBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchResponseAttackerCountry {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchResponseBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchResponseIndicatorBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchResponseIndicatorBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchResponseFieldsIndicator {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchResponseIndicatorBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchFieldsIndicatorTypeBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchFieldsIndicatorTypeBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchResponseIndicatorType {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchFieldsIndicatorTypeBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchResponseFieldsTagsBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchResponseFieldsTagsBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchResponseFieldsTags {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchResponseFieldsTagsBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchFieldsTargetIndustryBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchTargetIndustryBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchResponseTargetIndustry {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchTargetIndustryBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+/** One entry per requested field. For `tags`, a match counts once for each of its tags, so tag counts can add up to more than `matches.counted`. */
+export interface AggregatePriorityIntelligenceMatchResponseFields {
+  attacker?: AggregatePriorityIntelligenceMatchResponseFieldsAttacker | null | undefined;
+  attackerCountry?: AggregatePriorityIntelligenceMatchResponseAttackerCountry | null | undefined;
+  indicator?: AggregatePriorityIntelligenceMatchResponseFieldsIndicator | null | undefined;
+  indicatorType?: AggregatePriorityIntelligenceMatchResponseIndicatorType | null | undefined;
+  tags?: AggregatePriorityIntelligenceMatchResponseFieldsTags | null | undefined;
+  targetIndustry?: AggregatePriorityIntelligenceMatchResponseTargetIndustry | null | undefined;
+}
+export interface AggregatePriorityIntelligenceMatchResponseMatches {
+  /** Matches whose fields are counted below. */
+  counted: number;
+  /** Matches whose event was already gone when its fields were copied; never counted. */
+  missing: number;
+  /** Matches whose fields are still being copied; not counted yet. */
+  pending: number;
+  /** Matches in readable datasets that pass the filters, like the feed's total_count. */
+  total: number;
+}
+export interface AggregatePriorityIntelligenceMatchResponse {
+  /** One entry per requested field. For `tags`, a match counts once for each of its tags, so tag counts can add up to more than `matches.counted`. */
+  fields: AggregatePriorityIntelligenceMatchResponseFields;
+  matches: AggregatePriorityIntelligenceMatchResponseMatches;
+}
+/** Only matches in this triage state. */
+export type AggregatePriorityIntelligenceMatchAllRequestTriageState =
+  | "new"
+  | "relevant"
+  | "not_relevant";
+export interface AggregatePriorityIntelligenceMatchAllRequest {
+  accountId: string;
+  /** Comma-separated fields to count: tags, attacker, attacker_country, target_industry, indicator, indicator_type. `indicator` is each event's primary indicator, the first one it was created with. */
+  aggregateBy: string;
+  /** Top values returned per field. */
+  limit?: number | undefined;
+  /** Only matches first matched at or after this ISO 8601 time. */
+  since?: string | undefined;
+  /** Only matches in this triage state. */
+  triageState?: AggregatePriorityIntelligenceMatchAllRequestTriageState | (string & {}) | undefined;
+  /** Include matches from the 30 days before activation. Defaults to true. */
+  includeBackfill?: boolean | undefined;
+}
+export interface AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker {
+  /** Distinct values across the listed priorities, each counted once. Null when a priority has more distinct values than can be merged. */
+  distinctValues: number | null;
+  distinctValuesTruncated: boolean;
+}
+export type AggregatePriorityIntelligenceMatchAllResponseAttackerCountry =
+  AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker;
+export type AggregatePriorityIntelligenceMatchAllResponseFieldsIndicator =
+  AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker;
+export type AggregatePriorityIntelligenceMatchAllResponseIndicatorType =
+  AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker;
+export type AggregatePriorityIntelligenceMatchAllResponseFieldsTags =
+  AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker;
+export type AggregatePriorityIntelligenceMatchAllResponseTargetIndustry =
+  AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker;
+export interface AggregatePriorityIntelligenceMatchAllResponseCombinedFields {
+  attacker?: AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker | null | undefined;
+  attackerCountry?: AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker | null | undefined;
+  indicator?: AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker | null | undefined;
+  indicatorType?: AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker | null | undefined;
+  tags?: AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker | null | undefined;
+  targetIndustry?: AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker | null | undefined;
+}
+export interface AggregatePriorityIntelligenceMatchAllResponseCombined {
+  fields: AggregatePriorityIntelligenceMatchAllResponseCombinedFields;
+  /** True when a priority could not be counted, so the distinct values leave out its matches. */
+  partial: boolean;
+}
+/** Set when this priority's matches could not be counted; it is left out of combined. */
+export type AggregatePriorityIntelligenceMatchAllResponsePriorityError = "unavailable";
+export type AggregatePriorityIntelligenceMatchAllResponseAttackerBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchAllResponseAttackerBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchAllResponseAttacker {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchAllResponseAttackerBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchAllResponseBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchAllResponseBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchAllFieldsAttackerCountry {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchAllResponseBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchAllResponseIndicatorBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchAllFieldsIndicatorBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchAllResponseIndicator {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchAllFieldsIndicatorBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchAllIndicatorTypeBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchAllIndicatorTypeBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchAllFieldsIndicatorType {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchAllIndicatorTypeBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchAllResponseTagsBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchAllResponseTagsBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchAllResponseTags {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchAllResponseTagsBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export type AggregatePriorityIntelligenceMatchAllTargetIndustryBucket =
+  AggregatePriorityIntelligenceMatchResponseAttackerBucket;
+/** Top values, most matches first; ties in ascending value order. */
+export type AggregatePriorityIntelligenceMatchAllTargetIndustryBuckets =
+  Array<AggregatePriorityIntelligenceMatchResponseAttackerBucket>;
+export interface AggregatePriorityIntelligenceMatchAllFieldsTargetIndustry {
+  /** Top values, most matches first; ties in ascending value order. */
+  buckets: AggregatePriorityIntelligenceMatchAllTargetIndustryBuckets;
+  /** Distinct values among counted matches. */
+  distinctValues: number;
+  /** Counted matches with no value for this field. */
+  withoutValue: number;
+}
+export interface AggregatePriorityIntelligenceMatchAllResponsePriorityFields {
+  attacker?: AggregatePriorityIntelligenceMatchAllResponseAttacker | null | undefined;
+  attackerCountry?: AggregatePriorityIntelligenceMatchAllFieldsAttackerCountry | null | undefined;
+  indicator?: AggregatePriorityIntelligenceMatchAllResponseIndicator | null | undefined;
+  indicatorType?: AggregatePriorityIntelligenceMatchAllFieldsIndicatorType | null | undefined;
+  tags?: AggregatePriorityIntelligenceMatchAllResponseTags | null | undefined;
+  targetIndustry?: AggregatePriorityIntelligenceMatchAllFieldsTargetIndustry | null | undefined;
+}
+export type AggregatePriorityIntelligenceMatchAllResponsePriorityMatches =
+  AggregatePriorityIntelligenceMatchResponseMatches;
+export interface AggregatePriorityIntelligenceMatchAllResponsePriority {
+  /** Set when this priority's matches could not be counted; it is left out of combined. */
+  error?: AggregatePriorityIntelligenceMatchAllResponsePriorityError | null | undefined;
+  fields?: AggregatePriorityIntelligenceMatchAllResponsePriorityFields | null | undefined;
+  id: string;
+  matches?: AggregatePriorityIntelligenceMatchResponseMatches | null | undefined;
+  pauseReason: string | null;
+  title: string | null;
+}
+/** Each active priority's own counts, newest priority first. Counts are never summed. */
+export type AggregatePriorityIntelligenceMatchAllResponsePriorities =
+  Array<AggregatePriorityIntelligenceMatchAllResponsePriority>;
+export interface AggregatePriorityIntelligenceMatchAllResponse {
+  combined: AggregatePriorityIntelligenceMatchAllResponseCombined;
+  /** Each active priority's own counts, newest priority first. Counts are never summed. */
+  priorities: AggregatePriorityIntelligenceMatchAllResponsePriorities;
+}
+export interface AggregateThreatSignalArticleRelevanceRequest {
+  accountId: string;
+  /** Include articles published at or after this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
+  publishedAfter?: string | undefined;
+  /** Include articles published at or before this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
+  publishedBefore?: string | undefined;
+  /** Filter by read state. Accepts true, false, 1, or 0; omit to include read and unread articles. */
+  read?: boolean | undefined;
+}
+/** Beta. Number of articles in each band, each counted once, in the band of its best score across the active PIRs. Not the sum of the per-PIR counts: an article can be relevant to several PIRs. Articles not scored against any active PIR are not counted. */
+export interface AggregateThreatSignalArticleRelevanceResponseArticles {
+  high: number;
+  low: number;
+  medium: number;
+}
+export interface AggregateThreatSignalArticleRelevanceResponseCombined {
+  /** Beta. Number of articles in each band, each counted once, in the band of its best score across the active PIRs. Not the sum of the per-PIR counts: an article can be relevant to several PIRs. Articles not scored against any active PIR are not counted. */
+  articles: AggregateThreatSignalArticleRelevanceResponseArticles;
+  /** Beta. How many of the articles counted in articles have stale scores, from before a change to the account's Priority Intelligence Requirements, organization profile, or the article's content. They are counted by those scores; see the article list's relevance_coverage. */
+  staleArticles: number;
+}
+/** Beta. Number of articles in each band of their score against this PIR. Articles not scored against it are not counted. */
+export type AggregateThreatSignalArticleRelevancePriorityArticles =
+  AggregateThreatSignalArticleRelevanceResponseArticles;
+export interface AggregateThreatSignalArticleRelevanceResponsePriority {
+  /** Beta. Number of articles in each band of their score against this PIR. Articles not scored against it are not counted. */
+  articles: AggregateThreatSignalArticleRelevanceResponseArticles;
+  /** Active Priority Intelligence Requirement ID. */
+  id: string;
+}
+/** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. */
+export type AggregateThreatSignalArticleRelevanceResponsePriorities =
+  Array<AggregateThreatSignalArticleRelevanceResponsePriority>;
+export interface AggregateThreatSignalArticleRelevanceResponse {
+  combined: AggregateThreatSignalArticleRelevanceResponseCombined;
+  /** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. */
+  priorities: AggregateThreatSignalArticleRelevanceResponsePriorities;
+}
+/** Beta. Count only articles at or above this relevance band: in articles, for any active Priority Intelligence Requirement, as the article list's min_relevance does without pir_id; in each priority, for that PIR. Excludes articles that have not been scored against an active PIR. */
+export type AggregateThreatSignalArticleSeverityRequestMinRelevance = "low" | "medium" | "high";
+export interface AggregateThreatSignalArticleSeverityRequest {
+  accountId: string;
+  /** Include articles published at or after this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
+  publishedAfter?: string | undefined;
+  /** Include articles published at or before this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
+  publishedBefore?: string | undefined;
+  /** Filter by read state. Accepts true, false, 1, or 0; omit to include read and unread articles. */
+  read?: boolean | undefined;
+  /** Beta. Active Priority Intelligence Requirement to count for. articles then counts only articles scored against it, min_relevance applies to its score, and priorities lists only it. Returns a 400 error unless the PIR is active. */
+  pirId?: string | undefined;
+  /** Beta. Count only articles at or above this relevance band: in articles, for any active Priority Intelligence Requirement, as the article list's min_relevance does without pir_id; in each priority, for that PIR. Excludes articles that have not been scored against an active PIR. */
+  minRelevance?:
+    | AggregateThreatSignalArticleSeverityRequestMinRelevance
+    | (string & {})
+    | undefined;
+}
+/** Beta. Number of articles in each severity band, the band reported as the article's severity. Articles without a severity are not counted, and every count is zero when the account has no active Priority Intelligence Requirements. */
+export interface AggregateThreatSignalArticleSeverityResponseArticles {
+  critical: number;
+  high: number;
+  informational: number;
+  low: number;
+  medium: number;
+}
+/** Beta. Number of articles scored against this PIR in each severity band. With min_relevance, only articles whose relevance to this PIR is at or above that band. Articles without a severity are not counted. */
+export type AggregateThreatSignalArticleSeverityResponsePriorityArticles =
+  AggregateThreatSignalArticleSeverityResponseArticles;
+export interface AggregateThreatSignalArticleSeverityResponsePriority {
+  /** Beta. Number of articles scored against this PIR in each severity band. With min_relevance, only articles whose relevance to this PIR is at or above that band. Articles without a severity are not counted. */
+  articles: AggregateThreatSignalArticleSeverityResponseArticles;
+  /** Active Priority Intelligence Requirement ID. */
+  id: string;
+}
+/** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. An article can count toward several PIRs, so these are not parts of articles. */
+export type AggregateThreatSignalArticleSeverityResponsePriorities =
+  Array<AggregateThreatSignalArticleSeverityResponsePriority>;
+export interface AggregateThreatSignalArticleSeverityResponse {
+  /** Beta. Number of articles in each severity band, the band reported as the article's severity. Articles without a severity are not counted, and every count is zero when the account has no active Priority Intelligence Requirements. */
+  articles: AggregateThreatSignalArticleSeverityResponseArticles;
+  /** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. An article can count toward several PIRs, so these are not parts of articles. */
+  priorities: AggregateThreatSignalArticleSeverityResponsePriorities;
+  /** Beta. How many of the articles counted in articles have stale scores, from before a change to the account's Priority Intelligence Requirements, organization profile, or the article's content. They are counted by those scores; see the article list's relevance_coverage. */
+  staleArticles: number;
+}
 /** `resolved.based_on` from the resolution the user reviewed. Required with `definition`; if the organization profile or topic has changed since, the save fails with 409 and must be resolved again. */
 export interface CreatePriorityIntelligenceRequestBasedOn {
   profileRevision: number;
   topicFingerprint: string | null;
 }
-export type CreatePriorityIntelligenceRequestDatasetScopeCase0Type = "default";
-export interface CreatePriorityIntelligenceRequestDatasetScopeCase0 {
-  type: CreatePriorityIntelligenceRequestDatasetScopeCase0Type;
+export type CreatePriorityIntelligenceRequestDatasetScopeDefaultType = "default";
+export interface CreatePriorityIntelligenceRequestDatasetScopeDefault {
+  type: CreatePriorityIntelligenceRequestDatasetScopeDefaultType;
 }
-export type CreatePriorityIntelligenceRequestDatasetScopeCase1DatasetIdsList = Array<string>;
-export type CreatePriorityIntelligenceRequestDatasetScopeCase1Type = "datasets";
-export interface CreatePriorityIntelligenceRequestDatasetScopeCase1 {
-  datasetIds: CreatePriorityIntelligenceRequestDatasetScopeCase1DatasetIdsList;
-  type: CreatePriorityIntelligenceRequestDatasetScopeCase1Type;
+export type CreatePriorityIntelligenceRequestDatasetScopeDatasetIds = Array<string>;
+export type CreatePriorityIntelligenceRequestDatasetScopeDatasetsType = "datasets";
+export interface CreatePriorityIntelligenceRequestDatasetScopeDatasets {
+  datasetIds: CreatePriorityIntelligenceRequestDatasetScopeDatasetIds;
+  type: CreatePriorityIntelligenceRequestDatasetScopeDatasetsType;
 }
 /** `default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. */
 export type CreatePriorityIntelligenceRequestDatasetScope =
-  | CreatePriorityIntelligenceRequestDatasetScopeCase0
-  | CreatePriorityIntelligenceRequestDatasetScopeCase1;
-export type CloudforceOneEventsPirRelevanceCriterionBand = "highly" | "somewhat" | "not";
-export interface CloudforceOneEventsPirRelevanceCriterion {
-  band: CloudforceOneEventsPirRelevanceCriterionBand | (string & {});
+  | CreatePriorityIntelligenceRequestDatasetScopeDefault
+  | CreatePriorityIntelligenceRequestDatasetScopeDatasets;
+export type PirRelevanceCriterionBand = "highly" | "somewhat" | "not";
+export interface PirRelevanceCriterion {
+  band: PirRelevanceCriterionBand | (string & {});
   id: string;
   text: string;
 }
-export type CloudforceOneEventsPirDefinitionCase0AdditionalCriteriaList =
-  Array<CloudforceOneEventsPirRelevanceCriterion>;
-export type CloudforceOneEventsPirDefinitionCase0CriterionSelectionsAddList = Array<string>;
-export type CloudforceOneEventsPirDefinitionCase0CriterionSelectionsRemoveList = Array<string>;
-export interface CloudforceOneEventsPirDefinitionCase0CriterionSelections {
-  add?: CloudforceOneEventsPirDefinitionCase0CriterionSelectionsAddList | undefined;
-  remove?: CloudforceOneEventsPirDefinitionCase0CriterionSelectionsRemoveList | undefined;
+export type PirDefinitionManagedAdditionalCriteria = Array<PirRelevanceCriterion>;
+export type PirDefinitionManagedCriterionSelectionsAdd = Array<string>;
+export type PirDefinitionManagedCriterionSelectionsRemove = Array<string>;
+export interface PirDefinitionManagedCriterionSelections {
+  add?: PirDefinitionManagedCriterionSelectionsAdd | undefined;
+  remove?: PirDefinitionManagedCriterionSelectionsRemove | undefined;
 }
 /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
-export type CloudforceOneEventsPirDefinitionCase0EventSource = "operational" | "analytics";
-export type CloudforceOneEventsPirDefinitionCase0Mode = "managed";
-export type CloudforceOneEventsPirDefinitionCase0QuestionCase0Mode = "inherit";
-export interface CloudforceOneEventsPirDefinitionCase0QuestionCase0 {
-  mode: CloudforceOneEventsPirDefinitionCase0QuestionCase0Mode;
+export type PirDefinitionManagedEventSource = "operational" | "analytics";
+export type PirDefinitionManagedMode = "managed";
+export type PirDefinitionManagedQuestionInheritMode = "inherit";
+export interface PirDefinitionManagedQuestionInherit {
+  mode: PirDefinitionManagedQuestionInheritMode;
 }
-export type CloudforceOneEventsPirDefinitionCase0QuestionCase1Mode = "replace";
-export interface CloudforceOneEventsPirDefinitionCase0QuestionCase1 {
-  mode: CloudforceOneEventsPirDefinitionCase0QuestionCase1Mode;
+export type PirDefinitionManagedQuestionReplaceMode = "replace";
+export interface PirDefinitionManagedQuestionReplace {
+  mode: PirDefinitionManagedQuestionReplaceMode;
   value: string;
 }
-export type CloudforceOneEventsPirDefinitionCase0Question =
-  | CloudforceOneEventsPirDefinitionCase0QuestionCase0
-  | CloudforceOneEventsPirDefinitionCase0QuestionCase1;
-export type CloudforceOneEventsPirDefinitionCase0SchemaVersion = 1;
-export type CloudforceOneEventsPirSelectionsActorTypesCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsActorTypesCase0 {
-  mode: CloudforceOneEventsPirSelectionsActorTypesCase0Mode;
+export type PirDefinitionManagedQuestion =
+  | PirDefinitionManagedQuestionInherit
+  | PirDefinitionManagedQuestionReplace;
+export type PirDefinitionManagedSchemaVersion = 1;
+export type PirSelectionsActorTypesInheritMode = "inherit";
+export interface PirSelectionsActorTypesInherit {
+  mode: PirSelectionsActorTypesInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsActorTypesCase1Mode = "replace";
-export type CloudforceOneEventsPirSelectionsActorTypesCase1ValueItem =
+export type PirSelectionsActorTypesReplaceMode = "replace";
+export type PirSelectionsActorTypesReplaceValueItem =
   | "nation-state"
   | "crime-syndicate"
   | "criminal"
@@ -115,64 +474,61 @@ export type CloudforceOneEventsPirSelectionsActorTypesCase1ValueItem =
   | "terrorist"
   | "competitor"
   | "sensationalist";
-export type CloudforceOneEventsPirSelectionsActorTypesCase1ValueList = Array<
-  CloudforceOneEventsPirSelectionsActorTypesCase1ValueItem | (string & {})
+export type PirSelectionsActorTypesReplaceValue = Array<
+  PirSelectionsActorTypesReplaceValueItem | (string & {})
 >;
-export interface CloudforceOneEventsPirSelectionsActorTypesCase1 {
-  mode: CloudforceOneEventsPirSelectionsActorTypesCase1Mode;
-  value: CloudforceOneEventsPirSelectionsActorTypesCase1ValueList;
+export interface PirSelectionsActorTypesReplace {
+  mode: PirSelectionsActorTypesReplaceMode;
+  value: PirSelectionsActorTypesReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsActorTypes =
-  | CloudforceOneEventsPirSelectionsActorTypesCase0
-  | CloudforceOneEventsPirSelectionsActorTypesCase1;
-export type CloudforceOneEventsPirSelectionsActorsAddList = Array<string>;
-export type CloudforceOneEventsPirSelectionsActorsRemoveList = Array<string>;
-export interface CloudforceOneEventsPirSelectionsActors {
-  add?: CloudforceOneEventsPirSelectionsActorsAddList | undefined;
-  remove?: CloudforceOneEventsPirSelectionsActorsRemoveList | undefined;
+export type PirSelectionsActorTypes =
+  | PirSelectionsActorTypesInherit
+  | PirSelectionsActorTypesReplace;
+export type PirSelectionsActorsAdd = Array<string>;
+export type PirSelectionsActorsRemove = Array<string>;
+export interface PirSelectionsActors {
+  add?: PirSelectionsActorsAdd | undefined;
+  remove?: PirSelectionsActorsRemove | undefined;
 }
-export type CloudforceOneEventsPirSelectionsAttributedCountriesList = Array<string>;
-export type CloudforceOneEventsPirSelectionsCountriesCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsCountriesCase0 {
-  mode: CloudforceOneEventsPirSelectionsCountriesCase0Mode;
+export type PirSelectionsAttributedCountries = Array<string>;
+export type PirSelectionsCountriesInheritMode = "inherit";
+export interface PirSelectionsCountriesInherit {
+  mode: PirSelectionsCountriesInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsCountriesCase1Mode = "replace";
-export type CloudforceOneEventsPirSelectionsCountriesCase1ValueList = Array<string>;
-export interface CloudforceOneEventsPirSelectionsCountriesCase1 {
-  mode: CloudforceOneEventsPirSelectionsCountriesCase1Mode;
-  value: CloudforceOneEventsPirSelectionsCountriesCase1ValueList;
+export type PirSelectionsCountriesReplaceMode = "replace";
+export type PirSelectionsCountriesReplaceValue = Array<string>;
+export interface PirSelectionsCountriesReplace {
+  mode: PirSelectionsCountriesReplaceMode;
+  value: PirSelectionsCountriesReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsCountries =
-  | CloudforceOneEventsPirSelectionsCountriesCase0
-  | CloudforceOneEventsPirSelectionsCountriesCase1;
-export type CloudforceOneEventsPirSelectionsCvesList = Array<string>;
-export type CloudforceOneEventsPirSelectionsExcludedActorsList = Array<string>;
-export type CloudforceOneEventsPirSelectionsKeySuppliersCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsKeySuppliersCase0 {
-  mode: CloudforceOneEventsPirSelectionsKeySuppliersCase0Mode;
+export type PirSelectionsCountries = PirSelectionsCountriesInherit | PirSelectionsCountriesReplace;
+export type PirSelectionsCves = Array<string>;
+export type PirSelectionsExcludedActors = Array<string>;
+export type PirSelectionsKeySuppliersInheritMode = "inherit";
+export interface PirSelectionsKeySuppliersInherit {
+  mode: PirSelectionsKeySuppliersInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsKeySuppliersCase1Mode = "replace";
-export type CloudforceOneEventsPirOrganizationReferenceDomainsList = Array<string>;
-export interface CloudforceOneEventsPirOrganizationReference {
-  domains?: CloudforceOneEventsPirOrganizationReferenceDomainsList | undefined;
+export type PirSelectionsKeySuppliersReplaceMode = "replace";
+export type PirOrganizationReferenceDomains = Array<string>;
+export interface PirOrganizationReference {
+  domains?: PirOrganizationReferenceDomains | undefined;
   name: string;
 }
-export type CloudforceOneEventsPirSelectionsKeySuppliersCase1ValueList =
-  Array<CloudforceOneEventsPirOrganizationReference>;
-export interface CloudforceOneEventsPirSelectionsKeySuppliersCase1 {
-  mode: CloudforceOneEventsPirSelectionsKeySuppliersCase1Mode;
-  value: CloudforceOneEventsPirSelectionsKeySuppliersCase1ValueList;
+export type PirSelectionsKeySuppliersReplaceValue = Array<PirOrganizationReference>;
+export interface PirSelectionsKeySuppliersReplace {
+  mode: PirSelectionsKeySuppliersReplaceMode;
+  value: PirSelectionsKeySuppliersReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsKeySuppliers =
-  | CloudforceOneEventsPirSelectionsKeySuppliersCase0
-  | CloudforceOneEventsPirSelectionsKeySuppliersCase1;
-export type CloudforceOneEventsPirSelectionsMalwareToolsList = Array<string>;
-export type CloudforceOneEventsPirSelectionsMotivationsCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsMotivationsCase0 {
-  mode: CloudforceOneEventsPirSelectionsMotivationsCase0Mode;
+export type PirSelectionsKeySuppliers =
+  | PirSelectionsKeySuppliersInherit
+  | PirSelectionsKeySuppliersReplace;
+export type PirSelectionsMalwareTools = Array<string>;
+export type PirSelectionsMotivationsInheritMode = "inherit";
+export interface PirSelectionsMotivationsInherit {
+  mode: PirSelectionsMotivationsInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsMotivationsCase1Mode = "replace";
-export type CloudforceOneEventsPirSelectionsMotivationsCase1ValueItem =
+export type PirSelectionsMotivationsReplaceMode = "replace";
+export type PirSelectionsMotivationsReplaceValueItem =
   | "personal-gain"
   | "organizational-gain"
   | "ideology"
@@ -180,36 +536,33 @@ export type CloudforceOneEventsPirSelectionsMotivationsCase1ValueItem =
   | "notoriety"
   | "coercion"
   | "revenge";
-export type CloudforceOneEventsPirSelectionsMotivationsCase1ValueList = Array<
-  CloudforceOneEventsPirSelectionsMotivationsCase1ValueItem | (string & {})
+export type PirSelectionsMotivationsReplaceValue = Array<
+  PirSelectionsMotivationsReplaceValueItem | (string & {})
 >;
-export interface CloudforceOneEventsPirSelectionsMotivationsCase1 {
-  mode: CloudforceOneEventsPirSelectionsMotivationsCase1Mode;
-  value: CloudforceOneEventsPirSelectionsMotivationsCase1ValueList;
+export interface PirSelectionsMotivationsReplace {
+  mode: PirSelectionsMotivationsReplaceMode;
+  value: PirSelectionsMotivationsReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsMotivations =
-  | CloudforceOneEventsPirSelectionsMotivationsCase0
-  | CloudforceOneEventsPirSelectionsMotivationsCase1;
-export type CloudforceOneEventsPirSelectionsPeersCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsPeersCase0 {
-  mode: CloudforceOneEventsPirSelectionsPeersCase0Mode;
+export type PirSelectionsMotivations =
+  | PirSelectionsMotivationsInherit
+  | PirSelectionsMotivationsReplace;
+export type PirSelectionsPeersInheritMode = "inherit";
+export interface PirSelectionsPeersInherit {
+  mode: PirSelectionsPeersInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsPeersCase1Mode = "replace";
-export type CloudforceOneEventsPirSelectionsPeersCase1ValueList =
-  Array<CloudforceOneEventsPirOrganizationReference>;
-export interface CloudforceOneEventsPirSelectionsPeersCase1 {
-  mode: CloudforceOneEventsPirSelectionsPeersCase1Mode;
-  value: CloudforceOneEventsPirSelectionsPeersCase1ValueList;
+export type PirSelectionsPeersReplaceMode = "replace";
+export type PirSelectionsPeersReplaceValue = Array<PirOrganizationReference>;
+export interface PirSelectionsPeersReplace {
+  mode: PirSelectionsPeersReplaceMode;
+  value: PirSelectionsPeersReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsPeers =
-  | CloudforceOneEventsPirSelectionsPeersCase0
-  | CloudforceOneEventsPirSelectionsPeersCase1;
-export type CloudforceOneEventsPirSelectionsSectorsCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsSectorsCase0 {
-  mode: CloudforceOneEventsPirSelectionsSectorsCase0Mode;
+export type PirSelectionsPeers = PirSelectionsPeersInherit | PirSelectionsPeersReplace;
+export type PirSelectionsSectorsInheritMode = "inherit";
+export interface PirSelectionsSectorsInherit {
+  mode: PirSelectionsSectorsInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsSectorsCase1Mode = "replace";
-export type CloudforceOneEventsPirSelectionsSectorsCase1ValueItem =
+export type PirSelectionsSectorsReplaceMode = "replace";
+export type PirSelectionsSectorsReplaceValueItem =
   | "aerospace"
   | "agriculture"
   | "automotive"
@@ -240,22 +593,20 @@ export type CloudforceOneEventsPirSelectionsSectorsCase1ValueItem =
   | "telecommunications"
   | "transportation"
   | "utilities";
-export type CloudforceOneEventsPirSelectionsSectorsCase1ValueList = Array<
-  CloudforceOneEventsPirSelectionsSectorsCase1ValueItem | (string & {})
+export type PirSelectionsSectorsReplaceValue = Array<
+  PirSelectionsSectorsReplaceValueItem | (string & {})
 >;
-export interface CloudforceOneEventsPirSelectionsSectorsCase1 {
-  mode: CloudforceOneEventsPirSelectionsSectorsCase1Mode;
-  value: CloudforceOneEventsPirSelectionsSectorsCase1ValueList;
+export interface PirSelectionsSectorsReplace {
+  mode: PirSelectionsSectorsReplaceMode;
+  value: PirSelectionsSectorsReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsSectors =
-  | CloudforceOneEventsPirSelectionsSectorsCase0
-  | CloudforceOneEventsPirSelectionsSectorsCase1;
-export type CloudforceOneEventsPirSelectionsTargetsCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsTargetsCase0 {
-  mode: CloudforceOneEventsPirSelectionsTargetsCase0Mode;
+export type PirSelectionsSectors = PirSelectionsSectorsInherit | PirSelectionsSectorsReplace;
+export type PirSelectionsTargetsInheritMode = "inherit";
+export interface PirSelectionsTargetsInherit {
+  mode: PirSelectionsTargetsInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsTargetsCase1Mode = "replace";
-export type CloudforceOneEventsPirSelectionsTargetsCase1ValueItem =
+export type PirSelectionsTargetsReplaceMode = "replace";
+export type PirSelectionsTargetsReplaceValueItem =
   | "organization"
   | "customers"
   | "employees"
@@ -263,143 +614,138 @@ export type CloudforceOneEventsPirSelectionsTargetsCase1ValueItem =
   | "partners"
   | "events"
   | "products-infrastructure";
-export type CloudforceOneEventsPirSelectionsTargetsCase1ValueList = Array<
-  CloudforceOneEventsPirSelectionsTargetsCase1ValueItem | (string & {})
+export type PirSelectionsTargetsReplaceValue = Array<
+  PirSelectionsTargetsReplaceValueItem | (string & {})
 >;
-export interface CloudforceOneEventsPirSelectionsTargetsCase1 {
-  mode: CloudforceOneEventsPirSelectionsTargetsCase1Mode;
-  value: CloudforceOneEventsPirSelectionsTargetsCase1ValueList;
+export interface PirSelectionsTargetsReplace {
+  mode: PirSelectionsTargetsReplaceMode;
+  value: PirSelectionsTargetsReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsTargets =
-  | CloudforceOneEventsPirSelectionsTargetsCase0
-  | CloudforceOneEventsPirSelectionsTargetsCase1;
-export type CloudforceOneEventsPirSelectionsTechniqueIdsList = Array<string>;
-export type CloudforceOneEventsPirSelectionsTechnologiesCase0Mode = "inherit";
-export interface CloudforceOneEventsPirSelectionsTechnologiesCase0 {
-  mode: CloudforceOneEventsPirSelectionsTechnologiesCase0Mode;
+export type PirSelectionsTargets = PirSelectionsTargetsInherit | PirSelectionsTargetsReplace;
+export type PirSelectionsTechniqueIds = Array<string>;
+export type PirSelectionsTechnologiesInheritMode = "inherit";
+export interface PirSelectionsTechnologiesInherit {
+  mode: PirSelectionsTechnologiesInheritMode;
 }
-export type CloudforceOneEventsPirSelectionsTechnologiesCase1Mode = "replace";
-export type CloudforceOneEventsPirSelectionsTechnologiesCase1ValueList = Array<string>;
-export interface CloudforceOneEventsPirSelectionsTechnologiesCase1 {
-  mode: CloudforceOneEventsPirSelectionsTechnologiesCase1Mode;
-  value: CloudforceOneEventsPirSelectionsTechnologiesCase1ValueList;
+export type PirSelectionsTechnologiesReplaceMode = "replace";
+export type PirSelectionsTechnologiesReplaceValue = Array<string>;
+export interface PirSelectionsTechnologiesReplace {
+  mode: PirSelectionsTechnologiesReplaceMode;
+  value: PirSelectionsTechnologiesReplaceValue;
 }
-export type CloudforceOneEventsPirSelectionsTechnologies =
-  | CloudforceOneEventsPirSelectionsTechnologiesCase0
-  | CloudforceOneEventsPirSelectionsTechnologiesCase1;
-export interface CloudforceOneEventsPirSelections {
+export type PirSelectionsTechnologies =
+  | PirSelectionsTechnologiesInherit
+  | PirSelectionsTechnologiesReplace;
+export interface PirSelections {
   actorNotes?: string | undefined;
-  actorTypes?: CloudforceOneEventsPirSelectionsActorTypes | undefined;
-  actors?: CloudforceOneEventsPirSelectionsActors | undefined;
-  attributedCountries?: CloudforceOneEventsPirSelectionsAttributedCountriesList | undefined;
-  countries?: CloudforceOneEventsPirSelectionsCountries | undefined;
-  cves?: CloudforceOneEventsPirSelectionsCvesList | undefined;
-  excludedActors?: CloudforceOneEventsPirSelectionsExcludedActorsList | undefined;
-  keySuppliers?: CloudforceOneEventsPirSelectionsKeySuppliers | undefined;
-  malwareTools?: CloudforceOneEventsPirSelectionsMalwareToolsList | undefined;
-  motivations?: CloudforceOneEventsPirSelectionsMotivations | undefined;
-  peers?: CloudforceOneEventsPirSelectionsPeers | undefined;
-  sectors?: CloudforceOneEventsPirSelectionsSectors | undefined;
-  targets?: CloudforceOneEventsPirSelectionsTargets | undefined;
-  techniqueIds?: CloudforceOneEventsPirSelectionsTechniqueIdsList | undefined;
-  technologies?: CloudforceOneEventsPirSelectionsTechnologies | undefined;
+  actorTypes?: PirSelectionsActorTypes | undefined;
+  actors?: PirSelectionsActors | undefined;
+  attributedCountries?: PirSelectionsAttributedCountries | undefined;
+  countries?: PirSelectionsCountries | undefined;
+  cves?: PirSelectionsCves | undefined;
+  excludedActors?: PirSelectionsExcludedActors | undefined;
+  keySuppliers?: PirSelectionsKeySuppliers | undefined;
+  malwareTools?: PirSelectionsMalwareTools | undefined;
+  motivations?: PirSelectionsMotivations | undefined;
+  peers?: PirSelectionsPeers | undefined;
+  sectors?: PirSelectionsSectors | undefined;
+  targets?: PirSelectionsTargets | undefined;
+  techniqueIds?: PirSelectionsTechniqueIds | undefined;
+  technologies?: PirSelectionsTechnologies | undefined;
 }
-export type CloudforceOneEventsPirDefinitionCase0TitleCase0Mode = "inherit";
-export interface CloudforceOneEventsPirDefinitionCase0TitleCase0 {
-  mode: CloudforceOneEventsPirDefinitionCase0TitleCase0Mode;
+export type PirDefinitionManagedTitleInheritMode = "inherit";
+export interface PirDefinitionManagedTitleInherit {
+  mode: PirDefinitionManagedTitleInheritMode;
 }
-export type CloudforceOneEventsPirDefinitionCase0TitleCase1Mode = "replace";
-export interface CloudforceOneEventsPirDefinitionCase0TitleCase1 {
-  mode: CloudforceOneEventsPirDefinitionCase0TitleCase1Mode;
+export type PirDefinitionManagedTitleReplaceMode = "replace";
+export interface PirDefinitionManagedTitleReplace {
+  mode: PirDefinitionManagedTitleReplaceMode;
   value: string;
 }
-export type CloudforceOneEventsPirDefinitionCase0Title =
-  | CloudforceOneEventsPirDefinitionCase0TitleCase0
-  | CloudforceOneEventsPirDefinitionCase0TitleCase1;
-export interface CloudforceOneEventsPirDefinitionCase0 {
-  additionalCriteria?: CloudforceOneEventsPirDefinitionCase0AdditionalCriteriaList | undefined;
-  criterionSelections?: CloudforceOneEventsPirDefinitionCase0CriterionSelections | undefined;
+export type PirDefinitionManagedTitle =
+  | PirDefinitionManagedTitleInherit
+  | PirDefinitionManagedTitleReplace;
+export interface PirDefinitionManaged {
+  additionalCriteria?: PirDefinitionManagedAdditionalCriteria | undefined;
+  criterionSelections?: PirDefinitionManagedCriterionSelections | undefined;
   /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
-  eventSource?: CloudforceOneEventsPirDefinitionCase0EventSource | (string & {}) | undefined;
-  mode: CloudforceOneEventsPirDefinitionCase0Mode;
-  question?: CloudforceOneEventsPirDefinitionCase0Question | undefined;
-  schemaVersion: CloudforceOneEventsPirDefinitionCase0SchemaVersion;
-  selections?: CloudforceOneEventsPirSelections | undefined;
-  title?: CloudforceOneEventsPirDefinitionCase0Title | undefined;
+  eventSource?: PirDefinitionManagedEventSource | (string & {}) | undefined;
+  mode: PirDefinitionManagedMode;
+  question?: PirDefinitionManagedQuestion | undefined;
+  schemaVersion: PirDefinitionManagedSchemaVersion;
+  selections?: PirSelections | undefined;
+  title?: PirDefinitionManagedTitle | undefined;
   topicId: string;
 }
 /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
-export type CloudforceOneEventsPirDefinitionCase1EventSource = "operational" | "analytics";
-export type CloudforceOneEventsPirDefinitionCase1Mode = "custom";
-export type CloudforceOneEventsPirDefinitionCase1RelevanceCriteriaList =
-  Array<CloudforceOneEventsPirRelevanceCriterion>;
-export type CloudforceOneEventsPirDefinitionCase1SchemaVersion = 1;
-export interface CloudforceOneEventsPirDefinitionCase1 {
+export type PirDefinitionCustomEventSource = "operational" | "analytics";
+export type PirDefinitionCustomMode = "custom";
+export type PirDefinitionCustomRelevanceCriteria = Array<PirRelevanceCriterion>;
+export type PirDefinitionCustomSchemaVersion = 1;
+export interface PirDefinitionCustom {
   /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
-  eventSource?: CloudforceOneEventsPirDefinitionCase1EventSource | (string & {}) | undefined;
-  mode: CloudforceOneEventsPirDefinitionCase1Mode;
+  eventSource?: PirDefinitionCustomEventSource | (string & {}) | undefined;
+  mode: PirDefinitionCustomMode;
   question: string;
-  relevanceCriteria: CloudforceOneEventsPirDefinitionCase1RelevanceCriteriaList;
-  schemaVersion: CloudforceOneEventsPirDefinitionCase1SchemaVersion;
-  selections?: CloudforceOneEventsPirSelections | undefined;
+  relevanceCriteria: PirDefinitionCustomRelevanceCriteria;
+  schemaVersion: PirDefinitionCustomSchemaVersion;
+  selections?: PirSelections | undefined;
   title: string;
 }
 /** Structured PIR answers. `managed` follows a topic from `GET /topics`; `custom` has its own question and criteria. The requirement text and event query are generated from it. */
-export type CloudforceOneEventsPirDefinition =
-  | CloudforceOneEventsPirDefinitionCase0
-  | CloudforceOneEventsPirDefinitionCase1;
+export type PirDefinition = PirDefinitionManaged | PirDefinitionCustom;
 /** Hours between digests: 6, 12, or 24. Used only when `notification_mode` is `digest`. */
 export type CreatePriorityIntelligenceRequestDigestIntervalHours = 6 | 12 | 24;
-export type CreatePriorityIntelligenceRequestIntentClausesItemActorsList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentClausesItemAttackerCountriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentClausesItemCategoriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentClausesItemCvesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentClausesItemKeywordsList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentClausesItemTargetCountriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentClausesItemTargetIndustriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentClausesItemTechniquesList = Array<string>;
-export interface CreatePriorityIntelligenceRequestIntentClausesItem {
-  actors: CreatePriorityIntelligenceRequestIntentClausesItemActorsList;
-  attackerCountries: CreatePriorityIntelligenceRequestIntentClausesItemAttackerCountriesList;
-  categories: CreatePriorityIntelligenceRequestIntentClausesItemCategoriesList;
-  cves: CreatePriorityIntelligenceRequestIntentClausesItemCvesList;
-  keywords: CreatePriorityIntelligenceRequestIntentClausesItemKeywordsList;
-  targetCountries: CreatePriorityIntelligenceRequestIntentClausesItemTargetCountriesList;
-  targetIndustries: CreatePriorityIntelligenceRequestIntentClausesItemTargetIndustriesList;
-  techniques: CreatePriorityIntelligenceRequestIntentClausesItemTechniquesList;
+export type CreatePriorityIntelligenceRequestIntentClauseActors = Array<string>;
+export type CreatePriorityIntelligenceRequestClauseAttackerCountries = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentClauseCategories = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentClauseCves = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentClauseKeywords = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentClauseTargetCountries = Array<string>;
+export type CreatePriorityIntelligenceRequestClauseTargetIndustries = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentClauseTechniques = Array<string>;
+export interface CreatePriorityIntelligenceRequestIntentClause {
+  actors: CreatePriorityIntelligenceRequestIntentClauseActors;
+  attackerCountries: CreatePriorityIntelligenceRequestClauseAttackerCountries;
+  categories: CreatePriorityIntelligenceRequestIntentClauseCategories;
+  cves: CreatePriorityIntelligenceRequestIntentClauseCves;
+  keywords: CreatePriorityIntelligenceRequestIntentClauseKeywords;
+  targetCountries: CreatePriorityIntelligenceRequestIntentClauseTargetCountries;
+  targetIndustries: CreatePriorityIntelligenceRequestClauseTargetIndustries;
+  techniques: CreatePriorityIntelligenceRequestIntentClauseTechniques;
 }
-export type CreatePriorityIntelligenceRequestIntentClausesList =
-  Array<CreatePriorityIntelligenceRequestIntentClausesItem>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsActorsList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsAttackerCountriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsCategoriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsCvesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsKeywordsList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsTargetCountriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsTargetIndustriesList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentExclusionsTechniquesList = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentClauses =
+  Array<CreatePriorityIntelligenceRequestIntentClause>;
+export type CreatePriorityIntelligenceRequestIntentExclusionsActors = Array<string>;
+export type CreatePriorityIntelligenceRequestExclusionsAttackerCountries = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentExclusionsCategories = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentExclusionsCves = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentExclusionsKeywords = Array<string>;
+export type CreatePriorityIntelligenceRequestExclusionsTargetCountries = Array<string>;
+export type CreatePriorityIntelligenceRequestExclusionsTargetIndustries = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentExclusionsTechniques = Array<string>;
 export interface CreatePriorityIntelligenceRequestIntentExclusions {
-  actors: CreatePriorityIntelligenceRequestIntentExclusionsActorsList;
-  attackerCountries: CreatePriorityIntelligenceRequestIntentExclusionsAttackerCountriesList;
-  categories: CreatePriorityIntelligenceRequestIntentExclusionsCategoriesList;
-  cves: CreatePriorityIntelligenceRequestIntentExclusionsCvesList;
-  keywords: CreatePriorityIntelligenceRequestIntentExclusionsKeywordsList;
-  targetCountries: CreatePriorityIntelligenceRequestIntentExclusionsTargetCountriesList;
-  targetIndustries: CreatePriorityIntelligenceRequestIntentExclusionsTargetIndustriesList;
-  techniques: CreatePriorityIntelligenceRequestIntentExclusionsTechniquesList;
+  actors: CreatePriorityIntelligenceRequestIntentExclusionsActors;
+  attackerCountries: CreatePriorityIntelligenceRequestExclusionsAttackerCountries;
+  categories: CreatePriorityIntelligenceRequestIntentExclusionsCategories;
+  cves: CreatePriorityIntelligenceRequestIntentExclusionsCves;
+  keywords: CreatePriorityIntelligenceRequestIntentExclusionsKeywords;
+  targetCountries: CreatePriorityIntelligenceRequestExclusionsTargetCountries;
+  targetIndustries: CreatePriorityIntelligenceRequestExclusionsTargetIndustries;
+  techniques: CreatePriorityIntelligenceRequestIntentExclusionsTechniques;
 }
-export type CreatePriorityIntelligenceRequestIntentIndicatorsList = Array<string>;
-export type CreatePriorityIntelligenceRequestIntentUnsupportedTermsList = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentIndicators = Array<string>;
+export type CreatePriorityIntelligenceRequestIntentUnsupportedTerms = Array<string>;
 export interface CreatePriorityIntelligenceRequestIntent {
-  clauses: CreatePriorityIntelligenceRequestIntentClausesList;
+  clauses: CreatePriorityIntelligenceRequestIntentClauses;
   exclusions?: CreatePriorityIntelligenceRequestIntentExclusions | undefined;
-  indicators: CreatePriorityIntelligenceRequestIntentIndicatorsList;
-  unsupportedTerms: CreatePriorityIntelligenceRequestIntentUnsupportedTermsList;
+  indicators: CreatePriorityIntelligenceRequestIntentIndicators;
+  unsupportedTerms: CreatePriorityIntelligenceRequestIntentUnsupportedTerms;
 }
-export type CreatePriorityIntelligenceRequestLabelsList = Array<string>;
+export type CreatePriorityIntelligenceRequestLabels = Array<string>;
 /** `none` or `digest`. Notifications are opt-in. `immediate` is reserved and currently rejected. */
 export type CreatePriorityIntelligenceRequestNotificationMode = "none" | "immediate" | "digest";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0Field =
+export type CreatePriorityIntelligenceRequestQueryBranchItemObjectField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -415,7 +761,7 @@ export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0Field =
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0Op =
+export type CreatePriorityIntelligenceRequestQueryBranchItemObjectOp =
   | "equals"
   | "not"
   | "gt"
@@ -428,12 +774,12 @@ export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0Op =
   | "endsWith"
   | "find"
   | "notContains";
-export interface CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0 {
-  field: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0Field | (string & {});
-  op: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0Op | (string & {});
+export interface CreatePriorityIntelligenceRequestQueryBranchItemObject {
+  field: CreatePriorityIntelligenceRequestQueryBranchItemObjectField | (string & {});
+  op: CreatePriorityIntelligenceRequestQueryBranchItemObjectOp | (string & {});
   value: string;
 }
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1Field =
+export type CreatePriorityIntelligenceRequestBranchItemObjectField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -449,14 +795,14 @@ export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1Field =
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1Op = "in" | "notIn";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1ValueList = Array<string>;
-export interface CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1 {
-  field: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1Field | (string & {});
-  op: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1Op | (string & {});
-  value: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1ValueList;
+export type CreatePriorityIntelligenceRequestBranchItemObjectOp = "in" | "notIn";
+export type CreatePriorityIntelligenceRequestQueryBranchItemObjectValue = Array<string>;
+export interface CreatePriorityIntelligenceRequestBranchItemObject {
+  field: CreatePriorityIntelligenceRequestBranchItemObjectField | (string & {});
+  op: CreatePriorityIntelligenceRequestBranchItemObjectOp | (string & {});
+  value: CreatePriorityIntelligenceRequestQueryBranchItemObjectValue;
 }
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2Field =
+export type CreatePriorityIntelligenceRequestBranchItemContainsAnyField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -470,115 +816,115 @@ export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2Field =
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2Op = "containsAny";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2ValueList = Array<string>;
-export interface CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2 {
-  field: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2Field | (string & {});
-  op: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2Op;
-  value: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2ValueList;
+export type CreatePriorityIntelligenceRequestBranchItemContainsAnyOp = "containsAny";
+export type CreatePriorityIntelligenceRequestBranchItemContainsAnyValue = Array<string>;
+export interface CreatePriorityIntelligenceRequestQueryBranchItemContainsAny {
+  field: CreatePriorityIntelligenceRequestBranchItemContainsAnyField | (string & {});
+  op: CreatePriorityIntelligenceRequestBranchItemContainsAnyOp;
+  value: CreatePriorityIntelligenceRequestBranchItemContainsAnyValue;
 }
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3Field = "killChain";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3Op =
+export type CreatePriorityIntelligenceRequestBranchItemKillChainField = "killChain";
+export type CreatePriorityIntelligenceRequestQueryBranchItemKillChainOp =
   | "equals"
   | "not"
   | "gt"
   | "gte"
   | "lt"
   | "lte";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3Value = number | string;
-export interface CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3 {
-  field: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3Field;
-  op: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3Op | (string & {});
-  value: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3Value;
+export type CreatePriorityIntelligenceRequestBranchItemKillChainValue = number | string;
+export interface CreatePriorityIntelligenceRequestQueryBranchItemKillChain {
+  field: CreatePriorityIntelligenceRequestBranchItemKillChainField;
+  op: CreatePriorityIntelligenceRequestQueryBranchItemKillChainOp | (string & {});
+  value: CreatePriorityIntelligenceRequestBranchItemKillChainValue;
 }
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4Field = "killChain";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4Op = "in" | "notIn";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueItem = number | string;
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueList =
-  Array<CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueItem>;
-export interface CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4 {
-  field: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4Field;
-  op: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4Op | (string & {});
-  value: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueList;
+export type CreatePriorityIntelligenceRequestItemKillChainField = "killChain";
+export type CreatePriorityIntelligenceRequestBranchItemKillChainOp = "in" | "notIn";
+export type CreatePriorityIntelligenceRequestItemKillChainValueItem = number | string;
+export type CreatePriorityIntelligenceRequestItemKillChainValue =
+  Array<CreatePriorityIntelligenceRequestItemKillChainValueItem>;
+export interface CreatePriorityIntelligenceRequestBranchItemKillChain {
+  field: CreatePriorityIntelligenceRequestItemKillChainField;
+  op: CreatePriorityIntelligenceRequestBranchItemKillChainOp | (string & {});
+  value: CreatePriorityIntelligenceRequestItemKillChainValue;
 }
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5Field = "hasChildren";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5Op =
+export type CreatePriorityIntelligenceRequestBranchItemHasChildrenField = "hasChildren";
+export type CreatePriorityIntelligenceRequestBranchItemHasChildrenOp =
   | "equals"
   | "not"
   | "gt"
   | "gte"
   | "lt"
   | "lte";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase1 = "true";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase2 = "false";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase3 = 1;
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase4 = 0;
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase5 = "1";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase6 = "0";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5Value =
+export type CreatePriorityIntelligenceRequestItemHasChildrenValueTrue = "true";
+export type CreatePriorityIntelligenceRequestItemHasChildrenValueFalse = "false";
+export type CreatePriorityIntelligenceRequestBranchItemHasChildrenValue1 = 1;
+export type CreatePriorityIntelligenceRequestBranchItemHasChildrenValue0 = 0;
+export type CreatePriorityIntelligenceRequestItemHasChildrenValue1 = "1";
+export type CreatePriorityIntelligenceRequestItemHasChildrenValue0 = "0";
+export type CreatePriorityIntelligenceRequestBranchItemHasChildrenValue =
   | boolean
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase1
+  | CreatePriorityIntelligenceRequestItemHasChildrenValueTrue
   | (string & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase2
+  | CreatePriorityIntelligenceRequestItemHasChildrenValueFalse
   | (string & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase3
+  | CreatePriorityIntelligenceRequestBranchItemHasChildrenValue1
   | (number & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase4
+  | CreatePriorityIntelligenceRequestBranchItemHasChildrenValue0
   | (number & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase5
+  | CreatePriorityIntelligenceRequestItemHasChildrenValue1
   | (string & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase6
+  | CreatePriorityIntelligenceRequestItemHasChildrenValue0
   | (string & {});
-export interface CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5 {
-  field: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5Field;
-  op: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5Op | (string & {});
-  value: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5Value;
+export interface CreatePriorityIntelligenceRequestQueryBranchItemHasChildren {
+  field: CreatePriorityIntelligenceRequestBranchItemHasChildrenField;
+  op: CreatePriorityIntelligenceRequestBranchItemHasChildrenOp | (string & {});
+  value: CreatePriorityIntelligenceRequestBranchItemHasChildrenValue;
 }
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6Field = "hasChildren";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6Op = "in" | "notIn";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase1 = "true";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase2 = "false";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase3 = 1;
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase4 = 0;
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase5 = "1";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase6 = "0";
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItem =
+export type CreatePriorityIntelligenceRequestItemHasChildrenField = "hasChildren";
+export type CreatePriorityIntelligenceRequestItemHasChildrenOp = "in" | "notIn";
+export type CreatePriorityIntelligenceRequestHasChildrenValueItemTrue = "true";
+export type CreatePriorityIntelligenceRequestHasChildrenValueItemFalse = "false";
+export type CreatePriorityIntelligenceRequestItemHasChildrenValueItem1 = 1;
+export type CreatePriorityIntelligenceRequestItemHasChildrenValueItem0 = 0;
+export type CreatePriorityIntelligenceRequestHasChildrenValueItem1 = "1";
+export type CreatePriorityIntelligenceRequestHasChildrenValueItem0 = "0";
+export type CreatePriorityIntelligenceRequestItemHasChildrenValueItem =
   | boolean
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase1
+  | CreatePriorityIntelligenceRequestHasChildrenValueItemTrue
   | (string & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase2
+  | CreatePriorityIntelligenceRequestHasChildrenValueItemFalse
   | (string & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase3
+  | CreatePriorityIntelligenceRequestItemHasChildrenValueItem1
   | (number & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase4
+  | CreatePriorityIntelligenceRequestItemHasChildrenValueItem0
   | (number & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase5
+  | CreatePriorityIntelligenceRequestHasChildrenValueItem1
   | (string & {})
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase6
+  | CreatePriorityIntelligenceRequestHasChildrenValueItem0
   | (string & {});
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueList =
-  Array<CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItem>;
-export interface CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6 {
-  field: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6Field;
-  op: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6Op | (string & {});
-  value: CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueList;
+export type CreatePriorityIntelligenceRequestItemHasChildrenValue =
+  Array<CreatePriorityIntelligenceRequestItemHasChildrenValueItem>;
+export interface CreatePriorityIntelligenceRequestBranchItemHasChildren {
+  field: CreatePriorityIntelligenceRequestItemHasChildrenField;
+  op: CreatePriorityIntelligenceRequestItemHasChildrenOp | (string & {});
+  value: CreatePriorityIntelligenceRequestItemHasChildrenValue;
 }
-export type CreatePriorityIntelligenceRequestQueryBranchesItemItem =
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase2
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5
-  | CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6;
-export type CreatePriorityIntelligenceRequestQueryBranchesItemList =
-  Array<CreatePriorityIntelligenceRequestQueryBranchesItemItem>;
+export type CreatePriorityIntelligenceRequestQueryBranchItem =
+  | CreatePriorityIntelligenceRequestQueryBranchItemObject
+  | CreatePriorityIntelligenceRequestBranchItemObject
+  | CreatePriorityIntelligenceRequestQueryBranchItemContainsAny
+  | CreatePriorityIntelligenceRequestQueryBranchItemKillChain
+  | CreatePriorityIntelligenceRequestBranchItemKillChain
+  | CreatePriorityIntelligenceRequestQueryBranchItemHasChildren
+  | CreatePriorityIntelligenceRequestBranchItemHasChildren;
+export type CreatePriorityIntelligenceRequestQueryBranch =
+  Array<CreatePriorityIntelligenceRequestQueryBranchItem>;
 /** Event List `searchBranches`: filters within a branch are ANDed, branches are ORed. */
-export type CreatePriorityIntelligenceRequestQueryBranchesList =
-  Array<CreatePriorityIntelligenceRequestQueryBranchesItemList>;
+export type CreatePriorityIntelligenceRequestQueryBranches =
+  Array<CreatePriorityIntelligenceRequestQueryBranch>;
 export interface CreatePriorityIntelligenceRequestQuery {
   /** Event List `searchBranches`: filters within a branch are ANDed, branches are ORed. */
-  branches: CreatePriorityIntelligenceRequestQueryBranchesList;
+  branches: CreatePriorityIntelligenceRequestQueryBranches;
   /** Ignored. Accepted so a PIR read from the API can be sent back unchanged. */
   version?: number | undefined;
 }
@@ -591,14 +937,15 @@ export interface CreatePriorityIntelligenceRequest {
   basedOn?: CreatePriorityIntelligenceRequestBasedOn | undefined;
   /** `default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. */
   datasetScope?: CreatePriorityIntelligenceRequestDatasetScope | undefined;
-  definition?: CloudforceOneEventsPirDefinition | undefined;
+  /** Structured PIR answers. `managed` follows a topic from `GET /topics`; `custom` has its own question and criteria. The requirement text and event query are generated from it. */
+  definition?: PirDefinition | undefined;
   /** Hours between digests: 6, 12, or 24. Used only when `notification_mode` is `digest`. */
   digestIntervalHours?:
     | CreatePriorityIntelligenceRequestDigestIntervalHours
     | (number & {})
     | undefined;
   intent?: CreatePriorityIntelligenceRequestIntent | undefined;
-  labels?: CreatePriorityIntelligenceRequestLabelsList | undefined;
+  labels?: CreatePriorityIntelligenceRequestLabels | undefined;
   model?: string | undefined;
   /** `none` or `digest`. Notifications are opt-in. `immediate` is reserved and currently rejected. */
   notificationMode?: CreatePriorityIntelligenceRequestNotificationMode | (string & {}) | undefined;
@@ -627,75 +974,73 @@ export interface DeletePriorityIntelligenceProfileRequest {
 }
 export interface DeletePriorityIntelligenceProfileResponse {}
 /** `user` removes your own default datasets. `account` removes the account's, and requires permission to edit the account's Cloudforce One settings. */
-export type DeleteThreatIntelDatasetsPreferenceRequestScope = "user" | "account";
-export interface DeleteThreatIntelDatasetsPreferenceRequest {
+export type DeleteThreatIntelDatasetPreferenceRequestScope = "user" | "account";
+export interface DeleteThreatIntelDatasetPreferenceRequest {
   /** Account ID. */
   accountId: string;
   /** `user` removes your own default datasets. `account` removes the account's, and requires permission to edit the account's Cloudforce One settings. */
-  scope: DeleteThreatIntelDatasetsPreferenceRequestScope | (string & {});
+  scope: DeleteThreatIntelDatasetPreferenceRequestScope | (string & {});
 }
 /** The saved dataset UUIDs. */
-export type DeleteThreatIntelDatasetsPreferenceResponseAccountDatasetIdsList = Array<string>;
+export type DeleteThreatIntelDatasetPreferenceResponseAccountDatasetIds = Array<string>;
 /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-export type DeleteThreatIntelDatasetsPreferenceResponseAccountUnresolvableDatasetIdsList =
-  Array<string>;
+export type DeleteThreatIntelDatasetPreferenceUnresolvableDatasetIds = Array<string>;
 /** The account's default datasets, or null if they are not set. */
-export interface DeleteThreatIntelDatasetsPreferenceResponseAccount {
+export interface DeleteThreatIntelDatasetPreferenceResponseAccount {
   /** The saved dataset UUIDs. */
-  datasetIds: DeleteThreatIntelDatasetsPreferenceResponseAccountDatasetIdsList;
+  datasetIds: DeleteThreatIntelDatasetPreferenceResponseAccountDatasetIds;
   /** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. */
   mixesDatasetKinds: boolean;
   /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-  unresolvableDatasetIds: DeleteThreatIntelDatasetsPreferenceResponseAccountUnresolvableDatasetIdsList;
+  unresolvableDatasetIds: DeleteThreatIntelDatasetPreferenceUnresolvableDatasetIds;
   /** When the preference was last set. */
   updatedAt: string;
   /** The email address of the user who last set the preference. */
   updatedBy: string | null;
 }
-export type DeleteThreatIntelDatasetsPreferenceResponseEffectiveDatasetIdsList = Array<string>;
+export type DeleteThreatIntelDatasetPreferenceResponseDatasetIds = Array<string>;
 /** `user_preference`: your default datasets. `account_preference`: the account's default datasets. `environment`: no usable preference is set, so event searches use the Cloudforce One Threat Events dataset, and indicator and tag lists use every dataset you can read. */
-export type DeleteThreatIntelDatasetsPreferenceResponseEffectiveSource =
+export type DeleteThreatIntelDatasetPreferenceResponseEffectiveSource =
   | "user_preference"
   | "account_preference"
   | "environment";
 /** The datasets that event searches use when `datasetId` is omitted. */
-export interface DeleteThreatIntelDatasetsPreferenceResponseEffective {
-  datasetIds: DeleteThreatIntelDatasetsPreferenceResponseEffectiveDatasetIdsList;
+export interface DeleteThreatIntelDatasetPreferenceResponseEffective {
+  datasetIds: DeleteThreatIntelDatasetPreferenceResponseDatasetIds;
   /** `user_preference`: your default datasets. `account_preference`: the account's default datasets. `environment`: no usable preference is set, so event searches use the Cloudforce One Threat Events dataset, and indicator and tag lists use every dataset you can read. */
-  source: DeleteThreatIntelDatasetsPreferenceResponseEffectiveSource;
+  source: DeleteThreatIntelDatasetPreferenceResponseEffectiveSource;
 }
 /** The saved dataset UUIDs. */
-export type DeleteThreatIntelDatasetsPreferenceResponseUserDatasetIdsList = Array<string>;
+export type DeleteThreatIntelDatasetPreferenceResponseUserDatasetIds = Array<string>;
 /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-export type DeleteThreatIntelDatasetsPreferenceResponseUserUnresolvableDatasetIdsList =
-  Array<string>;
+export type DeleteThreatIntelDatasetPreferenceUserUnresolvableDatasetIds = Array<string>;
 /** Your default datasets, or null if you have not set them. */
-export interface DeleteThreatIntelDatasetsPreferenceResponseUser {
+export interface DeleteThreatIntelDatasetPreferenceResponseUser {
   /** The saved dataset UUIDs. */
-  datasetIds: DeleteThreatIntelDatasetsPreferenceResponseUserDatasetIdsList;
+  datasetIds: DeleteThreatIntelDatasetPreferenceResponseUserDatasetIds;
   /** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. */
   mixesDatasetKinds: boolean;
   /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-  unresolvableDatasetIds: DeleteThreatIntelDatasetsPreferenceResponseUserUnresolvableDatasetIdsList;
+  unresolvableDatasetIds: DeleteThreatIntelDatasetPreferenceUserUnresolvableDatasetIds;
   /** When the preference was last set. */
   updatedAt: string;
   /** The email address of the user who last set the preference. */
   updatedBy: string | null;
 }
-export interface DeleteThreatIntelDatasetsPreferenceResponse {
+export interface DeleteThreatIntelDatasetPreferenceResponse {
   /** The account's default datasets, or null if they are not set. */
-  account: DeleteThreatIntelDatasetsPreferenceResponseAccount | null;
+  account: DeleteThreatIntelDatasetPreferenceResponseAccount | null;
   /** The datasets that event searches use when `datasetId` is omitted. */
-  effective: DeleteThreatIntelDatasetsPreferenceResponseEffective;
+  effective: DeleteThreatIntelDatasetPreferenceResponseEffective;
   /** Your default datasets, or null if you have not set them. */
-  user: DeleteThreatIntelDatasetsPreferenceResponseUser | null;
+  user: DeleteThreatIntelDatasetPreferenceResponseUser | null;
 }
 export interface GeneratePriorityIntelligenceFilterRequest {
   accountId: string;
   /** Natural-language Priority Intelligence Requirement. */
   requirement: string;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0Field =
+export type GeneratePriorityIntelligenceFilterResponseItemObjectField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -711,7 +1056,7 @@ export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0Field
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0Op =
+export type GeneratePriorityIntelligenceFilterResponseBranchItemObjectOp =
   | "equals"
   | "not"
   | "gt"
@@ -724,12 +1069,12 @@ export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0Op =
   | "endsWith"
   | "find"
   | "notContains";
-export interface GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0 {
-  field: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0Field;
-  op: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0Op;
+export interface GeneratePriorityIntelligenceFilterResponseBranchItemObject {
+  field: GeneratePriorityIntelligenceFilterResponseItemObjectField;
+  op: GeneratePriorityIntelligenceFilterResponseBranchItemObjectOp;
   value: string;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1Field =
+export type GeneratePriorityIntelligenceFilterResponseObjectField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -745,15 +1090,14 @@ export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1Field
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1Op = "in" | "notIn";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1ValueList =
-  Array<string>;
-export interface GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1 {
-  field: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1Field;
-  op: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1Op;
-  value: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1ValueList;
+export type GeneratePriorityIntelligenceFilterResponseItemObjectOp = "in" | "notIn";
+export type GeneratePriorityIntelligenceFilterResponseItemObjectValue = Array<string>;
+export interface GeneratePriorityIntelligenceFilterResponseItemObject {
+  field: GeneratePriorityIntelligenceFilterResponseObjectField;
+  op: GeneratePriorityIntelligenceFilterResponseItemObjectOp;
+  value: GeneratePriorityIntelligenceFilterResponseItemObjectValue;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2Field =
+export type GeneratePriorityIntelligenceFilterResponseContainsAnyField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -767,163 +1111,150 @@ export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2Field
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2Op = "containsAny";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2ValueList =
-  Array<string>;
-export interface GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2 {
-  field: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2Field;
-  op: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2Op;
-  value: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2ValueList;
+export type GeneratePriorityIntelligenceFilterResponseItemContainsAnyOp = "containsAny";
+export type GeneratePriorityIntelligenceFilterResponseContainsAnyValue = Array<string>;
+export interface GeneratePriorityIntelligenceFilterResponseItemContainsAny {
+  field: GeneratePriorityIntelligenceFilterResponseContainsAnyField;
+  op: GeneratePriorityIntelligenceFilterResponseItemContainsAnyOp;
+  value: GeneratePriorityIntelligenceFilterResponseContainsAnyValue;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3Field = "killChain";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3Op =
+export type GeneratePriorityIntelligenceFilterResponseItemKillChainField = "killChain";
+export type GeneratePriorityIntelligenceFilterResponseItemKillChainOp =
   | "equals"
   | "not"
   | "gt"
   | "gte"
   | "lt"
   | "lte";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3Value = number | string;
-export interface GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3 {
-  field: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3Field;
-  op: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3Op;
-  value: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3Value;
+export type GeneratePriorityIntelligenceFilterResponseItemKillChainValue = number | string;
+export interface GeneratePriorityIntelligenceFilterResponseItemKillChain {
+  field: GeneratePriorityIntelligenceFilterResponseItemKillChainField;
+  op: GeneratePriorityIntelligenceFilterResponseItemKillChainOp;
+  value: GeneratePriorityIntelligenceFilterResponseItemKillChainValue;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4Field = "killChain";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4Op = "in" | "notIn";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4ValueItem =
-  | number
-  | string;
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4ValueList =
-  Array<GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4ValueItem>;
-export interface GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4 {
-  field: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4Field;
-  op: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4Op;
-  value: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4ValueList;
+export type GeneratePriorityIntelligenceFilterResponseKillChainField = "killChain";
+export type GeneratePriorityIntelligenceFilterResponseKillChainOp = "in" | "notIn";
+export type GeneratePriorityIntelligenceFilterResponseKillChainValueItem = number | string;
+export type GeneratePriorityIntelligenceFilterResponseKillChainValue =
+  Array<GeneratePriorityIntelligenceFilterResponseKillChainValueItem>;
+export interface GeneratePriorityIntelligenceFilterResponseKillChain {
+  field: GeneratePriorityIntelligenceFilterResponseKillChainField;
+  op: GeneratePriorityIntelligenceFilterResponseKillChainOp;
+  value: GeneratePriorityIntelligenceFilterResponseKillChainValue;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5Field = "hasChildren";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5Op =
+export type GeneratePriorityIntelligenceFilterResponseHasChildrenField = "hasChildren";
+export type GeneratePriorityIntelligenceFilterResponseItemHasChildrenOp =
   | "equals"
   | "not"
   | "gt"
   | "gte"
   | "lt"
   | "lte";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase1 = "true";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase2 = "false";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase3 = 1;
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase4 = 0;
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase5 = "1";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase6 = "0";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5Value =
+export type GeneratePriorityIntelligenceFilterResponseValueTrue = "true";
+export type GeneratePriorityIntelligenceFilterResponseValueFalse = "false";
+export type GeneratePriorityIntelligenceFilterResponseHasChildrenValue1 = 1;
+export type GeneratePriorityIntelligenceFilterResponseHasChildrenValue0 = 0;
+export type GeneratePriorityIntelligenceFilterResponseValue1 = "1";
+export type GeneratePriorityIntelligenceFilterResponseValue0 = "0";
+export type GeneratePriorityIntelligenceFilterResponseHasChildrenValue =
   | boolean
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase1
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase2
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase3
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase4
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase5
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5ValueCase6;
-export interface GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5 {
-  field: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5Field;
-  op: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5Op;
-  value: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5Value;
+  | GeneratePriorityIntelligenceFilterResponseValueTrue
+  | GeneratePriorityIntelligenceFilterResponseValueFalse
+  | GeneratePriorityIntelligenceFilterResponseHasChildrenValue1
+  | GeneratePriorityIntelligenceFilterResponseHasChildrenValue0
+  | GeneratePriorityIntelligenceFilterResponseValue1
+  | GeneratePriorityIntelligenceFilterResponseValue0;
+export interface GeneratePriorityIntelligenceFilterResponseItemHasChildren {
+  field: GeneratePriorityIntelligenceFilterResponseHasChildrenField;
+  op: GeneratePriorityIntelligenceFilterResponseItemHasChildrenOp;
+  value: GeneratePriorityIntelligenceFilterResponseHasChildrenValue;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6Field = "hasChildren";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6Op = "in" | "notIn";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase1 = "true";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase2 = "false";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase3 = 1;
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase4 = 0;
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase5 = "1";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase6 = "0";
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItem =
+export type GeneratePriorityIntelligenceFilterResponseField = "hasChildren";
+export type GeneratePriorityIntelligenceFilterResponseHasChildrenOp = "in" | "notIn";
+export type GeneratePriorityIntelligenceFilterResponseValueItemTrue = "true";
+export type GeneratePriorityIntelligenceFilterResponseValueItemFalse = "false";
+export type GeneratePriorityIntelligenceFilterResponseValueItem1 = 1;
+export type GeneratePriorityIntelligenceFilterResponseValueItem0 = 0;
+export type GeneratePriorityIntelligenceFilterResponseItem1 = "1";
+export type GeneratePriorityIntelligenceFilterResponseItem0 = "0";
+export type GeneratePriorityIntelligenceFilterResponseValueItem =
   | boolean
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase1
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase2
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase3
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase4
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase5
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItemCase6;
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueList =
-  Array<GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueItem>;
-export interface GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6 {
-  field: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6Field;
-  op: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6Op;
-  value: GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6ValueList;
+  | GeneratePriorityIntelligenceFilterResponseValueItemTrue
+  | GeneratePriorityIntelligenceFilterResponseValueItemFalse
+  | GeneratePriorityIntelligenceFilterResponseValueItem1
+  | GeneratePriorityIntelligenceFilterResponseValueItem0
+  | GeneratePriorityIntelligenceFilterResponseItem1
+  | GeneratePriorityIntelligenceFilterResponseItem0;
+export type GeneratePriorityIntelligenceFilterResponseValue =
+  Array<GeneratePriorityIntelligenceFilterResponseValueItem>;
+export interface GeneratePriorityIntelligenceFilterResponseHasChildren {
+  field: GeneratePriorityIntelligenceFilterResponseField;
+  op: GeneratePriorityIntelligenceFilterResponseHasChildrenOp;
+  value: GeneratePriorityIntelligenceFilterResponseValue;
 }
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemItem =
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase0
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase1
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase2
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase3
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase4
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase5
-  | GeneratePriorityIntelligenceFilterResponseBranchesItemItemCase6;
-export type GeneratePriorityIntelligenceFilterResponseBranchesItemList =
-  Array<GeneratePriorityIntelligenceFilterResponseBranchesItemItem>;
+export type GeneratePriorityIntelligenceFilterResponseBranchItem =
+  | GeneratePriorityIntelligenceFilterResponseBranchItemObject
+  | GeneratePriorityIntelligenceFilterResponseItemObject
+  | GeneratePriorityIntelligenceFilterResponseItemContainsAny
+  | GeneratePriorityIntelligenceFilterResponseItemKillChain
+  | GeneratePriorityIntelligenceFilterResponseKillChain
+  | GeneratePriorityIntelligenceFilterResponseItemHasChildren
+  | GeneratePriorityIntelligenceFilterResponseHasChildren;
+export type GeneratePriorityIntelligenceFilterResponseBranch =
+  Array<GeneratePriorityIntelligenceFilterResponseBranchItem>;
 /** Event List `searchBranches`: filters within a branch are ANDed, branches are ORed. Empty when coverage is `none`. */
-export type GeneratePriorityIntelligenceFilterResponseBranchesList =
-  Array<GeneratePriorityIntelligenceFilterResponseBranchesItemList>;
+export type GeneratePriorityIntelligenceFilterResponseBranches =
+  Array<GeneratePriorityIntelligenceFilterResponseBranch>;
 /** `full`: every term resolved. `partial`: some terms are unresolved. `none`: no filter could be generated. */
 export type GeneratePriorityIntelligenceFilterResponseCoverage = "full" | "partial" | "none";
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemActorsList = Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemAttackerCountriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemCategoriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemCvesList = Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemKeywordsList = Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemTargetCountriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemTargetIndustriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesItemTechniquesList =
-  Array<string>;
-export interface GeneratePriorityIntelligenceFilterResponseIntentClausesItem {
-  actors: GeneratePriorityIntelligenceFilterResponseIntentClausesItemActorsList;
-  attackerCountries: GeneratePriorityIntelligenceFilterResponseIntentClausesItemAttackerCountriesList;
-  categories: GeneratePriorityIntelligenceFilterResponseIntentClausesItemCategoriesList;
-  cves: GeneratePriorityIntelligenceFilterResponseIntentClausesItemCvesList;
-  keywords: GeneratePriorityIntelligenceFilterResponseIntentClausesItemKeywordsList;
-  targetCountries: GeneratePriorityIntelligenceFilterResponseIntentClausesItemTargetCountriesList;
-  targetIndustries: GeneratePriorityIntelligenceFilterResponseIntentClausesItemTargetIndustriesList;
-  techniques: GeneratePriorityIntelligenceFilterResponseIntentClausesItemTechniquesList;
+export type GeneratePriorityIntelligenceFilterResponseIntentClauseActors = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseAttackerCountries = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseClauseCategories = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseIntentClauseCves = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseClauseKeywords = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseTargetCountries = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseTargetIndustries = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseClauseTechniques = Array<string>;
+export interface GeneratePriorityIntelligenceFilterResponseIntentClause {
+  actors: GeneratePriorityIntelligenceFilterResponseIntentClauseActors;
+  attackerCountries: GeneratePriorityIntelligenceFilterResponseAttackerCountries;
+  categories: GeneratePriorityIntelligenceFilterResponseClauseCategories;
+  cves: GeneratePriorityIntelligenceFilterResponseIntentClauseCves;
+  keywords: GeneratePriorityIntelligenceFilterResponseClauseKeywords;
+  targetCountries: GeneratePriorityIntelligenceFilterResponseTargetCountries;
+  targetIndustries: GeneratePriorityIntelligenceFilterResponseTargetIndustries;
+  techniques: GeneratePriorityIntelligenceFilterResponseClauseTechniques;
 }
-export type GeneratePriorityIntelligenceFilterResponseIntentClausesList =
-  Array<GeneratePriorityIntelligenceFilterResponseIntentClausesItem>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsActorsList = Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsAttackerCountriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsCategoriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsCvesList = Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsKeywordsList = Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsTargetCountriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsTargetIndustriesList =
-  Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentExclusionsTechniquesList =
-  Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseIntentClauses =
+  Array<GeneratePriorityIntelligenceFilterResponseIntentClause>;
+export type GeneratePriorityIntelligenceFilterResponseExclusionsActors = Array<string>;
+export type GeneratePriorityIntelligenceFilterAttackerCountries = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseCategories = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseExclusionsCves = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseExclusionsKeywords = Array<string>;
+export type GeneratePriorityIntelligenceFilterExclusionsTargetCountries = Array<string>;
+export type GeneratePriorityIntelligenceFilterExclusionsTargetIndustries = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseTechniques = Array<string>;
 export interface GeneratePriorityIntelligenceFilterResponseIntentExclusions {
-  actors: GeneratePriorityIntelligenceFilterResponseIntentExclusionsActorsList;
-  attackerCountries: GeneratePriorityIntelligenceFilterResponseIntentExclusionsAttackerCountriesList;
-  categories: GeneratePriorityIntelligenceFilterResponseIntentExclusionsCategoriesList;
-  cves: GeneratePriorityIntelligenceFilterResponseIntentExclusionsCvesList;
-  keywords: GeneratePriorityIntelligenceFilterResponseIntentExclusionsKeywordsList;
-  targetCountries: GeneratePriorityIntelligenceFilterResponseIntentExclusionsTargetCountriesList;
-  targetIndustries: GeneratePriorityIntelligenceFilterResponseIntentExclusionsTargetIndustriesList;
-  techniques: GeneratePriorityIntelligenceFilterResponseIntentExclusionsTechniquesList;
+  actors: GeneratePriorityIntelligenceFilterResponseExclusionsActors;
+  attackerCountries: GeneratePriorityIntelligenceFilterAttackerCountries;
+  categories: GeneratePriorityIntelligenceFilterResponseCategories;
+  cves: GeneratePriorityIntelligenceFilterResponseExclusionsCves;
+  keywords: GeneratePriorityIntelligenceFilterResponseExclusionsKeywords;
+  targetCountries: GeneratePriorityIntelligenceFilterExclusionsTargetCountries;
+  targetIndustries: GeneratePriorityIntelligenceFilterExclusionsTargetIndustries;
+  techniques: GeneratePriorityIntelligenceFilterResponseTechniques;
 }
-export type GeneratePriorityIntelligenceFilterResponseIntentIndicatorsList = Array<string>;
-export type GeneratePriorityIntelligenceFilterResponseIntentUnsupportedTermsList = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseIntentIndicators = Array<string>;
+export type GeneratePriorityIntelligenceFilterResponseUnsupportedTerms = Array<string>;
 /** Structured intent extracted from the requirement, before catalog resolution. */
 export interface GeneratePriorityIntelligenceFilterResponseIntent {
-  clauses: GeneratePriorityIntelligenceFilterResponseIntentClausesList;
+  clauses: GeneratePriorityIntelligenceFilterResponseIntentClauses;
   exclusions?: GeneratePriorityIntelligenceFilterResponseIntentExclusions | null | undefined;
-  indicators: GeneratePriorityIntelligenceFilterResponseIntentIndicatorsList;
-  unsupportedTerms: GeneratePriorityIntelligenceFilterResponseIntentUnsupportedTermsList;
+  indicators: GeneratePriorityIntelligenceFilterResponseIntentIndicators;
+  unsupportedTerms: GeneratePriorityIntelligenceFilterResponseUnsupportedTerms;
 }
-export type GeneratePriorityIntelligenceFilterResponseUnresolvedTermsItemReason =
+export type GeneratePriorityIntelligenceFilterResponseReason =
   | "unknown_country"
   | "unknown_industry"
   | "unknown_category"
@@ -933,16 +1264,16 @@ export type GeneratePriorityIntelligenceFilterResponseUnresolvedTermsItemReason 
   | "filter_limit"
   | "indicators_not_supported"
   | "no_matching_field";
-export interface GeneratePriorityIntelligenceFilterResponseUnresolvedTermsItem {
-  reason: GeneratePriorityIntelligenceFilterResponseUnresolvedTermsItemReason;
+export interface GeneratePriorityIntelligenceFilterResponseUnresolvedTerm {
+  reason: GeneratePriorityIntelligenceFilterResponseReason;
   term: string;
 }
 /** Requirement terms that could not be expressed as event filters. */
-export type GeneratePriorityIntelligenceFilterResponseUnresolvedTermsList =
-  Array<GeneratePriorityIntelligenceFilterResponseUnresolvedTermsItem>;
+export type GeneratePriorityIntelligenceFilterResponseUnresolvedTerms =
+  Array<GeneratePriorityIntelligenceFilterResponseUnresolvedTerm>;
 export interface GeneratePriorityIntelligenceFilterResponse {
   /** Event List `searchBranches`: filters within a branch are ANDed, branches are ORed. Empty when coverage is `none`. */
-  branches: GeneratePriorityIntelligenceFilterResponseBranchesList;
+  branches: GeneratePriorityIntelligenceFilterResponseBranches;
   /** `full`: every term resolved. `partial`: some terms are unresolved. `none`: no filter could be generated. */
   coverage: GeneratePriorityIntelligenceFilterResponseCoverage;
   /** Structured intent extracted from the requirement, before catalog resolution. */
@@ -950,7 +1281,7 @@ export interface GeneratePriorityIntelligenceFilterResponse {
   /** Workers AI model used for intent extraction. */
   model: string;
   /** Requirement terms that could not be expressed as event filters. */
-  unresolvedTerms: GeneratePriorityIntelligenceFilterResponseUnresolvedTermsList;
+  unresolvedTerms: GeneratePriorityIntelligenceFilterResponseUnresolvedTerms;
 }
 export interface GetPriorityIntelligenceRequest {
   accountId: string;
@@ -961,76 +1292,115 @@ export interface GetPriorityIntelligenceConstantRequest {
   accountId: string;
 }
 export interface GetPriorityIntelligenceConstantResponse {}
+/** Only matches in this triage state. */
+export type GetPriorityIntelligenceMatchSeriesRequestTriageState =
+  | "new"
+  | "relevant"
+  | "not_relevant";
+export interface GetPriorityIntelligenceMatchSeriesRequest {
+  accountId: string;
+  priorityId: string;
+  /** Start of the range, inclusive, on when each matched event was added to its dataset. ISO 8601; defaults to 30 days before `until`. */
+  since?: string | undefined;
+  /** End of the range, exclusive. ISO 8601; defaults to now. The range is at most 90 days. */
+  until?: string | undefined;
+  /** Only matches in this triage state. */
+  triageState?: GetPriorityIntelligenceMatchSeriesRequestTriageState | (string & {}) | undefined;
+  /** Include matches from the 30 days before activation. Defaults to true. */
+  includeBackfill?: boolean | undefined;
+}
+export interface GetPriorityIntelligenceMatchSeriesResponseDay {
+  /** Matches whose event was added to its dataset that day. */
+  count: number;
+  /** UTC day, YYYY-MM-DD. */
+  date: string;
+}
+/** Every UTC day overlapping the range, oldest first, including days with no matches. */
+export type GetPriorityIntelligenceMatchSeriesResponseDays =
+  Array<GetPriorityIntelligenceMatchSeriesResponseDay>;
+export type GetPriorityIntelligenceMatchSeriesResponseInterval = "day";
+export interface GetPriorityIntelligenceMatchSeriesResponse {
+  /** Every UTC day overlapping the range, oldest first, including days with no matches. */
+  days: GetPriorityIntelligenceMatchSeriesResponseDays;
+  interval: GetPriorityIntelligenceMatchSeriesResponseInterval;
+  /** Start of the range, inclusive. */
+  since: string;
+  /** Matches in the range; the sum of `days[].count`. */
+  total: number;
+  /** End of the range, exclusive. */
+  until: string;
+  /** Matches that pass the other filters but have no record of when their event was added, so they are on no day. Not limited to the range. */
+  withoutCreatedAt: number;
+}
 export interface GetPriorityIntelligenceProfileRequest {
   accountId: string;
 }
 export interface GetPriorityIntelligenceProfileResponse {}
-export interface GetThreatIntelDatasetsPreferenceRequest {
+export interface GetThreatIntelDatasetPreferenceRequest {
   /** Account ID. */
   accountId: string;
 }
 /** The saved dataset UUIDs. */
-export type GetThreatIntelDatasetsPreferenceResponseAccountDatasetIdsList = Array<string>;
+export type GetThreatIntelDatasetPreferenceResponseAccountDatasetIds = Array<string>;
 /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-export type GetThreatIntelDatasetsPreferenceResponseAccountUnresolvableDatasetIdsList =
-  Array<string>;
+export type GetThreatIntelDatasetPreferenceAccountUnresolvableDatasetIds = Array<string>;
 /** The account's default datasets, or null if they are not set. */
-export interface GetThreatIntelDatasetsPreferenceResponseAccount {
+export interface GetThreatIntelDatasetPreferenceResponseAccount {
   /** The saved dataset UUIDs. */
-  datasetIds: GetThreatIntelDatasetsPreferenceResponseAccountDatasetIdsList;
+  datasetIds: GetThreatIntelDatasetPreferenceResponseAccountDatasetIds;
   /** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. */
   mixesDatasetKinds: boolean;
   /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-  unresolvableDatasetIds: GetThreatIntelDatasetsPreferenceResponseAccountUnresolvableDatasetIdsList;
+  unresolvableDatasetIds: GetThreatIntelDatasetPreferenceAccountUnresolvableDatasetIds;
   /** When the preference was last set. */
   updatedAt: string;
   /** The email address of the user who last set the preference. */
   updatedBy: string | null;
 }
-export type GetThreatIntelDatasetsPreferenceResponseEffectiveDatasetIdsList = Array<string>;
+export type GetThreatIntelDatasetPreferenceResponseEffectiveDatasetIds = Array<string>;
 /** `user_preference`: your default datasets. `account_preference`: the account's default datasets. `environment`: no usable preference is set, so event searches use the Cloudforce One Threat Events dataset, and indicator and tag lists use every dataset you can read. */
-export type GetThreatIntelDatasetsPreferenceResponseEffectiveSource =
+export type GetThreatIntelDatasetPreferenceResponseEffectiveSource =
   | "user_preference"
   | "account_preference"
   | "environment";
 /** The datasets that event searches use when `datasetId` is omitted. */
-export interface GetThreatIntelDatasetsPreferenceResponseEffective {
-  datasetIds: GetThreatIntelDatasetsPreferenceResponseEffectiveDatasetIdsList;
+export interface GetThreatIntelDatasetPreferenceResponseEffective {
+  datasetIds: GetThreatIntelDatasetPreferenceResponseEffectiveDatasetIds;
   /** `user_preference`: your default datasets. `account_preference`: the account's default datasets. `environment`: no usable preference is set, so event searches use the Cloudforce One Threat Events dataset, and indicator and tag lists use every dataset you can read. */
-  source: GetThreatIntelDatasetsPreferenceResponseEffectiveSource;
+  source: GetThreatIntelDatasetPreferenceResponseEffectiveSource;
 }
 /** The saved dataset UUIDs. */
-export type GetThreatIntelDatasetsPreferenceResponseUserDatasetIdsList = Array<string>;
+export type GetThreatIntelDatasetPreferenceResponseUserDatasetIds = Array<string>;
 /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-export type GetThreatIntelDatasetsPreferenceResponseUserUnresolvableDatasetIdsList = Array<string>;
+export type GetThreatIntelDatasetPreferenceUserUnresolvableDatasetIds = Array<string>;
 /** Your default datasets, or null if you have not set them. */
-export interface GetThreatIntelDatasetsPreferenceResponseUser {
+export interface GetThreatIntelDatasetPreferenceResponseUser {
   /** The saved dataset UUIDs. */
-  datasetIds: GetThreatIntelDatasetsPreferenceResponseUserDatasetIdsList;
+  datasetIds: GetThreatIntelDatasetPreferenceResponseUserDatasetIds;
   /** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. */
   mixesDatasetKinds: boolean;
   /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-  unresolvableDatasetIds: GetThreatIntelDatasetsPreferenceResponseUserUnresolvableDatasetIdsList;
+  unresolvableDatasetIds: GetThreatIntelDatasetPreferenceUserUnresolvableDatasetIds;
   /** When the preference was last set. */
   updatedAt: string;
   /** The email address of the user who last set the preference. */
   updatedBy: string | null;
 }
-export interface GetThreatIntelDatasetsPreferenceResponse {
+export interface GetThreatIntelDatasetPreferenceResponse {
   /** The account's default datasets, or null if they are not set. */
-  account: GetThreatIntelDatasetsPreferenceResponseAccount | null;
+  account: GetThreatIntelDatasetPreferenceResponseAccount | null;
   /** The datasets that event searches use when `datasetId` is omitted. */
-  effective: GetThreatIntelDatasetsPreferenceResponseEffective;
+  effective: GetThreatIntelDatasetPreferenceResponseEffective;
   /** Your default datasets, or null if you have not set them. */
-  user: GetThreatIntelDatasetsPreferenceResponseUser | null;
+  user: GetThreatIntelDatasetPreferenceResponseUser | null;
 }
-export interface GetThreatSignalsArticlesProcessingRequest {
+export interface GetThreatSignalArticleProcessingRequest {
   accountId: string;
   /** Threat Signals article UUID */
   articleId: string;
 }
 /** Step counts by status. Custom skills count once they start; the other steps always count. */
-export interface GetThreatSignalsArticlesProcessingResponseCounts {
+export interface GetThreatSignalArticleProcessingResponseCounts {
   failed: number;
   notRecorded: number;
   pending: number;
@@ -1040,63 +1410,60 @@ export interface GetThreatSignalsArticlesProcessingResponseCounts {
   total: number;
 }
 /** Step counts by status. Custom skills count once they start; the other steps always count. */
-export type GetThreatSignalsArticlesProcessingResponseStagesItemCounts =
-  GetThreatSignalsArticlesProcessingResponseCounts;
-export type GetThreatSignalsArticlesProcessingResponseStagesItemStage =
-  | "content"
-  | "indicators"
-  | "enrichment";
+export type GetThreatSignalArticleProcessingResponseStageCounts =
+  GetThreatSignalArticleProcessingResponseCounts;
+export type GetThreatSignalArticleProcessingResponseStage = "content" | "indicators" | "enrichment";
 /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
-export type GetThreatSignalsArticlesProcessingResponseStagesItemStatus =
+export type GetThreatSignalArticleProcessingResponseStageStatus =
   | "pending"
   | "running"
   | "succeeded"
   | "failed"
   | "skipped";
 /** pending: not reached yet. skipped: did no work, for example because there was nothing to work on. not_recorded: the article was processed before steps were recorded. */
-export type GetThreatSignalsArticlesProcessingResponseStagesItemStepsItemStatus =
+export type GetThreatSignalArticleProcessingResponseStageStepStatus =
   | "pending"
   | "running"
   | "succeeded"
   | "failed"
   | "skipped"
   | "not_recorded";
-export interface GetThreatSignalsArticlesProcessingResponseStagesItemStepsItem {
+export interface GetThreatSignalArticleProcessingResponseStageStep {
   finishedAt: string | null;
   /** The custom skill ID for skill steps; empty otherwise. */
   key: string;
   startedAt: string | null;
   /** pending: not reached yet. skipped: did no work, for example because there was nothing to work on. not_recorded: the article was processed before steps were recorded. */
-  status: GetThreatSignalsArticlesProcessingResponseStagesItemStepsItemStatus;
+  status: GetThreatSignalArticleProcessingResponseStageStepStatus;
   /** content: pull, clean. indicators: extract, filter, cves, event. enrichment: summary, tags, ioc_context, skill, pir. */
   step: string;
 }
 /** In the order they started. */
-export type GetThreatSignalsArticlesProcessingResponseStagesItemStepsList =
-  Array<GetThreatSignalsArticlesProcessingResponseStagesItemStepsItem>;
-export interface GetThreatSignalsArticlesProcessingResponseStagesItem {
+export type GetThreatSignalArticleProcessingResponseStageSteps =
+  Array<GetThreatSignalArticleProcessingResponseStageStep>;
+export interface GetThreatSignalArticleProcessingStage {
   /** Step counts by status. Custom skills count once they start; the other steps always count. */
-  counts: GetThreatSignalsArticlesProcessingResponseCounts;
+  counts: GetThreatSignalArticleProcessingResponseCounts;
   /** When the stage's last step finished. Null until the stage is done. */
   finishedAt: string | null;
-  stage: GetThreatSignalsArticlesProcessingResponseStagesItemStage;
+  stage: GetThreatSignalArticleProcessingResponseStage;
   /** When the stage's first step started. */
   startedAt: string | null;
   /** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. */
-  status: GetThreatSignalsArticlesProcessingResponseStagesItemStatus;
+  status: GetThreatSignalArticleProcessingResponseStageStatus;
   /** In the order they started. */
-  steps: GetThreatSignalsArticlesProcessingResponseStagesItemStepsList;
+  steps: GetThreatSignalArticleProcessingResponseStageSteps;
 }
 /** content, indicators and enrichment, in that order. */
-export type GetThreatSignalsArticlesProcessingResponseStagesList =
-  Array<GetThreatSignalsArticlesProcessingResponseStagesItem>;
-export interface GetThreatSignalsArticlesProcessingResponse {
+export type GetThreatSignalArticleProcessingResponseStages =
+  Array<GetThreatSignalArticleProcessingStage>;
+export interface GetThreatSignalArticleProcessingResponse {
   /** Step counts by status. Custom skills count once they start; the other steps always count. */
-  counts: GetThreatSignalsArticlesProcessingResponseCounts;
+  counts: GetThreatSignalArticleProcessingResponseCounts;
   /** True when every stage succeeded, failed or was skipped. Clients can stop polling then. */
   done: boolean;
   /** content, indicators and enrichment, in that order. */
-  stages: GetThreatSignalsArticlesProcessingResponseStagesList;
+  stages: GetThreatSignalArticleProcessingResponseStages;
   /** When the article's processing last changed. */
   updatedAt: string;
 }
@@ -1122,7 +1489,7 @@ export interface ListPriorityIntelligenceMatchesResponse {}
 export interface ListPriorityIntelligenceTopicsRequest {
   accountId: string;
 }
-export type CloudforceOneEventsPirOrganizationTypeSectorsItem =
+export type PirOrganizationTypeSector =
   | "aerospace"
   | "agriculture"
   | "automotive"
@@ -1153,9 +1520,8 @@ export type CloudforceOneEventsPirOrganizationTypeSectorsItem =
   | "telecommunications"
   | "transportation"
   | "utilities";
-export type CloudforceOneEventsPirOrganizationTypeSectorsList =
-  Array<CloudforceOneEventsPirOrganizationTypeSectorsItem>;
-export type CloudforceOneEventsPirOrganizationTypeSuggestedProtectedTargetsItem =
+export type PirOrganizationTypeSectors = Array<PirOrganizationTypeSector>;
+export type PirOrganizationTypeSuggestedProtectedTarget =
   | "organization"
   | "customers"
   | "employees"
@@ -1163,27 +1529,25 @@ export type CloudforceOneEventsPirOrganizationTypeSuggestedProtectedTargetsItem 
   | "partners"
   | "events"
   | "products-infrastructure";
-export type CloudforceOneEventsPirOrganizationTypeSuggestedProtectedTargetsList =
-  Array<CloudforceOneEventsPirOrganizationTypeSuggestedProtectedTargetsItem>;
-export interface CloudforceOneEventsPirOrganizationType {
+export type PirOrganizationTypeSuggestedProtectedTargets =
+  Array<PirOrganizationTypeSuggestedProtectedTarget>;
+export interface PirOrganizationType {
   description: string;
   id: string;
   label: string;
-  sectors: CloudforceOneEventsPirOrganizationTypeSectorsList;
-  suggestedProtectedTargets: CloudforceOneEventsPirOrganizationTypeSuggestedProtectedTargetsList;
+  sectors: PirOrganizationTypeSectors;
+  suggestedProtectedTargets: PirOrganizationTypeSuggestedProtectedTargets;
 }
 /** Shortcuts for the organization profile form, each suggesting `sectors` and `suggested_protected_targets` for the customer to confirm. A type is never saved; topics are recommended by the profile's confirmed sectors, matched against each topic's `recommended_sectors`. */
-export type ListPriorityIntelligenceTopicsResponseOrganizationTypesList =
-  Array<CloudforceOneEventsPirOrganizationType>;
-export interface CloudforceOneEventsPirTopicFamily {
+export type ListPriorityIntelligenceTopicsResponseOrganizationTypes = Array<PirOrganizationType>;
+export interface PirTopicFamily {
   id: string;
   /** English heading for the group. */
   label: string;
 }
 /** Groups for `topics`, in display order. Each topic names one in `family`. */
-export type ListPriorityIntelligenceTopicsResponseTopicFamiliesList =
-  Array<CloudforceOneEventsPirTopicFamily>;
-export type CloudforceOneEventsPirTopicActorTypesItem =
+export type ListPriorityIntelligenceTopicsResponseTopicFamilies = Array<PirTopicFamily>;
+export type PirTopicActorType =
   | "nation-state"
   | "crime-syndicate"
   | "criminal"
@@ -1195,22 +1559,19 @@ export type CloudforceOneEventsPirTopicActorTypesItem =
   | "terrorist"
   | "competitor"
   | "sensationalist";
-export type CloudforceOneEventsPirTopicActorTypesList =
-  Array<CloudforceOneEventsPirTopicActorTypesItem>;
-export type CloudforceOneEventsPirTopicCoverageNotesItemSource = "articles" | "events";
-export interface CloudforceOneEventsPirTopicCoverageNotesItem {
+export type PirTopicActorTypes = Array<PirTopicActorType>;
+export type PirTopicCoverageNoteSource = "articles" | "events";
+export interface PirTopicCoverageNote {
   message: string;
-  source: CloudforceOneEventsPirTopicCoverageNotesItemSource;
+  source: PirTopicCoverageNoteSource;
 }
-export type CloudforceOneEventsPirTopicCoverageNotesList =
-  Array<CloudforceOneEventsPirTopicCoverageNotesItem>;
-export interface CloudforceOneEventsPirTopicEventRulesItem {
+export type PirTopicCoverageNotes = Array<PirTopicCoverageNote>;
+export interface PirTopicEventRule {
   explanation: string;
   id: string;
 }
-export type CloudforceOneEventsPirTopicEventRulesList =
-  Array<CloudforceOneEventsPirTopicEventRulesItem>;
-export type CloudforceOneEventsPirTopicMotivationsItem =
+export type PirTopicEventRules = Array<PirTopicEventRule>;
+export type PirTopicMotivation =
   | "personal-gain"
   | "organizational-gain"
   | "ideology"
@@ -1218,13 +1579,11 @@ export type CloudforceOneEventsPirTopicMotivationsItem =
   | "notoriety"
   | "coercion"
   | "revenge";
-export type CloudforceOneEventsPirTopicMotivationsList =
-  Array<CloudforceOneEventsPirTopicMotivationsItem>;
-export type CloudforceOneEventsPirTopicProfileContextItem = "technologies" | "key_suppliers";
+export type PirTopicMotivations = Array<PirTopicMotivation>;
+export type PirTopicProfileContextItem = "technologies" | "key_suppliers";
 /** Inherited facts this topic emphasizes: listed as Highly relevant and available to its event rules. Every PIR inherits every fact. */
-export type CloudforceOneEventsPirTopicProfileContextList =
-  Array<CloudforceOneEventsPirTopicProfileContextItem>;
-export type CloudforceOneEventsPirTopicRecommendedSectorsItem =
+export type PirTopicProfileContext = Array<PirTopicProfileContextItem>;
+export type PirTopicRecommendedSector =
   | "aerospace"
   | "agriculture"
   | "automotive"
@@ -1255,447 +1614,58 @@ export type CloudforceOneEventsPirTopicRecommendedSectorsItem =
   | "telecommunications"
   | "transportation"
   | "utilities";
-export type CloudforceOneEventsPirTopicRecommendedSectorsList =
-  Array<CloudforceOneEventsPirTopicRecommendedSectorsItem>;
-export type CloudforceOneEventsPirTopicRelevanceCriteriaItemBand = "highly" | "somewhat" | "not";
-export interface CloudforceOneEventsPirTopicRelevanceCriteriaItem {
-  band: CloudforceOneEventsPirTopicRelevanceCriteriaItemBand;
+export type PirTopicRecommendedSectors = Array<PirTopicRecommendedSector>;
+export type PirTopicRelevanceCriterionBand = "highly" | "somewhat" | "not";
+export interface PirTopicRelevanceCriterion {
+  band: PirTopicRelevanceCriterionBand;
   defaultSelected: boolean;
   id: string;
   text: string;
 }
-export type CloudforceOneEventsPirTopicRelevanceCriteriaList =
-  Array<CloudforceOneEventsPirTopicRelevanceCriteriaItem>;
-export interface CloudforceOneEventsPirTopicSuggestedActorsItem {
+export type PirTopicRelevanceCriteria = Array<PirTopicRelevanceCriterion>;
+export interface PirTopicSuggestedActor {
   alias: string | null;
   defaultSelected: boolean;
   id: string;
   name: string;
 }
 /** Suggestions the account can see; others are left out. */
-export type CloudforceOneEventsPirTopicSuggestedActorsList =
-  Array<CloudforceOneEventsPirTopicSuggestedActorsItem>;
-export interface CloudforceOneEventsPirTopic {
-  actorTypes: CloudforceOneEventsPirTopicActorTypesList;
-  coverageNotes: CloudforceOneEventsPirTopicCoverageNotesList;
-  eventRules: CloudforceOneEventsPirTopicEventRulesList;
+export type PirTopicSuggestedActors = Array<PirTopicSuggestedActor>;
+export interface PirTopic {
+  actorTypes: PirTopicActorTypes;
+  coverageNotes: PirTopicCoverageNotes;
+  eventRules: PirTopicEventRules;
   /** The `topic_families` entry this topic is listed under. New families can be added, so treat an unknown value as ungrouped. */
   family: string;
   filterRevision: number;
   intentRevision: number;
-  motivations: CloudforceOneEventsPirTopicMotivationsList;
+  motivations: PirTopicMotivations;
   presentationRevision: number;
   /** Inherited facts this topic emphasizes: listed as Highly relevant and available to its event rules. Every PIR inherits every fact. */
-  profileContext: CloudforceOneEventsPirTopicProfileContextList;
+  profileContext: PirTopicProfileContext;
   /** English question; only `{targets}` and `{regions}` are substituted. */
   questionTemplate: string;
-  recommendedSectors: CloudforceOneEventsPirTopicRecommendedSectorsList;
-  relevanceCriteria: CloudforceOneEventsPirTopicRelevanceCriteriaList;
+  recommendedSectors: PirTopicRecommendedSectors;
+  relevanceCriteria: PirTopicRelevanceCriteria;
   /** Suggestions the account can see; others are left out. */
-  suggestedActors: CloudforceOneEventsPirTopicSuggestedActorsList;
+  suggestedActors: PirTopicSuggestedActors;
   title: string;
   topicId: string;
 }
-export type ListPriorityIntelligenceTopicsResponseTopicsList = Array<CloudforceOneEventsPirTopic>;
+export type ListPriorityIntelligenceTopicsResponseTopics = Array<PirTopic>;
 export interface ListPriorityIntelligenceTopicsResponse {
   /** Shortcuts for the organization profile form, each suggesting `sectors` and `suggested_protected_targets` for the customer to confirm. A type is never saved; topics are recommended by the profile's confirmed sectors, matched against each topic's `recommended_sectors`. */
-  organizationTypes: ListPriorityIntelligenceTopicsResponseOrganizationTypesList;
+  organizationTypes: ListPriorityIntelligenceTopicsResponseOrganizationTypes;
   /** Groups for `topics`, in display order. Each topic names one in `family`. */
-  topicFamilies: ListPriorityIntelligenceTopicsResponseTopicFamiliesList;
-  topics: ListPriorityIntelligenceTopicsResponseTopicsList;
+  topicFamilies: ListPriorityIntelligenceTopicsResponseTopicFamilies;
+  topics: ListPriorityIntelligenceTopicsResponseTopics;
 }
-/** Only matches in this triage state. */
-export type PriorityIntelligenceMatchesAggregateRequestTriageState =
-  | "new"
-  | "relevant"
-  | "not_relevant";
-export interface PriorityIntelligenceMatchesAggregateRequest {
-  accountId: string;
-  priorityId: string;
-  /** Comma-separated fields to count: tags, attacker, attacker_country, target_industry, indicator, indicator_type. `indicator` is each event's primary indicator, the first one it was created with. */
-  aggregateBy: string;
-  /** Top values returned per field. */
-  limit?: number | undefined;
-  /** Only matches first matched at or after this ISO 8601 time. */
-  since?: string | undefined;
-  /** Only matches in this triage state. */
-  triageState?: PriorityIntelligenceMatchesAggregateRequestTriageState | (string & {}) | undefined;
-  /** Include matches from the 30 days before activation. Defaults to true. */
-  includeBackfill?: boolean | undefined;
-}
-export interface PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem {
-  count: number;
-  value: string;
-}
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateResponseFieldsAttacker {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateResponseFieldsAttackerCountryBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateResponseFieldsAttackerCountryBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateResponseFieldsAttackerCountry {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateResponseFieldsAttackerCountryBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateResponseFieldsIndicator {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorTypeBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorTypeBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorType {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorTypeBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateResponseFieldsTagsBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateResponseFieldsTagsBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateResponseFieldsTags {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateResponseFieldsTagsBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateResponseFieldsTargetIndustryBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateResponseFieldsTargetIndustryBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateResponseFieldsTargetIndustry {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateResponseFieldsTargetIndustryBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-/** One entry per requested field. For `tags`, a match counts once for each of its tags, so tag counts can add up to more than `matches.counted`. */
-export interface PriorityIntelligenceMatchesAggregateResponseFields {
-  attacker?: PriorityIntelligenceMatchesAggregateResponseFieldsAttacker | null | undefined;
-  attackerCountry?:
-    | PriorityIntelligenceMatchesAggregateResponseFieldsAttackerCountry
-    | null
-    | undefined;
-  indicator?: PriorityIntelligenceMatchesAggregateResponseFieldsIndicator | null | undefined;
-  indicatorType?:
-    | PriorityIntelligenceMatchesAggregateResponseFieldsIndicatorType
-    | null
-    | undefined;
-  tags?: PriorityIntelligenceMatchesAggregateResponseFieldsTags | null | undefined;
-  targetIndustry?:
-    | PriorityIntelligenceMatchesAggregateResponseFieldsTargetIndustry
-    | null
-    | undefined;
-}
-export interface PriorityIntelligenceMatchesAggregateResponseMatches {
-  /** Matches whose fields are counted below. */
-  counted: number;
-  /** Matches whose event was already gone when its fields were copied; never counted. */
-  missing: number;
-  /** Matches whose fields are still being copied; not counted yet. */
-  pending: number;
-  /** Matches in readable datasets that pass the filters, like the feed's total_count. */
-  total: number;
-}
-export interface PriorityIntelligenceMatchesAggregateResponse {
-  /** One entry per requested field. For `tags`, a match counts once for each of its tags, so tag counts can add up to more than `matches.counted`. */
-  fields: PriorityIntelligenceMatchesAggregateResponseFields;
-  matches: PriorityIntelligenceMatchesAggregateResponseMatches;
-}
-/** Only matches in this triage state. */
-export type PriorityIntelligenceMatchesAggregateAllRequestTriageState =
-  | "new"
-  | "relevant"
-  | "not_relevant";
-export interface PriorityIntelligenceMatchesAggregateAllRequest {
-  accountId: string;
-  /** Comma-separated fields to count: tags, attacker, attacker_country, target_industry, indicator, indicator_type. `indicator` is each event's primary indicator, the first one it was created with. */
-  aggregateBy: string;
-  /** Top values returned per field. */
-  limit?: number | undefined;
-  /** Only matches first matched at or after this ISO 8601 time. */
-  since?: string | undefined;
-  /** Only matches in this triage state. */
-  triageState?:
-    | PriorityIntelligenceMatchesAggregateAllRequestTriageState
-    | (string & {})
-    | undefined;
-  /** Include matches from the 30 days before activation. Defaults to true. */
-  includeBackfill?: boolean | undefined;
-}
-export interface PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker {
-  /** Distinct values across the listed priorities, each counted once. Null when a priority has more distinct values than can be merged. */
-  distinctValues: number | null;
-  distinctValuesTruncated: boolean;
-}
-export type PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttackerCountry =
-  PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker;
-export type PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsIndicator =
-  PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker;
-export type PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsIndicatorType =
-  PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker;
-export type PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsTags =
-  PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker;
-export type PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsTargetIndustry =
-  PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker;
-export interface PriorityIntelligenceMatchesAggregateAllResponseCombinedFields {
-  attacker?:
-    | PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker
-    | null
-    | undefined;
-  attackerCountry?:
-    | PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker
-    | null
-    | undefined;
-  indicator?:
-    | PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker
-    | null
-    | undefined;
-  indicatorType?:
-    | PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker
-    | null
-    | undefined;
-  tags?: PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker | null | undefined;
-  targetIndustry?:
-    | PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker
-    | null
-    | undefined;
-}
-export interface PriorityIntelligenceMatchesAggregateAllResponseCombined {
-  fields: PriorityIntelligenceMatchesAggregateAllResponseCombinedFields;
-  /** True when a priority could not be counted, so the distinct values leave out its matches. */
-  partial: boolean;
-}
-/** Set when this priority's matches could not be counted; it is left out of combined. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemError = "unavailable";
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttacker {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerCountryBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerCountryBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerCountry {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerCountryBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicator {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorTypeBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorTypeBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorType {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorTypeBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTagsBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTagsBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTags {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTagsBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTargetIndustryBucketsItem =
-  PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem;
-/** Top values, most matches first; ties in ascending value order. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTargetIndustryBucketsList =
-  Array<PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem>;
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTargetIndustry {
-  /** Top values, most matches first; ties in ascending value order. */
-  buckets: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTargetIndustryBucketsList;
-  /** Distinct values among counted matches. */
-  distinctValues: number;
-  /** Counted matches with no value for this field. */
-  withoutValue: number;
-}
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFields {
-  attacker?:
-    | PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttacker
-    | null
-    | undefined;
-  attackerCountry?:
-    | PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsAttackerCountry
-    | null
-    | undefined;
-  indicator?:
-    | PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicator
-    | null
-    | undefined;
-  indicatorType?:
-    | PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsIndicatorType
-    | null
-    | undefined;
-  tags?: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTags | null | undefined;
-  targetIndustry?:
-    | PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFieldsTargetIndustry
-    | null
-    | undefined;
-}
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemMatches =
-  PriorityIntelligenceMatchesAggregateResponseMatches;
-export interface PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItem {
-  /** Set when this priority's matches could not be counted; it is left out of combined. */
-  error?: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemError | null | undefined;
-  fields?: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItemFields | null | undefined;
-  id: string;
-  matches?: PriorityIntelligenceMatchesAggregateResponseMatches | null | undefined;
-  pauseReason: string | null;
-  title: string | null;
-}
-/** Each active priority's own counts, newest priority first. Counts are never summed. */
-export type PriorityIntelligenceMatchesAggregateAllResponsePrioritiesList =
-  Array<PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItem>;
-export interface PriorityIntelligenceMatchesAggregateAllResponse {
-  combined: PriorityIntelligenceMatchesAggregateAllResponseCombined;
-  /** Each active priority's own counts, newest priority first. Counts are never summed. */
-  priorities: PriorityIntelligenceMatchesAggregateAllResponsePrioritiesList;
-}
-/** Only matches in this triage state. */
-export type PriorityIntelligenceMatchesSeriesRequestTriageState =
-  | "new"
-  | "relevant"
-  | "not_relevant";
-export interface PriorityIntelligenceMatchesSeriesRequest {
-  accountId: string;
-  priorityId: string;
-  /** Start of the range, inclusive, on when each matched event was added to its dataset. ISO 8601; defaults to 30 days before `until`. */
-  since?: string | undefined;
-  /** End of the range, exclusive. ISO 8601; defaults to now. The range is at most 90 days. */
-  until?: string | undefined;
-  /** Only matches in this triage state. */
-  triageState?: PriorityIntelligenceMatchesSeriesRequestTriageState | (string & {}) | undefined;
-  /** Include matches from the 30 days before activation. Defaults to true. */
-  includeBackfill?: boolean | undefined;
-}
-export interface PriorityIntelligenceMatchesSeriesResponseDaysItem {
-  /** Matches whose event was added to its dataset that day. */
-  count: number;
-  /** UTC day, YYYY-MM-DD. */
-  date: string;
-}
-/** Every UTC day overlapping the range, oldest first, including days with no matches. */
-export type PriorityIntelligenceMatchesSeriesResponseDaysList =
-  Array<PriorityIntelligenceMatchesSeriesResponseDaysItem>;
-export type PriorityIntelligenceMatchesSeriesResponseInterval = "day";
-export interface PriorityIntelligenceMatchesSeriesResponse {
-  /** Every UTC day overlapping the range, oldest first, including days with no matches. */
-  days: PriorityIntelligenceMatchesSeriesResponseDaysList;
-  interval: PriorityIntelligenceMatchesSeriesResponseInterval;
-  /** Start of the range, inclusive. */
-  since: string;
-  /** Matches in the range; the sum of `days[].count`. */
-  total: number;
-  /** End of the range, exclusive. */
-  until: string;
-  /** Matches that pass the other filters but have no record of when their event was added, so they are on no day. Not limited to the range. */
-  withoutCreatedAt: number;
-}
-export interface PriorityIntelligenceMatchesTriageRequestMatchesItem {
-  /** The match's `datasetId`. */
-  datasetId: string;
-  /** The match's event `uuid`. */
-  eventId: string;
-}
-/** Up to 100 matches to set the triage state on. */
-export type PriorityIntelligenceMatchesTriageRequestMatchesList =
-  Array<PriorityIntelligenceMatchesTriageRequestMatchesItem>;
-export type PriorityIntelligenceMatchesTriageRequestTriageState =
-  | "new"
-  | "relevant"
-  | "not_relevant";
-export interface PriorityIntelligenceMatchesTriageRequest {
-  accountId: string;
-  priorityId: string;
-  /** Up to 100 matches to set the triage state on. */
-  matches: PriorityIntelligenceMatchesTriageRequestMatchesList;
-  triageState: PriorityIntelligenceMatchesTriageRequestTriageState | (string & {});
-}
-export interface PriorityIntelligenceMatchesTriageResponse {}
-export interface PriorityIntelligenceResolveRequest {
-  accountId: string;
-  definition: CloudforceOneEventsPirDefinition;
-}
-export interface PriorityIntelligenceResolveResponse {}
-export type CloudforceOneEventsPirOrganizationProfileFactsBrandsList = Array<string>;
-export type CloudforceOneEventsPirOrganizationProfileFactsDomainsList = Array<string>;
-export type CloudforceOneEventsPirOrganizationProfileFactsKeySuppliersList =
-  Array<CloudforceOneEventsPirOrganizationReference>;
-export type CloudforceOneEventsPirOrganizationProfileFactsOperatingCountriesList = Array<string>;
-export type CloudforceOneEventsPirOrganizationProfileFactsPeersList =
-  Array<CloudforceOneEventsPirOrganizationReference>;
-export type CloudforceOneEventsPirOrganizationProfileFactsProtectedTargetsItem =
+export type PirOrganizationProfileFactsBrands = Array<string>;
+export type PirOrganizationProfileFactsDomains = Array<string>;
+export type PirOrganizationProfileFactsKeySuppliers = Array<PirOrganizationReference>;
+export type PirOrganizationProfileFactsOperatingCountries = Array<string>;
+export type PirOrganizationProfileFactsPeers = Array<PirOrganizationReference>;
+export type PirOrganizationProfileFactsProtectedTarget =
   | "organization"
   | "customers"
   | "employees"
@@ -1703,10 +1673,10 @@ export type CloudforceOneEventsPirOrganizationProfileFactsProtectedTargetsItem =
   | "partners"
   | "events"
   | "products-infrastructure";
-export type CloudforceOneEventsPirOrganizationProfileFactsProtectedTargetsList = Array<
-  CloudforceOneEventsPirOrganizationProfileFactsProtectedTargetsItem | (string & {})
+export type PirOrganizationProfileFactsProtectedTargets = Array<
+  PirOrganizationProfileFactsProtectedTarget | (string & {})
 >;
-export type CloudforceOneEventsPirOrganizationProfileFactsSectorsItem =
+export type PirOrganizationProfileFactsSector =
   | "aerospace"
   | "agriculture"
   | "automotive"
@@ -1737,232 +1707,51 @@ export type CloudforceOneEventsPirOrganizationProfileFactsSectorsItem =
   | "telecommunications"
   | "transportation"
   | "utilities";
-export type CloudforceOneEventsPirOrganizationProfileFactsSectorsList = Array<
-  CloudforceOneEventsPirOrganizationProfileFactsSectorsItem | (string & {})
+export type PirOrganizationProfileFactsSectors = Array<
+  PirOrganizationProfileFactsSector | (string & {})
 >;
-export type CloudforceOneEventsPirOrganizationProfileFactsTechnologiesList = Array<string>;
-export interface CloudforceOneEventsPirOrganizationProfileFacts {
-  brands?: CloudforceOneEventsPirOrganizationProfileFactsBrandsList | undefined;
-  domains?: CloudforceOneEventsPirOrganizationProfileFactsDomainsList | undefined;
-  keySuppliers?: CloudforceOneEventsPirOrganizationProfileFactsKeySuppliersList | undefined;
-  operatingCountries?:
-    | CloudforceOneEventsPirOrganizationProfileFactsOperatingCountriesList
-    | undefined;
+export type PirOrganizationProfileFactsTechnologies = Array<string>;
+export interface PirOrganizationProfileFacts {
+  brands?: PirOrganizationProfileFactsBrands | undefined;
+  domains?: PirOrganizationProfileFactsDomains | undefined;
+  keySuppliers?: PirOrganizationProfileFactsKeySuppliers | undefined;
+  operatingCountries?: PirOrganizationProfileFactsOperatingCountries | undefined;
   organizationName: string;
-  peers?: CloudforceOneEventsPirOrganizationProfileFactsPeersList | undefined;
-  protectedTargets?: CloudforceOneEventsPirOrganizationProfileFactsProtectedTargetsList | undefined;
-  sectors?: CloudforceOneEventsPirOrganizationProfileFactsSectorsList | undefined;
-  technologies?: CloudforceOneEventsPirOrganizationProfileFactsTechnologiesList | undefined;
+  peers?: PirOrganizationProfileFactsPeers | undefined;
+  protectedTargets?: PirOrganizationProfileFactsProtectedTargets | undefined;
+  sectors?: PirOrganizationProfileFactsSectors | undefined;
+  technologies?: PirOrganizationProfileFactsTechnologies | undefined;
 }
-export type CloudforceOneEventsPirOrganizationProfileSchemaVersion = 1;
+export type PirOrganizationProfileSchemaVersion = 1;
 /** Structured organization facts. Structured PIRs inherit them, and the profile text is generated from them. */
-export interface CloudforceOneEventsPirOrganizationProfile {
+export interface PirOrganizationProfile {
   additionalContext?: string | undefined;
-  facts: CloudforceOneEventsPirOrganizationProfileFacts;
-  schemaVersion: CloudforceOneEventsPirOrganizationProfileSchemaVersion | (number & {});
+  facts: PirOrganizationProfileFacts;
+  schemaVersion: PirOrganizationProfileSchemaVersion | (number & {});
 }
 export interface ReplacePriorityIntelligenceProfileRequest {
   accountId: string;
-  organization?: CloudforceOneEventsPirOrganizationProfile | undefined;
+  /** Structured organization facts. Structured PIRs inherit them, and the profile text is generated from them. */
+  organization?: PirOrganizationProfile | undefined;
   /** The `revision` the change is based on; 0 when the account has no profile yet. */
   revision?: number | undefined;
   /** Who the organization is: its name, brands, domains, sector, regions, key systems and suppliers. Shared by all of the account's PIRs to judge how relevant intelligence is to the organization. */
   profile?: string | undefined;
 }
 export interface ReplacePriorityIntelligenceProfileResponse {}
-export type SearchThreatIntelRequestEntityTypesItem =
-  | "article"
-  | "actor"
-  | "tag"
-  | "event"
-  | "indicator";
-/** Entity types to search. Omit to search articles, actors, tags, events, and indicators. */
-export type SearchThreatIntelRequestEntityTypesList = Array<
-  SearchThreatIntelRequestEntityTypesItem | (string & {})
->;
-export interface SearchThreatIntelRequest {
-  /** Account ID. */
-  accountId: string;
-  /** Entity types to search. Omit to search articles, actors, tags, events, and indicators. */
-  entityTypes?: SearchThreatIntelRequestEntityTypesList | undefined;
-  /** Whether to include Event and Indicator matches from analytics datasets. Defaults to false because these datasets can take longer to search. When omitted or false, those matches are intentionally excluded and source completeness covers only the backends that were queried. */
-  includeAnalyticsDatasets?: boolean | undefined;
-  /** Maximum number of results to return. Defaults to 20. */
-  limit?: number | undefined;
-  /** Search text, from 1 to 1000 characters after trimming. */
-  query: string;
-}
-export type SearchThreatIntelResponseItemsItemCase0Type = "article";
-export interface SearchThreatIntelResponseItemsItemCase0 {
-  articleId: string;
-  feedId: string;
-  publishedAt: string | null;
-  title: string | null;
-  type: SearchThreatIntelResponseItemsItemCase0Type;
-}
-export type SearchThreatIntelResponseItemsItemCase1Type = "actor";
-export interface SearchThreatIntelResponseItemsItemCase1 {
-  actorId: string;
-  description: string | null;
-  name: string;
-  /** Raw hybrid retrieval relevance score. Higher values indicate stronger relevance within the same query; scores are provider- and model-dependent and should not be compared across queries. Omitted for catalog lexical-only matches. */
-  retrievalScore?: number | null | undefined;
-  type: SearchThreatIntelResponseItemsItemCase1Type;
-}
-export type SearchThreatIntelResponseItemsItemCase2Type = "tag";
-export interface SearchThreatIntelResponseItemsItemCase2 {
-  description: string | null;
-  tagId: string;
-  type: SearchThreatIntelResponseItemsItemCase2Type;
-  value: string;
-}
-export type SearchThreatIntelResponseItemsItemCase3Type = "event";
-export interface SearchThreatIntelResponseItemsItemCase3 {
-  datasetId: string;
-  eventId: string;
-  title: string;
-  type: SearchThreatIntelResponseItemsItemCase3Type;
-}
-export interface SearchThreatIntelResponseItemsItemCase4TagsItem {
-  categoryName?: string | null | undefined;
-  uuid: string;
-  value: string;
-}
-export type SearchThreatIntelResponseItemsItemCase4TagsList =
-  Array<SearchThreatIntelResponseItemsItemCase4TagsItem>;
-export type SearchThreatIntelResponseItemsItemCase4Type = "indicator";
-export interface SearchThreatIntelResponseItemsItemCase4 {
-  datasetId: string;
-  indicatorId: string;
-  indicatorType: string;
-  tags: SearchThreatIntelResponseItemsItemCase4TagsList;
-  type: SearchThreatIntelResponseItemsItemCase4Type;
-  value: string;
-}
-export type SearchThreatIntelResponseItemsItem =
-  | SearchThreatIntelResponseItemsItemCase0
-  | SearchThreatIntelResponseItemsItemCase1
-  | SearchThreatIntelResponseItemsItemCase2
-  | SearchThreatIntelResponseItemsItemCase3
-  | SearchThreatIntelResponseItemsItemCase4;
-export type SearchThreatIntelResponseItemsList = Array<SearchThreatIntelResponseItemsItem>;
-export type SearchThreatIntelResponseSourcesItemSource =
-  | "article"
-  | "actor"
-  | "tag"
-  | "event"
-  | "indicator";
-/** Completeness of the enabled backends for this entity type. Intentionally excluded analytics datasets do not make the source degraded or the response partial. */
-export type SearchThreatIntelResponseSourcesItemStatus = "complete" | "degraded" | "unavailable";
-export interface SearchThreatIntelResponseSourcesItem {
-  source: SearchThreatIntelResponseSourcesItemSource;
-  /** Completeness of the enabled backends for this entity type. Intentionally excluded analytics datasets do not make the source degraded or the response partial. */
-  status: SearchThreatIntelResponseSourcesItemStatus;
-}
-export type SearchThreatIntelResponseSourcesList = Array<SearchThreatIntelResponseSourcesItem>;
-export interface SearchThreatIntelResponse {
-  count: number;
-  items: SearchThreatIntelResponseItemsList;
-  partial: boolean;
-  sources: SearchThreatIntelResponseSourcesList;
-}
-export interface ThreatSignalsArticlesAggregateRelevanceRequest {
-  accountId: string;
-  /** Include articles published at or after this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
-  publishedAfter?: string | undefined;
-  /** Include articles published at or before this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
-  publishedBefore?: string | undefined;
-  /** Filter by read state. Accepts true, false, 1, or 0; omit to include read and unread articles. */
-  read?: boolean | undefined;
-}
-/** Beta. Number of articles in each band, each counted once, in the band of its best score across the active PIRs. Not the sum of the per-PIR counts: an article can be relevant to several PIRs. Articles not scored against any active PIR are not counted. */
-export interface ThreatSignalsArticlesAggregateRelevanceResponseCombinedArticles {
-  high: number;
-  low: number;
-  medium: number;
-}
-export interface ThreatSignalsArticlesAggregateRelevanceResponseCombined {
-  /** Beta. Number of articles in each band, each counted once, in the band of its best score across the active PIRs. Not the sum of the per-PIR counts: an article can be relevant to several PIRs. Articles not scored against any active PIR are not counted. */
-  articles: ThreatSignalsArticlesAggregateRelevanceResponseCombinedArticles;
-  /** Beta. How many of the articles counted in articles have stale scores, from before a change to the account's Priority Intelligence Requirements, organization profile, or the article's content. They are counted by those scores; see the article list's relevance_coverage. */
-  staleArticles: number;
-}
-/** Beta. Number of articles in each band of their score against this PIR. Articles not scored against it are not counted. */
-export type ThreatSignalsArticlesAggregateRelevanceResponsePrioritiesItemArticles =
-  ThreatSignalsArticlesAggregateRelevanceResponseCombinedArticles;
-export interface ThreatSignalsArticlesAggregateRelevanceResponsePrioritiesItem {
-  /** Beta. Number of articles in each band of their score against this PIR. Articles not scored against it are not counted. */
-  articles: ThreatSignalsArticlesAggregateRelevanceResponseCombinedArticles;
-  /** Active Priority Intelligence Requirement ID. */
-  id: string;
-}
-/** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. */
-export type ThreatSignalsArticlesAggregateRelevanceResponsePrioritiesList =
-  Array<ThreatSignalsArticlesAggregateRelevanceResponsePrioritiesItem>;
-export interface ThreatSignalsArticlesAggregateRelevanceResponse {
-  combined: ThreatSignalsArticlesAggregateRelevanceResponseCombined;
-  /** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. */
-  priorities: ThreatSignalsArticlesAggregateRelevanceResponsePrioritiesList;
-}
-/** Beta. Count only articles at or above this relevance band: in articles, for any active Priority Intelligence Requirement, as the article list's min_relevance does without pir_id; in each priority, for that PIR. Excludes articles that have not been scored against an active PIR. */
-export type ThreatSignalsArticlesAggregateSeverityRequestMinRelevance = "low" | "medium" | "high";
-export interface ThreatSignalsArticlesAggregateSeverityRequest {
-  accountId: string;
-  /** Include articles published at or after this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
-  publishedAfter?: string | undefined;
-  /** Include articles published at or before this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC. */
-  publishedBefore?: string | undefined;
-  /** Filter by read state. Accepts true, false, 1, or 0; omit to include read and unread articles. */
-  read?: boolean | undefined;
-  /** Beta. Active Priority Intelligence Requirement to count for. articles then counts only articles scored against it, min_relevance applies to its score, and priorities lists only it. Returns a 400 error unless the PIR is active. */
-  pirId?: string | undefined;
-  /** Beta. Count only articles at or above this relevance band: in articles, for any active Priority Intelligence Requirement, as the article list's min_relevance does without pir_id; in each priority, for that PIR. Excludes articles that have not been scored against an active PIR. */
-  minRelevance?:
-    | ThreatSignalsArticlesAggregateSeverityRequestMinRelevance
-    | (string & {})
-    | undefined;
-}
-/** Beta. Number of articles in each severity band, the band reported as the article's severity. Articles without a severity are not counted, and every count is zero when the account has no active Priority Intelligence Requirements. */
-export interface ThreatSignalsArticlesAggregateSeverityResponseArticles {
-  critical: number;
-  high: number;
-  informational: number;
-  low: number;
-  medium: number;
-}
-/** Beta. Number of articles scored against this PIR in each severity band. With min_relevance, only articles whose relevance to this PIR is at or above that band. Articles without a severity are not counted. */
-export type ThreatSignalsArticlesAggregateSeverityResponsePrioritiesItemArticles =
-  ThreatSignalsArticlesAggregateSeverityResponseArticles;
-export interface ThreatSignalsArticlesAggregateSeverityResponsePrioritiesItem {
-  /** Beta. Number of articles scored against this PIR in each severity band. With min_relevance, only articles whose relevance to this PIR is at or above that band. Articles without a severity are not counted. */
-  articles: ThreatSignalsArticlesAggregateSeverityResponseArticles;
-  /** Active Priority Intelligence Requirement ID. */
-  id: string;
-}
-/** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. An article can count toward several PIRs, so these are not parts of articles. */
-export type ThreatSignalsArticlesAggregateSeverityResponsePrioritiesList =
-  Array<ThreatSignalsArticlesAggregateSeverityResponsePrioritiesItem>;
-export interface ThreatSignalsArticlesAggregateSeverityResponse {
-  /** Beta. Number of articles in each severity band, the band reported as the article's severity. Articles without a severity are not counted, and every count is zero when the account has no active Priority Intelligence Requirements. */
-  articles: ThreatSignalsArticlesAggregateSeverityResponseArticles;
-  /** Beta. Each active PIR, including PIRs the matcher paused, ordered by ID. Drafts and deleted PIRs are excluded. An article can count toward several PIRs, so these are not parts of articles. */
-  priorities: ThreatSignalsArticlesAggregateSeverityResponsePrioritiesList;
-  /** Beta. How many of the articles counted in articles have stale scores, from before a change to the account's Priority Intelligence Requirements, organization profile, or the article's content. They are counted by those scores; see the article list's relevance_coverage. */
-  staleArticles: number;
-}
-export interface ThreatSignalsArticlesReprocessRequest {
+export interface ReprocessThreatSignalArticleRequest {
   accountId: string;
   /** Threat Signals article UUID */
   articleId: string;
 }
 /** `completed` when every step succeeded, `failed` when at least one step failed, or `superseded` when another reprocess took over the article during this run. */
-export type ThreatSignalsArticlesReprocessResponseOutcome = "completed" | "failed" | "superseded";
-export type ThreatSignalsArticlesReprocessResponseStepsItemOutcome =
+export type ReprocessThreatSignalArticleResponseOutcome = "completed" | "failed" | "superseded";
+export type ReprocessThreatSignalArticleResponseStepOutcome =
   | "completed"
   | "noop"
   | "failed"
   | "skipped";
-export type ThreatSignalsArticlesReprocessResponseStepsItemStep =
+export type ReprocessThreatSignalArticleResponseStep =
   | "pull"
   | "clean"
   | "extract"
@@ -1972,178 +1761,278 @@ export type ThreatSignalsArticlesReprocessResponseStepsItemStep =
   | "ioc_context"
   | "tags"
   | "event";
-export interface ThreatSignalsArticlesReprocessResponseStepsItem {
-  outcome: ThreatSignalsArticlesReprocessResponseStepsItemOutcome;
-  step: ThreatSignalsArticlesReprocessResponseStepsItemStep;
+export interface ReprocessThreatSignalArticleStep {
+  outcome: ReprocessThreatSignalArticleResponseStepOutcome;
+  step: ReprocessThreatSignalArticleResponseStep;
 }
 /** Per-step result, in pipeline order. */
-export type ThreatSignalsArticlesReprocessResponseStepsList =
-  Array<ThreatSignalsArticlesReprocessResponseStepsItem>;
-export interface ThreatSignalsArticlesReprocessResponse {
+export type ReprocessThreatSignalArticleResponseSteps = Array<ReprocessThreatSignalArticleStep>;
+export interface ReprocessThreatSignalArticleResponse {
   articleId: string;
   /** The article's Threat Event ID after the run, or null when it has none or its existence could not be confirmed. An existing Event is never updated by reprocessing. */
   eventId: string | null;
   /** `completed` when every step succeeded, `failed` when at least one step failed, or `superseded` when another reprocess took over the article during this run. */
-  outcome: ThreatSignalsArticlesReprocessResponseOutcome;
+  outcome: ReprocessThreatSignalArticleResponseOutcome;
   /** True when the article returned to pending and the next feed poll will retry it. */
   pendingRetry: boolean;
   /** Per-step result, in pipeline order. */
-  steps: ThreatSignalsArticlesReprocessResponseStepsList;
+  steps: ReprocessThreatSignalArticleResponseSteps;
 }
+export interface ResolvePriorityIntelligenceRequest {
+  accountId: string;
+  /** Structured PIR answers. `managed` follows a topic from `GET /topics`; `custom` has its own question and criteria. The requirement text and event query are generated from it. */
+  definition: PirDefinition;
+}
+export interface ResolvePriorityIntelligenceResponse {}
+export type SearchThreatIntelRequestEntityType =
+  | "article"
+  | "actor"
+  | "tag"
+  | "event"
+  | "indicator";
+/** Entity types to search. Omit to search articles, actors, tags, events, and indicators. */
+export type SearchThreatIntelRequestEntityTypes = Array<
+  SearchThreatIntelRequestEntityType | (string & {})
+>;
+export interface SearchThreatIntelRequest {
+  /** Account ID. */
+  accountId: string;
+  /** Entity types to search. Omit to search articles, actors, tags, events, and indicators. */
+  entityTypes?: SearchThreatIntelRequestEntityTypes | undefined;
+  /** Whether to include Event and Indicator matches from analytics datasets. Defaults to false because these datasets can take longer to search. When omitted or false, those matches are intentionally excluded and source completeness covers only the backends that were queried. */
+  includeAnalyticsDatasets?: boolean | undefined;
+  /** Maximum number of results to return. Defaults to 20. */
+  limit?: number | undefined;
+  /** Search text, from 1 to 1000 characters after trimming. */
+  query: string;
+}
+export type SearchThreatIntelResponseItemArticleType = "article";
+export interface SearchThreatIntelResponseItemArticle {
+  articleId: string;
+  feedId: string;
+  publishedAt: string | null;
+  title: string | null;
+  type: SearchThreatIntelResponseItemArticleType;
+}
+export type SearchThreatIntelResponseItemActorType = "actor";
+export interface SearchThreatIntelResponseItemActor {
+  actorId: string;
+  description: string | null;
+  name: string;
+  /** Raw hybrid retrieval relevance score. Higher values indicate stronger relevance within the same query; scores are provider- and model-dependent and should not be compared across queries. Omitted for catalog lexical-only matches. */
+  retrievalScore?: number | null | undefined;
+  type: SearchThreatIntelResponseItemActorType;
+}
+export type SearchThreatIntelResponseItemTagType = "tag";
+export interface SearchThreatIntelResponseItemTag {
+  description: string | null;
+  tagId: string;
+  type: SearchThreatIntelResponseItemTagType;
+  value: string;
+}
+export type SearchThreatIntelResponseItemEventType = "event";
+export interface SearchThreatIntelResponseItemEvent {
+  datasetId: string;
+  eventId: string;
+  title: string;
+  type: SearchThreatIntelResponseItemEventType;
+}
+export interface SearchThreatIntelResponseItemIndicatorTag {
+  categoryName?: string | null | undefined;
+  uuid: string;
+  value: string;
+}
+export type SearchThreatIntelResponseItemIndicatorTags =
+  Array<SearchThreatIntelResponseItemIndicatorTag>;
+export type SearchThreatIntelResponseItemIndicatorType = "indicator";
+export interface SearchThreatIntelResponseItemIndicator {
+  datasetId: string;
+  indicatorId: string;
+  indicatorType: string;
+  tags: SearchThreatIntelResponseItemIndicatorTags;
+  type: SearchThreatIntelResponseItemIndicatorType;
+  value: string;
+}
+export type SearchThreatIntelResponseItem =
+  | SearchThreatIntelResponseItemArticle
+  | SearchThreatIntelResponseItemActor
+  | SearchThreatIntelResponseItemTag
+  | SearchThreatIntelResponseItemEvent
+  | SearchThreatIntelResponseItemIndicator;
+export type SearchThreatIntelResponseItems = Array<SearchThreatIntelResponseItem>;
+export type SearchThreatIntelResponseSource = "article" | "actor" | "tag" | "event" | "indicator";
+/** Completeness of the enabled backends for this entity type. Intentionally excluded analytics datasets do not make the source degraded or the response partial. */
+export type SearchThreatIntelResponseSourceStatus = "complete" | "degraded" | "unavailable";
+export interface SearchThreatIntelSource {
+  source: SearchThreatIntelResponseSource;
+  /** Completeness of the enabled backends for this entity type. Intentionally excluded analytics datasets do not make the source degraded or the response partial. */
+  status: SearchThreatIntelResponseSourceStatus;
+}
+export type SearchThreatIntelResponseSources = Array<SearchThreatIntelSource>;
+export interface SearchThreatIntelResponse {
+  count: number;
+  items: SearchThreatIntelResponseItems;
+  partial: boolean;
+  sources: SearchThreatIntelResponseSources;
+}
+export interface TriagePriorityIntelligenceMatchRequestMatch {
+  /** The match's `datasetId`. */
+  datasetId: string;
+  /** The match's event `uuid`. */
+  eventId: string;
+}
+/** Up to 100 matches to set the triage state on. */
+export type TriagePriorityIntelligenceMatchRequestMatches =
+  Array<TriagePriorityIntelligenceMatchRequestMatch>;
+export type TriagePriorityIntelligenceMatchRequestTriageState = "new" | "relevant" | "not_relevant";
+export interface TriagePriorityIntelligenceMatchRequest {
+  accountId: string;
+  priorityId: string;
+  /** Up to 100 matches to set the triage state on. */
+  matches: TriagePriorityIntelligenceMatchRequestMatches;
+  triageState: TriagePriorityIntelligenceMatchRequestTriageState | (string & {});
+}
+export interface TriagePriorityIntelligenceMatchResponse {}
 /** `resolved.based_on` from the resolution the user reviewed. Required with `definition`; if the organization profile or topic has changed since, the save fails with 409 and must be resolved again. */
 export type UpdatePriorityIntelligenceRequestBasedOn = CreatePriorityIntelligenceRequestBasedOn;
-export type UpdatePriorityIntelligenceRequestDatasetScopeCase0Type = "default";
-export interface UpdatePriorityIntelligenceRequestDatasetScopeCase0 {
-  type: UpdatePriorityIntelligenceRequestDatasetScopeCase0Type;
+export type UpdatePriorityIntelligenceRequestDatasetScopeDefaultType = "default";
+export interface UpdatePriorityIntelligenceRequestDatasetScopeDefault {
+  type: UpdatePriorityIntelligenceRequestDatasetScopeDefaultType;
 }
-export type UpdatePriorityIntelligenceRequestDatasetScopeCase1DatasetIdsList = Array<string>;
-export type UpdatePriorityIntelligenceRequestDatasetScopeCase1Type = "datasets";
-export interface UpdatePriorityIntelligenceRequestDatasetScopeCase1 {
-  datasetIds: UpdatePriorityIntelligenceRequestDatasetScopeCase1DatasetIdsList;
-  type: UpdatePriorityIntelligenceRequestDatasetScopeCase1Type;
+export type UpdatePriorityIntelligenceRequestDatasetScopeDatasetIds = Array<string>;
+export type UpdatePriorityIntelligenceRequestDatasetScopeDatasetsType = "datasets";
+export interface UpdatePriorityIntelligenceRequestDatasetScopeDatasets {
+  datasetIds: UpdatePriorityIntelligenceRequestDatasetScopeDatasetIds;
+  type: UpdatePriorityIntelligenceRequestDatasetScopeDatasetsType;
 }
 /** `default`: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. `datasets`: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its `definition.event_source`. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. */
 export type UpdatePriorityIntelligenceRequestDatasetScope =
-  | UpdatePriorityIntelligenceRequestDatasetScopeCase0
-  | UpdatePriorityIntelligenceRequestDatasetScopeCase1;
-export type UpdatePriorityIntelligenceRequestDefinitionCase0AdditionalCriteriaList =
-  Array<CloudforceOneEventsPirRelevanceCriterion>;
-export type UpdatePriorityIntelligenceRequestDefinitionCase0CriterionSelectionsAddList =
-  Array<string>;
-export type UpdatePriorityIntelligenceRequestDefinitionCase0CriterionSelectionsRemoveList =
-  Array<string>;
-export interface UpdatePriorityIntelligenceRequestDefinitionCase0CriterionSelections {
-  add?: UpdatePriorityIntelligenceRequestDefinitionCase0CriterionSelectionsAddList | undefined;
-  remove?:
-    | UpdatePriorityIntelligenceRequestDefinitionCase0CriterionSelectionsRemoveList
-    | undefined;
+  | UpdatePriorityIntelligenceRequestDatasetScopeDefault
+  | UpdatePriorityIntelligenceRequestDatasetScopeDatasets;
+export type UpdatePriorityIntelligenceRequestManagedAdditionalCriteria =
+  Array<PirRelevanceCriterion>;
+export type UpdatePriorityIntelligenceRequestCriterionSelectionsAdd = Array<string>;
+export type UpdatePriorityIntelligenceRequestCriterionSelectionsRemove = Array<string>;
+export interface UpdatePriorityIntelligenceRequestManagedCriterionSelections {
+  add?: UpdatePriorityIntelligenceRequestCriterionSelectionsAdd | undefined;
+  remove?: UpdatePriorityIntelligenceRequestCriterionSelectionsRemove | undefined;
 }
 /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
-export type UpdatePriorityIntelligenceRequestDefinitionCase0EventSource =
-  | "operational"
-  | "analytics";
-export type UpdatePriorityIntelligenceRequestDefinitionCase0Mode = "managed";
-export type UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase0Mode = "inherit";
-export interface UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase0 {
-  mode: UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase0Mode;
+export type UpdatePriorityIntelligenceRequestManagedEventSource = "operational" | "analytics";
+export type UpdatePriorityIntelligenceRequestDefinitionManagedMode = "managed";
+export type UpdatePriorityIntelligenceRequestManagedQuestionInheritMode = "inherit";
+export interface UpdatePriorityIntelligenceRequestManagedQuestionInherit {
+  mode: UpdatePriorityIntelligenceRequestManagedQuestionInheritMode;
 }
-export type UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase1Mode = "replace";
-export interface UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase1 {
-  mode: UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase1Mode;
+export type UpdatePriorityIntelligenceRequestManagedQuestionReplaceMode = "replace";
+export interface UpdatePriorityIntelligenceRequestManagedQuestionReplace {
+  mode: UpdatePriorityIntelligenceRequestManagedQuestionReplaceMode;
   value: string;
 }
-export type UpdatePriorityIntelligenceRequestDefinitionCase0Question =
-  | UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase0
-  | UpdatePriorityIntelligenceRequestDefinitionCase0QuestionCase1;
-export type UpdatePriorityIntelligenceRequestDefinitionCase0SchemaVersion = 1;
-export type UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase0Mode = "inherit";
-export interface UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase0 {
-  mode: UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase0Mode;
+export type UpdatePriorityIntelligenceRequestDefinitionManagedQuestion =
+  | UpdatePriorityIntelligenceRequestManagedQuestionInherit
+  | UpdatePriorityIntelligenceRequestManagedQuestionReplace;
+export type UpdatePriorityIntelligenceRequestManagedSchemaVersion = 1;
+export type UpdatePriorityIntelligenceRequestManagedTitleInheritMode = "inherit";
+export interface UpdatePriorityIntelligenceRequestManagedTitleInherit {
+  mode: UpdatePriorityIntelligenceRequestManagedTitleInheritMode;
 }
-export type UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase1Mode = "replace";
-export interface UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase1 {
-  mode: UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase1Mode;
+export type UpdatePriorityIntelligenceRequestManagedTitleReplaceMode = "replace";
+export interface UpdatePriorityIntelligenceRequestManagedTitleReplace {
+  mode: UpdatePriorityIntelligenceRequestManagedTitleReplaceMode;
   value: string;
 }
-export type UpdatePriorityIntelligenceRequestDefinitionCase0Title =
-  | UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase0
-  | UpdatePriorityIntelligenceRequestDefinitionCase0TitleCase1;
-export interface UpdatePriorityIntelligenceRequestDefinitionCase0 {
-  additionalCriteria?:
-    | UpdatePriorityIntelligenceRequestDefinitionCase0AdditionalCriteriaList
-    | undefined;
-  criterionSelections?:
-    | UpdatePriorityIntelligenceRequestDefinitionCase0CriterionSelections
-    | undefined;
+export type UpdatePriorityIntelligenceRequestDefinitionManagedTitle =
+  | UpdatePriorityIntelligenceRequestManagedTitleInherit
+  | UpdatePriorityIntelligenceRequestManagedTitleReplace;
+export interface UpdatePriorityIntelligenceRequestDefinitionManaged {
+  additionalCriteria?: UpdatePriorityIntelligenceRequestManagedAdditionalCriteria | undefined;
+  criterionSelections?: UpdatePriorityIntelligenceRequestManagedCriterionSelections | undefined;
   /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
-  eventSource?:
-    | UpdatePriorityIntelligenceRequestDefinitionCase0EventSource
-    | (string & {})
-    | undefined;
-  mode: UpdatePriorityIntelligenceRequestDefinitionCase0Mode;
-  question?: UpdatePriorityIntelligenceRequestDefinitionCase0Question | undefined;
-  schemaVersion: UpdatePriorityIntelligenceRequestDefinitionCase0SchemaVersion;
-  selections?: CloudforceOneEventsPirSelections | undefined;
-  title?: UpdatePriorityIntelligenceRequestDefinitionCase0Title | undefined;
+  eventSource?: UpdatePriorityIntelligenceRequestManagedEventSource | (string & {}) | undefined;
+  mode: UpdatePriorityIntelligenceRequestDefinitionManagedMode;
+  question?: UpdatePriorityIntelligenceRequestDefinitionManagedQuestion | undefined;
+  schemaVersion: UpdatePriorityIntelligenceRequestManagedSchemaVersion;
+  selections?: PirSelections | undefined;
+  title?: UpdatePriorityIntelligenceRequestDefinitionManagedTitle | undefined;
   topicId: string;
 }
 /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
-export type UpdatePriorityIntelligenceRequestDefinitionCase1EventSource =
+export type UpdatePriorityIntelligenceRequestDefinitionCustomEventSource =
   | "operational"
   | "analytics";
-export type UpdatePriorityIntelligenceRequestDefinitionCase1Mode = "custom";
-export type UpdatePriorityIntelligenceRequestDefinitionCase1RelevanceCriteriaList =
-  Array<CloudforceOneEventsPirRelevanceCriterion>;
-export type UpdatePriorityIntelligenceRequestDefinitionCase1SchemaVersion = 1;
-export interface UpdatePriorityIntelligenceRequestDefinitionCase1 {
+export type UpdatePriorityIntelligenceRequestDefinitionCustomMode = "custom";
+export type UpdatePriorityIntelligenceRequestCustomRelevanceCriteria = Array<PirRelevanceCriterion>;
+export type UpdatePriorityIntelligenceRequestCustomSchemaVersion = 1;
+export interface UpdatePriorityIntelligenceRequestDefinitionCustom {
   /** The event datasets the PIR searches: `operational` (the default) or `analytics`. Its event query only fits datasets of this kind. Required when replacing the definition of an `analytics` PIR. */
   eventSource?:
-    | UpdatePriorityIntelligenceRequestDefinitionCase1EventSource
+    | UpdatePriorityIntelligenceRequestDefinitionCustomEventSource
     | (string & {})
     | undefined;
-  mode: UpdatePriorityIntelligenceRequestDefinitionCase1Mode;
+  mode: UpdatePriorityIntelligenceRequestDefinitionCustomMode;
   question: string;
-  relevanceCriteria: UpdatePriorityIntelligenceRequestDefinitionCase1RelevanceCriteriaList;
-  schemaVersion: UpdatePriorityIntelligenceRequestDefinitionCase1SchemaVersion;
-  selections?: CloudforceOneEventsPirSelections | undefined;
+  relevanceCriteria: UpdatePriorityIntelligenceRequestCustomRelevanceCriteria;
+  schemaVersion: UpdatePriorityIntelligenceRequestCustomSchemaVersion;
+  selections?: PirSelections | undefined;
   title: string;
 }
 /** Replaces a structured PIR's definition, or converts a free-form PIR to a structured one in place. Requires `revision` and `based_on`. */
 export type UpdatePriorityIntelligenceRequestDefinition =
-  | UpdatePriorityIntelligenceRequestDefinitionCase0
-  | UpdatePriorityIntelligenceRequestDefinitionCase1;
+  | UpdatePriorityIntelligenceRequestDefinitionManaged
+  | UpdatePriorityIntelligenceRequestDefinitionCustom;
 /** Hours between digests: 6, 12, or 24. Used only when `notification_mode` is `digest`. */
 export type UpdatePriorityIntelligenceRequestDigestIntervalHours = 6 | 12 | 24;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemActorsList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemAttackerCountriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemCategoriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemCvesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemKeywordsList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemTargetCountriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemTargetIndustriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentClausesItemTechniquesList = Array<string>;
-export interface UpdatePriorityIntelligenceRequestIntentClausesItem {
-  actors: UpdatePriorityIntelligenceRequestIntentClausesItemActorsList;
-  attackerCountries: UpdatePriorityIntelligenceRequestIntentClausesItemAttackerCountriesList;
-  categories: UpdatePriorityIntelligenceRequestIntentClausesItemCategoriesList;
-  cves: UpdatePriorityIntelligenceRequestIntentClausesItemCvesList;
-  keywords: UpdatePriorityIntelligenceRequestIntentClausesItemKeywordsList;
-  targetCountries: UpdatePriorityIntelligenceRequestIntentClausesItemTargetCountriesList;
-  targetIndustries: UpdatePriorityIntelligenceRequestIntentClausesItemTargetIndustriesList;
-  techniques: UpdatePriorityIntelligenceRequestIntentClausesItemTechniquesList;
+export type UpdatePriorityIntelligenceRequestIntentClauseActors = Array<string>;
+export type UpdatePriorityIntelligenceRequestClauseAttackerCountries = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentClauseCategories = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentClauseCves = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentClauseKeywords = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentClauseTargetCountries = Array<string>;
+export type UpdatePriorityIntelligenceRequestClauseTargetIndustries = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentClauseTechniques = Array<string>;
+export interface UpdatePriorityIntelligenceRequestIntentClause {
+  actors: UpdatePriorityIntelligenceRequestIntentClauseActors;
+  attackerCountries: UpdatePriorityIntelligenceRequestClauseAttackerCountries;
+  categories: UpdatePriorityIntelligenceRequestIntentClauseCategories;
+  cves: UpdatePriorityIntelligenceRequestIntentClauseCves;
+  keywords: UpdatePriorityIntelligenceRequestIntentClauseKeywords;
+  targetCountries: UpdatePriorityIntelligenceRequestIntentClauseTargetCountries;
+  targetIndustries: UpdatePriorityIntelligenceRequestClauseTargetIndustries;
+  techniques: UpdatePriorityIntelligenceRequestIntentClauseTechniques;
 }
-export type UpdatePriorityIntelligenceRequestIntentClausesList =
-  Array<UpdatePriorityIntelligenceRequestIntentClausesItem>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsActorsList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsAttackerCountriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsCategoriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsCvesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsKeywordsList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsTargetCountriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsTargetIndustriesList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentExclusionsTechniquesList = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentClauses =
+  Array<UpdatePriorityIntelligenceRequestIntentClause>;
+export type UpdatePriorityIntelligenceRequestIntentExclusionsActors = Array<string>;
+export type UpdatePriorityIntelligenceRequestExclusionsAttackerCountries = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentExclusionsCategories = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentExclusionsCves = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentExclusionsKeywords = Array<string>;
+export type UpdatePriorityIntelligenceRequestExclusionsTargetCountries = Array<string>;
+export type UpdatePriorityIntelligenceRequestExclusionsTargetIndustries = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentExclusionsTechniques = Array<string>;
 export interface UpdatePriorityIntelligenceRequestIntentExclusions {
-  actors: UpdatePriorityIntelligenceRequestIntentExclusionsActorsList;
-  attackerCountries: UpdatePriorityIntelligenceRequestIntentExclusionsAttackerCountriesList;
-  categories: UpdatePriorityIntelligenceRequestIntentExclusionsCategoriesList;
-  cves: UpdatePriorityIntelligenceRequestIntentExclusionsCvesList;
-  keywords: UpdatePriorityIntelligenceRequestIntentExclusionsKeywordsList;
-  targetCountries: UpdatePriorityIntelligenceRequestIntentExclusionsTargetCountriesList;
-  targetIndustries: UpdatePriorityIntelligenceRequestIntentExclusionsTargetIndustriesList;
-  techniques: UpdatePriorityIntelligenceRequestIntentExclusionsTechniquesList;
+  actors: UpdatePriorityIntelligenceRequestIntentExclusionsActors;
+  attackerCountries: UpdatePriorityIntelligenceRequestExclusionsAttackerCountries;
+  categories: UpdatePriorityIntelligenceRequestIntentExclusionsCategories;
+  cves: UpdatePriorityIntelligenceRequestIntentExclusionsCves;
+  keywords: UpdatePriorityIntelligenceRequestIntentExclusionsKeywords;
+  targetCountries: UpdatePriorityIntelligenceRequestExclusionsTargetCountries;
+  targetIndustries: UpdatePriorityIntelligenceRequestExclusionsTargetIndustries;
+  techniques: UpdatePriorityIntelligenceRequestIntentExclusionsTechniques;
 }
-export type UpdatePriorityIntelligenceRequestIntentIndicatorsList = Array<string>;
-export type UpdatePriorityIntelligenceRequestIntentUnsupportedTermsList = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentIndicators = Array<string>;
+export type UpdatePriorityIntelligenceRequestIntentUnsupportedTerms = Array<string>;
 export interface UpdatePriorityIntelligenceRequestIntent {
-  clauses: UpdatePriorityIntelligenceRequestIntentClausesList;
+  clauses: UpdatePriorityIntelligenceRequestIntentClauses;
   exclusions?: UpdatePriorityIntelligenceRequestIntentExclusions | undefined;
-  indicators: UpdatePriorityIntelligenceRequestIntentIndicatorsList;
-  unsupportedTerms: UpdatePriorityIntelligenceRequestIntentUnsupportedTermsList;
+  indicators: UpdatePriorityIntelligenceRequestIntentIndicators;
+  unsupportedTerms: UpdatePriorityIntelligenceRequestIntentUnsupportedTerms;
 }
-export type UpdatePriorityIntelligenceRequestLabelsList = Array<string>;
+export type UpdatePriorityIntelligenceRequestLabels = Array<string>;
 /** `none` or `digest`. Notifications are opt-in. `immediate` is reserved and currently rejected. */
 export type UpdatePriorityIntelligenceRequestNotificationMode = "none" | "immediate" | "digest";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0Field =
+export type UpdatePriorityIntelligenceRequestQueryBranchItemObjectField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -2159,7 +2048,7 @@ export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0Field =
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0Op =
+export type UpdatePriorityIntelligenceRequestQueryBranchItemObjectOp =
   | "equals"
   | "not"
   | "gt"
@@ -2172,12 +2061,12 @@ export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0Op =
   | "endsWith"
   | "find"
   | "notContains";
-export interface UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0 {
-  field: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0Field | (string & {});
-  op: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0Op | (string & {});
+export interface UpdatePriorityIntelligenceRequestQueryBranchItemObject {
+  field: UpdatePriorityIntelligenceRequestQueryBranchItemObjectField | (string & {});
+  op: UpdatePriorityIntelligenceRequestQueryBranchItemObjectOp | (string & {});
   value: string;
 }
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1Field =
+export type UpdatePriorityIntelligenceRequestBranchItemObjectField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -2193,14 +2082,14 @@ export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1Field =
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1Op = "in" | "notIn";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1ValueList = Array<string>;
-export interface UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1 {
-  field: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1Field | (string & {});
-  op: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1Op | (string & {});
-  value: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1ValueList;
+export type UpdatePriorityIntelligenceRequestBranchItemObjectOp = "in" | "notIn";
+export type UpdatePriorityIntelligenceRequestQueryBranchItemObjectValue = Array<string>;
+export interface UpdatePriorityIntelligenceRequestBranchItemObject {
+  field: UpdatePriorityIntelligenceRequestBranchItemObjectField | (string & {});
+  op: UpdatePriorityIntelligenceRequestBranchItemObjectOp | (string & {});
+  value: UpdatePriorityIntelligenceRequestQueryBranchItemObjectValue;
 }
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2Field =
+export type UpdatePriorityIntelligenceRequestBranchItemContainsAnyField =
   | "attacker"
   | "attackerCountry"
   | "category"
@@ -2214,115 +2103,115 @@ export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2Field =
   | "targetIndustry"
   | "tlp"
   | "uuid";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2Op = "containsAny";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2ValueList = Array<string>;
-export interface UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2 {
-  field: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2Field | (string & {});
-  op: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2Op;
-  value: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2ValueList;
+export type UpdatePriorityIntelligenceRequestBranchItemContainsAnyOp = "containsAny";
+export type UpdatePriorityIntelligenceRequestBranchItemContainsAnyValue = Array<string>;
+export interface UpdatePriorityIntelligenceRequestQueryBranchItemContainsAny {
+  field: UpdatePriorityIntelligenceRequestBranchItemContainsAnyField | (string & {});
+  op: UpdatePriorityIntelligenceRequestBranchItemContainsAnyOp;
+  value: UpdatePriorityIntelligenceRequestBranchItemContainsAnyValue;
 }
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3Field = "killChain";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3Op =
+export type UpdatePriorityIntelligenceRequestBranchItemKillChainField = "killChain";
+export type UpdatePriorityIntelligenceRequestQueryBranchItemKillChainOp =
   | "equals"
   | "not"
   | "gt"
   | "gte"
   | "lt"
   | "lte";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3Value = number | string;
-export interface UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3 {
-  field: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3Field;
-  op: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3Op | (string & {});
-  value: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3Value;
+export type UpdatePriorityIntelligenceRequestBranchItemKillChainValue = number | string;
+export interface UpdatePriorityIntelligenceRequestQueryBranchItemKillChain {
+  field: UpdatePriorityIntelligenceRequestBranchItemKillChainField;
+  op: UpdatePriorityIntelligenceRequestQueryBranchItemKillChainOp | (string & {});
+  value: UpdatePriorityIntelligenceRequestBranchItemKillChainValue;
 }
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4Field = "killChain";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4Op = "in" | "notIn";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueItem = number | string;
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueList =
-  Array<UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueItem>;
-export interface UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4 {
-  field: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4Field;
-  op: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4Op | (string & {});
-  value: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4ValueList;
+export type UpdatePriorityIntelligenceRequestItemKillChainField = "killChain";
+export type UpdatePriorityIntelligenceRequestBranchItemKillChainOp = "in" | "notIn";
+export type UpdatePriorityIntelligenceRequestItemKillChainValueItem = number | string;
+export type UpdatePriorityIntelligenceRequestItemKillChainValue =
+  Array<UpdatePriorityIntelligenceRequestItemKillChainValueItem>;
+export interface UpdatePriorityIntelligenceRequestBranchItemKillChain {
+  field: UpdatePriorityIntelligenceRequestItemKillChainField;
+  op: UpdatePriorityIntelligenceRequestBranchItemKillChainOp | (string & {});
+  value: UpdatePriorityIntelligenceRequestItemKillChainValue;
 }
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5Field = "hasChildren";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5Op =
+export type UpdatePriorityIntelligenceRequestBranchItemHasChildrenField = "hasChildren";
+export type UpdatePriorityIntelligenceRequestBranchItemHasChildrenOp =
   | "equals"
   | "not"
   | "gt"
   | "gte"
   | "lt"
   | "lte";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase1 = "true";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase2 = "false";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase3 = 1;
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase4 = 0;
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase5 = "1";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase6 = "0";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5Value =
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValueTrue = "true";
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValueFalse = "false";
+export type UpdatePriorityIntelligenceRequestBranchItemHasChildrenValue1 = 1;
+export type UpdatePriorityIntelligenceRequestBranchItemHasChildrenValue0 = 0;
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValue1 = "1";
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValue0 = "0";
+export type UpdatePriorityIntelligenceRequestBranchItemHasChildrenValue =
   | boolean
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase1
+  | UpdatePriorityIntelligenceRequestItemHasChildrenValueTrue
   | (string & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase2
+  | UpdatePriorityIntelligenceRequestItemHasChildrenValueFalse
   | (string & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase3
+  | UpdatePriorityIntelligenceRequestBranchItemHasChildrenValue1
   | (number & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase4
+  | UpdatePriorityIntelligenceRequestBranchItemHasChildrenValue0
   | (number & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase5
+  | UpdatePriorityIntelligenceRequestItemHasChildrenValue1
   | (string & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5ValueCase6
+  | UpdatePriorityIntelligenceRequestItemHasChildrenValue0
   | (string & {});
-export interface UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5 {
-  field: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5Field;
-  op: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5Op | (string & {});
-  value: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5Value;
+export interface UpdatePriorityIntelligenceRequestQueryBranchItemHasChildren {
+  field: UpdatePriorityIntelligenceRequestBranchItemHasChildrenField;
+  op: UpdatePriorityIntelligenceRequestBranchItemHasChildrenOp | (string & {});
+  value: UpdatePriorityIntelligenceRequestBranchItemHasChildrenValue;
 }
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6Field = "hasChildren";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6Op = "in" | "notIn";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase1 = "true";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase2 = "false";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase3 = 1;
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase4 = 0;
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase5 = "1";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase6 = "0";
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItem =
+export type UpdatePriorityIntelligenceRequestItemHasChildrenField = "hasChildren";
+export type UpdatePriorityIntelligenceRequestItemHasChildrenOp = "in" | "notIn";
+export type UpdatePriorityIntelligenceRequestHasChildrenValueItemTrue = "true";
+export type UpdatePriorityIntelligenceRequestHasChildrenValueItemFalse = "false";
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValueItem1 = 1;
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValueItem0 = 0;
+export type UpdatePriorityIntelligenceRequestHasChildrenValueItem1 = "1";
+export type UpdatePriorityIntelligenceRequestHasChildrenValueItem0 = "0";
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValueItem =
   | boolean
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase1
+  | UpdatePriorityIntelligenceRequestHasChildrenValueItemTrue
   | (string & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase2
+  | UpdatePriorityIntelligenceRequestHasChildrenValueItemFalse
   | (string & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase3
+  | UpdatePriorityIntelligenceRequestItemHasChildrenValueItem1
   | (number & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase4
+  | UpdatePriorityIntelligenceRequestItemHasChildrenValueItem0
   | (number & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase5
+  | UpdatePriorityIntelligenceRequestHasChildrenValueItem1
   | (string & {})
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItemCase6
+  | UpdatePriorityIntelligenceRequestHasChildrenValueItem0
   | (string & {});
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueList =
-  Array<UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueItem>;
-export interface UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6 {
-  field: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6Field;
-  op: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6Op | (string & {});
-  value: UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6ValueList;
+export type UpdatePriorityIntelligenceRequestItemHasChildrenValue =
+  Array<UpdatePriorityIntelligenceRequestItemHasChildrenValueItem>;
+export interface UpdatePriorityIntelligenceRequestBranchItemHasChildren {
+  field: UpdatePriorityIntelligenceRequestItemHasChildrenField;
+  op: UpdatePriorityIntelligenceRequestItemHasChildrenOp | (string & {});
+  value: UpdatePriorityIntelligenceRequestItemHasChildrenValue;
 }
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemItem =
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase0
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase1
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase2
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase3
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase4
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase5
-  | UpdatePriorityIntelligenceRequestQueryBranchesItemItemCase6;
-export type UpdatePriorityIntelligenceRequestQueryBranchesItemList =
-  Array<UpdatePriorityIntelligenceRequestQueryBranchesItemItem>;
+export type UpdatePriorityIntelligenceRequestQueryBranchItem =
+  | UpdatePriorityIntelligenceRequestQueryBranchItemObject
+  | UpdatePriorityIntelligenceRequestBranchItemObject
+  | UpdatePriorityIntelligenceRequestQueryBranchItemContainsAny
+  | UpdatePriorityIntelligenceRequestQueryBranchItemKillChain
+  | UpdatePriorityIntelligenceRequestBranchItemKillChain
+  | UpdatePriorityIntelligenceRequestQueryBranchItemHasChildren
+  | UpdatePriorityIntelligenceRequestBranchItemHasChildren;
+export type UpdatePriorityIntelligenceRequestQueryBranch =
+  Array<UpdatePriorityIntelligenceRequestQueryBranchItem>;
 /** Event List `searchBranches`: filters within a branch are ANDed, branches are ORed. */
-export type UpdatePriorityIntelligenceRequestQueryBranchesList =
-  Array<UpdatePriorityIntelligenceRequestQueryBranchesItemList>;
+export type UpdatePriorityIntelligenceRequestQueryBranches =
+  Array<UpdatePriorityIntelligenceRequestQueryBranch>;
 export interface UpdatePriorityIntelligenceRequestQuery {
   /** Event List `searchBranches`: filters within a branch are ANDed, branches are ORed. */
-  branches: UpdatePriorityIntelligenceRequestQueryBranchesList;
+  branches: UpdatePriorityIntelligenceRequestQueryBranches;
   /** Ignored. Accepted so a PIR read from the API can be sent back unchanged. */
   version?: number | undefined;
 }
@@ -2346,7 +2235,7 @@ export interface UpdatePriorityIntelligenceRequest {
     | (number & {})
     | undefined;
   intent?: UpdatePriorityIntelligenceRequestIntent | null | undefined;
-  labels?: UpdatePriorityIntelligenceRequestLabelsList | undefined;
+  labels?: UpdatePriorityIntelligenceRequestLabels | undefined;
   model?: string | null | undefined;
   /** `none` or `digest`. Notifications are opt-in. `immediate` is reserved and currently rejected. */
   notificationMode?: UpdatePriorityIntelligenceRequestNotificationMode | (string & {}) | undefined;
@@ -2363,73 +2252,143 @@ export interface UpdatePriorityIntelligenceRequest {
 }
 export interface UpdatePriorityIntelligenceResponse {}
 /** The dataset UUIDs to use when a request omits `datasetId`: 1 to 50 datasets you can read, either all analytics datasets or all intelligence datasets. Duplicates are ignored. */
-export type UpdateThreatIntelDatasetsPreferenceRequestDatasetIdsList = Array<string>;
+export type UpdateThreatIntelDatasetPreferenceRequestDatasetIds = Array<string>;
 /** `user` sets your own default datasets. `account` sets the default datasets for everyone in the account who has not set their own, and requires permission to edit the account's Cloudforce One settings. */
-export type UpdateThreatIntelDatasetsPreferenceRequestScope = "user" | "account";
-export interface UpdateThreatIntelDatasetsPreferenceRequest {
+export type UpdateThreatIntelDatasetPreferenceRequestScope = "user" | "account";
+export interface UpdateThreatIntelDatasetPreferenceRequest {
   /** Account ID. */
   accountId: string;
   /** The dataset UUIDs to use when a request omits `datasetId`: 1 to 50 datasets you can read, either all analytics datasets or all intelligence datasets. Duplicates are ignored. */
-  datasetIds: UpdateThreatIntelDatasetsPreferenceRequestDatasetIdsList;
+  datasetIds: UpdateThreatIntelDatasetPreferenceRequestDatasetIds;
   /** `user` sets your own default datasets. `account` sets the default datasets for everyone in the account who has not set their own, and requires permission to edit the account's Cloudforce One settings. */
-  scope: UpdateThreatIntelDatasetsPreferenceRequestScope | (string & {});
+  scope: UpdateThreatIntelDatasetPreferenceRequestScope | (string & {});
 }
 /** The saved dataset UUIDs. */
-export type UpdateThreatIntelDatasetsPreferenceResponseAccountDatasetIdsList = Array<string>;
+export type UpdateThreatIntelDatasetPreferenceResponseAccountDatasetIds = Array<string>;
 /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-export type UpdateThreatIntelDatasetsPreferenceResponseAccountUnresolvableDatasetIdsList =
-  Array<string>;
+export type UpdateThreatIntelDatasetPreferenceUnresolvableDatasetIds = Array<string>;
 /** The account's default datasets, or null if they are not set. */
-export interface UpdateThreatIntelDatasetsPreferenceResponseAccount {
+export interface UpdateThreatIntelDatasetPreferenceResponseAccount {
   /** The saved dataset UUIDs. */
-  datasetIds: UpdateThreatIntelDatasetsPreferenceResponseAccountDatasetIdsList;
+  datasetIds: UpdateThreatIntelDatasetPreferenceResponseAccountDatasetIds;
   /** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. */
   mixesDatasetKinds: boolean;
   /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-  unresolvableDatasetIds: UpdateThreatIntelDatasetsPreferenceResponseAccountUnresolvableDatasetIdsList;
+  unresolvableDatasetIds: UpdateThreatIntelDatasetPreferenceUnresolvableDatasetIds;
   /** When the preference was last set. */
   updatedAt: string;
   /** The email address of the user who last set the preference. */
   updatedBy: string | null;
 }
-export type UpdateThreatIntelDatasetsPreferenceResponseEffectiveDatasetIdsList = Array<string>;
+export type UpdateThreatIntelDatasetPreferenceResponseDatasetIds = Array<string>;
 /** `user_preference`: your default datasets. `account_preference`: the account's default datasets. `environment`: no usable preference is set, so event searches use the Cloudforce One Threat Events dataset, and indicator and tag lists use every dataset you can read. */
-export type UpdateThreatIntelDatasetsPreferenceResponseEffectiveSource =
+export type UpdateThreatIntelDatasetPreferenceResponseEffectiveSource =
   | "user_preference"
   | "account_preference"
   | "environment";
 /** The datasets that event searches use when `datasetId` is omitted. */
-export interface UpdateThreatIntelDatasetsPreferenceResponseEffective {
-  datasetIds: UpdateThreatIntelDatasetsPreferenceResponseEffectiveDatasetIdsList;
+export interface UpdateThreatIntelDatasetPreferenceResponseEffective {
+  datasetIds: UpdateThreatIntelDatasetPreferenceResponseDatasetIds;
   /** `user_preference`: your default datasets. `account_preference`: the account's default datasets. `environment`: no usable preference is set, so event searches use the Cloudforce One Threat Events dataset, and indicator and tag lists use every dataset you can read. */
-  source: UpdateThreatIntelDatasetsPreferenceResponseEffectiveSource;
+  source: UpdateThreatIntelDatasetPreferenceResponseEffectiveSource;
 }
 /** The saved dataset UUIDs. */
-export type UpdateThreatIntelDatasetsPreferenceResponseUserDatasetIdsList = Array<string>;
+export type UpdateThreatIntelDatasetPreferenceResponseUserDatasetIds = Array<string>;
 /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-export type UpdateThreatIntelDatasetsPreferenceResponseUserUnresolvableDatasetIdsList =
-  Array<string>;
+export type UpdateThreatIntelDatasetPreferenceUserUnresolvableDatasetIds = Array<string>;
 /** Your default datasets, or null if you have not set them. */
-export interface UpdateThreatIntelDatasetsPreferenceResponseUser {
+export interface UpdateThreatIntelDatasetPreferenceResponseUser {
   /** The saved dataset UUIDs. */
-  datasetIds: UpdateThreatIntelDatasetsPreferenceResponseUserDatasetIdsList;
+  datasetIds: UpdateThreatIntelDatasetPreferenceResponseUserDatasetIds;
   /** True when the saved datasets mix analytics and intelligence datasets, for example after a dataset's analytics setting changed. Such a preference is skipped. */
   mixesDatasetKinds: boolean;
   /** Saved datasets that you can no longer read or that were deleted. While this list is not empty, the preference is skipped. */
-  unresolvableDatasetIds: UpdateThreatIntelDatasetsPreferenceResponseUserUnresolvableDatasetIdsList;
+  unresolvableDatasetIds: UpdateThreatIntelDatasetPreferenceUserUnresolvableDatasetIds;
   /** When the preference was last set. */
   updatedAt: string;
   /** The email address of the user who last set the preference. */
   updatedBy: string | null;
 }
-export interface UpdateThreatIntelDatasetsPreferenceResponse {
+export interface UpdateThreatIntelDatasetPreferenceResponse {
   /** The account's default datasets, or null if they are not set. */
-  account: UpdateThreatIntelDatasetsPreferenceResponseAccount | null;
+  account: UpdateThreatIntelDatasetPreferenceResponseAccount | null;
   /** The datasets that event searches use when `datasetId` is omitted. */
-  effective: UpdateThreatIntelDatasetsPreferenceResponseEffective;
+  effective: UpdateThreatIntelDatasetPreferenceResponseEffective;
   /** Your default datasets, or null if you have not set them. */
-  user: UpdateThreatIntelDatasetsPreferenceResponseUser | null;
+  user: UpdateThreatIntelDatasetPreferenceResponseUser | null;
 }
+export type AggregatePriorityIntelligenceMatchError = CloudflareOpError;
+/** Count a priority intelligence requirement's matched events Counts the PIR's matches by tag, attacker, attacker country, target industry, primary indicator, or indicator type: the top values, the number of distinct values, and the matches without a value. Covers the same matches as the matches list, in datasets the account can read now. Tags are grouped case-insensitively and shown with their most common spelling; an event counts once for each of its tags. `indicator` is the first indicator each event was created with. Field values are copied when an event matches; matches still being copied are reported in `matches.pending` and not counted, and matches whose event was already gone when its fields were copied in `matches.missing`. Counts keep the copied values, so an event deleted later stays counted. Requires the Threat Events entitlement. */
+export const aggregatePriorityIntelligenceMatch: API.OperationMethod<
+  AggregatePriorityIntelligenceMatchRequest,
+  AggregatePriorityIntelligenceMatchResponse,
+  AggregatePriorityIntelligenceMatchError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AggregatePriorityIntelligenceMatchRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<AggregatePriorityIntelligenceMatchResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AggregatePriorityIntelligenceMatch",
+}));
+
+export type AggregatePriorityIntelligenceMatchAllError = CloudflareOpError;
+/** Count matched events across the account's priority intelligence requirements Returns each active PIR's match counts, with the same fields and filters as a single PIR's aggregate, and the number of distinct values of each field across all of them, each value counted once. Counts are not summed across PIRs: an event can match several PIRs. Drafts are left out; PIRs the matcher paused are included. A PIR whose matches cannot be counted is returned with `error` and left out of `combined`. Requires the Threat Events entitlement. */
+export const aggregatePriorityIntelligenceMatchAll: API.OperationMethod<
+  AggregatePriorityIntelligenceMatchAllRequest,
+  AggregatePriorityIntelligenceMatchAllResponse,
+  AggregatePriorityIntelligenceMatchAllError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<AggregatePriorityIntelligenceMatchAllRequest>,
+  output: __S(38, __c2, 6) as any as S.Schema<AggregatePriorityIntelligenceMatchAllResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AggregatePriorityIntelligenceMatchAll",
+}));
+
+export type AggregateThreatSignalArticleRelevanceError = CloudflareOpError;
+/** Count Threat Signals articles by relevance band Beta. Counts the account's Threat Signals articles in each relevance band, for each active Priority Intelligence Requirement and across all of them. Uses the same PIRs as article relevance: active PIRs, including those the matcher paused; drafts and deleted PIRs are excluded. Articles not scored against a PIR are not counted for it. The combined counts place each article once, in the band of its best score, so they are not the sum of the per-PIR counts. read counts only read or only unread articles. All counts are read together and are exact. */
+export const aggregateThreatSignalArticleRelevance: API.OperationMethod<
+  AggregateThreatSignalArticleRelevanceRequest,
+  AggregateThreatSignalArticleRelevanceResponse,
+  AggregateThreatSignalArticleRelevanceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<AggregateThreatSignalArticleRelevanceRequest>,
+  output: __S(213, __c13, 5) as any as S.Schema<AggregateThreatSignalArticleRelevanceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AggregateThreatSignalArticleRelevance",
+}));
+
+export type AggregateThreatSignalArticleSeverityError = CloudflareOpError;
+/** Count Threat Signals articles by severity band Beta. Counts the account's Threat Signals articles in each intrinsic severity band. An article's band is the one reported as its severity, from informational to critical. Articles without a severity are not counted. Also counts, for each active Priority Intelligence Requirement, the articles scored against it. min_relevance counts only articles at or above a relevance band: overall, for any active PIR; per PIR, for that PIR, the same rule as the per-PIR relevance counts. pir_id counts for one active PIR only. read counts only read or only unread articles, in both articles and priorities. Like the article severity field, severity is reported only while the account has an active Priority Intelligence Requirement, including one the matcher paused; otherwise every count is zero and priorities is empty. All counts are read together and are exact. */
+export const aggregateThreatSignalArticleSeverity: API.OperationMethod<
+  AggregateThreatSignalArticleSeverityRequest,
+  AggregateThreatSignalArticleSeverityResponse,
+  AggregateThreatSignalArticleSeverityError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c20, 0) as any as S.Schema<AggregateThreatSignalArticleSeverityRequest>,
+  output: __S(324, __c20, 4) as any as S.Schema<AggregateThreatSignalArticleSeverityResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AggregateThreatSignalArticleSeverity",
+}));
+
 export type CreatePriorityIntelligenceError = CloudflareOpError;
 /** Create a priority intelligence requirement Creates a new PIR for the account. The cfone.priority_intelligence_requirement_limit entitlement sets how many PIRs can be active; drafts do not count, but the account can hold at most five times that many PIRs in total. A free-form PIR has a `requirement`, and an active one requires a query. A structured PIR has a `definition` instead; its requirement and event query are generated, and the response includes them in `resolved`. */
 export const createPriorityIntelligence: API.OperationMethod<
@@ -2438,8 +2397,8 @@ export const createPriorityIntelligence: API.OperationMethod<
   CreatePriorityIntelligenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreatePriorityIntelligenceRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreatePriorityIntelligenceResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<CreatePriorityIntelligenceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<CreatePriorityIntelligenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2456,8 +2415,8 @@ export const createPriorityIntelligenceQuota: API.OperationMethod<
   CreatePriorityIntelligenceQuotaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<CreatePriorityIntelligenceQuotaRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreatePriorityIntelligenceQuotaResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<CreatePriorityIntelligenceQuotaRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<CreatePriorityIntelligenceQuotaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2474,8 +2433,8 @@ export const deletePriorityIntelligence: API.OperationMethod<
   DeletePriorityIntelligenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeletePriorityIntelligenceRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeletePriorityIntelligenceResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<DeletePriorityIntelligenceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeletePriorityIntelligenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2492,8 +2451,8 @@ export const deletePriorityIntelligenceProfile: API.OperationMethod<
   DeletePriorityIntelligenceProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<DeletePriorityIntelligenceProfileRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeletePriorityIntelligenceProfileResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<DeletePriorityIntelligenceProfileRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<DeletePriorityIntelligenceProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2502,22 +2461,22 @@ export const deletePriorityIntelligenceProfile: API.OperationMethod<
   span: "DeletePriorityIntelligenceProfile",
 }));
 
-export type DeleteThreatIntelDatasetsPreferenceError = CloudflareOpError;
+export type DeleteThreatIntelDatasetPreferenceError = CloudflareOpError;
 /** Remove default datasets Removes your default datasets (`scope` `user`) or the account's (`scope` `account`). After you remove your own, requests that omit `datasetId` use the account's default datasets, if set. */
-export const deleteThreatIntelDatasetsPreference: API.OperationMethod<
-  DeleteThreatIntelDatasetsPreferenceRequest,
-  DeleteThreatIntelDatasetsPreferenceResponse,
-  DeleteThreatIntelDatasetsPreferenceError,
+export const deleteThreatIntelDatasetPreference: API.OperationMethod<
+  DeleteThreatIntelDatasetPreferenceRequest,
+  DeleteThreatIntelDatasetPreferenceResponse,
+  DeleteThreatIntelDatasetPreferenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DeleteThreatIntelDatasetsPreferenceRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<DeleteThreatIntelDatasetsPreferenceResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteThreatIntelDatasetPreferenceRequest>,
+  output: __S(530, __c33, 2) as any as S.Schema<DeleteThreatIntelDatasetPreferenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteThreatIntelDatasetsPreference",
+  span: "DeleteThreatIntelDatasetPreference",
 }));
 
 export type GeneratePriorityIntelligenceFilterError = CloudflareOpError;
@@ -2528,8 +2487,8 @@ export const generatePriorityIntelligenceFilter: API.OperationMethod<
   GeneratePriorityIntelligenceFilterError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GeneratePriorityIntelligenceFilterRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<GeneratePriorityIntelligenceFilterResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GeneratePriorityIntelligenceFilterRequest>,
+  output: __S(548, __c34, 4) as any as S.Schema<GeneratePriorityIntelligenceFilterResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2546,8 +2505,8 @@ export const getPriorityIntelligence: API.OperationMethod<
   GetPriorityIntelligenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetPriorityIntelligenceRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetPriorityIntelligenceResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetPriorityIntelligenceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetPriorityIntelligenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2564,14 +2523,32 @@ export const getPriorityIntelligenceConstant: API.OperationMethod<
   GetPriorityIntelligenceConstantError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetPriorityIntelligenceConstantRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetPriorityIntelligenceConstantResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetPriorityIntelligenceConstantRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetPriorityIntelligenceConstantResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPriorityIntelligenceConstant",
+}));
+
+export type GetPriorityIntelligenceMatchSeriesError = CloudflareOpError;
+/** Count a priority intelligence requirement's matched events per day Returns the PIR's matches per UTC day of when each matched event was added to its dataset, over the same matches as the matches list, in datasets the account can read now. Every day in the range is listed, including days with no matches. The range defaults to the last 30 days and is at most 90 days, because matches are kept for 90 days. Days before the PIR was activated hold only the most recent backfill matches. Requires the Threat Events entitlement. */
+export const getPriorityIntelligenceMatchSeries: API.OperationMethod<
+  GetPriorityIntelligenceMatchSeriesRequest,
+  GetPriorityIntelligenceMatchSeriesResponse,
+  GetPriorityIntelligenceMatchSeriesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<GetPriorityIntelligenceMatchSeriesRequest>,
+  output: __S(83, __c5, 3) as any as S.Schema<GetPriorityIntelligenceMatchSeriesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPriorityIntelligenceMatchSeries",
 }));
 
 export type GetPriorityIntelligenceProfileError = CloudflareOpError;
@@ -2582,8 +2559,8 @@ export const getPriorityIntelligenceProfile: API.OperationMethod<
   GetPriorityIntelligenceProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetPriorityIntelligenceProfileRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetPriorityIntelligenceProfileResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetPriorityIntelligenceProfileRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetPriorityIntelligenceProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2592,40 +2569,40 @@ export const getPriorityIntelligenceProfile: API.OperationMethod<
   span: "GetPriorityIntelligenceProfile",
 }));
 
-export type GetThreatIntelDatasetsPreferenceError = CloudflareOpError;
+export type GetThreatIntelDatasetPreferenceError = CloudflareOpError;
 /** Get default datasets Returns your default datasets, the account's default datasets, and the datasets that event searches currently use when `datasetId` is omitted. `unresolvableDatasetIds` lists saved datasets you can no longer read. */
-export const getThreatIntelDatasetsPreference: API.OperationMethod<
-  GetThreatIntelDatasetsPreferenceRequest,
-  GetThreatIntelDatasetsPreferenceResponse,
-  GetThreatIntelDatasetsPreferenceError,
+export const getThreatIntelDatasetPreference: API.OperationMethod<
+  GetThreatIntelDatasetPreferenceRequest,
+  GetThreatIntelDatasetPreferenceResponse,
+  GetThreatIntelDatasetPreferenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetThreatIntelDatasetsPreferenceRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<GetThreatIntelDatasetsPreferenceResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetThreatIntelDatasetPreferenceRequest>,
+  output: __S(530, __c33, 2) as any as S.Schema<GetThreatIntelDatasetPreferenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetThreatIntelDatasetsPreference",
+  span: "GetThreatIntelDatasetPreference",
 }));
 
-export type GetThreatSignalsArticlesProcessingError = CloudflareOpError;
+export type GetThreatSignalArticleProcessingError = CloudflareOpError;
 /** Get Threat Signals article processing Retrieves a Threat Signals article's processing: the status and times of each stage (content, indicators, enrichment), step counts, and every step. Free Threat Signals accounts do not see custom skill steps. */
-export const getThreatSignalsArticlesProcessing: API.OperationMethod<
-  GetThreatSignalsArticlesProcessingRequest,
-  GetThreatSignalsArticlesProcessingResponse,
-  GetThreatSignalsArticlesProcessingError,
+export const getThreatSignalArticleProcessing: API.OperationMethod<
+  GetThreatSignalArticleProcessingRequest,
+  GetThreatSignalArticleProcessingResponse,
+  GetThreatSignalArticleProcessingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetThreatSignalsArticlesProcessingRequest>,
-  output: __S(150, __c9, 6) as any as S.Schema<GetThreatSignalsArticlesProcessingResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetThreatSignalArticleProcessingRequest>,
+  output: __S(134, __c8, 6) as any as S.Schema<GetThreatSignalArticleProcessingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetThreatSignalsArticlesProcessing",
+  span: "GetThreatSignalArticleProcessing",
 }));
 
 export type ListPriorityIntelligenceError = CloudflareOpError;
@@ -2636,8 +2613,8 @@ export const listPriorityIntelligence: API.OperationMethod<
   ListPriorityIntelligenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListPriorityIntelligenceRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<ListPriorityIntelligenceResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<ListPriorityIntelligenceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<ListPriorityIntelligenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2654,8 +2631,8 @@ export const listPriorityIntelligenceMatches: API.OperationMethod<
   ListPriorityIntelligenceMatchesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListPriorityIntelligenceMatchesRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<ListPriorityIntelligenceMatchesResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<ListPriorityIntelligenceMatchesRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<ListPriorityIntelligenceMatchesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2672,104 +2649,14 @@ export const listPriorityIntelligenceTopics: API.OperationMethod<
   ListPriorityIntelligenceTopicsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListPriorityIntelligenceTopicsRequest>,
-  output: __S(207, __c12, 15) as any as S.Schema<ListPriorityIntelligenceTopicsResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<ListPriorityIntelligenceTopicsRequest>,
+  output: __S(191, __c11, 15) as any as S.Schema<ListPriorityIntelligenceTopicsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListPriorityIntelligenceTopics",
-}));
-
-export type PriorityIntelligenceMatchesAggregateError = CloudflareOpError;
-/** Count a priority intelligence requirement's matched events Counts the PIR's matches by tag, attacker, attacker country, target industry, primary indicator, or indicator type: the top values, the number of distinct values, and the matches without a value. Covers the same matches as the matches list, in datasets the account can read now. Tags are grouped case-insensitively and shown with their most common spelling; an event counts once for each of its tags. `indicator` is the first indicator each event was created with. Field values are copied when an event matches; matches still being copied are reported in `matches.pending` and not counted, and matches whose event was already gone when its fields were copied in `matches.missing`. Counts keep the copied values, so an event deleted later stays counted. Requires the Threat Events entitlement. */
-export const priorityIntelligenceMatchesAggregate: API.OperationMethod<
-  PriorityIntelligenceMatchesAggregateRequest,
-  PriorityIntelligenceMatchesAggregateResponse,
-  PriorityIntelligenceMatchesAggregateError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<PriorityIntelligenceMatchesAggregateRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<PriorityIntelligenceMatchesAggregateResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PriorityIntelligenceMatchesAggregate",
-}));
-
-export type PriorityIntelligenceMatchesAggregateAllError = CloudflareOpError;
-/** Count matched events across the account's priority intelligence requirements Returns each active PIR's match counts, with the same fields and filters as a single PIR's aggregate, and the number of distinct values of each field across all of them, each value counted once. Counts are not summed across PIRs: an event can match several PIRs. Drafts are left out; PIRs the matcher paused are included. A PIR whose matches cannot be counted is returned with `error` and left out of `combined`. Requires the Threat Events entitlement. */
-export const priorityIntelligenceMatchesAggregateAll: API.OperationMethod<
-  PriorityIntelligenceMatchesAggregateAllRequest,
-  PriorityIntelligenceMatchesAggregateAllResponse,
-  PriorityIntelligenceMatchesAggregateAllError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<PriorityIntelligenceMatchesAggregateAllRequest>,
-  output: __S(246, __c15, 6) as any as S.Schema<PriorityIntelligenceMatchesAggregateAllResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PriorityIntelligenceMatchesAggregateAll",
-}));
-
-export type PriorityIntelligenceMatchesSeriesError = CloudflareOpError;
-/** Count a priority intelligence requirement's matched events per day Returns the PIR's matches per UTC day of when each matched event was added to its dataset, over the same matches as the matches list, in datasets the account can read now. Every day in the range is listed, including days with no matches. The range defaults to the last 30 days and is at most 90 days, because matches are kept for 90 days. Days before the PIR was activated hold only the most recent backfill matches. Requires the Threat Events entitlement. */
-export const priorityIntelligenceMatchesSeries: API.OperationMethod<
-  PriorityIntelligenceMatchesSeriesRequest,
-  PriorityIntelligenceMatchesSeriesResponse,
-  PriorityIntelligenceMatchesSeriesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<PriorityIntelligenceMatchesSeriesRequest>,
-  output: __S(259, __c16, 3) as any as S.Schema<PriorityIntelligenceMatchesSeriesResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PriorityIntelligenceMatchesSeries",
-}));
-
-export type PriorityIntelligenceMatchesTriageError = CloudflareOpError;
-/** Triage a priority intelligence requirement's matched events Sets `triage_state` (`new`, `relevant`, or `not_relevant`) on up to 100 matches. Matches that do not exist, or are in datasets the account can no longer read, are returned in `not_found`. Setting `new` clears `triaged_at` and `triaged_by`. Requires the Threat Events entitlement. */
-export const priorityIntelligenceMatchesTriage: API.OperationMethod<
-  PriorityIntelligenceMatchesTriageRequest,
-  PriorityIntelligenceMatchesTriageResponse,
-  PriorityIntelligenceMatchesTriageError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(274, __c17, 2) as any as S.Schema<PriorityIntelligenceMatchesTriageRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<PriorityIntelligenceMatchesTriageResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PriorityIntelligenceMatchesTriage",
-}));
-
-export type PriorityIntelligenceResolveError = CloudflareOpError;
-/** Resolve structured PIR answers without saving Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. The query is compiled for `resolved.event_source`, `operational` unless `definition.event_source` is `analytics`: search only datasets of that kind. Analytics events have no tags, so their CVEs are matched in event text. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called. */
-export const priorityIntelligenceResolve: API.OperationMethod<
-  PriorityIntelligenceResolveRequest,
-  PriorityIntelligenceResolveResponse,
-  PriorityIntelligenceResolveError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<PriorityIntelligenceResolveRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<PriorityIntelligenceResolveResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PriorityIntelligenceResolve",
 }));
 
 export type ReplacePriorityIntelligenceProfileError = CloudflareOpError;
@@ -2780,14 +2667,50 @@ export const replacePriorityIntelligenceProfile: API.OperationMethod<
   ReplacePriorityIntelligenceProfileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(306, __c19, 2) as any as S.Schema<ReplacePriorityIntelligenceProfileRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<ReplacePriorityIntelligenceProfileResponse>,
+  input: __S(194, __c12, 2) as any as S.Schema<ReplacePriorityIntelligenceProfileRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<ReplacePriorityIntelligenceProfileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ReplacePriorityIntelligenceProfile",
+}));
+
+export type ReprocessThreatSignalArticleError = CloudflareOpError;
+/** Reprocess a Threat Signals article Synchronously re-runs every processing step for a Threat Signals article: pull content, clean content, extract IOCs, filter IOCs, summary, CVE tags, IOC context, article tags, and Event publication. Replaces the article's summary, AI tags, and indicators; indicators no longer found are removed. Creates a Threat Event only when the article has none; an existing Event is never updated. Takes over the article from any queued processing. Requires a paid Threat Signals subscription and the Cloudforce One Write permission. */
+export const reprocessThreatSignalArticle: API.OperationMethod<
+  ReprocessThreatSignalArticleRequest,
+  ReprocessThreatSignalArticleResponse,
+  ReprocessThreatSignalArticleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<ReprocessThreatSignalArticleRequest>,
+  output: __S(227, __c14, 3) as any as S.Schema<ReprocessThreatSignalArticleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReprocessThreatSignalArticle",
+}));
+
+export type ResolvePriorityIntelligenceError = CloudflareOpError;
+/** Resolve structured PIR answers without saving Returns the requirement and event query that saving `definition` would generate, using the account's current organization profile and topic. `resolved.issues` lists problems that would block saving, and `resolved.notices` inputs that would be ignored. The query is compiled for `resolved.event_source`, `operational` unless `definition.event_source` is `analytics`: search only datasets of that kind. Analytics events have no tags, so their CVEs are matched in event text. Search events with `resolved.event_plan.branches`: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show `resolved.event_plan.rules[].explanation` to explain matches. Send `resolved.based_on` with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called. */
+export const resolvePriorityIntelligence: API.OperationMethod<
+  ResolvePriorityIntelligenceRequest,
+  ResolvePriorityIntelligenceResponse,
+  ResolvePriorityIntelligenceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<ResolvePriorityIntelligenceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<ResolvePriorityIntelligenceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ResolvePriorityIntelligence",
 }));
 
 export type SearchThreatIntelError = CloudflareOpError;
@@ -2798,8 +2721,8 @@ export const searchThreatIntel: API.OperationMethod<
   SearchThreatIntelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<SearchThreatIntelRequest>,
-  output: __S(348, __c21, 12) as any as S.Schema<SearchThreatIntelResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<SearchThreatIntelRequest>,
+  output: __S(268, __c16, 12) as any as S.Schema<SearchThreatIntelResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2808,58 +2731,22 @@ export const searchThreatIntel: API.OperationMethod<
   span: "SearchThreatIntel",
 }));
 
-export type ThreatSignalsArticlesAggregateRelevanceError = CloudflareOpError;
-/** Count Threat Signals articles by relevance band Beta. Counts the account's Threat Signals articles in each relevance band, for each active Priority Intelligence Requirement and across all of them. Uses the same PIRs as article relevance: active PIRs, including those the matcher paused; drafts and deleted PIRs are excluded. Articles not scored against a PIR are not counted for it. The combined counts place each article once, in the band of its best score, so they are not the sum of the per-PIR counts. read counts only read or only unread articles. All counts are read together and are exact. */
-export const threatSignalsArticlesAggregateRelevance: API.OperationMethod<
-  ThreatSignalsArticlesAggregateRelevanceRequest,
-  ThreatSignalsArticlesAggregateRelevanceResponse,
-  ThreatSignalsArticlesAggregateRelevanceError,
+export type TriagePriorityIntelligenceMatchError = CloudflareOpError;
+/** Triage a priority intelligence requirement's matched events Sets `triage_state` (`new`, `relevant`, or `not_relevant`) on up to 100 matches. Matches that do not exist, or are in datasets the account can no longer read, are returned in `not_found`. Setting `new` clears `triaged_at` and `triaged_by`. Requires the Threat Events entitlement. */
+export const triagePriorityIntelligenceMatch: API.OperationMethod<
+  TriagePriorityIntelligenceMatchRequest,
+  TriagePriorityIntelligenceMatchResponse,
+  TriagePriorityIntelligenceMatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ThreatSignalsArticlesAggregateRelevanceRequest>,
-  output: __S(357, __c22, 5) as any as S.Schema<ThreatSignalsArticlesAggregateRelevanceResponse>,
+  input: __S(274, __c17, 2) as any as S.Schema<TriagePriorityIntelligenceMatchRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<TriagePriorityIntelligenceMatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ThreatSignalsArticlesAggregateRelevance",
-}));
-
-export type ThreatSignalsArticlesAggregateSeverityError = CloudflareOpError;
-/** Count Threat Signals articles by severity band Beta. Counts the account's Threat Signals articles in each intrinsic severity band. An article's band is the one reported as its severity, from informational to critical. Articles without a severity are not counted. Also counts, for each active Priority Intelligence Requirement, the articles scored against it. min_relevance counts only articles at or above a relevance band: overall, for any active PIR; per PIR, for that PIR, the same rule as the per-PIR relevance counts. pir_id counts for one active PIR only. read counts only read or only unread articles, in both articles and priorities. Like the article severity field, severity is reported only while the account has an active Priority Intelligence Requirement, including one the matcher paused; otherwise every count is zero and priorities is empty. All counts are read together and are exact. */
-export const threatSignalsArticlesAggregateSeverity: API.OperationMethod<
-  ThreatSignalsArticlesAggregateSeverityRequest,
-  ThreatSignalsArticlesAggregateSeverityResponse,
-  ThreatSignalsArticlesAggregateSeverityError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ThreatSignalsArticlesAggregateSeverityRequest>,
-  output: __S(372, __c23, 4) as any as S.Schema<ThreatSignalsArticlesAggregateSeverityResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ThreatSignalsArticlesAggregateSeverity",
-}));
-
-export type ThreatSignalsArticlesReprocessError = CloudflareOpError;
-/** Reprocess a Threat Signals article Synchronously re-runs every processing step for a Threat Signals article: pull content, clean content, extract IOCs, filter IOCs, summary, CVE tags, IOC context, article tags, and Event publication. Replaces the article's summary, AI tags, and indicators; indicators no longer found are removed. Creates a Threat Event only when the article has none; an existing Event is never updated. Takes over the article from any queued processing. Requires a paid Threat Signals subscription and the Cloudforce One Write permission. */
-export const threatSignalsArticlesReprocess: API.OperationMethod<
-  ThreatSignalsArticlesReprocessRequest,
-  ThreatSignalsArticlesReprocessResponse,
-  ThreatSignalsArticlesReprocessError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ThreatSignalsArticlesReprocessRequest>,
-  output: __S(387, __c24, 3) as any as S.Schema<ThreatSignalsArticlesReprocessResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ThreatSignalsArticlesReprocess",
+  span: "TriagePriorityIntelligenceMatch",
 }));
 
 export type UpdatePriorityIntelligenceError = CloudflareOpError;
@@ -2870,8 +2757,8 @@ export const updatePriorityIntelligence: API.OperationMethod<
   UpdatePriorityIntelligenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<UpdatePriorityIntelligenceRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<UpdatePriorityIntelligenceResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<UpdatePriorityIntelligenceRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<UpdatePriorityIntelligenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2880,568 +2767,26 @@ export const updatePriorityIntelligence: API.OperationMethod<
   span: "UpdatePriorityIntelligence",
 }));
 
-export type UpdateThreatIntelDatasetsPreferenceError = CloudflareOpError;
+export type UpdateThreatIntelDatasetPreferenceError = CloudflareOpError;
 /** Set default datasets Sets the datasets to use when a request omits `datasetId`, for you (`scope` `user`) or for the account (`scope` `account`). Your own default datasets take precedence over the account's. Every dataset must exist and be readable by the account, and the list cannot mix analytics and intelligence datasets. */
-export const updateThreatIntelDatasetsPreference: API.OperationMethod<
-  UpdateThreatIntelDatasetsPreferenceRequest,
-  UpdateThreatIntelDatasetsPreferenceResponse,
-  UpdateThreatIntelDatasetsPreferenceError,
+export const updateThreatIntelDatasetPreference: API.OperationMethod<
+  UpdateThreatIntelDatasetPreferenceRequest,
+  UpdateThreatIntelDatasetPreferenceResponse,
+  UpdateThreatIntelDatasetPreferenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<UpdateThreatIntelDatasetsPreferenceRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<UpdateThreatIntelDatasetsPreferenceResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<UpdateThreatIntelDatasetPreferenceRequest>,
+  output: __S(530, __c33, 2) as any as S.Schema<UpdateThreatIntelDatasetPreferenceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateThreatIntelDatasetsPreference",
+  span: "UpdateThreatIntelDatasetPreference",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          basedOn: S.optional(__S(80, __c5, 0).pipe(T.Body("based_on"))),
-          datasetScope: S.optional(__S(83, __c5, 3).pipe(T.Body("dataset_scope"))),
-          definition: S.optional(__S(79, __c4, 15)),
-          digestIntervalHours: S.optional(S.Number.pipe(T.Body("digest_interval_hours"))),
-          intent: S.optional(__S(84, __c5, 4)),
-          labels: S.optional(__S(96, __c6, 0)),
-          model: S.optional(S.String),
-          notificationMode: S.optional(S.String.pipe(T.Body("notification_mode"))),
-          priority: S.optional(S.Number),
-          query: S.optional(__S(85, __c5, 5)),
-          querySource: S.optional(S.String.pipe(T.Body("query_source"))),
-          requirement: S.optional(S.String),
-          status: S.optional(S.String),
-          title: S.optional(S.String),
-          tlp: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "CreatePriorityIntelligenceResponse",
-      });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domains: S.optional(__S(96, __c6, 0)),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirOrganizationReference" });
-    case 1:
-      return S.Array(__S(48, __c3, 0));
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          band: S.String,
-          id: S.String,
-          text: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirRelevanceCriterion" });
-    case 1:
-      return S.Array(__S(64, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          add: S.optional(__S(96, __c6, 0)),
-          remove: S.optional(__S(96, __c6, 0)),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirDefinitionCase0CriterionSelections" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirDefinitionCase0QuestionCase0" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirDefinitionCase0QuestionCase1" });
-    case 5:
-      return S.Union([__S(67, __c4, 3), __S(68, __c4, 4)]);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          value: __S(32, __c2, 0),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirSelectionsActorTypesCase1" });
-    case 7:
-      return S.Union([__S(67, __c4, 3), __S(70, __c4, 6)]);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          value: __S(96, __c6, 0),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirSelectionsCountriesCase1" });
-    case 9:
-      return S.Union([__S(67, __c4, 3), __S(72, __c4, 8)]);
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-          value: __S(49, __c3, 1),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirSelectionsKeySuppliersCase1" });
-    case 11:
-      return S.Union([__S(67, __c4, 3), __S(74, __c4, 10)]);
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          actorNotes: S.optional(S.String.pipe(T.Body("actor_notes"))),
-          actorTypes: S.optional(__S(71, __c4, 7).pipe(T.Body("actor_types"))),
-          actors: S.optional(__S(66, __c4, 2)),
-          attributedCountries: S.optional(__S(96, __c6, 0).pipe(T.Body("attributed_countries"))),
-          countries: S.optional(__S(73, __c4, 9)),
-          cves: S.optional(__S(96, __c6, 0)),
-          excludedActors: S.optional(__S(96, __c6, 0).pipe(T.Body("excluded_actors"))),
-          keySuppliers: S.optional(__S(75, __c4, 11).pipe(T.Body("key_suppliers"))),
-          malwareTools: S.optional(__S(96, __c6, 0).pipe(T.Body("malware_tools"))),
-          motivations: S.optional(__S(71, __c4, 7)),
-          peers: S.optional(__S(75, __c4, 11)),
-          sectors: S.optional(__S(71, __c4, 7)),
-          targets: S.optional(__S(71, __c4, 7)),
-          techniqueIds: S.optional(__S(96, __c6, 0).pipe(T.Body("technique_ids"))),
-          technologies: S.optional(__S(73, __c4, 9)),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirSelections" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          additionalCriteria: S.optional(__S(65, __c4, 1).pipe(T.Body("additional_criteria"))),
-          criterionSelections: S.optional(__S(66, __c4, 2).pipe(T.Body("criterion_selections"))),
-          eventSource: S.optional(S.String.pipe(T.Body("event_source"))),
-          mode: S.String,
-          question: S.optional(__S(69, __c4, 5)),
-          schemaVersion: S.Number.pipe(T.Body("schema_version")),
-          selections: S.optional(__S(76, __c4, 12)),
-          title: S.optional(__S(69, __c4, 5)),
-          topicId: S.String.pipe(T.Body("topic_id")),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirDefinitionCase0" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          eventSource: S.optional(S.String.pipe(T.Body("event_source"))),
-          mode: S.String,
-          question: S.String,
-          relevanceCriteria: __S(65, __c4, 1).pipe(T.Body("relevance_criteria")),
-          schemaVersion: S.Number.pipe(T.Body("schema_version")),
-          selections: S.optional(__S(76, __c4, 12)),
-          title: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirDefinitionCase1" });
-    case 15:
-      return S.Union([__S(77, __c4, 13), __S(78, __c4, 14)]);
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          profileRevision: S.Number.pipe(T.Body("profile_revision")),
-          topicFingerprint: S.NullOr(S.String).pipe(T.Body("topic_fingerprint")),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestBasedOn" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestDatasetScopeCase0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          datasetIds: __S(96, __c6, 0).pipe(T.Body("dataset_ids")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestDatasetScopeCase1" });
-    case 3:
-      return S.Union([__S(81, __c5, 1), __S(82, __c5, 2)]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          clauses: __S(113, __c7, 1),
-          exclusions: S.optional(__S(112, __c7, 0)),
-          indicators: __S(96, __c6, 0),
-          unsupportedTerms: __S(96, __c6, 0).pipe(T.Body("unsupported_terms")),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestIntent" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          branches: __S(126, __c7, 14),
-          version: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQuery" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          actors: __S(96, __c6, 0),
-          attackerCountries: __S(96, __c6, 0).pipe(T.Body("attacker_countries")),
-          categories: __S(96, __c6, 0),
-          cves: __S(96, __c6, 0),
-          keywords: __S(96, __c6, 0),
-          targetCountries: __S(96, __c6, 0).pipe(T.Body("target_countries")),
-          targetIndustries: __S(96, __c6, 0).pipe(T.Body("target_industries")),
-          techniques: __S(96, __c6, 0),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestIntentClausesItem" });
-    case 1:
-      return S.Array(__S(112, __c7, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          op: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchesItemItemCase0" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          op: S.String,
-          value: __S(96, __c6, 0),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchesItemItemCase1" });
-    case 4:
-      return S.Union([S.Number, S.String]);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          op: S.String,
-          value: __S(116, __c7, 4),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchesItemItemCase3" });
-    case 6:
-      return S.Array(__S(116, __c7, 4));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          op: S.String,
-          value: __S(118, __c7, 6),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchesItemItemCase4" });
-    case 8:
-      return S.Union([S.Boolean, S.String, S.String, S.Number, S.Number, S.String, S.String]);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          op: S.String,
-          value: __S(120, __c7, 8),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchesItemItemCase5" });
-    case 10:
-      return S.Array(__S(120, __c7, 8));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          op: S.String,
-          value: __S(122, __c7, 10),
-        }),
-      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchesItemItemCase6" });
-    case 12:
-      return S.Union([
-        __S(114, __c7, 2),
-        __S(115, __c7, 3),
-        __S(115, __c7, 3),
-        __S(117, __c7, 5),
-        __S(119, __c7, 7),
-        __S(121, __c7, 9),
-        __S(123, __c7, 11),
-      ]);
-    case 13:
-      return S.Array(__S(124, __c7, 12));
-    case 14:
-      return S.Array(__S(125, __c7, 13));
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/quota",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePriorityIntelligenceQuotaRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          articleId: S.String.pipe(T.Label("article_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetThreatSignalsArticlesProcessingRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          failed: S.Number,
-          notRecorded: S.Number.pipe(T.Body("not_recorded")),
-          pending: S.Number,
-          running: S.Number,
-          skipped: S.Number,
-          succeeded: S.Number,
-          total: S.Number,
-        }),
-      ).annotate({ identifier: "GetThreatSignalsArticlesProcessingResponseCounts" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          finishedAt: S.NullOr(S.String).pipe(T.Body("finished_at")),
-          key: S.String,
-          startedAt: S.NullOr(S.String).pipe(T.Body("started_at")),
-          status: S.String,
-          step: S.String,
-        }),
-      ).annotate({ identifier: "GetThreatSignalsArticlesProcessingResponseStagesItemStepsItem" });
-    case 3:
-      return S.Array(__S(146, __c9, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          counts: __S(145, __c9, 1),
-          finishedAt: S.NullOr(S.String).pipe(T.Body("finished_at")),
-          stage: S.String,
-          startedAt: S.NullOr(S.String).pipe(T.Body("started_at")),
-          status: S.String,
-          steps: __S(147, __c9, 3),
-        }),
-      ).annotate({ identifier: "GetThreatSignalsArticlesProcessingResponseStagesItem" });
-    case 5:
-      return S.Array(__S(148, __c9, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          counts: __S(145, __c9, 1),
-          done: S.Boolean,
-          stages: __S(149, __c9, 5),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetThreatSignalsArticlesProcessingResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPriorityIntelligenceRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          priorityId: S.String.pipe(T.Label("priority_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          triageState: S.optional(S.String.pipe(T.Query("triage_state"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPriorityIntelligenceMatchesRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/topics",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPriorityIntelligenceTopicsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          id: S.String,
-          label: S.String,
-          sectors: __S(32, __c2, 0),
-          suggestedProtectedTargets: __S(32, __c2, 0).pipe(T.Body("suggested_protected_targets")),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirOrganizationType" });
-    case 2:
-      return S.Array(__S(193, __c12, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          label: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirTopicFamily" });
-    case 4:
-      return S.Array(__S(195, __c12, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          source: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirTopicCoverageNotesItem" });
-    case 6:
-      return S.Array(__S(197, __c12, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          explanation: S.String,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirTopicEventRulesItem" });
-    case 8:
-      return S.Array(__S(199, __c12, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          band: S.String,
-          defaultSelected: S.Boolean.pipe(T.Body("default_selected")),
-          id: S.String,
-          text: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirTopicRelevanceCriteriaItem" });
-    case 10:
-      return S.Array(__S(201, __c12, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          alias: S.NullOr(S.String),
-          defaultSelected: S.Boolean.pipe(T.Body("default_selected")),
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirTopicSuggestedActorsItem" });
-    case 12:
-      return S.Array(__S(203, __c12, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          actorTypes: __S(32, __c2, 0).pipe(T.Body("actor_types")),
-          coverageNotes: __S(198, __c12, 6).pipe(T.Body("coverage_notes")),
-          eventRules: __S(200, __c12, 8).pipe(T.Body("event_rules")),
-          family: S.String,
-          filterRevision: S.Number.pipe(T.Body("filter_revision")),
-          intentRevision: S.Number.pipe(T.Body("intent_revision")),
-          motivations: __S(32, __c2, 0),
-          presentationRevision: S.Number.pipe(T.Body("presentation_revision")),
-          profileContext: __S(32, __c2, 0).pipe(T.Body("profile_context")),
-          questionTemplate: S.String.pipe(T.Body("question_template")),
-          recommendedSectors: __S(32, __c2, 0).pipe(T.Body("recommended_sectors")),
-          relevanceCriteria: __S(202, __c12, 10).pipe(T.Body("relevance_criteria")),
-          suggestedActors: __S(204, __c12, 12).pipe(T.Body("suggested_actors")),
-          title: S.String,
-          topicId: S.String.pipe(T.Body("topic_id")),
-        }),
-      ).annotate({ identifier: "CloudforceOneEventsPirTopic" });
-    case 14:
-      return S.Array(__S(205, __c12, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          organizationTypes: __S(194, __c12, 2).pipe(T.Body("organization_types")),
-          topicFamilies: __S(196, __c12, 4).pipe(T.Body("topic_families")),
-          topics: __S(206, __c12, 14),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPriorityIntelligenceTopicsResponse" });
-  }
-}
-function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3464,17 +2809,17 @@ function __c13(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateRequest" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(227, __c14, 3),
-          matches: __S(228, __c14, 4),
+          fields: __S(19, __c1, 3),
+          matches: __S(20, __c1, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateResponse" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchResponse" });
   }
 }
-function __c14(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3482,32 +2827,28 @@ function __c14(j: number): any {
           count: S.Number,
           value: S.String,
         }),
-      ).annotate({
-        identifier: "PriorityIntelligenceMatchesAggregateResponseFieldsAttackerBucketsItem",
-      });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchResponseAttackerBucket" });
     case 1:
-      return S.Array(__S(224, __c14, 0));
+      return S.Array(__S(16, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buckets: __S(225, __c14, 1),
+          buckets: __S(17, __c1, 1),
           distinctValues: S.Number.pipe(T.Body("distinct_values")),
           withoutValue: S.Number.pipe(T.Body("without_value")),
         }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateResponseFieldsAttacker" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchResponseFieldsAttacker" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attacker: S.optional(S.NullOr(__S(226, __c14, 2))),
-          attackerCountry: S.optional(
-            S.NullOr(__S(226, __c14, 2)).pipe(T.Body("attacker_country")),
-          ),
-          indicator: S.optional(S.NullOr(__S(226, __c14, 2))),
-          indicatorType: S.optional(S.NullOr(__S(226, __c14, 2)).pipe(T.Body("indicator_type"))),
-          tags: S.optional(S.NullOr(__S(226, __c14, 2))),
-          targetIndustry: S.optional(S.NullOr(__S(226, __c14, 2)).pipe(T.Body("target_industry"))),
+          attacker: S.optional(S.NullOr(__S(18, __c1, 2))),
+          attackerCountry: S.optional(S.NullOr(__S(18, __c1, 2)).pipe(T.Body("attacker_country"))),
+          indicator: S.optional(S.NullOr(__S(18, __c1, 2))),
+          indicatorType: S.optional(S.NullOr(__S(18, __c1, 2)).pipe(T.Body("indicator_type"))),
+          tags: S.optional(S.NullOr(__S(18, __c1, 2))),
+          targetIndustry: S.optional(S.NullOr(__S(18, __c1, 2)).pipe(T.Body("target_industry"))),
         }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateResponseFields" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchResponseFields" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3516,10 +2857,10 @@ function __c14(j: number): any {
           pending: S.Number,
           total: S.Number,
         }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateResponseMatches" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchResponseMatches" });
   }
 }
-function __c15(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3541,59 +2882,92 @@ function __c15(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateAllRequest" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchAllRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           distinctValues: S.NullOr(S.Number).pipe(T.Body("distinct_values")),
           distinctValuesTruncated: S.Boolean.pipe(T.Body("distinct_values_truncated")),
         }),
-      ).annotate({
-        identifier: "PriorityIntelligenceMatchesAggregateAllResponseCombinedFieldsAttacker",
-      });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchAllResponseFieldsAttacker" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          attacker: S.optional(S.NullOr(__S(241, __c15, 1))),
-          attackerCountry: S.optional(
-            S.NullOr(__S(241, __c15, 1)).pipe(T.Body("attacker_country")),
-          ),
-          indicator: S.optional(S.NullOr(__S(241, __c15, 1))),
-          indicatorType: S.optional(S.NullOr(__S(241, __c15, 1)).pipe(T.Body("indicator_type"))),
-          tags: S.optional(S.NullOr(__S(241, __c15, 1))),
-          targetIndustry: S.optional(S.NullOr(__S(241, __c15, 1)).pipe(T.Body("target_industry"))),
+          attacker: S.optional(S.NullOr(__S(33, __c2, 1))),
+          attackerCountry: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("attacker_country"))),
+          indicator: S.optional(S.NullOr(__S(33, __c2, 1))),
+          indicatorType: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("indicator_type"))),
+          tags: S.optional(S.NullOr(__S(33, __c2, 1))),
+          targetIndustry: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("target_industry"))),
         }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateAllResponseCombinedFields" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchAllResponseCombinedFields" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fields: __S(242, __c15, 2),
+          fields: __S(34, __c2, 2),
           partial: S.Boolean,
         }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateAllResponseCombined" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchAllResponseCombined" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           error: S.optional(S.NullOr(S.String)),
-          fields: S.optional(S.NullOr(__S(227, __c14, 3))),
+          fields: S.optional(S.NullOr(__S(19, __c1, 3))),
           id: S.String,
-          matches: S.optional(S.NullOr(__S(228, __c14, 4))),
+          matches: S.optional(S.NullOr(__S(20, __c1, 4))),
           pauseReason: S.NullOr(S.String).pipe(T.Body("pause_reason")),
           title: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateAllResponsePrioritiesItem" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchAllResponsePriority" });
     case 5:
-      return S.Array(__S(244, __c15, 4));
+      return S.Array(__S(36, __c2, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          combined: __S(243, __c15, 3),
-          priorities: __S(245, __c15, 5),
+          combined: __S(35, __c2, 3),
+          priorities: __S(37, __c2, 5),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesAggregateAllResponse" });
+      ).annotate({ identifier: "AggregatePriorityIntelligenceMatchAllResponse" });
   }
 }
-function __c16(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          priorityId: S.String.pipe(T.Label("priority_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPriorityIntelligenceRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/constants",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPriorityIntelligenceConstantRequest" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3615,107 +2989,310 @@ function __c16(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesSeriesRequest" });
+      ).annotate({ identifier: "GetPriorityIntelligenceMatchSeriesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           date: S.String,
         }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesSeriesResponseDaysItem" });
+      ).annotate({ identifier: "GetPriorityIntelligenceMatchSeriesResponseDay" });
     case 2:
-      return S.Array(__S(257, __c16, 1));
+      return S.Array(__S(81, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          days: __S(258, __c16, 2),
+          days: __S(82, __c5, 2),
           interval: S.String,
           since: S.String,
           total: S.Number,
           until: S.String,
           withoutCreatedAt: S.Number.pipe(T.Body("without_created_at")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesSeriesResponse" });
+      ).annotate({ identifier: "GetPriorityIntelligenceMatchSeriesResponse" });
   }
 }
-function __c17(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasetId: S.String.pipe(T.Body("dataset_id")),
-          eventId: S.String.pipe(T.Body("event_id")),
-        }),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesTriageRequestMatchesItem" });
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/profile",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPriorityIntelligenceProfileRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/events/datasets/preferences",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetThreatIntelDatasetPreferenceRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          articleId: S.String.pipe(T.Label("article_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/processing",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetThreatSignalArticleProcessingRequest" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.suspend(() =>
+        S.Struct({
+          failed: S.Number,
+          notRecorded: S.Number.pipe(T.Body("not_recorded")),
+          pending: S.Number,
+          running: S.Number,
+          skipped: S.Number,
+          succeeded: S.Number,
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "GetThreatSignalArticleProcessingResponseCounts" });
     case 2:
+      return S.suspend(() =>
+        S.Struct({
+          finishedAt: S.NullOr(S.String).pipe(T.Body("finished_at")),
+          key: S.String,
+          startedAt: S.NullOr(S.String).pipe(T.Body("started_at")),
+          status: S.String,
+          step: S.String,
+        }),
+      ).annotate({ identifier: "GetThreatSignalArticleProcessingResponseStageStep" });
+    case 3:
+      return S.Array(__S(130, __c8, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          counts: __S(129, __c8, 1),
+          finishedAt: S.NullOr(S.String).pipe(T.Body("finished_at")),
+          stage: S.String,
+          startedAt: S.NullOr(S.String).pipe(T.Body("started_at")),
+          status: S.String,
+          steps: __S(131, __c8, 3),
+        }),
+      ).annotate({ identifier: "GetThreatSignalArticleProcessingStage" });
+    case 5:
+      return S.Array(__S(132, __c8, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          counts: __S(129, __c8, 1),
+          done: S.Boolean,
+          stages: __S(133, __c8, 5),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetThreatSignalArticleProcessingResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPriorityIntelligenceRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           priorityId: S.String.pipe(T.Label("priority_id")),
-          matches: __S(273, __c17, 1),
-          triageState: S.String.pipe(T.Body("triage_state")),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          triageState: S.optional(S.String.pipe(T.Query("triage_state"))),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
+              method: "GET",
               uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceMatchesTriageRequest" });
+      ).annotate({ identifier: "ListPriorityIntelligenceMatchesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          definition: __S(79, __c4, 15),
         })
           .pipe(
             T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/resolve",
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/topics",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PriorityIntelligenceResolveRequest" });
+      ).annotate({ identifier: "ListPriorityIntelligenceTopicsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          id: S.String,
+          label: S.String,
+          sectors: __S(352, __c22, 0),
+          suggestedProtectedTargets: __S(352, __c22, 0).pipe(T.Body("suggested_protected_targets")),
+        }),
+      ).annotate({ identifier: "PirOrganizationType" });
+    case 2:
+      return S.Array(__S(177, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          label: S.String,
+        }),
+      ).annotate({ identifier: "PirTopicFamily" });
+    case 4:
+      return S.Array(__S(179, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          source: S.String,
+        }),
+      ).annotate({ identifier: "PirTopicCoverageNote" });
+    case 6:
+      return S.Array(__S(181, __c11, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          explanation: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "PirTopicEventRule" });
+    case 8:
+      return S.Array(__S(183, __c11, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          band: S.String,
+          defaultSelected: S.Boolean.pipe(T.Body("default_selected")),
+          id: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "PirTopicRelevanceCriterion" });
+    case 10:
+      return S.Array(__S(185, __c11, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          alias: S.NullOr(S.String),
+          defaultSelected: S.Boolean.pipe(T.Body("default_selected")),
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "PirTopicSuggestedActor" });
+    case 12:
+      return S.Array(__S(187, __c11, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          actorTypes: __S(352, __c22, 0).pipe(T.Body("actor_types")),
+          coverageNotes: __S(182, __c11, 6).pipe(T.Body("coverage_notes")),
+          eventRules: __S(184, __c11, 8).pipe(T.Body("event_rules")),
+          family: S.String,
+          filterRevision: S.Number.pipe(T.Body("filter_revision")),
+          intentRevision: S.Number.pipe(T.Body("intent_revision")),
+          motivations: __S(352, __c22, 0),
+          presentationRevision: S.Number.pipe(T.Body("presentation_revision")),
+          profileContext: __S(352, __c22, 0).pipe(T.Body("profile_context")),
+          questionTemplate: S.String.pipe(T.Body("question_template")),
+          recommendedSectors: __S(352, __c22, 0).pipe(T.Body("recommended_sectors")),
+          relevanceCriteria: __S(186, __c11, 10).pipe(T.Body("relevance_criteria")),
+          suggestedActors: __S(188, __c11, 12).pipe(T.Body("suggested_actors")),
+          title: S.String,
+          topicId: S.String.pipe(T.Body("topic_id")),
+        }),
+      ).annotate({ identifier: "PirTopic" });
+    case 14:
+      return S.Array(__S(189, __c11, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          organizationTypes: __S(178, __c11, 2).pipe(T.Body("organization_types")),
+          topicFamilies: __S(180, __c11, 4).pipe(T.Body("topic_families")),
+          topics: __S(190, __c11, 14),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPriorityIntelligenceTopicsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          brands: S.optional(__S(96, __c6, 0)),
-          domains: S.optional(__S(96, __c6, 0)),
-          keySuppliers: S.optional(__S(49, __c3, 1).pipe(T.Body("key_suppliers"))),
-          operatingCountries: S.optional(__S(96, __c6, 0).pipe(T.Body("operating_countries"))),
+          brands: S.optional(__S(432, __c27, 0)),
+          domains: S.optional(__S(432, __c27, 0)),
+          keySuppliers: S.optional(__S(369, __c23, 1).pipe(T.Body("key_suppliers"))),
+          operatingCountries: S.optional(__S(432, __c27, 0).pipe(T.Body("operating_countries"))),
           organizationName: S.String.pipe(T.Body("organization_name")),
-          peers: S.optional(__S(49, __c3, 1)),
-          protectedTargets: S.optional(__S(32, __c2, 0).pipe(T.Body("protected_targets"))),
-          sectors: S.optional(__S(32, __c2, 0)),
-          technologies: S.optional(__S(96, __c6, 0)),
+          peers: S.optional(__S(369, __c23, 1)),
+          protectedTargets: S.optional(__S(352, __c22, 0).pipe(T.Body("protected_targets"))),
+          sectors: S.optional(__S(352, __c22, 0)),
+          technologies: S.optional(__S(432, __c27, 0)),
         }),
-      ).annotate({ identifier: "CloudforceOneEventsPirOrganizationProfileFacts" });
+      ).annotate({ identifier: "PirOrganizationProfileFacts" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           additionalContext: S.optional(S.String.pipe(T.Body("additional_context"))),
-          facts: __S(304, __c19, 0),
+          facts: __S(192, __c12, 0),
           schemaVersion: S.Number.pipe(T.Body("schema_version")),
         }),
-      ).annotate({ identifier: "CloudforceOneEventsPirOrganizationProfile" });
+      ).annotate({ identifier: "PirOrganizationProfile" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          organization: S.optional(__S(305, __c19, 1)),
+          organization: S.optional(__S(193, __c12, 1)),
           revision: S.optional(S.Number),
           profile: S.optional(S.String),
         })
@@ -3730,32 +3307,122 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ReplacePriorityIntelligenceProfileRequest" });
   }
 }
-function __c20(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          priorityId: S.String.pipe(T.Label("priority_id")),
+          publishedAfter: S.optional(S.String.pipe(T.Query("published_after"))),
+          publishedBefore: S.optional(S.String.pipe(T.Query("published_before"))),
+          read: S.optional(S.Boolean.pipe(T.Query())),
         })
           .pipe(
             T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}",
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/relevance/aggregate",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeletePriorityIntelligenceRequest" });
+      ).annotate({ identifier: "AggregateThreatSignalArticleRelevanceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          high: S.Number,
+          low: S.Number,
+          medium: S.Number,
+        }),
+      ).annotate({ identifier: "AggregateThreatSignalArticleRelevanceResponseArticles" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          articles: __S(209, __c13, 1),
+          staleArticles: S.Number.pipe(T.Body("stale_articles")),
+        }),
+      ).annotate({ identifier: "AggregateThreatSignalArticleRelevanceResponseCombined" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          articles: __S(209, __c13, 1),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "AggregateThreatSignalArticleRelevanceResponsePriority" });
+    case 4:
+      return S.Array(__S(211, __c13, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          combined: __S(210, __c13, 2),
+          priorities: __S(212, __c13, 4),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "AggregateThreatSignalArticleRelevanceResponse" });
   }
 }
-function __c21(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          entityTypes: S.optional(__S(32, __c2, 0).pipe(T.Body("entity_types"))),
+          articleId: S.String.pipe(T.Label("article_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/reprocess",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ReprocessThreatSignalArticleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          outcome: S.String,
+          step: S.String,
+        }),
+      ).annotate({ identifier: "ReprocessThreatSignalArticleStep" });
+    case 2:
+      return S.Array(__S(225, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          articleId: S.String.pipe(T.Body("article_id")),
+          eventId: S.NullOr(S.String).pipe(T.Body("event_id")),
+          outcome: S.String,
+          pendingRetry: S.Boolean.pipe(T.Body("pending_retry")),
+          steps: __S(226, __c14, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ReprocessThreatSignalArticleResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          definition: __S(399, __c24, 15),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/resolve",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ResolvePriorityIntelligenceRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          entityTypes: S.optional(__S(352, __c22, 0).pipe(T.Body("entity_types"))),
           includeAnalyticsDatasets: S.optional(
             S.Boolean.pipe(T.Body("include_analytics_datasets")),
           ),
@@ -3780,7 +3447,7 @@ function __c21(j: number): any {
           title: S.NullOr(S.String),
           type: S.String,
         }),
-      ).annotate({ identifier: "SearchThreatIntelResponseItemsItemCase0" });
+      ).annotate({ identifier: "SearchThreatIntelResponseItemArticle" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3790,7 +3457,7 @@ function __c21(j: number): any {
           retrievalScore: S.optional(S.NullOr(S.Number).pipe(T.Body("retrieval_score"))),
           type: S.String,
         }),
-      ).annotate({ identifier: "SearchThreatIntelResponseItemsItemCase1" });
+      ).annotate({ identifier: "SearchThreatIntelResponseItemActor" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3799,7 +3466,7 @@ function __c21(j: number): any {
           type: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "SearchThreatIntelResponseItemsItemCase2" });
+      ).annotate({ identifier: "SearchThreatIntelResponseItemTag" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3808,7 +3475,7 @@ function __c21(j: number): any {
           title: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "SearchThreatIntelResponseItemsItemCase3" });
+      ).annotate({ identifier: "SearchThreatIntelResponseItemEvent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3816,103 +3483,137 @@ function __c21(j: number): any {
           uuid: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "SearchThreatIntelResponseItemsItemCase4TagsItem" });
+      ).annotate({ identifier: "SearchThreatIntelResponseItemIndicatorTag" });
     case 6:
-      return S.Array(__S(341, __c21, 5));
+      return S.Array(__S(261, __c16, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           datasetId: S.String.pipe(T.Body("dataset_id")),
           indicatorId: S.String.pipe(T.Body("indicator_id")),
           indicatorType: S.String.pipe(T.Body("indicator_type")),
-          tags: __S(342, __c21, 6),
+          tags: __S(262, __c16, 6),
           type: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "SearchThreatIntelResponseItemsItemCase4" });
+      ).annotate({ identifier: "SearchThreatIntelResponseItemIndicator" });
     case 8:
       return S.Union([
-        __S(337, __c21, 1),
-        __S(338, __c21, 2),
-        __S(339, __c21, 3),
-        __S(340, __c21, 4),
-        __S(343, __c21, 7),
+        __S(257, __c16, 1),
+        __S(258, __c16, 2),
+        __S(259, __c16, 3),
+        __S(260, __c16, 4),
+        __S(263, __c16, 7),
       ]);
     case 9:
-      return S.Array(__S(344, __c21, 8));
+      return S.Array(__S(264, __c16, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           source: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "SearchThreatIntelResponseSourcesItem" });
+      ).annotate({ identifier: "SearchThreatIntelSource" });
     case 11:
-      return S.Array(__S(346, __c21, 10));
+      return S.Array(__S(266, __c16, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          items: __S(345, __c21, 9),
+          items: __S(265, __c16, 9),
           partial: S.Boolean,
-          sources: __S(347, __c21, 11),
+          sources: __S(267, __c16, 11),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "SearchThreatIntelResponse" });
   }
 }
-function __c22(j: number): any {
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datasetId: S.String.pipe(T.Body("dataset_id")),
+          eventId: S.String.pipe(T.Body("event_id")),
+        }),
+      ).annotate({ identifier: "TriagePriorityIntelligenceMatchRequestMatch" });
+    case 1:
+      return S.Array(__S(272, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          priorityId: S.String.pipe(T.Label("priority_id")),
+          matches: __S(273, __c17, 1),
+          triageState: S.String.pipe(T.Body("triage_state")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}/matches",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TriagePriorityIntelligenceMatchRequest" });
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          publishedAfter: S.optional(S.String.pipe(T.Query("published_after"))),
-          publishedBefore: S.optional(S.String.pipe(T.Query("published_before"))),
-          read: S.optional(S.Boolean.pipe(T.Query())),
+          priorityId: S.String.pipe(T.Label("priority_id")),
+          basedOn: S.optional(__S(400, __c25, 0).pipe(T.Body("based_on"))),
+          confirmQuery: S.optional(S.Boolean.pipe(T.Body("confirm_query"))),
+          datasetScope: S.optional(__S(403, __c25, 3).pipe(T.Body("dataset_scope"))),
+          definition: S.optional(__S(399, __c24, 15)),
+          digestIntervalHours: S.optional(S.Number.pipe(T.Body("digest_interval_hours"))),
+          intent: S.optional(S.NullOr(__S(404, __c25, 4))),
+          labels: S.optional(__S(432, __c27, 0)),
+          model: S.optional(S.NullOr(S.String)),
+          notificationMode: S.optional(S.String.pipe(T.Body("notification_mode"))),
+          priority: S.optional(S.Number),
+          query: S.optional(S.NullOr(__S(405, __c25, 5))),
+          querySource: S.optional(S.NullOr(S.String).pipe(T.Body("query_source"))),
+          requirement: S.optional(S.String),
+          revision: S.optional(S.Number),
+          status: S.optional(S.String),
+          title: S.optional(S.NullOr(S.String)),
+          tlp: S.optional(S.String),
         })
           .pipe(
             T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/relevance/aggregate",
+              method: "PUT",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateRelevanceRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          high: S.Number,
-          low: S.Number,
-          medium: S.Number,
-        }),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateRelevanceResponseCombinedArticles" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          articles: __S(353, __c22, 1),
-          staleArticles: S.Number.pipe(T.Body("stale_articles")),
-        }),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateRelevanceResponseCombined" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          articles: __S(353, __c22, 1),
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateRelevanceResponsePrioritiesItem" });
-    case 4:
-      return S.Array(__S(355, __c22, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          combined: __S(354, __c22, 2),
-          priorities: __S(356, __c22, 4),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateRelevanceResponse" });
+      ).annotate({ identifier: "UpdatePriorityIntelligenceRequest" });
   }
 }
-function __c23(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          datasetIds: __S(432, __c27, 0),
+          scope: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/cloudforce-one/events/datasets/preferences",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateThreatIntelDatasetPreferenceRequest" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3932,7 +3633,7 @@ function __c23(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateSeverityRequest" });
+      ).annotate({ identifier: "AggregateThreatSignalArticleSeverityRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3942,24 +3643,76 @@ function __c23(j: number): any {
           low: S.Number,
           medium: S.Number,
         }),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateSeverityResponseArticles" });
+      ).annotate({ identifier: "AggregateThreatSignalArticleSeverityResponseArticles" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          articles: __S(369, __c23, 1),
+          articles: __S(321, __c20, 1),
           id: S.String,
         }),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateSeverityResponsePrioritiesItem" });
+      ).annotate({ identifier: "AggregateThreatSignalArticleSeverityResponsePriority" });
     case 3:
-      return S.Array(__S(370, __c23, 2));
+      return S.Array(__S(322, __c20, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          articles: __S(369, __c23, 1),
-          priorities: __S(371, __c23, 3),
+          articles: __S(321, __c20, 1),
+          priorities: __S(323, __c20, 3),
           staleArticles: S.Number.pipe(T.Body("stale_articles")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ThreatSignalsArticlesAggregateSeverityResponse" });
+      ).annotate({ identifier: "AggregateThreatSignalArticleSeverityResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          basedOn: S.optional(__S(400, __c25, 0).pipe(T.Body("based_on"))),
+          datasetScope: S.optional(__S(403, __c25, 3).pipe(T.Body("dataset_scope"))),
+          definition: S.optional(__S(399, __c24, 15)),
+          digestIntervalHours: S.optional(S.Number.pipe(T.Body("digest_interval_hours"))),
+          intent: S.optional(__S(404, __c25, 4)),
+          labels: S.optional(__S(432, __c27, 0)),
+          model: S.optional(S.String),
+          notificationMode: S.optional(S.String.pipe(T.Body("notification_mode"))),
+          priority: S.optional(S.Number),
+          query: S.optional(__S(405, __c25, 5)),
+          querySource: S.optional(S.String.pipe(T.Body("query_source"))),
+          requirement: S.optional(S.String),
+          status: S.optional(S.String),
+          title: S.optional(S.String),
+          tlp: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domains: S.optional(__S(432, __c27, 0)),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "PirOrganizationReference" });
+    case 1:
+      return S.Array(__S(368, __c23, 0));
   }
 }
 function __c24(j: number): any {
@@ -3967,37 +3720,110 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          articleId: S.String.pipe(T.Label("article_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}/reprocess",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ThreatSignalsArticlesReprocessRequest" });
+          band: S.String,
+          id: S.String,
+          text: S.String,
+        }),
+      ).annotate({ identifier: "PirRelevanceCriterion" });
     case 1:
+      return S.Array(__S(384, __c24, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          outcome: S.String,
-          step: S.String,
+          add: S.optional(__S(432, __c27, 0)),
+          remove: S.optional(__S(432, __c27, 0)),
         }),
-      ).annotate({ identifier: "ThreatSignalsArticlesReprocessResponseStepsItem" });
-    case 2:
-      return S.Array(__S(385, __c24, 1));
+      ).annotate({ identifier: "PirDefinitionManagedCriterionSelections" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          articleId: S.String.pipe(T.Body("article_id")),
-          eventId: S.NullOr(S.String).pipe(T.Body("event_id")),
-          outcome: S.String,
-          pendingRetry: S.Boolean.pipe(T.Body("pending_retry")),
-          steps: __S(386, __c24, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ThreatSignalsArticlesReprocessResponse" });
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "PirDefinitionManagedQuestionInherit" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "PirDefinitionManagedQuestionReplace" });
+    case 5:
+      return S.Union([__S(387, __c24, 3), __S(388, __c24, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          value: __S(352, __c22, 0),
+        }),
+      ).annotate({ identifier: "PirSelectionsActorTypesReplace" });
+    case 7:
+      return S.Union([__S(387, __c24, 3), __S(390, __c24, 6)]);
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          value: __S(432, __c27, 0),
+        }),
+      ).annotate({ identifier: "PirSelectionsCountriesReplace" });
+    case 9:
+      return S.Union([__S(387, __c24, 3), __S(392, __c24, 8)]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          value: __S(369, __c23, 1),
+        }),
+      ).annotate({ identifier: "PirSelectionsKeySuppliersReplace" });
+    case 11:
+      return S.Union([__S(387, __c24, 3), __S(394, __c24, 10)]);
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          actorNotes: S.optional(S.String.pipe(T.Body("actor_notes"))),
+          actorTypes: S.optional(__S(391, __c24, 7).pipe(T.Body("actor_types"))),
+          actors: S.optional(__S(386, __c24, 2)),
+          attributedCountries: S.optional(__S(432, __c27, 0).pipe(T.Body("attributed_countries"))),
+          countries: S.optional(__S(393, __c24, 9)),
+          cves: S.optional(__S(432, __c27, 0)),
+          excludedActors: S.optional(__S(432, __c27, 0).pipe(T.Body("excluded_actors"))),
+          keySuppliers: S.optional(__S(395, __c24, 11).pipe(T.Body("key_suppliers"))),
+          malwareTools: S.optional(__S(432, __c27, 0).pipe(T.Body("malware_tools"))),
+          motivations: S.optional(__S(391, __c24, 7)),
+          peers: S.optional(__S(395, __c24, 11)),
+          sectors: S.optional(__S(391, __c24, 7)),
+          targets: S.optional(__S(391, __c24, 7)),
+          techniqueIds: S.optional(__S(432, __c27, 0).pipe(T.Body("technique_ids"))),
+          technologies: S.optional(__S(393, __c24, 9)),
+        }),
+      ).annotate({ identifier: "PirSelections" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          additionalCriteria: S.optional(__S(385, __c24, 1).pipe(T.Body("additional_criteria"))),
+          criterionSelections: S.optional(__S(386, __c24, 2).pipe(T.Body("criterion_selections"))),
+          eventSource: S.optional(S.String.pipe(T.Body("event_source"))),
+          mode: S.String,
+          question: S.optional(__S(389, __c24, 5)),
+          schemaVersion: S.Number.pipe(T.Body("schema_version")),
+          selections: S.optional(__S(396, __c24, 12)),
+          title: S.optional(__S(389, __c24, 5)),
+          topicId: S.String.pipe(T.Body("topic_id")),
+        }),
+      ).annotate({ identifier: "PirDefinitionManaged" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          eventSource: S.optional(S.String.pipe(T.Body("event_source"))),
+          mode: S.String,
+          question: S.String,
+          relevanceCriteria: __S(385, __c24, 1).pipe(T.Body("relevance_criteria")),
+          schemaVersion: S.Number.pipe(T.Body("schema_version")),
+          selections: S.optional(__S(396, __c24, 12)),
+          title: S.String,
+        }),
+      ).annotate({ identifier: "PirDefinitionCustom" });
+    case 15:
+      return S.Union([__S(397, __c24, 13), __S(398, __c24, 14)]);
   }
 }
 function __c25(j: number): any {
@@ -4005,58 +3831,184 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          priorityId: S.String.pipe(T.Label("priority_id")),
-          basedOn: S.optional(__S(80, __c5, 0).pipe(T.Body("based_on"))),
-          confirmQuery: S.optional(S.Boolean.pipe(T.Body("confirm_query"))),
-          datasetScope: S.optional(__S(83, __c5, 3).pipe(T.Body("dataset_scope"))),
-          definition: S.optional(__S(79, __c4, 15)),
-          digestIntervalHours: S.optional(S.Number.pipe(T.Body("digest_interval_hours"))),
-          intent: S.optional(S.NullOr(__S(84, __c5, 4))),
-          labels: S.optional(__S(96, __c6, 0)),
-          model: S.optional(S.NullOr(S.String)),
-          notificationMode: S.optional(S.String.pipe(T.Body("notification_mode"))),
-          priority: S.optional(S.Number),
-          query: S.optional(S.NullOr(__S(85, __c5, 5))),
-          querySource: S.optional(S.NullOr(S.String).pipe(T.Body("query_source"))),
-          requirement: S.optional(S.String),
-          revision: S.optional(S.Number),
-          status: S.optional(S.String),
-          title: S.optional(S.NullOr(S.String)),
-          tlp: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdatePriorityIntelligenceRequest" });
+          profileRevision: S.Number.pipe(T.Body("profile_revision")),
+          topicFingerprint: S.NullOr(S.String).pipe(T.Body("topic_fingerprint")),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestBasedOn" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestDatasetScopeDefault" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          datasetIds: __S(432, __c27, 0).pipe(T.Body("dataset_ids")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestDatasetScopeDatasets" });
+    case 3:
+      return S.Union([__S(401, __c25, 1), __S(402, __c25, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(449, __c28, 1),
+          exclusions: S.optional(__S(448, __c28, 0)),
+          indicators: __S(432, __c27, 0),
+          unsupportedTerms: __S(432, __c27, 0).pipe(T.Body("unsupported_terms")),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestIntent" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          branches: __S(462, __c28, 14),
+          version: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQuery" });
   }
 }
 function __c26(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "CreatePriorityIntelligenceResponse",
+      });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actors: __S(432, __c27, 0),
+          attackerCountries: __S(432, __c27, 0).pipe(T.Body("attacker_countries")),
+          categories: __S(432, __c27, 0),
+          cves: __S(432, __c27, 0),
+          keywords: __S(432, __c27, 0),
+          targetCountries: __S(432, __c27, 0).pipe(T.Body("target_countries")),
+          targetIndustries: __S(432, __c27, 0).pipe(T.Body("target_industries")),
+          techniques: __S(432, __c27, 0),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestIntentClause" });
+    case 1:
+      return S.Array(__S(448, __c28, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          op: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchItemObject" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          op: S.String,
+          value: __S(432, __c27, 0),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestBranchItemObject" });
+    case 4:
+      return S.Union([S.Number, S.String]);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          op: S.String,
+          value: __S(452, __c28, 4),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchItemKillChain" });
+    case 6:
+      return S.Array(__S(452, __c28, 4));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          op: S.String,
+          value: __S(454, __c28, 6),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestBranchItemKillChain" });
+    case 8:
+      return S.Union([S.Boolean, S.String, S.String, S.Number, S.Number, S.String, S.String]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          op: S.String,
+          value: __S(456, __c28, 8),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestQueryBranchItemHasChildren" });
+    case 10:
+      return S.Array(__S(456, __c28, 8));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          op: S.String,
+          value: __S(458, __c28, 10),
+        }),
+      ).annotate({ identifier: "CreatePriorityIntelligenceRequestBranchItemHasChildren" });
+    case 12:
+      return S.Union([
+        __S(450, __c28, 2),
+        __S(451, __c28, 3),
+        __S(451, __c28, 3),
+        __S(453, __c28, 5),
+        __S(455, __c28, 7),
+        __S(457, __c28, 9),
+        __S(459, __c28, 11),
+      ]);
+    case 13:
+      return S.Array(__S(460, __c28, 12));
+    case 14:
+      return S.Array(__S(461, __c28, 13));
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          datasetIds: __S(96, __c6, 0),
-          scope: S.String,
         })
           .pipe(
             T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/cloudforce-one/events/datasets/preferences",
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/quota",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateThreatIntelDatasetsPreferenceRequest" });
+      ).annotate({ identifier: "CreatePriorityIntelligenceQuotaRequest" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          priorityId: S.String.pipe(T.Label("priority_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePriorityIntelligenceRequest" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4074,7 +4026,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeletePriorityIntelligenceProfileRequest" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4090,39 +4042,39 @@ function __c28(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteThreatIntelDatasetsPreferenceRequest" });
+      ).annotate({ identifier: "DeleteThreatIntelDatasetPreferenceRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datasetIds: __S(96, __c6, 0),
+          datasetIds: __S(432, __c27, 0),
           mixesDatasetKinds: S.Boolean,
-          unresolvableDatasetIds: __S(96, __c6, 0),
+          unresolvableDatasetIds: __S(432, __c27, 0),
           updatedAt: S.String,
           updatedBy: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "DeleteThreatIntelDatasetsPreferenceResponseAccount" });
+      ).annotate({ identifier: "DeleteThreatIntelDatasetPreferenceResponseAccount" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          datasetIds: __S(96, __c6, 0),
+          datasetIds: __S(432, __c27, 0),
           source: S.String,
         }),
-      ).annotate({ identifier: "DeleteThreatIntelDatasetsPreferenceResponseEffective" });
+      ).annotate({ identifier: "DeleteThreatIntelDatasetPreferenceResponseEffective" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(464, __c29, 0)),
-          effective: __S(465, __c29, 1),
-          user: S.NullOr(__S(464, __c29, 0)),
+          account: S.NullOr(__S(528, __c33, 0)),
+          effective: __S(529, __c33, 1),
+          user: S.NullOr(__S(528, __c33, 0)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteThreatIntelDatasetsPreferenceResponse" });
+      ).annotate({ identifier: "DeleteThreatIntelDatasetPreferenceResponse" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4142,10 +4094,10 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clauses: __S(113, __c7, 1),
-          exclusions: S.optional(S.NullOr(__S(112, __c7, 0))),
-          indicators: __S(96, __c6, 0),
-          unsupportedTerms: __S(96, __c6, 0).pipe(T.Body("unsupported_terms")),
+          clauses: __S(449, __c28, 1),
+          exclusions: S.optional(S.NullOr(__S(448, __c28, 0))),
+          indicators: __S(432, __c27, 0),
+          unsupportedTerms: __S(432, __c27, 0).pipe(T.Body("unsupported_terms")),
         }),
       ).annotate({ identifier: "GeneratePriorityIntelligenceFilterResponseIntent" });
     case 2:
@@ -4154,92 +4106,19 @@ function __c30(j: number): any {
           reason: S.String,
           term: S.String,
         }),
-      ).annotate({ identifier: "GeneratePriorityIntelligenceFilterResponseUnresolvedTermsItem" });
+      ).annotate({ identifier: "GeneratePriorityIntelligenceFilterResponseUnresolvedTerm" });
     case 3:
-      return S.Array(__S(482, __c30, 2));
+      return S.Array(__S(546, __c34, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          branches: __S(126, __c7, 14),
+          branches: __S(462, __c28, 14),
           coverage: S.String,
-          intent: __S(481, __c30, 1),
+          intent: __S(545, __c34, 1),
           model: S.String,
-          unresolvedTerms: __S(483, __c30, 3).pipe(T.Body("unresolved_terms")),
+          unresolvedTerms: __S(547, __c34, 3).pipe(T.Body("unresolved_terms")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GeneratePriorityIntelligenceFilterResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          priorityId: S.String.pipe(T.Label("priority_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/{priority_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPriorityIntelligenceRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/constants",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPriorityIntelligenceConstantRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/priority-intelligence/profile",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPriorityIntelligenceProfileRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/events/datasets/preferences",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetThreatIntelDatasetsPreferenceRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

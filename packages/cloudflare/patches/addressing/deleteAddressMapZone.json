@@ -2,11 +2,6 @@
   "description": "Align addressing#AddressMapsZonesDelete with distilled cloudflare/addressing deleteAddressMapZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#DeleteAddressMapZone/input/target",
-      "value": "com.cloudflare.addressing#DeleteAddressMapZoneRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.addressing#DeleteAddressMapZone/errors",
       "value": [

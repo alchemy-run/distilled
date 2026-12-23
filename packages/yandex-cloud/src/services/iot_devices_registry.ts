@@ -70,7 +70,7 @@ export interface AddPasswordRequest {
   /** ID of the registry to add a password for. To get a registry ID make a [RegistryService.List] request. */
   registryId: string;
   /** Passwords for the registry. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AddPasswordResponse {
   /** ID of the operation. */
@@ -107,7 +107,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LogOptions {
   /** Entry should be written to log group resolved by ID. */
   logGroupId?: string | undefined;
@@ -116,7 +117,7 @@ export interface LogOptions {
   /** Is logging from registry disabled. */
   disabled?: boolean | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export interface CreateRegistryRequest {
   /** ID of the folder to create a registry in. To get a folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -130,7 +131,7 @@ export interface CreateRegistryRequest {
   /** Registry certificates. */
   certificates?: CreateRegistryRequestCertificateList | undefined;
   /** Registry passwords. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Options for logging registry events */
   logOptions?: LogOptions | undefined;
 }
@@ -184,7 +185,7 @@ export interface DeletePasswordRequest {
   /** ID of the registry to delete a password for. To get a registry ID make a [DeviceService.List] request. */
   registryId: string;
   /** ID of the password to delete. To get a password ID make a [RegistryService.ListPasswords] request. */
-  passwordId: string | Redacted.Redacted<string>;
+  passwordId: Redacted.Redacted<string>;
 }
 export interface DeletePasswordResponse {
   /** ID of the operation. */
@@ -284,7 +285,13 @@ export interface GetByNameRequest {
   /** Name of the registry to return. To get a registry Name make a [RegistryService.List] request. */
   registryName?: string | undefined;
 }
-export type RegistryStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING" | "DISABLED";
+export type RegistryStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "DISABLED"
+  | (string & {});
 export interface GetByNameResponse {
   /** ID of the registry. */
   id: string;
@@ -427,7 +434,7 @@ export interface RegistryPassword {
 export type RegistryPasswordList = Array<RegistryPassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified registry. */
-  passwords: string | Redacted.Redacted<string>;
+  passwords: RegistryPasswordList;
 }
 export interface ListRegistriesRequest {
   /** ID of the folder to list registries in. To get a folder ID make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
@@ -842,20 +849,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -899,9 +906,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          registryId: S.String,
-          fingerprint: S.String,
-          certificateData: S.String,
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
+          fingerprint: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateData: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegistryCertificate" });
@@ -910,7 +917,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificates: __S(14, __c3, 2),
+          certificates: __S(14, __c3, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
@@ -935,9 +942,9 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.String,
-          topicPrefix: S.String,
-          alias: S.String,
+          deviceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          topicPrefix: S.String.pipe(S.withDecodingDefaultKey("")),
+          alias: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DeviceAlias" });
     case 2:
@@ -945,8 +952,8 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          aliases: __S(18, __c4, 2),
-          nextPageToken: S.String,
+          aliases: __S(18, __c4, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDeviceTopicAliasesResponse" });
   }
@@ -974,8 +981,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          operations: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -998,8 +1005,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          registryId: S.String,
-          id: S.String,
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegistryPassword" });
@@ -1008,7 +1015,7 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passwords: __S(26, __c6, 2).pipe(T.SensitiveValue({})),
+          passwords: __S(26, __c6, 2).pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListPasswordsResponse" });
   }
@@ -1035,8 +1042,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          registries: __S(29, __c7, 1),
-          nextPageToken: S.String,
+          registries: __S(29, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRegistriesResponse" });
   }
@@ -1103,8 +1110,8 @@ function __c10(j: number): any {
         S.Struct({
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          disabled: S.optional(S.Boolean),
-          minLevel: S.optional(S.String),
+          disabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          minLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LogOptions" });
   }
@@ -1219,14 +1226,14 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(40, __c10, 0),
-          status: S.String,
-          logGroupId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(40, __c10, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
           logOptions: S.optional(__S(41, __c10, 1)),
         }),
       ).annotate({ identifier: "GetByNameResponse" });

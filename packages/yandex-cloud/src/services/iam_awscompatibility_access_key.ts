@@ -54,11 +54,11 @@ export interface CreateAccessKeyResponse {
   /** AccessKey resource. */
   accessKey?: AccessKey | undefined;
   /** Secret access key. The key is AWS compatible. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DeleteAccessKeyRequest {
   /** ID of the access key to delete. To get the access key ID, use a [AccessKeyService.List] request. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -92,7 +92,7 @@ export interface DeleteAccessKeyResponse {
 }
 export interface GetAccessKeyRequest {
   /** ID of the AccessKey resource to return. To get the access key ID, use a [AccessKeyService.List] request. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
 }
 export interface GetAccessKeyResponse {
   /** ID of the AccessKey resource. It is used to manage secret credentials: an access key ID and a secret access key. */
@@ -125,7 +125,7 @@ export interface ListAccessKeysResponse {
 }
 export interface ListOperationsRequest {
   /** ID of the key to list operations for. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListAccessKeyOperationsResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */
   pageSize?: string | undefined;
   /** Page token. To get the next page of results, set [page_token] to the [ListAccessKeyOperationsResponse.next_page_token] returned by a previous list request. */
@@ -161,7 +161,7 @@ export interface ListOperationsResponse {
 }
 export interface UpdateAccessKeyRequest {
   /** ID of the AccessKey resource to update. To get the access key ID, use a [AccessKeyService.List] request. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Field mask that specifies which fields of the Accesskey resource are going to be updated. */
   updateMask?: string | undefined;
   /** Description of the access key. */
@@ -336,7 +336,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessKey: S.optional(__S(4, __c1, 0)),
-          secret: S.String.pipe(T.SensitiveValue({})),
+          secret: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CreateAccessKeyResponse" });
   }
@@ -346,11 +346,11 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          serviceAccountId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          description: S.String,
-          keyId: S.String,
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
           lastUsedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccessKey" });
@@ -380,20 +380,20 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(12, __c3, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(13, __c3, 1)),
           response: S.optional(S.Unknown),
@@ -440,8 +440,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accessKeys: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          accessKeys: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessKeysResponse" });
   }
@@ -468,8 +468,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(25, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

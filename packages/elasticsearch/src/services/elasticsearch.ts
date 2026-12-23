@@ -96,10 +96,8 @@ export interface TypesAcknowledgedResponseBase {
   /** For a successful response, this value is always true. On failure, an exception is returned instead. */
   acknowledged: boolean;
 }
-export type TypesDurationCase1 = "-1";
-export type TypesDurationCase2 = "0";
 /** A duration. Units can be `nanos`, `micros`, `ms` (milliseconds), `s` (seconds), `m` (minutes), `h` (hours) and `d` (days). Also accepts "0" without a unit and "-1" to indicate an unspecified value. */
-export type TypesDuration = string | TypesDurationCase1 | TypesDurationCase2;
+export type TypesDuration = "-1" | "0" | (string & {});
 export interface AsyncSearchGetRequest {
   /** A unique identifier for the async search. */
   id: string;
@@ -1681,9 +1679,8 @@ export type TypesQueryVectorCase0List = Array<number>;
 /** Both the float vector form and the base64 string form are accepted by the server */
 export type TypesQueryVector = TypesQueryVectorCase0List | string;
 export type InferenceTypesEmbeddingContentType = "text" | "image" | "audio" | "video" | "pdf";
-export type InferenceTypesEmbeddingContentFormat = "text" | "base64" | "url";
 /** The format of the data. If null, the default data format for the given type is used. */
-export type TypesInferenceStringFormat = InferenceTypesEmbeddingContentFormat | string;
+export type TypesInferenceStringFormat = "text" | "base64" | "url" | (string & {});
 export interface TypesInferenceString {
   /** The type of data that the value represents. */
   type: InferenceTypesEmbeddingContentType | (string & {});
@@ -1841,8 +1838,7 @@ export interface TypesQueryDslRandomScoreFunction {
 export type TypesScriptSource = string | GlobalSearchTypesSearchRequestBody;
 /** Specifies any named parameters that are passed into the script as variables. Use parameters instead of hard-coded values to decrease compile time. */
 export type TypesScriptParamsMap = { [key: string]: unknown | undefined };
-export type TypesScriptLanguageCase0 = "painless" | "expression" | "mustache" | "java";
-export type TypesScriptLanguage = TypesScriptLanguageCase0 | string;
+export type TypesScriptLanguage = "painless" | "expression" | "mustache" | "java" | (string & {});
 export type TypesScriptOptionsMap = { [key: string]: string | undefined };
 export interface TypesScript {
   /** The script source. */
@@ -1996,8 +1992,7 @@ export interface TypesQueryDslFieldAndFormat {
   include_unmapped?: boolean | undefined;
 }
 export type GlobalSearchTypesInnerHitsDocvalueFieldsList = Array<TypesQueryDslFieldAndFormat>;
-export type GlobalSearchTypesHighlighterTypeCase0 = "plain" | "fvh" | "unified";
-export type GlobalSearchTypesHighlighterType = GlobalSearchTypesHighlighterTypeCase0 | string;
+export type GlobalSearchTypesHighlighterType = "plain" | "fvh" | "unified" | (string & {});
 export type GlobalSearchTypesBoundaryScanner = "chars" | "sentence" | "word";
 export type GlobalSearchTypesHighlighterFragmenter = "simple" | "span";
 export type GlobalSearchTypesHighlightOptionsMap = { [key: string]: unknown | undefined };
@@ -2125,10 +2120,10 @@ export interface TypesScoreSort {
 export type TypesSortMode = "min" | "max" | "sum" | "avg" | "median";
 export type TypesDistanceUnit = "in" | "ft" | "yd" | "mi" | "nmi" | "km" | "m" | "cm" | "mm";
 export interface TypesNestedSortValue {
-  filter?: unknown | undefined;
+  filter?: TypesQueryDslQueryContainer | undefined;
   max_children?: number | undefined;
-  nested?: unknown | undefined;
-  path: unknown;
+  nested?: TypesNestedSortValue | undefined;
+  path: string;
 }
 export interface TypesGeoDistanceSort {
   mode?: TypesSortMode | (string & {}) | undefined;
@@ -2960,7 +2955,8 @@ export interface TypesQueryDslShapeQuery {
 }
 /** Array of fields you wish to search. Accepts wildcard expressions. You also can boost relevance scores for matches to particular fields using a caret (`^`) notation. Defaults to the `index.query.default_field index` setting, which has a default value of `*`. */
 export type TypesQueryDslSimpleQueryStringQueryFieldsList = Array<string>;
-export type TypesQueryDslSimpleQueryStringFlag =
+/** A set of flags that can be represented as a single enum value or a set of values that are encoded as a pipe-separated string Depending on the target language, code generators can use this hint to generate language specific flags enum constructs and the corresponding (de-)serialization code. */
+export type SpecUtilsPipeSeparatedFlagsSimpleQueryStringFlag =
   | "NONE"
   | "AND"
   | "NOT"
@@ -2973,11 +2969,8 @@ export type TypesQueryDslSimpleQueryStringFlag =
   | "FUZZY"
   | "NEAR"
   | "SLOP"
-  | "ALL";
-/** A set of flags that can be represented as a single enum value or a set of values that are encoded as a pipe-separated string Depending on the target language, code generators can use this hint to generate language specific flags enum constructs and the corresponding (de-)serialization code. */
-export type SpecUtilsPipeSeparatedFlagsSimpleQueryStringFlag =
-  | TypesQueryDslSimpleQueryStringFlag
-  | string;
+  | "ALL"
+  | (string & {});
 export interface TypesQueryDslSimpleQueryStringQuery {
   /** Floating point number used to decrease or increase the relevance scores of the query. Boost values are relative to the default value of 1.0. A boost value between 0 and 1.0 decreases the relevance score. A value greater than 1.0 increases the relevance score. */
   boost?: number | undefined;
@@ -3389,17 +3382,15 @@ export interface TypesAggregationsAdjacencyMatrixAggregation {
   /** Separator used to concatenate filter names. Defaults to &. */
   separator?: string | undefined;
 }
-export type TypesAggregationsMinimumInterval =
+/** The minimum rounding interval. This can make the collection process more efficient, as the aggregation will not attempt to round at any interval lower than `minimum_interval`. */
+export type TypesAggregationsAutoDateHistogramAggregationMinimumInterval =
   | "second"
   | "minute"
   | "hour"
   | "day"
   | "month"
-  | "year";
-/** The minimum rounding interval. This can make the collection process more efficient, as the aggregation will not attempt to round at any interval lower than `minimum_interval`. */
-export type TypesAggregationsAutoDateHistogramAggregationMinimumInterval =
-  | TypesAggregationsMinimumInterval
-  | string;
+  | "year"
+  | (string & {});
 export type TypesAggregationsAutoDateHistogramAggregationParamsMap = {
   [key: string]: unknown | undefined;
 };
@@ -4208,7 +4199,7 @@ export interface TypesAnalysisShingleTokenFilter {
   version?: string | undefined;
   type: TypesAnalysisShingleTokenFilterType;
   /** String used in shingles as a replacement for empty positions that do not contain a token. This filler token is only used in shingles, not original unigrams. Defaults to an underscore (`_`). */
-  filler_token?: string | Redacted.Redacted<string> | undefined;
+  filler_token?: Redacted.Redacted<string> | undefined;
   /** Maximum number of tokens to concatenate when creating shingles. Defaults to `2`. */
   max_shingle_size?: SpecUtilsStringifiedinteger | undefined;
   /** Minimum number of tokens to concatenate when creating shingles. Defaults to `2`. */
@@ -4278,7 +4269,7 @@ export interface TypesAnalysisStemmerTokenFilter {
   language?: string | undefined;
 }
 export type TypesAnalysisStopTokenFilterType = "stop";
-export type TypesAnalysisStopWordLanguageCase0 =
+export type TypesAnalysisStopWordLanguage =
   | "_arabic_"
   | "_armenian_"
   | "_basque_"
@@ -4314,8 +4305,8 @@ export type TypesAnalysisStopWordLanguageCase0 =
   | "_swedish_"
   | "_thai_"
   | "_turkish_"
-  | "_none_";
-export type TypesAnalysisStopWordLanguage = TypesAnalysisStopWordLanguageCase0 | string;
+  | "_none_"
+  | (string & {});
 export type TypesAnalysisStopWordsCase1List = Array<string>;
 /** Language value, such as _arabic_ or _thai_. Defaults to _english_. Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words. Also accepts a single custom stop word, or an array of stop words that can include predefined lists. */
 export type TypesAnalysisStopWords =
@@ -7072,11 +7063,11 @@ export interface AuthenticateSecurityOidcRequest {
 }
 export interface AuthenticateSecurityOidcResponse {
   /** The Elasticsearch access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The duration (in seconds) of the tokens. */
   expires_in: number;
   /** The Elasticsearch refresh token. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The type of token. */
   type: string;
 }
@@ -7090,13 +7081,13 @@ export interface AuthenticateSecuritySamlRequest {
 }
 export interface AuthenticateSecuritySamlResponse {
   /** The access token that was generated by Elasticsearch. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The authenticated user's name. */
   username: string;
   /** The amount of time (in seconds) left until the token expires. */
   expires_in: number;
   /** The refresh token that was generated by Elasticsearch. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The name of the realm where the user was authenticated. */
   realm: string;
   /** The id of the request that initiated the authentication process. */
@@ -7498,7 +7489,18 @@ export interface TypesBulkIndexByScrollFailure {
   index: string;
   status: number;
 }
-export type TypesBulkByPaginatedSearchFailure = TypesBulkIndexByScrollFailure | TypesShardFailure;
+/** A search failure of a delete by query, reindex or update by query request. The `index`, `node` and `shard` properties are absent when the failure has no shard information. */
+export interface TypesPaginatedSearchFailure {
+  index?: string | undefined;
+  node?: string | undefined;
+  reason: TypesErrorCause;
+  shard?: number | undefined;
+  /** The HTTP status code of the failure. */
+  status: number;
+}
+export type TypesBulkByPaginatedSearchFailure =
+  | TypesBulkIndexByScrollFailure
+  | TypesPaginatedSearchFailure;
 /** Any failures encountered during the reindex. If non-empty, the reindex ended because of these failures. */
 export type TypesReindexTaskResultFailuresList = Array<TypesBulkByPaginatedSearchFailure>;
 /** The final result of a completed reindex operation, as stored in the task result. This is the serialized form of `BulkByScrollResponse`. */
@@ -7558,7 +7560,7 @@ export interface CancelReindexResponse {
   /** The final result of the reindex operation, if it completed before being cancelled. */
   response?: TypesReindexTaskResult | undefined;
 }
-export type CatTypesCatAliasesColumnCase0 =
+export type CatTypesCatAliasesColumn =
   | "alias"
   | "a"
   | "index"
@@ -7575,8 +7577,8 @@ export type CatTypesCatAliasesColumnCase0 =
   | "routingSearch"
   | "is_write_index"
   | "w"
-  | "isWriteIndex";
-export type CatTypesCatAliasesColumn = CatTypesCatAliasesColumnCase0 | string;
+  | "isWriteIndex"
+  | (string & {});
 export type CatTypesCatAliasesColumnsCase1List = Array<CatTypesCatAliasesColumn>;
 export type CatTypesCatAliasesColumns =
   | CatTypesCatAliasesColumn
@@ -7645,7 +7647,7 @@ export interface CatAliases1Request {
 }
 export type CatAliases1ResponseBodyList = Array<CatAliasesAliasesRecord>;
 export type CatAliases1Response = CatAliases1ResponseBodyList;
-export type CatTypesCatAllocationColumnCase0 =
+export type CatTypesCatAllocationColumn =
   | "shards"
   | "s"
   | "shards.undesired"
@@ -7678,8 +7680,8 @@ export type CatTypesCatAllocationColumnCase0 =
   | "node.role"
   | "r"
   | "role"
-  | "nodeRole";
-export type CatTypesCatAllocationColumn = CatTypesCatAllocationColumnCase0 | string;
+  | "nodeRole"
+  | (string & {});
 export type CatTypesCatAllocationColumnsCase1List = Array<CatTypesCatAllocationColumn>;
 export type CatTypesCatAllocationColumns =
   | CatTypesCatAllocationColumn
@@ -7776,7 +7778,7 @@ export interface CatAllocation1Request {
 }
 export type CatAllocation1ResponseBodyList = Array<CatAllocationAllocationRecord>;
 export type CatAllocation1Response = CatAllocation1ResponseBodyList;
-export type CatTypesCatCircuitBreakerColumnCase0 =
+export type CatTypesCatCircuitBreakerColumn =
   | "node_id"
   | "id"
   | "node_name"
@@ -7794,8 +7796,8 @@ export type CatTypesCatCircuitBreakerColumnCase0 =
   | "tripped"
   | "t"
   | "overhead"
-  | "o";
-export type CatTypesCatCircuitBreakerColumn = CatTypesCatCircuitBreakerColumnCase0 | string;
+  | "o"
+  | (string & {});
 export type CatTypesCatCircuitBreakerColumnsCase1List = Array<CatTypesCatCircuitBreakerColumn>;
 export type CatTypesCatCircuitBreakerColumns =
   | CatTypesCatCircuitBreakerColumn
@@ -7866,7 +7868,7 @@ export interface CatCircuitBreaker1Request {
 }
 export type CatCircuitBreaker1ResponseBodyList = Array<CatCircuitBreakerCircuitBreakerRecord>;
 export type CatCircuitBreaker1Response = CatCircuitBreaker1ResponseBodyList;
-export type CatTypesCatComponentColumnCase0 =
+export type CatTypesCatComponentColumn =
   | "name"
   | "n"
   | "version"
@@ -7880,8 +7882,8 @@ export type CatTypesCatComponentColumnCase0 =
   | "metadata_count"
   | "me"
   | "included_in"
-  | "i";
-export type CatTypesCatComponentColumn = CatTypesCatComponentColumnCase0 | string;
+  | "i"
+  | (string & {});
 export type CatTypesCatComponentColumnsCase1List = Array<CatTypesCatComponentColumn>;
 export type CatTypesCatComponentColumns =
   | CatTypesCatComponentColumn
@@ -7941,7 +7943,7 @@ export interface CatComponentTemplates1Request {
 }
 export type CatComponentTemplates1ResponseBodyList = Array<CatComponentTemplatesComponentTemplate>;
 export type CatComponentTemplates1Response = CatComponentTemplates1ResponseBodyList;
-export type CatTypesCatCountColumnCase0 =
+export type CatTypesCatCountColumn =
   | "epoch"
   | "t"
   | "time"
@@ -7952,8 +7954,8 @@ export type CatTypesCatCountColumnCase0 =
   | "count"
   | "dc"
   | "docs.count"
-  | "docsCount";
-export type CatTypesCatCountColumn = CatTypesCatCountColumnCase0 | string;
+  | "docsCount"
+  | (string & {});
 export type CatTypesCatCountColumnsCase1List = Array<CatTypesCatCountColumn>;
 export type CatTypesCatCountColumns = CatTypesCatCountColumn | CatTypesCatCountColumnsCase1List;
 export interface CatCountRequest {
@@ -8042,7 +8044,7 @@ export interface CatCount3Request {
 }
 export type CatCount3ResponseBodyList = Array<CatCountCountRecord>;
 export type CatCount3Response = CatCount3ResponseBodyList;
-export type CatTypesCatFieldDataColumnCase0 =
+export type CatTypesCatFieldDataColumn =
   | "id"
   | "host"
   | "h"
@@ -8052,8 +8054,8 @@ export type CatTypesCatFieldDataColumnCase0 =
   | "field"
   | "f"
   | "size"
-  | "s";
-export type CatTypesCatFieldDataColumn = CatTypesCatFieldDataColumnCase0 | string;
+  | "s"
+  | (string & {});
 export type CatTypesCatFieldDataColumnsCase1List = Array<CatTypesCatFieldDataColumn>;
 export type CatTypesCatFieldDataColumns =
   | CatTypesCatFieldDataColumn
@@ -8112,7 +8114,7 @@ export interface CatFielddata1Request {
 }
 export type CatFielddata1ResponseBodyList = Array<CatFielddataFielddataRecord>;
 export type CatFielddata1Response = CatFielddata1ResponseBodyList;
-export type CatTypesCatHealthColumnCase0 =
+export type CatTypesCatHealthColumn =
   | "epoch"
   | "t"
   | "time"
@@ -8131,7 +8133,6 @@ export type CatTypesCatHealthColumnCase0 =
   | "nd"
   | "nodeData"
   | "shards"
-  | "t"
   | "sh"
   | "shards.total"
   | "shardsTotal"
@@ -8163,8 +8164,8 @@ export type CatTypesCatHealthColumnCase0 =
   | "maxTaskWaitTime"
   | "active_shards_percent"
   | "asp"
-  | "activeShardsPercent";
-export type CatTypesCatHealthColumn = CatTypesCatHealthColumnCase0 | string;
+  | "activeShardsPercent"
+  | (string & {});
 export type CatTypesCatHealthColumnsCase1List = Array<CatTypesCatHealthColumn>;
 export type CatTypesCatHealthColumns = CatTypesCatHealthColumn | CatTypesCatHealthColumnsCase1List;
 export interface CatHealthRequest {
@@ -8230,7 +8231,7 @@ export type TypesHealthStatus =
   | "RED"
   | "unknown"
   | "unavailable";
-export type CatTypesCatIndicesColumnCase0 =
+export type CatTypesCatIndicesColumn =
   | "health"
   | "h"
   | "status"
@@ -8240,7 +8241,6 @@ export type CatTypesCatIndicesColumnCase0 =
   | "idx"
   | "uuid"
   | "id"
-  | "uuid"
   | "pri"
   | "p"
   | "shards.primary"
@@ -8405,12 +8405,8 @@ export type CatTypesCatIndicesColumnCase0 =
   | "refreshTime"
   | "pri.refresh.time"
   | "refresh.external_total"
-  | "rto"
-  | "refreshTotal"
   | "pri.refresh.external_total"
   | "refresh.external_time"
-  | "rti"
-  | "refreshTime"
   | "pri.refresh.external_time"
   | "refresh.listeners"
   | "rli"
@@ -8531,8 +8527,8 @@ export type CatTypesCatIndicesColumnCase0 =
   | "sparse_vector.value_count"
   | "svc"
   | "sparseVectorCount"
-  | "pri.sparse_vector.value_count";
-export type CatTypesCatIndicesColumn = CatTypesCatIndicesColumnCase0 | string;
+  | "pri.sparse_vector.value_count"
+  | (string & {});
 export type CatTypesCatIndicesColumnsCase1List = Array<CatTypesCatIndicesColumn>;
 export type CatTypesCatIndicesColumns =
   | CatTypesCatIndicesColumn
@@ -8881,8 +8877,7 @@ export interface CatIndices1Request {
 }
 export type CatIndices1ResponseBodyList = Array<CatIndicesIndicesRecord>;
 export type CatIndices1Response = CatIndices1ResponseBodyList;
-export type CatTypesCatMasterColumnCase0 = "id" | "host" | "h" | "ip" | "node" | "n";
-export type CatTypesCatMasterColumn = CatTypesCatMasterColumnCase0 | string;
+export type CatTypesCatMasterColumn = "id" | "host" | "h" | "ip" | "node" | "n" | (string & {});
 export type CatTypesCatMasterColumnsCase1List = Array<CatTypesCatMasterColumn>;
 export type CatTypesCatMasterColumns = CatTypesCatMasterColumn | CatTypesCatMasterColumnsCase1List;
 export interface CatMasterRequest {
@@ -9278,7 +9273,6 @@ export type CatTypesCatAnomalyDetectorColumn =
   | "mfcc"
   | "modelFailedCategoryCount"
   | "model.frequent_category_count"
-  | "mfcc"
   | "modelFrequentCategoryCount"
   | "model.log_time"
   | "mlt"
@@ -9624,9 +9618,8 @@ export interface CatMlTrainedModels1Request {
 }
 export type CatMlTrainedModels1ResponseBodyList = Array<CatMlTrainedModelsTrainedModelsRecord>;
 export type CatMlTrainedModels1Response = CatMlTrainedModels1ResponseBodyList;
-export type CatTypesCatNodeattrsColumnCase0 =
+export type CatTypesCatNodeattrsColumn =
   | "node"
-  | "id"
   | "id"
   | "nodeId"
   | "pid"
@@ -9640,8 +9633,8 @@ export type CatTypesCatNodeattrsColumnCase0 =
   | "attr"
   | "attr.name"
   | "value"
-  | "attr.value";
-export type CatTypesCatNodeattrsColumn = CatTypesCatNodeattrsColumnCase0 | string;
+  | "attr.value"
+  | (string & {});
 export type CatTypesCatNodeattrsColumnsCase1List = Array<CatTypesCatNodeattrsColumn>;
 export type CatTypesCatNodeattrsColumns =
   | CatTypesCatNodeattrsColumn
@@ -9686,7 +9679,7 @@ export interface CatNodeattrsNodeAttributesRecord {
 }
 export type CatNodeattrsResponseBodyList = Array<CatNodeattrsNodeAttributesRecord>;
 export type CatNodeattrsResponse = CatNodeattrsResponseBodyList;
-export type CatTypesCatNodeColumnCase0 =
+export type CatTypesCatNodeColumn =
   | "build"
   | "b"
   | "completion.size"
@@ -9792,9 +9785,7 @@ export type CatTypesCatNodeColumnCase0 =
   | "load_1m"
   | "l"
   | "load_5m"
-  | "l"
   | "load_15m"
-  | "l"
   | "available_processors"
   | "ap"
   | "mappings.total_count"
@@ -9942,8 +9933,8 @@ export type CatTypesCatNodeColumnCase0 =
   | "uptime"
   | "u"
   | "version"
-  | "v";
-export type CatTypesCatNodeColumn = CatTypesCatNodeColumnCase0 | string;
+  | "v"
+  | (string & {});
 export type CatTypesCatNodeColumnsCase1List = Array<CatTypesCatNodeColumn>;
 export type CatTypesCatNodeColumns = CatTypesCatNodeColumn | CatTypesCatNodeColumnsCase1List;
 export interface CatNodesRequest {
@@ -10166,7 +10157,7 @@ export interface CatNodesNodesRecord {
 }
 export type CatNodesResponseBodyList = Array<CatNodesNodesRecord>;
 export type CatNodesResponse = CatNodesResponseBodyList;
-export type CatTypesCatPendingTasksColumnCase0 =
+export type CatTypesCatPendingTasksColumn =
   | "insertOrder"
   | "o"
   | "timeInQueue"
@@ -10174,8 +10165,8 @@ export type CatTypesCatPendingTasksColumnCase0 =
   | "priority"
   | "p"
   | "source"
-  | "s";
-export type CatTypesCatPendingTasksColumn = CatTypesCatPendingTasksColumnCase0 | string;
+  | "s"
+  | (string & {});
 export type CatTypesCatPendingTasksColumnsCase1List = Array<CatTypesCatPendingTasksColumn>;
 export type CatTypesCatPendingTasksColumns =
   | CatTypesCatPendingTasksColumn
@@ -10212,7 +10203,7 @@ export interface CatPendingTasksPendingTasksRecord {
 }
 export type CatPendingTasksResponseBodyList = Array<CatPendingTasksPendingTasksRecord>;
 export type CatPendingTasksResponse = CatPendingTasksResponseBodyList;
-export type CatTypesCatPluginsColumnCase0 =
+export type CatTypesCatPluginsColumn =
   | "id"
   | "name"
   | "n"
@@ -10221,8 +10212,8 @@ export type CatTypesCatPluginsColumnCase0 =
   | "version"
   | "v"
   | "description"
-  | "d";
-export type CatTypesCatPluginsColumn = CatTypesCatPluginsColumnCase0 | string;
+  | "d"
+  | (string & {});
 export type CatTypesCatPluginsColumnsCase1List = Array<CatTypesCatPluginsColumn>;
 export type CatTypesCatPluginsColumns =
   | CatTypesCatPluginsColumn
@@ -10267,7 +10258,7 @@ export type CatPluginsResponseBodyList = Array<CatPluginsPluginsRecord>;
 export type CatPluginsResponse = CatPluginsResponseBodyList;
 export type TypesIndicesCase1List = Array<string>;
 export type TypesIndices = string | TypesIndicesCase1List;
-export type CatTypesCatRecoveryColumnCase0 =
+export type CatTypesCatRecoveryColumn =
   | "index"
   | "i"
   | "idx"
@@ -10330,8 +10321,8 @@ export type CatTypesCatRecoveryColumnCase0 =
   | "translog_ops_recovered"
   | "tor"
   | "translog_ops_percent"
-  | "top";
-export type CatTypesCatRecoveryColumn = CatTypesCatRecoveryColumnCase0 | string;
+  | "top"
+  | (string & {});
 export type CatTypesCatRecoveryColumnsCase1List = Array<CatTypesCatRecoveryColumn>;
 export type CatTypesCatRecoveryColumns =
   | CatTypesCatRecoveryColumn
@@ -10474,7 +10465,7 @@ export interface CatRepositoriesRepositoriesRecord {
 }
 export type CatRepositoriesResponseBodyList = Array<CatRepositoriesRepositoriesRecord>;
 export type CatRepositoriesResponse = CatRepositoriesResponseBodyList;
-export type CatTypesCatSegmentsColumnCase0 =
+export type CatTypesCatSegmentsColumn =
   | "index"
   | "i"
   | "idx"
@@ -10496,8 +10487,8 @@ export type CatTypesCatSegmentsColumnCase0 =
   | "searchable"
   | "version"
   | "compound"
-  | "id";
-export type CatTypesCatSegmentsColumn = CatTypesCatSegmentsColumnCase0 | string;
+  | "id"
+  | (string & {});
 export type CatTypesCatSegmentsColumnsCase1List = Array<CatTypesCatSegmentsColumn>;
 export type CatTypesCatSegmentsColumns =
   | CatTypesCatSegmentsColumn
@@ -10600,7 +10591,7 @@ export interface CatSegments1Request {
 }
 export type CatSegments1ResponseBodyList = Array<CatSegmentsSegmentsRecord>;
 export type CatSegments1Response = CatSegments1ResponseBodyList;
-export type CatTypesCatShardColumnCase0 =
+export type CatTypesCatShardColumn =
   | "completion.size"
   | "cs"
   | "completionSize"
@@ -10795,8 +10786,8 @@ export type CatTypesCatShardColumnCase0 =
   | "unassigned.for"
   | "uf"
   | "unassigned.reason"
-  | "ur";
-export type CatTypesCatShardColumn = CatTypesCatShardColumnCase0 | string;
+  | "ur"
+  | (string & {});
 export type CatTypesCatShardColumnsCase1List = Array<CatTypesCatShardColumn>;
 export type CatTypesCatShardColumns = CatTypesCatShardColumn | CatTypesCatShardColumnsCase1List;
 export interface CatShardsRequest {
@@ -10840,7 +10831,7 @@ export interface CatShardsShardsRecord {
   node?: string | undefined;
   /** The sync identifier. */
   sync_id?: string | undefined;
-  /** The reason for the last change to the state of an unassigned shard. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
+  /** The reason the shard became unassigned. It does not explain why the shard is currently unassigned; use the cluster allocation explain API for that information. Returned values include: `ALLOCATION_FAILED`: Unassigned as a result of a failed allocation of the shard. `CLUSTER_RECOVERED`: Unassigned as a result of a full cluster recovery. `DANGLING_INDEX_IMPORTED`: Unassigned as a result of importing a dangling index. `EXISTING_INDEX_RESTORED`: Unassigned as a result of restoring into a closed index. `FORCED_EMPTY_PRIMARY`: The shard's allocation was last modified by forcing an empty primary using the cluster reroute API. `INDEX_CLOSED`: Unassigned because the index was closed. `INDEX_CREATED`: Unassigned as a result of an API creation of an index. `INDEX_REOPENED`: Unassigned as a result of opening a closed index. `MANUAL_ALLOCATION`: The shard's allocation was last modified by the cluster reroute API. `NEW_INDEX_RESTORED`: Unassigned as a result of restoring into a new index. `NODE_LEFT`: Unassigned as a result of the node hosting it leaving the cluster. `NODE_RESTARTING`: Similar to `NODE_LEFT`, except that the node was registered as restarting using the node shutdown API. `PRIMARY_FAILED`: The shard was initializing as a replica, but the primary shard failed before the initialization completed. `REALLOCATED_REPLICA`: A better replica location is identified and causes the existing replica allocation to be cancelled. `REINITIALIZED`: When a shard moves from started back to initializing. `REPLICA_ADDED`: Unassigned as a result of explicit addition of a replica. `REROUTE_CANCELLED`: Unassigned as a result of explicit cancel reroute command. */
   unassigned_reason?: string | undefined;
   /** The time at which the shard became unassigned in Coordinated Universal Time (UTC). */
   unassigned_at?: string | undefined;
@@ -10997,7 +10988,7 @@ export interface CatShards1Request {
 }
 export type CatShards1ResponseBodyList = Array<CatShardsShardsRecord>;
 export type CatShards1Response = CatShards1ResponseBodyList;
-export type CatTypesCatSnapshotsColumnCase0 =
+export type CatTypesCatSnapshotsColumn =
   | "id"
   | "snapshot"
   | "repository"
@@ -11028,8 +11019,8 @@ export type CatTypesCatSnapshotsColumnCase0 =
   | "total_shards"
   | "ts"
   | "reason"
-  | "r";
-export type CatTypesCatSnapshotsColumn = CatTypesCatSnapshotsColumnCase0 | string;
+  | "r"
+  | (string & {});
 export type CatTypesCatSnapshotsColumnsCase1List = Array<CatTypesCatSnapshotsColumn>;
 export type CatTypesCatSnapshotsColumns =
   | CatTypesCatSnapshotsColumn
@@ -11116,7 +11107,7 @@ export interface CatSnapshots1Request {
 }
 export type CatSnapshots1ResponseBodyList = Array<CatSnapshotsSnapshotsRecord>;
 export type CatSnapshots1Response = CatSnapshots1ResponseBodyList;
-export type CatTypesCatTemplatesColumnCase0 =
+export type CatTypesCatTemplatesColumn =
   | "name"
   | "n"
   | "index_patterns"
@@ -11127,8 +11118,8 @@ export type CatTypesCatTemplatesColumnCase0 =
   | "version"
   | "v"
   | "composed_of"
-  | "c";
-export type CatTypesCatTemplatesColumn = CatTypesCatTemplatesColumnCase0 | string;
+  | "c"
+  | (string & {});
 export type CatTypesCatTemplatesColumnsCase1List = Array<CatTypesCatTemplatesColumn>;
 export type CatTypesCatTemplatesColumns =
   | CatTypesCatTemplatesColumn
@@ -11191,7 +11182,7 @@ export interface CatTemplates1Request {
 }
 export type CatTemplates1ResponseBodyList = Array<CatTemplatesTemplatesRecord>;
 export type CatTemplates1Response = CatTemplates1ResponseBodyList;
-export type CatTypesCatThreadPoolColumnCase0 =
+export type CatTypesCatThreadPoolColumn =
   | "active"
   | "a"
   | "completed"
@@ -11229,8 +11220,8 @@ export type CatTypesCatThreadPoolColumnCase0 =
   | "size"
   | "sz"
   | "type"
-  | "t";
-export type CatTypesCatThreadPoolColumn = CatTypesCatThreadPoolColumnCase0 | string;
+  | "t"
+  | (string & {});
 export type CatTypesCatThreadPoolColumnsCase1List = Array<CatTypesCatThreadPoolColumn>;
 export type CatTypesCatThreadPoolColumns =
   | CatTypesCatThreadPoolColumn
@@ -13146,8 +13137,7 @@ export interface IndicesTypesIndexingPressureMemory {
 export interface IndicesTypesIndexingPressure {
   memory: IndicesTypesIndexingPressureMemory;
 }
-export type IndicesTypesStorageTypeCase0 = "fs" | "niofs" | "mmapfs" | "hybridfs";
-export type IndicesTypesStorageType = IndicesTypesStorageTypeCase0 | string;
+export type IndicesTypesStorageType = "fs" | "niofs" | "mmapfs" | "hybridfs" | (string & {});
 export interface IndicesTypesStorage {
   type?: IndicesTypesStorageType | undefined;
   /** You can restrict the use of the mmapfs and the related hybridfs store type via the setting node.store.allow_mmap. This is a boolean setting indicating whether or not memory-mapping is allowed. The default is to allow it. This setting is useful, for example, if you are in an environment where you can not control the ability to create a lot of memory maps so you need disable the ability to use memory-mapping. */
@@ -13804,7 +13794,7 @@ export interface TypesMappingDenseVectorProperty {
   index?: boolean | undefined;
   /** An optional section that configures the kNN indexing algorithm. The HNSW algorithm has two internal parameters that influence how the data structure is built. These can be adjusted to improve the accuracy of results, at the expense of slower indexing speed. This parameter can only be specified when `index` is `true`. */
   index_options?: TypesMappingDenseVectorIndexOptions | undefined;
-  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to `l2_norm` when `element_type` is `bit` otherwise defaults to `cosine`. `bit` vectors only support `l2_norm` as their similarity metric. This parameter can only be specified when `index` is `true`. */
+  /** The vector similarity metric to use in kNN search. Documents are ranked by their vector field's similarity to the query vector. The `_score` of each document will be derived from the similarity, in a way that ensures scores are positive and that a larger score corresponds to a higher ranking. Defaults to: - `l2_norm` when `element_type` is `bit`. - `dot_product` when `element_type` is `byte` and the index type is `bbq_disk`. - `cosine` otherwise. `bit` vectors only support `l2_norm` as their similarity metric. `byte` vectors with the `bbq_disk` index type do not support `cosine`. This parameter can only be specified when `index` is `true`. */
   similarity?: TypesMappingDenseVectorSimilarity | (string & {}) | undefined;
 }
 /** Metadata about the field. */
@@ -15558,7 +15548,7 @@ export interface ClusterRemoteInfoClusterRemoteProxyInfo {
   /** The maximum number of socket connections to the remote cluster when proxy mode is configured. */
   max_proxy_socket_connections: number;
   /** This field is present and has a value of `::es_redacted::` only when the remote cluster is configured with the API key based model. Otherwise, the field is not present. */
-  cluster_credentials?: string | Redacted.Redacted<string> | undefined;
+  cluster_credentials?: Redacted.Redacted<string> | undefined;
 }
 export type ClusterRemoteInfoClusterRemoteInfo =
   | ClusterRemoteInfoClusterRemoteSniffInfo
@@ -17389,8 +17379,11 @@ export interface EnrichGetPolicyRequest {
   master_timeout?: TypesDuration | undefined;
 }
 export interface EnrichTypesPolicy {
+  /** The fields in the source indices that the enrich policy adds to incoming documents. */
   enrich_fields: TypesFields;
+  /** A list of one or more source indices that store enrich data as documents. */
   indices: TypesIndices;
+  /** The field in the source indices that is used to match incoming documents. */
   match_field: string;
   query?: TypesQueryDslQueryContainer | undefined;
   name?: string | undefined;
@@ -17676,6 +17669,8 @@ export interface EsqlTypesEsqlQuerySettings {
   wildcards_match_datasets?: boolean | undefined;
   /** When enabled, a `TS ... | STATS` or `PROMQL` query is not executed. Instead, exemplars considered relevant to the query are returned. It can be a boolean that toggles exemplars with default settings, or a map that enables them with custom settings. */
   exemplars?: EsqlTypesEsqlExemplars | undefined;
+  /** The value of a query parameter that stands for "Any", so that a condition that uses it matches everything. It must not be empty. Refer to the linked documentation for details on where it is applicable. */
+  param_any_value?: string | undefined;
 }
 export interface EsqlAsyncQueryRequest {
   /** If `true`, partial results will be returned if there are shard failures, but the query can continue to execute on other clusters and shards. If `false`, the query will fail if there are any failures. To override the default behavior, you can set the `esql.query.allow_partial_results` cluster setting to `false`. */
@@ -19498,11 +19493,11 @@ export type GlobalHealthReportProjectEncryptionKeyIndicatorDiagnosisList =
   Array<GlobalHealthReportDiagnosis>;
 export interface GlobalHealthReportProjectEncryptionKeyDetails {
   active_key_id?: string | undefined;
-  active_password_id: string | Redacted.Redacted<string>;
+  active_password_id: Redacted.Redacted<string>;
   /** Whether callers must refuse to store secrets when the service is not ready. If `false`, callers may fall back to storing secrets in plaintext (with a warning). */
   encryption_required: boolean;
   key_count?: number | undefined;
-  metadata_password_id?: string | Redacted.Redacted<string> | undefined;
+  metadata_password_id?: Redacted.Redacted<string> | undefined;
   state: string;
 }
 /** PROJECT_ENCRYPTION_KEY */
@@ -19939,7 +19934,7 @@ export interface IndicesAnalyzeExplainAnalyzeToken {
   positionLength: number;
   start_offset: number;
   termFrequency: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: string;
 }
 export type IndicesAnalyzeAnalyzerDetailTokensList = Array<IndicesAnalyzeExplainAnalyzeToken>;
@@ -19971,7 +19966,7 @@ export interface IndicesAnalyzeAnalyzeToken {
   position: number;
   positionLength?: number | undefined;
   start_offset: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   type: string;
 }
 export type IndicesAnalyzeResponseTokensList = Array<IndicesAnalyzeAnalyzeToken>;
@@ -21931,7 +21926,7 @@ export interface IndicesResolveIndexRequest {
   ignore_unavailable?: boolean | undefined;
   /** A setting that does two separate checks on the index expression. If `false`, the request returns an error (1) if any wildcard expression (including `_all` and `*`) resolves to zero matching indices or (2) if the complete set of resolved indices, aliases or data streams is empty after all expressions are evaluated. If `true`, index expressions that resolve to no indices are allowed and the request returns an empty result. */
   allow_no_indices?: boolean | undefined;
-  /** Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter. */
+  /** Filter indices by a comma-separated list of index modes, such as `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering. When an index-mode filter is applied, remote clusters that do not support it are skipped and listed in the response's `skipped_clusters` field. On Elastic Stack, this behavior starts in 9.7.0. */
   mode?: IndicesResolveIndexRequestMode | undefined;
 }
 export type IndicesResolveIndexResolveIndexItemAliasesList = Array<string>;
@@ -21957,10 +21952,14 @@ export interface IndicesResolveIndexResolveIndexDataStreamsItem {
 }
 export type IndicesResolveIndexResponseDataStreamsList =
   Array<IndicesResolveIndexResolveIndexDataStreamsItem>;
+/** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+export type IndicesResolveIndexResponseSkippedClustersList = Array<string>;
 export interface IndicesResolveIndexResponse {
   indices: IndicesResolveIndexResponseIndicesList;
   aliases: IndicesResolveIndexResponseAliasesList;
   data_streams: IndicesResolveIndexResponseDataStreamsList;
+  /** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+  skipped_clusters?: IndicesResolveIndexResponseSkippedClustersList | undefined;
 }
 export type IndicesResolveIndex1RequestModeCase1List = Array<IndicesTypesIndexMode | (string & {})>;
 export type IndicesResolveIndex1RequestMode =
@@ -21975,7 +21974,7 @@ export interface IndicesResolveIndex1Request {
   ignore_unavailable?: boolean | undefined;
   /** A setting that does two separate checks on the index expression. If `false`, the request returns an error (1) if any wildcard expression (including `_all` and `*`) resolves to zero matching indices or (2) if the complete set of resolved indices, aliases or data streams is empty after all expressions are evaluated. If `true`, index expressions that resolve to no indices are allowed and the request returns an empty result. */
   allow_no_indices?: boolean | undefined;
-  /** Filter indices by index mode - standard, lookup, time_series, etc. Comma-separated list of IndexMode. Empty means no filter. */
+  /** Filter indices by a comma-separated list of index modes, such as `standard`, `lookup`, or `time_series`. Omit `mode` to disable filtering. When an index-mode filter is applied, remote clusters that do not support it are skipped and listed in the response's `skipped_clusters` field. On Elastic Stack, this behavior starts in 9.7.0. */
   mode?: IndicesResolveIndex1RequestMode | undefined;
 }
 export type IndicesResolveIndex1ResponseIndicesList = Array<IndicesResolveIndexResolveIndexItem>;
@@ -21983,10 +21982,14 @@ export type IndicesResolveIndex1ResponseAliasesList =
   Array<IndicesResolveIndexResolveIndexAliasItem>;
 export type IndicesResolveIndex1ResponseDataStreamsList =
   Array<IndicesResolveIndexResolveIndexDataStreamsItem>;
+/** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+export type IndicesResolveIndex1ResponseSkippedClustersList = Array<string>;
 export interface IndicesResolveIndex1Response {
   indices: IndicesResolveIndex1ResponseIndicesList;
   aliases: IndicesResolveIndex1ResponseAliasesList;
   data_streams: IndicesResolveIndex1ResponseDataStreamsList;
+  /** The configured aliases of remote clusters omitted from the results because they cannot filter by index mode. Only present when the request has a `mode` filter and at least one remote cluster is skipped. */
+  skipped_clusters?: IndicesResolveIndex1ResponseSkippedClustersList | undefined;
 }
 /** Aliases for the target index. Data streams do not support this parameter. */
 export type IndicesRolloverRequestAliasesMap = { [key: string]: IndicesTypesAlias | undefined };
@@ -22990,8 +22993,6 @@ export interface IndicesUpdateAliasesAddAction {
   routing?: string | undefined;
   /** Value used to route search operations to a specific shard. If specified, this overwrites the `routing` value for search operations. Data stream aliases don't support this parameter. */
   search_routing?: string | undefined;
-  /** If `true`, the alias must exist to perform the action. */
-  must_exist?: boolean | undefined;
 }
 export type IndicesUpdateAliasesRemoveActionAliasesCase1List = Array<string>;
 /** Aliases for the action. Index alias names support date math. */
@@ -23007,7 +23008,7 @@ export interface IndicesUpdateAliasesRemoveAction {
   index?: string | undefined;
   /** Data streams or indices for the action. Supports wildcards (`*`). */
   indices?: TypesIndices | undefined;
-  /** If `true`, the alias must exist to perform the action. */
+  /** If `true`, the request fails if the alias doesn't exist on the target, and none of the actions in the request are applied. */
   must_exist?: boolean | undefined;
 }
 export interface IndicesUpdateAliasesRemoveIndexAction {
@@ -23015,8 +23016,6 @@ export interface IndicesUpdateAliasesRemoveIndexAction {
   index?: string | undefined;
   /** Data streams or indices for the action. Supports wildcards (`*`). */
   indices?: TypesIndices | undefined;
-  /** If `true`, the alias must exist to perform the action. */
-  must_exist?: boolean | undefined;
 }
 export interface IndicesUpdateAliasesAction {
   /** Adds a data stream or index to an alias. If the alias doesn't exist, the `add` action creates it. */
@@ -23095,7 +23094,7 @@ export interface IndicesValidateQueryRequest {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export interface IndicesValidateQueryIndicesValidationExplanation {
@@ -23140,7 +23139,7 @@ export interface IndicesValidateQuery1Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery1ResponseExplanationsList =
@@ -23180,7 +23179,7 @@ export interface IndicesValidateQuery2Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery2ResponseExplanationsList =
@@ -23220,7 +23219,7 @@ export interface IndicesValidateQuery3Request {
   q?: string | undefined;
   /** A custom value used to route operations to a specific shard. Not allowed when `index.slice.enabled` is `true` for the target index; use `_slice` instead. */
   routing?: TypesRouting | undefined;
-  /** Query in the Lucene query string syntax. */
+  /** The query to validate, written in Query DSL. */
   query?: TypesQueryDslQueryContainer | undefined;
 }
 export type IndicesValidateQuery3ResponseExplanationsList =
@@ -23831,7 +23830,7 @@ export interface InferenceTypesAi21ServiceSettings {
   /** The name of the model to use for the inference task. Refer to the AI21 models documentation for the list of supported models and versions. Service has been tested and confirmed to be working for `completion` and `chat_completion` tasks with the following models: * `jamba-mini` * `jamba-large` */
   model_id: string;
   /** A valid API key for accessing AI21 API. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** This setting helps to minimize the number of rate limit errors returned from the AI21 API. By default, the `ai21` service sets the number of requests allowed per minute to 200. Please refer to AI21 documentation for more details. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
 }
@@ -23870,7 +23869,7 @@ export type InferencePutAlibabacloudRequestTaskType =
 export type InferenceTypesAlibabaCloudServiceType = "alibabacloud-ai-search";
 export interface InferenceTypesAlibabaCloudServiceSettings {
   /** A valid API key for the AlibabaCloud AI Search API. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the host address used for the inference task. You can find the host address in the API keys section of the documentation. */
   host: string;
   /** This setting helps to minimize the number of rate limit errors returned from AlibabaCloud AI Search. By default, the `alibabacloud-ai-search` service sets the number of requests allowed per minute to `1000`. */
@@ -23938,7 +23937,7 @@ export interface InferenceTypesAmazonBedrockServiceSettings {
   /** This setting helps to minimize the number of rate limit errors returned from Amazon Bedrock. By default, the `amazonbedrock` service sets the number of requests allowed per minute to 240. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
   /** A valid AWS secret key that is paired with the `access_key`. For informationg about creating and managing access and secret keys, refer to the AWS documentation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export interface InferenceTypesAmazonBedrockTaskSettings {
   /** For `chat_completion` and `completion` tasks, it sets the maximum number for the output tokens to be generated. */
@@ -24004,7 +24003,7 @@ export interface InferenceTypesAmazonSageMakerServiceSettings {
   /** The region that your endpoint or Amazon Resource Name (ARN) is deployed in. The list of available regions per model can be found in the Amazon SageMaker documentation. */
   region: string;
   /** A valid AWS secret key that is paired with the `access_key`. For information about creating and managing access and secret keys, refer to the AWS documentation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
   /** Required when `api` is `elastic` and task type is `text_embedding`. The similarity measure used when invoking the `text_embedding` task type. */
   similarity?: InferenceTypesAmazonSageMakerSimilarity | (string & {}) | undefined;
   /** Required when `api` is `elastic` and task type is `text_embedding`. The data type returned by the text embedding model. This value is used when parsing the response back to Elasticsearch data structures. */
@@ -24072,7 +24071,7 @@ export type InferencePutAnthropicRequestTaskType = "completion" | "chat_completi
 export type InferenceTypesAnthropicServiceType = "anthropic";
 export interface InferenceTypesAnthropicServiceSettings {
   /** A valid API key for the Anthropic API. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Anthropic documentation for the list of supported models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Anthropic. By default, the `anthropic` service sets the number of requests allowed per minute to 50. */
@@ -24121,7 +24120,7 @@ export type InferencePutAzureaistudioRequestTaskType = "completion" | "rerank" |
 export type InferenceTypesAzureAiStudioServiceType = "azureaistudio";
 export interface InferenceTypesAzureAiStudioServiceSettings {
   /** A valid API key of your Azure AI Studio model deployment. This key can be found on the overview page for your deployment in the management section of your Azure AI Studio account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The type of endpoint that is available for deployment through Azure AI Studio: `token` or `realtime`. The `token` endpoint type is for "pay as you go" endpoints that are billed per token. The `realtime` endpoint type is for "real-time" endpoints that are billed per hour of usage. */
   endpoint_type: string;
   /** The target URL of your Azure AI Studio model deployment. This can be found on the overview page for your deployment in the management section of your Azure AI Studio account. */
@@ -24187,13 +24186,13 @@ export type InferenceTypesAzureOpenAIServiceType = "azureopenai";
 export type InferenceTypesAzureOpenAIServiceSettingsScopesList = Array<string>;
 export interface InferenceTypesAzureOpenAIServiceSettings {
   /** A valid API key for your Azure OpenAI account. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The Azure API version ID to use. It is recommended to use the latest supported non-preview version. */
   api_version: string;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application ID that's assigned to your app. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `tenant_id`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
   client_id?: string | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application secret that you created in the Microsoft app registration portal for your app. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `tenant_id`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The deployment name of your deployed models. Your Azure OpenAI deployments can be found though the Azure OpenAI Studio portal that is linked to your subscription. */
   deployment_id: string;
   /** A valid Microsoft Entra token. IMPORTANT: You must specify either `api_key`, `entra_id`, or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
@@ -24252,7 +24251,7 @@ export type InferenceTypesCohereEmbeddingType = "binary" | "bit" | "byte" | "flo
 export type InferenceTypesCohereSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesCohereServiceSettings {
   /** A valid API key for your Cohere account. You can find or create your Cohere API keys on the Cohere API key settings page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** For a `text_embedding` task, the types of embeddings you want to get back. Use `binary` for binary embeddings, which are encoded as bytes with signed int8 precision. Use `bit` for binary embeddings, which are encoded as bytes with signed int8 precision (this is a synonym of `binary`). Use `byte` for signed int8 embeddings (this is a synonym of `int8`). Use `float` for the default float embeddings. Use `int8` for signed int8 embeddings. */
   embedding_type?: InferenceTypesCohereEmbeddingType | (string & {}) | undefined;
   /** For a `completion`, `rerank`, or `text_embedding` task, the name of the model to use for the inference task. * For the available `completion` models, refer to the [Cohere command docs](https://docs.cohere.com/docs/models#command). * For the available `rerank` models, refer to the [Cohere rerank docs](https://docs.cohere.com/reference/rerank-1). * For the available `text_embedding` models, refer to [Cohere embed docs](https://docs.cohere.com/reference/embed). */
@@ -24309,7 +24308,7 @@ export type InferencePutContextualaiRequestTaskType = "rerank";
 export type InferenceTypesContextualAIServiceType = "contextualai";
 export interface InferenceTypesContextualAIServiceSettings {
   /** A valid API key for your Contexutual AI account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Contextual AI documentation for the list of available rerank models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Contextual AI. The `contextualai` service sets a default number of requests allowed per minute depending on the task type. For `rerank`, it is set to `1000`. */
@@ -24442,7 +24441,7 @@ export type InferencePutDeepseekRequestTaskType = "completion" | "chat_completio
 export type InferenceTypesDeepSeekServiceType = "deepseek";
 export interface InferenceTypesDeepSeekServiceSettings {
   /** A valid API key for your DeepSeek account. You can find or create your DeepSeek API keys on the DeepSeek API key page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** For a `completion` or `chat_completion` task, the name of the model to use for the inference task. For the available `completion` and `chat_completion` models, refer to the [DeepSeek Models & Pricing docs](https://api-docs.deepseek.com/quick_start/pricing). */
   model_id: string;
   /** The URL endpoint to use for the requests. Defaults to `https://api.deepseek.com/chat/completions`. */
@@ -24547,7 +24546,7 @@ export type InferenceTypesFireworksAIServiceType = "fireworksai";
 export type InferenceTypesFireworksAISimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesFireworksAIServiceSettings {
   /** A valid API key for your Fireworks AI account. You can find or create your API keys in the Fireworks AI dashboard. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Fireworks AI documentation for the list of available models for chat completion, completion, and text embedding. For text embedding, supported models include the Qwen3 embedding family (e.g. `fireworks/qwen3-embedding-8b`) and other models in the Fireworks model library. */
   model_id: string;
   /** The URL endpoint to use for the requests. If not provided, the default Fireworks AI API endpoint is used. */
@@ -24602,7 +24601,7 @@ export type InferencePutGoogleaistudioRequestTaskType = "completion" | "text_emb
 export type InferenceTypesGoogleAiServiceType = "googleaistudio";
 export interface InferenceTypesGoogleAiStudioServiceSettings {
   /** A valid API key of your Google Gemini account. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. Refer to the Google documentation for the list of supported models. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from Google AI Studio. By default, the `googleaistudio` service sets the number of requests allowed per minute to 360. */
@@ -24727,7 +24726,7 @@ export interface InferenceTypesGroqServiceSettings {
   /** The name of the model to use for the inference task. Refer to the Groq model documentation for the list of supported models and versions. Service has been tested and confirmed to be working for `completion` and `chat_completion` tasks with the following models: * `llama-3.3-70b-versatile` */
   model_id: string;
   /** A valid API key for accessing Groq API. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** This setting helps to minimize the number of rate limit errors returned from the Groq API. By default, the `groq` service sets the number of requests allowed per minute to 1000. Refer to Groq documentation for more details. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
 }
@@ -24766,7 +24765,7 @@ export type InferencePutHuggingFaceRequestTaskType =
 export type InferenceTypesHuggingFaceServiceType = "hugging_face";
 export interface InferenceTypesHuggingFaceServiceSettings {
   /** A valid access token for your HuggingFace account. You can create or find your access tokens on the HuggingFace settings page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** This setting helps to minimize the number of rate limit errors returned from Hugging Face. By default, the `hugging_face` service sets the number of requests allowed per minute to 3000 for all supported tasks. Hugging Face does not publish a universal rate limit -- actual limits may vary. It is recommended to adjust this value based on the capacity and limits of your specific deployment environment. */
   rate_limit?: InferenceTypesRateLimitSetting | undefined;
   /** The URL endpoint to use for the requests. For `completion` and `chat_completion` tasks, the deployed model must be compatible with the Hugging Face Chat Completion interface (see the linked external documentation for details). The endpoint URL for the request must include `/v1/chat/completions`. If the model supports the OpenAI Chat Completion schema, a toggle should appear in the interface. Enabling this toggle doesn't change any model behavior, it reveals the full endpoint URL needed (which should include `/v1/chat/completions`) when configuring the inference endpoint in Elasticsearch. If the model doesn't support this schema, the toggle may not be shown. */
@@ -24821,7 +24820,7 @@ export type InferenceTypesJinaAISimilarityType = "cosine" | "dot_product" | "l2_
 export type InferenceTypesJinaAIElementType = "binary" | "bit" | "float";
 export interface InferenceTypesJinaAIServiceSettings {
   /** A valid API key of your JinaAI account. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The name of the model to use for the inference task. */
   model_id: string;
   /** This setting helps to minimize the number of rate limit errors returned from JinaAI. By default, the `jinaai` service sets the number of requests allowed per minute to 2000 for all task types. */
@@ -24932,7 +24931,7 @@ export type InferencePutMistralRequestTaskType =
 export type InferenceTypesMistralServiceType = "mistral";
 export interface InferenceTypesMistralServiceSettings {
   /** A valid API key of your Mistral account. You can find your Mistral API keys or you can create a new one on the API Keys page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The maximum number of tokens per input before chunking occurs. */
   max_input_tokens?: number | undefined;
   /** The name of the model to use for the inference task. Refer to the Mistral models documentation for the list of available models. */
@@ -24978,7 +24977,7 @@ export type InferenceTypesNvidiaServiceType = "nvidia";
 export type InferenceTypesNvidiaSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesNvidiaServiceSettings {
   /** A valid API key for your Nvidia endpoint. Can be found in `API Keys` section of Nvidia account settings. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The URL of the Nvidia model endpoint. If not provided, the default endpoint URL is used depending on the task type: * For `text_embedding` task - `https://integrate.api.nvidia.com/v1/embeddings`. * For `completion` and `chat_completion` tasks - `https://integrate.api.nvidia.com/v1/chat/completions`. * For `rerank` task - `https://ai.api.nvidia.com/v1/retrieval/nvidia/reranking`. */
   url?: string | undefined;
   /** The name of the model to use for the inference task. Refer to the model's documentation for the name if needed. Service has been tested and confirmed to be working with the following models: * For `text_embedding` task - `nvidia/llama-3.2-nv-embedqa-1b-v2`. * For `completion` and `chat_completion` tasks - `microsoft/phi-3-mini-128k-instruct`. * For `rerank` task - `nv-rerank-qa-mistral-4b:1`. Service doesn't support `text_embedding` task `baai/bge-m3` and `nvidia/nvclip` models due to them not recognizing the `input_type` parameter. */
@@ -25043,11 +25042,11 @@ export type InferenceTypesOpenAIServiceSettingsScopesList = Array<string>;
 export type InferenceTypesOpenAISimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesOpenAIServiceSettings {
   /** A valid API key of your OpenAI account. You can find your OpenAI API keys in your OpenAI account under the API keys section. IMPORTANT: You must specify either `api_key` or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application ID that's assigned to your app. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
   client_id?: string | undefined;
   /** For OAuth 2.0 authorization using the client credentials grant flow. The application secret that you created for your app. IMPORTANT: You must specify either `api_key` or `client_secret`. If you do not provide one or you provide more than one of them, you will receive an error when you try to create your endpoint. IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together. If one of the fields is missing, you will receive an error when you try to create your endpoint. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** For a `text_embedding` or `embedding` task, the number of dimensions the resulting output embeddings should have. It is supported only in `text-embedding-3` and later models. If it is not set, the OpenAI defined default for the model is used. */
   dimensions?: number | undefined;
   /** The name of the model to use for the inference task. Refer to the OpenAI documentation for the list of available text embedding models. */
@@ -25117,7 +25116,7 @@ export type InferenceTypesOpenShiftAiServiceType = "openshift_ai";
 export type InferenceTypesOpenShiftAiSimilarityType = "cosine" | "dot_product" | "l2_norm";
 export interface InferenceTypesOpenShiftAiServiceSettings {
   /** A valid API key for your OpenShift AI endpoint. Can be found in `Token authentication` section of model related information. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The URL of the OpenShift AI hosted model endpoint. */
   url: string;
   /** The name of the model to use for the inference task. Refer to the hosted model's documentation for the name if needed. Service has been tested and confirmed to be working with the following models: * For `text_embedding` task - `gritlm-7b`. * For `completion` and `chat_completion` tasks - `llama-31-8b-instruct`. * For `rerank` task - `bge-reranker-v2-m3`. */
@@ -25237,7 +25236,7 @@ export type InferencePutWatsonxRequestTaskType =
 export type InferenceTypesWatsonxServiceType = "watsonxai";
 export interface InferenceTypesWatsonxServiceSettings {
   /** A valid API key of your Watsonx account. You can find your Watsonx API keys or you can create a new one on the API keys page. IMPORTANT: You need to provide the API key only once, during the inference model creation. The get inference endpoint API does not retrieve your API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** A version parameter that takes a version date in the format of `YYYY-MM-DD`. For the active version data parameters, refer to the Wastonx documentation. */
   api_version: string;
   /** The name of the model to use for the inference task. Refer to the IBM Embedding Models section in the Watsonx documentation for the list of available text embedding models. Refer to the IBM library - Foundation models in Watsonx.ai. */
@@ -27356,9 +27355,9 @@ export interface ListReindexResponse {
 }
 export interface LogoutSecurityOidcRequest {
   /** The access token to be invalidated. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The refresh token to be invalidated. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogoutSecurityOidcResponse {
   /** A URI that points to the end session endpoint of the OpenID Connect Provider with all the parameters of the logout request as HTTP GET parameters. */
@@ -27366,9 +27365,9 @@ export interface LogoutSecurityOidcResponse {
 }
 export interface LogoutSecuritySamlRequest {
   /** The access token that was returned as a response to calling the SAML authenticate API. Alternatively, the most recent token that was received after refreshing the original one by using a `refresh_token`. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The refresh token that was returned as a response to calling the SAML authenticate API. Alternatively, the most recent refresh token that was received after refreshing the original access token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogoutSecuritySamlResponse {
   /** A URL that contains a SAML logout request as a parameter. You can use this URL to be redirected back to the SAML IdP and to initiate Single Logout. */
@@ -30144,6 +30143,8 @@ export interface MlTypesAnomaly {
   is_interim: boolean;
   /** Identifier for the anomaly detection job. */
   job_id: string;
+  /** An indication of how strongly the anomaly is multi bucket or single bucket. The value is on a scale of -5.0 to +5.0, where -5.0 means the anomaly is purely single bucket and +5.0 means the anomaly is purely multi bucket. It is not the same as `anomaly_score_explanation.multi_bucket_impact`, which is an integer. This field is not present for population analysis results. */
+  multi_bucket_impact?: number | undefined;
   /** The field used to split the data. In particular, this property is used for analyzing the splits with respect to the history of all splits. It is used for finding unusual values in the population of all splits. */
   over_field_name?: string | undefined;
   /** The value of `over_field_name`. */
@@ -30306,7 +30307,7 @@ export interface MlTypesZeroShotClassificationInferenceOptions {
 /** Fill mask inference options */
 export interface MlTypesFillMaskInferenceOptions {
   /** The string/token which will be removed from incoming documents and replaced with the inference prediction(s). In a response, this field contains the mask token for the specified model/tokenizer. Each model and tokenizer has a predefined mask token which cannot be changed. Thus, it is recommended not to set this value in requests. However, if this field is present in a request, its value must match the predefined value for that model/tokenizer, otherwise the request will fail. */
-  mask_token?: string | Redacted.Redacted<string> | undefined;
+  mask_token?: Redacted.Redacted<string> | undefined;
   /** Specifies the number of top class predictions to return. Defaults to 0. */
   num_top_classes?: number | undefined;
   /** The tokenization options to update when inferring */
@@ -32948,7 +32949,7 @@ export interface NodesReloadSecureSettingsRequest {
   /** Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error. */
   timeout?: TypesDuration | undefined;
   /** The password for the Elasticsearch keystore. */
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 /** The names of the secure settings that were reloaded. */
 export type NodesTypesNodeReloadResultSecureSettingNamesList = Array<string>;
@@ -32979,7 +32980,7 @@ export interface NodesReloadSecureSettings1Request {
   /** Period to wait for a response. If no response is received before the timeout expires, the request fails and returns an error. */
   timeout?: TypesDuration | undefined;
   /** The password for the Elasticsearch keystore. */
-  secure_settings_password?: string | Redacted.Redacted<string> | undefined;
+  secure_settings_password?: Redacted.Redacted<string> | undefined;
 }
 export type NodesReloadSecureSettings1ResponseNodesMap = {
   [key: string]: NodesTypesNodeReloadResult | undefined;
@@ -34586,9 +34587,9 @@ export interface GlobalReindexRemoteSource {
   /** The username to use for authentication with the remote host (required when using basic auth). */
   username?: string | undefined;
   /** The password to use for authentication with the remote host (required when using basic auth). */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The API key to use for authentication with the remote host (as an alternative to basic auth when the remote cluster is in Elastic Cloud). (It is not permitted to set this and also to set an `Authorization` header via `headers`.) */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** The remote socket read timeout. */
   socket_timeout?: TypesDuration | undefined;
 }
@@ -36183,11 +36184,11 @@ export interface SearchTemplate3Response {
 export type SecurityTypesGrantType = "password" | "access_token";
 export interface SecurityActivateUserProfileRequest {
   /** The user's Elasticsearch access token or JWT. Both `access` and `id` JWT token types are supported and they depend on the underlying JWT realm configuration. If you specify the `access_token` grant type, this parameter is required. It is not valid with other grant types. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of grant. */
   grant_type: SecurityTypesGrantType | (string & {});
   /** The user's password. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The username that identifies the user. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
   username?: string | undefined;
 }
@@ -36243,7 +36244,7 @@ export interface SecurityBulkDeleteRoleResponse {
   /** Present if any deletes resulted in errors */
   errors?: SecurityTypesBulkError | undefined;
 }
-export type SecurityTypesClusterPrivilegeCase0 =
+export type SecurityTypesClusterPrivilege =
   | "all"
   | "cancel_task"
   | "clone_api_key"
@@ -36307,8 +36308,8 @@ export type SecurityTypesClusterPrivilegeCase0 =
   | "read_slm"
   | "transport_client"
   | "write_connector_secrets"
-  | "write_fleet_secrets";
-export type SecurityTypesClusterPrivilege = SecurityTypesClusterPrivilegeCase0 | string;
+  | "write_fleet_secrets"
+  | (string & {});
 /** A list of cluster privileges. These privileges define the cluster level actions that API keys are able to execute. */
 export type SecurityTypesRoleDescriptorClusterList = Array<SecurityTypesClusterPrivilege>;
 export interface SecurityTypesFieldSecurity {
@@ -36320,7 +36321,7 @@ export type SecurityTypesIndicesPrivilegesNamesCase1List = Array<string>;
 export type SecurityTypesIndicesPrivilegesNames =
   | string
   | SecurityTypesIndicesPrivilegesNamesCase1List;
-export type SecurityTypesIndexPrivilegeCase0 =
+export type SecurityTypesIndexPrivilege =
   | "all"
   | "auto_configure"
   | "create"
@@ -36346,8 +36347,8 @@ export type SecurityTypesIndexPrivilegeCase0 =
   | "read_cross_cluster"
   | "read_view_metadata"
   | "view_index_metadata"
-  | "write";
-export type SecurityTypesIndexPrivilege = SecurityTypesIndexPrivilegeCase0 | string;
+  | "write"
+  | (string & {});
 /** The index level privileges that owners of the role have on the specified indices. */
 export type SecurityTypesIndicesPrivilegesPrivilegesList = Array<SecurityTypesIndexPrivilege>;
 export type SecurityTypesRoleTemplateInlineQuery = string | TypesQueryDslQueryContainer;
@@ -36460,13 +36461,13 @@ export interface SecurityTypesManageRolesGlobalUserPrivileges {
 }
 /** A list of data source names or wildcard patterns to which the permissions in this entry apply. */
 export type SecurityTypesDataSourcePrivilegesNamesList = Array<string>;
-export type SecurityTypesDataSourcePrivilegeCase0 =
+export type SecurityTypesDataSourcePrivilege =
   | "create"
   | "delete"
   | "read_metadata"
   | "read"
-  | "manage";
-export type SecurityTypesDataSourcePrivilege = SecurityTypesDataSourcePrivilegeCase0 | string;
+  | "manage"
+  | (string & {});
 /** The data source privileges that owners of the role have for the specified data sources. */
 export type SecurityTypesDataSourcePrivilegesPrivilegesList =
   Array<SecurityTypesDataSourcePrivilege>;
@@ -36503,8 +36504,7 @@ export interface SecurityTypesApplicationPrivileges {
 export type SecurityTypesRoleDescriptorApplicationsList = Array<SecurityTypesApplicationPrivileges>;
 /** A list of users that the API keys can impersonate. NOTE: In Elastic Cloud Serverless, the run-as feature is disabled. For API compatibility, you can still specify an empty `run_as` field, but a non-empty list will be rejected. */
 export type SecurityTypesRoleDescriptorRunAsList = Array<string>;
-export type SecurityTypesRestrictionWorkflowCase0 = "search_application_query";
-export type SecurityTypesRestrictionWorkflow = SecurityTypesRestrictionWorkflowCase0 | string;
+export type SecurityTypesRestrictionWorkflow = "search_application_query" | (string & {});
 /** A list of workflows to which the API key is restricted. NOTE: In order to use a role restriction, an API key must be created with a single role descriptor. */
 export type SecurityTypesRestrictionWorkflowsList = Array<SecurityTypesRestrictionWorkflow>;
 export interface SecurityTypesRestriction {
@@ -36595,9 +36595,9 @@ export interface SecurityChangePasswordRequest {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePasswordResponse = unknown;
 export interface SecurityChangePassword1Request {
@@ -36606,27 +36606,27 @@ export interface SecurityChangePassword1Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword1Response = unknown;
 export interface SecurityChangePassword2Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword2Response = unknown;
 export interface SecurityChangePassword3Request {
   /** If `true` (the default) then refresh the affected shards to make this operation visible to search, if `wait_for` then wait for a refresh to make this operation visible to search, if `false` then do nothing with refreshes. */
   refresh?: TypesRefresh | (string & {}) | undefined;
   /** The new password value. Passwords must be at least 6 characters long. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the new password value. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
 }
 export type SecurityChangePassword3Response = unknown;
 export interface SecurityClearApiKeyCacheRequest {
@@ -36715,7 +36715,7 @@ export interface SecurityCreateApiKeyRequest {
 }
 export interface SecurityCreateApiKeyResponse {
   /** Generated API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** Unique ID for this API key. */
@@ -36723,7 +36723,7 @@ export interface SecurityCreateApiKeyResponse {
   /** Specifies the name for this API key. */
   name: string;
   /** API key credentials which is the base64-encoding of the UTF-8 representation of `id` and `api_key` joined by a colon (`:`). */
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 /** An array of role descriptors for this API key. When it is not specified or it is an empty array, the API key will have a point in time snapshot of permissions of the authenticated user. If you supply role descriptors, the resultant permissions are an intersection of API keys permissions and the authenticated user's permissions thereby limiting the access scope for API keys. The structure of role descriptor is the same as the request for the create role API. For more details, refer to the create or update roles API. NOTE: Due to the way in which this permission intersection is calculated, it is not possible to create an API key that is a child of another API key, unless the derived key is created without any privileges. In this case, you must explicitly specify a role descriptor with no privileges. The derived API key can be used for authentication; it will not have authority to call Elasticsearch APIs. */
 export type SecurityCreateApiKey1RequestRoleDescriptorsMap = {
@@ -36743,7 +36743,7 @@ export interface SecurityCreateApiKey1Request {
 }
 export interface SecurityCreateApiKey1Response {
   /** Generated API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** Unique ID for this API key. */
@@ -36801,7 +36801,7 @@ export interface SecurityCreateCrossClusterApiKeyRequest {
 }
 export interface SecurityCreateCrossClusterApiKeyResponse {
   /** Generated API key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Expiration in milliseconds for the API key. */
   expiration?: number | undefined;
   /** Unique ID for this API key. */
@@ -36809,7 +36809,7 @@ export interface SecurityCreateCrossClusterApiKeyResponse {
   /** Specifies the name for this API key. */
   name: string;
   /** API key credentials which is the base64-encoding of the UTF-8 representation of `id` and `api_key` joined by a colon (`:`). */
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 export interface SecurityCreateServiceTokenRequest {
   /** The name of the namespace, which is a top-level grouping of service accounts. */
@@ -36823,7 +36823,7 @@ export interface SecurityCreateServiceTokenRequest {
 }
 export interface SecurityCreateServiceTokenToken {
   name: string;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SecurityCreateServiceTokenResponse {
   created: boolean;
@@ -36863,7 +36863,7 @@ export interface SecurityDelegatePkiRequest {
 }
 export type SecurityDelegatePkiAuthenticationRolesList = Array<string>;
 export type SecurityDelegatePkiAuthenticationTokenMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface SecurityDelegatePkiAuthenticationRealm {
   name: string;
@@ -36871,7 +36871,7 @@ export interface SecurityDelegatePkiAuthenticationRealm {
   domain?: string | undefined;
 }
 export type SecurityDelegatePkiAuthenticationApiKeyMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface SecurityDelegatePkiAuthentication {
   username: string;
@@ -36888,7 +36888,7 @@ export interface SecurityDelegatePkiAuthentication {
 }
 export interface SecurityDelegatePkiResponse {
   /** An access token associated with the subject distinguished name of the client's certificate. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The amount of time (in seconds) before the token expires. */
   expires_in: number;
   /** The type of token. */
@@ -37028,7 +37028,7 @@ export interface SecurityEnrollKibanaToken {
   /** The name of the bearer token for the `elastic/kibana` service account. */
   name: string;
   /** The value of the bearer token for the `elastic/kibana` service account. Use this value to authenticate the service account with Elasticsearch. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SecurityEnrollKibanaResponse {
   token: SecurityEnrollKibanaToken;
@@ -37520,13 +37520,13 @@ export interface SecurityGetTokenRequest {
   /** The scope of the token. Currently tokens are only issued for a scope of FULL regardless of the value sent with the request. */
   scope?: string | undefined;
   /** The user's password. If you specify the `password` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The base64 encoded kerberos ticket. If you specify the `_kerberos` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
   kerberos_ticket?: string | undefined;
   /** The string that was returned when you created the token, which enables you to extend its life. If you specify the `refresh_token` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The service account token of a user-managed service account, as returned by the create service account token API. If you specify the `_user_managed_service_account` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
-  service_account_token?: string | Redacted.Redacted<string> | undefined;
+  service_account_token?: Redacted.Redacted<string> | undefined;
   /** The username that identifies the user. If you specify the `password` grant type, this parameter is required. This parameter is not valid with any other supported grant type. */
   username?: string | undefined;
 }
@@ -37554,12 +37554,12 @@ export interface SecurityGetTokenAuthenticatedUser {
   token?: SecurityAuthenticateToken | undefined;
 }
 export interface SecurityGetTokenResponse {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   scope?: string | undefined;
   type: string;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
-  kerberos_authentication_response_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
+  kerberos_authentication_response_token?: Redacted.Redacted<string> | undefined;
   authentication: SecurityGetTokenAuthenticatedUser;
 }
 export interface SecurityGetUserRequest {
@@ -37725,24 +37725,24 @@ export interface SecurityGrantApiKeyRequest {
   /** The type of grant. Supported grant types are: `access_token`, `password`, and `_user_managed_service_account`. */
   grant_type: SecurityGrantApiKeyApiKeyGrantType | (string & {});
   /** The user's access token. If you specify the `access_token` grant type, this parameter is required. It is not valid with other grant types. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The client authentication for a JWT that requires it, which is what is normally sent in the `ES-Client-Authentication` request header. It is valid only with the `access_token` grant type, when the access token is a JWT. */
   client_authentication?: SecurityGrantApiKeyGrantApiKeyClientAuthentication | undefined;
   /** The service account token of a user-managed service account, as returned by the create service account token API. If you specify the `_user_managed_service_account` grant type, this parameter is required. It is not valid with other grant types. */
-  service_account_token?: string | Redacted.Redacted<string> | undefined;
+  service_account_token?: Redacted.Redacted<string> | undefined;
   /** The user name that identifies the user. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
   username?: string | undefined;
   /** The user's password. If you specify the `password` grant type, this parameter is required. It is not valid with other grant types. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The name of the user to be impersonated. It is not valid with the `_user_managed_service_account` grant type. */
   run_as?: string | undefined;
 }
 export interface SecurityGrantApiKeyResponse {
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   id: string;
   name: string;
   expiration?: number | undefined;
-  encoded: string | Redacted.Redacted<string>;
+  encoded: Redacted.Redacted<string>;
 }
 /** A list of the privileges that you want to check for the specified resources. It may be either application privilege names or the names of actions that are granted by those privileges */
 export type SecurityHasPrivilegesApplicationPrivilegesCheckPrivilegesList = Array<string>;
@@ -37955,9 +37955,9 @@ export interface SecurityInvalidateApiKeyResponse {
 }
 export interface SecurityInvalidateTokenRequest {
   /** An access token. This parameter cannot be used if any of `refresh_token`, `realm_name`, or `username` are used. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A refresh token. This parameter cannot be used if any of `refresh_token`, `realm_name`, or `username` are used. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The name of an authentication realm. This parameter cannot be used with either `refresh_token` or `token`. */
   realm_name?: string | undefined;
   /** The username of a user. This parameter cannot be used with either `refresh_token` or `token`. */
@@ -38191,9 +38191,9 @@ export interface SecurityPutUserRequest {
   /** Arbitrary metadata that you want to associate with the user. */
   metadata?: TypesMetadata | undefined;
   /** The user's password. Passwords must be at least 6 characters long. When adding a user, one of `password` or `password_hash` is required. When updating an existing user, the password is optional, so that other fields on the user (such as their roles) may be updated without modifying the user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting in the user cache and password hash algorithm documentation. Using this parameter allows the client to pre-hash the password for performance and/or confidentiality reasons. The `password` parameter and the `password_hash` parameter cannot be used in the same request. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** A set of roles the user has. The roles determine the user's access permissions. To create a user without any roles, specify an empty list (`[]`). */
   roles?: SecurityPutUserRequestRolesList | undefined;
   /** Specifies whether the user is enabled. */
@@ -38217,9 +38217,9 @@ export interface SecurityPutUser1Request {
   /** Arbitrary metadata that you want to associate with the user. */
   metadata?: TypesMetadata | undefined;
   /** The user's password. Passwords must be at least 6 characters long. When adding a user, one of `password` or `password_hash` is required. When updating an existing user, the password is optional, so that other fields on the user (such as their roles) may be updated without modifying the user's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A hash of the user's password. This must be produced using the same hashing algorithm as has been configured for password storage. For more details, see the explanation of the `xpack.security.authc.password_hashing.algorithm` setting in the user cache and password hash algorithm documentation. Using this parameter allows the client to pre-hash the password for performance and/or confidentiality reasons. The `password` parameter and the `password_hash` parameter cannot be used in the same request. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** A set of roles the user has. The roles determine the user's access permissions. To create a user without any roles, specify an empty list (`[]`). */
   roles?: SecurityPutUser1RequestRolesList | undefined;
   /** Specifies whether the user is enabled. */
@@ -41269,7 +41269,7 @@ export type WatcherTypesEmailActionReplyTo = string | WatcherTypesEmailActionRep
 export type WatcherTypesEmailActionToCase1List = Array<string>;
 export type WatcherTypesEmailActionTo = string | WatcherTypesEmailActionToCase1List;
 export interface WatcherTypesHttpInputBasicAuthentication {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
 }
 export interface WatcherTypesHttpInputAuthentication {
@@ -42974,7 +42974,7 @@ export const asyncSearchSubmit1: API.OperationMethod<
   AsyncSearchSubmit1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25568, __c799, 0) as any as S.Schema<AsyncSearchSubmit1Request>,
+  input: __S(25536, __c798, 0) as any as S.Schema<AsyncSearchSubmit1Request>,
   output: __S(11040, __c345, 0) as any as S.Schema<AsyncSearchSubmit1Response>,
   errors: [BadRequest, NotFound],
   serviceErrors: ElasticsearchServiceErrors,
@@ -42992,8 +42992,8 @@ export const authenticateSecurity: API.OperationMethod<
   AuthenticateSecurityError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30240, __c945, 0) as any as S.Schema<AuthenticateSecurityRequest>,
-  output: __S(30241, __c945, 1) as any as S.Schema<AuthenticateSecurityResponse>,
+  input: __S(30208, __c944, 0) as any as S.Schema<AuthenticateSecurityRequest>,
+  output: __S(30209, __c944, 1) as any as S.Schema<AuthenticateSecurityResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -43892,8 +43892,8 @@ export const catThreadPool: API.OperationMethod<
   CatThreadPoolError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24128, __c754, 0) as any as S.Schema<CatThreadPoolRequest>,
-  output: __S(24162, __c755, 2) as any as S.Schema<CatThreadPoolResponse>,
+  input: __S(24096, __c753, 0) as any as S.Schema<CatThreadPoolRequest>,
+  output: __S(24130, __c754, 2) as any as S.Schema<CatThreadPoolResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -43910,8 +43910,8 @@ export const catThreadPool1: API.OperationMethod<
   CatThreadPool1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24672, __c771, 0) as any as S.Schema<CatThreadPool1Request>,
-  output: __S(24162, __c755, 2) as any as S.Schema<CatThreadPool1Response>,
+  input: __S(24640, __c770, 0) as any as S.Schema<CatThreadPool1Request>,
+  output: __S(24130, __c754, 2) as any as S.Schema<CatThreadPool1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -43928,8 +43928,8 @@ export const catTransforms: API.OperationMethod<
   CatTransformsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25024, __c782, 0) as any as S.Schema<CatTransformsRequest>,
-  output: __S(25058, __c783, 2) as any as S.Schema<CatTransformsResponse>,
+  input: __S(24992, __c781, 0) as any as S.Schema<CatTransformsRequest>,
+  output: __S(25026, __c782, 2) as any as S.Schema<CatTransformsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -43946,8 +43946,8 @@ export const catTransforms1: API.OperationMethod<
   CatTransforms1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25600, __c800, 0) as any as S.Schema<CatTransforms1Request>,
-  output: __S(25058, __c783, 2) as any as S.Schema<CatTransforms1Response>,
+  input: __S(25568, __c799, 0) as any as S.Schema<CatTransforms1Request>,
+  output: __S(25026, __c782, 2) as any as S.Schema<CatTransforms1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -43964,7 +43964,7 @@ export const ccrDeleteAutoFollowPattern: API.OperationMethod<
   CcrDeleteAutoFollowPatternError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26112, __c816, 0) as any as S.Schema<CcrDeleteAutoFollowPatternRequest>,
+  input: __S(26080, __c815, 0) as any as S.Schema<CcrDeleteAutoFollowPatternRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -43982,8 +43982,8 @@ export const ccrFollowInfo: API.OperationMethod<
   CcrFollowInfoError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26592, __c831, 0) as any as S.Schema<CcrFollowInfoRequest>,
-  output: __S(26596, __c831, 4) as any as S.Schema<CcrFollowInfoResponse>,
+  input: __S(26560, __c830, 0) as any as S.Schema<CcrFollowInfoRequest>,
+  output: __S(26564, __c830, 4) as any as S.Schema<CcrFollowInfoResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -44000,8 +44000,8 @@ export const ccrFollowStats: API.OperationMethod<
   CcrFollowStatsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27072, __c846, 0) as any as S.Schema<CcrFollowStatsRequest>,
-  output: __S(27110, __c847, 6) as any as S.Schema<CcrFollowStatsResponse>,
+  input: __S(27040, __c845, 0) as any as S.Schema<CcrFollowStatsRequest>,
+  output: __S(27078, __c846, 6) as any as S.Schema<CcrFollowStatsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -44018,8 +44018,8 @@ export const ccrForgetFollower: API.OperationMethod<
   CcrForgetFollowerError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27584, __c862, 0) as any as S.Schema<CcrForgetFollowerRequest>,
-  output: __S(27585, __c862, 1) as any as S.Schema<CcrForgetFollowerResponse>,
+  input: __S(27552, __c861, 0) as any as S.Schema<CcrForgetFollowerRequest>,
+  output: __S(27553, __c861, 1) as any as S.Schema<CcrForgetFollowerResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -44036,8 +44036,8 @@ export const ccrGetAutoFollowPattern: API.OperationMethod<
   CcrGetAutoFollowPatternError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28000, __c875, 0) as any as S.Schema<CcrGetAutoFollowPatternRequest>,
-  output: __S(28035, __c876, 3) as any as S.Schema<CcrGetAutoFollowPatternResponse>,
+  input: __S(27968, __c874, 0) as any as S.Schema<CcrGetAutoFollowPatternRequest>,
+  output: __S(28003, __c875, 3) as any as S.Schema<CcrGetAutoFollowPatternResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -44054,8 +44054,8 @@ export const ccrGetAutoFollowPattern1: API.OperationMethod<
   CcrGetAutoFollowPattern1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28480, __c890, 0) as any as S.Schema<CcrGetAutoFollowPattern1Request>,
-  output: __S(28035, __c876, 3) as any as S.Schema<CcrGetAutoFollowPattern1Response>,
+  input: __S(28448, __c889, 0) as any as S.Schema<CcrGetAutoFollowPattern1Request>,
+  output: __S(28003, __c875, 3) as any as S.Schema<CcrGetAutoFollowPattern1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -44072,7 +44072,7 @@ export const ccrPauseAutoFollowPattern: API.OperationMethod<
   CcrPauseAutoFollowPatternError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28896, __c903, 0) as any as S.Schema<CcrPauseAutoFollowPatternRequest>,
+  input: __S(28864, __c902, 0) as any as S.Schema<CcrPauseAutoFollowPatternRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -44090,7 +44090,7 @@ export const ccrPutAutoFollowPattern: API.OperationMethod<
   CcrPutAutoFollowPatternError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29344, __c917, 0) as any as S.Schema<CcrPutAutoFollowPatternRequest>,
+  input: __S(29312, __c916, 0) as any as S.Schema<CcrPutAutoFollowPatternRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -44108,7 +44108,7 @@ export const ccrResumeAutoFollowPattern: API.OperationMethod<
   CcrResumeAutoFollowPatternError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29760, __c930, 0) as any as S.Schema<CcrResumeAutoFollowPatternRequest>,
+  input: __S(29728, __c929, 0) as any as S.Schema<CcrResumeAutoFollowPatternRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -44126,7 +44126,7 @@ export const ccrResumeFollow: API.OperationMethod<
   CcrResumeFollowError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30336, __c948, 0) as any as S.Schema<CcrResumeFollowRequest>,
+  input: __S(30304, __c947, 0) as any as S.Schema<CcrResumeFollowRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -44144,8 +44144,8 @@ export const ccrStats: API.OperationMethod<
   CcrStatsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30688, __c959, 0) as any as S.Schema<CcrStatsRequest>,
-  output: __S(30692, __c959, 4) as any as S.Schema<CcrStatsResponse>,
+  input: __S(30656, __c958, 0) as any as S.Schema<CcrStatsRequest>,
+  output: __S(30660, __c958, 4) as any as S.Schema<CcrStatsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -44162,7 +44162,7 @@ export const clearScroll: API.OperationMethod<
   ClearScrollError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31200, __c975, 0) as any as S.Schema<ClearScrollRequest>,
+  input: __S(31168, __c974, 0) as any as S.Schema<ClearScrollRequest>,
   output: __S(1120, __c35, 0) as any as S.Schema<ClearScrollResponse>,
   errors: [NotFound],
   serviceErrors: ElasticsearchServiceErrors,
@@ -51067,7 +51067,7 @@ export const mlPutTrainedModelVocabulary: API.OperationMethod<
 }));
 
 export type MlResetJobError = ElasticsearchOpError;
-/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
+/** Reset an anomaly detection job All model state and results are deleted. The job is ready to start over as if it had just been created. The job must be closed. If it is open, the request returns a `409` conflict error. To close it, use the close anomaly detection jobs API. It is not currently possible to reset multiple jobs using wildcards or a comma separated list. ## Required authorization * Cluster privileges: `manage_ml` */
 export const mlResetJob: API.OperationMethod<
   MlResetJobRequest,
   TypesAcknowledgedResponseBase,
@@ -52964,8 +52964,8 @@ export const securityBulkUpdateApiKeys: API.OperationMethod<
   SecurityBulkUpdateApiKeysError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23776, __c743, 0) as any as S.Schema<SecurityBulkUpdateApiKeysRequest>,
-  output: __S(23777, __c743, 1) as any as S.Schema<SecurityBulkUpdateApiKeysResponse>,
+  input: __S(23744, __c742, 0) as any as S.Schema<SecurityBulkUpdateApiKeysRequest>,
+  output: __S(23745, __c742, 1) as any as S.Schema<SecurityBulkUpdateApiKeysResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -52982,7 +52982,7 @@ export const securityChangePassword: API.OperationMethod<
   SecurityChangePasswordError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23808, __c744, 0) as any as S.Schema<SecurityChangePasswordRequest>,
+  input: __S(23776, __c743, 0) as any as S.Schema<SecurityChangePasswordRequest>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityChangePasswordResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53000,7 +53000,7 @@ export const securityChangePassword1: API.OperationMethod<
   SecurityChangePassword1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23840, __c745, 0) as any as S.Schema<SecurityChangePassword1Request>,
+  input: __S(23808, __c744, 0) as any as S.Schema<SecurityChangePassword1Request>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityChangePassword1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53018,7 +53018,7 @@ export const securityChangePassword2: API.OperationMethod<
   SecurityChangePassword2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23872, __c746, 0) as any as S.Schema<SecurityChangePassword2Request>,
+  input: __S(23840, __c745, 0) as any as S.Schema<SecurityChangePassword2Request>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityChangePassword2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53036,7 +53036,7 @@ export const securityChangePassword3: API.OperationMethod<
   SecurityChangePassword3Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23904, __c747, 0) as any as S.Schema<SecurityChangePassword3Request>,
+  input: __S(23872, __c746, 0) as any as S.Schema<SecurityChangePassword3Request>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityChangePassword3Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53054,8 +53054,8 @@ export const securityClearApiKeyCache: API.OperationMethod<
   SecurityClearApiKeyCacheError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(23936, __c748, 0) as any as S.Schema<SecurityClearApiKeyCacheRequest>,
-  output: __S(23968, __c749, 0) as any as S.Schema<SecurityClearApiKeyCacheResponse>,
+  input: __S(23904, __c747, 0) as any as S.Schema<SecurityClearApiKeyCacheRequest>,
+  output: __S(23936, __c748, 0) as any as S.Schema<SecurityClearApiKeyCacheResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53072,8 +53072,8 @@ export const securityClearCachedPrivileges: API.OperationMethod<
   SecurityClearCachedPrivilegesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24032, __c751, 0) as any as S.Schema<SecurityClearCachedPrivilegesRequest>,
-  output: __S(23968, __c749, 0) as any as S.Schema<SecurityClearCachedPrivilegesResponse>,
+  input: __S(24000, __c750, 0) as any as S.Schema<SecurityClearCachedPrivilegesRequest>,
+  output: __S(23936, __c748, 0) as any as S.Schema<SecurityClearCachedPrivilegesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53090,8 +53090,8 @@ export const securityClearCachedRealms: API.OperationMethod<
   SecurityClearCachedRealmsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24064, __c752, 0) as any as S.Schema<SecurityClearCachedRealmsRequest>,
-  output: __S(23968, __c749, 0) as any as S.Schema<SecurityClearCachedRealmsResponse>,
+  input: __S(24032, __c751, 0) as any as S.Schema<SecurityClearCachedRealmsRequest>,
+  output: __S(23936, __c748, 0) as any as S.Schema<SecurityClearCachedRealmsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53108,8 +53108,8 @@ export const securityClearCachedRoles: API.OperationMethod<
   SecurityClearCachedRolesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24096, __c753, 0) as any as S.Schema<SecurityClearCachedRolesRequest>,
-  output: __S(23968, __c749, 0) as any as S.Schema<SecurityClearCachedRolesResponse>,
+  input: __S(24064, __c752, 0) as any as S.Schema<SecurityClearCachedRolesRequest>,
+  output: __S(23936, __c748, 0) as any as S.Schema<SecurityClearCachedRolesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53126,8 +53126,8 @@ export const securityClearCachedServiceTokens: API.OperationMethod<
   SecurityClearCachedServiceTokensError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24192, __c756, 0) as any as S.Schema<SecurityClearCachedServiceTokensRequest>,
-  output: __S(23968, __c749, 0) as any as S.Schema<SecurityClearCachedServiceTokensResponse>,
+  input: __S(24160, __c755, 0) as any as S.Schema<SecurityClearCachedServiceTokensRequest>,
+  output: __S(23936, __c748, 0) as any as S.Schema<SecurityClearCachedServiceTokensResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53144,8 +53144,8 @@ export const securityCreateApiKey: API.OperationMethod<
   SecurityCreateApiKeyError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24224, __c757, 0) as any as S.Schema<SecurityCreateApiKeyRequest>,
-  output: __S(24256, __c758, 0) as any as S.Schema<SecurityCreateApiKeyResponse>,
+  input: __S(24192, __c756, 0) as any as S.Schema<SecurityCreateApiKeyRequest>,
+  output: __S(24224, __c757, 0) as any as S.Schema<SecurityCreateApiKeyResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53162,8 +53162,8 @@ export const securityCreateApiKey1: API.OperationMethod<
   SecurityCreateApiKey1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24288, __c759, 0) as any as S.Schema<SecurityCreateApiKey1Request>,
-  output: __S(24289, __c759, 1) as any as S.Schema<SecurityCreateApiKey1Response>,
+  input: __S(24256, __c758, 0) as any as S.Schema<SecurityCreateApiKey1Request>,
+  output: __S(24257, __c758, 1) as any as S.Schema<SecurityCreateApiKey1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53180,8 +53180,8 @@ export const securityCreateCrossClusterApiKey: API.OperationMethod<
   SecurityCreateCrossClusterApiKeyError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24320, __c760, 0) as any as S.Schema<SecurityCreateCrossClusterApiKeyRequest>,
-  output: __S(24256, __c758, 0) as any as S.Schema<SecurityCreateCrossClusterApiKeyResponse>,
+  input: __S(24288, __c759, 0) as any as S.Schema<SecurityCreateCrossClusterApiKeyRequest>,
+  output: __S(24224, __c757, 0) as any as S.Schema<SecurityCreateCrossClusterApiKeyResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53198,8 +53198,8 @@ export const securityCreateServiceToken: API.OperationMethod<
   SecurityCreateServiceTokenError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24384, __c762, 0) as any as S.Schema<SecurityCreateServiceTokenRequest>,
-  output: __S(24416, __c763, 0) as any as S.Schema<SecurityCreateServiceTokenResponse>,
+  input: __S(24352, __c761, 0) as any as S.Schema<SecurityCreateServiceTokenRequest>,
+  output: __S(24384, __c762, 0) as any as S.Schema<SecurityCreateServiceTokenResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53216,8 +53216,8 @@ export const securityCreateServiceToken1: API.OperationMethod<
   SecurityCreateServiceToken1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24480, __c765, 0) as any as S.Schema<SecurityCreateServiceToken1Request>,
-  output: __S(24416, __c763, 0) as any as S.Schema<SecurityCreateServiceToken1Response>,
+  input: __S(24448, __c764, 0) as any as S.Schema<SecurityCreateServiceToken1Request>,
+  output: __S(24384, __c762, 0) as any as S.Schema<SecurityCreateServiceToken1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53234,8 +53234,8 @@ export const securityCreateServiceToken2: API.OperationMethod<
   SecurityCreateServiceToken2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24512, __c766, 0) as any as S.Schema<SecurityCreateServiceToken2Request>,
-  output: __S(24416, __c763, 0) as any as S.Schema<SecurityCreateServiceToken2Response>,
+  input: __S(24480, __c765, 0) as any as S.Schema<SecurityCreateServiceToken2Request>,
+  output: __S(24384, __c762, 0) as any as S.Schema<SecurityCreateServiceToken2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53252,8 +53252,8 @@ export const securityDelegatePki: API.OperationMethod<
   SecurityDelegatePkiError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24544, __c767, 0) as any as S.Schema<SecurityDelegatePkiRequest>,
-  output: __S(24548, __c767, 4) as any as S.Schema<SecurityDelegatePkiResponse>,
+  input: __S(24512, __c766, 0) as any as S.Schema<SecurityDelegatePkiRequest>,
+  output: __S(24516, __c766, 4) as any as S.Schema<SecurityDelegatePkiResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53270,8 +53270,8 @@ export const securityDeletePrivileges: API.OperationMethod<
   SecurityDeletePrivilegesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24576, __c768, 0) as any as S.Schema<SecurityDeletePrivilegesRequest>,
-  output: __S(24579, __c768, 3) as any as S.Schema<SecurityDeletePrivilegesResponse>,
+  input: __S(24544, __c767, 0) as any as S.Schema<SecurityDeletePrivilegesRequest>,
+  output: __S(24547, __c767, 3) as any as S.Schema<SecurityDeletePrivilegesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53288,8 +53288,8 @@ export const securityDeleteRole: API.OperationMethod<
   SecurityDeleteRoleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24640, __c770, 0) as any as S.Schema<SecurityDeleteRoleRequest>,
-  output: __S(24608, __c769, 0) as any as S.Schema<SecurityDeleteRoleResponse>,
+  input: __S(24608, __c769, 0) as any as S.Schema<SecurityDeleteRoleRequest>,
+  output: __S(24576, __c768, 0) as any as S.Schema<SecurityDeleteRoleResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53306,8 +53306,8 @@ export const securityDeleteRoleMapping: API.OperationMethod<
   SecurityDeleteRoleMappingError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24704, __c772, 0) as any as S.Schema<SecurityDeleteRoleMappingRequest>,
-  output: __S(24608, __c769, 0) as any as S.Schema<SecurityDeleteRoleMappingResponse>,
+  input: __S(24672, __c771, 0) as any as S.Schema<SecurityDeleteRoleMappingRequest>,
+  output: __S(24576, __c768, 0) as any as S.Schema<SecurityDeleteRoleMappingResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53324,8 +53324,8 @@ export const securityDeleteServiceToken: API.OperationMethod<
   SecurityDeleteServiceTokenError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24736, __c773, 0) as any as S.Schema<SecurityDeleteServiceTokenRequest>,
-  output: __S(24608, __c769, 0) as any as S.Schema<SecurityDeleteServiceTokenResponse>,
+  input: __S(24704, __c772, 0) as any as S.Schema<SecurityDeleteServiceTokenRequest>,
+  output: __S(24576, __c768, 0) as any as S.Schema<SecurityDeleteServiceTokenResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53342,8 +53342,8 @@ export const securityDeleteUser: API.OperationMethod<
   SecurityDeleteUserError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24768, __c774, 0) as any as S.Schema<SecurityDeleteUserRequest>,
-  output: __S(24608, __c769, 0) as any as S.Schema<SecurityDeleteUserResponse>,
+  input: __S(24736, __c773, 0) as any as S.Schema<SecurityDeleteUserRequest>,
+  output: __S(24576, __c768, 0) as any as S.Schema<SecurityDeleteUserResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53360,8 +53360,8 @@ export const securityDeleteUserManagedServiceAccount: API.OperationMethod<
   SecurityDeleteUserManagedServiceAccountError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24800, __c775, 0) as any as S.Schema<SecurityDeleteUserManagedServiceAccountRequest>,
-  output: __S(24608, __c769, 0) as any as S.Schema<SecurityDeleteUserManagedServiceAccountResponse>,
+  input: __S(24768, __c774, 0) as any as S.Schema<SecurityDeleteUserManagedServiceAccountRequest>,
+  output: __S(24576, __c768, 0) as any as S.Schema<SecurityDeleteUserManagedServiceAccountResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53378,7 +53378,7 @@ export const securityDisableUser: API.OperationMethod<
   SecurityDisableUserError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24832, __c776, 0) as any as S.Schema<SecurityDisableUserRequest>,
+  input: __S(24800, __c775, 0) as any as S.Schema<SecurityDisableUserRequest>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityDisableUserResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53396,7 +53396,7 @@ export const securityDisableUser1: API.OperationMethod<
   SecurityDisableUser1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24864, __c777, 0) as any as S.Schema<SecurityDisableUser1Request>,
+  input: __S(24832, __c776, 0) as any as S.Schema<SecurityDisableUser1Request>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityDisableUser1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53414,7 +53414,7 @@ export const securityDisableUserProfile: API.OperationMethod<
   SecurityDisableUserProfileError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24896, __c778, 0) as any as S.Schema<SecurityDisableUserProfileRequest>,
+  input: __S(24864, __c777, 0) as any as S.Schema<SecurityDisableUserProfileRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53432,7 +53432,7 @@ export const securityDisableUserProfile1: API.OperationMethod<
   SecurityDisableUserProfile1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24928, __c779, 0) as any as S.Schema<SecurityDisableUserProfile1Request>,
+  input: __S(24896, __c778, 0) as any as S.Schema<SecurityDisableUserProfile1Request>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53450,7 +53450,7 @@ export const securityEnableUser: API.OperationMethod<
   SecurityEnableUserError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24960, __c780, 0) as any as S.Schema<SecurityEnableUserRequest>,
+  input: __S(24928, __c779, 0) as any as S.Schema<SecurityEnableUserRequest>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityEnableUserResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53468,7 +53468,7 @@ export const securityEnableUser1: API.OperationMethod<
   SecurityEnableUser1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24992, __c781, 0) as any as S.Schema<SecurityEnableUser1Request>,
+  input: __S(24960, __c780, 0) as any as S.Schema<SecurityEnableUser1Request>,
   output: __S(11104, __c347, 0) as any as S.Schema<SecurityEnableUser1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53486,7 +53486,7 @@ export const securityEnableUserProfile: API.OperationMethod<
   SecurityEnableUserProfileError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25088, __c784, 0) as any as S.Schema<SecurityEnableUserProfileRequest>,
+  input: __S(25056, __c783, 0) as any as S.Schema<SecurityEnableUserProfileRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53504,7 +53504,7 @@ export const securityEnableUserProfile1: API.OperationMethod<
   SecurityEnableUserProfile1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25120, __c785, 0) as any as S.Schema<SecurityEnableUserProfile1Request>,
+  input: __S(25088, __c784, 0) as any as S.Schema<SecurityEnableUserProfile1Request>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -53522,8 +53522,8 @@ export const securityEnrollKibana: API.OperationMethod<
   SecurityEnrollKibanaError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25152, __c786, 0) as any as S.Schema<SecurityEnrollKibanaRequest>,
-  output: __S(25153, __c786, 1) as any as S.Schema<SecurityEnrollKibanaResponse>,
+  input: __S(25120, __c785, 0) as any as S.Schema<SecurityEnrollKibanaRequest>,
+  output: __S(25121, __c785, 1) as any as S.Schema<SecurityEnrollKibanaResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53540,8 +53540,8 @@ export const securityEnrollNode: API.OperationMethod<
   SecurityEnrollNodeError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25184, __c787, 0) as any as S.Schema<SecurityEnrollNodeRequest>,
-  output: __S(25185, __c787, 1) as any as S.Schema<SecurityEnrollNodeResponse>,
+  input: __S(25152, __c786, 0) as any as S.Schema<SecurityEnrollNodeRequest>,
+  output: __S(25153, __c786, 1) as any as S.Schema<SecurityEnrollNodeResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53558,8 +53558,8 @@ export const securityGetApiKey: API.OperationMethod<
   SecurityGetApiKeyError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25216, __c788, 0) as any as S.Schema<SecurityGetApiKeyRequest>,
-  output: __S(25217, __c788, 1) as any as S.Schema<SecurityGetApiKeyResponse>,
+  input: __S(25184, __c787, 0) as any as S.Schema<SecurityGetApiKeyRequest>,
+  output: __S(25185, __c787, 1) as any as S.Schema<SecurityGetApiKeyResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53576,8 +53576,8 @@ export const securityGetBuiltinPrivileges: API.OperationMethod<
   SecurityGetBuiltinPrivilegesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25280, __c790, 0) as any as S.Schema<SecurityGetBuiltinPrivilegesRequest>,
-  output: __S(25281, __c790, 1) as any as S.Schema<SecurityGetBuiltinPrivilegesResponse>,
+  input: __S(25248, __c789, 0) as any as S.Schema<SecurityGetBuiltinPrivilegesRequest>,
+  output: __S(25249, __c789, 1) as any as S.Schema<SecurityGetBuiltinPrivilegesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53594,8 +53594,8 @@ export const securityGetPrivileges: API.OperationMethod<
   SecurityGetPrivilegesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25312, __c791, 0) as any as S.Schema<SecurityGetPrivilegesRequest>,
-  output: __S(25344, __c792, 0) as any as S.Schema<SecurityGetPrivilegesResponse>,
+  input: __S(25280, __c790, 0) as any as S.Schema<SecurityGetPrivilegesRequest>,
+  output: __S(25312, __c791, 0) as any as S.Schema<SecurityGetPrivilegesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53612,8 +53612,8 @@ export const securityGetPrivileges1: API.OperationMethod<
   SecurityGetPrivileges1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25408, __c794, 0) as any as S.Schema<SecurityGetPrivileges1Request>,
-  output: __S(25344, __c792, 0) as any as S.Schema<SecurityGetPrivileges1Response>,
+  input: __S(25376, __c793, 0) as any as S.Schema<SecurityGetPrivileges1Request>,
+  output: __S(25312, __c791, 0) as any as S.Schema<SecurityGetPrivileges1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53630,8 +53630,8 @@ export const securityGetPrivileges2: API.OperationMethod<
   SecurityGetPrivileges2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25440, __c795, 0) as any as S.Schema<SecurityGetPrivileges2Request>,
-  output: __S(25344, __c792, 0) as any as S.Schema<SecurityGetPrivileges2Response>,
+  input: __S(25408, __c794, 0) as any as S.Schema<SecurityGetPrivileges2Request>,
+  output: __S(25312, __c791, 0) as any as S.Schema<SecurityGetPrivileges2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53648,8 +53648,8 @@ export const securityGetRole: API.OperationMethod<
   SecurityGetRoleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25472, __c796, 0) as any as S.Schema<SecurityGetRoleRequest>,
-  output: __S(25508, __c797, 4) as any as S.Schema<SecurityGetRoleResponse>,
+  input: __S(25440, __c795, 0) as any as S.Schema<SecurityGetRoleRequest>,
+  output: __S(25476, __c796, 4) as any as S.Schema<SecurityGetRoleResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53666,8 +53666,8 @@ export const securityGetRole1: API.OperationMethod<
   SecurityGetRole1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25632, __c801, 0) as any as S.Schema<SecurityGetRole1Request>,
-  output: __S(25508, __c797, 4) as any as S.Schema<SecurityGetRole1Response>,
+  input: __S(25600, __c800, 0) as any as S.Schema<SecurityGetRole1Request>,
+  output: __S(25476, __c796, 4) as any as S.Schema<SecurityGetRole1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53684,8 +53684,8 @@ export const securityGetRoleMapping: API.OperationMethod<
   SecurityGetRoleMappingError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25664, __c802, 0) as any as S.Schema<SecurityGetRoleMappingRequest>,
-  output: __S(25698, __c803, 2) as any as S.Schema<SecurityGetRoleMappingResponse>,
+  input: __S(25632, __c801, 0) as any as S.Schema<SecurityGetRoleMappingRequest>,
+  output: __S(25666, __c802, 2) as any as S.Schema<SecurityGetRoleMappingResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53702,8 +53702,8 @@ export const securityGetRoleMapping1: API.OperationMethod<
   SecurityGetRoleMapping1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25760, __c805, 0) as any as S.Schema<SecurityGetRoleMapping1Request>,
-  output: __S(25698, __c803, 2) as any as S.Schema<SecurityGetRoleMapping1Response>,
+  input: __S(25728, __c804, 0) as any as S.Schema<SecurityGetRoleMapping1Request>,
+  output: __S(25666, __c802, 2) as any as S.Schema<SecurityGetRoleMapping1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53720,8 +53720,8 @@ export const securityGetServiceAccounts: API.OperationMethod<
   SecurityGetServiceAccountsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25792, __c806, 0) as any as S.Schema<SecurityGetServiceAccountsRequest>,
-  output: __S(25825, __c807, 1) as any as S.Schema<SecurityGetServiceAccountsResponse>,
+  input: __S(25760, __c805, 0) as any as S.Schema<SecurityGetServiceAccountsRequest>,
+  output: __S(25793, __c806, 1) as any as S.Schema<SecurityGetServiceAccountsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53738,8 +53738,8 @@ export const securityGetServiceAccounts1: API.OperationMethod<
   SecurityGetServiceAccounts1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25856, __c808, 0) as any as S.Schema<SecurityGetServiceAccounts1Request>,
-  output: __S(25825, __c807, 1) as any as S.Schema<SecurityGetServiceAccounts1Response>,
+  input: __S(25824, __c807, 0) as any as S.Schema<SecurityGetServiceAccounts1Request>,
+  output: __S(25793, __c806, 1) as any as S.Schema<SecurityGetServiceAccounts1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53756,8 +53756,8 @@ export const securityGetServiceAccounts2: API.OperationMethod<
   SecurityGetServiceAccounts2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25888, __c809, 0) as any as S.Schema<SecurityGetServiceAccounts2Request>,
-  output: __S(25825, __c807, 1) as any as S.Schema<SecurityGetServiceAccounts2Response>,
+  input: __S(25856, __c808, 0) as any as S.Schema<SecurityGetServiceAccounts2Request>,
+  output: __S(25793, __c806, 1) as any as S.Schema<SecurityGetServiceAccounts2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53774,8 +53774,8 @@ export const securityGetServiceCredentials: API.OperationMethod<
   SecurityGetServiceCredentialsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25920, __c810, 0) as any as S.Schema<SecurityGetServiceCredentialsRequest>,
-  output: __S(25924, __c810, 4) as any as S.Schema<SecurityGetServiceCredentialsResponse>,
+  input: __S(25888, __c809, 0) as any as S.Schema<SecurityGetServiceCredentialsRequest>,
+  output: __S(25892, __c809, 4) as any as S.Schema<SecurityGetServiceCredentialsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53792,8 +53792,8 @@ export const securityGetSettings: API.OperationMethod<
   SecurityGetSettingsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(25952, __c811, 0) as any as S.Schema<SecurityGetSettingsRequest>,
-  output: __S(25953, __c811, 1) as any as S.Schema<SecurityGetSettingsResponse>,
+  input: __S(25920, __c810, 0) as any as S.Schema<SecurityGetSettingsRequest>,
+  output: __S(25921, __c810, 1) as any as S.Schema<SecurityGetSettingsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53810,8 +53810,8 @@ export const securityGetStats: API.OperationMethod<
   SecurityGetStatsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26016, __c813, 0) as any as S.Schema<SecurityGetStatsRequest>,
-  output: __S(26020, __c813, 4) as any as S.Schema<SecurityGetStatsResponse>,
+  input: __S(25984, __c812, 0) as any as S.Schema<SecurityGetStatsRequest>,
+  output: __S(25988, __c812, 4) as any as S.Schema<SecurityGetStatsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53828,8 +53828,8 @@ export const securityGetToken: API.OperationMethod<
   SecurityGetTokenError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26080, __c815, 0) as any as S.Schema<SecurityGetTokenRequest>,
-  output: __S(26083, __c815, 3) as any as S.Schema<SecurityGetTokenResponse>,
+  input: __S(26048, __c814, 0) as any as S.Schema<SecurityGetTokenRequest>,
+  output: __S(26051, __c814, 3) as any as S.Schema<SecurityGetTokenResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53846,8 +53846,8 @@ export const securityGetUser: API.OperationMethod<
   SecurityGetUserError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26144, __c817, 0) as any as S.Schema<SecurityGetUserRequest>,
-  output: __S(26178, __c818, 2) as any as S.Schema<SecurityGetUserResponse>,
+  input: __S(26112, __c816, 0) as any as S.Schema<SecurityGetUserRequest>,
+  output: __S(26146, __c817, 2) as any as S.Schema<SecurityGetUserResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53864,8 +53864,8 @@ export const securityGetUser1: API.OperationMethod<
   SecurityGetUser1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26208, __c819, 0) as any as S.Schema<SecurityGetUser1Request>,
-  output: __S(26178, __c818, 2) as any as S.Schema<SecurityGetUser1Response>,
+  input: __S(26176, __c818, 0) as any as S.Schema<SecurityGetUser1Request>,
+  output: __S(26146, __c817, 2) as any as S.Schema<SecurityGetUser1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53882,8 +53882,8 @@ export const securityGetUserPrivileges: API.OperationMethod<
   SecurityGetUserPrivilegesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26240, __c820, 0) as any as S.Schema<SecurityGetUserPrivilegesRequest>,
-  output: __S(26248, __c820, 8) as any as S.Schema<SecurityGetUserPrivilegesResponse>,
+  input: __S(26208, __c819, 0) as any as S.Schema<SecurityGetUserPrivilegesRequest>,
+  output: __S(26216, __c819, 8) as any as S.Schema<SecurityGetUserPrivilegesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53900,8 +53900,8 @@ export const securityGetUserProfile: API.OperationMethod<
   SecurityGetUserProfileError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26272, __c821, 0) as any as S.Schema<SecurityGetUserProfileRequest>,
-  output: __S(26274, __c821, 2) as any as S.Schema<SecurityGetUserProfileResponse>,
+  input: __S(26240, __c820, 0) as any as S.Schema<SecurityGetUserProfileRequest>,
+  output: __S(26242, __c820, 2) as any as S.Schema<SecurityGetUserProfileResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53918,8 +53918,8 @@ export const securityGrantApiKey: API.OperationMethod<
   SecurityGrantApiKeyError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26306, __c822, 2) as any as S.Schema<SecurityGrantApiKeyRequest>,
-  output: __S(26307, __c822, 3) as any as S.Schema<SecurityGrantApiKeyResponse>,
+  input: __S(26274, __c821, 2) as any as S.Schema<SecurityGrantApiKeyRequest>,
+  output: __S(26275, __c821, 3) as any as S.Schema<SecurityGrantApiKeyResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53936,8 +53936,8 @@ export const securityHasPrivileges: API.OperationMethod<
   SecurityHasPrivilegesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26336, __c823, 0) as any as S.Schema<SecurityHasPrivilegesRequest>,
-  output: __S(26370, __c824, 2) as any as S.Schema<SecurityHasPrivilegesResponse>,
+  input: __S(26304, __c822, 0) as any as S.Schema<SecurityHasPrivilegesRequest>,
+  output: __S(26338, __c823, 2) as any as S.Schema<SecurityHasPrivilegesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53954,8 +53954,8 @@ export const securityHasPrivileges1: API.OperationMethod<
   SecurityHasPrivileges1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26432, __c826, 0) as any as S.Schema<SecurityHasPrivileges1Request>,
-  output: __S(26370, __c824, 2) as any as S.Schema<SecurityHasPrivileges1Response>,
+  input: __S(26400, __c825, 0) as any as S.Schema<SecurityHasPrivileges1Request>,
+  output: __S(26338, __c823, 2) as any as S.Schema<SecurityHasPrivileges1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53972,8 +53972,8 @@ export const securityHasPrivileges2: API.OperationMethod<
   SecurityHasPrivileges2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26464, __c827, 0) as any as S.Schema<SecurityHasPrivileges2Request>,
-  output: __S(26370, __c824, 2) as any as S.Schema<SecurityHasPrivileges2Response>,
+  input: __S(26432, __c826, 0) as any as S.Schema<SecurityHasPrivileges2Request>,
+  output: __S(26338, __c823, 2) as any as S.Schema<SecurityHasPrivileges2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -53990,8 +53990,8 @@ export const securityHasPrivileges3: API.OperationMethod<
   SecurityHasPrivileges3Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26496, __c828, 0) as any as S.Schema<SecurityHasPrivileges3Request>,
-  output: __S(26370, __c824, 2) as any as S.Schema<SecurityHasPrivileges3Response>,
+  input: __S(26464, __c827, 0) as any as S.Schema<SecurityHasPrivileges3Request>,
+  output: __S(26338, __c823, 2) as any as S.Schema<SecurityHasPrivileges3Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54008,8 +54008,8 @@ export const securityHasPrivilegesUserProfile: API.OperationMethod<
   SecurityHasPrivilegesUserProfileError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26528, __c829, 0) as any as S.Schema<SecurityHasPrivilegesUserProfileRequest>,
-  output: __S(26561, __c830, 1) as any as S.Schema<SecurityHasPrivilegesUserProfileResponse>,
+  input: __S(26496, __c828, 0) as any as S.Schema<SecurityHasPrivilegesUserProfileRequest>,
+  output: __S(26529, __c829, 1) as any as S.Schema<SecurityHasPrivilegesUserProfileResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54026,8 +54026,8 @@ export const securityHasPrivilegesUserProfile1: API.OperationMethod<
   SecurityHasPrivilegesUserProfile1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26624, __c832, 0) as any as S.Schema<SecurityHasPrivilegesUserProfile1Request>,
-  output: __S(26561, __c830, 1) as any as S.Schema<SecurityHasPrivilegesUserProfile1Response>,
+  input: __S(26592, __c831, 0) as any as S.Schema<SecurityHasPrivilegesUserProfile1Request>,
+  output: __S(26529, __c829, 1) as any as S.Schema<SecurityHasPrivilegesUserProfile1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54044,8 +54044,8 @@ export const securityInvalidateApiKey: API.OperationMethod<
   SecurityInvalidateApiKeyError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26656, __c833, 0) as any as S.Schema<SecurityInvalidateApiKeyRequest>,
-  output: __S(26657, __c833, 1) as any as S.Schema<SecurityInvalidateApiKeyResponse>,
+  input: __S(26624, __c832, 0) as any as S.Schema<SecurityInvalidateApiKeyRequest>,
+  output: __S(26625, __c832, 1) as any as S.Schema<SecurityInvalidateApiKeyResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54062,8 +54062,8 @@ export const securityInvalidateToken: API.OperationMethod<
   SecurityInvalidateTokenError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26688, __c834, 0) as any as S.Schema<SecurityInvalidateTokenRequest>,
-  output: __S(26689, __c834, 1) as any as S.Schema<SecurityInvalidateTokenResponse>,
+  input: __S(26656, __c833, 0) as any as S.Schema<SecurityInvalidateTokenRequest>,
+  output: __S(26657, __c833, 1) as any as S.Schema<SecurityInvalidateTokenResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54080,8 +54080,8 @@ export const securityOidcPrepareAuthentication: API.OperationMethod<
   SecurityOidcPrepareAuthenticationError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26720, __c835, 0) as any as S.Schema<SecurityOidcPrepareAuthenticationRequest>,
-  output: __S(26721, __c835, 1) as any as S.Schema<SecurityOidcPrepareAuthenticationResponse>,
+  input: __S(26688, __c834, 0) as any as S.Schema<SecurityOidcPrepareAuthenticationRequest>,
+  output: __S(26689, __c834, 1) as any as S.Schema<SecurityOidcPrepareAuthenticationResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54098,8 +54098,8 @@ export const securityPutPrivileges: API.OperationMethod<
   SecurityPutPrivilegesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26752, __c836, 0) as any as S.Schema<SecurityPutPrivilegesRequest>,
-  output: __S(26786, __c837, 2) as any as S.Schema<SecurityPutPrivilegesResponse>,
+  input: __S(26720, __c835, 0) as any as S.Schema<SecurityPutPrivilegesRequest>,
+  output: __S(26754, __c836, 2) as any as S.Schema<SecurityPutPrivilegesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54116,8 +54116,8 @@ export const securityPutPrivileges1: API.OperationMethod<
   SecurityPutPrivileges1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26848, __c839, 0) as any as S.Schema<SecurityPutPrivileges1Request>,
-  output: __S(26786, __c837, 2) as any as S.Schema<SecurityPutPrivileges1Response>,
+  input: __S(26816, __c838, 0) as any as S.Schema<SecurityPutPrivileges1Request>,
+  output: __S(26754, __c836, 2) as any as S.Schema<SecurityPutPrivileges1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54134,8 +54134,8 @@ export const securityPutRole: API.OperationMethod<
   SecurityPutRoleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26880, __c840, 0) as any as S.Schema<SecurityPutRoleRequest>,
-  output: __S(26912, __c841, 0) as any as S.Schema<SecurityPutRoleResponse>,
+  input: __S(26848, __c839, 0) as any as S.Schema<SecurityPutRoleRequest>,
+  output: __S(26880, __c840, 0) as any as S.Schema<SecurityPutRoleResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54152,8 +54152,8 @@ export const securityPutRole1: API.OperationMethod<
   SecurityPutRole1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26944, __c842, 0) as any as S.Schema<SecurityPutRole1Request>,
-  output: __S(26912, __c841, 0) as any as S.Schema<SecurityPutRole1Response>,
+  input: __S(26912, __c841, 0) as any as S.Schema<SecurityPutRole1Request>,
+  output: __S(26880, __c840, 0) as any as S.Schema<SecurityPutRole1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54170,8 +54170,8 @@ export const securityPutRoleMapping: API.OperationMethod<
   SecurityPutRoleMappingError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26976, __c843, 0) as any as S.Schema<SecurityPutRoleMappingRequest>,
-  output: __S(27008, __c844, 0) as any as S.Schema<SecurityPutRoleMappingResponse>,
+  input: __S(26944, __c842, 0) as any as S.Schema<SecurityPutRoleMappingRequest>,
+  output: __S(26976, __c843, 0) as any as S.Schema<SecurityPutRoleMappingResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54188,8 +54188,8 @@ export const securityPutRoleMapping1: API.OperationMethod<
   SecurityPutRoleMapping1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27040, __c845, 0) as any as S.Schema<SecurityPutRoleMapping1Request>,
-  output: __S(27008, __c844, 0) as any as S.Schema<SecurityPutRoleMapping1Response>,
+  input: __S(27008, __c844, 0) as any as S.Schema<SecurityPutRoleMapping1Request>,
+  output: __S(26976, __c843, 0) as any as S.Schema<SecurityPutRoleMapping1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54206,8 +54206,8 @@ export const securityPutUser: API.OperationMethod<
   SecurityPutUserError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27136, __c848, 0) as any as S.Schema<SecurityPutUserRequest>,
-  output: __S(26816, __c838, 0) as any as S.Schema<SecurityPutUserResponse>,
+  input: __S(27104, __c847, 0) as any as S.Schema<SecurityPutUserRequest>,
+  output: __S(26784, __c837, 0) as any as S.Schema<SecurityPutUserResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54224,8 +54224,8 @@ export const securityPutUser1: API.OperationMethod<
   SecurityPutUser1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27168, __c849, 0) as any as S.Schema<SecurityPutUser1Request>,
-  output: __S(26816, __c838, 0) as any as S.Schema<SecurityPutUser1Response>,
+  input: __S(27136, __c848, 0) as any as S.Schema<SecurityPutUser1Request>,
+  output: __S(26784, __c837, 0) as any as S.Schema<SecurityPutUser1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54242,8 +54242,8 @@ export const securityPutUserManagedServiceAccount: API.OperationMethod<
   SecurityPutUserManagedServiceAccountError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27200, __c850, 0) as any as S.Schema<SecurityPutUserManagedServiceAccountRequest>,
-  output: __S(26816, __c838, 0) as any as S.Schema<SecurityPutUserManagedServiceAccountResponse>,
+  input: __S(27168, __c849, 0) as any as S.Schema<SecurityPutUserManagedServiceAccountRequest>,
+  output: __S(26784, __c837, 0) as any as S.Schema<SecurityPutUserManagedServiceAccountResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54260,8 +54260,8 @@ export const securityQueryApiKeys: API.OperationMethod<
   SecurityQueryApiKeysError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27232, __c851, 0) as any as S.Schema<SecurityQueryApiKeysRequest>,
-  output: __S(27269, __c852, 5) as any as S.Schema<SecurityQueryApiKeysResponse>,
+  input: __S(27200, __c850, 0) as any as S.Schema<SecurityQueryApiKeysRequest>,
+  output: __S(27237, __c851, 5) as any as S.Schema<SecurityQueryApiKeysResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54278,8 +54278,8 @@ export const securityQueryApiKeys1: API.OperationMethod<
   SecurityQueryApiKeys1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27328, __c854, 0) as any as S.Schema<SecurityQueryApiKeys1Request>,
-  output: __S(27269, __c852, 5) as any as S.Schema<SecurityQueryApiKeys1Response>,
+  input: __S(27296, __c853, 0) as any as S.Schema<SecurityQueryApiKeys1Request>,
+  output: __S(27237, __c851, 5) as any as S.Schema<SecurityQueryApiKeys1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54296,8 +54296,8 @@ export const securityQueryRole: API.OperationMethod<
   SecurityQueryRoleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27360, __c855, 0) as any as S.Schema<SecurityQueryRoleRequest>,
-  output: __S(27394, __c856, 2) as any as S.Schema<SecurityQueryRoleResponse>,
+  input: __S(27328, __c854, 0) as any as S.Schema<SecurityQueryRoleRequest>,
+  output: __S(27362, __c855, 2) as any as S.Schema<SecurityQueryRoleResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54314,8 +54314,8 @@ export const securityQueryRole1: API.OperationMethod<
   SecurityQueryRole1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27424, __c857, 0) as any as S.Schema<SecurityQueryRole1Request>,
-  output: __S(27394, __c856, 2) as any as S.Schema<SecurityQueryRole1Response>,
+  input: __S(27392, __c856, 0) as any as S.Schema<SecurityQueryRole1Request>,
+  output: __S(27362, __c855, 2) as any as S.Schema<SecurityQueryRole1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54332,8 +54332,8 @@ export const securityQueryUser: API.OperationMethod<
   SecurityQueryUserError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27456, __c858, 0) as any as S.Schema<SecurityQueryUserRequest>,
-  output: __S(27491, __c859, 3) as any as S.Schema<SecurityQueryUserResponse>,
+  input: __S(27424, __c857, 0) as any as S.Schema<SecurityQueryUserRequest>,
+  output: __S(27459, __c858, 3) as any as S.Schema<SecurityQueryUserResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54350,8 +54350,8 @@ export const securityQueryUser1: API.OperationMethod<
   SecurityQueryUser1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27520, __c860, 0) as any as S.Schema<SecurityQueryUser1Request>,
-  output: __S(27491, __c859, 3) as any as S.Schema<SecurityQueryUser1Response>,
+  input: __S(27488, __c859, 0) as any as S.Schema<SecurityQueryUser1Request>,
+  output: __S(27459, __c858, 3) as any as S.Schema<SecurityQueryUser1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54368,8 +54368,8 @@ export const securitySamlPrepareAuthentication: API.OperationMethod<
   SecuritySamlPrepareAuthenticationError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27552, __c861, 0) as any as S.Schema<SecuritySamlPrepareAuthenticationRequest>,
-  output: __S(27553, __c861, 1) as any as S.Schema<SecuritySamlPrepareAuthenticationResponse>,
+  input: __S(27520, __c860, 0) as any as S.Schema<SecuritySamlPrepareAuthenticationRequest>,
+  output: __S(27521, __c860, 1) as any as S.Schema<SecuritySamlPrepareAuthenticationResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54386,8 +54386,8 @@ export const securitySamlServiceProviderMetadata: API.OperationMethod<
   SecuritySamlServiceProviderMetadataError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27616, __c863, 0) as any as S.Schema<SecuritySamlServiceProviderMetadataRequest>,
-  output: __S(27617, __c863, 1) as any as S.Schema<SecuritySamlServiceProviderMetadataResponse>,
+  input: __S(27584, __c862, 0) as any as S.Schema<SecuritySamlServiceProviderMetadataRequest>,
+  output: __S(27585, __c862, 1) as any as S.Schema<SecuritySamlServiceProviderMetadataResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54404,8 +54404,8 @@ export const securitySuggestUserProfiles: API.OperationMethod<
   SecuritySuggestUserProfilesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27648, __c864, 0) as any as S.Schema<SecuritySuggestUserProfilesRequest>,
-  output: __S(27685, __c865, 5) as any as S.Schema<SecuritySuggestUserProfilesResponse>,
+  input: __S(27616, __c863, 0) as any as S.Schema<SecuritySuggestUserProfilesRequest>,
+  output: __S(27653, __c864, 5) as any as S.Schema<SecuritySuggestUserProfilesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54422,8 +54422,8 @@ export const securitySuggestUserProfiles1: API.OperationMethod<
   SecuritySuggestUserProfiles1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27712, __c866, 0) as any as S.Schema<SecuritySuggestUserProfiles1Request>,
-  output: __S(27685, __c865, 5) as any as S.Schema<SecuritySuggestUserProfiles1Response>,
+  input: __S(27680, __c865, 0) as any as S.Schema<SecuritySuggestUserProfiles1Request>,
+  output: __S(27653, __c864, 5) as any as S.Schema<SecuritySuggestUserProfiles1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54440,8 +54440,8 @@ export const securityUpdateApiKey: API.OperationMethod<
   SecurityUpdateApiKeyError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27744, __c867, 0) as any as S.Schema<SecurityUpdateApiKeyRequest>,
-  output: __S(27776, __c868, 0) as any as S.Schema<SecurityUpdateApiKeyResponse>,
+  input: __S(27712, __c866, 0) as any as S.Schema<SecurityUpdateApiKeyRequest>,
+  output: __S(27744, __c867, 0) as any as S.Schema<SecurityUpdateApiKeyResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54458,8 +54458,8 @@ export const securityUpdateCrossClusterApiKey: API.OperationMethod<
   SecurityUpdateCrossClusterApiKeyError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27808, __c869, 0) as any as S.Schema<SecurityUpdateCrossClusterApiKeyRequest>,
-  output: __S(27776, __c868, 0) as any as S.Schema<SecurityUpdateCrossClusterApiKeyResponse>,
+  input: __S(27776, __c868, 0) as any as S.Schema<SecurityUpdateCrossClusterApiKeyRequest>,
+  output: __S(27744, __c867, 0) as any as S.Schema<SecurityUpdateCrossClusterApiKeyResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54476,7 +54476,7 @@ export const securityUpdateSettings: API.OperationMethod<
   SecurityUpdateSettingsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27840, __c870, 0) as any as S.Schema<SecurityUpdateSettingsRequest>,
+  input: __S(27808, __c869, 0) as any as S.Schema<SecurityUpdateSettingsRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<SecurityUpdateSettingsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54494,7 +54494,7 @@ export const securityUpdateUserProfileData: API.OperationMethod<
   SecurityUpdateUserProfileDataError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27872, __c871, 0) as any as S.Schema<SecurityUpdateUserProfileDataRequest>,
+  input: __S(27840, __c870, 0) as any as S.Schema<SecurityUpdateUserProfileDataRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54512,7 +54512,7 @@ export const securityUpdateUserProfileData1: API.OperationMethod<
   SecurityUpdateUserProfileData1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27904, __c872, 0) as any as S.Schema<SecurityUpdateUserProfileData1Request>,
+  input: __S(27872, __c871, 0) as any as S.Schema<SecurityUpdateUserProfileData1Request>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54530,7 +54530,7 @@ export const slmDeleteLifecycle: API.OperationMethod<
   SlmDeleteLifecycleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27936, __c873, 0) as any as S.Schema<SlmDeleteLifecycleRequest>,
+  input: __S(27904, __c872, 0) as any as S.Schema<SlmDeleteLifecycleRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54548,8 +54548,8 @@ export const slmExecuteLifecycle: API.OperationMethod<
   SlmExecuteLifecycleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27968, __c874, 0) as any as S.Schema<SlmExecuteLifecycleRequest>,
-  output: __S(27969, __c874, 1) as any as S.Schema<SlmExecuteLifecycleResponse>,
+  input: __S(27936, __c873, 0) as any as S.Schema<SlmExecuteLifecycleRequest>,
+  output: __S(27937, __c873, 1) as any as S.Schema<SlmExecuteLifecycleResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54566,7 +54566,7 @@ export const slmExecuteRetention: API.OperationMethod<
   SlmExecuteRetentionError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28064, __c877, 0) as any as S.Schema<SlmExecuteRetentionRequest>,
+  input: __S(28032, __c876, 0) as any as S.Schema<SlmExecuteRetentionRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54584,8 +54584,8 @@ export const slmGetLifecycle: API.OperationMethod<
   SlmGetLifecycleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28096, __c878, 0) as any as S.Schema<SlmGetLifecycleRequest>,
-  output: __S(28133, __c879, 5) as any as S.Schema<SlmGetLifecycleResponse>,
+  input: __S(28064, __c877, 0) as any as S.Schema<SlmGetLifecycleRequest>,
+  output: __S(28101, __c878, 5) as any as S.Schema<SlmGetLifecycleResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54602,8 +54602,8 @@ export const slmGetLifecycle1: API.OperationMethod<
   SlmGetLifecycle1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28224, __c882, 0) as any as S.Schema<SlmGetLifecycle1Request>,
-  output: __S(28133, __c879, 5) as any as S.Schema<SlmGetLifecycle1Response>,
+  input: __S(28192, __c881, 0) as any as S.Schema<SlmGetLifecycle1Request>,
+  output: __S(28101, __c878, 5) as any as S.Schema<SlmGetLifecycle1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54620,8 +54620,8 @@ export const slmGetStats: API.OperationMethod<
   SlmGetStatsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28256, __c883, 0) as any as S.Schema<SlmGetStatsRequest>,
-  output: __S(28259, __c883, 3) as any as S.Schema<SlmGetStatsResponse>,
+  input: __S(28224, __c882, 0) as any as S.Schema<SlmGetStatsRequest>,
+  output: __S(28227, __c882, 3) as any as S.Schema<SlmGetStatsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54638,7 +54638,7 @@ export const slmGetStatus: API.OperationMethod<
   SlmGetStatusError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28288, __c884, 0) as any as S.Schema<SlmGetStatusRequest>,
+  input: __S(28256, __c883, 0) as any as S.Schema<SlmGetStatusRequest>,
   output: __S(5376, __c168, 0) as any as S.Schema<SlmGetStatusResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54656,7 +54656,7 @@ export const slmPutLifecycle: API.OperationMethod<
   SlmPutLifecycleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28320, __c885, 0) as any as S.Schema<SlmPutLifecycleRequest>,
+  input: __S(28288, __c884, 0) as any as S.Schema<SlmPutLifecycleRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54674,8 +54674,8 @@ export const snapshotCleanupRepository: API.OperationMethod<
   SnapshotCleanupRepositoryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28352, __c886, 0) as any as S.Schema<SnapshotCleanupRepositoryRequest>,
-  output: __S(28354, __c886, 2) as any as S.Schema<SnapshotCleanupRepositoryResponse>,
+  input: __S(28320, __c885, 0) as any as S.Schema<SnapshotCleanupRepositoryRequest>,
+  output: __S(28322, __c885, 2) as any as S.Schema<SnapshotCleanupRepositoryResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54692,7 +54692,7 @@ export const snapshotCreate1: API.OperationMethod<
   SnapshotCreate1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28384, __c887, 0) as any as S.Schema<SnapshotCreate1Request>,
+  input: __S(28352, __c886, 0) as any as S.Schema<SnapshotCreate1Request>,
   output: __S(1504, __c47, 0) as any as S.Schema<SnapshotCreate1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54710,7 +54710,7 @@ export const snapshotCreateRepository: API.OperationMethod<
   SnapshotCreateRepositoryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28416, __c888, 0) as any as S.Schema<SnapshotCreateRepositoryRequest>,
+  input: __S(28384, __c887, 0) as any as S.Schema<SnapshotCreateRepositoryRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54728,7 +54728,7 @@ export const snapshotCreateRepository1: API.OperationMethod<
   SnapshotCreateRepository1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28448, __c889, 0) as any as S.Schema<SnapshotCreateRepository1Request>,
+  input: __S(28416, __c888, 0) as any as S.Schema<SnapshotCreateRepository1Request>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54746,7 +54746,7 @@ export const snapshotDeleteRepository: API.OperationMethod<
   SnapshotDeleteRepositoryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28512, __c891, 0) as any as S.Schema<SnapshotDeleteRepositoryRequest>,
+  input: __S(28480, __c890, 0) as any as S.Schema<SnapshotDeleteRepositoryRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54764,8 +54764,8 @@ export const snapshotGetRepository: API.OperationMethod<
   SnapshotGetRepositoryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28544, __c892, 0) as any as S.Schema<SnapshotGetRepositoryRequest>,
-  output: __S(28577, __c893, 1) as any as S.Schema<SnapshotGetRepositoryResponse>,
+  input: __S(28512, __c891, 0) as any as S.Schema<SnapshotGetRepositoryRequest>,
+  output: __S(28545, __c892, 1) as any as S.Schema<SnapshotGetRepositoryResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54782,8 +54782,8 @@ export const snapshotGetRepository1: API.OperationMethod<
   SnapshotGetRepository1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28608, __c894, 0) as any as S.Schema<SnapshotGetRepository1Request>,
-  output: __S(28577, __c893, 1) as any as S.Schema<SnapshotGetRepository1Response>,
+  input: __S(28576, __c893, 0) as any as S.Schema<SnapshotGetRepository1Request>,
+  output: __S(28545, __c892, 1) as any as S.Schema<SnapshotGetRepository1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54800,8 +54800,8 @@ export const snapshotRepositoryAnalyze: API.OperationMethod<
   SnapshotRepositoryAnalyzeError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28640, __c895, 0) as any as S.Schema<SnapshotRepositoryAnalyzeRequest>,
-  output: __S(28647, __c895, 7) as any as S.Schema<SnapshotRepositoryAnalyzeResponse>,
+  input: __S(28608, __c894, 0) as any as S.Schema<SnapshotRepositoryAnalyzeRequest>,
+  output: __S(28615, __c894, 7) as any as S.Schema<SnapshotRepositoryAnalyzeResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54818,8 +54818,8 @@ export const snapshotStatus: API.OperationMethod<
   SnapshotStatusError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28672, __c896, 0) as any as S.Schema<SnapshotStatusRequest>,
-  output: __S(28714, __c897, 10) as any as S.Schema<SnapshotStatusResponse>,
+  input: __S(28640, __c895, 0) as any as S.Schema<SnapshotStatusRequest>,
+  output: __S(28682, __c896, 10) as any as S.Schema<SnapshotStatusResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54836,8 +54836,8 @@ export const snapshotStatus1: API.OperationMethod<
   SnapshotStatus1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28736, __c898, 0) as any as S.Schema<SnapshotStatus1Request>,
-  output: __S(28714, __c897, 10) as any as S.Schema<SnapshotStatus1Response>,
+  input: __S(28704, __c897, 0) as any as S.Schema<SnapshotStatus1Request>,
+  output: __S(28682, __c896, 10) as any as S.Schema<SnapshotStatus1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54854,8 +54854,8 @@ export const snapshotStatus2: API.OperationMethod<
   SnapshotStatus2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28768, __c899, 0) as any as S.Schema<SnapshotStatus2Request>,
-  output: __S(28714, __c897, 10) as any as S.Schema<SnapshotStatus2Response>,
+  input: __S(28736, __c898, 0) as any as S.Schema<SnapshotStatus2Request>,
+  output: __S(28682, __c896, 10) as any as S.Schema<SnapshotStatus2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54872,8 +54872,8 @@ export const snapshotVerifyRepository: API.OperationMethod<
   SnapshotVerifyRepositoryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28800, __c900, 0) as any as S.Schema<SnapshotVerifyRepositoryRequest>,
-  output: __S(28801, __c900, 1) as any as S.Schema<SnapshotVerifyRepositoryResponse>,
+  input: __S(28768, __c899, 0) as any as S.Schema<SnapshotVerifyRepositoryRequest>,
+  output: __S(28769, __c899, 1) as any as S.Schema<SnapshotVerifyRepositoryResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54890,8 +54890,8 @@ export const sqlClearCursor: API.OperationMethod<
   SqlClearCursorError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28832, __c901, 0) as any as S.Schema<SqlClearCursorRequest>,
-  output: __S(28833, __c901, 1) as any as S.Schema<SqlClearCursorResponse>,
+  input: __S(28800, __c900, 0) as any as S.Schema<SqlClearCursorRequest>,
+  output: __S(28801, __c900, 1) as any as S.Schema<SqlClearCursorResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54908,7 +54908,7 @@ export const sqlDeleteAsync: API.OperationMethod<
   SqlDeleteAsyncError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28864, __c902, 0) as any as S.Schema<SqlDeleteAsyncRequest>,
+  input: __S(28832, __c901, 0) as any as S.Schema<SqlDeleteAsyncRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -54926,8 +54926,8 @@ export const sqlGetAsync: API.OperationMethod<
   SqlGetAsyncError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28928, __c904, 0) as any as S.Schema<SqlGetAsyncRequest>,
-  output: __S(28929, __c904, 1) as any as S.Schema<SqlGetAsyncResponse>,
+  input: __S(28896, __c903, 0) as any as S.Schema<SqlGetAsyncRequest>,
+  output: __S(28897, __c903, 1) as any as S.Schema<SqlGetAsyncResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54944,8 +54944,8 @@ export const sqlGetAsyncStatus: API.OperationMethod<
   SqlGetAsyncStatusError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28992, __c906, 0) as any as S.Schema<SqlGetAsyncStatusRequest>,
-  output: __S(28993, __c906, 1) as any as S.Schema<SqlGetAsyncStatusResponse>,
+  input: __S(28960, __c905, 0) as any as S.Schema<SqlGetAsyncStatusRequest>,
+  output: __S(28961, __c905, 1) as any as S.Schema<SqlGetAsyncStatusResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54962,8 +54962,8 @@ export const sqlQuery: API.OperationMethod<
   SqlQueryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29024, __c907, 0) as any as S.Schema<SqlQueryRequest>,
-  output: __S(29056, __c908, 0) as any as S.Schema<SqlQueryResponse>,
+  input: __S(28992, __c906, 0) as any as S.Schema<SqlQueryRequest>,
+  output: __S(29024, __c907, 0) as any as S.Schema<SqlQueryResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54980,8 +54980,8 @@ export const sqlQuery1: API.OperationMethod<
   SqlQuery1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29088, __c909, 0) as any as S.Schema<SqlQuery1Request>,
-  output: __S(29056, __c908, 0) as any as S.Schema<SqlQuery1Response>,
+  input: __S(29056, __c908, 0) as any as S.Schema<SqlQuery1Request>,
+  output: __S(29024, __c907, 0) as any as S.Schema<SqlQuery1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -54998,8 +54998,8 @@ export const sqlTranslate: API.OperationMethod<
   SqlTranslateError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29120, __c910, 0) as any as S.Schema<SqlTranslateRequest>,
-  output: __S(29152, __c911, 0) as any as S.Schema<SqlTranslateResponse>,
+  input: __S(29088, __c909, 0) as any as S.Schema<SqlTranslateRequest>,
+  output: __S(29120, __c910, 0) as any as S.Schema<SqlTranslateResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55016,8 +55016,8 @@ export const sqlTranslate1: API.OperationMethod<
   SqlTranslate1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29184, __c912, 0) as any as S.Schema<SqlTranslate1Request>,
-  output: __S(29152, __c911, 0) as any as S.Schema<SqlTranslate1Response>,
+  input: __S(29152, __c911, 0) as any as S.Schema<SqlTranslate1Request>,
+  output: __S(29120, __c910, 0) as any as S.Schema<SqlTranslate1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55034,8 +55034,8 @@ export const sslCertificates: API.OperationMethod<
   SslCertificatesError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29216, __c913, 0) as any as S.Schema<SslCertificatesRequest>,
-  output: __S(29219, __c913, 3) as any as S.Schema<SslCertificatesResponse>,
+  input: __S(29184, __c912, 0) as any as S.Schema<SslCertificatesRequest>,
+  output: __S(29187, __c912, 3) as any as S.Schema<SslCertificatesResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55052,7 +55052,7 @@ export const startIlm: API.OperationMethod<
   StartIlmError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29248, __c914, 0) as any as S.Schema<StartIlmRequest>,
+  input: __S(29216, __c913, 0) as any as S.Schema<StartIlmRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55070,7 +55070,7 @@ export const startSlm: API.OperationMethod<
   StartSlmError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29280, __c915, 0) as any as S.Schema<StartSlmRequest>,
+  input: __S(29248, __c914, 0) as any as S.Schema<StartSlmRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55088,7 +55088,7 @@ export const startTransform: API.OperationMethod<
   StartTransformError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29312, __c916, 0) as any as S.Schema<StartTransformRequest>,
+  input: __S(29280, __c915, 0) as any as S.Schema<StartTransformRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55106,7 +55106,7 @@ export const startWatcher: API.OperationMethod<
   StartWatcherError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29376, __c918, 0) as any as S.Schema<StartWatcherRequest>,
+  input: __S(29344, __c917, 0) as any as S.Schema<StartWatcherRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55124,7 +55124,7 @@ export const stopEsqlAsyncQuery: API.OperationMethod<
   StopEsqlAsyncQueryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29408, __c919, 0) as any as S.Schema<StopEsqlAsyncQueryRequest>,
+  input: __S(29376, __c918, 0) as any as S.Schema<StopEsqlAsyncQueryRequest>,
   output: __S(2912, __c91, 0) as any as S.Schema<StopEsqlAsyncQueryResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55142,7 +55142,7 @@ export const stopIlm: API.OperationMethod<
   StopIlmError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29440, __c920, 0) as any as S.Schema<StopIlmRequest>,
+  input: __S(29408, __c919, 0) as any as S.Schema<StopIlmRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55160,7 +55160,7 @@ export const stopSlm: API.OperationMethod<
   StopSlmError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29472, __c921, 0) as any as S.Schema<StopSlmRequest>,
+  input: __S(29440, __c920, 0) as any as S.Schema<StopSlmRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55178,7 +55178,7 @@ export const stopTransform: API.OperationMethod<
   StopTransformError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29504, __c922, 0) as any as S.Schema<StopTransformRequest>,
+  input: __S(29472, __c921, 0) as any as S.Schema<StopTransformRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55196,7 +55196,7 @@ export const stopWatcher: API.OperationMethod<
   StopWatcherError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29536, __c923, 0) as any as S.Schema<StopWatcherRequest>,
+  input: __S(29504, __c922, 0) as any as S.Schema<StopWatcherRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55214,8 +55214,8 @@ export const termsEnum: API.OperationMethod<
   TermsEnumError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29568, __c924, 0) as any as S.Schema<TermsEnumRequest>,
-  output: __S(29600, __c925, 0) as any as S.Schema<TermsEnumResponse>,
+  input: __S(29536, __c923, 0) as any as S.Schema<TermsEnumRequest>,
+  output: __S(29568, __c924, 0) as any as S.Schema<TermsEnumResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55232,8 +55232,8 @@ export const termsEnum1: API.OperationMethod<
   TermsEnum1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29632, __c926, 0) as any as S.Schema<TermsEnum1Request>,
-  output: __S(29600, __c925, 0) as any as S.Schema<TermsEnum1Response>,
+  input: __S(29600, __c925, 0) as any as S.Schema<TermsEnum1Request>,
+  output: __S(29568, __c924, 0) as any as S.Schema<TermsEnum1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55250,8 +55250,8 @@ export const termvectors: API.OperationMethod<
   TermvectorsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29664, __c927, 0) as any as S.Schema<TermvectorsRequest>,
-  output: __S(29696, __c928, 0) as any as S.Schema<TermvectorsResponse>,
+  input: __S(29632, __c926, 0) as any as S.Schema<TermvectorsRequest>,
+  output: __S(29664, __c927, 0) as any as S.Schema<TermvectorsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55268,8 +55268,8 @@ export const termvectors1: API.OperationMethod<
   Termvectors1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29728, __c929, 0) as any as S.Schema<Termvectors1Request>,
-  output: __S(29696, __c928, 0) as any as S.Schema<Termvectors1Response>,
+  input: __S(29696, __c928, 0) as any as S.Schema<Termvectors1Request>,
+  output: __S(29664, __c927, 0) as any as S.Schema<Termvectors1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55286,8 +55286,8 @@ export const termvectors2: API.OperationMethod<
   Termvectors2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29792, __c931, 0) as any as S.Schema<Termvectors2Request>,
-  output: __S(29696, __c928, 0) as any as S.Schema<Termvectors2Response>,
+  input: __S(29760, __c930, 0) as any as S.Schema<Termvectors2Request>,
+  output: __S(29664, __c927, 0) as any as S.Schema<Termvectors2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55304,8 +55304,8 @@ export const termvectors3: API.OperationMethod<
   Termvectors3Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29824, __c932, 0) as any as S.Schema<Termvectors3Request>,
-  output: __S(29696, __c928, 0) as any as S.Schema<Termvectors3Response>,
+  input: __S(29792, __c931, 0) as any as S.Schema<Termvectors3Request>,
+  output: __S(29664, __c927, 0) as any as S.Schema<Termvectors3Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55322,8 +55322,8 @@ export const textStructureFindFieldStructure: API.OperationMethod<
   TextStructureFindFieldStructureError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29856, __c933, 0) as any as S.Schema<TextStructureFindFieldStructureRequest>,
-  output: __S(29888, __c934, 0) as any as S.Schema<TextStructureFindFieldStructureResponse>,
+  input: __S(29824, __c932, 0) as any as S.Schema<TextStructureFindFieldStructureRequest>,
+  output: __S(29856, __c933, 0) as any as S.Schema<TextStructureFindFieldStructureResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55340,8 +55340,8 @@ export const textStructureFindMessageStructure: API.OperationMethod<
   TextStructureFindMessageStructureError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29952, __c936, 0) as any as S.Schema<TextStructureFindMessageStructureRequest>,
-  output: __S(29888, __c934, 0) as any as S.Schema<TextStructureFindMessageStructureResponse>,
+  input: __S(29920, __c935, 0) as any as S.Schema<TextStructureFindMessageStructureRequest>,
+  output: __S(29856, __c933, 0) as any as S.Schema<TextStructureFindMessageStructureResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55358,8 +55358,8 @@ export const textStructureFindMessageStructure1: API.OperationMethod<
   TextStructureFindMessageStructure1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(29984, __c937, 0) as any as S.Schema<TextStructureFindMessageStructure1Request>,
-  output: __S(29888, __c934, 0) as any as S.Schema<TextStructureFindMessageStructure1Response>,
+  input: __S(29952, __c936, 0) as any as S.Schema<TextStructureFindMessageStructure1Request>,
+  output: __S(29856, __c933, 0) as any as S.Schema<TextStructureFindMessageStructure1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55376,8 +55376,8 @@ export const textStructureFindStructure: API.OperationMethod<
   TextStructureFindStructureError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30016, __c938, 0) as any as S.Schema<TextStructureFindStructureRequest>,
-  output: __S(30017, __c938, 1) as any as S.Schema<TextStructureFindStructureResponse>,
+  input: __S(29984, __c937, 0) as any as S.Schema<TextStructureFindStructureRequest>,
+  output: __S(29985, __c937, 1) as any as S.Schema<TextStructureFindStructureResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55394,8 +55394,8 @@ export const textStructureTestGrokPattern: API.OperationMethod<
   TextStructureTestGrokPatternError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30048, __c939, 0) as any as S.Schema<TextStructureTestGrokPatternRequest>,
-  output: __S(30085, __c940, 5) as any as S.Schema<TextStructureTestGrokPatternResponse>,
+  input: __S(30016, __c938, 0) as any as S.Schema<TextStructureTestGrokPatternRequest>,
+  output: __S(30053, __c939, 5) as any as S.Schema<TextStructureTestGrokPatternResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55412,8 +55412,8 @@ export const textStructureTestGrokPattern1: API.OperationMethod<
   TextStructureTestGrokPattern1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30112, __c941, 0) as any as S.Schema<TextStructureTestGrokPattern1Request>,
-  output: __S(30085, __c940, 5) as any as S.Schema<TextStructureTestGrokPattern1Response>,
+  input: __S(30080, __c940, 0) as any as S.Schema<TextStructureTestGrokPattern1Request>,
+  output: __S(30053, __c939, 5) as any as S.Schema<TextStructureTestGrokPattern1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55430,8 +55430,8 @@ export const transformGetNodeStats: API.OperationMethod<
   TransformGetNodeStatsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30144, __c942, 0) as any as S.Schema<TransformGetNodeStatsRequest>,
-  output: __S(30147, __c942, 3) as any as S.Schema<TransformGetNodeStatsTransformNodeFullStats>,
+  input: __S(30112, __c941, 0) as any as S.Schema<TransformGetNodeStatsRequest>,
+  output: __S(30115, __c941, 3) as any as S.Schema<TransformGetNodeStatsTransformNodeFullStats>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55448,8 +55448,8 @@ export const transformPreviewTransform: API.OperationMethod<
   TransformPreviewTransformError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30176, __c943, 0) as any as S.Schema<TransformPreviewTransformRequest>,
-  output: __S(30208, __c944, 0) as any as S.Schema<TransformPreviewTransformResponse>,
+  input: __S(30144, __c942, 0) as any as S.Schema<TransformPreviewTransformRequest>,
+  output: __S(30176, __c943, 0) as any as S.Schema<TransformPreviewTransformResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55466,8 +55466,8 @@ export const transformPreviewTransform1: API.OperationMethod<
   TransformPreviewTransform1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30368, __c949, 0) as any as S.Schema<TransformPreviewTransform1Request>,
-  output: __S(30208, __c944, 0) as any as S.Schema<TransformPreviewTransform1Response>,
+  input: __S(30336, __c948, 0) as any as S.Schema<TransformPreviewTransform1Request>,
+  output: __S(30176, __c943, 0) as any as S.Schema<TransformPreviewTransform1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55484,8 +55484,8 @@ export const transformPreviewTransform2: API.OperationMethod<
   TransformPreviewTransform2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30400, __c950, 0) as any as S.Schema<TransformPreviewTransform2Request>,
-  output: __S(30208, __c944, 0) as any as S.Schema<TransformPreviewTransform2Response>,
+  input: __S(30368, __c949, 0) as any as S.Schema<TransformPreviewTransform2Request>,
+  output: __S(30176, __c943, 0) as any as S.Schema<TransformPreviewTransform2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55502,8 +55502,8 @@ export const transformPreviewTransform3: API.OperationMethod<
   TransformPreviewTransform3Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30432, __c951, 0) as any as S.Schema<TransformPreviewTransform3Request>,
-  output: __S(30208, __c944, 0) as any as S.Schema<TransformPreviewTransform3Response>,
+  input: __S(30400, __c950, 0) as any as S.Schema<TransformPreviewTransform3Request>,
+  output: __S(30176, __c943, 0) as any as S.Schema<TransformPreviewTransform3Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55520,7 +55520,7 @@ export const transformScheduleNowTransform: API.OperationMethod<
   TransformScheduleNowTransformError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30464, __c952, 0) as any as S.Schema<TransformScheduleNowTransformRequest>,
+  input: __S(30432, __c951, 0) as any as S.Schema<TransformScheduleNowTransformRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55538,7 +55538,7 @@ export const transformSetUpgradeMode: API.OperationMethod<
   TransformSetUpgradeModeError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30496, __c953, 0) as any as S.Schema<TransformSetUpgradeModeRequest>,
+  input: __S(30464, __c952, 0) as any as S.Schema<TransformSetUpgradeModeRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55556,8 +55556,8 @@ export const transformUpgradeTransforms: API.OperationMethod<
   TransformUpgradeTransformsError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30528, __c954, 0) as any as S.Schema<TransformUpgradeTransformsRequest>,
-  output: __S(30529, __c954, 1) as any as S.Schema<TransformUpgradeTransformsResponse>,
+  input: __S(30496, __c953, 0) as any as S.Schema<TransformUpgradeTransformsRequest>,
+  output: __S(30497, __c953, 1) as any as S.Schema<TransformUpgradeTransformsResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55574,7 +55574,7 @@ export const unfollowCcr: API.OperationMethod<
   UnfollowCcrError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30560, __c955, 0) as any as S.Schema<UnfollowCcrRequest>,
+  input: __S(30528, __c954, 0) as any as S.Schema<UnfollowCcrRequest>,
   output: __S(6336, __c198, 0) as any as S.Schema<TypesAcknowledgedResponseBase>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55592,8 +55592,8 @@ export const update: API.OperationMethod<
   UpdateError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30592, __c956, 0) as any as S.Schema<UpdateRequest>,
-  output: __S(30593, __c956, 1) as any as S.Schema<UpdateResponse>,
+  input: __S(30560, __c955, 0) as any as S.Schema<UpdateRequest>,
+  output: __S(30561, __c955, 1) as any as S.Schema<UpdateResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55610,8 +55610,8 @@ export const updateByQuery: API.OperationMethod<
   UpdateByQueryError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30624, __c957, 0) as any as S.Schema<UpdateByQueryRequest>,
-  output: __S(30625, __c957, 1) as any as S.Schema<UpdateByQueryResponse>,
+  input: __S(30592, __c956, 0) as any as S.Schema<UpdateByQueryRequest>,
+  output: __S(30593, __c956, 1) as any as S.Schema<UpdateByQueryResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55628,8 +55628,8 @@ export const updateByQueryRethrottle: API.OperationMethod<
   UpdateByQueryRethrottleError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30656, __c958, 0) as any as S.Schema<UpdateByQueryRethrottleRequest>,
-  output: __S(30659, __c958, 3) as any as S.Schema<UpdateByQueryRethrottleResponse>,
+  input: __S(30624, __c957, 0) as any as S.Schema<UpdateByQueryRethrottleRequest>,
+  output: __S(30627, __c957, 3) as any as S.Schema<UpdateByQueryRethrottleResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55646,7 +55646,7 @@ export const updateInference: API.OperationMethod<
   UpdateInferenceError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30752, __c961, 0) as any as S.Schema<UpdateInferenceRequest>,
+  input: __S(30720, __c960, 0) as any as S.Schema<UpdateInferenceRequest>,
   output: __S(4202, __c131, 10) as any as S.Schema<UpdateInferenceResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
@@ -55664,8 +55664,8 @@ export const updateTransform: API.OperationMethod<
   UpdateTransformError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30784, __c962, 0) as any as S.Schema<UpdateTransformRequest>,
-  output: __S(30785, __c962, 1) as any as S.Schema<UpdateTransformResponse>,
+  input: __S(30752, __c961, 0) as any as S.Schema<UpdateTransformRequest>,
+  output: __S(30753, __c961, 1) as any as S.Schema<UpdateTransformResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55682,8 +55682,8 @@ export const watcherAckWatch1: API.OperationMethod<
   WatcherAckWatch1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30816, __c963, 0) as any as S.Schema<WatcherAckWatch1Request>,
-  output: __S(30912, __c966, 0) as any as S.Schema<WatcherAckWatch1Response>,
+  input: __S(30784, __c962, 0) as any as S.Schema<WatcherAckWatch1Request>,
+  output: __S(30880, __c965, 0) as any as S.Schema<WatcherAckWatch1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55700,8 +55700,8 @@ export const watcherAckWatch2: API.OperationMethod<
   WatcherAckWatch2Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30944, __c967, 0) as any as S.Schema<WatcherAckWatch2Request>,
-  output: __S(30912, __c966, 0) as any as S.Schema<WatcherAckWatch2Response>,
+  input: __S(30912, __c966, 0) as any as S.Schema<WatcherAckWatch2Request>,
+  output: __S(30880, __c965, 0) as any as S.Schema<WatcherAckWatch2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55718,8 +55718,8 @@ export const watcherAckWatch3: API.OperationMethod<
   WatcherAckWatch3Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(30976, __c968, 0) as any as S.Schema<WatcherAckWatch3Request>,
-  output: __S(30912, __c966, 0) as any as S.Schema<WatcherAckWatch3Response>,
+  input: __S(30944, __c967, 0) as any as S.Schema<WatcherAckWatch3Request>,
+  output: __S(30880, __c965, 0) as any as S.Schema<WatcherAckWatch3Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55736,8 +55736,8 @@ export const watcherActivateWatch: API.OperationMethod<
   WatcherActivateWatchError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31008, __c969, 0) as any as S.Schema<WatcherActivateWatchRequest>,
-  output: __S(31041, __c970, 1) as any as S.Schema<WatcherActivateWatchResponse>,
+  input: __S(30976, __c968, 0) as any as S.Schema<WatcherActivateWatchRequest>,
+  output: __S(31009, __c969, 1) as any as S.Schema<WatcherActivateWatchResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55754,8 +55754,8 @@ export const watcherActivateWatch1: API.OperationMethod<
   WatcherActivateWatch1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31072, __c971, 0) as any as S.Schema<WatcherActivateWatch1Request>,
-  output: __S(31041, __c970, 1) as any as S.Schema<WatcherActivateWatch1Response>,
+  input: __S(31040, __c970, 0) as any as S.Schema<WatcherActivateWatch1Request>,
+  output: __S(31009, __c969, 1) as any as S.Schema<WatcherActivateWatch1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55772,8 +55772,8 @@ export const watcherDeactivateWatch: API.OperationMethod<
   WatcherDeactivateWatchError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31104, __c972, 0) as any as S.Schema<WatcherDeactivateWatchRequest>,
-  output: __S(31041, __c970, 1) as any as S.Schema<WatcherDeactivateWatchResponse>,
+  input: __S(31072, __c971, 0) as any as S.Schema<WatcherDeactivateWatchRequest>,
+  output: __S(31009, __c969, 1) as any as S.Schema<WatcherDeactivateWatchResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55790,8 +55790,8 @@ export const watcherDeactivateWatch1: API.OperationMethod<
   WatcherDeactivateWatch1Error,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31136, __c973, 0) as any as S.Schema<WatcherDeactivateWatch1Request>,
-  output: __S(31041, __c970, 1) as any as S.Schema<WatcherDeactivateWatch1Response>,
+  input: __S(31104, __c972, 0) as any as S.Schema<WatcherDeactivateWatch1Request>,
+  output: __S(31009, __c969, 1) as any as S.Schema<WatcherDeactivateWatch1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55808,8 +55808,8 @@ export const watcherDeleteWatch: API.OperationMethod<
   WatcherDeleteWatchError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31168, __c974, 0) as any as S.Schema<WatcherDeleteWatchRequest>,
-  output: __S(31169, __c974, 1) as any as S.Schema<WatcherDeleteWatchResponse>,
+  input: __S(31136, __c973, 0) as any as S.Schema<WatcherDeleteWatchRequest>,
+  output: __S(31137, __c973, 1) as any as S.Schema<WatcherDeleteWatchResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55826,8 +55826,8 @@ export const watcherExecuteWatch: API.OperationMethod<
   WatcherExecuteWatchError,
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(31232, __c976, 0) as any as S.Schema<WatcherExecuteWatchRequest>,
-  output: __S(31290, __c977, 26) as any as S.Schema<WatcherExecuteWatchResponse>,
+  input: __S(31200, __c975, 0) as any as S.Schema<WatcherExecuteWatchRequest>,
+  output: __S(31257, __c976, 25) as any as S.Schema<WatcherExecuteWatchResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55845,7 +55845,7 @@ export const watcherExecuteWatch1: API.OperationMethod<
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(31392, __c981, 0) as any as S.Schema<WatcherExecuteWatch1Request>,
-  output: __S(31290, __c977, 26) as any as S.Schema<WatcherExecuteWatch1Response>,
+  output: __S(31257, __c976, 25) as any as S.Schema<WatcherExecuteWatch1Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55863,7 +55863,7 @@ export const watcherExecuteWatch2: API.OperationMethod<
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(31424, __c982, 0) as any as S.Schema<WatcherExecuteWatch2Request>,
-  output: __S(31290, __c977, 26) as any as S.Schema<WatcherExecuteWatch2Response>,
+  output: __S(31257, __c976, 25) as any as S.Schema<WatcherExecuteWatch2Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -55881,7 +55881,7 @@ export const watcherExecuteWatch3: API.OperationMethod<
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(31456, __c983, 0) as any as S.Schema<WatcherExecuteWatch3Request>,
-  output: __S(31290, __c977, 26) as any as S.Schema<WatcherExecuteWatch3Response>,
+  output: __S(31257, __c976, 25) as any as S.Schema<WatcherExecuteWatch3Response>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -56061,7 +56061,7 @@ export const watchWatcherAck: API.OperationMethod<
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(31904, __c997, 0) as any as S.Schema<WatchWatcherAckRequest>,
-  output: __S(30912, __c966, 0) as any as S.Schema<WatchWatcherAckResponse>,
+  output: __S(30880, __c965, 0) as any as S.Schema<WatchWatcherAckResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -56097,7 +56097,7 @@ export const xpackUsage: API.OperationMethod<
   ElasticsearchOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(31968, __c999, 0) as any as S.Schema<XpackUsageRequest>,
-  output: __S(32056, __c1001, 24) as any as S.Schema<XpackUsageResponse>,
+  output: __S(32055, __c1001, 23) as any as S.Schema<XpackUsageResponse>,
   errors: [],
   serviceErrors: ElasticsearchServiceErrors,
   protocol: ElasticsearchProtocol,
@@ -56230,7 +56230,7 @@ function __c10(j: number): any {
           source: S.optional(S.Unknown),
           id: S.optional(S.String),
           params: S.optional(__S(128, __c4, 0)),
-          lang: S.optional(S.Unknown),
+          lang: S.optional(S.String),
           options: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "TypesScript" });
@@ -56338,7 +56338,7 @@ function __c13(j: number): any {
           auto_generate_synonyms_phrase_query: S.optional(S.Boolean),
           default_operator: S.optional(S.String),
           fields: S.optional(__S(160, __c5, 0)),
-          flags: S.optional(S.Unknown),
+          flags: S.optional(S.String),
           fuzzy_max_expansions: S.optional(S.Number),
           fuzzy_prefix_length: S.optional(S.Number),
           fuzzy_transpositions: S.optional(S.Boolean),
@@ -56438,7 +56438,7 @@ function __c14(j: number): any {
         S.Struct({
           inference_id: S.optional(S.String),
           input: S.Unknown,
-          timeout: S.optional(S.Unknown),
+          timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "TypesEmbedding" });
     case 8:
@@ -56623,7 +56623,7 @@ function __c14(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.Unknown),
+          type: S.optional(S.String),
           boundary_chars: S.optional(S.String),
           boundary_max_scan: S.optional(S.Number),
           boundary_scanner: S.optional(S.String),
@@ -57499,7 +57499,7 @@ function __c25(j: number): any {
           format: S.optional(S.String),
           calendar_interval: S.optional(S.String),
           fixed_interval: S.optional(S.String),
-          offset: S.optional(S.Unknown),
+          offset: S.optional(S.String),
           time_zone: S.optional(S.String),
         }),
       ).annotate({ identifier: "TypesAggregationsCompositeDateHistogramAggregation" });
@@ -57632,7 +57632,7 @@ function __c26(j: number): any {
           buckets: S.optional(S.Number),
           field: S.optional(S.String),
           format: S.optional(S.String),
-          minimum_interval: S.optional(S.Unknown),
+          minimum_interval: S.optional(S.String),
           missing: S.optional(S.Unknown),
           offset: S.optional(S.String),
           params: S.optional(__S(128, __c4, 0)),
@@ -57757,12 +57757,12 @@ function __c26(j: number): any {
           extended_bounds: S.optional(__S(848, __c26, 16)),
           hard_bounds: S.optional(__S(848, __c26, 16)),
           field: S.optional(S.String),
-          fixed_interval: S.optional(S.Unknown),
+          fixed_interval: S.optional(S.String),
           format: S.optional(S.String),
-          interval: S.optional(S.Unknown),
+          interval: S.optional(S.String),
           min_doc_count: S.optional(S.Number),
           missing: S.optional(S.Unknown),
-          offset: S.optional(S.Unknown),
+          offset: S.optional(S.String),
           order: S.optional(S.Unknown),
           params: S.optional(__S(128, __c4, 0)),
           script: S.optional(__S(320, __c10, 0)),
@@ -58628,7 +58628,7 @@ function __c30(j: number): any {
         S.Struct({
           type: S.String,
           description: S.String,
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_nanos: S.Number,
           breakdown: __S(977, __c30, 17),
           debug: S.optional(__S(128, __c4, 0)),
@@ -58669,7 +58669,7 @@ function __c30(j: number): any {
         S.Struct({
           type: S.String,
           description: S.String,
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_nanos: S.Number,
           breakdown: __S(980, __c30, 20),
           debug: S.optional(__S(128, __c4, 0)),
@@ -58685,7 +58685,7 @@ function __c30(j: number): any {
         S.Struct({
           name: S.String,
           reason: S.String,
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_nanos: S.Number,
           children: S.optional(__S(984, __c30, 24)),
         }),
@@ -59040,7 +59040,7 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          keep_alive: S.optional(S.Unknown),
+          keep_alive: S.optional(S.String),
         }),
       ).annotate({ identifier: "GlobalSearchTypesPointInTimeReference" });
     case 21:
@@ -59158,7 +59158,7 @@ function __c36(j: number): any {
           _source: S.optional(S.Unknown.pipe(T.Query())),
           _source_excludes: S.optional(S.Unknown.pipe(T.Query())),
           _source_includes: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
           require_data_stream: S.optional(S.Boolean.pipe(T.Query())),
@@ -59302,7 +59302,7 @@ function __c41(j: number): any {
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
           require_data_stream: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
           version_type: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
@@ -59341,7 +59341,7 @@ function __c43(j: number): any {
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
           require_data_stream: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
           version_type: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
@@ -59355,8 +59355,8 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
           mappings: S.optional(__S(32865, __c1027, 1)),
@@ -59380,7 +59380,7 @@ function __c45(j: number): any {
         S.Struct({
           repository: S.String.pipe(T.Label()),
           snapshot: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown),
           feature_states: S.optional(__S(160, __c5, 0)),
@@ -59432,7 +59432,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data_streams: __S(160, __c5, 0),
-          duration: S.optional(S.Unknown),
+          duration: S.optional(S.String),
           duration_in_millis: S.optional(S.Number),
           end_time: S.optional(S.Unknown),
           end_time_in_millis: S.optional(S.Number),
@@ -59474,8 +59474,8 @@ function __c48(j: number): any {
         S.Struct({
           index_uuid: S.String.pipe(T.Label()),
           accept_data_loss: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_dangling/{index_uuid}", code: 200 })),
       ).annotate({ identifier: "DanglingIndicesDeleteDanglingIndexRequest" });
   }
@@ -59487,8 +59487,8 @@ function __c49(j: number): any {
         S.Struct({
           index_uuid: S.String.pipe(T.Label()),
           accept_data_loss: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_dangling/{index_uuid}", code: 200 })),
       ).annotate({ identifier: "DanglingIndicesImportDanglingIndexRequest" });
   }
@@ -59533,7 +59533,7 @@ function __c51(j: number): any {
           _source: S.optional(S.Unknown.pipe(T.Query())),
           _source_excludes: S.optional(S.Unknown.pipe(T.Query())),
           _source_includes: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
           require_data_stream: S.optional(S.Boolean.pipe(T.Query())),
@@ -59553,7 +59553,7 @@ function __c52(j: number): any {
           if_seq_no: S.optional(S.Number.pipe(T.Query())),
           refresh: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
           version_type: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
@@ -59584,15 +59584,15 @@ function __c53(j: number): any {
           requests_per_second: S.optional(S.Number.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
           q: S.optional(S.String.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           scroll_size: S.optional(S.Number.pipe(T.Query())),
-          search_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          search_timeout: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           slices: S.optional(S.Unknown.pipe(T.Query())),
           sort: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           stats: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Boolean.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
@@ -59613,9 +59613,9 @@ function __c53(j: number): any {
           slice_id: S.optional(S.Number),
           slices: S.optional(__S(1728, __c54, 0)),
           task: S.optional(S.String),
-          throttled: S.optional(S.Unknown),
+          throttled: S.optional(S.String),
           throttled_millis: S.optional(S.Number),
-          throttled_until: S.optional(S.Unknown),
+          throttled_until: S.optional(S.String),
           throttled_until_millis: S.optional(S.Number),
           timed_out: S.optional(S.Boolean),
           took: S.optional(S.Number),
@@ -59659,7 +59659,7 @@ function __c55(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          node_failures: S.optional(__S(30720, __c960, 0)),
+          node_failures: S.optional(__S(30688, __c959, 0)),
           task_failures: S.optional(__S(1825, __c57, 1)),
           nodes: S.optional(__S(1762, __c55, 2)),
           tasks: S.optional(S.Unknown),
@@ -59679,7 +59679,7 @@ function __c56(j: number): any {
           headers: __S(224, __c7, 0),
           id: S.Number,
           node: S.String,
-          running_time: S.optional(S.Unknown),
+          running_time: S.optional(S.String),
           running_time_in_nanos: S.Number,
           start_time_in_millis: S.Number,
           status: S.optional(S.Unknown),
@@ -59742,8 +59742,8 @@ function __c61(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/{index}", code: 200 })),
       ).annotate({ identifier: "DeleteIndexRequest" });
   }
@@ -59765,8 +59765,8 @@ function __c63(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_index_template/{name}", code: 200 })),
       ).annotate({ identifier: "DeleteIndexTemplateRequest" });
   }
@@ -59799,8 +59799,8 @@ function __c66(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_license", code: 200 })),
       ).annotate({ identifier: "DeleteLicenseRequest" });
   }
@@ -59811,8 +59811,8 @@ function __c67(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_scripts/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteScriptRequest" });
   }
@@ -59833,7 +59833,7 @@ function __c68(j: number): any {
           _source: S.optional(S.Unknown.pipe(T.Query())),
           _source_excludes: S.optional(S.Unknown.pipe(T.Query())),
           _source_includes: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
           require_data_stream: S.optional(S.Boolean.pipe(T.Query())),
@@ -59849,7 +59849,7 @@ function __c69(j: number): any {
         S.Struct({
           repository: S.String.pipe(T.Label()),
           snapshot: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_snapshot/{repository}/{snapshot}", code: 200 })),
       ).annotate({ identifier: "DeleteSnapshotRequest" });
@@ -59917,7 +59917,7 @@ function __c74(j: number): any {
           transform_id: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
           delete_dest_index: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_transform/{transform_id}", code: 200 })),
       ).annotate({ identifier: "DeleteTransformRequest" });
   }
@@ -59928,7 +59928,7 @@ function __c75(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_enrich/policy/{name}", code: 200 })),
       ).annotate({ identifier: "EnrichDeletePolicyRequest" });
   }
@@ -59939,7 +59939,7 @@ function __c76(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "PUT", uri: "/_enrich/policy/{name}/_execute", code: 200 })),
       ).annotate({ identifier: "EnrichExecutePolicyRequest" });
@@ -59965,7 +59965,7 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_enrich/policy/{name}", code: 200 })),
       ).annotate({ identifier: "EnrichGetPolicyRequest" });
   }
@@ -60010,7 +60010,7 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_enrich/policy", code: 200 })),
       ).annotate({ identifier: "EnrichGetPolicy1Request" });
   }
@@ -60021,7 +60021,7 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           geo_match: S.optional(__S(2528, __c79, 0)),
           match: S.optional(__S(2528, __c79, 0)),
           range: S.optional(__S(2528, __c79, 0)),
@@ -60034,7 +60034,7 @@ function __c82(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_enrich/_stats", code: 200 })),
       ).annotate({ identifier: "EnrichStatsRequest" });
     case 1:
@@ -60099,7 +60099,7 @@ function __c83(j: number): any {
           _source: S.optional(S.Unknown.pipe(T.Query())),
           _source_excludes: S.optional(S.Unknown.pipe(T.Query())),
           _source_includes: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
           require_data_stream: S.optional(S.Boolean.pipe(T.Query())),
@@ -60141,9 +60141,9 @@ function __c85(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ccs_minimize_roundtrips: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
           keep_on_completion: S.optional(S.Boolean.pipe(T.Query())),
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
           query: S.String,
           case_sensitive: S.optional(S.Boolean),
           event_category_field: S.optional(S.String),
@@ -60231,8 +60231,8 @@ function __c87(j: number): any {
           tables: S.optional(__S(2822, __c88, 6)),
           include_ccs_metadata: S.optional(S.Boolean),
           include_execution_metadata: S.optional(S.Boolean),
-          wait_for_completion_timeout: S.optional(S.Unknown),
-          keep_alive: S.optional(S.Unknown),
+          wait_for_completion_timeout: S.optional(S.String),
+          keep_alive: S.optional(S.String),
           keep_on_completion: S.optional(S.Boolean),
           settings: S.optional(__S(2823, __c88, 7)),
         }).pipe(T.Http({ method: "POST", uri: "/_query/async", code: 200 })),
@@ -60272,6 +60272,7 @@ function __c88(j: number): any {
           wildcards_match_views: S.optional(S.Boolean),
           wildcards_match_datasets: S.optional(S.Boolean),
           exemplars: S.optional(S.Unknown),
+          param_any_value: S.optional(S.String),
         }),
       ).annotate({ identifier: "EsqlTypesEsqlQuerySettings" });
   }
@@ -60279,7 +60280,7 @@ function __c88(j: number): any {
 function __c89(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(30272, __c946, 0));
+      return S.Array(__S(30240, __c945, 0));
   }
 }
 function __c90(j: number): any {
@@ -60543,7 +60544,7 @@ function __c102(j: number): any {
           description: S.optional(S.String),
           start_time_in_millis: S.optional(S.Number),
           start_time: S.optional(S.String),
-          running_time: S.optional(S.Unknown),
+          running_time: S.optional(S.String),
           running_time_in_nanos: S.optional(S.Number),
           cancelled: S.optional(S.Boolean),
           status: S.optional(__S(3297, __c103, 1)),
@@ -60572,9 +60573,9 @@ function __c103(j: number): any {
           noops: S.Number,
           requests_per_second: S.Number,
           retries: __S(3296, __c103, 0),
-          throttled: S.optional(S.Unknown),
+          throttled: S.optional(S.String),
           throttled_millis: S.Number,
-          throttled_until: S.optional(S.Unknown),
+          throttled_until: S.optional(S.String),
           throttled_until_millis: S.Number,
           total: S.Number,
           updated: S.optional(S.Number),
@@ -60736,7 +60737,7 @@ function __c111(j: number): any {
           wait_for_advance: S.optional(S.Boolean.pipe(T.Query())),
           wait_for_index: S.optional(S.Boolean.pipe(T.Query())),
           checkpoints: S.optional(__S(672, __c21, 0).pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_fleet/global_checkpoints", code: 200 })),
       ).annotate({ identifier: "FleetGlobalCheckpointsRequest" });
     case 1:
@@ -60778,7 +60779,7 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           data_stream_name: S.optional(S.String),
           leader_index: S.String,
@@ -60786,12 +60787,12 @@ function __c114(j: number): any {
           max_outstanding_write_requests: S.optional(S.Number),
           max_read_request_operation_count: S.optional(S.Number),
           max_read_request_size: S.optional(S.Unknown),
-          max_retry_delay: S.optional(S.Unknown),
+          max_retry_delay: S.optional(S.String),
           max_write_buffer_count: S.optional(S.Number),
           max_write_buffer_size: S.optional(S.Unknown),
           max_write_request_operation_count: S.optional(S.Number),
           max_write_request_size: S.optional(S.Unknown),
-          read_poll_timeout: S.optional(S.Unknown),
+          read_poll_timeout: S.optional(S.String),
           remote_cluster: S.String,
           settings: S.optional(__S(32776, __c1024, 8)),
         }).pipe(T.Http({ method: "PUT", uri: "/{index}/_ccr/follow", code: 200 })),
@@ -60812,7 +60813,7 @@ function __c115(j: number): any {
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_ccr/pause_follow", code: 200 })),
       ).annotate({ identifier: "FollowCcrPauseRequest" });
   }
@@ -60860,8 +60861,8 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_eql/search/{id}", code: 200 })),
       ).annotate({ identifier: "GetEqlRequest" });
   }
@@ -60874,7 +60875,7 @@ function __c118(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -60913,8 +60914,8 @@ function __c120(j: number): any {
           id: S.String.pipe(T.Label()),
           drop_null_columns: S.optional(S.Boolean.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_query/async/{id}", code: 200 })),
       ).annotate({ identifier: "GetEsqlAsyncQueryRequest" });
   }
@@ -60924,7 +60925,7 @@ function __c121(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_features", code: 200 })),
       ).annotate({ identifier: "GetFeaturesRequest" });
     case 1:
@@ -60956,7 +60957,7 @@ function __c122(j: number): any {
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           features: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}", code: 200 })),
       ).annotate({ identifier: "GetIndexRequest" });
@@ -60994,7 +60995,7 @@ function __c125(j: number): any {
         S.Struct({
           local: S.optional(S.Boolean.pipe(T.Query())),
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           include_managed_fields: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_index_template", code: 200 })),
@@ -61069,7 +61070,7 @@ function __c128(j: number): any {
           name: S.String.pipe(T.Label()),
           local: S.optional(S.Boolean.pipe(T.Query())),
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           include_managed_fields: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_index_template/{name}", code: 200 })),
@@ -61228,7 +61229,7 @@ function __c133(j: number): any {
         S.Struct({
           task_id: S.String.pipe(T.Label()),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_reindex/{task_id}", code: 200 })),
       ).annotate({ identifier: "GetReindexRequest" });
     case 1:
@@ -61239,7 +61240,7 @@ function __c133(j: number): any {
           description: S.optional(S.String),
           start_time_in_millis: S.Number,
           start_time: S.optional(S.String),
-          running_time: S.optional(S.Unknown),
+          running_time: S.optional(S.String),
           running_time_in_nanos: S.Number,
           cancelled: S.Boolean,
           status: S.optional(__S(3297, __c103, 1)),
@@ -61255,7 +61256,7 @@ function __c134(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_scripts/{id}", code: 200 })),
       ).annotate({ identifier: "GetScriptRequest" });
     case 1:
@@ -61273,7 +61274,7 @@ function __c135(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lang: S.Unknown,
+          lang: S.String,
           options: S.optional(__S(224, __c7, 0)),
           source: S.Unknown,
         }),
@@ -61322,7 +61323,7 @@ function __c137(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -61342,7 +61343,7 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contexts: __S(160, __c5, 0),
-          language: S.Unknown,
+          language: S.String,
         }),
       ).annotate({ identifier: "GlobalGetScriptLanguagesLanguageContext" });
     case 2:
@@ -61369,7 +61370,7 @@ function __c139(j: number): any {
           index_details: S.optional(S.Boolean.pipe(T.Query())),
           index_names: S.optional(S.Boolean.pipe(T.Query())),
           include_repository: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           size: S.optional(S.Number.pipe(T.Query())),
@@ -61518,7 +61519,7 @@ function __c146(j: number): any {
           create_time_string: S.optional(S.Unknown),
           description: S.optional(S.String),
           dest: __S(4770, __c149, 2),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           id: S.String,
           latest: S.optional(__S(4771, __c149, 3)),
           pivot: S.optional(__S(4774, __c149, 6)),
@@ -61612,7 +61613,7 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           field: S.String,
-          max_age: S.Unknown,
+          max_age: S.String,
         }),
       ).annotate({ identifier: "TransformTypesRetentionPolicy" });
     case 8:
@@ -61646,7 +61647,7 @@ function __c149(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          delay: S.optional(S.Unknown),
+          delay: S.optional(S.String),
           field: S.String,
         }),
       ).annotate({ identifier: "TransformTypesTimeSync" });
@@ -61681,7 +61682,7 @@ function __c151(j: number): any {
           basic: S.optional(S.Boolean.pipe(T.Query())),
           from: S.optional(S.Number.pipe(T.Query())),
           size: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_transform/{transform_id}/_stats", code: 200 })),
       ).annotate({ identifier: "GetTransformStatsRequest" });
     case 1:
@@ -61803,7 +61804,7 @@ function __c153(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           connections: S.optional(__S(4932, __c154, 4)),
           controls: S.optional(__S(4934, __c154, 6)),
           query: S.optional(__S(545, __c17, 1)),
@@ -61856,7 +61857,7 @@ function __c154(j: number): any {
         S.Struct({
           sample_diversity: S.optional(__S(4933, __c154, 5)),
           sample_size: S.optional(S.Number),
-          timeout: S.optional(S.Unknown),
+          timeout: S.optional(S.String),
           use_significance: S.Boolean,
         }),
       ).annotate({ identifier: "GraphTypesExploreControls" });
@@ -61902,7 +61903,7 @@ function __c155(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -61947,7 +61948,7 @@ function __c157(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           connections: S.optional(__S(4932, __c154, 4)),
           controls: S.optional(__S(4934, __c154, 6)),
           query: S.optional(__S(545, __c17, 1)),
@@ -61961,7 +61962,7 @@ function __c158(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           verbose: S.optional(S.Boolean.pipe(T.Query())),
           size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_health_report", code: 200 })),
@@ -62313,7 +62314,7 @@ function __c161(j: number): any {
       return S.suspend(() =>
         S.Struct({
           feature: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           verbose: S.optional(S.Boolean.pipe(T.Query())),
           size: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_health_report/{feature}", code: 200 })),
@@ -62326,8 +62327,8 @@ function __c162(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policy: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ilm/policy/{policy}", code: 200 })),
       ).annotate({ identifier: "IlmDeleteLifecycleRequest" });
   }
@@ -62341,7 +62342,7 @@ function __c163(j: number): any {
           only_errors: S.optional(S.Boolean.pipe(T.Query())),
           only_managed: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_ilm/explain", code: 200 })),
       ).annotate({ identifier: "IlmExplainLifecycleRequest" });
     case 1:
@@ -62360,8 +62361,8 @@ function __c164(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policy: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ilm/policy/{policy}", code: 200 })),
       ).annotate({ identifier: "IlmGetLifecycleRequest" });
   }
@@ -62388,7 +62389,7 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fixed_interval: S.String,
-          wait_timeout: S.optional(S.Unknown),
+          wait_timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "IlmTypesDownsampleAction" });
     case 3:
@@ -62409,12 +62410,12 @@ function __c165(j: number): any {
         S.Struct({
           max_size: S.optional(S.Unknown),
           max_primary_shard_size: S.optional(S.Unknown),
-          max_age: S.optional(S.Unknown),
+          max_age: S.optional(S.String),
           max_docs: S.optional(S.Number),
           max_primary_shard_docs: S.optional(S.Number),
           min_size: S.optional(S.Unknown),
           min_primary_shard_size: S.optional(S.Unknown),
-          min_age: S.optional(S.Unknown),
+          min_age: S.optional(S.String),
           min_docs: S.optional(S.Number),
           min_primary_shard_docs: S.optional(S.Number),
         }),
@@ -62432,7 +62433,7 @@ function __c165(j: number): any {
           force_merge_index: S.optional(S.Boolean),
           force_merge_on_clone: S.optional(S.Boolean),
           total_shards_per_node: S.optional(S.Number),
-          replicate_for: S.optional(S.Unknown),
+          replicate_for: S.optional(S.String),
         }),
       ).annotate({ identifier: "IlmTypesSearchableSnapshotAction" });
     case 8:
@@ -62471,7 +62472,7 @@ function __c165(j: number): any {
       return S.suspend(() =>
         S.Struct({
           actions: S.optional(__S(5290, __c165, 10)),
-          min_age: S.optional(S.Unknown),
+          min_age: S.optional(S.String),
         }),
       ).annotate({ identifier: "IlmTypesPhase" });
     case 12:
@@ -62512,8 +62513,8 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ilm/policy", code: 200 })),
       ).annotate({ identifier: "IlmGetLifecycle1Request" });
   }
@@ -62542,7 +62543,7 @@ function __c169(j: number): any {
       return S.suspend(() =>
         S.Struct({
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           legacy_template_to_delete: S.optional(S.String),
           node_attribute: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_ilm/migrate_to_data_tiers", code: 200 })),
@@ -62590,7 +62591,7 @@ function __c171(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -62606,8 +62607,8 @@ function __c172(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policy: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "PUT", uri: "/_ilm/policy/{policy}", code: 200 })),
       ).annotate({ identifier: "IlmPutLifecycleRequest" });
   }
@@ -62639,8 +62640,8 @@ function __c174(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "PUT", uri: "/{index}/_block/{block}", code: 200 })),
       ).annotate({ identifier: "IndicesAddBlockRequest" });
     case 1:
@@ -62862,7 +62863,7 @@ function __c183(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -62903,8 +62904,8 @@ function __c185(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           target: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
           settings: S.optional(__S(128, __c4, 0)),
@@ -62921,8 +62922,8 @@ function __c186(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_close", code: 200 })),
       ).annotate({ identifier: "IndicesCloseRequest" });
@@ -62959,8 +62960,8 @@ function __c187(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "PUT", uri: "/_data_stream/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesCreateDataStreamRequest" });
   }
@@ -63048,8 +63049,8 @@ function __c193(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/{index}/_alias/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesDeleteAliasRequest" });
   }
@@ -63072,8 +63073,8 @@ function __c195(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/{index}/_aliases/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesDeleteAlias1Request" });
   }
@@ -63085,8 +63086,8 @@ function __c196(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_data_stream/{name}/_lifecycle", code: 200 })),
       ).annotate({ identifier: "IndicesDeleteDataLifecycleRequest" });
   }
@@ -63120,7 +63121,7 @@ function __c199(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -63142,7 +63143,7 @@ function __c200(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_data_stream/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesDeleteDataStreamRequest" });
@@ -63155,8 +63156,8 @@ function __c201(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_data_stream/{name}/_options", code: 200 })),
       ).annotate({ identifier: "IndicesDeleteDataStreamOptionsRequest" });
   }
@@ -63181,7 +63182,7 @@ function __c203(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_lifecycle/explain", code: 200 })),
       ).annotate({ identifier: "IndicesExplainDataLifecycleRequest" });
     case 1:
@@ -63190,11 +63191,11 @@ function __c203(j: number): any {
           index: S.String,
           managed_by_lifecycle: S.Boolean,
           index_creation_date_millis: S.optional(S.Number),
-          time_since_index_creation: S.optional(S.Unknown),
+          time_since_index_creation: S.optional(S.String),
           rollover_date_millis: S.optional(S.Number),
-          time_since_rollover: S.optional(S.Unknown),
+          time_since_rollover: S.optional(S.String),
           lifecycle: S.optional(__S(32545, __c1017, 1)),
-          generation_time: S.optional(S.Unknown),
+          generation_time: S.optional(S.String),
           error: S.optional(S.String),
           frozen_transition_status: S.optional(S.String),
           tail_merge_date_millis: S.optional(S.Number),
@@ -63309,7 +63310,7 @@ function __c210(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_alias", code: 200 })),
       ).annotate({ identifier: "IndicesGetAliasRequest" });
   }
@@ -63338,7 +63339,7 @@ function __c212(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -63379,7 +63380,7 @@ function __c214(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_alias/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesGetAlias1Request" });
   }
@@ -63394,7 +63395,7 @@ function __c215(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_alias/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesGetAlias2Request" });
   }
@@ -63408,7 +63409,7 @@ function __c216(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_alias", code: 200 })),
       ).annotate({ identifier: "IndicesGetAlias3Request" });
   }
@@ -63421,7 +63422,7 @@ function __c217(j: number): any {
           name: S.String.pipe(T.Label()),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_data_stream/{name}/_lifecycle", code: 200 })),
       ).annotate({ identifier: "IndicesGetDataLifecycleRequest" });
     case 1:
@@ -63484,7 +63485,7 @@ function __c219(j: number): any {
         S.Struct({
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           verbose: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_data_stream", code: 200 })),
       ).annotate({ identifier: "IndicesGetDataStreamRequest" });
@@ -63567,7 +63568,7 @@ function __c222(j: number): any {
           name: S.String.pipe(T.Label()),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           verbose: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_data_stream/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesGetDataStream1Request" });
@@ -63579,7 +63580,7 @@ function __c223(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_data_stream/{name}/_mappings", code: 200 })),
       ).annotate({ identifier: "IndicesGetDataStreamMappingsRequest" });
     case 1:
@@ -63607,7 +63608,7 @@ function __c224(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_data_stream/{name}/_options", code: 200 })),
       ).annotate({ identifier: "IndicesGetDataStreamOptionsRequest" });
     case 1:
@@ -63633,7 +63634,7 @@ function __c225(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_data_stream/{name}/_settings", code: 200 })),
       ).annotate({ identifier: "IndicesGetDataStreamSettingsRequest" });
     case 1:
@@ -63663,7 +63664,7 @@ function __c226(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -63736,7 +63737,7 @@ function __c230(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_mapping", code: 200 })),
       ).annotate({ identifier: "IndicesGetMappingRequest" });
   }
@@ -63768,7 +63769,7 @@ function __c232(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_mapping", code: 200 })),
       ).annotate({ identifier: "IndicesGetMapping1Request" });
   }
@@ -63828,7 +63829,7 @@ function __c234(j: number): any {
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_settings", code: 200 })),
       ).annotate({ identifier: "IndicesGetSettingsRequest" });
   }
@@ -63845,7 +63846,7 @@ function __c235(j: number): any {
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_settings", code: 200 })),
       ).annotate({ identifier: "IndicesGetSettings1Request" });
   }
@@ -63863,7 +63864,7 @@ function __c236(j: number): any {
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_settings/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesGetSettings2Request" });
   }
@@ -63880,7 +63881,7 @@ function __c237(j: number): any {
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_settings/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesGetSettings3Request" });
   }
@@ -63946,8 +63947,8 @@ function __c242(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_data_stream/_migrate/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesMigrateToDataStreamRequest" });
   }
@@ -63988,8 +63989,8 @@ function __c244(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_open", code: 200 })),
       ).annotate({ identifier: "IndicesOpenRequest" });
@@ -64008,7 +64009,7 @@ function __c245(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_data_stream/_promote/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesPromoteDataStreamRequest" });
   }
@@ -64020,8 +64021,8 @@ function __c246(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(__S(545, __c17, 1)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -64038,8 +64039,8 @@ function __c247(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(__S(545, __c17, 1)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -64056,8 +64057,8 @@ function __c248(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(__S(545, __c17, 1)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -64074,8 +64075,8 @@ function __c249(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(__S(545, __c17, 1)),
           index_routing: S.optional(S.String),
           is_write_index: S.optional(S.Boolean),
@@ -64092,8 +64093,8 @@ function __c250(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           data_retention: S.optional(S.String),
           downsampling: S.optional(__S(32897, __c1028, 1)),
           downsampling_method: S.optional(S.String),
@@ -64109,8 +64110,8 @@ function __c251(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           all_field: S.optional(__S(32864, __c1027, 0)),
           date_detection: S.optional(S.Boolean),
           dynamic: S.optional(S.String),
@@ -64173,8 +64174,8 @@ function __c253(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           failure_store: S.optional(__S(32577, __c1018, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/_data_stream/{name}/_options", code: 200 })),
       ).annotate({ identifier: "IndicesPutDataStreamOptionsRequest" });
@@ -64187,8 +64188,8 @@ function __c254(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           index: S.optional(__S(32776, __c1024, 8)),
           mode: S.optional(S.String),
           routing_path: S.optional(S.Unknown),
@@ -64205,7 +64206,7 @@ function __c254(j: number): any {
           auto_expand_replicas: S.optional(S.String),
           merge: S.optional(__S(32740, __c1023, 4)),
           search: S.optional(__S(32745, __c1023, 9)),
-          refresh_interval: S.optional(S.Unknown),
+          refresh_interval: S.optional(S.String),
           max_result_window: S.optional(S.Unknown),
           max_inner_result_window: S.optional(S.Number),
           max_rescore_window: S.optional(S.Number),
@@ -64221,7 +64222,7 @@ function __c254(j: number): any {
           max_regex_length: S.optional(S.Number),
           routing: S.optional(__S(32710, __c1022, 6)),
           unassigned: S.optional(__S(32750, __c1023, 14)),
-          gc_deletes: S.optional(S.Unknown),
+          gc_deletes: S.optional(S.String),
           default_pipeline: S.optional(S.String),
           final_pipeline: S.optional(S.String),
           lifecycle: S.optional(__S(32752, __c1023, 16)),
@@ -64296,8 +64297,8 @@ function __c255(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           write_index_only: S.optional(S.Boolean.pipe(T.Query())),
           date_detection: S.optional(S.Boolean),
           dynamic: S.optional(S.String),
@@ -64323,8 +64324,8 @@ function __c256(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           write_index_only: S.optional(S.Boolean.pipe(T.Query())),
           date_detection: S.optional(S.Boolean),
           dynamic: S.optional(S.String),
@@ -64350,10 +64351,10 @@ function __c257(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           preserve_existing: S.optional(S.Boolean.pipe(T.Query())),
           reopen: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           index: S.optional(__S(32776, __c1024, 8)),
           mode: S.optional(S.String),
           routing_path: S.optional(S.Unknown),
@@ -64370,7 +64371,7 @@ function __c257(j: number): any {
           auto_expand_replicas: S.optional(S.String),
           merge: S.optional(__S(32740, __c1023, 4)),
           search: S.optional(__S(32745, __c1023, 9)),
-          refresh_interval: S.optional(S.Unknown),
+          refresh_interval: S.optional(S.String),
           max_result_window: S.optional(S.Unknown),
           max_inner_result_window: S.optional(S.Number),
           max_rescore_window: S.optional(S.Number),
@@ -64386,7 +64387,7 @@ function __c257(j: number): any {
           max_regex_length: S.optional(S.Number),
           routing: S.optional(__S(32710, __c1022, 6)),
           unassigned: S.optional(__S(32750, __c1023, 14)),
-          gc_deletes: S.optional(S.Unknown),
+          gc_deletes: S.optional(S.String),
           default_pipeline: S.optional(S.String),
           final_pipeline: S.optional(S.String),
           lifecycle: S.optional(__S(32752, __c1023, 16)),
@@ -64426,10 +64427,10 @@ function __c258(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           preserve_existing: S.optional(S.Boolean.pipe(T.Query())),
           reopen: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           mode: S.optional(S.String),
           routing_path: S.optional(S.Unknown),
           soft_deletes: S.optional(__S(32737, __c1023, 1)),
@@ -64445,7 +64446,7 @@ function __c258(j: number): any {
           auto_expand_replicas: S.optional(S.String),
           merge: S.optional(__S(32740, __c1023, 4)),
           search: S.optional(__S(32745, __c1023, 9)),
-          refresh_interval: S.optional(S.Unknown),
+          refresh_interval: S.optional(S.String),
           max_result_window: S.optional(S.Unknown),
           max_inner_result_window: S.optional(S.Number),
           max_rescore_window: S.optional(S.Number),
@@ -64461,7 +64462,7 @@ function __c258(j: number): any {
           max_regex_length: S.optional(S.Number),
           routing: S.optional(__S(32710, __c1022, 6)),
           unassigned: S.optional(__S(32750, __c1023, 14)),
-          gc_deletes: S.optional(S.Unknown),
+          gc_deletes: S.optional(S.String),
           default_pipeline: S.optional(S.String),
           final_pipeline: S.optional(S.String),
           lifecycle: S.optional(__S(32752, __c1023, 16)),
@@ -64547,11 +64548,11 @@ function __c260(j: number): any {
           bytes: S.optional(__S(8320, __c260, 0)),
           files: __S(8323, __c260, 3),
           size: __S(8320, __c260, 0),
-          source_throttle_time: S.optional(S.Unknown),
+          source_throttle_time: S.optional(S.String),
           source_throttle_time_in_millis: S.Number,
-          target_throttle_time: S.optional(S.Unknown),
+          target_throttle_time: S.optional(S.String),
           target_throttle_time_in_millis: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "IndicesRecoveryRecoveryIndexStatus" });
@@ -64575,9 +64576,9 @@ function __c260(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          check_index_time: S.optional(S.Unknown),
+          check_index_time: S.optional(S.String),
           check_index_time_in_millis: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "IndicesRecoveryRecoveryStartStatus" });
@@ -64588,7 +64589,7 @@ function __c260(j: number): any {
           recovered: S.Number,
           total: S.Number,
           total_on_start: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "IndicesRecoveryTranslogStatus" });
@@ -64610,7 +64611,7 @@ function __c260(j: number): any {
           stop_time: S.optional(S.Unknown),
           stop_time_in_millis: S.optional(S.Number),
           target: __S(8325, __c260, 5),
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
           translog: __S(8327, __c260, 7),
           type: S.String,
@@ -64741,8 +64742,8 @@ function __c268(j: number): any {
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/{index}/_block/{block}", code: 200 })),
       ).annotate({ identifier: "IndicesRemoveBlockRequest" });
     case 1:
@@ -64773,7 +64774,7 @@ function __c269(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_throttled: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_resolve/cluster", code: 200 })),
       ).annotate({ identifier: "IndicesResolveClusterRequest" });
   }
@@ -64817,7 +64818,7 @@ function __c271(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_throttled: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_resolve/cluster/{name}", code: 200 })),
       ).annotate({ identifier: "IndicesResolveCluster1Request" });
   }
@@ -64875,6 +64876,7 @@ function __c273(j: number): any {
           indices: __S(8737, __c273, 1),
           aliases: __S(8739, __c273, 3),
           data_streams: __S(8741, __c273, 5),
+          skipped_clusters: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "IndicesResolveIndexResponse" });
   }
@@ -64900,8 +64902,8 @@ function __c275(j: number): any {
         S.Struct({
           alias: S.String.pipe(T.Label()),
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           lazy: S.optional(S.Boolean.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
@@ -64917,8 +64919,8 @@ function __c276(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          min_age: S.optional(S.Unknown),
-          max_age: S.optional(S.Unknown),
+          min_age: S.optional(S.String),
+          max_age: S.optional(S.String),
           max_age_millis: S.optional(S.Number),
           min_docs: S.optional(S.Number),
           max_docs: S.optional(S.Number),
@@ -64962,8 +64964,8 @@ function __c278(j: number): any {
           alias: S.String.pipe(T.Label()),
           new_index: S.String.pipe(T.Label()),
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           lazy: S.optional(S.Boolean.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
@@ -65118,8 +65120,8 @@ function __c286(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           target: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
           settings: S.optional(__S(128, __c4, 0)),
@@ -65146,8 +65148,8 @@ function __c288(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           target: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
           settings: S.optional(__S(128, __c4, 0)),
@@ -65173,7 +65175,7 @@ function __c289(j: number): any {
           name: S.String.pipe(T.Label()),
           create: S.optional(S.Boolean.pipe(T.Query())),
           cause: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           index_patterns: S.Unknown,
           composed_of: __S(160, __c5, 0),
@@ -65230,7 +65232,7 @@ function __c291(j: number): any {
         S.Struct({
           create: S.optional(S.Boolean.pipe(T.Query())),
           cause: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           allow_auto_create: S.optional(S.Boolean),
           index_patterns: S.optional(S.Unknown),
@@ -65266,7 +65268,7 @@ function __c293(j: number): any {
           name: S.String.pipe(T.Label()),
           create: S.optional(S.Boolean.pipe(T.Query())),
           cause: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           allow_auto_create: S.optional(S.Boolean),
           index_patterns: S.optional(S.Unknown),
@@ -65289,8 +65291,8 @@ function __c294(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           target: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
           settings: S.optional(__S(128, __c4, 0)),
@@ -65343,8 +65345,8 @@ function __c297(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           target: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
           settings: S.optional(__S(128, __c4, 0)),
@@ -65433,9 +65435,9 @@ function __c300(j: number): any {
         S.Struct({
           periodic: S.Number,
           total: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
-          total_time_excluding_waiting: S.optional(S.Unknown),
+          total_time_excluding_waiting: S.optional(S.String),
           total_time_excluding_waiting_on_lock_in_millis: S.Number,
         }),
       ).annotate({ identifier: "TypesFlushStats" });
@@ -65443,13 +65445,13 @@ function __c300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           current: S.Number,
-          exists_time: S.optional(S.Unknown),
+          exists_time: S.optional(S.String),
           exists_time_in_millis: S.Number,
           exists_total: S.Number,
-          missing_time: S.optional(S.Unknown),
+          missing_time: S.optional(S.String),
           missing_time_in_millis: S.Number,
           missing_total: S.Number,
-          getTime: S.optional(S.Unknown),
+          getTime: S.optional(S.String),
           time_in_millis: S.Number,
           total: S.Number,
         }),
@@ -65464,14 +65466,14 @@ function __c300(j: number): any {
         S.Struct({
           index_current: S.Number,
           delete_current: S.Number,
-          delete_time: S.optional(S.Unknown),
+          delete_time: S.optional(S.String),
           delete_time_in_millis: S.Number,
           delete_total: S.Number,
           is_throttled: S.Boolean,
           noop_update_total: S.Number,
-          throttle_time: S.optional(S.Unknown),
+          throttle_time: S.optional(S.String),
           throttle_time_in_millis: S.Number,
-          index_time: S.optional(S.Unknown),
+          index_time: S.optional(S.String),
           index_time_in_millis: S.Number,
           index_total: S.Number,
           index_failed: S.Number,
@@ -65495,11 +65497,11 @@ function __c300(j: number): any {
           total_docs: S.Number,
           total_size: S.optional(S.String),
           total_size_in_bytes: S.Number,
-          total_stopped_time: S.optional(S.Unknown),
+          total_stopped_time: S.optional(S.String),
           total_stopped_time_in_millis: S.Number,
-          total_throttled_time: S.optional(S.Unknown),
+          total_throttled_time: S.optional(S.String),
           total_throttled_time_in_millis: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "TypesMergesStats" });
@@ -65512,7 +65514,7 @@ function __c300(j: number): any {
           current_as_target_queued: S.optional(S.Number),
           current_from_store: S.optional(S.Number),
           current_from_store_queued: S.optional(S.Number),
-          throttle_time: S.optional(S.Unknown),
+          throttle_time: S.optional(S.String),
           throttle_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "TypesRecoveryStats" });
@@ -65520,11 +65522,11 @@ function __c300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           external_total: S.Number,
-          external_total_time: S.optional(S.Unknown),
+          external_total_time: S.optional(S.String),
           external_total_time_in_millis: S.Number,
           listeners: S.Number,
           total: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "TypesRefreshStats" });
@@ -65547,22 +65549,22 @@ function __c300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fetch_current: S.Number,
-          fetch_time: S.optional(S.Unknown),
+          fetch_time: S.optional(S.String),
           fetch_time_in_millis: S.Number,
           fetch_total: S.Number,
           fetch_failure: S.Number,
           open_contexts: S.optional(S.Number),
           query_current: S.Number,
-          query_time: S.optional(S.Unknown),
+          query_time: S.optional(S.String),
           query_time_in_millis: S.Number,
           query_total: S.Number,
           query_failure: S.Number,
           scroll_current: S.Number,
-          scroll_time: S.optional(S.Unknown),
+          scroll_time: S.optional(S.String),
           scroll_time_in_millis: S.Number,
           scroll_total: S.Number,
           suggest_current: S.Number,
-          suggest_time: S.optional(S.Unknown),
+          suggest_time: S.optional(S.String),
           suggest_time_in_millis: S.Number,
           suggest_total: S.Number,
           recent_search_load: S.optional(S.Number),
@@ -65586,7 +65588,7 @@ function __c300(j: number): any {
         S.Struct({
           current: S.Number,
           total: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "TypesWarmerStats" });
@@ -65594,11 +65596,11 @@ function __c300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total_operations: S.Number,
-          total_time: S.optional(S.Unknown),
+          total_time: S.optional(S.String),
           total_time_in_millis: S.Number,
           total_size: S.optional(S.Unknown),
           total_size_in_bytes: S.Number,
-          avg_time: S.optional(S.Unknown),
+          avg_time: S.optional(S.String),
           avg_time_in_millis: S.Number,
           avg_size: S.optional(S.Unknown),
           avg_size_in_bytes: S.Number,
@@ -65790,7 +65792,6 @@ function __c304(j: number): any {
           is_write_index: S.optional(S.Boolean),
           routing: S.optional(S.String),
           search_routing: S.optional(S.String),
-          must_exist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesUpdateAliasesAddAction" });
     case 1:
@@ -65808,7 +65809,6 @@ function __c304(j: number): any {
         S.Struct({
           index: S.optional(S.String),
           indices: S.optional(S.Unknown),
-          must_exist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IndicesUpdateAliasesRemoveIndexAction" });
     case 3:
@@ -65824,8 +65824,8 @@ function __c304(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           actions: S.optional(__S(9732, __c304, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/_aliases", code: 200 })),
       ).annotate({ identifier: "IndicesUpdateAliasesRequest" });
@@ -65999,7 +65999,7 @@ function __c311(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           messages: __S(9989, __c312, 5),
           model: S.optional(S.String),
           max_completion_tokens: S.optional(S.Number),
@@ -66136,7 +66136,7 @@ function __c312(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          ttl: S.optional(S.Unknown),
+          ttl: S.optional(S.String),
         }),
       ).annotate({ identifier: "InferenceTypesCacheControl" });
     case 8:
@@ -66165,7 +66165,7 @@ function __c313(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           messages: __S(9989, __c312, 5),
           model: S.optional(S.String),
           max_completion_tokens: S.optional(S.Number),
@@ -66193,7 +66193,7 @@ function __c314(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           input: S.Unknown,
           task_settings: S.optional(S.Unknown),
         }).pipe(
@@ -66322,7 +66322,7 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String),
           input: S.Unknown,
           input_type: S.optional(S.String),
@@ -66438,7 +66438,7 @@ function __c329(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String),
           input: S.Unknown,
           input_type: S.optional(S.String),
@@ -66456,7 +66456,7 @@ function __c330(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: S.Unknown,
@@ -66474,7 +66474,7 @@ function __c331(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           ai21_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           service: S.String,
           service_settings: __S(10688, __c334, 0),
         }).pipe(
@@ -66544,7 +66544,7 @@ function __c335(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           alibabacloud_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(10720, __c335, 0),
@@ -66586,7 +66586,7 @@ function __c336(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           amazonbedrock_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(10752, __c336, 0),
@@ -66635,7 +66635,7 @@ function __c337(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           amazonsagemaker_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(10784, __c337, 0),
@@ -66666,7 +66666,7 @@ function __c338(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           anthropic_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           service: S.String,
           service_settings: __S(10848, __c339, 0),
           task_settings: S.optional(__S(10816, __c338, 0)),
@@ -66721,7 +66721,7 @@ function __c340(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           azureaistudio_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(10880, __c340, 0),
@@ -66758,7 +66758,7 @@ function __c341(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           azureopenai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(10912, __c341, 0),
@@ -66810,7 +66810,7 @@ function __c343(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           cohere_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(10976, __c343, 0),
@@ -66831,9 +66831,9 @@ function __c344(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
           return_intermediate_results: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_async_search/{id}", code: 200 })),
       ).annotate({ identifier: "AsyncSearchGetRequest" });
@@ -66889,7 +66889,7 @@ function __c348(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           contextualai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           service: S.String,
           service_settings: __S(10848, __c339, 0),
           task_settings: S.optional(__S(11136, __c348, 0)),
@@ -66974,7 +66974,7 @@ function __c350(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           deepseek_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           service: S.String,
           service_settings: __S(11200, __c350, 0),
         }).pipe(
@@ -67020,7 +67020,7 @@ function __c351(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           elasticsearch_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11233, __c351, 1),
@@ -67053,7 +67053,7 @@ function __c352(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           fireworksai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11264, __c352, 0),
@@ -67075,7 +67075,7 @@ function __c353(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           googleaistudio_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(10848, __c339, 0),
@@ -67126,7 +67126,7 @@ function __c354(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           googlevertexai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11328, __c354, 0),
@@ -67148,7 +67148,7 @@ function __c355(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           groq_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           service: S.String,
           service_settings: __S(10688, __c334, 0),
         }).pipe(
@@ -67173,7 +67173,7 @@ function __c356(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           huggingface_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11392, __c356, 0),
@@ -67227,7 +67227,7 @@ function __c358(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           jinaai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11456, __c358, 0),
@@ -67251,7 +67251,7 @@ function __c359(j: number): any {
           health: S.optional(S.String.pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
           pri: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
@@ -67469,7 +67469,7 @@ function __c361(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           llama_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11552, __c361, 0),
@@ -67495,7 +67495,7 @@ function __c362(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           mistral_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11584, __c362, 0),
@@ -67534,7 +67534,7 @@ function __c363(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           nvidia_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11616, __c363, 0),
@@ -67572,7 +67572,7 @@ function __c364(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           openai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11648, __c364, 0),
@@ -67605,7 +67605,7 @@ function __c365(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           openshiftai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11680, __c365, 0),
@@ -67656,7 +67656,7 @@ function __c367(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           voyageai_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11744, __c367, 0),
@@ -67689,7 +67689,7 @@ function __c368(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           watsonx_inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: __S(11776, __c368, 0),
@@ -67709,7 +67709,7 @@ function __c369(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           query: S.Unknown,
           input: S.Unknown,
           return_documents: S.optional(S.Boolean),
@@ -67731,7 +67731,7 @@ function __c370(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           input: S.Unknown,
           task_settings: S.optional(S.Unknown),
         }).pipe(
@@ -67756,7 +67756,7 @@ function __c371(j: number): any {
           health: S.optional(S.String.pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
           pri: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
@@ -67774,7 +67774,7 @@ function __c372(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           input: S.Unknown,
           task_settings: S.optional(S.Unknown),
         }).pipe(
@@ -67793,7 +67793,7 @@ function __c373(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           input: S.Unknown,
           input_type: S.optional(S.String),
           task_settings: S.optional(S.Unknown),
@@ -67818,7 +67818,7 @@ function __c374(j: number): any {
         S.Struct({
           task_type: S.String.pipe(T.Label()),
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: S.Unknown,
@@ -67871,8 +67871,8 @@ function __c376(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ingest/geoip/database/{id}", code: 200 })),
       ).annotate({ identifier: "IngestDeleteGeoipDatabaseRequest" });
   }
@@ -67883,8 +67883,8 @@ function __c377(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ingest/ip_location/database/{id}", code: 200 })),
       ).annotate({ identifier: "IngestDeleteIpLocationDatabaseRequest" });
   }
@@ -67895,8 +67895,8 @@ function __c378(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ingest/pipeline/{id}", code: 200 })),
       ).annotate({ identifier: "IngestDeletePipelineRequest" });
   }
@@ -68003,7 +68003,7 @@ function __c384(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -68095,7 +68095,7 @@ function __c389(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           summary: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ingest/pipeline", code: 200 })),
       ).annotate({ identifier: "IngestGetPipelineRequest" });
@@ -68633,7 +68633,7 @@ function __c392(j: number): any {
           on_failure: S.optional(__S(12512, __c391, 0)),
           tag: S.optional(S.String),
           id: S.optional(S.String),
-          lang: S.optional(S.Unknown),
+          lang: S.optional(S.String),
           params: S.optional(__S(128, __c4, 0)),
           source: S.optional(S.Unknown),
         }),
@@ -68808,7 +68808,7 @@ function __c394(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           summary: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ingest/pipeline/{id}", code: 200 })),
       ).annotate({ identifier: "IngestGetPipeline1Request" });
@@ -68834,8 +68834,8 @@ function __c396(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           name: S.String,
           maxmind: __S(12224, __c382, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/_ingest/geoip/database/{id}", code: 200 })),
@@ -68848,8 +68848,8 @@ function __c397(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           name: S.String,
           maxmind: S.optional(__S(12224, __c382, 0)),
           ipinfo: S.optional(S.Unknown),
@@ -68863,8 +68863,8 @@ function __c398(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           if_version: S.optional(S.Number.pipe(T.Query())),
           _meta: S.optional(__S(128, __c4, 0)),
           description: S.optional(S.String),
@@ -69095,8 +69095,8 @@ function __c409(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acknowledge: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           license: S.optional(__S(13120, __c410, 0)),
           licenses: S.optional(__S(13121, __c410, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/_license", code: 200 })),
@@ -69145,8 +69145,8 @@ function __c411(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acknowledge: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_license/start_basic", code: 200 })),
       ).annotate({ identifier: "LicensePostStartBasicRequest" });
     case 1:
@@ -69170,7 +69170,7 @@ function __c412(j: number): any {
         S.Struct({
           acknowledge: S.optional(S.Boolean.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_license/start_trial", code: 200 })),
       ).annotate({ identifier: "LicensePostStartTrialRequest" });
     case 1:
@@ -69198,7 +69198,7 @@ function __c413(j: number): any {
           pipeline: S.optional(S.String.pipe(T.Query())),
           refresh: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
           version_type: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
@@ -69222,7 +69222,7 @@ function __c414(j: number): any {
           pipeline: S.optional(S.String.pipe(T.Query())),
           refresh: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
           version_type: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
@@ -69263,7 +69263,7 @@ function __c416(j: number): any {
           pipeline: S.optional(S.String.pipe(T.Query())),
           refresh: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
           version_type: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
@@ -69288,7 +69288,7 @@ function __c417(j: number): any {
           description: S.optional(S.String),
           start_time_in_millis: S.Number,
           start_time: S.optional(S.String),
-          running_time: S.optional(S.Unknown),
+          running_time: S.optional(S.String),
           running_time_in_nanos: S.Number,
           cancelled: S.Boolean,
           status: S.optional(__S(3297, __c103, 1)),
@@ -69301,7 +69301,7 @@ function __c417(j: number): any {
         S.Struct({
           reindex: __S(13346, __c417, 2),
           task_failures: S.optional(__S(1825, __c57, 1)),
-          node_failures: S.optional(__S(30720, __c960, 0)),
+          node_failures: S.optional(__S(30688, __c959, 0)),
         }),
       ).annotate({ identifier: "ListReindexResponse" });
   }
@@ -69732,7 +69732,7 @@ function __c441(j: number): any {
           job_id: S.String.pipe(T.Label()),
           allow_no_match: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/_ml/anomaly_detectors/{job_id}/_close", code: 200 }),
         ),
@@ -69837,7 +69837,7 @@ function __c448(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ml/data_frame/analytics/{id}", code: 200 })),
       ).annotate({ identifier: "MlDeleteDataFrameAnalyticsRequest" });
   }
@@ -69849,7 +69849,7 @@ function __c449(j: number): any {
         S.Struct({
           job_id: S.String.pipe(T.Label()),
           requests_per_second: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ml/_delete_expired_data/{job_id}", code: 200 })),
       ).annotate({ identifier: "MlDeleteExpiredDataRequest" });
   }
@@ -69870,7 +69870,7 @@ function __c451(j: number): any {
       return S.suspend(() =>
         S.Struct({
           requests_per_second: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ml/_delete_expired_data", code: 200 })),
       ).annotate({ identifier: "MlDeleteExpiredData1Request" });
   }
@@ -69892,7 +69892,7 @@ function __c453(j: number): any {
         S.Struct({
           job_id: S.String.pipe(T.Label()),
           allow_no_forecasts: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/_ml/anomaly_detectors/{job_id}/_forecast", code: 200 }),
         ),
@@ -69907,7 +69907,7 @@ function __c454(j: number): any {
           job_id: S.String.pipe(T.Label()),
           forecast_id: S.String.pipe(T.Label()),
           allow_no_forecasts: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -70061,7 +70061,7 @@ function __c459(j: number): any {
         S.Struct({
           model_id: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ml/trained_models/{model_id}", code: 200 })),
       ).annotate({ identifier: "MlDeleteTrainedModelRequest" });
   }
@@ -70129,14 +70129,14 @@ function __c462(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bucket_span: S.optional(S.Unknown),
+          bucket_span: S.optional(S.String),
           categorization_analyzer: S.optional(S.Unknown),
           categorization_field_name: S.optional(S.String),
           categorization_filters: S.optional(__S(160, __c5, 0)),
           detectors: __S(14785, __c462, 1),
           influencers: S.optional(__S(160, __c5, 0)),
-          latency: S.optional(S.Unknown),
-          model_prune_window: S.optional(S.Unknown),
+          latency: S.optional(S.String),
+          model_prune_window: S.optional(S.String),
           multivariate_by_fields: S.optional(S.Boolean),
           per_partition_categorization: S.optional(__S(14822, __c463, 6)),
           summary_count_field_name: S.optional(S.String),
@@ -70673,8 +70673,8 @@ function __c473(j: number): any {
       return S.suspend(() =>
         S.Struct({
           job_id: S.String.pipe(T.Label()),
-          duration: S.optional(S.Unknown.pipe(T.Query())),
-          expires_in: S.optional(S.Unknown.pipe(T.Query())),
+          duration: S.optional(S.String.pipe(T.Query())),
+          expires_in: S.optional(S.String.pipe(T.Query())),
           max_model_memory: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/_ml/anomaly_detectors/{job_id}/_forecast", code: 200 }),
@@ -71042,7 +71042,7 @@ function __c490(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_async_search/status/{id}", code: 200 })),
       ).annotate({ identifier: "AsyncSearchStatusRequest" });
     case 1:
@@ -71209,13 +71209,13 @@ function __c498(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          time_span: S.optional(S.Unknown),
+          time_span: S.optional(S.String),
         }),
       ).annotate({ identifier: "MlTypesChunkingConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          check_window: S.optional(S.Unknown),
+          check_window: S.optional(S.String),
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "MlTypesDelayedDataCheckConfig" });
@@ -71243,13 +71243,13 @@ function __c500(j: number): any {
           authorization: S.optional(__S(4736, __c148, 0)),
           chunking_config: S.optional(__S(15936, __c498, 0)),
           datafeed_id: S.String,
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           indices: __S(160, __c5, 0),
           indexes: S.optional(__S(160, __c5, 0)),
           job_id: S.String,
           max_empty_searches: S.optional(S.Number),
           query: __S(545, __c17, 1),
-          query_delay: S.optional(S.Unknown),
+          query_delay: S.optional(S.String),
           script_fields: S.optional(__S(480, __c15, 0)),
           scroll_size: S.optional(S.Number),
           delayed_data_check_config: __S(15937, __c498, 1),
@@ -71306,9 +71306,9 @@ function __c503(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          end: S.optional(S.Unknown),
+          end: S.optional(S.String),
           end_ms: S.Number,
-          start: S.optional(S.Unknown),
+          start: S.optional(S.String),
           start_ms: S.Number,
         }),
       ).annotate({ identifier: "MlTypesRunningStateSearchInterval" });
@@ -71732,7 +71732,7 @@ function __c520(j: number): any {
           allow_lazy_open: S.Boolean,
           analysis_config: __S(14786, __c462, 2),
           analysis_limits: S.optional(__S(16672, __c521, 0)),
-          background_persist_interval: S.optional(S.Unknown),
+          background_persist_interval: S.optional(S.String),
           blocked: S.optional(__S(16640, __c520, 0)),
           create_time: S.optional(S.Unknown),
           custom_settings: S.optional(S.Unknown),
@@ -71952,8 +71952,8 @@ function __c528(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ml/memory/_stats", code: 200 })),
       ).annotate({ identifier: "MlGetMemoryStatsRequest" });
   }
@@ -72028,7 +72028,7 @@ function __c530(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -72063,8 +72063,8 @@ function __c531(j: number): any {
       return S.suspend(() =>
         S.Struct({
           node_id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ml/memory/{node_id}/_stats", code: 200 })),
       ).annotate({ identifier: "MlGetMemoryStats1Request" });
   }
@@ -72259,7 +72259,7 @@ function __c540(j: number): any {
         S.Struct({
           job_id: S.String.pipe(T.Label()),
           allow_no_match: S.optional(S.Boolean.pipe(T.Query())),
-          bucket_span: S.optional(S.Unknown.pipe(T.Query())),
+          bucket_span: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.Unknown.pipe(T.Query())),
           exclude_interim: S.optional(S.Boolean.pipe(T.Query())),
           overall_score: S.optional(S.Number.pipe(T.Query())),
@@ -72316,7 +72316,7 @@ function __c542(j: number): any {
         S.Struct({
           job_id: S.String.pipe(T.Label()),
           allow_no_match: S.optional(S.Boolean.pipe(T.Query())),
-          bucket_span: S.optional(S.Unknown.pipe(T.Query())),
+          bucket_span: S.optional(S.String.pipe(T.Query())),
           end: S.optional(S.Unknown.pipe(T.Query())),
           exclude_interim: S.optional(S.Boolean.pipe(T.Query())),
           overall_score: S.optional(S.Number.pipe(T.Query())),
@@ -72430,6 +72430,7 @@ function __c544(j: number): any {
           initial_record_score: S.Number,
           is_interim: S.Boolean,
           job_id: S.String,
+          multi_bucket_impact: S.optional(S.Number),
           over_field_name: S.optional(S.String),
           over_field_value: S.optional(S.String),
           partition_field_name: S.optional(S.String),
@@ -72486,7 +72487,7 @@ function __c546(j: number): any {
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -73146,7 +73147,7 @@ function __c555(j: number): any {
       return S.suspend(() =>
         S.Struct({
           model_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           docs: __S(17764, __c555, 4),
           inference_config: S.optional(__S(17771, __c555, 11)),
         }).pipe(
@@ -73267,7 +73268,7 @@ function __c558(j: number): any {
       return S.suspend(() =>
         S.Struct({
           job_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/_ml/anomaly_detectors/{job_id}/_open", code: 200 }),
         ),
@@ -73320,7 +73321,7 @@ function __c561(j: number): any {
           allow_lazy_open: S.optional(S.Boolean),
           analysis_config: __S(14786, __c462, 2),
           analysis_limits: S.optional(__S(16672, __c521, 0)),
-          background_persist_interval: S.optional(S.Unknown),
+          background_persist_interval: S.optional(S.String),
           custom_settings: S.optional(S.Unknown),
           daily_model_snapshot_retention_after_days: S.optional(S.Number),
           data_description: __S(16673, __c521, 1),
@@ -73350,14 +73351,14 @@ function __c562(j: number): any {
           chunking_config: S.optional(__S(15936, __c498, 0)),
           datafeed_id: S.optional(S.String),
           delayed_data_check_config: S.optional(__S(15937, __c498, 1)),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           indices: S.optional(S.Unknown),
           indices_options: S.optional(__S(15968, __c499, 0)),
           job_id: S.optional(S.String),
           max_empty_searches: S.optional(S.Number),
           max_consecutive_extraction_failures: S.optional(S.Number),
           query: S.optional(__S(545, __c17, 1)),
-          query_delay: S.optional(S.Unknown),
+          query_delay: S.optional(S.String),
           runtime_mappings: S.optional(__S(1061, __c33, 5)),
           script_fields: S.optional(__S(480, __c15, 0)),
           scroll_size: S.optional(S.Number),
@@ -73389,7 +73390,7 @@ function __c564(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -73546,14 +73547,14 @@ function __c574(j: number): any {
           aggregations: S.optional(__S(910, __c28, 14)),
           chunking_config: S.optional(__S(15936, __c498, 0)),
           delayed_data_check_config: S.optional(__S(15937, __c498, 1)),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           indices: S.optional(S.Unknown),
           indices_options: S.optional(__S(15968, __c499, 0)),
           job_id: S.optional(S.String),
           max_empty_searches: S.optional(S.Number),
           max_consecutive_extraction_failures: S.optional(S.Number),
           query: S.optional(__S(545, __c17, 1)),
-          query_delay: S.optional(S.Unknown),
+          query_delay: S.optional(S.String),
           runtime_mappings: S.optional(__S(1061, __c33, 5)),
           script_fields: S.optional(__S(480, __c15, 0)),
           scroll_size: S.optional(S.Number),
@@ -73568,14 +73569,14 @@ function __c574(j: number): any {
           chunking_config: __S(15936, __c498, 0),
           delayed_data_check_config: S.optional(__S(15937, __c498, 1)),
           datafeed_id: S.String,
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           indices: __S(160, __c5, 0),
           job_id: S.String,
           indices_options: S.optional(__S(15968, __c499, 0)),
           max_empty_searches: S.optional(S.Number),
           max_consecutive_extraction_failures: S.optional(S.Number),
           query: __S(545, __c17, 1),
-          query_delay: S.Unknown,
+          query_delay: S.String,
           runtime_mappings: S.optional(__S(1061, __c33, 5)),
           script_fields: S.optional(__S(480, __c15, 0)),
           scroll_size: S.Number,
@@ -73637,7 +73638,7 @@ function __c577(j: number): any {
           s: S.optional(S.Unknown.pipe(T.Query())),
           include_bootstrap: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -73701,7 +73702,7 @@ function __c580(j: number): any {
           allow_lazy_open: S.optional(S.Boolean),
           analysis_config: __S(14786, __c462, 2),
           analysis_limits: S.optional(__S(16672, __c521, 0)),
-          background_persist_interval: S.optional(S.Unknown),
+          background_persist_interval: S.optional(S.String),
           custom_settings: S.optional(S.Unknown),
           daily_model_snapshot_retention_after_days: S.optional(S.Number),
           data_description: __S(16673, __c521, 1),
@@ -73721,7 +73722,7 @@ function __c580(j: number): any {
           allow_lazy_open: S.Boolean,
           analysis_config: __S(18594, __c581, 2),
           analysis_limits: __S(16672, __c521, 0),
-          background_persist_interval: S.optional(S.Unknown),
+          background_persist_interval: S.optional(S.String),
           create_time: S.Unknown,
           custom_settings: S.optional(S.Unknown),
           daily_model_snapshot_retention_after_days: S.Number,
@@ -73764,14 +73765,14 @@ function __c581(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          bucket_span: S.Unknown,
+          bucket_span: S.String,
           detectors: __S(18593, __c581, 1),
           influencers: __S(160, __c5, 0),
           categorization_analyzer: S.optional(S.Unknown),
           categorization_field_name: S.optional(S.String),
           categorization_filters: S.optional(__S(160, __c5, 0)),
-          latency: S.optional(S.Unknown),
-          model_prune_window: S.optional(S.Unknown),
+          latency: S.optional(S.String),
+          model_prune_window: S.optional(S.String),
           multivariate_by_fields: S.optional(S.Boolean),
           per_partition_categorization: S.optional(__S(14822, __c463, 6)),
           summary_count_field_name: S.optional(S.String),
@@ -74006,7 +74007,7 @@ function __c588(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_ml/set_upgrade_mode", code: 200 })),
       ).annotate({ identifier: "MlSetUpgradeModeRequest" });
   }
@@ -74019,7 +74020,7 @@ function __c589(j: number): any {
           datafeed_id: S.String.pipe(T.Label()),
           end: S.optional(S.Unknown.pipe(T.Query())),
           start: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_ml/datafeeds/{datafeed_id}/_start", code: 200 })),
       ).annotate({ identifier: "MlStartDatafeedRequest" });
     case 1:
@@ -74061,7 +74062,7 @@ function __c591(j: number): any {
           start_time_millis: S.optional(S.Number),
           stop_time: S.optional(S.Unknown),
           stop_time_millis: S.optional(S.Number),
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           type: S.optional(S.String),
           stage: S.optional(S.String),
           local_retries: S.optional(S.String),
@@ -74101,7 +74102,7 @@ function __c592(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/_ml/data_frame/analytics/{id}/_start", code: 200 }),
         ),
@@ -74127,7 +74128,7 @@ function __c593(j: number): any {
           priority: S.optional(S.String.pipe(T.Query())),
           queue_capacity: S.optional(S.Number.pipe(T.Query())),
           threads_per_allocation: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for: S.optional(S.String.pipe(T.Query())),
           adaptive_allocations: S.optional(__S(17696, __c553, 0)),
         }).pipe(
@@ -74196,7 +74197,7 @@ function __c595(j: number): any {
           datafeed_id: S.String.pipe(T.Label()),
           allow_no_match: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           close_job: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_ml/datafeeds/{datafeed_id}/_stop", code: 200 })),
       ).annotate({ identifier: "MlStopDatafeedRequest" });
@@ -74220,7 +74221,7 @@ function __c597(j: number): any {
           id: S.String.pipe(T.Label()),
           allow_no_match: S.optional(S.Boolean.pipe(T.Query())),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_ml/data_frame/analytics/{id}/_stop", code: 200 })),
       ).annotate({ identifier: "MlStopDataFrameAnalyticsRequest" });
   }
@@ -74257,14 +74258,14 @@ function __c599(j: number): any {
           aggregations: S.optional(__S(910, __c28, 14)),
           chunking_config: S.optional(__S(15936, __c498, 0)),
           delayed_data_check_config: S.optional(__S(15937, __c498, 1)),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           indices: S.optional(__S(160, __c5, 0)),
           indices_options: S.optional(__S(15968, __c499, 0)),
           job_id: S.optional(S.String),
           max_empty_searches: S.optional(S.Number),
           max_consecutive_extraction_failures: S.optional(S.Number),
           query: S.optional(__S(545, __c17, 1)),
-          query_delay: S.optional(S.Unknown),
+          query_delay: S.optional(S.String),
           runtime_mappings: S.optional(__S(1061, __c33, 5)),
           script_fields: S.optional(__S(480, __c15, 0)),
           scroll_size: S.optional(S.Number),
@@ -74278,14 +74279,14 @@ function __c599(j: number): any {
           chunking_config: __S(15936, __c498, 0),
           delayed_data_check_config: S.optional(__S(15937, __c498, 1)),
           datafeed_id: S.String,
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           indices: __S(160, __c5, 0),
           indices_options: S.optional(__S(15968, __c499, 0)),
           job_id: S.String,
           max_empty_searches: S.optional(S.Number),
           max_consecutive_extraction_failures: S.optional(S.Number),
           query: __S(545, __c17, 1),
-          query_delay: S.Unknown,
+          query_delay: S.String,
           runtime_mappings: S.optional(__S(1061, __c33, 5)),
           script_fields: S.optional(__S(480, __c15, 0)),
           scroll_size: S.Number,
@@ -74353,12 +74354,12 @@ function __c602(j: number): any {
           job_id: S.String.pipe(T.Label()),
           allow_lazy_open: S.optional(S.Boolean),
           analysis_limits: S.optional(__S(19264, __c602, 0)),
-          background_persist_interval: S.optional(S.Unknown),
+          background_persist_interval: S.optional(S.String),
           custom_settings: S.optional(__S(128, __c4, 0)),
           categorization_filters: S.optional(__S(160, __c5, 0)),
           description: S.optional(S.String),
           model_plot_config: S.optional(__S(16674, __c521, 2)),
-          model_prune_window: S.optional(S.Unknown),
+          model_prune_window: S.optional(S.String),
           daily_model_snapshot_retention_after_days: S.optional(S.Number),
           model_snapshot_retention_days: S.optional(S.Number),
           renormalization_window_days: S.optional(S.Number),
@@ -74376,7 +74377,7 @@ function __c602(j: number): any {
           allow_lazy_open: S.Boolean,
           analysis_config: __S(18594, __c581, 2),
           analysis_limits: __S(16672, __c521, 0),
-          background_persist_interval: S.optional(S.Unknown),
+          background_persist_interval: S.optional(S.String),
           create_time: S.Number,
           finished_time: S.optional(S.Number),
           custom_settings: S.optional(__S(224, __c7, 0)),
@@ -74469,7 +74470,7 @@ function __c606(j: number): any {
           job_id: S.String.pipe(T.Label()),
           snapshot_id: S.String.pipe(T.Label()),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -74678,7 +74679,7 @@ function __c618(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -74897,10 +74898,10 @@ function __c625(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ignore_idle_threads: S.optional(S.Boolean.pipe(T.Query())),
-          interval: S.optional(S.Unknown.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
           snapshots: S.optional(S.Number.pipe(T.Query())),
           threads: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/hot_threads", code: 200 })),
@@ -74914,10 +74915,10 @@ function __c626(j: number): any {
         S.Struct({
           node_id: S.String.pipe(T.Label()),
           ignore_idle_threads: S.optional(S.Boolean.pipe(T.Query())),
-          interval: S.optional(S.Unknown.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
           snapshots: S.optional(S.Number.pipe(T.Query())),
           threads: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{node_id}/hot_threads", code: 200 })),
@@ -74930,7 +74931,7 @@ function __c627(j: number): any {
       return S.suspend(() =>
         S.Struct({
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes", code: 200 })),
       ).annotate({ identifier: "NodesInfoRequest" });
   }
@@ -75285,7 +75286,7 @@ function __c629(j: number): any {
       return S.suspend(() =>
         S.Struct({
           core: S.optional(S.Number),
-          keep_alive: S.optional(S.Unknown),
+          keep_alive: S.optional(S.String),
           max: S.optional(S.Number),
           queue_size: S.Number,
           size: S.optional(S.Number),
@@ -75376,7 +75377,7 @@ function __c630(j: number): any {
         S.Struct({
           node_id: S.String.pipe(T.Label()),
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{node_id}", code: 200 })),
       ).annotate({ identifier: "NodesInfo1Request" });
   }
@@ -75388,7 +75389,7 @@ function __c631(j: number): any {
         S.Struct({
           metric: S.String.pipe(T.Label()),
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{metric}", code: 200 })),
       ).annotate({ identifier: "NodesInfo2Request" });
   }
@@ -75401,7 +75402,7 @@ function __c632(j: number): any {
           node_id: S.String.pipe(T.Label()),
           metric: S.String.pipe(T.Label()),
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{node_id}/{metric}", code: 200 })),
       ).annotate({ identifier: "NodesInfo3Request" });
   }
@@ -75414,7 +75415,7 @@ function __c633(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           ignore_throttled: S.optional(S.Boolean.pipe(T.Query())),
@@ -75464,7 +75465,7 @@ function __c635(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           secure_settings_password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/_nodes/reload_secure_settings", code: 200 })),
       ).annotate({ identifier: "NodesReloadSecureSettingsRequest" });
@@ -75501,7 +75502,7 @@ function __c637(j: number): any {
       return S.suspend(() =>
         S.Struct({
           node_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           secure_settings_password: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({ method: "POST", uri: "/_nodes/{node_id}/reload_secure_settings", code: 200 }),
@@ -75520,7 +75521,7 @@ function __c638(j: number): any {
           groups: S.optional(S.Boolean.pipe(T.Query())),
           include_segment_file_sizes: S.optional(S.Boolean.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/stats", code: 200 })),
@@ -75533,9 +75534,9 @@ function __c639(j: number): any {
       return S.suspend(() =>
         S.Struct({
           avg_queue_size: S.optional(S.Number),
-          avg_response_time: S.optional(S.Unknown),
+          avg_response_time: S.optional(S.String),
           avg_response_time_ns: S.optional(S.Number),
-          avg_service_time: S.optional(S.Unknown),
+          avg_service_time: S.optional(S.String),
           avg_service_time_ns: S.optional(S.Number),
           outgoing_searches: S.optional(S.Number),
           rank: S.optional(S.String),
@@ -75732,11 +75733,11 @@ function __c639(j: number): any {
         S.Struct({
           available_processors: S.optional(S.Number),
           percent: S.optional(S.Number),
-          sys: S.optional(S.Unknown),
+          sys: S.optional(S.String),
           sys_in_millis: S.optional(S.Number),
-          total: S.optional(S.Unknown),
+          total: S.optional(S.String),
           total_in_millis: S.optional(S.Number),
-          user: S.optional(S.Unknown),
+          user: S.optional(S.String),
           user_in_millis: S.optional(S.Number),
           load_average: S.optional(__S(192, __c6, 0)),
         }),
@@ -75851,9 +75852,9 @@ function __c640(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
-          lt: S.optional(S.Unknown),
+          lt: S.optional(S.String),
           lt_millis: S.optional(S.Number),
-          ge: S.optional(S.Unknown),
+          ge: S.optional(S.String),
           ge_millis: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NodesTypesTransportHistogram" });
@@ -75913,19 +75914,19 @@ function __c640(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          computation_time: S.optional(S.Unknown),
+          computation_time: S.optional(S.String),
           computation_time_millis: S.optional(S.Number),
-          publication_time: S.optional(S.Unknown),
+          publication_time: S.optional(S.String),
           publication_time_millis: S.optional(S.Number),
-          context_construction_time: S.optional(S.Unknown),
+          context_construction_time: S.optional(S.String),
           context_construction_time_millis: S.optional(S.Number),
-          commit_time: S.optional(S.Unknown),
+          commit_time: S.optional(S.String),
           commit_time_millis: S.optional(S.Number),
-          completion_time: S.optional(S.Unknown),
+          completion_time: S.optional(S.String),
           completion_time_millis: S.optional(S.Number),
-          master_apply_time: S.optional(S.Unknown),
+          master_apply_time: S.optional(S.String),
           master_apply_time_millis: S.optional(S.Number),
-          notification_time: S.optional(S.Unknown),
+          notification_time: S.optional(S.String),
           notification_time_millis: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NodesTypesClusterStateUpdate" });
@@ -75953,7 +75954,7 @@ function __c640(j: number): any {
         S.Struct({
           name: S.optional(S.String),
           cumulative_execution_count: S.optional(S.Number),
-          cumulative_execution_time: S.optional(S.Unknown),
+          cumulative_execution_time: S.optional(S.String),
           cumulative_execution_time_millis: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NodesTypesRecording" });
@@ -75984,8 +75985,8 @@ function __c640(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          total_read_throttled_time: S.optional(S.Unknown),
-          total_write_throttled_time: S.optional(S.Unknown),
+          total_read_throttled_time: S.optional(S.String),
+          total_write_throttled_time: S.optional(S.String),
           total_read_throttled_time_nanos: S.Number,
           total_write_throttled_time_nanos: S.Number,
           shard_snapshots_started: S.Number,
@@ -75994,9 +75995,9 @@ function __c640(j: number): any {
           uploaded_blobs: S.Number,
           uploaded_size: S.optional(S.Unknown),
           uploaded_size_in_bytes: S.Number,
-          total_upload_time: S.optional(S.Unknown),
+          total_upload_time: S.optional(S.String),
           total_upload_time_in_millis: S.Number,
-          total_read_time: S.optional(S.Unknown),
+          total_read_time: S.optional(S.String),
           total_read_time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "NodesTypesRepositorySnapshotStats" });
@@ -76055,7 +76056,7 @@ function __c641(j: number): any {
           groups: S.optional(S.Boolean.pipe(T.Query())),
           include_segment_file_sizes: S.optional(S.Boolean.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{node_id}/stats", code: 200 })),
@@ -76074,7 +76075,7 @@ function __c642(j: number): any {
           groups: S.optional(S.Boolean.pipe(T.Query())),
           include_segment_file_sizes: S.optional(S.Boolean.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/stats/{metric}", code: 200 })),
@@ -76094,7 +76095,7 @@ function __c643(j: number): any {
           groups: S.optional(S.Boolean.pipe(T.Query())),
           include_segment_file_sizes: S.optional(S.Boolean.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{node_id}/stats/{metric}", code: 200 })),
@@ -76114,7 +76115,7 @@ function __c644(j: number): any {
           groups: S.optional(S.Boolean.pipe(T.Query())),
           include_segment_file_sizes: S.optional(S.Boolean.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/stats/{metric}/{index_metric}", code: 200 })),
@@ -76135,7 +76136,7 @@ function __c645(j: number): any {
           groups: S.optional(S.Boolean.pipe(T.Query())),
           include_segment_file_sizes: S.optional(S.Boolean.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           types: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           include_unloaded_segments: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -76153,7 +76154,7 @@ function __c646(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/usage", code: 200 })),
       ).annotate({ identifier: "NodesUsageRequest" });
   }
@@ -76187,7 +76188,7 @@ function __c648(j: number): any {
       return S.suspend(() =>
         S.Struct({
           node_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{node_id}/usage", code: 200 })),
       ).annotate({ identifier: "NodesUsage1Request" });
   }
@@ -76197,8 +76198,8 @@ function __c649(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
           keep_on_completion: S.optional(S.Boolean.pipe(T.Query())),
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           allow_partial_search_results: S.optional(S.Boolean.pipe(T.Query())),
@@ -76226,7 +76227,7 @@ function __c649(j: number): any {
           suggest_size: S.optional(S.Number.pipe(T.Query())),
           suggest_text: S.optional(S.String.pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           track_total_hits: S.optional(S.Unknown.pipe(T.Query())),
           track_scores: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -76271,7 +76272,7 @@ function __c650(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           ignore_throttled: S.optional(S.Boolean.pipe(T.Query())),
@@ -76292,7 +76293,7 @@ function __c651(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metric: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/usage/{metric}", code: 200 })),
       ).annotate({ identifier: "NodesUsage2Request" });
   }
@@ -76304,7 +76305,7 @@ function __c652(j: number): any {
         S.Struct({
           node_id: S.String.pipe(T.Label()),
           metric: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_nodes/{node_id}/usage/{metric}", code: 200 })),
       ).annotate({ identifier: "NodesUsage3Request" });
   }
@@ -76315,7 +76316,7 @@ function __c653(j: number): any {
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          keep_alive: S.Unknown.pipe(T.Query()),
+          keep_alive: S.String.pipe(T.Query()),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           preference: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
@@ -76341,8 +76342,8 @@ function __c654(j: number): any {
       return S.suspend(() =>
         S.Struct({
           acknowledge: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           license: S.optional(__S(13120, __c410, 0)),
           licenses: S.optional(__S(13121, __c410, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/_license", code: 200 })),
@@ -76356,7 +76357,7 @@ function __c655(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           create: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           cause: S.optional(S.String.pipe(T.Query())),
           index_patterns: S.optional(S.Unknown),
           composed_of: S.optional(__S(160, __c5, 0)),
@@ -76379,7 +76380,7 @@ function __c656(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           create: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           cause: S.optional(S.String.pipe(T.Query())),
           index_patterns: S.optional(S.Unknown),
           composed_of: S.optional(__S(160, __c5, 0)),
@@ -76401,7 +76402,7 @@ function __c657(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: S.Unknown,
@@ -76417,8 +76418,8 @@ function __c658(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           context: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           script: __S(4320, __c135, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/_scripts/{id}", code: 200 })),
       ).annotate({ identifier: "PutScriptRequest" });
@@ -76431,8 +76432,8 @@ function __c659(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           context: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           script: __S(4320, __c135, 0),
         }).pipe(T.Http({ method: "POST", uri: "/_scripts/{id}", code: 200 })),
       ).annotate({ identifier: "PutScript1Request" });
@@ -76445,8 +76446,8 @@ function __c660(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           context: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           script: __S(4320, __c135, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/_scripts/{id}/{context}", code: 200 })),
       ).annotate({ identifier: "PutScript2Request" });
@@ -76459,7 +76460,7 @@ function __c661(j: number): any {
         S.Struct({
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -76574,8 +76575,8 @@ function __c663(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           context: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           script: __S(4320, __c135, 0),
         }).pipe(T.Http({ method: "POST", uri: "/_scripts/{id}/{context}", code: 200 })),
       ).annotate({ identifier: "PutScript3Request" });
@@ -76614,10 +76615,10 @@ function __c666(j: number): any {
         S.Struct({
           transform_id: S.String.pipe(T.Label()),
           defer_validation: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           dest: __S(4770, __c149, 2),
           description: S.optional(S.String),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           latest: S.optional(__S(4771, __c149, 3)),
           _meta: S.optional(__S(128, __c4, 0)),
           pivot: S.optional(__S(4774, __c149, 6)),
@@ -76777,7 +76778,7 @@ function __c676(j: number): any {
           index: S.String.pipe(T.Label()),
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -77053,10 +77054,10 @@ function __c686(j: number): any {
         S.Struct({
           refresh: S.optional(S.Boolean.pipe(T.Query())),
           requests_per_second: S.optional(S.Number.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           slices: S.optional(S.Unknown.pipe(T.Query())),
           max_docs: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
@@ -77095,13 +77096,13 @@ function __c687(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connect_timeout: S.optional(S.Unknown),
+          connect_timeout: S.optional(S.String),
           headers: S.optional(__S(224, __c7, 0)),
           host: S.String,
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           api_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          socket_timeout: S.optional(S.Unknown),
+          socket_timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "GlobalReindexRemoteSource" });
     case 1:
@@ -77140,9 +77141,9 @@ function __c688(j: number): any {
           noops: S.Number,
           requests_per_second: S.Number,
           retries: __S(3296, __c103, 0),
-          throttled: S.optional(S.Unknown),
+          throttled: S.optional(S.String),
           throttled_millis: S.Number,
-          throttled_until: S.optional(S.Unknown),
+          throttled_until: S.optional(S.String),
           throttled_until_millis: S.Number,
           total: S.Number,
           updated: S.optional(S.Number),
@@ -77185,7 +77186,7 @@ function __c688(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          node_failures: S.optional(__S(30720, __c960, 0)),
+          node_failures: S.optional(__S(30688, __c959, 0)),
           task_failures: S.optional(__S(1825, __c57, 1)),
           nodes: S.optional(__S(22021, __c688, 5)),
           tasks: S.optional(S.Unknown),
@@ -77224,7 +77225,7 @@ function __c691(j: number): any {
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -77246,7 +77247,7 @@ function __c692(j: number): any {
           start_time: S.optional(S.Unknown),
           end_epoch: S.optional(S.Unknown),
           end_time: S.optional(S.String),
-          duration: S.optional(S.Unknown),
+          duration: S.optional(S.String),
           indices: S.optional(S.String),
           successful_shards: S.optional(S.String),
           failed_shards: S.optional(S.String),
@@ -77308,7 +77309,7 @@ function __c696(j: number): any {
         S.Struct({
           transform_id: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_transform/{transform_id}/_reset", code: 200 })),
       ).annotate({ identifier: "ResetTransformRequest" });
   }
@@ -77320,7 +77321,7 @@ function __c697(j: number): any {
         S.Struct({
           repository: S.String.pipe(T.Label()),
           snapshot: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
           feature_states: S.optional(__S(160, __c5, 0)),
           ignore_index_settings: S.optional(__S(160, __c5, 0)),
@@ -77369,7 +77370,7 @@ function __c699(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           scroll_id: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_search/scroll", code: 200 })),
@@ -77404,7 +77405,7 @@ function __c701(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           scroll_id: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_search/scroll", code: 200 })),
@@ -77417,7 +77418,7 @@ function __c702(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scroll_id: S.String.pipe(T.Label()),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_search/scroll/{scroll_id}", code: 200 })),
       ).annotate({ identifier: "Scroll2Request" });
@@ -77429,7 +77430,7 @@ function __c703(j: number): any {
       return S.suspend(() =>
         S.Struct({
           scroll_id: S.String.pipe(T.Label()),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_search/scroll/{scroll_id}", code: 200 })),
       ).annotate({ identifier: "Scroll3Request" });
@@ -77444,7 +77445,7 @@ function __c704(j: number): any {
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -77479,7 +77480,7 @@ function __c705(j: number): any {
           pre_filter_shard_size: S.optional(S.Number.pipe(T.Query())),
           request_cache: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           stats: S.optional(S.Unknown.pipe(T.Query())),
           stored_fields: S.optional(S.Unknown.pipe(T.Query())),
@@ -77488,7 +77489,7 @@ function __c705(j: number): any {
           suggest_size: S.optional(S.Number.pipe(T.Query())),
           suggest_text: S.optional(S.String.pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           track_total_hits: S.optional(S.Unknown.pipe(T.Query())),
           track_scores: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -77552,7 +77553,7 @@ function __c706(j: number): any {
           pre_filter_shard_size: S.optional(S.Number.pipe(T.Query())),
           request_cache: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           stats: S.optional(S.Unknown.pipe(T.Query())),
           stored_fields: S.optional(S.Unknown.pipe(T.Query())),
@@ -77561,7 +77562,7 @@ function __c706(j: number): any {
           suggest_size: S.optional(S.Number.pipe(T.Query())),
           suggest_text: S.optional(S.String.pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           track_total_hits: S.optional(S.Unknown.pipe(T.Query())),
           track_scores: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -77626,7 +77627,7 @@ function __c707(j: number): any {
           pre_filter_shard_size: S.optional(S.Number.pipe(T.Query())),
           request_cache: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           stats: S.optional(S.Unknown.pipe(T.Query())),
           stored_fields: S.optional(S.Unknown.pipe(T.Query())),
@@ -77635,7 +77636,7 @@ function __c707(j: number): any {
           suggest_size: S.optional(S.Number.pipe(T.Query())),
           suggest_text: S.optional(S.String.pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           track_total_hits: S.optional(S.Unknown.pipe(T.Query())),
           track_scores: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -77700,7 +77701,7 @@ function __c708(j: number): any {
           pre_filter_shard_size: S.optional(S.Number.pipe(T.Query())),
           request_cache: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           stats: S.optional(S.Unknown.pipe(T.Query())),
           stored_fields: S.optional(S.Unknown.pipe(T.Query())),
@@ -77709,7 +77710,7 @@ function __c708(j: number): any {
           suggest_size: S.optional(S.Number.pipe(T.Query())),
           suggest_text: S.optional(S.String.pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           track_total_hits: S.optional(S.Unknown.pipe(T.Query())),
           track_scores: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -77755,7 +77756,7 @@ function __c709(j: number): any {
         S.Struct({
           repository: S.String.pipe(T.Label()),
           snapshot: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
           storage: S.optional(S.String.pipe(T.Query())),
           index: S.String,
@@ -77826,9 +77827,9 @@ function __c713(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ccs_minimize_roundtrips: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
           keep_on_completion: S.optional(S.Boolean.pipe(T.Query())),
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
           query: S.String,
           case_sensitive: S.optional(S.Boolean),
           event_category_field: S.optional(S.String),
@@ -77909,7 +77910,7 @@ function __c716(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -77948,7 +77949,7 @@ function __c718(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           preference: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_search_shards", code: 200 })),
@@ -78026,7 +78027,7 @@ function __c720(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           preference: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_search_shards", code: 200 })),
@@ -78043,7 +78044,7 @@ function __c721(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           preference: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_search_shards", code: 200 })),
@@ -78060,7 +78061,7 @@ function __c722(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           preference: S.optional(S.String.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_search_shards", code: 200 })),
@@ -78081,7 +78082,7 @@ function __c723(j: number): any {
           preference: S.optional(S.String.pipe(T.Query())),
           profile: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -78106,7 +78107,7 @@ function __c724(j: number): any {
           preference: S.optional(S.String.pipe(T.Query())),
           profile: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -78132,7 +78133,7 @@ function __c725(j: number): any {
           preference: S.optional(S.String.pipe(T.Query())),
           profile: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -78158,7 +78159,7 @@ function __c726(j: number): any {
           preference: S.optional(S.String.pipe(T.Query())),
           profile: S.optional(S.Boolean.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           rest_total_hits_as_int: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -78261,7 +78262,7 @@ function __c732(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -78277,7 +78278,7 @@ function __c733(j: number): any {
       return S.suspend(() =>
         S.Struct({
           refresh: S.optional(S.String.pipe(T.Query())),
-          roles: __S(23745, __c742, 1),
+          roles: __S(23713, __c741, 1),
         }).pipe(T.Http({ method: "POST", uri: "/_security/role", code: 200 })),
       ).annotate({ identifier: "SecurityBulkPutRoleRequest" });
     case 1:
@@ -78305,14 +78306,6 @@ function __c734(j: number): any {
 function __c735(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c736(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           application: S.String,
@@ -78320,11 +78313,11 @@ function __c736(j: number): any {
           resources: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "SecurityTypesApplicationPrivileges" });
-    case 2:
-      return S.Array(__S(23553, __c736, 1));
+    case 1:
+      return S.Array(__S(23520, __c735, 0));
   }
 }
-function __c737(j: number): any {
+function __c736(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78334,10 +78327,10 @@ function __c737(j: number): any {
         }),
       ).annotate({ identifier: "SecurityTypesRemoteClusterPrivileges" });
     case 1:
-      return S.Array(__S(23584, __c737, 0));
+      return S.Array(__S(23552, __c736, 0));
   }
 }
-function __c738(j: number): any {
+function __c737(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78348,13 +78341,13 @@ function __c738(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          manage: S.optional(__S(23616, __c738, 0)),
+          manage: S.optional(__S(23584, __c737, 0)),
         }),
       ).annotate({ identifier: "SecurityTypesApplicationGlobalUserPrivileges" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          write: S.optional(__S(23616, __c738, 0)),
+          write: S.optional(__S(23584, __c737, 0)),
         }),
       ).annotate({ identifier: "SecurityTypesWriteProfileGlobalUserPrivileges" });
     case 3:
@@ -78365,42 +78358,40 @@ function __c738(j: number): any {
         }),
       ).annotate({ identifier: "SecurityTypesManageRolesIndexPermissions" });
     case 4:
-      return S.Array(__S(23619, __c738, 3));
+      return S.Array(__S(23587, __c737, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          indices: __S(23620, __c738, 4),
+          indices: __S(23588, __c737, 4),
         }),
       ).annotate({ identifier: "SecurityTypesManageRolesPrivileges" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          manage: S.optional(__S(23621, __c738, 5)),
+          manage: S.optional(__S(23589, __c737, 5)),
         }),
       ).annotate({ identifier: "SecurityTypesManageRolesGlobalUserPrivileges" });
     case 7:
-      return S.Array(S.Unknown);
-    case 8:
       return S.suspend(() =>
         S.Struct({
           names: __S(160, __c5, 0),
-          privileges: __S(23623, __c738, 7),
+          privileges: __S(32288, __c1009, 0),
         }),
       ).annotate({ identifier: "SecurityTypesDataSourcePrivileges" });
+    case 8:
+      return S.Array(__S(23591, __c737, 7));
     case 9:
-      return S.Array(__S(23624, __c738, 8));
-    case 10:
       return S.suspend(() =>
         S.Struct({
-          application: S.optional(__S(23617, __c738, 1)),
-          profile: S.optional(__S(23618, __c738, 2)),
-          role: S.optional(__S(23622, __c738, 6)),
-          data_source: S.optional(__S(23625, __c738, 9)),
+          application: S.optional(__S(23585, __c737, 1)),
+          profile: S.optional(__S(23586, __c737, 2)),
+          role: S.optional(__S(23590, __c737, 6)),
+          data_source: S.optional(__S(23592, __c737, 8)),
         }),
       ).annotate({ identifier: "SecurityTypesGlobalPrivilege" });
   }
 }
-function __c739(j: number): any {
+function __c738(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78408,11 +78399,27 @@ function __c739(j: number): any {
           clusters: S.Unknown,
           field_security: S.optional(__S(23488, __c734, 0)),
           names: S.Unknown,
-          privileges: __S(23552, __c736, 0),
+          privileges: __S(32288, __c1009, 0),
           query: S.optional(S.Unknown),
           allow_restricted_indices: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SecurityTypesRemoteIndicesPrivileges" });
+    case 1:
+      return S.Array(__S(23616, __c738, 0));
+  }
+}
+function __c739(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          field_security: S.optional(__S(23488, __c734, 0)),
+          names: S.Unknown,
+          privileges: __S(32288, __c1009, 0),
+          query: S.optional(S.Unknown),
+          allow_restricted_indices: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "SecurityTypesIndicesPrivileges" });
     case 1:
       return S.Array(__S(23648, __c739, 0));
   }
@@ -78422,27 +78429,31 @@ function __c740(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          field_security: S.optional(__S(23488, __c734, 0)),
-          names: S.Unknown,
-          privileges: __S(23552, __c736, 0),
-          query: S.optional(S.Unknown),
-          allow_restricted_indices: S.optional(S.Boolean),
+          workflows: __S(32288, __c1009, 0),
         }),
-      ).annotate({ identifier: "SecurityTypesIndicesPrivileges" });
-    case 1:
-      return S.Array(__S(23680, __c740, 0));
+      ).annotate({ identifier: "SecurityTypesRestriction" });
   }
 }
 function __c741(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          workflows: __S(23712, __c741, 0),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          indices: S.optional(__S(23649, __c739, 1)),
+          remote_indices: S.optional(__S(23617, __c738, 1)),
+          remote_cluster: S.optional(__S(23553, __c736, 1)),
+          global: S.optional(__S(23593, __c737, 9)),
+          applications: S.optional(__S(23521, __c735, 1)),
+          metadata: S.optional(__S(128, __c4, 0)),
+          run_as: S.optional(__S(160, __c5, 0)),
+          description: S.optional(S.String),
+          restriction: S.optional(__S(23680, __c740, 0)),
+          transient_metadata: S.optional(__S(128, __c4, 0)),
         }),
-      ).annotate({ identifier: "SecurityTypesRestriction" });
+      ).annotate({ identifier: "SecurityTypesRoleDescriptor" });
+    case 1:
+      return S.Record(S.String, __S(23712, __c741, 0));
   }
 }
 function __c742(j: number): any {
@@ -78450,32 +78461,10 @@ function __c742(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(__S(23520, __c735, 0)),
-          indices: S.optional(__S(23681, __c740, 1)),
-          remote_indices: S.optional(__S(23649, __c739, 1)),
-          remote_cluster: S.optional(__S(23585, __c737, 1)),
-          global: S.optional(__S(23626, __c738, 10)),
-          applications: S.optional(__S(23554, __c736, 2)),
-          metadata: S.optional(__S(128, __c4, 0)),
-          run_as: S.optional(__S(160, __c5, 0)),
-          description: S.optional(S.String),
-          restriction: S.optional(__S(23713, __c741, 1)),
-          transient_metadata: S.optional(__S(128, __c4, 0)),
-        }),
-      ).annotate({ identifier: "SecurityTypesRoleDescriptor" });
-    case 1:
-      return S.Record(S.String, __S(23744, __c742, 0));
-  }
-}
-function __c743(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          expiration: S.optional(S.Unknown),
+          expiration: S.optional(S.String),
           ids: S.Unknown,
           metadata: S.optional(__S(128, __c4, 0)),
-          role_descriptors: S.optional(__S(23745, __c742, 1)),
+          role_descriptors: S.optional(__S(23713, __c741, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/_security/api_key/_bulk_update", code: 200 })),
       ).annotate({ identifier: "SecurityBulkUpdateApiKeysRequest" });
     case 1:
@@ -78488,7 +78477,7 @@ function __c743(j: number): any {
       ).annotate({ identifier: "SecurityBulkUpdateApiKeysResponse" });
   }
 }
-function __c744(j: number): any {
+function __c743(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78501,7 +78490,7 @@ function __c744(j: number): any {
       ).annotate({ identifier: "SecurityChangePasswordRequest" });
   }
 }
-function __c745(j: number): any {
+function __c744(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78514,7 +78503,7 @@ function __c745(j: number): any {
       ).annotate({ identifier: "SecurityChangePassword1Request" });
   }
 }
-function __c746(j: number): any {
+function __c745(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78526,7 +78515,7 @@ function __c746(j: number): any {
       ).annotate({ identifier: "SecurityChangePassword2Request" });
   }
 }
-function __c747(j: number): any {
+function __c746(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78538,7 +78527,7 @@ function __c747(j: number): any {
       ).annotate({ identifier: "SecurityChangePassword3Request" });
   }
 }
-function __c748(j: number): any {
+function __c747(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78550,25 +78539,25 @@ function __c748(j: number): any {
       ).annotate({ identifier: "SecurityClearApiKeyCacheRequest" });
   }
 }
-function __c749(j: number): any {
+function __c748(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           _nodes: __S(33728, __c1054, 0),
           cluster_name: S.String,
-          nodes: __S(24000, __c750, 0),
+          nodes: __S(23968, __c749, 0),
         }),
       ).annotate({ identifier: "SecurityClearApiKeyCacheResponse" });
   }
 }
-function __c750(j: number): any {
+function __c749(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, __S(7072, __c221, 0));
   }
 }
-function __c751(j: number): any {
+function __c750(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78584,7 +78573,7 @@ function __c751(j: number): any {
       ).annotate({ identifier: "SecurityClearCachedPrivilegesRequest" });
   }
 }
-function __c752(j: number): any {
+function __c751(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78597,7 +78586,7 @@ function __c752(j: number): any {
       ).annotate({ identifier: "SecurityClearCachedRealmsRequest" });
   }
 }
-function __c753(j: number): any {
+function __c752(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78607,7 +78596,7 @@ function __c753(j: number): any {
       ).annotate({ identifier: "SecurityClearCachedRolesRequest" });
   }
 }
-function __c754(j: number): any {
+function __c753(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78615,7 +78604,7 @@ function __c754(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -78625,7 +78614,7 @@ function __c754(j: number): any {
       ).annotate({ identifier: "CatThreadPoolRequest" });
   }
 }
-function __c755(j: number): any {
+function __c754(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78653,14 +78642,14 @@ function __c755(j: number): any {
         }),
       ).annotate({ identifier: "CatThreadPoolThreadPoolRecord" });
     case 1:
-      return S.Array(__S(24160, __c755, 0));
+      return S.Array(__S(24128, __c754, 0));
     case 2:
-      return S.suspend(() => __S(24161, __c755, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(24129, __c754, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "CatThreadPoolResponse",
       });
   }
 }
-function __c756(j: number): any {
+function __c755(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78678,21 +78667,21 @@ function __c756(j: number): any {
       ).annotate({ identifier: "SecurityClearCachedServiceTokensRequest" });
   }
 }
-function __c757(j: number): any {
+function __c756(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           refresh: S.optional(S.String.pipe(T.Query())),
-          expiration: S.optional(S.Unknown),
+          expiration: S.optional(S.String),
           name: S.String,
-          role_descriptors: S.optional(__S(23745, __c742, 1)),
+          role_descriptors: S.optional(__S(23713, __c741, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/_security/api_key", code: 200 })),
       ).annotate({ identifier: "SecurityCreateApiKeyRequest" });
   }
 }
-function __c758(j: number): any {
+function __c757(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78706,15 +78695,15 @@ function __c758(j: number): any {
       ).annotate({ identifier: "SecurityCreateApiKeyResponse" });
   }
 }
-function __c759(j: number): any {
+function __c758(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           refresh: S.optional(S.String.pipe(T.Query())),
-          expiration: S.optional(S.Unknown),
+          expiration: S.optional(S.String),
           name: S.String,
-          role_descriptors: S.optional(__S(23745, __c742, 1)),
+          role_descriptors: S.optional(__S(23713, __c741, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_security/api_key", code: 200 })),
       ).annotate({ identifier: "SecurityCreateApiKey1Request" });
@@ -78730,13 +78719,13 @@ function __c759(j: number): any {
       ).annotate({ identifier: "SecurityCreateApiKey1Response" });
   }
 }
-function __c760(j: number): any {
+function __c759(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          access: __S(24356, __c761, 4),
-          expiration: S.optional(S.Unknown),
+          access: __S(24324, __c760, 4),
+          expiration: S.optional(S.String),
           metadata: S.optional(__S(128, __c4, 0)),
           name: S.String,
           certificate_identity: S.optional(S.String),
@@ -78744,7 +78733,7 @@ function __c760(j: number): any {
       ).annotate({ identifier: "SecurityCreateCrossClusterApiKeyRequest" });
   }
 }
-function __c761(j: number): any {
+function __c760(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78754,7 +78743,7 @@ function __c761(j: number): any {
         }),
       ).annotate({ identifier: "SecurityTypesReplicationAccess" });
     case 1:
-      return S.Array(__S(24352, __c761, 0));
+      return S.Array(__S(24320, __c760, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -78765,17 +78754,17 @@ function __c761(j: number): any {
         }),
       ).annotate({ identifier: "SecurityTypesSearchAccess" });
     case 3:
-      return S.Array(__S(24354, __c761, 2));
+      return S.Array(__S(24322, __c760, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          replication: S.optional(__S(24353, __c761, 1)),
-          search: S.optional(__S(24355, __c761, 3)),
+          replication: S.optional(__S(24321, __c760, 1)),
+          search: S.optional(__S(24323, __c760, 3)),
         }),
       ).annotate({ identifier: "SecurityTypesAccess" });
   }
 }
-function __c762(j: number): any {
+function __c761(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78794,18 +78783,18 @@ function __c762(j: number): any {
       ).annotate({ identifier: "SecurityCreateServiceTokenRequest" });
   }
 }
-function __c763(j: number): any {
+function __c762(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           created: S.Boolean,
-          token: __S(24448, __c764, 0),
+          token: __S(24416, __c763, 0),
         }),
       ).annotate({ identifier: "SecurityCreateServiceTokenResponse" });
   }
 }
-function __c764(j: number): any {
+function __c763(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78816,7 +78805,7 @@ function __c764(j: number): any {
       ).annotate({ identifier: "SecurityCreateServiceTokenToken" });
   }
 }
-function __c765(j: number): any {
+function __c764(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78835,7 +78824,7 @@ function __c765(j: number): any {
       ).annotate({ identifier: "SecurityCreateServiceToken1Request" });
   }
 }
-function __c766(j: number): any {
+function __c765(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78853,7 +78842,7 @@ function __c766(j: number): any {
       ).annotate({ identifier: "SecurityCreateServiceToken2Request" });
   }
 }
-function __c767(j: number): any {
+function __c766(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78878,13 +78867,13 @@ function __c767(j: number): any {
           roles: __S(160, __c5, 0),
           full_name: S.String,
           email: S.String,
-          token: S.optional(__S(24545, __c767, 1)),
+          token: S.optional(__S(24513, __c766, 1)),
           metadata: __S(128, __c4, 0),
           enabled: S.Boolean,
-          authentication_realm: __S(24546, __c767, 2),
-          lookup_realm: __S(24546, __c767, 2),
+          authentication_realm: __S(24514, __c766, 2),
+          lookup_realm: __S(24514, __c766, 2),
           authentication_type: S.String,
-          api_key: S.optional(__S(24545, __c767, 1)),
+          api_key: S.optional(__S(24513, __c766, 1)),
         }),
       ).annotate({ identifier: "SecurityDelegatePkiAuthentication" });
     case 4:
@@ -78893,12 +78882,12 @@ function __c767(j: number): any {
           access_token: S.String.pipe(T.SensitiveValue({})),
           expires_in: S.Number,
           type: S.String,
-          authentication: S.optional(__S(24547, __c767, 3)),
+          authentication: S.optional(__S(24515, __c766, 3)),
         }),
       ).annotate({ identifier: "SecurityDelegatePkiResponse" });
   }
 }
-function __c768(j: number): any {
+function __c767(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78911,16 +78900,16 @@ function __c768(j: number): any {
         ),
       ).annotate({ identifier: "SecurityDeletePrivilegesRequest" });
     case 1:
-      return S.Record(S.String, __S(24608, __c769, 0));
+      return S.Record(S.String, __S(24576, __c768, 0));
     case 2:
-      return S.Record(S.String, __S(24577, __c768, 1));
+      return S.Record(S.String, __S(24545, __c767, 1));
     case 3:
-      return S.suspend(() => __S(24578, __c768, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(24546, __c767, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityDeletePrivilegesResponse",
       });
   }
 }
-function __c769(j: number): any {
+function __c768(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78930,7 +78919,7 @@ function __c769(j: number): any {
       ).annotate({ identifier: "SecurityDeletePrivilegesFoundStatus" });
   }
 }
-function __c770(j: number): any {
+function __c769(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78941,7 +78930,7 @@ function __c770(j: number): any {
       ).annotate({ identifier: "SecurityDeleteRoleRequest" });
   }
 }
-function __c771(j: number): any {
+function __c770(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78950,7 +78939,7 @@ function __c771(j: number): any {
           h: S.optional(S.Unknown.pipe(T.Query())),
           s: S.optional(S.Unknown.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
           help: S.optional(S.Boolean.pipe(T.Query())),
           v: S.optional(S.Boolean.pipe(T.Query())),
@@ -78962,7 +78951,7 @@ function __c771(j: number): any {
       ).annotate({ identifier: "CatThreadPool1Request" });
   }
 }
-function __c772(j: number): any {
+function __c771(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78973,7 +78962,7 @@ function __c772(j: number): any {
       ).annotate({ identifier: "SecurityDeleteRoleMappingRequest" });
   }
 }
-function __c773(j: number): any {
+function __c772(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -78992,7 +78981,7 @@ function __c773(j: number): any {
       ).annotate({ identifier: "SecurityDeleteServiceTokenRequest" });
   }
 }
-function __c774(j: number): any {
+function __c773(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79003,7 +78992,7 @@ function __c774(j: number): any {
       ).annotate({ identifier: "SecurityDeleteUserRequest" });
   }
 }
-function __c775(j: number): any {
+function __c774(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79018,7 +79007,7 @@ function __c775(j: number): any {
       ).annotate({ identifier: "SecurityDeleteUserManagedServiceAccountRequest" });
   }
 }
-function __c776(j: number): any {
+function __c775(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79029,7 +79018,7 @@ function __c776(j: number): any {
       ).annotate({ identifier: "SecurityDisableUserRequest" });
   }
 }
-function __c777(j: number): any {
+function __c776(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79040,7 +79029,7 @@ function __c777(j: number): any {
       ).annotate({ identifier: "SecurityDisableUser1Request" });
   }
 }
-function __c778(j: number): any {
+function __c777(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79051,7 +79040,7 @@ function __c778(j: number): any {
       ).annotate({ identifier: "SecurityDisableUserProfileRequest" });
   }
 }
-function __c779(j: number): any {
+function __c778(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79062,7 +79051,7 @@ function __c779(j: number): any {
       ).annotate({ identifier: "SecurityDisableUserProfile1Request" });
   }
 }
-function __c780(j: number): any {
+function __c779(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79073,7 +79062,7 @@ function __c780(j: number): any {
       ).annotate({ identifier: "SecurityEnableUserRequest" });
   }
 }
-function __c781(j: number): any {
+function __c780(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79084,7 +79073,7 @@ function __c781(j: number): any {
       ).annotate({ identifier: "SecurityEnableUser1Request" });
   }
 }
-function __c782(j: number): any {
+function __c781(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79103,7 +79092,7 @@ function __c782(j: number): any {
       ).annotate({ identifier: "CatTransformsRequest" });
   }
 }
-function __c783(j: number): any {
+function __c782(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79144,14 +79133,14 @@ function __c783(j: number): any {
         }),
       ).annotate({ identifier: "CatTransformsTransformsRecord" });
     case 1:
-      return S.Array(__S(25056, __c783, 0));
+      return S.Array(__S(25024, __c782, 0));
     case 2:
-      return S.suspend(() => __S(25057, __c783, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(25025, __c782, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "CatTransformsResponse",
       });
   }
 }
-function __c784(j: number): any {
+function __c783(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79162,7 +79151,7 @@ function __c784(j: number): any {
       ).annotate({ identifier: "SecurityEnableUserProfileRequest" });
   }
 }
-function __c785(j: number): any {
+function __c784(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79173,7 +79162,7 @@ function __c785(j: number): any {
       ).annotate({ identifier: "SecurityEnableUserProfile1Request" });
   }
 }
-function __c786(j: number): any {
+function __c785(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79182,13 +79171,13 @@ function __c786(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          token: __S(24448, __c764, 0),
+          token: __S(24416, __c763, 0),
           http_ca: S.String,
         }),
       ).annotate({ identifier: "SecurityEnrollKibanaResponse" });
   }
 }
-function __c787(j: number): any {
+function __c786(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79207,7 +79196,7 @@ function __c787(j: number): any {
       ).annotate({ identifier: "SecurityEnrollNodeResponse" });
   }
 }
-function __c788(j: number): any {
+function __c787(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79225,15 +79214,15 @@ function __c788(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          api_keys: __S(25250, __c789, 2),
+          api_keys: __S(25218, __c788, 2),
         }),
       ).annotate({ identifier: "SecurityGetApiKeyResponse" });
   }
 }
-function __c789(j: number): any {
+function __c788(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(23745, __c742, 1));
+      return S.Array(__S(23713, __c741, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -79248,19 +79237,19 @@ function __c789(j: number): any {
           realm: S.String,
           realm_type: S.optional(S.String),
           metadata: __S(128, __c4, 0),
-          role_descriptors: S.optional(__S(23745, __c742, 1)),
-          limited_by: S.optional(__S(25248, __c789, 0)),
-          access: S.optional(__S(24356, __c761, 4)),
+          role_descriptors: S.optional(__S(23713, __c741, 1)),
+          limited_by: S.optional(__S(25216, __c788, 0)),
+          access: S.optional(__S(24324, __c760, 4)),
           certificate_identity: S.optional(S.String),
           profile_uid: S.optional(S.String),
           _sort: S.optional(__S(352, __c11, 0)),
         }),
       ).annotate({ identifier: "SecurityTypesApiKey" });
     case 2:
-      return S.Array(__S(25249, __c789, 1));
+      return S.Array(__S(25217, __c788, 1));
   }
 }
-function __c790(j: number): any {
+function __c789(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79271,14 +79260,14 @@ function __c790(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cluster: __S(23520, __c735, 0),
+          cluster: __S(32288, __c1009, 0),
           index: __S(160, __c5, 0),
           remote_cluster: __S(32288, __c1009, 0),
         }),
       ).annotate({ identifier: "SecurityGetBuiltinPrivilegesResponse" });
   }
 }
-function __c791(j: number): any {
+function __c790(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79286,15 +79275,15 @@ function __c791(j: number): any {
       ).annotate({ identifier: "SecurityGetPrivilegesRequest" });
   }
 }
-function __c792(j: number): any {
+function __c791(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(25378, __c793, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(25346, __c792, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetPrivilegesResponse",
       });
   }
 }
-function __c793(j: number): any {
+function __c792(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79306,12 +79295,12 @@ function __c793(j: number): any {
         }),
       ).annotate({ identifier: "SecurityPutPrivilegesActions" });
     case 1:
-      return S.Record(S.String, __S(25376, __c793, 0));
+      return S.Record(S.String, __S(25344, __c792, 0));
     case 2:
-      return S.Record(S.String, __S(25377, __c793, 1));
+      return S.Record(S.String, __S(25345, __c792, 1));
   }
 }
-function __c794(j: number): any {
+function __c793(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79321,7 +79310,7 @@ function __c794(j: number): any {
       ).annotate({ identifier: "SecurityGetPrivileges1Request" });
   }
 }
-function __c795(j: number): any {
+function __c794(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79334,7 +79323,7 @@ function __c795(j: number): any {
       ).annotate({ identifier: "SecurityGetPrivileges2Request" });
   }
 }
-function __c796(j: number): any {
+function __c795(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79345,7 +79334,7 @@ function __c796(j: number): any {
       ).annotate({ identifier: "SecurityGetRoleRequest" });
   }
 }
-function __c797(j: number): any {
+function __c796(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79353,38 +79342,38 @@ function __c797(j: number): any {
           implicitly_granted: S.optional(S.Boolean),
           field_security: S.optional(__S(23488, __c734, 0)),
           names: S.Unknown,
-          privileges: __S(23552, __c736, 0),
+          privileges: __S(32288, __c1009, 0),
           query: S.optional(S.Unknown),
           allow_restricted_indices: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SecurityGetRoleIndicesPrivilegesRead" });
     case 1:
-      return S.Array(__S(25504, __c797, 0));
+      return S.Array(__S(25472, __c796, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cluster: __S(23520, __c735, 0),
-          indices: __S(25505, __c797, 1),
-          remote_indices: S.optional(__S(23649, __c739, 1)),
-          remote_cluster: S.optional(__S(23585, __c737, 1)),
+          cluster: __S(32288, __c1009, 0),
+          indices: __S(25473, __c796, 1),
+          remote_indices: S.optional(__S(23617, __c738, 1)),
+          remote_cluster: S.optional(__S(23553, __c736, 1)),
           metadata: __S(128, __c4, 0),
           description: S.optional(S.String),
           run_as: S.optional(__S(160, __c5, 0)),
           transient_metadata: S.optional(__S(128, __c4, 0)),
-          applications: __S(23554, __c736, 2),
-          role_templates: S.optional(__S(25537, __c798, 1)),
-          global: S.optional(__S(23626, __c738, 10)),
+          applications: __S(23521, __c735, 1),
+          role_templates: S.optional(__S(25505, __c797, 1)),
+          global: S.optional(__S(23593, __c737, 9)),
         }),
       ).annotate({ identifier: "SecurityGetRoleRole" });
     case 3:
-      return S.Record(S.String, __S(25506, __c797, 2));
+      return S.Record(S.String, __S(25474, __c796, 2));
     case 4:
-      return S.suspend(() => __S(25507, __c797, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(25475, __c796, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetRoleResponse",
       });
   }
 }
-function __c798(j: number): any {
+function __c797(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79394,17 +79383,17 @@ function __c798(j: number): any {
         }),
       ).annotate({ identifier: "SecurityTypesRoleTemplate" });
     case 1:
-      return S.Array(__S(25536, __c798, 0));
+      return S.Array(__S(25504, __c797, 0));
   }
 }
-function __c799(j: number): any {
+function __c798(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
           keep_on_completion: S.optional(S.Boolean.pipe(T.Query())),
           allow_no_indices: S.optional(S.Boolean.pipe(T.Query())),
           allow_partial_search_results: S.optional(S.Boolean.pipe(T.Query())),
@@ -79432,7 +79421,7 @@ function __c799(j: number): any {
           suggest_size: S.optional(S.Number.pipe(T.Query())),
           suggest_text: S.optional(S.String.pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           track_total_hits: S.optional(S.Unknown.pipe(T.Query())),
           track_scores: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
@@ -79468,7 +79457,7 @@ function __c799(j: number): any {
       ).annotate({ identifier: "AsyncSearchSubmit1Request" });
   }
 }
-function __c800(j: number): any {
+function __c799(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79488,7 +79477,7 @@ function __c800(j: number): any {
       ).annotate({ identifier: "CatTransforms1Request" });
   }
 }
-function __c801(j: number): any {
+function __c800(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79498,7 +79487,7 @@ function __c801(j: number): any {
       ).annotate({ identifier: "SecurityGetRole1Request" });
   }
 }
-function __c802(j: number): any {
+function __c801(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79508,7 +79497,7 @@ function __c802(j: number): any {
       ).annotate({ identifier: "SecurityGetRoleMappingRequest" });
   }
 }
-function __c803(j: number): any {
+function __c802(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79516,36 +79505,36 @@ function __c803(j: number): any {
           enabled: S.Boolean,
           metadata: __S(128, __c4, 0),
           roles: S.optional(__S(160, __c5, 0)),
-          role_templates: S.optional(__S(25537, __c798, 1)),
-          rules: __S(25730, __c804, 2),
+          role_templates: S.optional(__S(25505, __c797, 1)),
+          rules: __S(25698, __c803, 2),
         }),
       ).annotate({ identifier: "SecurityTypesRoleMapping" });
     case 1:
-      return S.Record(S.String, __S(25696, __c803, 0));
+      return S.Record(S.String, __S(25664, __c802, 0));
     case 2:
-      return S.suspend(() => __S(25697, __c803, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(25665, __c802, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetRoleMappingResponse",
       });
   }
 }
-function __c804(j: number): any {
+function __c803(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(25730, __c804, 2)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(25698, __c803, 2)));
     case 1:
       return S.Record(S.String, S.Unknown);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          any: S.optional(__S(25728, __c804, 0)),
-          all: S.optional(__S(25728, __c804, 0)),
-          field: S.optional(__S(25729, __c804, 1)),
-          except: S.optional(__S(25730, __c804, 2)),
+          any: S.optional(__S(25696, __c803, 0)),
+          all: S.optional(__S(25696, __c803, 0)),
+          field: S.optional(__S(25697, __c803, 1)),
+          except: S.optional(__S(25698, __c803, 2)),
         }),
       ).annotate({ identifier: "SecurityTypesRoleMappingRule" });
   }
 }
-function __c805(j: number): any {
+function __c804(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79553,7 +79542,7 @@ function __c805(j: number): any {
       ).annotate({ identifier: "SecurityGetRoleMapping1Request" });
   }
 }
-function __c806(j: number): any {
+function __c805(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79568,17 +79557,17 @@ function __c806(j: number): any {
       ).annotate({ identifier: "SecurityGetServiceAccountsRequest" });
   }
 }
-function __c807(j: number): any {
+function __c806(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.suspend(() => __S(25824, __c807, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(25792, __c806, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetServiceAccountsResponse",
       });
   }
 }
-function __c808(j: number): any {
+function __c807(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79590,7 +79579,7 @@ function __c808(j: number): any {
       ).annotate({ identifier: "SecurityGetServiceAccounts1Request" });
   }
 }
-function __c809(j: number): any {
+function __c808(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79601,7 +79590,7 @@ function __c809(j: number): any {
       ).annotate({ identifier: "SecurityGetServiceAccounts2Request" });
   }
 }
-function __c810(j: number): any {
+function __c809(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79623,12 +79612,12 @@ function __c810(j: number): any {
         }),
       ).annotate({ identifier: "SecurityGetServiceCredentialsNodesCredentialsFileToken" });
     case 2:
-      return S.Record(S.String, __S(25921, __c810, 1));
+      return S.Record(S.String, __S(25889, __c809, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _nodes: __S(33728, __c1054, 0),
-          file_tokens: __S(25922, __c810, 2),
+          file_tokens: __S(25890, __c809, 2),
         }),
       ).annotate({ identifier: "SecurityGetServiceCredentialsNodesCredentials" });
     case 4:
@@ -79637,30 +79626,30 @@ function __c810(j: number): any {
           service_account: S.String,
           count: S.Number,
           tokens: __S(21792, __c681, 0),
-          nodes_credentials: __S(25923, __c810, 3),
+          nodes_credentials: __S(25891, __c809, 3),
         }),
       ).annotate({ identifier: "SecurityGetServiceCredentialsResponse" });
   }
 }
-function __c811(j: number): any {
+function __c810(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_security/settings", code: 200 })),
       ).annotate({ identifier: "SecurityGetSettingsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          security: __S(25984, __c812, 0),
-          security_profile: __S(25984, __c812, 0).pipe(T.Body("security-profile")),
-          security_tokens: __S(25984, __c812, 0).pipe(T.Body("security-tokens")),
+          security: __S(25952, __c811, 0),
+          security_profile: __S(25952, __c811, 0).pipe(T.Body("security-profile")),
+          security_tokens: __S(25952, __c811, 0).pipe(T.Body("security-tokens")),
         }),
       ).annotate({ identifier: "SecurityGetSettingsResponse" });
   }
 }
-function __c812(j: number): any {
+function __c811(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79670,7 +79659,7 @@ function __c812(j: number): any {
       ).annotate({ identifier: "SecurityTypesSecuritySettings" });
   }
 }
-function __c813(j: number): any {
+function __c812(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79679,26 +79668,26 @@ function __c813(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dls: __S(26049, __c814, 1),
+          dls: __S(26017, __c813, 1),
         }),
       ).annotate({ identifier: "SecurityTypesRolesStats" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          roles: __S(26017, __c813, 1),
+          roles: __S(25985, __c812, 1),
         }),
       ).annotate({ identifier: "SecurityTypesNodeSecurityStats" });
     case 3:
-      return S.Record(S.String, __S(26018, __c813, 2));
+      return S.Record(S.String, __S(25986, __c812, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(26019, __c813, 3),
+          nodes: __S(25987, __c812, 3),
         }),
       ).annotate({ identifier: "SecurityGetStatsResponse" });
   }
 }
-function __c814(j: number): any {
+function __c813(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79716,12 +79705,12 @@ function __c814(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bit_set_cache: __S(26048, __c814, 0),
+          bit_set_cache: __S(26016, __c813, 0),
         }),
       ).annotate({ identifier: "XpackUsageSecurityRolesDls" });
   }
 }
-function __c815(j: number): any {
+function __c814(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79752,12 +79741,12 @@ function __c815(j: number): any {
           username: S.String,
           enabled: S.Boolean,
           profile_uid: S.optional(S.String),
-          authentication_realm: __S(30272, __c946, 0),
-          lookup_realm: __S(30272, __c946, 0),
-          authentication_provider: S.optional(__S(26081, __c815, 1)),
+          authentication_realm: __S(30240, __c945, 0),
+          lookup_realm: __S(30240, __c945, 0),
+          authentication_provider: S.optional(__S(26049, __c814, 1)),
           authentication_type: S.String,
-          api_key: S.optional(__S(30304, __c947, 0)),
-          token: S.optional(__S(30305, __c947, 1)),
+          api_key: S.optional(__S(30272, __c946, 0)),
+          token: S.optional(__S(30273, __c946, 1)),
         }),
       ).annotate({ identifier: "SecurityGetTokenAuthenticatedUser" });
     case 3:
@@ -79769,23 +79758,23 @@ function __c815(j: number): any {
           type: S.String,
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           kerberos_authentication_response_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          authentication: __S(26082, __c815, 2),
+          authentication: __S(26050, __c814, 2),
         }),
       ).annotate({ identifier: "SecurityGetTokenResponse" });
   }
 }
-function __c816(j: number): any {
+function __c815(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_ccr/auto_follow/{name}", code: 200 })),
       ).annotate({ identifier: "CcrDeleteAutoFollowPatternRequest" });
   }
 }
-function __c817(j: number): any {
+function __c816(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79796,7 +79785,7 @@ function __c817(j: number): any {
       ).annotate({ identifier: "SecurityGetUserRequest" });
   }
 }
-function __c818(j: number): any {
+function __c817(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79811,14 +79800,14 @@ function __c818(j: number): any {
         }),
       ).annotate({ identifier: "SecurityTypesUser" });
     case 1:
-      return S.Record(S.String, __S(26176, __c818, 0));
+      return S.Record(S.String, __S(26144, __c817, 0));
     case 2:
-      return S.suspend(() => __S(26177, __c818, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(26145, __c817, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityGetUserResponse",
       });
   }
 }
-function __c819(j: number): any {
+function __c818(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79828,14 +79817,14 @@ function __c819(j: number): any {
       ).annotate({ identifier: "SecurityGetUser1Request" });
   }
 }
-function __c820(j: number): any {
+function __c819(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/_security/user/_privileges", code: 200 })),
       ).annotate({ identifier: "SecurityGetUserPrivilegesRequest" });
     case 1:
-      return S.Array(__S(23626, __c738, 10));
+      return S.Array(__S(23593, __c737, 9));
     case 2:
       return S.Array(__S(23488, __c734, 0));
     case 3:
@@ -79843,43 +79832,43 @@ function __c820(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          field_security: S.optional(__S(26242, __c820, 2)),
+          field_security: S.optional(__S(26210, __c819, 2)),
           names: S.Unknown,
-          privileges: __S(23552, __c736, 0),
-          query: S.optional(__S(26243, __c820, 3)),
+          privileges: __S(32288, __c1009, 0),
+          query: S.optional(__S(26211, __c819, 3)),
           allow_restricted_indices: S.Boolean,
         }),
       ).annotate({ identifier: "SecurityTypesUserIndicesPrivileges" });
     case 5:
-      return S.Array(__S(26244, __c820, 4));
+      return S.Array(__S(26212, __c819, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           clusters: __S(160, __c5, 0),
-          field_security: S.optional(__S(26242, __c820, 2)),
+          field_security: S.optional(__S(26210, __c819, 2)),
           names: S.Unknown,
-          privileges: __S(23552, __c736, 0),
-          query: S.optional(__S(26243, __c820, 3)),
+          privileges: __S(32288, __c1009, 0),
+          query: S.optional(__S(26211, __c819, 3)),
           allow_restricted_indices: S.Boolean,
         }),
       ).annotate({ identifier: "SecurityTypesRemoteUserIndicesPrivileges" });
     case 7:
-      return S.Array(__S(26246, __c820, 6));
+      return S.Array(__S(26214, __c819, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          applications: __S(23554, __c736, 2),
+          applications: __S(23521, __c735, 1),
           cluster: __S(160, __c5, 0),
-          remote_cluster: S.optional(__S(23585, __c737, 1)),
-          global: __S(26241, __c820, 1),
-          indices: __S(26245, __c820, 5),
-          remote_indices: S.optional(__S(26247, __c820, 7)),
+          remote_cluster: S.optional(__S(23553, __c736, 1)),
+          global: __S(26209, __c819, 1),
+          indices: __S(26213, __c819, 5),
+          remote_indices: S.optional(__S(26215, __c819, 7)),
           run_as: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "SecurityGetUserPrivilegesResponse" });
   }
 }
-function __c821(j: number): any {
+function __c820(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -79893,20 +79882,20 @@ function __c821(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          profiles: __S(26273, __c821, 1),
+          profiles: __S(26241, __c820, 1),
           errors: S.optional(__S(23393, __c731, 1)),
         }),
       ).annotate({ identifier: "SecurityGetUserProfileResponse" });
   }
 }
-function __c822(j: number): any {
+function __c821(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           expiration: S.optional(S.String),
-          role_descriptors: S.optional(__S(23745, __c742, 1)),
+          role_descriptors: S.optional(__S(23713, __c741, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "SecurityGrantApiKeyGrantApiKey" });
@@ -79921,10 +79910,10 @@ function __c822(j: number): any {
       return S.suspend(() =>
         S.Struct({
           refresh: S.optional(S.String.pipe(T.Query())),
-          api_key: __S(26304, __c822, 0),
+          api_key: __S(26272, __c821, 0),
           grant_type: S.String,
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          client_authentication: S.optional(__S(26305, __c822, 1)),
+          client_authentication: S.optional(__S(26273, __c821, 1)),
           service_account_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -79943,34 +79932,48 @@ function __c822(j: number): any {
       ).annotate({ identifier: "SecurityGrantApiKeyResponse" });
   }
 }
-function __c823(j: number): any {
+function __c822(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          application: S.optional(__S(23554, __c736, 2)),
-          cluster: S.optional(__S(23520, __c735, 0)),
-          index: S.optional(__S(26401, __c825, 1)),
+          application: S.optional(__S(23521, __c735, 1)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          index: S.optional(__S(26369, __c824, 1)),
         }).pipe(T.Http({ method: "GET", uri: "/_security/user/_has_privileges", code: 200 })),
       ).annotate({ identifier: "SecurityHasPrivilegesRequest" });
+  }
+}
+function __c823(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(8864, __c277, 0));
+    case 1:
+      return S.Record(S.String, __S(26336, __c823, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          application: __S(26337, __c823, 1),
+          cluster: __S(8864, __c277, 0),
+          has_all_requested: S.Boolean,
+          index: __S(26336, __c823, 0),
+          username: S.String,
+        }),
+      ).annotate({ identifier: "SecurityHasPrivilegesResponse" });
   }
 }
 function __c824(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(8864, __c277, 0));
-    case 1:
-      return S.Record(S.String, __S(26368, __c824, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          application: __S(26369, __c824, 1),
-          cluster: __S(8864, __c277, 0),
-          has_all_requested: S.Boolean,
-          index: __S(26368, __c824, 0),
-          username: S.String,
+          names: S.Unknown,
+          privileges: __S(32288, __c1009, 0),
+          allow_restricted_indices: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "SecurityHasPrivilegesResponse" });
+      ).annotate({ identifier: "SecurityHasPrivilegesIndexPrivilegesCheck" });
+    case 1:
+      return S.Array(__S(26368, __c824, 0));
   }
 }
 function __c825(j: number): any {
@@ -79978,13 +79981,11 @@ function __c825(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          names: S.Unknown,
-          privileges: __S(23552, __c736, 0),
-          allow_restricted_indices: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "SecurityHasPrivilegesIndexPrivilegesCheck" });
-    case 1:
-      return S.Array(__S(26400, __c825, 0));
+          application: S.optional(__S(23521, __c735, 1)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          index: S.optional(__S(26369, __c824, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/_security/user/_has_privileges", code: 200 })),
+      ).annotate({ identifier: "SecurityHasPrivileges1Request" });
   }
 }
 function __c826(j: number): any {
@@ -79992,11 +79993,14 @@ function __c826(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          application: S.optional(__S(23554, __c736, 2)),
-          cluster: S.optional(__S(23520, __c735, 0)),
-          index: S.optional(__S(26401, __c825, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/_security/user/_has_privileges", code: 200 })),
-      ).annotate({ identifier: "SecurityHasPrivileges1Request" });
+          user: S.String.pipe(T.Label()),
+          application: S.optional(__S(23521, __c735, 1)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          index: S.optional(__S(26369, __c824, 1)),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/_security/user/{user}/_has_privileges", code: 200 }),
+        ),
+      ).annotate({ identifier: "SecurityHasPrivileges2Request" });
   }
 }
 function __c827(j: number): any {
@@ -80005,13 +80009,13 @@ function __c827(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user: S.String.pipe(T.Label()),
-          application: S.optional(__S(23554, __c736, 2)),
-          cluster: S.optional(__S(23520, __c735, 0)),
-          index: S.optional(__S(26401, __c825, 1)),
+          application: S.optional(__S(23521, __c735, 1)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          index: S.optional(__S(26369, __c824, 1)),
         }).pipe(
-          T.Http({ method: "GET", uri: "/_security/user/{user}/_has_privileges", code: 200 }),
+          T.Http({ method: "POST", uri: "/_security/user/{user}/_has_privileges", code: 200 }),
         ),
-      ).annotate({ identifier: "SecurityHasPrivileges2Request" });
+      ).annotate({ identifier: "SecurityHasPrivileges3Request" });
   }
 }
 function __c828(j: number): any {
@@ -80019,14 +80023,10 @@ function __c828(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user: S.String.pipe(T.Label()),
-          application: S.optional(__S(23554, __c736, 2)),
-          cluster: S.optional(__S(23520, __c735, 0)),
-          index: S.optional(__S(26401, __c825, 1)),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/_security/user/{user}/_has_privileges", code: 200 }),
-        ),
-      ).annotate({ identifier: "SecurityHasPrivileges3Request" });
+          uids: __S(160, __c5, 0),
+          privileges: __S(26528, __c829, 0),
+        }).pipe(T.Http({ method: "GET", uri: "/_security/profile/_has_privileges", code: 200 })),
+      ).annotate({ identifier: "SecurityHasPrivilegesUserProfileRequest" });
   }
 }
 function __c829(j: number): any {
@@ -80034,20 +80034,9 @@ function __c829(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uids: __S(160, __c5, 0),
-          privileges: __S(26560, __c830, 0),
-        }).pipe(T.Http({ method: "GET", uri: "/_security/profile/_has_privileges", code: 200 })),
-      ).annotate({ identifier: "SecurityHasPrivilegesUserProfileRequest" });
-  }
-}
-function __c830(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          application: S.optional(__S(23554, __c736, 2)),
-          cluster: S.optional(__S(23520, __c735, 0)),
-          index: S.optional(__S(26401, __c825, 1)),
+          application: S.optional(__S(23521, __c735, 1)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          index: S.optional(__S(26369, __c824, 1)),
         }),
       ).annotate({ identifier: "SecurityHasPrivilegesUserProfilePrivilegesCheck" });
     case 1:
@@ -80059,13 +80048,13 @@ function __c830(j: number): any {
       ).annotate({ identifier: "SecurityHasPrivilegesUserProfileResponse" });
   }
 }
-function __c831(j: number): any {
+function __c830(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_ccr/info", code: 200 })),
       ).annotate({ identifier: "CcrFollowInfoRequest" });
     case 1:
@@ -80075,12 +80064,12 @@ function __c831(j: number): any {
           max_outstanding_write_requests: S.optional(S.Number),
           max_read_request_operation_count: S.optional(S.Number),
           max_read_request_size: S.optional(S.Unknown),
-          max_retry_delay: S.optional(S.Unknown),
+          max_retry_delay: S.optional(S.String),
           max_write_buffer_count: S.optional(S.Number),
           max_write_buffer_size: S.optional(S.Unknown),
           max_write_request_operation_count: S.optional(S.Number),
           max_write_request_size: S.optional(S.Unknown),
-          read_poll_timeout: S.optional(S.Unknown),
+          read_poll_timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "CcrFollowInfoFollowerIndexParameters" });
     case 2:
@@ -80088,33 +80077,33 @@ function __c831(j: number): any {
         S.Struct({
           follower_index: S.String,
           leader_index: S.String,
-          parameters: S.optional(__S(26593, __c831, 1)),
+          parameters: S.optional(__S(26561, __c830, 1)),
           remote_cluster: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "CcrFollowInfoFollowerIndex" });
     case 3:
-      return S.Array(__S(26594, __c831, 2));
+      return S.Array(__S(26562, __c830, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          follower_indices: __S(26595, __c831, 3),
+          follower_indices: __S(26563, __c830, 3),
         }),
       ).annotate({ identifier: "CcrFollowInfoResponse" });
   }
 }
-function __c832(j: number): any {
+function __c831(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           uids: __S(160, __c5, 0),
-          privileges: __S(26560, __c830, 0),
+          privileges: __S(26528, __c829, 0),
         }).pipe(T.Http({ method: "POST", uri: "/_security/profile/_has_privileges", code: 200 })),
       ).annotate({ identifier: "SecurityHasPrivilegesUserProfile1Request" });
   }
 }
-function __c833(j: number): any {
+function __c832(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80131,14 +80120,14 @@ function __c833(j: number): any {
       return S.suspend(() =>
         S.Struct({
           error_count: S.Number,
-          error_details: S.optional(__S(30720, __c960, 0)),
+          error_details: S.optional(__S(30688, __c959, 0)),
           invalidated_api_keys: __S(160, __c5, 0),
           previously_invalidated_api_keys: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "SecurityInvalidateApiKeyResponse" });
   }
 }
-function __c834(j: number): any {
+function __c833(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80153,14 +80142,14 @@ function __c834(j: number): any {
       return S.suspend(() =>
         S.Struct({
           error_count: S.Number,
-          error_details: S.optional(__S(30720, __c960, 0)),
+          error_details: S.optional(__S(30688, __c959, 0)),
           invalidated_tokens: S.Number,
           previously_invalidated_tokens: S.Number,
         }),
       ).annotate({ identifier: "SecurityInvalidateTokenResponse" });
   }
 }
-function __c835(j: number): any {
+function __c834(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80183,30 +80172,30 @@ function __c835(j: number): any {
       ).annotate({ identifier: "SecurityOidcPrepareAuthenticationResponse" });
   }
 }
-function __c836(j: number): any {
+function __c835(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           refresh: S.optional(S.String.pipe(T.Query())),
-          body: __S(25378, __c793, 2).pipe(T.HttpBody()),
+          body: __S(25346, __c792, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "PUT", uri: "/_security/privilege", code: 200 })),
       ).annotate({ identifier: "SecurityPutPrivilegesRequest" });
   }
 }
-function __c837(j: number): any {
+function __c836(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(26816, __c838, 0));
-    case 1:
       return S.Record(S.String, __S(26784, __c837, 0));
+    case 1:
+      return S.Record(S.String, __S(26752, __c836, 0));
     case 2:
-      return S.suspend(() => __S(26785, __c837, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(26753, __c836, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "SecurityPutPrivilegesResponse",
       });
   }
 }
-function __c838(j: number): any {
+function __c837(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80216,30 +80205,30 @@ function __c838(j: number): any {
       ).annotate({ identifier: "SecurityTypesCreatedStatus" });
   }
 }
-function __c839(j: number): any {
+function __c838(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           refresh: S.optional(S.String.pipe(T.Query())),
-          body: __S(25378, __c793, 2).pipe(T.HttpBody()),
+          body: __S(25346, __c792, 2).pipe(T.HttpBody()),
         }).pipe(T.Http({ method: "POST", uri: "/_security/privilege", code: 200 })),
       ).annotate({ identifier: "SecurityPutPrivileges1Request" });
   }
 }
-function __c840(j: number): any {
+function __c839(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           refresh: S.optional(S.String.pipe(T.Query())),
-          applications: S.optional(__S(23554, __c736, 2)),
-          cluster: S.optional(__S(23520, __c735, 0)),
+          applications: S.optional(__S(23521, __c735, 1)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
           global: S.optional(__S(128, __c4, 0)),
-          indices: S.optional(__S(23681, __c740, 1)),
-          remote_indices: S.optional(__S(23649, __c739, 1)),
-          remote_cluster: S.optional(__S(23585, __c737, 1)),
+          indices: S.optional(__S(23649, __c739, 1)),
+          remote_indices: S.optional(__S(23617, __c738, 1)),
+          remote_cluster: S.optional(__S(23553, __c736, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
           run_as: S.optional(__S(160, __c5, 0)),
           description: S.optional(S.String),
@@ -80248,14 +80237,35 @@ function __c840(j: number): any {
       ).annotate({ identifier: "SecurityPutRoleRequest" });
   }
 }
+function __c840(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role: __S(26784, __c837, 0),
+        }),
+      ).annotate({ identifier: "SecurityPutRoleResponse" });
+  }
+}
 function __c841(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          role: __S(26816, __c838, 0),
-        }),
-      ).annotate({ identifier: "SecurityPutRoleResponse" });
+          name: S.String.pipe(T.Label()),
+          refresh: S.optional(S.String.pipe(T.Query())),
+          applications: S.optional(__S(23521, __c735, 1)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          global: S.optional(__S(128, __c4, 0)),
+          indices: S.optional(__S(23649, __c739, 1)),
+          remote_indices: S.optional(__S(23617, __c738, 1)),
+          remote_cluster: S.optional(__S(23553, __c736, 1)),
+          metadata: S.optional(__S(128, __c4, 0)),
+          run_as: S.optional(__S(160, __c5, 0)),
+          description: S.optional(S.String),
+          transient_metadata: S.optional(__S(128, __c4, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/_security/role/{name}", code: 200 })),
+      ).annotate({ identifier: "SecurityPutRole1Request" });
   }
 }
 function __c842(j: number): any {
@@ -80265,18 +80275,14 @@ function __c842(j: number): any {
         S.Struct({
           name: S.String.pipe(T.Label()),
           refresh: S.optional(S.String.pipe(T.Query())),
-          applications: S.optional(__S(23554, __c736, 2)),
-          cluster: S.optional(__S(23520, __c735, 0)),
-          global: S.optional(__S(128, __c4, 0)),
-          indices: S.optional(__S(23681, __c740, 1)),
-          remote_indices: S.optional(__S(23649, __c739, 1)),
-          remote_cluster: S.optional(__S(23585, __c737, 1)),
+          enabled: S.optional(S.Boolean),
           metadata: S.optional(__S(128, __c4, 0)),
+          roles: S.optional(__S(160, __c5, 0)),
+          role_templates: S.optional(__S(25505, __c797, 1)),
+          rules: S.optional(__S(25698, __c803, 2)),
           run_as: S.optional(__S(160, __c5, 0)),
-          description: S.optional(S.String),
-          transient_metadata: S.optional(__S(128, __c4, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/_security/role/{name}", code: 200 })),
-      ).annotate({ identifier: "SecurityPutRole1Request" });
+        }).pipe(T.Http({ method: "PUT", uri: "/_security/role_mapping/{name}", code: 200 })),
+      ).annotate({ identifier: "SecurityPutRoleMappingRequest" });
   }
 }
 function __c843(j: number): any {
@@ -80284,16 +80290,10 @@ function __c843(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          refresh: S.optional(S.String.pipe(T.Query())),
-          enabled: S.optional(S.Boolean),
-          metadata: S.optional(__S(128, __c4, 0)),
-          roles: S.optional(__S(160, __c5, 0)),
-          role_templates: S.optional(__S(25537, __c798, 1)),
-          rules: S.optional(__S(25730, __c804, 2)),
-          run_as: S.optional(__S(160, __c5, 0)),
-        }).pipe(T.Http({ method: "PUT", uri: "/_security/role_mapping/{name}", code: 200 })),
-      ).annotate({ identifier: "SecurityPutRoleMappingRequest" });
+          created: S.optional(S.Boolean),
+          role_mapping: __S(26784, __c837, 0),
+        }),
+      ).annotate({ identifier: "SecurityPutRoleMappingResponse" });
   }
 }
 function __c844(j: number): any {
@@ -80301,10 +80301,16 @@ function __c844(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          created: S.optional(S.Boolean),
-          role_mapping: __S(26816, __c838, 0),
-        }),
-      ).annotate({ identifier: "SecurityPutRoleMappingResponse" });
+          name: S.String.pipe(T.Label()),
+          refresh: S.optional(S.String.pipe(T.Query())),
+          enabled: S.optional(S.Boolean),
+          metadata: S.optional(__S(128, __c4, 0)),
+          roles: S.optional(__S(160, __c5, 0)),
+          role_templates: S.optional(__S(25505, __c797, 1)),
+          rules: S.optional(__S(25698, __c803, 2)),
+          run_as: S.optional(__S(160, __c5, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/_security/role_mapping/{name}", code: 200 })),
+      ).annotate({ identifier: "SecurityPutRoleMapping1Request" });
   }
 }
 function __c845(j: number): any {
@@ -80312,30 +80318,13 @@ function __c845(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          refresh: S.optional(S.String.pipe(T.Query())),
-          enabled: S.optional(S.Boolean),
-          metadata: S.optional(__S(128, __c4, 0)),
-          roles: S.optional(__S(160, __c5, 0)),
-          role_templates: S.optional(__S(25537, __c798, 1)),
-          rules: S.optional(__S(25730, __c804, 2)),
-          run_as: S.optional(__S(160, __c5, 0)),
-        }).pipe(T.Http({ method: "POST", uri: "/_security/role_mapping/{name}", code: 200 })),
-      ).annotate({ identifier: "SecurityPutRoleMapping1Request" });
-  }
-}
-function __c846(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           index: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/{index}/_ccr/stats", code: 200 })),
       ).annotate({ identifier: "CcrFollowStatsRequest" });
   }
 }
-function __c847(j: number): any {
+function __c846(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80346,7 +80335,7 @@ function __c847(j: number): any {
         }),
       ).annotate({ identifier: "CcrTypesReadException" });
     case 1:
-      return S.Array(__S(27104, __c847, 0));
+      return S.Array(__S(27072, __c846, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -80368,43 +80357,43 @@ function __c847(j: number): any {
           operations_written: S.Number,
           outstanding_read_requests: S.Number,
           outstanding_write_requests: S.Number,
-          read_exceptions: __S(27105, __c847, 1),
+          read_exceptions: __S(27073, __c846, 1),
           remote_cluster: S.String,
           shard_id: S.Number,
           successful_read_requests: S.Number,
           successful_write_requests: S.Number,
-          time_since_last_read: S.optional(S.Unknown),
+          time_since_last_read: S.optional(S.String),
           time_since_last_read_millis: S.Number,
-          total_read_remote_exec_time: S.optional(S.Unknown),
+          total_read_remote_exec_time: S.optional(S.String),
           total_read_remote_exec_time_millis: S.Number,
-          total_read_time: S.optional(S.Unknown),
+          total_read_time: S.optional(S.String),
           total_read_time_millis: S.Number,
-          total_write_time: S.optional(S.Unknown),
+          total_write_time: S.optional(S.String),
           total_write_time_millis: S.Number,
           write_buffer_operation_count: S.Number,
           write_buffer_size_in_bytes: S.Unknown,
         }),
       ).annotate({ identifier: "CcrTypesShardStats" });
     case 3:
-      return S.Array(__S(27106, __c847, 2));
+      return S.Array(__S(27074, __c846, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           index: S.String,
-          shards: __S(27107, __c847, 3),
+          shards: __S(27075, __c846, 3),
         }),
       ).annotate({ identifier: "CcrTypesFollowIndexStats" });
     case 5:
-      return S.Array(__S(27108, __c847, 4));
+      return S.Array(__S(27076, __c846, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          indices: __S(27109, __c847, 5),
+          indices: __S(27077, __c846, 5),
         }),
       ).annotate({ identifier: "CcrFollowStatsResponse" });
   }
 }
-function __c848(j: number): any {
+function __c847(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80422,7 +80411,7 @@ function __c848(j: number): any {
       ).annotate({ identifier: "SecurityPutUserRequest" });
   }
 }
-function __c849(j: number): any {
+function __c848(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80440,7 +80429,7 @@ function __c849(j: number): any {
       ).annotate({ identifier: "SecurityPutUser1Request" });
   }
 }
-function __c850(j: number): any {
+function __c849(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80457,7 +80446,7 @@ function __c850(j: number): any {
       ).annotate({ identifier: "SecurityPutUserManagedServiceAccountRequest" });
   }
 }
-function __c851(j: number): any {
+function __c850(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80465,8 +80454,8 @@ function __c851(j: number): any {
           with_limited_by: S.optional(S.Boolean.pipe(T.Query())),
           with_profile_uid: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
-          aggregations: S.optional(__S(27267, __c852, 3)),
-          query: S.optional(__S(27296, __c853, 0)),
+          aggregations: S.optional(__S(27235, __c851, 3)),
+          query: S.optional(__S(27264, __c852, 0)),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -80475,12 +80464,12 @@ function __c851(j: number): any {
       ).annotate({ identifier: "SecurityQueryApiKeysRequest" });
   }
 }
-function __c852(j: number): any {
+function __c851(j: number): any {
   switch (j) {
     case 0:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(27266, __c852, 2)),
+        /*@__PURE__*/ S.suspend(() => __S(27234, __c851, 2)),
       );
     case 1:
       return S.suspend(() =>
@@ -80494,13 +80483,13 @@ function __c852(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          aggregations: S.optional(__S(27264, __c852, 0)),
+          aggregations: S.optional(__S(27232, __c851, 0)),
           meta: S.optional(__S(128, __c4, 0)),
           cardinality: S.optional(__S(802, __c25, 2)),
           composite: S.optional(__S(810, __c25, 10)),
           date_range: S.optional(__S(813, __c25, 13)),
-          filter: S.optional(__S(27296, __c853, 0)),
-          filters: S.optional(__S(27265, __c852, 1)),
+          filter: S.optional(__S(27264, __c852, 0)),
+          filters: S.optional(__S(27233, __c851, 1)),
           missing: S.optional(__S(816, __c25, 16)),
           range: S.optional(__S(817, __c25, 17)),
           terms: S.optional(__S(818, __c25, 18)),
@@ -80508,7 +80497,7 @@ function __c852(j: number): any {
         }),
       ).annotate({ identifier: "SecurityQueryApiKeysApiKeyAggregationContainer" });
     case 3:
-      return S.Record(S.String, __S(27266, __c852, 2));
+      return S.Record(S.String, __S(27234, __c851, 2));
     case 4:
       return S.Record(S.String, S.Unknown);
     case 5:
@@ -80516,13 +80505,13 @@ function __c852(j: number): any {
         S.Struct({
           total: S.Number,
           count: S.Number,
-          api_keys: __S(25250, __c789, 2),
-          aggregations: S.optional(__S(27268, __c852, 4)),
+          api_keys: __S(25218, __c788, 2),
+          aggregations: S.optional(__S(27236, __c851, 4)),
         }),
       ).annotate({ identifier: "SecurityQueryApiKeysResponse" });
   }
 }
-function __c853(j: number): any {
+function __c852(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80542,7 +80531,7 @@ function __c853(j: number): any {
       ).annotate({ identifier: "SecurityQueryApiKeysApiKeyQueryContainer" });
   }
 }
-function __c854(j: number): any {
+function __c853(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80550,8 +80539,8 @@ function __c854(j: number): any {
           with_limited_by: S.optional(S.Boolean.pipe(T.Query())),
           with_profile_uid: S.optional(S.Boolean.pipe(T.Query())),
           typed_keys: S.optional(S.Boolean.pipe(T.Query())),
-          aggregations: S.optional(__S(27267, __c852, 3)),
-          query: S.optional(__S(27296, __c853, 0)),
+          aggregations: S.optional(__S(27235, __c851, 3)),
+          query: S.optional(__S(27264, __c852, 0)),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -80560,12 +80549,12 @@ function __c854(j: number): any {
       ).annotate({ identifier: "SecurityQueryApiKeys1Request" });
   }
 }
-function __c855(j: number): any {
+function __c854(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(__S(27296, __c853, 0)),
+          query: S.optional(__S(27264, __c852, 0)),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -80574,44 +80563,44 @@ function __c855(j: number): any {
       ).annotate({ identifier: "SecurityQueryRoleRequest" });
   }
 }
-function __c856(j: number): any {
+function __c855(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cluster: S.optional(__S(23520, __c735, 0)),
-          indices: S.optional(__S(23681, __c740, 1)),
-          remote_indices: S.optional(__S(23649, __c739, 1)),
-          remote_cluster: S.optional(__S(23585, __c737, 1)),
-          global: S.optional(__S(23626, __c738, 10)),
-          applications: S.optional(__S(23554, __c736, 2)),
+          cluster: S.optional(__S(32288, __c1009, 0)),
+          indices: S.optional(__S(23649, __c739, 1)),
+          remote_indices: S.optional(__S(23617, __c738, 1)),
+          remote_cluster: S.optional(__S(23553, __c736, 1)),
+          global: S.optional(__S(23593, __c737, 9)),
+          applications: S.optional(__S(23521, __c735, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
           run_as: S.optional(__S(160, __c5, 0)),
           description: S.optional(S.String),
-          restriction: S.optional(__S(23713, __c741, 1)),
+          restriction: S.optional(__S(23680, __c740, 0)),
           transient_metadata: S.optional(__S(128, __c4, 0)),
           _sort: S.optional(__S(352, __c11, 0)),
           name: S.String,
         }),
       ).annotate({ identifier: "SecurityQueryRoleQueryRole" });
     case 1:
-      return S.Array(__S(27392, __c856, 0));
+      return S.Array(__S(27360, __c855, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
           count: S.Number,
-          roles: __S(27393, __c856, 1),
+          roles: __S(27361, __c855, 1),
         }),
       ).annotate({ identifier: "SecurityQueryRoleResponse" });
   }
 }
-function __c857(j: number): any {
+function __c856(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(__S(27296, __c853, 0)),
+          query: S.optional(__S(27264, __c852, 0)),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -80620,13 +80609,13 @@ function __c857(j: number): any {
       ).annotate({ identifier: "SecurityQueryRole1Request" });
   }
 }
-function __c858(j: number): any {
+function __c857(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           with_profile_uid: S.optional(S.Boolean.pipe(T.Query())),
-          query: S.optional(__S(27488, __c859, 0)),
+          query: S.optional(__S(27456, __c858, 0)),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -80635,7 +80624,7 @@ function __c858(j: number): any {
       ).annotate({ identifier: "SecurityQueryUserRequest" });
   }
 }
-function __c859(j: number): any {
+function __c858(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80667,24 +80656,24 @@ function __c859(j: number): any {
         }),
       ).annotate({ identifier: "SecurityQueryUserQueryUser" });
     case 2:
-      return S.Array(__S(27489, __c859, 1));
+      return S.Array(__S(27457, __c858, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
           count: S.Number,
-          users: __S(27490, __c859, 2),
+          users: __S(27458, __c858, 2),
         }),
       ).annotate({ identifier: "SecurityQueryUserResponse" });
   }
 }
-function __c860(j: number): any {
+function __c859(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           with_profile_uid: S.optional(S.Boolean.pipe(T.Query())),
-          query: S.optional(__S(27488, __c859, 0)),
+          query: S.optional(__S(27456, __c858, 0)),
           from: S.optional(S.Number),
           sort: S.optional(S.Unknown),
           size: S.optional(S.Number),
@@ -80693,7 +80682,7 @@ function __c860(j: number): any {
       ).annotate({ identifier: "SecurityQueryUser1Request" });
   }
 }
-function __c861(j: number): any {
+function __c860(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80713,13 +80702,13 @@ function __c861(j: number): any {
       ).annotate({ identifier: "SecuritySamlPrepareAuthenticationResponse" });
   }
 }
-function __c862(j: number): any {
+function __c861(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           follower_cluster: S.optional(S.String),
           follower_index: S.optional(S.String),
           follower_index_uuid: S.optional(S.String),
@@ -80734,7 +80723,7 @@ function __c862(j: number): any {
       ).annotate({ identifier: "CcrForgetFollowerResponse" });
   }
 }
-function __c863(j: number): any {
+function __c862(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80750,7 +80739,7 @@ function __c863(j: number): any {
       ).annotate({ identifier: "SecuritySamlServiceProviderMetadataResponse" });
   }
 }
-function __c864(j: number): any {
+function __c863(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80758,12 +80747,12 @@ function __c864(j: number): any {
           data: S.optional(S.Unknown.pipe(T.Query())),
           name: S.optional(S.String),
           size: S.optional(S.Number),
-          hint: S.optional(__S(27681, __c865, 1)),
+          hint: S.optional(__S(27649, __c864, 1)),
         }).pipe(T.Http({ method: "GET", uri: "/_security/profile/_suggest", code: 200 })),
       ).annotate({ identifier: "SecuritySuggestUserProfilesRequest" });
   }
 }
-function __c865(j: number): any {
+function __c864(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -80771,7 +80760,7 @@ function __c865(j: number): any {
       return S.suspend(() =>
         S.Struct({
           uids: S.optional(__S(160, __c5, 0)),
-          labels: S.optional(__S(27680, __c865, 0)),
+          labels: S.optional(__S(27648, __c864, 0)),
         }),
       ).annotate({ identifier: "SecuritySuggestUserProfilesHint" });
     case 2:
@@ -80792,18 +80781,18 @@ function __c865(j: number): any {
         }),
       ).annotate({ identifier: "SecurityTypesUserProfile" });
     case 4:
-      return S.Array(__S(27683, __c865, 3));
+      return S.Array(__S(27651, __c864, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          total: __S(27682, __c865, 2),
+          total: __S(27650, __c864, 2),
           took: S.Number,
-          profiles: __S(27684, __c865, 4),
+          profiles: __S(27652, __c864, 4),
         }),
       ).annotate({ identifier: "SecuritySuggestUserProfilesResponse" });
   }
 }
-function __c866(j: number): any {
+function __c865(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80811,25 +80800,25 @@ function __c866(j: number): any {
           data: S.optional(S.Unknown.pipe(T.Query())),
           name: S.optional(S.String),
           size: S.optional(S.Number),
-          hint: S.optional(__S(27681, __c865, 1)),
+          hint: S.optional(__S(27649, __c864, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/_security/profile/_suggest", code: 200 })),
       ).annotate({ identifier: "SecuritySuggestUserProfiles1Request" });
   }
 }
-function __c867(j: number): any {
+function __c866(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          role_descriptors: S.optional(__S(23745, __c742, 1)),
+          role_descriptors: S.optional(__S(23713, __c741, 1)),
           metadata: S.optional(__S(128, __c4, 0)),
-          expiration: S.optional(S.Unknown),
+          expiration: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/_security/api_key/{id}", code: 200 })),
       ).annotate({ identifier: "SecurityUpdateApiKeyRequest" });
   }
 }
-function __c868(j: number): any {
+function __c867(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80839,35 +80828,35 @@ function __c868(j: number): any {
       ).annotate({ identifier: "SecurityUpdateApiKeyResponse" });
   }
 }
-function __c869(j: number): any {
+function __c868(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          access: __S(24356, __c761, 4),
-          expiration: S.optional(S.Unknown),
+          access: __S(24324, __c760, 4),
+          expiration: S.optional(S.String),
           metadata: S.optional(__S(128, __c4, 0)),
           certificate_identity: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/_security/cross_cluster/api_key/{id}", code: 200 })),
       ).annotate({ identifier: "SecurityUpdateCrossClusterApiKeyRequest" });
   }
 }
-function __c870(j: number): any {
+function __c869(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-          security: S.optional(__S(25984, __c812, 0)),
-          security_profile: S.optional(__S(25984, __c812, 0).pipe(T.Body("security-profile"))),
-          security_tokens: S.optional(__S(25984, __c812, 0).pipe(T.Body("security-tokens"))),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          security: S.optional(__S(25952, __c811, 0)),
+          security_profile: S.optional(__S(25952, __c811, 0).pipe(T.Body("security-profile"))),
+          security_tokens: S.optional(__S(25952, __c811, 0).pipe(T.Body("security-tokens"))),
         }).pipe(T.Http({ method: "PUT", uri: "/_security/settings", code: 200 })),
       ).annotate({ identifier: "SecurityUpdateSettingsRequest" });
   }
 }
-function __c871(j: number): any {
+function __c870(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80882,7 +80871,7 @@ function __c871(j: number): any {
       ).annotate({ identifier: "SecurityUpdateUserProfileDataRequest" });
   }
 }
-function __c872(j: number): any {
+function __c871(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80897,26 +80886,26 @@ function __c872(j: number): any {
       ).annotate({ identifier: "SecurityUpdateUserProfileData1Request" });
   }
 }
+function __c872(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          policy_id: S.String.pipe(T.Label()),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/_slm/policy/{policy_id}", code: 200 })),
+      ).annotate({ identifier: "SlmDeleteLifecycleRequest" });
+  }
+}
 function __c873(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           policy_id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "DELETE", uri: "/_slm/policy/{policy_id}", code: 200 })),
-      ).annotate({ identifier: "SlmDeleteLifecycleRequest" });
-  }
-}
-function __c874(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          policy_id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "PUT", uri: "/_slm/policy/{policy_id}/_execute", code: 200 })),
       ).annotate({ identifier: "SlmExecuteLifecycleRequest" });
     case 1:
@@ -80927,17 +80916,17 @@ function __c874(j: number): any {
       ).annotate({ identifier: "SlmExecuteLifecycleResponse" });
   }
 }
-function __c875(j: number): any {
+function __c874(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ccr/auto_follow", code: 200 })),
       ).annotate({ identifier: "CcrGetAutoFollowPatternRequest" });
   }
 }
-function __c876(j: number): any {
+function __c875(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -80954,17 +80943,28 @@ function __c876(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          pattern: __S(28032, __c876, 0),
+          pattern: __S(28000, __c875, 0),
         }),
       ).annotate({ identifier: "CcrGetAutoFollowPatternAutoFollowPattern" });
     case 2:
-      return S.Array(__S(28033, __c876, 1));
+      return S.Array(__S(28001, __c875, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          patterns: __S(28034, __c876, 2),
+          patterns: __S(28002, __c875, 2),
         }),
       ).annotate({ identifier: "CcrGetAutoFollowPatternResponse" });
+  }
+}
+function __c876(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_slm/_execute_retention", code: 200 })),
+      ).annotate({ identifier: "SlmExecuteRetentionRequest" });
   }
 }
 function __c877(j: number): any {
@@ -80972,25 +80972,14 @@ function __c877(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_slm/_execute_retention", code: 200 })),
-      ).annotate({ identifier: "SlmExecuteRetentionRequest" });
-  }
-}
-function __c878(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           policy_id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_slm/policy/{policy_id}", code: 200 })),
       ).annotate({ identifier: "SlmGetLifecycleRequest" });
   }
 }
-function __c879(j: number): any {
+function __c878(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81011,37 +81000,37 @@ function __c879(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(28160, __c880, 0)),
+          config: S.optional(__S(28128, __c879, 0)),
           name: S.String,
           repository: S.String,
-          retention: S.optional(__S(28161, __c880, 1)),
+          retention: S.optional(__S(28129, __c879, 1)),
           schedule: S.String,
         }),
       ).annotate({ identifier: "SlmTypesPolicy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          in_progress: S.optional(__S(28128, __c879, 0)),
-          last_failure: S.optional(__S(28129, __c879, 1)),
-          last_success: S.optional(__S(28129, __c879, 1)),
+          in_progress: S.optional(__S(28096, __c878, 0)),
+          last_failure: S.optional(__S(28097, __c878, 1)),
+          last_success: S.optional(__S(28097, __c878, 1)),
           modified_date: S.optional(S.Unknown),
           modified_date_millis: S.Number,
           next_execution: S.optional(S.Unknown),
           next_execution_millis: S.Number,
-          policy: __S(28130, __c879, 2),
+          policy: __S(28098, __c878, 2),
           version: S.Number,
-          stats: __S(28192, __c881, 0),
+          stats: __S(28160, __c880, 0),
         }),
       ).annotate({ identifier: "SlmTypesSnapshotLifecycle" });
     case 4:
-      return S.Record(S.String, __S(28131, __c879, 3));
+      return S.Record(S.String, __S(28099, __c878, 3));
     case 5:
-      return S.suspend(() => __S(28132, __c879, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(28100, __c878, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "SlmGetLifecycleResponse",
       });
   }
 }
-function __c880(j: number): any {
+function __c879(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81057,19 +81046,19 @@ function __c880(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          expire_after: S.Unknown,
+          expire_after: S.String,
           max_count: S.Number,
           min_count: S.Number,
         }),
       ).annotate({ identifier: "SlmTypesRetention" });
   }
 }
-function __c881(j: number): any {
+function __c880(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          retention_deletion_time: S.optional(S.Unknown),
+          retention_deletion_time: S.optional(S.String),
           retention_deletion_time_millis: S.optional(S.Number),
           retention_failed: S.optional(S.Number),
           retention_runs: S.optional(S.Number),
@@ -81083,24 +81072,24 @@ function __c881(j: number): any {
       ).annotate({ identifier: "SlmTypesStatistics" });
   }
 }
+function __c881(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_slm/policy", code: 200 })),
+      ).annotate({ identifier: "SlmGetLifecycle1Request" });
+  }
+}
 function __c882(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_slm/policy", code: 200 })),
-      ).annotate({ identifier: "SlmGetLifecycle1Request" });
-  }
-}
-function __c883(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_slm/stats", code: 200 })),
       ).annotate({ identifier: "SlmGetStatsRequest" });
     case 1:
@@ -81114,11 +81103,11 @@ function __c883(j: number): any {
         }),
       ).annotate({ identifier: "SlmTypesSnapshotPolicyStats" });
     case 2:
-      return S.Array(__S(28257, __c883, 1));
+      return S.Array(__S(28225, __c882, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          retention_deletion_time: S.Unknown,
+          retention_deletion_time: S.String,
           retention_deletion_time_millis: S.Number,
           retention_failed: S.Number,
           retention_runs: S.Number,
@@ -81127,9 +81116,20 @@ function __c883(j: number): any {
           total_snapshot_deletion_failures: S.Number,
           total_snapshots_failed: S.Number,
           total_snapshots_taken: S.Number,
-          policy_stats: __S(28258, __c883, 2),
+          policy_stats: __S(28226, __c882, 2),
         }),
       ).annotate({ identifier: "SlmGetStatsResponse" });
+  }
+}
+function __c883(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_slm/status", code: 200 })),
+      ).annotate({ identifier: "SlmGetStatusRequest" });
   }
 }
 function __c884(j: number): any {
@@ -81137,10 +81137,16 @@ function __c884(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_slm/status", code: 200 })),
-      ).annotate({ identifier: "SlmGetStatusRequest" });
+          policy_id: S.String.pipe(T.Label()),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          config: S.optional(__S(28128, __c879, 0)),
+          name: S.optional(S.String),
+          repository: S.optional(S.String),
+          retention: S.optional(__S(28129, __c879, 1)),
+          schedule: S.optional(S.String),
+        }).pipe(T.Http({ method: "PUT", uri: "/_slm/policy/{policy_id}", code: 200 })),
+      ).annotate({ identifier: "SlmPutLifecycleRequest" });
   }
 }
 function __c885(j: number): any {
@@ -81148,26 +81154,9 @@ function __c885(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policy_id: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-          config: S.optional(__S(28160, __c880, 0)),
-          name: S.optional(S.String),
-          repository: S.optional(S.String),
-          retention: S.optional(__S(28161, __c880, 1)),
-          schedule: S.optional(S.String),
-        }).pipe(T.Http({ method: "PUT", uri: "/_slm/policy/{policy_id}", code: 200 })),
-      ).annotate({ identifier: "SlmPutLifecycleRequest" });
-  }
-}
-function __c886(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           repository: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_snapshot/{repository}/_cleanup", code: 200 })),
       ).annotate({ identifier: "SnapshotCleanupRepositoryRequest" });
     case 1:
@@ -81180,19 +81169,19 @@ function __c886(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(28353, __c886, 1),
+          results: __S(28321, __c885, 1),
         }),
       ).annotate({ identifier: "SnapshotCleanupRepositoryResponse" });
   }
 }
-function __c887(j: number): any {
+function __c886(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repository: S.String.pipe(T.Label()),
           snapshot: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
           expand_wildcards: S.optional(S.Unknown),
           feature_states: S.optional(__S(160, __c5, 0)),
@@ -81205,18 +81194,32 @@ function __c887(j: number): any {
       ).annotate({ identifier: "SnapshotCreate1Request" });
   }
 }
+function __c887(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.String.pipe(T.Label()),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          verify: S.optional(S.Boolean.pipe(T.Query())),
+          body: S.Unknown.pipe(T.HttpBody()),
+        }).pipe(T.Http({ method: "PUT", uri: "/_snapshot/{repository}", code: 200 })),
+      ).annotate({ identifier: "SnapshotCreateRepositoryRequest" });
+  }
+}
 function __c888(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repository: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           verify: S.optional(S.Boolean.pipe(T.Query())),
           body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "PUT", uri: "/_snapshot/{repository}", code: 200 })),
-      ).annotate({ identifier: "SnapshotCreateRepositoryRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/_snapshot/{repository}", code: 200 })),
+      ).annotate({ identifier: "SnapshotCreateRepository1Request" });
   }
 }
 function __c889(j: number): any {
@@ -81224,13 +81227,10 @@ function __c889(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repository: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-          verify: S.optional(S.Boolean.pipe(T.Query())),
-          body: S.Unknown.pipe(T.HttpBody()),
-        }).pipe(T.Http({ method: "POST", uri: "/_snapshot/{repository}", code: 200 })),
-      ).annotate({ identifier: "SnapshotCreateRepository1Request" });
+          name: S.String.pipe(T.Label()),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_ccr/auto_follow/{name}", code: 200 })),
+      ).annotate({ identifier: "CcrGetAutoFollowPattern1Request" });
   }
 }
 function __c890(j: number): any {
@@ -81238,10 +81238,11 @@ function __c890(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_ccr/auto_follow/{name}", code: 200 })),
-      ).annotate({ identifier: "CcrGetAutoFollowPattern1Request" });
+          repository: S.String.pipe(T.Label()),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/_snapshot/{repository}", code: 200 })),
+      ).annotate({ identifier: "SnapshotDeleteRepositoryRequest" });
   }
 }
 function __c891(j: number): any {
@@ -81249,47 +81250,35 @@ function __c891(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repository: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "DELETE", uri: "/_snapshot/{repository}", code: 200 })),
-      ).annotate({ identifier: "SnapshotDeleteRepositoryRequest" });
+          local: S.optional(S.Boolean.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_snapshot", code: 200 })),
+      ).annotate({ identifier: "SnapshotGetRepositoryRequest" });
   }
 }
 function __c892(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_snapshot", code: 200 })),
-      ).annotate({ identifier: "SnapshotGetRepositoryRequest" });
-  }
-}
-function __c893(j: number): any {
-  switch (j) {
-    case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
-      return S.suspend(() => __S(28576, __c893, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(28544, __c892, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "SnapshotGetRepositoryResponse",
       });
   }
 }
-function __c894(j: number): any {
+function __c893(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           repository: S.String.pipe(T.Label()),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_snapshot/{repository}", code: 200 })),
       ).annotate({ identifier: "SnapshotGetRepository1Request" });
   }
 }
-function __c895(j: number): any {
+function __c894(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81307,20 +81296,20 @@ function __c895(j: number): any {
           read_node_count: S.optional(S.Number.pipe(T.Query())),
           register_operation_count: S.optional(S.Number.pipe(T.Query())),
           seed: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_snapshot/{repository}/_analyze", code: 200 })),
       ).annotate({ identifier: "SnapshotRepositoryAnalyzeRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           before_write_complete: S.optional(S.Boolean),
-          elapsed: S.optional(S.Unknown),
+          elapsed: S.optional(S.String),
           elapsed_nanos: S.optional(S.Number),
-          first_byte_time: S.optional(S.Unknown),
+          first_byte_time: S.optional(S.String),
           first_byte_time_nanos: S.Number,
           found: S.Boolean,
           node: __S(4704, __c147, 0),
-          throttled: S.optional(S.Unknown),
+          throttled: S.optional(S.String),
           throttled_nanos: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SnapshotRepositoryAnalyzeReadBlobDetails" });
@@ -81332,7 +81321,7 @@ function __c895(j: number): any {
           read_early: S.Boolean,
           read_end: S.Number,
           read_start: S.Number,
-          reads: __S(28641, __c895, 1),
+          reads: __S(28609, __c894, 1),
           size: S.Unknown,
           size_bytes: S.Number,
         }),
@@ -81340,12 +81329,12 @@ function __c895(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          blob: __S(28642, __c895, 2),
-          overwrite_elapsed: S.optional(S.Unknown),
+          blob: __S(28610, __c894, 2),
+          overwrite_elapsed: S.optional(S.String),
           overwrite_elapsed_nanos: S.optional(S.Number),
-          write_elapsed: S.Unknown,
+          write_elapsed: S.String,
           write_elapsed_nanos: S.Number,
-          write_throttled: S.Unknown,
+          write_throttled: S.String,
           write_throttled_nanos: S.Number,
           writer_node: __S(4704, __c147, 0),
         }),
@@ -81354,15 +81343,15 @@ function __c895(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          max_wait: S.Unknown,
+          max_wait: S.String,
           max_wait_nanos: S.Number,
-          total_elapsed: S.Unknown,
+          total_elapsed: S.String,
           total_elapsed_nanos: S.Number,
           total_size: S.Unknown,
           total_size_bytes: S.Number,
-          total_throttled: S.Unknown,
+          total_throttled: S.String,
           total_throttled_nanos: S.Number,
-          total_wait: S.Unknown,
+          total_wait: S.String,
           total_wait_nanos: S.Number,
         }),
       ).annotate({ identifier: "SnapshotRepositoryAnalyzeReadSummaryInfo" });
@@ -81370,19 +81359,19 @@ function __c895(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          total_elapsed: S.Unknown,
+          total_elapsed: S.String,
           total_elapsed_nanos: S.Number,
           total_size: S.Unknown,
           total_size_bytes: S.Number,
-          total_throttled: S.Unknown,
+          total_throttled: S.String,
           total_throttled_nanos: S.Number,
         }),
       ).annotate({ identifier: "SnapshotRepositoryAnalyzeWriteSummaryInfo" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          read: __S(28644, __c895, 4),
-          write: __S(28645, __c895, 5),
+          read: __S(28612, __c894, 4),
+          write: __S(28613, __c894, 5),
         }),
       ).annotate({ identifier: "SnapshotRepositoryAnalyzeSummaryInfo" });
     case 7:
@@ -81392,12 +81381,12 @@ function __c895(j: number): any {
           blob_path: S.String,
           concurrency: S.Number,
           coordinating_node: __S(4704, __c147, 0),
-          delete_elapsed: S.Unknown,
+          delete_elapsed: S.String,
           delete_elapsed_nanos: S.Number,
-          details: __S(28643, __c895, 3),
+          details: __S(28611, __c894, 3),
           early_read_node_count: S.Number,
           issues_detected: __S(160, __c5, 0),
-          listing_elapsed: S.Unknown,
+          listing_elapsed: S.String,
           listing_elapsed_nanos: S.Number,
           max_blob_size: S.Unknown,
           max_blob_size_bytes: S.Number,
@@ -81407,23 +81396,23 @@ function __c895(j: number): any {
           read_node_count: S.Number,
           repository: S.String,
           seed: S.Number,
-          summary: __S(28646, __c895, 6),
+          summary: __S(28614, __c894, 6),
         }),
       ).annotate({ identifier: "SnapshotRepositoryAnalyzeResponse" });
   }
 }
-function __c896(j: number): any {
+function __c895(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_snapshot/_status", code: 200 })),
       ).annotate({ identifier: "SnapshotStatusRequest" });
   }
 }
-function __c897(j: number): any {
+function __c896(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81435,10 +81424,10 @@ function __c897(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          incremental: __S(28704, __c897, 0),
-          total: __S(28704, __c897, 0),
+          incremental: __S(28672, __c896, 0),
+          total: __S(28672, __c896, 0),
           start_time_in_millis: S.Number,
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "SnapshotTypesShardsStatsSummary" });
@@ -81446,11 +81435,11 @@ function __c897(j: number): any {
       return S.suspend(() =>
         S.Struct({
           stage: S.String,
-          stats: __S(28705, __c897, 1),
+          stats: __S(28673, __c896, 1),
         }),
       ).annotate({ identifier: "SnapshotTypesSnapshotShardsStatus" });
     case 3:
-      return S.Record(S.String, __S(28706, __c897, 2));
+      return S.Record(S.String, __S(28674, __c896, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -81465,44 +81454,56 @@ function __c897(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          incremental: __S(28704, __c897, 0),
+          incremental: __S(28672, __c896, 0),
           start_time_in_millis: S.Number,
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_millis: S.Number,
-          total: __S(28704, __c897, 0),
+          total: __S(28672, __c896, 0),
         }),
       ).annotate({ identifier: "SnapshotTypesSnapshotStats" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          shards: __S(28707, __c897, 3),
-          shards_stats: __S(28708, __c897, 4),
-          stats: __S(28709, __c897, 5),
+          shards: __S(28675, __c896, 3),
+          shards_stats: __S(28676, __c896, 4),
+          stats: __S(28677, __c896, 5),
         }),
       ).annotate({ identifier: "SnapshotTypesSnapshotIndexStats" });
     case 7:
-      return S.Record(S.String, __S(28710, __c897, 6));
+      return S.Record(S.String, __S(28678, __c896, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           include_global_state: S.Boolean,
-          indices: __S(28711, __c897, 7),
+          indices: __S(28679, __c896, 7),
           repository: S.String,
-          shards_stats: __S(28708, __c897, 4),
+          shards_stats: __S(28676, __c896, 4),
           snapshot: S.String,
           state: S.String,
-          stats: __S(28709, __c897, 5),
+          stats: __S(28677, __c896, 5),
           uuid: S.String,
         }),
       ).annotate({ identifier: "SnapshotTypesStatus" });
     case 9:
-      return S.Array(__S(28712, __c897, 8));
+      return S.Array(__S(28680, __c896, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(28713, __c897, 9),
+          snapshots: __S(28681, __c896, 9),
         }),
       ).annotate({ identifier: "SnapshotStatusResponse" });
+  }
+}
+function __c897(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.String.pipe(T.Label()),
+          ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/_snapshot/{repository}/_status", code: 200 })),
+      ).annotate({ identifier: "SnapshotStatus1Request" });
   }
 }
 function __c898(j: number): any {
@@ -81511,10 +81512,13 @@ function __c898(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repository: S.String.pipe(T.Label()),
+          snapshot: S.String.pipe(T.Label()),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/_snapshot/{repository}/_status", code: 200 })),
-      ).annotate({ identifier: "SnapshotStatus1Request" });
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/_snapshot/{repository}/{snapshot}/_status", code: 200 }),
+        ),
+      ).annotate({ identifier: "SnapshotStatus2Request" });
   }
 }
 function __c899(j: number): any {
@@ -81523,34 +81527,19 @@ function __c899(j: number): any {
       return S.suspend(() =>
         S.Struct({
           repository: S.String.pipe(T.Label()),
-          snapshot: S.String.pipe(T.Label()),
-          ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/_snapshot/{repository}/{snapshot}/_status", code: 200 }),
-        ),
-      ).annotate({ identifier: "SnapshotStatus2Request" });
-  }
-}
-function __c900(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          repository: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_snapshot/{repository}/_verify", code: 200 })),
       ).annotate({ identifier: "SnapshotVerifyRepositoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(24000, __c750, 0),
+          nodes: __S(23968, __c749, 0),
         }),
       ).annotate({ identifier: "SnapshotVerifyRepositoryResponse" });
   }
 }
-function __c901(j: number): any {
+function __c900(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81566,7 +81555,7 @@ function __c901(j: number): any {
       ).annotate({ identifier: "SqlClearCursorResponse" });
   }
 }
-function __c902(j: number): any {
+function __c901(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81576,18 +81565,18 @@ function __c902(j: number): any {
       ).annotate({ identifier: "SqlDeleteAsyncRequest" });
   }
 }
-function __c903(j: number): any {
+function __c902(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_ccr/auto_follow/{name}/pause", code: 200 })),
       ).annotate({ identifier: "CcrPauseAutoFollowPatternRequest" });
   }
 }
-function __c904(j: number): any {
+function __c903(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81595,8 +81584,8 @@ function __c904(j: number): any {
           id: S.String.pipe(T.Label()),
           delimiter: S.optional(S.String.pipe(T.Query())),
           format: S.optional(S.String.pipe(T.Query())),
-          keep_alive: S.optional(S.Unknown.pipe(T.Query())),
-          wait_for_completion_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          keep_alive: S.optional(S.String.pipe(T.Query())),
+          wait_for_completion_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_sql/async/{id}", code: 200 })),
       ).annotate({ identifier: "SqlGetAsyncRequest" });
     case 1:
@@ -81607,18 +81596,18 @@ function __c904(j: number): any {
           is_partial: S.Boolean,
           columns: S.optional(__S(2848, __c89, 0)),
           cursor: S.optional(S.String),
-          rows: __S(28960, __c905, 0),
+          rows: __S(28928, __c904, 0),
         }),
       ).annotate({ identifier: "SqlGetAsyncResponse" });
   }
 }
-function __c905(j: number): any {
+function __c904(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(288, __c9, 0));
   }
 }
-function __c906(j: number): any {
+function __c905(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81639,7 +81628,7 @@ function __c906(j: number): any {
       ).annotate({ identifier: "SqlGetAsyncStatusResponse" });
   }
 }
-function __c907(j: number): any {
+function __c906(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81653,20 +81642,20 @@ function __c907(j: number): any {
           field_multi_value_leniency: S.optional(S.Boolean),
           filter: S.optional(__S(545, __c17, 1)),
           index_using_frozen: S.optional(S.Boolean),
-          keep_alive: S.optional(S.Unknown),
+          keep_alive: S.optional(S.String),
           keep_on_completion: S.optional(S.Boolean),
-          page_timeout: S.optional(S.Unknown),
+          page_timeout: S.optional(S.String),
           params: S.optional(__S(288, __c9, 0)),
           query: S.optional(S.String),
-          request_timeout: S.optional(S.Unknown),
+          request_timeout: S.optional(S.String),
           runtime_mappings: S.optional(__S(1061, __c33, 5)),
           time_zone: S.optional(S.String),
-          wait_for_completion_timeout: S.optional(S.Unknown),
+          wait_for_completion_timeout: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/_sql", code: 200 })),
       ).annotate({ identifier: "SqlQueryRequest" });
   }
 }
-function __c908(j: number): any {
+function __c907(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81676,12 +81665,12 @@ function __c908(j: number): any {
           id: S.optional(S.String),
           is_running: S.optional(S.Boolean),
           is_partial: S.optional(S.Boolean),
-          rows: __S(28960, __c905, 0),
+          rows: __S(28928, __c904, 0),
         }),
       ).annotate({ identifier: "SqlQueryResponse" });
   }
 }
-function __c909(j: number): any {
+function __c908(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81695,20 +81684,20 @@ function __c909(j: number): any {
           field_multi_value_leniency: S.optional(S.Boolean),
           filter: S.optional(__S(545, __c17, 1)),
           index_using_frozen: S.optional(S.Boolean),
-          keep_alive: S.optional(S.Unknown),
+          keep_alive: S.optional(S.String),
           keep_on_completion: S.optional(S.Boolean),
-          page_timeout: S.optional(S.Unknown),
+          page_timeout: S.optional(S.String),
           params: S.optional(__S(288, __c9, 0)),
           query: S.optional(S.String),
-          request_timeout: S.optional(S.Unknown),
+          request_timeout: S.optional(S.String),
           runtime_mappings: S.optional(__S(1061, __c33, 5)),
           time_zone: S.optional(S.String),
-          wait_for_completion_timeout: S.optional(S.Unknown),
+          wait_for_completion_timeout: S.optional(S.String),
         }).pipe(T.Http({ method: "GET", uri: "/_sql", code: 200 })),
       ).annotate({ identifier: "SqlQuery1Request" });
   }
 }
-function __c910(j: number): any {
+function __c909(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81721,7 +81710,7 @@ function __c910(j: number): any {
       ).annotate({ identifier: "SqlTranslateRequest" });
   }
 }
-function __c911(j: number): any {
+function __c910(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81737,7 +81726,7 @@ function __c911(j: number): any {
       ).annotate({ identifier: "SqlTranslateResponse" });
   }
 }
-function __c912(j: number): any {
+function __c911(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81750,7 +81739,7 @@ function __c912(j: number): any {
       ).annotate({ identifier: "SqlTranslate1Request" });
   }
 }
-function __c913(j: number): any {
+function __c912(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81770,11 +81759,22 @@ function __c913(j: number): any {
         }),
       ).annotate({ identifier: "SslCertificatesCertificateInformation" });
     case 2:
-      return S.Array(__S(29217, __c913, 1));
+      return S.Array(__S(29185, __c912, 1));
     case 3:
-      return S.suspend(() => __S(29218, __c913, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(29186, __c912, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "SslCertificatesResponse",
       });
+  }
+}
+function __c913(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_ilm/start", code: 200 })),
+      ).annotate({ identifier: "StartIlmRequest" });
   }
 }
 function __c914(j: number): any {
@@ -81782,10 +81782,10 @@ function __c914(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_ilm/start", code: 200 })),
-      ).annotate({ identifier: "StartIlmRequest" });
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_slm/start", code: 200 })),
+      ).annotate({ identifier: "StartSlmRequest" });
   }
 }
 function __c915(j: number): any {
@@ -81793,10 +81793,12 @@ function __c915(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_slm/start", code: 200 })),
-      ).annotate({ identifier: "StartSlmRequest" });
+          transform_id: S.String.pipe(T.Label()),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          from: S.optional(S.String.pipe(T.Query())),
+          initial_delay: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_transform/{transform_id}/_start", code: 200 })),
+      ).annotate({ identifier: "StartTransformRequest" });
   }
 }
 function __c916(j: number): any {
@@ -81804,21 +81806,8 @@ function __c916(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transform_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-          from: S.optional(S.String.pipe(T.Query())),
-          initial_delay: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_transform/{transform_id}/_start", code: 200 })),
-      ).annotate({ identifier: "StartTransformRequest" });
-  }
-}
-function __c917(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           remote_cluster: S.String,
           follow_index_pattern: S.optional(S.String),
           leader_index_patterns: S.optional(__S(160, __c5, 0)),
@@ -81826,10 +81815,10 @@ function __c917(j: number): any {
           max_outstanding_read_requests: S.optional(S.Number),
           settings: S.optional(__S(128, __c4, 0)),
           max_outstanding_write_requests: S.optional(S.Number),
-          read_poll_timeout: S.optional(S.Unknown),
+          read_poll_timeout: S.optional(S.String),
           max_read_request_operation_count: S.optional(S.Number),
           max_read_request_size: S.optional(S.Unknown),
-          max_retry_delay: S.optional(S.Unknown),
+          max_retry_delay: S.optional(S.String),
           max_write_buffer_count: S.optional(S.Number),
           max_write_buffer_size: S.optional(S.Unknown),
           max_write_request_operation_count: S.optional(S.Number),
@@ -81838,17 +81827,17 @@ function __c917(j: number): any {
       ).annotate({ identifier: "CcrPutAutoFollowPatternRequest" });
   }
 }
-function __c918(j: number): any {
+function __c917(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_watcher/_start", code: 200 })),
       ).annotate({ identifier: "StartWatcherRequest" });
   }
 }
-function __c919(j: number): any {
+function __c918(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81859,15 +81848,26 @@ function __c919(j: number): any {
       ).annotate({ identifier: "StopEsqlAsyncQueryRequest" });
   }
 }
+function __c919(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_ilm/stop", code: 200 })),
+      ).annotate({ identifier: "StopIlmRequest" });
+  }
+}
 function __c920(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_ilm/stop", code: 200 })),
-      ).annotate({ identifier: "StopIlmRequest" });
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_slm/stop", code: 200 })),
+      ).annotate({ identifier: "StopSlmRequest" });
   }
 }
 function __c921(j: number): any {
@@ -81875,10 +81875,14 @@ function __c921(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_slm/stop", code: 200 })),
-      ).annotate({ identifier: "StopSlmRequest" });
+          transform_id: S.String.pipe(T.Label()),
+          allow_no_match: S.optional(S.Boolean.pipe(T.Query())),
+          force: S.optional(S.Boolean.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          wait_for_checkpoint: S.optional(S.Boolean.pipe(T.Query())),
+          wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_transform/{transform_id}/_stop", code: 200 })),
+      ).annotate({ identifier: "StopTransformRequest" });
   }
 }
 function __c922(j: number): any {
@@ -81886,14 +81890,9 @@ function __c922(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          transform_id: S.String.pipe(T.Label()),
-          allow_no_match: S.optional(S.Boolean.pipe(T.Query())),
-          force: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-          wait_for_checkpoint: S.optional(S.Boolean.pipe(T.Query())),
-          wait_for_completion: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_transform/{transform_id}/_stop", code: 200 })),
-      ).annotate({ identifier: "StopTransformRequest" });
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/_watcher/_stop", code: 200 })),
+      ).annotate({ identifier: "StopWatcherRequest" });
   }
 }
 function __c923(j: number): any {
@@ -81901,20 +81900,10 @@ function __c923(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/_watcher/_stop", code: 200 })),
-      ).annotate({ identifier: "StopWatcherRequest" });
-  }
-}
-function __c924(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           index: S.String.pipe(T.Label()),
           field: S.String,
           size: S.optional(S.Number),
-          timeout: S.optional(S.Unknown),
+          timeout: S.optional(S.String),
           case_insensitive: S.optional(S.Boolean),
           index_filter: S.optional(__S(545, __c17, 1)),
           string: S.optional(S.String),
@@ -81923,7 +81912,7 @@ function __c924(j: number): any {
       ).annotate({ identifier: "TermsEnumRequest" });
   }
 }
-function __c925(j: number): any {
+function __c924(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81935,7 +81924,7 @@ function __c925(j: number): any {
       ).annotate({ identifier: "TermsEnumResponse" });
   }
 }
-function __c926(j: number): any {
+function __c925(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81943,7 +81932,7 @@ function __c926(j: number): any {
           index: S.String.pipe(T.Label()),
           field: S.String,
           size: S.optional(S.Number),
-          timeout: S.optional(S.Unknown),
+          timeout: S.optional(S.String),
           case_insensitive: S.optional(S.Boolean),
           index_filter: S.optional(__S(545, __c17, 1)),
           string: S.optional(S.String),
@@ -81952,7 +81941,7 @@ function __c926(j: number): any {
       ).annotate({ identifier: "TermsEnum1Request" });
   }
 }
-function __c927(j: number): any {
+function __c926(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81977,7 +81966,7 @@ function __c927(j: number): any {
       ).annotate({ identifier: "TermvectorsRequest" });
   }
 }
-function __c928(j: number): any {
+function __c927(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -81992,7 +81981,7 @@ function __c928(j: number): any {
       ).annotate({ identifier: "TermvectorsResponse" });
   }
 }
-function __c929(j: number): any {
+function __c928(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82017,18 +82006,18 @@ function __c929(j: number): any {
       ).annotate({ identifier: "Termvectors1Request" });
   }
 }
-function __c930(j: number): any {
+function __c929(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_ccr/auto_follow/{name}/resume", code: 200 })),
       ).annotate({ identifier: "CcrResumeAutoFollowPatternRequest" });
   }
 }
-function __c931(j: number): any {
+function __c930(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82052,7 +82041,7 @@ function __c931(j: number): any {
       ).annotate({ identifier: "Termvectors2Request" });
   }
 }
-function __c932(j: number): any {
+function __c931(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82076,7 +82065,7 @@ function __c932(j: number): any {
       ).annotate({ identifier: "Termvectors3Request" });
   }
 }
-function __c933(j: number): any {
+function __c932(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82093,26 +82082,26 @@ function __c933(j: number): any {
           quote: S.optional(S.String.pipe(T.Query())),
           should_trim_fields: S.optional(S.Boolean.pipe(T.Query())),
           should_parse_recursively: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           timestamp_field: S.optional(S.String.pipe(T.Query())),
           timestamp_format: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_text_structure/find_field_structure", code: 200 })),
       ).annotate({ identifier: "TextStructureFindFieldStructureRequest" });
   }
 }
-function __c934(j: number): any {
+function __c933(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           charset: S.String,
           ecs_compatibility: S.optional(S.String),
-          field_stats: __S(29923, __c935, 3),
+          field_stats: __S(29891, __c934, 3),
           format: S.String,
           grok_pattern: S.optional(S.String),
           java_timestamp_formats: S.optional(__S(160, __c5, 0)),
           joda_timestamp_formats: S.optional(__S(160, __c5, 0)),
-          ingest_pipeline: __S(29924, __c935, 4),
+          ingest_pipeline: __S(29892, __c934, 4),
           mappings: __S(32865, __c1027, 1),
           multiline_start_pattern: S.optional(S.String),
           need_client_timezone: S.Boolean,
@@ -82124,7 +82113,7 @@ function __c934(j: number): any {
       ).annotate({ identifier: "TextStructureFindFieldStructureResponse" });
   }
 }
-function __c935(j: number): any {
+function __c934(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82134,13 +82123,13 @@ function __c935(j: number): any {
         }),
       ).annotate({ identifier: "TextStructureTypesTopHit" });
     case 1:
-      return S.Array(__S(29920, __c935, 0));
+      return S.Array(__S(29888, __c934, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           cardinality: S.Number,
-          top_hits: __S(29921, __c935, 1),
+          top_hits: __S(29889, __c934, 1),
           mean_value: S.optional(S.Number),
           median_value: S.optional(S.Number),
           max_value: S.optional(S.Number),
@@ -82150,7 +82139,7 @@ function __c935(j: number): any {
         }),
       ).annotate({ identifier: "TextStructureTypesFieldStat" });
     case 3:
-      return S.Record(S.String, __S(29922, __c935, 2));
+      return S.Record(S.String, __S(29890, __c934, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -82159,6 +82148,30 @@ function __c935(j: number): any {
           processors: __S(12555, __c392, 11),
         }),
       ).annotate({ identifier: "IngestTypesPipelineConfig" });
+  }
+}
+function __c935(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          column_names: S.optional(S.Unknown.pipe(T.Query())),
+          delimiter: S.optional(S.String.pipe(T.Query())),
+          ecs_compatibility: S.optional(S.String.pipe(T.Query())),
+          explain: S.optional(S.Boolean.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
+          grok_pattern: S.optional(S.String.pipe(T.Query())),
+          quote: S.optional(S.String.pipe(T.Query())),
+          should_trim_fields: S.optional(S.Boolean.pipe(T.Query())),
+          should_parse_recursively: S.optional(S.Boolean.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
+          timestamp_field: S.optional(S.String.pipe(T.Query())),
+          timestamp_format: S.optional(S.String.pipe(T.Query())),
+          messages: __S(160, __c5, 0),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/_text_structure/find_message_structure", code: 200 }),
+        ),
+      ).annotate({ identifier: "TextStructureFindMessageStructureRequest" });
   }
 }
 function __c936(j: number): any {
@@ -82175,31 +82188,7 @@ function __c936(j: number): any {
           quote: S.optional(S.String.pipe(T.Query())),
           should_trim_fields: S.optional(S.Boolean.pipe(T.Query())),
           should_parse_recursively: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timestamp_field: S.optional(S.String.pipe(T.Query())),
-          timestamp_format: S.optional(S.String.pipe(T.Query())),
-          messages: __S(160, __c5, 0),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/_text_structure/find_message_structure", code: 200 }),
-        ),
-      ).annotate({ identifier: "TextStructureFindMessageStructureRequest" });
-  }
-}
-function __c937(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          column_names: S.optional(S.Unknown.pipe(T.Query())),
-          delimiter: S.optional(S.String.pipe(T.Query())),
-          ecs_compatibility: S.optional(S.String.pipe(T.Query())),
-          explain: S.optional(S.Boolean.pipe(T.Query())),
-          format: S.optional(S.String.pipe(T.Query())),
-          grok_pattern: S.optional(S.String.pipe(T.Query())),
-          quote: S.optional(S.String.pipe(T.Query())),
-          should_trim_fields: S.optional(S.Boolean.pipe(T.Query())),
-          should_parse_recursively: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           timestamp_field: S.optional(S.String.pipe(T.Query())),
           timestamp_format: S.optional(S.String.pipe(T.Query())),
           messages: __S(160, __c5, 0),
@@ -82209,7 +82198,7 @@ function __c937(j: number): any {
       ).annotate({ identifier: "TextStructureFindMessageStructure1Request" });
   }
 }
-function __c938(j: number): any {
+function __c937(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82227,7 +82216,7 @@ function __c938(j: number): any {
           quote: S.optional(S.String.pipe(T.Query())),
           should_trim_fields: S.optional(S.Boolean.pipe(T.Query())),
           should_parse_recursively: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           timestamp_field: S.optional(S.String.pipe(T.Query())),
           timestamp_format: S.optional(S.String.pipe(T.Query())),
           body: __S(288, __c9, 0).pipe(T.HttpBody()),
@@ -82240,7 +82229,7 @@ function __c938(j: number): any {
           has_header_row: S.optional(S.Boolean),
           has_byte_order_marker: S.Boolean,
           format: S.String,
-          field_stats: __S(29923, __c935, 3),
+          field_stats: __S(29891, __c934, 3),
           sample_start: S.String,
           num_messages_analyzed: S.Number,
           mappings: __S(32865, __c1027, 1),
@@ -82257,12 +82246,12 @@ function __c938(j: number): any {
           joda_timestamp_formats: S.optional(__S(160, __c5, 0)),
           timestamp_field: S.optional(S.String),
           should_trim_fields: S.optional(S.Boolean),
-          ingest_pipeline: __S(29924, __c935, 4),
+          ingest_pipeline: __S(29892, __c934, 4),
         }),
       ).annotate({ identifier: "TextStructureFindStructureResponse" });
   }
 }
-function __c939(j: number): any {
+function __c938(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82274,7 +82263,7 @@ function __c939(j: number): any {
       ).annotate({ identifier: "TextStructureTestGrokPatternRequest" });
   }
 }
-function __c940(j: number): any {
+function __c939(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82285,27 +82274,27 @@ function __c940(j: number): any {
         }),
       ).annotate({ identifier: "TextStructureTestGrokPatternMatchedField" });
     case 1:
-      return S.Array(__S(30080, __c940, 0));
+      return S.Array(__S(30048, __c939, 0));
     case 2:
-      return S.Record(S.String, __S(30081, __c940, 1));
+      return S.Record(S.String, __S(30049, __c939, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           matched: S.Boolean,
-          fields: S.optional(__S(30082, __c940, 2)),
+          fields: S.optional(__S(30050, __c939, 2)),
         }),
       ).annotate({ identifier: "TextStructureTestGrokPatternMatchedText" });
     case 4:
-      return S.Array(__S(30083, __c940, 3));
+      return S.Array(__S(30051, __c939, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          matches: __S(30084, __c940, 4),
+          matches: __S(30052, __c939, 4),
         }),
       ).annotate({ identifier: "TextStructureTestGrokPatternResponse" });
   }
 }
-function __c941(j: number): any {
+function __c940(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82317,7 +82306,7 @@ function __c941(j: number): any {
       ).annotate({ identifier: "TextStructureTestGrokPattern1Request" });
   }
 }
-function __c942(j: number): any {
+function __c941(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82333,27 +82322,27 @@ function __c942(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          scheduler: __S(30145, __c942, 1),
+          scheduler: __S(30113, __c941, 1),
         }),
       ).annotate({ identifier: "TransformGetNodeStatsTransformNodeStats" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          total: __S(30146, __c942, 2),
+          total: __S(30114, __c941, 2),
         }),
       ).annotate({ identifier: "TransformGetNodeStatsTransformNodeFullStats" });
   }
 }
-function __c943(j: number): any {
+function __c942(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           transform_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           dest: S.optional(__S(4770, __c149, 2)),
           description: S.optional(S.String),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           pivot: S.optional(__S(4774, __c149, 6)),
           source: S.optional(__S(4778, __c149, 10)),
           settings: S.optional(__S(4777, __c149, 9)),
@@ -82364,7 +82353,7 @@ function __c943(j: number): any {
       ).annotate({ identifier: "TransformPreviewTransformRequest" });
   }
 }
-function __c944(j: number): any {
+function __c943(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82375,7 +82364,7 @@ function __c944(j: number): any {
       ).annotate({ identifier: "TransformPreviewTransformResponse" });
   }
 }
-function __c945(j: number): any {
+function __c944(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82384,22 +82373,22 @@ function __c945(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          api_key: S.optional(__S(30304, __c947, 0)),
-          authentication_realm: __S(30272, __c946, 0),
+          api_key: S.optional(__S(30272, __c946, 0)),
+          authentication_realm: __S(30240, __c945, 0),
           email: S.optional(S.String),
           full_name: S.optional(S.String),
-          lookup_realm: __S(30272, __c946, 0),
+          lookup_realm: __S(30240, __c945, 0),
           metadata: __S(128, __c4, 0),
           roles: __S(160, __c5, 0),
           username: S.String,
           enabled: S.Boolean,
           authentication_type: S.String,
-          token: S.optional(__S(30305, __c947, 1)),
+          token: S.optional(__S(30273, __c946, 1)),
         }),
       ).annotate({ identifier: "AuthenticateSecurityResponse" });
   }
 }
-function __c946(j: number): any {
+function __c945(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82410,7 +82399,7 @@ function __c946(j: number): any {
       ).annotate({ identifier: "SecurityTypesRealmInfo" });
   }
 }
-function __c947(j: number): any {
+function __c946(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82431,37 +82420,37 @@ function __c947(j: number): any {
       ).annotate({ identifier: "SecurityAuthenticateToken" });
   }
 }
-function __c948(j: number): any {
+function __c947(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           max_outstanding_read_requests: S.optional(S.Number),
           max_outstanding_write_requests: S.optional(S.Number),
           max_read_request_operation_count: S.optional(S.Number),
           max_read_request_size: S.optional(S.String),
-          max_retry_delay: S.optional(S.Unknown),
+          max_retry_delay: S.optional(S.String),
           max_write_buffer_count: S.optional(S.Number),
           max_write_buffer_size: S.optional(S.String),
           max_write_request_operation_count: S.optional(S.Number),
           max_write_request_size: S.optional(S.String),
-          read_poll_timeout: S.optional(S.Unknown),
+          read_poll_timeout: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_ccr/resume_follow", code: 200 })),
       ).annotate({ identifier: "CcrResumeFollowRequest" });
   }
 }
-function __c949(j: number): any {
+function __c948(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           transform_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           dest: S.optional(__S(4770, __c149, 2)),
           description: S.optional(S.String),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           pivot: S.optional(__S(4774, __c149, 6)),
           source: S.optional(__S(4778, __c149, 10)),
           settings: S.optional(__S(4777, __c149, 9)),
@@ -82472,15 +82461,15 @@ function __c949(j: number): any {
       ).annotate({ identifier: "TransformPreviewTransform1Request" });
   }
 }
-function __c950(j: number): any {
+function __c949(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           dest: S.optional(__S(4770, __c149, 2)),
           description: S.optional(S.String),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           pivot: S.optional(__S(4774, __c149, 6)),
           source: S.optional(__S(4778, __c149, 10)),
           settings: S.optional(__S(4777, __c149, 9)),
@@ -82491,15 +82480,15 @@ function __c950(j: number): any {
       ).annotate({ identifier: "TransformPreviewTransform2Request" });
   }
 }
-function __c951(j: number): any {
+function __c950(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           dest: S.optional(__S(4770, __c149, 2)),
           description: S.optional(S.String),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           pivot: S.optional(__S(4774, __c149, 6)),
           source: S.optional(__S(4778, __c149, 10)),
           settings: S.optional(__S(4777, __c149, 9)),
@@ -82510,13 +82499,13 @@ function __c951(j: number): any {
       ).annotate({ identifier: "TransformPreviewTransform3Request" });
   }
 }
-function __c952(j: number): any {
+function __c951(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           transform_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           defer: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "POST", uri: "/_transform/{transform_id}/_schedule_now", code: 200 }),
@@ -82524,24 +82513,24 @@ function __c952(j: number): any {
       ).annotate({ identifier: "TransformScheduleNowTransformRequest" });
   }
 }
-function __c953(j: number): any {
+function __c952(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_transform/set_upgrade_mode", code: 200 })),
       ).annotate({ identifier: "TransformSetUpgradeModeRequest" });
   }
 }
-function __c954(j: number): any {
+function __c953(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_transform/_upgrade", code: 200 })),
       ).annotate({ identifier: "TransformUpgradeTransformsRequest" });
     case 1:
@@ -82554,18 +82543,18 @@ function __c954(j: number): any {
       ).annotate({ identifier: "TransformUpgradeTransformsResponse" });
   }
 }
-function __c955(j: number): any {
+function __c954(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           index: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/{index}/_ccr/unfollow", code: 200 })),
       ).annotate({ identifier: "UnfollowCcrRequest" });
   }
 }
-function __c956(j: number): any {
+function __c955(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82580,7 +82569,7 @@ function __c956(j: number): any {
           require_alias: S.optional(S.Boolean.pipe(T.Query())),
           retry_on_conflict: S.optional(S.Number.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           _source: S.optional(S.Unknown.pipe(T.Query())),
           _source_excludes: S.optional(S.Unknown.pipe(T.Query())),
@@ -82610,7 +82599,7 @@ function __c956(j: number): any {
       ).annotate({ identifier: "UpdateResponse" });
   }
 }
-function __c957(j: number): any {
+function __c956(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82634,15 +82623,15 @@ function __c957(j: number): any {
           request_cache: S.optional(S.Boolean.pipe(T.Query())),
           requests_per_second: S.optional(S.Number.pipe(T.Query())),
           routing: S.optional(S.Unknown.pipe(T.Query())),
-          scroll: S.optional(S.Unknown.pipe(T.Query())),
+          scroll: S.optional(S.String.pipe(T.Query())),
           scroll_size: S.optional(S.Number.pipe(T.Query())),
-          search_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          search_timeout: S.optional(S.String.pipe(T.Query())),
           search_type: S.optional(S.String.pipe(T.Query())),
           slices: S.optional(S.Unknown.pipe(T.Query())),
           sort: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           stats: S.optional(__S(160, __c5, 0).pipe(T.Query())),
           terminate_after: S.optional(S.Number.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.Boolean.pipe(T.Query())),
           version_type: S.optional(S.Boolean.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
@@ -82669,15 +82658,15 @@ function __c957(j: number): any {
           total: S.optional(S.Number),
           updated: S.optional(S.Number),
           version_conflicts: S.optional(S.Number),
-          throttled: S.optional(S.Unknown),
+          throttled: S.optional(S.String),
           throttled_millis: S.optional(S.Number),
-          throttled_until: S.optional(S.Unknown),
+          throttled_until: S.optional(S.String),
           throttled_until_millis: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UpdateByQueryResponse" });
   }
 }
-function __c958(j: number): any {
+function __c957(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82701,22 +82690,22 @@ function __c958(j: number): any {
         }),
       ).annotate({ identifier: "GlobalUpdateByQueryRethrottleUpdateByQueryRethrottleNode" });
     case 2:
-      return S.Record(S.String, __S(30657, __c958, 1));
+      return S.Record(S.String, __S(30625, __c957, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nodes: __S(30658, __c958, 2),
+          nodes: __S(30626, __c957, 2),
         }),
       ).annotate({ identifier: "UpdateByQueryRethrottleResponse" });
   }
 }
-function __c959(j: number): any {
+function __c958(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_ccr/stats", code: 200 })),
       ).annotate({ identifier: "CcrStatsRequest" });
     case 1:
@@ -82728,39 +82717,39 @@ function __c959(j: number): any {
         }),
       ).annotate({ identifier: "CcrStatsAutoFollowedCluster" });
     case 2:
-      return S.Array(__S(30689, __c959, 1));
+      return S.Array(__S(30657, __c958, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          auto_followed_clusters: __S(30690, __c959, 2),
+          auto_followed_clusters: __S(30658, __c958, 2),
           number_of_failed_follow_indices: S.Number,
           number_of_failed_remote_cluster_state_requests: S.Number,
           number_of_successful_follow_indices: S.Number,
-          recent_auto_follow_errors: __S(30720, __c960, 0),
+          recent_auto_follow_errors: __S(30688, __c959, 0),
         }),
       ).annotate({ identifier: "CcrStatsAutoFollowStats" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          auto_follow_stats: __S(30691, __c959, 3),
-          follow_stats: __S(27110, __c847, 6),
+          auto_follow_stats: __S(30659, __c958, 3),
+          follow_stats: __S(27078, __c846, 6),
         }),
       ).annotate({ identifier: "CcrStatsResponse" });
   }
 }
-function __c960(j: number): any {
+function __c959(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1, __c0, 1));
   }
 }
-function __c961(j: number): any {
+function __c960(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           inference_id: S.String.pipe(T.Label()),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           chunking_settings: S.optional(__S(704, __c22, 0)),
           service: S.String,
           service_settings: S.Unknown,
@@ -82769,17 +82758,17 @@ function __c961(j: number): any {
       ).annotate({ identifier: "UpdateInferenceRequest" });
   }
 }
-function __c962(j: number): any {
+function __c961(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           transform_id: S.String.pipe(T.Label()),
           defer_validation: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           dest: S.optional(__S(4770, __c149, 2)),
           description: S.optional(S.String),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           _meta: S.optional(__S(128, __c4, 0)),
           source: S.optional(__S(4778, __c149, 10)),
           settings: S.optional(__S(4777, __c149, 9)),
@@ -82794,7 +82783,7 @@ function __c962(j: number): any {
           create_time: S.Number,
           description: S.optional(S.String),
           dest: __S(4770, __c149, 2),
-          frequency: S.optional(S.Unknown),
+          frequency: S.optional(S.String),
           id: S.String,
           latest: S.optional(__S(4771, __c149, 3)),
           pivot: S.optional(__S(4774, __c149, 6)),
@@ -82808,7 +82797,7 @@ function __c962(j: number): any {
       ).annotate({ identifier: "UpdateTransformResponse" });
   }
 }
-function __c963(j: number): any {
+function __c962(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82818,7 +82807,7 @@ function __c963(j: number): any {
       ).annotate({ identifier: "WatcherAckWatch1Request" });
   }
 }
-function __c964(j: number): any {
+function __c963(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82845,14 +82834,14 @@ function __c964(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ack: __S(30848, __c964, 0),
-          last_execution: S.optional(__S(30849, __c964, 1)),
-          last_successful_execution: S.optional(__S(30849, __c964, 1)),
-          last_throttle: S.optional(__S(30850, __c964, 2)),
+          ack: __S(30816, __c963, 0),
+          last_execution: S.optional(__S(30817, __c963, 1)),
+          last_successful_execution: S.optional(__S(30817, __c963, 1)),
+          last_throttle: S.optional(__S(30818, __c963, 2)),
         }),
       ).annotate({ identifier: "WatcherTypesActionStatus" });
     case 4:
-      return S.Record(S.String, __S(30851, __c964, 3));
+      return S.Record(S.String, __S(30819, __c963, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -82862,32 +82851,32 @@ function __c964(j: number): any {
       ).annotate({ identifier: "WatcherTypesActivationState" });
   }
 }
-function __c965(j: number): any {
+function __c964(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(30852, __c964, 4),
+          actions: __S(30820, __c963, 4),
           last_checked: S.optional(S.Unknown),
           last_met_condition: S.optional(S.Unknown),
-          state: __S(30853, __c964, 5),
+          state: __S(30821, __c963, 5),
           version: S.Number,
           execution_state: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatcherTypesWatchStatus" });
   }
 }
-function __c966(j: number): any {
+function __c965(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          status: __S(30880, __c965, 0),
+          status: __S(30848, __c964, 0),
         }),
       ).annotate({ identifier: "WatcherAckWatch1Response" });
   }
 }
-function __c967(j: number): any {
+function __c966(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82900,7 +82889,7 @@ function __c967(j: number): any {
       ).annotate({ identifier: "WatcherAckWatch2Request" });
   }
 }
-function __c968(j: number): any {
+function __c967(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82913,7 +82902,7 @@ function __c968(j: number): any {
       ).annotate({ identifier: "WatcherAckWatch3Request" });
   }
 }
-function __c969(j: number): any {
+function __c968(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82923,25 +82912,25 @@ function __c969(j: number): any {
       ).annotate({ identifier: "WatcherActivateWatchRequest" });
   }
 }
-function __c970(j: number): any {
+function __c969(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(30852, __c964, 4),
-          state: __S(30853, __c964, 5),
+          actions: __S(30820, __c963, 4),
+          state: __S(30821, __c963, 5),
           version: S.Number,
         }),
       ).annotate({ identifier: "WatcherTypesActivationStatus" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: __S(31040, __c970, 0),
+          status: __S(31008, __c969, 0),
         }),
       ).annotate({ identifier: "WatcherActivateWatchResponse" });
   }
 }
-function __c971(j: number): any {
+function __c970(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82951,7 +82940,7 @@ function __c971(j: number): any {
       ).annotate({ identifier: "WatcherActivateWatch1Request" });
   }
 }
-function __c972(j: number): any {
+function __c971(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82963,7 +82952,7 @@ function __c972(j: number): any {
       ).annotate({ identifier: "WatcherDeactivateWatchRequest" });
   }
 }
-function __c973(j: number): any {
+function __c972(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82975,7 +82964,7 @@ function __c973(j: number): any {
       ).annotate({ identifier: "WatcherDeactivateWatch1Request" });
   }
 }
-function __c974(j: number): any {
+function __c973(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -82993,7 +82982,7 @@ function __c974(j: number): any {
       ).annotate({ identifier: "WatcherDeleteWatchResponse" });
   }
 }
-function __c975(j: number): any {
+function __c974(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -83003,63 +82992,61 @@ function __c975(j: number): any {
       ).annotate({ identifier: "ClearScrollRequest" });
   }
 }
-function __c976(j: number): any {
+function __c975(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           debug: S.optional(S.Boolean.pipe(T.Query())),
-          action_modes: S.optional(__S(31264, __c977, 0)),
+          action_modes: S.optional(__S(31360, __c980, 0)),
           alternative_input: S.optional(__S(128, __c4, 0)),
           ignore_condition: S.optional(S.Boolean),
           record_execution: S.optional(S.Boolean),
-          simulated_actions: S.optional(__S(31265, __c977, 1)),
-          trigger_data: S.optional(__S(31266, __c977, 2)),
-          watch: S.optional(__S(31360, __c980, 0)),
+          simulated_actions: S.optional(__S(31232, __c976, 0)),
+          trigger_data: S.optional(__S(31233, __c976, 1)),
+          watch: S.optional(__S(31328, __c979, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/_watcher/watch/{id}/_execute", code: 200 })),
       ).annotate({ identifier: "WatcherExecuteWatchRequest" });
   }
 }
-function __c977(j: number): any {
+function __c976(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           actions: __S(160, __c5, 0),
-          all: __S(31265, __c977, 1),
+          all: __S(31232, __c976, 0),
           use_all: S.Boolean,
         }),
       ).annotate({ identifier: "WatcherTypesSimulatedActions" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           scheduled_time: S.Unknown,
           triggered_time: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "WatcherTypesScheduleTriggerEvent" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          schedule: S.optional(__S(31233, __c976, 1)),
+        }),
+      ).annotate({ identifier: "WatcherTypesTriggerEventContainer" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          schedule: S.optional(__S(31266, __c977, 2)),
-        }),
-      ).annotate({ identifier: "WatcherTypesTriggerEventContainer" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          manual: __S(31267, __c977, 3),
+          manual: __S(31234, __c976, 2),
           triggered_time: S.Unknown,
           type: S.String,
         }),
       ).annotate({ identifier: "WatcherTypesTriggerEventResult" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           bcc: S.optional(S.Unknown),
-          body: S.optional(__S(31309, __c978, 13)),
+          body: S.optional(__S(31277, __c977, 13)),
           cc: S.optional(S.Unknown),
           from: S.optional(S.String),
           priority: S.optional(S.String),
@@ -83067,18 +83054,18 @@ function __c977(j: number): any {
           sent_date: S.optional(S.Unknown),
           subject: S.String,
           to: S.Unknown,
-          attachments: S.optional(__S(31318, __c978, 22)),
+          attachments: S.optional(__S(31286, __c977, 22)),
         }),
       ).annotate({ identifier: "WatcherTypesEmail" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          message: __S(31269, __c977, 5),
+          message: __S(31236, __c976, 4),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatcherTypesEmailResult" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           doc_id: S.optional(S.String),
@@ -83087,20 +83074,20 @@ function __c977(j: number): any {
           source: S.Unknown,
         }),
       ).annotate({ identifier: "WatcherTypesIndexResultRequestSummary" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           response: S.optional(S.Unknown),
-          request: S.optional(__S(31271, __c977, 7)),
+          request: S.optional(__S(31238, __c976, 6)),
         }),
       ).annotate({ identifier: "WatcherTypesIndexResult" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           logged_text: S.String,
         }),
       ).annotate({ identifier: "WatcherTypesLoggingResult" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           body: S.String,
@@ -83108,157 +83095,157 @@ function __c977(j: number): any {
           status: S.Number,
         }),
       ).annotate({ identifier: "WatcherTypesHttpInputResponseResult" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          event: __S(31291, __c977, 27),
+          reason: S.optional(S.String),
+          request: S.optional(__S(31281, __c977, 17)),
+          response: S.optional(__S(31241, __c976, 9)),
+        }),
+      ).annotate({ identifier: "WatcherTypesPagerDutyResult" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          event: __S(31323, __c978, 27),
-          reason: S.optional(S.String),
-          request: S.optional(__S(31313, __c978, 17)),
-          response: S.optional(__S(31274, __c977, 10)),
-        }),
-      ).annotate({ identifier: "WatcherTypesPagerDutyResult" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          request: __S(31313, __c978, 17),
-          response: S.optional(__S(31274, __c977, 10)),
+          request: __S(31281, __c977, 17),
+          response: S.optional(__S(31241, __c976, 9)),
         }),
       ).annotate({ identifier: "WatcherTypesWebhookResult" });
-    case 13:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           resolved_values: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultConditionResolved" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           met: S.Boolean,
           status: S.String,
           type: S.String,
-          compare: S.optional(__S(31277, __c977, 13)),
-          array_compare: S.optional(__S(31277, __c977, 13)),
+          compare: S.optional(__S(31244, __c976, 12)),
+          array_compare: S.optional(__S(31244, __c976, 12)),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultCondition" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          request: __S(31304, __c978, 8),
+          request: __S(31272, __c977, 8),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultSearchInput" });
-    case 16:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           payload: S.optional(__S(128, __c4, 0)),
           status: S.String,
           type: S.String,
-          search: S.optional(__S(31279, __c977, 15)),
+          search: S.optional(__S(31246, __c976, 14)),
           error: S.optional(__S(1, __c0, 1)),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultTransform" });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(__S(31270, __c977, 6)),
-          index: S.optional(__S(31272, __c977, 8)),
-          logging: S.optional(__S(31273, __c977, 9)),
-          pagerduty: S.optional(__S(31275, __c977, 11)),
-          slack: S.optional(__S(31330, __c979, 2)),
-          webhook: S.optional(__S(31276, __c977, 12)),
+          email: S.optional(__S(31237, __c976, 5)),
+          index: S.optional(__S(31239, __c976, 7)),
+          logging: S.optional(__S(31240, __c976, 8)),
+          pagerduty: S.optional(__S(31242, __c976, 10)),
+          slack: S.optional(__S(31298, __c978, 2)),
+          webhook: S.optional(__S(31243, __c976, 11)),
           error: S.optional(__S(1, __c0, 1)),
           reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultForeachAction" });
+    case 17:
+      return S.Array(__S(31248, __c976, 16));
     case 18:
-      return S.Array(__S(31281, __c977, 17));
-    case 19:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(__S(31270, __c977, 6)),
-          index: S.optional(__S(31272, __c977, 8)),
-          logging: S.optional(__S(31273, __c977, 9)),
-          pagerduty: S.optional(__S(31275, __c977, 11)),
-          slack: S.optional(__S(31330, __c979, 2)),
-          webhook: S.optional(__S(31276, __c977, 12)),
+          email: S.optional(__S(31237, __c976, 5)),
+          index: S.optional(__S(31239, __c976, 7)),
+          logging: S.optional(__S(31240, __c976, 8)),
+          pagerduty: S.optional(__S(31242, __c976, 10)),
+          slack: S.optional(__S(31298, __c978, 2)),
+          webhook: S.optional(__S(31243, __c976, 11)),
           error: S.optional(__S(1, __c0, 1)),
           reason: S.optional(S.String),
           id: S.String,
           type: S.String,
           status: S.String,
-          condition: S.optional(__S(31278, __c977, 14)),
-          transform: S.optional(__S(31280, __c977, 16)),
-          foreach: S.optional(__S(31282, __c977, 18)),
+          condition: S.optional(__S(31245, __c976, 13)),
+          transform: S.optional(__S(31247, __c976, 15)),
+          foreach: S.optional(__S(31249, __c976, 17)),
           max_iterations: S.optional(S.Number),
           number_of_actions_executed: S.optional(S.Number),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultAction" });
+    case 19:
+      return S.Array(__S(31250, __c976, 18));
     case 20:
-      return S.Array(__S(31283, __c977, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
-          request: __S(31313, __c978, 17),
+          request: __S(31281, __c977, 17),
           status_code: S.optional(S.Number),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultHttpInput" });
-    case 22:
+    case 21:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(31287, __c977, 23)),
+        /*@__PURE__*/ S.suspend(() => __S(31254, __c976, 22)),
       );
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           payload: S.optional(__S(128, __c4, 0)),
           status: S.String,
           type: S.String,
-          search: S.optional(__S(31279, __c977, 15)),
-          http: S.optional(__S(31285, __c977, 21)),
-          chain: S.optional(__S(31286, __c977, 22)),
+          search: S.optional(__S(31246, __c976, 14)),
+          http: S.optional(__S(31252, __c976, 20)),
+          chain: S.optional(__S(31253, __c976, 21)),
           error: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResultInput" });
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          actions: __S(31284, __c977, 20),
-          condition: S.optional(__S(31278, __c977, 14)),
+          actions: __S(31251, __c976, 19),
+          condition: S.optional(__S(31245, __c976, 13)),
           execution_duration: S.Number,
           execution_time: S.Unknown,
-          input: S.optional(__S(31287, __c977, 23)),
-          transform: S.optional(__S(31280, __c977, 16)),
+          input: S.optional(__S(31254, __c976, 22)),
+          transform: S.optional(__S(31247, __c976, 15)),
         }),
       ).annotate({ identifier: "WatcherTypesExecutionResult" });
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           _timestamp: S.Unknown.pipe(T.Body("@timestamp")),
           node: S.String,
           state: S.String,
-          trigger_event: __S(31268, __c977, 4),
+          trigger_event: __S(31235, __c976, 3),
           watch_id: S.String,
-          condition: S.optional(__S(31300, __c978, 4)),
-          input: S.optional(__S(31338, __c979, 10)),
+          condition: S.optional(__S(31268, __c977, 4)),
+          input: S.optional(__S(31306, __c978, 10)),
           metadata: S.optional(__S(128, __c4, 0)),
-          result: S.optional(__S(31288, __c977, 24)),
+          result: S.optional(__S(31255, __c976, 23)),
           user: S.optional(S.String),
-          status: S.optional(__S(30880, __c965, 0)),
+          status: S.optional(__S(30848, __c964, 0)),
           messages: S.optional(__S(160, __c5, 0)),
           vars: S.optional(__S(128, __c4, 0)),
           exception: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "WatcherExecuteWatchWatchRecord" });
-    case 26:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
-          watch_record: __S(31289, __c977, 25),
+          watch_record: __S(31256, __c976, 24),
         }),
       ).annotate({ identifier: "WatcherExecuteWatchResponse" });
   }
 }
-function __c978(j: number): any {
+function __c977(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -83267,13 +83254,13 @@ function __c978(j: number): any {
         }),
       ).annotate({ identifier: "WatcherTypesArrayCompareCondition" });
     case 1:
-      return S.Record(S.String, __S(31296, __c978, 0));
+      return S.Record(S.String, __S(31264, __c977, 0));
     case 2:
       return S.Record(S.String, __S(800, __c25, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          lang: S.optional(S.Unknown),
+          lang: S.optional(S.String),
           params: S.optional(__S(128, __c4, 0)),
           source: S.optional(S.Unknown),
           id: S.optional(S.String),
@@ -83283,14 +83270,14 @@ function __c978(j: number): any {
       return S.suspend(() =>
         S.Struct({
           always: S.optional(S.Unknown),
-          array_compare: S.optional(__S(31297, __c978, 1)),
-          compare: S.optional(__S(31298, __c978, 2)),
+          array_compare: S.optional(__S(31265, __c977, 1)),
+          compare: S.optional(__S(31266, __c977, 2)),
           never: S.optional(S.Unknown),
-          script: S.optional(__S(31299, __c978, 3)),
+          script: S.optional(__S(31267, __c977, 3)),
         }),
       ).annotate({ identifier: "WatcherTypesConditionContainer" });
     case 5:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(31306, __c978, 10)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(31274, __c977, 10)));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -83305,7 +83292,7 @@ function __c978(j: number): any {
         S.Struct({
           explain: S.optional(S.Boolean),
           id: S.optional(S.String),
-          lang: S.optional(S.Unknown),
+          lang: S.optional(S.String),
           params: S.optional(__S(128, __c4, 0)),
           profile: S.optional(S.Boolean),
           source: S.optional(S.String),
@@ -83318,23 +83305,23 @@ function __c978(j: number): any {
           indices: S.optional(S.Unknown),
           indices_options: S.optional(__S(15968, __c499, 0)),
           search_type: S.optional(S.String),
-          template: S.optional(__S(31303, __c978, 7)),
+          template: S.optional(__S(31271, __c977, 7)),
           rest_total_hits_as_int: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "WatcherTypesSearchInputRequestDefinition" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          request: __S(31304, __c978, 8),
-          timeout: S.optional(S.Unknown),
+          request: __S(31272, __c977, 8),
+          timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "TypesSearchTransform" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          chain: S.optional(__S(31301, __c978, 5)),
-          script: S.optional(__S(31302, __c978, 6)),
-          search: S.optional(__S(31305, __c978, 9)),
+          chain: S.optional(__S(31269, __c977, 5)),
+          script: S.optional(__S(31270, __c977, 6)),
+          search: S.optional(__S(31273, __c977, 9)),
         }),
       ).annotate({ identifier: "TypesTransformContainer" });
     case 11:
@@ -83344,7 +83331,7 @@ function __c978(j: number): any {
           doc_id: S.optional(S.String),
           refresh: S.optional(S.String),
           op_type: S.optional(S.String),
-          timeout: S.optional(S.Unknown),
+          timeout: S.optional(S.String),
           execution_time_field: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatcherTypesIndexAction" });
@@ -83373,7 +83360,7 @@ function __c978(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          basic: __S(31310, __c978, 14),
+          basic: __S(31278, __c977, 14),
         }),
       ).annotate({ identifier: "WatcherTypesHttpInputAuthentication" });
     case 16:
@@ -83386,17 +83373,17 @@ function __c978(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          auth: S.optional(__S(31311, __c978, 15)),
+          auth: S.optional(__S(31279, __c977, 15)),
           body: S.optional(S.String),
-          connection_timeout: S.optional(S.Unknown),
+          connection_timeout: S.optional(S.String),
           headers: S.optional(__S(224, __c7, 0)),
           host: S.optional(S.String),
           method: S.optional(S.String),
           params: S.optional(__S(224, __c7, 0)),
           path: S.optional(S.String),
           port: S.optional(S.Number),
-          proxy: S.optional(__S(31312, __c978, 16)),
-          read_timeout: S.optional(S.Unknown),
+          proxy: S.optional(__S(31280, __c977, 16)),
+          read_timeout: S.optional(S.String),
           scheme: S.optional(S.String),
           url: S.optional(S.String),
         }),
@@ -83406,7 +83393,7 @@ function __c978(j: number): any {
         S.Struct({
           content_type: S.optional(S.String),
           inline: S.optional(S.Boolean),
-          request: S.optional(__S(31313, __c978, 17)),
+          request: S.optional(__S(31281, __c977, 17)),
         }),
       ).annotate({ identifier: "WatcherTypesHttpEmailAttachment" });
     case 19:
@@ -83415,8 +83402,8 @@ function __c978(j: number): any {
           url: S.String,
           inline: S.optional(S.Boolean),
           retries: S.optional(S.Number),
-          interval: S.optional(S.Unknown),
-          request: S.optional(__S(31313, __c978, 17)),
+          interval: S.optional(S.String),
+          request: S.optional(__S(31281, __c977, 17)),
         }),
       ).annotate({ identifier: "WatcherTypesReportingEmailAttachment" });
     case 20:
@@ -83428,19 +83415,19 @@ function __c978(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          http: S.optional(__S(31314, __c978, 18)),
-          reporting: S.optional(__S(31315, __c978, 19)),
-          data: S.optional(__S(31316, __c978, 20)),
+          http: S.optional(__S(31282, __c977, 18)),
+          reporting: S.optional(__S(31283, __c977, 19)),
+          data: S.optional(__S(31284, __c977, 20)),
         }),
       ).annotate({ identifier: "WatcherTypesEmailAttachmentContainer" });
     case 22:
-      return S.Record(S.String, __S(31317, __c978, 21));
+      return S.Record(S.String, __S(31285, __c977, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           bcc: S.optional(S.Unknown),
-          body: S.optional(__S(31309, __c978, 13)),
+          body: S.optional(__S(31277, __c977, 13)),
           cc: S.optional(S.Unknown),
           from: S.optional(S.String),
           priority: S.optional(S.String),
@@ -83448,7 +83435,7 @@ function __c978(j: number): any {
           sent_date: S.optional(S.Unknown),
           subject: S.String,
           to: S.Unknown,
-          attachments: S.optional(__S(31318, __c978, 22)),
+          attachments: S.optional(__S(31286, __c977, 22)),
         }),
       ).annotate({ identifier: "WatcherTypesEmailAction" });
     case 24:
@@ -83460,7 +83447,7 @@ function __c978(j: number): any {
         }),
       ).annotate({ identifier: "WatcherTypesPagerDutyContext" });
     case 25:
-      return S.Array(__S(31320, __c978, 24));
+      return S.Array(__S(31288, __c977, 24));
     case 26:
       return S.suspend(() =>
         S.Struct({
@@ -83475,11 +83462,11 @@ function __c978(j: number): any {
           attach_payload: S.Boolean,
           client: S.optional(S.String),
           client_url: S.optional(S.String),
-          contexts: S.optional(__S(31321, __c978, 25)),
+          contexts: S.optional(__S(31289, __c977, 25)),
           description: S.String,
           event_type: S.optional(S.String),
           incident_key: S.String,
-          proxy: S.optional(__S(31322, __c978, 26)),
+          proxy: S.optional(__S(31290, __c977, 26)),
         }),
       ).annotate({ identifier: "WatcherTypesPagerDutyAction" });
     case 28:
@@ -83491,7 +83478,7 @@ function __c978(j: number): any {
         }),
       ).annotate({ identifier: "WatcherTypesSlackAttachmentField" });
     case 29:
-      return S.Array(__S(31324, __c978, 28));
+      return S.Array(__S(31292, __c977, 28));
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -83500,7 +83487,7 @@ function __c978(j: number): any {
           author_name: S.String,
           color: S.optional(S.String),
           fallback: S.optional(S.String),
-          fields: S.optional(__S(31325, __c978, 29)),
+          fields: S.optional(__S(31293, __c977, 29)),
           footer: S.optional(S.String),
           footer_icon: S.optional(S.String),
           image_url: S.optional(S.String),
@@ -83513,23 +83500,23 @@ function __c978(j: number): any {
         }),
       ).annotate({ identifier: "WatcherTypesSlackAttachment" });
     case 31:
-      return S.Array(__S(31326, __c978, 30));
+      return S.Array(__S(31294, __c977, 30));
   }
 }
-function __c979(j: number): any {
+function __c978(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attachment_template: __S(31326, __c978, 30),
+          attachment_template: __S(31294, __c977, 30),
           list_path: S.String,
         }),
       ).annotate({ identifier: "WatcherTypesSlackDynamicAttachment" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attachments: __S(31327, __c978, 31),
-          dynamic_attachments: S.optional(__S(31328, __c979, 0)),
+          attachments: __S(31295, __c977, 31),
+          dynamic_attachments: S.optional(__S(31296, __c978, 0)),
           from: S.String,
           icon: S.optional(S.String),
           text: S.String,
@@ -83540,48 +83527,48 @@ function __c979(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String),
-          message: __S(31329, __c979, 1),
+          message: __S(31297, __c978, 1),
         }),
       ).annotate({ identifier: "WatcherTypesSlackAction" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           action_type: S.optional(S.String),
-          condition: S.optional(__S(31300, __c978, 4)),
+          condition: S.optional(__S(31268, __c977, 4)),
           foreach: S.optional(S.String),
           max_iterations: S.optional(S.Number),
           name: S.optional(S.String),
-          throttle_period: S.optional(S.Unknown),
+          throttle_period: S.optional(S.String),
           throttle_period_in_millis: S.optional(S.Number),
-          transform: S.optional(__S(31306, __c978, 10)),
-          index: S.optional(__S(31307, __c978, 11)),
-          logging: S.optional(__S(31308, __c978, 12)),
-          email: S.optional(__S(31319, __c978, 23)),
-          pagerduty: S.optional(__S(31323, __c978, 27)),
-          slack: S.optional(__S(31330, __c979, 2)),
-          webhook: S.optional(__S(31313, __c978, 17)),
+          transform: S.optional(__S(31274, __c977, 10)),
+          index: S.optional(__S(31275, __c977, 11)),
+          logging: S.optional(__S(31276, __c977, 12)),
+          email: S.optional(__S(31287, __c977, 23)),
+          pagerduty: S.optional(__S(31291, __c977, 27)),
+          slack: S.optional(__S(31298, __c978, 2)),
+          webhook: S.optional(__S(31281, __c977, 17)),
         }),
       ).annotate({ identifier: "WatcherTypesAction" });
     case 4:
-      return S.Record(S.String, __S(31331, __c979, 3));
+      return S.Record(S.String, __S(31299, __c978, 3));
     case 5:
       return S.Record(
         S.String,
-        /*@__PURE__*/ S.suspend(() => __S(31338, __c979, 10)),
+        /*@__PURE__*/ S.suspend(() => __S(31306, __c978, 10)),
       );
     case 6:
-      return S.Array(__S(31333, __c979, 5));
+      return S.Array(__S(31301, __c978, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          inputs: __S(31334, __c979, 6),
+          inputs: __S(31302, __c978, 6),
         }),
       ).annotate({ identifier: "WatcherTypesChainInput" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           extract: S.optional(__S(160, __c5, 0)),
-          request: S.optional(__S(31313, __c978, 17)),
+          request: S.optional(__S(31281, __c977, 17)),
           response_content_type: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatcherTypesHttpInput" });
@@ -83589,18 +83576,18 @@ function __c979(j: number): any {
       return S.suspend(() =>
         S.Struct({
           extract: S.optional(__S(160, __c5, 0)),
-          request: __S(31304, __c978, 8),
-          timeout: S.optional(S.Unknown),
+          request: __S(31272, __c977, 8),
+          timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "WatcherTypesSearchInput" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          chain: S.optional(__S(31335, __c979, 7)),
-          http: S.optional(__S(31336, __c979, 8)),
-          search: S.optional(__S(31337, __c979, 9)),
+          chain: S.optional(__S(31303, __c978, 7)),
+          http: S.optional(__S(31304, __c978, 8)),
+          search: S.optional(__S(31305, __c978, 9)),
           simple: S.optional(__S(128, __c4, 0)),
-          transform: S.optional(__S(31306, __c978, 10)),
+          transform: S.optional(__S(31274, __c977, 10)),
         }),
       ).annotate({ identifier: "WatcherTypesInputContainer" });
     case 11:
@@ -83608,7 +83595,7 @@ function __c979(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          at: __S(31339, __c979, 11),
+          at: __S(31307, __c978, 11),
         }),
       ).annotate({ identifier: "WatcherTypesDailySchedule" });
     case 13:
@@ -83622,9 +83609,9 @@ function __c979(j: number): any {
         S.Struct({
           timezone: S.optional(S.String),
           cron: S.optional(S.String),
-          daily: S.optional(__S(31340, __c979, 12)),
-          hourly: S.optional(__S(31341, __c979, 13)),
-          interval: S.optional(S.Unknown),
+          daily: S.optional(__S(31308, __c978, 12)),
+          hourly: S.optional(__S(31309, __c978, 13)),
+          interval: S.optional(S.String),
           monthly: S.optional(S.Unknown),
           weekly: S.optional(S.Unknown),
           yearly: S.optional(S.Unknown),
@@ -83633,27 +83620,33 @@ function __c979(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          schedule: S.optional(__S(31342, __c979, 14)),
+          schedule: S.optional(__S(31310, __c978, 14)),
         }),
       ).annotate({ identifier: "WatcherTypesTriggerContainer" });
+  }
+}
+function __c979(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          actions: __S(31300, __c978, 4),
+          condition: S.optional(__S(31268, __c977, 4)),
+          input: __S(31306, __c978, 10),
+          metadata: S.optional(__S(128, __c4, 0)),
+          status: S.optional(__S(30848, __c964, 0)),
+          throttle_period: S.optional(S.String),
+          throttle_period_in_millis: S.optional(S.Number),
+          transform: S.optional(__S(31274, __c977, 10)),
+          trigger: __S(31311, __c978, 15),
+        }),
+      ).annotate({ identifier: "WatcherTypesWatch" });
   }
 }
 function __c980(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          actions: __S(31332, __c979, 4),
-          condition: S.optional(__S(31300, __c978, 4)),
-          input: __S(31338, __c979, 10),
-          metadata: S.optional(__S(128, __c4, 0)),
-          status: S.optional(__S(30880, __c965, 0)),
-          throttle_period: S.optional(S.Unknown),
-          throttle_period_in_millis: S.optional(S.Number),
-          transform: S.optional(__S(31306, __c978, 10)),
-          trigger: __S(31343, __c979, 15),
-        }),
-      ).annotate({ identifier: "WatcherTypesWatch" });
+      return S.Record(S.String, S.String);
   }
 }
 function __c981(j: number): any {
@@ -83663,13 +83656,13 @@ function __c981(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           debug: S.optional(S.Boolean.pipe(T.Query())),
-          action_modes: S.optional(__S(31264, __c977, 0)),
+          action_modes: S.optional(__S(31360, __c980, 0)),
           alternative_input: S.optional(__S(128, __c4, 0)),
           ignore_condition: S.optional(S.Boolean),
           record_execution: S.optional(S.Boolean),
-          simulated_actions: S.optional(__S(31265, __c977, 1)),
-          trigger_data: S.optional(__S(31266, __c977, 2)),
-          watch: S.optional(__S(31360, __c980, 0)),
+          simulated_actions: S.optional(__S(31232, __c976, 0)),
+          trigger_data: S.optional(__S(31233, __c976, 1)),
+          watch: S.optional(__S(31328, __c979, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_watcher/watch/{id}/_execute", code: 200 })),
       ).annotate({ identifier: "WatcherExecuteWatch1Request" });
   }
@@ -83680,13 +83673,13 @@ function __c982(j: number): any {
       return S.suspend(() =>
         S.Struct({
           debug: S.optional(S.Boolean.pipe(T.Query())),
-          action_modes: S.optional(__S(31264, __c977, 0)),
+          action_modes: S.optional(__S(31360, __c980, 0)),
           alternative_input: S.optional(__S(128, __c4, 0)),
           ignore_condition: S.optional(S.Boolean),
           record_execution: S.optional(S.Boolean),
-          simulated_actions: S.optional(__S(31265, __c977, 1)),
-          trigger_data: S.optional(__S(31266, __c977, 2)),
-          watch: S.optional(__S(31360, __c980, 0)),
+          simulated_actions: S.optional(__S(31232, __c976, 0)),
+          trigger_data: S.optional(__S(31233, __c976, 1)),
+          watch: S.optional(__S(31328, __c979, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/_watcher/watch/_execute", code: 200 })),
       ).annotate({ identifier: "WatcherExecuteWatch2Request" });
   }
@@ -83697,13 +83690,13 @@ function __c983(j: number): any {
       return S.suspend(() =>
         S.Struct({
           debug: S.optional(S.Boolean.pipe(T.Query())),
-          action_modes: S.optional(__S(31264, __c977, 0)),
+          action_modes: S.optional(__S(31360, __c980, 0)),
           alternative_input: S.optional(__S(128, __c4, 0)),
           ignore_condition: S.optional(S.Boolean),
           record_execution: S.optional(S.Boolean),
-          simulated_actions: S.optional(__S(31265, __c977, 1)),
-          trigger_data: S.optional(__S(31266, __c977, 2)),
-          watch: S.optional(__S(31360, __c980, 0)),
+          simulated_actions: S.optional(__S(31232, __c976, 0)),
+          trigger_data: S.optional(__S(31233, __c976, 1)),
+          watch: S.optional(__S(31328, __c979, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/_watcher/watch/_execute", code: 200 })),
       ).annotate({ identifier: "WatcherExecuteWatch3Request" });
   }
@@ -83713,7 +83706,7 @@ function __c984(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_watcher/settings", code: 200 })),
       ).annotate({ identifier: "WatcherGetSettingsRequest" });
     case 1:
@@ -83737,8 +83730,8 @@ function __c985(j: number): any {
         S.Struct({
           found: S.Boolean,
           _id: S.String,
-          status: S.optional(__S(30880, __c965, 0)),
-          watch: S.optional(__S(31360, __c980, 0)),
+          status: S.optional(__S(30848, __c964, 0)),
+          watch: S.optional(__S(31328, __c979, 0)),
           _primary_term: S.optional(S.Number),
           _seq_no: S.optional(S.Number),
           _version: S.optional(S.Number),
@@ -83756,14 +83749,14 @@ function __c986(j: number): any {
           if_primary_term: S.optional(S.Number.pipe(T.Query())),
           if_seq_no: S.optional(S.Number.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
-          actions: S.optional(__S(31332, __c979, 4)),
-          condition: S.optional(__S(31300, __c978, 4)),
-          input: S.optional(__S(31338, __c979, 10)),
+          actions: S.optional(__S(31300, __c978, 4)),
+          condition: S.optional(__S(31268, __c977, 4)),
+          input: S.optional(__S(31306, __c978, 10)),
           metadata: S.optional(__S(128, __c4, 0)),
-          throttle_period: S.optional(S.Unknown),
+          throttle_period: S.optional(S.String),
           throttle_period_in_millis: S.optional(S.Number),
-          transform: S.optional(__S(31306, __c978, 10)),
-          trigger: S.optional(__S(31343, __c979, 15)),
+          transform: S.optional(__S(31274, __c977, 10)),
+          trigger: S.optional(__S(31311, __c978, 15)),
         }).pipe(T.Http({ method: "PUT", uri: "/_watcher/watch/{id}", code: 200 })),
       ).annotate({ identifier: "WatcherPutWatchRequest" });
   }
@@ -83792,14 +83785,14 @@ function __c988(j: number): any {
           if_primary_term: S.optional(S.Number.pipe(T.Query())),
           if_seq_no: S.optional(S.Number.pipe(T.Query())),
           version: S.optional(S.Number.pipe(T.Query())),
-          actions: S.optional(__S(31332, __c979, 4)),
-          condition: S.optional(__S(31300, __c978, 4)),
-          input: S.optional(__S(31338, __c979, 10)),
+          actions: S.optional(__S(31300, __c978, 4)),
+          condition: S.optional(__S(31268, __c977, 4)),
+          input: S.optional(__S(31306, __c978, 10)),
           metadata: S.optional(__S(128, __c4, 0)),
-          throttle_period: S.optional(S.Unknown),
+          throttle_period: S.optional(S.String),
           throttle_period_in_millis: S.optional(S.Number),
-          transform: S.optional(__S(31306, __c978, 10)),
-          trigger: S.optional(__S(31343, __c979, 15)),
+          transform: S.optional(__S(31274, __c977, 10)),
+          trigger: S.optional(__S(31311, __c978, 15)),
         }).pipe(T.Http({ method: "POST", uri: "/_watcher/watch/{id}", code: 200 })),
       ).annotate({ identifier: "WatcherPutWatch1Request" });
   }
@@ -83824,8 +83817,8 @@ function __c990(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
-          status: S.optional(__S(30880, __c965, 0)),
-          watch: S.optional(__S(31360, __c980, 0)),
+          status: S.optional(__S(30848, __c964, 0)),
+          watch: S.optional(__S(31328, __c979, 0)),
           _primary_term: S.optional(S.Number),
           _seq_no: S.optional(S.Number),
         }),
@@ -83946,8 +83939,8 @@ function __c996(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           index_auto_expand_replicas: S.optional(
             S.String.pipe(T.Body("index.auto_expand_replicas")),
           ),
@@ -84053,7 +84046,7 @@ function __c999(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_xpack/usage", code: 200 })),
       ).annotate({ identifier: "XpackUsageRequest" });
     case 1:
@@ -84096,7 +84089,7 @@ function __c999(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          total: S.Unknown,
+          total: S.String,
           total_time_in_ms: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageWatcherActionTotals" });
@@ -84454,60 +84447,58 @@ function __c1000(j: number): any {
           enabled: S.Boolean,
           user: S.Boolean,
           system: S.Boolean,
-          threshold: S.optional(S.Unknown),
+          threshold: S.optional(S.String),
         }),
       ).annotate({ identifier: "XpackUsageQueryLoggingConfig" });
     case 16:
-      return S.Record(S.String, S.Unknown);
-    case 17:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           user: S.Boolean,
-          thresholds: S.optional(__S(32016, __c1000, 16)),
+          thresholds: S.optional(__S(31360, __c980, 0)),
         }),
       ).annotate({ identifier: "XpackUsageEsqlLoggingConfig" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           querylog: __S(32015, __c1000, 15),
-          esql: __S(32017, __c1000, 17),
+          esql: __S(32016, __c1000, 16),
         }),
       ).annotate({ identifier: "XpackUsageLogging" });
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageDatafeed" });
+    case 19:
+      return S.Record(S.String, __S(32018, __c1000, 18));
     case 20:
-      return S.Record(S.String, __S(32019, __c1000, 19));
-    case 21:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
           forecasted_jobs: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageMlJobForecasts" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           created_by: __S(192, __c6, 0),
           detectors: __S(16832, __c526, 0),
-          forecasts: __S(32021, __c1000, 21),
+          forecasts: __S(32020, __c1000, 20),
           model_size: __S(16832, __c526, 0),
         }),
       ).annotate({ identifier: "XpackUsageJobUsage" });
+    case 22:
+      return S.Record(S.String, __S(32021, __c1000, 21));
     case 23:
-      return S.Record(S.String, __S(32022, __c1000, 22));
-    case 24:
       return S.suspend(() =>
         S.Struct({
           peak_usage_bytes: __S(16832, __c526, 0),
         }),
       ).annotate({ identifier: "XpackUsageMlDataFrameAnalyticsJobsMemory" });
-    case 25:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           classification: S.optional(S.Number),
@@ -84515,16 +84506,16 @@ function __c1000(j: number): any {
           regression: S.optional(S.Number),
         }),
       ).annotate({ identifier: "XpackUsageMlDataFrameAnalyticsJobsAnalysis" });
-    case 26:
+    case 25:
       return S.suspend(() =>
         S.Struct({
-          memory_usage: S.optional(__S(32024, __c1000, 24)),
-          _all: __S(32019, __c1000, 19),
-          analysis_counts: S.optional(__S(32025, __c1000, 25)),
-          stopped: S.optional(__S(32019, __c1000, 19)),
+          memory_usage: S.optional(__S(32023, __c1000, 23)),
+          _all: __S(32018, __c1000, 18),
+          analysis_counts: S.optional(__S(32024, __c1000, 24)),
+          stopped: S.optional(__S(32018, __c1000, 18)),
         }),
       ).annotate({ identifier: "XpackUsageMlDataFrameAnalyticsJobs" });
-    case 27:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           max: S.Number,
@@ -84532,18 +84523,18 @@ function __c1000(j: number): any {
           min: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageMlInferenceIngestProcessorCount" });
-    case 28:
+    case 27:
       return S.suspend(() =>
         S.Struct({
-          num_docs_processed: __S(32027, __c1000, 27),
-          pipelines: __S(32019, __c1000, 19),
-          num_failures: __S(32027, __c1000, 27),
-          time_ms: __S(32027, __c1000, 27),
+          num_docs_processed: __S(32026, __c1000, 26),
+          pipelines: __S(32018, __c1000, 18),
+          num_failures: __S(32026, __c1000, 26),
+          time_ms: __S(32026, __c1000, 26),
         }),
       ).annotate({ identifier: "XpackUsageMlInferenceIngestProcessor" });
+    case 28:
+      return S.Record(S.String, __S(32027, __c1000, 27));
     case 29:
-      return S.Record(S.String, __S(32028, __c1000, 28));
-    case 30:
       return S.suspend(() =>
         S.Struct({
           total: S.Number,
@@ -84556,16 +84547,22 @@ function __c1000(j: number): any {
           text_embedding: S.optional(S.Number),
         }),
       ).annotate({ identifier: "XpackUsageMlInferenceTrainedModelsCount" });
-    case 31:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           estimated_operations: S.optional(__S(16832, __c526, 0)),
           estimated_heap_memory_usage_bytes: S.optional(__S(16832, __c526, 0)),
-          count: S.optional(__S(32030, __c1000, 30)),
-          _all: __S(32019, __c1000, 19),
+          count: S.optional(__S(32029, __c1000, 29)),
+          _all: __S(32018, __c1000, 18),
           model_size_bytes: S.optional(__S(16832, __c526, 0)),
         }),
       ).annotate({ identifier: "XpackUsageMlInferenceTrainedModels" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          avg: S.Number,
+        }),
+      ).annotate({ identifier: "XpackUsageMlInferenceDeploymentsTimeMs" });
   }
 }
 function __c1001(j: number): any {
@@ -84573,39 +84570,33 @@ function __c1001(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          avg: S.Number,
-        }),
-      ).annotate({ identifier: "XpackUsageMlInferenceDeploymentsTimeMs" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           count: S.Number,
           inference_counts: __S(16832, __c526, 0),
           model_sizes_bytes: __S(16832, __c526, 0),
-          time_ms: __S(32032, __c1001, 0),
+          time_ms: __S(32031, __c1000, 31),
         }),
       ).annotate({ identifier: "XpackUsageMlInferenceDeployments" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          ingest_processors: __S(32029, __c1000, 29),
-          trained_models: __S(32031, __c1000, 31),
-          deployments: S.optional(__S(32033, __c1001, 1)),
+          ingest_processors: __S(32028, __c1000, 28),
+          trained_models: __S(32030, __c1000, 30),
+          deployments: S.optional(__S(32032, __c1001, 0)),
         }),
       ).annotate({ identifier: "XpackUsageMlInference" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
           enabled: S.Boolean,
-          datafeeds: __S(32020, __c1000, 20),
-          jobs: __S(32023, __c1000, 23),
+          datafeeds: __S(32019, __c1000, 19),
+          jobs: __S(32022, __c1000, 22),
           node_count: S.Number,
-          data_frame_analytics_jobs: __S(32026, __c1000, 26),
-          inference: __S(32034, __c1001, 2),
+          data_frame_analytics_jobs: __S(32025, __c1000, 25),
+          inference: __S(32033, __c1001, 1),
         }),
       ).annotate({ identifier: "XpackUsageMachineLearning" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
@@ -84614,7 +84605,7 @@ function __c1001(j: number): any {
           enabled_exporters: __S(192, __c6, 0),
         }),
       ).annotate({ identifier: "XpackUsageMonitoring" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
@@ -84622,7 +84613,7 @@ function __c1001(j: number): any {
           field_types: __S(33825, __c1057, 1),
         }),
       ).annotate({ identifier: "XpackUsageRuntimeFieldTypes" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
@@ -84632,31 +84623,31 @@ function __c1001(j: number): any {
           shared_cache_indices_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "XpackUsageSearchableSnapshots" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           outputs: S.optional(__S(160, __c5, 0)),
         }),
       ).annotate({ identifier: "XpackUsageAudit" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           http: S.Boolean,
           transport: S.Boolean,
         }),
       ).annotate({ identifier: "XpackUsageIpFilter" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           size: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageRealmCache" });
+    case 9:
+      return S.Array(__S(32040, __c1001, 8));
     case 10:
-      return S.Array(__S(32041, __c1001, 9));
-    case 11:
       return S.Array(S.Boolean);
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
@@ -84664,25 +84655,25 @@ function __c1001(j: number): any {
           name: S.optional(__S(160, __c5, 0)),
           order: S.optional(__S(672, __c21, 0)),
           size: S.optional(__S(672, __c21, 0)),
-          cache: S.optional(__S(32042, __c1001, 10)),
-          has_authorization_realms: S.optional(__S(32043, __c1001, 11)),
-          has_default_username_pattern: S.optional(__S(32043, __c1001, 11)),
-          has_truststore: S.optional(__S(32043, __c1001, 11)),
-          is_authentication_delegated: S.optional(__S(32043, __c1001, 11)),
+          cache: S.optional(__S(32041, __c1001, 9)),
+          has_authorization_realms: S.optional(__S(32042, __c1001, 10)),
+          has_default_username_pattern: S.optional(__S(32042, __c1001, 10)),
+          has_truststore: S.optional(__S(32042, __c1001, 10)),
+          is_authentication_delegated: S.optional(__S(32042, __c1001, 10)),
         }),
       ).annotate({ identifier: "XpackUsageRealm" });
+    case 12:
+      return S.Record(S.String, __S(32043, __c1001, 11));
     case 13:
-      return S.Record(S.String, __S(32044, __c1001, 12));
-    case 14:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Number,
           size: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageRoleMapping" });
+    case 14:
+      return S.Record(S.String, __S(32045, __c1001, 13));
     case 15:
-      return S.Record(S.String, __S(32046, __c1001, 14));
-    case 16:
       return S.suspend(() =>
         S.Struct({
           dls: S.Boolean,
@@ -84690,50 +84681,50 @@ function __c1001(j: number): any {
           size: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageSecurityRolesNative" });
-    case 17:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          native: __S(32048, __c1001, 16),
-          dls: __S(26049, __c814, 1),
-          file: __S(32048, __c1001, 16),
+          native: __S(32047, __c1001, 15),
+          dls: __S(26017, __c813, 1),
+          file: __S(32047, __c1001, 15),
         }),
       ).annotate({ identifier: "XpackUsageSecurityRoles" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           http: __S(32672, __c1021, 0),
           transport: __S(32672, __c1021, 0),
         }),
       ).annotate({ identifier: "XpackUsageSsl" });
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
           enabled: S.Boolean,
           api_key_service: __S(32672, __c1021, 0),
           anonymous: __S(32672, __c1021, 0),
-          audit: __S(32039, __c1001, 7),
+          audit: __S(32038, __c1001, 6),
           fips_140: __S(32672, __c1021, 0),
-          ipfilter: __S(32040, __c1001, 8),
-          realms: __S(32045, __c1001, 13),
-          role_mapping: __S(32047, __c1001, 15),
-          roles: __S(32049, __c1001, 17),
-          ssl: __S(32050, __c1001, 18),
+          ipfilter: __S(32039, __c1001, 7),
+          realms: __S(32044, __c1001, 12),
+          role_mapping: __S(32046, __c1001, 14),
+          roles: __S(32048, __c1001, 16),
+          ssl: __S(32049, __c1001, 17),
           system_key: S.optional(__S(32672, __c1021, 0)),
           token_service: __S(32672, __c1021, 0),
           operator_privileges: __S(31969, __c999, 1),
         }),
       ).annotate({ identifier: "XpackUsageSecurity" });
-    case 20:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
           enabled: S.Boolean,
           policy_count: S.optional(S.Number),
-          policy_stats: S.optional(__S(28192, __c881, 0)),
+          policy_stats: S.optional(__S(28160, __c880, 0)),
         }),
       ).annotate({ identifier: "XpackUsageSlm" });
-    case 21:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
@@ -84742,7 +84733,7 @@ function __c1001(j: number): any {
           queries: __S(31998, __c999, 30),
         }),
       ).annotate({ identifier: "XpackUsageSql" });
-    case 22:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
@@ -84752,7 +84743,7 @@ function __c1001(j: number): any {
           sparse_vector_fields_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "XpackUsageVector" });
-    case 23:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           available: S.Boolean,
@@ -84761,7 +84752,7 @@ function __c1001(j: number): any {
           num_docs: S.Number,
         }),
       ).annotate({ identifier: "XpackUsageVectorDbDocument" });
-    case 24:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           aggregate_metric: __S(31969, __c999, 1),
@@ -84783,22 +84774,22 @@ function __c1001(j: number): any {
           gpu_vector_indexing: S.optional(__S(32007, __c1000, 7)),
           health_api: S.optional(__S(32009, __c1000, 9)),
           ilm: __S(32014, __c1000, 14),
-          logging: S.optional(__S(32018, __c1000, 18)),
+          logging: S.optional(__S(32017, __c1000, 17)),
           logsdb_columnar: S.optional(__S(31983, __c999, 15)),
           logstash: __S(31969, __c999, 1),
-          ml: __S(32035, __c1001, 3),
-          monitoring: __S(32036, __c1001, 4),
+          ml: __S(32034, __c1001, 2),
+          monitoring: __S(32035, __c1001, 3),
           rollup: __S(31969, __c999, 1),
-          runtime_fields: S.optional(__S(32037, __c1001, 5)),
+          runtime_fields: S.optional(__S(32036, __c1001, 4)),
           spatial: __S(31969, __c999, 1),
-          searchable_snapshots: __S(32038, __c1001, 6),
-          security: __S(32051, __c1001, 19),
-          slm: __S(32052, __c1001, 20),
-          sql: __S(32053, __c1001, 21),
+          searchable_snapshots: __S(32037, __c1001, 5),
+          security: __S(32050, __c1001, 18),
+          slm: __S(32051, __c1001, 19),
+          sql: __S(32052, __c1001, 20),
           transform: __S(31969, __c999, 1),
-          vectors: S.optional(__S(32054, __c1001, 22)),
-          vectordb_document: S.optional(__S(32055, __c1001, 23)),
-          vectordb_columnar: S.optional(__S(32055, __c1001, 23)),
+          vectors: S.optional(__S(32053, __c1001, 21)),
+          vectordb_document: S.optional(__S(32054, __c1001, 22)),
+          vectordb_columnar: S.optional(__S(32054, __c1001, 22)),
           voting_only: __S(31969, __c999, 1),
         }),
       ).annotate({ identifier: "XpackUsageResponse" });
@@ -84811,8 +84802,8 @@ function __c1002(j: number): any {
         S.Struct({
           index: S.String.pipe(T.Label()),
           target: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           aliases: S.optional(__S(32129, __c1004, 1)),
           settings: S.optional(__S(128, __c4, 0)),
@@ -84857,7 +84848,7 @@ function __c1005(j: number): any {
           repository: S.String.pipe(T.Label()),
           snapshot: S.String.pipe(T.Label()),
           target_snapshot: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           indices: S.String,
         }).pipe(
           T.Http({
@@ -84890,7 +84881,7 @@ function __c1007(j: number): any {
           current_node: S.optional(S.String.pipe(T.Query())),
           include_disk_info: S.optional(S.Boolean.pipe(T.Query())),
           include_yes_decisions: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/allocation/explain", code: 200 })),
       ).annotate({ identifier: "ClusterAllocationExplainRequest" });
   }
@@ -84991,7 +84982,7 @@ function __c1008(j: number): any {
       return S.suspend(() =>
         S.Struct({
           allocate_explanation: S.optional(S.String),
-          allocation_delay: S.optional(S.Unknown),
+          allocation_delay: S.optional(S.String),
           allocation_delay_in_millis: S.optional(S.Number),
           can_allocate: S.optional(S.String),
           can_move_to_other_node: S.optional(S.String),
@@ -85001,7 +84992,7 @@ function __c1008(j: number): any {
           can_remain_decisions: S.optional(__S(32257, __c1008, 1)),
           can_remain_on_current_node: S.optional(S.String),
           cluster_info: S.optional(__S(32263, __c1008, 7)),
-          configured_delay: S.optional(S.Unknown),
+          configured_delay: S.optional(S.String),
           configured_delay_in_millis: S.optional(S.Number),
           current_node: S.optional(__S(32264, __c1008, 8)),
           current_state: S.String,
@@ -85010,7 +85001,7 @@ function __c1008(j: number): any {
           node_allocation_decisions: S.optional(__S(32267, __c1008, 11)),
           primary: S.Boolean,
           rebalance_explanation: S.optional(S.String),
-          remaining_delay: S.optional(S.Unknown),
+          remaining_delay: S.optional(S.String),
           remaining_delay_in_millis: S.optional(S.Number),
           shard: S.Number,
           unassigned_info: S.optional(__S(32320, __c1010, 0)),
@@ -85052,7 +85043,7 @@ function __c1011(j: number): any {
           current_node: S.optional(S.String.pipe(T.Query())),
           include_disk_info: S.optional(S.Boolean.pipe(T.Query())),
           include_yes_decisions: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_cluster/allocation/explain", code: 200 })),
       ).annotate({ identifier: "ClusterAllocationExplain1Request" });
   }
@@ -85063,8 +85054,8 @@ function __c1012(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_component_template/{name}", code: 200 })),
       ).annotate({ identifier: "ClusterDeleteComponentTemplateRequest" });
   }
@@ -85096,7 +85087,7 @@ function __c1014(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_removal: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/_cluster/voting_config_exclusions", code: 200 })),
       ).annotate({ identifier: "ClusterDeleteVotingConfigExclusionsRequest" });
@@ -85111,7 +85102,7 @@ function __c1015(j: number): any {
           settings_filter: S.optional(S.Unknown.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_component_template", code: 200 })),
       ).annotate({ identifier: "ClusterGetComponentTemplateRequest" });
   }
@@ -85167,7 +85158,7 @@ function __c1017(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          min_age: S.optional(S.Unknown),
+          min_age: S.optional(S.String),
           max_age: S.optional(S.String),
           min_docs: S.optional(S.Number),
           max_docs: S.optional(S.Number),
@@ -85302,7 +85293,7 @@ function __c1023(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          period: S.Unknown,
+          period: S.String,
         }),
       ).annotate({ identifier: "IndicesTypesRetentionLease" });
     case 1:
@@ -85337,16 +85328,16 @@ function __c1023(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          after: S.optional(S.Unknown),
+          after: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesSearchIdle" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          warn: S.optional(S.Unknown),
-          info: S.optional(S.Unknown),
-          debug: S.optional(S.Unknown),
-          trace: S.optional(S.Unknown),
+          warn: S.optional(S.String),
+          info: S.optional(S.String),
+          debug: S.optional(S.String),
+          trace: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesSlowlogTresholdLevels" });
     case 7:
@@ -85397,7 +85388,7 @@ function __c1023(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          delayed_timeout: S.optional(S.Unknown),
+          delayed_timeout: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesIndexSettingsUnassignedNodeLeft" });
     case 14:
@@ -85409,7 +85400,7 @@ function __c1023(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          wait_time_threshold: S.optional(S.Unknown),
+          wait_time_threshold: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesIndexSettingsLifecycleStep" });
     case 16:
@@ -85435,13 +85426,13 @@ function __c1023(j: number): any {
       return S.suspend(() =>
         S.Struct({
           size: S.optional(S.Unknown),
-          age: S.optional(S.Unknown),
+          age: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesTranslogRetention" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          sync_interval: S.optional(S.Unknown),
+          sync_interval: S.optional(S.String),
           durability: S.optional(S.String),
           flush_threshold_size: S.optional(S.Unknown),
           retention: S.optional(__S(32754, __c1023, 18)),
@@ -85562,9 +85553,9 @@ function __c1024(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.Unknown),
+          type: S.optional(S.String),
           allow_mmap: S.optional(S.Boolean),
-          stats_refresh_interval: S.optional(S.Unknown),
+          stats_refresh_interval: S.optional(S.String),
         }),
       ).annotate({ identifier: "IndicesTypesStorage" });
     case 8:
@@ -85586,7 +85577,7 @@ function __c1024(j: number): any {
           auto_expand_replicas: S.optional(S.String),
           merge: S.optional(__S(32740, __c1023, 4)),
           search: S.optional(__S(32745, __c1023, 9)),
-          refresh_interval: S.optional(S.Unknown),
+          refresh_interval: S.optional(S.String),
           max_result_window: S.optional(S.Unknown),
           max_inner_result_window: S.optional(S.Number),
           max_rescore_window: S.optional(S.Number),
@@ -85602,7 +85593,7 @@ function __c1024(j: number): any {
           max_regex_length: S.optional(S.Number),
           routing: S.optional(__S(32710, __c1022, 6)),
           unassigned: S.optional(__S(32750, __c1023, 14)),
-          gc_deletes: S.optional(S.Unknown),
+          gc_deletes: S.optional(S.String),
           default_pipeline: S.optional(S.String),
           final_pipeline: S.optional(S.String),
           lifecycle: S.optional(__S(32752, __c1023, 16)),
@@ -85721,7 +85712,7 @@ function __c1028(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          after: S.Unknown,
+          after: S.String,
           fixed_interval: S.String,
         }),
       ).annotate({ identifier: "IndicesTypesDownsamplingRound" });
@@ -85739,7 +85730,7 @@ function __c1029(j: number): any {
           settings_filter: S.optional(S.Unknown.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_component_template/{name}", code: 200 })),
       ).annotate({ identifier: "ClusterGetComponentTemplate1Request" });
   }
@@ -85751,8 +85742,8 @@ function __c1030(j: number): any {
         S.Struct({
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
           include_defaults: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/settings", code: 200 })),
       ).annotate({ identifier: "ClusterGetSettingsRequest" });
     case 1:
@@ -85773,8 +85764,8 @@ function __c1031(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           wait_for_events: S.optional(S.String.pipe(T.Query())),
           wait_for_nodes: S.optional(S.Unknown.pipe(T.Query())),
@@ -85835,7 +85826,7 @@ function __c1032(j: number): any {
           number_of_pending_tasks: S.Number,
           relocating_shards: S.Number,
           status: S.String,
-          task_max_waiting_in_queue: S.optional(S.Unknown),
+          task_max_waiting_in_queue: S.optional(S.String),
           task_max_waiting_in_queue_millis: S.Number,
           timed_out: S.Boolean,
           unassigned_primary_shards: S.Number,
@@ -85853,8 +85844,8 @@ function __c1033(j: number): any {
           expand_wildcards: S.optional(S.Unknown.pipe(T.Query())),
           level: S.optional(S.String.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_active_shards: S.optional(S.Unknown.pipe(T.Query())),
           wait_for_events: S.optional(S.String.pipe(T.Query())),
           wait_for_nodes: S.optional(S.Unknown.pipe(T.Query())),
@@ -85933,9 +85924,9 @@ function __c1035(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
-          ge: S.optional(S.Unknown),
+          ge: S.optional(S.String),
           ge_millis: S.optional(S.Number),
-          lt: S.optional(S.Unknown),
+          lt: S.optional(S.String),
           lt_millis: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NodesTypesTimeHttpHistogram" });
@@ -85975,7 +85966,7 @@ function __c1035(j: number): any {
           count: S.optional(S.Number),
           current: S.optional(S.Number),
           failed: S.optional(S.Number),
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_millis: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NodesTypesProcessor" });
@@ -85997,7 +85988,7 @@ function __c1035(j: number): any {
           current: S.Number,
           failed: S.Number,
           processors: __S(33134, __c1035, 14),
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_millis: S.Number,
           ingested_as_first_pipeline: S.optional(S.Unknown),
           ingested_as_first_pipeline_in_bytes: S.Number,
@@ -86058,7 +86049,7 @@ function __c1036(j: number): any {
           count: S.Number,
           current: S.Number,
           failed: S.Number,
-          time: S.optional(S.Unknown),
+          time: S.optional(S.String),
           time_in_millis: S.Number,
         }),
       ).annotate({ identifier: "NodesTypesIngestTotal" });
@@ -86070,7 +86061,7 @@ function __c1037(j: number): any {
       return S.suspend(() =>
         S.Struct({
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/pending_tasks", code: 200 })),
       ).annotate({ identifier: "ClusterPendingTasksRequest" });
     case 1:
@@ -86080,7 +86071,7 @@ function __c1037(j: number): any {
           insert_order: S.Number,
           priority: S.String,
           source: S.String,
-          time_in_queue: S.optional(S.Unknown),
+          time_in_queue: S.optional(S.String),
           time_in_queue_millis: S.Number,
         }),
       ).annotate({ identifier: "ClusterPendingTasksPendingTask" });
@@ -86101,8 +86092,8 @@ function __c1038(j: number): any {
         S.Struct({
           node_names: S.optional(S.Unknown.pipe(T.Query())),
           node_ids: S.optional(S.Unknown.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "POST", uri: "/_cluster/voting_config_exclusions", code: 200 })),
       ).annotate({ identifier: "ClusterPostVotingConfigExclusionsRequest" });
   }
@@ -86115,7 +86106,7 @@ function __c1039(j: number): any {
           name: S.String.pipe(T.Label()),
           create: S.optional(S.Boolean.pipe(T.Query())),
           cause: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           template: __S(33312, __c1041, 0),
           version: S.optional(S.Number),
           _meta: S.optional(__S(128, __c4, 0)),
@@ -86185,7 +86176,7 @@ function __c1043(j: number): any {
           name: S.String.pipe(T.Label()),
           create: S.optional(S.Boolean.pipe(T.Query())),
           cause: S.optional(S.String.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           template: __S(33312, __c1041, 0),
           version: S.optional(S.Number),
           _meta: S.optional(__S(128, __c4, 0)),
@@ -86200,8 +86191,8 @@ function __c1044(j: number): any {
       return S.suspend(() =>
         S.Struct({
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           persistent: S.optional(__S(128, __c4, 0)),
           transient: S.optional(__S(128, __c4, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/_cluster/settings", code: 200 })),
@@ -86286,8 +86277,8 @@ function __c1046(j: number): any {
           explain: S.optional(S.Boolean.pipe(T.Query())),
           metric: S.optional(S.Unknown.pipe(T.Query())),
           retry_failed: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
           commands: S.optional(__S(33477, __c1046, 5)),
         }).pipe(T.Http({ method: "POST", uri: "/_cluster/reroute", code: 200 })),
       ).annotate({ identifier: "ClusterRerouteRequest" });
@@ -86342,9 +86333,9 @@ function __c1047(j: number): any {
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_metadata_version: S.optional(S.Number.pipe(T.Query())),
-          wait_for_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/state", code: 200 })),
       ).annotate({ identifier: "ClusterStateRequest" });
   }
@@ -86360,9 +86351,9 @@ function __c1048(j: number): any {
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_metadata_version: S.optional(S.Number.pipe(T.Query())),
-          wait_for_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/state/{metric}", code: 200 })),
       ).annotate({ identifier: "ClusterState1Request" });
   }
@@ -86379,9 +86370,9 @@ function __c1049(j: number): any {
           flat_settings: S.optional(S.Boolean.pipe(T.Query())),
           ignore_unavailable: S.optional(S.Boolean.pipe(T.Query())),
           local: S.optional(S.Boolean.pipe(T.Query())),
-          master_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          master_timeout: S.optional(S.String.pipe(T.Query())),
           wait_for_metadata_version: S.optional(S.Number.pipe(T.Query())),
-          wait_for_timeout: S.optional(S.Unknown.pipe(T.Query())),
+          wait_for_timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/state/{metric}/{index}", code: 200 })),
       ).annotate({ identifier: "ClusterState2Request" });
   }
@@ -86392,7 +86383,7 @@ function __c1050(j: number): any {
       return S.suspend(() =>
         S.Struct({
           include_remotes: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/stats", code: 200 })),
       ).annotate({ identifier: "ClusterStatsRequest" });
   }
@@ -86636,7 +86627,7 @@ function __c1051(j: number): any {
       return S.suspend(() =>
         S.Struct({
           max_uptime_in_millis: S.Number,
-          max_uptime: S.optional(S.Unknown),
+          max_uptime: S.optional(S.String),
           mem: __S(33655, __c1051, 23),
           threads: S.Number,
           versions: __S(33657, __c1051, 25),
@@ -87078,7 +87069,7 @@ function __c1054(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          failures: S.optional(__S(30720, __c960, 0)),
+          failures: S.optional(__S(30688, __c959, 0)),
           total: S.Number,
           successful: S.Number,
           failed: S.Number,
@@ -87174,7 +87165,7 @@ function __c1058(j: number): any {
         S.Struct({
           node_id: S.String.pipe(T.Label()),
           include_remotes: S.optional(S.Boolean.pipe(T.Query())),
-          timeout: S.optional(S.Unknown.pipe(T.Query())),
+          timeout: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/_cluster/stats/nodes/{node_id}", code: 200 })),
       ).annotate({ identifier: "ClusterStats1Request" });
   }

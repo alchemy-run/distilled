@@ -2,16 +2,6 @@
   "description": "Align zero_trust#AccessCustomPagesGet with distilled cloudflare/zero-trust getAccessCustomPage",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCustomPage/input/target",
-      "value": "com.cloudflare.zero_trust#GetAccessCustomPageRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCustomPage/output/target",
-      "value": "com.cloudflare.zero_trust#GetAccessCustomPageResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#GetAccessCustomPage/errors",
       "value": [

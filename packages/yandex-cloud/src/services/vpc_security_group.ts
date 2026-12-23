@@ -30,7 +30,11 @@ const TELEMETRY = {
 } as const;
 
 export type StringMap = { [key: string]: string | undefined };
-export type SecurityGroupRuleDirection = "DIRECTION_UNSPECIFIED" | "INGRESS" | "EGRESS";
+export type SecurityGroupRuleDirection =
+  | "DIRECTION_UNSPECIFIED"
+  | "INGRESS"
+  | "EGRESS"
+  | (string & {});
 export interface PortRange {
   /** The lowest port in the range. The value must be between 0 and 65535. */
   fromPort?: string | undefined;
@@ -50,7 +54,7 @@ export interface SecurityGroupRuleSpec {
   /** Rule labels as `` key:value `` pairs. Each map key must match the regular expression: `[a-z][-_./\\@0-9a-z]*`. Each map value must match the regular expression: `[-_./\\@0-9a-z]*`. The length of each map key must be between 1 and 63. The length of each map value must be less than or equal to 63. The number of elements must be less than or equal to 64. */
   labels?: StringMap | undefined;
   /** The direction of network traffic allowed by this rule. This field is required. */
-  direction?: SecurityGroupRuleDirection | (string & {}) | undefined;
+  direction?: SecurityGroupRuleDirection | undefined;
   /** The range of ports that allow traffic to pass through. Null value means any port. */
   ports?: PortRange | undefined;
   /** Protocol name. */
@@ -142,7 +146,8 @@ export type SecurityGroupStatus =
   | "CREATING"
   | "ACTIVE"
   | "UPDATING"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 export interface SecurityGroupRule {
   /** ID of the rule. */
   id: string;
@@ -595,20 +600,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -627,8 +632,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fromPort: S.optional(S.String),
-          toPort: S.optional(S.String),
+          fromPort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          toPort: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PortRange" });
     case 1:
@@ -636,8 +641,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          v4CidrBlocks: S.optional(__S(13, __c3, 1)),
-          v6CidrBlocks: S.optional(__S(13, __c3, 1)),
+          v4CidrBlocks: S.optional(__S(13, __c3, 1)).pipe(S.withDecodingDefaultKey([])),
+          v6CidrBlocks: S.optional(__S(13, __c3, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CidrBlocks" });
   }
@@ -701,13 +706,13 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
-          labels: __S(8, __c2, 0),
-          direction: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          direction: S.String.pipe(S.withDecodingDefaultKey("DIRECTION_UNSPECIFIED")),
           ports: S.optional(__S(12, __c3, 0)),
-          protocolName: S.String,
-          protocolNumber: S.String,
+          protocolName: S.String.pipe(S.withDecodingDefaultKey("")),
+          protocolNumber: S.String.pipe(S.withDecodingDefaultKey("0")),
           cidrBlocks: S.optional(__S(14, __c3, 2)),
           securityGroupId: S.optional(S.String),
           predefinedTarget: S.optional(S.String),
@@ -718,16 +723,16 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(8, __c2, 0),
-          networkId: S.String,
-          status: S.String,
-          rules: __S(29, __c7, 1),
-          defaultForNetwork: S.Boolean,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          rules: __S(29, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          defaultForNetwork: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetSecurityGroupResponse" });
   }
@@ -754,8 +759,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(33, __c8, 1),
-          nextPageToken: S.String,
+          operations: __S(33, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -783,8 +788,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          securityGroups: __S(37, __c9, 1),
-          nextPageToken: S.String,
+          securityGroups: __S(37, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSecurityGroupsResponse" });
   }

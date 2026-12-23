@@ -830,7 +830,7 @@ export const errorBody = (operation: Operation<any, any, any>, body: string): st
 const encodeFailure = (ast: Node, e: unknown): ParseError =>
   new ParseError({ message: decodeFailure(e, holdsSensitive(ast)) });
 
-/* oxlint-disable distilled/or-throw -- both run on every call, so they catch what encodeOrThrow throws in a plain try; the function inputEncoderSync returns throws it as ParseError, as documented, under the plain try around a protocol's serialize */
+/* oxlint-disable distilled/or-throw -- both run on every call, so they catch what encodeOrThrow throws in a plain try; the function inputEncoderSync returns throws it as ParseError, as documented, inside the Effect.try of a protocol's serialize */
 /**
  * An operation input encoder for protocols: encode failures become
  * `ParseError`, without the value found when the input can hold a secret.

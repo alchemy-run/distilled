@@ -356,6 +356,41 @@ export class R2BucketNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The Worker's top-level code used more CPU at startup than Cloudflare allows. Cloudflare measures startup CPU on every upload and the reading varies between uploads of one bundle, so a Worker near the limit can pass on another upload. */
+export class ScriptStartupCpuLimitExceeded
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScriptStartupCpuLimitExceeded>()("ScriptStartupCpuLimitExceeded", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10021, message: { includes: "exceeded CPU time limit" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class ScriptStartupError
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ScriptStartupError>()("ScriptStartupError", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10021 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class SecretNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<SecretNotFound>()("SecretNotFound", {
@@ -458,20 +493,43 @@ export class WorkerHasNoVersions
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface BulkDeleteDispatchNamespaceScriptsRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Workers for Platforms dispatch namespace. */
+  dispatchNamespace: string;
+  /** Filter scripts by tags before deletion. Format: comma-separated list of tag:allowed pairs where allowed is 'yes' or 'no'. */
+  tags: string;
+  /** Limit the number of scripts to delete. */
+  limit?: number | undefined;
+}
+export interface BulkDeleteDispatchNamespaceScriptsResponseDeletedItem {
+  /** API Resource UUID tag. */
+  id?: string | null | undefined;
+}
+export type BulkDeleteDispatchNamespaceScriptsResponseDeleted =
+  Array<BulkDeleteDispatchNamespaceScriptsResponseDeletedItem>;
+/** Detail about bulk deletion of scripts in a namespace. */
+export interface BulkDeleteDispatchNamespaceScriptsResponse {
+  deleted?: BulkDeleteDispatchNamespaceScriptsResponseDeleted | null | undefined;
+  deletedCount?: number | null | undefined;
+  hasMore?: boolean | null | undefined;
+}
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretTextType = "secret_text";
-export interface WorkersBindingKindSecretText {
+export type BindingKindSecretTextType = "secret_text";
+export interface BindingKindSecretText {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The secret value to use. */
-  text: string | Redacted.Redacted<string>;
+  text: Redacted.Redacted<string>;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretTextType;
+  type: BindingKindSecretTextType;
 }
 /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-export type WorkersBindingKindSecretKeyFormat = "raw" | "pkcs8" | "spki" | "jwk";
+export type BindingKindSecretKeyFormat = "raw" | "pkcs8" | "spki" | "jwk";
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretKeyType = "secret_key";
-export type WorkersBindingKindSecretKeyUsagesItem =
+export type BindingKindSecretKeyType = "secret_key";
+export type BindingKindSecretKeyUsage =
   | "encrypt"
   | "decrypt"
   | "sign"
@@ -481,36 +539,35 @@ export type WorkersBindingKindSecretKeyUsagesItem =
   | "wrapKey"
   | "unwrapKey";
 /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-export type WorkersBindingKindSecretKeyUsagesList = Array<
-  WorkersBindingKindSecretKeyUsagesItem | (string & {})
->;
-export interface WorkersBindingKindSecretKey {
+export type BindingKindSecretKeyUsages = Array<BindingKindSecretKeyUsage | (string & {})>;
+export interface BindingKindSecretKey {
   /** Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). */
   algorithm: unknown;
   /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-  format: WorkersBindingKindSecretKeyFormat | (string & {});
+  format: BindingKindSecretKeyFormat | (string & {});
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
-  keyBase64?: string | Redacted.Redacted<string> | undefined;
+  keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
-  keyJwk?: unknown | undefined;
+  keyJwk?: Redacted.Redacted<unknown> | undefined;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretKeyType;
+  type: BindingKindSecretKeyType;
   /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-  usages: WorkersBindingKindSecretKeyUsagesList;
+  usages: BindingKindSecretKeyUsages;
 }
-export type BulkUpdateDispatchNamespaceScriptSecretsRequestSecretsValue =
-  | WorkersBindingKindSecretText
-  | WorkersBindingKindSecretKey;
+export type BulkEditDispatchNamespaceScriptSecretsRequestSecret =
+  | BindingKindSecretText
+  | BindingKindSecretKey;
 /** Map of secret names to secret values: - Set to a secret object to create or update. - Set to `null` to delete. - Omit to leave unchanged. */
-export type BulkUpdateDispatchNamespaceScriptSecretsRequestSecretsMap = {
-  [key: string]: BulkUpdateDispatchNamespaceScriptSecretsRequestSecretsValue | null | undefined;
+export type BulkEditDispatchNamespaceScriptSecretsRequestSecrets = {
+  [key: string]: BulkEditDispatchNamespaceScriptSecretsRequestSecret | null | undefined;
 };
 /** Optional version tags to apply to the new script version. */
-export type BulkUpdateDispatchNamespaceScriptSecretsRequestVersionTagsMap = {
+export type BulkEditDispatchNamespaceScriptSecretsRequestVersionTags = {
   [key: string]: unknown | undefined;
 };
-export interface BulkUpdateDispatchNamespaceScriptSecretsRequest {
+export interface BulkEditDispatchNamespaceScriptSecretsRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -518,22 +575,23 @@ export interface BulkUpdateDispatchNamespaceScriptSecretsRequest {
   /** Name of the script. */
   scriptName: string;
   /** Map of secret names to secret values: - Set to a secret object to create or update. - Set to `null` to delete. - Omit to leave unchanged. */
-  secrets?: BulkUpdateDispatchNamespaceScriptSecretsRequestSecretsMap | undefined;
+  secrets?: BulkEditDispatchNamespaceScriptSecretsRequestSecrets | undefined;
   /** Optional version tags to apply to the new script version. */
-  versionTags?: BulkUpdateDispatchNamespaceScriptSecretsRequestVersionTagsMap | undefined;
+  versionTags?: BulkEditDispatchNamespaceScriptSecretsRequestVersionTags | undefined;
 }
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretTextOutputType = "secret_text";
-export interface WorkersBindingKindSecretTextOutput {
+export type BindingKindSecretTextOutputType = "secret_text";
+export interface BindingKindSecretTextOutput {
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretTextOutputType;
+  type: BindingKindSecretTextOutputType;
 }
 /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-export type WorkersBindingKindSecretKeyOutputFormat = "raw" | "pkcs8" | "spki" | "jwk";
+export type BindingKindSecretKeyOutputFormat = "raw" | "pkcs8" | "spki" | "jwk";
 /** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretKeyOutputType = "secret_key";
-export type WorkersBindingKindSecretKeyOutputUsagesItem =
+export type BindingKindSecretKeyOutputType = "secret_key";
+export type BindingKindSecretKeyOutputUsage =
   | "encrypt"
   | "decrypt"
   | "sign"
@@ -543,54 +601,61 @@ export type WorkersBindingKindSecretKeyOutputUsagesItem =
   | "wrapKey"
   | "unwrapKey";
 /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-export type WorkersBindingKindSecretKeyOutputUsagesList =
-  Array<WorkersBindingKindSecretKeyOutputUsagesItem>;
-export interface WorkersBindingKindSecretKeyOutput {
+export type BindingKindSecretKeyOutputUsages = Array<BindingKindSecretKeyOutputUsage>;
+export interface BindingKindSecretKeyOutput {
   /** Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). */
   algorithm: unknown;
   /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-  format: WorkersBindingKindSecretKeyOutputFormat;
+  format: BindingKindSecretKeyOutputFormat;
+  /** A JavaScript variable name for the binding. */
   name: string;
   /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretKeyOutputType;
+  type: BindingKindSecretKeyOutputType;
   /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-  usages: WorkersBindingKindSecretKeyOutputUsagesList;
+  usages: BindingKindSecretKeyOutputUsages;
 }
 /** A secret value accessible through a binding. */
-export type WorkersSecretOutput =
-  | WorkersBindingKindSecretTextOutput
-  | WorkersBindingKindSecretKeyOutput;
+export type WorkersSecretOutput = BindingKindSecretTextOutput | BindingKindSecretKeyOutput;
 /** Map of secret names to secret metadata for resulting secrets. */
-export type WorkersSecretPatchResponseOutput = { [key: string]: WorkersSecretOutput | undefined };
-export type BulkUpdateDispatchNamespaceScriptSecretsResponse = WorkersSecretPatchResponseOutput;
+export type SecretPatchResponseOutput = { [key: string]: WorkersSecretOutput | undefined };
+export type BulkEditDispatchNamespaceScriptSecretsResponse = SecretPatchResponseOutput;
 export interface CreateDispatchNamespaceRequest {
   /** Identifier. */
   accountId: string;
   /** The name of the dispatch namespace. */
   name?: string | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
   trustedWorkers?: boolean | undefined;
 }
 export interface CreateDispatchNamespaceResponse {
+  /** Identifier. */
   createdBy?: string | null | undefined;
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Identifier. */
   modifiedBy?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
+  /** API Resource UUID tag. */
   namespaceId?: string | null | undefined;
+  /** Name of the Workers for Platforms dispatch namespace. */
   namespaceName?: string | null | undefined;
+  /** The current number of scripts in this Dispatch Namespace. */
   scriptCount?: number | null | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
   trustedWorkers?: boolean | null | undefined;
 }
-export interface WorkersManifestValue {
+export interface ManifestValue {
   /** The hash of the file. */
   hash: string;
   /** The size of the file in bytes. */
   size: number;
 }
 /** A manifest ([path]: {hash, size}) map of files to upload. As an example, `/blog/hello-world.html` would be a valid path key. */
-export type CreateDispatchNamespaceScriptAssetUploadRequestManifestMap = {
-  [key: string]: WorkersManifestValue | undefined;
+export type CreateDispatchNamespaceScriptAssetUploadSessionManifest = {
+  [key: string]: ManifestValue | undefined;
 };
-export interface CreateDispatchNamespaceScriptAssetUploadRequest {
+export interface CreateDispatchNamespaceScriptAssetUploadSessionRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -598,20 +663,20 @@ export interface CreateDispatchNamespaceScriptAssetUploadRequest {
   /** Name of the script. */
   scriptName: string;
   /** A manifest ([path]: {hash, size}) map of files to upload. As an example, `/blog/hello-world.html` would be a valid path key. */
-  manifest: CreateDispatchNamespaceScriptAssetUploadRequestManifestMap;
+  manifest: CreateDispatchNamespaceScriptAssetUploadSessionManifest;
 }
 /** The set of assets to include in each request while uploading. */
-export type CreateDispatchNamespaceScriptAssetUploadResponseBucketsItemList = Array<string>;
+export type CreateDispatchNamespaceScriptAssetUploadSessionBucket = Array<string>;
 /** The requests to make to upload assets. */
-export type CreateDispatchNamespaceScriptAssetUploadResponseBucketsList =
-  Array<CreateDispatchNamespaceScriptAssetUploadResponseBucketsItemList>;
-export interface CreateDispatchNamespaceScriptAssetUploadResponse {
+export type CreateDispatchNamespaceScriptAssetUploadSessionBuckets =
+  Array<CreateDispatchNamespaceScriptAssetUploadSessionBucket>;
+export interface CreateDispatchNamespaceScriptAssetUploadSessionResponse {
   /** The requests to make to upload assets. */
-  buckets?: CreateDispatchNamespaceScriptAssetUploadResponseBucketsList | null | undefined;
+  buckets?: CreateDispatchNamespaceScriptAssetUploadSessionBuckets | null | undefined;
   /** A JWT to use as authentication for uploading assets. */
-  jwt?: string | Redacted.Redacted<string> | null | undefined;
+  jwt?: Redacted.Redacted<string> | null | undefined;
 }
-export interface CreateDispatchNamespacesScriptsTagRequest {
+export interface CreateDispatchNamespaceScriptTagRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -620,7 +685,7 @@ export interface CreateDispatchNamespacesScriptsTagRequest {
   scriptName: string;
   tag: string;
 }
-export type CreateDispatchNamespacesScriptsTagResponse = unknown | null;
+export type CreateDispatchNamespaceScriptTagResponse = unknown | null;
 export interface DeleteDispatchNamespaceRequest {
   /** Identifier. */
   accountId: string;
@@ -663,57 +728,36 @@ export interface DeleteDispatchNamespaceScriptTagRequest {
   /** Requested API compatibility date in `YYYY-MM-DD[.release]` format (UTC). The optional release suffix contains lowercase letters; for example, `2026-10-01.epoch`. Typed Worker tag operations require a date on or after `2026-10-01`. */
   apiVersion?: string | undefined;
 }
-export interface WorkersMessagesItemSource {
+export interface WorkersMessageSource {
   pointer?: string | null | undefined;
 }
-export interface WorkersMessagesItem {
+export interface WorkersMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: WorkersMessagesItemSource | null | undefined;
+  source?: WorkersMessageSource | null | undefined;
 }
-export type WorkersMessages = Array<WorkersMessagesItem>;
+export type WorkersMessages = Array<WorkersMessage>;
 /** Tags associated with the Worker, as a key/value object. Each complete UTF-8 encoded tag (the key plus `=` and the value when the value is non-empty) must not exceed 1024 bytes. */
-export type WorkersTagsKv = { [key: string]: string | undefined };
-export interface WorkersTagsKvResponse {
+export type TagsKv = { [key: string]: string | undefined };
+export interface TagsKvResponse {
   errors: WorkersMessages;
   messages: WorkersMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  result: WorkersTagsKv;
+  /** Tags associated with the Worker, as a key/value object. Each complete UTF-8 encoded tag (the key plus `=` and the value when the value is non-empty) must not exceed 1024 bytes. */
+  result: TagsKv;
 }
-export interface WorkersApiResponseNullResult {
+export interface ApiResponseNullResult {
   errors: WorkersMessages;
   messages: WorkersMessages;
   /** Whether the API call was successful. */
   success: boolean;
   result?: unknown | null | undefined;
 }
-export type DeleteDispatchNamespaceScriptTagResponseBody =
-  | WorkersTagsKvResponse
-  | WorkersApiResponseNullResult;
-export type DeleteDispatchNamespaceScriptTagResponse = DeleteDispatchNamespaceScriptTagResponseBody;
-export interface DispatchNamespacesScriptsBulkDeleteRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Workers for Platforms dispatch namespace. */
-  dispatchNamespace: string;
-  /** Filter scripts by tags before deletion. Format: comma-separated list of tag:allowed pairs where allowed is 'yes' or 'no'. */
-  tags: string;
-  /** Limit the number of scripts to delete. */
-  limit?: number | undefined;
-}
-export interface WorkersNamespaceScriptDeleteBulkResponseDeletedItem {
-  id?: string | null | undefined;
-}
-export type WorkersNamespaceScriptDeleteBulkResponseDeletedList =
-  Array<WorkersNamespaceScriptDeleteBulkResponseDeletedItem>;
-/** Detail about bulk deletion of scripts in a namespace. */
-export interface WorkersNamespaceScriptDeleteBulkResponse {
-  deleted?: WorkersNamespaceScriptDeleteBulkResponseDeletedList | null | undefined;
-  deletedCount?: number | null | undefined;
-  hasMore?: boolean | null | undefined;
-}
+export type DeleteDispatchNamespaceScriptTagResponseResult = TagsKvResponse | ApiResponseNullResult;
+export type DeleteDispatchNamespaceScriptTagResponse =
+  DeleteDispatchNamespaceScriptTagResponseResult;
 export interface EditDispatchNamespaceRequest {
   /** Identifier. */
   accountId: string;
@@ -721,19 +765,1078 @@ export interface EditDispatchNamespaceRequest {
   dispatchNamespace: string;
   /** The name of the dispatch namespace. If set, must match the namespace's current name. Dispatch namespaces cannot be renamed. */
   name?: string | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
   trustedWorkers?: boolean | undefined;
 }
 export interface EditDispatchNamespaceResponse {
+  /** Identifier. */
   createdBy?: string | null | undefined;
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Identifier. */
   modifiedBy?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
+  /** API Resource UUID tag. */
   namespaceId?: string | null | undefined;
+  /** Name of the Workers for Platforms dispatch namespace. */
   namespaceName?: string | null | undefined;
+  /** The current number of scripts in this Dispatch Namespace. */
   scriptCount?: number | null | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
   trustedWorkers?: boolean | null | undefined;
 }
-export interface EditDispatchNamespacesScriptsTagRequest {
+/** The kind of resource that the binding provides. */
+export type BindingKindAiType = "ai";
+export interface BindingKindAi {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindAiType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindAiSearchType = "ai_search";
+export interface BindingKindAiSearch {
+  /** The user-chosen instance name. Must exist at deploy time. The worker can search, chat, update, and manage items/jobs on this instance. */
+  instanceName: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The namespace the instance belongs to. Defaults to "default" if omitted. Customers who don't use namespaces can simply omit this field. */
+  namespace?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindAiSearchType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindAiSearchNamespaceType = "ai_search_namespace";
+export interface BindingKindAiSearchNamespace {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The user-chosen namespace name. Must exist before deploy -- Wrangler handles auto-creation on deploy failure (R2 bucket pattern). The "default" namespace is auto-created by config-api for new accounts. Grants full access (CRUD + search + chat) to all instances within the namespace. */
+  namespace: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindAiSearchNamespaceType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindMessagingType = "messaging";
+export interface BindingKindMessaging {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The Messaging namespace to bind to. */
+  namespace: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindMessagingType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindAnalyticsEngineType = "analytics_engine";
+export interface BindingKindAnalyticsEngine {
+  /** The name of the dataset to bind to. */
+  dataset: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindAnalyticsEngineType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindArtifactsType = "artifacts";
+export interface BindingKindArtifacts {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The Artifacts namespace exposed to the Worker in the Worker's account. Must be 2-63 characters, start with an ASCII alphanumeric character, contain only ASCII alphanumeric characters, dots, underscores, and hyphens, and must not end with a hyphen. The namespace does not need to be created before binding it. */
+  namespace: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindArtifactsType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindAssetsType = "assets";
+export interface BindingKindAssets {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindAssetsType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindBrowserType = "browser";
+export interface BindingKindBrowser {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindBrowserType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindD1Type = "d1";
+export interface BindingKindD1 {
+  /** Identifier of the D1 database to bind to. */
+  databaseId: string;
+  /** Identifier of the D1 database to bind to. */
+  id?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindD1Type;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindDataBlobType = "data_blob";
+export interface BindingKindDataBlob {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The name of the file containing the data content. Only accepted for `service worker syntax` Workers. */
+  part: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindDataBlobType;
+}
+export interface BindingKindDispatchNamespaceOutboundParam {
+  /** Name of the parameter. */
+  name: string;
+}
+/** Pass information from the Dispatch Worker to the Outbound Worker through the parameters. */
+export type BindingKindDispatchNamespaceOutboundParams =
+  Array<BindingKindDispatchNamespaceOutboundParam>;
+/** Outbound worker. */
+export interface BindingKindDispatchNamespaceOutboundWorker {
+  /** Entrypoint to invoke on the outbound worker. */
+  entrypoint?: string | null | undefined;
+  /** Environment of the outbound worker. */
+  environment?: string | null | undefined;
+  /** Name of the outbound worker. */
+  service?: string | null | undefined;
+}
+/** Outbound worker. */
+export interface BindingKindDispatchNamespaceOutbound {
+  /** Pass information from the Dispatch Worker to the Outbound Worker through the parameters. */
+  params?: BindingKindDispatchNamespaceOutboundParams | null | undefined;
+  /** Outbound worker. */
+  worker?: BindingKindDispatchNamespaceOutboundWorker | null | undefined;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindDispatchNamespaceType = "dispatch_namespace";
+export interface BindingKindDispatchNamespace {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The name of the dispatch namespace. */
+  namespace: string;
+  /** Outbound worker. */
+  outbound?: BindingKindDispatchNamespaceOutbound | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindDispatchNamespaceType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindDurableObjectNamespaceType = "durable_object_namespace";
+export interface BindingKindDurableObjectNamespace {
+  /** The exported class name of the Durable Object. */
+  className?: string | null | undefined;
+  /** The dispatch namespace the Durable Object script belongs to. */
+  dispatchNamespace?: string | null | undefined;
+  /** The environment of the script_name to bind to. */
+  environment?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Namespace identifier tag. */
+  namespaceId?: string | null | undefined;
+  /** The script where the Durable Object is defined, if it is external to this Worker. */
+  scriptName?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindDurableObjectNamespaceType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindHyperdriveType = "hyperdrive";
+export interface BindingKindHyperdrive {
+  /** Identifier of the Hyperdrive connection to bind to. */
+  id: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindHyperdriveType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindInheritType = "inherit";
+export interface BindingKindInherit {
+  /** The name of the inherited binding. */
+  name: string;
+  /** The old name of the inherited binding. If set, the binding will be renamed from `old_name` to `name` in the new version. If not set, the binding will keep the same name between versions. */
+  oldName?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindInheritType;
+  /** Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under `/accounts/{account_id}/workers/workers/{worker_id}/versions` accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057. */
+  versionId?: string | null | undefined;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindImagesType = "images";
+export interface BindingKindImages {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindImagesType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindJsonType = "json";
+export interface BindingKindJson {
+  /** JSON data to use. */
+  json: unknown;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindJsonType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindKvNamespaceType = "kv_namespace";
+export interface BindingKindKvNamespace {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Namespace identifier tag. */
+  namespaceId: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindKvNamespaceType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindMediaType = "media";
+export interface BindingKindMedia {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindMediaType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindMtlsCertificateType = "mtls_certificate";
+export interface BindingKindMtlsCertificate {
+  /** Identifier of the certificate to bind to. */
+  certificateId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindMtlsCertificateType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindPlainTextType = "plain_text";
+export interface BindingKindPlainText {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The text value to use. */
+  text: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindPlainTextType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindPipelinesType = "pipelines";
+export interface BindingKindPipelines {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Name of the Pipeline to bind to. */
+  pipeline: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindPipelinesType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindK2Type = "k2";
+/** A K2 stream binding. Available only to accounts enabled for K2. */
+export interface BindingKindK2 {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** ID of a K2 stream owned by the account deploying the Worker. */
+  stream: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindK2Type;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindQueueType = "queue";
+export interface BindingKindQueue {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Name of the Queue to bind to. */
+  queueName: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindQueueType;
+}
+/** The rate limit configuration. */
+export interface BindingKindRatelimitSimple {
+  /** The limit (requests per period). */
+  limit: number;
+  /** Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero. */
+  mitigationTimeout?: number | null | undefined;
+  /** The period in seconds. */
+  period: number;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindRatelimitType = "ratelimit";
+export interface BindingKindRatelimit {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Identifier of the rate limit namespace to bind to. */
+  namespaceId: string;
+  /** The rate limit configuration. */
+  simple: BindingKindRatelimitSimple;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindRatelimitType;
+}
+/** The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket. */
+export type BindingKindR2BucketJurisdiction = "eu" | "fedramp" | "fedramp-high" | "us";
+/** The kind of resource that the binding provides. */
+export type BindingKindR2BucketType = "r2_bucket";
+export interface BindingKindR2Bucket {
+  /** R2 bucket to bind to. */
+  bucketName: string;
+  /** The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket. */
+  jurisdiction?: BindingKindR2BucketJurisdiction | (string & {}) | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindR2BucketType;
+}
+/** List of allowed destination addresses. */
+export type BindingKindSendEmailAllowedDestinationAddresses = Array<string>;
+/** List of allowed sender addresses. */
+export type BindingKindSendEmailAllowedSenderAddresses = Array<string>;
+/** The kind of resource that the binding provides. */
+export type BindingKindSendEmailType = "send_email";
+export interface BindingKindSendEmail {
+  /** List of allowed destination addresses. */
+  allowedDestinationAddresses?: BindingKindSendEmailAllowedDestinationAddresses | null | undefined;
+  /** List of allowed sender addresses. */
+  allowedSenderAddresses?: BindingKindSendEmailAllowedSenderAddresses | null | undefined;
+  /** Destination address for the email. */
+  destinationAddress?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindSendEmailType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindServiceType = "service";
+export interface BindingKindService {
+  /** Entrypoint to invoke on the target Worker. */
+  entrypoint?: string | null | undefined;
+  /** Optional environment if the Worker utilizes one. */
+  environment?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Name of Worker to bind to. */
+  service: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindServiceType;
+  /** JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written. */
+  props?: unknown | null | undefined;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindTextBlobType = "text_blob";
+export interface BindingKindTextBlob {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The name of the file containing the text content. Only accepted for `service worker syntax` Workers. */
+  part: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindTextBlobType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindVectorizeType = "vectorize";
+export interface BindingKindVectorize {
+  /** Name of the Vectorize index to bind to. */
+  indexName: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindVectorizeType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindVersionMetadataType = "version_metadata";
+export interface BindingKindVersionMetadata {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindVersionMetadataType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindSecretsStoreSecretType = "secrets_store_secret";
+export interface BindingKindSecretsStoreSecret {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Name of the secret in the store. */
+  secretName: string;
+  /** ID of the store containing the secret. */
+  storeId: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindSecretsStoreSecretType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindFlagshipType = "flagship";
+export interface BindingKindFlagship {
+  /** ID of the Flagship app to bind to for feature flag evaluation. */
+  appId: string;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindFlagshipType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindWorkflowType = "workflow";
+export interface BindingKindWorkflow {
+  /** Class name of the Workflow. Should only be provided if the Workflow belongs to this script. */
+  className?: string | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Script name that contains the Workflow. If not provided, defaults to this script name. */
+  scriptName?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindWorkflowType;
+  /** Name of the Workflow to bind to. */
+  workflowName: string;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindWasmModuleType = "wasm_module";
+export interface BindingKindWasmModule {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The name of the file containing the WebAssembly module content. Only accepted for `service worker syntax` Workers. */
+  part: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindWasmModuleType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindVpcServiceType = "vpc_service";
+export interface BindingKindVpcService {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Identifier of the VPC service to bind to. */
+  serviceId: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindVpcServiceType;
+}
+/** Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id. */
+export type BindingKindVpcNetworkIdentity = "runtime-email-alpha";
+/** The kind of resource that the binding provides. */
+export type BindingKindVpcNetworkType = "vpc_network";
+export interface BindingKindVpcNetwork {
+  /** Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id. */
+  identity?: BindingKindVpcNetworkIdentity | (string & {}) | null | undefined;
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** Identifier of the network to bind to. Use "cf1:network" to select the account's default virtual network at runtime, or "cf1:vnet:<UUID>" to select an explicit virtual network in the Worker's account. Mutually exclusive with tunnel_id. */
+  networkId?: string | null | undefined;
+  /** UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id. */
+  tunnelId?: string | null | undefined;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindVpcNetworkType;
+}
+/** The kind of resource that the binding provides. */
+export type BindingKindWorkerLoaderType = "worker_loader";
+export interface BindingKindWorkerLoader {
+  /** A JavaScript variable name for the binding. */
+  name: string;
+  /** The kind of resource that the binding provides. */
+  type: BindingKindWorkerLoaderType;
+}
+/** A binding to allow the Worker to communicate with resources. */
+export type BindingItem =
+  | BindingKindAi
+  | BindingKindAiSearch
+  | BindingKindAiSearchNamespace
+  | BindingKindMessaging
+  | BindingKindAnalyticsEngine
+  | BindingKindArtifacts
+  | BindingKindAssets
+  | BindingKindBrowser
+  | BindingKindD1
+  | BindingKindDataBlob
+  | BindingKindDispatchNamespace
+  | BindingKindDurableObjectNamespace
+  | BindingKindHyperdrive
+  | BindingKindInherit
+  | BindingKindImages
+  | BindingKindJson
+  | BindingKindKvNamespace
+  | BindingKindMedia
+  | BindingKindMtlsCertificate
+  | BindingKindPlainText
+  | BindingKindPipelines
+  | BindingKindK2
+  | BindingKindQueue
+  | BindingKindRatelimit
+  | BindingKindR2Bucket
+  | BindingKindSecretText
+  | BindingKindSendEmail
+  | BindingKindService
+  | BindingKindTextBlob
+  | BindingKindVectorize
+  | BindingKindVersionMetadata
+  | BindingKindSecretsStoreSecret
+  | BindingKindFlagship
+  | BindingKindSecretKey
+  | BindingKindWorkflow
+  | BindingKindWasmModule
+  | BindingKindVpcService
+  | BindingKindVpcNetwork
+  | BindingKindWorkerLoader;
+/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
+export type WorkersBindings = Array<BindingItem>;
+/** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+export interface CacheOptions {
+  /** Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on. */
+  crossVersionCache?: boolean | null | undefined;
+  /** Whether caching is enabled for this Worker. */
+  enabled: boolean;
+}
+/** CacheW configuration for a single `type: worker` entrypoint. When present it overrides the Worker's global `cache_options.enabled` for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. */
+export interface EntrypointCacheOptions {
+  /** Whether caching is enabled for this entrypoint. */
+  enabled: boolean;
+}
+/** Live export. May be omitted; defaults to `created`. */
+export type WorkerExportState = "created";
+/** Marks this entry as a Worker entrypoint export. */
+export type WorkerExportType = "worker";
+/** A named Worker entrypoint export (`type: worker`). Worker entrypoints are always live (`state: created`) and carry no storage or lifecycle fields. The optional `cache` block overrides the Worker's global `cache_options.enabled` for this entrypoint. */
+export interface WorkerExport {
+  /** Cache override for this entrypoint. Overrides the Worker's global `cache_options.enabled` for this entrypoint only. */
+  cache?: EntrypointCacheOptions | null | undefined;
+  /** Live export. May be omitted; defaults to `created`. */
+  state?: WorkerExportState | (string & {}) | null | undefined;
+  /** Marks this entry as a Worker entrypoint export. */
+  type: WorkerExportType;
+}
+/** Live export. May be omitted; defaults to `created`. */
+export type DurableObjectExportState = "created";
+/** Durable Object storage backend. `sqlite` is the recommended (and only) backend for new namespaces. `legacy-kv` is accepted only for a class whose namespace already exists as KV-backed; the `exports` flow never provisions a new `legacy-kv` namespace. */
+export type ExportStorage = "sqlite" | "legacy-kv";
+/** Marks this entry as a Durable Object export. */
+export type DurableObjectExportType = "durable-object";
+/** A live Durable Object export (`state: created`, the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. `storage` is required; `renamed_to`, `transferred_to` and `transfer_from` are not allowed on a live entry. */
+export interface DurableObjectExport {
+  /** Name of the container (declared in the upload's `metadata.containers`) that backs this Durable Object. When set, the namespace is container-enabled. Valid only on live entries. */
+  container?: string | null | undefined;
+  /** Live export. May be omitted; defaults to `created`. */
+  state?: DurableObjectExportState | (string & {}) | null | undefined;
+  /** Durable Object storage backend. `sqlite` is the recommended (and only) backend for new namespaces. `legacy-kv` is accepted only for a class whose namespace already exists as KV-backed; the `exports` flow never provisions a new `legacy-kv` namespace. */
+  storage: ExportStorage | (string & {});
+  /** Marks this entry as a Durable Object export. */
+  type: DurableObjectExportType;
+}
+/** Tombstone that deletes the namespace. */
+export type DurableObjectDeletedExportState = "deleted";
+/** Marks this entry as a Durable Object export. */
+export type DurableObjectDeletedExportType = "durable-object";
+/** A `deleted` tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. */
+export interface DurableObjectDeletedExport {
+  /** Tombstone that deletes the namespace. */
+  state: DurableObjectDeletedExportState;
+  /** Marks this entry as a Durable Object export. */
+  type: DurableObjectDeletedExportType;
+}
+/** Tombstone that renames the namespace's class. */
+export type DurableObjectRenamedExportState = "renamed";
+/** Marks this entry as a Durable Object export. */
+export type DurableObjectRenamedExportType = "durable-object";
+/** A `renamed` tombstone: rewrites the provisioned namespace's class name from this map key to `renamed_to`. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `transferred_to` and `transfer_from` are not allowed. */
+export interface DurableObjectRenamedExport {
+  /** The destination class name. Must differ from the source class (the map key) and must be declared as a live (`created`) entry in the same `exports` map. Write-only: never present in GET responses. */
+  renamedTo: string;
+  /** Tombstone that renames the namespace's class. */
+  state: DurableObjectRenamedExportState;
+  /** Marks this entry as a Durable Object export. */
+  type: DurableObjectRenamedExportType;
+}
+/** Tombstone that transfers the namespace to another script. */
+export type DurableObjectTransferredExportState = "transferred";
+/** Marks this entry as a Durable Object export. */
+export type DurableObjectTransferredExportType = "durable-object";
+/** A `transferred` tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by `transferred_to`. The target must have already deployed a matching `expecting-transfer` entry. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `renamed_to` and `transfer_from` are not allowed. */
+export interface DurableObjectTransferredExport {
+  /** Tombstone that transfers the namespace to another script. */
+  state: DurableObjectTransferredExportState;
+  /** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses. */
+  transferredTo: string;
+  /** Marks this entry as a Durable Object export. */
+  type: DurableObjectTransferredExportType;
+}
+/** Target side of a two-phase transfer. */
+export type DurableObjectExpectingTransferExportState = "expecting-transfer";
+/** Marks this entry as a Durable Object export. */
+export type DurableObjectExpectingTransferExportType = "durable-object";
+/** The target side of a two-phase transfer (`state: expecting-transfer`). Declares that this script expects to receive a namespace for this class from the `transfer_from` script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a `transferred` tombstone. `storage` and `transfer_from` are required; `renamed_to` and `transferred_to` are not allowed. */
+export interface DurableObjectExpectingTransferExport {
+  /** Name of the container (declared in the upload's `metadata.containers`) that backs this Durable Object once the transfer settles. Valid only on live entries. */
+  container?: string | null | undefined;
+  /** Target side of a two-phase transfer. */
+  state: DurableObjectExpectingTransferExportState;
+  /** Durable Object storage backend. `sqlite` is the recommended (and only) backend for new namespaces. `legacy-kv` is accepted only for a class whose namespace already exists as KV-backed; the `exports` flow never provisions a new `legacy-kv` namespace. */
+  storage: ExportStorage | (string & {});
+  /** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for `expecting-transfer` entries. */
+  transferFrom: string;
+  /** Marks this entry as a Durable Object export. */
+  type: DurableObjectExpectingTransferExportType;
+}
+/** Any Durable Object export entry (`type: durable-object`), across all lifecycle states. The optional `state` field selects the variant (default `created`); the tombstone states (`deleted`, `renamed`, `transferred`) and the live transfer target (`expecting-transfer`) are the alternatives. The server validates the exact per-state field combinations; fields not listed for a variant are rejected. */
+export type DurableObjectExportVariants =
+  | DurableObjectExport
+  | DurableObjectDeletedExport
+  | DurableObjectRenamedExport
+  | DurableObjectTransferredExport
+  | DurableObjectExpectingTransferExport;
+/** A single entry in the `exports` map, keyed by export name (a `WorkerEntrypoint` class name, a Durable Object class name, or `default` for the Worker's default export). The `type` discriminator selects the top-level shape: `worker` entrypoint entries may carry `cache` configuration, while `durable-object` entries are further refined by the optional `state` field (default `created`). Tombstone states (`deleted`, `renamed`, `transferred`) express destructive lifecycle operations declaratively; `expecting-transfer` is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. */
+export type ExportConfig = WorkerExport | DurableObjectExportVariants;
+/** Declarative exports for the Worker, keyed by export name. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. Durable Object entries (`type: durable-object`) are also configured here and drive namespace reconciliation. At most 100 entries; class names are at most 128 characters. */
+export type ExportsConfigMap = { [key: string]: ExportConfig | undefined };
+/** Class names for which a new namespace was provisioned. */
+export type ExportsReconciliationResultInputCreated = Array<string>;
+/** Class names whose namespace was deleted by a `deleted` tombstone. */
+export type ExportsReconciliationResultInputDeleted = Array<string>;
+/** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove -- redeploy these Workers with bindings re-pointed first. */
+export type ExportsReconciliationInfoReferencingScripts = Array<string>;
+/** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`. */
+export type ExportsReconciliationScenario =
+  | "code_class_not_in_exports"
+  | "provisioned_class_missing_from_config"
+  | "config_export_not_in_code"
+  | "config_references_nonexistent_class"
+  | "orphaned_provisioned_namespace"
+  | "storage_type_mismatch"
+  | "free_tier_requires_sqlite"
+  | "invalid_export"
+  | "tombstone_delete_class_still_in_code"
+  | "tombstone_delete_blocked_by_external_bindings"
+  | "tombstone_renamed_to_occupied"
+  | "transferred_pending_not_found"
+  | "transferred_target_missing"
+  | "transferred_target_mismatch"
+  | "phase_one_transfer_source_missing"
+  | "phase_one_transfer_source_namespace_missing"
+  | "phase_one_transfer_target_class_provisioned"
+  | "phase_one_transfer_after_commit_mismatch"
+  | "phase_one_transfer_duplicate"
+  | "phase_one_transfer_target_in_dispatch_namespace"
+  | "phase_one_transfer_source_in_dispatch_namespace"
+  | "transferred_source_in_dispatch_namespace"
+  | "transferred_target_in_dispatch_namespace"
+  | "container_undeclared_reference"
+  | "container_class_not_durable_object"
+  | "container_wiring_inconsistent"
+  | "container_multiple_durable_objects"
+  | "transfer_container_parity_mismatch"
+  | "transfer_container_parity_mismatch_on_commit"
+  | "tombstone_class_still_in_code"
+  | "stale_tombstone"
+  | "transfer_receive_already_applied"
+  | "transfer_receive_cleanup_complete";
+/** A non-blocking reconciliation info entry. Emitted for stale tombstones (a no-op on this deploy) and for tombstones applied with the source class still in code (the supported zero-downtime rollout pattern). */
+export interface ExportsReconciliationInfo {
+  /** The class name the info entry is about. */
+  class: string;
+  /** Human-readable explanation. */
+  message: string;
+  /** The provisioned namespace the entry relates to, when applicable. */
+  namespaceId?: string | null | undefined;
+  /** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove -- redeploy these Workers with bindings re-pointed first. */
+  referencingScripts?: ExportsReconciliationInfoReferencingScripts | null | undefined;
+  /** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`. */
+  scenario: ExportsReconciliationScenario | (string & {});
+}
+/** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
+export type ExportsReconciliationResultInputInfo = Array<ExportsReconciliationInfo>;
+/** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
+export type ExportsReconciliationResultInputRemovableEntries = Array<string>;
+/** A single applied `renamed` tombstone. */
+export interface ExportsReconciliationRename {
+  /** The original (source) class name. */
+  from: string;
+  /** The new class name (`renamed_to`). */
+  to: string;
+}
+/** Applied `renamed` tombstones. */
+export type ExportsReconciliationResultInputRenamed = Array<ExportsReconciliationRename>;
+/** A single phase-1 transfer hint recorded on the target side (a live `expecting-transfer` entry). */
+export interface ExportsReconciliationTransferPending {
+  /** The target-side class name awaiting transfer. */
+  class: string;
+  /** The source script the namespace will be transferred from. */
+  from: string;
+}
+/** Phase-1 transfer hints recorded on the target side. */
+export type ExportsReconciliationResultInputTransferPending =
+  Array<ExportsReconciliationTransferPending>;
+/** The transfer phase. Currently always `committed`. */
+export type ExportsReconciliationTransferPhase = "committed";
+/** A single committed `transferred` tombstone (phase-2 commit). */
+export interface ExportsReconciliationTransfer {
+  /** The source class name that was transferred. */
+  class: string;
+  /** The transfer phase. Currently always `committed`. */
+  phase: ExportsReconciliationTransferPhase | (string & {});
+  /** The destination script that now owns the namespace. */
+  to: string;
+}
+/** Committed `transferred` tombstones (phase-2). */
+export type ExportsReconciliationResultInputTransferred = Array<ExportsReconciliationTransfer>;
+/** Class names whose provisioned namespace was mutated in place. */
+export type ExportsReconciliationResultInputUpdated = Array<string>;
+/** A non-blocking reconciliation warning. Reserved: no scenario populates this array today (`code_class_not_in_exports` is surfaced as info and `provisioned_class_missing_from_config` is a hard error). Clients should still surface any entries that appear. */
+export interface ExportsReconciliationWarning {
+  /** The class name the warning is about. */
+  class: string;
+  /** Human-readable explanation of the warning. */
+  message: string;
+  /** The provisioned namespace the warning relates to, when applicable. */
+  namespaceId?: string | null | undefined;
+  /** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`. */
+  scenario: ExportsReconciliationScenario | (string & {});
+}
+/** Non-blocking warnings. See `exports_reconciliation_warning`. */
+export type ExportsReconciliationResultInputWarnings = Array<ExportsReconciliationWarning>;
+/** Summary of what the declarative exports reconciliation did on this upload. Present only on uploads that included an `exports` block. Reconciliation acts on Durable Object entries; `type: worker` entries in the same map do not participate. Every array is always present (possibly empty) so clients can iterate unconditionally. Clients should surface `warnings` prominently, render `info` at lower visibility, and use `removable_entries` as the "safe to delete from your config" hint. */
+export interface ExportsReconciliationResultInput {
+  /** Class names for which a new namespace was provisioned. */
+  created: ExportsReconciliationResultInputCreated;
+  /** Class names whose namespace was deleted by a `deleted` tombstone. */
+  deleted: ExportsReconciliationResultInputDeleted;
+  /** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
+  info: ExportsReconciliationResultInputInfo;
+  /** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
+  removableEntries: ExportsReconciliationResultInputRemovableEntries;
+  /** Applied `renamed` tombstones. */
+  renamed: ExportsReconciliationResultInputRenamed;
+  /** Phase-1 transfer hints recorded on the target side. */
+  transferPending: ExportsReconciliationResultInputTransferPending;
+  /** Committed `transferred` tombstones (phase-2). */
+  transferred: ExportsReconciliationResultInputTransferred;
+  /** Class names whose provisioned namespace was mutated in place. */
+  updated: ExportsReconciliationResultInputUpdated;
+  /** Non-blocking warnings. See `exports_reconciliation_warning`. */
+  warnings: ExportsReconciliationResultInputWarnings;
+}
+/** Limits to apply for this Worker. */
+export interface WorkersLimits {
+  /** The amount of CPU time this Worker can use in milliseconds. */
+  cpuMs?: number | null | undefined;
+  /** The number of subrequests this Worker can make per request. */
+  subrequests?: number | null | undefined;
+}
+/** A list of classes to delete Durable Object namespaces from. */
+export type SingleStepMigrationsDeletedClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces from. */
+export type SingleStepMigrationsNewClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces with SQLite from. */
+export type SingleStepMigrationsNewSqliteClasses = Array<string>;
+export interface SingleStepMigrationsRenamedClass {
+  from?: string | undefined;
+  to?: string | undefined;
+}
+/** A list of classes with Durable Object namespaces that were renamed. */
+export type SingleStepMigrationsRenamedClasses = Array<SingleStepMigrationsRenamedClass>;
+export interface SingleStepMigrationsTransferredClass {
+  from?: string | undefined;
+  fromScript?: string | undefined;
+  to?: string | undefined;
+}
+/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+export type SingleStepMigrationsTransferredClasses = Array<SingleStepMigrationsTransferredClass>;
+/** A single set of migrations to apply. */
+export interface SingleStepMigrations {
+  /** Tag to set as the latest migration tag. */
+  newTag?: string | undefined;
+  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
+  oldTag?: string | undefined;
+  /** A list of classes to delete Durable Object namespaces from. */
+  deletedClasses?: SingleStepMigrationsDeletedClasses | undefined;
+  /** A list of classes to create Durable Object namespaces from. */
+  newClasses?: SingleStepMigrationsNewClasses | undefined;
+  /** A list of classes to create Durable Object namespaces with SQLite from. */
+  newSqliteClasses?: SingleStepMigrationsNewSqliteClasses | undefined;
+  /** A list of classes with Durable Object namespaces that were renamed. */
+  renamedClasses?: SingleStepMigrationsRenamedClasses | undefined;
+  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+  transferredClasses?: SingleStepMigrationsTransferredClasses | undefined;
+}
+/** A list of classes to delete Durable Object namespaces from. */
+export type MigrationStepDeletedClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces from. */
+export type MigrationStepNewClasses = Array<string>;
+/** A list of classes to create Durable Object namespaces with SQLite from. */
+export type MigrationStepNewSqliteClasses = Array<string>;
+export type MigrationStepRenamedClass = SingleStepMigrationsRenamedClass;
+/** A list of classes with Durable Object namespaces that were renamed. */
+export type MigrationStepRenamedClasses = Array<SingleStepMigrationsRenamedClass>;
+export type MigrationStepTransferredClass = SingleStepMigrationsTransferredClass;
+/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+export type MigrationStepTransferredClasses = Array<SingleStepMigrationsTransferredClass>;
+export interface MigrationStep {
+  /** A list of classes to delete Durable Object namespaces from. */
+  deletedClasses?: MigrationStepDeletedClasses | undefined;
+  /** A list of classes to create Durable Object namespaces from. */
+  newClasses?: MigrationStepNewClasses | undefined;
+  /** A list of classes to create Durable Object namespaces with SQLite from. */
+  newSqliteClasses?: MigrationStepNewSqliteClasses | undefined;
+  /** A list of classes with Durable Object namespaces that were renamed. */
+  renamedClasses?: MigrationStepRenamedClasses | undefined;
+  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
+  transferredClasses?: MigrationStepTransferredClasses | undefined;
+}
+/** Migrations to apply in order. */
+export type MultipleStepMigrationsSteps = Array<MigrationStep>;
+export interface MultipleStepMigrations {
+  /** Tag to set as the latest migration tag. */
+  newTag?: string | undefined;
+  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
+  oldTag?: string | undefined;
+  /** Migrations to apply in order. */
+  steps?: MultipleStepMigrationsSteps | undefined;
+}
+/** Migrations to apply for Durable Objects associated with this Worker. */
+export type NamespaceScriptAndVersionSettingsItemInputMigrations =
+  | SingleStepMigrations
+  | MultipleStepMigrations;
+/** Real-time Issues settings for the Worker. */
+export interface WorkersObservabilityIssues {
+  /** Whether real-time Issues are enabled for the Worker. */
+  enabled?: boolean | null | undefined;
+}
+/** A list of destinations where logs will be exported to. */
+export type WorkersObservabilityLogsDestinations = Array<string>;
+/** Log settings for the Worker. */
+export interface WorkersObservabilityLogs {
+  /** A list of destinations where logs will be exported to. */
+  destinations?: WorkersObservabilityLogsDestinations | null | undefined;
+  /** Whether logs are enabled for the Worker. */
+  enabled: boolean;
+  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1. */
+  headSamplingRate?: number | null | undefined;
+  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
+  invocationLogs: boolean;
+  /** Whether log persistence is enabled for the Worker. */
+  persist?: boolean | null | undefined;
+}
+/** A list of destinations where traces will be exported to. */
+export type WorkersObservabilityTracesDestinations = Array<string>;
+/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
+export type WorkersObservabilityTracesPropagationPolicy = "authenticated" | "accept";
+/** Trace settings for the Worker. */
+export interface WorkersObservabilityTraces {
+  /** A list of destinations where traces will be exported to. */
+  destinations?: WorkersObservabilityTracesDestinations | null | undefined;
+  /** Whether traces are enabled for the Worker. */
+  enabled?: boolean | null | undefined;
+  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1. */
+  headSamplingRate?: number | null | undefined;
+  /** Whether trace persistence is enabled for the Worker. */
+  persist?: boolean | null | undefined;
+  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
+  propagationPolicy?:
+    | WorkersObservabilityTracesPropagationPolicy
+    | (string & {})
+    | null
+    | undefined;
+}
+/** Observability settings for the Worker. */
+export interface WorkersObservability {
+  /** Whether observability is enabled for the Worker. */
+  enabled: boolean;
+  /** The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1. */
+  headSamplingRate?: number | null | undefined;
+  /** Real-time Issues settings for the Worker. */
+  issues?: WorkersObservabilityIssues | null | undefined;
+  /** Log settings for the Worker. */
+  logs?: WorkersObservabilityLogs | null | undefined;
+  /** Whether query strings are removed from request URLs in logs and traces. */
+  redactQueryString?: boolean | null | undefined;
+  /** Trace settings for the Worker. */
+  traces?: WorkersObservabilityTraces | null | undefined;
+}
+/** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+export type NamespaceScriptAndVersionSettingsItemInputPlacementMode = "smart";
+export interface PlacementTargetRegion {
+  /** Cloud region in format 'provider:region'. */
+  region: string;
+}
+export interface PlacementTargetHostname {
+  /** HTTP hostname for targeted placement. */
+  hostname: string;
+}
+export interface PlacementTargetHost {
+  /** TCP host:port for targeted placement. */
+  host: string;
+}
+/** A target to run your Worker near. */
+export type PlacementTarget = PlacementTargetRegion | PlacementTargetHostname | PlacementTargetHost;
+/** Array of placement targets (currently limited to single target). */
+export type NamespaceScriptAndVersionSettingsItemInputPlacementTarget = Array<PlacementTarget>;
+/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+export interface NamespaceScriptAndVersionSettingsItemInputPlacement {
+  /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  mode?: NamespaceScriptAndVersionSettingsItemInputPlacementMode | (string & {}) | undefined;
+  /** Cloud region for targeted placement in format 'provider:region'. */
+  region?: string | undefined;
+  /** HTTP hostname for targeted placement. */
+  hostname?: string | undefined;
+  /** TCP host and port for targeted placement. */
+  host?: string | undefined;
+  /** Array of placement targets (currently limited to single target). */
+  target?: NamespaceScriptAndVersionSettingsItemInputPlacementTarget | undefined;
+}
+/** Usage model for the Worker invocations. */
+export type UsageModel = "standard" | "bundled" | "unbound";
+/** Script and version settings for Workers for Platforms namespace scripts. Same as script-and-version-settings-item but without annotations, which are not supported for namespace scripts. */
+export interface NamespaceScriptAndVersionSettingsItemInput {
+  /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
+  bindings?: WorkersBindings | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
+  compatibilityDate?: string | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: unknown | undefined;
+  /** Declarative exports for the Worker. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. */
+  exports?: ExportsConfigMap | undefined;
+  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
+  exportsReconciliation?: ExportsReconciliationResultInput | undefined;
+  /** Limits to apply for this Worker. */
+  limits?: WorkersLimits | undefined;
+  /** Whether Logpush is turned on for the Worker. */
+  logpush?: boolean | undefined;
+  /** Migrations to apply for Durable Objects associated with this Worker. */
+  migrations?: NamespaceScriptAndVersionSettingsItemInputMigrations | undefined;
+  /** Observability settings for the Worker. */
+  observability?: WorkersObservability | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: NamespaceScriptAndVersionSettingsItemInputPlacement | undefined;
+  /** Tags associated with the Worker. */
+  tags?: unknown | undefined;
+  /** List of Workers that will consume logs from the attached Worker. */
+  tailConsumers?: unknown | undefined;
+  /** Usage model for the Worker invocations. */
+  usageModel?: UsageModel | (string & {}) | undefined;
+}
+export interface EditDispatchNamespaceScriptSettingsRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Workers for Platforms dispatch namespace. */
+  dispatchNamespace: string;
+  /** Name of the script. */
+  scriptName: string;
+  /** Script and version settings for Workers for Platforms namespace scripts. Same as script-and-version-settings-item but without annotations, which are not supported for namespace scripts. */
+  settings?: NamespaceScriptAndVersionSettingsItemInput | undefined;
+}
+/** A binding to allow the Worker to communicate with resources. */
+export type BindingItemOutput =
+  | BindingKindAi
+  | BindingKindAiSearch
+  | BindingKindAiSearchNamespace
+  | BindingKindMessaging
+  | BindingKindAnalyticsEngine
+  | BindingKindArtifacts
+  | BindingKindAssets
+  | BindingKindBrowser
+  | BindingKindD1
+  | BindingKindDataBlob
+  | BindingKindDispatchNamespace
+  | BindingKindDurableObjectNamespace
+  | BindingKindHyperdrive
+  | BindingKindInherit
+  | BindingKindImages
+  | BindingKindJson
+  | BindingKindKvNamespace
+  | BindingKindMedia
+  | BindingKindMtlsCertificate
+  | BindingKindPlainText
+  | BindingKindPipelines
+  | BindingKindK2
+  | BindingKindQueue
+  | BindingKindRatelimit
+  | BindingKindR2Bucket
+  | BindingKindSecretTextOutput
+  | BindingKindSendEmail
+  | BindingKindService
+  | BindingKindTextBlob
+  | BindingKindVectorize
+  | BindingKindVersionMetadata
+  | BindingKindSecretsStoreSecret
+  | BindingKindFlagship
+  | BindingKindSecretKeyOutput
+  | BindingKindWorkflow
+  | BindingKindWasmModule
+  | BindingKindVpcService
+  | BindingKindVpcNetwork
+  | BindingKindWorkerLoader;
+/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
+export type WorkersBindingsOutput = Array<BindingItemOutput>;
+/** Class names for which a new namespace was provisioned. */
+export type ExportsReconciliationResultCreated = Array<string>;
+/** Class names whose namespace was deleted by a `deleted` tombstone. */
+export type ExportsReconciliationResultDeleted = Array<string>;
+/** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
+export type ExportsReconciliationResultInfo = Array<ExportsReconciliationInfo>;
+/** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
+export type ExportsReconciliationResultRemovableEntries = Array<string>;
+/** Applied `renamed` tombstones. */
+export type ExportsReconciliationResultRenamed = Array<ExportsReconciliationRename>;
+/** Phase-1 transfer hints recorded on the target side. */
+export type ExportsReconciliationResultTransferPending =
+  Array<ExportsReconciliationTransferPending>;
+/** Committed `transferred` tombstones (phase-2). */
+export type ExportsReconciliationResultTransferred = Array<ExportsReconciliationTransfer>;
+/** Class names whose provisioned namespace was mutated in place. */
+export type ExportsReconciliationResultUpdated = Array<string>;
+/** Non-blocking warnings. See `exports_reconciliation_warning`. */
+export type ExportsReconciliationResultWarnings = Array<ExportsReconciliationWarning>;
+/** Summary of what the declarative exports reconciliation did on this upload. Present only on uploads that included an `exports` block. Reconciliation acts on Durable Object entries; `type: worker` entries in the same map do not participate. Every array is always present (possibly empty) so clients can iterate unconditionally. Clients should surface `warnings` prominently, render `info` at lower visibility, and use `removable_entries` as the "safe to delete from your config" hint. */
+export interface ExportsReconciliationResult {
+  /** Class names for which a new namespace was provisioned. */
+  created: ExportsReconciliationResultCreated;
+  /** Class names whose namespace was deleted by a `deleted` tombstone. */
+  deleted: ExportsReconciliationResultDeleted;
+  /** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
+  info: ExportsReconciliationResultInfo;
+  /** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
+  removableEntries: ExportsReconciliationResultRemovableEntries;
+  /** Applied `renamed` tombstones. */
+  renamed: ExportsReconciliationResultRenamed;
+  /** Phase-1 transfer hints recorded on the target side. */
+  transferPending: ExportsReconciliationResultTransferPending;
+  /** Committed `transferred` tombstones (phase-2). */
+  transferred: ExportsReconciliationResultTransferred;
+  /** Class names whose provisioned namespace was mutated in place. */
+  updated: ExportsReconciliationResultUpdated;
+  /** Non-blocking warnings. See `exports_reconciliation_warning`. */
+  warnings: ExportsReconciliationResultWarnings;
+}
+/** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+export type EditDispatchNamespaceScriptSettingsResponsePlacementMode = "smart";
+/** Array of placement targets (currently limited to single target). */
+export type EditDispatchNamespaceScriptSettingsResponsePlacementTarget = Array<PlacementTarget>;
+/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+export interface EditDispatchNamespaceScriptSettingsResponsePlacement {
+  /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  mode?: EditDispatchNamespaceScriptSettingsResponsePlacementMode | null | undefined;
+  /** Cloud region for targeted placement in format 'provider:region'. */
+  region?: string | null | undefined;
+  /** HTTP hostname for targeted placement. */
+  hostname?: string | null | undefined;
+  /** TCP host and port for targeted placement. */
+  host?: string | null | undefined;
+  /** Array of placement targets (currently limited to single target). */
+  target?: EditDispatchNamespaceScriptSettingsResponsePlacementTarget | null | undefined;
+}
+export interface EditDispatchNamespaceScriptSettingsResponse {
+  /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
+  bindings?: WorkersBindingsOutput | null | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
+  compatibilityDate?: string | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: unknown | null | undefined;
+  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
+  exportsReconciliation?: ExportsReconciliationResult | null | undefined;
+  /** Limits to apply for this Worker. */
+  limits?: WorkersLimits | null | undefined;
+  /** Whether Logpush is turned on for the Worker. */
+  logpush?: boolean | null | undefined;
+  /** Observability settings for the Worker. */
+  observability?: WorkersObservability | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: EditDispatchNamespaceScriptSettingsResponsePlacement | null | undefined;
+  /** Tags associated with the Worker. */
+  tags?: unknown | null | undefined;
+  /** List of Workers that will consume logs from the attached Worker. */
+  tailConsumers?: unknown | null | undefined;
+  /** Usage model for the Worker invocations. */
+  usageModel?: UsageModel | null | undefined;
+}
+export interface EditDispatchNamespaceScriptTagRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -746,7 +1849,7 @@ export interface EditDispatchNamespacesScriptsTagRequest {
   apiVersion?: string | undefined;
   value: string;
 }
-export type EditDispatchNamespacesScriptsTagResponse = WorkersTagsKv;
+export type EditDispatchNamespaceScriptTagResponse = TagsKv;
 export interface GetDispatchNamespaceRequest {
   /** Identifier. */
   accountId: string;
@@ -754,13 +1857,21 @@ export interface GetDispatchNamespaceRequest {
   dispatchNamespace: string;
 }
 export interface GetDispatchNamespaceResponse {
+  /** Identifier. */
   createdBy?: string | null | undefined;
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Identifier. */
   modifiedBy?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
+  /** API Resource UUID tag. */
   namespaceId?: string | null | undefined;
+  /** Name of the Workers for Platforms dispatch namespace. */
   namespaceName?: string | null | undefined;
+  /** The current number of scripts in this Dispatch Namespace. */
   scriptCount?: number | null | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
   trustedWorkers?: boolean | null | undefined;
 }
 export interface GetDispatchNamespaceScriptRequest {
@@ -771,301 +1882,160 @@ export interface GetDispatchNamespaceScriptRequest {
   /** Name of the script. */
   scriptName: string;
 }
-/** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
-export interface WorkersCacheOptions {
-  /** Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on. */
-  crossVersionCache?: boolean | null | undefined;
-  /** Whether caching is enabled for this Worker. */
-  enabled: boolean;
-}
 /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
-export type WorkersCompatibilityFlags = Array<string>;
-/** CacheW configuration for a single `type: worker` entrypoint. When present it overrides the Worker's global `cache_options.enabled` for that entrypoint, so a Worker can turn caching on globally and opt one entrypoint out, or the reverse. */
-export interface WorkersEntrypointCacheOptions {
-  /** Whether caching is enabled for this entrypoint. */
-  enabled: boolean;
-}
-/** Live export. May be omitted; defaults to `created`. */
-export type WorkersWorkerExportState = "created";
-/** Marks this entry as a Worker entrypoint export. */
-export type WorkersWorkerExportType = "worker";
-/** A named Worker entrypoint export (`type: worker`). Worker entrypoints are always live (`state: created`) and carry no storage or lifecycle fields. The optional `cache` block overrides the Worker's global `cache_options.enabled` for this entrypoint. */
-export interface WorkersWorkerExport {
-  /** Cache override for this entrypoint. Overrides the Worker's global `cache_options.enabled` for this entrypoint only. */
-  cache?: WorkersEntrypointCacheOptions | null | undefined;
-  /** Live export. May be omitted; defaults to `created`. */
-  state?: WorkersWorkerExportState | (string & {}) | null | undefined;
-  /** Marks this entry as a Worker entrypoint export. */
-  type: WorkersWorkerExportType;
-}
-/** Live export. May be omitted; defaults to `created`. */
-export type WorkersDurableObjectExportState = "created";
-/** Durable Object storage backend. `sqlite` is the recommended (and only) backend for new namespaces. `legacy-kv` is accepted only for a class whose namespace already exists as KV-backed; the `exports` flow never provisions a new `legacy-kv` namespace. */
-export type WorkersExportStorage = "sqlite" | "legacy-kv";
-/** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectExportType = "durable-object";
-/** A live Durable Object export (`state: created`, the default). The platform auto-provisions the namespace on first deploy, matches it on subsequent deploys, and never mutates or deletes it as a side effect of a code-only change. `storage` is required; `renamed_to`, `transferred_to` and `transfer_from` are not allowed on a live entry. */
-export interface WorkersDurableObjectExport {
-  /** Name of the container (declared in the upload's `metadata.containers`) that backs this Durable Object. When set, the namespace is container-enabled. Valid only on live entries. */
-  container?: string | null | undefined;
-  /** Live export. May be omitted; defaults to `created`. */
-  state?: WorkersDurableObjectExportState | (string & {}) | null | undefined;
-  storage: WorkersExportStorage | (string & {});
-  /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectExportType;
-}
-/** Tombstone that deletes the namespace. */
-export type WorkersDurableObjectDeletedExportState = "deleted";
-/** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectDeletedExportType = "durable-object";
-/** A `deleted` tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. */
-export interface WorkersDurableObjectDeletedExport {
-  /** Tombstone that deletes the namespace. */
-  state: WorkersDurableObjectDeletedExportState;
-  /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectDeletedExportType;
-}
+export type CompatibilityFlags = Array<string>;
 /** Tombstone that renames the namespace's class. */
-export type WorkersDurableObjectRenamedExportOutputState = "renamed";
+export type DurableObjectRenamedExportOutputState = "renamed";
 /** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectRenamedExportOutputType = "durable-object";
+export type DurableObjectRenamedExportOutputType = "durable-object";
 /** A `renamed` tombstone: rewrites the provisioned namespace's class name from this map key to `renamed_to`. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `transferred_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectRenamedExportOutput {
+export interface DurableObjectRenamedExportOutput {
   /** Tombstone that renames the namespace's class. */
-  state: WorkersDurableObjectRenamedExportOutputState;
+  state: DurableObjectRenamedExportOutputState;
   /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectRenamedExportOutputType;
+  type: DurableObjectRenamedExportOutputType;
 }
 /** Tombstone that transfers the namespace to another script. */
-export type WorkersDurableObjectTransferredExportOutputState = "transferred";
+export type DurableObjectTransferredExportOutputState = "transferred";
 /** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectTransferredExportOutputType = "durable-object";
+export type DurableObjectTransferredExportOutputType = "durable-object";
 /** A `transferred` tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by `transferred_to`. The target must have already deployed a matching `expecting-transfer` entry. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `renamed_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectTransferredExportOutput {
+export interface DurableObjectTransferredExportOutput {
   /** Tombstone that transfers the namespace to another script. */
-  state: WorkersDurableObjectTransferredExportOutputState;
+  state: DurableObjectTransferredExportOutputState;
   /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectTransferredExportOutputType;
-}
-/** Target side of a two-phase transfer. */
-export type WorkersDurableObjectExpectingTransferExportState = "expecting-transfer";
-/** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectExpectingTransferExportType = "durable-object";
-/** The target side of a two-phase transfer (`state: expecting-transfer`). Declares that this script expects to receive a namespace for this class from the `transfer_from` script. This is a live entry, not a tombstone: bindings resolve through the source's namespace until the source commits with a `transferred` tombstone. `storage` and `transfer_from` are required; `renamed_to` and `transferred_to` are not allowed. */
-export interface WorkersDurableObjectExpectingTransferExport {
-  /** Name of the container (declared in the upload's `metadata.containers`) that backs this Durable Object once the transfer settles. Valid only on live entries. */
-  container?: string | null | undefined;
-  /** Target side of a two-phase transfer. */
-  state: WorkersDurableObjectExpectingTransferExportState;
-  storage: WorkersExportStorage | (string & {});
-  /** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for `expecting-transfer` entries. */
-  transferFrom: string;
-  /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectExpectingTransferExportType;
+  type: DurableObjectTransferredExportOutputType;
 }
 /** Any Durable Object export entry (`type: durable-object`), across all lifecycle states. The optional `state` field selects the variant (default `created`); the tombstone states (`deleted`, `renamed`, `transferred`) and the live transfer target (`expecting-transfer`) are the alternatives. The server validates the exact per-state field combinations; fields not listed for a variant are rejected. */
-export type WorkersDurableObjectExportVariantsOutput =
-  | WorkersDurableObjectExport
-  | WorkersDurableObjectDeletedExport
-  | WorkersDurableObjectRenamedExportOutput
-  | WorkersDurableObjectTransferredExportOutput
-  | WorkersDurableObjectExpectingTransferExport;
+export type DurableObjectExportVariantsOutput =
+  | DurableObjectExport
+  | DurableObjectDeletedExport
+  | DurableObjectRenamedExportOutput
+  | DurableObjectTransferredExportOutput
+  | DurableObjectExpectingTransferExport;
 /** A single entry in the `exports` map, keyed by export name (a `WorkerEntrypoint` class name, a Durable Object class name, or `default` for the Worker's default export). The `type` discriminator selects the top-level shape: `worker` entrypoint entries may carry `cache` configuration, while `durable-object` entries are further refined by the optional `state` field (default `created`). Tombstone states (`deleted`, `renamed`, `transferred`) express destructive lifecycle operations declaratively; `expecting-transfer` is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. */
-export type WorkersExportConfigOutput =
-  | WorkersWorkerExport
-  | WorkersDurableObjectExportVariantsOutput;
+export type ExportConfigOutput = WorkerExport | DurableObjectExportVariantsOutput;
 /** Declarative exports for the Worker, keyed by export name. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. Durable Object entries (`type: durable-object`) are also configured here and drive namespace reconciliation. At most 100 entries; class names are at most 128 characters. */
-export type WorkersExportsConfigMapOutput = {
-  [key: string]: WorkersExportConfigOutput | undefined;
-};
+export type ExportsConfigMapOutput = { [key: string]: ExportConfigOutput | undefined };
 /** The names of handlers exported as part of the default export. */
-export type WorkersScriptResponseOutputHandlersList = Array<string>;
+export type ScriptResponseOutputHandlers = Array<string>;
 /** The names of handlers exported as part of the named export. */
-export type WorkersScriptResponseOutputNamedHandlersItemHandlersList = Array<string>;
-export interface WorkersScriptResponseOutputNamedHandlersItem {
+export type ScriptResponseOutputNamedHandlers = Array<string>;
+export interface ScriptResponseOutputNamedHandler {
   /** The names of handlers exported as part of the named export. */
-  handlers?: WorkersScriptResponseOutputNamedHandlersItemHandlersList | null | undefined;
+  handlers?: ScriptResponseOutputNamedHandlers | null | undefined;
   /** The name of the export. */
   name?: string | null | undefined;
 }
 /** Named exports, such as Durable Object class implementations and named entrypoints. */
-export type WorkersScriptResponseOutputNamedHandlersList =
-  Array<WorkersScriptResponseOutputNamedHandlersItem>;
-/** Real-time Issues settings for the Worker. */
-export interface WorkersObservability2Issues {
-  /** Whether real-time Issues are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-}
-/** A list of destinations where logs will be exported to. */
-export type WorkersObservability2LogsDestinationsList = Array<string>;
-/** Log settings for the Worker. */
-export interface WorkersObservability2Logs {
-  /** A list of destinations where logs will be exported to. */
-  destinations?: WorkersObservability2LogsDestinationsList | null | undefined;
-  /** Whether logs are enabled for the Worker. */
-  enabled: boolean;
-  /** The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1. */
-  headSamplingRate?: number | null | undefined;
-  /** Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker. */
-  invocationLogs: boolean;
-  /** Whether log persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-}
-/** A list of destinations where traces will be exported to. */
-export type WorkersObservability2TracesDestinationsList = Array<string>;
-/** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-export type WorkersObservability2TracesPropagationPolicy = "authenticated" | "accept";
-/** Trace settings for the Worker. */
-export interface WorkersObservability2Traces {
-  /** A list of destinations where traces will be exported to. */
-  destinations?: WorkersObservability2TracesDestinationsList | null | undefined;
-  /** Whether traces are enabled for the Worker. */
-  enabled?: boolean | null | undefined;
-  /** The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1. */
-  headSamplingRate?: number | null | undefined;
-  /** Whether trace persistence is enabled for the Worker. */
-  persist?: boolean | null | undefined;
-  /** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. */
-  propagationPolicy?:
-    | WorkersObservability2TracesPropagationPolicy
-    | (string & {})
-    | null
-    | undefined;
-}
-/** Observability settings for the Worker. */
-export interface WorkersObservability2 {
-  /** Whether observability is enabled for the Worker. */
-  enabled: boolean;
-  /** The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1. */
-  headSamplingRate?: number | null | undefined;
-  /** Real-time Issues settings for the Worker. */
-  issues?: WorkersObservability2Issues | null | undefined;
-  /** Log settings for the Worker. */
-  logs?: WorkersObservability2Logs | null | undefined;
-  /** Whether query strings are removed from request URLs in logs and traces. */
-  redactQueryString?: boolean | null | undefined;
-  /** Trace settings for the Worker. */
-  traces?: WorkersObservability2Traces | null | undefined;
-}
+export type ScriptResponseNamedHandlers = Array<ScriptResponseOutputNamedHandler>;
 /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type WorkersPlacementInfoCase0Mode = "smart";
+export type PlacementInfoSmartMode = "smart";
 /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type WorkersPlacementStatus =
-  | "SUCCESS"
-  | "UNSUPPORTED_APPLICATION"
-  | "INSUFFICIENT_INVOCATIONS";
-export interface WorkersPlacementInfoCase0 {
+export type PlacementStatus = "SUCCESS" | "UNSUPPORTED_APPLICATION" | "INSUFFICIENT_INVOCATIONS";
+export interface PlacementInfoSmart {
   /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  mode: WorkersPlacementInfoCase0Mode;
+  mode: PlacementInfoSmartMode;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
-export interface WorkersPlacementInfoCase1 {
+export interface PlacementInfoObject {
   /** Cloud region for targeted placement in format 'provider:region'. */
   region: string;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
-export interface WorkersPlacementInfoCase2 {
+export interface PlacementInfoObject2 {
   /** HTTP hostname for targeted placement. */
   hostname: string;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
-export interface WorkersPlacementInfoCase3 {
+export interface PlacementInfoObject3 {
   /** TCP host and port for targeted placement. */
   host: string;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
 /** Targeted placement mode. */
-export type WorkersPlacementInfoCase4Mode = "targeted";
-export interface WorkersPlacementInfoCase4 {
+export type PlacementInfoTargetedMode = "targeted";
+export interface PlacementInfoTargeted {
   /** Targeted placement mode. */
-  mode: WorkersPlacementInfoCase4Mode;
+  mode: PlacementInfoTargetedMode;
   /** Cloud region for targeted placement in format 'provider:region'. */
   region: string;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
 /** Targeted placement mode. */
-export type WorkersPlacementInfoCase5Mode = "targeted";
-export interface WorkersPlacementInfoCase5 {
+export type PlacementInfoMode = "targeted";
+export interface PlacementInfoTargeted2 {
   /** HTTP hostname for targeted placement. */
   hostname: string;
   /** Targeted placement mode. */
-  mode: WorkersPlacementInfoCase5Mode;
+  mode: PlacementInfoMode;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
 /** Targeted placement mode. */
-export type WorkersPlacementInfoCase6Mode = "targeted";
-export interface WorkersPlacementInfoCase6 {
+export type PlacementInfoTargetedMode2 = "targeted";
+export interface PlacementInfoTargeted3 {
   /** TCP host and port for targeted placement. */
   host: string;
   /** Targeted placement mode. */
-  mode: WorkersPlacementInfoCase6Mode;
+  mode: PlacementInfoTargetedMode2;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
 /** Targeted placement mode. */
-export type WorkersPlacementInfoCase7Mode = "targeted";
-export interface WorkersPlacementTargetCase0 {
-  /** Cloud region in format 'provider:region'. */
-  region: string;
-}
-export interface WorkersPlacementTargetCase1 {
-  /** HTTP hostname for targeted placement. */
-  hostname: string;
-}
-export interface WorkersPlacementTargetCase2 {
-  /** TCP host:port for targeted placement. */
-  host: string;
-}
-/** A target to run your Worker near. */
-export type WorkersPlacementTarget =
-  | WorkersPlacementTargetCase0
-  | WorkersPlacementTargetCase1
-  | WorkersPlacementTargetCase2;
+export type PlacementInfoTargetedMode3 = "targeted";
 /** Array of placement targets (currently limited to single target). */
-export type WorkersPlacementInfoCase7TargetList = Array<WorkersPlacementTarget>;
-export interface WorkersPlacementInfoCase7 {
+export type PlacementInfoTargetedTarget = Array<PlacementTarget>;
+export interface PlacementInfoTargeted4 {
   /** Targeted placement mode. */
-  mode: WorkersPlacementInfoCase7Mode;
+  mode: PlacementInfoTargetedMode3;
   /** Array of placement targets (currently limited to single target). */
-  target: WorkersPlacementInfoCase7TargetList;
+  target: PlacementInfoTargetedTarget;
   /** The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
   lastAnalyzedAt?: string | null | undefined;
-  status?: WorkersPlacementStatus | null | undefined;
+  /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
+  status?: PlacementStatus | null | undefined;
 }
 /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-export type WorkersPlacementInfo =
-  | WorkersPlacementInfoCase0
-  | WorkersPlacementInfoCase1
-  | WorkersPlacementInfoCase2
-  | WorkersPlacementInfoCase3
-  | WorkersPlacementInfoCase4
-  | WorkersPlacementInfoCase5
-  | WorkersPlacementInfoCase6
-  | WorkersPlacementInfoCase7;
+export type PlacementInfo =
+  | PlacementInfoSmart
+  | PlacementInfoObject
+  | PlacementInfoObject2
+  | PlacementInfoObject3
+  | PlacementInfoTargeted
+  | PlacementInfoTargeted2
+  | PlacementInfoTargeted3
+  | PlacementInfoTargeted4;
 /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-export type WorkersScriptResponseOutputPlacementMode = "smart" | "targeted";
+export type ScriptResponseOutputPlacementMode = "smart" | "targeted";
 /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type WorkersScriptResponseOutputPlacementStatus =
+export type ScriptResponseOutputPlacementStatus =
   | "SUCCESS"
   | "UNSUPPORTED_APPLICATION"
   | "INSUFFICIENT_INVOCATIONS";
 /** Tags associated with the Worker. */
 export type WorkersTags = Array<string>;
 /** A reference to a script that will consume logs from the attached Worker. */
-export interface WorkersTailConsumersScript {
+export interface TailConsumersScript {
   /** Optional environment if the Worker utilizes one. */
   environment?: string | null | undefined;
   /** Optional dispatch namespace the script belongs to. */
@@ -1074,48 +2044,63 @@ export interface WorkersTailConsumersScript {
   service: string;
 }
 /** List of Workers that will consume logs from the attached Worker. */
-export type WorkersTailConsumers = Array<WorkersTailConsumersScript>;
-/** Usage model for the Worker invocations. */
-export type WorkersUsageModel = "standard" | "bundled" | "unbound";
-export interface WorkersScriptResponseOutput {
-  cacheOptions?: WorkersCacheOptions | null | undefined;
+export type TailConsumers = Array<TailConsumersScript>;
+export interface ScriptResponseOutput {
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
   compatibilityDate?: string | null | undefined;
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | null | undefined;
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Hashed script content, can be used in a If-None-Match header when updating. */
   etag?: string | null | undefined;
   /** Declarative exports for the Worker's most recent version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
+  exports?: ExportsConfigMapOutput | null | undefined;
   /** The names of handlers exported as part of the default export. */
-  handlers?: WorkersScriptResponseOutputHandlersList | null | undefined;
+  handlers?: ScriptResponseOutputHandlers | null | undefined;
+  /** Whether a Worker contains assets. */
   hasAssets?: boolean | null | undefined;
+  /** Whether a Worker contains modules. */
   hasModules?: boolean | null | undefined;
   /** The name used to identify the script. */
   id?: string | null | undefined;
   /** The client most recently used to deploy this Worker. */
   lastDeployedFrom?: string | null | undefined;
+  /** Whether Logpush is turned on for the Worker. */
   logpush?: boolean | null | undefined;
   /** The tag of the Durable Object migration that was most recently applied for this Worker. */
   migrationTag?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
   /** Named exports, such as Durable Object class implementations and named entrypoints. */
-  namedHandlers?: WorkersScriptResponseOutputNamedHandlersList | null | undefined;
-  observability?: WorkersObservability2 | null | undefined;
-  placement?: WorkersPlacementInfo | null | undefined;
+  namedHandlers?: ScriptResponseNamedHandlers | null | undefined;
+  /** Observability settings for the Worker. */
+  observability?: WorkersObservability | null | undefined;
   /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-  placementMode?: WorkersScriptResponseOutputPlacementMode | null | undefined;
+  placement?: PlacementInfo | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placementMode?: ScriptResponseOutputPlacementMode | null | undefined;
   /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  placementStatus?: WorkersScriptResponseOutputPlacementStatus | null | undefined;
+  placementStatus?: ScriptResponseOutputPlacementStatus | null | undefined;
   /** The immutable ID of the script. */
   tag?: string | null | undefined;
+  /** Tags associated with the Worker. */
   tags?: WorkersTags | null | undefined;
-  tailConsumers?: WorkersTailConsumers | null | undefined;
-  usageModel?: WorkersUsageModel | null | undefined;
+  /** List of Workers that will consume logs from the attached Worker. */
+  tailConsumers?: TailConsumers | null | undefined;
+  /** Usage model for the Worker invocations. */
+  usageModel?: UsageModel | null | undefined;
 }
 export interface GetDispatchNamespaceScriptResponse {
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Name of the Workers for Platforms dispatch namespace. */
   dispatchNamespace?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
-  script?: WorkersScriptResponseOutput | null | undefined;
+  script?: ScriptResponseOutput | null | undefined;
 }
 export interface GetDispatchNamespaceScriptBindingRequest {
   /** Identifier. */
@@ -1125,452 +2110,6 @@ export interface GetDispatchNamespaceScriptBindingRequest {
   /** Name of the script. */
   scriptName: string;
 }
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindAiType = "ai";
-export interface WorkersBindingKindAi {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAiType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindAiSearchType = "ai_search";
-export interface WorkersBindingKindAiSearch {
-  /** The user-chosen instance name. Must exist at deploy time. The worker can search, chat, update, and manage items/jobs on this instance. */
-  instanceName: string;
-  name: string;
-  /** The namespace the instance belongs to. Defaults to "default" if omitted. Customers who don't use namespaces can simply omit this field. */
-  namespace?: string | null | undefined;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAiSearchType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindAiSearchNamespaceType = "ai_search_namespace";
-export interface WorkersBindingKindAiSearchNamespace {
-  name: string;
-  /** The user-chosen namespace name. Must exist before deploy -- Wrangler handles auto-creation on deploy failure (R2 bucket pattern). The "default" namespace is auto-created by config-api for new accounts. Grants full access (CRUD + search + chat) to all instances within the namespace. */
-  namespace: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAiSearchNamespaceType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindMessagingType = "messaging";
-export interface WorkersBindingKindMessaging {
-  name: string;
-  /** The Messaging namespace to bind to. */
-  namespace: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindMessagingType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindAnalyticsEngineType = "analytics_engine";
-export interface WorkersBindingKindAnalyticsEngine {
-  /** The name of the dataset to bind to. */
-  dataset: string;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAnalyticsEngineType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindArtifactsType = "artifacts";
-export interface WorkersBindingKindArtifacts {
-  name: string;
-  /** The Artifacts namespace exposed to the Worker in the Worker's account. Must be 2-63 characters, start with an ASCII alphanumeric character, contain only ASCII alphanumeric characters, dots, underscores, and hyphens, and must not end with a hyphen. The namespace does not need to be created before binding it. */
-  namespace: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindArtifactsType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindAssetsType = "assets";
-export interface WorkersBindingKindAssets {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindAssetsType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindBrowserType = "browser";
-export interface WorkersBindingKindBrowser {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindBrowserType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindD1Type = "d1";
-export interface WorkersBindingKindD1 {
-  /** Identifier of the D1 database to bind to. */
-  databaseId: string;
-  /** Identifier of the D1 database to bind to. */
-  id?: string | null | undefined;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindD1Type;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindDataBlobType = "data_blob";
-export interface WorkersBindingKindDataBlob {
-  name: string;
-  /** The name of the file containing the data content. Only accepted for `service worker syntax` Workers. */
-  part: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindDataBlobType;
-}
-export interface WorkersBindingKindDispatchNamespaceOutboundParamsItem {
-  /** Name of the parameter. */
-  name: string;
-}
-/** Pass information from the Dispatch Worker to the Outbound Worker through the parameters. */
-export type WorkersBindingKindDispatchNamespaceOutboundParamsList =
-  Array<WorkersBindingKindDispatchNamespaceOutboundParamsItem>;
-/** Outbound worker. */
-export interface WorkersBindingKindDispatchNamespaceOutboundWorker {
-  /** Entrypoint to invoke on the outbound worker. */
-  entrypoint?: string | null | undefined;
-  /** Environment of the outbound worker. */
-  environment?: string | null | undefined;
-  /** Name of the outbound worker. */
-  service?: string | null | undefined;
-}
-/** Outbound worker. */
-export interface WorkersBindingKindDispatchNamespaceOutbound {
-  /** Pass information from the Dispatch Worker to the Outbound Worker through the parameters. */
-  params?: WorkersBindingKindDispatchNamespaceOutboundParamsList | null | undefined;
-  /** Outbound worker. */
-  worker?: WorkersBindingKindDispatchNamespaceOutboundWorker | null | undefined;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindDispatchNamespaceType = "dispatch_namespace";
-export interface WorkersBindingKindDispatchNamespace {
-  name: string;
-  /** The name of the dispatch namespace. */
-  namespace: string;
-  /** Outbound worker. */
-  outbound?: WorkersBindingKindDispatchNamespaceOutbound | null | undefined;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindDispatchNamespaceType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindDurableObjectNamespaceType = "durable_object_namespace";
-export interface WorkersBindingKindDurableObjectNamespace {
-  /** The exported class name of the Durable Object. */
-  className?: string | null | undefined;
-  /** The dispatch namespace the Durable Object script belongs to. */
-  dispatchNamespace?: string | null | undefined;
-  /** The environment of the script_name to bind to. */
-  environment?: string | null | undefined;
-  name: string;
-  /** Namespace identifier tag. */
-  namespaceId?: string | null | undefined;
-  /** The script where the Durable Object is defined, if it is external to this Worker. */
-  scriptName?: string | null | undefined;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindDurableObjectNamespaceType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindHyperdriveType = "hyperdrive";
-export interface WorkersBindingKindHyperdrive {
-  /** Identifier of the Hyperdrive connection to bind to. */
-  id: string;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindHyperdriveType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindInheritType = "inherit";
-export interface WorkersBindingKindInherit {
-  /** The name of the inherited binding. */
-  name: string;
-  /** The old name of the inherited binding. If set, the binding will be renamed from `old_name` to `name` in the new version. If not set, the binding will keep the same name between versions. */
-  oldName?: string | null | undefined;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindInheritType;
-  /** Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under `/accounts/{account_id}/workers/workers/{worker_id}/versions` accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057. */
-  versionId?: string | null | undefined;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindImagesType = "images";
-export interface WorkersBindingKindImages {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindImagesType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindJsonType = "json";
-export interface WorkersBindingKindJson {
-  /** JSON data to use. */
-  json: unknown;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindJsonType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindKvNamespaceType = "kv_namespace";
-export interface WorkersBindingKindKvNamespace {
-  name: string;
-  namespaceId: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindKvNamespaceType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindMediaType = "media";
-export interface WorkersBindingKindMedia {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindMediaType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindMtlsCertificateType = "mtls_certificate";
-export interface WorkersBindingKindMtlsCertificate {
-  /** Identifier of the certificate to bind to. */
-  certificateId: string;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindMtlsCertificateType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindPlainTextType = "plain_text";
-export interface WorkersBindingKindPlainText {
-  name: string;
-  /** The text value to use. */
-  text: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindPlainTextType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindPipelinesType = "pipelines";
-export interface WorkersBindingKindPipelines {
-  name: string;
-  /** Name of the Pipeline to bind to. */
-  pipeline: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindPipelinesType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindK2Type = "k2";
-/** A K2 stream binding. Available only to accounts enabled for K2. */
-export interface WorkersBindingKindK2 {
-  name: string;
-  /** ID of a K2 stream owned by the account deploying the Worker. */
-  stream: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindK2Type;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindQueueType = "queue";
-export interface WorkersBindingKindQueue {
-  name: string;
-  /** Name of the Queue to bind to. */
-  queueName: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindQueueType;
-}
-/** The rate limit configuration. */
-export interface WorkersBindingKindRatelimitSimple {
-  /** The limit (requests per period). */
-  limit: number;
-  /** Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero. */
-  mitigationTimeout?: number | null | undefined;
-  /** The period in seconds. */
-  period: number;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindRatelimitType = "ratelimit";
-export interface WorkersBindingKindRatelimit {
-  name: string;
-  /** Identifier of the rate limit namespace to bind to. */
-  namespaceId: string;
-  /** The rate limit configuration. */
-  simple: WorkersBindingKindRatelimitSimple;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindRatelimitType;
-}
-/** The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket. */
-export type WorkersBindingKindR2BucketJurisdiction = "eu" | "fedramp" | "fedramp-high" | "us";
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindR2BucketType = "r2_bucket";
-export interface WorkersBindingKindR2Bucket {
-  /** R2 bucket to bind to. */
-  bucketName: string;
-  /** The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket. */
-  jurisdiction?: WorkersBindingKindR2BucketJurisdiction | (string & {}) | null | undefined;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindR2BucketType;
-}
-/** List of allowed destination addresses. */
-export type WorkersBindingKindSendEmailAllowedDestinationAddressesList = Array<string>;
-/** List of allowed sender addresses. */
-export type WorkersBindingKindSendEmailAllowedSenderAddressesList = Array<string>;
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindSendEmailType = "send_email";
-export interface WorkersBindingKindSendEmail {
-  /** List of allowed destination addresses. */
-  allowedDestinationAddresses?:
-    | WorkersBindingKindSendEmailAllowedDestinationAddressesList
-    | null
-    | undefined;
-  /** List of allowed sender addresses. */
-  allowedSenderAddresses?: WorkersBindingKindSendEmailAllowedSenderAddressesList | null | undefined;
-  /** Destination address for the email. */
-  destinationAddress?: string | null | undefined;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSendEmailType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindServiceType = "service";
-export interface WorkersBindingKindService {
-  /** Entrypoint to invoke on the target Worker. */
-  entrypoint?: string | null | undefined;
-  /** Optional environment if the Worker utilizes one. */
-  environment?: string | null | undefined;
-  name: string;
-  /** Name of Worker to bind to. */
-  service: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindServiceType;
-  /** JSON object the bound entrypoint reads as `ctx.props`, kept with its keys as written. */
-  props?: unknown | null | undefined;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindTextBlobType = "text_blob";
-export interface WorkersBindingKindTextBlob {
-  name: string;
-  /** The name of the file containing the text content. Only accepted for `service worker syntax` Workers. */
-  part: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindTextBlobType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindVectorizeType = "vectorize";
-export interface WorkersBindingKindVectorize {
-  /** Name of the Vectorize index to bind to. */
-  indexName: string;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVectorizeType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindVersionMetadataType = "version_metadata";
-export interface WorkersBindingKindVersionMetadata {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVersionMetadataType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindSecretsStoreSecretType = "secrets_store_secret";
-export interface WorkersBindingKindSecretsStoreSecret {
-  name: string;
-  /** Name of the secret in the store. */
-  secretName: string;
-  /** ID of the store containing the secret. */
-  storeId: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindSecretsStoreSecretType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindFlagshipType = "flagship";
-export interface WorkersBindingKindFlagship {
-  /** ID of the Flagship app to bind to for feature flag evaluation. */
-  appId: string;
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindFlagshipType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindWorkflowType = "workflow";
-export interface WorkersBindingKindWorkflow {
-  /** Class name of the Workflow. Should only be provided if the Workflow belongs to this script. */
-  className?: string | null | undefined;
-  name: string;
-  /** Script name that contains the Workflow. If not provided, defaults to this script name. */
-  scriptName?: string | null | undefined;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindWorkflowType;
-  /** Name of the Workflow to bind to. */
-  workflowName: string;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindWasmModuleType = "wasm_module";
-export interface WorkersBindingKindWasmModule {
-  name: string;
-  /** The name of the file containing the WebAssembly module content. Only accepted for `service worker syntax` Workers. */
-  part: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindWasmModuleType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindVpcServiceType = "vpc_service";
-export interface WorkersBindingKindVpcService {
-  name: string;
-  /** Identifier of the VPC service to bind to. */
-  serviceId: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVpcServiceType;
-}
-/** Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id. */
-export type WorkersBindingKindVpcNetworkIdentity = "runtime-email-alpha";
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindVpcNetworkType = "vpc_network";
-export interface WorkersBindingKindVpcNetwork {
-  /** Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id. */
-  identity?: WorkersBindingKindVpcNetworkIdentity | (string & {}) | null | undefined;
-  name: string;
-  /** Identifier of the network to bind to. Use "cf1:network" to select the account's default virtual network at runtime, or "cf1:vnet:<UUID>" to select an explicit virtual network in the Worker's account. Mutually exclusive with tunnel_id. */
-  networkId?: string | null | undefined;
-  /** UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id. */
-  tunnelId?: string | null | undefined;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindVpcNetworkType;
-}
-/** The kind of resource that the binding provides. */
-export type WorkersBindingKindWorkerLoaderType = "worker_loader";
-export interface WorkersBindingKindWorkerLoader {
-  name: string;
-  /** The kind of resource that the binding provides. */
-  type: WorkersBindingKindWorkerLoaderType;
-}
-/** A binding to allow the Worker to communicate with resources. */
-export type WorkersBindingItemOutput =
-  | WorkersBindingKindAi
-  | WorkersBindingKindAiSearch
-  | WorkersBindingKindAiSearchNamespace
-  | WorkersBindingKindMessaging
-  | WorkersBindingKindAnalyticsEngine
-  | WorkersBindingKindArtifacts
-  | WorkersBindingKindAssets
-  | WorkersBindingKindBrowser
-  | WorkersBindingKindD1
-  | WorkersBindingKindDataBlob
-  | WorkersBindingKindDispatchNamespace
-  | WorkersBindingKindDurableObjectNamespace
-  | WorkersBindingKindHyperdrive
-  | WorkersBindingKindInherit
-  | WorkersBindingKindImages
-  | WorkersBindingKindJson
-  | WorkersBindingKindKvNamespace
-  | WorkersBindingKindMedia
-  | WorkersBindingKindMtlsCertificate
-  | WorkersBindingKindPlainText
-  | WorkersBindingKindPipelines
-  | WorkersBindingKindK2
-  | WorkersBindingKindQueue
-  | WorkersBindingKindRatelimit
-  | WorkersBindingKindR2Bucket
-  | WorkersBindingKindSecretTextOutput
-  | WorkersBindingKindSendEmail
-  | WorkersBindingKindService
-  | WorkersBindingKindTextBlob
-  | WorkersBindingKindVectorize
-  | WorkersBindingKindVersionMetadata
-  | WorkersBindingKindSecretsStoreSecret
-  | WorkersBindingKindFlagship
-  | WorkersBindingKindSecretKeyOutput
-  | WorkersBindingKindWorkflow
-  | WorkersBindingKindWasmModule
-  | WorkersBindingKindVpcService
-  | WorkersBindingKindVpcNetwork
-  | WorkersBindingKindWorkerLoader;
-/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
-export type WorkersBindingsOutput = Array<WorkersBindingItemOutput>;
 export interface GetDispatchNamespaceScriptBindingResponse {
   result: WorkersBindingsOutput;
   /** Pagination info from the envelope's `result_info`. */
@@ -1607,7 +2146,7 @@ export interface GetDispatchNamespaceScriptSecretRequest {
   urlEncoded?: boolean | undefined;
 }
 export type GetDispatchNamespaceScriptSecretResponse = WorkersSecretOutput;
-export interface GetDispatchNamespaceScriptSettingRequest {
+export interface GetDispatchNamespaceScriptSettingsRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -1615,148 +2154,14 @@ export interface GetDispatchNamespaceScriptSettingRequest {
   /** Name of the script. */
   scriptName: string;
 }
-/** Class names for which a new namespace was provisioned. */
-export type WorkersExportsReconciliationResultCreatedList = Array<string>;
-/** Class names whose namespace was deleted by a `deleted` tombstone. */
-export type WorkersExportsReconciliationResultDeletedList = Array<string>;
-/** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove -- redeploy these Workers with bindings re-pointed first. */
-export type WorkersExportsReconciliationInfoReferencingScriptsList = Array<string>;
-/** Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`. */
-export type WorkersExportsReconciliationScenario =
-  | "code_class_not_in_exports"
-  | "provisioned_class_missing_from_config"
-  | "config_export_not_in_code"
-  | "config_references_nonexistent_class"
-  | "orphaned_provisioned_namespace"
-  | "storage_type_mismatch"
-  | "free_tier_requires_sqlite"
-  | "invalid_export"
-  | "tombstone_delete_class_still_in_code"
-  | "tombstone_delete_blocked_by_external_bindings"
-  | "tombstone_renamed_to_occupied"
-  | "transferred_pending_not_found"
-  | "transferred_target_missing"
-  | "transferred_target_mismatch"
-  | "phase_one_transfer_source_missing"
-  | "phase_one_transfer_source_namespace_missing"
-  | "phase_one_transfer_target_class_provisioned"
-  | "phase_one_transfer_after_commit_mismatch"
-  | "phase_one_transfer_duplicate"
-  | "phase_one_transfer_target_in_dispatch_namespace"
-  | "phase_one_transfer_source_in_dispatch_namespace"
-  | "transferred_source_in_dispatch_namespace"
-  | "transferred_target_in_dispatch_namespace"
-  | "container_undeclared_reference"
-  | "container_class_not_durable_object"
-  | "container_wiring_inconsistent"
-  | "container_multiple_durable_objects"
-  | "transfer_container_parity_mismatch"
-  | "transfer_container_parity_mismatch_on_commit"
-  | "tombstone_class_still_in_code"
-  | "stale_tombstone"
-  | "transfer_receive_already_applied"
-  | "transfer_receive_cleanup_complete";
-/** A non-blocking reconciliation info entry. Emitted for stale tombstones (a no-op on this deploy) and for tombstones applied with the source class still in code (the supported zero-downtime rollout pattern). */
-export interface WorkersExportsReconciliationInfo {
-  /** The class name the info entry is about. */
-  class: string;
-  /** Human-readable explanation. */
-  message: string;
-  /** The provisioned namespace the entry relates to, when applicable. */
-  namespaceId?: string | null | undefined;
-  /** Other Workers in the account that still bind to the affected class. Advisory: while non-empty the tombstone is not yet safe to remove -- redeploy these Workers with bindings re-pointed first. */
-  referencingScripts?: WorkersExportsReconciliationInfoReferencingScriptsList | null | undefined;
-  scenario: WorkersExportsReconciliationScenario | (string & {});
-}
-/** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-export type WorkersExportsReconciliationResultInfoList = Array<WorkersExportsReconciliationInfo>;
-/** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-export type WorkersExportsReconciliationResultRemovableEntriesList = Array<string>;
-/** A single applied `renamed` tombstone. */
-export interface WorkersExportsReconciliationRename {
-  /** The original (source) class name. */
-  from: string;
-  /** The new class name (`renamed_to`). */
-  to: string;
-}
-/** Applied `renamed` tombstones. */
-export type WorkersExportsReconciliationResultRenamedList =
-  Array<WorkersExportsReconciliationRename>;
-/** A single phase-1 transfer hint recorded on the target side (a live `expecting-transfer` entry). */
-export interface WorkersExportsReconciliationTransferPending {
-  /** The target-side class name awaiting transfer. */
-  class: string;
-  /** The source script the namespace will be transferred from. */
-  from: string;
-}
-/** Phase-1 transfer hints recorded on the target side. */
-export type WorkersExportsReconciliationResultTransferPendingList =
-  Array<WorkersExportsReconciliationTransferPending>;
-/** The transfer phase. Currently always `committed`. */
-export type WorkersExportsReconciliationTransferPhase = "committed";
-/** A single committed `transferred` tombstone (phase-2 commit). */
-export interface WorkersExportsReconciliationTransfer {
-  /** The source class name that was transferred. */
-  class: string;
-  /** The transfer phase. Currently always `committed`. */
-  phase: WorkersExportsReconciliationTransferPhase | (string & {});
-  /** The destination script that now owns the namespace. */
-  to: string;
-}
-/** Committed `transferred` tombstones (phase-2). */
-export type WorkersExportsReconciliationResultTransferredList =
-  Array<WorkersExportsReconciliationTransfer>;
-/** Class names whose provisioned namespace was mutated in place. */
-export type WorkersExportsReconciliationResultUpdatedList = Array<string>;
-/** A non-blocking reconciliation warning. Reserved: no scenario populates this array today (`code_class_not_in_exports` is surfaced as info and `provisioned_class_missing_from_config` is a hard error). Clients should still surface any entries that appear. */
-export interface WorkersExportsReconciliationWarning {
-  /** The class name the warning is about. */
-  class: string;
-  /** Human-readable explanation of the warning. */
-  message: string;
-  /** The provisioned namespace the warning relates to, when applicable. */
-  namespaceId?: string | null | undefined;
-  scenario: WorkersExportsReconciliationScenario | (string & {});
-}
-/** Non-blocking warnings. See `exports_reconciliation_warning`. */
-export type WorkersExportsReconciliationResultWarningsList =
-  Array<WorkersExportsReconciliationWarning>;
-/** Summary of what the declarative exports reconciliation did on this upload. Present only on uploads that included an `exports` block. Reconciliation acts on Durable Object entries; `type: worker` entries in the same map do not participate. Every array is always present (possibly empty) so clients can iterate unconditionally. Clients should surface `warnings` prominently, render `info` at lower visibility, and use `removable_entries` as the "safe to delete from your config" hint. */
-export interface WorkersExportsReconciliationResult {
-  /** Class names for which a new namespace was provisioned. */
-  created: WorkersExportsReconciliationResultCreatedList;
-  /** Class names whose namespace was deleted by a `deleted` tombstone. */
-  deleted: WorkersExportsReconciliationResultDeletedList;
-  /** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-  info: WorkersExportsReconciliationResultInfoList;
-  /** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-  removableEntries: WorkersExportsReconciliationResultRemovableEntriesList;
-  /** Applied `renamed` tombstones. */
-  renamed: WorkersExportsReconciliationResultRenamedList;
-  /** Phase-1 transfer hints recorded on the target side. */
-  transferPending: WorkersExportsReconciliationResultTransferPendingList;
-  /** Committed `transferred` tombstones (phase-2). */
-  transferred: WorkersExportsReconciliationResultTransferredList;
-  /** Class names whose provisioned namespace was mutated in place. */
-  updated: WorkersExportsReconciliationResultUpdatedList;
-  /** Non-blocking warnings. See `exports_reconciliation_warning`. */
-  warnings: WorkersExportsReconciliationResultWarningsList;
-}
-/** Limits to apply for this Worker. */
-export interface WorkersLimits {
-  /** The amount of CPU time this Worker can use in milliseconds. */
-  cpuMs?: number | null | undefined;
-  /** The number of subrequests this Worker can make per request. */
-  subrequests?: number | null | undefined;
-}
 /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type GetDispatchNamespaceScriptSettingResponsePlacementMode = "smart";
+export type GetDispatchNamespaceScriptSettingsResponsePlacementMode = "smart";
 /** Array of placement targets (currently limited to single target). */
-export type GetDispatchNamespaceScriptSettingResponsePlacementTargetList =
-  Array<WorkersPlacementTarget>;
-export interface GetDispatchNamespaceScriptSettingResponsePlacement {
+export type GetDispatchNamespaceScriptSettingsResponsePlacementTarget = Array<PlacementTarget>;
+/** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+export interface GetDispatchNamespaceScriptSettingsResponsePlacement {
   /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  mode?: GetDispatchNamespaceScriptSettingResponsePlacementMode | null | undefined;
+  mode?: GetDispatchNamespaceScriptSettingsResponsePlacementMode | null | undefined;
   /** Cloud region for targeted placement in format 'provider:region'. */
   region?: string | null | undefined;
   /** HTTP hostname for targeted placement. */
@@ -1764,41 +2169,59 @@ export interface GetDispatchNamespaceScriptSettingResponsePlacement {
   /** TCP host and port for targeted placement. */
   host?: string | null | undefined;
   /** Array of placement targets (currently limited to single target). */
-  target?: GetDispatchNamespaceScriptSettingResponsePlacementTargetList | null | undefined;
+  target?: GetDispatchNamespaceScriptSettingsResponsePlacementTarget | null | undefined;
 }
-export interface GetDispatchNamespaceScriptSettingResponse {
+export interface GetDispatchNamespaceScriptSettingsResponse {
+  /** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
   bindings?: WorkersBindingsOutput | null | undefined;
-  cacheOptions?: WorkersCacheOptions | null | undefined;
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
   /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
   compatibilityDate?: string | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
   compatibilityFlags?: unknown | null | undefined;
   /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResult | null | undefined;
+  exportsReconciliation?: ExportsReconciliationResult | null | undefined;
+  /** Limits to apply for this Worker. */
   limits?: WorkersLimits | null | undefined;
+  /** Whether Logpush is turned on for the Worker. */
   logpush?: boolean | null | undefined;
-  observability?: WorkersObservability2 | null | undefined;
-  placement?: GetDispatchNamespaceScriptSettingResponsePlacement | null | undefined;
+  /** Observability settings for the Worker. */
+  observability?: WorkersObservability | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placement?: GetDispatchNamespaceScriptSettingsResponsePlacement | null | undefined;
+  /** Tags associated with the Worker. */
   tags?: unknown | null | undefined;
+  /** List of Workers that will consume logs from the attached Worker. */
   tailConsumers?: unknown | null | undefined;
-  usageModel?: WorkersUsageModel | null | undefined;
+  /** Usage model for the Worker invocations. */
+  usageModel?: UsageModel | null | undefined;
 }
 export interface ListDispatchNamespacesRequest {
   /** Identifier. */
   accountId: string;
 }
-export interface WorkersNamespaceResponse {
+export interface NamespaceResponse {
+  /** Identifier. */
   createdBy?: string | null | undefined;
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Identifier. */
   modifiedBy?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
+  /** API Resource UUID tag. */
   namespaceId?: string | null | undefined;
+  /** Name of the Workers for Platforms dispatch namespace. */
   namespaceName?: string | null | undefined;
+  /** The current number of scripts in this Dispatch Namespace. */
   scriptCount?: number | null | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
   trustedWorkers?: boolean | null | undefined;
 }
-export type ListDispatchNamespacesResponseBodyList = Array<WorkersNamespaceResponse>;
+export type ListDispatchNamespacesResponseResult = Array<NamespaceResponse>;
 export interface ListDispatchNamespacesResponse {
-  result: ListDispatchNamespacesResponseBodyList;
+  result: ListDispatchNamespacesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1814,7 +2237,7 @@ export interface ListDispatchNamespaceScriptsRequest {
   /** The `result_info.cursor` of the previous page. */
   cursor?: string | undefined;
 }
-export type ListDispatchNamespaceScriptsResponseScriptList = Array<WorkersScriptResponseOutput>;
+export type ListDispatchNamespaceScriptsResponseScriptList = Array<ScriptResponseOutput>;
 export interface ListDispatchNamespaceScriptsResponse {
   result: ListDispatchNamespaceScriptsResponseScriptList;
   /** Pagination info from the envelope's `result_info`. */
@@ -1828,9 +2251,9 @@ export interface ListDispatchNamespaceScriptSecretsRequest {
   /** Name of the script. */
   scriptName: string;
 }
-export type ListDispatchNamespaceScriptSecretsResponseBodyList = Array<WorkersSecretOutput>;
+export type ListDispatchNamespaceScriptSecretsResponseResult = Array<WorkersSecretOutput>;
 export interface ListDispatchNamespaceScriptSecretsResponse {
-  result: ListDispatchNamespaceScriptSecretsResponseBodyList;
+  result: ListDispatchNamespaceScriptSecretsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1842,296 +2265,41 @@ export interface ListDispatchNamespaceScriptTagsRequest {
   /** Name of the script. */
   scriptName: string;
 }
-export type ListDispatchNamespaceScriptTagsResponseBodyList = Array<string>;
+export type ListDispatchNamespaceScriptTagsResponseResult = Array<string>;
 export interface ListDispatchNamespaceScriptTagsResponse {
-  result: ListDispatchNamespaceScriptTagsResponseBodyList;
+  result: ListDispatchNamespaceScriptTagsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** A binding to allow the Worker to communicate with resources. */
-export type WorkersBindingItem =
-  | WorkersBindingKindAi
-  | WorkersBindingKindAiSearch
-  | WorkersBindingKindAiSearchNamespace
-  | WorkersBindingKindMessaging
-  | WorkersBindingKindAnalyticsEngine
-  | WorkersBindingKindArtifacts
-  | WorkersBindingKindAssets
-  | WorkersBindingKindBrowser
-  | WorkersBindingKindD1
-  | WorkersBindingKindDataBlob
-  | WorkersBindingKindDispatchNamespace
-  | WorkersBindingKindDurableObjectNamespace
-  | WorkersBindingKindHyperdrive
-  | WorkersBindingKindInherit
-  | WorkersBindingKindImages
-  | WorkersBindingKindJson
-  | WorkersBindingKindKvNamespace
-  | WorkersBindingKindMedia
-  | WorkersBindingKindMtlsCertificate
-  | WorkersBindingKindPlainText
-  | WorkersBindingKindPipelines
-  | WorkersBindingKindK2
-  | WorkersBindingKindQueue
-  | WorkersBindingKindRatelimit
-  | WorkersBindingKindR2Bucket
-  | WorkersBindingKindSecretText
-  | WorkersBindingKindSendEmail
-  | WorkersBindingKindService
-  | WorkersBindingKindTextBlob
-  | WorkersBindingKindVectorize
-  | WorkersBindingKindVersionMetadata
-  | WorkersBindingKindSecretsStoreSecret
-  | WorkersBindingKindFlagship
-  | WorkersBindingKindSecretKey
-  | WorkersBindingKindWorkflow
-  | WorkersBindingKindWasmModule
-  | WorkersBindingKindVpcService
-  | WorkersBindingKindVpcNetwork
-  | WorkersBindingKindWorkerLoader;
-/** List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings. */
-export type WorkersBindings = Array<WorkersBindingItem>;
-/** Tombstone that renames the namespace's class. */
-export type WorkersDurableObjectRenamedExportState = "renamed";
-/** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectRenamedExportType = "durable-object";
-/** A `renamed` tombstone: rewrites the provisioned namespace's class name from this map key to `renamed_to`. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `transferred_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectRenamedExport {
-  /** The destination class name. Must differ from the source class (the map key) and must be declared as a live (`created`) entry in the same `exports` map. Write-only: never present in GET responses. */
-  renamedTo: string;
-  /** Tombstone that renames the namespace's class. */
-  state: WorkersDurableObjectRenamedExportState;
-  /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectRenamedExportType;
-}
-/** Tombstone that transfers the namespace to another script. */
-export type WorkersDurableObjectTransferredExportState = "transferred";
-/** Marks this entry as a Durable Object export. */
-export type WorkersDurableObjectTransferredExportType = "durable-object";
-/** A `transferred` tombstone (source side of a two-phase transfer): hands ownership of the provisioned namespace to another script in the same account, named by `transferred_to`. The target must have already deployed a matching `expecting-transfer` entry. The source class may stay in code during the rollout window (an info notice is emitted). `storage`, `renamed_to` and `transfer_from` are not allowed. */
-export interface WorkersDurableObjectTransferredExport {
-  /** Tombstone that transfers the namespace to another script. */
-  state: WorkersDurableObjectTransferredExportState;
-  /** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses. */
-  transferredTo: string;
-  /** Marks this entry as a Durable Object export. */
-  type: WorkersDurableObjectTransferredExportType;
-}
-/** Any Durable Object export entry (`type: durable-object`), across all lifecycle states. The optional `state` field selects the variant (default `created`); the tombstone states (`deleted`, `renamed`, `transferred`) and the live transfer target (`expecting-transfer`) are the alternatives. The server validates the exact per-state field combinations; fields not listed for a variant are rejected. */
-export type WorkersDurableObjectExportVariants =
-  | WorkersDurableObjectExport
-  | WorkersDurableObjectDeletedExport
-  | WorkersDurableObjectRenamedExport
-  | WorkersDurableObjectTransferredExport
-  | WorkersDurableObjectExpectingTransferExport;
-/** A single entry in the `exports` map, keyed by export name (a `WorkerEntrypoint` class name, a Durable Object class name, or `default` for the Worker's default export). The `type` discriminator selects the top-level shape: `worker` entrypoint entries may carry `cache` configuration, while `durable-object` entries are further refined by the optional `state` field (default `created`). Tombstone states (`deleted`, `renamed`, `transferred`) express destructive lifecycle operations declaratively; `expecting-transfer` is the live target side of a transfer. The server validates the exact per-(type, state) field combinations; fields not listed for a variant are rejected. */
-export type WorkersExportConfig = WorkersWorkerExport | WorkersDurableObjectExportVariants;
-/** Declarative exports for the Worker, keyed by export name. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. Durable Object entries (`type: durable-object`) are also configured here and drive namespace reconciliation. At most 100 entries; class names are at most 128 characters. */
-export type WorkersExportsConfigMap = { [key: string]: WorkersExportConfig | undefined };
-/** Class names for which a new namespace was provisioned. */
-export type WorkersExportsReconciliationResultInputCreatedList = Array<string>;
-/** Class names whose namespace was deleted by a `deleted` tombstone. */
-export type WorkersExportsReconciliationResultInputDeletedList = Array<string>;
-/** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-export type WorkersExportsReconciliationResultInputInfoList =
-  Array<WorkersExportsReconciliationInfo>;
-/** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-export type WorkersExportsReconciliationResultInputRemovableEntriesList = Array<string>;
-/** Applied `renamed` tombstones. */
-export type WorkersExportsReconciliationResultInputRenamedList =
-  Array<WorkersExportsReconciliationRename>;
-/** Phase-1 transfer hints recorded on the target side. */
-export type WorkersExportsReconciliationResultInputTransferPendingList =
-  Array<WorkersExportsReconciliationTransferPending>;
-/** Committed `transferred` tombstones (phase-2). */
-export type WorkersExportsReconciliationResultInputTransferredList =
-  Array<WorkersExportsReconciliationTransfer>;
-/** Class names whose provisioned namespace was mutated in place. */
-export type WorkersExportsReconciliationResultInputUpdatedList = Array<string>;
-/** Non-blocking warnings. See `exports_reconciliation_warning`. */
-export type WorkersExportsReconciliationResultInputWarningsList =
-  Array<WorkersExportsReconciliationWarning>;
-/** Summary of what the declarative exports reconciliation did on this upload. Present only on uploads that included an `exports` block. Reconciliation acts on Durable Object entries; `type: worker` entries in the same map do not participate. Every array is always present (possibly empty) so clients can iterate unconditionally. Clients should surface `warnings` prominently, render `info` at lower visibility, and use `removable_entries` as the "safe to delete from your config" hint. */
-export interface WorkersExportsReconciliationResultInput {
-  /** Class names for which a new namespace was provisioned. */
-  created: WorkersExportsReconciliationResultInputCreatedList;
-  /** Class names whose namespace was deleted by a `deleted` tombstone. */
-  deleted: WorkersExportsReconciliationResultInputDeletedList;
-  /** Non-blocking info entries (stale tombstones, tombstone applied with class still in code). See `exports_reconciliation_info`. */
-  info: WorkersExportsReconciliationResultInputInfoList;
-  /** Source class names whose tombstone entry is now stale and safe to delete from `exports` (no remaining referencing scripts). */
-  removableEntries: WorkersExportsReconciliationResultInputRemovableEntriesList;
-  /** Applied `renamed` tombstones. */
-  renamed: WorkersExportsReconciliationResultInputRenamedList;
-  /** Phase-1 transfer hints recorded on the target side. */
-  transferPending: WorkersExportsReconciliationResultInputTransferPendingList;
-  /** Committed `transferred` tombstones (phase-2). */
-  transferred: WorkersExportsReconciliationResultInputTransferredList;
-  /** Class names whose provisioned namespace was mutated in place. */
-  updated: WorkersExportsReconciliationResultInputUpdatedList;
-  /** Non-blocking warnings. See `exports_reconciliation_warning`. */
-  warnings: WorkersExportsReconciliationResultInputWarningsList;
-}
-/** A list of classes to delete Durable Object namespaces from. */
-export type WorkersSingleStepMigrationsDeletedClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces from. */
-export type WorkersSingleStepMigrationsNewClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces with SQLite from. */
-export type WorkersSingleStepMigrationsNewSqliteClassesList = Array<string>;
-export interface WorkersSingleStepMigrationsRenamedClassesItem {
-  from?: string | undefined;
-  to?: string | undefined;
-}
-/** A list of classes with Durable Object namespaces that were renamed. */
-export type WorkersSingleStepMigrationsRenamedClassesList =
-  Array<WorkersSingleStepMigrationsRenamedClassesItem>;
-export interface WorkersSingleStepMigrationsTransferredClassesItem {
-  from?: string | undefined;
-  fromScript?: string | undefined;
-  to?: string | undefined;
-}
-/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-export type WorkersSingleStepMigrationsTransferredClassesList =
-  Array<WorkersSingleStepMigrationsTransferredClassesItem>;
-/** A single set of migrations to apply. */
-export interface WorkersSingleStepMigrations {
-  /** Tag to set as the latest migration tag. */
-  newTag?: string | undefined;
-  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
-  oldTag?: string | undefined;
-  /** A list of classes to delete Durable Object namespaces from. */
-  deletedClasses?: WorkersSingleStepMigrationsDeletedClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces from. */
-  newClasses?: WorkersSingleStepMigrationsNewClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces with SQLite from. */
-  newSqliteClasses?: WorkersSingleStepMigrationsNewSqliteClassesList | undefined;
-  /** A list of classes with Durable Object namespaces that were renamed. */
-  renamedClasses?: WorkersSingleStepMigrationsRenamedClassesList | undefined;
-  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-  transferredClasses?: WorkersSingleStepMigrationsTransferredClassesList | undefined;
-}
-/** A list of classes to delete Durable Object namespaces from. */
-export type WorkersMigrationStepDeletedClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces from. */
-export type WorkersMigrationStepNewClassesList = Array<string>;
-/** A list of classes to create Durable Object namespaces with SQLite from. */
-export type WorkersMigrationStepNewSqliteClassesList = Array<string>;
-export type WorkersMigrationStepRenamedClassesItem = WorkersSingleStepMigrationsRenamedClassesItem;
-/** A list of classes with Durable Object namespaces that were renamed. */
-export type WorkersMigrationStepRenamedClassesList =
-  Array<WorkersSingleStepMigrationsRenamedClassesItem>;
-export type WorkersMigrationStepTransferredClassesItem =
-  WorkersSingleStepMigrationsTransferredClassesItem;
-/** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-export type WorkersMigrationStepTransferredClassesList =
-  Array<WorkersSingleStepMigrationsTransferredClassesItem>;
-export interface WorkersMigrationStep {
-  /** A list of classes to delete Durable Object namespaces from. */
-  deletedClasses?: WorkersMigrationStepDeletedClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces from. */
-  newClasses?: WorkersMigrationStepNewClassesList | undefined;
-  /** A list of classes to create Durable Object namespaces with SQLite from. */
-  newSqliteClasses?: WorkersMigrationStepNewSqliteClassesList | undefined;
-  /** A list of classes with Durable Object namespaces that were renamed. */
-  renamedClasses?: WorkersMigrationStepRenamedClassesList | undefined;
-  /** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. */
-  transferredClasses?: WorkersMigrationStepTransferredClassesList | undefined;
-}
-/** Migrations to apply in order. */
-export type WorkersMultipleStepMigrationsStepsList = Array<WorkersMigrationStep>;
-export interface WorkersMultipleStepMigrations {
-  /** Tag to set as the latest migration tag. */
-  newTag?: string | undefined;
-  /** Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected. */
-  oldTag?: string | undefined;
-  /** Migrations to apply in order. */
-  steps?: WorkersMultipleStepMigrationsStepsList | undefined;
-}
-/** Migrations to apply for Durable Objects associated with this Worker. */
-export type WorkersNamespaceScriptAndVersionSettingsItemInputMigrations =
-  | WorkersSingleStepMigrations
-  | WorkersMultipleStepMigrations;
-/** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type WorkersNamespaceScriptAndVersionSettingsItemInputPlacementMode = "smart";
-/** Array of placement targets (currently limited to single target). */
-export type WorkersNamespaceScriptAndVersionSettingsItemInputPlacementTargetList =
-  Array<WorkersPlacementTarget>;
-export interface WorkersNamespaceScriptAndVersionSettingsItemInputPlacement {
-  /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  mode?: WorkersNamespaceScriptAndVersionSettingsItemInputPlacementMode | (string & {}) | undefined;
-  /** Cloud region for targeted placement in format 'provider:region'. */
-  region?: string | undefined;
-  /** HTTP hostname for targeted placement. */
-  hostname?: string | undefined;
-  /** TCP host and port for targeted placement. */
-  host?: string | undefined;
-  /** Array of placement targets (currently limited to single target). */
-  target?: WorkersNamespaceScriptAndVersionSettingsItemInputPlacementTargetList | undefined;
-}
-/** Script and version settings for Workers for Platforms namespace scripts. Same as script-and-version-settings-item but without annotations, which are not supported for namespace scripts. */
-export interface WorkersNamespaceScriptAndVersionSettingsItemInput {
-  bindings?: WorkersBindings | undefined;
-  cacheOptions?: WorkersCacheOptions | undefined;
-  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
-  compatibilityDate?: string | undefined;
-  compatibilityFlags?: unknown | undefined;
-  /** Declarative exports for the Worker. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint. */
-  exports?: WorkersExportsConfigMap | undefined;
-  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResultInput | undefined;
-  limits?: WorkersLimits | undefined;
-  logpush?: boolean | undefined;
-  /** Migrations to apply for Durable Objects associated with this Worker. */
-  migrations?: WorkersNamespaceScriptAndVersionSettingsItemInputMigrations | undefined;
-  observability?: WorkersObservability2 | undefined;
-  placement?: WorkersNamespaceScriptAndVersionSettingsItemInputPlacement | undefined;
-  tags?: unknown | undefined;
-  tailConsumers?: unknown | undefined;
-  usageModel?: WorkersUsageModel | (string & {}) | undefined;
-}
-export interface PatchDispatchNamespaceScriptSettingRequest {
+export interface UpdateDispatchNamespaceRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
   dispatchNamespace: string;
-  /** Name of the script. */
-  scriptName: string;
-  settings?: WorkersNamespaceScriptAndVersionSettingsItemInput | undefined;
+  /** The name of the dispatch namespace. Must match the namespace's current name. Dispatch namespaces cannot be renamed. */
+  name?: string | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
+  trustedWorkers?: boolean | undefined;
 }
-/** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type PatchDispatchNamespaceScriptSettingResponsePlacementMode = "smart";
-/** Array of placement targets (currently limited to single target). */
-export type PatchDispatchNamespaceScriptSettingResponsePlacementTargetList =
-  Array<WorkersPlacementTarget>;
-export interface PatchDispatchNamespaceScriptSettingResponsePlacement {
-  /** Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  mode?: PatchDispatchNamespaceScriptSettingResponsePlacementMode | null | undefined;
-  /** Cloud region for targeted placement in format 'provider:region'. */
-  region?: string | null | undefined;
-  /** HTTP hostname for targeted placement. */
-  hostname?: string | null | undefined;
-  /** TCP host and port for targeted placement. */
-  host?: string | null | undefined;
-  /** Array of placement targets (currently limited to single target). */
-  target?: PatchDispatchNamespaceScriptSettingResponsePlacementTargetList | null | undefined;
+export interface UpdateDispatchNamespaceResponse {
+  /** Identifier. */
+  createdBy?: string | null | undefined;
+  /** When the script was created. */
+  createdOn?: string | null | undefined;
+  /** Identifier. */
+  modifiedBy?: string | null | undefined;
+  /** When the script was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** API Resource UUID tag. */
+  namespaceId?: string | null | undefined;
+  /** Name of the Workers for Platforms dispatch namespace. */
+  namespaceName?: string | null | undefined;
+  /** The current number of scripts in this Dispatch Namespace. */
+  scriptCount?: number | null | undefined;
+  /** Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted". */
+  trustedWorkers?: boolean | null | undefined;
 }
-export interface PatchDispatchNamespaceScriptSettingResponse {
-  bindings?: WorkersBindingsOutput | null | undefined;
-  cacheOptions?: WorkersCacheOptions | null | undefined;
-  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
-  compatibilityDate?: string | null | undefined;
-  compatibilityFlags?: unknown | null | undefined;
-  /** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary. */
-  exportsReconciliation?: WorkersExportsReconciliationResult | null | undefined;
-  limits?: WorkersLimits | null | undefined;
-  logpush?: boolean | null | undefined;
-  observability?: WorkersObservability2 | null | undefined;
-  placement?: PatchDispatchNamespaceScriptSettingResponsePlacement | null | undefined;
-  tags?: unknown | null | undefined;
-  tailConsumers?: unknown | null | undefined;
-  usageModel?: WorkersUsageModel | null | undefined;
-}
-export type PutDispatchNamespaceScriptRequestBindingsInherit = "strict";
+export type UpdateDispatchNamespaceScriptRequestBindingsInherit = "strict";
 export interface PutDispatchNamespaceScriptMetadataAnnotations {
   workersMessage?: string | undefined;
   workersTag?: string | undefined;
@@ -2330,7 +2498,7 @@ export interface PutDispatchNamespaceScriptBindingR2Bucket {
 export type PutDispatchNamespaceScriptBindingSecretTextType = "secret_text";
 export interface PutDispatchNamespaceScriptBindingSecretText {
   name: string;
-  text: string;
+  text: Redacted.Redacted<string>;
   type: PutDispatchNamespaceScriptBindingSecretTextType;
 }
 export type PutDispatchNamespaceScriptBindingSendEmailType = "send_email";
@@ -2400,8 +2568,8 @@ export interface PutDispatchNamespaceScriptBindingSecretKey {
   format: PutDispatchNamespaceScriptBindingSecretKeyFormat | (string & {});
   name: string;
   usages: PutDispatchNamespaceScriptBindingSecretKeyUsagesList;
-  keyBase64?: string | undefined;
-  keyJwk?: unknown | undefined;
+  keyBase64?: Redacted.Redacted<string> | undefined;
+  keyJwk?: Redacted.Redacted<unknown> | undefined;
   type: PutDispatchNamespaceScriptBindingSecretKeyType;
 }
 export type PutDispatchNamespaceScriptBindingWorkflowType = "workflow";
@@ -2454,6 +2622,55 @@ export interface PutDispatchNamespaceScriptBindingK2 {
   stream: string;
   type: PutDispatchNamespaceScriptBindingK2Type;
 }
+export type PutDispatchNamespaceScriptBindingFederatedCredentialProvider =
+  | "aws"
+  | "gcp"
+  | "anthropic"
+  | "openai";
+export type PutDispatchNamespaceScriptBindingFederatedCredentialScopes = Array<string>;
+export type PutDispatchNamespaceScriptBindingFederatedCredentialType = "federated_credential";
+export interface PutDispatchNamespaceScriptBindingFederatedCredential {
+  name: string;
+  /** Provider the binding exchanges the Worker's OIDC token with. Each provider requires its own fields. */
+  provider: PutDispatchNamespaceScriptBindingFederatedCredentialProvider | (string & {});
+  /** `aud` claim of the OIDC token the binding exchanges. Defaults to the provider's usual audience. */
+  audience?: string | undefined;
+  /** aws: IAM role to assume, such as `arn:aws:iam::123456789012:role/orders-worker`. */
+  roleArn?: string | undefined;
+  /** aws: AWS region of the STS endpoint the role is assumed in, such as `us-east-1`. */
+  region?: string | undefined;
+  /** gcp: workload identity pool provider that trusts the Worker. */
+  workloadIdentityProvider?: string | undefined;
+  /** gcp: service account to impersonate. */
+  serviceAccount?: string | undefined;
+  /** gcp: OAuth scopes of the access token. */
+  scopes?: PutDispatchNamespaceScriptBindingFederatedCredentialScopes | undefined;
+  /** gcp: Google Workspace user to act as through domain-wide delegation. */
+  subject?: string | undefined;
+  /** gcp: private Cloud Run service URL to call with the service account's ID token. */
+  targetUrl?: string | undefined;
+  /** anthropic: organization the federation rule belongs to. */
+  organizationId?: string | undefined;
+  /** anthropic: federation rule that trusts the Worker. */
+  federationRuleId?: string | undefined;
+  /** anthropic, openai: service account the token is issued for. */
+  serviceAccountId?: string | undefined;
+  /** anthropic: workspace to scope the token to. */
+  workspaceId?: string | undefined;
+  /** openai: identity provider that trusts the Worker. */
+  identityProviderId?: string | undefined;
+  type: PutDispatchNamespaceScriptBindingFederatedCredentialType;
+}
+export type PutDispatchNamespaceScriptBindingOidcTokenAlg = "ES256" | "RS256";
+export type PutDispatchNamespaceScriptBindingOidcTokenType = "oidc_token";
+export interface PutDispatchNamespaceScriptBindingOidcToken {
+  name: string;
+  /** The `aud` of every token the binding issues: 1 to 2048 printable ASCII characters, no whitespace. */
+  audience: string;
+  /** The JWS algorithm that signs the tokens. Defaults to ES256. */
+  alg?: PutDispatchNamespaceScriptBindingOidcTokenAlg | (string & {}) | undefined;
+  type: PutDispatchNamespaceScriptBindingOidcTokenType;
+}
 export type PutDispatchNamespaceScriptBinding =
   | PutDispatchNamespaceScriptBindingAi
   | PutDispatchNamespaceScriptBindingAiSearch
@@ -2493,7 +2710,9 @@ export type PutDispatchNamespaceScriptBinding =
   | PutDispatchNamespaceScriptBindingWorkerLoader
   | PutDispatchNamespaceScriptBindingArtifacts
   | PutDispatchNamespaceScriptBindingStream
-  | PutDispatchNamespaceScriptBindingK2;
+  | PutDispatchNamespaceScriptBindingK2
+  | PutDispatchNamespaceScriptBindingFederatedCredential
+  | PutDispatchNamespaceScriptBindingOidcToken;
 export type PutDispatchNamespaceScriptMetadataBindingsList =
   Array<PutDispatchNamespaceScriptBinding>;
 export type ContainerImageMap = { [key: string]: string | undefined };
@@ -2508,14 +2727,13 @@ export interface PutDispatchNamespaceScriptMetadataLimits {
   cpuMs?: number | undefined;
   subrequests?: number | undefined;
 }
-export type PutDispatchNamespaceScriptMigrationRenamedClass =
-  WorkersSingleStepMigrationsRenamedClassesItem;
+export type PutDispatchNamespaceScriptMigrationRenamedClass = SingleStepMigrationsRenamedClass;
 export type PutDispatchNamespaceScriptMigrationRenamedClassesList =
-  Array<WorkersSingleStepMigrationsRenamedClassesItem>;
+  Array<SingleStepMigrationsRenamedClass>;
 export type PutDispatchNamespaceScriptMigrationTransferredClass =
-  WorkersSingleStepMigrationsTransferredClassesItem;
+  SingleStepMigrationsTransferredClass;
 export type PutDispatchNamespaceScriptMigrationTransferredClassesList =
-  Array<WorkersSingleStepMigrationsTransferredClassesItem>;
+  Array<SingleStepMigrationsTransferredClass>;
 export interface PutDispatchNamespaceScriptSingleStepMigration {
   deletedClasses?: PutDispatchNamespaceScriptMetadataStringList | undefined;
   newClasses?: PutDispatchNamespaceScriptMetadataStringList | undefined;
@@ -2694,7 +2912,7 @@ export interface PutDispatchNamespaceScriptMetadata {
   /** Per-export settings keyed by the verbatim export name (default for the default export). */
   exports?: PutDispatchNamespaceScriptMetadataExports | undefined;
 }
-export interface PutDispatchNamespaceScriptRequest {
+export interface UpdateDispatchNamespaceScriptRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -2702,76 +2920,90 @@ export interface PutDispatchNamespaceScriptRequest {
   /** Name of the script. */
   scriptName: string;
   /** When set to "strict", the upload will fail with error 10057 if any `inherit` type bindings cannot be resolved against the latest uploaded version of the script, which may not be the deployed version. Without this, unresolvable inherit bindings are silently dropped. */
-  bindingsInherit?: PutDispatchNamespaceScriptRequestBindingsInherit | (string & {}) | undefined;
+  bindingsInherit?: UpdateDispatchNamespaceScriptRequestBindingsInherit | (string & {}) | undefined;
   /** Module / asset file parts, appended under their own filenames. */
   files?: File | Blob | (File | Blob)[] | undefined;
   metadata: PutDispatchNamespaceScriptMetadata;
 }
 /** The names of handlers exported as part of the default export. */
-export type PutDispatchNamespaceScriptResponseHandlersList = Array<string>;
+export type UpdateDispatchNamespaceScriptResponseHandlers = Array<string>;
 /** The names of handlers exported as part of the named export. */
-export type PutDispatchNamespaceScriptResponseNamedHandlersItemHandlersList = Array<string>;
-export interface PutDispatchNamespaceScriptResponseNamedHandlersItem {
+export type UpdateDispatchNamespaceScriptResponseNamedHandlers = Array<string>;
+export interface UpdateDispatchNamespaceScriptResponseNamedHandler {
   /** The names of handlers exported as part of the named export. */
-  handlers?: PutDispatchNamespaceScriptResponseNamedHandlersItemHandlersList | null | undefined;
+  handlers?: UpdateDispatchNamespaceScriptResponseNamedHandlers | null | undefined;
   /** The name of the export. */
   name?: string | null | undefined;
 }
 /** Named exports, such as Durable Object class implementations and named entrypoints. */
-export type PutDispatchNamespaceScriptResponseNamedHandlersList =
-  Array<PutDispatchNamespaceScriptResponseNamedHandlersItem>;
+export type UpdateDispatchNamespaceScriptNamedHandlers =
+  Array<UpdateDispatchNamespaceScriptResponseNamedHandler>;
 /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-export type PutDispatchNamespaceScriptResponsePlacementMode = "smart" | "targeted";
+export type UpdateDispatchNamespaceScriptResponsePlacementMode = "smart" | "targeted";
 /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type PutDispatchNamespaceScriptResponsePlacementStatus =
+export type UpdateDispatchNamespaceScriptResponsePlacementStatus =
   | "SUCCESS"
   | "UNSUPPORTED_APPLICATION"
   | "INSUFFICIENT_INVOCATIONS";
-export interface PutDispatchNamespaceScriptResponse {
-  cacheOptions?: WorkersCacheOptions | null | undefined;
+export interface UpdateDispatchNamespaceScriptResponse {
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
   compatibilityDate?: string | null | undefined;
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | null | undefined;
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Hashed script content, can be used in a If-None-Match header when updating. */
   etag?: string | null | undefined;
   /** Declarative exports for the Worker's most recent version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
+  exports?: ExportsConfigMapOutput | null | undefined;
   /** The names of handlers exported as part of the default export. */
-  handlers?: PutDispatchNamespaceScriptResponseHandlersList | null | undefined;
+  handlers?: UpdateDispatchNamespaceScriptResponseHandlers | null | undefined;
+  /** Whether a Worker contains assets. */
   hasAssets?: boolean | null | undefined;
+  /** Whether a Worker contains modules. */
   hasModules?: boolean | null | undefined;
   /** The name used to identify the script. */
   id?: string | null | undefined;
   /** The client most recently used to deploy this Worker. */
   lastDeployedFrom?: string | null | undefined;
+  /** Whether Logpush is turned on for the Worker. */
   logpush?: boolean | null | undefined;
   /** The tag of the Durable Object migration that was most recently applied for this Worker. */
   migrationTag?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
   /** Named exports, such as Durable Object class implementations and named entrypoints. */
-  namedHandlers?: PutDispatchNamespaceScriptResponseNamedHandlersList | null | undefined;
-  observability?: WorkersObservability2 | null | undefined;
-  placement?: WorkersPlacementInfo | null | undefined;
+  namedHandlers?: UpdateDispatchNamespaceScriptNamedHandlers | null | undefined;
+  /** Observability settings for the Worker. */
+  observability?: WorkersObservability | null | undefined;
   /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-  placementMode?: PutDispatchNamespaceScriptResponsePlacementMode | null | undefined;
+  placement?: PlacementInfo | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placementMode?: UpdateDispatchNamespaceScriptResponsePlacementMode | null | undefined;
   /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  placementStatus?: PutDispatchNamespaceScriptResponsePlacementStatus | null | undefined;
+  placementStatus?: UpdateDispatchNamespaceScriptResponsePlacementStatus | null | undefined;
   /** The immutable ID of the script. */
   tag?: string | null | undefined;
+  /** Tags associated with the Worker. */
   tags?: WorkersTags | null | undefined;
-  tailConsumers?: WorkersTailConsumers | null | undefined;
-  usageModel?: WorkersUsageModel | null | undefined;
+  /** List of Workers that will consume logs from the attached Worker. */
+  tailConsumers?: TailConsumers | null | undefined;
+  /** Usage model for the Worker invocations. */
+  usageModel?: UsageModel | null | undefined;
   /** The entry point for the script. */
   entryPoint?: string | null | undefined;
   startupTimeMs: number;
 }
 /** JSON-encoded metadata about the uploaded parts and Worker configuration. */
-export interface PutDispatchNamespaceScriptContentRequestMetadata {
+export interface UpdateDispatchNamespaceScriptContentRequestMetadata {
   /** Name of the part in the multipart request that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker. */
   bodyPart?: string | undefined;
   /** Name of the part in the multipart request that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker. */
   mainModule?: string | undefined;
 }
-export interface PutDispatchNamespaceScriptContentRequest {
+export interface UpdateDispatchNamespaceScriptContentRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -2781,74 +3013,85 @@ export interface PutDispatchNamespaceScriptContentRequest {
   /** Module file parts, appended under their own filenames. */
   files?: File | Blob | (File | Blob)[] | undefined;
   /** JSON-encoded metadata about the uploaded parts and Worker configuration. */
-  metadata: PutDispatchNamespaceScriptContentRequestMetadata;
+  metadata: UpdateDispatchNamespaceScriptContentRequestMetadata;
   /** The multipart name of a script upload part containing script content in service worker format. Alternative to including in a metadata part. */
   cfworkerbodypart?: string | undefined;
   /** The multipart name of a script upload part containing script content in es module format. Alternative to including in a metadata part. */
   cfworkermainmodulepart?: string | undefined;
 }
 /** The names of handlers exported as part of the default export. */
-export type PutDispatchNamespaceScriptContentResponseHandlersList = Array<string>;
+export type UpdateDispatchNamespaceScriptContentResponseHandlers = Array<string>;
 /** The names of handlers exported as part of the named export. */
-export type PutDispatchNamespaceScriptContentResponseNamedHandlersItemHandlersList = Array<string>;
-export interface PutDispatchNamespaceScriptContentResponseNamedHandlersItem {
+export type UpdateDispatchNamespaceScriptContentResponseNamedHandlers = Array<string>;
+export interface UpdateDispatchNamespaceScriptContentResponseNamedHandler {
   /** The names of handlers exported as part of the named export. */
-  handlers?:
-    | PutDispatchNamespaceScriptContentResponseNamedHandlersItemHandlersList
-    | null
-    | undefined;
+  handlers?: UpdateDispatchNamespaceScriptContentResponseNamedHandlers | null | undefined;
   /** The name of the export. */
   name?: string | null | undefined;
 }
 /** Named exports, such as Durable Object class implementations and named entrypoints. */
-export type PutDispatchNamespaceScriptContentResponseNamedHandlersList =
-  Array<PutDispatchNamespaceScriptContentResponseNamedHandlersItem>;
+export type UpdateDispatchNamespaceScriptContentNamedHandlers =
+  Array<UpdateDispatchNamespaceScriptContentResponseNamedHandler>;
 /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-export type PutDispatchNamespaceScriptContentResponsePlacementMode = "smart" | "targeted";
+export type UpdateDispatchNamespaceScriptContentResponsePlacementMode = "smart" | "targeted";
 /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-export type PutDispatchNamespaceScriptContentResponsePlacementStatus =
+export type UpdateDispatchNamespaceScriptContentResponsePlacementStatus =
   | "SUCCESS"
   | "UNSUPPORTED_APPLICATION"
   | "INSUFFICIENT_INVOCATIONS";
-export interface PutDispatchNamespaceScriptContentResponse {
-  cacheOptions?: WorkersCacheOptions | null | undefined;
+export interface UpdateDispatchNamespaceScriptContentResponse {
+  /** Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint. */
+  cacheOptions?: CacheOptions | null | undefined;
+  /** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker. */
   compatibilityDate?: string | null | undefined;
-  compatibilityFlags?: WorkersCompatibilityFlags | null | undefined;
+  /** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`. */
+  compatibilityFlags?: CompatibilityFlags | null | undefined;
+  /** When the script was created. */
   createdOn?: string | null | undefined;
+  /** Hashed script content, can be used in a If-None-Match header when updating. */
   etag?: string | null | undefined;
   /** Declarative exports for the Worker's most recent version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned. */
-  exports?: WorkersExportsConfigMapOutput | null | undefined;
+  exports?: ExportsConfigMapOutput | null | undefined;
   /** The names of handlers exported as part of the default export. */
-  handlers?: PutDispatchNamespaceScriptContentResponseHandlersList | null | undefined;
+  handlers?: UpdateDispatchNamespaceScriptContentResponseHandlers | null | undefined;
+  /** Whether a Worker contains assets. */
   hasAssets?: boolean | null | undefined;
+  /** Whether a Worker contains modules. */
   hasModules?: boolean | null | undefined;
   /** The name used to identify the script. */
   id?: string | null | undefined;
   /** The client most recently used to deploy this Worker. */
   lastDeployedFrom?: string | null | undefined;
+  /** Whether Logpush is turned on for the Worker. */
   logpush?: boolean | null | undefined;
   /** The tag of the Durable Object migration that was most recently applied for this Worker. */
   migrationTag?: string | null | undefined;
+  /** When the script was last modified. */
   modifiedOn?: string | null | undefined;
   /** Named exports, such as Durable Object class implementations and named entrypoints. */
-  namedHandlers?: PutDispatchNamespaceScriptContentResponseNamedHandlersList | null | undefined;
-  observability?: WorkersObservability2 | null | undefined;
-  placement?: WorkersPlacementInfo | null | undefined;
+  namedHandlers?: UpdateDispatchNamespaceScriptContentNamedHandlers | null | undefined;
+  /** Observability settings for the Worker. */
+  observability?: WorkersObservability | null | undefined;
   /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
-  placementMode?: PutDispatchNamespaceScriptContentResponsePlacementMode | null | undefined;
+  placement?: PlacementInfo | null | undefined;
+  /** Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host. */
+  placementMode?: UpdateDispatchNamespaceScriptContentResponsePlacementMode | null | undefined;
   /** Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). */
-  placementStatus?: PutDispatchNamespaceScriptContentResponsePlacementStatus | null | undefined;
+  placementStatus?: UpdateDispatchNamespaceScriptContentResponsePlacementStatus | null | undefined;
   /** The immutable ID of the script. */
   tag?: string | null | undefined;
+  /** Tags associated with the Worker. */
   tags?: WorkersTags | null | undefined;
-  tailConsumers?: WorkersTailConsumers | null | undefined;
-  usageModel?: WorkersUsageModel | null | undefined;
+  /** List of Workers that will consume logs from the attached Worker. */
+  tailConsumers?: TailConsumers | null | undefined;
+  /** Usage model for the Worker invocations. */
+  usageModel?: UsageModel | null | undefined;
 }
 /** The kind of resource that the binding provides. */
-export type PutDispatchNamespaceScriptSecretRequestType = "secret_text" | "secret_key";
+export type UpdateDispatchNamespaceScriptSecretRequestType = "secret_text" | "secret_key";
 /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-export type PutDispatchNamespaceScriptSecretRequestFormat = "raw" | "pkcs8" | "spki" | "jwk";
-export type PutDispatchNamespaceScriptSecretRequestUsagesItem =
+export type UpdateDispatchNamespaceScriptSecretRequestFormat = "raw" | "pkcs8" | "spki" | "jwk";
+export type UpdateDispatchNamespaceScriptSecretRequestUsage =
   | "encrypt"
   | "decrypt"
   | "sign"
@@ -2858,34 +3101,35 @@ export type PutDispatchNamespaceScriptSecretRequestUsagesItem =
   | "wrapKey"
   | "unwrapKey";
 /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-export type PutDispatchNamespaceScriptSecretRequestUsagesList = Array<
-  PutDispatchNamespaceScriptSecretRequestUsagesItem | (string & {})
+export type UpdateDispatchNamespaceScriptSecretRequestUsages = Array<
+  UpdateDispatchNamespaceScriptSecretRequestUsage | (string & {})
 >;
-export interface PutDispatchNamespaceScriptSecretRequest {
+export interface UpdateDispatchNamespaceScriptSecretRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
   dispatchNamespace: string;
   /** Name of the script. */
   scriptName: string;
+  /** A JavaScript variable name for the binding. */
   name?: string | undefined;
   /** The secret value to use. */
-  text?: string | Redacted.Redacted<string> | undefined;
+  text?: Redacted.Redacted<string> | undefined;
   /** The kind of resource that the binding provides. */
-  type?: PutDispatchNamespaceScriptSecretRequestType | (string & {}) | undefined;
+  type?: UpdateDispatchNamespaceScriptSecretRequestType | (string & {}) | undefined;
   /** Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). */
   algorithm?: unknown | undefined;
   /** Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format). */
-  format?: PutDispatchNamespaceScriptSecretRequestFormat | (string & {}) | undefined;
+  format?: UpdateDispatchNamespaceScriptSecretRequestFormat | (string & {}) | undefined;
   /** Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki". */
-  keyBase64?: string | Redacted.Redacted<string> | undefined;
+  keyBase64?: Redacted.Redacted<string> | undefined;
   /** Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". */
-  keyJwk?: unknown | undefined;
+  keyJwk?: Redacted.Redacted<unknown> | undefined;
   /** Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages). */
-  usages?: PutDispatchNamespaceScriptSecretRequestUsagesList | undefined;
+  usages?: UpdateDispatchNamespaceScriptSecretRequestUsages | undefined;
 }
-export type PutDispatchNamespaceScriptSecretResponse = WorkersSecretOutput;
-export interface PutDispatchNamespaceScriptTagRequest {
+export type UpdateDispatchNamespaceScriptSecretResponse = WorkersSecretOutput;
+export interface UpdateDispatchNamespaceScriptTagRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Workers for Platforms dispatch namespace. */
@@ -2894,49 +3138,48 @@ export interface PutDispatchNamespaceScriptTagRequest {
   scriptName: string;
   body: WorkersTags | null;
 }
-export type PutDispatchNamespaceScriptTagResponseBodyList = Array<string>;
-export interface PutDispatchNamespaceScriptTagResponse {
-  result: PutDispatchNamespaceScriptTagResponseBodyList;
+export type UpdateDispatchNamespaceScriptTagResponseResult = Array<string>;
+export interface UpdateDispatchNamespaceScriptTagResponse {
+  result: UpdateDispatchNamespaceScriptTagResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface UpdateDispatchNamespaceRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Workers for Platforms dispatch namespace. */
-  dispatchNamespace: string;
-  /** The name of the dispatch namespace. Must match the namespace's current name. Dispatch namespaces cannot be renamed. */
-  name?: string | undefined;
-  trustedWorkers?: boolean | undefined;
-}
-export interface UpdateDispatchNamespaceResponse {
-  createdBy?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  modifiedBy?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-  namespaceId?: string | null | undefined;
-  namespaceName?: string | null | undefined;
-  scriptCount?: number | null | undefined;
-  trustedWorkers?: boolean | null | undefined;
-}
-export type BulkUpdateDispatchNamespaceScriptSecretsError =
+export type BulkDeleteDispatchNamespaceScriptsError = CloudflareOpError;
+/** Delete Workers for Platforms Scripts Delete multiple scripts from a Workers for Platforms dispatch namespace based on optional tag filters. */
+export const bulkDeleteDispatchNamespaceScripts: API.OperationMethod<
+  BulkDeleteDispatchNamespaceScriptsRequest,
+  BulkDeleteDispatchNamespaceScriptsResponse,
+  BulkDeleteDispatchNamespaceScriptsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<BulkDeleteDispatchNamespaceScriptsRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<BulkDeleteDispatchNamespaceScriptsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteDispatchNamespaceScripts",
+}));
+
+export type BulkEditDispatchNamespaceScriptSecretsError =
   | DispatchNamespaceScriptNotFound
   | CloudflareOpError;
 /** Patch multiple Workers for Platforms script secrets Create, update, or delete multiple secrets on a Workers for Platforms script in a single operation using JSON Merge Patch (RFC 7396). This operation creates a single version with all changes included. Prefer this API instead of changing many secrets individually. Usage: - To create or update a secret, set its value to a secret object. - To delete a secret, set its value to `null`. - Secrets not included in the request are left unchanged. */
-export const bulkUpdateDispatchNamespaceScriptSecrets: API.OperationMethod<
-  BulkUpdateDispatchNamespaceScriptSecretsRequest,
-  BulkUpdateDispatchNamespaceScriptSecretsResponse,
-  BulkUpdateDispatchNamespaceScriptSecretsError,
+export const bulkEditDispatchNamespaceScriptSecrets: API.OperationMethod<
+  BulkEditDispatchNamespaceScriptSecretsRequest,
+  BulkEditDispatchNamespaceScriptSecretsResponse,
+  BulkEditDispatchNamespaceScriptSecretsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3, __c0, 3) as any as S.Schema<BulkUpdateDispatchNamespaceScriptSecretsRequest>,
-  output: __S(5, __c0, 5) as any as S.Schema<BulkUpdateDispatchNamespaceScriptSecretsResponse>,
+  input: __S(35, __c1, 3) as any as S.Schema<BulkEditDispatchNamespaceScriptSecretsRequest>,
+  output: __S(37, __c1, 5) as any as S.Schema<BulkEditDispatchNamespaceScriptSecretsResponse>,
   errors: [DispatchNamespaceScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BulkUpdateDispatchNamespaceScriptSecrets",
+  span: "BulkEditDispatchNamespaceScriptSecrets",
 }));
 
 export type CreateDispatchNamespaceError =
@@ -2950,8 +3193,8 @@ export const createDispatchNamespace: API.OperationMethod<
   CreateDispatchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateDispatchNamespaceRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<CreateDispatchNamespaceResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateDispatchNamespaceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<CreateDispatchNamespaceResponse>,
   errors: [DispatchNamespaceAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2960,40 +3203,48 @@ export const createDispatchNamespace: API.OperationMethod<
   span: "CreateDispatchNamespace",
 }));
 
-export type CreateDispatchNamespaceScriptAssetUploadError = CloudflareOpError;
+export type CreateDispatchNamespaceScriptAssetUploadSessionError = CloudflareOpError;
 /** Create Workers for Platforms Assets Upload Session Start uploading a collection of assets for use in a Workers for Platforms script version. To learn more about the direct uploads of assets, see https://developers.cloudflare.com/workers/static-assets/direct-upload/. */
-export const createDispatchNamespaceScriptAssetUpload: API.OperationMethod<
-  CreateDispatchNamespaceScriptAssetUploadRequest,
-  CreateDispatchNamespaceScriptAssetUploadResponse,
-  CreateDispatchNamespaceScriptAssetUploadError,
+export const createDispatchNamespaceScriptAssetUploadSession: API.OperationMethod<
+  CreateDispatchNamespaceScriptAssetUploadSessionRequest,
+  CreateDispatchNamespaceScriptAssetUploadSessionResponse,
+  CreateDispatchNamespaceScriptAssetUploadSessionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c7, 2) as any as S.Schema<CreateDispatchNamespaceScriptAssetUploadRequest>,
-  output: __S(228, __c7, 4) as any as S.Schema<CreateDispatchNamespaceScriptAssetUploadResponse>,
+  input: __S(
+    290,
+    __c9,
+    2,
+  ) as any as S.Schema<CreateDispatchNamespaceScriptAssetUploadSessionRequest>,
+  output: __S(
+    292,
+    __c9,
+    4,
+  ) as any as S.Schema<CreateDispatchNamespaceScriptAssetUploadSessionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateDispatchNamespaceScriptAssetUpload",
+  span: "CreateDispatchNamespaceScriptAssetUploadSession",
 }));
 
-export type CreateDispatchNamespacesScriptsTagError = CloudflareOpError;
+export type CreateDispatchNamespaceScriptTagError = CloudflareOpError;
 /** Create Workers for Platforms Script Tag Add a single tag to a script uploaded to a Workers for Platforms dispatch namespace. */
-export const createDispatchNamespacesScriptsTag: API.OperationMethod<
-  CreateDispatchNamespacesScriptsTagRequest,
-  CreateDispatchNamespacesScriptsTagResponse,
-  CreateDispatchNamespacesScriptsTagError,
+export const createDispatchNamespaceScriptTag: API.OperationMethod<
+  CreateDispatchNamespaceScriptTagRequest,
+  CreateDispatchNamespaceScriptTagResponse,
+  CreateDispatchNamespaceScriptTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CreateDispatchNamespacesScriptsTagRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<CreateDispatchNamespacesScriptsTagResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateDispatchNamespaceScriptTagRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<CreateDispatchNamespaceScriptTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateDispatchNamespacesScriptsTag",
+  span: "CreateDispatchNamespaceScriptTag",
 }));
 
 export type DeleteDispatchNamespaceError =
@@ -3007,8 +3258,8 @@ export const deleteDispatchNamespace: API.OperationMethod<
   DeleteDispatchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<DeleteDispatchNamespaceRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<DeleteDispatchNamespaceResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DeleteDispatchNamespaceRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<DeleteDispatchNamespaceResponse>,
   errors: [DispatchNamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3029,8 +3280,8 @@ export const deleteDispatchNamespaceScript: API.OperationMethod<
   DeleteDispatchNamespaceScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteDispatchNamespaceScriptRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<DeleteDispatchNamespaceScriptResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteDispatchNamespaceScriptRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<DeleteDispatchNamespaceScriptResponse>,
   errors: [DispatchNamespaceScriptNotFound, DispatchNamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3050,8 +3301,8 @@ export const deleteDispatchNamespaceScriptSecret: API.OperationMethod<
   DeleteDispatchNamespaceScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DeleteDispatchNamespaceScriptSecretRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<DeleteDispatchNamespaceScriptSecretResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteDispatchNamespaceScriptSecretRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<DeleteDispatchNamespaceScriptSecretResponse>,
   errors: [DispatchNamespaceScriptNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3068,32 +3319,14 @@ export const deleteDispatchNamespaceScriptTag: API.OperationMethod<
   DeleteDispatchNamespaceScriptTagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteDispatchNamespaceScriptTagRequest>,
-  output: __S(455, __c14, 7) as any as S.Schema<DeleteDispatchNamespaceScriptTagResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteDispatchNamespaceScriptTagRequest>,
+  output: __S(519, __c16, 7) as any as S.Schema<DeleteDispatchNamespaceScriptTagResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDispatchNamespaceScriptTag",
-}));
-
-export type DispatchNamespacesScriptsBulkDeleteError = CloudflareOpError;
-/** Delete Workers for Platforms Scripts Delete multiple scripts from a Workers for Platforms dispatch namespace based on optional tag filters. */
-export const dispatchNamespacesScriptsBulkDelete: API.OperationMethod<
-  DispatchNamespacesScriptsBulkDeleteRequest,
-  WorkersNamespaceScriptDeleteBulkResponse,
-  DispatchNamespacesScriptsBulkDeleteError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DispatchNamespacesScriptsBulkDeleteRequest>,
-  output: __S(515, __c16, 3) as any as S.Schema<WorkersNamespaceScriptDeleteBulkResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DispatchNamespacesScriptsBulkDelete",
 }));
 
 export type EditDispatchNamespaceError = CloudflareOpError;
@@ -3104,8 +3337,8 @@ export const editDispatchNamespace: API.OperationMethod<
   EditDispatchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<EditDispatchNamespaceRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<EditDispatchNamespaceResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<EditDispatchNamespaceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<EditDispatchNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3114,22 +3347,40 @@ export const editDispatchNamespace: API.OperationMethod<
   span: "EditDispatchNamespace",
 }));
 
-export type EditDispatchNamespacesScriptsTagError = CloudflareOpError;
-/** Update Workers for Platforms Script Tag Add or update one tag key/value on a script uploaded to a Workers for Platforms dispatch namespace without replacing its other tags. This operation requires an `api-version` on or after `2026-10-01`. */
-export const editDispatchNamespacesScriptsTag: API.OperationMethod<
-  EditDispatchNamespacesScriptsTagRequest,
-  EditDispatchNamespacesScriptsTagResponse,
-  EditDispatchNamespacesScriptsTagError,
+export type EditDispatchNamespaceScriptSettingsError = CloudflareOpError;
+/** Patch Workers for Platforms Script Settings Patch metadata for a script uploaded to a Workers for Platforms dispatch namespace, such as bindings. */
+export const editDispatchNamespaceScriptSettings: API.OperationMethod<
+  EditDispatchNamespaceScriptSettingsRequest,
+  EditDispatchNamespaceScriptSettingsResponse,
+  EditDispatchNamespaceScriptSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<EditDispatchNamespacesScriptsTagRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<EditDispatchNamespacesScriptsTagResponse>,
+  input: __S(619, __c19, 11) as any as S.Schema<EditDispatchNamespaceScriptSettingsRequest>,
+  output: __S(781, __c24, 13) as any as S.Schema<EditDispatchNamespaceScriptSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "EditDispatchNamespacesScriptsTag",
+  span: "EditDispatchNamespaceScriptSettings",
+}));
+
+export type EditDispatchNamespaceScriptTagError = CloudflareOpError;
+/** Update Workers for Platforms Script Tag Add or update one tag key/value on a script uploaded to a Workers for Platforms dispatch namespace without replacing its other tags. This operation requires an `api-version` on or after `2026-10-01`. */
+export const editDispatchNamespaceScriptTag: API.OperationMethod<
+  EditDispatchNamespaceScriptTagRequest,
+  EditDispatchNamespaceScriptTagResponse,
+  EditDispatchNamespaceScriptTagError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(832, __c26, 0) as any as S.Schema<EditDispatchNamespaceScriptTagRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<EditDispatchNamespaceScriptTagResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditDispatchNamespaceScriptTag",
 }));
 
 export type GetDispatchNamespaceError = DispatchNamespaceNotFound | Forbidden | CloudflareOpError;
@@ -3140,8 +3391,8 @@ export const getDispatchNamespace: API.OperationMethod<
   GetDispatchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetDispatchNamespaceRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetDispatchNamespaceResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetDispatchNamespaceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<GetDispatchNamespaceResponse>,
   errors: [DispatchNamespaceNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3162,8 +3413,8 @@ export const getDispatchNamespaceScript: API.OperationMethod<
   GetDispatchNamespaceScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetDispatchNamespaceScriptRequest>,
-  output: __S(641, __c20, 1) as any as S.Schema<GetDispatchNamespaceScriptResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetDispatchNamespaceScriptRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<GetDispatchNamespaceScriptResponse>,
   errors: [DispatchNamespaceNotFound, DispatchNamespaceScriptNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3179,11 +3430,11 @@ export const getDispatchNamespaceScriptBinding: API.PaginatedOperationMethod<
   GetDispatchNamespaceScriptBindingResponse,
   GetDispatchNamespaceScriptBindingError,
   CloudflareOpContext,
-  WorkersBindingItemOutput
+  BindingItemOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(800, __c25, 0) as any as S.Schema<GetDispatchNamespaceScriptBindingRequest>,
-    output: __S(801, __c25, 1) as any as S.Schema<GetDispatchNamespaceScriptBindingResponse>,
+    input: __S(992, __c31, 0) as any as S.Schema<GetDispatchNamespaceScriptBindingRequest>,
+    output: __S(993, __c31, 1) as any as S.Schema<GetDispatchNamespaceScriptBindingResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3205,8 +3456,8 @@ export const getDispatchNamespaceScriptContent: API.OperationMethod<
   GetDispatchNamespaceScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetDispatchNamespaceScriptContentRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<GetDispatchNamespaceScriptContentResponse>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetDispatchNamespaceScriptContentRequest>,
+  output: __S(1025, __c32, 1) as any as S.Schema<GetDispatchNamespaceScriptContentResponse>,
   errors: [DispatchNamespaceScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3226,8 +3477,8 @@ export const getDispatchNamespaceScriptSecret: API.OperationMethod<
   GetDispatchNamespaceScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetDispatchNamespaceScriptSecretRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<GetDispatchNamespaceScriptSecretResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<GetDispatchNamespaceScriptSecretRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<GetDispatchNamespaceScriptSecretResponse>,
   errors: [DispatchNamespaceScriptNotFound, SecretNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3236,21 +3487,21 @@ export const getDispatchNamespaceScriptSecret: API.OperationMethod<
   span: "GetDispatchNamespaceScriptSecret",
 }));
 
-export type GetDispatchNamespaceScriptSettingError =
+export type GetDispatchNamespaceScriptSettingsError =
   | DispatchNamespaceNotFound
   | DispatchNamespaceScriptNotFound
   | Forbidden
   | WorkerHasNoVersions
   | CloudflareOpError;
 /** Get Workers for Platforms Script Settings Get settings for a script uploaded to a Workers for Platforms dispatch namespace. */
-export const getDispatchNamespaceScriptSetting: API.OperationMethod<
-  GetDispatchNamespaceScriptSettingRequest,
-  GetDispatchNamespaceScriptSettingResponse,
-  GetDispatchNamespaceScriptSettingError,
+export const getDispatchNamespaceScriptSettings: API.OperationMethod<
+  GetDispatchNamespaceScriptSettingsRequest,
+  GetDispatchNamespaceScriptSettingsResponse,
+  GetDispatchNamespaceScriptSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetDispatchNamespaceScriptSettingRequest>,
-  output: __S(1037, __c32, 13) as any as S.Schema<GetDispatchNamespaceScriptSettingResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<GetDispatchNamespaceScriptSettingsRequest>,
+  output: __S(781, __c24, 13) as any as S.Schema<GetDispatchNamespaceScriptSettingsResponse>,
   errors: [
     DispatchNamespaceNotFound,
     DispatchNamespaceScriptNotFound,
@@ -3261,7 +3512,7 @@ export const getDispatchNamespaceScriptSetting: API.OperationMethod<
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetDispatchNamespaceScriptSetting",
+  span: "GetDispatchNamespaceScriptSettings",
 }));
 
 export type ListDispatchNamespacesError = CloudflareOpError;
@@ -3271,11 +3522,11 @@ export const listDispatchNamespaces: API.PaginatedOperationMethod<
   ListDispatchNamespacesResponse,
   ListDispatchNamespacesError,
   CloudflareOpContext,
-  WorkersNamespaceResponse
+  NamespaceResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1056, __c33, 0) as any as S.Schema<ListDispatchNamespacesRequest>,
-    output: __S(1059, __c33, 3) as any as S.Schema<ListDispatchNamespacesResponse>,
+    input: __S(1152, __c36, 0) as any as S.Schema<ListDispatchNamespacesRequest>,
+    output: __S(1155, __c36, 3) as any as S.Schema<ListDispatchNamespacesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3294,11 +3545,11 @@ export const listDispatchNamespaceScripts: API.PaginatedOperationMethod<
   ListDispatchNamespaceScriptsResponse,
   ListDispatchNamespaceScriptsError,
   CloudflareOpContext,
-  WorkersScriptResponseOutput
+  ScriptResponseOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1088, __c34, 0) as any as S.Schema<ListDispatchNamespaceScriptsRequest>,
-    output: __S(1090, __c34, 2) as any as S.Schema<ListDispatchNamespaceScriptsResponse>,
+    input: __S(1184, __c37, 0) as any as S.Schema<ListDispatchNamespaceScriptsRequest>,
+    output: __S(1186, __c37, 2) as any as S.Schema<ListDispatchNamespaceScriptsResponse>,
     errors: [DispatchNamespaceNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3328,8 +3579,8 @@ export const listDispatchNamespaceScriptSecrets: API.PaginatedOperationMethod<
   WorkersSecretOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1120, __c35, 0) as any as S.Schema<ListDispatchNamespaceScriptSecretsRequest>,
-    output: __S(1122, __c35, 2) as any as S.Schema<ListDispatchNamespaceScriptSecretsResponse>,
+    input: __S(1216, __c38, 0) as any as S.Schema<ListDispatchNamespaceScriptSecretsRequest>,
+    output: __S(1218, __c38, 2) as any as S.Schema<ListDispatchNamespaceScriptSecretsResponse>,
     errors: [DispatchNamespaceScriptNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3353,8 +3604,8 @@ export const listDispatchNamespaceScriptTags: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1152, __c36, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsRequest>,
-    output: __S(1184, __c37, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsResponse>,
+    input: __S(1248, __c39, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsRequest>,
+    output: __S(1280, __c40, 0) as any as S.Schema<ListDispatchNamespaceScriptTagsResponse>,
     errors: [DispatchNamespaceScriptNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -3366,25 +3617,25 @@ export const listDispatchNamespaceScriptTags: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchDispatchNamespaceScriptSettingError = CloudflareOpError;
-/** Patch Workers for Platforms Script Settings Patch metadata for a script uploaded to a Workers for Platforms dispatch namespace, such as bindings. */
-export const patchDispatchNamespaceScriptSetting: API.OperationMethod<
-  PatchDispatchNamespaceScriptSettingRequest,
-  PatchDispatchNamespaceScriptSettingResponse,
-  PatchDispatchNamespaceScriptSettingError,
+export type UpdateDispatchNamespaceError = CloudflareOpError;
+/** Update Workers for Platforms Dispatch Namespace Update a Workers for Platforms dispatch namespace. */
+export const updateDispatchNamespace: API.OperationMethod<
+  UpdateDispatchNamespaceRequest,
+  UpdateDispatchNamespaceResponse,
+  UpdateDispatchNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1227, __c38, 11) as any as S.Schema<PatchDispatchNamespaceScriptSettingRequest>,
-  output: __S(1037, __c32, 13) as any as S.Schema<PatchDispatchNamespaceScriptSettingResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<UpdateDispatchNamespaceRequest>,
+  output: __S(256, __c8, 0) as any as S.Schema<UpdateDispatchNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchDispatchNamespaceScriptSetting",
+  span: "UpdateDispatchNamespace",
 }));
 
-export type PutDispatchNamespaceScriptError =
+export type UpdateDispatchNamespaceScriptError =
   | DispatchNamespaceNotFound
   | Forbidden
   | SecretsStoreBindingNotFound
@@ -3401,16 +3652,18 @@ export type PutDispatchNamespaceScriptError =
   | DurableObjectNamespaceNameInUse
   | DurableObjectExportsOrphaned
   | DurableObjectRenamedToOccupied
+  | ScriptStartupCpuLimitExceeded
+  | ScriptStartupError
   | CloudflareOpError;
 /** Upload Workers for Platforms Script Upload Worker code and configuration to a Workers for Platforms dispatch namespace. For ES module and other module-based Workers, use `multipart/form-data` with a JSON `metadata` part whose `main_module` field names the entrypoint file. Upload each module as a separate file part; JavaScript ES module parts use the `application/javascript+module` content type. Raw `application/javascript` and `text/javascript` request bodies accept only legacy service-worker syntax using `addEventListener`. They do not accept ES module syntax such as `export default`. To upload a module Worker, use the multipart request format instead. Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/). */
-export const putDispatchNamespaceScript: API.OperationMethod<
-  PutDispatchNamespaceScriptRequest,
-  PutDispatchNamespaceScriptResponse,
-  PutDispatchNamespaceScriptError,
+export const updateDispatchNamespaceScript: API.OperationMethod<
+  UpdateDispatchNamespaceScriptRequest,
+  UpdateDispatchNamespaceScriptResponse,
+  UpdateDispatchNamespaceScriptError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1322, __c41, 10) as any as S.Schema<PutDispatchNamespaceScriptRequest>,
-  output: __S(1323, __c41, 11) as any as S.Schema<PutDispatchNamespaceScriptResponse>,
+  input: __S(1388, __c43, 12) as any as S.Schema<UpdateDispatchNamespaceScriptRequest>,
+  output: __S(1389, __c43, 13) as any as S.Schema<UpdateDispatchNamespaceScriptResponse>,
   errors: [
     DispatchNamespaceNotFound,
     Forbidden,
@@ -3428,102 +3681,123 @@ export const putDispatchNamespaceScript: API.OperationMethod<
     DurableObjectNamespaceNameInUse,
     DurableObjectExportsOrphaned,
     DurableObjectRenamedToOccupied,
+    ScriptStartupCpuLimitExceeded,
+    ScriptStartupError,
   ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutDispatchNamespaceScript",
+  span: "UpdateDispatchNamespaceScript",
 }));
 
-export type PutDispatchNamespaceScriptContentError = CloudflareOpError;
+export type UpdateDispatchNamespaceScriptContentError = CloudflareOpError;
 /** Replace Workers for Platforms Script Content Replace content for a script uploaded to a Workers for Platforms dispatch namespace. */
-export const putDispatchNamespaceScriptContent: API.OperationMethod<
-  PutDispatchNamespaceScriptContentRequest,
-  PutDispatchNamespaceScriptContentResponse,
-  PutDispatchNamespaceScriptContentError,
+export const updateDispatchNamespaceScriptContent: API.OperationMethod<
+  UpdateDispatchNamespaceScriptContentRequest,
+  UpdateDispatchNamespaceScriptContentResponse,
+  UpdateDispatchNamespaceScriptContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1345, __c42, 1) as any as S.Schema<PutDispatchNamespaceScriptContentRequest>,
-  output: __S(1346, __c42, 2) as any as S.Schema<PutDispatchNamespaceScriptContentResponse>,
+  input: __S(1409, __c44, 1) as any as S.Schema<UpdateDispatchNamespaceScriptContentRequest>,
+  output: __S(1410, __c44, 2) as any as S.Schema<UpdateDispatchNamespaceScriptContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutDispatchNamespaceScriptContent",
+  span: "UpdateDispatchNamespaceScriptContent",
 }));
 
-export type PutDispatchNamespaceScriptSecretError =
+export type UpdateDispatchNamespaceScriptSecretError =
   | DispatchNamespaceScriptNotFound
   | CloudflareOpError;
 /** Add a secret to a Workers for Platforms script Add a secret to a Workers for Platforms script by creating a new version with that secret. When changing more than one secret at a time, prefer the "Patch multiple script secrets" API instead of changing many secrets individually. */
-export const putDispatchNamespaceScriptSecret: API.OperationMethod<
-  PutDispatchNamespaceScriptSecretRequest,
-  PutDispatchNamespaceScriptSecretResponse,
-  PutDispatchNamespaceScriptSecretError,
+export const updateDispatchNamespaceScriptSecret: API.OperationMethod<
+  UpdateDispatchNamespaceScriptSecretRequest,
+  UpdateDispatchNamespaceScriptSecretResponse,
+  UpdateDispatchNamespaceScriptSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<PutDispatchNamespaceScriptSecretRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<PutDispatchNamespaceScriptSecretResponse>,
+  input: __S(1440, __c45, 0) as any as S.Schema<UpdateDispatchNamespaceScriptSecretRequest>,
+  output: __S(1088, __c34, 0) as any as S.Schema<UpdateDispatchNamespaceScriptSecretResponse>,
   errors: [DispatchNamespaceScriptNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutDispatchNamespaceScriptSecret",
+  span: "UpdateDispatchNamespaceScriptSecret",
 }));
 
-export type PutDispatchNamespaceScriptTagError =
+export type UpdateDispatchNamespaceScriptTagError =
   | DispatchNamespaceScriptNotFound
   | CloudflareOpError;
 /** Replace Workers for Platforms Script Tags Replace tags for a script uploaded to a Workers for Platforms dispatch namespace. */
-export const putDispatchNamespaceScriptTag: API.PaginatedOperationMethod<
-  PutDispatchNamespaceScriptTagRequest,
-  PutDispatchNamespaceScriptTagResponse,
-  PutDispatchNamespaceScriptTagError,
+export const updateDispatchNamespaceScriptTag: API.PaginatedOperationMethod<
+  UpdateDispatchNamespaceScriptTagRequest,
+  UpdateDispatchNamespaceScriptTagResponse,
+  UpdateDispatchNamespaceScriptTagError,
   CloudflareOpContext,
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1408, __c44, 0) as any as S.Schema<PutDispatchNamespaceScriptTagRequest>,
-    output: __S(1184, __c37, 0) as any as S.Schema<PutDispatchNamespaceScriptTagResponse>,
+    input: __S(1472, __c46, 0) as any as S.Schema<UpdateDispatchNamespaceScriptTagRequest>,
+    output: __S(1280, __c40, 0) as any as S.Schema<UpdateDispatchNamespaceScriptTagResponse>,
     errors: [DispatchNamespaceScriptNotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "PutDispatchNamespaceScriptTag",
+    span: "UpdateDispatchNamespaceScriptTag",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type UpdateDispatchNamespaceError = CloudflareOpError;
-/** Update Workers for Platforms Dispatch Namespace Update a Workers for Platforms dispatch namespace. */
-export const updateDispatchNamespace: API.OperationMethod<
-  UpdateDispatchNamespaceRequest,
-  UpdateDispatchNamespaceResponse,
-  UpdateDispatchNamespaceError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<UpdateDispatchNamespaceRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<UpdateDispatchNamespaceResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateDispatchNamespace",
-}));
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(128, __c4, 0), __S(129, __c4, 1)]);
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
+          tags: S.String.pipe(T.Query()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteDispatchNamespaceScriptsRequest" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(0, __c0, 0)));
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BulkDeleteDispatchNamespaceScriptsResponseDeletedItem" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.optional(S.NullOr(__S(2, __c0, 2))),
+          deletedCount: S.optional(S.NullOr(S.Number).pipe(T.Body("deleted_count"))),
+          hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteDispatchNamespaceScriptsResponse" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(160, __c5, 0), __S(64, __c2, 0)]);
+    case 1:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(32, __c1, 0)));
     case 2:
       return S.Record(S.String, S.Unknown);
     case 3:
@@ -3532,8 +3806,8 @@ function __c0(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          secrets: S.optional(__S(1, __c0, 1)),
-          versionTags: S.optional(__S(2, __c0, 2).pipe(T.Body("version_tags"))),
+          secrets: S.optional(__S(33, __c1, 1)),
+          versionTags: S.optional(__S(34, __c1, 2).pipe(T.Body("version_tags"))),
         })
           .pipe(
             T.Http({
@@ -3543,26 +3817,13 @@ function __c0(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkUpdateDispatchNamespaceScriptSecretsRequest" });
+      ).annotate({ identifier: "BulkEditDispatchNamespaceScriptSecretsRequest" });
     case 4:
-      return S.Record(S.String, __S(96, __c3, 0));
+      return S.Record(S.String, __S(192, __c6, 0));
     case 5:
       return S.suspend(() =>
-        __S(4, __c0, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkUpdateDispatchNamespaceScriptSecretsResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSecretTextOutput" });
+        __S(36, __c1, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkEditDispatchNamespaceScriptSecretsResponse" });
   }
 }
 function __c2(j: number): any {
@@ -3572,20 +3833,43 @@ function __c2(j: number): any {
         S.Struct({
           algorithm: S.Unknown,
           format: S.String,
+          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"), T.SensitiveValue({}))),
           name: S.String,
           type: S.String,
-          usages: __S(32, __c1, 0),
+          usages: __S(96, __c3, 0),
         }),
-      ).annotate({ identifier: "WorkersBindingKindSecretKeyOutput" });
+      ).annotate({ identifier: "BindingKindSecretKey" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([__S(33, __c1, 1), __S(64, __c2, 0)]);
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindSecretTextOutput" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.Unknown,
+          format: S.String,
+          name: S.String,
+          type: S.String,
+          usages: __S(96, __c3, 0),
+        }),
+      ).annotate({ identifier: "BindingKindSecretKeyOutput" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3594,22 +3878,16 @@ function __c4(j: number): any {
           text: S.String.pipe(T.SensitiveValue({})),
           type: S.String,
         }),
-      ).annotate({ identifier: "WorkersBindingKindSecretText" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          algorithm: S.Unknown,
-          format: S.String,
-          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
-          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
-          name: S.String,
-          type: S.String,
-          usages: __S(32, __c1, 0),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSecretKey" });
+      ).annotate({ identifier: "BindingKindSecretText" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(97, __c3, 1), __S(128, __c4, 0)]);
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3629,7 +3907,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateDispatchNamespaceRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3646,7 +3924,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateDispatchNamespaceResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3654,16 +3932,16 @@ function __c7(j: number): any {
           hash: S.String,
           size: S.Number,
         }),
-      ).annotate({ identifier: "WorkersManifestValue" });
+      ).annotate({ identifier: "ManifestValue" });
     case 1:
-      return S.Record(S.String, __S(224, __c7, 0));
+      return S.Record(S.String, __S(288, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          manifest: __S(225, __c7, 1),
+          manifest: __S(289, __c9, 1),
         })
           .pipe(
             T.Http({
@@ -3673,25 +3951,25 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDispatchNamespaceScriptAssetUploadRequest" });
+      ).annotate({ identifier: "CreateDispatchNamespaceScriptAssetUploadSessionRequest" });
     case 3:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(320, __c10, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          buckets: S.optional(S.NullOr(__S(227, __c7, 3))),
+          buckets: S.optional(S.NullOr(__S(291, __c9, 3))),
           jwt: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDispatchNamespaceScriptAssetUploadResponse" });
+      ).annotate({ identifier: "CreateDispatchNamespaceScriptAssetUploadSessionResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3709,18 +3987,18 @@ function __c9(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDispatchNamespacesScriptsTagRequest" });
+      ).annotate({ identifier: "CreateDispatchNamespaceScriptTagRequest" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDispatchNamespacesScriptsTagResponse" });
+      ).annotate({ identifier: "CreateDispatchNamespaceScriptTagResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3739,7 +4017,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteDispatchNamespaceRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3760,7 +4038,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteDispatchNamespaceScriptRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3782,7 +4060,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteDispatchNamespaceScriptSecretRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3807,88 +4085,51 @@ function __c14(j: number): any {
         S.Struct({
           pointer: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersMessagesItemSource" });
+      ).annotate({ identifier: "WorkersMessageSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
           message: S.String,
-          source: S.optional(S.NullOr(__S(449, __c14, 1))),
+          source: S.optional(S.NullOr(__S(513, __c16, 1))),
         }),
-      ).annotate({ identifier: "WorkersMessagesItem" });
+      ).annotate({ identifier: "WorkersMessage" });
     case 3:
-      return S.Array(__S(450, __c14, 2));
+      return S.Array(__S(514, __c16, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(451, __c14, 3),
-          messages: __S(451, __c14, 3),
+          errors: __S(515, __c16, 3),
+          messages: __S(515, __c16, 3),
           success: S.Boolean,
-          result: __S(480, __c15, 0),
+          result: __S(544, __c17, 0),
         }),
-      ).annotate({ identifier: "WorkersTagsKvResponse" });
+      ).annotate({ identifier: "TagsKvResponse" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(451, __c14, 3),
-          messages: __S(451, __c14, 3),
+          errors: __S(515, __c16, 3),
+          messages: __S(515, __c16, 3),
           success: S.Boolean,
           result: S.optional(S.NullOr(S.Unknown)),
         }),
-      ).annotate({ identifier: "WorkersApiResponseNullResult" });
+      ).annotate({ identifier: "ApiResponseNullResult" });
     case 6:
-      return S.Union([__S(452, __c14, 4), __S(453, __c14, 5)]);
+      return S.Union([__S(516, __c16, 4), __S(517, __c16, 5)]);
     case 7:
       return S.suspend(() =>
-        __S(454, __c14, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(518, __c16, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteDispatchNamespaceScriptTagResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
-          tags: S.String.pipe(T.Query()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DispatchNamespacesScriptsBulkDeleteRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WorkersNamespaceScriptDeleteBulkResponseDeletedItem" });
-    case 2:
-      return S.Array(__S(513, __c16, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          deleted: S.optional(S.NullOr(__S(514, __c16, 2))),
-          deletedCount: S.optional(S.NullOr(S.Number).pipe(T.Body("deleted_count"))),
-          hasMore: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_more"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "WorkersNamespaceScriptDeleteBulkResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3909,7 +4150,725 @@ function __c17(j: number): any {
       ).annotate({ identifier: "EditDispatchNamespaceRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(97, __c3, 1),
+        __S(704, __c22, 0),
+        __S(736, __c23, 0),
+        __S(736, __c23, 0),
+        __S(737, __c23, 1),
+        __S(736, __c23, 0),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(705, __c22, 1),
+        __S(738, __c23, 2),
+        __S(708, __c22, 4),
+        __S(709, __c22, 5),
+        __S(741, __c23, 5),
+        __S(710, __c22, 6),
+        __S(97, __c3, 1),
+        __S(742, __c23, 6),
+        __S(743, __c23, 7),
+        __S(97, __c3, 1),
+        __S(744, __c23, 8),
+        __S(745, __c23, 9),
+        __S(746, __c23, 10),
+        __S(747, __c23, 11),
+        __S(748, __c23, 12),
+        __S(712, __c22, 8),
+        __S(713, __c22, 9),
+        __S(160, __c5, 0),
+        __S(714, __c22, 10),
+        __S(715, __c22, 11),
+        __S(738, __c23, 2),
+        __S(749, __c23, 13),
+        __S(97, __c3, 1),
+        __S(750, __c23, 14),
+        __S(751, __c23, 15),
+        __S(64, __c2, 0),
+        __S(716, __c22, 12),
+        __S(738, __c23, 2),
+        __S(752, __c23, 16),
+        __S(717, __c22, 13),
+        __S(97, __c3, 1),
+      ]);
+    case 1:
+      return S.Array(__S(608, __c19, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          renamedTo: S.String.pipe(T.Body("renamed_to")),
+          state: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectRenamedExport" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          transferredTo: S.String.pipe(T.Body("transferred_to")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectTransferredExport" });
+    case 4:
+      return S.Union([
+        __S(674, __c21, 2),
+        __S(675, __c21, 3),
+        __S(610, __c19, 2),
+        __S(611, __c19, 3),
+        __S(676, __c21, 4),
+      ]);
+    case 5:
+      return S.Union([__S(673, __c21, 1), __S(612, __c19, 4)]);
+    case 6:
+      return S.Record(S.String, __S(613, __c19, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          deletedClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(801, __c25, 1).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(803, __c25, 3).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({ identifier: "SingleStepMigrations" });
+    case 8:
+      return S.Union([__S(615, __c19, 7), __S(806, __c25, 6)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          region: S.optional(S.String),
+          hostname: S.optional(S.String),
+          host: S.optional(S.String),
+          target: S.optional(__S(649, __c20, 9)),
+        }),
+      ).annotate({ identifier: "NamespaceScriptAndVersionSettingsItemInputPlacement" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          bindings: S.optional(__S(609, __c19, 1)),
+          cacheOptions: S.optional(__S(640, __c20, 0).pipe(T.Body("cache_options"))),
+          compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(S.Unknown.pipe(T.Body("compatibility_flags"))),
+          exports: S.optional(__S(614, __c19, 6)),
+          exportsReconciliation: S.optional(
+            __S(778, __c24, 10).pipe(T.Body("exports_reconciliation")),
+          ),
+          limits: S.optional(__S(779, __c24, 11)),
+          logpush: S.optional(S.Boolean),
+          migrations: S.optional(__S(616, __c19, 8)),
+          observability: S.optional(__S(644, __c20, 4)),
+          placement: S.optional(__S(617, __c19, 9)),
+          tags: S.optional(S.Unknown),
+          tailConsumers: S.optional(S.Unknown.pipe(T.Body("tail_consumers"))),
+          usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
+        }),
+      ).annotate({ identifier: "NamespaceScriptAndVersionSettingsItemInput" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
+          scriptName: S.String.pipe(T.Label("script_name")),
+          settings: S.optional(__S(618, __c19, 10)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/settings",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditDispatchNamespaceScriptSettingsRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          crossVersionCache: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cross_version_cache"))),
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "CacheOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "WorkersObservabilityIssues" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          destinations: S.optional(S.NullOr(__S(320, __c10, 0))),
+          enabled: S.Boolean,
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
+          persist: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "WorkersObservabilityLogs" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          destinations: S.optional(S.NullOr(__S(320, __c10, 0))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          persist: S.optional(S.NullOr(S.Boolean)),
+          propagationPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("propagation_policy"))),
+        }),
+      ).annotate({ identifier: "WorkersObservabilityTraces" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
+          issues: S.optional(S.NullOr(__S(641, __c20, 1))),
+          logs: S.optional(S.NullOr(__S(642, __c20, 2))),
+          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
+          traces: S.optional(S.NullOr(__S(643, __c20, 3))),
+        }),
+      ).annotate({ identifier: "WorkersObservability" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          region: S.String,
+        }),
+      ).annotate({ identifier: "PlacementTargetRegion" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          hostname: S.String,
+        }),
+      ).annotate({ identifier: "PlacementTargetHostname" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+        }),
+      ).annotate({ identifier: "PlacementTargetHost" });
+    case 8:
+      return S.Union([__S(645, __c20, 5), __S(646, __c20, 6), __S(647, __c20, 7)]);
+    case 9:
+      return S.Array(__S(648, __c20, 8));
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }),
+      ).annotate({ identifier: "EntrypointCacheOptions" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cache: S.optional(S.NullOr(__S(672, __c21, 0))),
+          state: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "WorkerExport" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          storage: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectExport" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectDeletedExport" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          container: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          storage: S.String,
+          transferFrom: S.String.pipe(T.Body("transfer_from")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DurableObjectExpectingTransferExport" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceName: S.String.pipe(T.Body("instance_name")),
+          name: S.String,
+          namespace: S.optional(S.NullOr(S.String)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindAiSearch" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          databaseId: S.String.pipe(T.Body("database_id")),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindD1" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.NullOr(S.String)),
+          environment: S.optional(S.NullOr(S.String)),
+          service: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BindingKindDispatchNamespaceOutboundWorker" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          params: S.optional(S.NullOr(__S(740, __c23, 4))),
+          worker: S.optional(S.NullOr(__S(706, __c22, 2))),
+        }),
+      ).annotate({ identifier: "BindingKindDispatchNamespaceOutbound" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          outbound: S.optional(S.NullOr(__S(707, __c22, 3))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindDispatchNamespace" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
+          dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
+          environment: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindDurableObjectNamespace" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          oldName: S.optional(S.NullOr(S.String).pipe(T.Body("old_name"))),
+          type: S.String,
+          versionId: S.optional(S.NullOr(S.String).pipe(T.Body("version_id"))),
+        }),
+      ).annotate({ identifier: "BindingKindInherit" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
+          period: S.Number,
+        }),
+      ).annotate({ identifier: "BindingKindRatelimitSimple" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          simple: __S(711, __c22, 7),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindRatelimit" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          bucketName: S.String.pipe(T.Body("bucket_name")),
+          jurisdiction: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindR2Bucket" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          allowedDestinationAddresses: S.optional(
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("allowed_destination_addresses")),
+          ),
+          allowedSenderAddresses: S.optional(
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("allowed_sender_addresses")),
+          ),
+          destinationAddress: S.optional(S.NullOr(S.String).pipe(T.Body("destination_address"))),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindSendEmail" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.NullOr(S.String)),
+          environment: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          service: S.String,
+          type: S.String,
+          props: S.optional(S.NullOr(S.Unknown).pipe(T.KeyDictionary({}))),
+        }),
+      ).annotate({ identifier: "BindingKindService" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
+          name: S.String,
+          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
+          type: S.String,
+          workflowName: S.String.pipe(T.Body("workflow_name")),
+        }),
+      ).annotate({ identifier: "BindingKindWorkflow" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          identity: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          networkId: S.optional(S.NullOr(S.String).pipe(T.Body("network_id"))),
+          tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindVpcNetwork" });
+    case 14:
+      return S.Union([
+        __S(97, __c3, 1),
+        __S(704, __c22, 0),
+        __S(736, __c23, 0),
+        __S(736, __c23, 0),
+        __S(737, __c23, 1),
+        __S(736, __c23, 0),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(705, __c22, 1),
+        __S(738, __c23, 2),
+        __S(708, __c22, 4),
+        __S(709, __c22, 5),
+        __S(741, __c23, 5),
+        __S(710, __c22, 6),
+        __S(97, __c3, 1),
+        __S(742, __c23, 6),
+        __S(743, __c23, 7),
+        __S(97, __c3, 1),
+        __S(744, __c23, 8),
+        __S(745, __c23, 9),
+        __S(746, __c23, 10),
+        __S(747, __c23, 11),
+        __S(748, __c23, 12),
+        __S(712, __c22, 8),
+        __S(713, __c22, 9),
+        __S(97, __c3, 1),
+        __S(714, __c22, 10),
+        __S(715, __c22, 11),
+        __S(738, __c23, 2),
+        __S(749, __c23, 13),
+        __S(97, __c3, 1),
+        __S(750, __c23, 14),
+        __S(751, __c23, 15),
+        __S(128, __c4, 0),
+        __S(716, __c22, 12),
+        __S(738, __c23, 2),
+        __S(752, __c23, 16),
+        __S(717, __c22, 13),
+        __S(97, __c3, 1),
+      ]);
+    case 15:
+      return S.Array(__S(718, __c22, 14));
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindAiSearchNamespace" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          dataset: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindAnalyticsEngine" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          part: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindDataBlob" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindDispatchNamespaceOutboundParam" });
+    case 4:
+      return S.Array(__S(739, __c23, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindHyperdrive" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          json: S.Unknown.pipe(T.KeyDictionary({})),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindJson" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindKvNamespace" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          certificateId: S.String.pipe(T.Body("certificate_id")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindMtlsCertificate" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          text: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindPlainText" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          pipeline: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindPipelines" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          stream: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindK2" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          queueName: S.String.pipe(T.Body("queue_name")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindQueue" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          indexName: S.String.pipe(T.Body("index_name")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindVectorize" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          secretName: S.String.pipe(T.Body("secret_name")),
+          storeId: S.String.pipe(T.Body("store_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindSecretsStoreSecret" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          appId: S.String.pipe(T.Body("app_id")),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindFlagship" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          serviceId: S.String.pipe(T.Body("service_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BindingKindVpcService" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          message: S.String,
+          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
+          referencingScripts: S.optional(
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("referencing_scripts")),
+          ),
+          scenario: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationInfo" });
+    case 1:
+      return S.Array(__S(768, __c24, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationRename" });
+    case 3:
+      return S.Array(__S(770, __c24, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          from: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationTransferPending" });
+    case 5:
+      return S.Array(__S(772, __c24, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          phase: S.String,
+          to: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationTransfer" });
+    case 7:
+      return S.Array(__S(774, __c24, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          class: S.String,
+          message: S.String,
+          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
+          scenario: S.String,
+        }),
+      ).annotate({ identifier: "ExportsReconciliationWarning" });
+    case 9:
+      return S.Array(__S(776, __c24, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          created: __S(320, __c10, 0),
+          deleted: __S(320, __c10, 0),
+          info: __S(769, __c24, 1),
+          removableEntries: __S(320, __c10, 0).pipe(T.Body("removable_entries")),
+          renamed: __S(771, __c24, 3),
+          transferPending: __S(773, __c24, 5).pipe(T.Body("transfer_pending")),
+          transferred: __S(775, __c24, 7),
+          updated: __S(320, __c10, 0),
+          warnings: __S(777, __c24, 9),
+        }),
+      ).annotate({ identifier: "ExportsReconciliationResultInput" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          cpuMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_ms"))),
+          subrequests: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "WorkersLimits" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          hostname: S.optional(S.NullOr(S.String)),
+          host: S.optional(S.NullOr(S.String)),
+          target: S.optional(S.NullOr(__S(649, __c20, 9))),
+        }),
+      ).annotate({ identifier: "EditDispatchNamespaceScriptSettingsResponsePlacement" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          bindings: S.optional(S.NullOr(__S(719, __c22, 15))),
+          cacheOptions: S.optional(S.NullOr(__S(640, __c20, 0)).pipe(T.Body("cache_options"))),
+          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
+          compatibilityFlags: S.optional(S.NullOr(S.Unknown).pipe(T.Body("compatibility_flags"))),
+          exportsReconciliation: S.optional(
+            S.NullOr(__S(778, __c24, 10)).pipe(T.Body("exports_reconciliation")),
+          ),
+          limits: S.optional(S.NullOr(__S(779, __c24, 11))),
+          logpush: S.optional(S.NullOr(S.Boolean)),
+          observability: S.optional(S.NullOr(__S(644, __c20, 4))),
+          placement: S.optional(S.NullOr(__S(780, __c24, 12))),
+          tags: S.optional(S.NullOr(S.Unknown)),
+          tailConsumers: S.optional(S.NullOr(S.Unknown).pipe(T.Body("tail_consumers"))),
+          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditDispatchNamespaceScriptSettingsResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          to: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SingleStepMigrationsRenamedClass" });
+    case 1:
+      return S.Array(__S(800, __c25, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          fromScript: S.optional(S.String.pipe(T.Body("from_script"))),
+          to: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SingleStepMigrationsTransferredClass" });
+    case 3:
+      return S.Array(__S(802, __c25, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          deletedClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_sqlite_classes"))),
+          renamedClasses: S.optional(__S(801, __c25, 1).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(803, __c25, 3).pipe(T.Body("transferred_classes"))),
+        }),
+      ).annotate({ identifier: "MigrationStep" });
+    case 5:
+      return S.Array(__S(804, __c25, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
+          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
+          steps: S.optional(__S(805, __c25, 5)),
+        }),
+      ).annotate({ identifier: "MultipleStepMigrations" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3929,14 +4888,14 @@ function __c18(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditDispatchNamespacesScriptsTagRequest" });
+      ).annotate({ identifier: "EditDispatchNamespaceScriptTagRequest" });
     case 1:
       return S.suspend(() =>
-        __S(480, __c15, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditDispatchNamespacesScriptsTagResponse" });
+        __S(544, __c17, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditDispatchNamespaceScriptTagResponse" });
   }
 }
-function __c19(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3955,7 +4914,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetDispatchNamespaceRequest" });
   }
 }
-function __c20(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3979,95 +4938,25 @@ function __c20(j: number): any {
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          script: S.optional(S.NullOr(__S(704, __c22, 0))),
+          script: S.optional(S.NullOr(__S(928, __c29, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptResponse" });
   }
 }
-function __c21(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          crossVersionCache: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cross_version_cache"))),
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "WorkersCacheOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "WorkersObservability2Issues" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(S.NullOr(__S(256, __c8, 0))),
-          enabled: S.Boolean,
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
-          persist: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "WorkersObservability2Logs" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          destinations: S.optional(S.NullOr(__S(256, __c8, 0))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          persist: S.optional(S.NullOr(S.Boolean)),
-          propagationPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("propagation_policy"))),
-        }),
-      ).annotate({ identifier: "WorkersObservability2Traces" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-          headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          issues: S.optional(S.NullOr(__S(673, __c21, 1))),
-          logs: S.optional(S.NullOr(__S(674, __c21, 2))),
-          redactQueryString: S.optional(S.NullOr(S.Boolean).pipe(T.Body("redact_query_string"))),
-          traces: S.optional(S.NullOr(__S(675, __c21, 3))),
-        }),
-      ).annotate({ identifier: "WorkersObservability2" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          region: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPlacementTargetCase0" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          hostname: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPlacementTargetCase1" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          host: S.String,
-        }),
-      ).annotate({ identifier: "WorkersPlacementTargetCase2" });
-    case 8:
-      return S.Union([__S(677, __c21, 5), __S(678, __c21, 6), __S(679, __c21, 7)]);
-    case 9:
-      return S.Array(__S(680, __c21, 8));
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(672, __c21, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(640, __c20, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(770, __c24, 2))),
-          handlers: S.optional(S.NullOr(__S(256, __c8, 0))),
+          exports: S.optional(S.NullOr(__S(962, __c30, 2))),
+          handlers: S.optional(S.NullOr(__S(320, __c10, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           id: S.optional(S.NullOr(S.String)),
@@ -4075,86 +4964,42 @@ function __c22(j: number): any {
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(772, __c24, 4)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(676, __c21, 4))),
-          placement: S.optional(S.NullOr(__S(781, __c24, 13))),
+          namedHandlers: S.optional(S.NullOr(__S(964, __c30, 4)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(644, __c20, 4))),
+          placement: S.optional(S.NullOr(__S(973, __c30, 13))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(256, __c8, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(783, __c24, 15)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(320, __c10, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(975, __c30, 15)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }),
-      ).annotate({ identifier: "WorkersScriptResponseOutput" });
+      ).annotate({ identifier: "ScriptResponseOutput" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.Boolean,
-        }),
-      ).annotate({ identifier: "WorkersEntrypointCacheOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cache: S.optional(S.NullOr(__S(736, __c23, 0))),
-          state: S.optional(S.NullOr(S.String)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersWorkerExport" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          container: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(S.String)),
-          storage: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectExport" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectDeletedExport" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          container: S.optional(S.NullOr(S.String)),
-          state: S.String,
-          storage: S.String,
-          transferFrom: S.String.pipe(T.Body("transfer_from")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectExpectingTransferExport" });
-  }
-}
-function __c24(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
-        __S(738, __c23, 2),
-        __S(739, __c23, 3),
-        __S(739, __c23, 3),
-        __S(739, __c23, 3),
-        __S(740, __c23, 4),
+        __S(674, __c21, 2),
+        __S(675, __c21, 3),
+        __S(675, __c21, 3),
+        __S(675, __c21, 3),
+        __S(676, __c21, 4),
       ]);
     case 1:
-      return S.Union([__S(737, __c23, 1), __S(768, __c24, 0)]);
+      return S.Union([__S(673, __c21, 1), __S(960, __c30, 0)]);
     case 2:
-      return S.Record(S.String, __S(769, __c24, 1));
+      return S.Record(S.String, __S(961, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          handlers: S.optional(S.NullOr(__S(256, __c8, 0))),
+          handlers: S.optional(S.NullOr(__S(320, __c10, 0))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersScriptResponseOutputNamedHandlersItem" });
+      ).annotate({ identifier: "ScriptResponseOutputNamedHandler" });
     case 4:
-      return S.Array(__S(771, __c24, 3));
+      return S.Array(__S(963, __c30, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4162,7 +5007,7 @@ function __c24(j: number): any {
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase0" });
+      ).annotate({ identifier: "PlacementInfoSmart" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4170,7 +5015,7 @@ function __c24(j: number): any {
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase1" });
+      ).annotate({ identifier: "PlacementInfoObject" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -4178,7 +5023,7 @@ function __c24(j: number): any {
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase2" });
+      ).annotate({ identifier: "PlacementInfoObject2" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -4186,7 +5031,7 @@ function __c24(j: number): any {
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase3" });
+      ).annotate({ identifier: "PlacementInfoObject3" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -4195,7 +5040,7 @@ function __c24(j: number): any {
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase4" });
+      ).annotate({ identifier: "PlacementInfoTargeted" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -4204,7 +5049,7 @@ function __c24(j: number): any {
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase5" });
+      ).annotate({ identifier: "PlacementInfoTargeted2" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -4213,26 +5058,26 @@ function __c24(j: number): any {
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase6" });
+      ).annotate({ identifier: "PlacementInfoTargeted3" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          target: __S(681, __c21, 9),
+          target: __S(649, __c20, 9),
           lastAnalyzedAt: S.optional(S.NullOr(S.String).pipe(T.Body("last_analyzed_at"))),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WorkersPlacementInfoCase7" });
+      ).annotate({ identifier: "PlacementInfoTargeted4" });
     case 13:
       return S.Union([
-        __S(773, __c24, 5),
-        __S(774, __c24, 6),
-        __S(775, __c24, 7),
-        __S(776, __c24, 8),
-        __S(777, __c24, 9),
-        __S(778, __c24, 10),
-        __S(779, __c24, 11),
-        __S(780, __c24, 12),
+        __S(965, __c30, 5),
+        __S(966, __c30, 6),
+        __S(967, __c30, 7),
+        __S(968, __c30, 8),
+        __S(969, __c30, 9),
+        __S(970, __c30, 10),
+        __S(971, __c30, 11),
+        __S(972, __c30, 12),
       ]);
     case 14:
       return S.suspend(() =>
@@ -4241,12 +5086,12 @@ function __c24(j: number): any {
           namespace: S.optional(S.NullOr(S.String)),
           service: S.String,
         }),
-      ).annotate({ identifier: "WorkersTailConsumersScript" });
+      ).annotate({ identifier: "TailConsumersScript" });
     case 15:
-      return S.Array(__S(782, __c24, 14));
+      return S.Array(__S(974, __c30, 14));
   }
 }
-function __c25(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4267,328 +5112,13 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(847, __c26, 15).pipe(T.EnvelopePayload()),
+          result: __S(719, __c22, 15).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptBindingResponse" });
   }
 }
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceName: S.String.pipe(T.Body("instance_name")),
-          name: S.String,
-          namespace: S.optional(S.NullOr(S.String)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindAiSearch" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          databaseId: S.String.pipe(T.Body("database_id")),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindD1" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          entrypoint: S.optional(S.NullOr(S.String)),
-          environment: S.optional(S.NullOr(S.String)),
-          service: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDispatchNamespaceOutboundWorker" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          params: S.optional(S.NullOr(__S(868, __c27, 4))),
-          worker: S.optional(S.NullOr(__S(834, __c26, 2))),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDispatchNamespaceOutbound" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespace: S.String,
-          outbound: S.optional(S.NullOr(__S(835, __c26, 3))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDispatchNamespace" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
-          dispatchNamespace: S.optional(S.NullOr(S.String).pipe(T.Body("dispatch_namespace"))),
-          environment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
-          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDurableObjectNamespace" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          oldName: S.optional(S.NullOr(S.String).pipe(T.Body("old_name"))),
-          type: S.String,
-          versionId: S.optional(S.NullOr(S.String).pipe(T.Body("version_id"))),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindInherit" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.Number,
-          mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
-          period: S.Number,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindRatelimitSimple" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespaceId: S.String.pipe(T.Body("namespace_id")),
-          simple: __S(839, __c26, 7),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindRatelimit" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          bucketName: S.String.pipe(T.Body("bucket_name")),
-          jurisdiction: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindR2Bucket" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          allowedDestinationAddresses: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("allowed_destination_addresses")),
-          ),
-          allowedSenderAddresses: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("allowed_sender_addresses")),
-          ),
-          destinationAddress: S.optional(S.NullOr(S.String).pipe(T.Body("destination_address"))),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSendEmail" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          entrypoint: S.optional(S.NullOr(S.String)),
-          environment: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          service: S.String,
-          type: S.String,
-          props: S.optional(S.NullOr(S.Unknown).pipe(T.KeyDictionary({}))),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindService" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          className: S.optional(S.NullOr(S.String).pipe(T.Body("class_name"))),
-          name: S.String,
-          scriptName: S.optional(S.NullOr(S.String).pipe(T.Body("script_name"))),
-          type: S.String,
-          workflowName: S.String.pipe(T.Body("workflow_name")),
-        }),
-      ).annotate({ identifier: "WorkersBindingKindWorkflow" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          identity: S.optional(S.NullOr(S.String)),
-          name: S.String,
-          networkId: S.optional(S.NullOr(S.String).pipe(T.Body("network_id"))),
-          tunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("tunnel_id"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindVpcNetwork" });
-    case 14:
-      return S.Union([
-        __S(33, __c1, 1),
-        __S(832, __c26, 0),
-        __S(864, __c27, 0),
-        __S(864, __c27, 0),
-        __S(865, __c27, 1),
-        __S(864, __c27, 0),
-        __S(33, __c1, 1),
-        __S(33, __c1, 1),
-        __S(833, __c26, 1),
-        __S(866, __c27, 2),
-        __S(836, __c26, 4),
-        __S(837, __c26, 5),
-        __S(869, __c27, 5),
-        __S(838, __c26, 6),
-        __S(33, __c1, 1),
-        __S(870, __c27, 6),
-        __S(871, __c27, 7),
-        __S(33, __c1, 1),
-        __S(872, __c27, 8),
-        __S(873, __c27, 9),
-        __S(874, __c27, 10),
-        __S(875, __c27, 11),
-        __S(876, __c27, 12),
-        __S(840, __c26, 8),
-        __S(841, __c26, 9),
-        __S(33, __c1, 1),
-        __S(842, __c26, 10),
-        __S(843, __c26, 11),
-        __S(866, __c27, 2),
-        __S(877, __c27, 13),
-        __S(33, __c1, 1),
-        __S(878, __c27, 14),
-        __S(879, __c27, 15),
-        __S(64, __c2, 0),
-        __S(844, __c26, 12),
-        __S(866, __c27, 2),
-        __S(880, __c27, 16),
-        __S(845, __c26, 13),
-        __S(33, __c1, 1),
-      ]);
-    case 15:
-      return S.Array(__S(846, __c26, 14));
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespace: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindAiSearchNamespace" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          dataset: S.String,
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindAnalyticsEngine" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          part: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDataBlob" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindDispatchNamespaceOutboundParamsItem" });
-    case 4:
-      return S.Array(__S(867, __c27, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindHyperdrive" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          json: S.Unknown.pipe(T.KeyDictionary({})),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindJson" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespaceId: S.String.pipe(T.Body("namespace_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindKvNamespace" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          certificateId: S.String.pipe(T.Body("certificate_id")),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindMtlsCertificate" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          text: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindPlainText" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          pipeline: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindPipelines" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          stream: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindK2" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          queueName: S.String.pipe(T.Body("queue_name")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindQueue" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          indexName: S.String.pipe(T.Body("index_name")),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindVectorize" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          secretName: S.String.pipe(T.Body("secret_name")),
-          storeId: S.String.pipe(T.Body("store_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindSecretsStoreSecret" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          appId: S.String.pipe(T.Body("app_id")),
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindFlagship" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          serviceId: S.String.pipe(T.Body("service_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersBindingKindVpcService" });
-  }
-}
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4617,7 +5147,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetDispatchNamespaceScriptContentResponse" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4639,15 +5169,15 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetDispatchNamespaceScriptSecretRequest" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(96, __c3, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(192, __c6, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetDispatchNamespaceScriptSecretResponse" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4664,117 +5194,10 @@ function __c31(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDispatchNamespaceScriptSettingRequest" });
+      ).annotate({ identifier: "GetDispatchNamespaceScriptSettingsRequest" });
   }
 }
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          message: S.String,
-          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
-          referencingScripts: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("referencing_scripts")),
-          ),
-          scenario: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationInfo" });
-    case 1:
-      return S.Array(__S(1024, __c32, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.String,
-          to: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationRename" });
-    case 3:
-      return S.Array(__S(1026, __c32, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          from: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationTransferPending" });
-    case 5:
-      return S.Array(__S(1028, __c32, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          phase: S.String,
-          to: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationTransfer" });
-    case 7:
-      return S.Array(__S(1030, __c32, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          class: S.String,
-          message: S.String,
-          namespaceId: S.optional(S.NullOr(S.String).pipe(T.Body("namespace_id"))),
-          scenario: S.String,
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationWarning" });
-    case 9:
-      return S.Array(__S(1032, __c32, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          created: __S(256, __c8, 0),
-          deleted: __S(256, __c8, 0),
-          info: __S(1025, __c32, 1),
-          removableEntries: __S(256, __c8, 0).pipe(T.Body("removable_entries")),
-          renamed: __S(1027, __c32, 3),
-          transferPending: __S(1029, __c32, 5).pipe(T.Body("transfer_pending")),
-          transferred: __S(1031, __c32, 7),
-          updated: __S(256, __c8, 0),
-          warnings: __S(1033, __c32, 9),
-        }),
-      ).annotate({ identifier: "WorkersExportsReconciliationResult" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          cpuMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_ms"))),
-          subrequests: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "WorkersLimits" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.NullOr(S.String)),
-          region: S.optional(S.NullOr(S.String)),
-          hostname: S.optional(S.NullOr(S.String)),
-          host: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(681, __c21, 9))),
-        }),
-      ).annotate({ identifier: "GetDispatchNamespaceScriptSettingResponsePlacement" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          bindings: S.optional(S.NullOr(__S(847, __c26, 15))),
-          cacheOptions: S.optional(S.NullOr(__S(672, __c21, 0)).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(S.NullOr(S.Unknown).pipe(T.Body("compatibility_flags"))),
-          exportsReconciliation: S.optional(
-            S.NullOr(__S(1034, __c32, 10)).pipe(T.Body("exports_reconciliation")),
-          ),
-          limits: S.optional(S.NullOr(__S(1035, __c32, 11))),
-          logpush: S.optional(S.NullOr(S.Boolean)),
-          observability: S.optional(S.NullOr(__S(676, __c21, 4))),
-          placement: S.optional(S.NullOr(__S(1036, __c32, 12))),
-          tags: S.optional(S.NullOr(S.Unknown)),
-          tailConsumers: S.optional(S.NullOr(S.Unknown).pipe(T.Body("tail_consumers"))),
-          usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDispatchNamespaceScriptSettingResponse" });
-  }
-}
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4802,19 +5225,19 @@ function __c33(j: number): any {
           scriptCount: S.optional(S.NullOr(S.Number).pipe(T.Body("script_count"))),
           trustedWorkers: S.optional(S.NullOr(S.Boolean).pipe(T.Body("trusted_workers"))),
         }),
-      ).annotate({ identifier: "WorkersNamespaceResponse" });
+      ).annotate({ identifier: "NamespaceResponse" });
     case 2:
-      return S.Array(__S(1057, __c33, 1));
+      return S.Array(__S(1153, __c36, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1058, __c33, 2).pipe(T.EnvelopePayload()),
+          result: __S(1154, __c36, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespacesResponse" });
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4835,17 +5258,17 @@ function __c34(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptsRequest" });
     case 1:
-      return S.Array(__S(704, __c22, 0));
+      return S.Array(__S(928, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1089, __c34, 1).pipe(T.EnvelopePayload()),
+          result: __S(1185, __c37, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4864,17 +5287,17 @@ function __c35(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptSecretsRequest" });
     case 1:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1121, __c35, 1).pipe(T.EnvelopePayload()),
+          result: __S(1217, __c38, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptSecretsResponse" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4894,200 +5317,39 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ListDispatchNamespaceScriptTagsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          result: __S(256, __c8, 0).pipe(T.EnvelopePayload()),
+          result: __S(320, __c10, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDispatchNamespaceScriptTagsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([
-        __S(33, __c1, 1),
-        __S(832, __c26, 0),
-        __S(864, __c27, 0),
-        __S(864, __c27, 0),
-        __S(865, __c27, 1),
-        __S(864, __c27, 0),
-        __S(33, __c1, 1),
-        __S(33, __c1, 1),
-        __S(833, __c26, 1),
-        __S(866, __c27, 2),
-        __S(836, __c26, 4),
-        __S(837, __c26, 5),
-        __S(869, __c27, 5),
-        __S(838, __c26, 6),
-        __S(33, __c1, 1),
-        __S(870, __c27, 6),
-        __S(871, __c27, 7),
-        __S(33, __c1, 1),
-        __S(872, __c27, 8),
-        __S(873, __c27, 9),
-        __S(874, __c27, 10),
-        __S(875, __c27, 11),
-        __S(876, __c27, 12),
-        __S(840, __c26, 8),
-        __S(841, __c26, 9),
-        __S(128, __c4, 0),
-        __S(842, __c26, 10),
-        __S(843, __c26, 11),
-        __S(866, __c27, 2),
-        __S(877, __c27, 13),
-        __S(33, __c1, 1),
-        __S(878, __c27, 14),
-        __S(879, __c27, 15),
-        __S(129, __c4, 1),
-        __S(844, __c26, 12),
-        __S(866, __c27, 2),
-        __S(880, __c27, 16),
-        __S(845, __c26, 13),
-        __S(33, __c1, 1),
-      ]);
-    case 1:
-      return S.Array(__S(1216, __c38, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          renamedTo: S.String.pipe(T.Body("renamed_to")),
-          state: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectRenamedExport" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.String,
-          transferredTo: S.String.pipe(T.Body("transferred_to")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "WorkersDurableObjectTransferredExport" });
-    case 4:
-      return S.Union([
-        __S(738, __c23, 2),
-        __S(739, __c23, 3),
-        __S(1218, __c38, 2),
-        __S(1219, __c38, 3),
-        __S(740, __c23, 4),
-      ]);
-    case 5:
-      return S.Union([__S(737, __c23, 1), __S(1220, __c38, 4)]);
-    case 6:
-      return S.Record(S.String, __S(1221, __c38, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          deletedClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(1249, __c39, 1).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(1251, __c39, 3).pipe(T.Body("transferred_classes"))),
-        }),
-      ).annotate({ identifier: "WorkersSingleStepMigrations" });
-    case 8:
-      return S.Union([__S(1223, __c38, 7), __S(1254, __c39, 6)]);
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.String),
-          region: S.optional(S.String),
-          hostname: S.optional(S.String),
-          host: S.optional(S.String),
-          target: S.optional(__S(681, __c21, 9)),
-        }),
-      ).annotate({ identifier: "WorkersNamespaceScriptAndVersionSettingsItemInputPlacement" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          bindings: S.optional(__S(1217, __c38, 1)),
-          cacheOptions: S.optional(__S(672, __c21, 0).pipe(T.Body("cache_options"))),
-          compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(S.Unknown.pipe(T.Body("compatibility_flags"))),
-          exports: S.optional(__S(1222, __c38, 6)),
-          exportsReconciliation: S.optional(
-            __S(1034, __c32, 10).pipe(T.Body("exports_reconciliation")),
-          ),
-          limits: S.optional(__S(1035, __c32, 11)),
-          logpush: S.optional(S.Boolean),
-          migrations: S.optional(__S(1224, __c38, 8)),
-          observability: S.optional(__S(676, __c21, 4)),
-          placement: S.optional(__S(1225, __c38, 9)),
-          tags: S.optional(S.Unknown),
-          tailConsumers: S.optional(S.Unknown.pipe(T.Body("tail_consumers"))),
-          usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-        }),
-      ).annotate({ identifier: "WorkersNamespaceScriptAndVersionSettingsItemInput" });
-    case 11:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
-          scriptName: S.String.pipe(T.Label("script_name")),
-          settings: S.optional(__S(1226, __c38, 10)),
+          name: S.optional(S.String),
+          trustedWorkers: S.optional(S.Boolean.pipe(T.Body("trusted_workers"))),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/settings",
+              method: "PUT",
+              uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}",
               code: 200,
-              contentType: "multipart",
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchDispatchNamespaceScriptSettingRequest" });
+      ).annotate({ identifier: "UpdateDispatchNamespaceRequest" });
   }
 }
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String),
-          to: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkersSingleStepMigrationsRenamedClassesItem" });
-    case 1:
-      return S.Array(__S(1248, __c39, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          from: S.optional(S.String),
-          fromScript: S.optional(S.String.pipe(T.Body("from_script"))),
-          to: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WorkersSingleStepMigrationsTransferredClassesItem" });
-    case 3:
-      return S.Array(__S(1250, __c39, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          deletedClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("new_sqlite_classes"))),
-          renamedClasses: S.optional(__S(1249, __c39, 1).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(1251, __c39, 3).pipe(T.Body("transferred_classes"))),
-        }),
-      ).annotate({ identifier: "WorkersMigrationStep" });
-    case 5:
-      return S.Array(__S(1252, __c39, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
-          oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          steps: S.optional(__S(1253, __c39, 5)),
-        }),
-      ).annotate({ identifier: "WorkersMultipleStepMigrations" });
-  }
-}
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5098,13 +5360,13 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataAnnotations" });
     case 1:
-      return S.Union([__S(256, __c8, 0), S.Boolean]);
+      return S.Union([__S(320, __c10, 0), S.Boolean]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           htmlHandling: S.optional(S.String.pipe(T.Body("html_handling"))),
           notFoundHandling: S.optional(S.String.pipe(T.Body("not_found_handling"))),
-          runWorkerFirst: S.optional(__S(1281, __c40, 1).pipe(T.Body("run_worker_first"))),
+          runWorkerFirst: S.optional(__S(1345, __c42, 1).pipe(T.Body("run_worker_first"))),
           serveDirectly: S.optional(S.Boolean.pipe(T.Body("serve_directly"))),
           headers: S.optional(S.String.pipe(T.Body("_headers"))),
           redirects: S.optional(S.String.pipe(T.Body("_redirects"))),
@@ -5113,7 +5375,7 @@ function __c40(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          config: S.optional(__S(1282, __c40, 2)),
+          config: S.optional(__S(1346, __c42, 2)),
           jwt: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataAssets" });
@@ -5148,8 +5410,8 @@ function __c40(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          params: S.optional(__S(868, __c27, 4)),
-          worker: S.optional(__S(1286, __c40, 6)),
+          params: S.optional(__S(740, __c23, 4)),
+          worker: S.optional(__S(1350, __c42, 6)),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptBindingDispatchNamespaceOutbound" });
     case 8:
@@ -5157,7 +5419,7 @@ function __c40(j: number): any {
         S.Struct({
           name: S.String,
           namespace: S.String,
-          outbound: S.optional(__S(1287, __c40, 7)),
+          outbound: S.optional(__S(1351, __c42, 7)),
           type: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptBindingDispatchNamespace" });
@@ -5195,7 +5457,7 @@ function __c40(j: number): any {
         S.Struct({
           name: S.String,
           namespaceId: S.String.pipe(T.Body("namespace_id")),
-          simple: __S(1291, __c40, 11),
+          simple: __S(1355, __c42, 11),
           type: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptBindingRatelimit" });
@@ -5213,10 +5475,10 @@ function __c40(j: number): any {
         S.Struct({
           name: S.String,
           allowedDestinationAddresses: S.optional(
-            __S(256, __c8, 0).pipe(T.Body("allowed_destination_addresses")),
+            __S(320, __c10, 0).pipe(T.Body("allowed_destination_addresses")),
           ),
           allowedSenderAddresses: S.optional(
-            __S(256, __c8, 0).pipe(T.Body("allowed_sender_addresses")),
+            __S(320, __c10, 0).pipe(T.Body("allowed_sender_addresses")),
           ),
           destinationAddress: S.optional(S.String.pipe(T.Body("destination_address"))),
           type: S.String,
@@ -5239,9 +5501,9 @@ function __c40(j: number): any {
           algorithm: S.Unknown,
           format: S.String,
           name: S.String,
-          usages: __S(32, __c1, 0),
-          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"))),
-          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
+          usages: __S(96, __c3, 0),
+          keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"), T.SensitiveValue({}))),
           type: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptBindingSecretKey" });
@@ -5265,161 +5527,193 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptBindingVpcNetwork" });
     case 19:
-      return S.Union([
-        __S(33, __c1, 1),
-        __S(1284, __c40, 4),
-        __S(864, __c27, 0),
-        __S(865, __c27, 1),
-        __S(33, __c1, 1),
-        __S(33, __c1, 1),
-        __S(1285, __c40, 5),
-        __S(866, __c27, 2),
-        __S(1288, __c40, 8),
-        __S(1289, __c40, 9),
-        __S(869, __c27, 5),
-        __S(1290, __c40, 10),
-        __S(33, __c1, 1),
-        __S(870, __c27, 6),
-        __S(871, __c27, 7),
-        __S(33, __c1, 1),
-        __S(872, __c27, 8),
-        __S(873, __c27, 9),
-        __S(874, __c27, 10),
-        __S(876, __c27, 12),
-        __S(1292, __c40, 12),
-        __S(1293, __c40, 13),
-        __S(873, __c27, 9),
-        __S(1294, __c40, 14),
-        __S(1295, __c40, 15),
-        __S(866, __c27, 2),
-        __S(877, __c27, 13),
-        __S(33, __c1, 1),
-        __S(878, __c27, 14),
-        __S(879, __c27, 15),
-        __S(1296, __c40, 16),
-        __S(1297, __c40, 17),
-        __S(866, __c27, 2),
-        __S(880, __c27, 16),
-        __S(1298, __c40, 18),
-        __S(33, __c1, 1),
-        __S(864, __c27, 0),
-        __S(33, __c1, 1),
-        __S(875, __c27, 11),
-      ]);
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          provider: S.String,
+          audience: S.optional(S.String),
+          roleArn: S.optional(S.String.pipe(T.Body("role_arn"))),
+          region: S.optional(S.String),
+          workloadIdentityProvider: S.optional(S.String.pipe(T.Body("workload_identity_provider"))),
+          serviceAccount: S.optional(S.String.pipe(T.Body("service_account"))),
+          scopes: S.optional(__S(320, __c10, 0)),
+          subject: S.optional(S.String),
+          targetUrl: S.optional(S.String.pipe(T.Body("target_url"))),
+          organizationId: S.optional(S.String.pipe(T.Body("organization_id"))),
+          federationRuleId: S.optional(S.String.pipe(T.Body("federation_rule_id"))),
+          serviceAccountId: S.optional(S.String.pipe(T.Body("service_account_id"))),
+          workspaceId: S.optional(S.String.pipe(T.Body("workspace_id"))),
+          identityProviderId: S.optional(S.String.pipe(T.Body("identity_provider_id"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutDispatchNamespaceScriptBindingFederatedCredential" });
     case 20:
-      return S.Array(__S(1299, __c40, 19));
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          audience: S.String,
+          alg: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PutDispatchNamespaceScriptBindingOidcToken" });
     case 21:
+      return S.Union([
+        __S(97, __c3, 1),
+        __S(1348, __c42, 4),
+        __S(736, __c23, 0),
+        __S(737, __c23, 1),
+        __S(97, __c3, 1),
+        __S(97, __c3, 1),
+        __S(1349, __c42, 5),
+        __S(738, __c23, 2),
+        __S(1352, __c42, 8),
+        __S(1353, __c42, 9),
+        __S(741, __c23, 5),
+        __S(1354, __c42, 10),
+        __S(97, __c3, 1),
+        __S(742, __c23, 6),
+        __S(743, __c23, 7),
+        __S(97, __c3, 1),
+        __S(744, __c23, 8),
+        __S(745, __c23, 9),
+        __S(746, __c23, 10),
+        __S(748, __c23, 12),
+        __S(1356, __c42, 12),
+        __S(1357, __c42, 13),
+        __S(160, __c5, 0),
+        __S(1358, __c42, 14),
+        __S(1359, __c42, 15),
+        __S(738, __c23, 2),
+        __S(749, __c23, 13),
+        __S(97, __c3, 1),
+        __S(750, __c23, 14),
+        __S(751, __c23, 15),
+        __S(1360, __c42, 16),
+        __S(1361, __c42, 17),
+        __S(738, __c23, 2),
+        __S(752, __c23, 16),
+        __S(1362, __c42, 18),
+        __S(97, __c3, 1),
+        __S(736, __c23, 0),
+        __S(97, __c3, 1),
+        __S(747, __c23, 11),
+        __S(1363, __c42, 19),
+        __S(1364, __c42, 20),
+      ]);
+    case 22:
+      return S.Array(__S(1365, __c42, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           className: S.String.pipe(T.Body("class_name")),
           name: S.optional(S.String),
-          images: S.optional(__S(480, __c15, 0).pipe(T.KeyDictionary({}))),
+          images: S.optional(__S(544, __c17, 0).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptContainer" });
-    case 22:
-      return S.Array(__S(1301, __c40, 21));
-    case 23:
+    case 24:
+      return S.Array(__S(1367, __c42, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           cpuMs: S.optional(S.Number.pipe(T.Body("cpu_ms"))),
           subrequests: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataLimits" });
-    case 24:
+    case 26:
       return S.suspend(() =>
         S.Struct({
-          deletedClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("deleted_classes"))),
-          newClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("new_classes"))),
-          newSqliteClasses: S.optional(__S(256, __c8, 0).pipe(T.Body("new_sqlite_classes"))),
+          deletedClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("deleted_classes"))),
+          newClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_classes"))),
+          newSqliteClasses: S.optional(__S(320, __c10, 0).pipe(T.Body("new_sqlite_classes"))),
           newTag: S.optional(S.String.pipe(T.Body("new_tag"))),
           oldTag: S.optional(S.String.pipe(T.Body("old_tag"))),
-          renamedClasses: S.optional(__S(1249, __c39, 1).pipe(T.Body("renamed_classes"))),
-          transferredClasses: S.optional(__S(1251, __c39, 3).pipe(T.Body("transferred_classes"))),
+          renamedClasses: S.optional(__S(801, __c25, 1).pipe(T.Body("renamed_classes"))),
+          transferredClasses: S.optional(__S(803, __c25, 3).pipe(T.Body("transferred_classes"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptSingleStepMigration" });
-    case 25:
-      return S.Union([__S(1304, __c40, 24), __S(1254, __c39, 6)]);
-    case 26:
+    case 27:
+      return S.Union([__S(1370, __c42, 26), __S(806, __c25, 6)]);
+    case 28:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           invocationLogs: S.Boolean.pipe(T.Body("invocation_logs")),
-          destinations: S.optional(__S(256, __c8, 0)),
+          destinations: S.optional(__S(320, __c10, 0)),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptObservabilityLogs" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          destinations: S.optional(__S(256, __c8, 0)),
+          destinations: S.optional(__S(320, __c10, 0)),
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
           persist: S.optional(S.Boolean),
           propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptObservabilityTraces" });
-    case 28:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           headSamplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("head_sampling_rate"))),
-          logs: S.optional(S.NullOr(__S(1306, __c40, 26))),
-          traces: S.optional(S.NullOr(__S(1307, __c40, 27))),
-          issues: S.optional(__S(736, __c23, 0)),
+          logs: S.optional(S.NullOr(__S(1372, __c42, 28))),
+          traces: S.optional(S.NullOr(__S(1373, __c42, 29))),
+          issues: S.optional(__S(672, __c21, 0)),
           redactQueryString: S.optional(S.Boolean.pipe(T.Body("redact_query_string"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataObservability" });
-    case 29:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementSmart" });
-    case 30:
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
           region: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedRegion" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           hostname: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedHostname" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           host: S.String,
           mode: S.String,
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedHost" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
-          target: __S(681, __c21, 9),
+          target: __S(649, __c20, 9),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptPlacementTargetedList" });
-    case 2:
+    case 4:
       return S.Union([
-        __S(1309, __c40, 29),
-        __S(677, __c21, 5),
-        __S(678, __c21, 6),
-        __S(679, __c21, 7),
-        __S(1310, __c40, 30),
-        __S(1311, __c40, 31),
-        __S(1312, __c41, 0),
-        __S(1313, __c41, 1),
+        __S(1375, __c42, 31),
+        __S(645, __c20, 5),
+        __S(646, __c20, 6),
+        __S(647, __c20, 7),
+        __S(1376, __c43, 0),
+        __S(1377, __c43, 1),
+        __S(1378, __c43, 2),
+        __S(1379, __c43, 3),
       ]);
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           service: S.String,
@@ -5427,27 +5721,27 @@ function __c41(j: number): any {
           namespace: S.optional(S.String),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptTailConsumer" });
-    case 4:
-      return S.Array(__S(1315, __c41, 3));
-    case 5:
+    case 6:
+      return S.Array(__S(1381, __c43, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           crossVersionCache: S.optional(S.Boolean.pipe(T.Body("cross_version_cache"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataCache" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
           maxDelay: S.optional(S.Number.pipe(T.Body("max_delay"))),
         }),
       ).annotate({ identifier: "CodeUpdateStrategy" });
-    case 7:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          cache: S.optional(__S(1317, __c41, 5)),
+          cache: S.optional(__S(1383, __c43, 7)),
           storage: S.optional(S.String),
           container: S.optional(S.String),
           state: S.optional(S.String),
@@ -5456,38 +5750,38 @@ function __c41(j: number): any {
           transferFrom: S.optional(S.String.pipe(T.Body("transfer_from"))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadataExport" });
-    case 8:
-      return S.Record(S.String, __S(1319, __c41, 7));
-    case 9:
+    case 10:
+      return S.Record(S.String, __S(1385, __c43, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          annotations: S.optional(__S(1280, __c40, 0)),
-          assets: S.optional(__S(1283, __c40, 3)),
-          bindings: S.optional(__S(1300, __c40, 20)),
+          annotations: S.optional(__S(1344, __c42, 0)),
+          assets: S.optional(__S(1347, __c42, 3)),
+          bindings: S.optional(__S(1366, __c42, 22)),
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
-          compatibilityFlags: S.optional(__S(256, __c8, 0).pipe(T.Body("compatibility_flags"))),
-          containers: S.optional(__S(1302, __c40, 22)),
+          compatibilityFlags: S.optional(__S(320, __c10, 0).pipe(T.Body("compatibility_flags"))),
+          containers: S.optional(__S(1368, __c42, 24)),
           keepAssets: S.optional(S.Boolean.pipe(T.Body("keep_assets"))),
-          keepBindings: S.optional(__S(256, __c8, 0).pipe(T.Body("keep_bindings"))),
-          limits: S.optional(__S(1303, __c40, 23)),
+          keepBindings: S.optional(__S(320, __c10, 0).pipe(T.Body("keep_bindings"))),
+          limits: S.optional(__S(1369, __c42, 25)),
           logpush: S.optional(S.Boolean),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
-          migrations: S.optional(__S(1305, __c40, 25)),
-          observability: S.optional(__S(1308, __c40, 28)),
-          placement: S.optional(__S(1314, __c41, 2)),
-          tags: S.optional(__S(256, __c8, 0)),
-          tailConsumers: S.optional(S.NullOr(__S(1316, __c41, 4)).pipe(T.Body("tail_consumers"))),
+          migrations: S.optional(__S(1371, __c42, 27)),
+          observability: S.optional(__S(1374, __c42, 30)),
+          placement: S.optional(__S(1380, __c43, 4)),
+          tags: S.optional(__S(320, __c10, 0)),
+          tailConsumers: S.optional(S.NullOr(__S(1382, __c43, 6)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          cacheOptions: S.optional(__S(1317, __c41, 5).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(__S(1383, __c43, 7).pipe(T.Body("cache_options"))),
           streamingTailConsumers: S.optional(
-            S.NullOr(__S(1316, __c41, 4)).pipe(T.Body("streaming_tail_consumers")),
+            S.NullOr(__S(1382, __c43, 6)).pipe(T.Body("streaming_tail_consumers")),
           ),
-          codeUpdateStrategy: S.optional(__S(1318, __c41, 6).pipe(T.Body("code_update_strategy"))),
-          exports: S.optional(__S(1320, __c41, 8).pipe(T.KeyDictionary({}))),
+          codeUpdateStrategy: S.optional(__S(1384, __c43, 8).pipe(T.Body("code_update_strategy"))),
+          exports: S.optional(__S(1386, __c43, 10).pipe(T.KeyDictionary({}))),
         }),
       ).annotate({ identifier: "PutDispatchNamespaceScriptMetadata" });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
@@ -5495,7 +5789,7 @@ function __c41(j: number): any {
           scriptName: S.String.pipe(T.Label("script_name")),
           bindingsInherit: S.optional(S.String.pipe(T.Query("bindings_inherit"))),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(1321, __c41, 9).pipe(
+          metadata: __S(1387, __c43, 11).pipe(
             T.KeyDictionary({
               abrLevel: "abr_level",
               allowedDestinationAddresses: "allowed_destination_addresses",
@@ -5612,19 +5906,19 @@ function __c41(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptRequest" });
-    case 11:
+      ).annotate({ identifier: "UpdateDispatchNamespaceScriptRequest" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(672, __c21, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(640, __c20, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(770, __c24, 2))),
-          handlers: S.optional(S.NullOr(__S(256, __c8, 0))),
+          exports: S.optional(S.NullOr(__S(962, __c30, 2))),
+          handlers: S.optional(S.NullOr(__S(320, __c10, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           id: S.optional(S.NullOr(S.String)),
@@ -5632,22 +5926,22 @@ function __c41(j: number): any {
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(772, __c24, 4)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(676, __c21, 4))),
-          placement: S.optional(S.NullOr(__S(781, __c24, 13))),
+          namedHandlers: S.optional(S.NullOr(__S(964, __c30, 4)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(644, __c20, 4))),
+          placement: S.optional(S.NullOr(__S(973, __c30, 13))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(256, __c8, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(783, __c24, 15)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(320, __c10, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(975, __c30, 15)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
           entryPoint: S.optional(S.NullOr(S.String).pipe(T.Body("entry_point"))),
           startupTimeMs: S.Number.pipe(T.Body("startup_time_ms")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptResponse" });
+      ).annotate({ identifier: "UpdateDispatchNamespaceScriptResponse" });
   }
 }
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5655,7 +5949,7 @@ function __c42(j: number): any {
           bodyPart: S.optional(S.String.pipe(T.Body("body_part"))),
           mainModule: S.optional(S.String.pipe(T.Body("main_module"))),
         }),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptContentRequestMetadata" });
+      ).annotate({ identifier: "UpdateDispatchNamespaceScriptContentRequestMetadata" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -5663,7 +5957,7 @@ function __c42(j: number): any {
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
           scriptName: S.String.pipe(T.Label("script_name")),
           files: S.optional(S.Unknown.pipe(T.FormDataFile())),
-          metadata: __S(1344, __c42, 0),
+          metadata: __S(1408, __c44, 0),
           cfworkerbodypart: S.optional(S.String.pipe(T.Header("CF-WORKER-BODY-PART"))),
           cfworkermainmodulepart: S.optional(S.String.pipe(T.Header("CF-WORKER-MAIN-MODULE-PART"))),
         })
@@ -5676,19 +5970,19 @@ function __c42(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptContentRequest" });
+      ).annotate({ identifier: "UpdateDispatchNamespaceScriptContentRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          cacheOptions: S.optional(S.NullOr(__S(672, __c21, 0)).pipe(T.Body("cache_options"))),
+          cacheOptions: S.optional(S.NullOr(__S(640, __c20, 0)).pipe(T.Body("cache_options"))),
           compatibilityDate: S.optional(S.NullOr(S.String).pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(
-            S.NullOr(__S(256, __c8, 0)).pipe(T.Body("compatibility_flags")),
+            S.NullOr(__S(320, __c10, 0)).pipe(T.Body("compatibility_flags")),
           ),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           etag: S.optional(S.NullOr(S.String)),
-          exports: S.optional(S.NullOr(__S(770, __c24, 2))),
-          handlers: S.optional(S.NullOr(__S(256, __c8, 0))),
+          exports: S.optional(S.NullOr(__S(962, __c30, 2))),
+          handlers: S.optional(S.NullOr(__S(320, __c10, 0))),
           hasAssets: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_assets"))),
           hasModules: S.optional(S.NullOr(S.Boolean).pipe(T.Body("has_modules"))),
           id: S.optional(S.NullOr(S.String)),
@@ -5696,20 +5990,20 @@ function __c42(j: number): any {
           logpush: S.optional(S.NullOr(S.Boolean)),
           migrationTag: S.optional(S.NullOr(S.String).pipe(T.Body("migration_tag"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          namedHandlers: S.optional(S.NullOr(__S(772, __c24, 4)).pipe(T.Body("named_handlers"))),
-          observability: S.optional(S.NullOr(__S(676, __c21, 4))),
-          placement: S.optional(S.NullOr(__S(781, __c24, 13))),
+          namedHandlers: S.optional(S.NullOr(__S(964, __c30, 4)).pipe(T.Body("named_handlers"))),
+          observability: S.optional(S.NullOr(__S(644, __c20, 4))),
+          placement: S.optional(S.NullOr(__S(973, __c30, 13))),
           placementMode: S.optional(S.NullOr(S.String).pipe(T.Body("placement_mode"))),
           placementStatus: S.optional(S.NullOr(S.String).pipe(T.Body("placement_status"))),
           tag: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(256, __c8, 0))),
-          tailConsumers: S.optional(S.NullOr(__S(783, __c24, 15)).pipe(T.Body("tail_consumers"))),
+          tags: S.optional(S.NullOr(__S(320, __c10, 0))),
+          tailConsumers: S.optional(S.NullOr(__S(975, __c30, 15)).pipe(T.Body("tail_consumers"))),
           usageModel: S.optional(S.NullOr(S.String).pipe(T.Body("usage_model"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptContentResponse" });
+      ).annotate({ identifier: "UpdateDispatchNamespaceScriptContentResponse" });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5723,8 +6017,8 @@ function __c43(j: number): any {
           algorithm: S.optional(S.Unknown),
           format: S.optional(S.String),
           keyBase64: S.optional(S.String.pipe(T.Body("key_base64"), T.SensitiveValue({}))),
-          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"))),
-          usages: S.optional(__S(32, __c1, 0)),
+          keyJwk: S.optional(S.Unknown.pipe(T.Body("key_jwk"), T.SensitiveValue({}))),
+          usages: S.optional(__S(96, __c3, 0)),
         })
           .pipe(
             T.Http({
@@ -5734,10 +6028,10 @@ function __c43(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptSecretRequest" });
+      ).annotate({ identifier: "UpdateDispatchNamespaceScriptSecretRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5745,7 +6039,7 @@ function __c44(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
           scriptName: S.String.pipe(T.Label("script_name")),
-          body: S.NullOr(__S(256, __c8, 0)).pipe(T.HttpBody()),
+          body: S.NullOr(__S(320, __c10, 0)).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -5755,28 +6049,7 @@ function __c44(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutDispatchNamespaceScriptTagRequest" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          dispatchNamespace: S.String.pipe(T.Label("dispatch_namespace")),
-          name: S.optional(S.String),
-          trustedWorkers: S.optional(S.Boolean.pipe(T.Body("trusted_workers"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateDispatchNamespaceRequest" });
+      ).annotate({ identifier: "UpdateDispatchNamespaceScriptTagRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

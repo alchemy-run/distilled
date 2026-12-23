@@ -189,7 +189,7 @@ export interface CreateOrTransferDomainRequest {
   /** Whether to create a DNS zone on Vercel. Set `true` if using Vercel nameservers. */
   zone?: boolean | undefined;
   /** The move-in token from Move Requested email. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** An object containing information of the domain creator, including the user's id, username, and email. */
 export type CreateOrTransferDomainResponseDomainCreator = ClaimDomainOwnershipResponseDomainCreator;
@@ -531,7 +531,7 @@ export interface UpdateDomainResponseBodyCase0 {
 }
 export interface UpdateDomainResponseBodyCase1 {
   moved: boolean;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type UpdateDomainResponseBodyCase2CustomNameserversList = Array<string>;
 export type UpdateDomainResponseBodyCase2EchMode = "auto" | "disabled" | "enabled";

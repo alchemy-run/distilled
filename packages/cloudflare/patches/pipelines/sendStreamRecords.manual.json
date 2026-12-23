@@ -140,13 +140,6 @@
           "com.cloudflare.protocols#verbatimPayload": {}
         }
       }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.pipelines#Pipelines/operations/-",
-      "value": {
-        "target": "com.cloudflare.pipelines#SendStreamRecords"
-      }
     }
   ]
 }

@@ -8,6 +8,8 @@ import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
   CloudflarePaginatedProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -228,47 +230,25 @@ export class ProjectNotFound
 }
 
 /** List of file content hashes to check for existence in the asset store. */
-export type AssetsCheckMissingRequestHashesList = Array<string>;
-export interface AssetsCheckMissingRequest {
+export type CheckAssetHashRequestHashes = Array<string>;
+export interface CheckAssetHashRequest {
   /** List of file content hashes to check for existence in the asset store. */
-  hashes: AssetsCheckMissingRequestHashesList;
+  hashes: CheckAssetHashRequestHashes;
 }
 /** List of file content hashes that are missing from the asset store and need to be uploaded. */
-export type AssetsCheckMissingResponseBodyList = Array<string>;
-export type AssetsCheckMissingResponse = AssetsCheckMissingResponseBodyList;
-/** List of file content hashes to register in the asset store. */
-export type AssetsUpsertHashesRequestHashesList = Array<string>;
-export interface AssetsUpsertHashesRequest {
-  /** List of file content hashes to register in the asset store. */
-  hashes: AssetsUpsertHashesRequestHashesList;
-}
-export interface PagesMessagesItemSource {
-  pointer?: string | null | undefined;
-}
-export interface PagesMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: PagesMessagesItemSource | null | undefined;
-}
-export type PagesMessages = Array<PagesMessagesItem>;
-export interface PagesApiResponseCommon {
-  errors: PagesMessages;
-  messages: PagesMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-}
+export type CheckAssetHashResponseResult = Array<string>;
+export type CheckAssetHashResponse = CheckAssetHashResponseResult;
 /** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
-export type PagesSourceConfigPathExcludesList = Array<string>;
+export type SourceConfigPathExcludes = Array<string>;
 /** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
-export type PagesSourceConfigPathIncludesList = Array<string>;
+export type SourceConfigPathIncludes = Array<string>;
 /** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-export type PagesSourceConfigPreviewBranchExcludesList = Array<string>;
+export type SourceConfigPreviewBranchExcludes = Array<string>;
 /** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-export type PagesSourceConfigPreviewBranchIncludesList = Array<string>;
+export type SourceConfigPreviewBranchIncludes = Array<string>;
 /** Controls whether commits to preview branches trigger a preview deployment. */
-export type PagesSourceConfigPreviewDeploymentSetting = "all" | "none" | "custom";
-export interface PagesSourceConfig {
+export type SourceConfigPreviewDeploymentSetting = "all" | "none" | "custom";
+export interface SourceConfig {
   /** Whether to enable automatic deployments when pushing to the source repository. When disabled, no deployments (production or preview) will be triggered automatically. */
   deploymentsEnabled: boolean;
   /** The owner of the repository. */
@@ -276,17 +256,17 @@ export interface PagesSourceConfig {
   /** The owner ID of the repository. */
   ownerId: string;
   /** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
-  pathExcludes: PagesSourceConfigPathExcludesList;
+  pathExcludes: SourceConfigPathExcludes;
   /** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
-  pathIncludes: PagesSourceConfigPathIncludesList;
+  pathIncludes: SourceConfigPathIncludes;
   /** Whether to enable PR comments. */
   prCommentsEnabled: boolean;
   /** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-  previewBranchExcludes: PagesSourceConfigPreviewBranchExcludesList;
+  previewBranchExcludes: SourceConfigPreviewBranchExcludes;
   /** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-  previewBranchIncludes: PagesSourceConfigPreviewBranchIncludesList;
+  previewBranchIncludes: SourceConfigPreviewBranchIncludes;
   /** Controls whether commits to preview branches trigger a preview deployment. */
-  previewDeploymentSetting: PagesSourceConfigPreviewDeploymentSetting | (string & {});
+  previewDeploymentSetting: SourceConfigPreviewDeploymentSetting | (string & {});
   /** The production branch of the repository. */
   productionBranch: string;
   /** Whether to trigger a production deployment on commits to the production branch. */
@@ -297,17 +277,18 @@ export interface PagesSourceConfig {
   repoName: string;
 }
 /** The source control management provider. */
-export type PagesSourceType = "github" | "gitlab";
+export type SourceType = "github" | "gitlab";
 export interface ConnectSourceRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
-  config: PagesSourceConfig;
-  type: PagesSourceType | (string & {});
+  config: SourceConfig;
+  /** The source control management provider. */
+  type: SourceType | (string & {});
 }
 /** Configs for the project build process. */
-export interface PagesBuildConfig {
+export interface BuildConfig {
   /** Enable build caching for the project. */
   buildCaching?: boolean | null | undefined;
   /** Command used to build project. */
@@ -329,9 +310,9 @@ export interface ConnectSourceResponseBuildImageAutoUpgrade {
   toVersion: number;
 }
 /** A list of alias URLs pointing to this deployment. */
-export type ConnectSourceResponseCanonicalDeploymentAliasesList = Array<string>;
+export type ConnectSourceResponseCanonicalDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export interface ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata {
+export interface ConnectSourceResponseCanonicalDeploymentTriggerMetadata {
   /** Where the trigger happened. */
   branch: string;
   /** Whether the deployment trigger commit was dirty. */
@@ -342,34 +323,34 @@ export interface ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetada
   commitMessage: string;
 }
 /** What caused the deployment. */
-export type ConnectSourceResponseCanonicalDeploymentDeploymentTriggerType =
+export type ConnectSourceResponseCanonicalDeploymentTriggerType =
   | "github:push"
   | "ad_hoc"
   | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface ConnectSourceResponseCanonicalDeploymentDeploymentTrigger {
+export interface ConnectSourceResponseCanonicalDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerType;
+  type: ConnectSourceResponseCanonicalDeploymentTriggerType;
 }
-export type PagesPlainTextEnvVarType = "plain_text";
+export type PlainTextEnvVarType = "plain_text";
 /** A plaintext environment variable. */
-export interface PagesPlainTextEnvVar {
-  type: PagesPlainTextEnvVarType;
+export interface PlainTextEnvVar {
+  type: PlainTextEnvVarType;
   /** Environment variable value. */
   value: string;
 }
-export type PagesSecretTextEnvVarType = "secret_text";
+export type SecretTextEnvVarType = "secret_text";
 /** An encrypted environment variable. */
-export interface PagesSecretTextEnvVar {
-  type: PagesSecretTextEnvVarType;
+export interface SecretTextEnvVar {
+  type: SecretTextEnvVarType;
   /** Secret value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
-export type PagesEnvVarsValue = PagesPlainTextEnvVar | PagesSecretTextEnvVar;
+export type EnvVar = PlainTextEnvVar | SecretTextEnvVar;
 /** Environment variables used for builds and Pages Functions. */
-export type PagesEnvVars = { [key: string]: PagesEnvVarsValue | null | undefined };
+export type EnvVars = { [key: string]: EnvVar | null | undefined };
 /** Type of deploy. */
 export type ConnectSourceResponseCanonicalDeploymentEnvironment = "preview" | "production";
 /** The current build stage. */
@@ -398,118 +379,125 @@ export type ConnectSourceResponseCanonicalDeploymentSkipReason =
   | "superseded_queued_build";
 /** Configs for the project source control. */
 export interface PagesSource {
-  config: PagesSourceConfig;
-  type: PagesSourceType;
+  config: SourceConfig;
+  /** The source control management provider. */
+  type: SourceType;
 }
 /** List of past stages. */
-export type ConnectSourceResponseCanonicalDeploymentStagesList = Array<PagesStage>;
+export type ConnectSourceResponseCanonicalDeploymentStages = Array<PagesStage>;
+/** Most recent production deployment of the project. */
 export interface ConnectSourceResponseCanonicalDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: ConnectSourceResponseCanonicalDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: ConnectSourceResponseCanonicalDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: ConnectSourceResponseCanonicalDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
+  deploymentTrigger: ConnectSourceResponseCanonicalDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
   /** Type of deploy. */
   environment: ConnectSourceResponseCanonicalDeploymentEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
   skipReason?: ConnectSourceResponseCanonicalDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: ConnectSourceResponseCanonicalDeploymentStagesList;
+  stages: ConnectSourceResponseCanonicalDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
 /** AI binding. */
-export interface PagesDeploymentConfigValuesAiBindingsValue {
+export interface DeploymentConfigValuesAiBinding {
   projectId: string;
 }
 /** Constellation bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesAiBindingsMap = {
-  [key: string]: PagesDeploymentConfigValuesAiBindingsValue | undefined;
+export type DeploymentConfigValuesAiBindings = {
+  [key: string]: DeploymentConfigValuesAiBinding | undefined;
 };
 /** Analytics Engine binding. */
-export interface PagesDeploymentConfigValuesAnalyticsEngineDatasetsValue {
+export interface DeploymentConfigValuesAnalyticsEngineDataset {
   /** Name of the dataset. */
   dataset: string;
 }
 /** Analytics Engine bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesAnalyticsEngineDatasetsMap = {
-  [key: string]: PagesDeploymentConfigValuesAnalyticsEngineDatasetsValue | undefined;
+export type DeploymentConfigValuesAnalyticsEngineDatasets = {
+  [key: string]: DeploymentConfigValuesAnalyticsEngineDataset | undefined;
 };
 /** Browser bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesBrowsersMap = { [key: string]: unknown | null | undefined };
+export type DeploymentConfigValuesBrowsers = { [key: string]: unknown | null | undefined };
 /** Compatibility flags used for Pages Functions. */
-export type PagesDeploymentConfigValuesCompatibilityFlagsList = Array<string>;
+export type DeploymentConfigValuesCompatibilityFlags = Array<string>;
 /** D1 databases used for Pages Functions. */
-export type PagesDeploymentConfigValuesD1DatabasesMap = { [key: string]: unknown | undefined };
+export type DeploymentConfigValuesD1Databases = { [key: string]: unknown | undefined };
 /** Durable Object binding. */
-export interface PagesDeploymentConfigValuesDurableObjectNamespacesValue {
+export interface DeploymentConfigValuesDurableObjectNamespace {
   /** ID of the Durable Object namespace. */
   namespaceId: string;
 }
 /** Durable Object namespaces used for Pages Functions. */
-export type PagesDeploymentConfigValuesDurableObjectNamespacesMap = {
-  [key: string]: PagesDeploymentConfigValuesDurableObjectNamespacesValue | undefined;
+export type DeploymentConfigValuesDurableObjectNamespaces = {
+  [key: string]: DeploymentConfigValuesDurableObjectNamespace | undefined;
 };
 export type UntypedBindingMap = { [key: string]: unknown | undefined };
 /** Hyperdrive binding. */
-export interface PagesDeploymentConfigValuesHyperdriveBindingsValue {
+export interface DeploymentConfigValuesHyperdriveBinding {
   id: string;
 }
 /** Hyperdrive bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesHyperdriveBindingsMap = {
-  [key: string]: PagesDeploymentConfigValuesHyperdriveBindingsValue | undefined;
+export type DeploymentConfigValuesHyperdriveBindings = {
+  [key: string]: DeploymentConfigValuesHyperdriveBinding | undefined;
 };
 /** KV namespaces used for Pages Functions. */
-export type PagesDeploymentConfigValuesKvNamespacesMap = { [key: string]: unknown | undefined };
+export type DeploymentConfigValuesKvNamespaces = { [key: string]: unknown | undefined };
 /** Limits for Pages Functions. */
-export interface PagesDeploymentConfigValuesLimits {
+export interface DeploymentConfigValuesLimits {
   /** CPU time limit in milliseconds. */
   cpuMs: number;
 }
 /** mTLS binding. */
-export interface PagesDeploymentConfigValuesMtlsCertificatesValue {
+export interface DeploymentConfigValuesMtlsCertificate {
   certificateId: string;
 }
 /** mTLS bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesMtlsCertificatesMap = {
-  [key: string]: PagesDeploymentConfigValuesMtlsCertificatesValue | undefined;
+export type DeploymentConfigValuesMtlsCertificates = {
+  [key: string]: DeploymentConfigValuesMtlsCertificate | undefined;
 };
 /** Placement setting used for Pages Functions. */
-export interface PagesDeploymentConfigValuesPlacement {
+export interface DeploymentConfigValuesPlacement {
   /** Placement mode. */
   mode: string;
 }
 /** Queue Producer binding. */
-export interface PagesDeploymentConfigValuesQueueProducersValue {
+export interface DeploymentConfigValuesQueueProducer {
   /** Name of the Queue. */
   name: string;
 }
 /** Queue Producer bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesQueueProducersMap = {
-  [key: string]: PagesDeploymentConfigValuesQueueProducersValue | undefined;
+export type DeploymentConfigValuesQueueProducers = {
+  [key: string]: DeploymentConfigValuesQueueProducer | undefined;
 };
 /** R2 buckets used for Pages Functions. */
-export type PagesDeploymentConfigValuesR2BucketsMap = { [key: string]: unknown | undefined };
+export type DeploymentConfigValuesR2Buckets = { [key: string]: unknown | undefined };
 /** Service binding. */
-export interface PagesDeploymentConfigValuesServicesValue {
+export interface DeploymentConfigValuesService {
   /** The entrypoint to bind to. */
   entrypoint?: string | null | undefined;
   /** The Service environment. */
@@ -518,95 +506,90 @@ export interface PagesDeploymentConfigValuesServicesValue {
   service: string;
 }
 /** Services used for Pages Functions. */
-export type PagesDeploymentConfigValuesServicesMap = {
-  [key: string]: PagesDeploymentConfigValuesServicesValue | undefined;
+export type DeploymentConfigValuesServices = {
+  [key: string]: DeploymentConfigValuesService | undefined;
 };
 /** The usage model for Pages Functions. */
-export type PagesDeploymentConfigValuesUsageModel = "standard" | "bundled" | "unbound";
+export type DeploymentConfigValuesUsageModel = "standard" | "bundled" | "unbound";
 /** Vectorize binding. */
-export interface PagesDeploymentConfigValuesVectorizeBindingsValue {
+export interface DeploymentConfigValuesVectorizeBinding {
   indexName: string;
 }
 /** Vectorize bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesVectorizeBindingsMap = {
-  [key: string]: PagesDeploymentConfigValuesVectorizeBindingsValue | undefined;
+export type DeploymentConfigValuesVectorizeBindings = {
+  [key: string]: DeploymentConfigValuesVectorizeBinding | undefined;
 };
-export interface PagesDeploymentConfigValues {
+export interface DeploymentConfigValues {
   /** Constellation bindings used for Pages Functions. */
-  aiBindings?: PagesDeploymentConfigValuesAiBindingsMap | null | undefined;
+  aiBindings?: DeploymentConfigValuesAiBindings | null | undefined;
   /** Whether to always use the latest compatibility date for Pages Functions. */
   alwaysUseLatestCompatibilityDate: boolean;
   /** Analytics Engine bindings used for Pages Functions. */
-  analyticsEngineDatasets?:
-    | PagesDeploymentConfigValuesAnalyticsEngineDatasetsMap
-    | null
-    | undefined;
+  analyticsEngineDatasets?: DeploymentConfigValuesAnalyticsEngineDatasets | null | undefined;
   /** Browser bindings used for Pages Functions. */
-  browsers?: PagesDeploymentConfigValuesBrowsersMap | null | undefined;
+  browsers?: DeploymentConfigValuesBrowsers | null | undefined;
   /** The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, this is the version the builds run on and `build_image_auto_upgrade` is set on the project. */
   buildImageMajorVersion: number;
   /** Compatibility date used for Pages Functions. */
   compatibilityDate: string;
   /** Compatibility flags used for Pages Functions. */
-  compatibilityFlags: PagesDeploymentConfigValuesCompatibilityFlagsList;
+  compatibilityFlags: DeploymentConfigValuesCompatibilityFlags;
   /** D1 databases used for Pages Functions. */
-  d1Databases?: PagesDeploymentConfigValuesD1DatabasesMap | null | undefined;
+  d1Databases?: DeploymentConfigValuesD1Databases | null | undefined;
   /** Durable Object namespaces used for Pages Functions. */
-  durableObjectNamespaces?:
-    | PagesDeploymentConfigValuesDurableObjectNamespacesMap
-    | null
-    | undefined;
+  durableObjectNamespaces?: DeploymentConfigValuesDurableObjectNamespaces | null | undefined;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Whether to fail open when the deployment config cannot be applied. */
   failOpen: boolean;
   /** Hyperdrive bindings used for Pages Functions. */
-  hyperdriveBindings?: PagesDeploymentConfigValuesHyperdriveBindingsMap | null | undefined;
+  hyperdriveBindings?: DeploymentConfigValuesHyperdriveBindings | null | undefined;
   /** KV namespaces used for Pages Functions. */
-  kvNamespaces?: PagesDeploymentConfigValuesKvNamespacesMap | null | undefined;
+  kvNamespaces?: DeploymentConfigValuesKvNamespaces | null | undefined;
   /** Limits for Pages Functions. */
-  limits?: PagesDeploymentConfigValuesLimits | null | undefined;
+  limits?: DeploymentConfigValuesLimits | null | undefined;
   /** mTLS bindings used for Pages Functions. */
-  mtlsCertificates?: PagesDeploymentConfigValuesMtlsCertificatesMap | null | undefined;
+  mtlsCertificates?: DeploymentConfigValuesMtlsCertificates | null | undefined;
   /** Placement setting used for Pages Functions. */
-  placement?: PagesDeploymentConfigValuesPlacement | null | undefined;
+  placement?: DeploymentConfigValuesPlacement | null | undefined;
   /** Queue Producer bindings used for Pages Functions. */
-  queueProducers?: PagesDeploymentConfigValuesQueueProducersMap | null | undefined;
+  queueProducers?: DeploymentConfigValuesQueueProducers | null | undefined;
   /** R2 buckets used for Pages Functions. */
-  r2Buckets?: PagesDeploymentConfigValuesR2BucketsMap | null | undefined;
+  r2Buckets?: DeploymentConfigValuesR2Buckets | null | undefined;
   /** Services used for Pages Functions. */
-  services?: PagesDeploymentConfigValuesServicesMap | null | undefined;
+  services?: DeploymentConfigValuesServices | null | undefined;
   /** The usage model for Pages Functions. */
-  usageModel: PagesDeploymentConfigValuesUsageModel;
+  usageModel: DeploymentConfigValuesUsageModel;
   /** Vectorize bindings used for Pages Functions. */
-  vectorizeBindings?: PagesDeploymentConfigValuesVectorizeBindingsMap | null | undefined;
+  vectorizeBindings?: DeploymentConfigValuesVectorizeBindings | null | undefined;
   /** Hash of the Wrangler configuration used for the deployment. */
   wranglerConfigHash?: string | null | undefined;
 }
 /** Configs for deployments in a project. */
-export interface ConnectSourceResponseDeploymentConfigs {
+export interface ProjectDeploymentConfigs {
   /** Configs for preview deploys. */
-  preview: PagesDeploymentConfigValues;
+  preview: DeploymentConfigValues;
   /** Configs for production deploys. */
-  production: PagesDeploymentConfigValues;
+  production: DeploymentConfigValues;
 }
 /** A list of associated custom domains for the project. */
-export type ConnectSourceResponseDomainsList = Array<string>;
+export type ConnectSourceResponseDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
-export type ConnectSourceResponseLatestDeploymentAliasesList = Array<string>;
+export type ConnectSourceResponseLatestDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type ConnectSourceResponseLatestDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type ConnectSourceResponseLatestDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type ConnectSourceResponseLatestDeploymentDeploymentTriggerType =
+export type ConnectSourceResponseLatestDeploymentTriggerType =
   | "github:push"
   | "ad_hoc"
   | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface ConnectSourceResponseLatestDeploymentDeploymentTrigger {
+export interface ConnectSourceResponseLatestDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: ConnectSourceResponseLatestDeploymentDeploymentTriggerType;
+  type: ConnectSourceResponseLatestDeploymentTriggerType;
 }
 /** Type of deploy. */
 export type ConnectSourceResponseLatestDeploymentEnvironment = "preview" | "production";
@@ -620,58 +603,68 @@ export type ConnectSourceResponseLatestDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type ConnectSourceResponseLatestDeploymentStagesList = Array<PagesStage>;
+export type ConnectSourceResponseLatestDeploymentStages = Array<PagesStage>;
+/** Most recent deployment of the project. */
 export interface ConnectSourceResponseLatestDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: ConnectSourceResponseLatestDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: ConnectSourceResponseLatestDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: ConnectSourceResponseLatestDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
+  deploymentTrigger: ConnectSourceResponseLatestDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
   /** Type of deploy. */
   environment: ConnectSourceResponseLatestDeploymentEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
   skipReason?: ConnectSourceResponseLatestDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: ConnectSourceResponseLatestDeploymentStagesList;
+  stages: ConnectSourceResponseLatestDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
 export interface ConnectSourceResponse {
-  buildConfig?: PagesBuildConfig | null | undefined;
+  /** Configs for the project build process. */
+  buildConfig?: BuildConfig | null | undefined;
   /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
   buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
+  /** Most recent production deployment of the project. */
   canonicalDeployment: ConnectSourceResponseCanonicalDeployment;
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
-  domains?: ConnectSourceResponseDomainsList | null | undefined;
+  domains?: ConnectSourceResponseDomains | null | undefined;
   /** Framework the project is using. */
   framework: string;
   /** Version of the framework the project is using. */
   frameworkVersion: string;
   /** ID of the project. */
   id: string;
+  /** Most recent deployment of the project. */
   latestDeployment: ConnectSourceResponseLatestDeployment;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   name: string;
   /** Name of the preview script. */
   previewScriptName: string;
@@ -679,397 +672,14 @@ export interface ConnectSourceResponse {
   productionBranch: string;
   /** Name of the production script. */
   productionScriptName: string;
-  source?: PagesSource | null | undefined;
-  /** The Cloudflare subdomain associated with the project. */
-  subdomain?: string | null | undefined;
-  /** Whether the project uses functions. */
-  usesFunctions: boolean | null;
-}
-/** Configs for the project build process. */
-export interface CreateProjectRequestBuildConfig {
-  /** Enable build caching for the project. */
-  buildCaching?: boolean | undefined;
-  /** Command used to build project. */
-  buildCommand?: string | undefined;
-  /** Output directory of the build. */
-  destinationDir?: string | undefined;
-  /** Directory to run the command. */
-  rootDir?: string | undefined;
-  /** The classifying tag for analytics. */
-  webAnalyticsTag?: string | null | undefined;
-  /** The auth token for analytics. */
-  webAnalyticsToken?: string | null | undefined;
-}
-/** AI binding. */
-export type PagesDeploymentConfigValuesRequestAiBindingsValue =
-  PagesDeploymentConfigValuesAiBindingsValue;
-/** Constellation bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestAiBindingsMap = {
-  [key: string]: PagesDeploymentConfigValuesAiBindingsValue | null | undefined;
-};
-/** Analytics Engine binding. */
-export type PagesDeploymentConfigValuesRequestAnalyticsEngineDatasetsValue =
-  PagesDeploymentConfigValuesAnalyticsEngineDatasetsValue;
-/** Analytics Engine bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestAnalyticsEngineDatasetsMap = {
-  [key: string]: PagesDeploymentConfigValuesAnalyticsEngineDatasetsValue | null | undefined;
-};
-/** Browser bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestBrowsersMap = {
-  [key: string]: unknown | null | undefined;
-};
-/** Compatibility flags used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestCompatibilityFlagsList = Array<string>;
-/** D1 databases used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestD1DatabasesMap = {
-  [key: string]: unknown | null | undefined;
-};
-/** Durable Object binding. */
-export type PagesDeploymentConfigValuesRequestDurableObjectNamespacesValue =
-  PagesDeploymentConfigValuesDurableObjectNamespacesValue;
-/** Durable Object namespaces used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestDurableObjectNamespacesMap = {
-  [key: string]: PagesDeploymentConfigValuesDurableObjectNamespacesValue | null | undefined;
-};
-/** Hyperdrive binding. */
-export type PagesDeploymentConfigValuesRequestHyperdriveBindingsValue =
-  PagesDeploymentConfigValuesHyperdriveBindingsValue;
-/** Hyperdrive bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestHyperdriveBindingsMap = {
-  [key: string]: PagesDeploymentConfigValuesHyperdriveBindingsValue | null | undefined;
-};
-/** KV namespaces used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestKvNamespacesMap = {
-  [key: string]: unknown | null | undefined;
-};
-/** Limits for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestLimits = PagesDeploymentConfigValuesLimits;
-/** mTLS binding. */
-export type PagesDeploymentConfigValuesRequestMtlsCertificatesValue =
-  PagesDeploymentConfigValuesMtlsCertificatesValue;
-/** mTLS bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestMtlsCertificatesMap = {
-  [key: string]: PagesDeploymentConfigValuesMtlsCertificatesValue | null | undefined;
-};
-/** Placement setting used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestPlacement = PagesDeploymentConfigValuesPlacement;
-/** Queue Producer binding. */
-export type PagesDeploymentConfigValuesRequestQueueProducersValue =
-  PagesDeploymentConfigValuesQueueProducersValue;
-/** Queue Producer bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestQueueProducersMap = {
-  [key: string]: PagesDeploymentConfigValuesQueueProducersValue | null | undefined;
-};
-/** R2 buckets used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestR2BucketsMap = {
-  [key: string]: unknown | null | undefined;
-};
-/** Service binding. */
-export interface PagesDeploymentConfigValuesRequestServicesValue {
-  /** The entrypoint to bind to. */
-  entrypoint?: string | null | undefined;
-  /** The Service environment. */
-  environment?: string | undefined;
-  /** The Service name. */
-  service: string;
-}
-/** Services used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestServicesMap = {
-  [key: string]: PagesDeploymentConfigValuesRequestServicesValue | null | undefined;
-};
-/** The usage model for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestUsageModel = "standard" | "bundled" | "unbound";
-/** Vectorize binding. */
-export type PagesDeploymentConfigValuesRequestVectorizeBindingsValue =
-  PagesDeploymentConfigValuesVectorizeBindingsValue;
-/** Vectorize bindings used for Pages Functions. */
-export type PagesDeploymentConfigValuesRequestVectorizeBindingsMap = {
-  [key: string]: PagesDeploymentConfigValuesVectorizeBindingsValue | null | undefined;
-};
-export interface PagesDeploymentConfigValuesRequest {
-  /** Constellation bindings used for Pages Functions. */
-  aiBindings?: PagesDeploymentConfigValuesRequestAiBindingsMap | undefined;
-  /** Whether to always use the latest compatibility date for Pages Functions. */
-  alwaysUseLatestCompatibilityDate?: boolean | undefined;
-  /** Analytics Engine bindings used for Pages Functions. */
-  analyticsEngineDatasets?:
-    | PagesDeploymentConfigValuesRequestAnalyticsEngineDatasetsMap
-    | undefined;
-  /** Browser bindings used for Pages Functions. */
-  browsers?: PagesDeploymentConfigValuesRequestBrowsersMap | undefined;
-  /** The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, a request that sets version 1 is rejected. */
-  buildImageMajorVersion?: number | undefined;
-  /** Compatibility date used for Pages Functions. */
-  compatibilityDate?: string | undefined;
-  /** Compatibility flags used for Pages Functions. */
-  compatibilityFlags?: PagesDeploymentConfigValuesRequestCompatibilityFlagsList | undefined;
-  /** D1 databases used for Pages Functions. */
-  d1Databases?: PagesDeploymentConfigValuesRequestD1DatabasesMap | undefined;
-  /** Durable Object namespaces used for Pages Functions. */
-  durableObjectNamespaces?:
-    | PagesDeploymentConfigValuesRequestDurableObjectNamespacesMap
-    | undefined;
-  /** Environment variables used for builds and Pages Functions. */
-  envVars?: UntypedBindingMap | undefined;
-  /** Whether to fail open when the deployment config cannot be applied. */
-  failOpen?: boolean | undefined;
-  /** Hyperdrive bindings used for Pages Functions. */
-  hyperdriveBindings?: PagesDeploymentConfigValuesRequestHyperdriveBindingsMap | undefined;
-  /** KV namespaces used for Pages Functions. */
-  kvNamespaces?: PagesDeploymentConfigValuesRequestKvNamespacesMap | undefined;
-  /** Limits for Pages Functions. */
-  limits?: PagesDeploymentConfigValuesLimits | undefined;
-  /** mTLS bindings used for Pages Functions. */
-  mtlsCertificates?: PagesDeploymentConfigValuesRequestMtlsCertificatesMap | undefined;
-  /** Placement setting used for Pages Functions. */
-  placement?: PagesDeploymentConfigValuesPlacement | undefined;
-  /** Queue Producer bindings used for Pages Functions. */
-  queueProducers?: PagesDeploymentConfigValuesRequestQueueProducersMap | undefined;
-  /** R2 buckets used for Pages Functions. */
-  r2Buckets?: PagesDeploymentConfigValuesRequestR2BucketsMap | undefined;
-  /** Services used for Pages Functions. */
-  services?: PagesDeploymentConfigValuesRequestServicesMap | undefined;
-  /** The usage model for Pages Functions. */
-  usageModel?: PagesDeploymentConfigValuesRequestUsageModel | (string & {}) | undefined;
-  /** Vectorize bindings used for Pages Functions. */
-  vectorizeBindings?: PagesDeploymentConfigValuesRequestVectorizeBindingsMap | undefined;
-  /** Hash of the Wrangler configuration used for the deployment. */
-  wranglerConfigHash?: string | undefined;
-}
-/** Configs for deployments in a project. */
-export interface CreateProjectRequestDeploymentConfigs {
-  /** Configs for preview deploys. */
-  preview?: PagesDeploymentConfigValuesRequest | undefined;
-  /** Configs for production deploys. */
-  production?: PagesDeploymentConfigValuesRequest | undefined;
-}
-/** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
-export type CreateProjectRequestSourceConfigPathExcludesList = Array<string>;
-/** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
-export type CreateProjectRequestSourceConfigPathIncludesList = Array<string>;
-/** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-export type CreateProjectRequestSourceConfigPreviewBranchExcludesList = Array<string>;
-/** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-export type CreateProjectRequestSourceConfigPreviewBranchIncludesList = Array<string>;
-/** Controls whether commits to preview branches trigger a preview deployment. */
-export type CreateProjectRequestSourceConfigPreviewDeploymentSetting = "all" | "none" | "custom";
-export interface CreateProjectRequestSourceConfig {
-  /** Whether to enable automatic deployments when pushing to the source repository. When disabled, no deployments (production or preview) will be triggered automatically. */
-  deploymentsEnabled?: boolean | undefined;
-  /** The owner of the repository. */
-  owner?: string | undefined;
-  /** The owner ID of the repository. */
-  ownerId?: string | undefined;
-  /** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
-  pathExcludes?: CreateProjectRequestSourceConfigPathExcludesList | undefined;
-  /** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
-  pathIncludes?: CreateProjectRequestSourceConfigPathIncludesList | undefined;
-  /** Whether to enable PR comments. */
-  prCommentsEnabled?: boolean | undefined;
-  /** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-  previewBranchExcludes?: CreateProjectRequestSourceConfigPreviewBranchExcludesList | undefined;
-  /** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-  previewBranchIncludes?: CreateProjectRequestSourceConfigPreviewBranchIncludesList | undefined;
-  /** Controls whether commits to preview branches trigger a preview deployment. */
-  previewDeploymentSetting?:
-    | CreateProjectRequestSourceConfigPreviewDeploymentSetting
-    | (string & {})
-    | undefined;
-  /** The production branch of the repository. */
-  productionBranch?: string | undefined;
-  /** Whether to trigger a production deployment on commits to the production branch. */
-  productionDeploymentsEnabled?: boolean | undefined;
-  /** The ID of the repository. */
-  repoId?: string | undefined;
-  /** The name of the repository. */
-  repoName?: string | undefined;
-}
-/** The source control management provider. */
-export type CreateProjectRequestSourceType = "github" | "gitlab";
-/** Configs for the project source control. */
-export interface CreateProjectRequestSource {
-  config: CreateProjectRequestSourceConfig;
-  /** The source control management provider. */
-  type: CreateProjectRequestSourceType | (string & {});
-}
-export interface CreateProjectRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Configs for the project build process. */
-  buildConfig?: CreateProjectRequestBuildConfig | undefined;
-  /** Configs for deployments in a project. */
-  deploymentConfigs?: CreateProjectRequestDeploymentConfigs | undefined;
-  /** Name for the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
-  name: string;
-  /** Production branch of the project. Used to identify production deployments. */
-  productionBranch: string;
   /** Configs for the project source control. */
-  source?: CreateProjectRequestSource | undefined;
-}
-/** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
-export type CreateProjectResponseBuildImageAutoUpgrade = ConnectSourceResponseBuildImageAutoUpgrade;
-/** A list of alias URLs pointing to this deployment. */
-export type CreateProjectResponseCanonicalDeploymentAliasesList = Array<string>;
-/** Additional info about the trigger. */
-export type CreateProjectResponseCanonicalDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-/** What caused the deployment. */
-export type CreateProjectResponseCanonicalDeploymentDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
-/** Info about what caused the deployment. */
-export interface CreateProjectResponseCanonicalDeploymentDeploymentTrigger {
-  /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-  /** What caused the deployment. */
-  type: CreateProjectResponseCanonicalDeploymentDeploymentTriggerType;
-}
-/** Type of deploy. */
-export type CreateProjectResponseCanonicalDeploymentEnvironment = "preview" | "production";
-/** Why the deployment was skipped. */
-export type CreateProjectResponseCanonicalDeploymentSkipReason =
-  | "commit_message"
-  | "preview_deployments_disabled"
-  | "production_deployments_disabled"
-  | "path_config"
-  | "branch_config"
-  | "pages_to_workers_conversion"
-  | "superseded_queued_build";
-/** List of past stages. */
-export type CreateProjectResponseCanonicalDeploymentStagesList = Array<PagesStage>;
-export interface CreateProjectResponseCanonicalDeployment {
-  /** A list of alias URLs pointing to this deployment. */
-  aliases: CreateProjectResponseCanonicalDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
-  /** When the deployment was created. */
-  createdOn: string;
-  /** Info about what caused the deployment. */
-  deploymentTrigger: CreateProjectResponseCanonicalDeploymentDeploymentTrigger;
-  envVars: UntypedBindingMap | null;
-  /** Type of deploy. */
-  environment: CreateProjectResponseCanonicalDeploymentEnvironment;
-  /** Id of the deployment. */
-  id: string;
-  /** Whether the deployment was skipped. */
-  isSkipped: boolean;
-  latestStage: PagesStage;
-  /** When the deployment was last modified. */
-  modifiedOn: string;
-  /** Id of the project. */
-  projectId: string;
-  projectName: string;
-  /** Short Id (8 character) of the deployment. */
-  shortId: string;
-  /** Why the deployment was skipped. */
-  skipReason?: CreateProjectResponseCanonicalDeploymentSkipReason | null | undefined;
-  source: PagesSource;
-  /** List of past stages. */
-  stages: CreateProjectResponseCanonicalDeploymentStagesList;
-  /** The live URL to view this deployment. */
-  url: string;
-  /** Whether the deployment uses functions. */
-  usesFunctions?: boolean | null | undefined;
-}
-/** Configs for deployments in a project. */
-export type CreateProjectResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
-/** A list of associated custom domains for the project. */
-export type CreateProjectResponseDomainsList = Array<string>;
-/** A list of alias URLs pointing to this deployment. */
-export type CreateProjectResponseLatestDeploymentAliasesList = Array<string>;
-/** Additional info about the trigger. */
-export type CreateProjectResponseLatestDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-/** What caused the deployment. */
-export type CreateProjectResponseLatestDeploymentDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
-/** Info about what caused the deployment. */
-export interface CreateProjectResponseLatestDeploymentDeploymentTrigger {
-  /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-  /** What caused the deployment. */
-  type: CreateProjectResponseLatestDeploymentDeploymentTriggerType;
-}
-/** Type of deploy. */
-export type CreateProjectResponseLatestDeploymentEnvironment = "preview" | "production";
-/** Why the deployment was skipped. */
-export type CreateProjectResponseLatestDeploymentSkipReason =
-  | "commit_message"
-  | "preview_deployments_disabled"
-  | "production_deployments_disabled"
-  | "path_config"
-  | "branch_config"
-  | "pages_to_workers_conversion"
-  | "superseded_queued_build";
-/** List of past stages. */
-export type CreateProjectResponseLatestDeploymentStagesList = Array<PagesStage>;
-export interface CreateProjectResponseLatestDeployment {
-  /** A list of alias URLs pointing to this deployment. */
-  aliases: CreateProjectResponseLatestDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
-  /** When the deployment was created. */
-  createdOn: string;
-  /** Info about what caused the deployment. */
-  deploymentTrigger: CreateProjectResponseLatestDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
-  /** Type of deploy. */
-  environment: CreateProjectResponseLatestDeploymentEnvironment;
-  /** Id of the deployment. */
-  id: string;
-  /** Whether the deployment was skipped. */
-  isSkipped: boolean;
-  latestStage: PagesStage;
-  /** When the deployment was last modified. */
-  modifiedOn: string;
-  /** Id of the project. */
-  projectId: string;
-  projectName: string;
-  /** Short Id (8 character) of the deployment. */
-  shortId: string;
-  /** Why the deployment was skipped. */
-  skipReason?: CreateProjectResponseLatestDeploymentSkipReason | null | undefined;
-  source: PagesSource;
-  /** List of past stages. */
-  stages: CreateProjectResponseLatestDeploymentStagesList;
-  /** The live URL to view this deployment. */
-  url: string;
-  /** Whether the deployment uses functions. */
-  usesFunctions?: boolean | null | undefined;
-}
-export interface CreateProjectResponse {
-  buildConfig?: PagesBuildConfig | null | undefined;
-  /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
-  buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
-  canonicalDeployment: CreateProjectResponseCanonicalDeployment;
-  /** When the project was created. */
-  createdOn: string;
-  /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
-  /** A list of associated custom domains for the project. */
-  domains?: CreateProjectResponseDomainsList | null | undefined;
-  /** Framework the project is using. */
-  framework: string;
-  /** Version of the framework the project is using. */
-  frameworkVersion: string;
-  /** ID of the project. */
-  id: string;
-  latestDeployment: CreateProjectResponseLatestDeployment;
-  name: string;
-  /** Name of the preview script. */
-  previewScriptName: string;
-  /** Production branch of the project. Used to identify production deployments. */
-  productionBranch: string;
-  /** Name of the production script. */
-  productionScriptName: string;
   source?: PagesSource | null | undefined;
   /** The Cloudflare subdomain associated with the project. */
   subdomain?: string | null | undefined;
   /** Whether the project uses functions. */
   usesFunctions: boolean | null;
 }
-export interface CreateProjectDeploymentRequest {
+export interface CreateDeploymentRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1102,26 +712,26 @@ export interface CreateProjectDeploymentRequest {
   wranglerConfigHash?: string | undefined;
 }
 /** A list of alias URLs pointing to this deployment. */
-export type CreateProjectDeploymentResponseAliasesList = Array<string>;
+export type CreateDeploymentResponseAliases = Array<string>;
 /** Additional info about the trigger. */
-export type CreateProjectDeploymentResponseDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type CreateDeploymentResponseDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type CreateProjectDeploymentResponseDeploymentTriggerType =
+export type CreateDeploymentResponseDeploymentTriggerType =
   | "github:push"
   | "ad_hoc"
   | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface CreateProjectDeploymentResponseDeploymentTrigger {
+export interface CreateDeploymentResponseDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: CreateProjectDeploymentResponseDeploymentTriggerType;
+  type: CreateDeploymentResponseDeploymentTriggerType;
 }
 /** Type of deploy. */
-export type CreateProjectDeploymentResponseEnvironment = "preview" | "production";
+export type CreateDeploymentResponseEnvironment = "preview" | "production";
 /** Why the deployment was skipped. */
-export type CreateProjectDeploymentResponseSkipReason =
+export type CreateDeploymentResponseSkipReason =
   | "commit_message"
   | "preview_deployments_disabled"
   | "production_deployments_disabled"
@@ -1130,97 +740,49 @@ export type CreateProjectDeploymentResponseSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type CreateProjectDeploymentResponseStagesList = Array<PagesStage>;
-export interface CreateProjectDeploymentResponse {
+export type CreateDeploymentResponseStages = Array<PagesStage>;
+export interface CreateDeploymentResponse {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: CreateProjectDeploymentResponseAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: CreateDeploymentResponseAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: CreateProjectDeploymentResponseDeploymentTrigger;
+  deploymentTrigger: CreateDeploymentResponseDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Type of deploy. */
-  environment: CreateProjectDeploymentResponseEnvironment;
+  environment: CreateDeploymentResponseEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
-  skipReason?: CreateProjectDeploymentResponseSkipReason | null | undefined;
+  skipReason?: CreateDeploymentResponseSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: CreateProjectDeploymentResponseStagesList;
+  stages: CreateDeploymentResponseStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-export interface CreateProjectDomainRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
-  projectName: string;
-  name: string;
-}
-export type CreateProjectDomainResponseCertificateAuthority = "google" | "lets_encrypt";
-export type CreateProjectDomainResponseStatus =
-  | "initializing"
-  | "pending"
-  | "active"
-  | "deactivated"
-  | "blocked"
-  | "error";
-export type CreateProjectDomainResponseValidationDataMethod = "http" | "txt";
-export type CreateProjectDomainResponseValidationDataStatus =
-  | "initializing"
-  | "pending"
-  | "active"
-  | "deactivated"
-  | "error";
-export interface CreateProjectDomainResponseValidationData {
-  errorMessage?: string | null | undefined;
-  method: CreateProjectDomainResponseValidationDataMethod;
-  status: CreateProjectDomainResponseValidationDataStatus;
-  txtName?: string | null | undefined;
-  txtValue?: string | null | undefined;
-}
-export type CreateProjectDomainResponseVerificationDataStatus =
-  | "pending"
-  | "active"
-  | "deactivated"
-  | "blocked"
-  | "error";
-export interface CreateProjectDomainResponseVerificationData {
-  errorMessage?: string | null | undefined;
-  status: CreateProjectDomainResponseVerificationDataStatus;
-}
-export interface CreateProjectDomainResponse {
-  certificateAuthority: CreateProjectDomainResponseCertificateAuthority;
-  createdOn: string;
-  domainId: string;
-  id: string;
-  name: string;
-  status: CreateProjectDomainResponseStatus;
-  validationData: CreateProjectDomainResponseValidationData;
-  verificationData: CreateProjectDomainResponseVerificationData;
-  zoneTag: string;
-}
-export type CreateProjectsDeploymentsTailRequestFiltersItemMap = {
-  [key: string]: unknown | undefined;
-};
+export type CreateDeploymentTailRequestFilter = { [key: string]: unknown | undefined };
 /** Filters to apply to the tail session. */
-export type CreateProjectsDeploymentsTailRequestFiltersList =
-  Array<CreateProjectsDeploymentsTailRequestFiltersItemMap>;
-export interface CreateProjectsDeploymentsTailRequest {
+export type CreateDeploymentTailRequestFilters = Array<CreateDeploymentTailRequestFilter>;
+export interface CreateDeploymentTailRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1228,22 +790,454 @@ export interface CreateProjectsDeploymentsTailRequest {
   /** UUID of the Pages deployment, as returned by deployment list or create operations. */
   deploymentId: string;
   /** Filters to apply to the tail session. */
-  filters?: CreateProjectsDeploymentsTailRequestFiltersList | undefined;
+  filters?: CreateDeploymentTailRequestFilters | undefined;
 }
-export interface CreateProjectsDeploymentsTailResponse {
+export interface CreateDeploymentTailResponse {
   /** Identifier of the tail session. */
   id: string;
   /** Optional WebSocket URL to connect to for receiving tail events, when returned by the tail service. */
   url?: string | null | undefined;
 }
-export interface DeleteProjectRequest {
+export interface CreateDomainRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
+  /** Fully qualified domain name for the Pages project, such as `example.com`. */
+  name: string;
 }
-export type DeleteProjectResponse = unknown | null;
-export interface DeleteProjectDeploymentRequest {
+export type CreateDomainResponseCertificateAuthority = "google" | "lets_encrypt";
+export type CreateDomainResponseStatus =
+  | "initializing"
+  | "pending"
+  | "active"
+  | "deactivated"
+  | "blocked"
+  | "error";
+export type CreateDomainResponseValidationDataMethod = "http" | "txt";
+export type CreateDomainResponseValidationDataStatus =
+  | "initializing"
+  | "pending"
+  | "active"
+  | "deactivated"
+  | "error";
+export interface CreateDomainResponseValidationData {
+  errorMessage?: string | null | undefined;
+  method: CreateDomainResponseValidationDataMethod;
+  status: CreateDomainResponseValidationDataStatus;
+  txtName?: string | null | undefined;
+  txtValue?: string | null | undefined;
+}
+export type CreateDomainResponseVerificationDataStatus =
+  | "pending"
+  | "active"
+  | "deactivated"
+  | "blocked"
+  | "error";
+export interface CreateDomainResponseVerificationData {
+  errorMessage?: string | null | undefined;
+  status: CreateDomainResponseVerificationDataStatus;
+}
+export interface CreateDomainResponse {
+  certificateAuthority: CreateDomainResponseCertificateAuthority;
+  createdOn: string;
+  domainId: string;
+  id: string;
+  /** Fully qualified domain name for the Pages project, such as `example.com`. */
+  name: string;
+  status: CreateDomainResponseStatus;
+  validationData: CreateDomainResponseValidationData;
+  verificationData: CreateDomainResponseVerificationData;
+  zoneTag: string;
+}
+/** Configs for the project build process. */
+export interface CreatePageRequestBuildConfig {
+  /** Enable build caching for the project. */
+  buildCaching?: boolean | undefined;
+  /** Command used to build project. */
+  buildCommand?: string | undefined;
+  /** Output directory of the build. */
+  destinationDir?: string | undefined;
+  /** Directory to run the command. */
+  rootDir?: string | undefined;
+  /** The classifying tag for analytics. */
+  webAnalyticsTag?: string | null | undefined;
+  /** The auth token for analytics. */
+  webAnalyticsToken?: string | null | undefined;
+}
+/** AI binding. */
+export type DeploymentConfigValuesRequestAiBinding = DeploymentConfigValuesAiBinding;
+/** Constellation bindings used for Pages Functions. */
+export type DeploymentConfigValuesRequestAiBindings = {
+  [key: string]: DeploymentConfigValuesAiBinding | null | undefined;
+};
+/** Analytics Engine binding. */
+export type DeploymentConfigValuesRequestAnalyticsEngineDataset =
+  DeploymentConfigValuesAnalyticsEngineDataset;
+/** Analytics Engine bindings used for Pages Functions. */
+export type DeploymentConfigValuesRequestAnalyticsEngineDatasets = {
+  [key: string]: DeploymentConfigValuesAnalyticsEngineDataset | null | undefined;
+};
+/** Browser bindings used for Pages Functions. */
+export type DeploymentConfigValuesRequestBrowsers = { [key: string]: unknown | null | undefined };
+/** Compatibility flags used for Pages Functions. */
+export type DeploymentConfigValuesRequestCompatibilityFlags = Array<string>;
+/** D1 databases used for Pages Functions. */
+export type DeploymentConfigValuesRequestD1Databases = {
+  [key: string]: unknown | null | undefined;
+};
+/** Durable Object binding. */
+export type DeploymentConfigValuesRequestDurableObjectNamespace =
+  DeploymentConfigValuesDurableObjectNamespace;
+/** Durable Object namespaces used for Pages Functions. */
+export type DeploymentConfigValuesRequestDurableObjectNamespaces = {
+  [key: string]: DeploymentConfigValuesDurableObjectNamespace | null | undefined;
+};
+/** Hyperdrive binding. */
+export type DeploymentConfigValuesRequestHyperdriveBinding =
+  DeploymentConfigValuesHyperdriveBinding;
+/** Hyperdrive bindings used for Pages Functions. */
+export type DeploymentConfigValuesRequestHyperdriveBindings = {
+  [key: string]: DeploymentConfigValuesHyperdriveBinding | null | undefined;
+};
+/** KV namespaces used for Pages Functions. */
+export type DeploymentConfigValuesRequestKvNamespaces = {
+  [key: string]: unknown | null | undefined;
+};
+/** Limits for Pages Functions. */
+export type DeploymentConfigValuesRequestLimits = DeploymentConfigValuesLimits;
+/** mTLS binding. */
+export type DeploymentConfigValuesRequestMtlsCertificate = DeploymentConfigValuesMtlsCertificate;
+/** mTLS bindings used for Pages Functions. */
+export type DeploymentConfigValuesRequestMtlsCertificates = {
+  [key: string]: DeploymentConfigValuesMtlsCertificate | null | undefined;
+};
+/** Placement setting used for Pages Functions. */
+export type DeploymentConfigValuesRequestPlacement = DeploymentConfigValuesPlacement;
+/** Queue Producer binding. */
+export type DeploymentConfigValuesRequestQueueProducer = DeploymentConfigValuesQueueProducer;
+/** Queue Producer bindings used for Pages Functions. */
+export type DeploymentConfigValuesRequestQueueProducers = {
+  [key: string]: DeploymentConfigValuesQueueProducer | null | undefined;
+};
+/** R2 buckets used for Pages Functions. */
+export type DeploymentConfigValuesRequestR2Buckets = { [key: string]: unknown | null | undefined };
+/** Service binding. */
+export interface DeploymentConfigValuesRequestService {
+  /** The entrypoint to bind to. */
+  entrypoint?: string | null | undefined;
+  /** The Service environment. */
+  environment?: string | undefined;
+  /** The Service name. */
+  service: string;
+}
+/** Services used for Pages Functions. */
+export type DeploymentConfigValuesRequestServices = {
+  [key: string]: DeploymentConfigValuesRequestService | null | undefined;
+};
+/** The usage model for Pages Functions. */
+export type DeploymentConfigValuesRequestUsageModel = "standard" | "bundled" | "unbound";
+/** Vectorize binding. */
+export type DeploymentConfigValuesRequestVectorizeBinding = DeploymentConfigValuesVectorizeBinding;
+/** Vectorize bindings used for Pages Functions. */
+export type DeploymentConfigValuesRequestVectorizeBindings = {
+  [key: string]: DeploymentConfigValuesVectorizeBinding | null | undefined;
+};
+export interface DeploymentConfigValuesRequest {
+  /** Constellation bindings used for Pages Functions. */
+  aiBindings?: DeploymentConfigValuesRequestAiBindings | undefined;
+  /** Whether to always use the latest compatibility date for Pages Functions. */
+  alwaysUseLatestCompatibilityDate?: boolean | undefined;
+  /** Analytics Engine bindings used for Pages Functions. */
+  analyticsEngineDatasets?: DeploymentConfigValuesRequestAnalyticsEngineDatasets | undefined;
+  /** Browser bindings used for Pages Functions. */
+  browsers?: DeploymentConfigValuesRequestBrowsers | undefined;
+  /** The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, a request that sets version 1 is rejected. */
+  buildImageMajorVersion?: number | undefined;
+  /** Compatibility date used for Pages Functions. */
+  compatibilityDate?: string | undefined;
+  /** Compatibility flags used for Pages Functions. */
+  compatibilityFlags?: DeploymentConfigValuesRequestCompatibilityFlags | undefined;
+  /** D1 databases used for Pages Functions. */
+  d1Databases?: DeploymentConfigValuesRequestD1Databases | undefined;
+  /** Durable Object namespaces used for Pages Functions. */
+  durableObjectNamespaces?: DeploymentConfigValuesRequestDurableObjectNamespaces | undefined;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars?: UntypedBindingMap | undefined;
+  /** Whether to fail open when the deployment config cannot be applied. */
+  failOpen?: boolean | undefined;
+  /** Hyperdrive bindings used for Pages Functions. */
+  hyperdriveBindings?: DeploymentConfigValuesRequestHyperdriveBindings | undefined;
+  /** KV namespaces used for Pages Functions. */
+  kvNamespaces?: DeploymentConfigValuesRequestKvNamespaces | undefined;
+  /** Limits for Pages Functions. */
+  limits?: DeploymentConfigValuesLimits | undefined;
+  /** mTLS bindings used for Pages Functions. */
+  mtlsCertificates?: DeploymentConfigValuesRequestMtlsCertificates | undefined;
+  /** Placement setting used for Pages Functions. */
+  placement?: DeploymentConfigValuesPlacement | undefined;
+  /** Queue Producer bindings used for Pages Functions. */
+  queueProducers?: DeploymentConfigValuesRequestQueueProducers | undefined;
+  /** R2 buckets used for Pages Functions. */
+  r2Buckets?: DeploymentConfigValuesRequestR2Buckets | undefined;
+  /** Services used for Pages Functions. */
+  services?: DeploymentConfigValuesRequestServices | undefined;
+  /** The usage model for Pages Functions. */
+  usageModel?: DeploymentConfigValuesRequestUsageModel | (string & {}) | undefined;
+  /** Vectorize bindings used for Pages Functions. */
+  vectorizeBindings?: DeploymentConfigValuesRequestVectorizeBindings | undefined;
+  /** Hash of the Wrangler configuration used for the deployment. */
+  wranglerConfigHash?: string | undefined;
+}
+/** Configs for deployments in a project. */
+export interface CreatePageRequestDeploymentConfigs {
+  /** Configs for preview deploys. */
+  preview?: DeploymentConfigValuesRequest | undefined;
+  /** Configs for production deploys. */
+  production?: DeploymentConfigValuesRequest | undefined;
+}
+/** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
+export type CreatePageRequestSourceConfigPathExcludes = Array<string>;
+/** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
+export type CreatePageRequestSourceConfigPathIncludes = Array<string>;
+/** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+export type CreatePageRequestSourceConfigPreviewBranchExcludes = Array<string>;
+/** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+export type CreatePageRequestSourceConfigPreviewBranchIncludes = Array<string>;
+/** Controls whether commits to preview branches trigger a preview deployment. */
+export type CreatePageRequestSourceConfigPreviewDeploymentSetting = "all" | "none" | "custom";
+export interface CreatePageRequestSourceConfig {
+  /** Whether to enable automatic deployments when pushing to the source repository. When disabled, no deployments (production or preview) will be triggered automatically. */
+  deploymentsEnabled?: boolean | undefined;
+  /** The owner of the repository. */
+  owner?: string | undefined;
+  /** The owner ID of the repository. */
+  ownerId?: string | undefined;
+  /** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
+  pathExcludes?: CreatePageRequestSourceConfigPathExcludes | undefined;
+  /** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
+  pathIncludes?: CreatePageRequestSourceConfigPathIncludes | undefined;
+  /** Whether to enable PR comments. */
+  prCommentsEnabled?: boolean | undefined;
+  /** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+  previewBranchExcludes?: CreatePageRequestSourceConfigPreviewBranchExcludes | undefined;
+  /** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+  previewBranchIncludes?: CreatePageRequestSourceConfigPreviewBranchIncludes | undefined;
+  /** Controls whether commits to preview branches trigger a preview deployment. */
+  previewDeploymentSetting?:
+    | CreatePageRequestSourceConfigPreviewDeploymentSetting
+    | (string & {})
+    | undefined;
+  /** The production branch of the repository. */
+  productionBranch?: string | undefined;
+  /** Whether to trigger a production deployment on commits to the production branch. */
+  productionDeploymentsEnabled?: boolean | undefined;
+  /** The ID of the repository. */
+  repoId?: string | undefined;
+  /** The name of the repository. */
+  repoName?: string | undefined;
+}
+/** The source control management provider. */
+export type CreatePageRequestSourceType = "github" | "gitlab";
+/** Configs for the project source control. */
+export interface CreatePageRequestSource {
+  config: CreatePageRequestSourceConfig;
+  /** The source control management provider. */
+  type: CreatePageRequestSourceType | (string & {});
+}
+export interface CreatePageRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Configs for the project build process. */
+  buildConfig?: CreatePageRequestBuildConfig | undefined;
+  /** Configs for deployments in a project. */
+  deploymentConfigs?: CreatePageRequestDeploymentConfigs | undefined;
+  /** Name for the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  name: string;
+  /** Production branch of the project. Used to identify production deployments. */
+  productionBranch: string;
+  /** Configs for the project source control. */
+  source?: CreatePageRequestSource | undefined;
+}
+/** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
+export type CreatePageResponseBuildImageAutoUpgrade = ConnectSourceResponseBuildImageAutoUpgrade;
+/** A list of alias URLs pointing to this deployment. */
+export type CreatePageResponseCanonicalDeploymentAliases = Array<string>;
+/** Additional info about the trigger. */
+export type CreatePageResponseCanonicalDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+/** What caused the deployment. */
+export type CreatePageResponseCanonicalDeploymentTriggerType =
+  | "github:push"
+  | "ad_hoc"
+  | "deploy_hook";
+/** Info about what caused the deployment. */
+export interface CreatePageResponseCanonicalDeploymentTrigger {
+  /** Additional info about the trigger. */
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+  /** What caused the deployment. */
+  type: CreatePageResponseCanonicalDeploymentTriggerType;
+}
+/** Type of deploy. */
+export type CreatePageResponseCanonicalDeploymentEnvironment = "preview" | "production";
+/** Why the deployment was skipped. */
+export type CreatePageResponseCanonicalDeploymentSkipReason =
+  | "commit_message"
+  | "preview_deployments_disabled"
+  | "production_deployments_disabled"
+  | "path_config"
+  | "branch_config"
+  | "pages_to_workers_conversion"
+  | "superseded_queued_build";
+/** List of past stages. */
+export type CreatePageResponseCanonicalDeploymentStages = Array<PagesStage>;
+/** Most recent production deployment of the project. */
+export interface CreatePageResponseCanonicalDeployment {
+  /** A list of alias URLs pointing to this deployment. */
+  aliases: CreatePageResponseCanonicalDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
+  /** When the deployment was created. */
+  createdOn: string;
+  /** Info about what caused the deployment. */
+  deploymentTrigger: CreatePageResponseCanonicalDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: UntypedBindingMap | null;
+  /** Type of deploy. */
+  environment: CreatePageResponseCanonicalDeploymentEnvironment;
+  /** Id of the deployment. */
+  id: string;
+  /** Whether the deployment was skipped. */
+  isSkipped: boolean;
+  /** The status of the deployment. */
+  latestStage: PagesStage;
+  /** When the deployment was last modified. */
+  modifiedOn: string;
+  /** Id of the project. */
+  projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+  /** Short Id (8 character) of the deployment. */
+  shortId: string;
+  /** Why the deployment was skipped. */
+  skipReason?: CreatePageResponseCanonicalDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
+  source: PagesSource;
+  /** List of past stages. */
+  stages: CreatePageResponseCanonicalDeploymentStages;
+  /** The live URL to view this deployment. */
+  url: string;
+  /** Whether the deployment uses functions. */
+  usesFunctions?: boolean | null | undefined;
+}
+/** A list of associated custom domains for the project. */
+export type CreatePageResponseDomains = Array<string>;
+/** A list of alias URLs pointing to this deployment. */
+export type CreatePageResponseLatestDeploymentAliases = Array<string>;
+/** Additional info about the trigger. */
+export type CreatePageResponseLatestDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+/** What caused the deployment. */
+export type CreatePageResponseLatestDeploymentTriggerType =
+  | "github:push"
+  | "ad_hoc"
+  | "deploy_hook";
+/** Info about what caused the deployment. */
+export interface CreatePageResponseLatestDeploymentTrigger {
+  /** Additional info about the trigger. */
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+  /** What caused the deployment. */
+  type: CreatePageResponseLatestDeploymentTriggerType;
+}
+/** Type of deploy. */
+export type CreatePageResponseLatestDeploymentEnvironment = "preview" | "production";
+/** Why the deployment was skipped. */
+export type CreatePageResponseLatestDeploymentSkipReason =
+  | "commit_message"
+  | "preview_deployments_disabled"
+  | "production_deployments_disabled"
+  | "path_config"
+  | "branch_config"
+  | "pages_to_workers_conversion"
+  | "superseded_queued_build";
+/** List of past stages. */
+export type CreatePageResponseLatestDeploymentStages = Array<PagesStage>;
+/** Most recent deployment of the project. */
+export interface CreatePageResponseLatestDeployment {
+  /** A list of alias URLs pointing to this deployment. */
+  aliases: CreatePageResponseLatestDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
+  /** When the deployment was created. */
+  createdOn: string;
+  /** Info about what caused the deployment. */
+  deploymentTrigger: CreatePageResponseLatestDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
+  /** Type of deploy. */
+  environment: CreatePageResponseLatestDeploymentEnvironment;
+  /** Id of the deployment. */
+  id: string;
+  /** Whether the deployment was skipped. */
+  isSkipped: boolean;
+  /** The status of the deployment. */
+  latestStage: PagesStage;
+  /** When the deployment was last modified. */
+  modifiedOn: string;
+  /** Id of the project. */
+  projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+  /** Short Id (8 character) of the deployment. */
+  shortId: string;
+  /** Why the deployment was skipped. */
+  skipReason?: CreatePageResponseLatestDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
+  source: PagesSource;
+  /** List of past stages. */
+  stages: CreatePageResponseLatestDeploymentStages;
+  /** The live URL to view this deployment. */
+  url: string;
+  /** Whether the deployment uses functions. */
+  usesFunctions?: boolean | null | undefined;
+}
+export interface CreatePageResponse {
+  /** Configs for the project build process. */
+  buildConfig?: BuildConfig | null | undefined;
+  /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
+  buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
+  /** Most recent production deployment of the project. */
+  canonicalDeployment: CreatePageResponseCanonicalDeployment;
+  /** When the project was created. */
+  createdOn: string;
+  /** Configs for deployments in a project. */
+  deploymentConfigs: ProjectDeploymentConfigs;
+  /** A list of associated custom domains for the project. */
+  domains?: CreatePageResponseDomains | null | undefined;
+  /** Framework the project is using. */
+  framework: string;
+  /** Version of the framework the project is using. */
+  frameworkVersion: string;
+  /** ID of the project. */
+  id: string;
+  /** Most recent deployment of the project. */
+  latestDeployment: CreatePageResponseLatestDeployment;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  name: string;
+  /** Name of the preview script. */
+  previewScriptName: string;
+  /** Production branch of the project. Used to identify production deployments. */
+  productionBranch: string;
+  /** Name of the production script. */
+  productionScriptName: string;
+  /** Configs for the project source control. */
+  source?: PagesSource | null | undefined;
+  /** The Cloudflare subdomain associated with the project. */
+  subdomain?: string | null | undefined;
+  /** Whether the project uses functions. */
+  usesFunctions: boolean | null;
+}
+export interface DeleteDeploymentRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1253,17 +1247,8 @@ export interface DeleteProjectDeploymentRequest {
   /** Allow deletion when a non-production deployment has an active alias. */
   force?: boolean | undefined;
 }
-export type DeleteProjectDeploymentResponse = unknown | null;
-export interface DeleteProjectDomainRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
-  projectName: string;
-  /** Fully qualified domain name for the Pages project, such as `example.com`. */
-  domainName: string;
-}
-export type DeleteProjectDomainResponse = unknown | null;
-export interface DeleteProjectsDeploymentsTailRequest {
+export type DeleteDeploymentResponse = unknown | null;
+export interface DeleteDeploymentTailRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1273,15 +1258,23 @@ export interface DeleteProjectsDeploymentsTailRequest {
   /** Identifier. */
   tailId: string;
 }
-export type DeleteProjectsDeploymentsTailResponse = unknown | null;
-export interface DeployHooksTriggerRequest {
-  /** Identifier of the deploy hook, taken from its URL. */
-  deployHookId: string;
+export type DeleteDeploymentTailResponse = unknown | null;
+export interface DeleteDomainRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+  /** Fully qualified domain name for the Pages project, such as `example.com`. */
+  domainName: string;
 }
-export interface DeployHooksTriggerResponse {
-  /** Identifier of the deployment started by the deploy hook. */
-  id: string;
+export type DeleteDomainResponse = unknown | null;
+export interface DeletePageRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
 }
+export type DeletePageResponse = unknown | null;
 export interface DisconnectSourceRequest {
   /** Identifier. */
   accountId: string;
@@ -1292,21 +1285,21 @@ export interface DisconnectSourceRequest {
 export type DisconnectSourceResponseBuildImageAutoUpgrade =
   ConnectSourceResponseBuildImageAutoUpgrade;
 /** A list of alias URLs pointing to this deployment. */
-export type DisconnectSourceResponseCanonicalDeploymentAliasesList = Array<string>;
+export type DisconnectSourceResponseCanonicalDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type DisconnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type DisconnectSourceResponseCanonicalDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type DisconnectSourceResponseCanonicalDeploymentDeploymentTriggerType =
+export type DisconnectSourceResponseCanonicalDeploymentTriggerType =
   | "github:push"
   | "ad_hoc"
   | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface DisconnectSourceResponseCanonicalDeploymentDeploymentTrigger {
+export interface DisconnectSourceResponseCanonicalDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: DisconnectSourceResponseCanonicalDeploymentDeploymentTriggerType;
+  type: DisconnectSourceResponseCanonicalDeploymentTriggerType;
 }
 /** Type of deploy. */
 export type DisconnectSourceResponseCanonicalDeploymentEnvironment = "preview" | "production";
@@ -1320,60 +1313,64 @@ export type DisconnectSourceResponseCanonicalDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type DisconnectSourceResponseCanonicalDeploymentStagesList = Array<PagesStage>;
+export type DisconnectSourceResponseCanonicalDeploymentStages = Array<PagesStage>;
+/** Most recent production deployment of the project. */
 export interface DisconnectSourceResponseCanonicalDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: DisconnectSourceResponseCanonicalDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: DisconnectSourceResponseCanonicalDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: DisconnectSourceResponseCanonicalDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
+  deploymentTrigger: DisconnectSourceResponseCanonicalDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
   /** Type of deploy. */
   environment: DisconnectSourceResponseCanonicalDeploymentEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
   skipReason?: DisconnectSourceResponseCanonicalDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: DisconnectSourceResponseCanonicalDeploymentStagesList;
+  stages: DisconnectSourceResponseCanonicalDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-/** Configs for deployments in a project. */
-export type DisconnectSourceResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
 /** A list of associated custom domains for the project. */
-export type DisconnectSourceResponseDomainsList = Array<string>;
+export type DisconnectSourceResponseDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
-export type DisconnectSourceResponseLatestDeploymentAliasesList = Array<string>;
+export type DisconnectSourceResponseLatestDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type DisconnectSourceResponseLatestDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type DisconnectSourceResponseLatestDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type DisconnectSourceResponseLatestDeploymentDeploymentTriggerType =
+export type DisconnectSourceResponseLatestDeploymentTriggerType =
   | "github:push"
   | "ad_hoc"
   | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface DisconnectSourceResponseLatestDeploymentDeploymentTrigger {
+export interface DisconnectSourceResponseLatestDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: DisconnectSourceResponseLatestDeploymentDeploymentTriggerType;
+  type: DisconnectSourceResponseLatestDeploymentTriggerType;
 }
 /** Type of deploy. */
 export type DisconnectSourceResponseLatestDeploymentEnvironment = "preview" | "production";
@@ -1387,58 +1384,68 @@ export type DisconnectSourceResponseLatestDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type DisconnectSourceResponseLatestDeploymentStagesList = Array<PagesStage>;
+export type DisconnectSourceResponseLatestDeploymentStages = Array<PagesStage>;
+/** Most recent deployment of the project. */
 export interface DisconnectSourceResponseLatestDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: DisconnectSourceResponseLatestDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: DisconnectSourceResponseLatestDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: DisconnectSourceResponseLatestDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
+  deploymentTrigger: DisconnectSourceResponseLatestDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
   /** Type of deploy. */
   environment: DisconnectSourceResponseLatestDeploymentEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
   skipReason?: DisconnectSourceResponseLatestDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: DisconnectSourceResponseLatestDeploymentStagesList;
+  stages: DisconnectSourceResponseLatestDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
 export interface DisconnectSourceResponse {
-  buildConfig?: PagesBuildConfig | null | undefined;
+  /** Configs for the project build process. */
+  buildConfig?: BuildConfig | null | undefined;
   /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
   buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
+  /** Most recent production deployment of the project. */
   canonicalDeployment: DisconnectSourceResponseCanonicalDeployment;
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
-  domains?: DisconnectSourceResponseDomainsList | null | undefined;
+  domains?: DisconnectSourceResponseDomains | null | undefined;
   /** Framework the project is using. */
   framework: string;
   /** Version of the framework the project is using. */
   frameworkVersion: string;
   /** ID of the project. */
   id: string;
+  /** Most recent deployment of the project. */
   latestDeployment: DisconnectSourceResponseLatestDeployment;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   name: string;
   /** Name of the preview script. */
   previewScriptName: string;
@@ -1446,41 +1453,105 @@ export interface DisconnectSourceResponse {
   productionBranch: string;
   /** Name of the production script. */
   productionScriptName: string;
+  /** Configs for the project source control. */
   source?: PagesSource | null | undefined;
   /** The Cloudflare subdomain associated with the project. */
   subdomain?: string | null | undefined;
   /** Whether the project uses functions. */
   usesFunctions: boolean | null;
 }
-export interface GetProjectRequest {
+/** Configs for the project build process. */
+export type EditPageRequestBuildConfig = CreatePageRequestBuildConfig;
+/** Configs for deployments in a project. */
+export type EditPageRequestDeploymentConfigs = CreatePageRequestDeploymentConfigs;
+/** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
+export type EditPageRequestSourceConfigPathExcludes = Array<string>;
+/** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
+export type EditPageRequestSourceConfigPathIncludes = Array<string>;
+/** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+export type EditPageRequestSourceConfigPreviewBranchExcludes = Array<string>;
+/** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+export type EditPageRequestSourceConfigPreviewBranchIncludes = Array<string>;
+/** Controls whether commits to preview branches trigger a preview deployment. */
+export type EditPageRequestSourceConfigPreviewDeploymentSetting = "all" | "none" | "custom";
+export interface EditPageRequestSourceConfig {
+  /** Whether to enable automatic deployments when pushing to the source repository. When disabled, no deployments (production or preview) will be triggered automatically. */
+  deploymentsEnabled?: boolean | undefined;
+  /** The owner of the repository. */
+  owner?: string | undefined;
+  /** The owner ID of the repository. */
+  ownerId?: string | undefined;
+  /** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
+  pathExcludes?: EditPageRequestSourceConfigPathExcludes | undefined;
+  /** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
+  pathIncludes?: EditPageRequestSourceConfigPathIncludes | undefined;
+  /** Whether to enable PR comments. */
+  prCommentsEnabled?: boolean | undefined;
+  /** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+  previewBranchExcludes?: EditPageRequestSourceConfigPreviewBranchExcludes | undefined;
+  /** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
+  previewBranchIncludes?: EditPageRequestSourceConfigPreviewBranchIncludes | undefined;
+  /** Controls whether commits to preview branches trigger a preview deployment. */
+  previewDeploymentSetting?:
+    | EditPageRequestSourceConfigPreviewDeploymentSetting
+    | (string & {})
+    | undefined;
+  /** The production branch of the repository. */
+  productionBranch?: string | undefined;
+  /** Whether to trigger a production deployment on commits to the production branch. */
+  productionDeploymentsEnabled?: boolean | undefined;
+  /** The ID of the repository. */
+  repoId?: string | undefined;
+  /** The name of the repository. */
+  repoName?: string | undefined;
+}
+/** The source control management provider. */
+export type EditPageRequestSourceType = "github" | "gitlab";
+/** Configs for the project source control. */
+export interface EditPageRequestSource {
+  config: EditPageRequestSourceConfig;
+  /** The source control management provider. */
+  type: EditPageRequestSourceType | (string & {});
+}
+export interface EditPageRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
+  /** Configs for the project build process. */
+  buildConfig?: CreatePageRequestBuildConfig | undefined;
+  /** Configs for deployments in a project. */
+  deploymentConfigs?: CreatePageRequestDeploymentConfigs | undefined;
+  /** Name for the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  name?: string | undefined;
+  /** Production branch of the project. Used to identify production deployments. */
+  productionBranch?: string | undefined;
+  /** Configs for the project source control. */
+  source?: EditPageRequestSource | undefined;
 }
 /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
-export type GetProjectResponseBuildImageAutoUpgrade = ConnectSourceResponseBuildImageAutoUpgrade;
+export type EditPageResponseBuildImageAutoUpgrade = ConnectSourceResponseBuildImageAutoUpgrade;
 /** A list of alias URLs pointing to this deployment. */
-export type GetProjectResponseCanonicalDeploymentAliasesList = Array<string>;
+export type EditPageResponseCanonicalDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type GetProjectResponseCanonicalDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type EditPageResponseCanonicalDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type GetProjectResponseCanonicalDeploymentDeploymentTriggerType =
+export type EditPageResponseCanonicalDeploymentTriggerType =
   | "github:push"
   | "ad_hoc"
   | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface GetProjectResponseCanonicalDeploymentDeploymentTrigger {
+export interface EditPageResponseCanonicalDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: GetProjectResponseCanonicalDeploymentDeploymentTriggerType;
+  type: EditPageResponseCanonicalDeploymentTriggerType;
 }
 /** Type of deploy. */
-export type GetProjectResponseCanonicalDeploymentEnvironment = "preview" | "production";
+export type EditPageResponseCanonicalDeploymentEnvironment = "preview" | "production";
 /** Why the deployment was skipped. */
-export type GetProjectResponseCanonicalDeploymentSkipReason =
+export type EditPageResponseCanonicalDeploymentSkipReason =
   | "commit_message"
   | "preview_deployments_disabled"
   | "production_deployments_disabled"
@@ -1489,65 +1560,66 @@ export type GetProjectResponseCanonicalDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type GetProjectResponseCanonicalDeploymentStagesList = Array<PagesStage>;
-export interface GetProjectResponseCanonicalDeployment {
+export type EditPageResponseCanonicalDeploymentStages = Array<PagesStage>;
+/** Most recent production deployment of the project. */
+export interface EditPageResponseCanonicalDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: GetProjectResponseCanonicalDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: EditPageResponseCanonicalDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: GetProjectResponseCanonicalDeploymentDeploymentTrigger;
+  deploymentTrigger: EditPageResponseCanonicalDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Type of deploy. */
-  environment: GetProjectResponseCanonicalDeploymentEnvironment;
+  environment: EditPageResponseCanonicalDeploymentEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
-  skipReason?: GetProjectResponseCanonicalDeploymentSkipReason | null | undefined;
+  skipReason?: EditPageResponseCanonicalDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: GetProjectResponseCanonicalDeploymentStagesList;
+  stages: EditPageResponseCanonicalDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-/** Configs for deployments in a project. */
-export type GetProjectResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
 /** A list of associated custom domains for the project. */
-export type GetProjectResponseDomainsList = Array<string>;
+export type EditPageResponseDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
-export type GetProjectResponseLatestDeploymentAliasesList = Array<string>;
+export type EditPageResponseLatestDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type GetProjectResponseLatestDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type EditPageResponseLatestDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type GetProjectResponseLatestDeploymentDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
+export type EditPageResponseLatestDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface GetProjectResponseLatestDeploymentDeploymentTrigger {
+export interface EditPageResponseLatestDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: GetProjectResponseLatestDeploymentDeploymentTriggerType;
+  type: EditPageResponseLatestDeploymentTriggerType;
 }
 /** Type of deploy. */
-export type GetProjectResponseLatestDeploymentEnvironment = "preview" | "production";
+export type EditPageResponseLatestDeploymentEnvironment = "preview" | "production";
 /** Why the deployment was skipped. */
-export type GetProjectResponseLatestDeploymentSkipReason =
+export type EditPageResponseLatestDeploymentSkipReason =
   | "commit_message"
   | "preview_deployments_disabled"
   | "production_deployments_disabled"
@@ -1556,58 +1628,68 @@ export type GetProjectResponseLatestDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type GetProjectResponseLatestDeploymentStagesList = Array<PagesStage>;
-export interface GetProjectResponseLatestDeployment {
+export type EditPageResponseLatestDeploymentStages = Array<PagesStage>;
+/** Most recent deployment of the project. */
+export interface EditPageResponseLatestDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: GetProjectResponseLatestDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: EditPageResponseLatestDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: GetProjectResponseLatestDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
+  deploymentTrigger: EditPageResponseLatestDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
   /** Type of deploy. */
-  environment: GetProjectResponseLatestDeploymentEnvironment;
+  environment: EditPageResponseLatestDeploymentEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
-  skipReason?: GetProjectResponseLatestDeploymentSkipReason | null | undefined;
+  skipReason?: EditPageResponseLatestDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: GetProjectResponseLatestDeploymentStagesList;
+  stages: EditPageResponseLatestDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-export interface GetProjectResponse {
-  buildConfig?: PagesBuildConfig | null | undefined;
+export interface EditPageResponse {
+  /** Configs for the project build process. */
+  buildConfig?: BuildConfig | null | undefined;
   /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
   buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
-  canonicalDeployment: GetProjectResponseCanonicalDeployment;
+  /** Most recent production deployment of the project. */
+  canonicalDeployment: EditPageResponseCanonicalDeployment;
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
-  domains?: GetProjectResponseDomainsList | null | undefined;
+  domains?: EditPageResponseDomains | null | undefined;
   /** Framework the project is using. */
   framework: string;
   /** Version of the framework the project is using. */
   frameworkVersion: string;
   /** ID of the project. */
   id: string;
-  latestDeployment: GetProjectResponseLatestDeployment;
+  /** Most recent deployment of the project. */
+  latestDeployment: EditPageResponseLatestDeployment;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   name: string;
   /** Name of the preview script. */
   previewScriptName: string;
@@ -1615,13 +1697,14 @@ export interface GetProjectResponse {
   productionBranch: string;
   /** Name of the production script. */
   productionScriptName: string;
+  /** Configs for the project source control. */
   source?: PagesSource | null | undefined;
   /** The Cloudflare subdomain associated with the project. */
   subdomain?: string | null | undefined;
   /** Whether the project uses functions. */
   usesFunctions: boolean | null;
 }
-export interface GetProjectDeploymentRequest {
+export interface GetDeploymentRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1630,26 +1713,23 @@ export interface GetProjectDeploymentRequest {
   deploymentId: string;
 }
 /** A list of alias URLs pointing to this deployment. */
-export type GetProjectDeploymentResponseAliasesList = Array<string>;
+export type GetDeploymentResponseAliases = Array<string>;
 /** Additional info about the trigger. */
-export type GetProjectDeploymentResponseDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type GetDeploymentResponseDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type GetProjectDeploymentResponseDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
+export type GetDeploymentResponseDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface GetProjectDeploymentResponseDeploymentTrigger {
+export interface GetDeploymentResponseDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: GetProjectDeploymentResponseDeploymentTriggerType;
+  type: GetDeploymentResponseDeploymentTriggerType;
 }
 /** Type of deploy. */
-export type GetProjectDeploymentResponseEnvironment = "preview" | "production";
+export type GetDeploymentResponseEnvironment = "preview" | "production";
 /** Why the deployment was skipped. */
-export type GetProjectDeploymentResponseSkipReason =
+export type GetDeploymentResponseSkipReason =
   | "commit_message"
   | "preview_deployments_disabled"
   | "production_deployments_disabled"
@@ -1658,41 +1738,46 @@ export type GetProjectDeploymentResponseSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type GetProjectDeploymentResponseStagesList = Array<PagesStage>;
-export interface GetProjectDeploymentResponse {
+export type GetDeploymentResponseStages = Array<PagesStage>;
+export interface GetDeploymentResponse {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: GetProjectDeploymentResponseAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: GetDeploymentResponseAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: GetProjectDeploymentResponseDeploymentTrigger;
+  deploymentTrigger: GetDeploymentResponseDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Type of deploy. */
-  environment: GetProjectDeploymentResponseEnvironment;
+  environment: GetDeploymentResponseEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
-  skipReason?: GetProjectDeploymentResponseSkipReason | null | undefined;
+  skipReason?: GetDeploymentResponseSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: GetProjectDeploymentResponseStagesList;
+  stages: GetDeploymentResponseStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-export interface GetProjectDeploymentHistoryLogRequest {
+export interface GetDeploymentHistoryLogRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1700,18 +1785,17 @@ export interface GetProjectDeploymentHistoryLogRequest {
   /** UUID of the Pages deployment, as returned by deployment list or create operations. */
   deploymentId: string;
 }
-export interface GetProjectDeploymentHistoryLogResponseDataItem {
+export interface GetDeploymentHistoryLogResponseDataItem {
   line: string;
   ts: string;
 }
-export type GetProjectDeploymentHistoryLogResponseDataList =
-  Array<GetProjectDeploymentHistoryLogResponseDataItem>;
-export interface GetProjectDeploymentHistoryLogResponse {
-  data: GetProjectDeploymentHistoryLogResponseDataList;
+export type GetDeploymentHistoryLogResponseData = Array<GetDeploymentHistoryLogResponseDataItem>;
+export interface GetDeploymentHistoryLogResponse {
+  data: GetDeploymentHistoryLogResponseData;
   includesContainerLogs: boolean;
   total: number;
 }
-export interface GetProjectDomainRequest {
+export interface GetDomainRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1719,76 +1803,268 @@ export interface GetProjectDomainRequest {
   /** Fully qualified domain name for the Pages project, such as `example.com`. */
   domainName: string;
 }
-export type GetProjectDomainResponseCertificateAuthority = "google" | "lets_encrypt";
-export type GetProjectDomainResponseStatus =
+export type GetDomainResponseCertificateAuthority = "google" | "lets_encrypt";
+export type GetDomainResponseStatus =
   | "initializing"
   | "pending"
   | "active"
   | "deactivated"
   | "blocked"
   | "error";
-export type GetProjectDomainResponseValidationDataMethod = "http" | "txt";
-export type GetProjectDomainResponseValidationDataStatus =
+export type GetDomainResponseValidationDataMethod = "http" | "txt";
+export type GetDomainResponseValidationDataStatus =
   | "initializing"
   | "pending"
   | "active"
   | "deactivated"
   | "error";
-export interface GetProjectDomainResponseValidationData {
+export interface GetDomainResponseValidationData {
   errorMessage?: string | null | undefined;
-  method: GetProjectDomainResponseValidationDataMethod;
-  status: GetProjectDomainResponseValidationDataStatus;
+  method: GetDomainResponseValidationDataMethod;
+  status: GetDomainResponseValidationDataStatus;
   txtName?: string | null | undefined;
   txtValue?: string | null | undefined;
 }
-export type GetProjectDomainResponseVerificationDataStatus =
+export type GetDomainResponseVerificationDataStatus =
   | "pending"
   | "active"
   | "deactivated"
   | "blocked"
   | "error";
-export interface GetProjectDomainResponseVerificationData {
+export interface GetDomainResponseVerificationData {
   errorMessage?: string | null | undefined;
-  status: GetProjectDomainResponseVerificationDataStatus;
+  status: GetDomainResponseVerificationDataStatus;
 }
-export interface GetProjectDomainResponse {
-  certificateAuthority: GetProjectDomainResponseCertificateAuthority;
+export interface GetDomainResponse {
+  certificateAuthority: GetDomainResponseCertificateAuthority;
   createdOn: string;
   domainId: string;
   id: string;
+  /** Fully qualified domain name for the Pages project, such as `example.com`. */
   name: string;
-  status: GetProjectDomainResponseStatus;
-  validationData: GetProjectDomainResponseValidationData;
-  verificationData: GetProjectDomainResponseVerificationData;
+  status: GetDomainResponseStatus;
+  validationData: GetDomainResponseValidationData;
+  verificationData: GetDomainResponseVerificationData;
   zoneTag: string;
 }
+export interface GetPageRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+}
+/** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
+export type GetPageResponseBuildImageAutoUpgrade = ConnectSourceResponseBuildImageAutoUpgrade;
+/** A list of alias URLs pointing to this deployment. */
+export type GetPageResponseCanonicalDeploymentAliases = Array<string>;
+/** Additional info about the trigger. */
+export type GetPageResponseCanonicalDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+/** What caused the deployment. */
+export type GetPageResponseCanonicalDeploymentTriggerType =
+  | "github:push"
+  | "ad_hoc"
+  | "deploy_hook";
+/** Info about what caused the deployment. */
+export interface GetPageResponseCanonicalDeploymentTrigger {
+  /** Additional info about the trigger. */
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+  /** What caused the deployment. */
+  type: GetPageResponseCanonicalDeploymentTriggerType;
+}
+/** Type of deploy. */
+export type GetPageResponseCanonicalDeploymentEnvironment = "preview" | "production";
+/** Why the deployment was skipped. */
+export type GetPageResponseCanonicalDeploymentSkipReason =
+  | "commit_message"
+  | "preview_deployments_disabled"
+  | "production_deployments_disabled"
+  | "path_config"
+  | "branch_config"
+  | "pages_to_workers_conversion"
+  | "superseded_queued_build";
+/** List of past stages. */
+export type GetPageResponseCanonicalDeploymentStages = Array<PagesStage>;
+/** Most recent production deployment of the project. */
+export interface GetPageResponseCanonicalDeployment {
+  /** A list of alias URLs pointing to this deployment. */
+  aliases: GetPageResponseCanonicalDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
+  /** When the deployment was created. */
+  createdOn: string;
+  /** Info about what caused the deployment. */
+  deploymentTrigger: GetPageResponseCanonicalDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: UntypedBindingMap | null;
+  /** Type of deploy. */
+  environment: GetPageResponseCanonicalDeploymentEnvironment;
+  /** Id of the deployment. */
+  id: string;
+  /** Whether the deployment was skipped. */
+  isSkipped: boolean;
+  /** The status of the deployment. */
+  latestStage: PagesStage;
+  /** When the deployment was last modified. */
+  modifiedOn: string;
+  /** Id of the project. */
+  projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+  /** Short Id (8 character) of the deployment. */
+  shortId: string;
+  /** Why the deployment was skipped. */
+  skipReason?: GetPageResponseCanonicalDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
+  source: PagesSource;
+  /** List of past stages. */
+  stages: GetPageResponseCanonicalDeploymentStages;
+  /** The live URL to view this deployment. */
+  url: string;
+  /** Whether the deployment uses functions. */
+  usesFunctions?: boolean | null | undefined;
+}
+/** A list of associated custom domains for the project. */
+export type GetPageResponseDomains = Array<string>;
+/** A list of alias URLs pointing to this deployment. */
+export type GetPageResponseLatestDeploymentAliases = Array<string>;
+/** Additional info about the trigger. */
+export type GetPageResponseLatestDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+/** What caused the deployment. */
+export type GetPageResponseLatestDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
+/** Info about what caused the deployment. */
+export interface GetPageResponseLatestDeploymentTrigger {
+  /** Additional info about the trigger. */
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
+  /** What caused the deployment. */
+  type: GetPageResponseLatestDeploymentTriggerType;
+}
+/** Type of deploy. */
+export type GetPageResponseLatestDeploymentEnvironment = "preview" | "production";
+/** Why the deployment was skipped. */
+export type GetPageResponseLatestDeploymentSkipReason =
+  | "commit_message"
+  | "preview_deployments_disabled"
+  | "production_deployments_disabled"
+  | "path_config"
+  | "branch_config"
+  | "pages_to_workers_conversion"
+  | "superseded_queued_build";
+/** List of past stages. */
+export type GetPageResponseLatestDeploymentStages = Array<PagesStage>;
+/** Most recent deployment of the project. */
+export interface GetPageResponseLatestDeployment {
+  /** A list of alias URLs pointing to this deployment. */
+  aliases: GetPageResponseLatestDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
+  /** When the deployment was created. */
+  createdOn: string;
+  /** Info about what caused the deployment. */
+  deploymentTrigger: GetPageResponseLatestDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
+  /** Type of deploy. */
+  environment: GetPageResponseLatestDeploymentEnvironment;
+  /** Id of the deployment. */
+  id: string;
+  /** Whether the deployment was skipped. */
+  isSkipped: boolean;
+  /** The status of the deployment. */
+  latestStage: PagesStage;
+  /** When the deployment was last modified. */
+  modifiedOn: string;
+  /** Id of the project. */
+  projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+  /** Short Id (8 character) of the deployment. */
+  shortId: string;
+  /** Why the deployment was skipped. */
+  skipReason?: GetPageResponseLatestDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
+  source: PagesSource;
+  /** List of past stages. */
+  stages: GetPageResponseLatestDeploymentStages;
+  /** The live URL to view this deployment. */
+  url: string;
+  /** Whether the deployment uses functions. */
+  usesFunctions?: boolean | null | undefined;
+}
+export interface GetPageResponse {
+  /** Configs for the project build process. */
+  buildConfig?: BuildConfig | null | undefined;
+  /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
+  buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
+  /** Most recent production deployment of the project. */
+  canonicalDeployment: GetPageResponseCanonicalDeployment;
+  /** When the project was created. */
+  createdOn: string;
+  /** Configs for deployments in a project. */
+  deploymentConfigs: ProjectDeploymentConfigs;
+  /** A list of associated custom domains for the project. */
+  domains?: GetPageResponseDomains | null | undefined;
+  /** Framework the project is using. */
+  framework: string;
+  /** Version of the framework the project is using. */
+  frameworkVersion: string;
+  /** ID of the project. */
+  id: string;
+  /** Most recent deployment of the project. */
+  latestDeployment: GetPageResponseLatestDeployment;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  name: string;
+  /** Name of the preview script. */
+  previewScriptName: string;
+  /** Production branch of the project. Used to identify production deployments. */
+  productionBranch: string;
+  /** Name of the production script. */
+  productionScriptName: string;
+  /** Configs for the project source control. */
+  source?: PagesSource | null | undefined;
+  /** The Cloudflare subdomain associated with the project. */
+  subdomain?: string | null | undefined;
+  /** Whether the project uses functions. */
+  usesFunctions: boolean | null;
+}
+export interface GetUploadTokenRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+}
+export interface GetUploadTokenResponse {
+  /** Short-lived JWT used to authenticate Pages Direct Upload asset operations. */
+  jwt: Redacted.Redacted<string>;
+}
 /** Deployment environment to return. Valid values are `production` and `preview`. */
-export type ListProjectDeploymentsRequestEnv = "production" | "preview";
-export interface ListProjectDeploymentsRequest {
+export type ListDeploymentsRequestEnv = "production" | "preview";
+export interface ListDeploymentsRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Deployment environment to return. Valid values are `production` and `preview`. */
-  env?: ListProjectDeploymentsRequestEnv | (string & {}) | undefined;
+  env?: ListDeploymentsRequestEnv | (string & {}) | undefined;
   /** Page number of results to return. */
   page?: number | undefined;
   /** Number of results to return per page. */
   perPage?: number | undefined;
 }
 /** A list of alias URLs pointing to this deployment. */
-export type PagesDeploymentAliasesList = Array<string>;
+export type PagesDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type PagesDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type PagesDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type PagesDeploymentDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
+export type PagesDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface PagesDeploymentDeploymentTrigger {
+export interface PagesDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: PagesDeploymentDeploymentTriggerType;
+  type: PagesDeploymentTriggerType;
 }
 /** Type of deploy. */
 export type PagesDeploymentEnvironment = "preview" | "production";
@@ -1802,15 +2078,17 @@ export type PagesDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type PagesDeploymentStagesList = Array<PagesStage>;
+export type PagesDeploymentStages = Array<PagesStage>;
 export interface PagesDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: PagesDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: PagesDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: PagesDeploymentDeploymentTrigger;
+  deploymentTrigger: PagesDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Type of deploy. */
   environment: PagesDeploymentEnvironment;
@@ -1818,31 +2096,34 @@ export interface PagesDeployment {
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
   skipReason?: PagesDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: PagesDeploymentStagesList;
+  stages: PagesDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-export type ListProjectDeploymentsResponseBodyList = Array<PagesDeployment>;
-export interface ListProjectDeploymentsResponse {
-  result: ListProjectDeploymentsResponseBodyList;
+export type ListDeploymentsResponseResult = Array<PagesDeployment>;
+export interface ListDeploymentsResponse {
+  result: ListDeploymentsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListProjectDomainsRequest {
+export interface ListDomainsRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -1889,19 +2170,20 @@ export interface PagesDomain {
   createdOn: string;
   domainId: string;
   id: string;
+  /** Fully qualified domain name for the Pages project, such as `example.com`. */
   name: string;
   status: PagesDomainStatus;
   validationData: PagesDomainValidationData;
   verificationData: PagesDomainVerificationData;
   zoneTag: string;
 }
-export type ListProjectDomainsResponseBodyList = Array<PagesDomain>;
-export interface ListProjectDomainsResponse {
-  result: ListProjectDomainsResponseBodyList;
+export type ListDomainsResponseResult = Array<PagesDomain>;
+export interface ListDomainsResponse {
+  result: ListDomainsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListProjectsRequest {
+export interface ListPagesRequest {
   /** Identifier. */
   accountId: string;
   /** Page number of results to return. */
@@ -1912,21 +2194,18 @@ export interface ListProjectsRequest {
 /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
 export type PagesProjectBuildImageAutoUpgrade = ConnectSourceResponseBuildImageAutoUpgrade;
 /** A list of alias URLs pointing to this deployment. */
-export type PagesProjectCanonicalDeploymentAliasesList = Array<string>;
+export type PagesProjectCanonicalDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type PagesProjectCanonicalDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type PagesProjectCanonicalDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type PagesProjectCanonicalDeploymentDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
+export type PagesProjectCanonicalDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface PagesProjectCanonicalDeploymentDeploymentTrigger {
+export interface PagesProjectCanonicalDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: PagesProjectCanonicalDeploymentDeploymentTriggerType;
+  type: PagesProjectCanonicalDeploymentTriggerType;
 }
 /** Type of deploy. */
 export type PagesProjectCanonicalDeploymentEnvironment = "preview" | "production";
@@ -1940,15 +2219,18 @@ export type PagesProjectCanonicalDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type PagesProjectCanonicalDeploymentStagesList = Array<PagesStage>;
+export type PagesProjectCanonicalDeploymentStages = Array<PagesStage>;
+/** Most recent production deployment of the project. */
 export interface PagesProjectCanonicalDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: PagesProjectCanonicalDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: PagesProjectCanonicalDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: PagesProjectCanonicalDeploymentDeploymentTrigger;
+  deploymentTrigger: PagesProjectCanonicalDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Type of deploy. */
   environment: PagesProjectCanonicalDeploymentEnvironment;
@@ -1956,44 +2238,44 @@ export interface PagesProjectCanonicalDeployment {
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
   skipReason?: PagesProjectCanonicalDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: PagesProjectCanonicalDeploymentStagesList;
+  stages: PagesProjectCanonicalDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
 /** Configs for deployments in a project. */
-export type PagesProjectDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
+export type PagesProjectDeploymentConfigs = ProjectDeploymentConfigs;
 /** A list of associated custom domains for the project. */
-export type PagesProjectDomainsList = Array<string>;
+export type PagesProjectDomains = Array<string>;
 /** A list of alias URLs pointing to this deployment. */
-export type PagesProjectLatestDeploymentAliasesList = Array<string>;
+export type PagesProjectLatestDeploymentAliases = Array<string>;
 /** Additional info about the trigger. */
-export type PagesProjectLatestDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type PagesProjectLatestDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type PagesProjectLatestDeploymentDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
+export type PagesProjectLatestDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface PagesProjectLatestDeploymentDeploymentTrigger {
+export interface PagesProjectLatestDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: PagesProjectLatestDeploymentDeploymentTriggerType;
+  type: PagesProjectLatestDeploymentTriggerType;
 }
 /** Type of deploy. */
 export type PagesProjectLatestDeploymentEnvironment = "preview" | "production";
@@ -2007,58 +2289,68 @@ export type PagesProjectLatestDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type PagesProjectLatestDeploymentStagesList = Array<PagesStage>;
+export type PagesProjectLatestDeploymentStages = Array<PagesStage>;
+/** Most recent deployment of the project. */
 export interface PagesProjectLatestDeployment {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: PagesProjectLatestDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: PagesProjectLatestDeploymentAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: PagesProjectLatestDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
+  deploymentTrigger: PagesProjectLatestDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
+  envVars: EnvVars | null;
   /** Type of deploy. */
   environment: PagesProjectLatestDeploymentEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
   skipReason?: PagesProjectLatestDeploymentSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: PagesProjectLatestDeploymentStagesList;
+  stages: PagesProjectLatestDeploymentStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
 export interface PagesProject {
-  buildConfig?: PagesBuildConfig | null | undefined;
+  /** Configs for the project build process. */
+  buildConfig?: BuildConfig | null | undefined;
   /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
   buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
+  /** Most recent production deployment of the project. */
   canonicalDeployment: PagesProjectCanonicalDeployment;
   /** When the project was created. */
   createdOn: string;
   /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
+  deploymentConfigs: ProjectDeploymentConfigs;
   /** A list of associated custom domains for the project. */
-  domains?: PagesProjectDomainsList | null | undefined;
+  domains?: PagesProjectDomains | null | undefined;
   /** Framework the project is using. */
   framework: string;
   /** Version of the framework the project is using. */
   frameworkVersion: string;
   /** ID of the project. */
   id: string;
+  /** Most recent deployment of the project. */
   latestDeployment: PagesProjectLatestDeployment;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   name: string;
   /** Name of the preview script. */
   previewScriptName: string;
@@ -2066,110 +2358,52 @@ export interface PagesProject {
   productionBranch: string;
   /** Name of the production script. */
   productionScriptName: string;
+  /** Configs for the project source control. */
   source?: PagesSource | null | undefined;
   /** The Cloudflare subdomain associated with the project. */
   subdomain?: string | null | undefined;
   /** Whether the project uses functions. */
   usesFunctions: boolean | null;
 }
-export type ListProjectsResponseBodyList = Array<PagesProject>;
-export interface ListProjectsResponse {
-  result: ListProjectsResponseBodyList;
+export type ListPagesResponseResult = Array<PagesProject>;
+export interface ListPagesResponse {
+  result: ListPagesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Configs for the project build process. */
-export type PatchProjectRequestBuildConfig = CreateProjectRequestBuildConfig;
-/** Configs for deployments in a project. */
-export type PatchProjectRequestDeploymentConfigs = CreateProjectRequestDeploymentConfigs;
-/** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
-export type PatchProjectRequestSourceConfigPathExcludesList = Array<string>;
-/** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
-export type PatchProjectRequestSourceConfigPathIncludesList = Array<string>;
-/** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-export type PatchProjectRequestSourceConfigPreviewBranchExcludesList = Array<string>;
-/** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-export type PatchProjectRequestSourceConfigPreviewBranchIncludesList = Array<string>;
-/** Controls whether commits to preview branches trigger a preview deployment. */
-export type PatchProjectRequestSourceConfigPreviewDeploymentSetting = "all" | "none" | "custom";
-export interface PatchProjectRequestSourceConfig {
-  /** Whether to enable automatic deployments when pushing to the source repository. When disabled, no deployments (production or preview) will be triggered automatically. */
-  deploymentsEnabled?: boolean | undefined;
-  /** The owner of the repository. */
-  owner?: string | undefined;
-  /** The owner ID of the repository. */
-  ownerId?: string | undefined;
-  /** A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported. */
-  pathExcludes?: PatchProjectRequestSourceConfigPathExcludesList | undefined;
-  /** A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported. */
-  pathIncludes?: PatchProjectRequestSourceConfigPathIncludesList | undefined;
-  /** Whether to enable PR comments. */
-  prCommentsEnabled?: boolean | undefined;
-  /** A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-  previewBranchExcludes?: PatchProjectRequestSourceConfigPreviewBranchExcludesList | undefined;
-  /** A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `preview_deployment_setting` set to `custom`. */
-  previewBranchIncludes?: PatchProjectRequestSourceConfigPreviewBranchIncludesList | undefined;
-  /** Controls whether commits to preview branches trigger a preview deployment. */
-  previewDeploymentSetting?:
-    | PatchProjectRequestSourceConfigPreviewDeploymentSetting
-    | (string & {})
-    | undefined;
-  /** The production branch of the repository. */
-  productionBranch?: string | undefined;
-  /** Whether to trigger a production deployment on commits to the production branch. */
-  productionDeploymentsEnabled?: boolean | undefined;
-  /** The ID of the repository. */
-  repoId?: string | undefined;
-  /** The name of the repository. */
-  repoName?: string | undefined;
-}
-/** The source control management provider. */
-export type PatchProjectRequestSourceType = "github" | "gitlab";
-/** Configs for the project source control. */
-export interface PatchProjectRequestSource {
-  config: PatchProjectRequestSourceConfig;
-  /** The source control management provider. */
-  type: PatchProjectRequestSourceType | (string & {});
-}
-export interface PatchProjectRequest {
+export interface PurgeBuildCacheRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
-  /** Configs for the project build process. */
-  buildConfig?: CreateProjectRequestBuildConfig | undefined;
-  /** Configs for deployments in a project. */
-  deploymentConfigs?: CreateProjectRequestDeploymentConfigs | undefined;
-  /** Name for the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
-  name?: string | undefined;
-  /** Production branch of the project. Used to identify production deployments. */
-  productionBranch?: string | undefined;
-  /** Configs for the project source control. */
-  source?: PatchProjectRequestSource | undefined;
 }
-/** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
-export type PatchProjectResponseBuildImageAutoUpgrade = ConnectSourceResponseBuildImageAutoUpgrade;
+export type PurgeBuildCacheResponse = unknown | null;
+export interface RetryDeploymentRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
+  projectName: string;
+  /** UUID of the Pages deployment, as returned by deployment list or create operations. */
+  deploymentId: string;
+}
 /** A list of alias URLs pointing to this deployment. */
-export type PatchProjectResponseCanonicalDeploymentAliasesList = Array<string>;
+export type RetryDeploymentResponseAliases = Array<string>;
 /** Additional info about the trigger. */
-export type PatchProjectResponseCanonicalDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type RetryDeploymentResponseDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type PatchProjectResponseCanonicalDeploymentDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
+export type RetryDeploymentResponseDeploymentTriggerType = "github:push" | "ad_hoc" | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface PatchProjectResponseCanonicalDeploymentDeploymentTrigger {
+export interface RetryDeploymentResponseDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: PatchProjectResponseCanonicalDeploymentDeploymentTriggerType;
+  type: RetryDeploymentResponseDeploymentTriggerType;
 }
 /** Type of deploy. */
-export type PatchProjectResponseCanonicalDeploymentEnvironment = "preview" | "production";
+export type RetryDeploymentResponseEnvironment = "preview" | "production";
 /** Why the deployment was skipped. */
-export type PatchProjectResponseCanonicalDeploymentSkipReason =
+export type RetryDeploymentResponseSkipReason =
   | "commit_message"
   | "preview_deployments_disabled"
   | "production_deployments_disabled"
@@ -2178,139 +2412,46 @@ export type PatchProjectResponseCanonicalDeploymentSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type PatchProjectResponseCanonicalDeploymentStagesList = Array<PagesStage>;
-export interface PatchProjectResponseCanonicalDeployment {
+export type RetryDeploymentResponseStages = Array<PagesStage>;
+export interface RetryDeploymentResponse {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: PatchProjectResponseCanonicalDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: RetryDeploymentResponseAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: PatchProjectResponseCanonicalDeploymentDeploymentTrigger;
+  deploymentTrigger: RetryDeploymentResponseDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Type of deploy. */
-  environment: PatchProjectResponseCanonicalDeploymentEnvironment;
+  environment: RetryDeploymentResponseEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
+  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
-  skipReason?: PatchProjectResponseCanonicalDeploymentSkipReason | null | undefined;
+  skipReason?: RetryDeploymentResponseSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: PatchProjectResponseCanonicalDeploymentStagesList;
+  stages: RetryDeploymentResponseStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-/** Configs for deployments in a project. */
-export type PatchProjectResponseDeploymentConfigs = ConnectSourceResponseDeploymentConfigs;
-/** A list of associated custom domains for the project. */
-export type PatchProjectResponseDomainsList = Array<string>;
-/** A list of alias URLs pointing to this deployment. */
-export type PatchProjectResponseLatestDeploymentAliasesList = Array<string>;
-/** Additional info about the trigger. */
-export type PatchProjectResponseLatestDeploymentDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-/** What caused the deployment. */
-export type PatchProjectResponseLatestDeploymentDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
-/** Info about what caused the deployment. */
-export interface PatchProjectResponseLatestDeploymentDeploymentTrigger {
-  /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-  /** What caused the deployment. */
-  type: PatchProjectResponseLatestDeploymentDeploymentTriggerType;
-}
-/** Type of deploy. */
-export type PatchProjectResponseLatestDeploymentEnvironment = "preview" | "production";
-/** Why the deployment was skipped. */
-export type PatchProjectResponseLatestDeploymentSkipReason =
-  | "commit_message"
-  | "preview_deployments_disabled"
-  | "production_deployments_disabled"
-  | "path_config"
-  | "branch_config"
-  | "pages_to_workers_conversion"
-  | "superseded_queued_build";
-/** List of past stages. */
-export type PatchProjectResponseLatestDeploymentStagesList = Array<PagesStage>;
-export interface PatchProjectResponseLatestDeployment {
-  /** A list of alias URLs pointing to this deployment. */
-  aliases: PatchProjectResponseLatestDeploymentAliasesList | null;
-  buildConfig: PagesBuildConfig;
-  /** When the deployment was created. */
-  createdOn: string;
-  /** Info about what caused the deployment. */
-  deploymentTrigger: PatchProjectResponseLatestDeploymentDeploymentTrigger;
-  envVars: PagesEnvVars | null;
-  /** Type of deploy. */
-  environment: PatchProjectResponseLatestDeploymentEnvironment;
-  /** Id of the deployment. */
-  id: string;
-  /** Whether the deployment was skipped. */
-  isSkipped: boolean;
-  latestStage: PagesStage;
-  /** When the deployment was last modified. */
-  modifiedOn: string;
-  /** Id of the project. */
-  projectId: string;
-  projectName: string;
-  /** Short Id (8 character) of the deployment. */
-  shortId: string;
-  /** Why the deployment was skipped. */
-  skipReason?: PatchProjectResponseLatestDeploymentSkipReason | null | undefined;
-  source: PagesSource;
-  /** List of past stages. */
-  stages: PatchProjectResponseLatestDeploymentStagesList;
-  /** The live URL to view this deployment. */
-  url: string;
-  /** Whether the deployment uses functions. */
-  usesFunctions?: boolean | null | undefined;
-}
-export interface PatchProjectResponse {
-  buildConfig?: PagesBuildConfig | null | undefined;
-  /** Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `build_image_major_version` in `deployment_configs` then reports the version the builds run on. */
-  buildImageAutoUpgrade?: ConnectSourceResponseBuildImageAutoUpgrade | null | undefined;
-  canonicalDeployment: PatchProjectResponseCanonicalDeployment;
-  /** When the project was created. */
-  createdOn: string;
-  /** Configs for deployments in a project. */
-  deploymentConfigs: ConnectSourceResponseDeploymentConfigs;
-  /** A list of associated custom domains for the project. */
-  domains?: PatchProjectResponseDomainsList | null | undefined;
-  /** Framework the project is using. */
-  framework: string;
-  /** Version of the framework the project is using. */
-  frameworkVersion: string;
-  /** ID of the project. */
-  id: string;
-  latestDeployment: PatchProjectResponseLatestDeployment;
-  name: string;
-  /** Name of the preview script. */
-  previewScriptName: string;
-  /** Production branch of the project. Used to identify production deployments. */
-  productionBranch: string;
-  /** Name of the production script. */
-  productionScriptName: string;
-  source?: PagesSource | null | undefined;
-  /** The Cloudflare subdomain associated with the project. */
-  subdomain?: string | null | undefined;
-  /** Whether the project uses functions. */
-  usesFunctions: boolean | null;
-}
-export interface PatchProjectDomainRequest {
+export interface RetryDomainValidationRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -2318,67 +2459,51 @@ export interface PatchProjectDomainRequest {
   /** Fully qualified domain name for the Pages project, such as `example.com`. */
   domainName: string;
 }
-export type PatchProjectDomainResponseCertificateAuthority = "google" | "lets_encrypt";
-export type PatchProjectDomainResponseStatus =
+export type RetryDomainValidationResponseCertificateAuthority = "google" | "lets_encrypt";
+export type RetryDomainValidationResponseStatus =
   | "initializing"
   | "pending"
   | "active"
   | "deactivated"
   | "blocked"
   | "error";
-export type PatchProjectDomainResponseValidationDataMethod = "http" | "txt";
-export type PatchProjectDomainResponseValidationDataStatus =
+export type RetryDomainValidationResponseValidationDataMethod = "http" | "txt";
+export type RetryDomainValidationResponseValidationDataStatus =
   | "initializing"
   | "pending"
   | "active"
   | "deactivated"
   | "error";
-export interface PatchProjectDomainResponseValidationData {
+export interface RetryDomainValidationResponseValidationData {
   errorMessage?: string | null | undefined;
-  method: PatchProjectDomainResponseValidationDataMethod;
-  status: PatchProjectDomainResponseValidationDataStatus;
+  method: RetryDomainValidationResponseValidationDataMethod;
+  status: RetryDomainValidationResponseValidationDataStatus;
   txtName?: string | null | undefined;
   txtValue?: string | null | undefined;
 }
-export type PatchProjectDomainResponseVerificationDataStatus =
+export type RetryDomainValidationResponseVerificationDataStatus =
   | "pending"
   | "active"
   | "deactivated"
   | "blocked"
   | "error";
-export interface PatchProjectDomainResponseVerificationData {
+export interface RetryDomainValidationResponseVerificationData {
   errorMessage?: string | null | undefined;
-  status: PatchProjectDomainResponseVerificationDataStatus;
+  status: RetryDomainValidationResponseVerificationDataStatus;
 }
-export interface PatchProjectDomainResponse {
-  certificateAuthority: PatchProjectDomainResponseCertificateAuthority;
+export interface RetryDomainValidationResponse {
+  certificateAuthority: RetryDomainValidationResponseCertificateAuthority;
   createdOn: string;
   domainId: string;
   id: string;
+  /** Fully qualified domain name for the Pages project, such as `example.com`. */
   name: string;
-  status: PatchProjectDomainResponseStatus;
-  validationData: PatchProjectDomainResponseValidationData;
-  verificationData: PatchProjectDomainResponseVerificationData;
+  status: RetryDomainValidationResponseStatus;
+  validationData: RetryDomainValidationResponseValidationData;
+  verificationData: RetryDomainValidationResponseVerificationData;
   zoneTag: string;
 }
-export interface ProjectsGetUploadTokenRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
-  projectName: string;
-}
-export interface ProjectsGetUploadTokenResponse {
-  /** Short-lived JWT used to authenticate Pages Direct Upload asset operations. */
-  jwt: string | Redacted.Redacted<string>;
-}
-export interface PurgeBuildCacheProjectRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
-  projectName: string;
-}
-export type PurgeBuildCacheProjectResponse = unknown | null;
-export interface RetryProjectDeploymentRequest {
+export interface RollbackDeploymentRequest {
   /** Identifier. */
   accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
@@ -2387,26 +2512,26 @@ export interface RetryProjectDeploymentRequest {
   deploymentId: string;
 }
 /** A list of alias URLs pointing to this deployment. */
-export type RetryProjectDeploymentResponseAliasesList = Array<string>;
+export type RollbackDeploymentResponseAliases = Array<string>;
 /** Additional info about the trigger. */
-export type RetryProjectDeploymentResponseDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+export type RollbackDeploymentResponseDeploymentTriggerMetadata =
+  ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
 /** What caused the deployment. */
-export type RetryProjectDeploymentResponseDeploymentTriggerType =
+export type RollbackDeploymentResponseDeploymentTriggerType =
   | "github:push"
   | "ad_hoc"
   | "deploy_hook";
 /** Info about what caused the deployment. */
-export interface RetryProjectDeploymentResponseDeploymentTrigger {
+export interface RollbackDeploymentResponseDeploymentTrigger {
   /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
+  metadata: ConnectSourceResponseCanonicalDeploymentTriggerMetadata;
   /** What caused the deployment. */
-  type: RetryProjectDeploymentResponseDeploymentTriggerType;
+  type: RollbackDeploymentResponseDeploymentTriggerType;
 }
 /** Type of deploy. */
-export type RetryProjectDeploymentResponseEnvironment = "preview" | "production";
+export type RollbackDeploymentResponseEnvironment = "preview" | "production";
 /** Why the deployment was skipped. */
-export type RetryProjectDeploymentResponseSkipReason =
+export type RollbackDeploymentResponseSkipReason =
   | "commit_message"
   | "preview_deployments_disabled"
   | "production_deployments_disabled"
@@ -2415,162 +2540,108 @@ export type RetryProjectDeploymentResponseSkipReason =
   | "pages_to_workers_conversion"
   | "superseded_queued_build";
 /** List of past stages. */
-export type RetryProjectDeploymentResponseStagesList = Array<PagesStage>;
-export interface RetryProjectDeploymentResponse {
+export type RollbackDeploymentResponseStages = Array<PagesStage>;
+export interface RollbackDeploymentResponse {
   /** A list of alias URLs pointing to this deployment. */
-  aliases: RetryProjectDeploymentResponseAliasesList | null;
-  buildConfig: PagesBuildConfig;
+  aliases: RollbackDeploymentResponseAliases | null;
+  /** Configs for the project build process. */
+  buildConfig: BuildConfig;
   /** When the deployment was created. */
   createdOn: string;
   /** Info about what caused the deployment. */
-  deploymentTrigger: RetryProjectDeploymentResponseDeploymentTrigger;
+  deploymentTrigger: RollbackDeploymentResponseDeploymentTrigger;
+  /** Environment variables used for builds and Pages Functions. */
   envVars: UntypedBindingMap | null;
   /** Type of deploy. */
-  environment: RetryProjectDeploymentResponseEnvironment;
+  environment: RollbackDeploymentResponseEnvironment;
   /** Id of the deployment. */
   id: string;
   /** Whether the deployment was skipped. */
   isSkipped: boolean;
+  /** The status of the deployment. */
   latestStage: PagesStage;
   /** When the deployment was last modified. */
   modifiedOn: string;
   /** Id of the project. */
   projectId: string;
-  projectName: string;
-  /** Short Id (8 character) of the deployment. */
-  shortId: string;
-  /** Why the deployment was skipped. */
-  skipReason?: RetryProjectDeploymentResponseSkipReason | null | undefined;
-  source: PagesSource;
-  /** List of past stages. */
-  stages: RetryProjectDeploymentResponseStagesList;
-  /** The live URL to view this deployment. */
-  url: string;
-  /** Whether the deployment uses functions. */
-  usesFunctions?: boolean | null | undefined;
-}
-export interface RollbackProjectDeploymentRequest {
-  /** Identifier. */
-  accountId: string;
   /** Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens. */
   projectName: string;
-  /** UUID of the Pages deployment, as returned by deployment list or create operations. */
-  deploymentId: string;
-}
-/** A list of alias URLs pointing to this deployment. */
-export type RollbackProjectDeploymentResponseAliasesList = Array<string>;
-/** Additional info about the trigger. */
-export type RollbackProjectDeploymentResponseDeploymentTriggerMetadata =
-  ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-/** What caused the deployment. */
-export type RollbackProjectDeploymentResponseDeploymentTriggerType =
-  | "github:push"
-  | "ad_hoc"
-  | "deploy_hook";
-/** Info about what caused the deployment. */
-export interface RollbackProjectDeploymentResponseDeploymentTrigger {
-  /** Additional info about the trigger. */
-  metadata: ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata;
-  /** What caused the deployment. */
-  type: RollbackProjectDeploymentResponseDeploymentTriggerType;
-}
-/** Type of deploy. */
-export type RollbackProjectDeploymentResponseEnvironment = "preview" | "production";
-/** Why the deployment was skipped. */
-export type RollbackProjectDeploymentResponseSkipReason =
-  | "commit_message"
-  | "preview_deployments_disabled"
-  | "production_deployments_disabled"
-  | "path_config"
-  | "branch_config"
-  | "pages_to_workers_conversion"
-  | "superseded_queued_build";
-/** List of past stages. */
-export type RollbackProjectDeploymentResponseStagesList = Array<PagesStage>;
-export interface RollbackProjectDeploymentResponse {
-  /** A list of alias URLs pointing to this deployment. */
-  aliases: RollbackProjectDeploymentResponseAliasesList | null;
-  buildConfig: PagesBuildConfig;
-  /** When the deployment was created. */
-  createdOn: string;
-  /** Info about what caused the deployment. */
-  deploymentTrigger: RollbackProjectDeploymentResponseDeploymentTrigger;
-  envVars: UntypedBindingMap | null;
-  /** Type of deploy. */
-  environment: RollbackProjectDeploymentResponseEnvironment;
-  /** Id of the deployment. */
-  id: string;
-  /** Whether the deployment was skipped. */
-  isSkipped: boolean;
-  latestStage: PagesStage;
-  /** When the deployment was last modified. */
-  modifiedOn: string;
-  /** Id of the project. */
-  projectId: string;
-  projectName: string;
   /** Short Id (8 character) of the deployment. */
   shortId: string;
   /** Why the deployment was skipped. */
-  skipReason?: RollbackProjectDeploymentResponseSkipReason | null | undefined;
+  skipReason?: RollbackDeploymentResponseSkipReason | null | undefined;
+  /** Configs for the project source control. */
   source: PagesSource;
   /** List of past stages. */
-  stages: RollbackProjectDeploymentResponseStagesList;
+  stages: RollbackDeploymentResponseStages;
   /** The live URL to view this deployment. */
   url: string;
   /** Whether the deployment uses functions. */
   usesFunctions?: boolean | null | undefined;
 }
-export interface PagesPagesAssetsUploadRequestItemMetadata {
+export interface TriggerDeployHookRequest {
+  /** Identifier of the deploy hook, taken from its URL. */
+  deployHookId: string;
+}
+export interface TriggerDeployHookResponse {
+  /** Identifier of the deployment started by the deploy hook. */
+  id: string;
+}
+export interface PagesAssetsUploadRequestItemMetadata {
   /** MIME type for the uploaded file. */
   contentType: string;
 }
-export interface PagesPagesAssetsUploadRequestItem {
+export interface PagesAssetsUploadRequestItem {
   /** Whether value is base64 encoded. */
   base64: boolean;
   /** File content hash used as the object key in the Pages asset store. */
   key: string;
-  metadata: PagesPagesAssetsUploadRequestItemMetadata;
+  metadata: PagesAssetsUploadRequestItemMetadata;
   /** File content. When base64 is true, this value is base64 encoded. */
   value: string;
 }
-export type PagesPagesAssetsUploadRequest = Array<PagesPagesAssetsUploadRequestItem>;
+export type PagesAssetsUploadRequest = Array<PagesAssetsUploadRequestItem>;
 export interface UploadAssetRequest {
-  body: PagesPagesAssetsUploadRequest;
+  body: PagesAssetsUploadRequest;
 }
-export type AssetsCheckMissingError = CloudflareOpError;
+export interface PagesMessageSource {
+  pointer?: string | null | undefined;
+}
+export interface PagesMessage {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: PagesMessageSource | null | undefined;
+}
+export type PagesMessages = Array<PagesMessage>;
+export interface UploadAssetResponse {
+  errors: PagesMessages;
+  messages: PagesMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
+/** List of file content hashes to register in the asset store. */
+export type UpsertAssetHashRequestHashes = Array<string>;
+export interface UpsertAssetHashRequest {
+  /** List of file content hashes to register in the asset store. */
+  hashes: UpsertAssetHashRequestHashes;
+}
+export type CheckAssetHashError = CloudflareOpError;
 /** Check missing assets Check which of the provided file hashes are missing from the Pages asset store. Returns a list of missing hashes that need to be uploaded. Used as part of the Pages Direct Upload workflow. Authenticate with the JWT obtained from the upload-token endpoint: GET /accounts/{account_id}/pages/projects/{project_name}/upload-token */
-export const assetsCheckMissing: API.OperationMethod<
-  AssetsCheckMissingRequest,
-  AssetsCheckMissingResponse,
-  AssetsCheckMissingError,
+export const checkAssetHash: API.OperationMethod<
+  CheckAssetHashRequest,
+  CheckAssetHashResponse,
+  CheckAssetHashError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<AssetsCheckMissingRequest>,
-  output: __S(993, __c31, 1) as any as S.Schema<AssetsCheckMissingResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<CheckAssetHashRequest>,
+  output: __S(993, __c31, 1) as any as S.Schema<CheckAssetHashResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AssetsCheckMissing",
-}));
-
-export type AssetsUpsertHashesError = CloudflareOpError;
-/** Upsert asset hashes Register the provided file hashes as recently uploaded to the Pages asset store. Used as part of the Pages Direct Upload workflow so future deployments can avoid re-uploading files that are already present. Authenticate with the JWT obtained from the upload-token endpoint: GET /accounts/{account_id}/pages/projects/{project_name}/upload-token */
-export const assetsUpsertHashes: API.OperationMethod<
-  AssetsUpsertHashesRequest,
-  PagesApiResponseCommon,
-  AssetsUpsertHashesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<AssetsUpsertHashesRequest>,
-  output: __S(1091, __c34, 3) as any as S.Schema<PagesApiResponseCommon>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "AssetsUpsertHashes",
+  span: "CheckAssetHash",
 }));
 
 export type ConnectSourceError = CloudflareOpError;
@@ -2581,8 +2652,8 @@ export const connectSource: API.OperationMethod<
   ConnectSourceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<ConnectSourceRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<ConnectSourceResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<ConnectSourceRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<ConnectSourceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2591,179 +2662,161 @@ export const connectSource: API.OperationMethod<
   span: "ConnectSource",
 }));
 
-export type CreateProjectError = ProjectAlreadyExists | Forbidden | CloudflareOpError;
-/** Create a Cloudflare Pages project Create a Cloudflare Pages project for configuring and deploying a site or application. */
-export const createProject: API.OperationMethod<
-  CreateProjectRequest,
-  CreateProjectResponse,
-  CreateProjectError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateProjectRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CreateProjectResponse>,
-  errors: [ProjectAlreadyExists, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateProject",
-}));
-
-export type CreateProjectDeploymentError = ProjectNotFound | Forbidden | CloudflareOpError;
+export type CreateDeploymentError = ProjectNotFound | Forbidden | CloudflareOpError;
 /** Create a Pages deployment Create a Cloudflare Pages deployment from a Git branch or Direct Upload manifest. Git repositories must already be authorized in Cloudflare Pages. */
-export const createProjectDeployment: API.OperationMethod<
-  CreateProjectDeploymentRequest,
-  CreateProjectDeploymentResponse,
-  CreateProjectDeploymentError,
+export const createDeployment: API.OperationMethod<
+  CreateDeploymentRequest,
+  CreateDeploymentResponse,
+  CreateDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<CreateProjectDeploymentRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<CreateProjectDeploymentResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateDeploymentRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<CreateDeploymentResponse>,
   errors: [ProjectNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateProjectDeployment",
+  span: "CreateDeployment",
 }));
 
-export type CreateProjectDomainError =
-  | ProjectNotFound
-  | PagesDomainAlreadyExists
-  | Forbidden
-  | CloudflareOpError;
-/** Add a Pages custom domain Attach a custom domain to a Cloudflare Pages project. */
-export const createProjectDomain: API.OperationMethod<
-  CreateProjectDomainRequest,
-  CreateProjectDomainResponse,
-  CreateProjectDomainError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateProjectDomainRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<CreateProjectDomainResponse>,
-  errors: [ProjectNotFound, PagesDomainAlreadyExists, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateProjectDomain",
-}));
-
-export type CreateProjectsDeploymentsTailError = CloudflareOpError;
+export type CreateDeploymentTailError = CloudflareOpError;
 /** Create deployment tail Start a tail that receives logs and exception data. */
-export const createProjectsDeploymentsTail: API.OperationMethod<
-  CreateProjectsDeploymentsTailRequest,
-  CreateProjectsDeploymentsTailResponse,
-  CreateProjectsDeploymentsTailError,
+export const createDeploymentTail: API.OperationMethod<
+  CreateDeploymentTailRequest,
+  CreateDeploymentTailResponse,
+  CreateDeploymentTailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c9, 1) as any as S.Schema<CreateProjectsDeploymentsTailRequest>,
-  output: __S(290, __c9, 2) as any as S.Schema<CreateProjectsDeploymentsTailResponse>,
+  input: __S(1, __c0, 1) as any as S.Schema<CreateDeploymentTailRequest>,
+  output: __S(2, __c0, 2) as any as S.Schema<CreateDeploymentTailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateProjectsDeploymentsTail",
+  span: "CreateDeploymentTail",
 }));
 
-export type DeleteProjectError = ProjectNotFound | Forbidden | CloudflareOpError;
-/** Delete a Cloudflare Pages project Permanently delete a Cloudflare Pages project and its deployments. */
-export const deleteProject: API.OperationMethod<
-  DeleteProjectRequest,
-  DeleteProjectResponse,
-  DeleteProjectError,
+export type CreateDomainError =
+  | ProjectNotFound
+  | PagesDomainAlreadyExists
+  | Forbidden
+  | CloudflareOpError;
+/** Add a Pages custom domain Attach a custom domain to a Cloudflare Pages project. */
+export const createDomain: API.OperationMethod<
+  CreateDomainRequest,
+  CreateDomainResponse,
+  CreateDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<DeleteProjectRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<DeleteProjectResponse>,
-  errors: [ProjectNotFound, Forbidden],
+  input: __S(32, __c1, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<CreateDomainResponse>,
+  errors: [ProjectNotFound, PagesDomainAlreadyExists, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteProject",
+  span: "CreateDomain",
 }));
 
-export type DeleteProjectDeploymentError =
+export type CreatePageError = ProjectAlreadyExists | Forbidden | CloudflareOpError;
+/** Create a Cloudflare Pages project Create a Cloudflare Pages project for configuring and deploying a site or application. */
+export const createPage: API.OperationMethod<
+  CreatePageRequest,
+  CreatePageResponse,
+  CreatePageError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<CreatePageRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<CreatePageResponse>,
+  errors: [ProjectAlreadyExists, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePage",
+}));
+
+export type DeleteDeploymentError =
   | DeploymentNotFound
   | ProjectNotFound
   | ActiveProductionDeployment
   | Forbidden
   | CloudflareOpError;
 /** Delete a Pages deployment Remove a deployment from a Cloudflare Pages project. */
-export const deleteProjectDeployment: API.OperationMethod<
-  DeleteProjectDeploymentRequest,
-  DeleteProjectDeploymentResponse,
-  DeleteProjectDeploymentError,
+export const deleteDeployment: API.OperationMethod<
+  DeleteDeploymentRequest,
+  DeleteDeploymentResponse,
+  DeleteDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteProjectDeploymentRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<DeleteProjectDeploymentResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<DeleteDeploymentRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteDeploymentResponse>,
   errors: [DeploymentNotFound, ProjectNotFound, ActiveProductionDeployment, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteProjectDeployment",
+  span: "DeleteDeployment",
 }));
 
-export type DeleteProjectDomainError =
+export type DeleteDeploymentTailError = CloudflareOpError;
+/** Delete deployment tail Deletes a tail from a Pages deployment. */
+export const deleteDeploymentTail: API.OperationMethod<
+  DeleteDeploymentTailRequest,
+  DeleteDeploymentTailResponse,
+  DeleteDeploymentTailError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c10, 0) as any as S.Schema<DeleteDeploymentTailRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteDeploymentTailResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteDeploymentTail",
+}));
+
+export type DeleteDomainError =
   | ProjectNotFound
   | PagesDomainNotFound
   | Forbidden
   | CloudflareOpError;
 /** Delete a Pages custom domain Remove a custom domain from a Cloudflare Pages project. */
-export const deleteProjectDomain: API.OperationMethod<
-  DeleteProjectDomainRequest,
-  DeleteProjectDomainResponse,
-  DeleteProjectDomainError,
+export const deleteDomain: API.OperationMethod<
+  DeleteDomainRequest,
+  DeleteDomainResponse,
+  DeleteDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DeleteProjectDomainRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<DeleteProjectDomainResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteDomainResponse>,
   errors: [ProjectNotFound, PagesDomainNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteProjectDomain",
+  span: "DeleteDomain",
 }));
 
-export type DeleteProjectsDeploymentsTailError = CloudflareOpError;
-/** Delete deployment tail Deletes a tail from a Pages deployment. */
-export const deleteProjectsDeploymentsTail: API.OperationMethod<
-  DeleteProjectsDeploymentsTailRequest,
-  DeleteProjectsDeploymentsTailResponse,
-  DeleteProjectsDeploymentsTailError,
+export type DeletePageError = ProjectNotFound | Forbidden | CloudflareOpError;
+/** Delete a Cloudflare Pages project Permanently delete a Cloudflare Pages project and its deployments. */
+export const deletePage: API.OperationMethod<
+  DeletePageRequest,
+  DeletePageResponse,
+  DeletePageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteProjectsDeploymentsTailRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<DeleteProjectsDeploymentsTailResponse>,
-  errors: [],
+  input: __S(384, __c12, 0) as any as S.Schema<DeletePageRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeletePageResponse>,
+  errors: [ProjectNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteProjectsDeploymentsTail",
-}));
-
-export type DeployHooksTriggerError = CloudflareOpError;
-/** Trigger deploy hook Start a deployment of the deploy hook's branch at its latest commit. This endpoint does not require authentication. The deploy hook ID in the URL acts as a secret token. */
-export const deployHooksTrigger: API.OperationMethod<
-  DeployHooksTriggerRequest,
-  DeployHooksTriggerResponse,
-  DeployHooksTriggerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeployHooksTriggerRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<DeployHooksTriggerResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeployHooksTrigger",
+  span: "DeletePage",
 }));
 
 export type DisconnectSourceError = CloudflareOpError;
@@ -2774,8 +2827,8 @@ export const disconnectSource: API.OperationMethod<
   DisconnectSourceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DisconnectSourceRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<DisconnectSourceResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DisconnectSourceRequest>,
+  output: __S(1120, __c35, 0) as any as S.Schema<DisconnectSourceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2784,289 +2837,303 @@ export const disconnectSource: API.OperationMethod<
   span: "DisconnectSource",
 }));
 
-export type GetProjectError = ProjectNotFound | Forbidden | CloudflareOpError;
-/** Get a Cloudflare Pages project Retrieve the configuration and deployment settings for a Cloudflare Pages project. */
-export const getProject: API.OperationMethod<
-  GetProjectRequest,
-  GetProjectResponse,
-  GetProjectError,
+export type EditPageError = ProjectNotFound | Forbidden | CloudflareOpError;
+/** Update a Cloudflare Pages project Update the build, deployment, source, or environment settings for a Cloudflare Pages project. To delete an environment variable, set its key to `null`. */
+export const editPage: API.OperationMethod<
+  EditPageRequest,
+  EditPageResponse,
+  EditPageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<GetProjectResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<EditPageRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<EditPageResponse>,
   errors: [ProjectNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetProject",
+  span: "EditPage",
 }));
 
-export type GetProjectDeploymentError =
+export type GetDeploymentError =
   | DeploymentNotFound
   | ProjectNotFound
   | Forbidden
   | CloudflareOpError;
 /** Get a Pages deployment Retrieve the status and details of a Cloudflare Pages deployment. */
-export const getProjectDeployment: API.OperationMethod<
-  GetProjectDeploymentRequest,
-  GetProjectDeploymentResponse,
-  GetProjectDeploymentError,
+export const getDeployment: API.OperationMethod<
+  GetDeploymentRequest,
+  GetDeploymentResponse,
+  GetDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetProjectDeploymentRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<GetProjectDeploymentResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<GetDeploymentResponse>,
   errors: [DeploymentNotFound, ProjectNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetProjectDeployment",
+  span: "GetDeployment",
 }));
 
-export type GetProjectDeploymentHistoryLogError = CloudflareOpError;
+export type GetDeploymentHistoryLogError = CloudflareOpError;
 /** Get Pages deployment logs Retrieve the build logs for a Cloudflare Pages deployment. */
-export const getProjectDeploymentHistoryLog: API.OperationMethod<
-  GetProjectDeploymentHistoryLogRequest,
-  GetProjectDeploymentHistoryLogResponse,
-  GetProjectDeploymentHistoryLogError,
+export const getDeploymentHistoryLog: API.OperationMethod<
+  GetDeploymentHistoryLogRequest,
+  GetDeploymentHistoryLogResponse,
+  GetDeploymentHistoryLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetProjectDeploymentHistoryLogRequest>,
-  output: __S(611, __c19, 3) as any as S.Schema<GetProjectDeploymentHistoryLogResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetDeploymentHistoryLogRequest>,
+  output: __S(515, __c16, 3) as any as S.Schema<GetDeploymentHistoryLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetProjectDeploymentHistoryLog",
+  span: "GetDeploymentHistoryLog",
 }));
 
-export type GetProjectDomainError =
-  | ProjectNotFound
-  | PagesDomainNotFound
-  | Forbidden
-  | CloudflareOpError;
+export type GetDomainError = ProjectNotFound | PagesDomainNotFound | Forbidden | CloudflareOpError;
 /** Get a Pages custom domain Retrieve the configuration and validation status of a custom domain attached to a Cloudflare Pages project. */
-export const getProjectDomain: API.OperationMethod<
-  GetProjectDomainRequest,
-  GetProjectDomainResponse,
-  GetProjectDomainError,
+export const getDomain: API.OperationMethod<
+  GetDomainRequest,
+  GetDomainResponse,
+  GetDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetProjectDomainRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<GetProjectDomainResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<GetDomainResponse>,
   errors: [ProjectNotFound, PagesDomainNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetProjectDomain",
+  span: "GetDomain",
 }));
 
-export type ListProjectDeploymentsError = CloudflareOpError;
-/** List Pages deployments List the production or preview deployments for a Cloudflare Pages project. */
-export const listProjectDeployments: API.PaginatedOperationMethod<
-  ListProjectDeploymentsRequest,
-  ListProjectDeploymentsResponse,
-  ListProjectDeploymentsError,
-  CloudflareOpContext,
-  PagesDeployment
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListProjectDeploymentsRequest>,
-    output: __S(674, __c21, 2) as any as S.Schema<ListProjectDeploymentsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListProjectDeployments",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListProjectDomainsError = ProjectNotFound | Forbidden | CloudflareOpError;
-/** List Pages custom domains List the custom domains associated with a Cloudflare Pages project. */
-export const listProjectDomains: API.PaginatedOperationMethod<
-  ListProjectDomainsRequest,
-  ListProjectDomainsResponse,
-  ListProjectDomainsError,
-  CloudflareOpContext,
-  PagesDomain
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(704, __c22, 0) as any as S.Schema<ListProjectDomainsRequest>,
-    output: __S(707, __c22, 3) as any as S.Schema<ListProjectDomainsResponse>,
-    errors: [ProjectNotFound, Forbidden],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListProjectDomains",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListProjectsError = Forbidden | CloudflareOpError;
-/** List Cloudflare Pages projects List the Cloudflare Pages projects in an account. */
-export const listProjects: API.PaginatedOperationMethod<
-  ListProjectsRequest,
-  ListProjectsResponse,
-  ListProjectsError,
-  CloudflareOpContext,
-  PagesProject
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(736, __c23, 0) as any as S.Schema<ListProjectsRequest>,
-    output: __S(739, __c23, 3) as any as S.Schema<ListProjectsResponse>,
-    errors: [Forbidden],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListProjects",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type PatchProjectError = ProjectNotFound | Forbidden | CloudflareOpError;
-/** Update a Cloudflare Pages project Update the build, deployment, source, or environment settings for a Cloudflare Pages project. To delete an environment variable, set its key to `null`. */
-export const patchProject: API.OperationMethod<
-  PatchProjectRequest,
-  PatchProjectResponse,
-  PatchProjectError,
+export type GetPageError = ProjectNotFound | Forbidden | CloudflareOpError;
+/** Get a Cloudflare Pages project Retrieve the configuration and deployment settings for a Cloudflare Pages project. */
+export const getPage: API.OperationMethod<
+  GetPageRequest,
+  GetPageResponse,
+  GetPageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<PatchProjectRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<PatchProjectResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<GetPageRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<GetPageResponse>,
   errors: [ProjectNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchProject",
+  span: "GetPage",
 }));
 
-export type PatchProjectDomainError =
+export type GetUploadTokenError = CloudflareOpError;
+/** Get upload token Get a short-lived JWT for Pages Direct Upload asset operations. */
+export const getUploadToken: API.OperationMethod<
+  GetUploadTokenRequest,
+  GetUploadTokenResponse,
+  GetUploadTokenError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c19, 0) as any as S.Schema<GetUploadTokenRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<GetUploadTokenResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetUploadToken",
+}));
+
+export type ListDeploymentsError = CloudflareOpError;
+/** List Pages deployments List the production or preview deployments for a Cloudflare Pages project. */
+export const listDeployments: API.PaginatedOperationMethod<
+  ListDeploymentsRequest,
+  ListDeploymentsResponse,
+  ListDeploymentsError,
+  CloudflareOpContext,
+  PagesDeployment
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(640, __c20, 0) as any as S.Schema<ListDeploymentsRequest>,
+    output: __S(642, __c20, 2) as any as S.Schema<ListDeploymentsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDeployments",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListDomainsError = ProjectNotFound | Forbidden | CloudflareOpError;
+/** List Pages custom domains List the custom domains associated with a Cloudflare Pages project. */
+export const listDomains: API.PaginatedOperationMethod<
+  ListDomainsRequest,
+  ListDomainsResponse,
+  ListDomainsError,
+  CloudflareOpContext,
+  PagesDomain
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(672, __c21, 0) as any as S.Schema<ListDomainsRequest>,
+    output: __S(675, __c21, 3) as any as S.Schema<ListDomainsResponse>,
+    errors: [ProjectNotFound, Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDomains",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListPagesError = Forbidden | CloudflareOpError;
+/** List Cloudflare Pages projects List the Cloudflare Pages projects in an account. */
+export const listPages: API.PaginatedOperationMethod<
+  ListPagesRequest,
+  ListPagesResponse,
+  ListPagesError,
+  CloudflareOpContext,
+  PagesProject
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(704, __c22, 0) as any as S.Schema<ListPagesRequest>,
+    output: __S(707, __c22, 3) as any as S.Schema<ListPagesResponse>,
+    errors: [Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPages",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type PurgeBuildCacheError = CloudflareOpError;
+/** Purge the Pages build cache Remove cached build artifacts so subsequent builds run without the project's existing build cache. */
+export const purgeBuildCache: API.OperationMethod<
+  PurgeBuildCacheRequest,
+  PurgeBuildCacheResponse,
+  PurgeBuildCacheError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<PurgeBuildCacheRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<PurgeBuildCacheResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PurgeBuildCache",
+}));
+
+export type RetryDeploymentError = CloudflareOpError;
+/** Retry a Pages deployment Retry a previous Cloudflare Pages deployment. */
+export const retryDeployment: API.OperationMethod<
+  RetryDeploymentRequest,
+  RetryDeploymentResponse,
+  RetryDeploymentError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<RetryDeploymentRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<RetryDeploymentResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RetryDeployment",
+}));
+
+export type RetryDomainValidationError =
   | ProjectNotFound
   | PagesDomainNotFound
   | Forbidden
   | CloudflareOpError;
 /** Retry custom domain validation Retry validation for a custom domain attached to a Cloudflare Pages project. */
-export const patchProjectDomain: API.OperationMethod<
-  PatchProjectDomainRequest,
-  PatchProjectDomainResponse,
-  PatchProjectDomainError,
+export const retryDomainValidation: API.OperationMethod<
+  RetryDomainValidationRequest,
+  RetryDomainValidationResponse,
+  RetryDomainValidationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<PatchProjectDomainRequest>,
-  output: __S(256, __c8, 0) as any as S.Schema<PatchProjectDomainResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<RetryDomainValidationRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<RetryDomainValidationResponse>,
   errors: [ProjectNotFound, PagesDomainNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchProjectDomain",
+  span: "RetryDomainValidation",
 }));
 
-export type ProjectsGetUploadTokenError = CloudflareOpError;
-/** Get upload token Get a short-lived JWT for Pages Direct Upload asset operations. */
-export const projectsGetUploadToken: API.OperationMethod<
-  ProjectsGetUploadTokenRequest,
-  ProjectsGetUploadTokenResponse,
-  ProjectsGetUploadTokenError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ProjectsGetUploadTokenRequest>,
-  output: __S(833, __c26, 1) as any as S.Schema<ProjectsGetUploadTokenResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ProjectsGetUploadToken",
-}));
-
-export type PurgeBuildCacheProjectError = CloudflareOpError;
-/** Purge the Pages build cache Remove cached build artifacts so subsequent builds run without the project's existing build cache. */
-export const purgeBuildCacheProject: API.OperationMethod<
-  PurgeBuildCacheProjectRequest,
-  PurgeBuildCacheProjectResponse,
-  PurgeBuildCacheProjectError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<PurgeBuildCacheProjectRequest>,
-  output: __S(352, __c11, 0) as any as S.Schema<PurgeBuildCacheProjectResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PurgeBuildCacheProject",
-}));
-
-export type RetryProjectDeploymentError = CloudflareOpError;
-/** Retry a Pages deployment Retry a previous Cloudflare Pages deployment. */
-export const retryProjectDeployment: API.OperationMethod<
-  RetryProjectDeploymentRequest,
-  RetryProjectDeploymentResponse,
-  RetryProjectDeploymentError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<RetryProjectDeploymentRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<RetryProjectDeploymentResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RetryProjectDeployment",
-}));
-
-export type RollbackProjectDeploymentError = CloudflareOpError;
+export type RollbackDeploymentError = CloudflareOpError;
 /** Roll back a Pages deployment Roll back production to a previous successful Cloudflare Pages deployment. */
-export const rollbackProjectDeployment: API.OperationMethod<
-  RollbackProjectDeploymentRequest,
-  RollbackProjectDeploymentResponse,
-  RollbackProjectDeploymentError,
+export const rollbackDeployment: API.OperationMethod<
+  RollbackDeploymentRequest,
+  RollbackDeploymentResponse,
+  RollbackDeploymentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<RollbackProjectDeploymentRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<RollbackProjectDeploymentResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<RollbackDeploymentRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<RollbackDeploymentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "RollbackProjectDeployment",
+  span: "RollbackDeployment",
+}));
+
+export type TriggerDeployHookError = CloudflareOpError;
+/** Trigger deploy hook Start a deployment of the deploy hook's branch at its latest commit. This endpoint does not require authentication. The deploy hook ID in the URL acts as a secret token. */
+export const triggerDeployHook: API.OperationMethod<
+  TriggerDeployHookRequest,
+  TriggerDeployHookResponse,
+  TriggerDeployHookError,
+  CloudflarePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c27, 0) as any as S.Schema<TriggerDeployHookRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<TriggerDeployHookResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflarePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TriggerDeployHook",
 }));
 
 export type UploadAssetError = CloudflareOpError;
 /** Upload asset Upload one or more files to the Pages asset store. Each file is identified by its content hash and is uploaded using the same JSON shape as the Cloudflare KV bulk write API. Used as part of the Pages Direct Upload workflow. Authenticate with the JWT obtained from the upload-token endpoint: GET /accounts/{account_id}/pages/projects/{project_name}/upload-token */
 export const uploadAsset: API.OperationMethod<
   UploadAssetRequest,
-  PagesApiResponseCommon,
+  UploadAssetResponse,
   UploadAssetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(963, __c30, 3) as any as S.Schema<UploadAssetRequest>,
-  output: __S(1091, __c34, 3) as any as S.Schema<PagesApiResponseCommon>,
+  input: __S(899, __c28, 3) as any as S.Schema<UploadAssetRequest>,
+  output: __S(931, __c29, 3) as any as S.Schema<UploadAssetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3075,22 +3142,53 @@ export const uploadAsset: API.OperationMethod<
   span: "UploadAsset",
 }));
 
+export type UpsertAssetHashError = CloudflareOpError;
+/** Upsert asset hashes Register the provided file hashes as recently uploaded to the Pages asset store. Used as part of the Pages Direct Upload workflow so future deployments can avoid re-uploading files that are already present. Authenticate with the JWT obtained from the upload-token endpoint: GET /accounts/{account_id}/pages/projects/{project_name}/upload-token */
+export const upsertAssetHash: API.OperationMethod<
+  UpsertAssetHashRequest,
+  UploadAssetResponse,
+  UpsertAssetHashError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c30, 0) as any as S.Schema<UpsertAssetHashRequest>,
+  output: __S(931, __c29, 3) as any as S.Schema<UploadAssetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpsertAssetHash",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(1152, __c36, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          buildConfig: S.optional(__S(96, __c3, 0).pipe(T.Body("build_config"))),
-          deploymentConfigs: S.optional(__S(107, __c3, 11).pipe(T.Body("deployment_configs"))),
-          name: S.String,
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          source: S.optional(__S(109, __c3, 13)),
+          projectName: S.String.pipe(T.Label("project_name")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          filters: S.optional(__S(0, __c0, 0)),
         })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/pages/projects", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/tails",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectRequest" });
+      ).annotate({ identifier: "CreateDeploymentTailRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          url: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDeploymentTailResponse" });
   }
 }
 function __c1(j: number): any {
@@ -3098,26 +3196,19 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          aliases: S.NullOr(__S(1024, __c32, 0)),
-          buildConfig: __S(1185, __c37, 1).pipe(T.Body("build_config")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentTrigger: __S(1187, __c37, 3).pipe(T.Body("deployment_trigger")),
-          envVars: S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("env_vars")),
-          environment: S.String,
-          id: S.String,
-          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
-          latestStage: __S(1188, __c37, 4).pipe(T.Body("latest_stage")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          projectId: S.String.pipe(T.Body("project_id")),
-          projectName: S.String.pipe(T.Body("project_name")),
-          shortId: S.String.pipe(T.Body("short_id")),
-          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
-          source: __S(1189, __c37, 5),
-          stages: __S(1190, __c37, 6),
-          url: S.String,
-          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
-        }),
-      ).annotate({ identifier: "CreateProjectResponseCanonicalDeployment" });
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDomainRequest" });
   }
 }
 function __c2(j: number): any {
@@ -3125,30 +3216,58 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          buildConfig: S.optional(S.NullOr(__S(1185, __c37, 1)).pipe(T.Body("build_config"))),
-          buildImageAutoUpgrade: S.optional(
-            S.NullOr(__S(1216, __c38, 0)).pipe(T.Body("build_image_auto_upgrade")),
-          ),
-          canonicalDeployment: __S(32, __c1, 0).pipe(T.Body("canonical_deployment")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentConfigs: __S(1242, __c38, 26).pipe(T.Body("deployment_configs")),
-          domains: S.optional(S.NullOr(__S(1024, __c32, 0))),
-          framework: S.String,
-          frameworkVersion: S.String.pipe(T.Body("framework_version")),
-          id: S.String,
-          latestDeployment: __S(1221, __c38, 5).pipe(T.Body("latest_deployment")),
-          name: S.String,
-          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          productionScriptName: S.String.pipe(T.Body("production_script_name")),
-          source: S.optional(S.NullOr(__S(1189, __c37, 5))),
-          subdomain: S.optional(S.NullOr(S.String)),
-          usesFunctions: S.NullOr(S.Boolean).pipe(T.Body("uses_functions")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectResponse" });
+          errorMessage: S.optional(S.NullOr(S.String).pipe(T.Body("error_message"))),
+          method: S.String,
+          status: S.String,
+          txtName: S.optional(S.NullOr(S.String).pipe(T.Body("txt_name"))),
+          txtValue: S.optional(S.NullOr(S.String).pipe(T.Body("txt_value"))),
+        }),
+      ).annotate({ identifier: "CreateDomainResponseValidationData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          errorMessage: S.optional(S.NullOr(S.String).pipe(T.Body("error_message"))),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "CreateDomainResponseVerificationData" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          certificateAuthority: S.String.pipe(T.Body("certificate_authority")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          domainId: S.String.pipe(T.Body("domain_id")),
+          id: S.String,
+          name: S.String,
+          status: S.String,
+          validationData: __S(64, __c2, 0).pipe(T.Body("validation_data")),
+          verificationData: __S(65, __c2, 1).pipe(T.Body("verification_data")),
+          zoneTag: S.String.pipe(T.Body("zone_tag")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDomainResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          buildConfig: S.optional(__S(160, __c5, 0).pipe(T.Body("build_config"))),
+          deploymentConfigs: S.optional(__S(171, __c5, 11).pipe(T.Body("deployment_configs"))),
+          name: S.String,
+          productionBranch: S.String.pipe(T.Body("production_branch")),
+          source: S.optional(__S(173, __c5, 13)),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/pages/projects", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePageRequest" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3160,19 +3279,19 @@ function __c3(j: number): any {
           webAnalyticsTag: S.optional(S.NullOr(S.String).pipe(T.Body("web_analytics_tag"))),
           webAnalyticsToken: S.optional(S.NullOr(S.String).pipe(T.Body("web_analytics_token"))),
         }),
-      ).annotate({ identifier: "CreateProjectRequestBuildConfig" });
+      ).annotate({ identifier: "CreatePageRequestBuildConfig" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1222, __c38, 6)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1094, __c34, 6)));
     case 2:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1224, __c38, 8)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1096, __c34, 8)));
     case 3:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1227, __c38, 11)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1099, __c34, 11)));
     case 4:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1229, __c38, 13)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1101, __c34, 13)));
     case 5:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1232, __c38, 16)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1104, __c34, 16)));
     case 6:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1235, __c38, 19)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1107, __c34, 19)));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3180,51 +3299,51 @@ function __c3(j: number): any {
           environment: S.optional(S.String),
           service: S.String,
         }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesRequestServicesValue" });
+      ).annotate({ identifier: "DeploymentConfigValuesRequestService" });
     case 8:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(103, __c3, 7)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(167, __c5, 7)));
     case 9:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1239, __c38, 23)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1111, __c34, 23)));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          aiBindings: S.optional(__S(97, __c3, 1).pipe(T.Body("ai_bindings"))),
+          aiBindings: S.optional(__S(161, __c5, 1).pipe(T.Body("ai_bindings"))),
           alwaysUseLatestCompatibilityDate: S.optional(
             S.Boolean.pipe(T.Body("always_use_latest_compatibility_date")),
           ),
           analyticsEngineDatasets: S.optional(
-            __S(98, __c3, 2).pipe(T.Body("analytics_engine_datasets")),
+            __S(162, __c5, 2).pipe(T.Body("analytics_engine_datasets")),
           ),
-          browsers: S.optional(__S(1226, __c38, 10)),
+          browsers: S.optional(__S(1098, __c34, 10)),
           buildImageMajorVersion: S.optional(S.Number.pipe(T.Body("build_image_major_version"))),
           compatibilityDate: S.optional(S.String.pipe(T.Body("compatibility_date"))),
           compatibilityFlags: S.optional(__S(1024, __c32, 0).pipe(T.Body("compatibility_flags"))),
-          d1Databases: S.optional(__S(1226, __c38, 10).pipe(T.Body("d1_databases"))),
+          d1Databases: S.optional(__S(1098, __c34, 10).pipe(T.Body("d1_databases"))),
           durableObjectNamespaces: S.optional(
-            __S(99, __c3, 3).pipe(T.Body("durable_object_namespaces")),
+            __S(163, __c5, 3).pipe(T.Body("durable_object_namespaces")),
           ),
           envVars: S.optional(__S(1152, __c36, 0).pipe(T.Body("env_vars"))),
           failOpen: S.optional(S.Boolean.pipe(T.Body("fail_open"))),
-          hyperdriveBindings: S.optional(__S(100, __c3, 4).pipe(T.Body("hyperdrive_bindings"))),
-          kvNamespaces: S.optional(__S(1226, __c38, 10).pipe(T.Body("kv_namespaces"))),
-          limits: S.optional(__S(1231, __c38, 15)),
-          mtlsCertificates: S.optional(__S(101, __c3, 5).pipe(T.Body("mtls_certificates"))),
-          placement: S.optional(__S(1234, __c38, 18)),
-          queueProducers: S.optional(__S(102, __c3, 6).pipe(T.Body("queue_producers"))),
-          r2Buckets: S.optional(__S(1226, __c38, 10).pipe(T.Body("r2_buckets"))),
-          services: S.optional(__S(104, __c3, 8)),
+          hyperdriveBindings: S.optional(__S(164, __c5, 4).pipe(T.Body("hyperdrive_bindings"))),
+          kvNamespaces: S.optional(__S(1098, __c34, 10).pipe(T.Body("kv_namespaces"))),
+          limits: S.optional(__S(1103, __c34, 15)),
+          mtlsCertificates: S.optional(__S(165, __c5, 5).pipe(T.Body("mtls_certificates"))),
+          placement: S.optional(__S(1106, __c34, 18)),
+          queueProducers: S.optional(__S(166, __c5, 6).pipe(T.Body("queue_producers"))),
+          r2Buckets: S.optional(__S(1098, __c34, 10).pipe(T.Body("r2_buckets"))),
+          services: S.optional(__S(168, __c5, 8)),
           usageModel: S.optional(S.String.pipe(T.Body("usage_model"))),
-          vectorizeBindings: S.optional(__S(105, __c3, 9).pipe(T.Body("vectorize_bindings"))),
+          vectorizeBindings: S.optional(__S(169, __c5, 9).pipe(T.Body("vectorize_bindings"))),
           wranglerConfigHash: S.optional(S.String.pipe(T.Body("wrangler_config_hash"))),
         }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesRequest" });
+      ).annotate({ identifier: "DeploymentConfigValuesRequest" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          preview: S.optional(__S(106, __c3, 10)),
-          production: S.optional(__S(106, __c3, 10)),
+          preview: S.optional(__S(170, __c5, 10)),
+          production: S.optional(__S(170, __c5, 10)),
         }),
-      ).annotate({ identifier: "CreateProjectRequestDeploymentConfigs" });
+      ).annotate({ identifier: "CreatePageRequestDeploymentConfigs" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -3248,17 +3367,944 @@ function __c3(j: number): any {
           repoId: S.optional(S.String.pipe(T.Body("repo_id"))),
           repoName: S.optional(S.String.pipe(T.Body("repo_name"))),
         }),
-      ).annotate({ identifier: "CreateProjectRequestSourceConfig" });
+      ).annotate({ identifier: "CreatePageRequestSourceConfig" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          config: __S(108, __c3, 12),
+          config: __S(172, __c5, 12),
           type: S.String,
         }),
-      ).annotate({ identifier: "CreateProjectRequestSource" });
+      ).annotate({ identifier: "CreatePageRequestSource" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          buildConfig: S.optional(S.NullOr(__S(1185, __c37, 1)).pipe(T.Body("build_config"))),
+          buildImageAutoUpgrade: S.optional(
+            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("build_image_auto_upgrade")),
+          ),
+          canonicalDeployment: __S(224, __c7, 0).pipe(T.Body("canonical_deployment")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deploymentConfigs: __S(1114, __c34, 26).pipe(T.Body("deployment_configs")),
+          domains: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          framework: S.String,
+          frameworkVersion: S.String.pipe(T.Body("framework_version")),
+          id: S.String,
+          latestDeployment: __S(1093, __c34, 5).pipe(T.Body("latest_deployment")),
+          name: S.String,
+          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
+          productionBranch: S.String.pipe(T.Body("production_branch")),
+          productionScriptName: S.String.pipe(T.Body("production_script_name")),
+          source: S.optional(S.NullOr(__S(1189, __c37, 5))),
+          subdomain: S.optional(S.NullOr(S.String)),
+          usesFunctions: S.NullOr(S.Boolean).pipe(T.Body("uses_functions")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePageResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aliases: S.NullOr(__S(1024, __c32, 0)),
+          buildConfig: __S(1185, __c37, 1).pipe(T.Body("build_config")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deploymentTrigger: __S(1187, __c37, 3).pipe(T.Body("deployment_trigger")),
+          envVars: S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("env_vars")),
+          environment: S.String,
+          id: S.String,
+          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
+          latestStage: __S(1188, __c37, 4).pipe(T.Body("latest_stage")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          projectId: S.String.pipe(T.Body("project_id")),
+          projectName: S.String.pipe(T.Body("project_name")),
+          shortId: S.String.pipe(T.Body("short_id")),
+          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
+          source: __S(1189, __c37, 5),
+          stages: __S(1190, __c37, 6),
+          url: S.String,
+          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
+        }),
+      ).annotate({ identifier: "CreatePageResponseCanonicalDeployment" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          force: S.optional(S.Boolean.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDeploymentRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDeploymentResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
+          tailId: S.String.pipe(T.Label("tail_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/tails/{tail_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDeploymentTailRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          domainName: S.String.pipe(T.Label("domain_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDomainRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePageRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/source",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DisconnectSourceRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          buildConfig: S.optional(__S(160, __c5, 0).pipe(T.Body("build_config"))),
+          deploymentConfigs: S.optional(__S(171, __c5, 11).pipe(T.Body("deployment_configs"))),
+          name: S.optional(S.String),
+          productionBranch: S.optional(S.String.pipe(T.Body("production_branch"))),
+          source: S.optional(__S(173, __c5, 13)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPageRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDeploymentRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/history/logs",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDeploymentHistoryLogRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          line: S.String,
+          ts: S.String,
+        }),
+      ).annotate({ identifier: "GetDeploymentHistoryLogResponseDataItem" });
+    case 2:
+      return S.Array(__S(513, __c16, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(514, __c16, 2),
+          includesContainerLogs: S.Boolean.pipe(T.Body("includes_container_logs")),
+          total: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDeploymentHistoryLogResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          domainName: S.String.pipe(T.Label("domain_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDomainRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPageRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/upload-token",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUploadTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          jwt: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUploadTokenResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          env: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDeploymentsRequest" });
+    case 1:
+      return S.Array(__S(224, __c7, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(641, __c20, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDeploymentsResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDomainsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          certificateAuthority: S.String.pipe(T.Body("certificate_authority")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          domainId: S.String.pipe(T.Body("domain_id")),
+          id: S.String,
+          name: S.String,
+          status: S.String,
+          validationData: __S(64, __c2, 0).pipe(T.Body("validation_data")),
+          verificationData: __S(65, __c2, 1).pipe(T.Body("verification_data")),
+          zoneTag: S.String.pipe(T.Body("zone_tag")),
+        }),
+      ).annotate({ identifier: "PagesDomain" });
+    case 2:
+      return S.Array(__S(673, __c21, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(674, __c21, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDomainsResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/pages/projects", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPagesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          buildConfig: S.optional(S.NullOr(__S(1185, __c37, 1)).pipe(T.Body("build_config"))),
+          buildImageAutoUpgrade: S.optional(
+            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("build_image_auto_upgrade")),
+          ),
+          canonicalDeployment: __S(224, __c7, 0).pipe(T.Body("canonical_deployment")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deploymentConfigs: __S(1114, __c34, 26).pipe(T.Body("deployment_configs")),
+          domains: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          framework: S.String,
+          frameworkVersion: S.String.pipe(T.Body("framework_version")),
+          id: S.String,
+          latestDeployment: __S(1093, __c34, 5).pipe(T.Body("latest_deployment")),
+          name: S.String,
+          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
+          productionBranch: S.String.pipe(T.Body("production_branch")),
+          productionScriptName: S.String.pipe(T.Body("production_script_name")),
+          source: S.optional(S.NullOr(__S(1189, __c37, 5))),
+          subdomain: S.optional(S.NullOr(S.String)),
+          usesFunctions: S.NullOr(S.Boolean).pipe(T.Body("uses_functions")),
+        }),
+      ).annotate({ identifier: "PagesProject" });
+    case 2:
+      return S.Array(__S(705, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(706, __c22, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPagesResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/purge_build_cache",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PurgeBuildCacheRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/retry",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RetryDeploymentRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          domainName: S.String.pipe(T.Label("domain_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RetryDomainValidationRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          deploymentId: S.String.pipe(T.Label("deployment_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/rollback",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RollbackDeploymentRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deployHookId: S.String.pipe(T.Label("deploy_hook_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/pages/webhooks/deploy_hooks/{deploy_hook_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TriggerDeployHookRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "TriggerDeployHookResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.String,
+        }),
+      ).annotate({ identifier: "PagesAssetsUploadRequestItemMetadata" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          base64: S.Boolean,
+          key: S.String,
+          metadata: __S(896, __c28, 0),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "PagesAssetsUploadRequestItem" });
+    case 2:
+      return S.Array(__S(897, __c28, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          body: __S(898, __c28, 2).pipe(T.HttpBody()),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/pages/assets/upload", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UploadAssetRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagesMessageSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(928, __c29, 0))),
+        }),
+      ).annotate({ identifier: "PagesMessage" });
+    case 2:
+      return S.Array(__S(929, __c29, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(930, __c29, 2),
+          messages: __S(930, __c29, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UploadAssetResponse" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          hashes: __S(1024, __c32, 0),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/pages/assets/upsert-hashes", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpsertAssetHashRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          hashes: __S(1024, __c32, 0),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/pages/assets/check-missing", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckAssetHashRequest" });
+    case 1:
+      return S.suspend(() =>
+        __S(1024, __c32, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckAssetHashResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          projectName: S.String.pipe(T.Label("project_name")),
+          config: __S(1184, __c37, 0),
+          type: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/pages/projects/{project_name}/source",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ConnectSourceRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fromVersion: S.Number.pipe(T.Body("from_version")),
+          toVersion: S.Number.pipe(T.Body("to_version")),
+        }),
+      ).annotate({ identifier: "ConnectSourceResponseBuildImageAutoUpgrade" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "PlainTextEnvVar" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          value: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "SecretTextEnvVar" });
+    case 3:
+      return S.Union([__S(1089, __c34, 1), __S(1090, __c34, 2)]);
+    case 4:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1091, __c34, 3)));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          aliases: S.NullOr(__S(1024, __c32, 0)),
+          buildConfig: __S(1185, __c37, 1).pipe(T.Body("build_config")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deploymentTrigger: __S(1187, __c37, 3).pipe(T.Body("deployment_trigger")),
+          envVars: S.NullOr(__S(1092, __c34, 4)).pipe(T.Body("env_vars")),
+          environment: S.String,
+          id: S.String,
+          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
+          latestStage: __S(1188, __c37, 4).pipe(T.Body("latest_stage")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          projectId: S.String.pipe(T.Body("project_id")),
+          projectName: S.String.pipe(T.Body("project_name")),
+          shortId: S.String.pipe(T.Body("short_id")),
+          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
+          source: __S(1189, __c37, 5),
+          stages: __S(1190, __c37, 6),
+          url: S.String,
+          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
+        }),
+      ).annotate({ identifier: "ConnectSourceResponseCanonicalDeployment" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Body("project_id")),
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesAiBinding" });
+    case 7:
+      return S.Record(S.String, __S(1094, __c34, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          dataset: S.String,
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesAnalyticsEngineDataset" });
+    case 9:
+      return S.Record(S.String, __S(1096, __c34, 8));
+    case 10:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          namespaceId: S.String.pipe(T.Body("namespace_id")),
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesDurableObjectNamespace" });
+    case 12:
+      return S.Record(S.String, __S(1099, __c34, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesHyperdriveBinding" });
+    case 14:
+      return S.Record(S.String, __S(1101, __c34, 13));
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          cpuMs: S.Number.pipe(T.Body("cpu_ms")),
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesLimits" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          certificateId: S.String.pipe(T.Body("certificate_id")),
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesMtlsCertificate" });
+    case 17:
+      return S.Record(S.String, __S(1104, __c34, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesPlacement" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesQueueProducer" });
+    case 20:
+      return S.Record(S.String, __S(1107, __c34, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          entrypoint: S.optional(S.NullOr(S.String)),
+          environment: S.String,
+          service: S.String,
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesService" });
+    case 22:
+      return S.Record(S.String, __S(1109, __c34, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          indexName: S.String.pipe(T.Body("index_name")),
+        }),
+      ).annotate({ identifier: "DeploymentConfigValuesVectorizeBinding" });
+    case 24:
+      return S.Record(S.String, __S(1111, __c34, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          aiBindings: S.optional(S.NullOr(__S(1095, __c34, 7)).pipe(T.Body("ai_bindings"))),
+          alwaysUseLatestCompatibilityDate: S.Boolean.pipe(
+            T.Body("always_use_latest_compatibility_date"),
+          ),
+          analyticsEngineDatasets: S.optional(
+            S.NullOr(__S(1097, __c34, 9)).pipe(T.Body("analytics_engine_datasets")),
+          ),
+          browsers: S.optional(S.NullOr(__S(1098, __c34, 10))),
+          buildImageMajorVersion: S.Number.pipe(T.Body("build_image_major_version")),
+          compatibilityDate: S.String.pipe(T.Body("compatibility_date")),
+          compatibilityFlags: __S(1024, __c32, 0).pipe(T.Body("compatibility_flags")),
+          d1Databases: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("d1_databases"))),
+          durableObjectNamespaces: S.optional(
+            S.NullOr(__S(1100, __c34, 12)).pipe(T.Body("durable_object_namespaces")),
+          ),
+          envVars: S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("env_vars")),
+          failOpen: S.Boolean.pipe(T.Body("fail_open")),
+          hyperdriveBindings: S.optional(
+            S.NullOr(__S(1102, __c34, 14)).pipe(T.Body("hyperdrive_bindings")),
+          ),
+          kvNamespaces: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("kv_namespaces"))),
+          limits: S.optional(S.NullOr(__S(1103, __c34, 15))),
+          mtlsCertificates: S.optional(
+            S.NullOr(__S(1105, __c34, 17)).pipe(T.Body("mtls_certificates")),
+          ),
+          placement: S.optional(S.NullOr(__S(1106, __c34, 18))),
+          queueProducers: S.optional(
+            S.NullOr(__S(1108, __c34, 20)).pipe(T.Body("queue_producers")),
+          ),
+          r2Buckets: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("r2_buckets"))),
+          services: S.optional(S.NullOr(__S(1110, __c34, 22))),
+          usageModel: S.String.pipe(T.Body("usage_model")),
+          vectorizeBindings: S.optional(
+            S.NullOr(__S(1112, __c34, 24)).pipe(T.Body("vectorize_bindings")),
+          ),
+          wranglerConfigHash: S.optional(S.NullOr(S.String).pipe(T.Body("wrangler_config_hash"))),
+        }),
+      ).annotate({ identifier: "DeploymentConfigValues" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          preview: __S(1113, __c34, 25),
+          production: __S(1113, __c34, 25),
+        }),
+      ).annotate({ identifier: "ProjectDeploymentConfigs" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          buildConfig: S.optional(S.NullOr(__S(1185, __c37, 1)).pipe(T.Body("build_config"))),
+          buildImageAutoUpgrade: S.optional(
+            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("build_image_auto_upgrade")),
+          ),
+          canonicalDeployment: __S(1093, __c34, 5).pipe(T.Body("canonical_deployment")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          deploymentConfigs: __S(1114, __c34, 26).pipe(T.Body("deployment_configs")),
+          domains: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          framework: S.String,
+          frameworkVersion: S.String.pipe(T.Body("framework_version")),
+          id: S.String,
+          latestDeployment: __S(1093, __c34, 5).pipe(T.Body("latest_deployment")),
+          name: S.String,
+          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
+          productionBranch: S.String.pipe(T.Body("production_branch")),
+          productionScriptName: S.String.pipe(T.Body("production_script_name")),
+          source: S.optional(S.NullOr(__S(1189, __c37, 5))),
+          subdomain: S.optional(S.NullOr(S.String)),
+          usesFunctions: S.NullOr(S.Boolean).pipe(T.Body("uses_functions")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ConnectSourceResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          deploymentsEnabled: S.Boolean.pipe(T.Body("deployments_enabled")),
+          owner: S.String,
+          ownerId: S.String.pipe(T.Body("owner_id")),
+          pathExcludes: __S(1024, __c32, 0).pipe(T.Body("path_excludes")),
+          pathIncludes: __S(1024, __c32, 0).pipe(T.Body("path_includes")),
+          prCommentsEnabled: S.Boolean.pipe(T.Body("pr_comments_enabled")),
+          previewBranchExcludes: __S(1024, __c32, 0).pipe(T.Body("preview_branch_excludes")),
+          previewBranchIncludes: __S(1024, __c32, 0).pipe(T.Body("preview_branch_includes")),
+          previewDeploymentSetting: S.String.pipe(T.Body("preview_deployment_setting")),
+          productionBranch: S.String.pipe(T.Body("production_branch")),
+          productionDeploymentsEnabled: S.Boolean.pipe(T.Body("production_deployments_enabled")),
+          repoId: S.String.pipe(T.Body("repo_id")),
+          repoName: S.String.pipe(T.Body("repo_name")),
+        }),
+      ).annotate({ identifier: "SourceConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          buildCaching: S.optional(S.NullOr(S.Boolean).pipe(T.Body("build_caching"))),
+          buildCommand: S.optional(S.NullOr(S.String).pipe(T.Body("build_command"))),
+          destinationDir: S.optional(S.NullOr(S.String).pipe(T.Body("destination_dir"))),
+          rootDir: S.optional(S.NullOr(S.String).pipe(T.Body("root_dir"))),
+          webAnalyticsTag: S.NullOr(S.String).pipe(T.Body("web_analytics_tag")),
+          webAnalyticsToken: S.NullOr(S.String).pipe(T.Body("web_analytics_token")),
+        }),
+      ).annotate({ identifier: "BuildConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.String,
+          commitDirty: S.Boolean.pipe(T.Body("commit_dirty")),
+          commitHash: S.String.pipe(T.Body("commit_hash")),
+          commitMessage: S.String.pipe(T.Body("commit_message")),
+        }),
+      ).annotate({ identifier: "ConnectSourceResponseCanonicalDeploymentTriggerMetadata" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          metadata: __S(1186, __c37, 2),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ConnectSourceResponseCanonicalDeploymentTrigger" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          endedOn: S.NullOr(S.String).pipe(T.Body("ended_on")),
+          name: S.String,
+          startedOn: S.NullOr(S.String).pipe(T.Body("started_on")),
+          status: S.String,
+        }),
+      ).annotate({ identifier: "PagesStage" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          config: __S(1184, __c37, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "PagesSource" });
+    case 6:
+      return S.Array(__S(1188, __c37, 4));
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3288,969 +4334,7 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectDeploymentRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aliases: S.NullOr(__S(1024, __c32, 0)),
-          buildConfig: __S(1185, __c37, 1).pipe(T.Body("build_config")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentTrigger: __S(1187, __c37, 3).pipe(T.Body("deployment_trigger")),
-          envVars: S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("env_vars")),
-          environment: S.String,
-          id: S.String,
-          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
-          latestStage: __S(1188, __c37, 4).pipe(T.Body("latest_stage")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          projectId: S.String.pipe(T.Body("project_id")),
-          projectName: S.String.pipe(T.Body("project_name")),
-          shortId: S.String.pipe(T.Body("short_id")),
-          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
-          source: __S(1189, __c37, 5),
-          stages: __S(1190, __c37, 6),
-          url: S.String,
-          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectDeploymentResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          name: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectDomainRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          errorMessage: S.optional(S.NullOr(S.String).pipe(T.Body("error_message"))),
-          method: S.String,
-          status: S.String,
-          txtName: S.optional(S.NullOr(S.String).pipe(T.Body("txt_name"))),
-          txtValue: S.optional(S.NullOr(S.String).pipe(T.Body("txt_value"))),
-        }),
-      ).annotate({ identifier: "CreateProjectDomainResponseValidationData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          errorMessage: S.optional(S.NullOr(S.String).pipe(T.Body("error_message"))),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "CreateProjectDomainResponseVerificationData" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          certificateAuthority: S.String.pipe(T.Body("certificate_authority")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          domainId: S.String.pipe(T.Body("domain_id")),
-          id: S.String,
-          name: S.String,
-          status: S.String,
-          validationData: __S(224, __c7, 0).pipe(T.Body("validation_data")),
-          verificationData: __S(225, __c7, 1).pipe(T.Body("verification_data")),
-          zoneTag: S.String.pipe(T.Body("zone_tag")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectDomainResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1152, __c36, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
-          filters: S.optional(__S(288, __c9, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/tails",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectsDeploymentsTailRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          url: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateProjectsDeploymentsTailResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteProjectRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteProjectResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
-          force: S.optional(S.Boolean.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteProjectDeploymentRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          domainName: S.String.pipe(T.Label("domain_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteProjectDomainRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
-          tailId: S.String.pipe(T.Label("tail_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/tails/{tail_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteProjectsDeploymentsTailRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deployHookId: S.String.pipe(T.Label("deploy_hook_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/pages/webhooks/deploy_hooks/{deploy_hook_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeployHooksTriggerRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeployHooksTriggerResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/source",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DisconnectSourceRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetProjectRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetProjectDeploymentRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/history/logs",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetProjectDeploymentHistoryLogRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          line: S.String,
-          ts: S.String,
-        }),
-      ).annotate({ identifier: "GetProjectDeploymentHistoryLogResponseDataItem" });
-    case 2:
-      return S.Array(__S(609, __c19, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(610, __c19, 2),
-          includesContainerLogs: S.Boolean.pipe(T.Body("includes_container_logs")),
-          total: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetProjectDeploymentHistoryLogResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          domainName: S.String.pipe(T.Label("domain_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetProjectDomainRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          env: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListProjectDeploymentsRequest" });
-    case 1:
-      return S.Array(__S(32, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(673, __c21, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListProjectDeploymentsResponse" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListProjectDomainsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          certificateAuthority: S.String.pipe(T.Body("certificate_authority")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          domainId: S.String.pipe(T.Body("domain_id")),
-          id: S.String,
-          name: S.String,
-          status: S.String,
-          validationData: __S(224, __c7, 0).pipe(T.Body("validation_data")),
-          verificationData: __S(225, __c7, 1).pipe(T.Body("verification_data")),
-          zoneTag: S.String.pipe(T.Body("zone_tag")),
-        }),
-      ).annotate({ identifier: "PagesDomain" });
-    case 2:
-      return S.Array(__S(705, __c22, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(706, __c22, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListProjectDomainsResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/pages/projects", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListProjectsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          buildConfig: S.optional(S.NullOr(__S(1185, __c37, 1)).pipe(T.Body("build_config"))),
-          buildImageAutoUpgrade: S.optional(
-            S.NullOr(__S(1216, __c38, 0)).pipe(T.Body("build_image_auto_upgrade")),
-          ),
-          canonicalDeployment: __S(32, __c1, 0).pipe(T.Body("canonical_deployment")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentConfigs: __S(1242, __c38, 26).pipe(T.Body("deployment_configs")),
-          domains: S.optional(S.NullOr(__S(1024, __c32, 0))),
-          framework: S.String,
-          frameworkVersion: S.String.pipe(T.Body("framework_version")),
-          id: S.String,
-          latestDeployment: __S(1221, __c38, 5).pipe(T.Body("latest_deployment")),
-          name: S.String,
-          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          productionScriptName: S.String.pipe(T.Body("production_script_name")),
-          source: S.optional(S.NullOr(__S(1189, __c37, 5))),
-          subdomain: S.optional(S.NullOr(S.String)),
-          usesFunctions: S.NullOr(S.Boolean).pipe(T.Body("uses_functions")),
-        }),
-      ).annotate({ identifier: "PagesProject" });
-    case 2:
-      return S.Array(__S(737, __c23, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(738, __c23, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListProjectsResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          buildConfig: S.optional(__S(96, __c3, 0).pipe(T.Body("build_config"))),
-          deploymentConfigs: S.optional(__S(107, __c3, 11).pipe(T.Body("deployment_configs"))),
-          name: S.optional(S.String),
-          productionBranch: S.optional(S.String.pipe(T.Body("production_branch"))),
-          source: S.optional(__S(109, __c3, 13)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchProjectRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          domainName: S.String.pipe(T.Label("domain_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/domains/{domain_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchProjectDomainRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/upload-token",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ProjectsGetUploadTokenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          jwt: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ProjectsGetUploadTokenResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/purge_build_cache",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PurgeBuildCacheProjectRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/retry",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RetryProjectDeploymentRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          deploymentId: S.String.pipe(T.Label("deployment_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/rollback",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RollbackProjectDeploymentRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.String,
-        }),
-      ).annotate({ identifier: "PagesPagesAssetsUploadRequestItemMetadata" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          base64: S.Boolean,
-          key: S.String,
-          metadata: __S(960, __c30, 0),
-          value: S.String,
-        }),
-      ).annotate({ identifier: "PagesPagesAssetsUploadRequestItem" });
-    case 2:
-      return S.Array(__S(961, __c30, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          body: __S(962, __c30, 2).pipe(T.HttpBody()),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/pages/assets/upload", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UploadAssetRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          hashes: __S(1024, __c32, 0),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/pages/assets/check-missing", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AssetsCheckMissingRequest" });
-    case 1:
-      return S.suspend(() =>
-        __S(1024, __c32, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AssetsCheckMissingResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          hashes: __S(1024, __c32, 0),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/pages/assets/upsert-hashes", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AssetsUpsertHashesRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagesMessagesItemSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(1088, __c34, 0))),
-        }),
-      ).annotate({ identifier: "PagesMessagesItem" });
-    case 2:
-      return S.Array(__S(1089, __c34, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(1090, __c34, 2),
-          messages: __S(1090, __c34, 2),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PagesApiResponseCommon" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          projectName: S.String.pipe(T.Label("project_name")),
-          config: __S(1184, __c37, 0),
-          type: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/pages/projects/{project_name}/source",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ConnectSourceRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          deploymentsEnabled: S.Boolean.pipe(T.Body("deployments_enabled")),
-          owner: S.String,
-          ownerId: S.String.pipe(T.Body("owner_id")),
-          pathExcludes: __S(1024, __c32, 0).pipe(T.Body("path_excludes")),
-          pathIncludes: __S(1024, __c32, 0).pipe(T.Body("path_includes")),
-          prCommentsEnabled: S.Boolean.pipe(T.Body("pr_comments_enabled")),
-          previewBranchExcludes: __S(1024, __c32, 0).pipe(T.Body("preview_branch_excludes")),
-          previewBranchIncludes: __S(1024, __c32, 0).pipe(T.Body("preview_branch_includes")),
-          previewDeploymentSetting: S.String.pipe(T.Body("preview_deployment_setting")),
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          productionDeploymentsEnabled: S.Boolean.pipe(T.Body("production_deployments_enabled")),
-          repoId: S.String.pipe(T.Body("repo_id")),
-          repoName: S.String.pipe(T.Body("repo_name")),
-        }),
-      ).annotate({ identifier: "PagesSourceConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          buildCaching: S.optional(S.NullOr(S.Boolean).pipe(T.Body("build_caching"))),
-          buildCommand: S.optional(S.NullOr(S.String).pipe(T.Body("build_command"))),
-          destinationDir: S.optional(S.NullOr(S.String).pipe(T.Body("destination_dir"))),
-          rootDir: S.optional(S.NullOr(S.String).pipe(T.Body("root_dir"))),
-          webAnalyticsTag: S.NullOr(S.String).pipe(T.Body("web_analytics_tag")),
-          webAnalyticsToken: S.NullOr(S.String).pipe(T.Body("web_analytics_token")),
-        }),
-      ).annotate({ identifier: "PagesBuildConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          branch: S.String,
-          commitDirty: S.Boolean.pipe(T.Body("commit_dirty")),
-          commitHash: S.String.pipe(T.Body("commit_hash")),
-          commitMessage: S.String.pipe(T.Body("commit_message")),
-        }),
-      ).annotate({
-        identifier: "ConnectSourceResponseCanonicalDeploymentDeploymentTriggerMetadata",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          metadata: __S(1186, __c37, 2),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "ConnectSourceResponseCanonicalDeploymentDeploymentTrigger" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          endedOn: S.NullOr(S.String).pipe(T.Body("ended_on")),
-          name: S.String,
-          startedOn: S.NullOr(S.String).pipe(T.Body("started_on")),
-          status: S.String,
-        }),
-      ).annotate({ identifier: "PagesStage" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          config: __S(1184, __c37, 0),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "PagesSource" });
-    case 6:
-      return S.Array(__S(1188, __c37, 4));
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fromVersion: S.Number.pipe(T.Body("from_version")),
-          toVersion: S.Number.pipe(T.Body("to_version")),
-        }),
-      ).annotate({ identifier: "ConnectSourceResponseBuildImageAutoUpgrade" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.String,
-        }),
-      ).annotate({ identifier: "PagesPlainTextEnvVar" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "PagesSecretTextEnvVar" });
-    case 3:
-      return S.Union([__S(1217, __c38, 1), __S(1218, __c38, 2)]);
-    case 4:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(1219, __c38, 3)));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          aliases: S.NullOr(__S(1024, __c32, 0)),
-          buildConfig: __S(1185, __c37, 1).pipe(T.Body("build_config")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentTrigger: __S(1187, __c37, 3).pipe(T.Body("deployment_trigger")),
-          envVars: S.NullOr(__S(1220, __c38, 4)).pipe(T.Body("env_vars")),
-          environment: S.String,
-          id: S.String,
-          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
-          latestStage: __S(1188, __c37, 4).pipe(T.Body("latest_stage")),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          projectId: S.String.pipe(T.Body("project_id")),
-          projectName: S.String.pipe(T.Body("project_name")),
-          shortId: S.String.pipe(T.Body("short_id")),
-          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
-          source: __S(1189, __c37, 5),
-          stages: __S(1190, __c37, 6),
-          url: S.String,
-          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
-        }),
-      ).annotate({ identifier: "ConnectSourceResponseCanonicalDeployment" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Body("project_id")),
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesAiBindingsValue" });
-    case 7:
-      return S.Record(S.String, __S(1222, __c38, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          dataset: S.String,
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesAnalyticsEngineDatasetsValue" });
-    case 9:
-      return S.Record(S.String, __S(1224, __c38, 8));
-    case 10:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.Unknown));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          namespaceId: S.String.pipe(T.Body("namespace_id")),
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesDurableObjectNamespacesValue" });
-    case 12:
-      return S.Record(S.String, __S(1227, __c38, 11));
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesHyperdriveBindingsValue" });
-    case 14:
-      return S.Record(S.String, __S(1229, __c38, 13));
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          cpuMs: S.Number.pipe(T.Body("cpu_ms")),
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesLimits" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          certificateId: S.String.pipe(T.Body("certificate_id")),
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesMtlsCertificatesValue" });
-    case 17:
-      return S.Record(S.String, __S(1232, __c38, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesPlacement" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesQueueProducersValue" });
-    case 20:
-      return S.Record(S.String, __S(1235, __c38, 19));
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          entrypoint: S.optional(S.NullOr(S.String)),
-          environment: S.String,
-          service: S.String,
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesServicesValue" });
-    case 22:
-      return S.Record(S.String, __S(1237, __c38, 21));
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          indexName: S.String.pipe(T.Body("index_name")),
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValuesVectorizeBindingsValue" });
-    case 24:
-      return S.Record(S.String, __S(1239, __c38, 23));
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          aiBindings: S.optional(S.NullOr(__S(1223, __c38, 7)).pipe(T.Body("ai_bindings"))),
-          alwaysUseLatestCompatibilityDate: S.Boolean.pipe(
-            T.Body("always_use_latest_compatibility_date"),
-          ),
-          analyticsEngineDatasets: S.optional(
-            S.NullOr(__S(1225, __c38, 9)).pipe(T.Body("analytics_engine_datasets")),
-          ),
-          browsers: S.optional(S.NullOr(__S(1226, __c38, 10))),
-          buildImageMajorVersion: S.Number.pipe(T.Body("build_image_major_version")),
-          compatibilityDate: S.String.pipe(T.Body("compatibility_date")),
-          compatibilityFlags: __S(1024, __c32, 0).pipe(T.Body("compatibility_flags")),
-          d1Databases: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("d1_databases"))),
-          durableObjectNamespaces: S.optional(
-            S.NullOr(__S(1228, __c38, 12)).pipe(T.Body("durable_object_namespaces")),
-          ),
-          envVars: S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("env_vars")),
-          failOpen: S.Boolean.pipe(T.Body("fail_open")),
-          hyperdriveBindings: S.optional(
-            S.NullOr(__S(1230, __c38, 14)).pipe(T.Body("hyperdrive_bindings")),
-          ),
-          kvNamespaces: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("kv_namespaces"))),
-          limits: S.optional(S.NullOr(__S(1231, __c38, 15))),
-          mtlsCertificates: S.optional(
-            S.NullOr(__S(1233, __c38, 17)).pipe(T.Body("mtls_certificates")),
-          ),
-          placement: S.optional(S.NullOr(__S(1234, __c38, 18))),
-          queueProducers: S.optional(
-            S.NullOr(__S(1236, __c38, 20)).pipe(T.Body("queue_producers")),
-          ),
-          r2Buckets: S.optional(S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("r2_buckets"))),
-          services: S.optional(S.NullOr(__S(1238, __c38, 22))),
-          usageModel: S.String.pipe(T.Body("usage_model")),
-          vectorizeBindings: S.optional(
-            S.NullOr(__S(1240, __c38, 24)).pipe(T.Body("vectorize_bindings")),
-          ),
-          wranglerConfigHash: S.optional(S.NullOr(S.String).pipe(T.Body("wrangler_config_hash"))),
-        }),
-      ).annotate({ identifier: "PagesDeploymentConfigValues" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          preview: __S(1241, __c38, 25),
-          production: __S(1241, __c38, 25),
-        }),
-      ).annotate({ identifier: "ConnectSourceResponseDeploymentConfigs" });
+      ).annotate({ identifier: "CreateDeploymentRequest" });
   }
 }
 function __c39(j: number): any {
@@ -4258,27 +4342,26 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          buildConfig: S.optional(S.NullOr(__S(1185, __c37, 1)).pipe(T.Body("build_config"))),
-          buildImageAutoUpgrade: S.optional(
-            S.NullOr(__S(1216, __c38, 0)).pipe(T.Body("build_image_auto_upgrade")),
-          ),
-          canonicalDeployment: __S(1221, __c38, 5).pipe(T.Body("canonical_deployment")),
+          aliases: S.NullOr(__S(1024, __c32, 0)),
+          buildConfig: __S(1185, __c37, 1).pipe(T.Body("build_config")),
           createdOn: S.String.pipe(T.Body("created_on")),
-          deploymentConfigs: __S(1242, __c38, 26).pipe(T.Body("deployment_configs")),
-          domains: S.optional(S.NullOr(__S(1024, __c32, 0))),
-          framework: S.String,
-          frameworkVersion: S.String.pipe(T.Body("framework_version")),
+          deploymentTrigger: __S(1187, __c37, 3).pipe(T.Body("deployment_trigger")),
+          envVars: S.NullOr(__S(1152, __c36, 0)).pipe(T.Body("env_vars")),
+          environment: S.String,
           id: S.String,
-          latestDeployment: __S(1221, __c38, 5).pipe(T.Body("latest_deployment")),
-          name: S.String,
-          previewScriptName: S.String.pipe(T.Body("preview_script_name")),
-          productionBranch: S.String.pipe(T.Body("production_branch")),
-          productionScriptName: S.String.pipe(T.Body("production_script_name")),
-          source: S.optional(S.NullOr(__S(1189, __c37, 5))),
-          subdomain: S.optional(S.NullOr(S.String)),
-          usesFunctions: S.NullOr(S.Boolean).pipe(T.Body("uses_functions")),
+          isSkipped: S.Boolean.pipe(T.Body("is_skipped")),
+          latestStage: __S(1188, __c37, 4).pipe(T.Body("latest_stage")),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          projectId: S.String.pipe(T.Body("project_id")),
+          projectName: S.String.pipe(T.Body("project_name")),
+          shortId: S.String.pipe(T.Body("short_id")),
+          skipReason: S.optional(S.NullOr(S.String).pipe(T.Body("skip_reason"))),
+          source: __S(1189, __c37, 5),
+          stages: __S(1190, __c37, 6),
+          url: S.String,
+          usesFunctions: S.optional(S.NullOr(S.Boolean).pipe(T.Body("uses_functions"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ConnectSourceResponse" });
+      ).annotate({ identifier: "CreateDeploymentResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

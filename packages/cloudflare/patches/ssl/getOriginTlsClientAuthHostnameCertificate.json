@@ -1,0 +1,17 @@
+{
+  "description": "Align origin_tls_client_auth#HostnameCertificatesGet with distilled cloudflare/origin-tls-client-auth getHostnameCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetOriginTlsClientAuthHostnameCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#HostnameCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

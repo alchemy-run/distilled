@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.pages#CreateProjectRequestBuildConfig/members/web_analytics_token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.cloudflare.pages#CreatePageRequestBuildConfig/members/web_analytics_token/traits/smithy.api#sensitive"
     },
     {
       "op": "remove",
@@ -11,7 +11,7 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.pages#PatchProjectRequestBuildConfig/members/web_analytics_token/traits/smithy.api#sensitive"
+      "path": "/shapes/com.cloudflare.pages#EditPageRequestBuildConfig/members/web_analytics_token/traits/smithy.api#sensitive"
     }
   ]
 }

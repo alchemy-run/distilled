@@ -185,7 +185,7 @@ export type ClientAuthenticationMethod =
   | "NONE"
   | (string & {});
 export type ClientId = string;
-export type ClientSecret = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
 export type SecretId = string;
 export type SecretJsonKey = string;
 export interface SecretReference {
@@ -193,7 +193,7 @@ export interface SecretReference {
   jsonKey: string;
 }
 export type ClientSecretInput =
-  | { clientSecret: string | redacted.Redacted<string>; clientSecretReference?: undefined }
+  | { clientSecret: redacted.Redacted<string>; clientSecretReference?: undefined }
   | { clientSecret?: undefined; clientSecretReference: SecretReference };
 export interface ClientAuthenticationConfigurationInput {
   clientAuthenticationMethod?: ClientAuthenticationMethod | undefined;
@@ -428,9 +428,9 @@ export interface OAuthCredentialProviderConfigurationInput {
   allowedSessionBindingUrls?: string[] | undefined;
   providerEncryptionConfiguration?: ProviderEncryptionConfiguration | undefined;
 }
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export type ApiKeySecretInput =
-  | { apiKey: string | redacted.Redacted<string>; apiKeySecretReference?: undefined }
+  | { apiKey: redacted.Redacted<string>; apiKeySecretReference?: undefined }
   | { apiKey?: undefined; apiKeySecretReference: SecretReference };
 export interface ApiKeyCredentialProviderConfigurationInput {
   apiKeySecretInput?: ApiKeySecretInput | undefined;

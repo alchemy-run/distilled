@@ -32,7 +32,8 @@ export type FeatureType =
   | "TEXT_DETECTION"
   | "CLASSIFICATION"
   | "FACE_DETECTION"
-  | "IMAGE_COPY_SEARCH";
+  | "IMAGE_COPY_SEARCH"
+  | (string & {});
 export interface FeatureClassificationConfig {
   /** Model to use for image classification. */
   model?: string | undefined;
@@ -46,7 +47,7 @@ export interface FeatureTextDetectionConfig {
 }
 export interface Feature {
   /** Type of requested feature. */
-  type?: FeatureType | (string & {}) | undefined;
+  type?: FeatureType | undefined;
   /** Required for the `CLASSIFICATION` type. Specifies configuration for the classification feature. */
   classificationConfig?: FeatureClassificationConfig | undefined;
   /** Required for the `TEXT_DETECTION` type. Specifies configuration for the text detection (OCR) feature. */
@@ -283,8 +284,8 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          x: S.String,
-          y: S.String,
+          x: S.String.pipe(S.withDecodingDefaultKey("0")),
+          y: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Vertex" });
     case 9:
@@ -292,14 +293,14 @@ function __c0(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          vertices: __S(9, __c0, 9),
+          vertices: __S(9, __c0, 9).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Polygon" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.String,
-          confidence: S.Number,
+          languageCode: S.String.pipe(S.withDecodingDefaultKey("")),
+          confidence: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "WordDetectedLanguage" });
     case 12:
@@ -308,10 +309,10 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boundingBox: S.optional(__S(10, __c0, 10)),
-          text: S.String,
-          confidence: S.Number,
-          languages: __S(12, __c0, 12),
-          entityIndex: S.String,
+          text: S.String.pipe(S.withDecodingDefaultKey("")),
+          confidence: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          languages: __S(12, __c0, 12).pipe(S.withDecodingDefaultKey([])),
+          entityIndex: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Word" });
     case 14:
@@ -320,8 +321,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boundingBox: S.optional(__S(10, __c0, 10)),
-          words: __S(14, __c0, 14),
-          confidence: S.Number,
+          words: __S(14, __c0, 14).pipe(S.withDecodingDefaultKey([])),
+          confidence: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "Line" });
     case 16:
@@ -330,7 +331,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           boundingBox: S.optional(__S(10, __c0, 10)),
-          lines: __S(16, __c0, 16),
+          lines: __S(16, __c0, 16).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Block" });
     case 18:
@@ -338,8 +339,8 @@ function __c0(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          text: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          text: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Entity" });
     case 20:
@@ -347,10 +348,10 @@ function __c0(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          width: S.String,
-          height: S.String,
-          blocks: __S(18, __c0, 18),
-          entities: __S(20, __c0, 20),
+          width: S.String.pipe(S.withDecodingDefaultKey("0")),
+          height: S.String.pipe(S.withDecodingDefaultKey("0")),
+          blocks: __S(18, __c0, 18).pipe(S.withDecodingDefaultKey([])),
+          entities: __S(20, __c0, 20).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Page" });
     case 22:
@@ -358,14 +359,14 @@ function __c0(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          pages: __S(22, __c0, 22),
+          pages: __S(22, __c0, 22).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TextAnnotation" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          probability: S.Number,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          probability: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "Property" });
     case 25:
@@ -373,7 +374,7 @@ function __c0(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(25, __c0, 25),
+          properties: __S(25, __c0, 25).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClassAnnotation" });
     case 27:
@@ -387,16 +388,16 @@ function __c0(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          faces: __S(28, __c0, 28),
+          faces: __S(28, __c0, 28).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "FaceAnnotation" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          imageUrl: S.String,
-          pageUrl: S.String,
-          title: S.String,
-          description: S.String,
+          imageUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CopyMatch" });
     case 31:
@@ -408,8 +409,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          copyCount: S.String,
-          topResults: __S(31, __c0, 31),
+          copyCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          topResults: __S(31, __c0, 31).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ImageCopySearchAnnotation" });
     case 1:
@@ -417,9 +418,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(33, __c1, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(33, __c1, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
@@ -437,7 +438,7 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          results: __S(36, __c1, 4),
+          results: __S(36, __c1, 4).pipe(S.withDecodingDefaultKey([])),
           error: S.optional(__S(34, __c1, 2)),
         }),
       ).annotate({ identifier: "AnalyzeResult" });
@@ -446,7 +447,7 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: __S(38, __c1, 6),
+          results: __S(38, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BatchAnalyzeResponse" });
   }

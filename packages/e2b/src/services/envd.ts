@@ -199,7 +199,7 @@ export interface InitEnvdRequest {
   lifecycleID?: string | undefined;
   envVars?: EnvVars | undefined;
   /** Access token for secure access to envd service */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The current timestamp in RFC3339 format. envd adds its own time from reading the request body to its clock gates, reported on X-Envd-Init-Clock-Correction, and applies its clock rules to the result. */
   timestamp?: string | undefined;
   /** The default user to use for operations */

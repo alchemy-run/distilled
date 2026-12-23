@@ -2,16 +2,6 @@
   "description": "Align magic_transit#SitesCreate with distilled cloudflare/magic-transit createSite",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateSite/input/target",
-      "value": "com.cloudflare.magic_transit#CreateSiteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateSite/output/target",
-      "value": "com.cloudflare.magic_transit#CreateSiteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#CreateSite/errors",
       "value": [

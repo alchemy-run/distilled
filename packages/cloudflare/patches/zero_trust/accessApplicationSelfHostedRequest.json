@@ -3,12 +3,12 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForAccountRequest/members/destinations/target",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequest/members/destinations/target",
       "value": "com.cloudflare.zero_trust#AccessDestinations"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForAccountRequest/members/destinations/target",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequest/members/destinations/target",
       "value": "com.cloudflare.zero_trust#AccessDestinations"
     },
     {
@@ -24,15 +24,33 @@
               "smithy.api#required": {}
             }
           },
-          "precedence": { "target": "smithy.api#Integer" },
-          "approval_groups": { "target": "com.cloudflare.zero_trust#AccessApprovalGroups" },
-          "approval_required": { "target": "smithy.api#Boolean" },
-          "connection_rules": { "target": "com.cloudflare.zero_trust#AccessConnectionRules" },
-          "isolation_required": { "target": "smithy.api#Boolean" },
-          "mfa_config": { "target": "com.cloudflare.zero_trust#AccessMfaConfig" },
-          "purpose_justification_prompt": { "target": "smithy.api#String" },
-          "purpose_justification_required": { "target": "smithy.api#Boolean" },
-          "session_duration": { "target": "smithy.api#String" }
+          "precedence": {
+            "target": "smithy.api#Integer"
+          },
+          "approval_groups": {
+            "target": "com.cloudflare.zero_trust#AccessApprovalGroups"
+          },
+          "approval_required": {
+            "target": "smithy.api#Boolean"
+          },
+          "connection_rules": {
+            "target": "com.cloudflare.zero_trust#AccessConnectionRules"
+          },
+          "isolation_required": {
+            "target": "smithy.api#Boolean"
+          },
+          "mfa_config": {
+            "target": "com.cloudflare.zero_trust#AccessMfaConfig"
+          },
+          "purpose_justification_prompt": {
+            "target": "smithy.api#String"
+          },
+          "purpose_justification_required": {
+            "target": "smithy.api#Boolean"
+          },
+          "session_duration": {
+            "target": "smithy.api#String"
+          }
         },
         "traits": {
           "smithy.api#documentation": "A reference to an existing policy with application-specific overrides."
@@ -41,21 +59,25 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForAccountRequestPoliciesItem/members/AccessAppPolicyOverride",
-      "value": { "target": "com.cloudflare.zero_trust#AccessAppPolicyOverride" }
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesItem/members/AccessAppPolicyOverride",
+      "value": {
+        "target": "com.cloudflare.zero_trust#AccessAppPolicyOverride"
+      }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForAccountRequestPoliciesItem/members/AccessAppPolicyOverride",
-      "value": { "target": "com.cloudflare.zero_trust#AccessAppPolicyOverride" }
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequestPoliciesItem/members/AccessAppPolicyOverride",
+      "value": {
+        "target": "com.cloudflare.zero_trust#AccessAppPolicyOverride"
+      }
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessApplicationForAccountRequestPoliciesItemCase2/members/name/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsAddAnApplicationRequestPoliciesItemCase2/members/name/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForAccountRequestPoliciesItemCase2/members/name/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplicationRequestPoliciesItemCase2/members/name/traits/smithy.api#required"
     }
   ]
 }

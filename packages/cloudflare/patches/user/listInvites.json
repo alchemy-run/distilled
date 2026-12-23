@@ -2,11 +2,6 @@
   "description": "Align user#InvitesList with distilled cloudflare/user listInvites",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#ListInvites/output/target",
-      "value": "com.cloudflare.user#ListInvitesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.user#ListInvites/traits/smithy.api#paginated",
       "value": {

@@ -2,16 +2,6 @@
   "description": "Align stream#WebhooksGet with distilled cloudflare/stream getWebhook",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#GetWebhook/input/target",
-      "value": "com.cloudflare.stream#GetWebhookRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#GetWebhook/output/target",
-      "value": "com.cloudflare.stream#GetWebhookResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.stream#GetWebhook/errors",
       "value": [

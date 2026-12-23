@@ -2,16 +2,6 @@
   "description": "Align web3#HostnamesDelete with distilled cloudflare/web3 deleteHostname",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.web3#DeleteHostname/input/target",
-      "value": "com.cloudflare.web3#DeleteHostnameRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.web3#DeleteHostname/output/target",
-      "value": "com.cloudflare.web3#DeleteHostnameResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.web3#DeleteHostname/errors",
       "value": [

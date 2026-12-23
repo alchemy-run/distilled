@@ -47,15 +47,11 @@ const starburstGalaxySpec: SdkSpec = {
   ],
 
   // Sensitive strings (catalog passwords, cloud secret keys, service account
-  // passwords): the schema member carries T.SensitiveValue; the REST
-  // protocol delivers Redacted values and accepts string | Redacted on input.
+  // passwords): the schema member carries T.SensitiveValue; the protocol wraps
+  // decoded values in Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions are Galaxy's discriminated hierarchies, which the shared
   // converter rewrites into a `oneOf` of subtypes with the discriminator

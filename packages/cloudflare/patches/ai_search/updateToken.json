@@ -2,16 +2,6 @@
   "description": "Align ai_search#TokensUpdate with distilled cloudflare/aisearch updateToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateToken/input/target",
-      "value": "com.cloudflare.ai_search#UpdateTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateToken/output/target",
-      "value": "com.cloudflare.ai_search#UpdateTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_search#UpdateToken/errors",
       "value": [

@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/jira",
-  "version": "1.0.0-rc.23",
+  "version": "1.0.0-rc.24",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -92,7 +92,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-13",
-    "specUpdatedAt": "2026-12-11"
+    "generatedAt": "2026-12-19",
+    "specUpdatedAt": "2026-12-19"
   }
 }

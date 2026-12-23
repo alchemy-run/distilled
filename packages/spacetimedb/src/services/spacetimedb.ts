@@ -8,6 +8,8 @@ import type * as Redacted from "effect/Redacted";
 import { SpacetimeDBServiceErrors } from "../errors.ts";
 import {
   SpacetimeDBProtocol,
+  SpacetimeDBPublicProtocol,
+  type SpacetimeDBPublicOpContext,
   type SpacetimeDBOpError,
   type SpacetimeDBOpContext,
 } from "../protocol.ts";
@@ -109,11 +111,11 @@ export type CallReducerResponse = unknown;
 export interface CreateIdentityRequest {}
 export interface CreateIdentityResponse {
   identity: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateWebsocketTokenRequest {}
 export interface CreateWebsocketTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteDatabaseRequest {
   /** Database name or Spacetime identity. */
@@ -332,13 +334,13 @@ export const createIdentity: API.OperationMethod<
   CreateIdentityRequest,
   CreateIdentityResponse,
   CreateIdentityError,
-  SpacetimeDBOpContext
+  SpacetimeDBPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(84, __c21, 0) as any as S.Schema<CreateIdentityRequest>,
   output: __S(85, __c21, 1) as any as S.Schema<CreateIdentityResponse>,
   errors: [],
   serviceErrors: SpacetimeDBServiceErrors,
-  protocol: SpacetimeDBProtocol,
+  protocol: SpacetimeDBPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIdentity",
@@ -512,13 +514,13 @@ export const getPublicKey: API.OperationMethod<
   GetPublicKeyRequest,
   GetPublicKeyResponse,
   GetPublicKeyError,
-  SpacetimeDBOpContext
+  SpacetimeDBPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<GetPublicKeyRequest>,
   output: __S(16, __c4, 0) as any as S.Schema<GetPublicKeyResponse>,
   errors: [],
   serviceErrors: SpacetimeDBServiceErrors,
-  protocol: SpacetimeDBProtocol,
+  protocol: SpacetimeDBPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPublicKey",
@@ -544,17 +546,21 @@ export const listIdentityDatabases: API.OperationMethod<
 
 export type PingError = SpacetimeDBOpError;
 /** No-op connectivity probe. Does nothing and returns no data. Clients can send requests to this endpoint to determine whether they are able to connect to SpacetimeDB. */
-export const ping: API.OperationMethod<PingRequest, PingResponse, PingError, SpacetimeDBOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(40, __c10, 0) as any as S.Schema<PingRequest>,
-    output: __S(96, __c24, 0) as any as S.Schema<PingResponse>,
-    errors: [],
-    serviceErrors: SpacetimeDBServiceErrors,
-    protocol: SpacetimeDBProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Ping",
-  }));
+export const ping: API.OperationMethod<
+  PingRequest,
+  PingResponse,
+  PingError,
+  SpacetimeDBPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c10, 0) as any as S.Schema<PingRequest>,
+  output: __S(96, __c24, 0) as any as S.Schema<PingResponse>,
+  errors: [],
+  serviceErrors: SpacetimeDBServiceErrors,
+  protocol: SpacetimeDBPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "Ping",
+}));
 
 export type PublishDatabaseError = SpacetimeDBOpError;
 /** Publish a new database given its module code. Publish a new database with no name. Accessible through the CLI as `spacetime publish`. Request body is a WebAssembly module in the binary format. If no Authorization header is provided, a new anonymous identity owns the database. */

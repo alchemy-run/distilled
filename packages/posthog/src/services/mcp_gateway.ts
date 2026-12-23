@@ -131,7 +131,13 @@ export interface CreateMcpGatewayServersPolicyRequest {
 /** JSON Schema describing the tool's input arguments. */
 export type ResolvedToolPolicyInputSchemaMap = { [key: string]: unknown | undefined };
 /** * `rule` - rule * `scope` - scope * `team` - team * `preset` - preset * `legacy` - legacy * `default` - default */
-export type DecidedByEnum = "rule" | "scope" | "team" | "preset" | "legacy" | "default";
+export type ResolvedToolPolicyDecidedByEnum =
+  | "rule"
+  | "scope"
+  | "team"
+  | "preset"
+  | "legacy"
+  | "default";
 /** One tool with its effective policy for the requested scope. */
 export interface ResolvedToolPolicy {
   /** Tool name as exposed by the upstream server. */
@@ -142,7 +148,7 @@ export interface ResolvedToolPolicy {
   input_schema: ResolvedToolPolicyInputSchemaMap;
   /** Whether the canonical gateway heuristic treats this tool as destructive. */
   is_destructive: boolean;
-  /** Whether the tool only reads data: the server marks it readOnlyHint and its name starts with a read verb and has no write or destructive verb. */
+  /** Whether the gateway classifies the tool as read-only. It requires readOnlyHint, a leading read verb, and no destructive verb or hint. A write verb disqualifies the tool unless the catalog lists an exception for the exact server URL and tool name. */
   is_read_only: boolean;
   /** Effective state for the scope. * `approved` - Approved * `needs_approval` - Needs approval * `do_not_use` - Do not use */
   policy_state: MCPToolApprovalStateEnum;
@@ -151,7 +157,7 @@ export interface ResolvedToolPolicy {
   /** True when no state is editable for this scope (a rule match or a Blocked team ceiling). */
   locked: boolean;
   /** Which policy layer decided the state. * `rule` - rule * `scope` - scope * `team` - team * `preset` - preset * `legacy` - legacy * `default` - default */
-  decided_by: DecidedByEnum;
+  decided_by: ResolvedToolPolicyDecidedByEnum;
   /** Matching org rule name, when decided_by is rule. */
   rule_name: string;
   /** Matching org rule description, when decided_by is rule. */
@@ -338,6 +344,8 @@ export type ConnectionStateEnum =
 export interface MCPServiceAccountServer {
   /** Gateway server granted to the agent. */
   id: string;
+  /** The member's connection behind this grant. Scout settings send it as `connection_id` to choose whose connection a scout uses. Null when the grant has no credential. */
+  connection_id: string | null;
   /** The member whose connection the agent uses. */
   shared_by: UserBasic;
   /** 'personal' lets the agent use this connection only when working for the member who shared it. 'team' lets it use the connection for the whole project's agent runs. * `personal` - Personal * `team` - Team */
@@ -1981,6 +1989,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          connection_id: S.NullOr(S.String),
           shared_by: __S(272, __c34, 0),
           scope: S.String,
           name: S.String,

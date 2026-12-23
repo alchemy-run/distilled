@@ -73,7 +73,8 @@ export type SymmetricAlgorithm =
   | "AES_192"
   | "AES_256"
   | "AES_256_HSM"
-  | "GOST_R_3412_2015_K";
+  | "GOST_R_3412_2015_K"
+  | (string & {});
 export interface CreateSymmetricKeyRequest {
   /** ID of the folder to create a symmetric KMS key in. */
   folderId?: string | undefined;
@@ -84,7 +85,7 @@ export interface CreateSymmetricKeyRequest {
   /** Custom labels for the symmetric KMS key as `key:value` pairs. Maximum 64 per key. For example, `"project": "mvp"` or `"source": "dictionary"`. */
   labels?: StringMap | undefined;
   /** Encryption algorithm to be used with a new key version, generated with the next rotation. */
-  defaultAlgorithm?: SymmetricAlgorithm | (string & {}) | undefined;
+  defaultAlgorithm?: SymmetricAlgorithm | undefined;
   /** Interval between automatic rotations. To disable automatic rotation, don't include this field in the creation request. */
   rotationPeriod?: string | undefined;
   /** Flag that inhibits deletion of the symmetric KMS key */
@@ -138,13 +139,19 @@ export interface GetSymmetricKeyRequest {
   /** ID of the symmetric KMS key to return. To get the ID of a symmetric KMS key use a [SymmetricKeyService.List] request. */
   keyId: string;
 }
-export type SymmetricKeyStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "INACTIVE";
+export type SymmetricKeyStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "INACTIVE"
+  | (string & {});
 /** Possible version status. */
 export type SymmetricKeyVersionStatus =
   | "STATUS_UNSPECIFIED"
   | "ACTIVE"
   | "SCHEDULED_FOR_DESTRUCTION"
-  | "DESTROYED";
+  | "DESTROYED"
+  | (string & {});
 /** Symmetric KMS key version: metadata about actual cryptographic data. */
 export interface SymmetricKeyVersion {
   /** ID of the key version. */
@@ -417,10 +424,14 @@ export interface SetPrimaryVersionResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -461,11 +472,11 @@ export interface UpdateSymmetricKeyRequest {
   /** New description for the symmetric KMS key. */
   description?: string | undefined;
   /** New status for the symmetric KMS key. Using the [SymmetricKeyService.Update] method you can only set ACTIVE or INACTIVE status. */
-  status?: SymmetricKeyStatus | (string & {}) | undefined;
+  status?: SymmetricKeyStatus | undefined;
   /** Custom labels for the symmetric KMS key as `key:value` pairs. Maximum 64 per key. */
   labels?: StringMap | undefined;
   /** Default encryption algorithm to be used with new versions of the symmetric KMS key. */
-  defaultAlgorithm?: SymmetricAlgorithm | (string & {}) | undefined;
+  defaultAlgorithm?: SymmetricAlgorithm | undefined;
   /** Time period between automatic symmetric KMS key rotations. */
   rotationPeriod?: string | undefined;
   /** Flag that inhibits deletion of the symmetric KMS key */
@@ -809,20 +820,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -986,18 +997,20 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(12, __c3, 0),
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           primaryVersion: S.optional(__S(44, __c11, 0)),
-          defaultAlgorithm: S.String,
+          defaultAlgorithm: S.String.pipe(
+            S.withDecodingDefaultKey("SYMMETRIC_ALGORITHM_UNSPECIFIED"),
+          ),
           rotatedAt: S.optional(S.String),
           rotationPeriod: S.optional(S.String),
-          deletionProtection: S.Boolean,
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetSymmetricKeyResponse" });
   }
@@ -1007,14 +1020,14 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          keyId: S.String,
-          status: S.String,
-          algorithm: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          algorithm: S.String.pipe(S.withDecodingDefaultKey("SYMMETRIC_ALGORITHM_UNSPECIFIED")),
           createdAt: S.optional(S.String),
-          primary: S.Boolean,
+          primary: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           destroyAt: S.optional(S.String),
-          hostedByHsm: S.Boolean,
+          hostedByHsm: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "SymmetricKeyVersion" });
   }
@@ -1039,8 +1052,8 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(52, __c13, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(52, __c13, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1056,16 +1069,16 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(56, __c14, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1092,8 +1105,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(61, __c15, 1),
-          nextPageToken: S.String,
+          operations: __S(61, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1120,8 +1133,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(65, __c16, 1),
-          nextPageToken: S.String,
+          keys: __S(65, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSymmetricKeysResponse" });
   }
@@ -1148,8 +1161,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keyVersions: __S(69, __c17, 1),
-          nextPageToken: S.String,
+          keyVersions: __S(69, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }

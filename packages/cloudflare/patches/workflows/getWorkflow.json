@@ -2,16 +2,6 @@
   "description": "Align workflows#Get with distilled cloudflare/workflows getWorkflow",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#GetWorkflow/input/target",
-      "value": "com.cloudflare.workflows#GetWorkflowRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#GetWorkflow/output/target",
-      "value": "com.cloudflare.workflows#GetWorkflowResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#GetWorkflow/errors",
       "value": [

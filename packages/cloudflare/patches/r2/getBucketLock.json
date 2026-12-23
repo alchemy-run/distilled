@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsLocksGet with distilled cloudflare/r2 getBucketLock",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLock/input/target",
-      "value": "com.cloudflare.r2#GetBucketLockRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLock/output/target",
-      "value": "com.cloudflare.r2#GetBucketLockResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#GetBucketLock/errors",
       "value": [

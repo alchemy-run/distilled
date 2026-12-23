@@ -2,16 +2,6 @@
   "description": "Align alerting#SilencesUpdate with distilled cloudflare/alerting updateSilence",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#UpdateSilence/input/target",
-      "value": "com.cloudflare.alerting#UpdateSilenceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#UpdateSilence/output/target",
-      "value": "com.cloudflare.alerting#UpdateSilenceResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#UpdateSilence/traits/smithy.api#paginated",
       "value": {

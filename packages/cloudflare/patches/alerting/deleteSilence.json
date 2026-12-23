@@ -2,11 +2,6 @@
   "description": "Align alerting#SilencesDelete with distilled cloudflare/alerting deleteSilence",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#DeleteSilence/input/target",
-      "value": "com.cloudflare.alerting#DeleteSilenceRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#DeleteSilence/errors",
       "value": [

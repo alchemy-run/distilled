@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DlpSensitivityGroupsList with distilled cloudflare/zero-trust listDlpSensitivityGroups",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDlpSensitivityGroups/input/target",
-      "value": "com.cloudflare.zero_trust#ListDlpSensitivityGroupsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDlpSensitivityGroups/output/target",
-      "value": "com.cloudflare.zero_trust#ListDlpSensitivityGroupsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListDlpSensitivityGroups/traits/smithy.api#paginated",
       "value": {

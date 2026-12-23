@@ -35,29 +35,27 @@ export interface GetSqlRequest {
   /** Supply a SQL query to run against your Analytics Engine datasets. Use only SELECT statements. The service validates the query against a restricted SQL grammar before execution. */
   query: string;
 }
-export type AnalyticsEngineJsonFormatResponseDataItemMap = { [key: string]: unknown | undefined };
+export type GetSqlResponseDataItem = { [key: string]: unknown | undefined };
 /** Array of result rows. Each row is an object with keys corresponding to the selected columns. */
-export type AnalyticsEngineJsonFormatResponseDataList =
-  Array<AnalyticsEngineJsonFormatResponseDataItemMap>;
-export interface AnalyticsEngineJsonFormatResponseMetaItem {
+export type GetSqlResponseData = Array<GetSqlResponseDataItem>;
+export interface GetSqlResponseMetaItem {
   /** Column name. */
   name: string;
   /** Column data type. */
   type: string;
 }
 /** Column metadata describing the name and type of each column in the result set. */
-export type AnalyticsEngineJsonFormatResponseMetaList =
-  Array<AnalyticsEngineJsonFormatResponseMetaItem>;
+export type GetSqlResponseMeta = Array<GetSqlResponseMetaItem>;
 /** Response structure when FORMAT JSON is specified in the query. Contains the query result rows, column metadata, and a row count. */
-export interface AnalyticsEngineJsonFormatResponse {
+export interface GetSqlResponse {
   /** Array of result rows. Each row is an object with keys corresponding to the selected columns. */
-  data: AnalyticsEngineJsonFormatResponseDataList;
+  data: GetSqlResponseData;
   /** Column metadata describing the name and type of each column in the result set. */
-  meta: AnalyticsEngineJsonFormatResponseMetaList;
+  meta: GetSqlResponseMeta;
   /** Total number of rows in the result set. */
   rows: number;
 }
-export interface SqlQueryRequest {
+export interface QuerySqlRequest {
   /** Cloudflare account identifier. */
   accountId: string;
 }
@@ -65,12 +63,12 @@ export type GetSqlError = CloudflareOpError;
 /** Execute an Analytics Engine SQL query via query parameter Executes a SQL query against Workers Analytics Engine data. Pass the SQL query as a query parameter. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Use the POST method for longer queries that may exceed URL length limits. */
 export const getSql: API.OperationMethod<
   GetSqlRequest,
-  AnalyticsEngineJsonFormatResponse,
+  GetSqlResponse,
   GetSqlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetSqlRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<AnalyticsEngineJsonFormatResponse>,
+  output: __S(12, __c1, 4) as any as S.Schema<GetSqlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -79,22 +77,22 @@ export const getSql: API.OperationMethod<
   span: "GetSql",
 }));
 
-export type SqlQueryError = CloudflareOpError;
+export type QuerySqlError = CloudflareOpError;
 /** Execute an Analytics Engine SQL query via request body Executes a SQL query against Workers Analytics Engine data. Pass the SQL query in the request body as plain text. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Prefer this method for longer queries that may exceed URL length limits. */
-export const sqlQuery: API.OperationMethod<
-  SqlQueryRequest,
-  AnalyticsEngineJsonFormatResponse,
-  SqlQueryError,
+export const querySql: API.OperationMethod<
+  QuerySqlRequest,
+  GetSqlResponse,
+  QuerySqlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<SqlQueryRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<AnalyticsEngineJsonFormatResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<QuerySqlRequest>,
+  output: __S(12, __c1, 4) as any as S.Schema<GetSqlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "SqlQuery",
+  span: "QuerySql",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -123,7 +121,7 @@ function __c1(j: number): any {
           name: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsEngineJsonFormatResponseMetaItem" });
+      ).annotate({ identifier: "GetSqlResponseMetaItem" });
     case 3:
       return S.Array(__S(10, __c1, 2));
     case 4:
@@ -133,7 +131,7 @@ function __c1(j: number): any {
           meta: __S(11, __c1, 3),
           rows: S.Number,
         }),
-      ).annotate({ identifier: "AnalyticsEngineJsonFormatResponse" });
+      ).annotate({ identifier: "GetSqlResponse" });
   }
 }
 function __c2(j: number): any {
@@ -145,7 +143,7 @@ function __c2(j: number): any {
         }).pipe(
           T.Http({ method: "POST", uri: "/accounts/{account_id}/analytics_engine/sql", code: 200 }),
         ),
-      ).annotate({ identifier: "SqlQueryRequest" });
+      ).annotate({ identifier: "QuerySqlRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

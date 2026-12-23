@@ -73,16 +73,16 @@ export interface DeleteSecurityTxtRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface SecurityCenterMessagesItemSource {
+export interface SecurityCenterMessageSource {
   pointer?: string | null | undefined;
 }
-export interface SecurityCenterMessagesItem {
+export interface SecurityCenterMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: SecurityCenterMessagesItemSource | null | undefined;
+  source?: SecurityCenterMessageSource | null | undefined;
 }
-export type SecurityCenterMessages = Array<SecurityCenterMessagesItem>;
+export type SecurityCenterMessages = Array<SecurityCenterMessage>;
 export interface DeleteSecurityTxtResponse {
   errors: SecurityCenterMessages;
   messages: SecurityCenterMessages;
@@ -127,40 +127,40 @@ export interface SecurityTxtFile {
 }
 export type GetSecurityTxtResponse = SecurityTxtFile;
 /** Link(s) to a page where security researchers are recognised for their reports. */
-export type PutSecurityTxtRequestAcknowledgmentsList = Array<string>;
+export type UpdateSecurityTxtRequestAcknowledgments = Array<string>;
 /** Canonical URI where the security.txt file is located. */
-export type PutSecurityTxtRequestCanonicalList = Array<string>;
+export type UpdateSecurityTxtRequestCanonical = Array<string>;
 /** Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL. */
-export type PutSecurityTxtRequestContactList = Array<string>;
+export type UpdateSecurityTxtRequestContact = Array<string>;
 /** URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field. */
-export type PutSecurityTxtRequestEncryptionList = Array<string>;
+export type UpdateSecurityTxtRequestEncryption = Array<string>;
 /** Link(s) to any security-related job positions. */
-export type PutSecurityTxtRequestHiringList = Array<string>;
+export type UpdateSecurityTxtRequestHiring = Array<string>;
 /** Link(s) to where a vulnerability disclosure policy is located. */
-export type PutSecurityTxtRequestPolicyList = Array<string>;
-export interface PutSecurityTxtRequest {
+export type UpdateSecurityTxtRequestPolicy = Array<string>;
+export interface UpdateSecurityTxtRequest {
   /** Identifier. */
   zoneId: string;
   /** Link(s) to a page where security researchers are recognised for their reports. */
-  acknowledgments?: PutSecurityTxtRequestAcknowledgmentsList | undefined;
+  acknowledgments?: UpdateSecurityTxtRequestAcknowledgments | undefined;
   /** Canonical URI where the security.txt file is located. */
-  canonical?: PutSecurityTxtRequestCanonicalList | undefined;
+  canonical?: UpdateSecurityTxtRequestCanonical | undefined;
   /** Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL. */
-  contact: PutSecurityTxtRequestContactList;
+  contact: UpdateSecurityTxtRequestContact;
   /** Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server. */
   enabled?: boolean | undefined;
   /** URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field. */
-  encryption?: PutSecurityTxtRequestEncryptionList | undefined;
+  encryption?: UpdateSecurityTxtRequestEncryption | undefined;
   /** RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future. */
   expires: string;
   /** Link(s) to any security-related job positions. */
-  hiring?: PutSecurityTxtRequestHiringList | undefined;
+  hiring?: UpdateSecurityTxtRequestHiring | undefined;
   /** Link(s) to where a vulnerability disclosure policy is located. */
-  policy?: PutSecurityTxtRequestPolicyList | undefined;
+  policy?: UpdateSecurityTxtRequestPolicy | undefined;
   /** Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646. */
   preferredLanguages?: string | undefined;
 }
-export interface PutSecurityTxtResponse {
+export interface UpdateSecurityTxtResponse {
   errors: SecurityCenterMessages;
   messages: SecurityCenterMessages;
   /** Whether the API call was successful. */
@@ -202,22 +202,22 @@ export const getSecurityTxt: API.OperationMethod<
   span: "GetSecurityTxt",
 }));
 
-export type PutSecurityTxtError = Forbidden | SecurityTxtInvalid | CloudflareOpError;
+export type UpdateSecurityTxtError = Forbidden | SecurityTxtInvalid | CloudflareOpError;
 /** Updates security.txt Updates the security.txt file configuration for a zone, which provides security researchers with vulnerability reporting information. */
-export const putSecurityTxt: API.OperationMethod<
-  PutSecurityTxtRequest,
-  PutSecurityTxtResponse,
-  PutSecurityTxtError,
+export const updateSecurityTxt: API.OperationMethod<
+  UpdateSecurityTxtRequest,
+  UpdateSecurityTxtResponse,
+  UpdateSecurityTxtError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<PutSecurityTxtRequest>,
-  output: __S(7, __c1, 3) as any as S.Schema<PutSecurityTxtResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<UpdateSecurityTxtRequest>,
+  output: __S(7, __c1, 3) as any as S.Schema<UpdateSecurityTxtResponse>,
   errors: [Forbidden, SecurityTxtInvalid],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutSecurityTxt",
+  span: "UpdateSecurityTxt",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -246,7 +246,7 @@ function __c1(j: number): any {
         S.Struct({
           pointer: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SecurityCenterMessagesItemSource" });
+      ).annotate({ identifier: "SecurityCenterMessageSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -255,7 +255,7 @@ function __c1(j: number): any {
           message: S.String,
           source: S.optional(S.NullOr(__S(4, __c1, 0))),
         }),
-      ).annotate({ identifier: "SecurityCenterMessagesItem" });
+      ).annotate({ identifier: "SecurityCenterMessage" });
     case 2:
       return S.Array(__S(5, __c1, 1));
     case 3:
@@ -334,7 +334,7 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutSecurityTxtRequest" });
+      ).annotate({ identifier: "UpdateSecurityTxtRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayLocationsGet with distilled cloudflare/zero-trust getGatewayLocation",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetGatewayLocation/input/target",
-      "value": "com.cloudflare.zero_trust#GetGatewayLocationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetGatewayLocation/output/target",
-      "value": "com.cloudflare.zero_trust#GetGatewayLocationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#GetGatewayLocation/errors",
       "value": [

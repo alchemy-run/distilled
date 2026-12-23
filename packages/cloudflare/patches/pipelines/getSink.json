@@ -2,16 +2,6 @@
   "description": "Align pipelines#SinksGet with distilled cloudflare/pipelines getSink",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#GetSink/input/target",
-      "value": "com.cloudflare.pipelines#GetSinkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#GetSink/output/target",
-      "value": "com.cloudflare.pipelines#GetSinkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.pipelines#GetSink/errors",
       "value": [

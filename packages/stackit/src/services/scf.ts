@@ -117,7 +117,7 @@ export interface OrgManagerResponse {
   createdAt: string;
   guid: string;
   orgId: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   platformId: string;
   projectId: string;
   region: string;

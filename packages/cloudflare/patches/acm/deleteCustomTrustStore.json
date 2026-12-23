@@ -2,16 +2,6 @@
   "description": "Align acm#CustomTrustStoreDelete with distilled cloudflare/acm deleteCustomTrustStore",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.acm#DeleteCustomTrustStore/input/target",
-      "value": "com.cloudflare.acm#DeleteCustomTrustStoreRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.acm#DeleteCustomTrustStore/output/target",
-      "value": "com.cloudflare.acm#DeleteCustomTrustStoreResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.acm#DeleteCustomTrustStore/errors",
       "value": [

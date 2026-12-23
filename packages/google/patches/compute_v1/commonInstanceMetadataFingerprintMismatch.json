@@ -1,0 +1,32 @@
+{
+  "description": "Type projects.setCommonInstanceMetadata's HTTP 412 when the request's metadata fingerprint is stale ('Supplied fingerprint does not match current metadata fingerprint.', reason conditionNotMet). Another writer changed the project's metadata after it was read; a read-modify-write caller (alchemy's GCP.Compute.ProjectMetadataItem) has to observe again and retry. 412 is outside the default 4xx set, so it surfaced as UnknownGCPError. Observed live 2026-12-18 when two items wrote the same project's metadata concurrently.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#CommonInstanceMetadataFingerprintMismatch",
+      "value": {
+        "type": "structure",
+        "members": {},
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#documentation": "The supplied metadata fingerprint does not match the project's current one (HTTP 412 conditionNotMet). Another writer changed the metadata since it was read; read it again and retry.",
+          "com.gcp.protocols#errorMatchers": [
+            {
+              "status": 412,
+              "message": {
+                "includes": "fingerprint does not match"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.gcp.compute_v1#SetCommonInstanceMetadataProjects/errors/-",
+      "value": {
+        "target": "com.gcp.compute_v1#CommonInstanceMetadataFingerprintMismatch"
+      }
+    }
+  ]
+}

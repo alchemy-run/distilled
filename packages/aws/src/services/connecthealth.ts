@@ -304,23 +304,23 @@ export interface GetMedicalCodingJobRequest {
 }
 export type MedicalCodingJobArn = string;
 export type JobStatus = "SUBMITTED" | "IN_PROGRESS" | "FAILED" | "SUCCEEDED" | (string & {});
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type Sex = "MALE" | "FEMALE" | "NON_BINARY" | "UNKNOWN" | (string & {});
 export type PatientStatus = "NEW" | "ESTABLISHED" | (string & {});
-export type SensitiveIsoDateString = string | redacted.Redacted<string>;
+export type SensitiveIsoDateString = redacted.Redacted<string>;
 export interface MedicalCodesPatientContext {
   sex?: Sex | undefined;
   status?: PatientStatus | undefined;
-  dateOfBirth?: string | redacted.Redacted<string> | undefined;
-  insurance?: string | redacted.Redacted<string> | undefined;
+  dateOfBirth?: redacted.Redacted<string> | undefined;
+  insurance?: redacted.Redacted<string> | undefined;
 }
 export type EncounterType = "TELEHEALTH" | "IN_PERSON" | (string & {});
 export type SensitiveNonNegativeInteger = number;
 export interface MedicalCodesEncounterContext {
   encounterType?: EncounterType | undefined;
-  encounterReason?: string | redacted.Redacted<string> | undefined;
+  encounterReason?: redacted.Redacted<string> | undefined;
   afterHours?: boolean | undefined;
-  encounterDate?: string | redacted.Redacted<string> | undefined;
+  encounterDate?: redacted.Redacted<string> | undefined;
   encounterDurationMinutes?: number | undefined;
 }
 export interface MedicalCodingOutputDataConfig {
@@ -336,7 +336,7 @@ export interface GetMedicalCodingJobResponse {
   jobStatus: JobStatus;
   creationTime?: Date | undefined;
   updatedTime?: Date | undefined;
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   patientContext?: MedicalCodesPatientContext | undefined;
   encounterContext?: MedicalCodesEncounterContext | undefined;
   outputDataConfig: MedicalCodingOutputDataConfig;
@@ -460,8 +460,8 @@ export interface InsightsOutput {
 }
 export type Pronouns = "HE_HIM" | "SHE_HER" | "THEY_THEM" | (string & {});
 export interface PatientInsightsPatientContext {
-  patientId: string | redacted.Redacted<string>;
-  dateOfBirth?: string | redacted.Redacted<string> | undefined;
+  patientId: redacted.Redacted<string>;
+  dateOfBirth?: redacted.Redacted<string> | undefined;
   pronouns?: Pronouns | undefined;
 }
 export type InsightsType = "PRE_VISIT" | (string & {});
@@ -469,18 +469,18 @@ export interface InsightsContext {
   insightsType: InsightsType;
 }
 export interface PatientInsightsEncounterContext {
-  encounterReason: string | redacted.Redacted<string>;
+  encounterReason: redacted.Redacted<string>;
 }
 export type ProviderRole = "CLINICIAN" | (string & {});
 export type Specialty = "PRIMARY_CARE" | (string & {});
 export interface UserContext {
   role: ProviderRole;
-  userId: string | redacted.Redacted<string>;
+  userId: redacted.Redacted<string>;
   specialty?: Specialty | undefined;
 }
 export interface FHIRServer {
   fhirEndpoint: string;
-  oauthToken?: string | redacted.Redacted<string> | undefined;
+  oauthToken?: redacted.Redacted<string> | undefined;
 }
 export interface S3Source {
   uri: string;
@@ -571,7 +571,7 @@ export interface ListTagsForResourceOutput {
 }
 export interface StartMedicalCodingJobRequest {
   domainId: string;
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   patientContext?: MedicalCodesPatientContext | undefined;
   encounterContext?: MedicalCodesEncounterContext | undefined;
   outputDataConfig: MedicalCodingOutputDataConfig;
@@ -597,16 +597,43 @@ export interface MedicalScribeSessionControlEvent {
 export interface ManagedTemplate {
   templateType: ManagedNoteTemplate;
 }
-export type SensitiveSectionHeaderString = string | redacted.Redacted<string>;
-export type SensitiveMarkdownString = string | redacted.Redacted<string>;
+export type SensitiveSectionHeaderString = redacted.Redacted<string>;
+export type SensitiveMarkdownString = redacted.Redacted<string>;
 export interface TemplateSectionInstruction {
-  sectionHeader: string | redacted.Redacted<string>;
-  sectionInstruction: string | redacted.Redacted<string>;
+  sectionHeader: redacted.Redacted<string>;
+  sectionInstruction: redacted.Redacted<string>;
 }
 export type TemplateInstructions = TemplateSectionInstruction[];
+export interface AllBaseSections {}
+export type BaseSectionName =
+  | "CHIEF_COMPLAINT"
+  | "HISTORY_OF_PRESENT_ILLNESS"
+  | "REVIEW_OF_SYSTEMS"
+  | "PAST_MEDICAL_HISTORY"
+  | "PAST_FAMILY_HISTORY"
+  | "PAST_SOCIAL_HISTORY"
+  | "PHYSICAL_EXAMINATION"
+  | "DIAGNOSTIC_TESTING"
+  | "ASSESSMENT"
+  | "PLAN"
+  | "DATA"
+  | "GOAL"
+  | "PROGRESS"
+  | "INTERVENTION"
+  | "RESPONSE"
+  | "SITUATION"
+  | "BEHAVIOR"
+  | "SUBJECTIVE"
+  | "OBJECTIVE"
+  | (string & {});
+export type SectionNameList = BaseSectionName[];
+export type BaseSectionSelection =
+  | { allSections: AllBaseSections; sectionNames?: undefined }
+  | { allSections?: undefined; sectionNames: BaseSectionName[] };
 export interface CustomTemplate {
   templateType: CustomTemplateBase;
-  templateInstructions: TemplateSectionInstruction[];
+  templateInstructions?: TemplateSectionInstruction[] | undefined;
+  baseSectionsToInclude?: BaseSectionSelection | undefined;
 }
 export type NoteTemplateSettings =
   | { managedTemplate: ManagedTemplate; customTemplate?: undefined }
@@ -625,14 +652,14 @@ export interface MedicalScribePostStreamActionSettings {
 export interface MedicalCodingContext {
   sex?: Sex | undefined;
   status?: PatientStatus | undefined;
-  dateOfBirth?: string | redacted.Redacted<string> | undefined;
+  dateOfBirth?: redacted.Redacted<string> | undefined;
   encounterType?: EncounterType | undefined;
-  encounterReason?: string | redacted.Redacted<string> | undefined;
+  encounterReason?: redacted.Redacted<string> | undefined;
   afterHours?: boolean | undefined;
-  encounterDate?: string | redacted.Redacted<string> | undefined;
+  encounterDate?: redacted.Redacted<string> | undefined;
 }
 export interface EncounterContext {
-  unstructuredContext?: string | redacted.Redacted<string> | undefined;
+  unstructuredContext?: redacted.Redacted<string> | undefined;
   medicalCodingContext?: MedicalCodingContext | undefined;
 }
 export interface MedicalScribeConfigurationEvent {
@@ -731,14 +758,14 @@ export interface MedicalScribePeriodontalChartEvent {
   reviewItems?: PeriodontalReview[] | undefined;
 }
 export type ChecklistId = string;
-export type ChecklistItemKey = string | redacted.Redacted<string>;
+export type ChecklistItemKey = redacted.Redacted<string>;
 export type ChecklistItemStatus =
   | "DISCUSSED"
   | "PARTIALLY_DISCUSSED"
   | "NOT_DISCUSSED"
   | (string & {});
 export interface ChecklistItem {
-  itemKey: string | redacted.Redacted<string>;
+  itemKey: redacted.Redacted<string>;
   status: ChecklistItemStatus;
 }
 export type ChecklistItemList = ChecklistItem[];
@@ -814,7 +841,7 @@ export interface StartPatientInsightsJobResponse {
 }
 export type ArtifactSourceId = string;
 export type FeedbackArtifactType = "CLINICAL_DOC" | "MEDICAL_CODES" | (string & {});
-export type FeedbackComments = string | redacted.Redacted<string>;
+export type FeedbackComments = redacted.Redacted<string>;
 export type IdempotencyToken = string;
 export interface SubmitFeedbackRequest {
   domainId: string;
@@ -823,7 +850,7 @@ export interface SubmitFeedbackRequest {
   artifactType: FeedbackArtifactType;
   signedArtifactS3Uri: string;
   generatedArtifactS3Uri?: string | undefined;
-  comments?: string | redacted.Redacted<string> | undefined;
+  comments?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface SubmitFeedbackResponse {}
@@ -1434,8 +1461,8 @@ export const startMedicalScribeListeningSession: API.OperationMethod<
   StartMedicalScribeListeningSessionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(687, __c21, 15) as any as S.Schema<StartMedicalScribeListeningSessionInput>,
-  output: __S(704, __c22, 0) as any as S.Schema<StartMedicalScribeListeningSessionOutput>,
+  input: __S(689, __c21, 17) as any as S.Schema<StartMedicalScribeListeningSessionInput>,
+  output: __S(705, __c22, 1) as any as S.Schema<StartMedicalScribeListeningSessionOutput>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1470,7 +1497,7 @@ export const startPatientInsightsJob: API.OperationMethod<
   StartPatientInsightsJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<StartPatientInsightsJobRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<StartPatientInsightsJobRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<StartPatientInsightsJobResponse>,
   errors: [
     AccessDeniedException,
@@ -1505,8 +1532,8 @@ export const submitFeedback: API.OperationMethod<
   SubmitFeedbackError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<SubmitFeedbackRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<SubmitFeedbackResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<SubmitFeedbackRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<SubmitFeedbackResponse>,
   errors: [
     AccessDeniedException,
     InternalServerException,
@@ -1534,7 +1561,7 @@ export const tagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c26, 0) as any as S.Schema<TagResourceInput>,
-  output: __S(800, __c25, 0) as any as S.Schema<TagResourceResponse>,
+  output: __S(736, __c23, 0) as any as S.Schema<TagResourceResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -1555,7 +1582,7 @@ export const untagResource: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(865, __c27, 1) as any as S.Schema<UntagResourceInput>,
-  output: __S(800, __c25, 0) as any as S.Schema<UntagResourceResponse>,
+  output: __S(736, __c23, 0) as any as S.Schema<UntagResourceResponse>,
   errors: [],
   serviceErrors: AwsServiceErrors,
   protocol: AwsProtocol,
@@ -2179,31 +2206,42 @@ function __c21(j: number): any {
     case 5:
       return S.Array(__S(676, __c21, 4));
     case 6:
-      return S.suspend(() =>
-        S.Struct({ templateType: S.String, templateInstructions: __S(677, __c21, 5) }),
-      ).annotate({ identifier: "CustomTemplate" });
+      return S.Array(S.String);
     case 7:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ managedTemplate: __S(675, __c21, 3) }),
-        /*@__PURE__*/ S.Struct({ customTemplate: __S(678, __c21, 6) }),
+        /*@__PURE__*/ S.Struct({ allSections: __S(736, __c23, 0) }),
+        /*@__PURE__*/ S.Struct({ sectionNames: __S(678, __c21, 6) }),
       ]);
     case 8:
-      return S.suspend(() => S.Struct({ noteTemplateSettings: __S(679, __c21, 7) })).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          templateType: S.String,
+          templateInstructions: S.optional(__S(677, __c21, 5)),
+          baseSectionsToInclude: S.optional(__S(679, __c21, 7)),
+        }),
+      ).annotate({ identifier: "CustomTemplate" });
+    case 9:
+      return S.Union([
+        /*@__PURE__*/ S.Struct({ managedTemplate: __S(675, __c21, 3) }),
+        /*@__PURE__*/ S.Struct({ customTemplate: __S(680, __c21, 8) }),
+      ]);
+    case 10:
+      return S.suspend(() => S.Struct({ noteTemplateSettings: __S(681, __c21, 9) })).annotate({
         identifier: "ClinicalNoteGenerationSettings",
       });
-    case 9:
+    case 11:
       return S.suspend(() => S.Struct({ enabled: S.Boolean })).annotate({
         identifier: "MedicalCodeGenerationSettings",
       });
-    case 10:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           outputS3Uri: S.String,
-          clinicalNoteGenerationSettings: __S(680, __c21, 8),
-          medicalCodeGenerationSettings: S.optional(__S(681, __c21, 9)),
+          clinicalNoteGenerationSettings: __S(682, __c21, 10),
+          medicalCodeGenerationSettings: S.optional(__S(683, __c21, 11)),
         }),
       ).annotate({ identifier: "MedicalScribePostStreamActionSettings" });
-    case 11:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           sex: S.optional(S.String),
@@ -2215,31 +2253,31 @@ function __c21(j: number): any {
           encounterDate: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "MedicalCodingContext" });
-    case 12:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           unstructuredContext: S.optional(SensitiveString),
-          medicalCodingContext: S.optional(__S(683, __c21, 11)),
+          medicalCodingContext: S.optional(__S(685, __c21, 13)),
         }),
       ).annotate({ identifier: "EncounterContext" });
-    case 13:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          postStreamActionSettings: __S(682, __c21, 10),
+          postStreamActionSettings: __S(684, __c21, 12),
           channelDefinitions: S.optional(__S(353, __c11, 1)),
-          encounterContext: S.optional(__S(684, __c21, 12)),
+          encounterContext: S.optional(__S(686, __c21, 14)),
         }),
       ).annotate({ identifier: "MedicalScribeConfigurationEvent" });
-    case 14:
+    case 16:
       return T.InputEventStream(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.Struct({ audioEvent: __S(672, __c21, 0) }),
           /*@__PURE__*/ S.Struct({ binaryAudioEvent: __S(673, __c21, 1) }),
           /*@__PURE__*/ S.Struct({ sessionControlEvent: __S(674, __c21, 2) }),
-          /*@__PURE__*/ S.Struct({ configurationEvent: __S(685, __c21, 13) }),
+          /*@__PURE__*/ S.Struct({ configurationEvent: __S(687, __c21, 15) }),
         ]),
       );
-    case 15:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String.pipe(T.HttpHeader("x-amzn-medscribe-session-id")),
@@ -2248,7 +2286,7 @@ function __c21(j: number): any {
           languageCode: S.String.pipe(T.HttpHeader("x-amzn-medscribe-language-code")),
           mediaSampleRateHertz: S.Number.pipe(T.HttpHeader("x-amzn-medscribe-sample-rate")),
           mediaEncoding: S.String.pipe(T.HttpHeader("x-amzn-medscribe-media-encoding")),
-          inputStream: S.optional(__S(686, __c21, 14)).pipe(T.HttpPayload()),
+          inputStream: S.optional(__S(688, __c21, 16)).pipe(T.HttpPayload()),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/medical-scribe-stream/" }),
@@ -2260,7 +2298,7 @@ function __c21(j: number): any {
           ),
         ),
       ).annotate({ identifier: "StartMedicalScribeListeningSessionInput" });
-    case 16:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           segmentId: S.optional(S.String),
@@ -2271,11 +2309,11 @@ function __c21(j: number): any {
           content: S.optional(S.String),
         }),
       ).annotate({ identifier: "MedicalScribeTranscriptSegment" });
-    case 17:
+    case 19:
       return S.suspend(() =>
-        S.Struct({ transcriptSegment: S.optional(__S(688, __c21, 16)) }),
+        S.Struct({ transcriptSegment: S.optional(__S(690, __c21, 18)) }),
       ).annotate({ identifier: "MedicalScribeTranscriptEvent" });
-    case 18:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           site: S.String,
@@ -2285,60 +2323,62 @@ function __c21(j: number): any {
           suppuration: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PeriodontalSite" });
-    case 19:
-      return S.Array(__S(690, __c21, 18));
-    case 20:
+    case 21:
+      return S.Array(__S(692, __c21, 20));
+    case 22:
       return S.suspend(() =>
         S.Struct({
           toothNumber: S.Number,
           missing: S.Boolean,
           mobility: S.optional(S.Number),
           furcation: S.optional(S.Number),
-          sites: S.optional(__S(691, __c21, 19)),
+          sites: S.optional(__S(693, __c21, 21)),
         }),
       ).annotate({ identifier: "PeriodontalTooth" });
-    case 21:
-      return S.Array(__S(692, __c21, 20));
-    case 22:
-      return S.Array(S.String);
     case 23:
+      return S.Array(__S(694, __c21, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           reason: S.String,
           toothNumber: S.optional(S.Number),
-          sites: S.optional(__S(694, __c21, 22)),
+          sites: S.optional(__S(678, __c21, 6)),
         }),
       ).annotate({ identifier: "PeriodontalReview" });
-    case 24:
-      return S.Array(__S(695, __c21, 23));
     case 25:
+      return S.Array(__S(696, __c21, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           snapshotVersion: S.Number,
-          teeth: __S(693, __c21, 21),
-          reviewItems: S.optional(__S(696, __c21, 24)),
+          teeth: __S(695, __c21, 23),
+          reviewItems: S.optional(__S(697, __c21, 25)),
         }),
       ).annotate({ identifier: "MedicalScribePeriodontalChartEvent" });
-    case 26:
+    case 27:
       return S.suspend(() => S.Struct({ itemKey: SensitiveString, status: S.String })).annotate({
         identifier: "ChecklistItem",
       });
-    case 27:
-      return S.Array(__S(698, __c21, 26));
     case 28:
-      return S.suspend(() =>
-        S.Struct({ checklistId: S.String, items: __S(699, __c21, 27) }),
-      ).annotate({ identifier: "Checklist" });
+      return S.Array(__S(699, __c21, 27));
     case 29:
-      return S.Array(__S(700, __c21, 28));
-    case 30:
       return S.suspend(() =>
-        S.Struct({ snapshotVersion: S.Number, checklists: __S(701, __c21, 29) }),
-      ).annotate({ identifier: "MedicalScribeChecklistEvent" });
+        S.Struct({ checklistId: S.String, items: __S(700, __c21, 28) }),
+      ).annotate({ identifier: "Checklist" });
+    case 30:
+      return S.Array(__S(701, __c21, 29));
     case 31:
+      return S.suspend(() =>
+        S.Struct({ snapshotVersion: S.Number, checklists: __S(702, __c21, 30) }),
+      ).annotate({ identifier: "MedicalScribeChecklistEvent" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
       return T.EventStream(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.Struct({ transcriptEvent: __S(689, __c21, 17) }),
+          /*@__PURE__*/ S.Struct({ transcriptEvent: __S(691, __c21, 19) }),
           /*@__PURE__*/ S.Struct({
             internalFailureException: /*@__PURE__*/ S.suspend(
               () => InternalServerException,
@@ -2349,15 +2389,11 @@ function __c21(j: number): any {
               identifier: "ValidationException",
             }),
           }),
-          /*@__PURE__*/ S.Struct({ periodontalChartEvent: __S(697, __c21, 25) }),
-          /*@__PURE__*/ S.Struct({ checklistEvent: __S(702, __c21, 30) }),
+          /*@__PURE__*/ S.Struct({ periodontalChartEvent: __S(698, __c21, 26) }),
+          /*@__PURE__*/ S.Struct({ checklistEvent: __S(703, __c21, 31) }),
         ]),
       );
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           sessionId: S.optional(S.String).pipe(T.HttpHeader("x-amzn-medscribe-session-id")),
@@ -2371,12 +2407,18 @@ function __c22(j: number): any {
             T.HttpHeader("x-amzn-medscribe-sample-rate"),
           ),
           mediaEncoding: S.optional(S.String).pipe(T.HttpHeader("x-amzn-medscribe-media-encoding")),
-          responseStream: S.optional(__S(703, __c21, 31)).pipe(T.HttpPayload()),
+          responseStream: S.optional(__S(704, __c22, 0)).pipe(T.HttpPayload()),
         }),
       ).annotate({ identifier: "StartMedicalScribeListeningSessionOutput" });
   }
 }
 function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AllBaseSections" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2402,7 +2444,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "StartPatientInsightsJobRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2426,12 +2468,6 @@ function __c24(j: number): any {
           ),
         ),
       ).annotate({ identifier: "SubmitFeedbackRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "SubmitFeedbackResponse" });
   }
 }
 function __c26(j: number): any {

@@ -365,7 +365,7 @@ export interface MinimalRepository {
   permissions?: MinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -1343,7 +1343,7 @@ export interface NullableRepository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1498,7 +1498,7 @@ export interface Repository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1626,7 +1626,7 @@ export interface FullRepository {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: NullableRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | null | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | null | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -2357,13 +2357,13 @@ export interface RepositoryRuleMergeQueue {
   parameters?: RepositoryRuleMergeQueueParameters | undefined;
 }
 export type RepositoryRuleCodeQualityType = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleCodeQualityParametersSeverity = "errors" | "warnings" | "notes" | "all";
 export interface RepositoryRuleCodeQualityParameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleCodeQualityParametersSeverity | (string & {});
 }
-/** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged. */
+/** Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect. */
 export interface RepositoryRuleCodeQuality {
   type: RepositoryRuleCodeQualityType;
   parameters?: RepositoryRuleCodeQualityParameters | undefined;
@@ -2375,7 +2375,7 @@ export interface RepositoryRuleCodeCoverageParameters {
   /** The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked. */
   minimum_coverage?: number | undefined;
 }
-/** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check. */
+/** Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request. */
 export interface RepositoryRuleCodeCoverage {
   type: RepositoryRuleCodeCoverageType;
   parameters?: RepositoryRuleCodeCoverageParameters | undefined;
@@ -2619,7 +2619,7 @@ export interface CreatePagesDeploymentRequest {
   /** A unique string that represents the version of the build for this deployment. */
   pages_build_version: string;
   /** The OIDC token issued by GitHub Actions certifying the origin of the deployment. */
-  oidc_token: string | Redacted.Redacted<string>;
+  oidc_token: Redacted.Redacted<string>;
 }
 /** The ID of the GitHub Pages deployment. This is the Git SHA of the deployed commit. */
 export type PageDeploymentId = number | string;
@@ -2841,7 +2841,7 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface CreateWebhookRequestConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 /** Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. */
@@ -2866,7 +2866,7 @@ export type HookEventsList = Array<string>;
 export interface WebhookConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface HookResponse {
@@ -3934,14 +3934,14 @@ export interface RepositoryRuleDetailedCase16 {
   ruleset_id?: number | undefined;
 }
 export type RepositoryRuleDetailedCase17Type = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleDetailedCase17ParametersSeverity =
   | "errors"
   | "warnings"
   | "notes"
   | "all";
 export interface RepositoryRuleDetailedCase17Parameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleDetailedCase17ParametersSeverity;
 }
 /** The type of source for the ruleset that includes this rule. */
@@ -6865,7 +6865,7 @@ export interface UpdateWebhookConfigForRepoRequest {
   hook_id: number;
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface UploadReleaseAssetRequest {
@@ -7375,7 +7375,7 @@ export const createForAuthenticatedUser: API.OperationMethod<
 }));
 
 export type CreateForkError = GithubOpError;
-/** Create a fork Create a fork for the authenticated user. > [!NOTE] > Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api). > [!NOTE] > Although this endpoint works with GitHub Apps, the GitHub App must be installed on the destination account with access to all repositories and on the source account with access to the source repository. */
+/** Create a fork Create a fork for the authenticated user. > [!NOTE] > Forking a Repository happens asynchronously. You may have to wait a short period of time before you can access the git objects. If this takes longer than 5 minutes, be sure to contact [GitHub Support](https://support.github.com/contact?tags=dotcom-rest-api). > [!NOTE] > Although this endpoint works with GitHub Apps, a GitHub App can only fork a repository into another account if the source repository is public. The GitHub App must be installed on the destination account with access to all repositories. With an organization installation access token, the fork is created in the organization where the GitHub App is installed, and the `organization` parameter is ignored. Enterprise installations with access to all organizations must specify an `organization` to choose a covered destination. */
 export const createFork: API.OperationMethod<
   CreateForkRequest,
   CreateForkResponse,
@@ -8219,7 +8219,7 @@ export const generateReleaseNotes: API.OperationMethod<
 }));
 
 export type GetError = GithubOpError;
-/** Get a repository The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this repository was forked from, `source` is the ultimate source for the network. When present and non-empty, `temp_clone_token` is a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. > [!NOTE] > - In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)." > - To view merge-related settings, you must have the `contents:read` and `contents:write` permissions. */
+/** Get a repository The `parent` and `source` objects are present when the repository is a fork. `parent` is the repository this repository was forked from, `source` is the ultimate source for the network. When present and non-empty, `temp_clone_token` is a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. > [!NOTE] > - In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)." > - For GitHub Apps and fine-grained personal access tokens, the "Administration" repository permission (read) grants access to these settings. User tokens also require the user to have access to the repository's security settings. The "Code scanning alerts" permission alone does not grant access. > - To view merge-related settings, you must have the `contents:read` and `contents:write` permissions. */
 export const get: API.OperationMethod<GetRequest, FullRepository, GetError, GithubOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(3776, __c236, 0) as any as S.Schema<GetRequest>,
@@ -9833,7 +9833,7 @@ export const listForks: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListForOrgError = GithubOpError;
-/** List organization repositories Lists repositories for the specified organization. > [!NOTE] > In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)." */
+/** List organization repositories Lists repositories for the specified organization. > [!NOTE] > In order to see the `security_and_analysis` block for a repository you must have admin permissions for the repository or be an owner or security manager for the organization that owns the repository. For more information, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)." On this endpoint, the "Organization administration" organization permission (read) also grants access to the `security_and_analysis` block for repositories accessible to the token. This organization permission does not grant access to the setting on the single-repository endpoint. For permission details, see "[Get a repository](https://docs.github.com/rest/repos/repos#get-a-repository)." */
 export const listForOrg: API.PaginatedOperationMethod<
   ListForOrgRequest,
   ListForOrgResponse,

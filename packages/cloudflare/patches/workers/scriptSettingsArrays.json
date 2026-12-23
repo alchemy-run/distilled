@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptSettingResponse/members/tags",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptSettingsResponse/members/tags",
       "value": {
         "target": "com.cloudflare.workers#WorkersTags",
         "traits": {
@@ -13,7 +13,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#PatchScriptSettingRequest/members/tags",
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptSettingsRequest/members/tags",
       "value": {
         "target": "com.cloudflare.workers#WorkersTags",
         "traits": {
@@ -23,7 +23,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#PatchScriptSettingResponse/members/tags",
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptSettingsResponse/members/tags",
       "value": {
         "target": "com.cloudflare.workers#WorkersTags",
         "traits": {
@@ -33,14 +33,14 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/compatibility_flags",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptAndVersionSettingsResponse/members/compatibility_flags",
       "value": {
         "target": "com.cloudflare.workers#WorkersCompatibilityFlags"
       }
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/tags",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptAndVersionSettingsResponse/members/tags",
       "value": {
         "target": "com.cloudflare.workers#WorkersTags",
         "traits": {
@@ -50,7 +50,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/tail_consumers",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptAndVersionSettingsResponse/members/tail_consumers",
       "value": {
         "target": "com.cloudflare.workers#WorkersTailConsumers",
         "traits": {
@@ -87,14 +87,14 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/compatibility_flags",
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptAndVersionSettingsResponse/members/compatibility_flags",
       "value": {
         "target": "com.cloudflare.workers#WorkersCompatibilityFlags"
       }
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/tags",
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptAndVersionSettingsResponse/members/tags",
       "value": {
         "target": "com.cloudflare.workers#WorkersTags",
         "traits": {
@@ -104,7 +104,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/tail_consumers",
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptAndVersionSettingsResponse/members/tail_consumers",
       "value": {
         "target": "com.cloudflare.workers#WorkersTailConsumers",
         "traits": {
@@ -114,7 +114,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetServicesEnvironmentsSettingsResponse/members/tags",
+      "path": "/shapes/com.cloudflare.workers#GetServiceEnvironmentSettingsResponse/members/tags",
       "value": {
         "target": "com.cloudflare.workers#WorkersTags",
         "traits": {
@@ -134,7 +134,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#EditServicesEnvironmentsSettingsResponse/members/tags",
+      "path": "/shapes/com.cloudflare.workers#EditServiceEnvironmentSettingsResponse/members/tags",
       "value": {
         "target": "com.cloudflare.workers#WorkersTags",
         "traits": {
@@ -188,7 +188,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#PatchScriptSettingRequestObservability/members/agents",
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptSettingsRequestObservability/members/agents",
       "value": {
         "target": "com.cloudflare.workers#WorkersObservabilityAgents"
       }

@@ -2,16 +2,6 @@
   "description": "Align ai_gateway#DynamicRoutingGet with distilled cloudflare/ai-gateway getDynamicRouting",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#GetDynamicRouting/input/target",
-      "value": "com.cloudflare.ai_gateway#GetDynamicRoutingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#GetDynamicRouting/output/target",
-      "value": "com.cloudflare.ai_gateway#GetDynamicRoutingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_gateway#GetDynamicRouting/errors",
       "value": [

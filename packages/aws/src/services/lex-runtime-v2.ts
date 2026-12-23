@@ -167,7 +167,7 @@ export interface GetSessionRequest {
   sessionId: string;
 }
 export type NonEmptyString = string;
-export type Text = string | redacted.Redacted<string>;
+export type Text = redacted.Redacted<string>;
 export type MessageContentType =
   | "CustomPayload"
   | "ImageResponseCard"
@@ -190,7 +190,7 @@ export interface ImageResponseCard {
   buttons?: Button[] | undefined;
 }
 export interface Message {
-  content?: string | redacted.Redacted<string> | undefined;
+  content?: redacted.Redacted<string> | undefined;
   contentType: MessageContentType;
   imageResponseCard?: ImageResponseCard | undefined;
 }
@@ -274,13 +274,11 @@ export interface ActiveContextTimeToLive {
   turnsToLive: number;
 }
 export type ParameterName = string;
-export type ActiveContextParametersMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type ActiveContextParametersMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface ActiveContext {
   name: string;
   timeToLive: ActiveContextTimeToLive;
-  contextAttributes: { [key: string]: string | redacted.Redacted<string> | undefined };
+  contextAttributes: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export type ActiveContextsList = ActiveContext[];
 export type StringMap = { [key: string]: string | undefined };
@@ -340,7 +338,7 @@ export interface RecognizeTextRequest {
   botAliasId: string;
   localeId: string;
   sessionId: string;
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   sessionState?: SessionState | undefined;
   requestAttributes?: { [key: string]: string | undefined } | undefined;
 }
@@ -356,14 +354,14 @@ export interface RecognizeTextResponse {
   sessionId?: string | undefined;
   recognizedBotMember?: RecognizedBotMember | undefined;
 }
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export interface RecognizeUtteranceRequest {
   botId: string;
   botAliasId: string;
   localeId: string;
   sessionId: string;
-  sessionState?: string | redacted.Redacted<string> | undefined;
-  requestAttributes?: string | redacted.Redacted<string> | undefined;
+  sessionState?: redacted.Redacted<string> | undefined;
+  requestAttributes?: redacted.Redacted<string> | undefined;
   requestContentType: string;
   responseContentType?: string | undefined;
   inputStream?: T.StreamingInputBody | undefined;
@@ -399,14 +397,14 @@ export interface AudioInputEvent {
   eventId?: string | undefined;
   clientTimestampMillis?: number | undefined;
 }
-export type DTMFRegex = string | redacted.Redacted<string>;
+export type DTMFRegex = redacted.Redacted<string>;
 export interface DTMFInputEvent {
-  inputCharacter: string | redacted.Redacted<string>;
+  inputCharacter: redacted.Redacted<string>;
   eventId?: string | undefined;
   clientTimestampMillis?: number | undefined;
 }
 export interface TextInputEvent {
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   eventId?: string | undefined;
   clientTimestampMillis?: number | undefined;
 }

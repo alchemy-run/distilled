@@ -2,16 +2,6 @@
   "description": "Align spectrum#AppsCreate with distilled cloudflare/spectrum createApp",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#CreateApp/input/target",
-      "value": "com.cloudflare.spectrum#CreateAppRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#CreateApp/output/target",
-      "value": "com.cloudflare.spectrum#CreateAppResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.spectrum#CreateApp/errors",
       "value": [

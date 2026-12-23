@@ -32,7 +32,6 @@ import {
 } from "@distilled.cloud/dev/codegen/openapi";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-const COMMA_DELIMITED_TRAIT = "com.e2b#commaDelimited";
 
 /** `volume_content` → `volumeContent` (the barrel's export name). */
 const camel = (slug: string): string =>
@@ -57,7 +56,11 @@ const protocolFor = (model: any) => {
   if (namespace === VOLUME_CONTENT_NAMESPACE) {
     return { protocol: "VolumeContentProtocol", contextType: "VolumeContentOpContext" };
   }
-  return { protocol: "E2BProtocol", contextType: "E2BOpContext" };
+  return {
+    protocol: "E2BProtocol",
+    contextType: "E2BOpContext",
+    noAuth: { protocol: "E2BPublicProtocol", contextType: "E2BPublicOpContext" },
+  };
 };
 
 const baseSpec: SdkSpec = {
@@ -75,17 +78,12 @@ const baseSpec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (API keys, access tokens): Redacted on the way out,
-  // `string | Redacted` accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings (API keys, access tokens): Redacted both ways: decoded
+  // values arrive Redacted, and a caller sends Redacted (the REST protocol
+  // unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
-    // Query lists sent as one comma-separated value (convert stamps them).
-    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the protocol
   // passes union content through verbatim.

@@ -2,16 +2,6 @@
   "description": "Align accounts#MembersDelete with distilled cloudflare/accounts deleteMember",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#DeleteMember/input/target",
-      "value": "com.cloudflare.accounts#DeleteMemberRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#DeleteMember/output/target",
-      "value": "com.cloudflare.accounts#DeleteMemberResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#DeleteMember/errors",
       "value": [

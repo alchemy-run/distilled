@@ -1325,7 +1325,7 @@ export interface FlagsSdkKeyWithSecrets {
   /** Cleartext value of the SDK key. */
   keyValue: string;
   /** Cleartext value of the Global Config token, when the project has a Global Config connection. */
-  tokenValue?: string | Redacted.Redacted<string> | undefined;
+  tokenValue?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteFlagRequest {
   /** The project id or name */
@@ -2563,7 +2563,7 @@ export interface SignFlagOverridesRequest {
 }
 export interface SignFlagOverridesResponse {
   expiresIn: number;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type UpdateFlagRequestVariantsItemValueCase4List = Array<unknown>;
 export type UpdateFlagRequestVariantsItemValue =

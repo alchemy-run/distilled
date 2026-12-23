@@ -66,7 +66,7 @@ export interface S3InputInfo {
   S3Region: string | null;
   S3Object: string | null;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface VODInputInfo {
   Bucket?: string | undefined;
@@ -92,7 +92,7 @@ export interface S3OutputStorage {
   S3Bucket: string | null;
   S3Region: string | null;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface VODOutputStorage {
   Bucket?: string | undefined;
@@ -148,7 +148,7 @@ export interface AwsSQS {
   SQSRegion: string | null;
   SQSQueueName: string | null;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface TaskNotifyConfig {
   NotifyType?: string | undefined;
@@ -1263,7 +1263,7 @@ export interface AwsS3FileUploadTrigger {
   Dir?: string | undefined;
   Formats?: StringList | undefined;
   S3SecretId?: string | null | undefined;
-  S3SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  S3SecretKey?: Redacted.Redacted<string> | null | undefined;
   AwsSQS?: AwsSQS | null | undefined;
 }
 export interface WorkflowTrigger {
@@ -1673,7 +1673,6 @@ export interface OverrideEraseParameter {
   EraseSubtitleConfig?: UpdateSmartEraseSubtitleConfig | undefined;
   EraseWatermarkConfig?: UpdateSmartEraseWatermarkConfig | undefined;
   ErasePrivacyConfig?: UpdateSmartErasePrivacyConfig | undefined;
-  SubtitleEmbedId?: number | undefined;
 }
 export interface SmartEraseTaskInput {
   Definition?: number | undefined;
@@ -1860,7 +1859,7 @@ export interface CreateInputSRTSettings {
   RecvLatency?: number | undefined;
   PeerLatency?: number | undefined;
   PeerIdleTimeout?: number | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | undefined;
+  Passphrase?: Redacted.Redacted<string> | undefined;
   PbKeyLen?: number | undefined;
   SourceAddresses?: SRTSourceAddressReqList | undefined;
   FEC?: SRTFECSimpleOptions | undefined;
@@ -1934,7 +1933,7 @@ export interface CreateOutputSRTSettings {
   RecvLatency?: number | undefined;
   PeerLatency?: number | undefined;
   PeerIdleTimeout?: number | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | undefined;
+  Passphrase?: Redacted.Redacted<string> | undefined;
   PbKeyLen?: number | undefined;
   Mode?: string | undefined;
   FEC?: SRTFECFullOptions | undefined;
@@ -1985,6 +1984,7 @@ export interface CreateOutputInfo {
   Zones?: StringList | undefined;
   RISTSettings?: CreateInputRISTSettings | undefined;
   StreamSelector?: StreamSelector | undefined;
+  State?: string | undefined;
 }
 export type CreateOutputInfoList = Array<CreateOutputInfo>;
 export interface CreateStreamLinkFlowRequest {
@@ -2013,7 +2013,7 @@ export interface DescribeInputSRTSettings {
   RecvLatency?: number | undefined;
   PeerLatency?: number | undefined;
   PeerIdleTimeout?: number | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | undefined;
+  Passphrase?: Redacted.Redacted<string> | undefined;
   PbKeyLen?: number | undefined;
   SourceAddresses?: SRTSourceAddressRespList | null | undefined;
   FEC?: SRTFECSimpleOptions | undefined;
@@ -2087,7 +2087,7 @@ export interface DescribeOutputSRTSettings {
   RecvLatency?: number | null | undefined;
   PeerLatency?: number | null | undefined;
   PeerIdleTimeout?: number | null | undefined;
-  Passphrase?: string | Redacted.Redacted<string> | null | undefined;
+  Passphrase?: Redacted.Redacted<string> | null | undefined;
   PbKeyLen?: number | null | undefined;
   Mode?: string | null | undefined;
   SourceAddresses?: OutputSRTSourceAddressRespList | null | undefined;
@@ -6678,6 +6678,7 @@ export interface ModifyOutputInfo {
   RISTSettings?: CreateInputRISTSettings | undefined;
   OutputType?: string | undefined;
   StreamSelector?: StreamSelector | undefined;
+  State?: string | undefined;
 }
 export interface ModifyStreamLinkOutputInfoRequest {
   FlowId: string;
@@ -17271,6 +17272,7 @@ function __c142(j: number): any {
           RISTSettings: S.optional(__S(7456, __c233, 0)),
           OutputType: S.optional(S.String),
           StreamSelector: S.optional(__S(7491, __c234, 3)),
+          State: S.optional(S.String),
         }),
       ).annotate({ identifier: "ModifyOutputInfo" });
     case 1:
@@ -19524,7 +19526,6 @@ function __c210(j: number): any {
           EraseSubtitleConfig: S.optional(__S(6724, __c210, 4)),
           EraseWatermarkConfig: S.optional(__S(6725, __c210, 5)),
           ErasePrivacyConfig: S.optional(__S(6726, __c210, 6)),
-          SubtitleEmbedId: S.optional(S.Number),
         }),
       ).annotate({ identifier: "OverrideEraseParameter" });
     case 8:
@@ -20758,6 +20759,7 @@ function __c236(j: number): any {
           Zones: S.optional(__S(4448, __c139, 0)),
           RISTSettings: S.optional(__S(7456, __c233, 0)),
           StreamSelector: S.optional(__S(7491, __c234, 3)),
+          State: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateOutputInfo" });
   }

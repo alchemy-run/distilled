@@ -66,26 +66,26 @@ export interface GetUrlNormalizationResponse {
   type: GetUrlNormalizationResponseType;
 }
 /** The scope of the URL normalization. */
-export type PutUrlNormalizationRequestScope = "incoming" | "both" | "none";
+export type UpdateUrlNormalizationRequestScope = "incoming" | "both" | "none";
 /** The type of URL normalization performed by Cloudflare. */
-export type PutUrlNormalizationRequestType = "cloudflare" | "rfc3986";
-export interface PutUrlNormalizationRequest {
+export type UpdateUrlNormalizationRequestType = "cloudflare" | "rfc3986";
+export interface UpdateUrlNormalizationRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** The scope of the URL normalization. */
-  scope: PutUrlNormalizationRequestScope | (string & {});
+  scope: UpdateUrlNormalizationRequestScope | (string & {});
   /** The type of URL normalization performed by Cloudflare. */
-  type: PutUrlNormalizationRequestType | (string & {});
+  type: UpdateUrlNormalizationRequestType | (string & {});
 }
 /** The scope of the URL normalization. */
-export type PutUrlNormalizationResponseScope = "incoming" | "both" | "none";
+export type UpdateUrlNormalizationResponseScope = "incoming" | "both" | "none";
 /** The type of URL normalization performed by Cloudflare. */
-export type PutUrlNormalizationResponseType = "cloudflare" | "rfc3986";
-export interface PutUrlNormalizationResponse {
+export type UpdateUrlNormalizationResponseType = "cloudflare" | "rfc3986";
+export interface UpdateUrlNormalizationResponse {
   /** The scope of the URL normalization. */
-  scope: PutUrlNormalizationResponseScope;
+  scope: UpdateUrlNormalizationResponseScope;
   /** The type of URL normalization performed by Cloudflare. */
-  type: PutUrlNormalizationResponseType;
+  type: UpdateUrlNormalizationResponseType;
 }
 export type DeleteUrlNormalizationError = Forbidden | CloudflareOpError;
 /** Delete URL normalization settings for a zone Deletes the URL normalization settings for the zone. */
@@ -123,22 +123,22 @@ export const getUrlNormalization: API.OperationMethod<
   span: "GetUrlNormalization",
 }));
 
-export type PutUrlNormalizationError = Forbidden | CloudflareOpError;
+export type UpdateUrlNormalizationError = Forbidden | CloudflareOpError;
 /** Update URL normalization settings for a zone Sets the URL normalization type and scope for the zone and returns the updated settings. The scope selects whether to normalize incoming URLs only, both incoming URLs and URLs sent to the origin, or neither. Cloudflare's baseline URL normalization still applies when the scope is none. */
-export const putUrlNormalization: API.OperationMethod<
-  PutUrlNormalizationRequest,
-  PutUrlNormalizationResponse,
-  PutUrlNormalizationError,
+export const updateUrlNormalization: API.OperationMethod<
+  UpdateUrlNormalizationRequest,
+  UpdateUrlNormalizationResponse,
+  UpdateUrlNormalizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<PutUrlNormalizationRequest>,
-  output: __S(4, __c2, 0) as any as S.Schema<PutUrlNormalizationResponse>,
+  input: __S(6, __c3, 0) as any as S.Schema<UpdateUrlNormalizationRequest>,
+  output: __S(4, __c2, 0) as any as S.Schema<UpdateUrlNormalizationResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutUrlNormalization",
+  span: "UpdateUrlNormalization",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -186,7 +186,7 @@ function __c3(j: number): any {
           scope: S.String,
           type: S.String,
         }).pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/url_normalization", code: 200 })),
-      ).annotate({ identifier: "PutUrlNormalizationRequest" });
+      ).annotate({ identifier: "UpdateUrlNormalizationRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

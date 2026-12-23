@@ -1,0 +1,20 @@
+{
+  "description": "Align pipelines#CreateV1 with distilled cloudflare/pipelines createV1Pipeline",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.pipelines#CreatePipeline/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.pipelines#TableNotFound"
+        },
+        {
+          "target": "com.cloudflare.pipelines#InvalidSql"
+        },
+        {
+          "target": "com.cloudflare.pipelines#PipelineAlreadyExists"
+        }
+      ]
+    }
+  ]
+}

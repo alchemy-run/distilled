@@ -91,123 +91,123 @@ export class PageRuleNotFound
 }
 
 /** If enabled, any `http://`` URL is converted to `https://` through a 301 redirect. */
-export type ZonesAlwaysUseHttpsId = "always_use_https";
-export interface ZonesAlwaysUseHttps {
+export type AlwaysUseHttpsId = "always_use_https";
+export interface AlwaysUseHttps {
   /** If enabled, any `http://`` URL is converted to `https://` through a 301 redirect. */
-  id?: ZonesAlwaysUseHttpsId | (string & {}) | null | undefined;
+  id?: AlwaysUseHttpsId | (string & {}) | null | undefined;
 }
 /** Turn on or off Automatic HTTPS Rewrites. */
-export type ZonesAutomaticHttpsRewritesId = "automatic_https_rewrites";
+export type AutomaticHttpsRewritesId = "automatic_https_rewrites";
 /** The status of Automatic HTTPS Rewrites. */
-export type ZonesAutomaticHttpsRewritesValue = "on" | "off";
-export interface ZonesAutomaticHttpsRewrites {
+export type AutomaticHttpsRewritesValue = "on" | "off";
+export interface AutomaticHttpsRewrites {
   /** Turn on or off Automatic HTTPS Rewrites. */
-  id?: ZonesAutomaticHttpsRewritesId | (string & {}) | null | undefined;
+  id?: AutomaticHttpsRewritesId | (string & {}) | null | undefined;
   /** The status of Automatic HTTPS Rewrites. */
-  value?: ZonesAutomaticHttpsRewritesValue | (string & {}) | null | undefined;
+  value?: AutomaticHttpsRewritesValue | (string & {}) | null | undefined;
 }
 /** Control how long resources cached by client browsers remain valid. */
-export type ZonesBrowserCacheTtlId = "browser_cache_ttl";
-export interface ZonesBrowserCacheTtl {
+export type BrowserCacheTtlId = "browser_cache_ttl";
+export interface BrowserCacheTtl {
   /** Control how long resources cached by client browsers remain valid. */
-  id?: ZonesBrowserCacheTtlId | (string & {}) | null | undefined;
+  id?: BrowserCacheTtlId | (string & {}) | null | undefined;
   /** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers". */
   value?: number | null | undefined;
 }
 /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-export type ZonesBrowserCheckId = "browser_check";
+export type BrowserCheckId = "browser_check";
 /** The status of Browser Integrity Check. */
-export type ZonesBrowserCheckValue = "on" | "off";
-export interface ZonesBrowserCheck {
+export type BrowserCheckValue = "on" | "off";
+export interface BrowserCheck {
   /** Inspect the visitor's browser for headers commonly associated with spammers and certain bots. */
-  id?: ZonesBrowserCheckId | (string & {}) | null | undefined;
+  id?: BrowserCheckId | (string & {}) | null | undefined;
   /** The status of Browser Integrity Check. */
-  value?: ZonesBrowserCheckValue | (string & {}) | null | undefined;
+  value?: BrowserCheckValue | (string & {}) | null | undefined;
 }
 /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-export type ZonesBypassCacheOnCookieId = "bypass_cache_on_cookie";
-export interface ZonesBypassCacheOnCookie {
+export type BypassCacheOnCookieId = "bypass_cache_on_cookie";
+export interface BypassCacheOnCookie {
   /** Bypass cache and fetch resources from the origin server if a regular expression matches against a cookie name present in the request. */
-  id?: ZonesBypassCacheOnCookieId | (string & {}) | null | undefined;
+  id?: BypassCacheOnCookieId | (string & {}) | null | undefined;
   /** The regular expression to use for matching cookie names in the request. Refer to [Bypass Cache on Cookie setting](https://developers.cloudflare.com/rules/page-rules/reference/additional-reference/#bypass-cache-on-cookie-setting) to learn about limited regular expression support. */
   value?: string | null | undefined;
 }
 /** Separate cached content based on the visitor's device type. */
-export type ZonesCacheByDeviceTypeId = "cache_by_device_type";
+export type CacheByDeviceTypeId = "cache_by_device_type";
 /** The status of Cache By Device Type. */
-export type ZonesCacheByDeviceTypeValue = "on" | "off";
-export interface ZonesCacheByDeviceType {
+export type CacheByDeviceTypeValue = "on" | "off";
+export interface CacheByDeviceType {
   /** Separate cached content based on the visitor's device type. */
-  id?: ZonesCacheByDeviceTypeId | (string & {}) | null | undefined;
+  id?: CacheByDeviceTypeId | (string & {}) | null | undefined;
   /** The status of Cache By Device Type. */
-  value?: ZonesCacheByDeviceTypeValue | (string & {}) | null | undefined;
+  value?: CacheByDeviceTypeValue | (string & {}) | null | undefined;
 }
 /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-export type ZonesCacheDeceptionArmorId = "cache_deception_armor";
+export type CacheDeceptionArmorId = "cache_deception_armor";
 /** The status of Cache Deception Armor. */
-export type ZonesCacheDeceptionArmorValue = "on" | "off";
-export interface ZonesCacheDeceptionArmor {
+export type CacheDeceptionArmorValue = "on" | "off";
+export interface CacheDeceptionArmor {
   /** Protect from web cache deception attacks while still allowing static assets to be cached. This setting verifies that the URL's extension matches the returned `Content-Type`. */
-  id?: ZonesCacheDeceptionArmorId | (string & {}) | null | undefined;
+  id?: CacheDeceptionArmorId | (string & {}) | null | undefined;
   /** The status of Cache Deception Armor. */
-  value?: ZonesCacheDeceptionArmorValue | (string & {}) | null | undefined;
+  value?: CacheDeceptionArmorValue | (string & {}) | null | undefined;
 }
 /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-export type ZonesCacheKeyFieldsId = "cache_key_fields";
+export type CacheKeyFieldsId = "cache_key_fields";
 /** A list of cookies to check for the presence of, without including their actual values. */
-export type ZonesCacheKeyFieldsValueCookieCheckPresenceList = Array<string>;
+export type CacheKeyFieldsValueCookieCheckPresence = Array<string>;
 /** A list of cookies to include. */
-export type ZonesCacheKeyFieldsValueCookieIncludeList = Array<string>;
+export type CacheKeyFieldsValueCookieInclude = Array<string>;
 /** Controls which cookies appear in the Cache Key. */
-export interface ZonesCacheKeyFieldsValueCookie {
+export interface CacheKeyFieldsValueCookie {
   /** A list of cookies to check for the presence of, without including their actual values. */
-  checkPresence?: ZonesCacheKeyFieldsValueCookieCheckPresenceList | null | undefined;
+  checkPresence?: CacheKeyFieldsValueCookieCheckPresence | null | undefined;
   /** A list of cookies to include. */
-  include?: ZonesCacheKeyFieldsValueCookieIncludeList | null | undefined;
+  include?: CacheKeyFieldsValueCookieInclude | null | undefined;
 }
 /** A list of headers to check for the presence of, without including their actual values. */
-export type ZonesCacheKeyFieldsValueHeaderCheckPresenceList = Array<string>;
+export type CacheKeyFieldsValueHeaderCheckPresence = Array<string>;
 /** A list of headers to ignore. */
-export type ZonesCacheKeyFieldsValueHeaderExcludeList = Array<string>;
+export type CacheKeyFieldsValueHeaderExclude = Array<string>;
 /** A list of headers to include. */
-export type ZonesCacheKeyFieldsValueHeaderIncludeList = Array<string>;
+export type CacheKeyFieldsValueHeaderInclude = Array<string>;
 /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-export interface ZonesCacheKeyFieldsValueHeader {
+export interface CacheKeyFieldsValueHeader {
   /** A list of headers to check for the presence of, without including their actual values. */
-  checkPresence?: ZonesCacheKeyFieldsValueHeaderCheckPresenceList | null | undefined;
+  checkPresence?: CacheKeyFieldsValueHeaderCheckPresence | null | undefined;
   /** A list of headers to ignore. */
-  exclude?: ZonesCacheKeyFieldsValueHeaderExcludeList | null | undefined;
+  exclude?: CacheKeyFieldsValueHeaderExclude | null | undefined;
   /** A list of headers to include. */
-  include?: ZonesCacheKeyFieldsValueHeaderIncludeList | null | undefined;
+  include?: CacheKeyFieldsValueHeaderInclude | null | undefined;
 }
 /** Determines which host header to include in the Cache Key. */
-export interface ZonesCacheKeyFieldsValueHost {
+export interface CacheKeyFieldsValueHost {
   /** Whether to include the Host header in the HTTP request sent to the origin. */
   resolved?: boolean | null | undefined;
 }
 /** Ignore all query string parameters. */
-export type ZonesCacheKeyFieldsValueQueryStringExcludeCase0 = "*";
+export type CacheKeyFieldsValueQueryStringExcludeEnum = "*";
 /** A list of query string parameters to ignore. */
-export type ZonesCacheKeyFieldsValueQueryStringExcludeCase1List = Array<string>;
-export type ZonesCacheKeyFieldsValueQueryStringExclude =
-  | ZonesCacheKeyFieldsValueQueryStringExcludeCase0
+export type CacheKeyFieldsValueQueryStringExcludeList = Array<string>;
+export type CacheKeyFieldsValueQueryStringExclude =
+  | CacheKeyFieldsValueQueryStringExcludeEnum
   | (string & {})
-  | ZonesCacheKeyFieldsValueQueryStringExcludeCase1List;
+  | CacheKeyFieldsValueQueryStringExcludeList;
 /** Include all query string parameters. */
-export type ZonesCacheKeyFieldsValueQueryStringIncludeCase0 = "*";
+export type CacheKeyFieldsValueQueryStringIncludeEnum = "*";
 /** A list of query string parameters to include. */
-export type ZonesCacheKeyFieldsValueQueryStringIncludeCase1List = Array<string>;
-export type ZonesCacheKeyFieldsValueQueryStringInclude =
-  | ZonesCacheKeyFieldsValueQueryStringIncludeCase0
+export type CacheKeyFieldsValueQueryStringIncludeList = Array<string>;
+export type CacheKeyFieldsValueQueryStringInclude =
+  | CacheKeyFieldsValueQueryStringIncludeEnum
   | (string & {})
-  | ZonesCacheKeyFieldsValueQueryStringIncludeCase1List;
+  | CacheKeyFieldsValueQueryStringIncludeList;
 /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-export interface ZonesCacheKeyFieldsValueQueryString {
-  exclude?: ZonesCacheKeyFieldsValueQueryStringExclude | null | undefined;
-  include?: ZonesCacheKeyFieldsValueQueryStringInclude | null | undefined;
+export interface CacheKeyFieldsValueQueryString {
+  exclude?: CacheKeyFieldsValueQueryStringExclude | null | undefined;
+  include?: CacheKeyFieldsValueQueryStringInclude | null | undefined;
 }
 /** Feature fields to add features about the end-user (client) into the Cache Key. */
-export interface ZonesCacheKeyFieldsValueUser {
+export interface CacheKeyFieldsValueUser {
   /** Classifies a request as `mobile`, `desktop`, or `tablet` based on the User Agent. */
   deviceType?: boolean | null | undefined;
   /** Includes the client's country, derived from the IP address. */
@@ -215,147 +215,137 @@ export interface ZonesCacheKeyFieldsValueUser {
   /** Includes the first language code contained in the `Accept-Language` header sent by the client. */
   lang?: boolean | null | undefined;
 }
-export interface ZonesCacheKeyFieldsValue {
+export interface CacheKeyFieldsValue {
   /** Controls which cookies appear in the Cache Key. */
-  cookie?: ZonesCacheKeyFieldsValueCookie | null | undefined;
+  cookie?: CacheKeyFieldsValueCookie | null | undefined;
   /** Controls which headers go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  header?: ZonesCacheKeyFieldsValueHeader | null | undefined;
+  header?: CacheKeyFieldsValueHeader | null | undefined;
   /** Determines which host header to include in the Cache Key. */
-  host?: ZonesCacheKeyFieldsValueHost | null | undefined;
+  host?: CacheKeyFieldsValueHost | null | undefined;
   /** Controls which URL query string parameters go into the Cache Key. Exactly one of `include` or `exclude` is expected. */
-  queryString?: ZonesCacheKeyFieldsValueQueryString | null | undefined;
+  queryString?: CacheKeyFieldsValueQueryString | null | undefined;
   /** Feature fields to add features about the end-user (client) into the Cache Key. */
-  user?: ZonesCacheKeyFieldsValueUser | null | undefined;
+  user?: CacheKeyFieldsValueUser | null | undefined;
 }
-export interface ZonesCacheKeyFields {
+export interface CacheKeyFields {
   /** Control specifically what variables to include when deciding which resources to cache. This allows customers to determine what to cache based on something other than just the URL. */
-  id?: ZonesCacheKeyFieldsId | (string & {}) | null | undefined;
-  value?: ZonesCacheKeyFieldsValue | null | undefined;
+  id?: CacheKeyFieldsId | (string & {}) | null | undefined;
+  value?: CacheKeyFieldsValue | null | undefined;
 }
 /** Apply custom caching based on the option selected. */
-export type ZonesCacheLevelId = "cache_level";
+export type CacheLevelId = "cache_level";
 /** * `bypass`: Cloudflare does not cache. * `basic`: Delivers resources from cache when there is no query string. * `simplified`: Delivers the same resource to everyone independent of the query string. * `aggressive`: Caches all static content that has a query string. * `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-export type ZonesCacheLevelValue =
-  | "bypass"
-  | "basic"
-  | "simplified"
-  | "aggressive"
-  | "cache_everything";
-export interface ZonesCacheLevel {
+export type CacheLevelValue = "bypass" | "basic" | "simplified" | "aggressive" | "cache_everything";
+export interface CacheLevel {
   /** Apply custom caching based on the option selected. */
-  id?: ZonesCacheLevelId | (string & {}) | null | undefined;
+  id?: CacheLevelId | (string & {}) | null | undefined;
   /** * `bypass`: Cloudflare does not cache. * `basic`: Delivers resources from cache when there is no query string. * `simplified`: Delivers the same resource to everyone independent of the query string. * `aggressive`: Caches all static content that has a query string. * `cache_everything`: Treats all content as static and caches all file types beyond the [Cloudflare default cached content](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#default-cached-file-extensions). */
-  value?: ZonesCacheLevelValue | (string & {}) | null | undefined;
+  value?: CacheLevelValue | (string & {}) | null | undefined;
 }
 /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-export type ZonesCacheOnCookieId = "cache_on_cookie";
-export interface ZonesCacheOnCookie {
+export type CacheOnCookieId = "cache_on_cookie";
+export interface CacheOnCookie {
   /** Apply the Cache Everything option (Cache Level setting) based on a regular expression match against a cookie name. */
-  id?: ZonesCacheOnCookieId | (string & {}) | null | undefined;
+  id?: CacheOnCookieId | (string & {}) | null | undefined;
   /** The regular expression to use for matching cookie names in the request. */
   value?: string | null | undefined;
 }
 /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-export type ZonesCacheTtlByStatusId = "cache_ttl_by_status";
+export type CacheTtlByStatusId = "cache_ttl_by_status";
 /** `no-store` (equivalent to -1), `no-cache` (equivalent to 0) */
-export type ZonesCacheTtlByStatusValueValueCase0 = "no-cache" | "no-store";
-export type ZonesCacheTtlByStatusValueValue =
-  | ZonesCacheTtlByStatusValueValueCase0
-  | (string & {})
-  | number;
+export type CacheTtlByStatusValueEnum = "no-cache" | "no-store";
+export type CacheTtlByStatusValue = CacheTtlByStatusValueEnum | (string & {}) | number;
 /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax - `status_code`: An integer value such as 200 or 500. status_code matches the exact status code from the origin web server. Valid status codes are between 100-999. - `status_code_range`: Integer values for from and to. status_code_range matches any status code from the origin web server within the specified range. - `value`: An integer value that defines the duration an asset is valid in seconds or one of the following strings: no-store (equivalent to -1), no-cache (equivalent to 0). */
-export type ZonesCacheTtlByStatusValueMap = {
-  [key: string]: ZonesCacheTtlByStatusValueValue | undefined;
-};
-export interface ZonesCacheTtlByStatus {
+export type CacheTtlByStatusValue2 = { [key: string]: CacheTtlByStatusValue | undefined };
+export interface CacheTtlByStatus {
   /** Enterprise customers can set cache time-to-live (TTL) based on the response status from the origin web server. Cache TTL refers to the duration of a resource in the Cloudflare network before being marked as stale or discarded from cache. Status codes are returned by a resource's origin. Setting cache TTL based on response status overrides the default cache behavior (standard caching) for static files and overrides cache instructions sent by the origin web server. To cache non-static assets, set a Cache Level of Cache Everything using a Page Rule. Setting no-store Cache-Control or a low TTL (using `max-age`/`s-maxage`) increases requests to origin web servers and decreases performance. */
-  id?: ZonesCacheTtlByStatusId | (string & {}) | null | undefined;
+  id?: CacheTtlByStatusId | (string & {}) | null | undefined;
   /** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax - `status_code`: An integer value such as 200 or 500. status_code matches the exact status code from the origin web server. Valid status codes are between 100-999. - `status_code_range`: Integer values for from and to. status_code_range matches any status code from the origin web server within the specified range. - `value`: An integer value that defines the duration an asset is valid in seconds or one of the following strings: no-store (equivalent to -1), no-cache (equivalent to 0). */
-  value?: ZonesCacheTtlByStatusValueMap | null | undefined;
+  value?: CacheTtlByStatusValue2 | null | undefined;
 }
 /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-export type ZonesDisableAppsId = "disable_apps";
-export interface ZonesDisableApps {
+export type DisableAppsId = "disable_apps";
+export interface DisableApps {
   /** Turn off all active [Cloudflare Apps](https://developers.cloudflare.com/support/more-dashboard-apps/cloudflare-apps/) (deprecated). */
-  id?: ZonesDisableAppsId | (string & {}) | null | undefined;
+  id?: DisableAppsId | (string & {}) | null | undefined;
 }
 /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-export type ZonesDisablePerformanceId = "disable_performance";
-export interface ZonesDisablePerformance {
+export type DisablePerformanceId = "disable_performance";
+export interface DisablePerformance {
   /** Turn off [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/), and [Polish](https://developers.cloudflare.com/images/polish/). */
-  id?: ZonesDisablePerformanceId | (string & {}) | null | undefined;
+  id?: DisablePerformanceId | (string & {}) | null | undefined;
 }
 /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-export type ZonesDisableSecurityId = "disable_security";
-export interface ZonesDisableSecurity {
+export type DisableSecurityId = "disable_security";
+export interface DisableSecurity {
   /** Turn off [Email Obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/), [Rate Limiting (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-rate-limiting/), [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/), [URL (Zone) Lockdown](https://developers.cloudflare.com/waf/tools/zone-lockdown/), and [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). */
-  id?: ZonesDisableSecurityId | (string & {}) | null | undefined;
+  id?: DisableSecurityId | (string & {}) | null | undefined;
 }
 /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-export type ZonesDisableZarazId = "disable_zaraz";
-export interface ZonesDisableZaraz {
+export type DisableZarazId = "disable_zaraz";
+export interface DisableZaraz {
   /** Turn off [Zaraz](https://developers.cloudflare.com/zaraz/). */
-  id?: ZonesDisableZarazId | (string & {}) | null | undefined;
+  id?: DisableZarazId | (string & {}) | null | undefined;
 }
 /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-export type ZonesEdgeCacheTtlId = "edge_cache_ttl";
-export interface ZonesEdgeCacheTtl {
+export type EdgeCacheTtlId = "edge_cache_ttl";
+export interface EdgeCacheTtl {
   /** Specify how long to cache a resource in the Cloudflare global network. *Edge Cache TTL* is not visible in response headers. */
-  id?: ZonesEdgeCacheTtlId | (string & {}) | null | undefined;
+  id?: EdgeCacheTtlId | (string & {}) | null | undefined;
   value?: number | null | undefined;
 }
 /** Turn on or off **Email Obfuscation**. */
-export type ZonesEmailObfuscationId = "email_obfuscation";
+export type EmailObfuscationId = "email_obfuscation";
 /** The status of Email Obfuscation. */
-export type ZonesEmailObfuscationValue = "on" | "off";
-export interface ZonesEmailObfuscation {
+export type EmailObfuscationValue = "on" | "off";
+export interface EmailObfuscation {
   /** Turn on or off **Email Obfuscation**. */
-  id?: ZonesEmailObfuscationId | (string & {}) | null | undefined;
+  id?: EmailObfuscationId | (string & {}) | null | undefined;
   /** The status of Email Obfuscation. */
-  value?: ZonesEmailObfuscationValue | (string & {}) | null | undefined;
+  value?: EmailObfuscationValue | (string & {}) | null | undefined;
 }
 /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-export type ZonesExplicitCacheControlId = "explicit_cache_control";
+export type ExplicitCacheControlId = "explicit_cache_control";
 /** The status of Origin Cache Control. */
-export type ZonesExplicitCacheControlValue = "on" | "off";
-export interface ZonesExplicitCacheControl {
+export type ExplicitCacheControlValue = "on" | "off";
+export interface ExplicitCacheControl {
   /** Origin Cache Control is enabled by default for Free, Pro, and Business domains and disabled by default for Enterprise domains. */
-  id?: ZonesExplicitCacheControlId | (string & {}) | null | undefined;
+  id?: ExplicitCacheControlId | (string & {}) | null | undefined;
   /** The status of Origin Cache Control. */
-  value?: ZonesExplicitCacheControlValue | (string & {}) | null | undefined;
+  value?: ExplicitCacheControlValue | (string & {}) | null | undefined;
 }
 /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-export type ZonesForwardingUrlId = "forwarding_url";
+export type ForwardingUrlId = "forwarding_url";
 /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-export type ZonesForwardingUrlValueStatusCode = 301 | 302;
-export interface ZonesForwardingUrlValue {
+export type ForwardingUrlValueStatusCode = 301 | 302;
+export interface ForwardingUrlValue {
   /** The status code to use for the URL redirect. 301 is a permanent redirect. 302 is a temporary redirect. */
-  statusCode?: ZonesForwardingUrlValueStatusCode | (number & {}) | null | undefined;
+  statusCode?: ForwardingUrlValueStatusCode | (number & {}) | null | undefined;
   /** The URL to redirect the request to. Notes: ${num} refers to the position of '*' in the constraint value. */
   url?: string | null | undefined;
 }
-export interface ZonesForwardingUrl {
+export interface ForwardingUrl {
   /** Redirects one URL to another using an `HTTP 301/302` redirect. Refer to [Wildcard matching and referencing](https://developers.cloudflare.com/rules/page-rules/reference/wildcard-matching/). */
-  id?: ZonesForwardingUrlId | (string & {}) | null | undefined;
-  value?: ZonesForwardingUrlValue | null | undefined;
+  id?: ForwardingUrlId | (string & {}) | null | undefined;
+  value?: ForwardingUrlValue | null | undefined;
 }
 /** Apply a specific host header. */
-export type ZonesHostHeaderOverrideId = "host_header_override";
-export interface ZonesHostHeaderOverride {
+export type HostHeaderOverrideId = "host_header_override";
+export interface HostHeaderOverride {
   /** Apply a specific host header. */
-  id?: ZonesHostHeaderOverrideId | (string & {}) | null | undefined;
+  id?: HostHeaderOverrideId | (string & {}) | null | undefined;
   /** The hostname to use in the `Host` header */
   value?: string | null | undefined;
 }
 /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-export type ZonesIpGeolocationId = "ip_geolocation";
+export type IpGeolocationId = "ip_geolocation";
 /** The status of adding the IP Geolocation Header. */
-export type ZonesIpGeolocationValue = "on" | "off";
-export interface ZonesIpGeolocation {
+export type IpGeolocationValue = "on" | "off";
+export interface IpGeolocation {
   /** Cloudflare adds a CF-IPCountry HTTP header containing the country code that corresponds to the visitor. */
-  id?: ZonesIpGeolocationId | (string & {}) | null | undefined;
+  id?: IpGeolocationId | (string & {}) | null | undefined;
   /** The status of adding the IP Geolocation Header. */
-  value?: ZonesIpGeolocationValue | (string & {}) | null | undefined;
+  value?: IpGeolocationValue | (string & {}) | null | undefined;
 }
 /** Cloudflare Mirage reduces bandwidth used by images in mobile browsers. It can accelerate loading of image-heavy websites on very slow mobile connections and HTTP/1. */
 export type ZonesMirageId = "mirage";
@@ -368,24 +358,24 @@ export interface ZonesMirage {
   value?: ZonesMirageValue | (string & {}) | null | undefined;
 }
 /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-export type ZonesOpportunisticEncryptionId = "opportunistic_encryption";
+export type OpportunisticEncryptionId = "opportunistic_encryption";
 /** The status of Opportunistic Encryption. */
-export type ZonesOpportunisticEncryptionValue = "on" | "off";
-export interface ZonesOpportunisticEncryption {
+export type OpportunisticEncryptionValue = "on" | "off";
+export interface OpportunisticEncryption {
   /** Opportunistic Encryption allows browsers to access HTTP URIs over an encrypted TLS channel. It's not a substitute for HTTPS, but provides additional security for otherwise vulnerable requests. */
-  id?: ZonesOpportunisticEncryptionId | (string & {}) | null | undefined;
+  id?: OpportunisticEncryptionId | (string & {}) | null | undefined;
   /** The status of Opportunistic Encryption. */
-  value?: ZonesOpportunisticEncryptionValue | (string & {}) | null | undefined;
+  value?: OpportunisticEncryptionValue | (string & {}) | null | undefined;
 }
 /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-export type ZonesOriginErrorPagePassThruId = "origin_error_page_pass_thru";
+export type OriginErrorPagePassThruId = "origin_error_page_pass_thru";
 /** The status of Origin Error Page Passthru. */
-export type ZonesOriginErrorPagePassThruValue = "on" | "off";
-export interface ZonesOriginErrorPagePassThru {
+export type OriginErrorPagePassThruValue = "on" | "off";
+export interface OriginErrorPagePassThru {
   /** Turn on or off Cloudflare error pages generated from issues sent from the origin server. If enabled, this setting triggers error pages issued by the origin. */
-  id?: ZonesOriginErrorPagePassThruId | (string & {}) | null | undefined;
+  id?: OriginErrorPagePassThruId | (string & {}) | null | undefined;
   /** The status of Origin Error Page Passthru. */
-  value?: ZonesOriginErrorPagePassThruValue | (string & {}) | null | undefined;
+  value?: OriginErrorPagePassThruValue | (string & {}) | null | undefined;
 }
 /** Apply options from the Polish feature of the Cloudflare Speed app. */
 export type ZonesPolishId = "polish";
@@ -398,66 +388,66 @@ export interface ZonesPolish {
   value?: ZonesPolishValue | (string & {}) | null | undefined;
 }
 /** Change the origin address to the value specified in this setting. */
-export type ZonesResolveOverrideId = "resolve_override";
-export interface ZonesResolveOverride {
+export type ResolveOverrideId = "resolve_override";
+export interface ResolveOverride {
   /** Change the origin address to the value specified in this setting. */
-  id?: ZonesResolveOverrideId | (string & {}) | null | undefined;
+  id?: ResolveOverrideId | (string & {}) | null | undefined;
   /** The origin address you want to override with. */
   value?: string | null | undefined;
 }
 /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-export type ZonesRespectStrongEtagId = "respect_strong_etag";
+export type RespectStrongEtagId = "respect_strong_etag";
 /** The status of Respect Strong ETags */
-export type ZonesRespectStrongEtagValue = "on" | "off";
-export interface ZonesRespectStrongEtag {
+export type RespectStrongEtagValue = "on" | "off";
+export interface RespectStrongEtag {
   /** Turn on or off byte-for-byte equivalency checks between the Cloudflare cache and the origin server. */
-  id?: ZonesRespectStrongEtagId | (string & {}) | null | undefined;
+  id?: RespectStrongEtagId | (string & {}) | null | undefined;
   /** The status of Respect Strong ETags */
-  value?: ZonesRespectStrongEtagValue | (string & {}) | null | undefined;
+  value?: RespectStrongEtagValue | (string & {}) | null | undefined;
 }
 /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-export type ZonesResponseBufferingId = "response_buffering";
+export type ResponseBufferingId = "response_buffering";
 /** The status of Response Buffering */
-export type ZonesResponseBufferingValue = "on" | "off";
-export interface ZonesResponseBuffering {
+export type ResponseBufferingValue = "on" | "off";
+export interface ResponseBuffering {
   /** Turn on or off whether Cloudflare should wait for an entire file from the origin server before forwarding it to the site visitor. By default, Cloudflare sends packets to the client as they arrive from the origin server. */
-  id?: ZonesResponseBufferingId | (string & {}) | null | undefined;
+  id?: ResponseBufferingId | (string & {}) | null | undefined;
   /** The status of Response Buffering */
-  value?: ZonesResponseBufferingValue | (string & {}) | null | undefined;
+  value?: ResponseBufferingValue | (string & {}) | null | undefined;
 }
 /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-export type ZonesRocketLoaderId = "rocket_loader";
+export type RocketLoaderId = "rocket_loader";
 /** The status of Rocket Loader */
-export type ZonesRocketLoaderValue = "on" | "off";
-export interface ZonesRocketLoader {
+export type RocketLoaderValue = "on" | "off";
+export interface RocketLoader {
   /** Turn on or off Rocket Loader in the Cloudflare Speed app. */
-  id?: ZonesRocketLoaderId | (string & {}) | null | undefined;
+  id?: RocketLoaderId | (string & {}) | null | undefined;
   /** The status of Rocket Loader */
-  value?: ZonesRocketLoaderValue | (string & {}) | null | undefined;
+  value?: RocketLoaderValue | (string & {}) | null | undefined;
 }
 /** Control options for the **Security Level** feature from the **Security** app. */
-export type ZonesSecurityLevelId = "security_level";
-export type ZonesSecurityLevelValue =
+export type SecurityLevelId = "security_level";
+export type SecurityLevelValue =
   | "off"
   | "essentially_off"
   | "low"
   | "medium"
   | "high"
   | "under_attack";
-export interface ZonesSecurityLevel {
+export interface SecurityLevel {
   /** Control options for the **Security Level** feature from the **Security** app. */
-  id?: ZonesSecurityLevelId | (string & {}) | null | undefined;
-  value?: ZonesSecurityLevelValue | (string & {}) | null | undefined;
+  id?: SecurityLevelId | (string & {}) | null | undefined;
+  value?: SecurityLevelValue | (string & {}) | null | undefined;
 }
 /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-export type ZonesSortQueryStringForCacheId = "sort_query_string_for_cache";
+export type SortQueryStringForCacheId = "sort_query_string_for_cache";
 /** The status of Query String Sort */
-export type ZonesSortQueryStringForCacheValue = "on" | "off";
-export interface ZonesSortQueryStringForCache {
+export type SortQueryStringForCacheValue = "on" | "off";
+export interface SortQueryStringForCache {
   /** Turn on or off the reordering of query strings. When query strings have the same structure, caching improves. */
-  id?: ZonesSortQueryStringForCacheId | (string & {}) | null | undefined;
+  id?: SortQueryStringForCacheId | (string & {}) | null | undefined;
   /** The status of Query String Sort */
-  value?: ZonesSortQueryStringForCacheValue | (string & {}) | null | undefined;
+  value?: SortQueryStringForCacheValue | (string & {}) | null | undefined;
 }
 /** Control options for the SSL feature of the Edge Certificates tab in the Cloudflare SSL/TLS app. */
 export type ZonesSslId = "ssl";
@@ -470,14 +460,14 @@ export interface ZonesSsl {
   value?: ZonesSslValue | (string & {}) | null | undefined;
 }
 /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-export type ZonesTrueClientIpHeaderId = "true_client_ip_header";
+export type TrueClientIpHeaderId = "true_client_ip_header";
 /** The status of True Client IP Header. */
-export type ZonesTrueClientIpHeaderValue = "on" | "off";
-export interface ZonesTrueClientIpHeader {
+export type TrueClientIpHeaderValue = "on" | "off";
+export interface TrueClientIpHeader {
   /** Turn on or off the True-Client-IP Header feature of the Cloudflare Network app. */
-  id?: ZonesTrueClientIpHeaderId | (string & {}) | null | undefined;
+  id?: TrueClientIpHeaderId | (string & {}) | null | undefined;
   /** The status of True Client IP Header. */
-  value?: ZonesTrueClientIpHeaderValue | (string & {}) | null | undefined;
+  value?: TrueClientIpHeaderValue | (string & {}) | null | undefined;
 }
 /** Turn on or off [WAF managed rules (previous version, deprecated)](https://developers.cloudflare.com/waf/reference/legacy/old-waf-managed-rules/). You cannot enable or disable individual WAF managed rules via Page Rules. */
 export type ZonesWafId = "waf";
@@ -489,85 +479,96 @@ export interface ZonesWaf {
   /** The status of WAF managed rules (previous version). */
   value?: ZonesWafValue | (string & {}) | null | undefined;
 }
-export type ZonesActionsItem =
-  | ZonesAlwaysUseHttps
-  | ZonesAutomaticHttpsRewrites
-  | ZonesBrowserCacheTtl
-  | ZonesBrowserCheck
-  | ZonesBypassCacheOnCookie
-  | ZonesCacheByDeviceType
-  | ZonesCacheDeceptionArmor
-  | ZonesCacheKeyFields
-  | ZonesCacheLevel
-  | ZonesCacheOnCookie
-  | ZonesCacheTtlByStatus
-  | ZonesDisableApps
-  | ZonesDisablePerformance
-  | ZonesDisableSecurity
-  | ZonesDisableZaraz
-  | ZonesEdgeCacheTtl
-  | ZonesEmailObfuscation
-  | ZonesExplicitCacheControl
-  | ZonesForwardingUrl
-  | ZonesHostHeaderOverride
-  | ZonesIpGeolocation
+export type ZonesAction =
+  | AlwaysUseHttps
+  | AutomaticHttpsRewrites
+  | BrowserCacheTtl
+  | BrowserCheck
+  | BypassCacheOnCookie
+  | CacheByDeviceType
+  | CacheDeceptionArmor
+  | CacheKeyFields
+  | CacheLevel
+  | CacheOnCookie
+  | CacheTtlByStatus
+  | DisableApps
+  | DisablePerformance
+  | DisableSecurity
+  | DisableZaraz
+  | EdgeCacheTtl
+  | EmailObfuscation
+  | ExplicitCacheControl
+  | ForwardingUrl
+  | HostHeaderOverride
+  | IpGeolocation
   | ZonesMirage
-  | ZonesOpportunisticEncryption
-  | ZonesOriginErrorPagePassThru
+  | OpportunisticEncryption
+  | OriginErrorPagePassThru
   | ZonesPolish
-  | ZonesResolveOverride
-  | ZonesRespectStrongEtag
-  | ZonesResponseBuffering
-  | ZonesRocketLoader
-  | ZonesSecurityLevel
-  | ZonesSortQueryStringForCache
+  | ResolveOverride
+  | RespectStrongEtag
+  | ResponseBuffering
+  | RocketLoader
+  | SecurityLevel
+  | SortQueryStringForCache
   | ZonesSsl
-  | ZonesTrueClientIpHeader
+  | TrueClientIpHeader
   | ZonesWaf;
 /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
-export type ZonesActions = Array<ZonesActionsItem>;
+export type ZonesActions = Array<ZonesAction>;
 /** The status of the Page Rule. */
 export type ZonesStatus = "active" | "disabled";
 /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-export type ZonesUrlTargetConstraintOperator =
+export type UrlTargetConstraintOperator =
   | "matches"
   | "contains"
   | "equals"
   | "not_equal"
   | "not_contain";
 /** The constraint of a target. */
-export interface ZonesUrlTargetConstraint {
+export interface UrlTargetConstraint {
   /** The matches operator can use asterisks and pipes as wildcard and 'or' operators. */
-  operator: ZonesUrlTargetConstraintOperator | (string & {});
+  operator: UrlTargetConstraintOperator | (string & {});
   /** The value to apply the operator to. */
   value: string;
 }
 /** A target based on the URL of the request. */
-export type ZonesUrlTargetTarget = "url";
+export type UrlTarget2 = "url";
 /** URL target. */
-export interface ZonesUrlTarget {
+export interface UrlTarget {
   /** The constraint of a target. */
-  constraint?: ZonesUrlTargetConstraint | null | undefined;
+  constraint?: UrlTargetConstraint | null | undefined;
   /** A target based on the URL of the request. */
-  target?: ZonesUrlTargetTarget | (string & {}) | null | undefined;
+  target?: UrlTarget2 | (string & {}) | null | undefined;
 }
 /** The rule targets to evaluate on each request. */
-export type ZonesTargets = Array<ZonesUrlTarget>;
+export type ZonesTargets = Array<UrlTarget>;
 export interface CreatePageRuleRequest {
   /** Identifier. */
   zoneId: string;
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
   actions: ZonesActions;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority?: number | undefined;
+  /** The status of the Page Rule. */
   status?: ZonesStatus | (string & {}) | undefined;
+  /** The rule targets to evaluate on each request. */
   targets: ZonesTargets;
 }
 export interface CreatePageRuleResponse {
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
   actions: ZonesActions;
+  /** The timestamp of when the Page Rule was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
+  /** The timestamp of when the Page Rule was last modified. */
   modifiedOn: string;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
+  /** The status of the Page Rule. */
   status: ZonesStatus;
+  /** The rule targets to evaluate on each request. */
   targets: ZonesTargets;
 }
 export interface DeletePageRuleRequest {
@@ -577,7 +578,38 @@ export interface DeletePageRuleRequest {
   pageruleId: string;
 }
 export interface DeletePageRuleResponse {
+  /** Identifier. */
   id: string;
+}
+export interface EditPageRuleRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Identifier. */
+  pageruleId: string;
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
+  actions?: ZonesActions | undefined;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
+  priority?: number | undefined;
+  /** The status of the Page Rule. */
+  status?: ZonesStatus | (string & {}) | undefined;
+  /** The rule targets to evaluate on each request. */
+  targets?: ZonesTargets | undefined;
+}
+export interface EditPageRuleResponse {
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
+  actions: ZonesActions;
+  /** The timestamp of when the Page Rule was created. */
+  createdOn: string;
+  /** Identifier. */
+  id: string;
+  /** The timestamp of when the Page Rule was last modified. */
+  modifiedOn: string;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
+  priority: number;
+  /** The status of the Page Rule. */
+  status: ZonesStatus;
+  /** The rule targets to evaluate on each request. */
+  targets: ZonesTargets;
 }
 export interface GetPageRuleRequest {
   /** Identifier. */
@@ -586,12 +618,19 @@ export interface GetPageRuleRequest {
   pageruleId: string;
 }
 export interface GetPageRuleResponse {
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
   actions: ZonesActions;
+  /** The timestamp of when the Page Rule was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
+  /** The timestamp of when the Page Rule was last modified. */
   modifiedOn: string;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
+  /** The status of the Page Rule. */
   status: ZonesStatus;
+  /** The rule targets to evaluate on each request. */
   targets: ZonesTargets;
 }
 /** The field used to sort returned Page Rules. */
@@ -614,53 +653,59 @@ export interface ListPageRulesRequest {
   /** The status of the Page Rule. */
   status?: ListPageRulesRequestStatus | (string & {}) | undefined;
 }
-export interface ZonesPageRule {
+export interface PageRule {
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
   actions: ZonesActions;
+  /** The timestamp of when the Page Rule was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
+  /** The timestamp of when the Page Rule was last modified. */
   modifiedOn: string;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
+  /** The status of the Page Rule. */
   status: ZonesStatus;
+  /** The rule targets to evaluate on each request. */
   targets: ZonesTargets;
 }
-export type ListPageRulesResponseBodyList = Array<ZonesPageRule>;
-export type ListPageRulesResponse = ListPageRulesResponseBodyList;
-export interface PatchPageRuleRequest {
+export type ListPageRulesResponseResult = Array<PageRule>;
+export type ListPageRulesResponse = ListPageRulesResponseResult;
+export interface ListSettingsRequest {
   /** Identifier. */
   zoneId: string;
-  /** Identifier. */
-  pageruleId: string;
-  actions?: ZonesActions | undefined;
-  priority?: number | undefined;
-  status?: ZonesStatus | (string & {}) | undefined;
-  targets?: ZonesTargets | undefined;
 }
-export interface PatchPageRuleResponse {
-  actions: ZonesActions;
-  createdOn: string;
-  id: string;
-  modifiedOn: string;
-  priority: number;
-  status: ZonesStatus;
-  targets: ZonesTargets;
-}
+/** Settings available for the zone. */
+export type ZonesSettings = Array<unknown>;
+export type ListSettingsResponse = ZonesSettings;
 export interface UpdatePageRuleRequest {
   /** Identifier. */
   zoneId: string;
   /** Identifier. */
   pageruleId: string;
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
   actions: ZonesActions;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority?: number | undefined;
+  /** The status of the Page Rule. */
   status?: ZonesStatus | (string & {}) | undefined;
+  /** The rule targets to evaluate on each request. */
   targets: ZonesTargets;
 }
 export interface UpdatePageRuleResponse {
+  /** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both. */
   actions: ZonesActions;
+  /** The timestamp of when the Page Rule was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
+  /** The timestamp of when the Page Rule was last modified. */
   modifiedOn: string;
+  /** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: `/images/*`) but want a more specific Page Rule to take precedence (rule B: `/images/special/*`), specify a higher priority for rule B so it overrides rule A. */
   priority: number;
+  /** The status of the Page Rule. */
   status: ZonesStatus;
+  /** The rule targets to evaluate on each request. */
   targets: ZonesTargets;
 }
 export type CreatePageRuleError = Forbidden | CloudflareOpError;
@@ -699,6 +744,24 @@ export const deletePageRule: API.OperationMethod<
   span: "DeletePageRule",
 }));
 
+export type EditPageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
+/** Edit a Page Rule Updates one or more fields of an existing Page Rule. */
+export const editPageRule: API.OperationMethod<
+  EditPageRuleRequest,
+  EditPageRuleResponse,
+  EditPageRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<EditPageRuleRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<EditPageRuleResponse>,
+  errors: [PageRuleNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditPageRule",
+}));
+
 export type GetPageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
 /** Get a Page Rule Fetches the details of a Page Rule. */
 export const getPageRule: API.OperationMethod<
@@ -707,7 +770,7 @@ export const getPageRule: API.OperationMethod<
   GetPageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetPageRuleRequest>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetPageRuleRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<GetPageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -725,8 +788,8 @@ export const listPageRules: API.OperationMethod<
   ListPageRulesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<ListPageRulesRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<ListPageRulesResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<ListPageRulesRequest>,
+  output: __S(195, __c6, 3) as any as S.Schema<ListPageRulesResponse>,
   errors: [Forbidden, InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -735,22 +798,22 @@ export const listPageRules: API.OperationMethod<
   span: "ListPageRules",
 }));
 
-export type PatchPageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
-/** Edit a Page Rule Updates one or more fields of an existing Page Rule. */
-export const patchPageRule: API.OperationMethod<
-  PatchPageRuleRequest,
-  PatchPageRuleResponse,
-  PatchPageRuleError,
+export type ListSettingsError = CloudflareOpError;
+/** List available Page Rules settings Returns a list of settings (and their details) that Page Rules can apply to matching requests. */
+export const listSettings: API.OperationMethod<
+  ListSettingsRequest,
+  ListSettingsResponse,
+  ListSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<PatchPageRuleRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<PatchPageRuleResponse>,
-  errors: [PageRuleNotFound, Forbidden],
+  input: __S(224, __c7, 0) as any as S.Schema<ListSettingsRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<ListSettingsResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchPageRule",
+  span: "ListSettings",
 }));
 
 export type UpdatePageRuleError = PageRuleNotFound | Forbidden | CloudflareOpError;
@@ -761,7 +824,7 @@ export const updatePageRule: API.OperationMethod<
   UpdatePageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<UpdatePageRuleRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<UpdatePageRuleRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<UpdatePageRuleResponse>,
   errors: [PageRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -795,28 +858,28 @@ function __c1(j: number): any {
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ZonesAlwaysUseHttps" });
+      ).annotate({ identifier: "AlwaysUseHttps" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ZonesAutomaticHttpsRewrites" });
+      ).annotate({ identifier: "AutomaticHttpsRewrites" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ZonesBrowserCacheTtl" });
+      ).annotate({ identifier: "BrowserCacheTtl" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ZonesBypassCacheOnCookie" });
+      ).annotate({ identifier: "BypassCacheOnCookie" });
     case 4:
       return S.Array(S.String);
     case 5:
@@ -825,7 +888,7 @@ function __c1(j: number): any {
           checkPresence: S.optional(S.NullOr(__S(36, __c1, 4)).pipe(T.Body("check_presence"))),
           include: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
-      ).annotate({ identifier: "ZonesCacheKeyFieldsValueCookie" });
+      ).annotate({ identifier: "CacheKeyFieldsValueCookie" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -833,13 +896,13 @@ function __c1(j: number): any {
           exclude: S.optional(S.NullOr(__S(36, __c1, 4))),
           include: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
-      ).annotate({ identifier: "ZonesCacheKeyFieldsValueHeader" });
+      ).annotate({ identifier: "CacheKeyFieldsValueHeader" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           resolved: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "ZonesCacheKeyFieldsValueHost" });
+      ).annotate({ identifier: "CacheKeyFieldsValueHost" });
     case 8:
       return S.Union([S.String, __S(36, __c1, 4)]);
     case 9:
@@ -848,7 +911,7 @@ function __c1(j: number): any {
           exclude: S.optional(S.NullOr(__S(40, __c1, 8))),
           include: S.optional(S.NullOr(__S(40, __c1, 8))),
         }),
-      ).annotate({ identifier: "ZonesCacheKeyFieldsValueQueryString" });
+      ).annotate({ identifier: "CacheKeyFieldsValueQueryString" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -856,7 +919,7 @@ function __c1(j: number): any {
           geo: S.optional(S.NullOr(S.Boolean)),
           lang: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "ZonesCacheKeyFieldsValueUser" });
+      ).annotate({ identifier: "CacheKeyFieldsValueUser" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -866,14 +929,14 @@ function __c1(j: number): any {
           queryString: S.optional(S.NullOr(__S(41, __c1, 9)).pipe(T.Body("query_string"))),
           user: S.optional(S.NullOr(__S(42, __c1, 10))),
         }),
-      ).annotate({ identifier: "ZonesCacheKeyFieldsValue" });
+      ).annotate({ identifier: "CacheKeyFieldsValue" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(__S(43, __c1, 11))),
         }),
-      ).annotate({ identifier: "ZonesCacheKeyFields" });
+      ).annotate({ identifier: "CacheKeyFields" });
     case 13:
       return S.Union([S.String, S.Number]);
     case 14:
@@ -884,21 +947,21 @@ function __c1(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(__S(46, __c1, 14))),
         }),
-      ).annotate({ identifier: "ZonesCacheTtlByStatus" });
+      ).annotate({ identifier: "CacheTtlByStatus" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ZonesForwardingUrlValue" });
+      ).annotate({ identifier: "ForwardingUrlValue" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(__S(48, __c1, 16))),
         }),
-      ).annotate({ identifier: "ZonesForwardingUrl" });
+      ).annotate({ identifier: "ForwardingUrl" });
     case 18:
       return S.Union([
         __S(32, __c1, 0),
@@ -944,14 +1007,14 @@ function __c1(j: number): any {
           operator: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "ZonesUrlTargetConstraint" });
+      ).annotate({ identifier: "UrlTargetConstraint" });
     case 21:
       return S.suspend(() =>
         S.Struct({
           constraint: S.optional(S.NullOr(__S(52, __c1, 20))),
           target: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ZonesUrlTarget" });
+      ).annotate({ identifier: "UrlTarget" });
     case 22:
       return S.Array(__S(53, __c1, 21));
   }
@@ -1004,6 +1067,25 @@ function __c4(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           pageruleId: S.String.pipe(T.Label("pagerule_id")),
+          actions: S.optional(__S(51, __c1, 19)),
+          priority: S.optional(S.Number),
+          status: S.optional(S.String),
+          targets: S.optional(__S(54, __c1, 22)),
+        })
+          .pipe(
+            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/pagerules/{pagerule_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPageRuleRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          pageruleId: S.String.pipe(T.Label("pagerule_id")),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/zones/{zone_id}/pagerules/{pagerule_id}", code: 200 }),
@@ -1012,7 +1094,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetPageRuleRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1037,35 +1119,34 @@ function __c5(j: number): any {
           status: S.String,
           targets: __S(54, __c1, 22),
         }),
-      ).annotate({ identifier: "ZonesPageRule" });
+      ).annotate({ identifier: "PageRule" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(193, __c6, 1));
     case 3:
       return S.suspend(() =>
-        __S(162, __c5, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(194, __c6, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPageRulesResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          pageruleId: S.String.pipe(T.Label("pagerule_id")),
-          actions: S.optional(__S(51, __c1, 19)),
-          priority: S.optional(S.Number),
-          status: S.optional(S.String),
-          targets: S.optional(__S(54, __c1, 22)),
         })
-          .pipe(
-            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/pagerules/{pagerule_id}", code: 200 }),
-          )
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/pagerules/settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchPageRuleRequest" });
+      ).annotate({ identifier: "ListSettingsRequest" });
+    case 1:
+      return S.Array(S.Unknown);
+    case 2:
+      return S.suspend(() =>
+        __S(225, __c7, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSettingsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

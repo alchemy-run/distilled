@@ -271,7 +271,7 @@ export interface RejectVendorsSubscriptionResponse {}
 export interface ResolveCustomerRequest {
   projectId: string;
   /** Opaque token exchangeable for subscription details. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface TerminateConsumersSubscriptionRequest {
   projectId: string;

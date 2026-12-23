@@ -2,18 +2,8 @@
   "description": "Align ai_search#NamespacesInstancesUpdate with distilled cloudflare/aisearch updateNamespaceInstance",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateNamespaceInstance/input/target",
-      "value": "com.cloudflare.ai_search#UpdateNamespaceInstanceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateNamespaceInstance/output/target",
-      "value": "com.cloudflare.ai_search#UpdateNamespaceInstanceResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateNamespaceInstance/errors",
+      "path": "/shapes/com.cloudflare.ai_search#AiSearchNamespaceUpdateInstance/errors",
       "value": [
         {
           "target": "com.cloudflare.ai_search#ValidationError"

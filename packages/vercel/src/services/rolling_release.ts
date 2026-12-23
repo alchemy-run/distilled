@@ -666,6 +666,436 @@ export interface GetRollingReleaseConfigResponse {
   /** Project-level rolling release configuration that defines how deployments should be gradually rolled out */
   rollingRelease: GetRollingReleaseConfigResponseRollingRelease | null;
 }
+export interface GetRollingReleaseHealthChecksRequest {
+  /** Project ID or project name (URL-encoded) */
+  idOrName: string;
+  /** The rolling release v2 release identifier */
+  releaseId: string;
+  /** The 0-based index into the release's stages */
+  stageIndex: number;
+  /** Maximum number of health checks to return (max 100) */
+  limit?: number | undefined;
+  /** Get health checks with a healthCheckNumber below this one. Use the `next` value of the previous page. */
+  until?: number | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+/** What the run led the release to do */
+export type GetRollingReleaseHealthChecksResponseHealthChecksItemDecision =
+  | "ABORT"
+  | "ADVANCE"
+  | "CONTINUE";
+/** Why the run was inconclusive */
+export type GetRollingReleaseHealthChecksResponseHealthChecksItemInconclusiveReason =
+  | "INVALID_COUNTS"
+  | "METRICS_UNAVAILABLE"
+  | "NO_TRAFFIC"
+  | "PIPELINE_LAGGING";
+/** The run's outcome */
+export type GetRollingReleaseHealthChecksResponseHealthChecksItemResult =
+  | "FAIL"
+  | "INCONCLUSIVE"
+  | "PASS";
+/** The stage's health-check runs, newest first */
+export interface GetRollingReleaseHealthChecksResponseHealthChecksItem {
+  /** Failed requests served by the base in the query window */
+  baseErrors: number;
+  /** Requests served by the base in the query window */
+  baseTotalRequests: number;
+  /** Failed requests served by the canary in the query window */
+  canaryErrors: number;
+  /** Requests served by the canary in the query window */
+  canaryTotalRequests: number;
+  /** Unix timestamp in milliseconds when the run was recorded */
+  checkedAt: number;
+  /** What the run led the release to do */
+  decision: GetRollingReleaseHealthChecksResponseHealthChecksItemDecision;
+  /** The run's number, increasing across the whole release */
+  healthCheckNumber: number;
+  /** Why the run was inconclusive */
+  inconclusiveReason?:
+    | GetRollingReleaseHealthChecksResponseHealthChecksItemInconclusiveReason
+    | undefined;
+  /** The one-sided Fisher exact test p-value, omitted when the canary was no worse than the base or the run was inconclusive */
+  pValue?: number | undefined;
+  /** Unix timestamp in milliseconds of the end of the query window */
+  queryEndAt: number;
+  /** Unix timestamp in milliseconds of the start of the query window */
+  queryStartAt: number;
+  /** The run's outcome */
+  result: GetRollingReleaseHealthChecksResponseHealthChecksItemResult;
+}
+/** The stage's health-check runs, newest first */
+export type GetRollingReleaseHealthChecksResponseHealthChecksList =
+  Array<GetRollingReleaseHealthChecksResponseHealthChecksItem>;
+/** This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data. */
+export interface Pagination {
+  /** Amount of items in the current page. */
+  count: number;
+  /** Timestamp that must be used to request the next page. */
+  next: number | null;
+  /** Timestamp that must be used to request the previous page. */
+  prev: number | null;
+}
+export interface GetRollingReleaseHealthChecksResponse {
+  /** The stage's health-check runs, newest first */
+  healthChecks: GetRollingReleaseHealthChecksResponseHealthChecksList;
+  pagination: Pagination;
+}
+export interface GetRollingReleaseV2Request {
+  /** Project ID or project name (URL-encoded) */
+  idOrName: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+/** The currently active stage, null if the rollout is aborted */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseActiveStage =
+  ApproveRollingReleaseStageResponseRollingReleaseActiveStage;
+/** The advancement type of the rolling release */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseAdvancementType =
+  | "automatic"
+  | "manual-approval";
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeploymentReadyState =
+  | "BLOCKED"
+  | "BUILDING"
+  | "CANCELED"
+  | "ERROR"
+  | "INITIALIZING"
+  | "QUEUED"
+  | "READY";
+/** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeploymentSource =
+  | "api-trigger-git-deploy"
+  | "cli"
+  | "clone/repo"
+  | "drop"
+  | "git"
+  | "git-deploy-hook"
+  | "import"
+  | "import/repo"
+  | "redeploy"
+  | "v0-web";
+/** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeploymentTarget =
+  | "production"
+  | "staging";
+/** The canary deployment being rolled out */
+export interface GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeployment {
+  /** A number containing the date when the deployment was created in milliseconds */
+  createdAt: number;
+  /** A string holding the unique ID of the deployment */
+  id: string;
+  /** The name of the project associated with the deployment at the time that the deployment was created */
+  name: string;
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+  readyState: GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeploymentReadyState;
+  readyStateAt?: number | undefined;
+  /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+  source?: GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeploymentSource | undefined;
+  /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+  target?:
+    | GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeploymentTarget
+    | null
+    | undefined;
+  /** A string with the unique URL of the deployment */
+  url: string;
+}
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeploymentReadyState =
+  | "BLOCKED"
+  | "BUILDING"
+  | "CANCELED"
+  | "ERROR"
+  | "INITIALIZING"
+  | "QUEUED"
+  | "READY";
+/** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeploymentSource =
+  | "api-trigger-git-deploy"
+  | "cli"
+  | "clone/repo"
+  | "drop"
+  | "git"
+  | "git-deploy-hook"
+  | "import"
+  | "import/repo"
+  | "redeploy"
+  | "v0-web";
+/** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeploymentTarget =
+  | "production"
+  | "staging";
+/** The current deployment receiving production traffic */
+export interface GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeployment {
+  /** A number containing the date when the deployment was created in milliseconds */
+  createdAt: number;
+  /** A string holding the unique ID of the deployment */
+  id: string;
+  /** The name of the project associated with the deployment at the time that the deployment was created */
+  name: string;
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+  readyState: GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeploymentReadyState;
+  readyStateAt?: number | undefined;
+  /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+  source?: GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeploymentSource | undefined;
+  /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+  target?:
+    | GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeploymentTarget
+    | null
+    | undefined;
+  /** A string with the unique URL of the deployment */
+  url: string;
+}
+/** The next stage to be activated, null if not in ACTIVE state */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseNextStage =
+  ApproveRollingReleaseStageResponseRollingReleaseActiveStage;
+/** All stages configured for this rolling release */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseStagesItem =
+  ApproveRollingReleaseStageResponseRollingReleaseActiveStage;
+/** All stages configured for this rolling release */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseStagesList =
+  Array<ApproveRollingReleaseStageResponseRollingReleaseActiveStage>;
+/** The current state of the rolling release */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseState =
+  | "ABORTED"
+  | "ACTIVE"
+  | "COMPLETE";
+/** When set to `PAUSED`, the rollout is frozen at the current percentage until continued. */
+export type GetRollingReleaseV2ResponseBodyCase0RollingReleaseSubstate = "PAUSED";
+/** The project's v1 rolling release, as GET /v1/projects/{idOrName}/rolling-release returns it */
+export interface GetRollingReleaseV2ResponseBodyCase0RollingRelease {
+  /** The currently active stage, null if the rollout is aborted */
+  activeStage: ApproveRollingReleaseStageResponseRollingReleaseActiveStage | null;
+  /** The advancement type of the rolling release */
+  advancementType: GetRollingReleaseV2ResponseBodyCase0RollingReleaseAdvancementType;
+  /** The canary deployment being rolled out */
+  canaryDeployment: GetRollingReleaseV2ResponseBodyCase0RollingReleaseCanaryDeployment | null;
+  /** When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document -- use for dashboard display when linear shift is active. */
+  currentCanaryPercentage?: number | undefined;
+  /** The current deployment receiving production traffic */
+  currentDeployment: GetRollingReleaseV2ResponseBodyCase0RollingReleaseCurrentDeployment | null;
+  /** The next stage to be activated, null if not in ACTIVE state */
+  nextStage: ApproveRollingReleaseStageResponseRollingReleaseActiveStage | null;
+  /** The ID of a deployment queued for the next rolling release */
+  queuedDeploymentId: string | null;
+  /** All stages configured for this rolling release */
+  stages: GetRollingReleaseV2ResponseBodyCase0RollingReleaseStagesList;
+  /** Unix timestamp in milliseconds when the rolling release started */
+  startedAt: number;
+  /** The current state of the rolling release */
+  state: GetRollingReleaseV2ResponseBodyCase0RollingReleaseState;
+  /** When set to `PAUSED`, the rollout is frozen at the current percentage until continued. */
+  substate: GetRollingReleaseV2ResponseBodyCase0RollingReleaseSubstate | null;
+  /** Unix timestamp in milliseconds when the rolling release was last updated */
+  updatedAt: number;
+}
+/** Rolling releases v1 owns the project */
+export type GetRollingReleaseV2ResponseBodyCase0Version = "v1";
+export interface GetRollingReleaseV2ResponseBodyCase0 {
+  /** The project's v1 rolling release, as GET /v1/projects/{idOrName}/rolling-release returns it */
+  rollingRelease: GetRollingReleaseV2ResponseBodyCase0RollingRelease | null;
+  /** Rolling releases v1 owns the project */
+  version: GetRollingReleaseV2ResponseBodyCase0Version;
+}
+/** What aborted the release */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseAbortCause =
+  | "DISABLE"
+  | "HEALTH_CHECK"
+  | "ROLLBACK"
+  | "USER";
+/** Present when the release was aborted */
+export interface GetRollingReleaseV2ResponseBodyCase1RollingReleaseAbort {
+  /** What aborted the release */
+  cause: GetRollingReleaseV2ResponseBodyCase1RollingReleaseAbortCause;
+  /** The health-check run that aborted the release, when `cause` is `HEALTH_CHECK` */
+  healthCheckNumber?: number | undefined;
+  /** The 0-based index into `stages` of the stage the release was aborted in */
+  stageIndex: number;
+  /** The user who aborted the release */
+  userId?: string | undefined;
+}
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeploymentReadyState =
+  | "BLOCKED"
+  | "BUILDING"
+  | "CANCELED"
+  | "ERROR"
+  | "INITIALIZING"
+  | "QUEUED"
+  | "READY";
+/** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeploymentSource =
+  | "api-trigger-git-deploy"
+  | "cli"
+  | "clone/repo"
+  | "drop"
+  | "git"
+  | "git-deploy-hook"
+  | "import"
+  | "import/repo"
+  | "redeploy"
+  | "v0-web";
+/** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeploymentTarget =
+  | "production"
+  | "staging";
+/** The deployment serving production traffic when the release started */
+export interface GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeployment {
+  /** A number containing the date when the deployment was created in milliseconds */
+  createdAt: number;
+  /** A string holding the unique ID of the deployment */
+  id: string;
+  /** The name of the project associated with the deployment at the time that the deployment was created */
+  name: string;
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+  readyState: GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeploymentReadyState;
+  readyStateAt?: number | undefined;
+  /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+  source?: GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeploymentSource | undefined;
+  /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+  target?:
+    | GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeploymentTarget
+    | null
+    | undefined;
+  /** A string with the unique URL of the deployment */
+  url: string;
+}
+/** Request paths, matched exactly without the query string, dropped from both counts */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheckExcludePathsList =
+  Array<string>;
+/** Response statuses dropped from both the error and the total count */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheckExcludeStatusCodesList =
+  Array<number>;
+/** What the check compares between the canary and the base */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheckType =
+  "error-rate-5xx";
+/** The stage's health check, or null when the stage advances on its duration alone */
+export interface GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheck {
+  /** Request paths, matched exactly without the query string, dropped from both counts */
+  excludePaths: GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheckExcludePathsList;
+  /** Response statuses dropped from both the error and the total count */
+  excludeStatusCodes: GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheckExcludeStatusCodesList;
+  /** Failing runs within the window that abort the release */
+  failureThreshold: number;
+  /** A run fails only when the canary is worse and its one-sided Fisher p-value is below this */
+  significanceLevel: number;
+  /** What the check compares between the canary and the base */
+  type: GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheckType;
+  /** The most recent conclusive runs the failure threshold is counted against */
+  windowSize: number;
+}
+/** Every stage before the final 100% stage */
+export interface GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItem {
+  /** The health-check run whose pass advanced the release out of the stage */
+  advancedByHealthCheckNumber?: number | undefined;
+  /** The minimum time in milliseconds the release stays in the stage */
+  durationMs: number;
+  /** Unix timestamp in milliseconds when the release left the stage */
+  finishedAt?: number | undefined;
+  /** The stage's health check, or null when the stage advances on its duration alone */
+  healthCheck: GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItemHealthCheck | null;
+  /** Unix timestamp in milliseconds when the release entered the stage */
+  startedAt?: number | undefined;
+  /** The percentage of traffic served by the target deployment during the stage */
+  targetPercentage: number;
+}
+/** Every stage before the final 100% stage */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesList =
+  Array<GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesItem>;
+/** The release's status. `PROMOTING` means the last stage passed and the target deployment is being promoted to production */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseStatus =
+  | "ABORTED"
+  | "ACTIVE"
+  | "COMPLETE"
+  | "PROMOTING";
+/** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeploymentReadyState =
+  | "BLOCKED"
+  | "BUILDING"
+  | "CANCELED"
+  | "ERROR"
+  | "INITIALIZING"
+  | "QUEUED"
+  | "READY";
+/** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeploymentSource =
+  | "api-trigger-git-deploy"
+  | "cli"
+  | "clone/repo"
+  | "drop"
+  | "git"
+  | "git-deploy-hook"
+  | "import"
+  | "import/repo"
+  | "redeploy"
+  | "v0-web";
+/** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+export type GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeploymentTarget =
+  | "production"
+  | "staging";
+/** The deployment being rolled out */
+export interface GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeployment {
+  /** A number containing the date when the deployment was created in milliseconds */
+  createdAt: number;
+  /** A string holding the unique ID of the deployment */
+  id: string;
+  /** The name of the project associated with the deployment at the time that the deployment was created */
+  name: string;
+  /** The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`. */
+  readyState: GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeploymentReadyState;
+  readyStateAt?: number | undefined;
+  /** Where was the deployment created from. Best-effort guess for metrics only -- not authoritative; do not gate behavior on it. */
+  source?: GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeploymentSource | undefined;
+  /** If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment. */
+  target?:
+    | GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeploymentTarget
+    | null
+    | undefined;
+  /** A string with the unique URL of the deployment */
+  url: string;
+}
+/** The project's most recent release, or null when none started in the last 90 days */
+export interface GetRollingReleaseV2ResponseBodyCase1RollingRelease {
+  /** Present when the release was aborted */
+  abort?: GetRollingReleaseV2ResponseBodyCase1RollingReleaseAbort | undefined;
+  /** The deployment serving production traffic when the release started */
+  baseDeployment: GetRollingReleaseV2ResponseBodyCase1RollingReleaseBaseDeployment | null;
+  /** Unix timestamp in milliseconds when the release completed or was aborted */
+  finishedAt?: number | undefined;
+  /** The health-check run whose pass started the promotion */
+  promotedByHealthCheckNumber?: number | undefined;
+  /** Unix timestamp in milliseconds when the release started promoting the target deployment */
+  promotingAt?: number | undefined;
+  /** The release's identifier */
+  releaseId: string;
+  /** The 0-based index into `stages` of the latest stage the release entered */
+  stageIndex: number;
+  /** Every stage before the final 100% stage */
+  stages: GetRollingReleaseV2ResponseBodyCase1RollingReleaseStagesList;
+  /** Unix timestamp in milliseconds when the release started */
+  startedAt: number;
+  /** The release's status. `PROMOTING` means the last stage passed and the target deployment is being promoted to production */
+  status: GetRollingReleaseV2ResponseBodyCase1RollingReleaseStatus;
+  /** The deployment being rolled out */
+  targetDeployment: GetRollingReleaseV2ResponseBodyCase1RollingReleaseTargetDeployment | null;
+}
+/** Rolling releases v2 owns the project */
+export type GetRollingReleaseV2ResponseBodyCase1Version = "v2";
+export interface GetRollingReleaseV2ResponseBodyCase1 {
+  /** The project's most recent release, or null when none started in the last 90 days */
+  rollingRelease: GetRollingReleaseV2ResponseBodyCase1RollingRelease | null;
+  /** Rolling releases v2 owns the project */
+  version: GetRollingReleaseV2ResponseBodyCase1Version;
+}
+export type GetRollingReleaseV2ResponseBody =
+  | GetRollingReleaseV2ResponseBodyCase0
+  | GetRollingReleaseV2ResponseBodyCase1;
+export type GetRollingReleaseV2Response = GetRollingReleaseV2ResponseBody;
 export interface StartRollingReleaseRequest {
   /** Project ID or project name (URL-encoded) */
   idOrName: string;
@@ -847,8 +1277,8 @@ export const approveRollingReleaseStage: API.OperationMethod<
   ApproveRollingReleaseStageError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<ApproveRollingReleaseStageRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<ApproveRollingReleaseStageResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<ApproveRollingReleaseStageRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<ApproveRollingReleaseStageResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -865,8 +1295,8 @@ export const completeRollingRelease: API.OperationMethod<
   CompleteRollingReleaseError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CompleteRollingReleaseRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<CompleteRollingReleaseResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<CompleteRollingReleaseRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<CompleteRollingReleaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -883,8 +1313,8 @@ export const deleteRollingReleaseConfig: API.OperationMethod<
   DeleteRollingReleaseConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteRollingReleaseConfigRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<DeleteRollingReleaseConfigResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<DeleteRollingReleaseConfigRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<DeleteRollingReleaseConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -901,8 +1331,8 @@ export const getRollingRelease: API.OperationMethod<
   GetRollingReleaseError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetRollingReleaseRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<GetRollingReleaseResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetRollingReleaseRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<GetRollingReleaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -919,8 +1349,8 @@ export const getRollingReleaseBillingStatus: API.OperationMethod<
   GetRollingReleaseBillingStatusError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetRollingReleaseBillingStatusRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<GetRollingReleaseBillingStatusResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetRollingReleaseBillingStatusRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<GetRollingReleaseBillingStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -947,6 +1377,42 @@ export const getRollingReleaseConfig: API.OperationMethod<
   span: "GetRollingReleaseConfig",
 }));
 
+export type GetRollingReleaseHealthChecksError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** List the health checks of a rolling release stage Return the health-check runs of one stage of a rolling releases v2 release, newest first. */
+export const getRollingReleaseHealthChecks: API.OperationMethod<
+  GetRollingReleaseHealthChecksRequest,
+  GetRollingReleaseHealthChecksResponse,
+  GetRollingReleaseHealthChecksError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<GetRollingReleaseHealthChecksRequest>,
+  output: __S(12, __c1, 4) as any as S.Schema<GetRollingReleaseHealthChecksResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRollingReleaseHealthChecks",
+}));
+
+export type GetRollingReleaseV2Error = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Get the rolling release for a project Return the project's most recent rolling release, from whichever rolling releases version owns the project. */
+export const getRollingReleaseV2: API.OperationMethod<
+  GetRollingReleaseV2Request,
+  GetRollingReleaseV2Response,
+  GetRollingReleaseV2Error,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c2, 0) as any as S.Schema<GetRollingReleaseV2Request>,
+  output: __S(17, __c2, 1) as any as S.Schema<GetRollingReleaseV2Response>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRollingReleaseV2",
+}));
+
 export type StartRollingReleaseError =
   | BadRequest
   | Forbidden
@@ -961,8 +1427,8 @@ export const startRollingRelease: API.OperationMethod<
   StartRollingReleaseError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<StartRollingReleaseRequest>,
-  output: __S(36, __c4, 4) as any as S.Schema<StartRollingReleaseResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<StartRollingReleaseRequest>,
+  output: __S(52, __c6, 4) as any as S.Schema<StartRollingReleaseResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -979,8 +1445,8 @@ export const updateRollingReleaseConfig: API.OperationMethod<
   UpdateRollingReleaseConfigError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateRollingReleaseConfigRequest>,
-  output: __S(17, __c2, 1) as any as S.Schema<UpdateRollingReleaseConfigResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<UpdateRollingReleaseConfigRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<UpdateRollingReleaseConfigResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1039,6 +1505,80 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           idOrName: S.String.pipe(T.Label()),
+          releaseId: S.String.pipe(T.Label()),
+          stageIndex: S.Number.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          until: S.optional(S.Number.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetRollingReleaseHealthChecksRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          baseErrors: S.Number,
+          baseTotalRequests: S.Number,
+          canaryErrors: S.Number,
+          canaryTotalRequests: S.Number,
+          checkedAt: S.Number,
+          decision: S.String,
+          healthCheckNumber: S.Number,
+          inconclusiveReason: S.optional(S.String),
+          pValue: S.optional(S.Number),
+          queryEndAt: S.Number,
+          queryStartAt: S.Number,
+          result: S.String,
+        }),
+      ).annotate({ identifier: "GetRollingReleaseHealthChecksResponseHealthChecksItem" });
+    case 2:
+      return S.Array(__S(9, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.Number),
+          prev: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "Pagination" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          healthChecks: __S(10, __c1, 2),
+          pagination: __S(11, __c1, 3),
+        }),
+      ).annotate({ identifier: "GetRollingReleaseHealthChecksResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idOrName: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v2/projects/{idOrName}/rolling-release", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetRollingReleaseV2Request" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetRollingReleaseV2Response",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idOrName: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           canaryDeploymentId: S.String,
@@ -1052,7 +1592,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "StartRollingReleaseRequest" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1074,7 +1614,7 @@ function __c2(j: number): any {
       });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1094,7 +1634,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ApproveRollingReleaseStageRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1123,18 +1663,18 @@ function __c4(j: number): any {
         identifier: "ApproveRollingReleaseStageResponseRollingReleaseCanaryDeployment",
       });
     case 2:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(48, __c6, 0));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          activeStage: S.NullOr(__S(32, __c4, 0)),
+          activeStage: S.NullOr(__S(48, __c6, 0)),
           advancementType: S.String,
-          canaryDeployment: S.NullOr(__S(33, __c4, 1)),
+          canaryDeployment: S.NullOr(__S(49, __c6, 1)),
           currentCanaryPercentage: S.optional(S.Number),
-          currentDeployment: S.NullOr(__S(33, __c4, 1)),
-          nextStage: S.NullOr(__S(32, __c4, 0)),
+          currentDeployment: S.NullOr(__S(49, __c6, 1)),
+          nextStage: S.NullOr(__S(48, __c6, 0)),
           queuedDeploymentId: S.NullOr(S.String),
-          stages: __S(34, __c4, 2),
+          stages: __S(50, __c6, 2),
           startedAt: S.Number,
           state: S.String,
           substate: S.NullOr(S.String),
@@ -1144,12 +1684,12 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rollingRelease: S.NullOr(__S(35, __c4, 3)),
+          rollingRelease: S.NullOr(__S(51, __c6, 3)),
         }),
       ).annotate({ identifier: "ApproveRollingReleaseStageResponse" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1168,7 +1708,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CompleteRollingReleaseRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1192,7 +1732,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteRollingReleaseConfigResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1207,7 +1747,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetRollingReleaseRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

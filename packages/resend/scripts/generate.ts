@@ -19,7 +19,6 @@ const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-const COMMA_DELIMITED_TRAIT = "com.distilled.resend#commaDelimited";
 
 /** Resend's provider spec for the shared smithy→SDK compiler. */
 const resendSpec: SdkSpec = {
@@ -38,18 +37,11 @@ const resendSpec: SdkSpec = {
   ],
 
   // Sensitive strings (API keys): the schema member carries T.SensitiveValue;
-  // the REST protocol delivers Redacted values and accepts string | Redacted
-  // on input.
+  // the protocol wraps decoded values in Redacted and unwraps the Redacted
+  // values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
-    // Query lists sent as one comma-separated value (`explode: false`);
-    // patches/comma-delimited-queries.json stamps them.
-    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS

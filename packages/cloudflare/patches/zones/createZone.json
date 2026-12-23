@@ -28,16 +28,6 @@
       }
     },
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#CreateZone/input/target",
-      "value": "com.cloudflare.zones#CreateZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#CreateZone/output/target",
-      "value": "com.cloudflare.zones#CreateZoneResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#CreateZone/errors",
       "value": [

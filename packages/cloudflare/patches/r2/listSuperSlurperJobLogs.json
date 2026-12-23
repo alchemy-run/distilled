@@ -2,16 +2,6 @@
   "description": "Align r2#SuperSlurperJobsLogsList with distilled cloudflare/r2 listSuperSlurperJobLogs",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#ListSuperSlurperJobLogs/input/target",
-      "value": "com.cloudflare.r2#ListSuperSlurperJobLogsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#ListSuperSlurperJobLogs/output/target",
-      "value": "com.cloudflare.r2#ListSuperSlurperJobLogsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#ListSuperSlurperJobLogs/traits/smithy.api#paginated",
       "value": {

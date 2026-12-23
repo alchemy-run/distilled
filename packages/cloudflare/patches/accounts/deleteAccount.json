@@ -2,16 +2,6 @@
   "description": "Align accounts#Delete with distilled cloudflare/accounts deleteAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#DeleteAccount/input/target",
-      "value": "com.cloudflare.accounts#DeleteAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#DeleteAccount/output/target",
-      "value": "com.cloudflare.accounts#DeleteAccountResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#DeleteAccount/errors",
       "value": [

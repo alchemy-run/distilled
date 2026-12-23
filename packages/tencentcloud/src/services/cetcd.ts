@@ -42,7 +42,7 @@ export interface PrometheusCreationParam {
   SubnetId: string;
   DataRetention: number;
   GrafanaUserName: string;
-  GrafanaPassword: string | Redacted.Redacted<string>;
+  GrafanaPassword: Redacted.Redacted<string>;
 }
 export interface EtcdMonitorSettings {
   PrometheusCreationParam?: PrometheusCreationParam | undefined;
@@ -52,7 +52,7 @@ export interface EtcdBackupSettings {
   BackupInterval: number | null;
   MaxBackupCount: number | null;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   CosBucketName?: string | null | undefined;
 }
 export interface EtcdAdvancedSettings {
@@ -101,7 +101,7 @@ export interface CreateEtcdSnapshotRequest {
   InstanceId: string;
   SnapshotName: string;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -309,7 +309,7 @@ export interface ModifyEtcdAttributeRequest {
   InstanceId: string;
   Name?: string | undefined;
   Description?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EnableAuth?: boolean | undefined;
   EnableDeleteCos?: boolean | undefined;
   SubnetIds?: StringList | undefined;

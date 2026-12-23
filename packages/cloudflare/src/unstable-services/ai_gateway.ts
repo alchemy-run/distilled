@@ -133,79 +133,133 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class GatewayNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<GatewayNotFound>()("GatewayNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 7002 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class RouteAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RouteAlreadyExists>()("RouteAlreadyExists", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [
+      { code: 7005, message: { includes: "already exists" } },
+      { status: 500, message: { includes: "UNIQUE constraint failed: routes.name" } },
+    ],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class RouteNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RouteNotFound>()("RouteNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 7005, message: { includes: "not found" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** The drafts to commit. Leave out to commit every draft. */
-export type CommitPolicyDraftRequestIdsList = Array<string>;
+export type CommitPolicyDraftRequestIds = Array<string>;
 export interface CommitPolicyDraftRequest {
   /** The account ID. */
   accountId: string;
   /** The gateway ID. */
   gatewayId: string;
   /** The drafts to commit. Leave out to commit every draft. */
-  ids?: CommitPolicyDraftRequestIdsList | undefined;
+  ids?: CommitPolicyDraftRequestIds | undefined;
 }
 /** Allow matching requests with no limit. */
-export type CommitPolicyDraftResponseCommittedItemActionCase0Type = "no-limit";
-export interface CommitPolicyDraftResponseCommittedItemActionCase0 {
+export type CommitPolicyDraftResponseCommittedItemActionNoLimitType = "no-limit";
+export interface CommitPolicyDraftResponseCommittedItemActionNoLimit {
   /** Allow matching requests with no limit. */
-  type: CommitPolicyDraftResponseCommittedItemActionCase0Type;
+  type: CommitPolicyDraftResponseCommittedItemActionNoLimitType;
 }
 /** Block matching requests. */
-export type CommitPolicyDraftResponseCommittedItemActionCase1Type = "block";
-export interface CommitPolicyDraftResponseCommittedItemActionCase1 {
+export type CommitPolicyDraftResponseCommittedItemActionBlockType = "block";
+export interface CommitPolicyDraftResponseCommittedItemActionBlock {
   /** When true, block requests that do not match `resource` instead. */
   except?: boolean | null | undefined;
   /** Block matching requests. */
-  type: CommitPolicyDraftResponseCommittedItemActionCase1Type;
+  type: CommitPolicyDraftResponseCommittedItemActionBlockType;
 }
-export interface CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem {
+export interface CommitPolicyDraftResponseCommittedItemActionLimitAlert {
   /** The share of the limit, in whole percent, at which to alert. */
   percentage: number;
 }
 /** Up to 5 alerts. Only for `named-interval`. */
-export type CommitPolicyDraftResponseCommittedItemActionCase2AlertsList =
-  Array<CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem>;
+export type CommitPolicyDraftResponseCommittedItemActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
 /** A UTC calendar period. Required for `named-interval`, and only for it. */
-export type CommitPolicyDraftResponseCommittedItemActionCase2Period =
+export type CommitPolicyDraftResponseCommittedItemActionLimitPeriod =
   | "monthly"
   | "weekly"
   | "daily"
   | "hourly";
 /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-export type CommitPolicyDraftResponseCommittedItemActionCase2Technique =
+export type CommitPolicyDraftResponseCommittedItemActionLimitTechnique =
   | "fixed"
   | "sliding"
   | "named-interval";
 /** Limit spend over a time window or a calendar period. */
-export type CommitPolicyDraftResponseCommittedItemActionCase2Type = "limit";
-export interface CommitPolicyDraftResponseCommittedItemActionCase2 {
+export type CommitPolicyDraftResponseCommittedItemActionLimitType = "limit";
+export interface CommitPolicyDraftResponseCommittedItemActionLimit {
   /** Up to 5 alerts. Only for `named-interval`. */
-  alerts?: CommitPolicyDraftResponseCommittedItemActionCase2AlertsList | null | undefined;
+  alerts?: CommitPolicyDraftResponseCommittedItemActionLimitAlerts | null | undefined;
   /** The spend limit in USD. */
   amount: number;
   /** A UTC calendar period. Required for `named-interval`, and only for it. */
-  period?: CommitPolicyDraftResponseCommittedItemActionCase2Period | null | undefined;
+  period?: CommitPolicyDraftResponseCommittedItemActionLimitPeriod | null | undefined;
   /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-  technique: CommitPolicyDraftResponseCommittedItemActionCase2Technique;
+  technique: CommitPolicyDraftResponseCommittedItemActionLimitTechnique;
   /** Limit spend over a time window or a calendar period. */
-  type: CommitPolicyDraftResponseCommittedItemActionCase2Type;
+  type: CommitPolicyDraftResponseCommittedItemActionLimitType;
   /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
   window?: number | null | undefined;
 }
 /** What the policy does to matching requests. */
 export type CommitPolicyDraftResponseCommittedItemAction =
-  | CommitPolicyDraftResponseCommittedItemActionCase0
-  | CommitPolicyDraftResponseCommittedItemActionCase1
-  | CommitPolicyDraftResponseCommittedItemActionCase2;
+  | CommitPolicyDraftResponseCommittedItemActionNoLimit
+  | CommitPolicyDraftResponseCommittedItemActionBlock
+  | CommitPolicyDraftResponseCommittedItemActionLimit;
 /** The models to match. Omit to match every model. */
-export type CommitPolicyDraftResponseCommittedItemResourceModelsList = Array<string>;
+export type CommitPolicyDraftResponseCommittedItemResourceModels = Array<string>;
 /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-export type CommitPolicyDraftResponseCommittedItemResourceProvidersList = Array<string>;
+export type CommitPolicyDraftResponseCommittedItemResourceProviders = Array<string>;
 /** The requests the policy applies to. Omit both fields to match every request. */
 export interface CommitPolicyDraftResponseCommittedItemResource {
   /** The models to match. Omit to match every model. */
-  models?: CommitPolicyDraftResponseCommittedItemResourceModelsList | null | undefined;
+  models?: CommitPolicyDraftResponseCommittedItemResourceModels | null | undefined;
   /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-  providers?: CommitPolicyDraftResponseCommittedItemResourceProvidersList | null | undefined;
+  providers?: CommitPolicyDraftResponseCommittedItemResourceProviders | null | undefined;
 }
 export interface CommitPolicyDraftResponseCommittedItem {
   /** What the policy does to matching requests. */
@@ -228,7 +282,7 @@ export interface CommitPolicyDraftResponseCommittedItem {
   resource: CommitPolicyDraftResponseCommittedItemResource;
 }
 /** The policies that went live. */
-export type CommitPolicyDraftResponseCommittedList = Array<CommitPolicyDraftResponseCommittedItem>;
+export type CommitPolicyDraftResponseCommitted = Array<CommitPolicyDraftResponseCommittedItem>;
 export interface CommitPolicyDraftResponseFailedItem {
   /** The ID of the draft. */
   id: string;
@@ -236,67 +290,755 @@ export interface CommitPolicyDraftResponseFailedItem {
   message: string;
 }
 /** The drafts that failed, which are still drafts. */
-export type CommitPolicyDraftResponseFailedList = Array<CommitPolicyDraftResponseFailedItem>;
+export type CommitPolicyDraftResponseFailed = Array<CommitPolicyDraftResponseFailedItem>;
 export interface CommitPolicyDraftResponse {
   /** The policies that went live. */
-  committed: CommitPolicyDraftResponseCommittedList;
+  committed: CommitPolicyDraftResponseCommitted;
   /** The drafts that failed, which are still drafts. */
-  failed: CommitPolicyDraftResponseFailedList;
+  failed: CommitPolicyDraftResponseFailed;
+}
+export interface CreateDynamicRoutingRequestElementStartOutputsNext {
+  elementId: string;
+}
+export interface CreateDynamicRoutingRequestElementStartOutputs {
+  next: CreateDynamicRoutingRequestElementStartOutputsNext;
+}
+export type CreateDynamicRoutingRequestElementStartType = "start";
+export interface CreateDynamicRoutingRequestElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: CreateDynamicRoutingRequestElementStartType;
+}
+export type CreateDynamicRoutingRequestElementConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingRequestElementConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export interface CreateDynamicRoutingRequestElementConditionalOutputs {
+  false: CreateDynamicRoutingRequestElementStartOutputsNext;
+  true: CreateDynamicRoutingRequestElementStartOutputsNext;
+}
+export interface CreateDynamicRoutingRequestElementConditionalProperties {
+  conditions?: unknown | null | undefined;
+}
+export type CreateDynamicRoutingRequestElementConditionalType = "conditional";
+export interface CreateDynamicRoutingRequestElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: CreateDynamicRoutingRequestElementConditionalType;
+}
+export type CreateDynamicRoutingRequestElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingRequestElementPercentageType = "percentage";
+export interface CreateDynamicRoutingRequestElementPercentage {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementPercentageOutputs;
+  type: CreateDynamicRoutingRequestElementPercentageType;
+}
+export type CreateDynamicRoutingRequestElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingRequestElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export interface CreateDynamicRoutingRequestElementRateOutputs {
+  fallback: CreateDynamicRoutingRequestElementStartOutputsNext;
+  success: CreateDynamicRoutingRequestElementStartOutputsNext;
+}
+export type CreateDynamicRoutingRequestElementRatePropertiesLimitType = "count" | "cost";
+export interface CreateDynamicRoutingRequestElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: CreateDynamicRoutingRequestElementRatePropertiesLimitType | (string & {});
+  window: number;
+}
+export type CreateDynamicRoutingRequestElementRateType = "rate";
+export interface CreateDynamicRoutingRequestElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementRateProperties;
+  type: CreateDynamicRoutingRequestElementRateType;
+}
+export type CreateDynamicRoutingRequestElementModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingRequestElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingRequestElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export interface CreateDynamicRoutingRequestElementModelProperties {
+  model: string;
+  provider: string;
+  retries: number;
+  timeout: number;
+}
+export type CreateDynamicRoutingRequestElementModelType = "model";
+export interface CreateDynamicRoutingRequestElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: CreateDynamicRoutingRequestElementModelType;
+}
+export type CreateDynamicRoutingRequestElementEndOutputs = { [key: string]: unknown | undefined };
+export type CreateDynamicRoutingRequestElementEndType = "end";
+export interface CreateDynamicRoutingRequestElementEnd {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementEndOutputs;
+  type: CreateDynamicRoutingRequestElementEndType;
+}
+export type CreateDynamicRoutingRequestElement =
+  | CreateDynamicRoutingRequestElementStart
+  | CreateDynamicRoutingRequestElementConditional
+  | CreateDynamicRoutingRequestElementPercentage
+  | CreateDynamicRoutingRequestElementRate
+  | CreateDynamicRoutingRequestElementModel
+  | CreateDynamicRoutingRequestElementEnd;
+export type CreateDynamicRoutingRequestElements = Array<CreateDynamicRoutingRequestElement>;
+export interface CreateDynamicRoutingRequest {
+  accountId: string;
+  gatewayId: string;
+  elements: CreateDynamicRoutingRequestElements;
+  name: string;
+}
+export interface CreateDynamicRoutingResponseDeployment {
+  createdAt: string;
+  deploymentId: string;
+  versionId: string;
+}
+export type CreateDynamicRoutingResponseElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingResponseElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type CreateDynamicRoutingResponseElementStartType = "start";
+export interface CreateDynamicRoutingResponseElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: CreateDynamicRoutingResponseElementStartType;
+}
+export type CreateDynamicRoutingResponseElementConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingResponseElementConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingResponseElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type CreateDynamicRoutingResponseElementConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type CreateDynamicRoutingResponseElementConditionalType = "conditional";
+export interface CreateDynamicRoutingResponseElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: CreateDynamicRoutingResponseElementConditionalType;
+}
+export type CreateDynamicRoutingResponseElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingResponseElementPercentageType = "percentage";
+export interface CreateDynamicRoutingResponseElementPercentage {
+  id: string;
+  outputs: CreateDynamicRoutingResponseElementPercentageOutputs;
+  type: CreateDynamicRoutingResponseElementPercentageType;
+}
+export type CreateDynamicRoutingResponseElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingResponseElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingResponseElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingResponseElementRatePropertiesLimitType = "count" | "cost";
+export interface CreateDynamicRoutingResponseElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: CreateDynamicRoutingResponseElementRatePropertiesLimitType;
+  window: number;
+}
+export type CreateDynamicRoutingResponseElementRateType = "rate";
+export interface CreateDynamicRoutingResponseElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingResponseElementRateProperties;
+  type: CreateDynamicRoutingResponseElementRateType;
+}
+export type CreateDynamicRoutingResponseElementModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingResponseElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingResponseElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingResponseElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type CreateDynamicRoutingResponseElementModelType = "model";
+export interface CreateDynamicRoutingResponseElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: CreateDynamicRoutingResponseElementModelType;
+}
+export type CreateDynamicRoutingResponseElementEndOutputs = { [key: string]: unknown | undefined };
+export type CreateDynamicRoutingResponseElementEndType = "end";
+export interface CreateDynamicRoutingResponseElementEnd {
+  id: string;
+  outputs: CreateDynamicRoutingResponseElementEndOutputs;
+  type: CreateDynamicRoutingResponseElementEndType;
+}
+export type CreateDynamicRoutingResponseElement =
+  | CreateDynamicRoutingResponseElementStart
+  | CreateDynamicRoutingResponseElementConditional
+  | CreateDynamicRoutingResponseElementPercentage
+  | CreateDynamicRoutingResponseElementRate
+  | CreateDynamicRoutingResponseElementModel
+  | CreateDynamicRoutingResponseElementEnd;
+export type CreateDynamicRoutingResponseElements = Array<CreateDynamicRoutingResponseElement>;
+export type CreateDynamicRoutingResponseVersionActive = "true" | "false";
+export interface CreateDynamicRoutingResponseVersion {
+  active: CreateDynamicRoutingResponseVersionActive;
+  createdAt: string;
+  data: CreateDynamicRoutingRequestElements;
+  isValid?: boolean | null | undefined;
+  versionId: string;
+}
+export interface CreateDynamicRoutingResponse {
+  createdAt: string;
+  deployment: CreateDynamicRoutingResponseDeployment;
+  elements: CreateDynamicRoutingResponseElements;
+  gatewayId: string;
+  id: string;
+  modifiedAt: string;
+  name: string;
+  version: CreateDynamicRoutingResponseVersion;
+}
+export interface CreateDynamicRoutingDeploymentRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+  versionId: string;
+}
+export type CreateDynamicRoutingDeploymentResponseStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingDeploymentResponseElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type CreateDynamicRoutingDeploymentResponseElementStartType = "start";
+export interface CreateDynamicRoutingDeploymentResponseElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: CreateDynamicRoutingDeploymentResponseElementStartType;
+}
+export type CreateDynamicRoutingDeploymentResponseOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingDeploymentResponseConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingDeploymentResponseConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type CreateDynamicRoutingDeploymentResponseConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type CreateDynamicRoutingDeploymentResponseElementConditionalType = "conditional";
+export interface CreateDynamicRoutingDeploymentResponseElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: CreateDynamicRoutingDeploymentResponseElementConditionalType;
+}
+export type CreateDynamicRoutingDeploymentResponsePercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingDeploymentResponseElementPercentageType = "percentage";
+export interface CreateDynamicRoutingDeploymentResponseElementPercentage {
+  id: string;
+  outputs: CreateDynamicRoutingDeploymentResponsePercentageOutputs;
+  type: CreateDynamicRoutingDeploymentResponseElementPercentageType;
+}
+export type CreateDynamicRoutingDeploymentResponseRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingDeploymentResponseRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingDeploymentResponseElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingDeploymentResponsePropertiesLimitType = "count" | "cost";
+export interface CreateDynamicRoutingDeploymentResponseElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: CreateDynamicRoutingDeploymentResponsePropertiesLimitType;
+  window: number;
+}
+export type CreateDynamicRoutingDeploymentResponseElementRateType = "rate";
+export interface CreateDynamicRoutingDeploymentResponseElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingDeploymentResponseElementRateProperties;
+  type: CreateDynamicRoutingDeploymentResponseElementRateType;
+}
+export type CreateDynamicRoutingDeploymentResponseModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingDeploymentResponseModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingDeploymentResponseElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingDeploymentResponseElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type CreateDynamicRoutingDeploymentResponseElementModelType = "model";
+export interface CreateDynamicRoutingDeploymentResponseElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: CreateDynamicRoutingDeploymentResponseElementModelType;
+}
+export type CreateDynamicRoutingDeploymentResponseElementEndOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingDeploymentResponseElementEndType = "end";
+export interface CreateDynamicRoutingDeploymentResponseElementEnd {
+  id: string;
+  outputs: CreateDynamicRoutingDeploymentResponseElementEndOutputs;
+  type: CreateDynamicRoutingDeploymentResponseElementEndType;
+}
+export type CreateDynamicRoutingDeploymentResponseElement =
+  | CreateDynamicRoutingDeploymentResponseElementStart
+  | CreateDynamicRoutingDeploymentResponseElementConditional
+  | CreateDynamicRoutingDeploymentResponseElementPercentage
+  | CreateDynamicRoutingDeploymentResponseElementRate
+  | CreateDynamicRoutingDeploymentResponseElementModel
+  | CreateDynamicRoutingDeploymentResponseElementEnd;
+export type CreateDynamicRoutingDeploymentResponseElements =
+  Array<CreateDynamicRoutingDeploymentResponseElement>;
+export interface CreateDynamicRoutingDeploymentResponse {
+  createdAt: string;
+  elements: CreateDynamicRoutingDeploymentResponseElements;
+  gatewayId: string;
+  id: string;
+  modifiedAt: string;
+  name: string;
+}
+export type CreateDynamicRoutingVersionRequestElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionRequestElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type CreateDynamicRoutingVersionRequestElementStartType = "start";
+export interface CreateDynamicRoutingVersionRequestElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: CreateDynamicRoutingVersionRequestElementStartType;
+}
+export type CreateDynamicRoutingVersionRequestConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionRequestConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionRequestElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export interface CreateDynamicRoutingVersionRequestConditionalProperties {
+  conditions?: unknown | undefined;
+}
+export type CreateDynamicRoutingVersionRequestElementConditionalType = "conditional";
+export interface CreateDynamicRoutingVersionRequestElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingVersionRequestConditionalProperties;
+  type: CreateDynamicRoutingVersionRequestElementConditionalType;
+}
+export type CreateDynamicRoutingVersionRequestElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingVersionRequestElementPercentageType = "percentage";
+export interface CreateDynamicRoutingVersionRequestElementPercentage {
+  id: string;
+  outputs: CreateDynamicRoutingVersionRequestElementPercentageOutputs;
+  type: CreateDynamicRoutingVersionRequestElementPercentageType;
+}
+export type CreateDynamicRoutingVersionRequestElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionRequestElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionRequestElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingVersionRequestRatePropertiesLimitType = "count" | "cost";
+export interface CreateDynamicRoutingVersionRequestElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: CreateDynamicRoutingVersionRequestRatePropertiesLimitType | (string & {});
+  window: number;
+}
+export type CreateDynamicRoutingVersionRequestElementRateType = "rate";
+export interface CreateDynamicRoutingVersionRequestElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingVersionRequestElementRateProperties;
+  type: CreateDynamicRoutingVersionRequestElementRateType;
+}
+export type CreateDynamicRoutingVersionRequestModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionRequestElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionRequestElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingVersionRequestElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type CreateDynamicRoutingVersionRequestElementModelType = "model";
+export interface CreateDynamicRoutingVersionRequestElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: CreateDynamicRoutingVersionRequestElementModelType;
+}
+export type CreateDynamicRoutingVersionRequestElementEndOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingVersionRequestElementEndType = "end";
+export interface CreateDynamicRoutingVersionRequestElementEnd {
+  id: string;
+  outputs: CreateDynamicRoutingVersionRequestElementEndOutputs;
+  type: CreateDynamicRoutingVersionRequestElementEndType;
+}
+export type CreateDynamicRoutingVersionRequestElement =
+  | CreateDynamicRoutingVersionRequestElementStart
+  | CreateDynamicRoutingVersionRequestElementConditional
+  | CreateDynamicRoutingVersionRequestElementPercentage
+  | CreateDynamicRoutingVersionRequestElementRate
+  | CreateDynamicRoutingVersionRequestElementModel
+  | CreateDynamicRoutingVersionRequestElementEnd;
+export type CreateDynamicRoutingVersionRequestElements =
+  Array<CreateDynamicRoutingVersionRequestElement>;
+export interface CreateDynamicRoutingVersionRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+  elements: CreateDynamicRoutingVersionRequestElements;
+}
+export type CreateDynamicRoutingVersionResponseElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionResponseElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type CreateDynamicRoutingVersionResponseElementStartType = "start";
+export interface CreateDynamicRoutingVersionResponseElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: CreateDynamicRoutingVersionResponseElementStartType;
+}
+export type CreateDynamicRoutingVersionResponseConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionResponseConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionResponseElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type CreateDynamicRoutingVersionResponseConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type CreateDynamicRoutingVersionResponseElementConditionalType = "conditional";
+export interface CreateDynamicRoutingVersionResponseElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: CreateDynamicRoutingVersionResponseElementConditionalType;
+}
+export type CreateDynamicRoutingVersionResponseElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingVersionResponseElementPercentageType = "percentage";
+export interface CreateDynamicRoutingVersionResponseElementPercentage {
+  id: string;
+  outputs: CreateDynamicRoutingVersionResponseElementPercentageOutputs;
+  type: CreateDynamicRoutingVersionResponseElementPercentageType;
+}
+export type CreateDynamicRoutingVersionResponseRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionResponseElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionResponseElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingVersionResponseRatePropertiesLimitType = "count" | "cost";
+export interface CreateDynamicRoutingVersionResponseElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: CreateDynamicRoutingVersionResponseRatePropertiesLimitType;
+  window: number;
+}
+export type CreateDynamicRoutingVersionResponseElementRateType = "rate";
+export interface CreateDynamicRoutingVersionResponseElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingVersionResponseElementRateProperties;
+  type: CreateDynamicRoutingVersionResponseElementRateType;
+}
+export type CreateDynamicRoutingVersionResponseModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionResponseModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type CreateDynamicRoutingVersionResponseElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type CreateDynamicRoutingVersionResponseElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type CreateDynamicRoutingVersionResponseElementModelType = "model";
+export interface CreateDynamicRoutingVersionResponseElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: CreateDynamicRoutingVersionResponseElementModelType;
+}
+export type CreateDynamicRoutingVersionResponseElementEndOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type CreateDynamicRoutingVersionResponseElementEndType = "end";
+export interface CreateDynamicRoutingVersionResponseElementEnd {
+  id: string;
+  outputs: CreateDynamicRoutingVersionResponseElementEndOutputs;
+  type: CreateDynamicRoutingVersionResponseElementEndType;
+}
+export type CreateDynamicRoutingVersionResponseElement =
+  | CreateDynamicRoutingVersionResponseElementStart
+  | CreateDynamicRoutingVersionResponseElementConditional
+  | CreateDynamicRoutingVersionResponseElementPercentage
+  | CreateDynamicRoutingVersionResponseElementRate
+  | CreateDynamicRoutingVersionResponseElementModel
+  | CreateDynamicRoutingVersionResponseElementEnd;
+export type CreateDynamicRoutingVersionResponseElements =
+  Array<CreateDynamicRoutingVersionResponseElement>;
+export interface CreateDynamicRoutingVersionResponse {
+  createdAt: string;
+  elements: CreateDynamicRoutingVersionResponseElements;
+  gatewayId: string;
+  id: string;
+  modifiedAt: string;
+  name: string;
+  /** Identifier of the newly created version (top-level on the live wire; the docs' nested shape is stale). */
+  versionId: string;
+}
+export type CreateModelAliasRequestModelProviders = Array<string>;
+export interface CreateModelAliasRequestModel {
+  model: string;
+  providers?: CreateModelAliasRequestModelProviders | undefined;
+}
+export type CreateModelAliasRequestModels = Array<CreateModelAliasRequestModel>;
+export type CreateModelAliasRequestRoutingAlgorithm = "preferred" | "smart";
+export type CreateModelAliasRequestRoutingMode = "cost" | "best";
+export interface CreateModelAliasRequestRouting {
+  algorithm?: CreateModelAliasRequestRoutingAlgorithm | (string & {}) | undefined;
+  mode?: CreateModelAliasRequestRoutingMode | (string & {}) | undefined;
+}
+export interface CreateModelAliasRequest {
+  accountId: string;
+  gatewayId: string;
+  models: CreateModelAliasRequestModels;
+  name: string;
+  routing?: CreateModelAliasRequestRouting | null | undefined;
+}
+export type CreateModelAliasResponseModelProviders = Array<string>;
+export interface CreateModelAliasResponseModel {
+  model: string;
+  providers?: CreateModelAliasResponseModelProviders | null | undefined;
+}
+export type CreateModelAliasResponseModels = Array<CreateModelAliasResponseModel>;
+export type CreateModelAliasResponseRoutingAlgorithm = "preferred" | "smart";
+export type CreateModelAliasResponseRoutingMode = "cost" | "best";
+export interface CreateModelAliasResponseRouting {
+  algorithm?: CreateModelAliasResponseRoutingAlgorithm | null | undefined;
+  mode?: CreateModelAliasResponseRoutingMode | null | undefined;
+}
+export interface CreateModelAliasResponse {
+  createdAt: number;
+  gatewayId: string;
+  id: string;
+  models: CreateModelAliasResponseModels;
+  name: string;
+  routing?: CreateModelAliasResponseRouting | null | undefined;
+  updatedAt: number;
 }
 /** Allow matching requests with no limit. */
-export type CreatePolicyDraftRequestActionCase0Type = "no-limit";
-export interface CreatePolicyDraftRequestActionCase0 {
+export type CreatePolicyRequestActionNoLimitType = "no-limit";
+export interface CreatePolicyRequestActionNoLimit {
   /** Allow matching requests with no limit. */
-  type: CreatePolicyDraftRequestActionCase0Type;
+  type: CreatePolicyRequestActionNoLimitType;
 }
 /** Block matching requests. */
-export type CreatePolicyDraftRequestActionCase1Type = "block";
-export interface CreatePolicyDraftRequestActionCase1 {
+export type CreatePolicyRequestActionBlockType = "block";
+export interface CreatePolicyRequestActionBlock {
   /** When true, block requests that do not match `resource` instead. */
   except?: boolean | undefined;
   /** Block matching requests. */
-  type: CreatePolicyDraftRequestActionCase1Type;
+  type: CreatePolicyRequestActionBlockType;
 }
-export type CreatePolicyDraftRequestActionCase2AlertsItem =
-  CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem;
+export type CreatePolicyRequestActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
 /** Up to 5 alerts. Only for `named-interval`. */
-export type CreatePolicyDraftRequestActionCase2AlertsList =
-  Array<CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem>;
+export type CreatePolicyRequestActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
 /** A UTC calendar period. Required for `named-interval`, and only for it. */
-export type CreatePolicyDraftRequestActionCase2Period = "monthly" | "weekly" | "daily" | "hourly";
+export type CreatePolicyRequestActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
 /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-export type CreatePolicyDraftRequestActionCase2Technique = "fixed" | "sliding" | "named-interval";
+export type CreatePolicyRequestActionLimitTechnique = "fixed" | "sliding" | "named-interval";
 /** Limit spend over a time window or a calendar period. */
-export type CreatePolicyDraftRequestActionCase2Type = "limit";
-export interface CreatePolicyDraftRequestActionCase2 {
+export type CreatePolicyRequestActionLimitType = "limit";
+export interface CreatePolicyRequestActionLimit {
   /** Up to 5 alerts. Only for `named-interval`. */
-  alerts?: CreatePolicyDraftRequestActionCase2AlertsList | undefined;
+  alerts?: CreatePolicyRequestActionLimitAlerts | undefined;
   /** The spend limit in USD. */
   amount: number;
   /** A UTC calendar period. Required for `named-interval`, and only for it. */
-  period?: CreatePolicyDraftRequestActionCase2Period | (string & {}) | undefined;
+  period?: CreatePolicyRequestActionLimitPeriod | (string & {}) | undefined;
   /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-  technique: CreatePolicyDraftRequestActionCase2Technique | (string & {});
+  technique: CreatePolicyRequestActionLimitTechnique | (string & {});
   /** Limit spend over a time window or a calendar period. */
-  type: CreatePolicyDraftRequestActionCase2Type;
+  type: CreatePolicyRequestActionLimitType;
+  /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
+  window?: number | undefined;
+}
+/** What the policy does to matching requests. */
+export type CreatePolicyRequestAction =
+  | CreatePolicyRequestActionNoLimit
+  | CreatePolicyRequestActionBlock
+  | CreatePolicyRequestActionLimit;
+/** The models to match. Omit to match every model. */
+export type CreatePolicyRequestResourceModels = Array<string>;
+/** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+export type CreatePolicyRequestResourceProviders = Array<string>;
+/** The requests the policy applies to. Omit both fields to match every request. */
+export interface CreatePolicyRequestResource {
+  /** The models to match. Omit to match every model. */
+  models?: CreatePolicyRequestResourceModels | undefined;
+  /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+  providers?: CreatePolicyRequestResourceProviders | undefined;
+}
+export interface CreatePolicyRequest {
+  /** The account ID. */
+  accountId: string;
+  /** The gateway ID. */
+  gatewayId: string;
+  /** What the policy does to matching requests. */
+  action: CreatePolicyRequestAction;
+  /** Who the policy applies to: a template whose `{...}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit. */
+  actor: string;
+  /** A CEL expression over `cf` and `metadata`; the policy applies when it is true. */
+  condition: string;
+  /** Whether the policy applies to requests. Defaults to true. */
+  enabled?: boolean | undefined;
+  /** A label for the policy. */
+  name: string;
+  /** The requests the policy applies to. Omit both fields to match every request. */
+  resource: CreatePolicyRequestResource;
+}
+/** Allow matching requests with no limit. */
+export type CreatePolicyResponseActionNoLimitType = "no-limit";
+export interface CreatePolicyResponseActionNoLimit {
+  /** Allow matching requests with no limit. */
+  type: CreatePolicyResponseActionNoLimitType;
+}
+/** Block matching requests. */
+export type CreatePolicyResponseActionBlockType = "block";
+export interface CreatePolicyResponseActionBlock {
+  /** When true, block requests that do not match `resource` instead. */
+  except?: boolean | null | undefined;
+  /** Block matching requests. */
+  type: CreatePolicyResponseActionBlockType;
+}
+export type CreatePolicyResponseActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
+/** Up to 5 alerts. Only for `named-interval`. */
+export type CreatePolicyResponseActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
+/** A UTC calendar period. Required for `named-interval`, and only for it. */
+export type CreatePolicyResponseActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
+/** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+export type CreatePolicyResponseActionLimitTechnique = "fixed" | "sliding" | "named-interval";
+/** Limit spend over a time window or a calendar period. */
+export type CreatePolicyResponseActionLimitType = "limit";
+export interface CreatePolicyResponseActionLimit {
+  /** Up to 5 alerts. Only for `named-interval`. */
+  alerts?: CreatePolicyResponseActionLimitAlerts | null | undefined;
+  /** The spend limit in USD. */
+  amount: number;
+  /** A UTC calendar period. Required for `named-interval`, and only for it. */
+  period?: CreatePolicyResponseActionLimitPeriod | null | undefined;
+  /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+  technique: CreatePolicyResponseActionLimitTechnique;
+  /** Limit spend over a time window or a calendar period. */
+  type: CreatePolicyResponseActionLimitType;
+  /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
+  window?: number | null | undefined;
+}
+/** What the policy does to matching requests. */
+export type CreatePolicyResponseAction =
+  | CreatePolicyResponseActionNoLimit
+  | CreatePolicyResponseActionBlock
+  | CreatePolicyResponseActionLimit;
+/** The models to match. Omit to match every model. */
+export type CreatePolicyResponseResourceModels = Array<string>;
+/** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+export type CreatePolicyResponseResourceProviders = Array<string>;
+/** The requests the policy applies to. Omit both fields to match every request. */
+export interface CreatePolicyResponseResource {
+  /** The models to match. Omit to match every model. */
+  models?: CreatePolicyResponseResourceModels | null | undefined;
+  /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+  providers?: CreatePolicyResponseResourceProviders | null | undefined;
+}
+export interface CreatePolicyResponse {
+  /** What the policy does to matching requests. */
+  action: CreatePolicyResponseAction;
+  /** Who the policy applies to: a template whose `{...}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit. */
+  actor: string;
+  /** A CEL expression over `cf` and `metadata`; the policy applies when it is true. */
+  condition: string;
+  /** When the policy was created. */
+  createdAt: string;
+  /** Whether the policy applies to requests. */
+  enabled: boolean;
+  /** The policy ID. */
+  id: string;
+  /** When the policy was last changed. */
+  modifiedAt: string;
+  /** A label for the policy. */
+  name: string;
+  /** The requests the policy applies to. Omit both fields to match every request. */
+  resource: CreatePolicyResponseResource;
+}
+/** Allow matching requests with no limit. */
+export type CreatePolicyDraftRequestActionNoLimitType = "no-limit";
+export interface CreatePolicyDraftRequestActionNoLimit {
+  /** Allow matching requests with no limit. */
+  type: CreatePolicyDraftRequestActionNoLimitType;
+}
+/** Block matching requests. */
+export type CreatePolicyDraftRequestActionBlockType = "block";
+export interface CreatePolicyDraftRequestActionBlock {
+  /** When true, block requests that do not match `resource` instead. */
+  except?: boolean | undefined;
+  /** Block matching requests. */
+  type: CreatePolicyDraftRequestActionBlockType;
+}
+export type CreatePolicyDraftRequestActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
+/** Up to 5 alerts. Only for `named-interval`. */
+export type CreatePolicyDraftRequestActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
+/** A UTC calendar period. Required for `named-interval`, and only for it. */
+export type CreatePolicyDraftRequestActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
+/** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+export type CreatePolicyDraftRequestActionLimitTechnique = "fixed" | "sliding" | "named-interval";
+/** Limit spend over a time window or a calendar period. */
+export type CreatePolicyDraftRequestActionLimitType = "limit";
+export interface CreatePolicyDraftRequestActionLimit {
+  /** Up to 5 alerts. Only for `named-interval`. */
+  alerts?: CreatePolicyDraftRequestActionLimitAlerts | undefined;
+  /** The spend limit in USD. */
+  amount: number;
+  /** A UTC calendar period. Required for `named-interval`, and only for it. */
+  period?: CreatePolicyDraftRequestActionLimitPeriod | (string & {}) | undefined;
+  /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+  technique: CreatePolicyDraftRequestActionLimitTechnique | (string & {});
+  /** Limit spend over a time window or a calendar period. */
+  type: CreatePolicyDraftRequestActionLimitType;
   /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
   window?: number | undefined;
 }
 /** What the policy does to matching requests. */
 export type CreatePolicyDraftRequestAction =
-  | CreatePolicyDraftRequestActionCase0
-  | CreatePolicyDraftRequestActionCase1
-  | CreatePolicyDraftRequestActionCase2;
+  | CreatePolicyDraftRequestActionNoLimit
+  | CreatePolicyDraftRequestActionBlock
+  | CreatePolicyDraftRequestActionLimit;
 /** The models to match. Omit to match every model. */
-export type CreatePolicyDraftRequestResourceModelsList = Array<string>;
+export type CreatePolicyDraftRequestResourceModels = Array<string>;
 /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-export type CreatePolicyDraftRequestResourceProvidersList = Array<string>;
+export type CreatePolicyDraftRequestResourceProviders = Array<string>;
 /** The requests the policy applies to. Omit both fields to match every request. */
 export interface CreatePolicyDraftRequestResource {
   /** The models to match. Omit to match every model. */
-  models?: CreatePolicyDraftRequestResourceModelsList | undefined;
+  models?: CreatePolicyDraftRequestResourceModels | undefined;
   /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-  providers?: CreatePolicyDraftRequestResourceProvidersList | undefined;
+  providers?: CreatePolicyDraftRequestResourceProviders | undefined;
 }
 export interface CreatePolicyDraftRequest {
   /** The account ID. */
@@ -317,59 +1059,59 @@ export interface CreatePolicyDraftRequest {
   resource: CreatePolicyDraftRequestResource;
 }
 /** Allow matching requests with no limit. */
-export type CreatePolicyDraftResponseActionCase0Type = "no-limit";
-export interface CreatePolicyDraftResponseActionCase0 {
+export type CreatePolicyDraftResponseActionNoLimitType = "no-limit";
+export interface CreatePolicyDraftResponseActionNoLimit {
   /** Allow matching requests with no limit. */
-  type: CreatePolicyDraftResponseActionCase0Type;
+  type: CreatePolicyDraftResponseActionNoLimitType;
 }
 /** Block matching requests. */
-export type CreatePolicyDraftResponseActionCase1Type = "block";
-export interface CreatePolicyDraftResponseActionCase1 {
+export type CreatePolicyDraftResponseActionBlockType = "block";
+export interface CreatePolicyDraftResponseActionBlock {
   /** When true, block requests that do not match `resource` instead. */
   except?: boolean | null | undefined;
   /** Block matching requests. */
-  type: CreatePolicyDraftResponseActionCase1Type;
+  type: CreatePolicyDraftResponseActionBlockType;
 }
-export type CreatePolicyDraftResponseActionCase2AlertsItem =
-  CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem;
+export type CreatePolicyDraftResponseActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
 /** Up to 5 alerts. Only for `named-interval`. */
-export type CreatePolicyDraftResponseActionCase2AlertsList =
-  Array<CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem>;
+export type CreatePolicyDraftResponseActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
 /** A UTC calendar period. Required for `named-interval`, and only for it. */
-export type CreatePolicyDraftResponseActionCase2Period = "monthly" | "weekly" | "daily" | "hourly";
+export type CreatePolicyDraftResponseActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
 /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-export type CreatePolicyDraftResponseActionCase2Technique = "fixed" | "sliding" | "named-interval";
+export type CreatePolicyDraftResponseActionLimitTechnique = "fixed" | "sliding" | "named-interval";
 /** Limit spend over a time window or a calendar period. */
-export type CreatePolicyDraftResponseActionCase2Type = "limit";
-export interface CreatePolicyDraftResponseActionCase2 {
+export type CreatePolicyDraftResponseActionLimitType = "limit";
+export interface CreatePolicyDraftResponseActionLimit {
   /** Up to 5 alerts. Only for `named-interval`. */
-  alerts?: CreatePolicyDraftResponseActionCase2AlertsList | null | undefined;
+  alerts?: CreatePolicyDraftResponseActionLimitAlerts | null | undefined;
   /** The spend limit in USD. */
   amount: number;
   /** A UTC calendar period. Required for `named-interval`, and only for it. */
-  period?: CreatePolicyDraftResponseActionCase2Period | null | undefined;
+  period?: CreatePolicyDraftResponseActionLimitPeriod | null | undefined;
   /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-  technique: CreatePolicyDraftResponseActionCase2Technique;
+  technique: CreatePolicyDraftResponseActionLimitTechnique;
   /** Limit spend over a time window or a calendar period. */
-  type: CreatePolicyDraftResponseActionCase2Type;
+  type: CreatePolicyDraftResponseActionLimitType;
   /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
   window?: number | null | undefined;
 }
 /** What the policy does to matching requests. */
 export type CreatePolicyDraftResponseAction =
-  | CreatePolicyDraftResponseActionCase0
-  | CreatePolicyDraftResponseActionCase1
-  | CreatePolicyDraftResponseActionCase2;
+  | CreatePolicyDraftResponseActionNoLimit
+  | CreatePolicyDraftResponseActionBlock
+  | CreatePolicyDraftResponseActionLimit;
 /** The models to match. Omit to match every model. */
-export type CreatePolicyDraftResponseResourceModelsList = Array<string>;
+export type CreatePolicyDraftResponseResourceModels = Array<string>;
 /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-export type CreatePolicyDraftResponseResourceProvidersList = Array<string>;
+export type CreatePolicyDraftResponseResourceProviders = Array<string>;
 /** The requests the policy applies to. Omit both fields to match every request. */
 export interface CreatePolicyDraftResponseResource {
   /** The models to match. Omit to match every model. */
-  models?: CreatePolicyDraftResponseResourceModelsList | null | undefined;
+  models?: CreatePolicyDraftResponseResourceModels | null | undefined;
   /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-  providers?: CreatePolicyDraftResponseResourceProvidersList | null | undefined;
+  providers?: CreatePolicyDraftResponseResourceProviders | null | undefined;
 }
 export interface CreatePolicyDraftResponse {
   /** What the policy does to matching requests. */
@@ -391,6 +1133,141 @@ export interface CreatePolicyDraftResponse {
   /** The requests the policy applies to. Omit both fields to match every request. */
   resource: CreatePolicyDraftResponseResource;
 }
+export interface DeleteDynamicRoutingRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+}
+export type DeleteDynamicRoutingResponseElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type DeleteDynamicRoutingResponseElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type DeleteDynamicRoutingResponseElementStartType = "start";
+export interface DeleteDynamicRoutingResponseElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: DeleteDynamicRoutingResponseElementStartType;
+}
+export type DeleteDynamicRoutingResponseElementConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type DeleteDynamicRoutingResponseElementConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type DeleteDynamicRoutingResponseElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type DeleteDynamicRoutingResponseElementConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type DeleteDynamicRoutingResponseElementConditionalType = "conditional";
+export interface DeleteDynamicRoutingResponseElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: DeleteDynamicRoutingResponseElementConditionalType;
+}
+export type DeleteDynamicRoutingResponseElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type DeleteDynamicRoutingResponseElementPercentageType = "percentage";
+export interface DeleteDynamicRoutingResponseElementPercentage {
+  id: string;
+  outputs: DeleteDynamicRoutingResponseElementPercentageOutputs;
+  type: DeleteDynamicRoutingResponseElementPercentageType;
+}
+export type DeleteDynamicRoutingResponseElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type DeleteDynamicRoutingResponseElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type DeleteDynamicRoutingResponseElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type DeleteDynamicRoutingResponseElementRatePropertiesLimitType = "count" | "cost";
+export interface DeleteDynamicRoutingResponseElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: DeleteDynamicRoutingResponseElementRatePropertiesLimitType;
+  window: number;
+}
+export type DeleteDynamicRoutingResponseElementRateType = "rate";
+export interface DeleteDynamicRoutingResponseElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: DeleteDynamicRoutingResponseElementRateProperties;
+  type: DeleteDynamicRoutingResponseElementRateType;
+}
+export type DeleteDynamicRoutingResponseElementModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type DeleteDynamicRoutingResponseElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type DeleteDynamicRoutingResponseElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type DeleteDynamicRoutingResponseElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type DeleteDynamicRoutingResponseElementModelType = "model";
+export interface DeleteDynamicRoutingResponseElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: DeleteDynamicRoutingResponseElementModelType;
+}
+export type DeleteDynamicRoutingResponseElementEndOutputs = { [key: string]: unknown | undefined };
+export type DeleteDynamicRoutingResponseElementEndType = "end";
+export interface DeleteDynamicRoutingResponseElementEnd {
+  id: string;
+  outputs: DeleteDynamicRoutingResponseElementEndOutputs;
+  type: DeleteDynamicRoutingResponseElementEndType;
+}
+export type DeleteDynamicRoutingResponseElement =
+  | DeleteDynamicRoutingResponseElementStart
+  | DeleteDynamicRoutingResponseElementConditional
+  | DeleteDynamicRoutingResponseElementPercentage
+  | DeleteDynamicRoutingResponseElementRate
+  | DeleteDynamicRoutingResponseElementModel
+  | DeleteDynamicRoutingResponseElementEnd;
+export type DeleteDynamicRoutingResponseElements = Array<DeleteDynamicRoutingResponseElement>;
+export interface DeleteDynamicRoutingResponse {
+  createdAt: string;
+  elements: DeleteDynamicRoutingResponseElements;
+  gatewayId: string;
+  id: string;
+  modifiedAt: string;
+  name: string;
+}
+export interface DeleteModelAliasRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+}
+export type DeleteModelAliasResponseModelProviders = Array<string>;
+export interface DeleteModelAliasResponseModel {
+  model: string;
+  providers?: DeleteModelAliasResponseModelProviders | null | undefined;
+}
+export type DeleteModelAliasResponseModels = Array<DeleteModelAliasResponseModel>;
+export type DeleteModelAliasResponseRoutingAlgorithm = "preferred" | "smart";
+export type DeleteModelAliasResponseRoutingMode = "cost" | "best";
+export interface DeleteModelAliasResponseRouting {
+  algorithm?: DeleteModelAliasResponseRoutingAlgorithm | null | undefined;
+  mode?: DeleteModelAliasResponseRoutingMode | null | undefined;
+}
+export interface DeleteModelAliasResponse {
+  createdAt: number;
+  gatewayId: string;
+  id: string;
+  models: DeleteModelAliasResponseModels;
+  name: string;
+  routing?: DeleteModelAliasResponseRouting | null | undefined;
+  updatedAt: number;
+}
+export interface DeletePolicyRequest {
+  /** The account ID. */
+  accountId: string;
+  /** The gateway ID. */
+  gatewayId: string;
+  /** The policy ID. */
+  id: string;
+}
+export interface DeletePolicyResponse {
+  /** The ID of the deleted policy. */
+  id: string;
+}
 export interface DeletePolicyDraftRequest {
   /** The account ID. */
   accountId: string;
@@ -403,6 +1280,496 @@ export interface DeletePolicyDraftResponse {
   /** The ID of the discarded draft. */
   id: string;
 }
+export interface DeletePolicyDraftAllRequest {
+  /** The account ID. */
+  accountId: string;
+  /** The gateway ID. */
+  gatewayId: string;
+}
+export interface DeletePolicyDraftAllResponse {
+  /** How many drafts were discarded. */
+  count: number;
+}
+/** Allow matching requests with no limit. */
+export type EditPolicyRequestActionNoLimitType = "no-limit";
+export interface EditPolicyRequestActionNoLimit {
+  /** Allow matching requests with no limit. */
+  type: EditPolicyRequestActionNoLimitType;
+}
+/** Block matching requests. */
+export type EditPolicyRequestActionBlockType = "block";
+export interface EditPolicyRequestActionBlock {
+  /** When true, block requests that do not match `resource` instead. */
+  except?: boolean | undefined;
+  /** Block matching requests. */
+  type: EditPolicyRequestActionBlockType;
+}
+export type EditPolicyRequestActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
+/** Up to 5 alerts. Only for `named-interval`. */
+export type EditPolicyRequestActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
+/** A UTC calendar period. Required for `named-interval`, and only for it. */
+export type EditPolicyRequestActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
+/** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+export type EditPolicyRequestActionLimitTechnique = "fixed" | "sliding" | "named-interval";
+/** Limit spend over a time window or a calendar period. */
+export type EditPolicyRequestActionLimitType = "limit";
+export interface EditPolicyRequestActionLimit {
+  /** Up to 5 alerts. Only for `named-interval`. */
+  alerts?: EditPolicyRequestActionLimitAlerts | undefined;
+  /** The spend limit in USD. */
+  amount: number;
+  /** A UTC calendar period. Required for `named-interval`, and only for it. */
+  period?: EditPolicyRequestActionLimitPeriod | (string & {}) | undefined;
+  /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+  technique: EditPolicyRequestActionLimitTechnique | (string & {});
+  /** Limit spend over a time window or a calendar period. */
+  type: EditPolicyRequestActionLimitType;
+  /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
+  window?: number | undefined;
+}
+/** What the policy does to matching requests. */
+export type EditPolicyRequestAction =
+  | EditPolicyRequestActionNoLimit
+  | EditPolicyRequestActionBlock
+  | EditPolicyRequestActionLimit;
+/** The models to match. Omit to match every model. */
+export type EditPolicyRequestResourceModels = Array<string>;
+/** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+export type EditPolicyRequestResourceProviders = Array<string>;
+/** The requests the policy applies to. Omit both fields to match every request. */
+export interface EditPolicyRequestResource {
+  /** The models to match. Omit to match every model. */
+  models?: EditPolicyRequestResourceModels | undefined;
+  /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+  providers?: EditPolicyRequestResourceProviders | undefined;
+}
+export interface EditPolicyRequest {
+  /** The account ID. */
+  accountId: string;
+  /** The gateway ID. */
+  gatewayId: string;
+  /** The policy ID. */
+  id: string;
+  /** What the policy does to matching requests. */
+  action?: EditPolicyRequestAction | undefined;
+  /** Who the policy applies to: a template whose `{...}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit. */
+  actor?: string | undefined;
+  /** A CEL expression over `cf` and `metadata`; the policy applies when it is true. */
+  condition?: string | undefined;
+  /** Whether the policy applies to requests. */
+  enabled?: boolean | undefined;
+  /** A label for the policy. */
+  name?: string | undefined;
+  /** The requests the policy applies to. Omit both fields to match every request. */
+  resource?: EditPolicyRequestResource | undefined;
+}
+/** Allow matching requests with no limit. */
+export type EditPolicyResponseActionNoLimitType = "no-limit";
+export interface EditPolicyResponseActionNoLimit {
+  /** Allow matching requests with no limit. */
+  type: EditPolicyResponseActionNoLimitType;
+}
+/** Block matching requests. */
+export type EditPolicyResponseActionBlockType = "block";
+export interface EditPolicyResponseActionBlock {
+  /** When true, block requests that do not match `resource` instead. */
+  except?: boolean | null | undefined;
+  /** Block matching requests. */
+  type: EditPolicyResponseActionBlockType;
+}
+export type EditPolicyResponseActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
+/** Up to 5 alerts. Only for `named-interval`. */
+export type EditPolicyResponseActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
+/** A UTC calendar period. Required for `named-interval`, and only for it. */
+export type EditPolicyResponseActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
+/** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+export type EditPolicyResponseActionLimitTechnique = "fixed" | "sliding" | "named-interval";
+/** Limit spend over a time window or a calendar period. */
+export type EditPolicyResponseActionLimitType = "limit";
+export interface EditPolicyResponseActionLimit {
+  /** Up to 5 alerts. Only for `named-interval`. */
+  alerts?: EditPolicyResponseActionLimitAlerts | null | undefined;
+  /** The spend limit in USD. */
+  amount: number;
+  /** A UTC calendar period. Required for `named-interval`, and only for it. */
+  period?: EditPolicyResponseActionLimitPeriod | null | undefined;
+  /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+  technique: EditPolicyResponseActionLimitTechnique;
+  /** Limit spend over a time window or a calendar period. */
+  type: EditPolicyResponseActionLimitType;
+  /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
+  window?: number | null | undefined;
+}
+/** What the policy does to matching requests. */
+export type EditPolicyResponseAction =
+  | EditPolicyResponseActionNoLimit
+  | EditPolicyResponseActionBlock
+  | EditPolicyResponseActionLimit;
+/** The models to match. Omit to match every model. */
+export type EditPolicyResponseResourceModels = Array<string>;
+/** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+export type EditPolicyResponseResourceProviders = Array<string>;
+/** The requests the policy applies to. Omit both fields to match every request. */
+export interface EditPolicyResponseResource {
+  /** The models to match. Omit to match every model. */
+  models?: EditPolicyResponseResourceModels | null | undefined;
+  /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+  providers?: EditPolicyResponseResourceProviders | null | undefined;
+}
+export interface EditPolicyResponse {
+  /** What the policy does to matching requests. */
+  action: EditPolicyResponseAction;
+  /** Who the policy applies to: a template whose `{...}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit. */
+  actor: string;
+  /** A CEL expression over `cf` and `metadata`; the policy applies when it is true. */
+  condition: string;
+  /** When the policy was created. */
+  createdAt: string;
+  /** Whether the policy applies to requests. */
+  enabled: boolean;
+  /** The policy ID. */
+  id: string;
+  /** When the policy was last changed. */
+  modifiedAt: string;
+  /** A label for the policy. */
+  name: string;
+  /** The requests the policy applies to. Omit both fields to match every request. */
+  resource: EditPolicyResponseResource;
+}
+export interface GetDynamicRoutingRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+}
+export type GetDynamicRoutingResponseDeployment = CreateDynamicRoutingResponseDeployment;
+export type GetDynamicRoutingResponseElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingResponseElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type GetDynamicRoutingResponseElementStartType = "start";
+export interface GetDynamicRoutingResponseElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: GetDynamicRoutingResponseElementStartType;
+}
+export type GetDynamicRoutingResponseElementConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingResponseElementConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingResponseElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type GetDynamicRoutingResponseElementConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type GetDynamicRoutingResponseElementConditionalType = "conditional";
+export interface GetDynamicRoutingResponseElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: GetDynamicRoutingResponseElementConditionalType;
+}
+export type GetDynamicRoutingResponseElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type GetDynamicRoutingResponseElementPercentageType = "percentage";
+export interface GetDynamicRoutingResponseElementPercentage {
+  id: string;
+  outputs: GetDynamicRoutingResponseElementPercentageOutputs;
+  type: GetDynamicRoutingResponseElementPercentageType;
+}
+export type GetDynamicRoutingResponseElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingResponseElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingResponseElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type GetDynamicRoutingResponseElementRatePropertiesLimitType = "count" | "cost";
+export interface GetDynamicRoutingResponseElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: GetDynamicRoutingResponseElementRatePropertiesLimitType;
+  window: number;
+}
+export type GetDynamicRoutingResponseElementRateType = "rate";
+export interface GetDynamicRoutingResponseElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: GetDynamicRoutingResponseElementRateProperties;
+  type: GetDynamicRoutingResponseElementRateType;
+}
+export type GetDynamicRoutingResponseElementModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingResponseElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingResponseElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type GetDynamicRoutingResponseElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type GetDynamicRoutingResponseElementModelType = "model";
+export interface GetDynamicRoutingResponseElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: GetDynamicRoutingResponseElementModelType;
+}
+export type GetDynamicRoutingResponseElementEndOutputs = { [key: string]: unknown | undefined };
+export type GetDynamicRoutingResponseElementEndType = "end";
+export interface GetDynamicRoutingResponseElementEnd {
+  id: string;
+  outputs: GetDynamicRoutingResponseElementEndOutputs;
+  type: GetDynamicRoutingResponseElementEndType;
+}
+export type GetDynamicRoutingResponseElement =
+  | GetDynamicRoutingResponseElementStart
+  | GetDynamicRoutingResponseElementConditional
+  | GetDynamicRoutingResponseElementPercentage
+  | GetDynamicRoutingResponseElementRate
+  | GetDynamicRoutingResponseElementModel
+  | GetDynamicRoutingResponseElementEnd;
+export type GetDynamicRoutingResponseElements = Array<GetDynamicRoutingResponseElement>;
+export type GetDynamicRoutingResponseVersionActive = "true" | "false";
+export interface GetDynamicRoutingResponseVersion {
+  active: GetDynamicRoutingResponseVersionActive;
+  createdAt: string;
+  data: CreateDynamicRoutingRequestElements;
+  isValid?: boolean | null | undefined;
+  versionId: string;
+}
+export interface GetDynamicRoutingResponse {
+  createdAt: string;
+  deployment: CreateDynamicRoutingResponseDeployment;
+  elements: GetDynamicRoutingResponseElements;
+  gatewayId: string;
+  id: string;
+  modifiedAt: string;
+  name: string;
+  version: GetDynamicRoutingResponseVersion;
+}
+export interface GetDynamicRoutingVersionRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+  versionId: string;
+}
+export type GetDynamicRoutingVersionResponseActive = "true" | "false";
+export type GetDynamicRoutingVersionResponseElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingVersionResponseElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type GetDynamicRoutingVersionResponseElementStartType = "start";
+export interface GetDynamicRoutingVersionResponseElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: GetDynamicRoutingVersionResponseElementStartType;
+}
+export type GetDynamicRoutingVersionResponseConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingVersionResponseConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingVersionResponseElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type GetDynamicRoutingVersionResponseElementConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type GetDynamicRoutingVersionResponseElementConditionalType = "conditional";
+export interface GetDynamicRoutingVersionResponseElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: GetDynamicRoutingVersionResponseElementConditionalType;
+}
+export type GetDynamicRoutingVersionResponseElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type GetDynamicRoutingVersionResponseElementPercentageType = "percentage";
+export interface GetDynamicRoutingVersionResponseElementPercentage {
+  id: string;
+  outputs: GetDynamicRoutingVersionResponseElementPercentageOutputs;
+  type: GetDynamicRoutingVersionResponseElementPercentageType;
+}
+export type GetDynamicRoutingVersionResponseElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingVersionResponseElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingVersionResponseElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type GetDynamicRoutingVersionResponseRatePropertiesLimitType = "count" | "cost";
+export interface GetDynamicRoutingVersionResponseElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: GetDynamicRoutingVersionResponseRatePropertiesLimitType;
+  window: number;
+}
+export type GetDynamicRoutingVersionResponseElementRateType = "rate";
+export interface GetDynamicRoutingVersionResponseElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: GetDynamicRoutingVersionResponseElementRateProperties;
+  type: GetDynamicRoutingVersionResponseElementRateType;
+}
+export type GetDynamicRoutingVersionResponseElementModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingVersionResponseElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type GetDynamicRoutingVersionResponseElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type GetDynamicRoutingVersionResponseElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type GetDynamicRoutingVersionResponseElementModelType = "model";
+export interface GetDynamicRoutingVersionResponseElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: GetDynamicRoutingVersionResponseElementModelType;
+}
+export type GetDynamicRoutingVersionResponseElementEndOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type GetDynamicRoutingVersionResponseElementEndType = "end";
+export interface GetDynamicRoutingVersionResponseElementEnd {
+  id: string;
+  outputs: GetDynamicRoutingVersionResponseElementEndOutputs;
+  type: GetDynamicRoutingVersionResponseElementEndType;
+}
+export type GetDynamicRoutingVersionResponseElement =
+  | GetDynamicRoutingVersionResponseElementStart
+  | GetDynamicRoutingVersionResponseElementConditional
+  | GetDynamicRoutingVersionResponseElementPercentage
+  | GetDynamicRoutingVersionResponseElementRate
+  | GetDynamicRoutingVersionResponseElementModel
+  | GetDynamicRoutingVersionResponseElementEnd;
+export type GetDynamicRoutingVersionResponseElements =
+  Array<GetDynamicRoutingVersionResponseElement>;
+export interface GetDynamicRoutingVersionResponse {
+  active: GetDynamicRoutingVersionResponseActive;
+  createdAt: string;
+  data: CreateDynamicRoutingRequestElements;
+  elements: GetDynamicRoutingVersionResponseElements;
+  gatewayId: string;
+  id: string;
+  isValid?: boolean | null | undefined;
+  modifiedAt: string;
+  name: string;
+  versionId: string;
+}
+export interface GetGatewayUrlRequest {
+  accountId: string;
+  /** Unique identifier of the AI Gateway within the account. */
+  gatewayId: string;
+  provider: string;
+}
+export type GetGatewayUrlResponse = string;
+export interface GetModelAliasRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+}
+export type GetModelAliasResponseModelProviders = Array<string>;
+export interface GetModelAliasResponseModel {
+  model: string;
+  providers?: GetModelAliasResponseModelProviders | null | undefined;
+}
+export type GetModelAliasResponseModels = Array<GetModelAliasResponseModel>;
+export type GetModelAliasResponseRoutingAlgorithm = "preferred" | "smart";
+export type GetModelAliasResponseRoutingMode = "cost" | "best";
+export interface GetModelAliasResponseRouting {
+  algorithm?: GetModelAliasResponseRoutingAlgorithm | null | undefined;
+  mode?: GetModelAliasResponseRoutingMode | null | undefined;
+}
+export interface GetModelAliasResponse {
+  createdAt: number;
+  gatewayId: string;
+  id: string;
+  models: GetModelAliasResponseModels;
+  name: string;
+  routing?: GetModelAliasResponseRouting | null | undefined;
+  updatedAt: number;
+}
+export interface GetPolicyRequest {
+  /** The account ID. */
+  accountId: string;
+  /** The gateway ID. */
+  gatewayId: string;
+  /** The policy ID. */
+  id: string;
+}
+/** Allow matching requests with no limit. */
+export type GetPolicyResponseActionNoLimitType = "no-limit";
+export interface GetPolicyResponseActionNoLimit {
+  /** Allow matching requests with no limit. */
+  type: GetPolicyResponseActionNoLimitType;
+}
+/** Block matching requests. */
+export type GetPolicyResponseActionBlockType = "block";
+export interface GetPolicyResponseActionBlock {
+  /** When true, block requests that do not match `resource` instead. */
+  except?: boolean | null | undefined;
+  /** Block matching requests. */
+  type: GetPolicyResponseActionBlockType;
+}
+export type GetPolicyResponseActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
+/** Up to 5 alerts. Only for `named-interval`. */
+export type GetPolicyResponseActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
+/** A UTC calendar period. Required for `named-interval`, and only for it. */
+export type GetPolicyResponseActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
+/** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+export type GetPolicyResponseActionLimitTechnique = "fixed" | "sliding" | "named-interval";
+/** Limit spend over a time window or a calendar period. */
+export type GetPolicyResponseActionLimitType = "limit";
+export interface GetPolicyResponseActionLimit {
+  /** Up to 5 alerts. Only for `named-interval`. */
+  alerts?: GetPolicyResponseActionLimitAlerts | null | undefined;
+  /** The spend limit in USD. */
+  amount: number;
+  /** A UTC calendar period. Required for `named-interval`, and only for it. */
+  period?: GetPolicyResponseActionLimitPeriod | null | undefined;
+  /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+  technique: GetPolicyResponseActionLimitTechnique;
+  /** Limit spend over a time window or a calendar period. */
+  type: GetPolicyResponseActionLimitType;
+  /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
+  window?: number | null | undefined;
+}
+/** What the policy does to matching requests. */
+export type GetPolicyResponseAction =
+  | GetPolicyResponseActionNoLimit
+  | GetPolicyResponseActionBlock
+  | GetPolicyResponseActionLimit;
+/** The models to match. Omit to match every model. */
+export type GetPolicyResponseResourceModels = Array<string>;
+/** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+export type GetPolicyResponseResourceProviders = Array<string>;
+/** The requests the policy applies to. Omit both fields to match every request. */
+export interface GetPolicyResponseResource {
+  /** The models to match. Omit to match every model. */
+  models?: GetPolicyResponseResourceModels | null | undefined;
+  /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+  providers?: GetPolicyResponseResourceProviders | null | undefined;
+}
+export interface GetPolicyResponse {
+  /** What the policy does to matching requests. */
+  action: GetPolicyResponseAction;
+  /** Who the policy applies to: a template whose `{...}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit. */
+  actor: string;
+  /** A CEL expression over `cf` and `metadata`; the policy applies when it is true. */
+  condition: string;
+  /** When the policy was created. */
+  createdAt: string;
+  /** Whether the policy applies to requests. */
+  enabled: boolean;
+  /** The policy ID. */
+  id: string;
+  /** When the policy was last changed. */
+  modifiedAt: string;
+  /** A label for the policy. */
+  name: string;
+  /** The requests the policy applies to. Omit both fields to match every request. */
+  resource: GetPolicyResponseResource;
+}
 export interface GetPolicyDraftRequest {
   /** The account ID. */
   accountId: string;
@@ -412,59 +1779,59 @@ export interface GetPolicyDraftRequest {
   id: string;
 }
 /** Allow matching requests with no limit. */
-export type GetPolicyDraftResponseActionCase0Type = "no-limit";
-export interface GetPolicyDraftResponseActionCase0 {
+export type GetPolicyDraftResponseActionNoLimitType = "no-limit";
+export interface GetPolicyDraftResponseActionNoLimit {
   /** Allow matching requests with no limit. */
-  type: GetPolicyDraftResponseActionCase0Type;
+  type: GetPolicyDraftResponseActionNoLimitType;
 }
 /** Block matching requests. */
-export type GetPolicyDraftResponseActionCase1Type = "block";
-export interface GetPolicyDraftResponseActionCase1 {
+export type GetPolicyDraftResponseActionBlockType = "block";
+export interface GetPolicyDraftResponseActionBlock {
   /** When true, block requests that do not match `resource` instead. */
   except?: boolean | null | undefined;
   /** Block matching requests. */
-  type: GetPolicyDraftResponseActionCase1Type;
+  type: GetPolicyDraftResponseActionBlockType;
 }
-export type GetPolicyDraftResponseActionCase2AlertsItem =
-  CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem;
+export type GetPolicyDraftResponseActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
 /** Up to 5 alerts. Only for `named-interval`. */
-export type GetPolicyDraftResponseActionCase2AlertsList =
-  Array<CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem>;
+export type GetPolicyDraftResponseActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
 /** A UTC calendar period. Required for `named-interval`, and only for it. */
-export type GetPolicyDraftResponseActionCase2Period = "monthly" | "weekly" | "daily" | "hourly";
+export type GetPolicyDraftResponseActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
 /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-export type GetPolicyDraftResponseActionCase2Technique = "fixed" | "sliding" | "named-interval";
+export type GetPolicyDraftResponseActionLimitTechnique = "fixed" | "sliding" | "named-interval";
 /** Limit spend over a time window or a calendar period. */
-export type GetPolicyDraftResponseActionCase2Type = "limit";
-export interface GetPolicyDraftResponseActionCase2 {
+export type GetPolicyDraftResponseActionLimitType = "limit";
+export interface GetPolicyDraftResponseActionLimit {
   /** Up to 5 alerts. Only for `named-interval`. */
-  alerts?: GetPolicyDraftResponseActionCase2AlertsList | null | undefined;
+  alerts?: GetPolicyDraftResponseActionLimitAlerts | null | undefined;
   /** The spend limit in USD. */
   amount: number;
   /** A UTC calendar period. Required for `named-interval`, and only for it. */
-  period?: GetPolicyDraftResponseActionCase2Period | null | undefined;
+  period?: GetPolicyDraftResponseActionLimitPeriod | null | undefined;
   /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-  technique: GetPolicyDraftResponseActionCase2Technique;
+  technique: GetPolicyDraftResponseActionLimitTechnique;
   /** Limit spend over a time window or a calendar period. */
-  type: GetPolicyDraftResponseActionCase2Type;
+  type: GetPolicyDraftResponseActionLimitType;
   /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
   window?: number | null | undefined;
 }
 /** What the policy does to matching requests. */
 export type GetPolicyDraftResponseAction =
-  | GetPolicyDraftResponseActionCase0
-  | GetPolicyDraftResponseActionCase1
-  | GetPolicyDraftResponseActionCase2;
+  | GetPolicyDraftResponseActionNoLimit
+  | GetPolicyDraftResponseActionBlock
+  | GetPolicyDraftResponseActionLimit;
 /** The models to match. Omit to match every model. */
-export type GetPolicyDraftResponseResourceModelsList = Array<string>;
+export type GetPolicyDraftResponseResourceModels = Array<string>;
 /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-export type GetPolicyDraftResponseResourceProvidersList = Array<string>;
+export type GetPolicyDraftResponseResourceProviders = Array<string>;
 /** The requests the policy applies to. Omit both fields to match every request. */
 export interface GetPolicyDraftResponseResource {
   /** The models to match. Omit to match every model. */
-  models?: GetPolicyDraftResponseResourceModelsList | null | undefined;
+  models?: GetPolicyDraftResponseResourceModels | null | undefined;
   /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-  providers?: GetPolicyDraftResponseResourceProvidersList | null | undefined;
+  providers?: GetPolicyDraftResponseResourceProviders | null | undefined;
 }
 export interface GetPolicyDraftResponse {
   /** What the policy does to matching requests. */
@@ -486,81 +1853,334 @@ export interface GetPolicyDraftResponse {
   /** The requests the policy applies to. Omit both fields to match every request. */
   resource: GetPolicyDraftResponseResource;
 }
-export interface ListPolicyDraftsRequest {
+export interface GetPolicyUsageRequest {
+  /** The account ID. */
+  accountId: string;
+  /** The gateway ID. */
+  gatewayId: string;
+  /** The policy ID. */
+  id: string;
+  /** The start of the range. The operation describes the default. */
+  start?: string | undefined;
+  /** The end of the range. Defaults to now. */
+  end?: string | undefined;
+}
+export interface GetPolicyUsageResponseUsageByDimensionValueItem {
+  /** The spend in USD for this value. */
+  cost: number;
+  /** The requests matched for this value. */
+  requests: number;
+  /** A value of the actor's dimension. */
+  value: string;
+}
+export type GetPolicyUsageResponseUsageByDimensionValue =
+  Array<GetPolicyUsageResponseUsageByDimensionValueItem>;
+/** Usage per value, keyed by each dimension in the policy's actor. */
+export type GetPolicyUsageResponseUsageByDimension = {
+  [key: string]: GetPolicyUsageResponseUsageByDimensionValue | undefined;
+};
+export interface GetPolicyUsageResponse {
+  /** The end of the range used. */
+  end: string;
+  /** The start of the range used. */
+  start: string;
+  /** The total spend in USD. */
+  totalCost: number;
+  /** The total requests matched. */
+  totalRequests: number;
+  /** Usage per value, keyed by each dimension in the policy's actor. */
+  usageByDimension: GetPolicyUsageResponseUsageByDimension;
+}
+export interface ListDynamicRoutingRequest {
+  accountId: string;
+  gatewayId: string;
+  /** Page number */
+  page?: number | undefined;
+  /** Number of routes per page */
+  perPage?: number | undefined;
+}
+export type ListDynamicRoutingResponseDataRouteDeployment = CreateDynamicRoutingResponseDeployment;
+export type ListDynamicRoutingResponseDataRouteElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type ListDynamicRoutingResponseDataRouteElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type ListDynamicRoutingResponseDataRouteElementStartType = "start";
+export interface ListDynamicRoutingResponseDataRouteElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: ListDynamicRoutingResponseDataRouteElementStartType;
+}
+export type ListDynamicRoutingResponseElementConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type ListDynamicRoutingResponseRouteElementConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type ListDynamicRoutingResponseDataRouteElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type ListDynamicRoutingResponseRouteElementConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type ListDynamicRoutingResponseDataRouteElementConditionalType = "conditional";
+export interface ListDynamicRoutingResponseDataRouteElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: ListDynamicRoutingResponseDataRouteElementConditionalType;
+}
+export type ListDynamicRoutingResponseDataRouteElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type ListDynamicRoutingResponseDataRouteElementPercentageType = "percentage";
+export interface ListDynamicRoutingResponseDataRouteElementPercentage {
+  id: string;
+  outputs: ListDynamicRoutingResponseDataRouteElementPercentageOutputs;
+  type: ListDynamicRoutingResponseDataRouteElementPercentageType;
+}
+export type ListDynamicRoutingResponseRouteElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type ListDynamicRoutingResponseDataRouteElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type ListDynamicRoutingResponseDataRouteElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type ListDynamicRoutingResponseElementRatePropertiesLimitType = "count" | "cost";
+export interface ListDynamicRoutingResponseDataRouteElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: ListDynamicRoutingResponseElementRatePropertiesLimitType;
+  window: number;
+}
+export type ListDynamicRoutingResponseDataRouteElementRateType = "rate";
+export interface ListDynamicRoutingResponseDataRouteElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: ListDynamicRoutingResponseDataRouteElementRateProperties;
+  type: ListDynamicRoutingResponseDataRouteElementRateType;
+}
+export type ListDynamicRoutingResponseRouteElementModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type ListDynamicRoutingResponseRouteElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type ListDynamicRoutingResponseDataRouteElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type ListDynamicRoutingResponseDataRouteElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type ListDynamicRoutingResponseDataRouteElementModelType = "model";
+export interface ListDynamicRoutingResponseDataRouteElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: ListDynamicRoutingResponseDataRouteElementModelType;
+}
+export type ListDynamicRoutingResponseDataRouteElementEndOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type ListDynamicRoutingResponseDataRouteElementEndType = "end";
+export interface ListDynamicRoutingResponseDataRouteElementEnd {
+  id: string;
+  outputs: ListDynamicRoutingResponseDataRouteElementEndOutputs;
+  type: ListDynamicRoutingResponseDataRouteElementEndType;
+}
+export type ListDynamicRoutingResponseDataRouteElement =
+  | ListDynamicRoutingResponseDataRouteElementStart
+  | ListDynamicRoutingResponseDataRouteElementConditional
+  | ListDynamicRoutingResponseDataRouteElementPercentage
+  | ListDynamicRoutingResponseDataRouteElementRate
+  | ListDynamicRoutingResponseDataRouteElementModel
+  | ListDynamicRoutingResponseDataRouteElementEnd;
+export type ListDynamicRoutingResponseDataRouteElements =
+  Array<ListDynamicRoutingResponseDataRouteElement>;
+export type ListDynamicRoutingResponseDataRouteVersionActive = "true" | "false";
+export interface ListDynamicRoutingResponseDataRouteVersion {
+  active: ListDynamicRoutingResponseDataRouteVersionActive;
+  createdAt: string;
+  data: CreateDynamicRoutingRequestElements;
+  isValid?: boolean | null | undefined;
+  versionId: string;
+}
+export interface ListDynamicRoutingResponseDataRoute {
+  accountTag: string;
+  createdAt: string;
+  deployment: CreateDynamicRoutingResponseDeployment;
+  elements: ListDynamicRoutingResponseDataRouteElements;
+  gatewayId: string;
+  id: string;
+  modifiedAt: string;
+  name: string;
+  version: ListDynamicRoutingResponseDataRouteVersion;
+}
+export type ListDynamicRoutingResponseDataRoutes = Array<ListDynamicRoutingResponseDataRoute>;
+export interface ListDynamicRoutingResponseData {
+  orderBy: string;
+  orderByDirection: string;
+  page: number;
+  perPage: number;
+  routes: ListDynamicRoutingResponseDataRoutes;
+}
+export interface ListDynamicRoutingResponse {
+  data: ListDynamicRoutingResponseData;
+  success: boolean;
+}
+export interface ListDynamicRoutingDeploymentsRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+  /** Page number */
+  page?: number | undefined;
+  /** Number of deployments per page */
+  perPage?: number | undefined;
+}
+export type ListDynamicRoutingDeploymentsResponseDataDeployment =
+  CreateDynamicRoutingResponseDeployment;
+export type ListDynamicRoutingDeploymentsResponseDataDeployments =
+  Array<CreateDynamicRoutingResponseDeployment>;
+export interface ListDynamicRoutingDeploymentsResponseData {
+  deployments: ListDynamicRoutingDeploymentsResponseDataDeployments;
+  orderBy: string;
+  orderByDirection: string;
+  page: number;
+  perPage: number;
+}
+export interface ListDynamicRoutingDeploymentsResponse {
+  data: ListDynamicRoutingDeploymentsResponseData;
+  success: boolean;
+}
+export interface ListDynamicRoutingVersionsRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+  /** Page number */
+  page?: number | undefined;
+  /** Number of versions per page */
+  perPage?: number | undefined;
+}
+export type ListDynamicRoutingVersionsResponseDataVersionActive = "true" | "false";
+export interface ListDynamicRoutingVersionsResponseDataVersion {
+  active: ListDynamicRoutingVersionsResponseDataVersionActive;
+  createdAt: string;
+  data: CreateDynamicRoutingRequestElements;
+  isValid?: boolean | null | undefined;
+  versionId: string;
+}
+export type ListDynamicRoutingVersionsResponseDataVersions =
+  Array<ListDynamicRoutingVersionsResponseDataVersion>;
+export interface ListDynamicRoutingVersionsResponseData {
+  orderBy: string;
+  orderByDirection: string;
+  page: number;
+  perPage: number;
+  versions: ListDynamicRoutingVersionsResponseDataVersions;
+}
+export interface ListDynamicRoutingVersionsResponse {
+  data: ListDynamicRoutingVersionsResponseData;
+  success: boolean;
+}
+export interface ListModelAliasesRequest {
+  accountId: string;
+  gatewayId: string;
+  page?: number | undefined;
+  perPage?: number | undefined;
+}
+export type ListModelAliasesResponseResultItemModelProviders = Array<string>;
+export interface ListModelAliasesResponseResultItemModel {
+  model: string;
+  providers?: ListModelAliasesResponseResultItemModelProviders | null | undefined;
+}
+export type ListModelAliasesResponseResultItemModels =
+  Array<ListModelAliasesResponseResultItemModel>;
+export type ListModelAliasesResponseResultItemRoutingAlgorithm = "preferred" | "smart";
+export type ListModelAliasesResponseResultItemRoutingMode = "cost" | "best";
+export interface ListModelAliasesResponseResultItemRouting {
+  algorithm?: ListModelAliasesResponseResultItemRoutingAlgorithm | null | undefined;
+  mode?: ListModelAliasesResponseResultItemRoutingMode | null | undefined;
+}
+export interface ListModelAliasesResponseResultItem {
+  createdAt: number;
+  gatewayId: string;
+  id: string;
+  models: ListModelAliasesResponseResultItemModels;
+  name: string;
+  routing?: ListModelAliasesResponseResultItemRouting | null | undefined;
+  updatedAt: number;
+}
+export type ListModelAliasesResponseResult = Array<ListModelAliasesResponseResultItem>;
+export interface ListModelAliasesResponse {
+  result: ListModelAliasesResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListPoliciesRequest {
   /** The account ID. */
   accountId: string;
   /** The gateway ID. */
   gatewayId: string;
   /** The page to return, from 1. */
   page?: number | undefined;
-  /** How many drafts to return per page. */
+  /** How many policies to return per page. */
   perPage?: number | undefined;
 }
 /** Allow matching requests with no limit. */
-export type ListPolicyDraftsResponseBodyItemActionCase0Type = "no-limit";
-export interface ListPolicyDraftsResponseBodyItemActionCase0 {
+export type ListPoliciesResponseResultItemActionNoLimitType = "no-limit";
+export interface ListPoliciesResponseResultItemActionNoLimit {
   /** Allow matching requests with no limit. */
-  type: ListPolicyDraftsResponseBodyItemActionCase0Type;
+  type: ListPoliciesResponseResultItemActionNoLimitType;
 }
 /** Block matching requests. */
-export type ListPolicyDraftsResponseBodyItemActionCase1Type = "block";
-export interface ListPolicyDraftsResponseBodyItemActionCase1 {
+export type ListPoliciesResponseResultItemActionBlockType = "block";
+export interface ListPoliciesResponseResultItemActionBlock {
   /** When true, block requests that do not match `resource` instead. */
   except?: boolean | null | undefined;
   /** Block matching requests. */
-  type: ListPolicyDraftsResponseBodyItemActionCase1Type;
+  type: ListPoliciesResponseResultItemActionBlockType;
 }
-export type ListPolicyDraftsResponseBodyItemActionCase2AlertsItem =
-  CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem;
+export type ListPoliciesResponseResultItemActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
 /** Up to 5 alerts. Only for `named-interval`. */
-export type ListPolicyDraftsResponseBodyItemActionCase2AlertsList =
-  Array<CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem>;
+export type ListPoliciesResponseResultItemActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
 /** A UTC calendar period. Required for `named-interval`, and only for it. */
-export type ListPolicyDraftsResponseBodyItemActionCase2Period =
+export type ListPoliciesResponseResultItemActionLimitPeriod =
   | "monthly"
   | "weekly"
   | "daily"
   | "hourly";
 /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-export type ListPolicyDraftsResponseBodyItemActionCase2Technique =
+export type ListPoliciesResponseResultItemActionLimitTechnique =
   | "fixed"
   | "sliding"
   | "named-interval";
 /** Limit spend over a time window or a calendar period. */
-export type ListPolicyDraftsResponseBodyItemActionCase2Type = "limit";
-export interface ListPolicyDraftsResponseBodyItemActionCase2 {
+export type ListPoliciesResponseResultItemActionLimitType = "limit";
+export interface ListPoliciesResponseResultItemActionLimit {
   /** Up to 5 alerts. Only for `named-interval`. */
-  alerts?: ListPolicyDraftsResponseBodyItemActionCase2AlertsList | null | undefined;
+  alerts?: ListPoliciesResponseResultItemActionLimitAlerts | null | undefined;
   /** The spend limit in USD. */
   amount: number;
   /** A UTC calendar period. Required for `named-interval`, and only for it. */
-  period?: ListPolicyDraftsResponseBodyItemActionCase2Period | null | undefined;
+  period?: ListPoliciesResponseResultItemActionLimitPeriod | null | undefined;
   /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-  technique: ListPolicyDraftsResponseBodyItemActionCase2Technique;
+  technique: ListPoliciesResponseResultItemActionLimitTechnique;
   /** Limit spend over a time window or a calendar period. */
-  type: ListPolicyDraftsResponseBodyItemActionCase2Type;
+  type: ListPoliciesResponseResultItemActionLimitType;
   /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
   window?: number | null | undefined;
 }
 /** What the policy does to matching requests. */
-export type ListPolicyDraftsResponseBodyItemAction =
-  | ListPolicyDraftsResponseBodyItemActionCase0
-  | ListPolicyDraftsResponseBodyItemActionCase1
-  | ListPolicyDraftsResponseBodyItemActionCase2;
+export type ListPoliciesResponseResultItemAction =
+  | ListPoliciesResponseResultItemActionNoLimit
+  | ListPoliciesResponseResultItemActionBlock
+  | ListPoliciesResponseResultItemActionLimit;
 /** The models to match. Omit to match every model. */
-export type ListPolicyDraftsResponseBodyItemResourceModelsList = Array<string>;
+export type ListPoliciesResponseResultItemResourceModels = Array<string>;
 /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-export type ListPolicyDraftsResponseBodyItemResourceProvidersList = Array<string>;
+export type ListPoliciesResponseResultItemResourceProviders = Array<string>;
 /** The requests the policy applies to. Omit both fields to match every request. */
-export interface ListPolicyDraftsResponseBodyItemResource {
+export interface ListPoliciesResponseResultItemResource {
   /** The models to match. Omit to match every model. */
-  models?: ListPolicyDraftsResponseBodyItemResourceModelsList | null | undefined;
+  models?: ListPoliciesResponseResultItemResourceModels | null | undefined;
   /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-  providers?: ListPolicyDraftsResponseBodyItemResourceProvidersList | null | undefined;
+  providers?: ListPoliciesResponseResultItemResourceProviders | null | undefined;
 }
-export interface ListPolicyDraftsResponseBodyItem {
+export interface ListPoliciesResponseResultItem {
   /** What the policy does to matching requests. */
-  action: ListPolicyDraftsResponseBodyItemAction;
+  action: ListPoliciesResponseResultItemAction;
   /** Who the policy applies to: a template whose `{...}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit. */
   actor: string;
   /** A CEL expression over `cf` and `metadata`; the policy applies when it is true. */
@@ -576,82 +2196,181 @@ export interface ListPolicyDraftsResponseBodyItem {
   /** A label for the policy. */
   name: string;
   /** The requests the policy applies to. Omit both fields to match every request. */
-  resource: ListPolicyDraftsResponseBodyItemResource;
+  resource: ListPoliciesResponseResultItemResource;
+}
+/** The policies. */
+export type ListPoliciesResponseResult = Array<ListPoliciesResponseResultItem>;
+export interface ListPoliciesResponse {
+  result: ListPoliciesResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListPolicyDraftsRequest {
+  /** The account ID. */
+  accountId: string;
+  /** The gateway ID. */
+  gatewayId: string;
+  /** The page to return, from 1. */
+  page?: number | undefined;
+  /** How many drafts to return per page. */
+  perPage?: number | undefined;
+}
+/** Allow matching requests with no limit. */
+export type ListPolicyDraftsResponseResultItemActionNoLimitType = "no-limit";
+export interface ListPolicyDraftsResponseResultItemActionNoLimit {
+  /** Allow matching requests with no limit. */
+  type: ListPolicyDraftsResponseResultItemActionNoLimitType;
+}
+/** Block matching requests. */
+export type ListPolicyDraftsResponseResultItemActionBlockType = "block";
+export interface ListPolicyDraftsResponseResultItemActionBlock {
+  /** When true, block requests that do not match `resource` instead. */
+  except?: boolean | null | undefined;
+  /** Block matching requests. */
+  type: ListPolicyDraftsResponseResultItemActionBlockType;
+}
+export type ListPolicyDraftsResponseResultItemActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
+/** Up to 5 alerts. Only for `named-interval`. */
+export type ListPolicyDraftsResponseResultItemActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
+/** A UTC calendar period. Required for `named-interval`, and only for it. */
+export type ListPolicyDraftsResponseResultItemActionLimitPeriod =
+  | "monthly"
+  | "weekly"
+  | "daily"
+  | "hourly";
+/** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+export type ListPolicyDraftsResponseResultItemActionLimitTechnique =
+  | "fixed"
+  | "sliding"
+  | "named-interval";
+/** Limit spend over a time window or a calendar period. */
+export type ListPolicyDraftsResponseResultItemActionLimitType = "limit";
+export interface ListPolicyDraftsResponseResultItemActionLimit {
+  /** Up to 5 alerts. Only for `named-interval`. */
+  alerts?: ListPolicyDraftsResponseResultItemActionLimitAlerts | null | undefined;
+  /** The spend limit in USD. */
+  amount: number;
+  /** A UTC calendar period. Required for `named-interval`, and only for it. */
+  period?: ListPolicyDraftsResponseResultItemActionLimitPeriod | null | undefined;
+  /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
+  technique: ListPolicyDraftsResponseResultItemActionLimitTechnique;
+  /** Limit spend over a time window or a calendar period. */
+  type: ListPolicyDraftsResponseResultItemActionLimitType;
+  /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
+  window?: number | null | undefined;
+}
+/** What the policy does to matching requests. */
+export type ListPolicyDraftsResponseResultItemAction =
+  | ListPolicyDraftsResponseResultItemActionNoLimit
+  | ListPolicyDraftsResponseResultItemActionBlock
+  | ListPolicyDraftsResponseResultItemActionLimit;
+/** The models to match. Omit to match every model. */
+export type ListPolicyDraftsResponseResultItemResourceModels = Array<string>;
+/** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+export type ListPolicyDraftsResponseResultItemResourceProviders = Array<string>;
+/** The requests the policy applies to. Omit both fields to match every request. */
+export interface ListPolicyDraftsResponseResultItemResource {
+  /** The models to match. Omit to match every model. */
+  models?: ListPolicyDraftsResponseResultItemResourceModels | null | undefined;
+  /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
+  providers?: ListPolicyDraftsResponseResultItemResourceProviders | null | undefined;
+}
+export interface ListPolicyDraftsResponseResultItem {
+  /** What the policy does to matching requests. */
+  action: ListPolicyDraftsResponseResultItemAction;
+  /** Who the policy applies to: a template whose `{...}` parts are CEL, such as `{cf.user.email}`. Each value gets its own spend limit. */
+  actor: string;
+  /** A CEL expression over `cf` and `metadata`; the policy applies when it is true. */
+  condition: string;
+  /** When the policy was created. */
+  createdAt: string;
+  /** Whether the policy applies to requests. */
+  enabled: boolean;
+  /** The policy ID. */
+  id: string;
+  /** When the policy was last changed. */
+  modifiedAt: string;
+  /** A label for the policy. */
+  name: string;
+  /** The requests the policy applies to. Omit both fields to match every request. */
+  resource: ListPolicyDraftsResponseResultItemResource;
 }
 /** The drafts. */
-export type ListPolicyDraftsResponseBodyList = Array<ListPolicyDraftsResponseBodyItem>;
+export type ListPolicyDraftsResponseResult = Array<ListPolicyDraftsResponseResultItem>;
 export interface ListPolicyDraftsResponse {
-  result: ListPolicyDraftsResponseBodyList;
+  result: ListPolicyDraftsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** Drafts to apply over the live policies, as committing them would. Leave out to test only the live policies. */
-export type PoliciesSimulateRequestDraftIdsList = Array<string>;
-export type PoliciesSimulateRequestIdentityCfCustomValueCase3List = Array<string>;
-export type PoliciesSimulateRequestIdentityCfCustomValue =
+export type SimulatePolicyRequestDraftIds = Array<string>;
+export type SimulatePolicyRequestIdentityCfCustomValueList = Array<string>;
+export type SimulatePolicyRequestIdentityCfCustomValue =
   | string
   | number
   | boolean
-  | PoliciesSimulateRequestIdentityCfCustomValueCase3List;
+  | SimulatePolicyRequestIdentityCfCustomValueList;
 /** Custom claims of the Access JWT, read as `cf.custom`. Values are strings, numbers, booleans or lists of strings. */
-export type PoliciesSimulateRequestIdentityCfCustomMap = {
-  [key: string]: PoliciesSimulateRequestIdentityCfCustomValue | undefined;
+export type SimulatePolicyRequestIdentityCfCustom = {
+  [key: string]: SimulatePolicyRequestIdentityCfCustomValue | undefined;
 };
 /** The user's identity provider groups. The gateway lists both each group's name and its ID, so pass the ones your policies name. */
-export type PoliciesSimulateRequestIdentityCfUserGroupsList = Array<string>;
+export type SimulatePolicyRequestIdentityCfUserGroups = Array<string>;
 /** The Cloudflare Access user, read as `cf.user`. */
-export interface PoliciesSimulateRequestIdentityCfUser {
+export interface SimulatePolicyRequestIdentityCfUser {
   /** The user's email. Empty for a service token, and by default. */
   email?: string | undefined;
   /** The user's identity provider groups. The gateway lists both each group's name and its ID, so pass the ones your policies name. */
-  groups?: PoliciesSimulateRequestIdentityCfUserGroupsList | undefined;
+  groups?: SimulatePolicyRequestIdentityCfUserGroups | undefined;
   /** The Access user ID, the `sub` claim of the Access JWT. */
   id: string;
 }
 /** Identity that Cloudflare sets, read as `cf`. */
-export interface PoliciesSimulateRequestIdentityCf {
+export interface SimulatePolicyRequestIdentityCf {
   /** The common name of an Access service token, read as `cf.common_name`. */
   commonName?: string | undefined;
   /** The two-letter country code of the request, read as `cf.country`. */
   country?: string | undefined;
   /** Custom claims of the Access JWT, read as `cf.custom`. Values are strings, numbers, booleans or lists of strings. */
-  custom?: PoliciesSimulateRequestIdentityCfCustomMap | undefined;
+  custom?: SimulatePolicyRequestIdentityCfCustom | undefined;
   /** The Worker that called the AI binding, read as `cf.script_name`. Set only for requests from a Worker. */
   scriptName?: string | undefined;
   /** The Cloudflare Access user, read as `cf.user`. */
-  user?: PoliciesSimulateRequestIdentityCfUser | undefined;
+  user?: SimulatePolicyRequestIdentityCfUser | undefined;
 }
-export type PoliciesSimulateRequestIdentityMetadataValue = string | number | boolean;
+export type SimulatePolicyRequestIdentityMetadataValue = string | number | boolean;
 /** The `cf-aig-metadata` header of the request, read as `metadata`. Values are strings, numbers or booleans. As at the gateway, keys that start with `cf.` are ignored, and only the first 10 keys count. */
-export type PoliciesSimulateRequestIdentityMetadataMap = {
-  [key: string]: PoliciesSimulateRequestIdentityMetadataValue | undefined;
+export type SimulatePolicyRequestIdentityMetadata = {
+  [key: string]: SimulatePolicyRequestIdentityMetadataValue | undefined;
 };
 /** Who sends the test request. Leave out what a real request would not carry. */
-export interface PoliciesSimulateRequestIdentity {
+export interface SimulatePolicyRequestIdentity {
   /** Identity that Cloudflare sets, read as `cf`. */
-  cf?: PoliciesSimulateRequestIdentityCf | undefined;
+  cf?: SimulatePolicyRequestIdentityCf | undefined;
   /** The `cf-aig-metadata` header of the request, read as `metadata`. Values are strings, numbers or booleans. As at the gateway, keys that start with `cf.` are ignored, and only the first 10 keys count. */
-  metadata?: PoliciesSimulateRequestIdentityMetadataMap | undefined;
+  metadata?: SimulatePolicyRequestIdentityMetadata | undefined;
 }
 /** Spend so far in USD, keyed by policy name, for each spend cap's budget. Budgets left out have spent nothing. Give policies unique names to set their spend apart. */
-export type PoliciesSimulateRequestSpentMap = { [key: string]: number | undefined };
-export interface PoliciesSimulateRequest {
+export type SimulatePolicyRequestSpent = { [key: string]: number | undefined };
+export interface SimulatePolicyRequest {
   /** The account ID. */
   accountId: string;
   /** The gateway ID. */
   gatewayId: string;
   /** Drafts to apply over the live policies, as committing them would. Leave out to test only the live policies. */
-  draftIds?: PoliciesSimulateRequestDraftIdsList | undefined;
+  draftIds?: SimulatePolicyRequestDraftIds | undefined;
   /** Who sends the test request. Leave out what a real request would not carry. */
-  identity: PoliciesSimulateRequestIdentity;
+  identity: SimulatePolicyRequestIdentity;
   /** The model the test request asks for, as its full ID with the provider, such as `openai/gpt-5.5`. Policies match this ID. The gateway works it out from each request, but simulate takes it as given, so don't pass a short name such as `gpt-5.5`. */
   model: string;
   /** The provider the test request goes to, such as `openai`. */
   provider: string;
   /** Spend so far in USD, keyed by policy name, for each spend cap's budget. Budgets left out have spent nothing. Give policies unique names to set their spend apart. */
-  spent?: PoliciesSimulateRequestSpentMap | undefined;
+  spent?: SimulatePolicyRequestSpent | undefined;
 }
-export interface PoliciesSimulateResponseBudgetsItem {
+export interface SimulatePolicyResponseBudget {
   /** Who the spend belongs to: each field of the actor with its value, such as `metadata.team:"eng"`. */
   actor: string;
   /** Whether this budget refuses the request. */
@@ -664,81 +2383,229 @@ export interface PoliciesSimulateResponseBudgetsItem {
   spent: number;
 }
 /** Each budget the request draws on. The request must be under the cap in all of them. */
-export type PoliciesSimulateResponseBudgetsList = Array<PoliciesSimulateResponseBudgetsItem>;
+export type SimulatePolicyResponseBudgets = Array<SimulatePolicyResponseBudget>;
 /** Why the request would be refused, when it would be. `blocked` is a block policy that matches, a block policy whose condition needs identity the request lacks, or no policy matching the request. */
-export type PoliciesSimulateResponseReason = "blocked" | "limit_exceeded";
-export interface PoliciesSimulateResponse {
+export type SimulatePolicyResponseReason = "blocked" | "limit_exceeded";
+export interface SimulatePolicyResponse {
   /** Whether the gateway would let the request through. */
   allowed: boolean;
   /** Each budget the request draws on. The request must be under the cap in all of them. */
-  budgets: PoliciesSimulateResponseBudgetsList;
+  budgets: SimulatePolicyResponseBudgets;
   /** Why the request would be refused, when it would be. `blocked` is a block policy that matches, a block policy whose condition needs identity the request lacks, or no policy matching the request. */
-  reason?: PoliciesSimulateResponseReason | null | undefined;
+  reason?: SimulatePolicyResponseReason | null | undefined;
 }
-export interface PolicyDraftsDeleteAllRequest {
-  /** The account ID. */
+export interface UpdateDynamicRoutingRequest {
   accountId: string;
-  /** The gateway ID. */
   gatewayId: string;
+  id: string;
+  name: string;
 }
-export interface PolicyDraftsDeleteAllResponse {
-  /** How many drafts were discarded. */
-  count: number;
+export type UpdateDynamicRoutingResponseRouteDeployment = CreateDynamicRoutingResponseDeployment;
+export type UpdateDynamicRoutingResponseRouteElementStartOutputsNext =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type UpdateDynamicRoutingResponseRouteElementStartOutputs =
+  CreateDynamicRoutingRequestElementStartOutputs;
+export type UpdateDynamicRoutingResponseRouteElementStartType = "start";
+export interface UpdateDynamicRoutingResponseRouteElementStart {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementStartOutputs;
+  type: UpdateDynamicRoutingResponseRouteElementStartType;
+}
+export type UpdateDynamicRoutingResponseElementConditionalOutputsFalse =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type UpdateDynamicRoutingResponseElementConditionalOutputsTrue =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type UpdateDynamicRoutingResponseRouteElementConditionalOutputs =
+  CreateDynamicRoutingRequestElementConditionalOutputs;
+export type UpdateDynamicRoutingResponseElementConditionalProperties =
+  CreateDynamicRoutingRequestElementConditionalProperties;
+export type UpdateDynamicRoutingResponseRouteElementConditionalType = "conditional";
+export interface UpdateDynamicRoutingResponseRouteElementConditional {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementConditionalOutputs;
+  properties: CreateDynamicRoutingRequestElementConditionalProperties;
+  type: UpdateDynamicRoutingResponseRouteElementConditionalType;
+}
+export type UpdateDynamicRoutingResponseRouteElementPercentageOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type UpdateDynamicRoutingResponseRouteElementPercentageType = "percentage";
+export interface UpdateDynamicRoutingResponseRouteElementPercentage {
+  id: string;
+  outputs: UpdateDynamicRoutingResponseRouteElementPercentageOutputs;
+  type: UpdateDynamicRoutingResponseRouteElementPercentageType;
+}
+export type UpdateDynamicRoutingResponseRouteElementRateOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type UpdateDynamicRoutingResponseRouteElementRateOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type UpdateDynamicRoutingResponseRouteElementRateOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type UpdateDynamicRoutingResponseElementRatePropertiesLimitType = "count" | "cost";
+export interface UpdateDynamicRoutingResponseRouteElementRateProperties {
+  key: string;
+  limit: number;
+  limitType: UpdateDynamicRoutingResponseElementRatePropertiesLimitType;
+  window: number;
+}
+export type UpdateDynamicRoutingResponseRouteElementRateType = "rate";
+export interface UpdateDynamicRoutingResponseRouteElementRate {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: UpdateDynamicRoutingResponseRouteElementRateProperties;
+  type: UpdateDynamicRoutingResponseRouteElementRateType;
+}
+export type UpdateDynamicRoutingResponseRouteElementModelOutputsFallback =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type UpdateDynamicRoutingResponseRouteElementModelOutputsSuccess =
+  CreateDynamicRoutingRequestElementStartOutputsNext;
+export type UpdateDynamicRoutingResponseRouteElementModelOutputs =
+  CreateDynamicRoutingRequestElementRateOutputs;
+export type UpdateDynamicRoutingResponseRouteElementModelProperties =
+  CreateDynamicRoutingRequestElementModelProperties;
+export type UpdateDynamicRoutingResponseRouteElementModelType = "model";
+export interface UpdateDynamicRoutingResponseRouteElementModel {
+  id: string;
+  outputs: CreateDynamicRoutingRequestElementRateOutputs;
+  properties: CreateDynamicRoutingRequestElementModelProperties;
+  type: UpdateDynamicRoutingResponseRouteElementModelType;
+}
+export type UpdateDynamicRoutingResponseRouteElementEndOutputs = {
+  [key: string]: unknown | undefined;
+};
+export type UpdateDynamicRoutingResponseRouteElementEndType = "end";
+export interface UpdateDynamicRoutingResponseRouteElementEnd {
+  id: string;
+  outputs: UpdateDynamicRoutingResponseRouteElementEndOutputs;
+  type: UpdateDynamicRoutingResponseRouteElementEndType;
+}
+export type UpdateDynamicRoutingResponseRouteElement =
+  | UpdateDynamicRoutingResponseRouteElementStart
+  | UpdateDynamicRoutingResponseRouteElementConditional
+  | UpdateDynamicRoutingResponseRouteElementPercentage
+  | UpdateDynamicRoutingResponseRouteElementRate
+  | UpdateDynamicRoutingResponseRouteElementModel
+  | UpdateDynamicRoutingResponseRouteElementEnd;
+export type UpdateDynamicRoutingResponseRouteElements =
+  Array<UpdateDynamicRoutingResponseRouteElement>;
+export type UpdateDynamicRoutingResponseRouteVersionActive = "true" | "false";
+export interface UpdateDynamicRoutingResponseRouteVersion {
+  active: UpdateDynamicRoutingResponseRouteVersionActive;
+  createdAt: string;
+  data: CreateDynamicRoutingRequestElements;
+  isValid?: boolean | null | undefined;
+  versionId: string;
+}
+export interface UpdateDynamicRoutingResponseRoute {
+  accountTag: string;
+  createdAt: string;
+  deployment: CreateDynamicRoutingResponseDeployment;
+  elements: UpdateDynamicRoutingResponseRouteElements;
+  gatewayId: string;
+  id: string;
+  modifiedAt: string;
+  name: string;
+  version: UpdateDynamicRoutingResponseRouteVersion;
+}
+export interface UpdateDynamicRoutingResponse {
+  route: UpdateDynamicRoutingResponseRoute;
+  success: boolean;
+}
+export type UpdateModelAliasRequestModelProviders = Array<string>;
+export interface UpdateModelAliasRequestModel {
+  model: string;
+  providers?: UpdateModelAliasRequestModelProviders | undefined;
+}
+export type UpdateModelAliasRequestModels = Array<UpdateModelAliasRequestModel>;
+export type UpdateModelAliasRequestRoutingAlgorithm = "preferred" | "smart";
+export type UpdateModelAliasRequestRoutingMode = "cost" | "best";
+export interface UpdateModelAliasRequestRouting {
+  algorithm?: UpdateModelAliasRequestRoutingAlgorithm | (string & {}) | undefined;
+  mode?: UpdateModelAliasRequestRoutingMode | (string & {}) | undefined;
+}
+export interface UpdateModelAliasRequest {
+  accountId: string;
+  gatewayId: string;
+  id: string;
+  models: UpdateModelAliasRequestModels;
+  name: string;
+  routing?: UpdateModelAliasRequestRouting | null | undefined;
+}
+export type UpdateModelAliasResponseModelProviders = Array<string>;
+export interface UpdateModelAliasResponseModel {
+  model: string;
+  providers?: UpdateModelAliasResponseModelProviders | null | undefined;
+}
+export type UpdateModelAliasResponseModels = Array<UpdateModelAliasResponseModel>;
+export type UpdateModelAliasResponseRoutingAlgorithm = "preferred" | "smart";
+export type UpdateModelAliasResponseRoutingMode = "cost" | "best";
+export interface UpdateModelAliasResponseRouting {
+  algorithm?: UpdateModelAliasResponseRoutingAlgorithm | null | undefined;
+  mode?: UpdateModelAliasResponseRoutingMode | null | undefined;
+}
+export interface UpdateModelAliasResponse {
+  createdAt: number;
+  gatewayId: string;
+  id: string;
+  models: UpdateModelAliasResponseModels;
+  name: string;
+  routing?: UpdateModelAliasResponseRouting | null | undefined;
+  updatedAt: number;
 }
 /** Allow matching requests with no limit. */
-export type UpdatePolicyDraftRequestActionCase0Type = "no-limit";
-export interface UpdatePolicyDraftRequestActionCase0 {
+export type UpdatePolicyDraftRequestActionNoLimitType = "no-limit";
+export interface UpdatePolicyDraftRequestActionNoLimit {
   /** Allow matching requests with no limit. */
-  type: UpdatePolicyDraftRequestActionCase0Type;
+  type: UpdatePolicyDraftRequestActionNoLimitType;
 }
 /** Block matching requests. */
-export type UpdatePolicyDraftRequestActionCase1Type = "block";
-export interface UpdatePolicyDraftRequestActionCase1 {
+export type UpdatePolicyDraftRequestActionBlockType = "block";
+export interface UpdatePolicyDraftRequestActionBlock {
   /** When true, block requests that do not match `resource` instead. */
   except?: boolean | undefined;
   /** Block matching requests. */
-  type: UpdatePolicyDraftRequestActionCase1Type;
+  type: UpdatePolicyDraftRequestActionBlockType;
 }
-export type UpdatePolicyDraftRequestActionCase2AlertsItem =
-  CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem;
+export type UpdatePolicyDraftRequestActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
 /** Up to 5 alerts. Only for `named-interval`. */
-export type UpdatePolicyDraftRequestActionCase2AlertsList =
-  Array<CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem>;
+export type UpdatePolicyDraftRequestActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
 /** A UTC calendar period. Required for `named-interval`, and only for it. */
-export type UpdatePolicyDraftRequestActionCase2Period = "monthly" | "weekly" | "daily" | "hourly";
+export type UpdatePolicyDraftRequestActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
 /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-export type UpdatePolicyDraftRequestActionCase2Technique = "fixed" | "sliding" | "named-interval";
+export type UpdatePolicyDraftRequestActionLimitTechnique = "fixed" | "sliding" | "named-interval";
 /** Limit spend over a time window or a calendar period. */
-export type UpdatePolicyDraftRequestActionCase2Type = "limit";
-export interface UpdatePolicyDraftRequestActionCase2 {
+export type UpdatePolicyDraftRequestActionLimitType = "limit";
+export interface UpdatePolicyDraftRequestActionLimit {
   /** Up to 5 alerts. Only for `named-interval`. */
-  alerts?: UpdatePolicyDraftRequestActionCase2AlertsList | undefined;
+  alerts?: UpdatePolicyDraftRequestActionLimitAlerts | undefined;
   /** The spend limit in USD. */
   amount: number;
   /** A UTC calendar period. Required for `named-interval`, and only for it. */
-  period?: UpdatePolicyDraftRequestActionCase2Period | (string & {}) | undefined;
+  period?: UpdatePolicyDraftRequestActionLimitPeriod | (string & {}) | undefined;
   /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-  technique: UpdatePolicyDraftRequestActionCase2Technique | (string & {});
+  technique: UpdatePolicyDraftRequestActionLimitTechnique | (string & {});
   /** Limit spend over a time window or a calendar period. */
-  type: UpdatePolicyDraftRequestActionCase2Type;
+  type: UpdatePolicyDraftRequestActionLimitType;
   /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
   window?: number | undefined;
 }
 /** What the policy does to matching requests. */
 export type UpdatePolicyDraftRequestAction =
-  | UpdatePolicyDraftRequestActionCase0
-  | UpdatePolicyDraftRequestActionCase1
-  | UpdatePolicyDraftRequestActionCase2;
+  | UpdatePolicyDraftRequestActionNoLimit
+  | UpdatePolicyDraftRequestActionBlock
+  | UpdatePolicyDraftRequestActionLimit;
 /** The models to match. Omit to match every model. */
-export type UpdatePolicyDraftRequestResourceModelsList = Array<string>;
+export type UpdatePolicyDraftRequestResourceModels = Array<string>;
 /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-export type UpdatePolicyDraftRequestResourceProvidersList = Array<string>;
+export type UpdatePolicyDraftRequestResourceProviders = Array<string>;
 /** The requests the policy applies to. Omit both fields to match every request. */
 export interface UpdatePolicyDraftRequestResource {
   /** The models to match. Omit to match every model. */
-  models?: UpdatePolicyDraftRequestResourceModelsList | undefined;
+  models?: UpdatePolicyDraftRequestResourceModels | undefined;
   /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-  providers?: UpdatePolicyDraftRequestResourceProvidersList | undefined;
+  providers?: UpdatePolicyDraftRequestResourceProviders | undefined;
 }
 export interface UpdatePolicyDraftRequest {
   /** The account ID. */
@@ -761,59 +2628,59 @@ export interface UpdatePolicyDraftRequest {
   resource: UpdatePolicyDraftRequestResource;
 }
 /** Allow matching requests with no limit. */
-export type UpdatePolicyDraftResponseActionCase0Type = "no-limit";
-export interface UpdatePolicyDraftResponseActionCase0 {
+export type UpdatePolicyDraftResponseActionNoLimitType = "no-limit";
+export interface UpdatePolicyDraftResponseActionNoLimit {
   /** Allow matching requests with no limit. */
-  type: UpdatePolicyDraftResponseActionCase0Type;
+  type: UpdatePolicyDraftResponseActionNoLimitType;
 }
 /** Block matching requests. */
-export type UpdatePolicyDraftResponseActionCase1Type = "block";
-export interface UpdatePolicyDraftResponseActionCase1 {
+export type UpdatePolicyDraftResponseActionBlockType = "block";
+export interface UpdatePolicyDraftResponseActionBlock {
   /** When true, block requests that do not match `resource` instead. */
   except?: boolean | null | undefined;
   /** Block matching requests. */
-  type: UpdatePolicyDraftResponseActionCase1Type;
+  type: UpdatePolicyDraftResponseActionBlockType;
 }
-export type UpdatePolicyDraftResponseActionCase2AlertsItem =
-  CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem;
+export type UpdatePolicyDraftResponseActionLimitAlert =
+  CommitPolicyDraftResponseCommittedItemActionLimitAlert;
 /** Up to 5 alerts. Only for `named-interval`. */
-export type UpdatePolicyDraftResponseActionCase2AlertsList =
-  Array<CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem>;
+export type UpdatePolicyDraftResponseActionLimitAlerts =
+  Array<CommitPolicyDraftResponseCommittedItemActionLimitAlert>;
 /** A UTC calendar period. Required for `named-interval`, and only for it. */
-export type UpdatePolicyDraftResponseActionCase2Period = "monthly" | "weekly" | "daily" | "hourly";
+export type UpdatePolicyDraftResponseActionLimitPeriod = "monthly" | "weekly" | "daily" | "hourly";
 /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-export type UpdatePolicyDraftResponseActionCase2Technique = "fixed" | "sliding" | "named-interval";
+export type UpdatePolicyDraftResponseActionLimitTechnique = "fixed" | "sliding" | "named-interval";
 /** Limit spend over a time window or a calendar period. */
-export type UpdatePolicyDraftResponseActionCase2Type = "limit";
-export interface UpdatePolicyDraftResponseActionCase2 {
+export type UpdatePolicyDraftResponseActionLimitType = "limit";
+export interface UpdatePolicyDraftResponseActionLimit {
   /** Up to 5 alerts. Only for `named-interval`. */
-  alerts?: UpdatePolicyDraftResponseActionCase2AlertsList | null | undefined;
+  alerts?: UpdatePolicyDraftResponseActionLimitAlerts | null | undefined;
   /** The spend limit in USD. */
   amount: number;
   /** A UTC calendar period. Required for `named-interval`, and only for it. */
-  period?: UpdatePolicyDraftResponseActionCase2Period | null | undefined;
+  period?: UpdatePolicyDraftResponseActionLimitPeriod | null | undefined;
   /** How the limit resets: `sliding` covers the last `window` seconds, `fixed` resets every `window` seconds, and `named-interval` resets at the start of each `period`. */
-  technique: UpdatePolicyDraftResponseActionCase2Technique;
+  technique: UpdatePolicyDraftResponseActionLimitTechnique;
   /** Limit spend over a time window or a calendar period. */
-  type: UpdatePolicyDraftResponseActionCase2Type;
+  type: UpdatePolicyDraftResponseActionLimitType;
   /** The window length in seconds. Required for `fixed` and `sliding`, and only for them. */
   window?: number | null | undefined;
 }
 /** What the policy does to matching requests. */
 export type UpdatePolicyDraftResponseAction =
-  | UpdatePolicyDraftResponseActionCase0
-  | UpdatePolicyDraftResponseActionCase1
-  | UpdatePolicyDraftResponseActionCase2;
+  | UpdatePolicyDraftResponseActionNoLimit
+  | UpdatePolicyDraftResponseActionBlock
+  | UpdatePolicyDraftResponseActionLimit;
 /** The models to match. Omit to match every model. */
-export type UpdatePolicyDraftResponseResourceModelsList = Array<string>;
+export type UpdatePolicyDraftResponseResourceModels = Array<string>;
 /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-export type UpdatePolicyDraftResponseResourceProvidersList = Array<string>;
+export type UpdatePolicyDraftResponseResourceProviders = Array<string>;
 /** The requests the policy applies to. Omit both fields to match every request. */
 export interface UpdatePolicyDraftResponseResource {
   /** The models to match. Omit to match every model. */
-  models?: UpdatePolicyDraftResponseResourceModelsList | null | undefined;
+  models?: UpdatePolicyDraftResponseResourceModels | null | undefined;
   /** The providers to match. Omit to match every provider. With `models`, list exactly one. */
-  providers?: UpdatePolicyDraftResponseResourceProvidersList | null | undefined;
+  providers?: UpdatePolicyDraftResponseResourceProviders | null | undefined;
 }
 export interface UpdatePolicyDraftResponse {
   /** What the policy does to matching requests. */
@@ -843,14 +2710,104 @@ export const commitPolicyDraft: API.OperationMethod<
   CommitPolicyDraftError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CommitPolicyDraftRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<CommitPolicyDraftResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<CommitPolicyDraftRequest>,
+  output: __S(371, __c23, 3) as any as S.Schema<CommitPolicyDraftResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CommitPolicyDraft",
+}));
+
+export type CreateDynamicRoutingError = RouteAlreadyExists | GatewayNotFound | CloudflareOpError;
+/** Create a dynamic route Creates a dynamic route on an AI Gateway from the specified routing elements. Clients call the route by using `dynamic/{name}` as the model name. */
+export const createDynamicRouting: API.OperationMethod<
+  CreateDynamicRoutingRequest,
+  CreateDynamicRoutingResponse,
+  CreateDynamicRoutingError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c30, 0) as any as S.Schema<CreateDynamicRoutingRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<CreateDynamicRoutingResponse>,
+  errors: [RouteAlreadyExists, GatewayNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDynamicRouting",
+}));
+
+export type CreateDynamicRoutingDeploymentError = RouteNotFound | CloudflareOpError;
+/** Deploy a dynamic route version Deploys the specified version of a dynamic route so that it serves traffic. Deploy an earlier version to roll back. */
+export const createDynamicRoutingDeployment: API.OperationMethod<
+  CreateDynamicRoutingDeploymentRequest,
+  CreateDynamicRoutingDeploymentResponse,
+  CreateDynamicRoutingDeploymentError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(560, __c35, 0) as any as S.Schema<CreateDynamicRoutingDeploymentRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<CreateDynamicRoutingDeploymentResponse>,
+  errors: [RouteNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDynamicRoutingDeployment",
+}));
+
+export type CreateDynamicRoutingVersionError = RouteNotFound | CloudflareOpError;
+/** Create a dynamic route version Creates a new version of a dynamic route from the specified routing elements. The version does not serve traffic until you deploy it. */
+export const createDynamicRoutingVersion: API.OperationMethod<
+  CreateDynamicRoutingVersionRequest,
+  CreateDynamicRoutingVersionResponse,
+  CreateDynamicRoutingVersionError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(596, __c37, 4) as any as S.Schema<CreateDynamicRoutingVersionRequest>,
+  output: __S(597, __c37, 5) as any as S.Schema<CreateDynamicRoutingVersionResponse>,
+  errors: [RouteNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDynamicRoutingVersion",
+}));
+
+export type CreateModelAliasError = CloudflareOpError;
+/** Create a model alias Creates a model alias on a gateway: a named, ordered list of catalog models, each optionally restricted to providers. Requests address it as `custom/<name>`. */
+export const createModelAlias: API.OperationMethod<
+  CreateModelAliasRequest,
+  CreateModelAliasResponse,
+  CreateModelAliasError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c38, 0) as any as S.Schema<CreateModelAliasRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<CreateModelAliasResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateModelAlias",
+}));
+
+export type CreatePolicyError = CloudflareOpError;
+/** Create a policy Creates a policy on a gateway. It applies to requests within 15 minutes. A gateway can have up to 100 policies. */
+export const createPolicy: API.OperationMethod<
+  CreatePolicyRequest,
+  CreatePolicyResponse,
+  CreatePolicyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c42, 0) as any as S.Schema<CreatePolicyRequest>,
+  output: __S(688, __c43, 0) as any as S.Schema<CreatePolicyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePolicy",
 }));
 
 export type CreatePolicyDraftError = CloudflareOpError;
@@ -861,14 +2818,68 @@ export const createPolicyDraft: API.OperationMethod<
   CreatePolicyDraftError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreatePolicyDraftRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<CreatePolicyDraftResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<CreatePolicyDraftRequest>,
+  output: __S(688, __c43, 0) as any as S.Schema<CreatePolicyDraftResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePolicyDraft",
+}));
+
+export type DeleteDynamicRoutingError = RouteNotFound | GatewayNotFound | CloudflareOpError;
+/** Delete a dynamic route Deletes a dynamic route from an AI Gateway. */
+export const deleteDynamicRouting: API.OperationMethod<
+  DeleteDynamicRoutingRequest,
+  DeleteDynamicRoutingResponse,
+  DeleteDynamicRoutingError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteDynamicRoutingRequest>,
+  output: __S(576, __c36, 0) as any as S.Schema<DeleteDynamicRoutingResponse>,
+  errors: [RouteNotFound, GatewayNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteDynamicRouting",
+}));
+
+export type DeleteModelAliasError = CloudflareOpError;
+/** Delete a model alias Deletes a model alias from a gateway. */
+export const deleteModelAlias: API.OperationMethod<
+  DeleteModelAliasRequest,
+  DeleteModelAliasResponse,
+  DeleteModelAliasError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c1, 0) as any as S.Schema<DeleteModelAliasRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<DeleteModelAliasResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteModelAlias",
+}));
+
+export type DeletePolicyError = CloudflareOpError;
+/** Delete a policy Deletes a policy from a gateway. It also discards the policy's draft, if any. */
+export const deletePolicy: API.OperationMethod<
+  DeletePolicyRequest,
+  DeletePolicyResponse,
+  DeletePolicyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<DeletePolicyRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<DeletePolicyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePolicy",
 }));
 
 export type DeletePolicyDraftError = CloudflareOpError;
@@ -879,14 +2890,140 @@ export const deletePolicyDraft: API.OperationMethod<
   DeletePolicyDraftError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DeletePolicyDraftRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<DeletePolicyDraftResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<DeletePolicyDraftRequest>,
+  output: __S(48, __c3, 0) as any as S.Schema<DeletePolicyDraftResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePolicyDraft",
+}));
+
+export type DeletePolicyDraftAllError = CloudflareOpError;
+/** Discard all policy drafts Discards every draft on a gateway, including drafts saved in the dashboard. Live policies are unchanged. */
+export const deletePolicyDraftAll: API.OperationMethod<
+  DeletePolicyDraftAllRequest,
+  DeletePolicyDraftAllResponse,
+  DeletePolicyDraftAllError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<DeletePolicyDraftAllRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<DeletePolicyDraftAllResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePolicyDraftAll",
+}));
+
+export type EditPolicyError = CloudflareOpError;
+/** Edit a policy Changes the fields you send. Each one replaces the stored field whole, and fields you leave out keep their values. The change applies to requests within 15 minutes. It also discards the policy's draft, if any. */
+export const editPolicy: API.OperationMethod<
+  EditPolicyRequest,
+  EditPolicyResponse,
+  EditPolicyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<EditPolicyRequest>,
+  output: __S(688, __c43, 0) as any as S.Schema<EditPolicyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditPolicy",
+}));
+
+export type GetDynamicRoutingError = RouteNotFound | GatewayNotFound | CloudflareOpError;
+/** Get a dynamic route Retrieves a dynamic route with its routing elements, active version, and current deployment. */
+export const getDynamicRouting: API.OperationMethod<
+  GetDynamicRoutingRequest,
+  GetDynamicRoutingResponse,
+  GetDynamicRoutingError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<GetDynamicRoutingRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<GetDynamicRoutingResponse>,
+  errors: [RouteNotFound, GatewayNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDynamicRouting",
+}));
+
+export type GetDynamicRoutingVersionError = CloudflareOpError;
+/** Get a dynamic route version Retrieves a saved version of a dynamic route, including its routing elements. */
+export const getDynamicRoutingVersion: API.OperationMethod<
+  GetDynamicRoutingVersionRequest,
+  GetDynamicRoutingVersionResponse,
+  GetDynamicRoutingVersionError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<GetDynamicRoutingVersionRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<GetDynamicRoutingVersionResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDynamicRoutingVersion",
+}));
+
+export type GetGatewayUrlError = CloudflareOpError;
+/** Get Gateway URL Retrieves the endpoint URL for an AI Gateway. */
+export const getGatewayUrl: API.OperationMethod<
+  GetGatewayUrlRequest,
+  GetGatewayUrlResponse,
+  GetGatewayUrlError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<GetGatewayUrlRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<GetGatewayUrlResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetGatewayUrl",
+}));
+
+export type GetModelAliasError = CloudflareOpError;
+/** Get a model alias Retrieves a model alias configured on a gateway. */
+export const getModelAlias: API.OperationMethod<
+  GetModelAliasRequest,
+  GetModelAliasResponse,
+  GetModelAliasError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<GetModelAliasRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<GetModelAliasResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetModelAlias",
+}));
+
+export type GetPolicyError = CloudflareOpError;
+/** Get a policy Retrieves a policy on a gateway. */
+export const getPolicy: API.OperationMethod<
+  GetPolicyRequest,
+  GetPolicyResponse,
+  GetPolicyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<GetPolicyRequest>,
+  output: __S(688, __c43, 0) as any as S.Schema<GetPolicyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPolicy",
 }));
 
 export type GetPolicyDraftError = CloudflareOpError;
@@ -897,8 +3034,8 @@ export const getPolicyDraft: API.OperationMethod<
   GetPolicyDraftError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetPolicyDraftRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<GetPolicyDraftResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetPolicyDraftRequest>,
+  output: __S(688, __c43, 0) as any as S.Schema<GetPolicyDraftResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -907,6 +3044,136 @@ export const getPolicyDraft: API.OperationMethod<
   span: "GetPolicyDraft",
 }));
 
+export type GetPolicyUsageError = CloudflareOpError;
+/** Get policy usage Returns the spend and request count a policy matched in a time range, broken down by each value of the policy's actor dimensions. Costs are in USD. Without `end`, the range ends now. Without `start`, it starts at the beginning of the last `period` that starts before `end` for a `named-interval` limit, `window` seconds before `end` for a `fixed` or `sliding` limit, or 7 days before `end` for any other policy, and never more than 90 days before `end`. The range can't exceed 90 days. */
+export const getPolicyUsage: API.OperationMethod<
+  GetPolicyUsageRequest,
+  GetPolicyUsageResponse,
+  GetPolicyUsageError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<GetPolicyUsageRequest>,
+  output: __S(212, __c13, 4) as any as S.Schema<GetPolicyUsageResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPolicyUsage",
+}));
+
+export type ListDynamicRoutingError = GatewayNotFound | CloudflareOpError;
+/** List dynamic routes Lists the dynamic routes configured on an AI Gateway. */
+export const listDynamicRouting: API.OperationMethod<
+  ListDynamicRoutingRequest,
+  ListDynamicRoutingResponse,
+  ListDynamicRoutingError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c14, 0) as any as S.Schema<ListDynamicRoutingRequest>,
+  output: __S(227, __c14, 3) as any as S.Schema<ListDynamicRoutingResponse>,
+  errors: [GatewayNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDynamicRouting",
+}));
+
+export type ListDynamicRoutingDeploymentsError = CloudflareOpError;
+/** List dynamic route deployments Lists the deployment history of a dynamic route. */
+export const listDynamicRoutingDeployments: API.OperationMethod<
+  ListDynamicRoutingDeploymentsRequest,
+  ListDynamicRoutingDeploymentsResponse,
+  ListDynamicRoutingDeploymentsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<ListDynamicRoutingDeploymentsRequest>,
+  output: __S(259, __c16, 3) as any as S.Schema<ListDynamicRoutingDeploymentsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDynamicRoutingDeployments",
+}));
+
+export type ListDynamicRoutingVersionsError = CloudflareOpError;
+/** List dynamic route versions Lists the saved versions of a dynamic route. */
+export const listDynamicRoutingVersions: API.OperationMethod<
+  ListDynamicRoutingVersionsRequest,
+  ListDynamicRoutingVersionsResponse,
+  ListDynamicRoutingVersionsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c17, 0) as any as S.Schema<ListDynamicRoutingVersionsRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<ListDynamicRoutingVersionsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDynamicRoutingVersions",
+}));
+
+export type ListModelAliasesError = CloudflareOpError;
+/** List model aliases Lists the model aliases configured on a gateway, sorted by name. */
+export const listModelAliases: API.PaginatedOperationMethod<
+  ListModelAliasesRequest,
+  ListModelAliasesResponse,
+  ListModelAliasesError,
+  CloudflareOpContext,
+  ListModelAliasesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(288, __c18, 0) as any as S.Schema<ListModelAliasesRequest>,
+    output: __S(291, __c18, 3) as any as S.Schema<ListModelAliasesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListModelAliases",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListPoliciesError = CloudflareOpError;
+/** List policies Lists the policies on a gateway, oldest first. */
+export const listPolicies: API.PaginatedOperationMethod<
+  ListPoliciesRequest,
+  ListPoliciesResponse,
+  ListPoliciesError,
+  CloudflareOpContext,
+  ListPoliciesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(304, __c19, 0) as any as S.Schema<ListPoliciesRequest>,
+    output: __S(320, __c20, 0) as any as S.Schema<ListPoliciesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPolicies",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListPolicyDraftsError = CloudflareOpError;
 /** List policy drafts Lists the drafts on a gateway, oldest first. The dashboard and the API share them. */
 export const listPolicyDrafts: API.PaginatedOperationMethod<
@@ -914,11 +3181,11 @@ export const listPolicyDrafts: API.PaginatedOperationMethod<
   ListPolicyDraftsResponse,
   ListPolicyDraftsError,
   CloudflareOpContext,
-  ListPolicyDraftsResponseBodyItem
+  ListPolicyDraftsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListPolicyDraftsRequest>,
-    output: __S(145, __c9, 1) as any as S.Schema<ListPolicyDraftsResponse>,
+    input: __S(336, __c21, 0) as any as S.Schema<ListPolicyDraftsRequest>,
+    output: __S(320, __c20, 0) as any as S.Schema<ListPolicyDraftsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -936,40 +3203,58 @@ export const listPolicyDrafts: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PoliciesSimulateError = CloudflareOpError;
+export type SimulatePolicyError = CloudflareOpError;
 /** Simulate a request Shows what the gateway's policies would decide for a test request, without sending it or recording spend. Pass `draft_ids` to apply drafts over the live policies first: the result is what committing those drafts would decide. */
-export const policiesSimulate: API.OperationMethod<
-  PoliciesSimulateRequest,
-  PoliciesSimulateResponse,
-  PoliciesSimulateError,
+export const simulatePolicy: API.OperationMethod<
+  SimulatePolicyRequest,
+  SimulatePolicyResponse,
+  SimulatePolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c10, 8) as any as S.Schema<PoliciesSimulateRequest>,
-  output: __S(171, __c10, 11) as any as S.Schema<PoliciesSimulateResponse>,
+  input: __S(360, __c22, 8) as any as S.Schema<SimulatePolicyRequest>,
+  output: __S(363, __c22, 11) as any as S.Schema<SimulatePolicyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PoliciesSimulate",
+  span: "SimulatePolicy",
 }));
 
-export type PolicyDraftsDeleteAllError = CloudflareOpError;
-/** Discard all policy drafts Discards every draft on a gateway, including drafts saved in the dashboard. Live policies are unchanged. */
-export const policyDraftsDeleteAll: API.OperationMethod<
-  PolicyDraftsDeleteAllRequest,
-  PolicyDraftsDeleteAllResponse,
-  PolicyDraftsDeleteAllError,
+export type UpdateDynamicRoutingError = RouteNotFound | RouteAlreadyExists | CloudflareOpError;
+/** Rename a dynamic route Updates the name of a dynamic route. To change routing behaviour, create and deploy a new version. */
+export const updateDynamicRouting: API.OperationMethod<
+  UpdateDynamicRoutingRequest,
+  UpdateDynamicRoutingResponse,
+  UpdateDynamicRoutingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<PolicyDraftsDeleteAllRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<PolicyDraftsDeleteAllResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<UpdateDynamicRoutingRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<UpdateDynamicRoutingResponse>,
+  errors: [RouteNotFound, RouteAlreadyExists],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateDynamicRouting",
+}));
+
+export type UpdateModelAliasError = CloudflareOpError;
+/** Update a model alias Replaces a model alias. Omitting `routing` clears any previously stored routing options. */
+export const updateModelAlias: API.OperationMethod<
+  UpdateModelAliasRequest,
+  UpdateModelAliasResponse,
+  UpdateModelAliasError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c28, 0) as any as S.Schema<UpdateModelAliasRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<UpdateModelAliasResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PolicyDraftsDeleteAll",
+  span: "UpdateModelAlias",
 }));
 
 export type UpdatePolicyDraftError = CloudflareOpError;
@@ -980,8 +3265,8 @@ export const updatePolicyDraft: API.OperationMethod<
   UpdatePolicyDraftError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<UpdatePolicyDraftRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<UpdatePolicyDraftResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<UpdatePolicyDraftRequest>,
+  output: __S(688, __c43, 0) as any as S.Schema<UpdatePolicyDraftResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -998,39 +3283,37 @@ function __c0(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
-          ids: S.optional(__S(16, __c1, 0)),
+          id: S.String.pipe(T.Label()),
         })
           .pipe(
             T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/commit",
+              method: "DELETE",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CommitPolicyDraftRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          message: S.String,
-        }),
-      ).annotate({ identifier: "CommitPolicyDraftResponseFailedItem" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          committed: __S(49, __c3, 1),
-          failed: __S(2, __c0, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CommitPolicyDraftResponse" });
+      ).annotate({ identifier: "DeleteDynamicRoutingRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteModelAliasRequest" });
   }
 }
 function __c2(j: number): any {
@@ -1038,44 +3321,19 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionCase0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          except: S.optional(S.NullOr(S.Boolean)),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionCase1" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          percentage: S.Number,
-        }),
-      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionCase2AlertsItem" });
-    case 3:
-      return S.Array(__S(34, __c2, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          alerts: S.optional(S.NullOr(__S(35, __c2, 3))),
-          amount: S.Number,
-          period: S.optional(S.NullOr(S.String)),
-          technique: S.String,
-          type: S.String,
-          window: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionCase2" });
-    case 5:
-      return S.Union([__S(32, __c2, 0), __S(33, __c2, 1), __S(36, __c2, 4)]);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          models: S.optional(S.NullOr(__S(16, __c1, 0))),
-          providers: S.optional(S.NullOr(__S(16, __c1, 0))),
-        }),
-      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemResource" });
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePolicyRequest" });
   }
 }
 function __c3(j: number): any {
@@ -1083,96 +3341,12 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: __S(37, __c2, 5),
-          actor: S.String,
-          condition: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enabled: S.Boolean,
           id: S.String,
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          resource: __S(38, __c2, 6),
-        }),
-      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItem" });
-    case 1:
-      return S.Array(__S(48, __c3, 0));
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePolicyResponse" });
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          gatewayId: S.String.pipe(T.Label("gateway_id")),
-          action: __S(98, __c6, 2),
-          actor: S.String,
-          condition: S.String,
-          enabled: S.optional(S.Boolean),
-          name: S.String,
-          resource: __S(99, __c6, 3),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePolicyDraftRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: __S(37, __c2, 5),
-          actor: S.String,
-          condition: S.String,
-          createdAt: S.String.pipe(T.Body("created_at")),
-          enabled: S.Boolean,
-          id: S.String,
-          modifiedAt: S.String.pipe(T.Body("modified_at")),
-          name: S.String,
-          resource: __S(38, __c2, 6),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePolicyDraftResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          except: S.optional(S.Boolean),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "CreatePolicyDraftRequestActionCase1" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          alerts: S.optional(__S(35, __c2, 3)),
-          amount: S.Number,
-          period: S.optional(S.String),
-          technique: S.String,
-          type: S.String,
-          window: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CreatePolicyDraftRequestActionCase2" });
-    case 2:
-      return S.Union([__S(32, __c2, 0), __S(96, __c6, 0), __S(97, __c6, 1)]);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          models: S.optional(__S(16, __c1, 0)),
-          providers: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreatePolicyDraftRequestResource" });
-  }
-}
-function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1190,15 +3364,180 @@ function __c7(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeletePolicyDraftRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePolicyDraftAllRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          count: S.Number,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeletePolicyDraftResponse" });
+      ).annotate({ identifier: "DeletePolicyDraftAllResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          action: S.optional(__S(706, __c44, 2)),
+          actor: S.optional(S.String),
+          condition: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          resource: S.optional(__S(707, __c44, 3)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPolicyRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDynamicRoutingRequest" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          versionId: S.String.pipe(T.Label("version_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions/{version_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDynamicRoutingVersionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          data: __S(558, __c34, 14),
+          elements: __S(558, __c34, 14),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          id: S.String,
+          isValid: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_valid"))),
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          versionId: S.String.pipe(T.Body("version_id")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDynamicRoutingVersionResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          provider: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/url/{provider}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetGatewayUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetGatewayUrlResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetModelAliasRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyRequest" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1218,7 +3557,265 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetPolicyDraftRequest" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          start: S.optional(S.String.pipe(T.Query())),
+          end: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cost: S.Number,
+          requests: S.Number,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "GetPolicyUsageResponseUsageByDimensionValueItem" });
+    case 2:
+      return S.Array(__S(209, __c13, 1));
+    case 3:
+      return S.Record(S.String, __S(210, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          end: S.String,
+          start: S.String,
+          totalCost: S.Number.pipe(T.Body("total_cost")),
+          totalRequests: S.Number.pipe(T.Body("total_requests")),
+          usageByDimension: __S(211, __c13, 3).pipe(T.Body("usage_by_dimension")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyUsageResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDynamicRoutingRequest" });
+    case 1:
+      return S.Array(__S(240, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          orderBy: S.String.pipe(T.Body("order_by")),
+          orderByDirection: S.String.pipe(T.Body("order_by_direction")),
+          page: S.Number,
+          perPage: S.Number.pipe(T.Body("per_page")),
+          routes: __S(225, __c14, 1),
+        }),
+      ).annotate({ identifier: "ListDynamicRoutingResponseData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(226, __c14, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDynamicRoutingResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountTag: S.String.pipe(T.Body("account_tag")),
+          createdAt: S.String.pipe(T.Body("created_at")),
+          deployment: __S(512, __c32, 0),
+          elements: __S(558, __c34, 14),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          version: __S(528, __c33, 0),
+        }),
+      ).annotate({ identifier: "ListDynamicRoutingResponseDataRoute" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/deployments",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDynamicRoutingDeploymentsRequest" });
+    case 1:
+      return S.Array(__S(512, __c32, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          deployments: __S(257, __c16, 1),
+          orderBy: S.String.pipe(T.Body("order_by")),
+          orderByDirection: S.String.pipe(T.Body("order_by_direction")),
+          page: S.Number,
+          perPage: S.Number.pipe(T.Body("per_page")),
+        }),
+      ).annotate({ identifier: "ListDynamicRoutingDeploymentsResponseData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(258, __c16, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDynamicRoutingDeploymentsResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDynamicRoutingVersionsRequest" });
+    case 1:
+      return S.Array(__S(528, __c33, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          orderBy: S.String.pipe(T.Body("order_by")),
+          orderByDirection: S.String.pipe(T.Body("order_by_direction")),
+          page: S.Number,
+          perPage: S.Number.pipe(T.Body("per_page")),
+          versions: __S(273, __c17, 1),
+        }),
+      ).annotate({ identifier: "ListDynamicRoutingVersionsResponseData" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(274, __c17, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDynamicRoutingVersionsResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListModelAliasesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number.pipe(T.Body("created_at")),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          id: S.String,
+          models: __S(625, __c39, 1),
+          name: S.String,
+          routing: S.optional(S.NullOr(__S(626, __c39, 2))),
+          updatedAt: S.Number.pipe(T.Body("updated_at")),
+        }),
+      ).annotate({ identifier: "ListModelAliasesResponseResultItem" });
+    case 2:
+      return S.Array(__S(289, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(290, __c18, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListModelAliasesResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPoliciesRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(385, __c24, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPoliciesResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1237,50 +3834,43 @@ function __c9(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPolicyDraftsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(49, __c3, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPolicyDraftsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.Number, S.Boolean, __S(16, __c1, 0)]);
+      return S.Union([S.String, S.Number, S.Boolean, __S(400, __c25, 0)]);
     case 1:
-      return S.Record(S.String, __S(160, __c10, 0));
+      return S.Record(S.String, __S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
-          groups: S.optional(__S(16, __c1, 0)),
+          groups: S.optional(__S(400, __c25, 0)),
           id: S.String,
         }),
-      ).annotate({ identifier: "PoliciesSimulateRequestIdentityCfUser" });
+      ).annotate({ identifier: "SimulatePolicyRequestIdentityCfUser" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           commonName: S.optional(S.String.pipe(T.Body("common_name"))),
           country: S.optional(S.String),
-          custom: S.optional(__S(161, __c10, 1)),
+          custom: S.optional(__S(353, __c22, 1)),
           scriptName: S.optional(S.String.pipe(T.Body("script_name"))),
-          user: S.optional(__S(162, __c10, 2)),
+          user: S.optional(__S(354, __c22, 2)),
         }),
-      ).annotate({ identifier: "PoliciesSimulateRequestIdentityCf" });
+      ).annotate({ identifier: "SimulatePolicyRequestIdentityCf" });
     case 4:
       return S.Union([S.String, S.Number, S.Boolean]);
     case 5:
-      return S.Record(S.String, __S(164, __c10, 4));
+      return S.Record(S.String, __S(356, __c22, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          cf: S.optional(__S(163, __c10, 3)),
-          metadata: S.optional(__S(165, __c10, 5)),
+          cf: S.optional(__S(355, __c22, 3)),
+          metadata: S.optional(__S(357, __c22, 5)),
         }),
-      ).annotate({ identifier: "PoliciesSimulateRequestIdentity" });
+      ).annotate({ identifier: "SimulatePolicyRequestIdentity" });
     case 7:
       return S.Record(S.String, S.Number);
     case 8:
@@ -1288,11 +3878,11 @@ function __c10(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
-          draftIds: S.optional(__S(16, __c1, 0).pipe(T.Body("draft_ids"))),
-          identity: __S(166, __c10, 6),
+          draftIds: S.optional(__S(400, __c25, 0).pipe(T.Body("draft_ids"))),
+          identity: __S(358, __c22, 6),
           model: S.String,
           provider: S.String,
-          spent: S.optional(__S(167, __c10, 7)),
+          spent: S.optional(__S(359, __c22, 7)),
         })
           .pipe(
             T.Http({
@@ -1302,7 +3892,7 @@ function __c10(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PoliciesSimulateRequest" });
+      ).annotate({ identifier: "SimulatePolicyRequest" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1312,45 +3902,127 @@ function __c10(j: number): any {
           policyName: S.String.pipe(T.Body("policy_name")),
           spent: S.Number,
         }),
-      ).annotate({ identifier: "PoliciesSimulateResponseBudgetsItem" });
+      ).annotate({ identifier: "SimulatePolicyResponseBudget" });
     case 10:
-      return S.Array(__S(169, __c10, 9));
+      return S.Array(__S(361, __c22, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           allowed: S.Boolean,
-          budgets: __S(170, __c10, 10),
+          budgets: __S(362, __c22, 10),
           reason: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PoliciesSimulateResponse" });
+      ).annotate({ identifier: "SimulatePolicyResponse" });
   }
 }
-function __c11(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
+          ids: S.optional(__S(400, __c25, 0)),
         })
           .pipe(
             T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts",
+              method: "POST",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/commit",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PolicyDraftsDeleteAllRequest" });
+      ).annotate({ identifier: "CommitPolicyDraftRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.Number,
+          id: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "CommitPolicyDraftResponseFailedItem" });
+    case 2:
+      return S.Array(__S(369, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          committed: __S(385, __c24, 1),
+          failed: __S(370, __c23, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PolicyDraftsDeleteAllResponse" });
+      ).annotate({ identifier: "CommitPolicyDraftResponse" });
   }
 }
-function __c12(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: __S(421, __c26, 5),
+          actor: S.String,
+          condition: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          enabled: S.Boolean,
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          resource: __S(422, __c26, 6),
+        }),
+      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItem" });
+    case 1:
+      return S.Array(__S(384, __c24, 0));
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionNoLimit" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          except: S.optional(S.NullOr(S.Boolean)),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionBlock" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          percentage: S.Number,
+        }),
+      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionLimitAlert" });
+    case 3:
+      return S.Array(__S(418, __c26, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          alerts: S.optional(S.NullOr(__S(419, __c26, 3))),
+          amount: S.Number,
+          period: S.optional(S.NullOr(S.String)),
+          technique: S.String,
+          type: S.String,
+          window: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemActionLimit" });
+    case 5:
+      return S.Union([__S(416, __c26, 0), __S(417, __c26, 1), __S(420, __c26, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          models: S.optional(S.NullOr(__S(400, __c25, 0))),
+          providers: S.optional(S.NullOr(__S(400, __c25, 0))),
+        }),
+      ).annotate({ identifier: "CommitPolicyDraftResponseCommittedItemResource" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1358,12 +4030,63 @@ function __c12(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           gatewayId: S.String.pipe(T.Label("gateway_id")),
           id: S.String.pipe(T.Label()),
-          action: __S(98, __c6, 2),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateDynamicRoutingRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          route: __S(240, __c15, 0),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateDynamicRoutingResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          models: __S(657, __c41, 1),
+          name: S.String,
+          routing: S.optional(S.NullOr(__S(658, __c41, 2))),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateModelAliasRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          action: __S(706, __c44, 2),
           actor: S.String,
           condition: S.String,
           enabled: S.Boolean,
           name: S.String,
-          resource: __S(99, __c6, 3),
+          resource: __S(707, __c44, 3),
         })
           .pipe(
             T.Http({
@@ -1374,6 +4097,452 @@ function __c12(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdatePolicyDraftRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          elements: __S(558, __c34, 14),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDynamicRoutingRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          deployment: __S(512, __c32, 0),
+          elements: __S(558, __c34, 14),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          version: __S(528, __c33, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDynamicRoutingResponse" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          deploymentId: S.String.pipe(T.Body("deployment_id")),
+          versionId: S.String.pipe(T.Body("version_id")),
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingResponseDeployment" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          active: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          data: __S(558, __c34, 14),
+          isValid: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_valid"))),
+          versionId: S.String.pipe(T.Body("version_id")),
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingResponseVersion" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          elementId: S.String,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementStartOutputsNext" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          next: __S(544, __c34, 0),
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementStartOutputs" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(545, __c34, 1),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementStart" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          false: __S(544, __c34, 0),
+          true: __S(544, __c34, 0),
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementConditionalOutputs" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementConditionalProperties" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(547, __c34, 3),
+          properties: __S(548, __c34, 4),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementConditional" });
+    case 6:
+      return S.Record(S.String, S.Unknown);
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(550, __c34, 6),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementPercentage" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          fallback: __S(544, __c34, 0),
+          success: __S(544, __c34, 0),
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementRateOutputs" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          limit: S.Number,
+          limitType: S.String,
+          window: S.Number,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementRateProperties" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(552, __c34, 8),
+          properties: __S(553, __c34, 9),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementRate" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+          provider: S.String,
+          retries: S.Number,
+          timeout: S.Number,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementModelProperties" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(552, __c34, 8),
+          properties: __S(555, __c34, 11),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingRequestElementModel" });
+    case 13:
+      return S.Union([
+        __S(546, __c34, 2),
+        __S(549, __c34, 5),
+        __S(551, __c34, 7),
+        __S(554, __c34, 10),
+        __S(556, __c34, 12),
+        __S(551, __c34, 7),
+      ]);
+    case 14:
+      return S.Array(__S(557, __c34, 13));
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          versionId: S.String.pipe(T.Body("version_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/deployments",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDynamicRoutingDeploymentRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          elements: __S(558, __c34, 14),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDynamicRoutingDeploymentResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingVersionRequestConditionalProperties" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          outputs: __S(547, __c34, 3),
+          properties: __S(592, __c37, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreateDynamicRoutingVersionRequestElementConditional" });
+    case 2:
+      return S.Union([
+        __S(546, __c34, 2),
+        __S(593, __c37, 1),
+        __S(551, __c34, 7),
+        __S(554, __c34, 10),
+        __S(556, __c34, 12),
+        __S(551, __c34, 7),
+      ]);
+    case 3:
+      return S.Array(__S(594, __c37, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          id: S.String.pipe(T.Label()),
+          elements: __S(595, __c37, 3),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDynamicRoutingVersionRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          elements: __S(558, __c34, 14),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          versionId: S.String.pipe(T.Body("version_id")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDynamicRoutingVersionResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          models: __S(657, __c41, 1),
+          name: S.String,
+          routing: S.optional(S.NullOr(__S(658, __c41, 2))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateModelAliasRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+          providers: S.optional(S.NullOr(__S(400, __c25, 0))),
+        }),
+      ).annotate({ identifier: "CreateModelAliasResponseModel" });
+    case 1:
+      return S.Array(__S(624, __c39, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.NullOr(S.String)),
+          mode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateModelAliasResponseRouting" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.Number.pipe(T.Body("created_at")),
+          gatewayId: S.String.pipe(T.Body("gateway_id")),
+          id: S.String,
+          models: __S(625, __c39, 1),
+          name: S.String,
+          routing: S.optional(S.NullOr(__S(626, __c39, 2))),
+          updatedAt: S.Number.pipe(T.Body("updated_at")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateModelAliasResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          model: S.String,
+          providers: S.optional(__S(400, __c25, 0)),
+        }),
+      ).annotate({ identifier: "CreateModelAliasRequestModel" });
+    case 1:
+      return S.Array(__S(656, __c41, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.String),
+          mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateModelAliasRequestRouting" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          action: __S(706, __c44, 2),
+          actor: S.String,
+          condition: S.String,
+          enabled: S.optional(S.Boolean),
+          name: S.String,
+          resource: __S(707, __c44, 3),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePolicyRequest" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: __S(421, __c26, 5),
+          actor: S.String,
+          condition: S.String,
+          createdAt: S.String.pipe(T.Body("created_at")),
+          enabled: S.Boolean,
+          id: S.String,
+          modifiedAt: S.String.pipe(T.Body("modified_at")),
+          name: S.String,
+          resource: __S(422, __c26, 6),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePolicyResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          except: S.optional(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "CreatePolicyRequestActionBlock" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          alerts: S.optional(__S(419, __c26, 3)),
+          amount: S.Number,
+          period: S.optional(S.String),
+          technique: S.String,
+          type: S.String,
+          window: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CreatePolicyRequestActionLimit" });
+    case 2:
+      return S.Union([__S(416, __c26, 0), __S(704, __c44, 0), __S(705, __c44, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          models: S.optional(__S(400, __c25, 0)),
+          providers: S.optional(__S(400, __c25, 0)),
+        }),
+      ).annotate({ identifier: "CreatePolicyRequestResource" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          gatewayId: S.String.pipe(T.Label("gateway_id")),
+          action: __S(706, __c44, 2),
+          actor: S.String,
+          condition: S.String,
+          enabled: S.optional(S.Boolean),
+          name: S.String,
+          resource: __S(707, __c44, 3),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePolicyDraftRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

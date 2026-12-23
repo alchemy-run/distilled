@@ -29,23 +29,82 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type PayPerCrawlBotAccessMode = "charge" | "bypass";
-export type CreateConfigRequestBotOverridesMap = {
-  [key: string]: PayPerCrawlBotAccessMode | (string & {}) | undefined;
+export interface DaricZoneCanBeEnabledUpdate {
+  canBeEnabled?: boolean | undefined;
+  id: string;
+}
+export type BulkEditZoneEligibilityRequestZones = Array<DaricZoneCanBeEnabledUpdate>;
+export interface BulkEditZoneEligibilityRequest {
+  /** account id */
+  accountId: string;
+  zones: BulkEditZoneEligibilityRequestZones;
+}
+export type PayPerCrawlMsgErrorChain = Array<PayPerCrawlMsg>;
+/** Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document e.g. "/data" for a primary data object, or "/data/attributes/title" for a specific attribute. */
+export type PayPerCrawlSourcePointer = Array<string>;
+export interface PayPerCrawlSource {
+  /** Parameter is a string indicating which URI query parameter caused the error. */
+  parameter?: string | null | undefined;
+  /** ParameterPosition indicates position of parameter value which caused the error, for cases when there are multiple values for the same parameter. */
+  parameterValueIndex?: number | null | undefined;
+  /** Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document e.g. "/data" for a primary data object, or "/data/attributes/title" for a specific attribute. */
+  pointer?: PayPerCrawlSourcePointer | null | undefined;
+}
+export interface PayPerCrawlMsg {
+  code?: number | null | undefined;
+  documentationUrl?: string | null | undefined;
+  errorChain?: PayPerCrawlMsgErrorChain | null | undefined;
+  message?: string | null | undefined;
+  /** Meta object containing non-standard meta-information about the error. This field must be an object or null! */
+  meta?: unknown | null | undefined;
+  source?: PayPerCrawlSource | null | undefined;
+}
+export type DeleteCrawlerStripeResponseErrors = Array<PayPerCrawlMsg>;
+export type DeleteCrawlerStripeResponseMessages = Array<PayPerCrawlMsg>;
+export interface PayPerCrawlResultInfo {
+  count?: number | null | undefined;
+  page?: number | null | undefined;
+  perPage?: number | null | undefined;
+  totalCount?: number | null | undefined;
+  /** TotalPages is a pointer so that if TotalPages == 0 we return that there are indeed 0 pages. omitempty would have removed the field otherwise. This is important as a customer may be relying on always reading this property and it should not be absent just because it is 0, only absent if a value is never provided. */
+  totalPages?: number | null | undefined;
+}
+export interface DeleteCrawlerStripeResponse {
+  errors?: DeleteCrawlerStripeResponseErrors | null | undefined;
+  messages?: DeleteCrawlerStripeResponseMessages | null | undefined;
+  resultInfo?: PayPerCrawlResultInfo | null | undefined;
+  success?: boolean | null | undefined;
+}
+export type BulkGetZoneEligibilityRequestZones = Array<string>;
+export interface BulkGetZoneEligibilityRequest {
+  /** account id */
+  accountId: string;
+  zones?: BulkGetZoneEligibilityRequestZones | undefined;
+}
+export interface DaricZoneCanBeEnabled {
+  canBeEnabled?: boolean | null | undefined;
+  enabled?: boolean | null | undefined;
+  id?: string | null | undefined;
+}
+export type BulkGetZoneEligibilityResponseZones = Array<DaricZoneCanBeEnabled>;
+export interface BulkGetZoneEligibilityResponse {
+  zones?: BulkGetZoneEligibilityResponseZones | null | undefined;
+}
+export type BotAccessMode = "charge" | "bypass";
+export type CreateConfigRequestBotOverrides = {
+  [key: string]: BotAccessMode | (string & {}) | undefined;
 };
 export interface CreateConfigRequest {
   /** zone id */
   zoneId: string;
-  botOverrides: CreateConfigRequestBotOverridesMap;
+  botOverrides: CreateConfigRequestBotOverrides;
   enabled: boolean;
   /** Price in microcents 1 USD = 100,000,000 microcents. Must be 0 or a multiple of 100,000 $0.001. Range: $0.001-$9,999.999. */
   priceUsdMicrocents: number;
 }
-export type CreateConfigResponseBotOverridesMap = {
-  [key: string]: PayPerCrawlBotAccessMode | undefined;
-};
+export type CreateConfigResponseBotOverrides = { [key: string]: BotAccessMode | undefined };
 export interface CreateConfigResponse {
-  botOverrides?: CreateConfigResponseBotOverridesMap | null | undefined;
+  botOverrides?: CreateConfigResponseBotOverrides | null | undefined;
   enabled?: boolean | null | undefined;
   /** Price in microcents 1 USD = 100,000,000 microcents. Must be 0 or a multiple of 100,000 $0.001. Range: $0.001-$9,999.999. */
   priceUsdMicrocents?: number | null | undefined;
@@ -68,62 +127,24 @@ export interface DeleteCrawlerStripeRequest {
   /** account id */
   accountId: string;
 }
-export type PayPerCrawlMsgErrorChainList = Array<PayPerCrawlMsg>;
-/** Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document e.g. "/data" for a primary data object, or "/data/attributes/title" for a specific attribute. */
-export type PayPerCrawlSourcePointerList = Array<string>;
-export interface PayPerCrawlSource {
-  /** Parameter is a string indicating which URI query parameter caused the error. */
-  parameter?: string | null | undefined;
-  /** ParameterPosition indicates position of parameter value which caused the error, for cases when there are multiple values for the same parameter. */
-  parameterValueIndex?: number | null | undefined;
-  /** Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document e.g. "/data" for a primary data object, or "/data/attributes/title" for a specific attribute. */
-  pointer?: PayPerCrawlSourcePointerList | null | undefined;
-}
-export interface PayPerCrawlMsg {
-  code?: number | null | undefined;
-  documentationUrl?: string | null | undefined;
-  errorChain?: PayPerCrawlMsgErrorChainList | null | undefined;
-  message?: string | null | undefined;
-  /** Meta object containing non-standard meta-information about the error. This field must be an object or null! */
-  meta?: unknown | null | undefined;
-  source?: PayPerCrawlSource | null | undefined;
-}
-export type PayPerCrawlApiNoResultResponseErrorsList = Array<PayPerCrawlMsg>;
-export type PayPerCrawlApiNoResultResponseMessagesList = Array<PayPerCrawlMsg>;
-export interface PayPerCrawlResultInfo {
-  count?: number | null | undefined;
-  page?: number | null | undefined;
-  perPage?: number | null | undefined;
-  totalCount?: number | null | undefined;
-  /** TotalPages is a pointer so that if TotalPages == 0 we return that there are indeed 0 pages. omitempty would have removed the field otherwise. This is important as a customer may be relying on always reading this property and it should not be absent just because it is 0, only absent if a value is never provided. */
-  totalPages?: number | null | undefined;
-}
-export interface PayPerCrawlApiNoResultResponse {
-  errors?: PayPerCrawlApiNoResultResponseErrorsList | null | undefined;
-  messages?: PayPerCrawlApiNoResultResponseMessagesList | null | undefined;
-  resultInfo?: PayPerCrawlResultInfo | null | undefined;
-  success?: boolean | null | undefined;
-}
 export interface DeletePublisherStripeRequest {
   /** account id */
   accountId: string;
 }
-export type EditConfigRequestBotOverridesMap = {
-  [key: string]: PayPerCrawlBotAccessMode | (string & {}) | undefined;
+export type EditConfigRequestBotOverrides = {
+  [key: string]: BotAccessMode | (string & {}) | undefined;
 };
 export interface EditConfigRequest {
   /** zone id */
   zoneId: string;
-  botOverrides?: EditConfigRequestBotOverridesMap | undefined;
+  botOverrides?: EditConfigRequestBotOverrides | undefined;
   enabled?: boolean | undefined;
   /** Price in microcents 1 USD = 100,000,000 microcents. Must be 0 or a multiple of 100,000 $0.001. Range: $0.001-$9,999.999. */
   priceUsdMicrocents?: number | undefined;
 }
-export type EditConfigResponseBotOverridesMap = {
-  [key: string]: PayPerCrawlBotAccessMode | undefined;
-};
+export type EditConfigResponseBotOverrides = { [key: string]: BotAccessMode | undefined };
 export interface EditConfigResponse {
-  botOverrides?: EditConfigResponseBotOverridesMap | null | undefined;
+  botOverrides?: EditConfigResponseBotOverrides | null | undefined;
   enabled?: boolean | null | undefined;
   /** Price in microcents 1 USD = 100,000,000 microcents. Must be 0 or a multiple of 100,000 $0.001. Range: $0.001-$9,999.999. */
   priceUsdMicrocents?: number | null | undefined;
@@ -132,11 +153,9 @@ export interface GetConfigRequest {
   /** zone id */
   zoneId: string;
 }
-export type GetConfigResponseBotOverridesMap = {
-  [key: string]: PayPerCrawlBotAccessMode | undefined;
-};
+export type GetConfigResponseBotOverrides = { [key: string]: BotAccessMode | undefined };
 export interface GetConfigResponse {
-  botOverrides?: GetConfigResponseBotOverridesMap | null | undefined;
+  botOverrides?: GetConfigResponseBotOverrides | null | undefined;
   enabled?: boolean | null | undefined;
   /** Price in microcents 1 USD = 100,000,000 microcents. Must be 0 or a multiple of 100,000 $0.001. Range: $0.001-$9,999.999. */
   priceUsdMicrocents?: number | null | undefined;
@@ -165,11 +184,25 @@ export interface GetTermResponse {
   body?: string | null | undefined;
   id?: string | null | undefined;
 }
-export interface GetZonesEligibilityRequest {
+export interface GetTermSignatureRequest {
+  /** account id */
+  accountId: string;
+  /** Refresh the signature status from Ironclad. */
+  remote?: boolean | undefined;
+}
+export type GetTermSignatureResponse = string | null;
+export interface GetTermSignatureLinkRequest {
+  /** account id */
+  accountId: string;
+}
+export interface GetTermSignatureLinkResponse {
+  link?: string | null | undefined;
+}
+export interface GetZoneEligibilityRequest {
   /** zone id */
   zoneId: string;
 }
-export interface GetZonesEligibilityResponse {
+export interface GetZoneEligibilityResponse {
   canBeEnabled?: boolean | null | undefined;
   enabled?: boolean | null | undefined;
   id?: string | null | undefined;
@@ -178,7 +211,7 @@ export interface ListCrawlersRequest {
   /** account id */
   accountId: string;
 }
-export interface PayPerCrawlCrawlerEntry {
+export interface CrawlerEntry {
   botManagement?: boolean | null | undefined;
   category?: string | null | undefined;
   categoryId?: number | null | undefined;
@@ -195,59 +228,55 @@ export interface PayPerCrawlCrawlerEntry {
   visible?: boolean | null | undefined;
   wbaId?: string | null | undefined;
 }
-export type ListCrawlersResponseCrawlersList = Array<PayPerCrawlCrawlerEntry>;
+export type ListCrawlersResponseCrawlers = Array<CrawlerEntry>;
 export interface ListCrawlersResponse {
-  crawlers?: ListCrawlersResponseCrawlersList | null | undefined;
+  crawlers?: ListCrawlersResponseCrawlers | null | undefined;
 }
-export interface TermsGetSignatureRequest {
-  /** account id */
-  accountId: string;
-  /** Refresh the signature status from Ironclad. */
-  remote?: boolean | undefined;
-}
-export type TermsGetSignatureResponse = string | null;
-export interface TermsGetSignatureLinkRequest {
-  /** account id */
-  accountId: string;
-}
-export interface TermsGetSignatureLinkResponse {
-  link?: string | null | undefined;
-}
-export type TermsSendSignatureEventRequestEventType = "agreed" | "displayed";
-export interface TermsSendSignatureEventRequest {
+export type SendTermSignatureEventRequestEventType = "agreed" | "displayed";
+export interface SendTermSignatureEventRequest {
   /** account id */
   accountId: string;
   /** The terms activity to record. */
-  eventType: TermsSendSignatureEventRequestEventType | (string & {});
+  eventType: SendTermSignatureEventRequestEventType | (string & {});
   /** Ironclad contract version ID. */
   vid: string;
 }
-export interface PayPerCrawlDaricZoneCanBeEnabledUpdate {
-  canBeEnabled?: boolean | undefined;
-  id: string;
-}
-export type ZonesEligibilityBulkEditRequestZonesList =
-  Array<PayPerCrawlDaricZoneCanBeEnabledUpdate>;
-export interface ZonesEligibilityBulkEditRequest {
-  /** account id */
-  accountId: string;
-  zones: ZonesEligibilityBulkEditRequestZonesList;
-}
-export type ZonesEligibilityBulkGetRequestZonesList = Array<string>;
-export interface ZonesEligibilityBulkGetRequest {
-  /** account id */
-  accountId: string;
-  zones?: ZonesEligibilityBulkGetRequestZonesList | undefined;
-}
-export interface PayPerCrawlDaricZoneCanBeEnabled {
-  canBeEnabled?: boolean | null | undefined;
-  enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-}
-export type ZonesEligibilityBulkGetResponseZonesList = Array<PayPerCrawlDaricZoneCanBeEnabled>;
-export interface ZonesEligibilityBulkGetResponse {
-  zones?: ZonesEligibilityBulkGetResponseZonesList | null | undefined;
-}
+export type BulkEditZoneEligibilityError = CloudflareOpError;
+/** Set can_be_enabled setting on zones Allows an account admin to set the can_be_enabled setting on a list of zones. An omitted can_be_enabled value leaves that zone unchanged. */
+export const bulkEditZoneEligibility: API.OperationMethod<
+  BulkEditZoneEligibilityRequest,
+  DeleteCrawlerStripeResponse,
+  BulkEditZoneEligibilityError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2, __c0, 2) as any as S.Schema<BulkEditZoneEligibilityRequest>,
+  output: __S(21, __c2, 5) as any as S.Schema<DeleteCrawlerStripeResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkEditZoneEligibility",
+}));
+
+export type BulkGetZoneEligibilityError = CloudflareOpError;
+/** Gets the can_be_enabled zone setting Provided a list of pay-per-crawl configured zones this method will return whether they can enable PPC or not. */
+export const bulkGetZoneEligibility: API.OperationMethod<
+  BulkGetZoneEligibilityRequest,
+  BulkGetZoneEligibilityResponse,
+  BulkGetZoneEligibilityError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<BulkGetZoneEligibilityRequest>,
+  output: __S(26, __c3, 2) as any as S.Schema<BulkGetZoneEligibilityResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkGetZoneEligibility",
+}));
+
 export type CreateConfigError = CloudflareOpError;
 /** Creates pay-per-crawl config for a zone Creates the pay-per-crawl config for a zone. */
 export const createConfig: API.OperationMethod<
@@ -256,8 +285,8 @@ export const createConfig: API.OperationMethod<
   CreateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateConfigRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<CreateConfigResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateConfigRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<CreateConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -274,8 +303,8 @@ export const createCrawlerStripe: API.OperationMethod<
   CreateCrawlerStripeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateCrawlerStripeRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<CreateCrawlerStripeResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateCrawlerStripeRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<CreateCrawlerStripeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -292,8 +321,8 @@ export const createPublisherStripe: API.OperationMethod<
   CreatePublisherStripeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreatePublisherStripeRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<CreatePublisherStripeResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<CreatePublisherStripeRequest>,
+  output: __S(120, __c15, 0) as any as S.Schema<CreatePublisherStripeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -306,12 +335,12 @@ export type DeleteCrawlerStripeError = CloudflareOpError;
 /** Deletes the stripe config for a crawler Deletes the stripe config for a crawler. */
 export const deleteCrawlerStripe: API.OperationMethod<
   DeleteCrawlerStripeRequest,
-  PayPerCrawlApiNoResultResponse,
+  DeleteCrawlerStripeResponse,
   DeleteCrawlerStripeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<DeleteCrawlerStripeRequest>,
-  output: __S(117, __c14, 5) as any as S.Schema<PayPerCrawlApiNoResultResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<DeleteCrawlerStripeRequest>,
+  output: __S(21, __c2, 5) as any as S.Schema<DeleteCrawlerStripeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -324,12 +353,12 @@ export type DeletePublisherStripeError = CloudflareOpError;
 /** Deletes the stripe config for a publisher Deletes the stripe config for a publisher. */
 export const deletePublisherStripe: API.OperationMethod<
   DeletePublisherStripeRequest,
-  PayPerCrawlApiNoResultResponse,
+  DeleteCrawlerStripeResponse,
   DeletePublisherStripeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeletePublisherStripeRequest>,
-  output: __S(117, __c14, 5) as any as S.Schema<PayPerCrawlApiNoResultResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeletePublisherStripeRequest>,
+  output: __S(21, __c2, 5) as any as S.Schema<DeleteCrawlerStripeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -346,8 +375,8 @@ export const editConfig: API.OperationMethod<
   EditConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<EditConfigRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<EditConfigResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<EditConfigRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<EditConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -364,8 +393,8 @@ export const getConfig: API.OperationMethod<
   GetConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetConfigRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<GetConfigResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetConfigRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<GetConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -382,8 +411,8 @@ export const getCrawlerStripe: API.OperationMethod<
   GetCrawlerStripeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetCrawlerStripeRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<GetCrawlerStripeResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetCrawlerStripeRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<GetCrawlerStripeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -400,8 +429,8 @@ export const getPublisherStripe: API.OperationMethod<
   GetPublisherStripeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetPublisherStripeRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<GetPublisherStripeResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetPublisherStripeRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<GetPublisherStripeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -418,8 +447,8 @@ export const getTerm: API.OperationMethod<
   GetTermError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetTermRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<GetTermResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetTermRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<GetTermResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -428,22 +457,58 @@ export const getTerm: API.OperationMethod<
   span: "GetTerm",
 }));
 
-export type GetZonesEligibilityError = CloudflareOpError;
-/** Get pay-per-crawl zone eligibility Gets whether pay-per-crawl can be enabled for a zone. */
-export const getZonesEligibility: API.OperationMethod<
-  GetZonesEligibilityRequest,
-  GetZonesEligibilityResponse,
-  GetZonesEligibilityError,
+export type GetTermSignatureError = CloudflareOpError;
+/** Get pay-per-crawl terms signature status Gets the account's pay-per-crawl terms signature status. */
+export const getTermSignature: API.OperationMethod<
+  GetTermSignatureRequest,
+  GetTermSignatureResponse,
+  GetTermSignatureError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetZonesEligibilityRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<GetZonesEligibilityResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetTermSignatureRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<GetTermSignatureResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetZonesEligibility",
+  span: "GetTermSignature",
+}));
+
+export type GetTermSignatureLinkError = CloudflareOpError;
+/** Get signed pay-per-crawl terms link Gets a download link for the account's signed pay-per-crawl terms. */
+export const getTermSignatureLink: API.OperationMethod<
+  GetTermSignatureLinkRequest,
+  GetTermSignatureLinkResponse,
+  GetTermSignatureLinkError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<GetTermSignatureLinkRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<GetTermSignatureLinkResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTermSignatureLink",
+}));
+
+export type GetZoneEligibilityError = CloudflareOpError;
+/** Get pay-per-crawl zone eligibility Gets whether pay-per-crawl can be enabled for a zone. */
+export const getZoneEligibility: API.OperationMethod<
+  GetZoneEligibilityRequest,
+  GetZoneEligibilityResponse,
+  GetZoneEligibilityError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetZoneEligibilityRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetZoneEligibilityResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetZoneEligibility",
 }));
 
 export type ListCrawlersError = CloudflareOpError;
@@ -454,8 +519,8 @@ export const listCrawlers: API.OperationMethod<
   ListCrawlersError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<ListCrawlersRequest>,
-  output: __S(51, __c6, 3) as any as S.Schema<ListCrawlersResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListCrawlersRequest>,
+  output: __S(83, __c10, 3) as any as S.Schema<ListCrawlersResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -464,94 +529,22 @@ export const listCrawlers: API.OperationMethod<
   span: "ListCrawlers",
 }));
 
-export type TermsGetSignatureError = CloudflareOpError;
-/** Get pay-per-crawl terms signature status Gets the account's pay-per-crawl terms signature status. */
-export const termsGetSignature: API.OperationMethod<
-  TermsGetSignatureRequest,
-  TermsGetSignatureResponse,
-  TermsGetSignatureError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<TermsGetSignatureRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<TermsGetSignatureResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TermsGetSignature",
-}));
-
-export type TermsGetSignatureLinkError = CloudflareOpError;
-/** Get signed pay-per-crawl terms link Gets a download link for the account's signed pay-per-crawl terms. */
-export const termsGetSignatureLink: API.OperationMethod<
-  TermsGetSignatureLinkRequest,
-  TermsGetSignatureLinkResponse,
-  TermsGetSignatureLinkError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<TermsGetSignatureLinkRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<TermsGetSignatureLinkResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TermsGetSignatureLink",
-}));
-
-export type TermsSendSignatureEventError = CloudflareOpError;
+export type SendTermSignatureEventError = CloudflareOpError;
 /** Record pay-per-crawl terms activity Records that an account displayed or agreed to the pay-per-crawl terms. */
-export const termsSendSignatureEvent: API.OperationMethod<
-  TermsSendSignatureEventRequest,
-  PayPerCrawlApiNoResultResponse,
-  TermsSendSignatureEventError,
+export const sendTermSignatureEvent: API.OperationMethod<
+  SendTermSignatureEventRequest,
+  DeleteCrawlerStripeResponse,
+  SendTermSignatureEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<TermsSendSignatureEventRequest>,
-  output: __S(117, __c14, 5) as any as S.Schema<PayPerCrawlApiNoResultResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<SendTermSignatureEventRequest>,
+  output: __S(21, __c2, 5) as any as S.Schema<DeleteCrawlerStripeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "TermsSendSignatureEvent",
-}));
-
-export type ZonesEligibilityBulkEditError = CloudflareOpError;
-/** Set can_be_enabled setting on zones Allows an account admin to set the can_be_enabled setting on a list of zones. An omitted can_be_enabled value leaves that zone unchanged. */
-export const zonesEligibilityBulkEdit: API.OperationMethod<
-  ZonesEligibilityBulkEditRequest,
-  PayPerCrawlApiNoResultResponse,
-  ZonesEligibilityBulkEditError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(82, __c10, 2) as any as S.Schema<ZonesEligibilityBulkEditRequest>,
-  output: __S(117, __c14, 5) as any as S.Schema<PayPerCrawlApiNoResultResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ZonesEligibilityBulkEdit",
-}));
-
-export type ZonesEligibilityBulkGetError = CloudflareOpError;
-/** Gets the can_be_enabled zone setting Provided a list of pay-per-crawl configured zones this method will return whether they can enable PPC or not. */
-export const zonesEligibilityBulkGet: API.OperationMethod<
-  ZonesEligibilityBulkGetRequest,
-  ZonesEligibilityBulkGetResponse,
-  ZonesEligibilityBulkGetError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<ZonesEligibilityBulkGetRequest>,
-  output: __S(90, __c11, 2) as any as S.Schema<ZonesEligibilityBulkGetResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ZonesEligibilityBulkGet",
+  span: "SendTermSignatureEvent",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -560,48 +553,77 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          botOverrides: __S(8, __c1, 0).pipe(T.Body("bot_overrides")),
-          enabled: S.Boolean,
-          priceUsdMicrocents: S.Number.pipe(T.Body("price_usd_microcents")),
+          canBeEnabled: S.optional(S.Boolean.pipe(T.Body("can_be_enabled"))),
+          id: S.String,
+        }),
+      ).annotate({ identifier: "DaricZoneCanBeEnabledUpdate" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          zones: __S(1, __c0, 1),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/zones/{zone_id}/pay-per-crawl/configuration",
+            method: "PATCH",
+            uri: "/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CreateConfigRequest" });
+      ).annotate({ identifier: "BulkEditZoneEligibilityRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          botOverrides: S.optional(S.NullOr(__S(8, __c1, 0)).pipe(T.Body("bot_overrides"))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          priceUsdMicrocents: S.optional(S.NullOr(S.Number).pipe(T.Body("price_usd_microcents"))),
-        }),
-      ).annotate({ identifier: "CreateConfigResponse" });
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(18, __c2, 2)));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/pay-per-crawl/crawler/stripe",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateCrawlerStripeRequest" });
+          parameter: S.optional(S.NullOr(S.String)),
+          parameterValueIndex: S.optional(S.NullOr(S.Number).pipe(T.Body("parameter_value_index"))),
+          pointer: S.optional(S.NullOr(__S(8, __c1, 0))),
+        }),
+      ).annotate({ identifier: "PayPerCrawlSource" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.Number)),
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          errorChain: S.optional(S.NullOr(__S(16, __c2, 0)).pipe(T.Body("error_chain"))),
+          message: S.optional(S.NullOr(S.String)),
+          meta: S.optional(S.NullOr(S.Unknown)),
+          source: S.optional(S.NullOr(__S(17, __c2, 1))),
+        }),
+      ).annotate({ identifier: "PayPerCrawlMsg" });
+    case 3:
+      return S.Array(__S(18, __c2, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          page: S.optional(S.NullOr(S.Number)),
+          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
+          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
+          totalPages: S.optional(S.NullOr(S.Number).pipe(T.Body("total_pages"))),
+        }),
+      ).annotate({ identifier: "PayPerCrawlResultInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(19, __c2, 3))),
+          messages: S.optional(S.NullOr(__S(19, __c2, 3))),
+          resultInfo: S.optional(S.NullOr(__S(20, __c2, 4)).pipe(T.Body("result_info"))),
+          success: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "DeleteCrawlerStripeResponse" });
   }
 }
 function __c3(j: number): any {
@@ -609,12 +631,117 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.NullOr(S.String)),
+          accountId: S.String.pipe(T.Label("account_id")),
+          zones: S.optional(__S(8, __c1, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled/query",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BulkGetZoneEligibilityRequest" });
+    case 1:
+      return S.Array(__S(32, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          zones: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
-      ).annotate({ identifier: "CreateCrawlerStripeResponse" });
+      ).annotate({ identifier: "BulkGetZoneEligibilityResponse" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          canBeEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_be_enabled"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DaricZoneCanBeEnabled" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/pay-per-crawl/publisher/stripe",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPublisherStripeRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/accounts/{account_id}/pay-per-crawl/terms", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetTermRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetTermResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          remote: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/pay-per-crawl/terms/signature",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTermSignatureRequest" });
+    case 1:
+      return S.suspend(() => S.NullOr(S.String).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "GetTermSignatureResponse",
+      });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/pay-per-crawl/signature_link",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetTermSignatureLinkRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          link: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetTermSignatureLinkResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -627,22 +754,10 @@ function __c4(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetZonesEligibilityRequest" });
+      ).annotate({ identifier: "GetZoneEligibilityRequest" });
   }
 }
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          canBeEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_be_enabled"))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetZonesEligibilityResponse" });
-  }
-}
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -675,61 +790,18 @@ function __c6(j: number): any {
           visible: S.optional(S.NullOr(S.Boolean)),
           wbaId: S.optional(S.NullOr(S.String).pipe(T.Body("wba_id"))),
         }),
-      ).annotate({ identifier: "PayPerCrawlCrawlerEntry" });
+      ).annotate({ identifier: "CrawlerEntry" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          crawlers: S.optional(S.NullOr(__S(50, __c6, 2))),
+          crawlers: S.optional(S.NullOr(__S(82, __c10, 2))),
         }),
       ).annotate({ identifier: "ListCrawlersResponse" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          remote: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-crawl/terms/signature",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "TermsGetSignatureRequest" });
-    case 1:
-      return S.suspend(() => S.NullOr(S.String).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "TermsGetSignatureResponse",
-      });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-crawl/signature_link",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "TermsGetSignatureLinkRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          link: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TermsGetSignatureLinkResponse" });
-  }
-}
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -744,61 +816,69 @@ function __c9(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "TermsSendSignatureEventRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          canBeEnabled: S.optional(S.Boolean.pipe(T.Body("can_be_enabled"))),
-          id: S.String,
-        }),
-      ).annotate({ identifier: "PayPerCrawlDaricZoneCanBeEnabledUpdate" });
-    case 1:
-      return S.Array(__S(80, __c10, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          zones: __S(81, __c10, 1),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ZonesEligibilityBulkEditRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          zones: S.optional(__S(120, __c15, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled/query",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ZonesEligibilityBulkGetRequest" });
-    case 1:
-      return S.Array(__S(40, __c5, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          zones: S.optional(S.NullOr(__S(89, __c11, 1))),
-        }),
-      ).annotate({ identifier: "ZonesEligibilityBulkGetResponse" });
+      ).annotate({ identifier: "SendTermSignatureEventRequest" });
   }
 }
 function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          botOverrides: __S(104, __c13, 0).pipe(T.Body("bot_overrides")),
+          enabled: S.Boolean,
+          priceUsdMicrocents: S.Number.pipe(T.Body("price_usd_microcents")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/zones/{zone_id}/pay-per-crawl/configuration",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateConfigRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          botOverrides: S.optional(S.NullOr(__S(104, __c13, 0)).pipe(T.Body("bot_overrides"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          priceUsdMicrocents: S.optional(S.NullOr(S.Number).pipe(T.Body("price_usd_microcents"))),
+        }),
+      ).annotate({ identifier: "CreateConfigResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/pay-per-crawl/crawler/stripe",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateCrawlerStripeRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CreateCrawlerStripeResponse" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -814,7 +894,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreatePublisherStripeRequest" });
   }
 }
-function __c13(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -830,59 +910,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteCrawlerStripeRequest" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(114, __c14, 2)));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          parameter: S.optional(S.NullOr(S.String)),
-          parameterValueIndex: S.optional(S.NullOr(S.Number).pipe(T.Body("parameter_value_index"))),
-          pointer: S.optional(S.NullOr(__S(120, __c15, 0))),
-        }),
-      ).annotate({ identifier: "PayPerCrawlSource" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.NullOr(S.Number)),
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          errorChain: S.optional(S.NullOr(__S(112, __c14, 0)).pipe(T.Body("error_chain"))),
-          message: S.optional(S.NullOr(S.String)),
-          meta: S.optional(S.NullOr(S.Unknown)),
-          source: S.optional(S.NullOr(__S(113, __c14, 1))),
-        }),
-      ).annotate({ identifier: "PayPerCrawlMsg" });
-    case 3:
-      return S.Array(__S(114, __c14, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.NullOr(S.Number)),
-          page: S.optional(S.NullOr(S.Number)),
-          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
-          totalPages: S.optional(S.NullOr(S.Number).pipe(T.Body("total_pages"))),
-        }),
-      ).annotate({ identifier: "PayPerCrawlResultInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(S.NullOr(__S(115, __c14, 3))),
-          messages: S.optional(S.NullOr(__S(115, __c14, 3))),
-          resultInfo: S.optional(S.NullOr(__S(116, __c14, 4)).pipe(T.Body("result_info"))),
-          success: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "PayPerCrawlApiNoResultResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -898,13 +926,13 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeletePublisherStripeRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          botOverrides: S.optional(__S(8, __c1, 0).pipe(T.Body("bot_overrides"))),
+          botOverrides: S.optional(__S(104, __c13, 0).pipe(T.Body("bot_overrides"))),
           enabled: S.optional(S.Boolean),
           priceUsdMicrocents: S.optional(S.Number.pipe(T.Body("price_usd_microcents"))),
         }).pipe(
@@ -917,7 +945,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "EditConfigRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -929,7 +957,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetConfigRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -945,7 +973,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetCrawlerStripeRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -954,41 +982,6 @@ function __c20(j: number): any {
           stripeAccountId: S.optional(S.NullOr(S.String).pipe(T.Body("stripe_account_id"))),
         }),
       ).annotate({ identifier: "GetCrawlerStripeResponse" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/pay-per-crawl/publisher/stripe",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPublisherStripeRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/accounts/{account_id}/pay-per-crawl/terms", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetTermRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "GetTermResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

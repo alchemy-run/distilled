@@ -72,7 +72,8 @@ const concat = (pieces: ReadonlyArray<Uint8Array>, size: number): Uint8Array => 
  * smaller). A chunk is held back until the next one starts, so the last
  * chunk is known to be last. Each chunk's bytes are copied once, so memory
  * stays about two chunks whatever the pieces the stream delivers. An empty
- * stream is one empty last chunk.
+ * stream is one empty last chunk. A stream that fails has no last chunk:
+ * the chunks fail with its error.
  */
 export const chunksOf = <E, R>(
   stream: Stream.Stream<Uint8Array, E, R>,
@@ -91,10 +92,21 @@ export const chunksOf = <E, R>(
   const emitHeld = (state: State, out: Chunk[]) => {
     if (state.held !== undefined) out.push(chunk(state, state.held, false));
   };
+  const lastChunks = (state: State): Chunk[] => {
+    const out: Chunk[] = [];
+    if (state.filled > 0) {
+      emitHeld(state, out);
+      out.push(chunk(state, concat(state.pieces, state.filled), true));
+    } else {
+      out.push(chunk(state, state.held ?? new Uint8Array(0), true));
+    }
+    return out;
+  };
   return Stream.mapAccum(
-    stream,
+    Stream.concat(stream, Stream.succeed(undefined)),
     (): State => ({ pieces: [], filled: 0, held: undefined, count: 0 }),
     (state, piece) => {
+      if (piece === undefined) return [state, lastChunks(state)];
       const out: Chunk[] = [];
       let rest = piece;
       while (rest.byteLength > 0) {
@@ -110,20 +122,6 @@ export const chunksOf = <E, R>(
         }
       }
       return [state, out];
-    },
-    {
-      onHalt: (state) => {
-        const out: Chunk[] = [];
-        if (state.filled > 0) {
-          emitHeld(state, out);
-          out.push(chunk(state, concat(state.pieces, state.filled), true));
-        } else if (state.held !== undefined) {
-          out.push(chunk(state, state.held, true));
-        } else {
-          out.push(chunk(state, new Uint8Array(0), true));
-        }
-        return out;
-      },
     },
   );
 };

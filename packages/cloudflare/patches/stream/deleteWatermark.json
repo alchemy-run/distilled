@@ -2,16 +2,6 @@
   "description": "Align stream#WatermarksDelete with distilled cloudflare/stream deleteWatermark",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#DeleteWatermark/input/target",
-      "value": "com.cloudflare.stream#DeleteWatermarkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#DeleteWatermark/output/target",
-      "value": "com.cloudflare.stream#DeleteWatermarkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.stream#DeleteWatermark/errors",
       "value": [

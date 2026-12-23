@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#ScriptsSettingsGet with distilled cloudflare/workers getScriptSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#WorkerHasNoVersions"
+        }
+      ]
+    }
+  ]
+}

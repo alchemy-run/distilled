@@ -32,7 +32,7 @@ export interface InitializeRequest {
   sandboxId?: string | undefined;
   serviceName?: string | undefined;
   snapshot?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type InitializeResponseBodyMap = { [key: string]: string | undefined };
 export type InitializeResponse = InitializeResponseBodyMap;

@@ -417,10 +417,10 @@ export interface DeviceMinutes {
   unmetered?: number | undefined;
 }
 export type SkipAppResign = boolean;
-export type SensitiveURL = string | redacted.Redacted<string>;
+export type SensitiveURL = redacted.Redacted<string>;
 export interface RemoteAccessEndpoints {
-  remoteDriverEndpoint?: string | redacted.Redacted<string> | undefined;
-  interactiveEndpoint?: string | redacted.Redacted<string> | undefined;
+  remoteDriverEndpoint?: redacted.Redacted<string> | undefined;
+  interactiveEndpoint?: redacted.Redacted<string> | undefined;
 }
 export interface RemoteAccessSession {
   arn?: string | undefined;
@@ -477,9 +477,9 @@ export interface CreateTestGridUrlRequest {
   projectArn: string;
   expiresInSeconds: number;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface CreateTestGridUrlResult {
-  url?: string | redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
   expires?: Date | undefined;
 }
 export type UploadType =
@@ -532,7 +532,7 @@ export interface Upload {
   created?: Date | undefined;
   type?: UploadType | undefined;
   status?: UploadStatus | undefined;
-  url?: string | redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
   metadata?: string | undefined;
   contentType?: string | undefined;
   message?: string | undefined;
@@ -760,7 +760,7 @@ export interface TestReportMetrics {
 export interface TestReport {
   message?: string | undefined;
   metrics?: TestReportMetrics | undefined;
-  testDetailsUrl?: string | redacted.Redacted<string> | undefined;
+  testDetailsUrl?: redacted.Redacted<string> | undefined;
 }
 export interface JobInsights {
   status?: ReportStatus | undefined;
@@ -888,7 +888,7 @@ export interface JobReportMetrics {
 export interface JobReport {
   message?: string | undefined;
   metrics?: JobReportMetrics | undefined;
-  jobDetailsUrl?: string | redacted.Redacted<string> | undefined;
+  jobDetailsUrl?: redacted.Redacted<string> | undefined;
 }
 export interface RunInsights {
   status?: ReportStatus | undefined;
@@ -1281,7 +1281,7 @@ export type TestGridSessionArtifactType = "UNKNOWN" | "VIDEO" | "SELENIUM_LOG" |
 export interface TestGridSessionArtifact {
   filename?: string | undefined;
   type?: TestGridSessionArtifactType | undefined;
-  url?: string | redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
 }
 export type TestGridSessionArtifacts = TestGridSessionArtifact[];
 export interface ListTestGridSessionArtifactsResult {

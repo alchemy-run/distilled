@@ -56,7 +56,7 @@ export interface CreateRegistryRequest {
   /** Registry username */
   username: string;
   /** Registry password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Registry project */
   project?: string | undefined;
 }
@@ -112,7 +112,7 @@ export interface RegistryPushAccessDto {
   /** Temporary username for registry authentication */
   username: string;
   /** Temporary secret for registry authentication */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Registry URL */
   registryUrl: string;
   /** Registry ID */
@@ -144,7 +144,7 @@ export interface UpdateRegistryRequest {
   /** Registry username */
   username: string;
   /** Registry password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Registry project */
   project?: string | undefined;
 }

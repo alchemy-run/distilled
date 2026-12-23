@@ -2,16 +2,6 @@
   "description": "Align accounts#MembersGet with distilled cloudflare/accounts getMember",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetMember/input/target",
-      "value": "com.cloudflare.accounts#GetMemberRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetMember/output/target",
-      "value": "com.cloudflare.accounts#GetMemberResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#GetMember/errors",
       "value": [

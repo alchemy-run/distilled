@@ -1,0 +1,12 @@
+{
+  "description": "`POST /apps/{appId}/containers` is not safe to send again after a 500. Observed live (api.bunny.net/mc, 2026-12-18/19): adding a container template whose name the application already has answered 500 `An unexpected error occurred while processing your request.` three times (the default retry policy re-sends a 500), and a `GET /apps/{appId}` afterwards showed the extra templates the retries had created (four templates named `side`). Send it once.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#AddApplicationContainerTemplate/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayLocationsDelete with distilled cloudflare/zero-trust deleteGatewayLocation",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayLocation/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteGatewayLocationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayLocation/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteGatewayLocationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayLocation/errors",
       "value": [

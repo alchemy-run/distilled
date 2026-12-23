@@ -2,16 +2,6 @@
   "description": "Align ai_gateway#DatasetsList with distilled cloudflare/ai-gateway listDatasets",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#ListDatasets/input/target",
-      "value": "com.cloudflare.ai_gateway#ListDatasetsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#ListDatasets/output/target",
-      "value": "com.cloudflare.ai_gateway#ListDatasetsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_gateway#ListDatasets/traits/smithy.api#paginated",
       "value": {

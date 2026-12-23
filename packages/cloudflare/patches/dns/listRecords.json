@@ -2,16 +2,6 @@
   "description": "Align dns#RecordsList with distilled cloudflare/dns listRecords",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#ListRecords/input/target",
-      "value": "com.cloudflare.dns#ListRecordsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#ListRecords/output/target",
-      "value": "com.cloudflare.dns#ListRecordsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#ListRecords/traits/smithy.api#paginated",
       "value": {

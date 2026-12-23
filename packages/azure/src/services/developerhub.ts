@@ -264,7 +264,7 @@ export interface GitHubOAuthInfoResponse {
   /** URL for authorizing the Developer Hub GitHub App */
   authURL?: string | undefined;
   /** OAuth token used to make calls to GitHub */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GitHubOAuthCallbackRequest {
   /** The ID of the target subscription. */

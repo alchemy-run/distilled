@@ -181,14 +181,14 @@ export class ValidationException
   ).pipe(C.withBadRequestError) {}
 export type WorkflowDefinitionName = string;
 export type UuidString = string;
-export type Task = string | redacted.Redacted<string>;
+export type Task = redacted.Redacted<string>;
 export type ToolName = string;
-export type ToolDescription = string | redacted.Redacted<string>;
+export type ToolDescription = redacted.Redacted<string>;
 export type ToolInputSchemaDocument = unknown;
 export type ToolInputSchema = { json: any };
 export interface ToolSpec {
   name: string;
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   inputSchema: ToolInputSchema;
 }
 export type ToolSpecs = ToolSpec[];
@@ -197,7 +197,7 @@ export interface CreateActRequest {
   workflowDefinitionName: string;
   workflowRunId: string;
   sessionId: string;
-  task: string | redacted.Redacted<string>;
+  task: redacted.Redacted<string>;
   toolSpecs?: ToolSpec[] | undefined;
   clientToken?: string | undefined;
 }
@@ -221,7 +221,7 @@ export interface CreateSessionRequest {
 export interface CreateSessionResponse {
   sessionId: string;
 }
-export type WorkflowDescription = string | redacted.Redacted<string>;
+export type WorkflowDescription = redacted.Redacted<string>;
 export type S3BucketName = string;
 export type S3KeyPrefix = string;
 export interface WorkflowExportConfig {
@@ -230,7 +230,7 @@ export interface WorkflowExportConfig {
 }
 export interface CreateWorkflowDefinitionRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   exportConfig?: WorkflowExportConfig | undefined;
   clientToken?: string | undefined;
 }
@@ -284,7 +284,7 @@ export interface GetWorkflowDefinitionResponse {
   name: string;
   arn: string;
   createdAt: Date;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   exportConfig?: WorkflowExportConfig | undefined;
   status: WorkflowDefinitionStatus;
 }
@@ -439,9 +439,9 @@ export interface ListWorkflowRunsResponse {
   workflowRunSummaries: WorkflowRunSummary[];
   nextToken?: string | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface ActError {
-  message: string | redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
   type?: string | undefined;
 }
 export interface UpdateActRequest {

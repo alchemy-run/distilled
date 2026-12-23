@@ -39,8 +39,9 @@ export type InstanceState =
   | "CANCELLED"
   | "EXPIRED"
   | "DEPRECATED"
-  | "DELETED";
-export type LockState = "STATE_UNSPECIFIED" | "UNLOCKED" | "LOCKED" | "DELETED";
+  | "DELETED"
+  | (string & {});
+export type LockState = "STATE_UNSPECIFIED" | "UNLOCKED" | "LOCKED" | "DELETED" | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 /** ExternalSubscription contains details of a subscription managed by an external provider and linked to a License Manager subscription instance. */
 export interface ExternalSubscription {
@@ -93,7 +94,13 @@ export interface Lock {
   instanceProlongation: boolean;
 }
 export type LockList = Array<Lock>;
-export type TemplateState = "STATE_UNSPECIFIED" | "PENDING" | "ACTIVE" | "DEPRECATED" | "DELETED";
+export type TemplateState =
+  | "STATE_UNSPECIFIED"
+  | "PENDING"
+  | "ACTIVE"
+  | "DEPRECATED"
+  | "DELETED"
+  | (string & {});
 export interface Template {
   /** ID of the subscription template. */
   id: string;
@@ -221,23 +228,23 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subscriptionId: S.String,
-          licenseId: S.String,
-          activationKey: S.String,
+          subscriptionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          licenseId: S.String.pipe(S.withDecodingDefaultKey("")),
+          activationKey: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExternalSubscription" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          licenseId: S.String,
-          payload: S.String,
+          licenseId: S.String.pipe(S.withDecodingDefaultKey("")),
+          payload: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExternalLicense" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          properties: __S(1, __c0, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          properties: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey({})),
           subscription: S.optional(__S(2, __c0, 2)),
           license: S.optional(__S(3, __c0, 3)),
         }),
@@ -245,17 +252,17 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          instanceId: S.String,
-          resourceId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceId: S.String.pipe(S.withDecodingDefaultKey("")),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          state: S.String,
-          templateId: S.String,
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          templateId: S.String.pipe(S.withDecodingDefaultKey("")),
           externalInstance: S.optional(__S(4, __c0, 4)),
-          instanceProlongation: S.Boolean,
+          instanceProlongation: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Lock" });
     case 6:
@@ -263,36 +270,36 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          versionId: S.String,
-          name: S.String,
-          publisherId: S.String,
-          productId: S.String,
-          tariffId: S.String,
-          licenseSkuId: S.String,
-          period: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          publisherId: S.String.pipe(S.withDecodingDefaultKey("")),
+          productId: S.String.pipe(S.withDecodingDefaultKey("")),
+          tariffId: S.String.pipe(S.withDecodingDefaultKey("")),
+          licenseSkuId: S.String.pipe(S.withDecodingDefaultKey("")),
+          period: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          state: S.String,
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Template" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          templateId: S.String,
-          templateVersionId: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          templateId: S.String.pipe(S.withDecodingDefaultKey("")),
+          templateVersionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          state: S.String,
-          locks: __S(6, __c0, 6),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          locks: __S(6, __c0, 6).pipe(S.withDecodingDefaultKey([])),
           licenseTemplate: S.optional(__S(7, __c0, 7)),
-          prolongation: S.Boolean,
+          prolongation: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           externalInstance: S.optional(__S(4, __c0, 4)),
         }),
       ).annotate({ identifier: "GetInstanceResponse" });
@@ -316,10 +323,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          inn: S.String,
-          kpp: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          inn: S.String.pipe(S.withDecodingDefaultKey("")),
+          kpp: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetUserInfoResponse" });
   }

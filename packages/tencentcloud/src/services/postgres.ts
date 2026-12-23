@@ -85,7 +85,7 @@ export interface CloneDBInstanceResponse {
 export interface CloseAccountCAMRequest {
   DBInstanceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   PasswordEncrypt?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -146,7 +146,7 @@ export interface CreateAccountRequest {
   DBInstanceId: string;
   UserName: string;
   Type: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   OpenCam?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -287,9 +287,9 @@ export interface CreateInstancesRequest {
   InstanceCount: number;
   Period: number;
   Charset: string;
-  AdminName: string;
-  AdminPassword: string | Redacted.Redacted<string>;
   Zone: string;
+  AdminName?: string | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   DBMajorVersion?: string | undefined;
   DBVersion?: string | undefined;
   DBKernelVersion?: string | undefined;
@@ -542,7 +542,7 @@ export interface AccountInfo {
   Status?: number | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
-  PasswordUpdateTime?: string | Redacted.Redacted<string> | undefined;
+  PasswordUpdateTime?: Redacted.Redacted<string> | undefined;
   UserType?: string | undefined;
   OpenCam?: boolean | undefined;
   PGRoles?: StringList | undefined;
@@ -1462,7 +1462,7 @@ export interface DescribePostgRESTServiceResponse {
   Status?: string | undefined;
   CreateTime?: string | undefined;
   NetworkAccessList?: DBInstanceNetInfoList | null | undefined;
-  JWTSecret?: string | Redacted.Redacted<string> | null | undefined;
+  JWTSecret?: Redacted.Redacted<string> | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeProductConfigRequest {
@@ -2137,7 +2137,7 @@ export interface OpenMem0ServiceRequest {
   DBInstanceId: string;
   AgenticBaseId: string;
   LLMModel: string;
-  EmbeddingApiKey: string | Redacted.Redacted<string>;
+  EmbeddingApiKey: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2211,7 +2211,7 @@ export interface RenewInstanceResponse {
 export interface ResetAccountPasswordRequest {
   DBInstanceId: string;
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5364,9 +5364,9 @@ function __c45(j: number): any {
           InstanceCount: S.Number,
           Period: S.Number,
           Charset: S.String,
-          AdminName: S.String,
-          AdminPassword: S.String.pipe(T.SensitiveValue({})),
           Zone: S.String,
+          AdminName: S.optional(S.String),
+          AdminPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           DBMajorVersion: S.optional(S.String),
           DBVersion: S.optional(S.String),
           DBKernelVersion: S.optional(S.String),

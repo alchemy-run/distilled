@@ -2,16 +2,6 @@
   "description": "Align queues#MessagesBulkPush with distilled cloudflare/queues bulkPushMessages",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#BulkPushMessages/input/target",
-      "value": "com.cloudflare.queues#BulkPushMessagesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#BulkPushMessages/output/target",
-      "value": "com.cloudflare.queues#BulkPushMessagesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#BulkPushMessages/errors",
       "value": [

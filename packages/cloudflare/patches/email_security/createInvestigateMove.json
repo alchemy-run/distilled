@@ -2,16 +2,6 @@
   "description": "Align email_security#InvestigateMoveCreate with distilled cloudflare/email-security createInvestigateMove",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_security#CreateInvestigateMove/input/target",
-      "value": "com.cloudflare.email_security#CreateInvestigateMoveRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_security#CreateInvestigateMove/output/target",
-      "value": "com.cloudflare.email_security#CreateInvestigateMoveResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.email_security#CreateInvestigateMove/traits/smithy.api#paginated",
       "value": {

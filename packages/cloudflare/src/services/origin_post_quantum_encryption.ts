@@ -89,28 +89,35 @@ export interface GetOriginPostQuantumEncryptionRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** Value of the zone setting. */
+export type GetOriginPostQuantumEncryptionResponseId = "origin_pqe";
 /** Value of the Origin Post Quantum Encryption Setting. */
-export type CacheSettingsOriginPostQuantumEncryptionValue = "preferred" | "supported" | "off";
+export type OriginPostQuantumEncryptionValue = "preferred" | "supported" | "off";
 export interface GetOriginPostQuantumEncryptionResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+  /** Value of the zone setting. */
+  id: GetOriginPostQuantumEncryptionResponseId;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginPostQuantumEncryptionValue;
+  /** Value of the Origin Post Quantum Encryption Setting. */
+  value: OriginPostQuantumEncryptionValue;
   /** Whether the setting is editable. */
   editable: boolean;
 }
-export interface PutOriginPostQuantumEncryptionRequest {
+export interface UpdateOriginPostQuantumEncryptionRequest {
   /** Identifier. */
   zoneId: string;
-  value: CacheSettingsOriginPostQuantumEncryptionValue | (string & {});
+  /** Value of the Origin Post Quantum Encryption Setting. */
+  value: OriginPostQuantumEncryptionValue | (string & {});
 }
-export interface PutOriginPostQuantumEncryptionResponse {
-  /** Identifier of the zone setting. */
-  id: string;
+/** Value of the zone setting. */
+export type UpdateOriginPostQuantumEncryptionResponseId = "origin_pqe";
+export interface UpdateOriginPostQuantumEncryptionResponse {
+  /** Value of the zone setting. */
+  id: UpdateOriginPostQuantumEncryptionResponseId;
   /** Last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value: CacheSettingsOriginPostQuantumEncryptionValue;
+  /** Value of the Origin Post Quantum Encryption Setting. */
+  value: OriginPostQuantumEncryptionValue;
   /** Whether the setting is editable. */
   editable: boolean;
 }
@@ -135,26 +142,26 @@ export const getOriginPostQuantumEncryption: API.OperationMethod<
   span: "GetOriginPostQuantumEncryption",
 }));
 
-export type PutOriginPostQuantumEncryptionError =
+export type UpdateOriginPostQuantumEncryptionError =
   | InvalidZoneIdentifier
   | InvalidSettingValue
   | Forbidden
   | CloudflareOpError;
 /** Change Origin Post-Quantum Encryption setting Instructs Cloudflare to use Post-Quantum (PQ) key agreement algorithms when connecting to your origin. Preferred instructs Cloudflare to opportunistically send a Post-Quantum keyshare in the first message to the origin (for fastest connections when the origin supports and prefers PQ), supported means that PQ algorithms are advertised but only used when requested by the origin, and off means that PQ algorithms are not advertised. */
-export const putOriginPostQuantumEncryption: API.OperationMethod<
-  PutOriginPostQuantumEncryptionRequest,
-  PutOriginPostQuantumEncryptionResponse,
-  PutOriginPostQuantumEncryptionError,
+export const updateOriginPostQuantumEncryption: API.OperationMethod<
+  UpdateOriginPostQuantumEncryptionRequest,
+  UpdateOriginPostQuantumEncryptionResponse,
+  UpdateOriginPostQuantumEncryptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<PutOriginPostQuantumEncryptionRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<PutOriginPostQuantumEncryptionResponse>,
+  input: __S(4, __c2, 0) as any as S.Schema<UpdateOriginPostQuantumEncryptionRequest>,
+  output: __S(2, __c1, 0) as any as S.Schema<UpdateOriginPostQuantumEncryptionResponse>,
   errors: [InvalidZoneIdentifier, InvalidSettingValue, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutOriginPostQuantumEncryption",
+  span: "UpdateOriginPostQuantumEncryption",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -205,7 +212,7 @@ function __c2(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutOriginPostQuantumEncryptionRequest" });
+      ).annotate({ identifier: "UpdateOriginPostQuantumEncryptionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

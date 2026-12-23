@@ -299,7 +299,7 @@ export interface ConnStringInfo {
   /** Name of connection string. */
   name?: string | undefined;
   /** Connection string value. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Type of database. */
   type?: ConnectionStringType | (string & {}) | undefined;
 }
@@ -619,7 +619,7 @@ export interface AzureStorageInfoValue {
   /** Name of the file share (container name, for Blob storage). */
   shareName?: string | undefined;
   /** Access key for the storage account. */
-  accessKey?: string | Redacted.Redacted<string> | undefined;
+  accessKey?: Redacted.Redacted<string> | undefined;
   /** Path to mount the storage within the site's runtime environment. */
   mountPath?: string | undefined;
   /** State of the storage account. */
@@ -2046,7 +2046,7 @@ export type CertificatePropertiesInputHostNamesList = Array<string>;
 /** Certificate resource specific properties */
 export interface CertificatePropertiesInput {
   /** Certificate password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Host names the certificate applies to. */
   hostNames?: CertificatePropertiesInputHostNamesList | undefined;
   /** Pfx blob. */
@@ -2098,7 +2098,7 @@ export type KeyVaultSecretStatus =
 /** Certificate resource specific properties */
 export interface CertificateProperties {
   /** Certificate password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Friendly name of the certificate. */
   friendlyName?: string | undefined;
   /** Subject name of the certificate. */
@@ -4256,9 +4256,9 @@ export interface GetAppServicePlanServerFarmRdpPasswordRequest {
 /** Server Farm RDP connection details. */
 export interface ServerFarmRdpDetails {
   /** The RDP password for the server farm. */
-  rdpPassword?: string | Redacted.Redacted<string> | undefined;
+  rdpPassword?: Redacted.Redacted<string> | undefined;
   /** The RDP password expiry date. */
-  rdpPasswordExpiry?: string | Redacted.Redacted<string> | undefined;
+  rdpPasswordExpiry?: Redacted.Redacted<string> | undefined;
 }
 export interface GetAppServicePlanServerFarmSkusRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -4930,11 +4930,11 @@ export interface ArcConfiguration {
   artifactStorageNodeName?: string | undefined;
   artifactStorageAccessMode?: string | undefined;
   frontEndServiceConfiguration?: FrontEndConfiguration | undefined;
-  kubeConfig?: string | Redacted.Redacted<string> | undefined;
+  kubeConfig?: Redacted.Redacted<string> | undefined;
 }
 export interface LogAnalyticsConfiguration {
   customerId?: string | undefined;
-  sharedKey?: string | Redacted.Redacted<string> | undefined;
+  sharedKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AppLogsConfiguration {
   destination?: string | undefined;
@@ -5479,11 +5479,11 @@ export interface UserProperties {
   /** Username used for publishing. */
   publishingUserName: string;
   /** Password used for publishing. */
-  publishingPassword?: string | Redacted.Redacted<string> | undefined;
+  publishingPassword?: Redacted.Redacted<string> | undefined;
   /** Password hash used for publishing. */
-  publishingPasswordHash?: string | Redacted.Redacted<string> | undefined;
+  publishingPasswordHash?: Redacted.Redacted<string> | undefined;
   /** Password hash salt used for publishing. */
-  publishingPasswordHashSalt?: string | Redacted.Redacted<string> | undefined;
+  publishingPasswordHashSalt?: Redacted.Redacted<string> | undefined;
   /** Url of SCM site. */
   scmUri?: string | undefined;
 }
@@ -6104,11 +6104,11 @@ export interface GetSourceControlRequest {
 /** SourceControl resource specific properties */
 export interface SourceControlProperties {
   /** OAuth access token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** OAuth access token secret. */
-  tokenSecret?: string | Redacted.Redacted<string> | undefined;
+  tokenSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth refresh token. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** OAuth token expiration. */
   expirationTime?: string | undefined;
 }
@@ -6142,7 +6142,7 @@ export type StaticSiteBasicAuthPropertiesARMResourcePropertiesEnvironmentsList =
 /** StaticSiteBasicAuthPropertiesARMResource resource specific properties */
 export interface StaticSiteBasicAuthPropertiesARMResourceProperties {
   /** The password for basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Url to the secret in Key Vault. */
   secretUrl?: string | undefined;
   /** State indicating if basic auth is enabled and for what environments it is active. */
@@ -6197,7 +6197,7 @@ export interface DatabaseConnectionProperties {
   /** If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource. */
   connectionIdentity?: string | undefined;
   /** The connection string to use to connect to the database. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** The region of the database resource. */
   region: string;
   /** A list of configuration files associated with this database connection. */
@@ -6697,7 +6697,7 @@ export interface StaticSite {
   /** The custom domains associated with this static site. */
   customDomains?: StaticSiteCustomDomainsList | undefined;
   /** A user's github repository token. This is used to setup the Github Actions workflow file and API secrets. */
-  repositoryToken?: string | Redacted.Redacted<string> | undefined;
+  repositoryToken?: Redacted.Redacted<string> | undefined;
   /** Build properties to configure on the repository. */
   buildProperties?: StaticSiteBuildProperties | undefined;
   /** Private endpoint connections */
@@ -6922,7 +6922,7 @@ export interface StaticSiteCustomDomainOverviewARMResourceProperties {
   /** The status of the custom domain */
   status?: CustomDomainStatus | undefined;
   /** The TXT record validation token */
-  validationToken?: string | Redacted.Redacted<string> | undefined;
+  validationToken?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
 }
 export interface GetStaticSiteStaticSiteCustomDomainResponse {
@@ -7337,7 +7337,7 @@ export interface SiteAuthSettingsProperties {
   /** The Client ID of this relying party application, known as the client_id. This setting is required for enabling OpenID Connection authentication with Azure Active Directory or other 3rd party OpenID Connect providers. More information on OpenID Connect: http://openid.net/specs/openid-connect-core-1_0.html */
   clientId?: string | undefined;
   /** The Client Secret of this relying party application (in Azure Active Directory, this is also referred to as the Key). This setting is optional. If no client secret is configured, the OpenID Connect implicit auth flow is used to authenticate end users. Otherwise, the OpenID Connect Authorization Code Flow is used to authenticate end users. More information on OpenID Connect: http://openid.net/specs/openid-connect-core-1_0.html */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The app setting name that contains the client secret of the relying party application. */
   clientSecretSettingName?: string | undefined;
   /** An alternative to the client secret, that is the thumbprint of a certificate used for signing purposes. This property acts as a replacement for the Client Secret. It is also optional. */
@@ -7355,7 +7355,7 @@ export interface SiteAuthSettingsProperties {
   /** The OpenID Connect Client ID for the Google web application. This setting is required for enabling Google Sign-In. Google Sign-In documentation: https://developers.google.com/identity/sign-in/web/ */
   googleClientId?: string | undefined;
   /** The client secret associated with the Google web application. This setting is required for enabling Google Sign-In. Google Sign-In documentation: https://developers.google.com/identity/sign-in/web/ */
-  googleClientSecret?: string | Redacted.Redacted<string> | undefined;
+  googleClientSecret?: Redacted.Redacted<string> | undefined;
   /** The app setting name that contains the client secret associated with the Google web application. */
   googleClientSecretSettingName?: string | undefined;
   /** The OAuth 2.0 scopes that will be requested as part of Google Sign-In authentication. This setting is optional. If not specified, "openid", "profile", and "email" are used as default scopes. Google Sign-In documentation: https://developers.google.com/identity/sign-in/web/ */
@@ -7363,7 +7363,7 @@ export interface SiteAuthSettingsProperties {
   /** The App ID of the Facebook app used for login. This setting is required for enabling Facebook Login. Facebook Login documentation: https://developers.facebook.com/docs/facebook-login */
   facebookAppId?: string | undefined;
   /** The App Secret of the Facebook app used for Facebook Login. This setting is required for enabling Facebook Login. Facebook Login documentation: https://developers.facebook.com/docs/facebook-login */
-  facebookAppSecret?: string | Redacted.Redacted<string> | undefined;
+  facebookAppSecret?: Redacted.Redacted<string> | undefined;
   /** The app setting name that contains the app secret used for Facebook Login. */
   facebookAppSecretSettingName?: string | undefined;
   /** The OAuth 2.0 scopes that will be requested as part of Facebook Login authentication. This setting is optional. Facebook Login documentation: https://developers.facebook.com/docs/facebook-login */
@@ -7371,7 +7371,7 @@ export interface SiteAuthSettingsProperties {
   /** The Client Id of the GitHub app used for login. This setting is required for enabling Github login */
   gitHubClientId?: string | undefined;
   /** The Client Secret of the GitHub app used for Github Login. This setting is required for enabling Github login. */
-  gitHubClientSecret?: string | Redacted.Redacted<string> | undefined;
+  gitHubClientSecret?: Redacted.Redacted<string> | undefined;
   /** The app setting name that contains the client secret of the Github app used for GitHub Login. */
   gitHubClientSecretSettingName?: string | undefined;
   /** The OAuth 2.0 scopes that will be requested as part of GitHub Login authentication. This setting is optional */
@@ -7379,13 +7379,13 @@ export interface SiteAuthSettingsProperties {
   /** The OAuth 1.0a consumer key of the Twitter application used for sign-in. This setting is required for enabling Twitter Sign-In. Twitter Sign-In documentation: https://dev.twitter.com/web/sign-in */
   twitterConsumerKey?: string | undefined;
   /** The OAuth 1.0a consumer secret of the Twitter application used for sign-in. This setting is required for enabling Twitter Sign-In. Twitter Sign-In documentation: https://dev.twitter.com/web/sign-in */
-  twitterConsumerSecret?: string | Redacted.Redacted<string> | undefined;
+  twitterConsumerSecret?: Redacted.Redacted<string> | undefined;
   /** The app setting name that contains the OAuth 1.0a consumer secret of the Twitter application used for sign-in. */
   twitterConsumerSecretSettingName?: string | undefined;
   /** The OAuth 2.0 client ID that was created for the app used for authentication. This setting is required for enabling Microsoft Account authentication. Microsoft Account OAuth documentation: https://dev.onedrive.com/auth/msa_oauth.htm */
   microsoftAccountClientId?: string | undefined;
   /** The OAuth 2.0 client secret that was created for the app used for authentication. This setting is required for enabling Microsoft Account authentication. Microsoft Account OAuth documentation: https://dev.onedrive.com/auth/msa_oauth.htm */
-  microsoftAccountClientSecret?: string | Redacted.Redacted<string> | undefined;
+  microsoftAccountClientSecret?: Redacted.Redacted<string> | undefined;
   /** The app setting name containing the OAuth 2.0 client secret that was created for the app used for authentication. */
   microsoftAccountClientSecretSettingName?: string | undefined;
   /** The OAuth 2.0 scopes that will be requested as part of Microsoft Account authentication. This setting is optional. If not specified, "wl.basic" is used as the default scope. Microsoft Account Scopes and permissions documentation: https://msdn.microsoft.com/en-us/library/dn631845.aspx */
@@ -7945,7 +7945,7 @@ export interface DatabaseBackupSetting {
   /** Contains a connection string name that is linked to the SiteConfig.ConnectionStrings. This is used during restore with overwrite connection strings options. */
   connectionStringName?: string | undefined;
   /** Contains a connection string to a database which is being backed up or restored. If the restore should happen to a new database, the database name inside is the new one. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 /** Databases included in the backup. */
 export type BackupRequestPropertiesDatabasesList = Array<DatabaseBackupSetting>;
@@ -9861,9 +9861,9 @@ export interface GetWebAppRelayServiceConnectionRequest {
 /** RelayServiceConnectionEntity resource specific properties */
 export interface RelayServiceConnectionEntityProperties {
   entityName?: string | undefined;
-  entityConnectionString?: string | Redacted.Redacted<string> | undefined;
+  entityConnectionString?: Redacted.Redacted<string> | undefined;
   resourceType?: string | undefined;
-  resourceConnectionString?: string | Redacted.Redacted<string> | undefined;
+  resourceConnectionString?: Redacted.Redacted<string> | undefined;
   hostname?: string | undefined;
   port?: number | undefined;
   biztalkUri?: string | undefined;
@@ -10068,7 +10068,7 @@ export interface SiteContainerProperties {
   /** User Name */
   userName?: string | undefined;
   /** Password Secret */
-  passwordSecret?: string | Redacted.Redacted<string> | undefined;
+  passwordSecret?: Redacted.Redacted<string> | undefined;
   /** UserManagedIdentity ClientId */
   userManagedIdentityClientId?: string | undefined;
   /** Created Time */
@@ -10357,7 +10357,7 @@ export interface GitHubActionContainerConfiguration {
   /** The username used to upload the image to the container registry. */
   username?: string | undefined;
   /** The password used to upload the image to the container registry. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The GitHub action configuration. */
 export interface GitHubActionConfiguration {
@@ -14654,7 +14654,7 @@ export interface ListWebAppFunctionKeysRequest {
 }
 /** Settings. */
 export type ListWebAppFunctionKeysResponsePropertiesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type ListWebAppFunctionKeysResponse = ListWebAppFunctionKeysResponsePropertiesMap;
 export interface ListWebAppFunctionKeysSlotRequest {
@@ -14668,7 +14668,7 @@ export interface ListWebAppFunctionKeysSlotRequest {
 }
 /** Settings. */
 export type ListWebAppFunctionKeysSlotResponsePropertiesMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export type ListWebAppFunctionKeysSlotResponse = ListWebAppFunctionKeysSlotResponsePropertiesMap;
 export interface ListWebAppFunctionsRequest {
@@ -14749,7 +14749,7 @@ export type HostKeysSystemKeysMap = { [key: string]: string | undefined };
 /** Functions host level keys. */
 export interface HostKeys {
   /** Secret key. */
-  masterKey?: string | Redacted.Redacted<string> | undefined;
+  masterKey?: Redacted.Redacted<string> | undefined;
   /** Host level function keys. */
   functionKeys?: HostKeysFunctionKeysMap | undefined;
   /** System keys. */
@@ -16619,7 +16619,7 @@ export type MySqlMigrationType = "LocalToRemote" | "RemoteToLocal";
 /** MigrateMySqlRequest resource specific properties */
 export interface MigrateMySqlRequestProperties {
   /** Connection string to the remote MySQL database. */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** The type of migration operation to be done */
   migrationType: MySqlMigrationType | (string & {});
 }
@@ -16659,7 +16659,7 @@ export interface MigrateWebAppMySqlResponse {
 /** StorageMigrationOptions resource specific properties */
 export interface StorageMigrationOptionsProperties {
   /** AzureFiles connection string. */
-  azurefilesConnectionString: string | Redacted.Redacted<string>;
+  azurefilesConnectionString: Redacted.Redacted<string>;
   /** AzureFiles share. */
   azurefilesShare: string;
   /** <code>true</code>if the app should be switched over; otherwise, <code>false</code>. */
@@ -17025,7 +17025,7 @@ export interface ResetRecommendationAllFiltersForWebAppResponse {}
 /** StaticSiteResetPropertiesARMResource resource specific properties */
 export interface StaticSiteResetPropertiesARMResourceProperties {
   /** The token which proves admin privileges to the repository. */
-  repositoryToken?: string | Redacted.Redacted<string> | undefined;
+  repositoryToken?: Redacted.Redacted<string> | undefined;
   /** Determines whether the repository should be updated with the new properties. */
   shouldUpdateRepository?: boolean | undefined;
 }
@@ -17794,7 +17794,7 @@ export type StaticSiteBasicAuthPropertiesARMResourcePropertiesInputEnvironmentsL
 /** StaticSiteBasicAuthPropertiesARMResource resource specific properties */
 export interface StaticSiteBasicAuthPropertiesARMResourcePropertiesInput {
   /** The password for basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Url to the secret in Key Vault. */
   secretUrl?: string | undefined;
   /** State indicating if basic auth is enabled and for what environments it is active. */
@@ -17839,7 +17839,7 @@ export interface DatabaseConnectionPropertiesInput {
   /** If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource. */
   connectionIdentity?: string | undefined;
   /** The connection string to use to connect to the database. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** The region of the database resource. */
   region: string;
 }
@@ -17912,7 +17912,7 @@ export interface StaticSiteInput {
   /** The target branch in the repository. */
   branch?: string | undefined;
   /** A user's github repository token. This is used to setup the Github Actions workflow file and API secrets. */
-  repositoryToken?: string | Redacted.Redacted<string> | undefined;
+  repositoryToken?: Redacted.Redacted<string> | undefined;
   /** Build properties to configure on the repository. */
   buildProperties?: StaticSiteBuildProperties | undefined;
   /** State indicating whether staging environments are allowed or not allowed for a static web app. */
@@ -19110,7 +19110,7 @@ export interface DatabaseConnectionPatchRequestProperties {
   /** If present, the identity is used in conjunction with connection string to connect to the database. Use of the system-assigned managed identity is indicated with the string 'SystemAssigned', while use of a user-assigned managed identity is indicated with the resource id of the managed identity resource. */
   connectionIdentity?: string | undefined;
   /** The connection string to use to connect to the database. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** The region of the database resource. */
   region?: string | undefined;
 }
@@ -20710,7 +20710,7 @@ export interface ValidatePropertiesInput {
   /** Username for to access the container registry */
   containerRegistryUsername?: string | undefined;
   /** Password for to access the container registry */
-  containerRegistryPassword?: string | Redacted.Redacted<string> | undefined;
+  containerRegistryPassword?: Redacted.Redacted<string> | undefined;
   /** Repository name (image name) */
   containerImageRepository?: string | undefined;
   /** Image tag */
@@ -21262,7 +21262,7 @@ export interface MSDeployCore {
   /** Package URI */
   packageUri?: string | undefined;
   /** SQL Connection String */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Database Type */
   dbType?: string | undefined;
   /** URI of MSDeploy Parameters file. Must not be set if SetParameters is used. */
@@ -21281,7 +21281,7 @@ export interface MSDeployProperties {
   /** Package URI */
   packageUri?: string | undefined;
   /** SQL Connection String */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Database Type */
   dbType?: string | undefined;
   /** URI of MSDeploy Parameters file. Must not be set if SetParameters is used. */
@@ -22112,7 +22112,7 @@ export interface SiteContainerPropertiesInput {
   /** User Name */
   userName?: string | undefined;
   /** Password Secret */
-  passwordSecret?: string | Redacted.Redacted<string> | undefined;
+  passwordSecret?: Redacted.Redacted<string> | undefined;
   /** UserManagedIdentity ClientId */
   userManagedIdentityClientId?: string | undefined;
   /** List of volume mounts */

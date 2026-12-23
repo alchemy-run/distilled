@@ -1,0 +1,122 @@
+{
+  "description": "The spec leaves out `POST /v1/oauth/token`, the workload identity federation token exchange (RFC 7523 `jwt-bearer` grant). Request, response and the `anthropic-beta: oauth-2025-04-20,oidc-federation-2026-04-01` header are from Anthropic's WIF reference (https://platform.claude.com/docs/en/api/authentication/wif-reference) and its official TypeScript SDK (`@anthropic-ai/sdk@0.129.0`, `lib/credentials/oidc-federation.mjs`). Probed 2026-12-18: a well-formed unknown rule id answers 401 `authentication_error` \"Authentication failed\"; a malformed `federation_rule_id` answers 400 `invalid_request_error`. The answer is the same with or without an `x-api-key` header.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.organizations#Organizations/operations/-",
+      "value": { "target": "com.anthropic.organizations#ExchangeFederationToken" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.organizations#ExchangeFederationToken",
+      "value": {
+        "type": "operation",
+        "input": { "target": "com.anthropic.organizations#ExchangeFederationTokenRequest" },
+        "output": { "target": "com.anthropic.organizations#ExchangeFederationTokenResponse" },
+        "traits": {
+          "smithy.api#http": { "method": "POST", "uri": "/v1/oauth/token", "code": 200 },
+          "smithy.api#documentation": "Exchange a workload's signed OIDC token for a short-lived access token (workload identity federation). The token endpoint takes no credential of its own. Every refused assertion answers the same 401 `authentication_error` \"Authentication failed\"; the Console's authentication history records why."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.organizations#ExchangeFederationTokenRequestAnthropicBetaList",
+      "value": {
+        "type": "list",
+        "member": { "target": "smithy.api#String" }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.organizations#ExchangeFederationTokenRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "anthropicBeta": {
+            "target": "com.anthropic.organizations#ExchangeFederationTokenRequestAnthropicBetaList",
+            "traits": {
+              "smithy.api#httpHeader": "anthropic-beta",
+              "smithy.api#documentation": "The betas the exchange names: `oauth-2025-04-20` and `oidc-federation-2026-04-01`."
+            }
+          },
+          "grant_type": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Always `urn:ietf:params:oauth:grant-type:jwt-bearer`.",
+              "smithy.api#required": {}
+            }
+          },
+          "assertion": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The OIDC JWT issued by your identity provider, at most 16 KiB.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "federation_rule_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Tagged ID (`fdrl_...`) of the federation rule to evaluate.",
+              "smithy.api#required": {}
+            }
+          },
+          "organization_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "UUID of your Anthropic organization.",
+              "smithy.api#required": {}
+            }
+          },
+          "service_account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Tagged ID (`svac_...`) of the rule's target service account. The rule decides the account; a value given must be that account's ID."
+            }
+          },
+          "workspace_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Tagged ID (`wrkspc_...`) of the workspace to scope the token to. Required when the rule is enabled for more than one workspace."
+            }
+          }
+        },
+        "traits": { "smithy.api#input": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.anthropic.organizations#ExchangeFederationTokenResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "access_token": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The short-lived access token (`sk-ant-oat01-...`), sent as `Authorization: Bearer`.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "token_type": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "Always `Bearer`." }
+          },
+          "expires_in": {
+            "target": "smithy.api#Integer",
+            "traits": {
+              "smithy.api#documentation": "Seconds until the token expires.",
+              "smithy.api#required": {}
+            }
+          },
+          "scope": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#documentation": "The OAuth scope the matched rule grants." }
+          }
+        },
+        "traits": { "smithy.api#output": {} }
+      }
+    }
+  ]
+}

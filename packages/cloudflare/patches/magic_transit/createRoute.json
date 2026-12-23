@@ -2,16 +2,6 @@
   "description": "Align magic_transit#RoutesCreate with distilled cloudflare/magic-transit createRoute",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateRoute/input/target",
-      "value": "com.cloudflare.magic_transit#CreateRouteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateRoute/output/target",
-      "value": "com.cloudflare.magic_transit#CreateRouteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#CreateRoute/errors",
       "value": [

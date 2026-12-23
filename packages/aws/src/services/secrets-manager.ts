@@ -210,8 +210,8 @@ export interface BatchGetSecretValueRequest {
 }
 export type SecretNameType = string;
 export type SecretVersionIdType = string;
-export type SecretBinaryType = Uint8Array | redacted.Redacted<Uint8Array>;
-export type SecretStringType = string | redacted.Redacted<string>;
+export type SecretBinaryType = redacted.Redacted<Uint8Array>;
+export type SecretStringType = redacted.Redacted<string>;
 export type SecretVersionStageType = string;
 export type SecretVersionStagesType = string[];
 export type CreatedDateType = Date;
@@ -219,8 +219,8 @@ export interface SecretValueEntry {
   ARN?: string | undefined;
   Name?: string | undefined;
   VersionId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   VersionStages?: string[] | undefined;
   CreatedDate?: Date | undefined;
 }
@@ -269,8 +269,8 @@ export interface CreateSecretRequest {
   ClientRequestToken?: string | undefined;
   Description?: string | undefined;
   KmsKeyId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
   AddReplicaRegions?: ReplicaRegionType[] | undefined;
   ForceOverwriteReplicaSecret?: boolean | undefined;
@@ -404,9 +404,9 @@ export interface GetRandomPasswordRequest {
   IncludeSpace?: boolean | undefined;
   RequireEachIncludedType?: boolean | undefined;
 }
-export type RandomPasswordType = string | redacted.Redacted<string>;
+export type RandomPasswordType = redacted.Redacted<string>;
 export interface GetRandomPasswordResponse {
-  RandomPassword?: string | redacted.Redacted<string> | undefined;
+  RandomPassword?: redacted.Redacted<string> | undefined;
 }
 export interface GetResourcePolicyRequest {
   SecretId: string;
@@ -428,8 +428,8 @@ export interface GetSecretValueResponse {
   ARN?: string | undefined;
   Name?: string | undefined;
   VersionId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   VersionStages?: string[] | undefined;
   CreatedDate?: Date | undefined;
 }
@@ -521,14 +521,14 @@ export interface PutResourcePolicyResponse {
   Name?: string | undefined;
   PolicyName?: string | undefined;
 }
-export type RotationTokenType = string | redacted.Redacted<string>;
+export type RotationTokenType = redacted.Redacted<string>;
 export interface PutSecretValueRequest {
   SecretId: string;
   ClientRequestToken?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   VersionStages?: string[] | undefined;
-  RotationToken?: string | redacted.Redacted<string> | undefined;
+  RotationToken?: redacted.Redacted<string> | undefined;
 }
 export interface PutSecretValueResponse {
   ARN?: string | undefined;
@@ -597,8 +597,8 @@ export interface UpdateSecretRequest {
   ClientRequestToken?: string | undefined;
   Description?: string | undefined;
   KmsKeyId?: string | undefined;
-  SecretBinary?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
-  SecretString?: string | redacted.Redacted<string> | undefined;
+  SecretBinary?: redacted.Redacted<Uint8Array> | undefined;
+  SecretString?: redacted.Redacted<string> | undefined;
   Type?: string | undefined;
 }
 export interface UpdateSecretResponse {

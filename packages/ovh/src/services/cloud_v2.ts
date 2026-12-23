@@ -1334,7 +1334,7 @@ export interface PublicCloudDatabaseUserWithRoles {
   /** Unique identifier of the user */
   id?: string | undefined;
   /** Password of the user. Returned only on creation or password reset. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** List of roles assigned to the user. Available roles depend on the engine. */
   roles?: PublicCloudDatabaseUserWithRolesRolesList | undefined;
   /** Current readiness status of the user */
@@ -2238,7 +2238,7 @@ export interface PublicCloudDatabaseUser {
   /** Unique identifier of the user */
   id?: string | undefined;
   /** Password of the user. Returned only on creation or password reset. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Current readiness status of the user */
   status?: PublicCloudDatabaseUserStatusEnum | undefined;
   /** Login name of the user */
@@ -2639,7 +2639,7 @@ export interface PublicCloudKeyManagerSecretTargetSpec {
   /** Human-readable name of the secret */
   name?: string | null | undefined;
   /** Secret payload data (base64-encoded). Write-only, never returned in responses. Requires payloadContentType. */
-  payload?: string | Redacted.Redacted<string> | null | undefined;
+  payload?: Redacted.Redacted<string> | null | undefined;
   /** Content type of the secret payload */
   payloadContentType?:
     | PublicCloudKeyManagerPayloadContentTypeEnum
@@ -4082,7 +4082,7 @@ export interface PublicCloudLakehouseCredentialsS3 {
   /** S3 region name to configure in your S3 client */
   region?: PublicCloudLakehouseRegionEnum | undefined;
   /** S3 secret key. Returned only once, in the response that issues it. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
 }
 /** Connection details and secrets of a lakehouse credential, returned once, by the creation of the credential or by the deprecated credentials reset. You cannot read the secrets again: store them safely, or create a new credential. */
 export interface PublicCloudLakehouseCredentials {
@@ -4093,7 +4093,7 @@ export interface PublicCloudLakehouseCredentials {
   /** OAuth2 client identifier of the credential */
   clientId?: string | undefined;
   /** OAuth2 client secret of the credential. Returned only once, in the response that issues it. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Realm of the lakehouse, to send in the `Polaris-Realm` header of your Apache Iceberg client */
   realm?: string | undefined;
   /** S3 key of the credential for direct access to the storage of the lakehouse. Null when the credential was created without S3 access, or when the region does not issue S3 keys. */
@@ -4810,7 +4810,7 @@ export interface PublicCloudManagedRegistryOidc {
   /** Client ID. Client identifier of the registry in the OIDC provider. Mutable. */
   clientId: string;
   /** Client secret of the registry in the OIDC provider. Required at creation. On update, omit it to keep the current secret, or set it to replace it. Mutable. Write-only: never returned on read. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** Endpoint. Issuer URL of the OIDC provider, for example `https://keycloak.example.com/realms/mpr`. Its `/.well-known/openid-configuration` document must be reachable from the registry. Mutable. */
   endpoint: string;
   /** Group filter. Regular expression selecting the groups of `groupsClaim` that are imported into Harbor. It does not restrict who can log in. When null, every group is imported. Mutable. */
@@ -5195,7 +5195,7 @@ export interface PublicCloudDatabaseOpensearchUser {
   /** Unique identifier of the user */
   id?: string | undefined;
   /** Password of the user. Returned only on creation or password reset. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Current readiness status of the user */
   status?: PublicCloudDatabaseUserStatusEnum | undefined;
   /** Login name of the user */
@@ -5457,7 +5457,7 @@ export interface PublicCloudRancherUsage {
 /** Current state of the managed Rancher service */
 export interface PublicCloudRancherRancherCurrentState {
   /** Bootstrap password of the managed Rancher service, returned only on creation */
-  bootstrapPassword?: string | Redacted.Redacted<string> | null | undefined;
+  bootstrapPassword?: Redacted.Redacted<string> | null | undefined;
   /** Allows Rancher to use identities managed by OVHcloud IAM (Identity and Access Management) to control access */
   iamAuthEnabled?: boolean | null | undefined;
   /** List of allowed CIDR blocks for a managed Rancher service's IP restrictions. When empty, any IP is allowed. */
@@ -6318,7 +6318,7 @@ export interface PublicCloudDatabaseValkeyUser {
   /** Glob patterns of the keys the user can access, for example `cache:*`, `session:user:42`. `*` means every key, and an empty list means the user cannot access any key. */
   keys?: PublicCloudDatabaseValkeyUserKeysList | undefined;
   /** Password of the user. Returned only on creation or password reset. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Current readiness status of the user */
   status?: PublicCloudDatabaseUserStatusEnum | undefined;
   /** Login name of the user */
@@ -7102,7 +7102,7 @@ export interface PublicCloudVpnTunnelTargetSpec {
   /** Remote device of the IPsec tunnel */
   peer: PublicCloudVpnTunnelPeer;
   /** Pre-shared key authenticating both ends. Configure the same key on the remote device. When omitted, a random key is generated. Read it in `currentState.preSharedKey` of the tunnel GET, which needs the `vpn/gateway/connection/tunnel/preSharedKey/get` IAM action. Never returned in `targetSpec`. From 16 to 255 printable ASCII characters. */
-  preSharedKey?: string | Redacted.Redacted<string> | null | undefined;
+  preSharedKey?: Redacted.Redacted<string> | null | undefined;
   /** Preference of the tunnel within the connection, at least 1, lower preferred, unique within the connection. With STATIC routing it picks the tunnel active first. Null takes the priority after the one of the other tunnel of the connection at creation, and keeps the current one on update. */
   priority?: number | null | undefined;
 }
@@ -7143,7 +7143,7 @@ export interface PublicCloudVpnTunnelCurrentState {
   /** Remote device of the IPsec tunnel */
   peer?: PublicCloudVpnTunnelPeer | undefined;
   /** Pre-shared key of the tunnel, to configure on the remote device. Null when the caller lacks the `vpn/gateway/connection/tunnel/preSharedKey/get` IAM action, and in every response other than the GET of one tunnel. */
-  preSharedKey?: string | Redacted.Redacted<string> | null | undefined;
+  preSharedKey?: Redacted.Redacted<string> | null | undefined;
   /** Preference of the tunnel within the connection, lower preferred */
   priority?: number | undefined;
   /** Provisioning status of the IPsec tunnel configuration on the platform. `ACTIVE`: applied. `PENDING_CREATE`, `PENDING_UPDATE`, `PENDING_DELETE`: a change is being applied. `ERROR`: the last change failed. Null when the platform reports another status. */
@@ -9775,7 +9775,7 @@ export interface PublicCloudVpnTunnelUpdateTargetSpec {
   /** Remote device of the IPsec tunnel */
   peer: PublicCloudVpnTunnelPeerUpdate;
   /** Pre-shared key authenticating both ends. Configure the same key on the remote device. Never returned in `targetSpec`. When omitted, the current key is kept. From 16 to 255 printable ASCII characters. */
-  preSharedKey?: string | Redacted.Redacted<string> | null | undefined;
+  preSharedKey?: Redacted.Redacted<string> | null | undefined;
   /** Preference of the tunnel within the connection, at least 1, lower preferred, unique within the connection. With STATIC routing it picks the tunnel active first. */
   priority: number;
 }
@@ -12874,7 +12874,7 @@ export interface PublicCloudDatabaseKafkaUserAccess {
   /** Client certificate in PEM format */
   cert?: string | undefined;
   /** Private key for the client certificate */
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
 }
 export interface GetKeyManagerContainerRequest {
   /** Project ID */
@@ -12950,7 +12950,7 @@ export interface GetKeyManagerSecretPayloadRequest {
 /** Payload content of a Key Manager secret */
 export interface PublicCloudKeyManagerSecretPayload {
   /** Secret payload data */
-  payload?: string | Redacted.Redacted<string> | undefined;
+  payload?: Redacted.Redacted<string> | undefined;
 }
 export interface GetKeyManagerSecretsRequest {
   /** Project ID */
@@ -15994,7 +15994,7 @@ export interface ResetClickhousePrometheusCredentialsRequest {
 /** Prometheus credentials returned after a credential reset */
 export interface PublicCloudDatabasePrometheusAccess {
   /** Password for Prometheus authentication */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Username for Prometheus authentication */
   username?: string | undefined;
 }
@@ -16071,7 +16071,7 @@ export interface ResetManagedRegistryAdminCredentialsRequest {
 /** Administrator credentials. Username and password of the Harbor administrator account of the registry. */
 export interface PublicCloudManagedRegistryCredentials {
   /** New password of the administrator account. The previous password stops working. Returned by the reset call only. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Username of the administrator account */
   username?: string | undefined;
 }
@@ -16154,7 +16154,7 @@ export interface ResetRancherAdminCredentialsRequest {
 /** Represents a username/password couple for a managed Rancher user */
 export interface PublicCloudRancherCredentials {
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Name of the user */
   username?: string | undefined;
 }
@@ -40251,7 +40251,7 @@ function __c436(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(13953, __c436, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(13953, __c436, 1).pipe(T.Query(), T.QueryParams())),
           xPaginationCursor: S.optional(S.String.pipe(T.Header("X-Pagination-Cursor"))),
           xPaginationSize: S.optional(S.Number.pipe(T.Header("X-Pagination-Size"))),
         }).pipe(T.Http({ method: "GET", uri: "/publicCloud/project", code: 200 })),

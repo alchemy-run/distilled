@@ -38,7 +38,7 @@ export interface CheckProviderActionNameAvailabilityRequest {
   /** The resource type. */
   type?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** The reason why the given name is not available. */
 export type CheckProviderActionNameAvailabilityResponseReason = "Invalid" | "AlreadyExists";
@@ -56,14 +56,14 @@ export interface DeleteEvidenceRequest {
   /** The evidence name. */
   evidenceName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteEvidenceResponse {}
 export interface DeleteReportRequest {
   /** Report Name. */
   reportName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteReportResponse {
   /** The Location header contains the URL where the status of the long running operation can be checked. */
@@ -77,7 +77,7 @@ export interface DeleteScopingConfigurationRequest {
   /** The scoping configuration of the specific report. */
   scopingConfigurationName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteScopingConfigurationResponse {}
 export interface DeleteWebhookRequest {
@@ -86,7 +86,7 @@ export interface DeleteWebhookRequest {
   /** Webhook Name. */
   webhookName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteWebhookResponse {}
 export interface DownloadEvidenceRequest {
@@ -99,7 +99,7 @@ export interface DownloadEvidenceRequest {
   /** The offerGuid which mapping to the reports. */
   offerGuid?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** The uri of evidence file */
 export interface EvidenceFileDownloadResponseEvidenceFile {
@@ -129,7 +129,7 @@ export interface DownloadSnapshotRequest {
   /** The offerGuid which mapping to the reports. */
   offerGuid?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Resource Id. */
 export interface ResourceItem {
@@ -231,7 +231,7 @@ export interface EvidenceCreateOrUpdateRequest {
   /** Evidence property. */
   properties: EvidencePropertiesInput;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** The type of identity that created the resource. */
 export type SystemDataCreatedByType = "User" | "Application" | "ManagedIdentity" | "Key";
@@ -295,7 +295,7 @@ export interface GetEvidenceRequest {
   /** The evidence name. */
   evidenceName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface GetEvidenceResponse {
   /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
@@ -313,7 +313,7 @@ export interface GetProviderActionCollectionCountRequest {
   /** The resource type. */
   type?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** The get collection count response. */
 export interface GetCollectionCountResponse {
@@ -324,7 +324,7 @@ export interface GetProviderActionOverviewStatusRequest {
   /** The resource type. */
   type?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Single status. */
 export interface StatusItem {
@@ -344,7 +344,7 @@ export interface GetReportRequest {
   /** Report Name. */
   reportName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Single resource Id's metadata. */
 export interface ResourceMetadata {
@@ -465,7 +465,7 @@ export interface GetReportScopingQuestionsRequest {
   /** Report Name. */
   reportName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Question input type. */
 export type InputType =
@@ -535,7 +535,7 @@ export interface GetScopingConfigurationRequest {
   /** The scoping configuration of the specific report. */
   scopingConfigurationName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Question answer value list. */
 export type ScopingAnswerAnswersList = Array<string>;
@@ -573,7 +573,7 @@ export interface GetSnapshotRequest {
   /** Snapshot Name. */
   snapshotName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** The type of identity that created the resource. */
 export type SnapshotPropertiesReportSystemDataCreatedByType =
@@ -777,7 +777,7 @@ export interface GetWebhookRequest {
   /** Webhook Name. */
   webhookName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Webhook status. */
 export type WebhookStatus = "Enabled" | "Disabled";
@@ -863,7 +863,7 @@ export interface ListEvidenceByReportRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** A class represent an AppComplianceAutomation evidence resource. */
 export interface EvidenceResource {
@@ -933,7 +933,7 @@ export interface ListProviderActionInUseStorageAccountsRequest {
   /** List of subscription ids to be query. If the list is null or empty, the API will query all the subscriptions of the user. */
   subscriptionIds?: ListProviderActionInUseStorageAccountsRequestSubscriptionIdsList | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** The storage account list which in use in related reports. */
 export type ListInUseStorageAccountsResponseStorageAccountListList = Array<StorageInfo>;
@@ -960,7 +960,7 @@ export interface ListReportRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** A class represent an AppComplianceAutomation report resource. */
 export interface ReportResource {
@@ -990,7 +990,7 @@ export interface ListScopingConfigurationRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** A class represent an AppComplianceAutomation scoping configuration resource. */
 export interface ScopingConfigurationResource {
@@ -1034,7 +1034,7 @@ export interface ListSnapshotRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** A class represent a AppComplianceAutomation snapshot resource. */
 export interface SnapshotResource {
@@ -1078,7 +1078,7 @@ export interface ListWebhookRequest {
   /** The absolute URL of a page returned by a previous call; when set, every other member is ignored. */
   nextLink?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** A class represent an AppComplianceAutomation webhook resource. */
 export interface WebhookResource {
@@ -1108,7 +1108,7 @@ export interface ProviderActionsOnboardRequest {
   /** List of subscription ids to be onboarded */
   subscriptionIds: ProviderActionsOnboardRequestSubscriptionIdsList;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** List of subscription ids that are onboarded */
 export type OnboardResponseSubscriptionIdsList = Array<string>;
@@ -1142,7 +1142,7 @@ export interface ReportCreateOrUpdateRequest {
   /** Report property. */
   properties: ReportPropertiesInput;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ReportCreateOrUpdateResponse {
   /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
@@ -1162,7 +1162,7 @@ export interface ReportFixRequest {
   /** Report Name. */
   reportName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Indicates whether the fix action is Succeeded or Failed. */
 export type Result = "Succeeded" | "Failed";
@@ -1185,7 +1185,7 @@ export interface ReportNestedResourceCheckNameAvailabilityRequest {
   /** The resource type. */
   type?: string | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** The reason why the given name is not available. */
 export type ReportNestedResourceCheckNameAvailabilityResponseReason = "Invalid" | "AlreadyExists";
@@ -1212,7 +1212,7 @@ export interface ScopingConfigurationCreateOrUpdateRequest {
   /** ScopingConfiguration property. */
   properties: ScopingConfigurationPropertiesInput;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface ScopingConfigurationCreateOrUpdateResponse {
   /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
@@ -1232,7 +1232,7 @@ export interface SyncReportCertRecordRequest {
   /** certification record to be synchronized. */
   certRecord: CertSyncRecord;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Synchronize certification record response. */
 export interface SyncCertRecordResponse {
@@ -1249,7 +1249,7 @@ export interface TriggerProviderActionEvaluationRequest {
   /** List of resource ids to be evaluated */
   resourceIds: TriggerProviderActionEvaluationRequestResourceIdsList;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** List of resource ids to be evaluated */
 export type TriggerEvaluationPropertyResourceIdsList = Array<string>;
@@ -1313,7 +1313,7 @@ export interface UpdateReportRequest {
   /** Report property. */
   properties?: ReportPatchPropertiesInput | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateReportResponse {
   /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
@@ -1360,7 +1360,7 @@ export interface UpdateWebhookRequest {
   /** Webhook property. */
   properties?: WebhookPropertiesInput | undefined;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateWebhookResponse {
   /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */
@@ -1378,7 +1378,7 @@ export interface VerifyReportRequest {
   /** Report Name. */
   reportName: string;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 /** Report health status verification result. */
 export interface ReportVerificationResult {
@@ -1399,7 +1399,7 @@ export interface WebhookCreateOrUpdateRequest {
   /** Webhook property. */
   properties: WebhookPropertiesInput;
   /** The caller's Microsoft Entra token, `Bearer <token>`. Microsoft.AppComplianceAutomation acts on behalf of this token and refuses requests without it (HTTP 502 `BearerFallbackDisabled`). */
-  userToken?: string | Redacted.Redacted<string> | undefined;
+  userToken?: Redacted.Redacted<string> | undefined;
 }
 export interface WebhookCreateOrUpdateResponse {
   /** Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} */

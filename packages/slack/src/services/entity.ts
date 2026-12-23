@@ -69,12 +69,12 @@ export interface PresentCommentsResponse {
   /** Pagination metadata. An empty `next_cursor` means the last page. */
   response_metadata?: PresentCommentsResponseResponseMetadata | undefined;
 }
-/** URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID. */
+/** URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID. With a `trigger_id` from a Block Kit button that isn't on a work object, `external_ref` and `url` name the entity to present; when `user_auth_required` or `error` is set, they are the only fields required. */
 export type PresentDetailsRequestMetadataMap = { [key: string]: unknown | undefined };
 export interface PresentDetailsRequest {
-  /** URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID. */
+  /** URL-encoded JSON object containing flexpane metadata from the app that will be conformed to a Work Object metadata schema, keyed by entity ID. With a `trigger_id` from a Block Kit button that isn't on a work object, `external_ref` and `url` name the entity to present; when `user_auth_required` or `error` is set, they are the only fields required. */
   metadata?: PresentDetailsRequestMetadataMap | undefined;
-  /** A reference to the original user action that initiated the request. */
+  /** A reference to the original user action that initiated the request. This can be the `trigger_id` of a click on a Block Kit button that isn't on a work object, from a message or a Block Kit tab in a channel. A successful call uses up such a trigger, so it can't then be passed to another method such as `views.open`. When the user must authenticate first, the client shows a Refresh link once they have, which sends the app a new `entity_details_requested` event with its own `trigger_id`. */
   trigger_id: string;
   /** Set to true (or 1) to indicate that the user must authenticate to view full flexpane data. */
   user_auth_required?: boolean | undefined;
@@ -87,7 +87,7 @@ export interface PresentDetailsResponse {
   ok: boolean;
 }
 export type AcknowledgeCommentActionError = SlackOpError;
-/** Acknowledge a comment mutation (edit, delete, or post) on a work object entity. Apps call this endpoint to confirm they have processed a comment action, and the backend emits a dedicated RTM event to the user. Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `method_not_found` -- when the API isn't available to the caller - `invalid_trigger_id` -- Trigger id is not valid - `invalid_app_id` -- App ID is not a valid format - `invalid_auth` -- Invalid token provided - `invalid_action` -- The comment data does not match the original trigger context (e.g., comment_id or thread_root_id mismatch) - `missing_comment_data` -- Required comment fields are missing for the given action type - `not_allowed` -- User is not enrolled in comment syncing - `invalid_sender_schema` -- The sender field could not be transformed to a valid user schema See https://docs.slack.dev/reference/methods/entity.acknowledgeCommentAction */
+/** Acknowledge a comment mutation (edit, delete, or post) on a work object entity. Apps call this endpoint to confirm they have processed a comment action, and the backend emits a dedicated RTM event to the user. Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `method_not_found` -- when the API isn't available to the caller - `invalid_trigger_id` -- Trigger id is not valid - `invalid_app_id` -- App ID is not a valid format - `invalid_auth` -- Invalid token provided - `invalid_action` -- The comment data does not match the original trigger context (e.g., comment_id or thread_root_id mismatch) - `missing_comment_data` -- Required comment fields are missing for the given action type - `invalid_sender_schema` -- The sender field could not be transformed to a valid user schema See https://docs.slack.dev/reference/methods/entity.acknowledgeCommentAction */
 export const acknowledgeCommentAction: API.OperationMethod<
   AcknowledgeCommentActionRequest,
   AcknowledgeCommentActionResponse,

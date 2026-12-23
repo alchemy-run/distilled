@@ -88,7 +88,7 @@ export interface CancelOwnershipTransferRequest {}
 export type CancelOwnershipTransferResponse = unknown;
 export interface CreateOwnershipTransferRequest {
   email: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateOwnershipTransferResponse = unknown;
 export interface DeclineOwnershipTransferRequest {}

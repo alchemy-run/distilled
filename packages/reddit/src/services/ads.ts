@@ -546,6 +546,8 @@ export interface ComponentsSchemaAdProduct {
 }
 /** Products associated with the ad. Up to 6 products. */
 export type ComponentsSchemaAdCreateStandardInputProductsList = Array<ComponentsSchemaAdProduct>;
+/** The page users go to after clicking the call to action. If empty or null, users will go to the product's page. */
+export type ComponentsSchemaShoppingCreativeDestinationUrl = "" | (string & {});
 /** The secondary line of text displayed in the ad. Automatically populated from the product. */
 export type ComponentsSchemaShoppingCreativeSecondLineCta = "DESCRIPTION" | "PRICE";
 /** Applicable only for dynamic product ads. Determines how many products appear in the ad. */
@@ -567,7 +569,7 @@ export interface ComponentsSchemaShoppingCreative {
   /** The text to display on the main action button of the ad's post. */
   call_to_action?: string | undefined;
   /** The page users go to after clicking the call to action. If empty or null, users will go to the product's page. */
-  destination_url?: string | null | undefined;
+  destination_url?: ComponentsSchemaShoppingCreativeDestinationUrl | null | undefined;
   /** Headline to use at the top of the Reddit post this ad will be displayed with. */
   headline?: string | undefined;
   /** The secondary line of text displayed in the ad. Automatically populated from the product. */
@@ -3292,7 +3294,7 @@ export interface ComponentsSchemaProductFeedInput {
   /** The username needed to access the URL. */
   username?: string | null | undefined;
   /** The password needed to access the URL. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The feed's update mode. */
   mode?: ComponentsSchemaProductFeedInputMode | (string & {}) | undefined;
   /** When to update the feed. */
@@ -3348,7 +3350,7 @@ export interface ComponentsSchemaProductFeed {
   /** The username needed to access the URL. */
   username?: string | null | undefined;
   /** The password needed to access the URL. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The feed's update mode. */
   mode?: ComponentsSchemaProductFeedMode | undefined;
   /** When to update the feed. */
@@ -9719,7 +9721,7 @@ export interface ComponentsSchemaProductFeedUpdateInput {
   name?: string | null | undefined;
   url?: string | undefined;
   username?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   mode?: Mode | (string & {}) | undefined;
   schedule?: Schedule3Input | null | undefined;
 }
@@ -14765,8 +14767,10 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          funding_instrument_ids: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
-          types: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
+          funding_instrument_ids: S.optional(
+            __S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          types: S.optional(__S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited())),
           start_time: S.optional(S.String.pipe(T.Query())),
           end_time: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
@@ -14957,7 +14961,7 @@ function __c95(j: number): any {
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
           feed_ids: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
-          statuses: S.optional(__S(2048, __c64, 0).pipe(T.Query())),
+          statuses: S.optional(__S(2048, __c64, 0).pipe(T.Query(), T.CommaDelimited())),
           page_token: S.optional(S.String.pipe(T.Query("page.token"))),
           page_size: S.optional(S.Number.pipe(T.Query("page.size"))),
         }).pipe(
@@ -15081,7 +15085,7 @@ function __c100(j: number): any {
           page_size: S.optional(S.Number.pipe(T.Query("page.size"))),
           mime_type: S.optional(__S(2048, __c64, 0).pipe(T.Query())),
           creative_asset_ids: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
-          aspect_ratios: S.optional(__S(2048, __c64, 0).pipe(T.Query())),
+          aspect_ratios: S.optional(__S(2048, __c64, 0).pipe(T.Query(), T.CommaDelimited())),
           types: S.optional(__S(2048, __c64, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -15111,7 +15115,7 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           profile_id: S.String.pipe(T.Label()),
-          id: __S(2016, __c63, 0).pipe(T.Query()),
+          id: __S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -15684,7 +15688,7 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           profile_id: S.String.pipe(T.Label()),
-          id: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
+          id: S.optional(__S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited())),
           type: S.optional(S.String.pipe(T.Query())),
           page_token: S.optional(S.String.pipe(T.Query("page.token"))),
           page_size: S.optional(S.Number.pipe(T.Query("page.size"))),
@@ -15799,7 +15803,7 @@ function __c130(j: number): any {
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
           campaign_id: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
+          id: S.optional(__S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited())),
           page_token: S.optional(S.String.pipe(T.Query("page.token"))),
           page_size: S.optional(S.Number.pipe(T.Query("page.size"))),
         }).pipe(
@@ -15823,11 +15827,11 @@ function __c131(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          id: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
-          ad_group_id: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
-          campaign_id: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
-          configured_status: S.optional(__S(2048, __c64, 0).pipe(T.Query())),
-          effective_status: S.optional(__S(2048, __c64, 0).pipe(T.Query())),
+          id: S.optional(__S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited())),
+          ad_group_id: S.optional(__S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited())),
+          campaign_id: S.optional(__S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited())),
+          configured_status: S.optional(__S(2048, __c64, 0).pipe(T.Query(), T.CommaDelimited())),
+          effective_status: S.optional(__S(2048, __c64, 0).pipe(T.Query(), T.CommaDelimited())),
           page_token: S.optional(S.String.pipe(T.Query("page.token"))),
           page_size: S.optional(S.Number.pipe(T.Query("page.size"))),
         }).pipe(T.Http({ method: "GET", uri: "/ad_accounts/{ad_account_id}/ads", code: 200 })),
@@ -15849,7 +15853,7 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          id: S.optional(__S(2016, __c63, 0).pipe(T.Query())),
+          id: S.optional(__S(2016, __c63, 0).pipe(T.Query(), T.CommaDelimited())),
           page_token: S.optional(S.String.pipe(T.Query("page.token"))),
           page_size: S.optional(S.Number.pipe(T.Query("page.size"))),
         }).pipe(

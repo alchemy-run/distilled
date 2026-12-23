@@ -2,16 +2,6 @@
   "description": "Align alerting#DestinationsEligibleGet with distilled cloudflare/alerting getDestinationEligible",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#GetDestinationEligible/input/target",
-      "value": "com.cloudflare.alerting#GetDestinationEligibleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#GetDestinationEligible/output/target",
-      "value": "com.cloudflare.alerting#GetDestinationEligibleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#GetDestinationEligible/errors",
       "value": [

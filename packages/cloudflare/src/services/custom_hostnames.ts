@@ -187,28 +187,23 @@ export class SaasQuotaNotAllocated
 }
 
 /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
-export type TlsCertificatesAndHostnamesCustomMetadata = { [key: string]: unknown | undefined };
+export type CustomMetadata = { [key: string]: unknown | undefined };
 /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
 export type TlsCertificatesAndHostnamesSslpostBundleMethod = "ubiquitous" | "optimal" | "force";
 /** The Certificate Authority that will issue the certificate. */
-export type TlsCertificatesAndHostnamesCertificateAuthority =
-  | "digicert"
-  | "google"
-  | "lets_encrypt"
-  | "ssl_com";
-export interface TlsCertificatesAndHostnamesCustomCertAndKey {
+export type CertificateAuthority = "digicert" | "google" | "lets_encrypt" | "ssl_com";
+export interface CustomCertAndKey {
   /** If a custom uploaded certificate is used. */
   customCertificate: string;
   /** The key for a custom uploaded certificate. */
-  customKey: string | Redacted.Redacted<string>;
+  customKey: Redacted.Redacted<string>;
 }
 /** Array of custom certificate and key pairs (1 or 2 pairs allowed). */
-export type TlsCertificatesAndHostnamesCustomCertBundle =
-  Array<TlsCertificatesAndHostnamesCustomCertAndKey>;
+export type CustomCertBundle = Array<CustomCertAndKey>;
 /** Domain control validation (DCV) method used for this hostname. */
 export type TlsCertificatesAndHostnamesSslpostMethod = "http" | "txt" | "email";
 /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export type TlsCertificatesAndHostnamesSslsettingsCiphersList = Array<string>;
+export type TlsCertificatesAndHostnamesSslsettingsCiphers = Array<string>;
 /** Whether or not Early Hints is enabled. */
 export type TlsCertificatesAndHostnamesSslsettingsEarlyHints = "on" | "off";
 /** Whether or not HTTP2 is enabled. */
@@ -220,7 +215,7 @@ export type TlsCertificatesAndHostnamesSslsettingsTls13 = "on" | "off";
 /** SSL specific settings. */
 export interface TlsCertificatesAndHostnamesSslsettings {
   /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-  ciphers?: TlsCertificatesAndHostnamesSslsettingsCiphersList | null | undefined;
+  ciphers?: TlsCertificatesAndHostnamesSslsettingsCiphers | null | undefined;
   /** Whether or not Early Hints is enabled. */
   earlyHints?: TlsCertificatesAndHostnamesSslsettingsEarlyHints | (string & {}) | null | undefined;
   /** Whether or not HTTP2 is enabled. */
@@ -239,21 +234,21 @@ export type TlsCertificatesAndHostnamesSslpostType = "dv";
 export interface TlsCertificatesAndHostnamesSslpost {
   /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
   bundleMethod?: TlsCertificatesAndHostnamesSslpostBundleMethod | (string & {}) | undefined;
-  certificateAuthority?:
-    | TlsCertificatesAndHostnamesCertificateAuthority
-    | (string & {})
-    | undefined;
+  /** The Certificate Authority that will issue the certificate. */
+  certificateAuthority?: CertificateAuthority | (string & {}) | undefined;
   /** Whether or not to add Cloudflare Branding for the order. This will add a subdomain of sni.cloudflaressl.com as the Common Name if set to true. */
   cloudflareBranding?: boolean | undefined;
-  customCertBundle?: TlsCertificatesAndHostnamesCustomCertBundle | undefined;
+  /** Array of custom certificate and key pairs (1 or 2 pairs allowed). */
+  customCertBundle?: CustomCertBundle | undefined;
   /** If a custom uploaded certificate is used. */
   customCertificate?: string | undefined;
   /** The identifier for the Custom CSR that was used. */
   customCsrId?: string | undefined;
   /** The key for a custom uploaded certificate. */
-  customKey?: string | Redacted.Redacted<string> | undefined;
+  customKey?: Redacted.Redacted<string> | undefined;
   /** Domain control validation (DCV) method used for this hostname. */
   method?: TlsCertificatesAndHostnamesSslpostMethod | (string & {}) | undefined;
+  /** SSL specific settings. */
   settings?: TlsCertificatesAndHostnamesSslsettings | undefined;
   /** Level of validation to be used for this hostname. Domain validation (dv) must be used. */
   type?: TlsCertificatesAndHostnamesSslpostType | (string & {}) | undefined;
@@ -263,23 +258,28 @@ export interface TlsCertificatesAndHostnamesSslpost {
 export interface CreateCustomHostnameRequest {
   /** Identifier. */
   zoneId: string;
-  customMetadata?: TlsCertificatesAndHostnamesCustomMetadata | undefined;
+  /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
+  customMetadata?: CustomMetadata | undefined;
+  /** a valid hostname that's been added to your DNS zone as an A, AAAA, or CNAME record. */
   customOriginServer?: string | undefined;
+  /** A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request_host_header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server. */
   customOriginSni?: string | undefined;
+  /** The custom hostname that will point to your hostname via CNAME. */
   hostname: string;
+  /** SSL properties used when creating the custom hostname. */
   ssl?: TlsCertificatesAndHostnamesSslpost | undefined;
 }
 /** DNS Record type. */
-export type TlsCertificatesAndHostnamesOwnershipVerificationType = "txt";
-export interface TlsCertificatesAndHostnamesOwnershipVerification {
+export type OwnershipVerificationType = "txt";
+export interface OwnershipVerification {
   /** DNS Name for record. */
   name?: string | null | undefined;
   /** DNS Record type. */
-  type?: TlsCertificatesAndHostnamesOwnershipVerificationType | null | undefined;
+  type?: OwnershipVerificationType | null | undefined;
   /** Content for the record. */
   value?: string | null | undefined;
 }
-export interface TlsCertificatesAndHostnamesOwnershipVerificationHttp {
+export interface OwnershipVerificationHttp {
   /** Token to be served. */
   httpBody?: string | null | undefined;
   /** The HTTP URL that will be checked during custom hostname verification and where the customer should host the token. */
@@ -288,15 +288,15 @@ export interface TlsCertificatesAndHostnamesOwnershipVerificationHttp {
 /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
 export type TlsCertificatesAndHostnamesSslBundleMethod = "ubiquitous" | "optimal" | "force";
 /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
-export type TlsCertificatesAndHostnamesValidationRecordEmailsList = Array<string>;
+export type ValidationRecordEmails = Array<string>;
 /** Certificate's required validation record. */
-export interface TlsCertificatesAndHostnamesValidationRecord {
+export interface ValidationRecord {
   /** The CNAME record hostname for DCV delegation. */
   cname?: string | null | undefined;
   /** The CNAME record target value for DCV delegation. */
   cnameTarget?: string | null | undefined;
   /** The set of email addresses that the certificate authority (CA) will use to complete domain validation. */
-  emails?: TlsCertificatesAndHostnamesValidationRecordEmailsList | null | undefined;
+  emails?: ValidationRecordEmails | null | undefined;
   /** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation. */
   httpBody?: string | null | undefined;
   /** The url that will be checked during domain validation. */
@@ -309,10 +309,9 @@ export interface TlsCertificatesAndHostnamesValidationRecord {
   txtValue?: string | null | undefined;
 }
 /** DCV Delegation records for domain validation. */
-export type TlsCertificatesAndHostnamesSslDcvDelegationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
+export type TlsCertificatesAndHostnamesSslDcvDelegationRecords = Array<ValidationRecord>;
 /** A list of Hostnames on a custom uploaded certificate. */
-export type TlsCertificatesAndHostnamesSslHostsList = Array<string>;
+export type TlsCertificatesAndHostnamesSslHosts = Array<string>;
 /** Domain control validation (DCV) method used for this hostname. */
 export type TlsCertificatesAndHostnamesSslMethod = "http" | "txt" | "email";
 /** Status of the hostname's SSL certificates. */
@@ -340,27 +339,27 @@ export type TlsCertificatesAndHostnamesSslStatus =
   | "holding_deployment";
 /** Level of validation to be used for this hostname. Domain validation (dv) must be used. */
 export type TlsCertificatesAndHostnamesSslType = "dv";
-export interface TlsCertificatesAndHostnamesSslValidationErrorsItem {
+export interface TlsCertificatesAndHostnamesSslValidationError {
   /** A domain validation error. */
   message?: string | null | undefined;
 }
 /** Domain validation errors that have been received by the certificate authority (CA). */
-export type TlsCertificatesAndHostnamesSslValidationErrorsList =
-  Array<TlsCertificatesAndHostnamesSslValidationErrorsItem>;
-export type TlsCertificatesAndHostnamesSslValidationRecordsList =
-  Array<TlsCertificatesAndHostnamesValidationRecord>;
+export type TlsCertificatesAndHostnamesSslValidationErrors =
+  Array<TlsCertificatesAndHostnamesSslValidationError>;
+export type TlsCertificatesAndHostnamesSslValidationRecords = Array<ValidationRecord>;
 export interface TlsCertificatesAndHostnamesSsl {
   /** A ubiquitous bundle has the highest probability of being verified everywhere, even by clients using outdated or unusual trust stores. An optimal bundle uses the shortest chain and newest intermediates. And the force bundle verifies the chain, but does not otherwise modify it. */
   bundleMethod?: TlsCertificatesAndHostnamesSslBundleMethod | null | undefined;
-  certificateAuthority?: TlsCertificatesAndHostnamesCertificateAuthority | null | undefined;
+  /** The Certificate Authority that will issue the certificate. */
+  certificateAuthority?: CertificateAuthority | null | undefined;
   /** The identifier for the Custom CSR that was used. */
   customCsrId?: string | null | undefined;
   /** DCV Delegation records for domain validation. */
-  dcvDelegationRecords?: TlsCertificatesAndHostnamesSslDcvDelegationRecordsList | null | undefined;
+  dcvDelegationRecords?: TlsCertificatesAndHostnamesSslDcvDelegationRecords | null | undefined;
   /** The time the custom certificate expires on. */
   expiresOn?: string | null | undefined;
   /** A list of Hostnames on a custom uploaded certificate. */
-  hosts?: TlsCertificatesAndHostnamesSslHostsList | null | undefined;
+  hosts?: TlsCertificatesAndHostnamesSslHosts | null | undefined;
   /** Custom hostname SSL identifier tag. */
   id?: string | null | undefined;
   /** The issuer on a custom uploaded certificate. */
@@ -369,6 +368,7 @@ export interface TlsCertificatesAndHostnamesSsl {
   method?: TlsCertificatesAndHostnamesSslMethod | null | undefined;
   /** The serial number on a custom uploaded certificate. */
   serialNumber?: string | null | undefined;
+  /** SSL specific settings. */
   settings?: TlsCertificatesAndHostnamesSslsettings | null | undefined;
   /** The signature on a custom uploaded certificate. */
   signature?: string | null | undefined;
@@ -379,13 +379,13 @@ export interface TlsCertificatesAndHostnamesSsl {
   /** The time the custom certificate was uploaded. */
   uploadedOn?: string | null | undefined;
   /** Domain validation errors that have been received by the certificate authority (CA). */
-  validationErrors?: TlsCertificatesAndHostnamesSslValidationErrorsList | null | undefined;
-  validationRecords?: TlsCertificatesAndHostnamesSslValidationRecordsList | null | undefined;
+  validationErrors?: TlsCertificatesAndHostnamesSslValidationErrors | null | undefined;
+  validationRecords?: TlsCertificatesAndHostnamesSslValidationRecords | null | undefined;
   /** Indicates whether the certificate covers a wildcard. */
   wildcard?: boolean | null | undefined;
 }
 /** Status of the hostname's activation. */
-export type TlsCertificatesAndHostnamesStatus3 =
+export type TlsCertificatesAndHostnamesStatus =
   | "active"
   | "pending"
   | "active_redeploying"
@@ -403,22 +403,30 @@ export type TlsCertificatesAndHostnamesStatus3 =
   | "provisioned"
   | "blocked";
 /** These are errors that were encountered while trying to activate a hostname. */
-export type TlsCertificatesAndHostnamesVerificationErrors = Array<string>;
+export type VerificationErrors = Array<string>;
 export interface CreateCustomHostnameResponse {
+  /** This is the time the hostname was created. */
   createdAt?: string | null | undefined;
-  customMetadata?: TlsCertificatesAndHostnamesCustomMetadata | null | undefined;
+  /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
+  customMetadata?: CustomMetadata | null | undefined;
+  /** a valid hostname that's been added to your DNS zone as an A, AAAA, or CNAME record. */
   customOriginServer?: string | null | undefined;
+  /** A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request_host_header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server. */
   customOriginSni?: string | null | undefined;
+  /** The custom hostname that will point to your hostname via CNAME. */
   hostname: string;
+  /** Custom hostname identifier tag. */
   id: string;
-  ownershipVerification?: TlsCertificatesAndHostnamesOwnershipVerification | null | undefined;
-  ownershipVerificationHttp?:
-    | TlsCertificatesAndHostnamesOwnershipVerificationHttp
-    | null
-    | undefined;
+  /** This is a record which can be placed to activate a hostname. */
+  ownershipVerification?: OwnershipVerification | null | undefined;
+  /** This presents the token to be served by the given http url to activate a hostname. */
+  ownershipVerificationHttp?: OwnershipVerificationHttp | null | undefined;
+  /** SSL properties for the custom hostname. */
   ssl?: TlsCertificatesAndHostnamesSsl | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus3 | null | undefined;
-  verificationErrors?: TlsCertificatesAndHostnamesVerificationErrors | null | undefined;
+  /** Status of the hostname's activation. */
+  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
+  /** These are errors that were encountered while trying to activate a hostname. */
+  verificationErrors?: VerificationErrors | null | undefined;
 }
 export interface DeleteCertificatePackCertificateRequest {
   /** Identifier. */
@@ -431,6 +439,7 @@ export interface DeleteCertificatePackCertificateRequest {
   certificateId: string;
 }
 export interface DeleteCertificatePackCertificateResponse {
+  /** Custom hostname identifier tag. */
   id?: string | null | undefined;
 }
 export interface DeleteCustomHostnameRequest {
@@ -440,6 +449,7 @@ export interface DeleteCustomHostnameRequest {
   customHostnameId: string;
 }
 export interface DeleteCustomHostnameResponse {
+  /** Custom hostname identifier tag. */
   id?: string | null | undefined;
 }
 export interface DeleteFallbackOriginRequest {
@@ -457,11 +467,54 @@ export type TlsCertificatesAndHostnamesStatus4 =
   | "deployment_timed_out"
   | "deletion_timed_out";
 export interface DeleteFallbackOriginResponse {
+  /** This is the time the fallback origin was created. */
   createdAt?: string | null | undefined;
+  /** These are errors that were encountered while trying to activate a fallback origin. */
   errors?: TlsCertificatesAndHostnamesErrors | null | undefined;
+  /** Your origin hostname that requests to your custom hostnames will be sent to. */
   origin?: string | null | undefined;
+  /** Status of the fallback origin's activation. */
   status?: TlsCertificatesAndHostnamesStatus4 | null | undefined;
+  /** This is the time the fallback origin was updated. */
   updatedAt?: string | null | undefined;
+}
+export interface EditCustomHostnameRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Custom hostname identifier tag. */
+  customHostnameId: string;
+  /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
+  customMetadata?: CustomMetadata | undefined;
+  /** a valid hostname that's been added to your DNS zone as an A, AAAA, or CNAME record. */
+  customOriginServer?: string | undefined;
+  /** A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request_host_header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server. */
+  customOriginSni?: string | undefined;
+  /** SSL properties used when creating the custom hostname. */
+  ssl?: TlsCertificatesAndHostnamesSslpost | undefined;
+}
+export interface EditCustomHostnameResponse {
+  /** This is the time the hostname was created. */
+  createdAt?: string | null | undefined;
+  /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
+  customMetadata?: CustomMetadata | null | undefined;
+  /** a valid hostname that's been added to your DNS zone as an A, AAAA, or CNAME record. */
+  customOriginServer?: string | null | undefined;
+  /** A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request_host_header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server. */
+  customOriginSni?: string | null | undefined;
+  /** The custom hostname that will point to your hostname via CNAME. */
+  hostname: string;
+  /** Custom hostname identifier tag. */
+  id: string;
+  /** This is a record which can be placed to activate a hostname. */
+  ownershipVerification?: OwnershipVerification | null | undefined;
+  /** This presents the token to be served by the given http url to activate a hostname. */
+  ownershipVerificationHttp?: OwnershipVerificationHttp | null | undefined;
+  /** SSL properties for the custom hostname. */
+  ssl?: TlsCertificatesAndHostnamesSsl | null | undefined;
+  /** Status of the hostname's activation. */
+  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
+  /** These are errors that were encountered while trying to activate a hostname. */
+  verificationErrors?: VerificationErrors | null | undefined;
 }
 export interface GetCustomHostnameRequest {
   /** Identifier. */
@@ -470,30 +523,43 @@ export interface GetCustomHostnameRequest {
   customHostnameId: string;
 }
 export interface GetCustomHostnameResponse {
+  /** This is the time the hostname was created. */
   createdAt?: string | null | undefined;
-  customMetadata?: TlsCertificatesAndHostnamesCustomMetadata | null | undefined;
+  /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
+  customMetadata?: CustomMetadata | null | undefined;
+  /** a valid hostname that's been added to your DNS zone as an A, AAAA, or CNAME record. */
   customOriginServer?: string | null | undefined;
+  /** A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request_host_header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server. */
   customOriginSni?: string | null | undefined;
+  /** The custom hostname that will point to your hostname via CNAME. */
   hostname: string;
+  /** Custom hostname identifier tag. */
   id: string;
-  ownershipVerification?: TlsCertificatesAndHostnamesOwnershipVerification | null | undefined;
-  ownershipVerificationHttp?:
-    | TlsCertificatesAndHostnamesOwnershipVerificationHttp
-    | null
-    | undefined;
+  /** This is a record which can be placed to activate a hostname. */
+  ownershipVerification?: OwnershipVerification | null | undefined;
+  /** This presents the token to be served by the given http url to activate a hostname. */
+  ownershipVerificationHttp?: OwnershipVerificationHttp | null | undefined;
+  /** SSL properties for the custom hostname. */
   ssl?: TlsCertificatesAndHostnamesSsl | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus3 | null | undefined;
-  verificationErrors?: TlsCertificatesAndHostnamesVerificationErrors | null | undefined;
+  /** Status of the hostname's activation. */
+  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
+  /** These are errors that were encountered while trying to activate a hostname. */
+  verificationErrors?: VerificationErrors | null | undefined;
 }
 export interface GetFallbackOriginRequest {
   /** Identifier. */
   zoneId: string;
 }
 export interface GetFallbackOriginResponse {
+  /** This is the time the fallback origin was created. */
   createdAt?: string | null | undefined;
+  /** These are errors that were encountered while trying to activate a fallback origin. */
   errors?: TlsCertificatesAndHostnamesErrors | null | undefined;
+  /** Your origin hostname that requests to your custom hostnames will be sent to. */
   origin?: string | null | undefined;
+  /** Status of the fallback origin's activation. */
   status?: TlsCertificatesAndHostnamesStatus4 | null | undefined;
+  /** This is the time the fallback origin was updated. */
   updatedAt?: string | null | undefined;
 }
 export interface GetQuotaRequest {
@@ -594,55 +660,37 @@ export interface ListCustomHostnamesRequest {
   ssl?: ListCustomHostnamesRequestSsl | (number & {}) | undefined;
   hostname?: ListCustomHostnamesRequestHostname | undefined;
 }
-export interface TlsCertificatesAndHostnamesCustomHostname {
+export interface CustomHostname {
+  /** This is the time the hostname was created. */
   createdAt?: string | null | undefined;
-  customMetadata?: TlsCertificatesAndHostnamesCustomMetadata | null | undefined;
+  /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
+  customMetadata?: CustomMetadata | null | undefined;
+  /** a valid hostname that's been added to your DNS zone as an A, AAAA, or CNAME record. */
   customOriginServer?: string | null | undefined;
+  /** A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request_host_header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server. */
   customOriginSni?: string | null | undefined;
+  /** The custom hostname that will point to your hostname via CNAME. */
   hostname: string;
+  /** Custom hostname identifier tag. */
   id: string;
-  ownershipVerification?: TlsCertificatesAndHostnamesOwnershipVerification | null | undefined;
-  ownershipVerificationHttp?:
-    | TlsCertificatesAndHostnamesOwnershipVerificationHttp
-    | null
-    | undefined;
+  /** This is a record which can be placed to activate a hostname. */
+  ownershipVerification?: OwnershipVerification | null | undefined;
+  /** This presents the token to be served by the given http url to activate a hostname. */
+  ownershipVerificationHttp?: OwnershipVerificationHttp | null | undefined;
+  /** SSL properties for the custom hostname. */
   ssl?: TlsCertificatesAndHostnamesSsl | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus3 | null | undefined;
-  verificationErrors?: TlsCertificatesAndHostnamesVerificationErrors | null | undefined;
+  /** Status of the hostname's activation. */
+  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
+  /** These are errors that were encountered while trying to activate a hostname. */
+  verificationErrors?: VerificationErrors | null | undefined;
 }
-export type ListCustomHostnamesResponseBodyList = Array<TlsCertificatesAndHostnamesCustomHostname>;
+export type ListCustomHostnamesResponseResult = Array<CustomHostname>;
 export interface ListCustomHostnamesResponse {
-  result: ListCustomHostnamesResponseBodyList;
+  result: ListCustomHostnamesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface PatchCustomHostnameRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Custom hostname identifier tag. */
-  customHostnameId: string;
-  customMetadata?: TlsCertificatesAndHostnamesCustomMetadata | undefined;
-  customOriginServer?: string | undefined;
-  customOriginSni?: string | undefined;
-  ssl?: TlsCertificatesAndHostnamesSslpost | undefined;
-}
-export interface PatchCustomHostnameResponse {
-  createdAt?: string | null | undefined;
-  customMetadata?: TlsCertificatesAndHostnamesCustomMetadata | null | undefined;
-  customOriginServer?: string | null | undefined;
-  customOriginSni?: string | null | undefined;
-  hostname: string;
-  id: string;
-  ownershipVerification?: TlsCertificatesAndHostnamesOwnershipVerification | null | undefined;
-  ownershipVerificationHttp?:
-    | TlsCertificatesAndHostnamesOwnershipVerificationHttp
-    | null
-    | undefined;
-  ssl?: TlsCertificatesAndHostnamesSsl | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus3 | null | undefined;
-  verificationErrors?: TlsCertificatesAndHostnamesVerificationErrors | null | undefined;
-}
-export interface PutCertificatePackCertificateRequest {
+export interface UpdateCertificatePackCertificateRequest {
   /** Identifier. */
   zoneId: string;
   /** Custom hostname identifier tag. */
@@ -654,34 +702,48 @@ export interface PutCertificatePackCertificateRequest {
   /** If a custom uploaded certificate is used. */
   customCertificate: string;
   /** The key for a custom uploaded certificate. */
-  customKey: string | Redacted.Redacted<string>;
+  customKey: Redacted.Redacted<string>;
 }
-export interface PutCertificatePackCertificateResponse {
+export interface UpdateCertificatePackCertificateResponse {
+  /** This is the time the hostname was created. */
   createdAt?: string | null | undefined;
-  customMetadata?: TlsCertificatesAndHostnamesCustomMetadata | null | undefined;
+  /** Unique key/value metadata for this hostname. These are per-hostname (customer) settings. */
+  customMetadata?: CustomMetadata | null | undefined;
+  /** a valid hostname that's been added to your DNS zone as an A, AAAA, or CNAME record. */
   customOriginServer?: string | null | undefined;
+  /** A hostname that will be sent to your custom origin server as SNI for TLS handshake. This can be a valid subdomain of the zone or custom origin server name or the string ':request_host_header:' which will cause the host header in the request to be used as SNI. Not configurable with default/fallback origin server. */
   customOriginSni?: string | null | undefined;
+  /** The custom hostname that will point to your hostname via CNAME. */
   hostname: string;
+  /** Custom hostname identifier tag. */
   id: string;
-  ownershipVerification?: TlsCertificatesAndHostnamesOwnershipVerification | null | undefined;
-  ownershipVerificationHttp?:
-    | TlsCertificatesAndHostnamesOwnershipVerificationHttp
-    | null
-    | undefined;
+  /** This is a record which can be placed to activate a hostname. */
+  ownershipVerification?: OwnershipVerification | null | undefined;
+  /** This presents the token to be served by the given http url to activate a hostname. */
+  ownershipVerificationHttp?: OwnershipVerificationHttp | null | undefined;
+  /** SSL properties for the custom hostname. */
   ssl?: TlsCertificatesAndHostnamesSsl | null | undefined;
-  status?: TlsCertificatesAndHostnamesStatus3 | null | undefined;
-  verificationErrors?: TlsCertificatesAndHostnamesVerificationErrors | null | undefined;
+  /** Status of the hostname's activation. */
+  status?: TlsCertificatesAndHostnamesStatus | null | undefined;
+  /** These are errors that were encountered while trying to activate a hostname. */
+  verificationErrors?: VerificationErrors | null | undefined;
 }
-export interface PutFallbackOriginRequest {
+export interface UpdateFallbackOriginRequest {
   /** Identifier. */
   zoneId: string;
+  /** Your origin hostname that requests to your custom hostnames will be sent to. */
   origin: string;
 }
-export interface PutFallbackOriginResponse {
+export interface UpdateFallbackOriginResponse {
+  /** This is the time the fallback origin was created. */
   createdAt?: string | null | undefined;
+  /** These are errors that were encountered while trying to activate a fallback origin. */
   errors?: TlsCertificatesAndHostnamesErrors | null | undefined;
+  /** Your origin hostname that requests to your custom hostnames will be sent to. */
   origin?: string | null | undefined;
+  /** Status of the fallback origin's activation. */
   status?: TlsCertificatesAndHostnamesStatus4 | null | undefined;
+  /** This is the time the fallback origin was updated. */
   updatedAt?: string | null | undefined;
 }
 export type CreateCustomHostnameError =
@@ -697,7 +759,7 @@ export const createCustomHostname: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<CreateCustomHostnameRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<CreateCustomHostnameResponse>,
+  output: __S(208, __c13, 0) as any as S.Schema<CreateCustomHostnameResponse>,
   errors: [SaasQuotaNotAllocated, CustomHostnameAlreadyExists, InvalidCustomHostname],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -766,6 +828,27 @@ export const deleteFallbackOrigin: API.OperationMethod<
   span: "DeleteFallbackOrigin",
 }));
 
+export type EditCustomHostnameError =
+  | CustomHostnameNotFound
+  | SaasQuotaNotAllocated
+  | CloudflareOpError;
+/** Edit Custom Hostname Modify SSL configuration for a custom hostname. When sent with SSL config that matches existing config, used to indicate that hostname should pass domain control validation (DCV). Can also be used to change validation type, e.g., from 'http' to 'email'. Bundle an existing certificate with another certificate by using the "custom_cert_bundle" field. The bundling process supports combining certificates as long as the following condition is met. One certificate must use the RSA algorithm, and the other must use the ECDSA algorithm. */
+export const editCustomHostname: API.OperationMethod<
+  EditCustomHostnameRequest,
+  EditCustomHostnameResponse,
+  EditCustomHostnameError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<EditCustomHostnameRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<EditCustomHostnameResponse>,
+  errors: [CustomHostnameNotFound, SaasQuotaNotAllocated],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditCustomHostname",
+}));
+
 export type GetCustomHostnameError =
   | CustomHostnameNotFound
   | SaasQuotaNotAllocated
@@ -778,8 +861,8 @@ export const getCustomHostname: API.OperationMethod<
   GetCustomHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetCustomHostnameRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<GetCustomHostnameResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetCustomHostnameRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<GetCustomHostnameResponse>,
   errors: [CustomHostnameNotFound, SaasQuotaNotAllocated, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -800,7 +883,7 @@ export const getFallbackOrigin: API.OperationMethod<
   GetFallbackOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetFallbackOriginRequest>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetFallbackOriginRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<GetFallbackOriginResponse>,
   errors: [FallbackOriginNotFound, SaasAccessNotGranted, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -818,8 +901,8 @@ export const getQuota: API.OperationMethod<
   GetQuotaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetQuotaRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetQuotaResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetQuotaRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<GetQuotaResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -835,11 +918,11 @@ export const listCustomHostnames: API.PaginatedOperationMethod<
   ListCustomHostnamesResponse,
   ListCustomHostnamesError,
   CloudflareOpContext,
-  TlsCertificatesAndHostnamesCustomHostname
+  CustomHostname
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(81, __c5, 1) as any as S.Schema<ListCustomHostnamesRequest>,
-    output: __S(84, __c5, 4) as any as S.Schema<ListCustomHostnamesResponse>,
+    input: __S(97, __c6, 1) as any as S.Schema<ListCustomHostnamesRequest>,
+    output: __S(100, __c6, 4) as any as S.Schema<ListCustomHostnamesResponse>,
     errors: [SaasQuotaNotAllocated, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -857,61 +940,40 @@ export const listCustomHostnames: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchCustomHostnameError =
-  | CustomHostnameNotFound
-  | SaasQuotaNotAllocated
-  | CloudflareOpError;
-/** Edit Custom Hostname Modify SSL configuration for a custom hostname. When sent with SSL config that matches existing config, used to indicate that hostname should pass domain control validation (DCV). Can also be used to change validation type, e.g., from 'http' to 'email'. Bundle an existing certificate with another certificate by using the "custom_cert_bundle" field. The bundling process supports combining certificates as long as the following condition is met. One certificate must use the RSA algorithm, and the other must use the ECDSA algorithm. */
-export const patchCustomHostname: API.OperationMethod<
-  PatchCustomHostnameRequest,
-  PatchCustomHostnameResponse,
-  PatchCustomHostnameError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<PatchCustomHostnameRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<PatchCustomHostnameResponse>,
-  errors: [CustomHostnameNotFound, SaasQuotaNotAllocated],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchCustomHostname",
-}));
-
-export type PutCertificatePackCertificateError = CloudflareOpError;
+export type UpdateCertificatePackCertificateError = CloudflareOpError;
 /** Replace Custom Certificate and Custom Key In Custom Hostname Replace a single custom certificate within a certificate pack that contains two bundled certificates. The replacement must adhere to the following constraints. You can only replace an RSA certificate with another RSA certificate or an ECDSA certificate with another ECDSA certificate. */
-export const putCertificatePackCertificate: API.OperationMethod<
-  PutCertificatePackCertificateRequest,
-  PutCertificatePackCertificateResponse,
-  PutCertificatePackCertificateError,
+export const updateCertificatePackCertificate: API.OperationMethod<
+  UpdateCertificatePackCertificateRequest,
+  UpdateCertificatePackCertificateResponse,
+  UpdateCertificatePackCertificateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<PutCertificatePackCertificateRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<PutCertificatePackCertificateResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<UpdateCertificatePackCertificateRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<UpdateCertificatePackCertificateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutCertificatePackCertificate",
+  span: "UpdateCertificatePackCertificate",
 }));
 
-export type PutFallbackOriginError = SaasAccessNotGranted | CloudflareOpError;
+export type UpdateFallbackOriginError = SaasAccessNotGranted | CloudflareOpError;
 /** Update Fallback Origin for Custom Hostnames Updates the fallback origin configuration for custom hostnames on a zone. Sets the default origin server for custom hostname traffic. */
-export const putFallbackOrigin: API.OperationMethod<
-  PutFallbackOriginRequest,
-  PutFallbackOriginResponse,
-  PutFallbackOriginError,
+export const updateFallbackOrigin: API.OperationMethod<
+  UpdateFallbackOriginRequest,
+  UpdateFallbackOriginResponse,
+  UpdateFallbackOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<PutFallbackOriginRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<PutFallbackOriginResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<UpdateFallbackOriginRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<UpdateFallbackOriginResponse>,
   errors: [SaasAccessNotGranted],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutFallbackOrigin",
+  span: "UpdateFallbackOrigin",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -954,6 +1016,29 @@ function __c2(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           customHostnameId: S.String.pipe(T.Label("custom_hostname_id")),
+          customMetadata: S.optional(__S(192, __c12, 0).pipe(T.Body("custom_metadata"))),
+          customOriginServer: S.optional(S.String.pipe(T.Body("custom_origin_server"))),
+          customOriginSni: S.optional(S.String.pipe(T.Body("custom_origin_sni"))),
+          ssl: S.optional(__S(178, __c11, 2)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/custom_hostnames/{custom_hostname_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditCustomHostnameRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          customHostnameId: S.String.pipe(T.Label("custom_hostname_id")),
         })
           .pipe(
             T.Http({
@@ -966,7 +1051,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetCustomHostnameRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -984,7 +1069,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetFallbackOriginRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1007,7 +1092,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetQuotaResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1032,7 +1117,7 @@ function __c5(j: number): any {
           wildcard: S.optional(S.Boolean.pipe(T.Query())),
           customOriginServer: S.optional(S.String.pipe(T.Query("custom_origin_server"))),
           ssl: S.optional(S.Number.pipe(T.Query())),
-          hostname: S.optional(__S(80, __c5, 0).pipe(T.DeepQuery("hostname"))),
+          hostname: S.optional(__S(96, __c6, 0).pipe(T.DeepQuery("hostname"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/custom_hostnames", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1041,56 +1126,33 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customMetadata: S.optional(S.NullOr(__S(176, __c11, 0)).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(S.NullOr(__S(192, __c12, 0)).pipe(T.Body("custom_metadata"))),
           customOriginServer: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_server"))),
           customOriginSni: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_sni"))),
           hostname: S.String,
           id: S.String,
           ownershipVerification: S.optional(
-            S.NullOr(__S(178, __c11, 2)).pipe(T.Body("ownership_verification")),
+            S.NullOr(__S(194, __c12, 2)).pipe(T.Body("ownership_verification")),
           ),
           ownershipVerificationHttp: S.optional(
-            S.NullOr(__S(179, __c11, 3)).pipe(T.Body("ownership_verification_http")),
+            S.NullOr(__S(195, __c12, 3)).pipe(T.Body("ownership_verification_http")),
           ),
-          ssl: S.optional(S.NullOr(__S(184, __c11, 8))),
+          ssl: S.optional(S.NullOr(__S(200, __c12, 8))),
           status: S.optional(S.NullOr(S.String)),
           verificationErrors: S.optional(
             S.NullOr(__S(160, __c10, 0)).pipe(T.Body("verification_errors")),
           ),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesCustomHostname" });
+      ).annotate({ identifier: "CustomHostname" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(98, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(83, __c5, 3).pipe(T.EnvelopePayload()),
+          result: __S(99, __c6, 3).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListCustomHostnamesResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          customHostnameId: S.String.pipe(T.Label("custom_hostname_id")),
-          customMetadata: S.optional(__S(176, __c11, 0).pipe(T.Body("custom_metadata"))),
-          customOriginServer: S.optional(S.String.pipe(T.Body("custom_origin_server"))),
-          customOriginSni: S.optional(S.String.pipe(T.Body("custom_origin_sni"))),
-          ssl: S.optional(__S(210, __c13, 2)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/custom_hostnames/{custom_hostname_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchCustomHostnameRequest" });
   }
 }
 function __c7(j: number): any {
@@ -1113,7 +1175,7 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutCertificatePackCertificateRequest" });
+      ).annotate({ identifier: "UpdateCertificatePackCertificateRequest" });
   }
 }
 function __c8(j: number): any {
@@ -1132,7 +1194,7 @@ function __c8(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutFallbackOriginRequest" });
+      ).annotate({ identifier: "UpdateFallbackOriginRequest" });
   }
 }
 function __c9(j: number): any {
@@ -1141,11 +1203,11 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          customMetadata: S.optional(__S(176, __c11, 0).pipe(T.Body("custom_metadata"))),
+          customMetadata: S.optional(__S(192, __c12, 0).pipe(T.Body("custom_metadata"))),
           customOriginServer: S.optional(S.String.pipe(T.Body("custom_origin_server"))),
           customOriginSni: S.optional(S.String.pipe(T.Body("custom_origin_sni"))),
           hostname: S.String,
-          ssl: S.optional(__S(210, __c13, 2)),
+          ssl: S.optional(__S(178, __c11, 2)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/custom_hostnames", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -1159,6 +1221,35 @@ function __c10(j: number): any {
   }
 }
 function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customCertificate: S.String.pipe(T.Body("custom_certificate")),
+          customKey: S.String.pipe(T.Body("custom_key"), T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "CustomCertAndKey" });
+    case 1:
+      return S.Array(__S(176, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
+          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
+          cloudflareBranding: S.optional(S.Boolean.pipe(T.Body("cloudflare_branding"))),
+          customCertBundle: S.optional(__S(177, __c11, 1).pipe(T.Body("custom_cert_bundle"))),
+          customCertificate: S.optional(S.String.pipe(T.Body("custom_certificate"))),
+          customCsrId: S.optional(S.String.pipe(T.Body("custom_csr_id"))),
+          customKey: S.optional(S.String.pipe(T.Body("custom_key"), T.SensitiveValue({}))),
+          method: S.optional(S.String),
+          settings: S.optional(__S(193, __c12, 1)),
+          type: S.optional(S.String),
+          wildcard: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesSslpost" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -1179,14 +1270,14 @@ function __c11(j: number): any {
           type: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesOwnershipVerification" });
+      ).annotate({ identifier: "OwnershipVerification" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           httpBody: S.optional(S.NullOr(S.String).pipe(T.Body("http_body"))),
           httpUrl: S.optional(S.NullOr(S.String).pipe(T.Body("http_url"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesOwnershipVerificationHttp" });
+      ).annotate({ identifier: "OwnershipVerificationHttp" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1199,17 +1290,17 @@ function __c11(j: number): any {
           txtName: S.optional(S.NullOr(S.String).pipe(T.Body("txt_name"))),
           txtValue: S.optional(S.NullOr(S.String).pipe(T.Body("txt_value"))),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesValidationRecord" });
+      ).annotate({ identifier: "ValidationRecord" });
     case 5:
-      return S.Array(__S(180, __c11, 4));
+      return S.Array(__S(196, __c12, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesSslValidationErrorsItem" });
+      ).annotate({ identifier: "TlsCertificatesAndHostnamesSslValidationError" });
     case 7:
-      return S.Array(__S(182, __c11, 6));
+      return S.Array(__S(198, __c12, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -1219,7 +1310,7 @@ function __c11(j: number): any {
           ),
           customCsrId: S.optional(S.NullOr(S.String).pipe(T.Body("custom_csr_id"))),
           dcvDelegationRecords: S.optional(
-            S.NullOr(__S(181, __c11, 5)).pipe(T.Body("dcv_delegation_records")),
+            S.NullOr(__S(197, __c12, 5)).pipe(T.Body("dcv_delegation_records")),
           ),
           expiresOn: S.optional(S.NullOr(S.String).pipe(T.Body("expires_on"))),
           hosts: S.optional(S.NullOr(__S(160, __c10, 0))),
@@ -1227,46 +1318,20 @@ function __c11(j: number): any {
           issuer: S.optional(S.NullOr(S.String)),
           method: S.optional(S.NullOr(S.String)),
           serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
-          settings: S.optional(S.NullOr(__S(177, __c11, 1))),
+          settings: S.optional(S.NullOr(__S(193, __c12, 1))),
           signature: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.String)),
           uploadedOn: S.optional(S.NullOr(S.String).pipe(T.Body("uploaded_on"))),
           validationErrors: S.optional(
-            S.NullOr(__S(183, __c11, 7)).pipe(T.Body("validation_errors")),
+            S.NullOr(__S(199, __c12, 7)).pipe(T.Body("validation_errors")),
           ),
           validationRecords: S.optional(
-            S.NullOr(__S(181, __c11, 5)).pipe(T.Body("validation_records")),
+            S.NullOr(__S(197, __c12, 5)).pipe(T.Body("validation_records")),
           ),
           wildcard: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "TlsCertificatesAndHostnamesSsl" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          customMetadata: S.optional(S.NullOr(__S(176, __c11, 0)).pipe(T.Body("custom_metadata"))),
-          customOriginServer: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_server"))),
-          customOriginSni: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_sni"))),
-          hostname: S.String,
-          id: S.String,
-          ownershipVerification: S.optional(
-            S.NullOr(__S(178, __c11, 2)).pipe(T.Body("ownership_verification")),
-          ),
-          ownershipVerificationHttp: S.optional(
-            S.NullOr(__S(179, __c11, 3)).pipe(T.Body("ownership_verification_http")),
-          ),
-          ssl: S.optional(S.NullOr(__S(184, __c11, 8))),
-          status: S.optional(S.NullOr(S.String)),
-          verificationErrors: S.optional(
-            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("verification_errors")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCustomHostnameResponse" });
   }
 }
 function __c13(j: number): any {
@@ -1274,28 +1339,25 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customCertificate: S.String.pipe(T.Body("custom_certificate")),
-          customKey: S.String.pipe(T.Body("custom_key"), T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesCustomCertAndKey" });
-    case 1:
-      return S.Array(__S(208, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          bundleMethod: S.optional(S.String.pipe(T.Body("bundle_method"))),
-          certificateAuthority: S.optional(S.String.pipe(T.Body("certificate_authority"))),
-          cloudflareBranding: S.optional(S.Boolean.pipe(T.Body("cloudflare_branding"))),
-          customCertBundle: S.optional(__S(209, __c13, 1).pipe(T.Body("custom_cert_bundle"))),
-          customCertificate: S.optional(S.String.pipe(T.Body("custom_certificate"))),
-          customCsrId: S.optional(S.String.pipe(T.Body("custom_csr_id"))),
-          customKey: S.optional(S.String.pipe(T.Body("custom_key"), T.SensitiveValue({}))),
-          method: S.optional(S.String),
-          settings: S.optional(__S(177, __c11, 1)),
-          type: S.optional(S.String),
-          wildcard: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesSslpost" });
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          customMetadata: S.optional(S.NullOr(__S(192, __c12, 0)).pipe(T.Body("custom_metadata"))),
+          customOriginServer: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_server"))),
+          customOriginSni: S.optional(S.NullOr(S.String).pipe(T.Body("custom_origin_sni"))),
+          hostname: S.String,
+          id: S.String,
+          ownershipVerification: S.optional(
+            S.NullOr(__S(194, __c12, 2)).pipe(T.Body("ownership_verification")),
+          ),
+          ownershipVerificationHttp: S.optional(
+            S.NullOr(__S(195, __c12, 3)).pipe(T.Body("ownership_verification_http")),
+          ),
+          ssl: S.optional(S.NullOr(__S(200, __c12, 8))),
+          status: S.optional(S.NullOr(S.String)),
+          verificationErrors: S.optional(
+            S.NullOr(__S(160, __c10, 0)).pipe(T.Body("verification_errors")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCustomHostnameResponse" });
   }
 }
 function __c14(j: number): any {

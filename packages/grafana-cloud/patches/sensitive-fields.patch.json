@@ -1,0 +1,10 @@
+{
+  "description": "`key` of `NewApiKeyResult` is the secret of a new service account token. The spec's own description says so (\"the generated service account token secret\", https://grafana.com/api/openapi.json), but marks nothing sensitive, and convert's name patterns skip a plain `key`. `createInstanceServiceAccountToken` (`POST /instances/{instanceId}/api/serviceaccounts/{serviceAccountId}/tokens` with `{\"name\":\"…\"}`) answered 200 `{…,\"key\":\"glsa_…\"}` through grafana.com on 2026-12-18.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.grafana.cloud#NewApiKeyResult/members/key/traits/smithy.api#sensitive",
+      "value": {}
+    }
+  ]
+}

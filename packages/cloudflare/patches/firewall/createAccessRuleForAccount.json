@@ -2,18 +2,8 @@
   "description": "Align firewall#AccessRulesCreateForAccount with distilled cloudflare/firewall createAccessRuleForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForAccount/input/target",
-      "value": "com.cloudflare.firewall#CreateAccessRuleForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForAccount/output/target",
-      "value": "com.cloudflare.firewall#CreateAccessRuleForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForAccount/errors",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountCreateAnIpAccessRule/errors",
       "value": [
         {
           "target": "com.cloudflare.firewall#DuplicateAccessRule"

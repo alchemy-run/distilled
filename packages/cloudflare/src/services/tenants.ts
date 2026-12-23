@@ -103,23 +103,23 @@ export interface ListAccountsRequest {
   accountPubname?: ListAccountsRequestAccountPubname | undefined;
   name?: ListAccountsRequestName | undefined;
 }
-export type OrganizationsLegacyAccountAccountType = "standard" | "enterprise";
-export interface OrganizationsLegacyAccountSettings {
+export type LegacyAccountType = "standard" | "enterprise";
+export interface LegacyAccountSettings {
   accessApprovalExpiry: string | null;
   apiAccessEnabled: boolean;
   enforceTwoFactor: boolean;
   useAccountCustomNsByDefault: boolean;
 }
-export interface OrganizationsLegacyAccount {
+export interface LegacyAccount {
   accountPubname: string | null;
   accountTag: string;
-  accountType: OrganizationsLegacyAccountAccountType;
+  accountType: LegacyAccountType;
   createdOn: string;
-  settings: OrganizationsLegacyAccountSettings;
+  settings: LegacyAccountSettings;
 }
-export type ListAccountsResponseBodyList = Array<OrganizationsLegacyAccount>;
+export type ListAccountsResponseResult = Array<LegacyAccount>;
 export interface ListAccountsResponse {
-  result: ListAccountsResponseBodyList;
+  result: ListAccountsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -130,7 +130,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsResponse,
   ListAccountsError,
   CloudflareOpContext,
-  OrganizationsLegacyAccount
+  LegacyAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1, __c0, 1) as any as S.Schema<ListAccountsRequest>,
@@ -183,7 +183,7 @@ function __c0(j: number): any {
           enforceTwoFactor: S.Boolean.pipe(T.Body("enforce_two_factor")),
           useAccountCustomNsByDefault: S.Boolean.pipe(T.Body("use_account_custom_ns_by_default")),
         }),
-      ).annotate({ identifier: "OrganizationsLegacyAccountSettings" });
+      ).annotate({ identifier: "LegacyAccountSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -193,7 +193,7 @@ function __c0(j: number): any {
           createdOn: S.String.pipe(T.Body("created_on")),
           settings: __S(2, __c0, 2),
         }),
-      ).annotate({ identifier: "OrganizationsLegacyAccount" });
+      ).annotate({ identifier: "LegacyAccount" });
     case 4:
       return S.Array(__S(3, __c0, 3));
     case 5:

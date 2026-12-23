@@ -1,0 +1,20 @@
+{
+  "description": "Align addressing#AddressMapsEdit with distilled cloudflare/addressing patchAddressMap",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.addressing#EditAddressMap/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.addressing#MethodNotAllowed"
+        },
+        {
+          "target": "com.cloudflare.addressing#FeatureNotEnabled"
+        },
+        {
+          "target": "com.cloudflare.addressing#InvalidAccountId"
+        }
+      ]
+    }
+  ]
+}

@@ -29,136 +29,389 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface CreateMonetizationRequest {
+export interface CheckEligibilityForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
   /** Confirms acceptance of the Monetization Gateway terms of service. */
   acceptedTermsOfService: boolean;
 }
 /** Public, human-readable reasons for a rejected decision, when available. */
-export type CreateMonetizationResponseReasonsList = Array<string>;
+export type CheckEligibilityForAccountResponseReasons = Array<string>;
 /** Current monetization eligibility decision. */
-export type CreateMonetizationResponseStatus = "pending" | "approved" | "rejected";
-export interface CreateMonetizationResponse {
+export type CheckEligibilityForAccountResponseStatus = "pending" | "approved" | "rejected";
+export interface CheckEligibilityForAccountResponse {
   /** Public, human-readable reasons for a rejected decision, when available. */
-  reasons?: CreateMonetizationResponseReasonsList | null | undefined;
+  reasons?: CheckEligibilityForAccountResponseReasons | null | undefined;
   /** Current monetization eligibility decision. */
-  status: CreateMonetizationResponseStatus;
+  status: CheckEligibilityForAccountResponseStatus;
 }
-export interface CreateMonetizationForZoneRequest {
+export interface CheckEligibilityForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
 }
 /** Public, human-readable reasons for a rejected decision, when available. */
-export type CreateMonetizationForZoneResponseReasonsList = Array<string>;
+export type CheckEligibilityForZoneResponseReasons = Array<string>;
 /** Current monetization eligibility decision. */
-export type CreateMonetizationForZoneResponseStatus = "pending" | "approved" | "rejected";
-export interface CreateMonetizationForZoneResponse {
+export type CheckEligibilityForZoneResponseStatus = "pending" | "approved" | "rejected";
+export interface CheckEligibilityForZoneResponse {
   /** Public, human-readable reasons for a rejected decision, when available. */
-  reasons?: CreateMonetizationForZoneResponseReasonsList | null | undefined;
+  reasons?: CheckEligibilityForZoneResponseReasons | null | undefined;
   /** Current monetization eligibility decision. */
-  status: CreateMonetizationForZoneResponseStatus;
+  status: CheckEligibilityForZoneResponseStatus;
   /** Whether this check successfully enabled the zone entitlement. Only approved decisions can enable it. */
   enabled: boolean;
 }
-export interface GetMonetizationRequest {
+export interface DeleteRuleRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+  /** The unique ID of the payment rule. */
+  ruleId: string;
+}
+/** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+export type MonetizationRuleMonetizationRuleInputFixedPriceScheme = "exact" | "upto";
+export interface MonetizationRuleMonetizationRuleInputFixedPrice {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  description?: string | null | undefined;
+  enabled: boolean;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id: string;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price: string;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+  scheme: MonetizationRuleMonetizationRuleInputFixedPriceScheme;
+}
+/** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+export type MonetizationRuleMonetizationRuleInputOriginControlledScheme = "origin_controlled";
+export interface MonetizationRuleMonetizationRuleInputOriginControlled {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  description?: string | null | undefined;
+  enabled: boolean;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id: string;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: MonetizationRuleMonetizationRuleInputOriginControlledScheme;
+}
+export type MonetizationRule =
+  | MonetizationRuleMonetizationRuleInputFixedPrice
+  | MonetizationRuleMonetizationRuleInputOriginControlled;
+/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+export type DeleteRuleResponseRules = Array<MonetizationRule>;
+export interface DeleteRuleResponse {
+  /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+  rules: DeleteRuleResponseRules;
+}
+export interface DeleteRuleAllRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+}
+/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+export type DeleteRuleAllResponseRules = Array<MonetizationRule>;
+export interface DeleteRuleAllResponse {
+  /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+  rules: DeleteRuleAllResponseRules;
+}
+/** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount; "origin_controlled" lets the origin server set pricing dynamically, in which case the rule carries no price and the price field must be omitted. */
+export type MonetizationScheme = "exact" | "upto" | "origin_controlled";
+export interface EditRuleRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+  /** The unique ID of the payment rule. */
+  ruleId: string;
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The effective address must pass wallet screening whenever the rule is patched. */
+  address?: string | undefined;
+  description?: string | undefined;
+  enabled?: boolean | undefined;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression?: string | undefined;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price?: string | undefined;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount; "origin_controlled" lets the origin server set pricing dynamically, in which case the rule carries no price and the price field must be omitted. */
+  scheme?: MonetizationScheme | (string & {}) | undefined;
+}
+/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+export type EditRuleResponseRules = Array<MonetizationRule>;
+export interface EditRuleResponse {
+  /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+  rules: EditRuleResponseRules;
+}
+export interface GetEligibilityForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
 }
 /** Public, human-readable reasons for a rejected decision, when available. */
-export type GetMonetizationResponseReasonsList = Array<string>;
+export type GetEligibilityForAccountResponseReasons = Array<string>;
 /** Current monetization eligibility decision. */
-export type GetMonetizationResponseStatus = "pending" | "approved" | "rejected";
-export interface GetMonetizationResponse {
+export type GetEligibilityForAccountResponseStatus = "pending" | "approved" | "rejected";
+export interface GetEligibilityForAccountResponse {
   /** Public, human-readable reasons for a rejected decision, when available. */
-  reasons?: GetMonetizationResponseReasonsList | null | undefined;
+  reasons?: GetEligibilityForAccountResponseReasons | null | undefined;
   /** Current monetization eligibility decision. */
-  status: GetMonetizationResponseStatus;
+  status: GetEligibilityForAccountResponseStatus;
 }
-export interface GetMonetizationForZoneRequest {
+export interface GetEligibilityForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
 }
 /** Public, human-readable reasons for a rejected decision, when available. */
-export type GetMonetizationForZoneResponseReasonsList = Array<string>;
+export type GetEligibilityForZoneResponseReasons = Array<string>;
 /** Current monetization eligibility decision. */
-export type GetMonetizationForZoneResponseStatus = "pending" | "approved" | "rejected";
-export interface GetMonetizationForZoneResponse {
+export type GetEligibilityForZoneResponseStatus = "pending" | "approved" | "rejected";
+export interface GetEligibilityForZoneResponse {
   /** Public, human-readable reasons for a rejected decision, when available. */
-  reasons?: GetMonetizationForZoneResponseReasonsList | null | undefined;
+  reasons?: GetEligibilityForZoneResponseReasons | null | undefined;
   /** Current monetization eligibility decision. */
-  status: GetMonetizationForZoneResponseStatus;
+  status: GetEligibilityForZoneResponseStatus;
 }
-export type CreateMonetizationError = CloudflareOpError;
+export interface GetRuleRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+  /** The unique ID of the payment rule. */
+  ruleId: string;
+}
+export type GetRuleResponse = MonetizationRule;
+export interface ListRulesRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+}
+/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+export type ListRulesResponseRules = Array<MonetizationRule>;
+export interface ListRulesResponse {
+  /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+  rules: ListRulesResponseRules;
+}
+/** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+export type MonetizationRuleInputFixedPriceScheme = "exact" | "upto";
+/** Payment rule with a fixed price set at configuration time. */
+export interface MonetizationRuleInputFixedPrice {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  description?: string | undefined;
+  enabled?: boolean | undefined;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | undefined;
+  /** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in [1000, 100000000]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ($0.001 for a 6-decimal token such as USDC), and at most 100000000 ($100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts. */
+  price: string;
+  /** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. */
+  scheme: MonetizationRuleInputFixedPriceScheme | (string & {});
+}
+/** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+export type MonetizationRuleInputOriginControlledScheme = "origin_controlled";
+/** Payment rule whose price the origin server sets dynamically. The rule carries no price and the price field must be omitted -- any provided value, including "0", is rejected because it would not be enforced. */
+export interface MonetizationRuleInputOriginControlled {
+  /** 0x-prefixed 20-byte hexadecimal Ethereum address. Mixed-case addresses must carry a valid EIP-55 checksum; all-lowercase or all-uppercase addresses are also accepted. The address must pass wallet screening whenever its rule is deployed or patched. */
+  address: string;
+  description?: string | undefined;
+  enabled?: boolean | undefined;
+  /** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax. */
+  expression: string;
+  /** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted. */
+  id?: string | undefined;
+  /** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted. */
+  scheme: MonetizationRuleInputOriginControlledScheme;
+}
+export type MonetizationRuleInput =
+  | MonetizationRuleInputFixedPrice
+  | MonetizationRuleInputOriginControlled;
+/** Full desired Payment Required ruleset. An empty array clears all payment rules. The ruleset may contain at most 40 unique wallet addresses; address comparison is case-insensitive. Every address must pass wallet screening before deployment. */
+export type UpdateRuleRequestRules = Array<MonetizationRuleInput>;
+export interface UpdateRuleRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+  /** Full desired Payment Required ruleset. An empty array clears all payment rules. The ruleset may contain at most 40 unique wallet addresses; address comparison is case-insensitive. Every address must pass wallet screening before deployment. */
+  rules: UpdateRuleRequestRules;
+}
+/** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+export type UpdateRuleResponseRules = Array<MonetizationRule>;
+export interface UpdateRuleResponse {
+  /** The zone's payment rules, in the order they are evaluated. Empty when the zone has no payment rules. */
+  rules: UpdateRuleResponseRules;
+}
+export type CheckEligibilityForAccountError = CloudflareOpError;
 /** Check account monetization eligibility Checks the account for Monetization Gateway eligibility and returns its pending, approved, or rejected decision. */
-export const createMonetization: API.OperationMethod<
-  CreateMonetizationRequest,
-  CreateMonetizationResponse,
-  CreateMonetizationError,
+export const checkEligibilityForAccount: API.OperationMethod<
+  CheckEligibilityForAccountRequest,
+  CheckEligibilityForAccountResponse,
+  CheckEligibilityForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateMonetizationRequest>,
-  output: __S(4, __c2, 0) as any as S.Schema<CreateMonetizationResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CheckEligibilityForAccountRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<CheckEligibilityForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateMonetization",
+  span: "CheckEligibilityForAccount",
 }));
 
-export type CreateMonetizationForZoneError = CloudflareOpError;
+export type CheckEligibilityForZoneError = CloudflareOpError;
 /** Check zone monetization eligibility Checks the zone for Monetization Gateway eligibility and enables its entitlement when the decision is approved. */
-export const createMonetizationForZone: API.OperationMethod<
-  CreateMonetizationForZoneRequest,
-  CreateMonetizationForZoneResponse,
-  CreateMonetizationForZoneError,
+export const checkEligibilityForZone: API.OperationMethod<
+  CheckEligibilityForZoneRequest,
+  CheckEligibilityForZoneResponse,
+  CheckEligibilityForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<CreateMonetizationForZoneRequest>,
-  output: __S(7, __c3, 1) as any as S.Schema<CreateMonetizationForZoneResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<CheckEligibilityForZoneRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<CheckEligibilityForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateMonetizationForZone",
+  span: "CheckEligibilityForZone",
 }));
 
-export type GetMonetizationError = CloudflareOpError;
+export type DeleteRuleError = CloudflareOpError;
+/** Delete a payment rule Removes a single Payment Required rule identified by its ID. Every other rule is preserved. Returns the resulting rule collection. */
+export const deleteRule: API.OperationMethod<
+  DeleteRuleRequest,
+  DeleteRuleResponse,
+  DeleteRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<DeleteRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteRule",
+}));
+
+export type DeleteRuleAllError = CloudflareOpError;
+/** Delete all payment rules Removes every Payment Required rule from the zone. Any rules the service does not own are preserved. Deleting a zone with no payment rules is a no-op. Returns the resulting (empty) rule collection. */
+export const deleteRuleAll: API.OperationMethod<
+  DeleteRuleAllRequest,
+  DeleteRuleAllResponse,
+  DeleteRuleAllError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<DeleteRuleAllRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<DeleteRuleAllResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteRuleAll",
+}));
+
+export type EditRuleError = CloudflareOpError;
+/** Update a payment rule Applies a partial update to a single Payment Required rule. Only the fields present in the request body are changed; omitted fields keep their current values. Returns the full resulting rule collection. */
+export const editRule: API.OperationMethod<
+  EditRuleRequest,
+  EditRuleResponse,
+  EditRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<EditRuleRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<EditRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditRule",
+}));
+
+export type GetEligibilityForAccountError = CloudflareOpError;
 /** Get account monetization eligibility Returns the account's latest stored monetization eligibility result. */
-export const getMonetization: API.OperationMethod<
-  GetMonetizationRequest,
-  GetMonetizationResponse,
-  GetMonetizationError,
+export const getEligibilityForAccount: API.OperationMethod<
+  GetEligibilityForAccountRequest,
+  GetEligibilityForAccountResponse,
+  GetEligibilityForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c4, 0) as any as S.Schema<GetMonetizationRequest>,
-  output: __S(4, __c2, 0) as any as S.Schema<GetMonetizationResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetEligibilityForAccountRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<GetEligibilityForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetMonetization",
+  span: "GetEligibilityForAccount",
 }));
 
-export type GetMonetizationForZoneError = CloudflareOpError;
+export type GetEligibilityForZoneError = CloudflareOpError;
 /** Get zone monetization eligibility Returns the zone's latest stored monetization eligibility result. */
-export const getMonetizationForZone: API.OperationMethod<
-  GetMonetizationForZoneRequest,
-  GetMonetizationForZoneResponse,
-  GetMonetizationForZoneError,
+export const getEligibilityForZone: API.OperationMethod<
+  GetEligibilityForZoneRequest,
+  GetEligibilityForZoneResponse,
+  GetEligibilityForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10, __c5, 0) as any as S.Schema<GetMonetizationForZoneRequest>,
-  output: __S(4, __c2, 0) as any as S.Schema<GetMonetizationForZoneResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetEligibilityForZoneRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<GetEligibilityForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetMonetizationForZone",
+  span: "GetEligibilityForZone",
+}));
+
+export type GetRuleError = CloudflareOpError;
+/** Get a payment rule Returns a single Payment Required rule identified by its ID. */
+export const getRule: API.OperationMethod<
+  GetRuleRequest,
+  GetRuleResponse,
+  GetRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetRuleRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<GetRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRule",
+}));
+
+export type ListRulesError = CloudflareOpError;
+/** List payment rules Returns the currently deployed Payment Required rules for a zone. A zone with no Payment Required ruleset returns 404. */
+export const listRules: API.OperationMethod<
+  ListRulesRequest,
+  ListRulesResponse,
+  ListRulesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<ListRulesRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<ListRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListRules",
+}));
+
+export type UpdateRuleError = CloudflareOpError;
+/** Deploy payment ruleset Replaces the zone's Payment Required ruleset with the submitted desired state. Submit an empty rules array to clear all payment rules. */
+export const updateRule: API.OperationMethod<
+  UpdateRuleRequest,
+  UpdateRuleResponse,
+  UpdateRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(108, __c13, 4) as any as S.Schema<UpdateRuleRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<UpdateRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateRule",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -170,7 +423,7 @@ function __c0(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           acceptedTermsOfService: S.Boolean,
         }).pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/monetization", code: 200 })),
-      ).annotate({ identifier: "CreateMonetizationRequest" });
+      ).annotate({ identifier: "CheckEligibilityForAccountRequest" });
   }
 }
 function __c1(j: number): any {
@@ -184,10 +437,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          reasons: S.optional(S.NullOr(__S(2, __c1, 0))),
+          reasons: S.optional(S.NullOr(__S(8, __c1, 0))),
           status: S.String,
         }),
-      ).annotate({ identifier: "CreateMonetizationResponse" });
+      ).annotate({ identifier: "CheckEligibilityForAccountResponse" });
   }
 }
 function __c3(j: number): any {
@@ -197,15 +450,15 @@ function __c3(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
         }).pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/monetization", code: 200 })),
-      ).annotate({ identifier: "CreateMonetizationForZoneRequest" });
+      ).annotate({ identifier: "CheckEligibilityForZoneRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reasons: S.optional(S.NullOr(__S(2, __c1, 0))),
+          reasons: S.optional(S.NullOr(__S(8, __c1, 0))),
           status: S.String,
           enabled: S.Boolean,
         }),
-      ).annotate({ identifier: "CreateMonetizationForZoneResponse" });
+      ).annotate({ identifier: "CheckEligibilityForZoneResponse" });
   }
 }
 function __c4(j: number): any {
@@ -213,9 +466,16 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        }).pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/monetization", code: 200 })),
-      ).annotate({ identifier: "GetMonetizationRequest" });
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/zones/{zone_id}/monetization/rules/{rule_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRuleRequest" });
   }
 }
 function __c5(j: number): any {
@@ -223,9 +483,164 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          address: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          expression: S.String,
+          id: S.String,
+          price: S.String,
+          scheme: S.String,
+        }),
+      ).annotate({ identifier: "MonetizationRuleMonetizationRuleInputFixedPrice" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          expression: S.String,
+          id: S.String,
+          scheme: S.String,
+        }),
+      ).annotate({ identifier: "MonetizationRuleMonetizationRuleInputOriginControlled" });
+    case 2:
+      return S.Union([__S(40, __c5, 0), __S(41, __c5, 1)]);
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(42, __c5, 2));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          rules: __S(48, __c6, 0),
+        }),
+      ).annotate({ identifier: "DeleteRuleResponse" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        }).pipe(
+          T.Http({ method: "DELETE", uri: "/zones/{zone_id}/monetization/rules", code: 200 }),
+        ),
+      ).annotate({ identifier: "DeleteRuleAllRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          address: S.optional(S.String),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          expression: S.optional(S.String),
+          price: S.optional(S.String),
+          scheme: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/zones/{zone_id}/monetization/rules/{rule_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EditRuleRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        }).pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/monetization", code: 200 })),
+      ).annotate({ identifier: "GetEligibilityForAccountRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
         }).pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/monetization", code: 200 })),
-      ).annotate({ identifier: "GetMonetizationForZoneRequest" });
+      ).annotate({ identifier: "GetEligibilityForZoneRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/zones/{zone_id}/monetization/rules/{rule_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetRuleRequest" });
+    case 1:
+      return S.suspend(() => __S(42, __c5, 2).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "GetRuleResponse",
+      });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        }).pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/monetization/rules", code: 200 })),
+      ).annotate({ identifier: "ListRulesRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          expression: S.String,
+          id: S.optional(S.String),
+          price: S.String,
+          scheme: S.String,
+        }),
+      ).annotate({ identifier: "MonetizationRuleInputFixedPrice" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          expression: S.String,
+          id: S.optional(S.String),
+          scheme: S.String,
+        }),
+      ).annotate({ identifier: "MonetizationRuleInputOriginControlled" });
+    case 2:
+      return S.Union([__S(104, __c13, 0), __S(105, __c13, 1)]);
+    case 3:
+      return S.Array(__S(106, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          rules: __S(107, __c13, 3),
+        }).pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/monetization/rules", code: 200 })),
+      ).annotate({ identifier: "UpdateRuleRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -2,11 +2,6 @@
   "description": "Align user#TenantsList with distilled cloudflare/user listTenants",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#ListTenants/output/target",
-      "value": "com.cloudflare.user#ListTenantsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.user#ListTenants/traits/smithy.api#paginated",
       "value": {

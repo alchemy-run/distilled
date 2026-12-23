@@ -2,16 +2,6 @@
   "description": "Align resource_sharing#Update with distilled cloudflare/resource-sharing updateResourceSharing",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.resource_sharing#UpdateResourceSharing/input/target",
-      "value": "com.cloudflare.resource_sharing#UpdateResourceSharingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.resource_sharing#UpdateResourceSharing/output/target",
-      "value": "com.cloudflare.resource_sharing#UpdateResourceSharingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.resource_sharing#UpdateResourceSharing/errors",
       "value": [

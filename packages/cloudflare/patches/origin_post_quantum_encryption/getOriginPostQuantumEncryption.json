@@ -2,16 +2,6 @@
   "description": "Align origin_post_quantum_encryption#Get with distilled cloudflare/origin-post-quantum-encryption getOriginPostQuantumEncryption",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.origin_post_quantum_encryption#GetOriginPostQuantumEncryption/input/target",
-      "value": "com.cloudflare.origin_post_quantum_encryption#GetOriginPostQuantumEncryptionRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.origin_post_quantum_encryption#GetOriginPostQuantumEncryption/output/target",
-      "value": "com.cloudflare.origin_post_quantum_encryption#GetOriginPostQuantumEncryptionResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.origin_post_quantum_encryption#GetOriginPostQuantumEncryption/errors",
       "value": [

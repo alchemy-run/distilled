@@ -2,16 +2,6 @@
   "description": "Align zaraz#WorkflowGet with distilled cloudflare/zaraz getWorkflow",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#GetWorkflow/input/target",
-      "value": "com.cloudflare.zaraz#GetWorkflowRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zaraz#GetWorkflow/output/target",
-      "value": "com.cloudflare.zaraz#GetWorkflowResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zaraz#GetWorkflow/errors",
       "value": [

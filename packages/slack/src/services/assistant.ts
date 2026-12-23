@@ -55,7 +55,7 @@ export interface SearchContextRequest {
   /** User prompt or search query */
   query: string;
   /** Send `action_token` as received in a message event. */
-  action_token?: string | Redacted.Redacted<string> | undefined;
+  action_token?: Redacted.Redacted<string> | undefined;
   /** Mix and match channel types by providing a comma-separated list of any combination of `public_channel`, `private_channel`, `mpim`, `im`. */
   channel_types?: SearchContextRequestChannelTypesList | undefined;
   /** Content types to include, a comma-separated list of any combination of `messages`, `files`, `channels`, `users`. */
@@ -241,6 +241,8 @@ export interface SearchContextResponse {
   failed_content_types: SearchContextResponseFailedContentTypesList;
   /** True when this is the last page that can be fetched but more results exist past it. `next_cursor` is then an empty string even though results were cut off; narrow the query to see the rest. Present only when true; see the `search_page_limit_reached` warning. */
   page_limit_reached?: boolean | undefined;
+  /** Opaque identifier for this search response. Reserved for future use; don't parse it or rely on its format. */
+  search_request_id?: string | undefined;
 }
 export interface SearchInfoRequest {}
 export interface SearchInfoResponse {
@@ -249,7 +251,7 @@ export interface SearchInfoResponse {
   /** Whether AI search is enabled for the team */
   is_ai_search_enabled: boolean;
 }
-/** The list of messages to rotate through as a loading indicator. Maximum of 10 messages. */
+/** The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long. */
 export type SetStatusRequestLoadingMessagesList = Array<string>;
 export interface SetStatusRequest {
   /** Channel ID containing the assistant thread. */
@@ -258,7 +260,7 @@ export interface SetStatusRequest {
   thread_ts: string;
   /** Status of the specified bot user, e.g., 'is thinking...'. A two minute timeout applies, which will cause the status to be removed if no message has been sent. */
   status: string;
-  /** The list of messages to rotate through as a loading indicator. Maximum of 10 messages. */
+  /** The list of messages to rotate through as a loading indicator. Maximum of 10 messages, each 1 to 50 characters long. */
   loading_messages?: SetStatusRequestLoadingMessagesList | undefined;
   /** Emoji to use as the icon for this message. Overrides `icon_url`. */
   icon_emoji?: string | undefined;
@@ -533,6 +535,7 @@ function __c0(j: number): any {
           response_metadata: S.optional(__S(13, __c0, 13)),
           failed_content_types: __S(0, __c0, 0),
           page_limit_reached: S.optional(S.Boolean),
+          search_request_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "SearchContextResponse" });
   }

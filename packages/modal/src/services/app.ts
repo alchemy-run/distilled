@@ -64,7 +64,8 @@ export type FileDescriptor =
   | "FILE_DESCRIPTOR_UNSPECIFIED"
   | "FILE_DESCRIPTOR_STDOUT"
   | "FILE_DESCRIPTOR_STDERR"
-  | "FILE_DESCRIPTOR_INFO";
+  | "FILE_DESCRIPTOR_INFO"
+  | (string & {});
 export interface AppCountLogsRequest {
   appId?: string | undefined;
   taskId?: string | undefined;
@@ -75,7 +76,7 @@ export interface AppCountLogsRequest {
   since?: string | undefined;
   until?: string | undefined;
   bucketSecs?: number | undefined;
-  source?: FileDescriptor | (string & {}) | undefined;
+  source?: FileDescriptor | undefined;
   /** Restrict logs to this exact Function ID, including when it is the base Function. */
   parametrizedFunctionId?: string | undefined;
 }
@@ -110,7 +111,8 @@ export type DeploymentType =
   | "DEPLOYMENT_TYPE_ROLLBACK"
   | "DEPLOYMENT_TYPE_ROLLOVER"
   | "DEPLOYMENT_TYPE_PROMOTION"
-  | "DEPLOYMENT_TYPE_STAGED";
+  | "DEPLOYMENT_TYPE_STAGED"
+  | (string & {});
 export interface AppDeploymentHistory2 {
   appId: string;
   version: number;
@@ -134,7 +136,7 @@ export interface AppFetchLogsRequest {
   since?: string | undefined;
   until?: string | undefined;
   limit?: number | undefined;
-  source?: FileDescriptor | (string & {}) | undefined;
+  source?: FileDescriptor | undefined;
   functionId?: string | undefined;
   functionCallId?: string | undefined;
   taskId?: string | undefined;
@@ -155,8 +157,9 @@ export type TaskState =
   | "TASK_STATE_IDLE"
   | "TASK_STATE_PREEMPTIBLE"
   | "TASK_STATE_PREEMPTED"
-  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE";
-export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED";
+  | "TASK_STATE_LOADING_CHECKPOINT_IMAGE"
+  | (string & {});
+export type ProgressType = "IMAGE_SNAPSHOT_UPLOAD" | "FUNCTION_QUEUED" | (string & {});
 export interface TaskProgress {
   len: string;
   pos: string;
@@ -213,7 +216,9 @@ export type AppState =
   | "APP_STATE_INITIALIZING"
   | "APP_STATE_DISABLED"
   | "APP_STATE_DETACHED_DISCONNECTED"
-  | "APP_STATE_DERIVED";
+  | "APP_STATE_DERIVED"
+  | "APP_STATE_UNDEPLOYED"
+  | (string & {});
 export interface AppLifecycle {
   appState: AppState;
   createdAt: number;
@@ -264,7 +269,8 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
   type: GPUType;
@@ -311,11 +317,13 @@ export interface AppGetLayoutRequest {
 export type FunctionFunctionType =
   | "FUNCTION_TYPE_UNSPECIFIED"
   | "FUNCTION_TYPE_GENERATOR"
-  | "FUNCTION_TYPE_FUNCTION";
+  | "FUNCTION_TYPE_FUNCTION"
+  | (string & {});
 export type ClassParameterInfoParameterSerializationFormat =
   | "PARAM_SERIALIZATION_FORMAT_UNSPECIFIED"
   | "PARAM_SERIALIZATION_FORMAT_PICKLE"
-  | "PARAM_SERIALIZATION_FORMAT_PROTO";
+  | "PARAM_SERIALIZATION_FORMAT_PROTO"
+  | (string & {});
 export type ParameterType =
   | "PARAM_TYPE_UNSPECIFIED"
   | "PARAM_TYPE_STRING"
@@ -326,7 +334,8 @@ export type ParameterType =
   | "PARAM_TYPE_LIST"
   | "PARAM_TYPE_DICT"
   | "PARAM_TYPE_NONE"
-  | "PARAM_TYPE_BOOL";
+  | "PARAM_TYPE_BOOL"
+  | (string & {});
 export type GenericPayloadTypeList = Array<GenericPayloadType>;
 export interface GenericPayloadType {
   baseType: ParameterType;
@@ -355,7 +364,10 @@ export interface ClassParameterInfo {
   schema: ClassParameterSpecList;
 }
 export type FunctionHandleMetadataMap = { [key: string]: FunctionHandleMetadata | undefined };
-export type FunctionSchemaFunctionSchemaType = "FUNCTION_SCHEMA_UNSPECIFIED" | "FUNCTION_SCHEMA_V1";
+export type FunctionSchemaFunctionSchemaType =
+  | "FUNCTION_SCHEMA_UNSPECIFIED"
+  | "FUNCTION_SCHEMA_V1"
+  | (string & {});
 export interface FunctionSchema {
   /** allows easy disambiguation between empty schema and no schema collection etc. */
   schemaType: FunctionSchemaFunctionSchemaType;
@@ -369,7 +381,8 @@ export type DataFormat =
   | "DATA_FORMAT_PICKLE"
   | "DATA_FORMAT_ASGI"
   | "DATA_FORMAT_GENERATOR_DONE"
-  | "DATA_FORMAT_CBOR";
+  | "DATA_FORMAT_CBOR"
+  | (string & {});
 export type DataFormatList = Array<DataFormat>;
 export interface FunctionHandleMetadata {
   /** contains all the info about a function that is needed to trigger the right behaviour when using a FunctionHandler. Notably excludes things purely used for *executing* the function in a container entrypoint Should be a subset and use IDs/types from `Function` above */
@@ -424,7 +437,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
@@ -453,7 +467,8 @@ export interface SandboxHandleMetadata {
 export type VolumeFsVersion =
   | "VOLUME_FS_VERSION_UNSPECIFIED"
   | "VOLUME_FS_VERSION_V1"
-  | "VOLUME_FS_VERSION_V2";
+  | "VOLUME_FS_VERSION_V2"
+  | (string & {});
 export interface CreationInfo {
   /** This message is used in metadata for resource objects like Dict, Queue, Volume, etc. */
   createdAt: number;
@@ -499,7 +514,7 @@ export interface AppGetLogsRequest {
   inputId?: string | undefined;
   taskId?: string | undefined;
   functionCallId?: string | undefined;
-  fileDescriptor?: FileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: FileDescriptor | undefined;
   sandboxId?: string | undefined;
   searchText?: string | undefined;
 }
@@ -527,11 +542,12 @@ export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_CREATE_FAIL_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_CREATE_OVERWRITE_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP"
-  | "OBJECT_CREATION_TYPE_EPHEMERAL";
+  | "OBJECT_CREATION_TYPE_EPHEMERAL"
+  | (string & {});
 export interface AppGetOrCreateRequest {
   appName?: string | undefined;
   environmentName?: string | undefined;
-  objectCreationType?: ObjectCreationType | (string & {}) | undefined;
+  objectCreationType?: ObjectCreationType | undefined;
 }
 export interface AppGetOrCreateResponse {
   appId: string;
@@ -633,7 +649,8 @@ export type WarningWarningType =
   | "WARNING_TYPE_UNSPECIFIED"
   | "WARNING_TYPE_CLIENT_DEPRECATION"
   | "WARNING_TYPE_RESOURCE_LIMIT"
-  | "WARNING_TYPE_FUNCTION_CONFIGURATION";
+  | "WARNING_TYPE_FUNCTION_CONFIGURATION"
+  | (string & {});
 export interface Warning {
   type: WarningWarningType;
   message: string;
@@ -658,7 +675,7 @@ export interface AppSetObjectsRequest {
   clientId?: string | undefined;
   unindexedObjectIds?: StringList | undefined;
   /** promotes an app from initializing to this new state */
-  newAppState?: AppState | (string & {}) | undefined;
+  newAppState?: AppState | undefined;
 }
 export interface AppSetObjectsResponse {}
 export interface AppSetTagsRequest {
@@ -671,7 +688,7 @@ export interface CreateAppRequest {
   /** Human readable label for the app */
   description?: string | undefined;
   environmentName?: string | undefined;
-  appState?: AppState | (string & {}) | undefined;
+  appState?: AppState | undefined;
   /** Additional metadata to attach to the App */
   tags?: StringMap | undefined;
 }
@@ -684,12 +701,13 @@ export interface CreateAppResponse {
 export type AppDeployVisibility =
   | "APP_DEPLOY_VISIBILITY_UNSPECIFIED"
   | "APP_DEPLOY_VISIBILITY_WORKSPACE"
-  | "APP_DEPLOY_VISIBILITY_PUBLIC";
+  | "APP_DEPLOY_VISIBILITY_PUBLIC"
+  | (string & {});
 export interface DeployAppRequest {
   appId?: string | undefined;
   name?: string | undefined;
   objectEntity?: string | undefined;
-  visibility?: AppDeployVisibility | (string & {}) | undefined;
+  visibility?: AppDeployVisibility | undefined;
   tag?: string | undefined;
 }
 export interface DeployAppResponse {
@@ -701,10 +719,11 @@ export type AppDisconnectReason =
   | "APP_DISCONNECT_REASON_KEYBOARD_INTERRUPT"
   | "APP_DISCONNECT_REASON_ENTRYPOINT_COMPLETED"
   | "APP_DISCONNECT_REASON_DEPLOYMENT_EXCEPTION"
-  | "APP_DISCONNECT_REASON_REMOTE_EXCEPTION";
+  | "APP_DISCONNECT_REASON_REMOTE_EXCEPTION"
+  | (string & {});
 export interface DisconnectAppClientRequest {
   appId?: string | undefined;
-  reason?: AppDisconnectReason | (string & {}) | undefined;
+  reason?: AppDisconnectReason | undefined;
   exception?: string | undefined;
 }
 export interface DisconnectAppClientResponse {}
@@ -747,7 +766,7 @@ export interface PublishAppRequest {
   /** Additional metadata to identify a deployment */
   deploymentTag?: string | undefined;
   /** Published app will be in this state */
-  appState?: AppState | (string & {}) | undefined;
+  appState?: AppState | undefined;
   /** function_name -> function_id */
   functionIds?: StringMap | undefined;
   /** class_name -> class_id */
@@ -764,7 +783,7 @@ export interface PublishAppRequest {
   tags?: StringMap | undefined;
   /** If true, create a version pinned deployment but don't update the production deployment definition on publish */
   staged?: boolean | undefined;
-  deploymentType?: DeploymentType | (string & {}) | undefined;
+  deploymentType?: DeploymentType | undefined;
 }
 export interface PublishAppResponse {
   url: string;
@@ -775,10 +794,11 @@ export type AppStopSource =
   | "APP_STOP_SOURCE_UNSPECIFIED"
   | "APP_STOP_SOURCE_CLI"
   | "APP_STOP_SOURCE_PYTHON_CLIENT"
-  | "APP_STOP_SOURCE_WEB";
+  | "APP_STOP_SOURCE_WEB"
+  | (string & {});
 export interface StopAppRequest {
   appId?: string | undefined;
-  source?: AppStopSource | (string & {}) | undefined;
+  source?: AppStopSource | undefined;
 }
 export interface StopAppResponse {}
 export type AppCountLogsError = AppNotFound | ModalOpError;

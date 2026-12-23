@@ -72,6 +72,12 @@ export {
   TokenRequestFailed,
   UnknownDaytonaError,
 } from "./errors.ts";
-export { DaytonaProtocol, type DaytonaOpContext, type DaytonaOpError } from "./protocol.ts";
+export {
+  DaytonaProtocol,
+  DaytonaPublicProtocol,
+  type DaytonaOpContext,
+  type DaytonaOpError,
+  type DaytonaPublicOpContext,
+} from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export { withSandboxToken } from "./toolbox.ts";

@@ -2,16 +2,6 @@
   "description": "Align workers#RoutesList with distilled cloudflare/workers listRoutes",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#ListRoutes/input/target",
-      "value": "com.cloudflare.workers#ListRoutesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#ListRoutes/output/target",
-      "value": "com.cloudflare.workers#ListRoutesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#ListRoutes/traits/smithy.api#paginated",
       "value": {

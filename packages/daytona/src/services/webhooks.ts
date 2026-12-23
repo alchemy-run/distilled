@@ -49,7 +49,7 @@ export interface GetWebhookControllerAppPortalAccessRequest {
 }
 export interface WebhookAppPortalAccess {
   /** The authentication token for the Svix consumer app portal */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL to the webhook app portal */
   url: string;
 }

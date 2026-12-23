@@ -2,11 +2,6 @@
   "description": "Align workers#DomainsDelete with distilled cloudflare/workers deleteDomain",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#DeleteDomain/input/target",
-      "value": "com.cloudflare.workers#DeleteDomainRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#DeleteDomain/errors",
       "value": [

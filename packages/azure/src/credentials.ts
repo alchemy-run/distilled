@@ -33,8 +33,8 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
-import { reveal } from "@distilled.cloud/core/redacted";
+import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -164,7 +164,7 @@ const send = (
   request: HttpClientRequest.HttpClientRequest,
   timeoutMs: number,
 ): Effect.Effect<TokenResponse, Unreachable> =>
-  HttpClient.execute(request).pipe(
+  Effect.flatMap(HttpClient.HttpClient, (client) => Send.execute(client, request)).pipe(
     Effect.flatMap((response) =>
       Effect.map(response.text, (text) => ({ status: response.status, body: parseJson(text) })),
     ),
@@ -283,23 +283,28 @@ const INVALID_CLIENT_ERRORS = new Set(["invalid_client", "unauthorized_client"])
  * surrogate). A layer builds it once, when the layer is built, and fails
  * there; a token request uses the endpoint it built.
  */
-const tokenEndpoint = (authorityHost: string, tenantId: string): string | ConfigError => {
-  const tenant = encodeLabel("tenantId", tenantId);
-  return tenant instanceof InvalidInput
-    ? new ConfigError({
-        message: `The configured tenantId ${JSON.stringify(String(tenantId))} cannot be a URL path segment`,
-      })
-    : `${authorityHost.replace(/\/+$/, "")}/${tenant}/oauth2/v2.0/token`;
-};
+const tokenEndpoint = (
+  authorityHost: string,
+  tenantId: string,
+): Effect.Effect<string, ConfigError> =>
+  encodeLabel("tenantId", tenantId).pipe(
+    Effect.map((tenant) => `${authorityHost.replace(/\/+$/, "")}/${tenant}/oauth2/v2.0/token`),
+    Effect.mapError(
+      () =>
+        new ConfigError({
+          message: `The configured tenantId ${JSON.stringify(String(tenantId))} cannot be a URL path segment`,
+        }),
+    ),
+  );
 
 /** Request one token with the OAuth2 client-credentials grant. */
 export const requestClientSecretToken = (
   options: ClientSecretOptions,
   scope: string,
-): Effect.Effect<AccessToken, AzureCredentialsError | ConfigError> => {
-  const url = tokenEndpoint(options.authorityHost ?? DEFAULT_AUTHORITY_HOST, options.tenantId);
-  return url instanceof ConfigError ? Effect.fail(url) : clientSecretToken(url, options, scope);
-};
+): Effect.Effect<AccessToken, AzureCredentialsError | ConfigError> =>
+  tokenEndpoint(options.authorityHost ?? DEFAULT_AUTHORITY_HOST, options.tenantId).pipe(
+    Effect.flatMap((url) => clientSecretToken(url, options, scope)),
+  );
 
 /** The client-credentials grant at `url`, the tenant's token endpoint. */
 const clientSecretToken = (
@@ -366,15 +371,18 @@ const makeConfig = (
 };
 
 const clientSecretConfig = (options: ClientSecretOptions): Effect.Effect<Config, ConfigError> => {
-  // The tenant is checked here, once, and never on a token request.
+  // The tenant is checked when the layer is built. The token cache is made
+  // here, once per layer value, so every build of it shares one cache.
   const url = tokenEndpoint(options.authorityHost ?? DEFAULT_AUTHORITY_HOST, options.tenantId);
-  return url instanceof ConfigError
-    ? Effect.fail(url)
-    : makeConfig((scope) => clientSecretToken(url, options, scope), {
-        subscriptionId: Effect.succeed(options.subscriptionId),
-        tenantId: options.tenantId,
-        apiBaseUrl: options.apiBaseUrl,
-      });
+  const config = makeConfig(
+    (scope) => Effect.flatMap(url, (url) => clientSecretToken(url, options, scope)),
+    {
+      subscriptionId: Effect.succeed(options.subscriptionId),
+      tenantId: options.tenantId,
+      apiBaseUrl: options.apiBaseUrl,
+    },
+  );
+  return Effect.andThen(url, config);
 };
 
 /** A layer that resolves and checks `config` once, when it is built. */
@@ -517,12 +525,10 @@ interface WorkloadIdentity extends ResolvedWorkloadIdentity {
 /** `identity` with its token endpoint, built (and its tenant checked) once per layer. */
 const withTokenEndpoint = (
   identity: ResolvedWorkloadIdentity,
-): Effect.Effect<WorkloadIdentity, ConfigError> => {
-  const tokenUrl = tokenEndpoint(identity.authorityHost, identity.tenantId);
-  return tokenUrl instanceof ConfigError
-    ? Effect.fail(tokenUrl)
-    : Effect.succeed({ ...identity, tokenUrl });
-};
+): Effect.Effect<WorkloadIdentity, ConfigError> =>
+  tokenEndpoint(identity.authorityHost, identity.tenantId).pipe(
+    Effect.map((tokenUrl) => ({ ...identity, tokenUrl })),
+  );
 
 /**
  * The workload identity the AKS webhook injects into a pod labelled
@@ -628,10 +634,7 @@ export interface ClientAssertionOptions {
    * each time; the token cache bounds how often. Its failure fails the
    * request with `TokenRequestFailed`.
    */
-  readonly assertion: Effect.Effect<
-    string | Redacted.Redacted<string>,
-    { readonly message: string }
-  >;
+  readonly assertion: Effect.Effect<Redacted.Redacted<string>, { readonly message: string }>;
   /**
    * Subscription for ARM operations that take `{subscriptionId}`.
    * @default none
@@ -665,11 +668,10 @@ export const fromClientAssertion = (
 const clientAssertionConfig = (
   options: ClientAssertionOptions,
 ): Effect.Effect<Config, ConfigError> => {
-  // Built once per layer value, so every build of it shares one token cache.
+  // The tenant is checked when the layer is built. The token cache is made
+  // here, once per layer value, so every build of it shares one cache.
   const tokenUrl = tokenEndpoint(options.authorityHost ?? DEFAULT_AUTHORITY_HOST, options.tenantId);
-  if (tokenUrl instanceof ConfigError) return Effect.fail(tokenUrl);
-  const identity = { tokenUrl, clientId: options.clientId };
-  return makeConfig(
+  const config = makeConfig(
     (scope) =>
       options.assertion.pipe(
         Effect.mapError(
@@ -680,7 +682,13 @@ const clientAssertionConfig = (
             }),
         ),
         Effect.flatMap((assertion) =>
-          requestClientAssertionToken(identity, reveal(assertion), scope),
+          Effect.flatMap(tokenUrl, (tokenUrl) =>
+            requestClientAssertionToken(
+              { tokenUrl, clientId: options.clientId },
+              Redacted.value(assertion),
+              scope,
+            ),
+          ),
         ),
       ),
     {
@@ -689,6 +697,7 @@ const clientAssertionConfig = (
       apiBaseUrl: options.apiBaseUrl,
     },
   );
+  return Effect.andThen(tokenUrl, config);
 };
 
 /**
@@ -729,7 +738,7 @@ export const fromWorkloadIdentity = (
               options.subscriptionId !== undefined
                 ? Effect.succeed(options.subscriptionId)
                 : subscriptionFromEnv,
-            tenantId: options.tenantId,
+            tenantId: options.tenantId ?? resolved?.tenantId,
             apiBaseUrl: options.apiBaseUrl,
           },
         );
@@ -835,7 +844,7 @@ const managedIdentityConfig = (options: ManagedIdentityOptions) =>
         options.subscriptionId !== undefined
           ? Effect.succeed(options.subscriptionId)
           : subscriptionFromEnv,
-      tenantId: options.tenantId,
+      tenantId: options.tenantId ?? host.workload?.tenantId,
       apiBaseUrl: options.apiBaseUrl,
     }),
   );

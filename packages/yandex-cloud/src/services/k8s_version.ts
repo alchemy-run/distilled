@@ -28,7 +28,12 @@ const TELEMETRY = {
 } as const;
 
 export interface ListVersionsRequest {}
-export type ReleaseChannel = "RELEASE_CHANNEL_UNSPECIFIED" | "RAPID" | "REGULAR" | "STABLE";
+export type ReleaseChannel =
+  | "RELEASE_CHANNEL_UNSPECIFIED"
+  | "RAPID"
+  | "REGULAR"
+  | "STABLE"
+  | (string & {});
 export type StringList = Array<string>;
 export interface AvailableVersions {
   /** Release channel: `RAPID`, `REGULAR` or `STABLE`. For more details see [documentation](/docs/managed-kubernetes/concepts/release-channels-and-updates). */
@@ -78,8 +83,8 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          releaseChannel: S.String,
-          versions: __S(1, __c0, 1),
+          releaseChannel: S.String.pipe(S.withDecodingDefaultKey("RELEASE_CHANNEL_UNSPECIFIED")),
+          versions: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "AvailableVersions" });
     case 3:
@@ -87,7 +92,7 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          availableVersions: __S(3, __c0, 3),
+          availableVersions: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }

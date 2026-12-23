@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessServiceTokensListForZone with distilled cloudflare/zero-trust listAccessServiceTokensForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessServiceTokensForZone/input/target",
-      "value": "com.cloudflare.zero_trust#ListAccessServiceTokensForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessServiceTokensForZone/output/target",
-      "value": "com.cloudflare.zero_trust#ListAccessServiceTokensForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessServiceTokensForZone/traits/smithy.api#paginated",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensListServiceTokens/traits/smithy.api#paginated",
       "value": {
         "mode": "page",
         "inputToken": "page",

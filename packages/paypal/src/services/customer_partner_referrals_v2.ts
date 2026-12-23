@@ -620,7 +620,7 @@ export interface BillingAgreement {
   /** The URL to which to redirect seller to accept the billing agreement. */
   approval_url?: string | undefined;
   /** The billing agreement token for the agreement. */
-  ec_token?: string | Redacted.Redacted<string> | undefined;
+  ec_token?: Redacted.Redacted<string> | undefined;
 }
 /** The required operation to share data. */
 export interface Operation {

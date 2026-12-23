@@ -79,8 +79,28 @@ export class WidgetNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class WidgetSecretRotationInProgress
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<WidgetSecretRotationInProgress>()(
+      "WidgetSecretRotationInProgress",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ code: 10406 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
-export type TurnstileClearanceLevel = "no_clearance" | "jschallenge" | "managed" | "interactive";
+export type ClearanceLevel = "no_clearance" | "jschallenge" | "managed" | "interactive";
 export type TurnstileDomains = Array<string>;
 /** Widget Mode */
 export type CreateWidgetRequestMode = "non-interactive" | "invisible" | "managed";
@@ -89,36 +109,55 @@ export type TurnstileRegion = "world" | "china";
 export interface CreateWidgetRequest {
   /** Identifier */
   accountId: string;
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode?: boolean | undefined;
-  clearanceLevel?: TurnstileClearanceLevel | (string & {}) | undefined;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel?: ClearanceLevel | (string & {}) | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId?: boolean | undefined;
   /** Widget Mode */
   mode: CreateWidgetRequestMode | (string & {});
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel?: boolean | undefined;
+  /** Region where this widget can be used. This cannot be changed after creation. */
   region?: TurnstileRegion | (string & {}) | undefined;
 }
 /** Origin that created this widget, recorded at creation time and immutable afterward. Server-derived from the create request; not client-settable. Omitted from the response for widgets created before this field existed. */
-export type TurnstileDeployedVia = "wrangler" | "dashboard" | "spin" | "api" | "unknown";
+export type DeployedVia = "wrangler" | "dashboard" | "spin" | "api" | "unknown";
 /** Origin of the most recent mutation (create, update, delete, or secret rotation). Server-derived; not client-settable. Omitted for widgets last mutated before this field existed. */
-export type TurnstileLastModifiedVia = "wrangler" | "dashboard" | "spin" | "api" | "unknown";
+export type LastModifiedVia = "wrangler" | "dashboard" | "spin" | "api" | "unknown";
 /** Widget Mode */
-export type TurnstileWidgetMode = "non-interactive" | "invisible" | "managed";
+export type WidgetMode = "non-interactive" | "invisible" | "managed";
 export interface CreateWidgetResponse {
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode: boolean;
-  clearanceLevel: TurnstileClearanceLevel;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel: ClearanceLevel;
+  /** When the widget was created. */
   createdOn: string;
-  deployedVia?: TurnstileDeployedVia | null | undefined;
+  /** Origin that created this widget, recorded at creation time and immutable afterward. Server-derived from the create request; not client-settable. Omitted from the response for widgets created before this field existed. */
+  deployedVia?: DeployedVia | null | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId: boolean;
-  lastModifiedVia?: TurnstileLastModifiedVia | null | undefined;
-  mode: TurnstileWidgetMode;
+  /** Origin of the most recent mutation (create, update, delete, or secret rotation). Server-derived; not client-settable. Omitted for widgets last mutated before this field existed. */
+  lastModifiedVia?: LastModifiedVia | null | undefined;
+  /** Widget Mode */
+  mode: WidgetMode;
+  /** When the widget was modified. */
   modifiedOn: string;
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel: boolean;
+  /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
-  secret: string | Redacted.Redacted<string>;
+  /** Secret key for this widget. */
+  secret: Redacted.Redacted<string>;
+  /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
 export interface DeleteWidgetRequest {
@@ -128,19 +167,32 @@ export interface DeleteWidgetRequest {
   sitekey: string;
 }
 export interface DeleteWidgetResponse {
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode: boolean;
-  clearanceLevel: TurnstileClearanceLevel;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel: ClearanceLevel;
+  /** When the widget was created. */
   createdOn: string;
-  deployedVia?: TurnstileDeployedVia | null | undefined;
+  /** Origin that created this widget, recorded at creation time and immutable afterward. Server-derived from the create request; not client-settable. Omitted from the response for widgets created before this field existed. */
+  deployedVia?: DeployedVia | null | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId: boolean;
-  lastModifiedVia?: TurnstileLastModifiedVia | null | undefined;
-  mode: TurnstileWidgetMode;
+  /** Origin of the most recent mutation (create, update, delete, or secret rotation). Server-derived; not client-settable. Omitted for widgets last mutated before this field existed. */
+  lastModifiedVia?: LastModifiedVia | null | undefined;
+  /** Widget Mode */
+  mode: WidgetMode;
+  /** When the widget was modified. */
   modifiedOn: string;
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel: boolean;
+  /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
-  secret: string | Redacted.Redacted<string>;
+  /** Secret key for this widget. */
+  secret: Redacted.Redacted<string>;
+  /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
 export interface GetWidgetRequest {
@@ -150,19 +202,32 @@ export interface GetWidgetRequest {
   sitekey: string;
 }
 export interface GetWidgetResponse {
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode: boolean;
-  clearanceLevel: TurnstileClearanceLevel;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel: ClearanceLevel;
+  /** When the widget was created. */
   createdOn: string;
-  deployedVia?: TurnstileDeployedVia | null | undefined;
+  /** Origin that created this widget, recorded at creation time and immutable afterward. Server-derived from the create request; not client-settable. Omitted from the response for widgets created before this field existed. */
+  deployedVia?: DeployedVia | null | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId: boolean;
-  lastModifiedVia?: TurnstileLastModifiedVia | null | undefined;
-  mode: TurnstileWidgetMode;
+  /** Origin of the most recent mutation (create, update, delete, or secret rotation). Server-derived; not client-settable. Omitted for widgets last mutated before this field existed. */
+  lastModifiedVia?: LastModifiedVia | null | undefined;
+  /** Widget Mode */
+  mode: WidgetMode;
+  /** When the widget was modified. */
   modifiedOn: string;
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel: boolean;
+  /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
-  secret: string | Redacted.Redacted<string>;
+  /** Secret key for this widget. */
+  secret: Redacted.Redacted<string>;
+  /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
 /** Field to order widgets by. */
@@ -184,48 +249,74 @@ export interface ListWidgetsRequest {
   filter?: string | undefined;
 }
 /** A Turnstile Widgets configuration as it appears in listings */
-export interface TurnstileWidgetList {
+export interface WidgetList {
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode: boolean;
-  clearanceLevel: TurnstileClearanceLevel;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel: ClearanceLevel;
+  /** When the widget was created. */
   createdOn: string;
-  deployedVia?: TurnstileDeployedVia | null | undefined;
+  /** Origin that created this widget, recorded at creation time and immutable afterward. Server-derived from the create request; not client-settable. Omitted from the response for widgets created before this field existed. */
+  deployedVia?: DeployedVia | null | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId: boolean;
-  lastModifiedVia?: TurnstileLastModifiedVia | null | undefined;
-  mode: TurnstileWidgetMode;
+  /** Origin of the most recent mutation (create, update, delete, or secret rotation). Server-derived; not client-settable. Omitted for widgets last mutated before this field existed. */
+  lastModifiedVia?: LastModifiedVia | null | undefined;
+  /** Widget Mode */
+  mode: WidgetMode;
+  /** When the widget was modified. */
   modifiedOn: string;
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel: boolean;
+  /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
+  /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
-export type ListWidgetsResponseBodyList = Array<TurnstileWidgetList>;
+export type ListWidgetsResponseResult = Array<WidgetList>;
 export interface ListWidgetsResponse {
-  result: ListWidgetsResponseBodyList;
+  result: ListWidgetsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface RotateSecretWidgetRequest {
+export interface RotateWidgetSecretRequest {
   /** Identifier */
   accountId: string;
   /** Unique identifier for a Turnstile widget. */
   sitekey: string;
+  /** If `invalidate_immediately` is set to `false`, the previous secret will remain valid for two hours. Otherwise, the secret is immediately invalidated, and requests using it will be rejected. */
   invalidateImmediately?: boolean | undefined;
 }
-export interface RotateSecretWidgetResponse {
+export interface RotateWidgetSecretResponse {
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode: boolean;
-  clearanceLevel: TurnstileClearanceLevel;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel: ClearanceLevel;
+  /** When the widget was created. */
   createdOn: string;
-  deployedVia?: TurnstileDeployedVia | null | undefined;
+  /** Origin that created this widget, recorded at creation time and immutable afterward. Server-derived from the create request; not client-settable. Omitted from the response for widgets created before this field existed. */
+  deployedVia?: DeployedVia | null | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId: boolean;
-  lastModifiedVia?: TurnstileLastModifiedVia | null | undefined;
-  mode: TurnstileWidgetMode;
+  /** Origin of the most recent mutation (create, update, delete, or secret rotation). Server-derived; not client-settable. Omitted for widgets last mutated before this field existed. */
+  lastModifiedVia?: LastModifiedVia | null | undefined;
+  /** Widget Mode */
+  mode: WidgetMode;
+  /** When the widget was modified. */
   modifiedOn: string;
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel: boolean;
+  /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
-  secret: string | Redacted.Redacted<string>;
+  /** Secret key for this widget. */
+  secret: Redacted.Redacted<string>;
+  /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
 /** Widget Mode */
@@ -235,29 +326,47 @@ export interface UpdateWidgetRequest {
   accountId: string;
   /** Unique identifier for a Turnstile widget. */
   sitekey: string;
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode?: boolean | undefined;
-  clearanceLevel?: TurnstileClearanceLevel | (string & {}) | undefined;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel?: ClearanceLevel | (string & {}) | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId?: boolean | undefined;
   /** Widget Mode */
   mode: UpdateWidgetRequestMode | (string & {});
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel?: boolean | undefined;
 }
 export interface UpdateWidgetResponse {
+  /** If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive challenges in response to malicious bots (ENT only). */
   botFightMode: boolean;
-  clearanceLevel: TurnstileClearanceLevel;
+  /** If Turnstile is embedded on a Cloudflare site and the widget should grant challenge clearance, this setting can determine the clearance level to be set */
+  clearanceLevel: ClearanceLevel;
+  /** When the widget was created. */
   createdOn: string;
-  deployedVia?: TurnstileDeployedVia | null | undefined;
+  /** Origin that created this widget, recorded at creation time and immutable afterward. Server-derived from the create request; not client-settable. Omitted from the response for widgets created before this field existed. */
+  deployedVia?: DeployedVia | null | undefined;
   domains: TurnstileDomains;
+  /** Return the Ephemeral ID in /siteverify (ENT only). */
   ephemeralId: boolean;
-  lastModifiedVia?: TurnstileLastModifiedVia | null | undefined;
-  mode: TurnstileWidgetMode;
+  /** Origin of the most recent mutation (create, update, delete, or secret rotation). Server-derived; not client-settable. Omitted for widgets last mutated before this field existed. */
+  lastModifiedVia?: LastModifiedVia | null | undefined;
+  /** Widget Mode */
+  mode: WidgetMode;
+  /** When the widget was modified. */
   modifiedOn: string;
+  /** Human readable widget name. Not unique. Cloudflare suggests that you set this to a meaningful string to make it easier to identify your widget, and where it is used. */
   name: string;
+  /** Do not show any Cloudflare branding on the widget (ENT only). */
   offlabel: boolean;
+  /** Region where this widget can be used. This cannot be changed after creation. */
   region: TurnstileRegion;
-  secret: string | Redacted.Redacted<string>;
+  /** Secret key for this widget. */
+  secret: Redacted.Redacted<string>;
+  /** Unique identifier for a Turnstile widget. */
   sitekey: string;
 }
 export type CreateWidgetError = CloudflareOpError;
@@ -321,7 +430,7 @@ export const listWidgets: API.PaginatedOperationMethod<
   ListWidgetsResponse,
   ListWidgetsError,
   CloudflareOpContext,
-  TurnstileWidgetList
+  WidgetList
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(20, __c5, 0) as any as S.Schema<ListWidgetsRequest>,
@@ -343,22 +452,26 @@ export const listWidgets: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type RotateSecretWidgetError = CloudflareOpError;
+export type RotateWidgetSecretError =
+  | WidgetSecretRotationInProgress
+  | WidgetNotFound
+  | Forbidden
+  | CloudflareOpError;
 /** Rotate Secret for a Turnstile Widget Generates a new secret key for this widget. If `invalidate_immediately` is set to `false`, the previous secret remains valid for 2 hours. Note that secrets cannot be rotated again during the grace period. */
-export const rotateSecretWidget: API.OperationMethod<
-  RotateSecretWidgetRequest,
-  RotateSecretWidgetResponse,
-  RotateSecretWidgetError,
+export const rotateWidgetSecret: API.OperationMethod<
+  RotateWidgetSecretRequest,
+  RotateWidgetSecretResponse,
+  RotateWidgetSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<RotateSecretWidgetRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<RotateSecretWidgetResponse>,
-  errors: [],
+  input: __S(24, __c6, 0) as any as S.Schema<RotateWidgetSecretRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<RotateWidgetSecretResponse>,
+  errors: [WidgetSecretRotationInProgress, WidgetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "RotateSecretWidget",
+  span: "RotateWidgetSecret",
 }));
 
 export type UpdateWidgetError = CloudflareOpError;
@@ -503,7 +616,7 @@ function __c5(j: number): any {
           region: S.String,
           sitekey: S.String,
         }),
-      ).annotate({ identifier: "TurnstileWidgetList" });
+      ).annotate({ identifier: "WidgetList" });
     case 2:
       return S.Array(__S(21, __c5, 1));
     case 3:
@@ -532,7 +645,7 @@ function __c6(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RotateSecretWidgetRequest" });
+      ).annotate({ identifier: "RotateWidgetSecretRequest" });
   }
 }
 function __c7(j: number): any {

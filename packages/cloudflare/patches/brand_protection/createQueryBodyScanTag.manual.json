@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.brand_protection#CreateQueryRequest/members/body_scan",
+      "path": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueriesRequest/members/body_scan",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -13,7 +13,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.brand_protection#CreateQueryRequest/members/body_tag",
+      "path": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueriesRequest/members/body_tag",
       "value": {
         "target": "smithy.api#String",
         "traits": {

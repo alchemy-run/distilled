@@ -216,7 +216,7 @@ export interface PushTokenSubscription {
   /** The person's distinct ID in this project: the ID your app passes to `identify`. */
   distinct_id: string;
   /** The token of one device. An APNs channel takes the hex APNs device token. A Firebase channel takes the FCM registration token. Expo push tokens are not accepted. */
-  device_token: string | Redacted.Redacted<string>;
+  device_token: Redacted.Redacted<string>;
 }
 /** Up to 1000 devices to register on this push channel. List a person once per device. */
 export type CreateIntegrationsPushTokenRequestSubscriptionsList = Array<PushTokenSubscription>;

@@ -31,13 +31,13 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface CreateNamespaceRequest {
+export interface CreateAgentMemoryNamespaceRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
   name: string;
 }
-export interface CreateNamespaceResponse {
+export interface CreateAgentMemoryNamespaceResponse {
   /** Time the namespace was created. */
   createdAt: string;
   /** Unique identifier of the namespace. */
@@ -47,7 +47,21 @@ export interface CreateNamespaceResponse {
   /** Time the namespace was last updated. */
   updatedAt: string;
 }
-export interface DeleteMemoryRequest {
+export interface CreateAgentMemorySummaryRequest {
+  /** Cloudflare Account ID. */
+  accountId: string;
+  /** Namespace name. */
+  namespaceName: string;
+  /** Profile name. */
+  profileName: string;
+  /** Session identifier. */
+  sessionId?: string | null | undefined;
+}
+export interface CreateAgentMemorySummaryResponse {
+  /** Paste-ready prompt block summarizing everything stored in the profile. */
+  summary: string;
+}
+export interface DeleteAgentMemoryRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -58,8 +72,8 @@ export interface DeleteMemoryRequest {
   memoryId: string;
 }
 /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-export type DeleteMemoryResponseType = "fact" | "event" | "instruction" | "task";
-export interface DeleteMemoryResponse {
+export type DeleteAgentMemoryResponseType = "fact" | "event" | "instruction" | "task";
+export interface DeleteAgentMemoryResponse {
   /** Full memory content extracted from the conversation. */
   content: string;
   /** Time the memory was created. */
@@ -71,18 +85,18 @@ export interface DeleteMemoryResponse {
   /** Short, human-readable summary of the memory. */
   summary: string;
   /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-  type: DeleteMemoryResponseType;
+  type: DeleteAgentMemoryResponseType;
   /** Time the memory was last updated. */
   updatedAt: string;
 }
-export interface DeleteNamespaceRequest {
+export interface DeleteAgentMemoryNamespaceRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
   namespaceName: string;
 }
-export type DeleteNamespaceResponse = unknown | null;
-export interface DeleteProfileRequest {
+export type DeleteAgentMemoryNamespaceResponse = unknown | null;
+export interface DeleteAgentMemoryProfileRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -90,8 +104,8 @@ export interface DeleteProfileRequest {
   /** Profile name. */
   profileName: string;
 }
-export type DeleteProfileResponse = unknown | null;
-export interface DeleteSessionRequest {
+export type DeleteAgentMemoryProfileResponse = unknown | null;
+export interface DeleteAgentMemorySessionRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -101,8 +115,8 @@ export interface DeleteSessionRequest {
   /** Session identifier. */
   sessionId: string;
 }
-export type DeleteSessionResponse = unknown | null;
-export interface GetMemoryRequest {
+export type DeleteAgentMemorySessionResponse = unknown | null;
+export interface GetAgentMemoryRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -113,8 +127,8 @@ export interface GetMemoryRequest {
   memoryId: string;
 }
 /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-export type GetMemoryResponseType = "fact" | "event" | "instruction" | "task";
-export interface GetMemoryResponse {
+export type GetAgentMemoryResponseType = "fact" | "event" | "instruction" | "task";
+export interface GetAgentMemoryResponse {
   /** Full memory content extracted from the conversation. */
   content: string;
   /** Time the memory was created. */
@@ -126,17 +140,17 @@ export interface GetMemoryResponse {
   /** Short, human-readable summary of the memory. */
   summary: string;
   /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-  type: GetMemoryResponseType;
+  type: GetAgentMemoryResponseType;
   /** Time the memory was last updated. */
   updatedAt: string;
 }
-export interface GetNamespaceRequest {
+export interface GetAgentMemoryNamespaceRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
   namespaceName: string;
 }
-export interface GetNamespaceResponse {
+export interface GetAgentMemoryNamespaceResponse {
   /** Time the namespace was created. */
   createdAt: string;
   /** Unique identifier of the namespace. */
@@ -147,18 +161,18 @@ export interface GetNamespaceResponse {
   updatedAt: string;
 }
 /** Author role of the message. */
-export type IngestRequestMessagesItemRole = "system" | "user" | "assistant";
-export interface IngestRequestMessagesItem {
+export type IngestAgentMemoryRequestMessageRole = "system" | "user" | "assistant";
+export interface IngestAgentMemoryRequestMessage {
   /** Text content of the message. */
   content: string;
   /** Author role of the message. */
-  role: IngestRequestMessagesItemRole | (string & {});
+  role: IngestAgentMemoryRequestMessageRole | (string & {});
   /** Message timestamp. */
   timestamp?: string | undefined;
 }
 /** Conversation messages to extract memories from. */
-export type IngestRequestMessagesList = Array<IngestRequestMessagesItem>;
-export interface IngestRequest {
+export type IngestAgentMemoryRequestMessages = Array<IngestAgentMemoryRequestMessage>;
+export interface IngestAgentMemoryRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -166,14 +180,14 @@ export interface IngestRequest {
   /** Profile name. */
   profileName: string;
   /** Conversation messages to extract memories from. */
-  messages: IngestRequestMessagesList;
+  messages: IngestAgentMemoryRequestMessages;
   /** Session identifier. */
   sessionId?: string | null | undefined;
 }
-export type IngestResponse = unknown | null;
+export type IngestAgentMemoryResponse = unknown | null;
 /** Memory type for filtering. */
-export type ListMemoriesRequestType = "fact" | "event" | "instruction" | "task";
-export interface ListMemoriesRequest {
+export type ListAgentMemoriesRequestType = "fact" | "event" | "instruction" | "task";
+export interface ListAgentMemoriesRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -187,11 +201,11 @@ export interface ListMemoriesRequest {
   /** Session identifier for filtering. */
   sessionId?: string | undefined;
   /** Memory type for filtering. */
-  type?: ListMemoriesRequestType | (string & {}) | undefined;
+  type?: ListAgentMemoriesRequestType | (string & {}) | undefined;
 }
 /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-export type ListMemoriesResponseBodyItemType = "fact" | "event" | "instruction" | "task";
-export interface ListMemoriesResponseBodyItem {
+export type ListAgentMemoriesResponseResultItemType = "fact" | "event" | "instruction" | "task";
+export interface ListAgentMemoriesResponseResultItem {
   /** Time the memory was created. */
   createdAt: string;
   /** Unique identifier of the memory. */
@@ -201,33 +215,33 @@ export interface ListMemoriesResponseBodyItem {
   /** Short, human-readable summary of the memory. */
   summary: string;
   /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-  type: ListMemoriesResponseBodyItemType;
+  type: ListAgentMemoriesResponseResultItemType;
   /** Time the memory was last updated. */
   updatedAt: string;
 }
-export type ListMemoriesResponseBodyList = Array<ListMemoriesResponseBodyItem>;
-export interface ListMemoriesResponse {
-  result: ListMemoriesResponseBodyList;
+export type ListAgentMemoriesResponseResult = Array<ListAgentMemoriesResponseResultItem>;
+export interface ListAgentMemoriesResponse {
+  result: ListAgentMemoriesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** Field to order the results by. */
-export type ListNamespacesRequestOrder = "id" | "name";
+export type ListAgentMemoryNamespacesRequestOrder = "id" | "name";
 /** Direction to sort the results in. */
-export type ListNamespacesRequestDirection = "asc" | "desc";
-export interface ListNamespacesRequest {
+export type ListAgentMemoryNamespacesRequestDirection = "asc" | "desc";
+export interface ListAgentMemoryNamespacesRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Number of results per page. */
   perPage?: number | undefined;
   /** Field to order the results by. */
-  order?: ListNamespacesRequestOrder | (string & {}) | undefined;
+  order?: ListAgentMemoryNamespacesRequestOrder | (string & {}) | undefined;
   /** Direction to sort the results in. */
-  direction?: ListNamespacesRequestDirection | (string & {}) | undefined;
+  direction?: ListAgentMemoryNamespacesRequestDirection | (string & {}) | undefined;
   /** Pagination cursor returned by a previous list response. */
   cursor?: string | undefined;
 }
-export interface ListNamespacesResponseBodyItem {
+export interface ListAgentMemoryNamespacesResponseResultItem {
   /** Time the namespace was created. */
   createdAt: string;
   /** Unique identifier of the namespace. */
@@ -237,13 +251,14 @@ export interface ListNamespacesResponseBodyItem {
   /** Time the namespace was last updated. */
   updatedAt: string;
 }
-export type ListNamespacesResponseBodyList = Array<ListNamespacesResponseBodyItem>;
-export interface ListNamespacesResponse {
-  result: ListNamespacesResponseBodyList;
+export type ListAgentMemoryNamespacesResponseResult =
+  Array<ListAgentMemoryNamespacesResponseResultItem>;
+export interface ListAgentMemoryNamespacesResponse {
+  result: ListAgentMemoryNamespacesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListProfilesRequest {
+export interface ListAgentMemoryProfilesRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -253,23 +268,24 @@ export interface ListProfilesRequest {
   /** Opaque continuation cursor returned by a previous list response. */
   cursor?: string | undefined;
 }
-export interface ListProfilesResponseBodyItem {
+export interface ListAgentMemoryProfilesResponseResultItem {
   /** Time the profile was first recorded in the namespace index. */
   createdAt: string;
   /** Profile name. */
   name: string;
 }
-export type ListProfilesResponseBodyList = Array<ListProfilesResponseBodyItem>;
-export interface ListProfilesResponse {
-  result: ListProfilesResponseBodyList;
+export type ListAgentMemoryProfilesResponseResult =
+  Array<ListAgentMemoryProfilesResponseResultItem>;
+export interface ListAgentMemoryProfilesResponse {
+  result: ListAgentMemoryProfilesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** Verbosity of the synthesized answer. Defaults to 'medium'. */
-export type RecallRequestResponseLength = "short" | "medium" | "long";
+export type RecallAgentMemoryRequestResponseLength = "short" | "medium" | "long";
 /** Recall intensity / search depth. Defaults to 'low'. */
-export type RecallRequestThinkingLevel = "low" | "medium" | "high";
-export interface RecallRequest {
+export type RecallAgentMemoryRequestThinkingLevel = "low" | "medium" | "high";
+export interface RecallAgentMemoryRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -281,11 +297,11 @@ export interface RecallRequest {
   /** Temporal anchor for relative date references in the query. */
   referenceDate?: string | undefined;
   /** Verbosity of the synthesized answer. Defaults to 'medium'. */
-  responseLength?: RecallRequestResponseLength | (string & {}) | undefined;
+  responseLength?: RecallAgentMemoryRequestResponseLength | (string & {}) | undefined;
   /** Recall intensity / search depth. Defaults to 'low'. */
-  thinkingLevel?: RecallRequestThinkingLevel | (string & {}) | undefined;
+  thinkingLevel?: RecallAgentMemoryRequestThinkingLevel | (string & {}) | undefined;
 }
-export interface RecallResponseCandidatesItem {
+export interface RecallAgentMemoryResponseCandidate {
   /** Unique identifier of the memory. */
   id: string;
   /** Relevance score for the query; higher is more relevant. */
@@ -296,16 +312,16 @@ export interface RecallResponseCandidatesItem {
   summary: string;
 }
 /** Matching memories ranked by relevance (most relevant first). */
-export type RecallResponseCandidatesList = Array<RecallResponseCandidatesItem>;
-export interface RecallResponse {
+export type RecallAgentMemoryResponseCandidates = Array<RecallAgentMemoryResponseCandidate>;
+export interface RecallAgentMemoryResponse {
   /** LLM-synthesized answer to the query. Omitted when synthesis is skipped. */
   answer?: string | null | undefined;
   /** Matching memories ranked by relevance (most relevant first). */
-  candidates: RecallResponseCandidatesList;
+  candidates: RecallAgentMemoryResponseCandidates;
   /** Number of matching memories returned in `candidates`. */
   count: number;
 }
-export interface RememberRequest {
+export interface RememberAgentMemoryRequest {
   /** Cloudflare Account ID. */
   accountId: string;
   /** Namespace name. */
@@ -318,8 +334,8 @@ export interface RememberRequest {
   sessionId?: string | null | undefined;
 }
 /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-export type RememberResponseType = "fact" | "event" | "instruction" | "task";
-export interface RememberResponse {
+export type RememberAgentMemoryResponseType = "fact" | "event" | "instruction" | "task";
+export interface RememberAgentMemoryResponse {
   /** Full memory content extracted from the conversation. */
   content: string;
   /** Time the memory was created. */
@@ -331,307 +347,293 @@ export interface RememberResponse {
   /** Short, human-readable summary of the memory. */
   summary: string;
   /** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. */
-  type: RememberResponseType;
+  type: RememberAgentMemoryResponseType;
   /** Time the memory was last updated. */
   updatedAt: string;
 }
-export interface SummaryRequest {
-  /** Cloudflare Account ID. */
-  accountId: string;
-  /** Namespace name. */
-  namespaceName: string;
-  /** Profile name. */
-  profileName: string;
-  /** Session identifier. */
-  sessionId?: string | null | undefined;
-}
-export interface SummaryResponse {
-  /** Paste-ready prompt block summarizing everything stored in the profile. */
-  summary: string;
-}
-export type CreateNamespaceError = CloudflareOpError;
+export type CreateAgentMemoryNamespaceError = CloudflareOpError;
 /** Create a namespace Creates a new memory namespace owned by the account. */
-export const createNamespace: API.OperationMethod<
-  CreateNamespaceRequest,
-  CreateNamespaceResponse,
-  CreateNamespaceError,
+export const createAgentMemoryNamespace: API.OperationMethod<
+  CreateAgentMemoryNamespaceRequest,
+  CreateAgentMemoryNamespaceResponse,
+  CreateAgentMemoryNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateNamespaceResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateAgentMemoryNamespaceRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<CreateAgentMemoryNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateNamespace",
+  span: "CreateAgentMemoryNamespace",
 }));
 
-export type DeleteMemoryError = CloudflareOpError;
-/** Delete a memory Deletes a memory by ID. Removes the memory and any source messages linked to it. Returns the deleted memory. */
-export const deleteMemory: API.OperationMethod<
-  DeleteMemoryRequest,
-  DeleteMemoryResponse,
-  DeleteMemoryError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DeleteMemoryRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DeleteMemoryResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteMemory",
-}));
-
-export type DeleteNamespaceError = CloudflareOpError;
-/** Delete a namespace Deletes a namespace. */
-export const deleteNamespace: API.OperationMethod<
-  DeleteNamespaceRequest,
-  DeleteNamespaceResponse,
-  DeleteNamespaceError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DeleteNamespaceRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<DeleteNamespaceResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteNamespace",
-}));
-
-export type DeleteProfileError = CloudflareOpError;
-/** Delete a profile Marks a profile for deletion. */
-export const deleteProfile: API.OperationMethod<
-  DeleteProfileRequest,
-  DeleteProfileResponse,
-  DeleteProfileError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<DeleteProfileRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<DeleteProfileResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteProfile",
-}));
-
-export type DeleteSessionError = CloudflareOpError;
-/** Delete a session Marks all memories and messages in a profile that are tagged with the given session ID for deletion. */
-export const deleteSession: API.OperationMethod<
-  DeleteSessionRequest,
-  DeleteSessionResponse,
-  DeleteSessionError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<DeleteSessionRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<DeleteSessionResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteSession",
-}));
-
-export type GetMemoryError = CloudflareOpError;
-/** Get a memory Retrieves a memory by ID. */
-export const getMemory: API.OperationMethod<
-  GetMemoryRequest,
-  GetMemoryResponse,
-  GetMemoryError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetMemoryRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<GetMemoryResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetMemory",
-}));
-
-export type GetNamespaceError = CloudflareOpError;
-/** Get a namespace Gets a namespace by name. */
-export const getNamespace: API.OperationMethod<
-  GetNamespaceRequest,
-  GetNamespaceResponse,
-  GetNamespaceError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetNamespaceRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetNamespaceResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetNamespace",
-}));
-
-export type IngestError = CloudflareOpError;
-/** Ingest messages Processes a conversation and extracts structured memories from it. Agent Memory identifies facts, events, instructions, and tasks automatically. */
-export const ingest: API.OperationMethod<
-  IngestRequest,
-  IngestResponse,
-  IngestError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c14, 2) as any as S.Schema<IngestRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<IngestResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Ingest",
-}));
-
-export type ListMemoriesError = CloudflareOpError;
-/** List memories List memories stored in a profile. */
-export const listMemories: API.PaginatedOperationMethod<
-  ListMemoriesRequest,
-  ListMemoriesResponse,
-  ListMemoriesError,
-  CloudflareOpContext,
-  ListMemoriesResponseBodyItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(60, __c15, 0) as any as S.Schema<ListMemoriesRequest>,
-    output: __S(63, __c15, 3) as any as S.Schema<ListMemoriesResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListMemories",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "resultInfo.cursor",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListNamespacesError = CloudflareOpError;
-/** List namespaces Lists all namespaces for the given account. Results are paginated. */
-export const listNamespaces: API.PaginatedOperationMethod<
-  ListNamespacesRequest,
-  ListNamespacesResponse,
-  ListNamespacesError,
-  CloudflareOpContext,
-  ListNamespacesResponseBodyItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(64, __c16, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(66, __c16, 2) as any as S.Schema<ListNamespacesResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListNamespaces",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "resultInfo.cursor",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListProfilesError = CloudflareOpError;
-/** List profiles Lists the profiles of a namespace, ordered by name. A profile appears once it has been used. */
-export const listProfiles: API.PaginatedOperationMethod<
-  ListProfilesRequest,
-  ListProfilesResponse,
-  ListProfilesError,
-  CloudflareOpContext,
-  ListProfilesResponseBodyItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(16, __c4, 0) as any as S.Schema<ListProfilesRequest>,
-    output: __S(19, __c4, 3) as any as S.Schema<ListProfilesResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListProfiles",
-    pagination: {
-      mode: "cursor",
-      inputToken: "cursor",
-      outputToken: "resultInfo.cursor",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type RecallError = CloudflareOpError;
-/** Recall memories Retrieves memories relevant to the query and returns a synthesized answer. */
-export const recall: API.OperationMethod<
-  RecallRequest,
-  RecallResponse,
-  RecallError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<RecallRequest>,
-  output: __S(23, __c5, 3) as any as S.Schema<RecallResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Recall",
-}));
-
-export type RememberError = CloudflareOpError;
-/** Remember a memory Stores a single memory explicitly. */
-export const remember: API.OperationMethod<
-  RememberRequest,
-  RememberResponse,
-  RememberError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<RememberRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<RememberResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Remember",
-}));
-
-export type SummaryError = CloudflareOpError;
+export type CreateAgentMemorySummaryError = CloudflareOpError;
 /** Get a profile summary Generates a paste-ready prompt block summarizing everything stored in a memory profile. */
-export const summary: API.OperationMethod<
-  SummaryRequest,
-  SummaryResponse,
-  SummaryError,
+export const createAgentMemorySummary: API.OperationMethod<
+  CreateAgentMemorySummaryRequest,
+  CreateAgentMemorySummaryResponse,
+  CreateAgentMemorySummaryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<SummaryRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<SummaryResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<CreateAgentMemorySummaryRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<CreateAgentMemorySummaryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Summary",
+  span: "CreateAgentMemorySummary",
+}));
+
+export type DeleteAgentMemoryError = CloudflareOpError;
+/** Delete a memory Deletes a memory by ID. Removes the memory and any source messages linked to it. Returns the deleted memory. */
+export const deleteAgentMemory: API.OperationMethod<
+  DeleteAgentMemoryRequest,
+  DeleteAgentMemoryResponse,
+  DeleteAgentMemoryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteAgentMemoryRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<DeleteAgentMemoryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAgentMemory",
+}));
+
+export type DeleteAgentMemoryNamespaceError = CloudflareOpError;
+/** Delete a namespace Deletes a namespace. */
+export const deleteAgentMemoryNamespace: API.OperationMethod<
+  DeleteAgentMemoryNamespaceRequest,
+  DeleteAgentMemoryNamespaceResponse,
+  DeleteAgentMemoryNamespaceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c9, 0) as any as S.Schema<DeleteAgentMemoryNamespaceRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<DeleteAgentMemoryNamespaceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAgentMemoryNamespace",
+}));
+
+export type DeleteAgentMemoryProfileError = CloudflareOpError;
+/** Delete a profile Marks a profile for deletion. */
+export const deleteAgentMemoryProfile: API.OperationMethod<
+  DeleteAgentMemoryProfileRequest,
+  DeleteAgentMemoryProfileResponse,
+  DeleteAgentMemoryProfileError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(44, __c11, 0) as any as S.Schema<DeleteAgentMemoryProfileRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<DeleteAgentMemoryProfileResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAgentMemoryProfile",
+}));
+
+export type DeleteAgentMemorySessionError = CloudflareOpError;
+/** Delete a session Marks all memories and messages in a profile that are tagged with the given session ID for deletion. */
+export const deleteAgentMemorySession: API.OperationMethod<
+  DeleteAgentMemorySessionRequest,
+  DeleteAgentMemorySessionResponse,
+  DeleteAgentMemorySessionError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c12, 0) as any as S.Schema<DeleteAgentMemorySessionRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<DeleteAgentMemorySessionResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAgentMemorySession",
+}));
+
+export type GetAgentMemoryError = CloudflareOpError;
+/** Get a memory Retrieves a memory by ID. */
+export const getAgentMemory: API.OperationMethod<
+  GetAgentMemoryRequest,
+  GetAgentMemoryResponse,
+  GetAgentMemoryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(52, __c13, 0) as any as S.Schema<GetAgentMemoryRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetAgentMemoryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAgentMemory",
+}));
+
+export type GetAgentMemoryNamespaceError = CloudflareOpError;
+/** Get a namespace Gets a namespace by name. */
+export const getAgentMemoryNamespace: API.OperationMethod<
+  GetAgentMemoryNamespaceRequest,
+  GetAgentMemoryNamespaceResponse,
+  GetAgentMemoryNamespaceError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c14, 0) as any as S.Schema<GetAgentMemoryNamespaceRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<GetAgentMemoryNamespaceResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAgentMemoryNamespace",
+}));
+
+export type IngestAgentMemoryError = CloudflareOpError;
+/** Ingest messages Processes a conversation and extracts structured memories from it. Agent Memory identifies facts, events, instructions, and tasks automatically. */
+export const ingestAgentMemory: API.OperationMethod<
+  IngestAgentMemoryRequest,
+  IngestAgentMemoryResponse,
+  IngestAgentMemoryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(62, __c15, 2) as any as S.Schema<IngestAgentMemoryRequest>,
+  output: __S(40, __c10, 0) as any as S.Schema<IngestAgentMemoryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "IngestAgentMemory",
+}));
+
+export type ListAgentMemoriesError = CloudflareOpError;
+/** List memories List memories stored in a profile. */
+export const listAgentMemories: API.PaginatedOperationMethod<
+  ListAgentMemoriesRequest,
+  ListAgentMemoriesResponse,
+  ListAgentMemoriesError,
+  CloudflareOpContext,
+  ListAgentMemoriesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(64, __c16, 0) as any as S.Schema<ListAgentMemoriesRequest>,
+    output: __S(67, __c16, 3) as any as S.Schema<ListAgentMemoriesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAgentMemories",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAgentMemoryNamespacesError = CloudflareOpError;
+/** List namespaces Lists all namespaces for the given account. Results are paginated. */
+export const listAgentMemoryNamespaces: API.PaginatedOperationMethod<
+  ListAgentMemoryNamespacesRequest,
+  ListAgentMemoryNamespacesResponse,
+  ListAgentMemoryNamespacesError,
+  CloudflareOpContext,
+  ListAgentMemoryNamespacesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(12, __c3, 0) as any as S.Schema<ListAgentMemoryNamespacesRequest>,
+    output: __S(14, __c3, 2) as any as S.Schema<ListAgentMemoryNamespacesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAgentMemoryNamespaces",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAgentMemoryProfilesError = CloudflareOpError;
+/** List profiles Lists the profiles of a namespace, ordered by name. A profile appears once it has been used. */
+export const listAgentMemoryProfiles: API.PaginatedOperationMethod<
+  ListAgentMemoryProfilesRequest,
+  ListAgentMemoryProfilesResponse,
+  ListAgentMemoryProfilesError,
+  CloudflareOpContext,
+  ListAgentMemoryProfilesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(16, __c4, 0) as any as S.Schema<ListAgentMemoryProfilesRequest>,
+    output: __S(19, __c4, 3) as any as S.Schema<ListAgentMemoryProfilesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAgentMemoryProfiles",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursor",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type RecallAgentMemoryError = CloudflareOpError;
+/** Recall memories Retrieves memories relevant to the query and returns a synthesized answer. */
+export const recallAgentMemory: API.OperationMethod<
+  RecallAgentMemoryRequest,
+  RecallAgentMemoryResponse,
+  RecallAgentMemoryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<RecallAgentMemoryRequest>,
+  output: __S(23, __c5, 3) as any as S.Schema<RecallAgentMemoryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RecallAgentMemory",
+}));
+
+export type RememberAgentMemoryError = CloudflareOpError;
+/** Remember a memory Stores a single memory explicitly. */
+export const rememberAgentMemory: API.OperationMethod<
+  RememberAgentMemoryRequest,
+  RememberAgentMemoryResponse,
+  RememberAgentMemoryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c6, 0) as any as S.Schema<RememberAgentMemoryRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<RememberAgentMemoryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RememberAgentMemory",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -649,7 +651,7 @@ function __c0(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CreateNamespaceRequest" });
+      ).annotate({ identifier: "CreateAgentMemoryNamespaceRequest" });
   }
 }
 function __c1(j: number): any {
@@ -662,7 +664,7 @@ function __c1(j: number): any {
           name: S.String,
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
-      ).annotate({ identifier: "CreateNamespaceResponse" });
+      ).annotate({ identifier: "CreateAgentMemoryNamespaceResponse" });
   }
 }
 function __c2(j: number): any {
@@ -673,15 +675,21 @@ function __c2(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceName: S.String.pipe(T.Label("namespace_name")),
           profileName: S.String.pipe(T.Label("profile_name")),
-          memoryId: S.String.pipe(T.Label("memory_id")),
+          sessionId: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories/{memory_id}",
+            method: "POST",
+            uri: "/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/summary",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "DeleteMemoryRequest" });
+      ).annotate({ identifier: "CreateAgentMemorySummaryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          summary: S.String,
+        }),
+      ).annotate({ identifier: "CreateAgentMemorySummaryResponse" });
   }
 }
 function __c3(j: number): any {
@@ -689,15 +697,28 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.String,
-          createdAt: S.String,
-          id: S.String,
-          sessionId: S.NullOr(S.String),
-          summary: S.String,
-          type: S.String,
-          updatedAt: S.String,
+          accountId: S.String.pipe(T.Label("account_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/agent-memory/namespaces",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListAgentMemoryNamespacesRequest" });
+    case 1:
+      return S.Array(__S(4, __c1, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(13, __c3, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }),
-      ).annotate({ identifier: "DeleteMemoryResponse" });
+      ).annotate({ identifier: "ListAgentMemoryNamespacesResponse" });
   }
 }
 function __c4(j: number): any {
@@ -716,14 +737,14 @@ function __c4(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListProfilesRequest" });
+      ).annotate({ identifier: "ListAgentMemoryProfilesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "ListProfilesResponseBodyItem" });
+      ).annotate({ identifier: "ListAgentMemoryProfilesResponseResultItem" });
     case 2:
       return S.Array(__S(17, __c4, 1));
     case 3:
@@ -732,7 +753,7 @@ function __c4(j: number): any {
           result: __S(18, __c4, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }),
-      ).annotate({ identifier: "ListProfilesResponse" });
+      ).annotate({ identifier: "ListAgentMemoryProfilesResponse" });
   }
 }
 function __c5(j: number): any {
@@ -754,7 +775,7 @@ function __c5(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "RecallRequest" });
+      ).annotate({ identifier: "RecallAgentMemoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -763,7 +784,7 @@ function __c5(j: number): any {
           sessionId: S.NullOr(S.String),
           summary: S.String,
         }),
-      ).annotate({ identifier: "RecallResponseCandidatesItem" });
+      ).annotate({ identifier: "RecallAgentMemoryResponseCandidate" });
     case 2:
       return S.Array(__S(21, __c5, 1));
     case 3:
@@ -773,7 +794,7 @@ function __c5(j: number): any {
           candidates: __S(22, __c5, 2),
           count: S.Number,
         }),
-      ).annotate({ identifier: "RecallResponse" });
+      ).annotate({ identifier: "RecallAgentMemoryResponse" });
   }
 }
 function __c6(j: number): any {
@@ -793,7 +814,7 @@ function __c6(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "RememberRequest" });
+      ).annotate({ identifier: "RememberAgentMemoryRequest" });
   }
 }
 function __c7(j: number): any {
@@ -804,24 +825,34 @@ function __c7(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceName: S.String.pipe(T.Label("namespace_name")),
           profileName: S.String.pipe(T.Label("profile_name")),
-          sessionId: S.optional(S.NullOr(S.String)),
+          memoryId: S.String.pipe(T.Label("memory_id")),
         }).pipe(
           T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/summary",
+            method: "DELETE",
+            uri: "/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories/{memory_id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "SummaryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          summary: S.String,
-        }),
-      ).annotate({ identifier: "SummaryResponse" });
+      ).annotate({ identifier: "DeleteAgentMemoryRequest" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          createdAt: S.String,
+          id: S.String,
+          sessionId: S.NullOr(S.String),
+          summary: S.String,
+          type: S.String,
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "DeleteAgentMemoryResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -835,18 +866,18 @@ function __c8(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "DeleteNamespaceRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "DeleteNamespaceResponse",
-      });
+      ).annotate({ identifier: "DeleteAgentMemoryNamespaceRequest" });
   }
 }
 function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.NullOr(S.Unknown).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "DeleteAgentMemoryNamespaceResponse",
+      });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -861,10 +892,10 @@ function __c10(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "DeleteProfileRequest" });
+      ).annotate({ identifier: "DeleteAgentMemoryProfileRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -880,10 +911,10 @@ function __c11(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "DeleteSessionRequest" });
+      ).annotate({ identifier: "DeleteAgentMemorySessionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -899,10 +930,10 @@ function __c12(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetMemoryRequest" });
+      ).annotate({ identifier: "GetAgentMemoryRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -916,10 +947,10 @@ function __c13(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetNamespaceRequest" });
+      ).annotate({ identifier: "GetAgentMemoryNamespaceRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -928,16 +959,16 @@ function __c14(j: number): any {
           role: S.String,
           timestamp: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IngestRequestMessagesItem" });
+      ).annotate({ identifier: "IngestAgentMemoryRequestMessage" });
     case 1:
-      return S.Array(__S(56, __c14, 0));
+      return S.Array(__S(60, __c15, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceName: S.String.pipe(T.Label("namespace_name")),
           profileName: S.String.pipe(T.Label("profile_name")),
-          messages: __S(57, __c14, 1),
+          messages: __S(61, __c15, 1),
           sessionId: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -946,10 +977,10 @@ function __c14(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "IngestRequest" });
+      ).annotate({ identifier: "IngestAgentMemoryRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -968,7 +999,7 @@ function __c15(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "ListMemoriesRequest" });
+      ).annotate({ identifier: "ListAgentMemoriesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -979,45 +1010,16 @@ function __c15(j: number): any {
           type: S.String,
           updatedAt: S.String,
         }),
-      ).annotate({ identifier: "ListMemoriesResponseBodyItem" });
+      ).annotate({ identifier: "ListAgentMemoriesResponseResultItem" });
     case 2:
-      return S.Array(__S(61, __c15, 1));
+      return S.Array(__S(65, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(62, __c15, 2).pipe(T.EnvelopePayload()),
+          result: __S(66, __c16, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }),
-      ).annotate({ identifier: "ListMemoriesResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/agent-memory/namespaces",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListNamespacesRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(65, __c16, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListNamespacesResponse" });
+      ).annotate({ identifier: "ListAgentMemoriesResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

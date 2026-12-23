@@ -42,7 +42,8 @@ export type ZonalShiftTaskState =
   | "CANCEL_REQUESTED"
   | "CANCELED"
   | "COMPLETED"
-  | "FAILED";
+  | "FAILED"
+  | (string & {});
 /** Parameters of a `DISABLE_ZONE` drill. */
 export interface DisableZoneDrillConfig {
   /** ID of the availability zone to disable during the drill. */
@@ -511,9 +512,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zone: S.optional(S.String),
-          skipPredictAvailability: S.optional(S.Boolean),
-          skipHealthCheck: S.optional(S.Boolean),
+          zone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          skipPredictAvailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          skipHealthCheck: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "DisableZoneDrillConfig" });
     case 1:
@@ -535,7 +536,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          message: S.String,
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
           metadata: S.optional(S.Unknown),
           createdAt: S.optional(S.String),
         }),
@@ -545,10 +546,10 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          configId: S.String,
-          clusterIds: __S(8, __c2, 0),
-          state: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          configId: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterIds: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
           drillConfig: S.optional(__S(5, __c1, 1)),
           duration: S.optional(S.String),
           createdAt: S.optional(S.String),
@@ -556,7 +557,7 @@ function __c3(j: number): any {
           plannedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           finishedAt: S.optional(S.String),
-          events: __S(13, __c3, 1),
+          events: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CancelZonalShiftTaskResponse" });
   }
@@ -595,11 +596,11 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          clusterIds: __S(8, __c2, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterIds: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           drillConfig: S.optional(__S(5, __c1, 1)),
           duration: S.optional(S.String),
-          description: S.String,
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           schedule: S.optional(__S(20, __c5, 0)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
@@ -671,8 +672,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configs: __S(36, __c9, 0),
-          nextPageToken: S.String,
+          configs: __S(36, __c9, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListByClusterResponse" });
   }
@@ -693,7 +694,7 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          drillType: S.String,
+          drillType: S.String.pipe(S.withDecodingDefaultKey("")),
           drillConfig: S.optional(__S(5, __c1, 1)),
         }),
       ).annotate({ identifier: "DrillTypeInfo" });
@@ -702,7 +703,7 @@ function __c10(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          drillTypes: __S(42, __c10, 2),
+          drillTypes: __S(42, __c10, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListDrillTypesResponse" });
   }
@@ -729,8 +730,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(45, __c11, 1),
-          nextPageToken: S.String,
+          tasks: __S(45, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTasksResponse" });
   }

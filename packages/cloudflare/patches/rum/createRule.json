@@ -2,16 +2,6 @@
   "description": "Align rum#RulesCreate with distilled cloudflare/rum createRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rum#CreateRule/input/target",
-      "value": "com.cloudflare.rum#CreateRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rum#CreateRule/output/target",
-      "value": "com.cloudflare.rum#CreateRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rum#CreateRule/errors",
       "value": [

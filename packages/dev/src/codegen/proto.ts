@@ -22,7 +22,12 @@
  * JSON at the gRPC method path — Connect-JSON / grpc-JSON transcoding shape.
  */
 
-import { DEFAULT_TRAIT, SERVER_STREAMING_TRAIT } from "./members.ts";
+import {
+  DEFAULT_TRAIT,
+  OPEN_ENUM_TRAIT,
+  PROTO3_JSON_METADATA,
+  SERVER_STREAMING_TRAIT,
+} from "./members.ts";
 import {
   ERROR_MATCHERS_TRAIT,
   isSensitiveMemberName,
@@ -183,7 +188,8 @@ export interface ProtoConvertOptions {
   readonly skipStreaming?: boolean;
   /**
    * Keep server-streaming RPCs (a unary request, a stream of responses) as
-   * operations whose output collects the stream: `{ items: [response, ...] }`.
+   * streaming operations: output `{ items: [response, ...] }`, one item per
+   * message, and a call that returns the stream.
    * Client- and bidi-streaming RPCs are still skipped. Pairs with a protocol
    * that reads every frame (`@distilled.cloud/core/protocol-grpc`).
    */
@@ -198,6 +204,12 @@ export interface ProtoConvertOptions {
    */
   readonly httpRules?: boolean;
   readonly skipDeprecated?: boolean;
+  /**
+   * The SDK sends binary protobuf ({@link protoDescriptors}). Its codec fills
+   * a missing field's default from the descriptors, so the generated schemas
+   * leave the defaults out.
+   */
+  readonly binary?: boolean;
   /**
    * Error shapes declared on every operation, matched by HTTP status and,
    * when `code` is given, by the `code` member of the error body.
@@ -959,9 +971,9 @@ const emitEnum = (ctx: EmitCtx, en: ProtoEnum): string => {
     if (v.deprecated) traits["smithy.api#deprecated"] = {};
     members[mn] = { target: "smithy.api#Unit", traits };
   }
-  const def: any = { type: "enum", members };
+  const def: any = { type: "enum", members, traits: { [OPEN_ENUM_TRAIT]: {} } };
   const doc = oneLineDoc(en.documentation);
-  if (doc) def.traits = { "smithy.api#documentation": doc };
+  if (doc) def.traits["smithy.api#documentation"] = doc;
   const id = addShape(ctx.bag, shapeNameFor(en.fullName), def);
   ctx.memo.set(en.fullName, id);
   return id;
@@ -1342,6 +1354,7 @@ export const convertProtoToSmithy = (options: ProtoConvertOptions): ProtoConvert
     model: {
       smithy: "2.0",
       metadata: {
+        ...(options.binary ? {} : { [PROTO3_JSON_METADATA]: true }),
         suppressions: [
           { id: "HttpUriConflict", namespace: "*" },
           { id: "HttpMethodSemantics", namespace: "*" },

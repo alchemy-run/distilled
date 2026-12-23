@@ -60,48 +60,50 @@ export class Forbidden
 }
 
 /** Extra set of static prefixes to advertise to the customer's end of the session Prefixes containing host bits will be normalized to contain network bits only. Duplicates are not allowed. */
-export type NscBgpControlExtraPrefixesList = Array<string>;
-export interface NscBgpControl {
+export type BgpControlExtraPrefixes = Array<string>;
+export interface BgpControl {
   /** ASN used on the customer end of the BGP session */
   customerAsn: number;
   /** Extra set of static prefixes to advertise to the customer's end of the session Prefixes containing host bits will be normalized to contain network bits only. Duplicates are not allowed. */
-  extraPrefixes: NscBgpControlExtraPrefixesList;
+  extraPrefixes: BgpControlExtraPrefixes;
   /** MD5 key to use for session authentication. Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the key is not treated as a secret value. This is *only* supported for preventing misconfiguration, not for defending against malicious attacks. The MD5 key, if set, must be of non-zero length and consist only of the following types of character: * ASCII alphanumerics: `[a-zA-Z0-9]` * Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|` In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of these disallowed characters will be rejected. */
   md5Key?: string | null | undefined;
 }
-export interface NscMagicSettings {
+export interface MagicSettings {
   conduitName: string;
   description: string;
   mtu: number;
 }
-export interface CreateCniRequest {
+export interface CreateCnisRequest {
   /** Customer account tag */
   accountId: string;
+  /** Customer account tag */
   account: string;
   /** BGP Control settings. For GCP CNIs, omitting this field or setting it to null enables BGP with the Google ASN and AdvertiseOnly mode by default. For other CNI types, omission or null leaves BGP disabled. */
-  bgp?: NscBgpControl | null | undefined;
+  bgp?: BgpControl | null | undefined;
   interconnect: string;
-  magic: NscMagicSettings;
+  magic: MagicSettings;
 }
 /** Controls the customer-facing route exchange behavior. Omitting this field during an update preserves the current mode. When enabling BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the explicitly selected mode. */
-export type NscCniBgpMode = "dynamic_route_exchange" | "advertise_only";
-export interface NscCni {
+export type CreateCnisResponseBgpMode = "dynamic_route_exchange" | "advertise_only";
+export interface CreateCnisResponse {
+  /** Customer account tag */
   account: string;
   /** BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration, so explicit null is rejected; omission preserves stored settings or repairs missing settings with the Google defaults. */
-  bgp?: NscBgpControl | null | undefined;
+  bgp?: BgpControl | null | undefined;
   /** Controls the customer-facing route exchange behavior. Omitting this field during an update preserves the current mode. When enabling BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the explicitly selected mode. */
-  bgpMode?: NscCniBgpMode | null | undefined;
+  bgpMode?: CreateCnisResponseBgpMode | null | undefined;
   /** Customer end of the point-to-point link This should always be inside the same prefix as `p2p_ip`. */
   custIp: string;
   id: string;
   /** Interconnect identifier hosting this CNI */
   interconnect: string;
-  magic: NscMagicSettings;
+  magic: MagicSettings;
   /** Cloudflare end of the point-to-point link */
   p2pIp: string;
 }
 /** Bandwidth structure as visible through the customer-facing API. */
-export type NscApiBandwidth =
+export type ApiBandwidth =
   | "50M"
   | "100M"
   | "200M"
@@ -121,41 +123,44 @@ export interface CreateInterconnectRequest {
   type?: string | undefined;
   slotId?: string | undefined;
   speed?: string | null | undefined;
-  bandwidth?: NscApiBandwidth | (string & {}) | undefined;
+  /** Bandwidth structure as visible through the customer-facing API. */
+  bandwidth?: ApiBandwidth | (string & {}) | undefined;
   /** Pairing key provided by GCP */
   pairingKey?: string | undefined;
 }
-export type NscFacilityInfoAddressList = Array<string>;
-export interface NscFacilityInfo {
-  address: NscFacilityInfoAddressList;
+export type FacilityInfoAddress = Array<string>;
+export interface FacilityInfo {
+  address: FacilityInfoAddress;
   name: string;
 }
-export interface NscInterconnectPhysicalBody {
+export interface InterconnectPhysicalBody {
   name: string;
   type: string;
   ccrDeviceName?: string | null | undefined;
-  facility: NscFacilityInfo;
+  facility: FacilityInfo;
+  /** A Cloudflare site name. */
   site: string;
   slotId: string;
   speed: string;
   virtualPortReservationId: string;
 }
-export interface NscInterconnectGcpPartnerBody {
+export interface InterconnectGcpPartnerBody {
   name: string;
   type: string;
   region: string;
-  speed?: NscApiBandwidth | null | undefined;
+  /** Bandwidth structure as visible through the customer-facing API. */
+  speed?: ApiBandwidth | null | undefined;
   virtualPortReservationId: string;
 }
-export type NscInterconnect = NscInterconnectPhysicalBody | NscInterconnectGcpPartnerBody;
+export type NscInterconnect = InterconnectPhysicalBody | InterconnectGcpPartnerBody;
 export type CreateInterconnectResponse = NscInterconnect;
-export interface DeleteCniRequest {
+export interface DeleteCnisRequest {
   /** Customer account tag */
   accountId: string;
   /** CNI ID to retrieve information about */
   cni: string;
 }
-export interface DeleteCniResponse {}
+export interface DeleteCnisResponse {}
 export interface DeleteInterconnectRequest {
   /** Customer account tag */
   accountId: string;
@@ -163,7 +168,7 @@ export interface DeleteInterconnectRequest {
   icon: string;
 }
 export interface DeleteInterconnectResponse {}
-export interface GetCniRequest {
+export interface GetCnisRequest {
   /** Customer account tag */
   accountId: string;
   /** CNI ID to retrieve information about */
@@ -176,11 +181,62 @@ export interface GetInterconnectRequest {
   icon: string;
 }
 export type GetInterconnectResponse = NscInterconnect;
-export interface GetSettingRequest {
+export interface GetInterconnectLoaRequest {
+  /** Customer account tag */
+  accountId: string;
+  /** Interconnect name to retrieve information about */
+  icon: string;
+  /** Custom name to use in the LOA instead of the account name (200 Character limit) */
+  name?: string | undefined;
+}
+export interface GetInterconnectLoaResponse {}
+export interface GetInterconnectLoaDefaultNameRequest {
+  /** Customer account tag */
+  accountId: string;
+  /** Interconnect name to retrieve information about */
+  icon: string;
+}
+export interface GetInterconnectLoaDefaultNameResponse {
+  /** The default customer name for the interconnect */
+  name: string;
+}
+export interface GetInterconnectStatusRequest {
+  /** Customer account tag */
+  accountId: string;
+  /** Interconnect name to retrieve information about */
+  icon: string;
+}
+export type StatusInfoPendingState = "Pending";
+export interface StatusInfoPending {
+  state: StatusInfoPendingState;
+}
+export type StatusInfoDownState = "Down";
+export interface StatusInfoDown {
+  /** Diagnostic information, if available */
+  reason?: string | null | undefined;
+  state: StatusInfoDownState;
+}
+export type StatusInfoUnhealthyState = "Unhealthy";
+export interface StatusInfoUnhealthy {
+  /** Diagnostic information, if available */
+  reason?: string | null | undefined;
+  state: StatusInfoUnhealthyState;
+}
+export type StatusInfoHealthyState = "Healthy";
+export interface StatusInfoHealthy {
+  state: StatusInfoHealthyState;
+}
+export type StatusInfo =
+  | StatusInfoPending
+  | StatusInfoDown
+  | StatusInfoUnhealthy
+  | StatusInfoHealthy;
+export type GetInterconnectStatusResponse = StatusInfo;
+export interface GetSettingsRequest {
   /** Account tag to retrieve settings for */
   accountId: string;
 }
-export interface NscSettings {
+export interface GetSettingsResponse {
   defaultAsn: number;
 }
 export interface GetSlotRequest {
@@ -188,26 +244,17 @@ export interface GetSlotRequest {
   accountId: string;
   slot: string;
 }
-export interface NscSlotInfo {
+export interface GetSlotResponse {
+  /** Customer account tag */
   account?: string | null | undefined;
   ccrDeviceName?: string | null | undefined;
-  facility: NscFacilityInfo;
+  facility: FacilityInfo;
   /** Slot ID */
   id: string;
   /** Whether the slot is occupied or not */
   occupied: boolean;
   site: string;
   speed: string;
-}
-export interface InterconnectsLoaDefaultNameRequest {
-  /** Customer account tag */
-  accountId: string;
-  /** Interconnect name to retrieve information about */
-  icon: string;
-}
-export interface NscDefaultNameResponse {
-  /** The default customer name for the interconnect */
-  name: string;
 }
 export interface ListCnisRequest {
   /** Customer account tag */
@@ -219,9 +266,9 @@ export interface ListCnisRequest {
   cursor?: number | undefined;
   limit?: number | undefined;
 }
-export type NscCniListItemsList = Array<NscCni>;
-export interface NscCniList {
-  items: NscCniListItemsList;
+export type ListCnisResponseItems = Array<CreateCnisResponse>;
+export interface ListCnisResponse {
+  items: ListCnisResponseItems;
   next?: number | null | undefined;
 }
 export interface ListInterconnectsRequest {
@@ -234,9 +281,9 @@ export interface ListInterconnectsRequest {
   cursor?: number | undefined;
   limit?: number | undefined;
 }
-export type NscInterconnectListItemsList = Array<NscInterconnect>;
-export interface NscInterconnectList {
-  items: NscInterconnectListItemsList;
+export type ListInterconnectsResponseItems = Array<NscInterconnect>;
+export interface ListInterconnectsResponse {
+  items: ListInterconnectsResponseItems;
   next?: number | null | undefined;
 }
 export interface ListSlotsRequest {
@@ -253,94 +300,54 @@ export interface ListSlotsRequest {
   cursor?: number | undefined;
   limit?: number | undefined;
 }
-export type NscSlotListItemsList = Array<NscSlotInfo>;
-export interface NscSlotList {
-  items: NscSlotListItemsList;
+export type ListSlotsResponseItems = Array<GetSlotResponse>;
+export interface ListSlotsResponse {
+  items: ListSlotsResponseItems;
   next?: number | null | undefined;
 }
-export interface LoaInterconnectRequest {
-  /** Customer account tag */
-  accountId: string;
-  /** Interconnect name to retrieve information about */
-  icon: string;
-  /** Custom name to use in the LOA instead of the account name (200 Character limit) */
-  name?: string | undefined;
-}
-export interface LoaInterconnectResponse {}
-export interface PutSettingRequest {
-  /** Account tag to update settings for */
-  accountId: string;
-  defaultAsn?: number | null | undefined;
-}
-export interface StatusInterconnectRequest {
-  /** Customer account tag */
-  accountId: string;
-  /** Interconnect name to retrieve information about */
-  icon: string;
-}
-export type NscStatusInfoCase0State = "Pending";
-export interface NscStatusInfoCase0 {
-  state: NscStatusInfoCase0State;
-}
-export type NscStatusInfoCase1State = "Down";
-export interface NscStatusInfoCase1 {
-  /** Diagnostic information, if available */
-  reason?: string | null | undefined;
-  state: NscStatusInfoCase1State;
-}
-export type NscStatusInfoCase2State = "Unhealthy";
-export interface NscStatusInfoCase2 {
-  /** Diagnostic information, if available */
-  reason?: string | null | undefined;
-  state: NscStatusInfoCase2State;
-}
-export type NscStatusInfoCase3State = "Healthy";
-export interface NscStatusInfoCase3 {
-  state: NscStatusInfoCase3State;
-}
-export type NscStatusInfo =
-  | NscStatusInfoCase0
-  | NscStatusInfoCase1
-  | NscStatusInfoCase2
-  | NscStatusInfoCase3;
-export type StatusInterconnectResponse = NscStatusInfo;
 /** Controls the customer-facing route exchange behavior. Omitting this field during an update preserves the current mode. When enabling BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the explicitly selected mode. */
-export type UpdateCniRequestBgpMode = "dynamic_route_exchange" | "advertise_only";
-export interface UpdateCniRequest {
+export type UpdateCnisRequestBgpMode = "dynamic_route_exchange" | "advertise_only";
+export interface UpdateCnisRequest {
   /** Customer account tag */
   accountId: string;
   /** CNI ID to retrieve information about */
   cni: string;
+  /** Customer account tag */
   account: string;
   /** BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration, so explicit null is rejected; omission preserves stored settings or repairs missing settings with the Google defaults. */
-  bgp?: NscBgpControl | null | undefined;
+  bgp?: BgpControl | null | undefined;
   /** Controls the customer-facing route exchange behavior. Omitting this field during an update preserves the current mode. When enabling BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the explicitly selected mode. */
-  bgpMode?: UpdateCniRequestBgpMode | (string & {}) | null | undefined;
+  bgpMode?: UpdateCnisRequestBgpMode | (string & {}) | null | undefined;
   /** Customer end of the point-to-point link This should always be inside the same prefix as `p2p_ip`. */
   custIp: string;
   id: string;
   /** Interconnect identifier hosting this CNI */
   interconnect: string;
-  magic: NscMagicSettings;
+  magic: MagicSettings;
   /** Cloudflare end of the point-to-point link */
   p2pIp: string;
 }
-export type CreateCniError = CloudflareOpError;
+export interface UpdateSettingsRequest {
+  /** Account tag to update settings for */
+  accountId: string;
+  defaultAsn?: number | null | undefined;
+}
+export type CreateCnisError = CloudflareOpError;
 /** Create a new CNI object Creates a new Cloud Network Interconnect (CNI) for private network connectivity between Cloudflare and your infrastructure. CNIs enable dedicated, high-performance network links. */
-export const createCni: API.OperationMethod<
-  CreateCniRequest,
-  NscCni,
-  CreateCniError,
+export const createCnis: API.OperationMethod<
+  CreateCnisRequest,
+  CreateCnisResponse,
+  CreateCnisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateCniRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<NscCni>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateCnisRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<CreateCnisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateCni",
+  span: "CreateCnis",
 }));
 
 export type CreateInterconnectError = CloudflareOpError;
@@ -351,8 +358,8 @@ export const createInterconnect: API.OperationMethod<
   CreateInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreateInterconnectRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CreateInterconnectResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateInterconnectRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<CreateInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -361,22 +368,22 @@ export const createInterconnect: API.OperationMethod<
   span: "CreateInterconnect",
 }));
 
-export type DeleteCniError = CloudflareOpError;
+export type DeleteCnisError = CloudflareOpError;
 /** Delete a specified CNI object Permanently removes a Cloud Network Interconnect (CNI) configuration. The private network connection will be terminated. */
-export const deleteCni: API.OperationMethod<
-  DeleteCniRequest,
-  DeleteCniResponse,
-  DeleteCniError,
+export const deleteCnis: API.OperationMethod<
+  DeleteCnisRequest,
+  DeleteCnisResponse,
+  DeleteCnisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteCniRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<DeleteCniResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<DeleteCnisRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteCnisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteCni",
+  span: "DeleteCnis",
 }));
 
 export type DeleteInterconnectError = CloudflareOpError;
@@ -387,8 +394,8 @@ export const deleteInterconnect: API.OperationMethod<
   DeleteInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<DeleteInterconnectRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<DeleteInterconnectResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteInterconnectRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<DeleteInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -397,19 +404,23 @@ export const deleteInterconnect: API.OperationMethod<
   span: "DeleteInterconnect",
 }));
 
-export type GetCniError = CloudflareOpError;
+export type GetCnisError = CloudflareOpError;
 /** Get information about a CNI object Retrieves configuration details for a specific Cloud Network Interconnect (CNI), including connection status and parameters. */
-export const getCni: API.OperationMethod<GetCniRequest, NscCni, GetCniError, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(136, __c17, 0) as any as S.Schema<GetCniRequest>,
-    output: __S(18, __c2, 2) as any as S.Schema<NscCni>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetCni",
-  }));
+export const getCnis: API.OperationMethod<
+  GetCnisRequest,
+  CreateCnisResponse,
+  GetCnisError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(152, __c19, 0) as any as S.Schema<GetCnisRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<CreateCnisResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetCnis",
+}));
 
 export type GetInterconnectError = CloudflareOpError;
 /** Get information about an interconnect object Retrieves configuration and status details for a specific network interconnect. */
@@ -419,8 +430,8 @@ export const getInterconnect: API.OperationMethod<
   GetInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<GetInterconnectRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<GetInterconnectResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetInterconnectRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<GetInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -429,34 +440,88 @@ export const getInterconnect: API.OperationMethod<
   span: "GetInterconnect",
 }));
 
-export type GetSettingError = Forbidden | CloudflareOpError;
-/** Get the current settings for the active account Retrieves current settings configuration for the specified resource or service. */
-export const getSetting: API.OperationMethod<
-  GetSettingRequest,
-  NscSettings,
-  GetSettingError,
+export type GetInterconnectLoaError = CloudflareOpError;
+/** Generate the Letter of Authorization (LOA) for a given interconnect Downloads the Letter of Authorization (LOA) for a network interconnect, required for physical cross-connect provisioning. */
+export const getInterconnectLoa: API.OperationMethod<
+  GetInterconnectLoaRequest,
+  GetInterconnectLoaResponse,
+  GetInterconnectLoaError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<NscSettings>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetInterconnectLoaRequest>,
+  output: __S(136, __c17, 0) as any as S.Schema<GetInterconnectLoaResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInterconnectLoa",
+}));
+
+export type GetInterconnectLoaDefaultNameError = CloudflareOpError;
+/** Get the default customer name for LOA generation Retrieves the default customer name that will be used in the LOA if no name is provided to the `/accounts/{account_id}/cni/interconnects/{icon}/loa` endpoint. */
+export const getInterconnectLoaDefaultName: API.OperationMethod<
+  GetInterconnectLoaDefaultNameRequest,
+  GetInterconnectLoaDefaultNameResponse,
+  GetInterconnectLoaDefaultNameError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c22, 0) as any as S.Schema<GetInterconnectLoaDefaultNameRequest>,
+  output: __S(177, __c22, 1) as any as S.Schema<GetInterconnectLoaDefaultNameResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInterconnectLoaDefaultName",
+}));
+
+export type GetInterconnectStatusError = CloudflareOpError;
+/** Get the current status of an interconnect object Gets the current operational status of a network interconnect, including link state and traffic metrics. */
+export const getInterconnectStatus: API.OperationMethod<
+  GetInterconnectStatusRequest,
+  GetInterconnectStatusResponse,
+  GetInterconnectStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(184, __c23, 0) as any as S.Schema<GetInterconnectStatusRequest>,
+  output: __S(188, __c23, 4) as any as S.Schema<GetInterconnectStatusResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInterconnectStatus",
+}));
+
+export type GetSettingsError = Forbidden | CloudflareOpError;
+/** Get the current settings for the active account Retrieves current settings configuration for the specified resource or service. */
+export const getSettings: API.OperationMethod<
+  GetSettingsRequest,
+  GetSettingsResponse,
+  GetSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetSettingsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSetting",
+  span: "GetSettings",
 }));
 
 export type GetSlotError = CloudflareOpError;
 /** Get information about the specified slot Gets information about a specific infrastructure slot allocation. */
 export const getSlot: API.OperationMethod<
   GetSlotRequest,
-  NscSlotInfo,
+  GetSlotResponse,
   GetSlotError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetSlotRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<NscSlotInfo>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetSlotRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<GetSlotResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -465,34 +530,16 @@ export const getSlot: API.OperationMethod<
   span: "GetSlot",
 }));
 
-export type InterconnectsLoaDefaultNameError = CloudflareOpError;
-/** Get the default customer name for LOA generation Retrieves the default customer name that will be used in the LOA if no name is provided to the `/accounts/{account_id}/cni/interconnects/{icon}/loa` endpoint. */
-export const interconnectsLoaDefaultName: API.OperationMethod<
-  InterconnectsLoaDefaultNameRequest,
-  NscDefaultNameResponse,
-  InterconnectsLoaDefaultNameError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<InterconnectsLoaDefaultNameRequest>,
-  output: __S(185, __c23, 1) as any as S.Schema<NscDefaultNameResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "InterconnectsLoaDefaultName",
-}));
-
 export type ListCnisError = CloudflareOpError;
 /** List existing CNI objects Lists all Cloud Network Interconnects (CNIs) configured for the account, showing connection status and parameters. */
 export const listCnis: API.OperationMethod<
   ListCnisRequest,
-  NscCniList,
+  ListCnisResponse,
   ListCnisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<ListCnisRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<NscCniList>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListCnisRequest>,
+  output: __S(58, __c7, 2) as any as S.Schema<ListCnisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -505,12 +552,12 @@ export type ListInterconnectsError = CloudflareOpError;
 /** List existing interconnects Lists network interconnects of a single type configured for the account. The `type` query parameter selects the type to list; when omitted, only `direct` interconnects are returned. */
 export const listInterconnects: API.OperationMethod<
   ListInterconnectsRequest,
-  NscInterconnectList,
+  ListInterconnectsResponse,
   ListInterconnectsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<ListInterconnectsRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<NscInterconnectList>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListInterconnectsRequest>,
+  output: __S(66, __c8, 2) as any as S.Schema<ListInterconnectsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -523,12 +570,12 @@ export type ListSlotsError = CloudflareOpError;
 /** Retrieve a list of all slots matching the specified parameters Lists all available infrastructure slots for the account, showing allocation status and capacity. */
 export const listSlots: API.OperationMethod<
   ListSlotsRequest,
-  NscSlotList,
+  ListSlotsResponse,
   ListSlotsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<ListSlotsRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<NscSlotList>,
+  input: __S(72, __c9, 0) as any as S.Schema<ListSlotsRequest>,
+  output: __S(74, __c9, 2) as any as S.Schema<ListSlotsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -537,76 +584,40 @@ export const listSlots: API.OperationMethod<
   span: "ListSlots",
 }));
 
-export type LoaInterconnectError = CloudflareOpError;
-/** Generate the Letter of Authorization (LOA) for a given interconnect Downloads the Letter of Authorization (LOA) for a network interconnect, required for physical cross-connect provisioning. */
-export const loaInterconnect: API.OperationMethod<
-  LoaInterconnectRequest,
-  LoaInterconnectResponse,
-  LoaInterconnectError,
+export type UpdateCnisError = CloudflareOpError;
+/** Modify stored information about a CNI object Updates the configuration of an existing Cloud Network Interconnect (CNI), including connection parameters and routing settings. */
+export const updateCnis: API.OperationMethod<
+  UpdateCnisRequest,
+  CreateCnisResponse,
+  UpdateCnisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<LoaInterconnectRequest>,
-  output: __S(120, __c15, 0) as any as S.Schema<LoaInterconnectResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<UpdateCnisRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<CreateCnisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "LoaInterconnect",
+  span: "UpdateCnis",
 }));
 
-export type PutSettingError = Forbidden | CloudflareOpError;
+export type UpdateSettingsError = Forbidden | CloudflareOpError;
 /** Update the current settings for the active account Updates configuration settings for the specified resource or service. */
-export const putSetting: API.OperationMethod<
-  PutSettingRequest,
-  NscSettings,
-  PutSettingError,
+export const updateSettings: API.OperationMethod<
+  UpdateSettingsRequest,
+  GetSettingsResponse,
+  UpdateSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PutSettingRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<NscSettings>,
+  input: __S(88, __c11, 0) as any as S.Schema<UpdateSettingsRequest>,
+  output: __S(32, __c4, 0) as any as S.Schema<GetSettingsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutSetting",
-}));
-
-export type StatusInterconnectError = CloudflareOpError;
-/** Get the current status of an interconnect object Gets the current operational status of a network interconnect, including link state and traffic metrics. */
-export const statusInterconnect: API.OperationMethod<
-  StatusInterconnectRequest,
-  StatusInterconnectResponse,
-  StatusInterconnectError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<StatusInterconnectRequest>,
-  output: __S(68, __c8, 4) as any as S.Schema<StatusInterconnectResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "StatusInterconnect",
-}));
-
-export type UpdateCniError = CloudflareOpError;
-/** Modify stored information about a CNI object Updates the configuration of an existing Cloud Network Interconnect (CNI), including connection parameters and routing settings. */
-export const updateCni: API.OperationMethod<
-  UpdateCniRequest,
-  NscCni,
-  UpdateCniError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<UpdateCniRequest>,
-  output: __S(18, __c2, 2) as any as S.Schema<NscCni>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateCni",
+  span: "UpdateSettings",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -623,7 +634,7 @@ function __c0(j: number): any {
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/cni/cnis", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCniRequest" });
+      ).annotate({ identifier: "CreateCnisRequest" });
   }
 }
 function __c1(j: number): any {
@@ -641,7 +652,7 @@ function __c2(j: number): any {
           extraPrefixes: __S(8, __c1, 0).pipe(T.Body("extra_prefixes")),
           md5Key: S.optional(S.NullOr(S.String).pipe(T.Body("md5_key"))),
         }),
-      ).annotate({ identifier: "NscBgpControl" });
+      ).annotate({ identifier: "BgpControl" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -649,7 +660,7 @@ function __c2(j: number): any {
           description: S.String,
           mtu: S.Number,
         }),
-      ).annotate({ identifier: "NscMagicSettings" });
+      ).annotate({ identifier: "MagicSettings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -662,10 +673,63 @@ function __c2(j: number): any {
           magic: __S(17, __c2, 1),
           p2pIp: S.String.pipe(T.Body("p2p_ip")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NscCni" });
+      ).annotate({ identifier: "CreateCnisResponse" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/cni/settings", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSettingsRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          defaultAsn: S.Number.pipe(T.Body("default_asn")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSettingsResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          slot: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/cni/slots/{slot}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSlotRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account: S.optional(S.NullOr(S.String)),
+          ccrDeviceName: S.optional(S.NullOr(S.String).pipe(T.Body("ccr_device_name"))),
+          facility: __S(112, __c14, 0),
+          id: S.String,
+          occupied: S.Boolean,
+          site: S.String,
+          speed: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSlotResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -684,13 +748,13 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(25, __c3, 1),
+          items: __S(57, __c7, 1),
           next: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NscCniList" });
+      ).annotate({ identifier: "ListCnisResponse" });
   }
 }
-function __c4(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -707,17 +771,17 @@ function __c4(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListInterconnectsRequest" });
     case 1:
-      return S.Array(__S(98, __c12, 2));
+      return S.Array(__S(122, __c15, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(33, __c4, 1),
+          items: __S(65, __c8, 1),
           next: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NscInterconnectList" });
+      ).annotate({ identifier: "ListInterconnectsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -734,88 +798,17 @@ function __c5(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSlotsRequest" });
     case 1:
-      return S.Array(__S(176, __c22, 0));
+      return S.Array(__S(48, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(41, __c5, 1),
+          items: __S(73, __c9, 1),
           next: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NscSlotList" });
+      ).annotate({ identifier: "ListSlotsResponse" });
   }
 }
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          icon: S.String.pipe(T.Label()),
-          name: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cni/interconnects/{icon}/loa",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LoaInterconnectRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          defaultAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("default_asn"))),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/cni/settings", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutSettingRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          icon: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cni/interconnects/{icon}/status",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "StatusInterconnectRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          state: S.String,
-        }),
-      ).annotate({ identifier: "NscStatusInfoCase0" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          reason: S.optional(S.NullOr(S.String)),
-          state: S.String,
-        }),
-      ).annotate({ identifier: "NscStatusInfoCase1" });
-    case 3:
-      return S.Union([__S(65, __c8, 1), __S(66, __c8, 2), __S(66, __c8, 2), __S(65, __c8, 1)]);
-    case 4:
-      return S.suspend(() =>
-        __S(67, __c8, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "StatusInterconnectResponse" });
-  }
-}
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -833,10 +826,23 @@ function __c9(j: number): any {
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/cni/cnis/{cni}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateCniRequest" });
+      ).annotate({ identifier: "UpdateCnisRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          defaultAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("default_asn"))),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/cni/settings", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSettingsRequest" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -856,15 +862,26 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateInterconnectRequest" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(98, __c12, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(122, __c15, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateInterconnectResponse" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: __S(8, __c1, 0),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "FacilityInfo" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -872,13 +889,13 @@ function __c12(j: number): any {
           name: S.String,
           type: S.String,
           ccrDeviceName: S.optional(S.NullOr(S.String).pipe(T.Body("ccr_device_name"))),
-          facility: __S(104, __c13, 0),
+          facility: __S(112, __c14, 0),
           site: S.String,
           slotId: S.String.pipe(T.Body("slot_id")),
           speed: S.String,
           virtualPortReservationId: S.String.pipe(T.Body("virtual_port_reservation_id")),
         }),
-      ).annotate({ identifier: "NscInterconnectPhysicalBody" });
+      ).annotate({ identifier: "InterconnectPhysicalBody" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -888,23 +905,12 @@ function __c12(j: number): any {
           speed: S.optional(S.NullOr(S.String)),
           virtualPortReservationId: S.String.pipe(T.Body("virtual_port_reservation_id")),
         }),
-      ).annotate({ identifier: "NscInterconnectGcpPartnerBody" });
+      ).annotate({ identifier: "InterconnectGcpPartnerBody" });
     case 2:
-      return S.Union([__S(96, __c12, 0), __S(97, __c12, 1)]);
+      return S.Union([__S(120, __c15, 0), __S(121, __c15, 1)]);
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: __S(8, __c1, 0),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "NscFacilityInfo" });
-  }
-}
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -916,18 +922,18 @@ function __c14(j: number): any {
             T.Http({ method: "DELETE", uri: "/accounts/{account_id}/cni/cnis/{cni}", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteCniRequest" });
+      ).annotate({ identifier: "DeleteCnisRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DeleteCniResponse",
+        identifier: "DeleteCnisResponse",
       });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -946,7 +952,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteInterconnectRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -956,10 +962,10 @@ function __c17(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/cni/cnis/{cni}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCniRequest" });
+      ).annotate({ identifier: "GetCnisRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -978,60 +984,27 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetInterconnectRequest" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/cni/settings", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          defaultAsn: S.Number.pipe(T.Body("default_asn")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NscSettings" });
-  }
-}
 function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          slot: S.String.pipe(T.Label()),
+          icon: S.String.pipe(T.Label()),
+          name: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/cni/slots/{slot}", code: 200 }),
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cni/interconnects/{icon}/loa",
+              code: 200,
+            }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSlotRequest" });
+      ).annotate({ identifier: "GetInterconnectLoaRequest" });
   }
 }
 function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          account: S.optional(S.NullOr(S.String)),
-          ccrDeviceName: S.optional(S.NullOr(S.String).pipe(T.Body("ccr_device_name"))),
-          facility: __S(104, __c13, 0),
-          id: S.String,
-          occupied: S.Boolean,
-          site: S.String,
-          speed: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NscSlotInfo" });
-  }
-}
-function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1047,13 +1020,56 @@ function __c23(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InterconnectsLoaDefaultNameRequest" });
+      ).annotate({ identifier: "GetInterconnectLoaDefaultNameRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NscDefaultNameResponse" });
+      ).annotate({ identifier: "GetInterconnectLoaDefaultNameResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          icon: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cni/interconnects/{icon}/status",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInterconnectStatusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+        }),
+      ).annotate({ identifier: "StatusInfoPending" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          reason: S.optional(S.NullOr(S.String)),
+          state: S.String,
+        }),
+      ).annotate({ identifier: "StatusInfoDown" });
+    case 3:
+      return S.Union([
+        __S(185, __c23, 1),
+        __S(186, __c23, 2),
+        __S(186, __c23, 2),
+        __S(185, __c23, 1),
+      ]);
+    case 4:
+      return S.suspend(() =>
+        __S(187, __c23, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInterconnectStatusResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

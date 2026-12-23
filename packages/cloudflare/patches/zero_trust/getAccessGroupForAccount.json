@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessGroupsGetForAccount with distilled cloudflare/zero-trust getAccessGroupForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForAccount/input/target",
-      "value": "com.cloudflare.zero_trust#GetAccessGroupForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForAccount/output/target",
-      "value": "com.cloudflare.zero_trust#GetAccessGroupForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsGetAnAccessGroup/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessGroupNotFound"

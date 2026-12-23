@@ -45,13 +45,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsCreateRequestSourceMqEventSourceEmailSending"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsCreateResponseSourceMqEventSourceEmailSendingType",
       "value": {
         "type": "enum",
@@ -90,13 +83,6 @@
             }
           }
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsCreateResponseSourceMqEventSourceEmailSending"
       }
     },
     {
@@ -143,13 +129,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsDeleteResponseSourceMqEventSourceEmailSending"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsGetResponseSourceMqEventSourceEmailSendingType",
       "value": {
         "type": "enum",
@@ -192,13 +171,6 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsGetResponseSourceMqEventSourceEmailSending"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.cloudflare.queues#SubscriptionsListResultItemSourceMqEventSourceEmailSendingType",
       "value": {
         "type": "enum",
@@ -237,13 +209,6 @@
             }
           }
         }
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.queues#MqEventSource/members/MqEventSourceEmailSending",
-      "value": {
-        "target": "com.cloudflare.queues#SubscriptionsListResultItemSourceMqEventSourceEmailSending"
       }
     },
     {

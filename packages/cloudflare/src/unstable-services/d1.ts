@@ -61,21 +61,13 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface GetInsightsSettingsRequest {
-  /** Account identifier tag. */
-  accountId: string;
-}
-export interface GetInsightsSettingsResponse {
-  /** Whether D1 Insights uses AI on this account's query data. */
-  aiEnabled: boolean;
-}
 /** The usage metric to sort by, from highest to lowest. */
-export type InsightsDatabasesRequestOrderBy = "rows_read" | "rows_written" | "queries";
-export interface InsightsDatabasesRequest {
+export type GetInsightDatabasesRequestOrderBy = "rows_read" | "rows_written" | "queries";
+export interface GetInsightDatabasesRequest {
   /** Account identifier tag. */
   accountId: string;
   /** The usage metric to sort by, from highest to lowest. */
-  orderBy?: InsightsDatabasesRequestOrderBy | (string & {}) | undefined;
+  orderBy?: GetInsightDatabasesRequestOrderBy | (string & {}) | undefined;
   /** Only count usage from databases whose name contains this value, case-insensitive. Usage recorded before 2026-10-30 has no database name and is not matched. */
   databaseName?: string | undefined;
   /** If true, `database_name` must match the full database name, case-sensitive. */
@@ -87,7 +79,8 @@ export interface InsightsDatabasesRequest {
   /** Maximum number of databases to return. Results are not paginated, so only the top `limit` databases are returned. */
   limit?: number | undefined;
 }
-export interface D1InsightsDatabaseUsage {
+export interface InsightsDatabaseUsage {
+  /** D1 database identifier (UUID). */
   databaseId?: string | null | undefined;
   /** The database name recorded with its usage in the window. Null when no usage in the window recorded a name, for example usage before 2026-10-30. */
   databaseName?: string | null | undefined;
@@ -98,15 +91,15 @@ export interface D1InsightsDatabaseUsage {
   /** Number of rows written in the window. */
   rowsWritten?: number | null | undefined;
 }
-export type InsightsDatabasesResponseBodyList = Array<D1InsightsDatabaseUsage>;
-export type InsightsDatabasesResponse = InsightsDatabasesResponseBodyList;
+export type GetInsightDatabasesResponseResult = Array<InsightsDatabaseUsage>;
+export type GetInsightDatabasesResponse = GetInsightDatabasesResponseResult;
 /** The usage metric to sort by, from highest to lowest. `duration` sorts by `total_duration_ms`. */
-export type InsightsQueriesRequestOrderBy = "rows_read" | "duration" | "executions";
-export interface InsightsQueriesRequest {
+export type GetInsightQueriesRequestOrderBy = "rows_read" | "duration" | "executions";
+export interface GetInsightQueriesRequest {
   /** Account identifier tag. */
   accountId: string;
   /** The usage metric to sort by, from highest to lowest. `duration` sorts by `total_duration_ms`. */
-  orderBy?: InsightsQueriesRequestOrderBy | (string & {}) | undefined;
+  orderBy?: GetInsightQueriesRequestOrderBy | (string & {}) | undefined;
   /** Only return queries for this database. Defaults to all databases in the account. A database with no usage in the window, or that is not in the account, returns an empty list. */
   databaseId?: string | undefined;
   /** Start of the window (inclusive), in RFC 3339 format. Defaults to 24 hours before `until`. Must be before `until`, and at most 90 days ago. The window from `since` to `until` must be at most 7 days. */
@@ -116,9 +109,10 @@ export interface InsightsQueriesRequest {
   /** Maximum number of queries to return. Results are not paginated, so only the top `limit` queries are returned. */
   limit?: number | undefined;
 }
-export interface D1InsightsQueryUsage {
+export interface InsightsQueryUsage {
   /** Average execution time, in milliseconds: `total_duration_ms` / `executions`. */
   avgDurationMs?: number | null | undefined;
+  /** D1 database identifier (UUID). */
   databaseId?: string | null | undefined;
   /** Estimated number of times the statement ran in the window. */
   executions?: number | null | undefined;
@@ -133,20 +127,20 @@ export interface D1InsightsQueryUsage {
   /** Estimated total execution time in the window, in milliseconds. */
   totalDurationMs?: number | null | undefined;
 }
-export type InsightsQueriesResponseBodyList = Array<D1InsightsQueryUsage>;
-export type InsightsQueriesResponse = InsightsQueriesResponseBodyList;
-export type InsightsRecommendationsRequestDatabaseIdList = Array<string>;
-export interface InsightsRecommendationsRequest {
+export type GetInsightQueriesResponseResult = Array<InsightsQueryUsage>;
+export type GetInsightQueriesResponse = GetInsightQueriesResponseResult;
+export type GetInsightRecommendationsRequestDatabaseId = Array<string>;
+export interface GetInsightRecommendationsRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Only return recommendations for these databases, at most 50. Pass a comma-separated list or repeat the parameter. Defaults to all databases in the account. A database that is not in the account returns no recommendations. */
-  databaseId?: InsightsRecommendationsRequestDatabaseIdList | undefined;
+  databaseId?: GetInsightRecommendationsRequestDatabaseId | undefined;
   /** Maximum number of recommendations to return in a page. */
   limit?: number | undefined;
   /** `result_info.next_cursor` from the previous page. Pass the same `database_id` values as that request, or the request will fail. */
   cursor?: string | undefined;
 }
-export interface D1InsightsRecommendationImpactedQueriesItemMetrics {
+export interface InsightsRecommendationImpactedQueryMetrics {
   /** Estimated number of times the query ran in `query_window`. */
   executionCount: number;
   /** 95th percentile execution time in `query_window`, in milliseconds. */
@@ -156,37 +150,36 @@ export interface D1InsightsRecommendationImpactedQueriesItemMetrics {
   /** Estimated number of rows the query wrote in `query_window`. */
   totalRowsWritten: number;
 }
-export interface D1InsightsRecommendationImpactedQueriesItem {
-  metrics: D1InsightsRecommendationImpactedQueriesItemMetrics;
+export interface InsightsRecommendationImpactedQuery {
+  metrics: InsightsRecommendationImpactedQueryMetrics;
   /** The SQL statement text, as sent to the database. */
   query: string;
 }
 /** The queries the change is expected to speed up, with their usage in `query_window`. */
-export type D1InsightsRecommendationImpactedQueriesList =
-  Array<D1InsightsRecommendationImpactedQueriesItem>;
+export type InsightsRecommendationImpactedQueries = Array<InsightsRecommendationImpactedQuery>;
 /** `high` when the impacted queries spend a large amount of time scanning rows they do not return. */
-export type D1InsightsRecommendationPriority = "high" | "low";
+export type InsightsRecommendationPriority = "high" | "low";
 /** The window of query usage the recommendation is based on, in UTC. `from` is inclusive, `to` is exclusive. */
-export interface D1InsightsRecommendationQueryWindow {
+export interface InsightsRecommendationQueryWindow {
   /** Start of the window (inclusive). */
   from: string;
   /** End of the window (exclusive). */
   to: string;
 }
 /** The kind of change. Always `index_creation`. */
-export type D1InsightsRecommendationSuggestionsItemKind = "index_creation";
-export interface D1InsightsRecommendationSuggestionsItem {
+export type InsightsRecommendationSuggestionKind = "index_creation";
+export interface InsightsRecommendationSuggestion {
   /** The kind of change. Always `index_creation`. */
-  kind: D1InsightsRecommendationSuggestionsItemKind;
+  kind: InsightsRecommendationSuggestionKind;
   /** The statement to run, for example in a migration. D1 checks that it parses as one `CREATE INDEX` statement. It does not check it against the database schema or run it. */
   sql: string;
 }
 /** The changes to make. */
-export type D1InsightsRecommendationSuggestionsList =
-  Array<D1InsightsRecommendationSuggestionsItem>;
+export type InsightsRecommendationSuggestions = Array<InsightsRecommendationSuggestion>;
 /** The kind of recommendation. */
-export type D1InsightsRecommendationType = "index_suggestion";
-export interface D1InsightsRecommendation {
+export type InsightsRecommendationType = "index_suggestion";
+export interface InsightsRecommendation {
+  /** D1 database identifier (UUID). */
   databaseId: string;
   /** The current name of the database. */
   databaseName: string;
@@ -195,162 +188,141 @@ export interface D1InsightsRecommendation {
   /** Recommendation identifier. */
   id: string;
   /** The queries the change is expected to speed up, with their usage in `query_window`. */
-  impactedQueries: D1InsightsRecommendationImpactedQueriesList;
+  impactedQueries: InsightsRecommendationImpactedQueries;
   /** `high` when the impacted queries spend a large amount of time scanning rows they do not return. */
-  priority: D1InsightsRecommendationPriority;
+  priority: InsightsRecommendationPriority;
   /** The window of query usage the recommendation is based on, in UTC. `from` is inclusive, `to` is exclusive. */
-  queryWindow: D1InsightsRecommendationQueryWindow;
+  queryWindow: InsightsRecommendationQueryWindow;
   /** Why the change is recommended. */
   reasoning: string;
   /** The changes to make. */
-  suggestions: D1InsightsRecommendationSuggestionsList;
+  suggestions: InsightsRecommendationSuggestions;
   /** A short description of the recommended change. */
   summary: string;
   /** The kind of recommendation. */
-  type: D1InsightsRecommendationType;
+  type: InsightsRecommendationType;
 }
 /** Recommendations, from highest to lowest estimated impact. Empty when there are none or `ai_enabled` is false. */
-export type InsightsRecommendationsResponseRecommendationsItemsList =
-  Array<D1InsightsRecommendation>;
+export type GetInsightRecommendationsResponseRecommendationsItems = Array<InsightsRecommendation>;
 /** The recommendations in this page. */
-export interface InsightsRecommendationsResponseRecommendations {
+export interface GetInsightRecommendationsResponseRecommendations {
   /** Recommendations, from highest to lowest estimated impact. Empty when there are none or `ai_enabled` is false. */
-  items?: InsightsRecommendationsResponseRecommendationsItemsList | null | undefined;
+  items?: GetInsightRecommendationsResponseRecommendationsItems | null | undefined;
 }
-export interface InsightsRecommendationsResponse {
+export interface GetInsightRecommendationsResponse {
   /** The recommendations in this page. */
-  recommendations?: InsightsRecommendationsResponseRecommendations | null | undefined;
+  recommendations?: GetInsightRecommendationsResponseRecommendations | null | undefined;
 }
-export interface UpdateInsightsSettingsRequest {
+export interface GetInsightSettingsRequest {
+  /** Account identifier tag. */
+  accountId: string;
+}
+export interface GetInsightSettingsResponse {
+  /** Whether D1 Insights uses AI on this account's query data. */
+  aiEnabled: boolean;
+}
+export interface UpdateInsightSettingsRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Whether D1 Insights uses AI on this account's query data. */
   aiEnabled: boolean;
 }
-export interface UpdateInsightsSettingsResponse {
+export interface UpdateInsightSettingsResponse {
   /** Whether D1 Insights uses AI on this account's query data. */
   aiEnabled: boolean;
 }
-export type GetInsightsSettingsError = CloudflareOpError;
-/** Get D1 Insights Settings Get whether D1 Insights uses AI on this account's query data. While `ai_enabled` is true, D1 sends the account's query statements, query usage and database schemas to Workers AI to generate index recommendations, and `GET /accounts/{account_id}/d1/insights/recommendations` returns them. Until the account changes the setting with `PUT`, the default depends on the account's plan. Requires the Account Settings Read permission. */
-export const getInsightsSettings: API.OperationMethod<
-  GetInsightsSettingsRequest,
-  GetInsightsSettingsResponse,
-  GetInsightsSettingsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetInsightsSettingsRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetInsightsSettingsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetInsightsSettings",
-}));
-
-export type InsightsDatabasesError = CloudflareOpError;
+export type GetInsightDatabasesError = CloudflareOpError;
 /** List D1 Databases by Usage List the databases in your account with the highest usage in a time window, sorted by `order_by` from highest to lowest. Totals are computed from the same data as D1 billing and the GraphQL Analytics API. They include every batch in the window: queries, imports and exports, successful and failed. Totals from other insights endpoints that read per-statement data can be lower than these numbers. Deleted databases are included if they had usage in the window. Databases with no usage in the window are not included. Usage is available a few minutes after a batch completes. For more complex filtering, or other metrics, groupings or time windows, run your own SQL on the `events.d1Queries` dataset with `cf sql query`. For examples, see https://developers.cloudflare.com/d1/observability/find-expensive-queries/ */
-export const insightsDatabases: API.OperationMethod<
-  InsightsDatabasesRequest,
-  InsightsDatabasesResponse,
-  InsightsDatabasesError,
+export const getInsightDatabases: API.OperationMethod<
+  GetInsightDatabasesRequest,
+  GetInsightDatabasesResponse,
+  GetInsightDatabasesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<InsightsDatabasesRequest>,
-  output: __S(35, __c2, 3) as any as S.Schema<InsightsDatabasesResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetInsightDatabasesRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<GetInsightDatabasesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "InsightsDatabases",
+  span: "GetInsightDatabases",
 }));
 
-export type InsightsQueriesError = CloudflareOpError;
+export type GetInsightQueriesError = CloudflareOpError;
 /** List Top D1 Queries List the SQL statements with the highest usage in a time window, across all databases in your account or for one database, sorted by `order_by` from highest to lowest. Each item is one query text in one database. The same text run in two databases is two items. Values are estimates computed from sampled per-statement data. They include statements that failed with a SQL error, and deleted databases. They do not include imports and exports, so they can be lower than the totals from `GET /accounts/{account_id}/d1/insights/databases`, billing, and the GraphQL Analytics API. Usage is available a few minutes after a query completes. For more complex filtering, or other metrics, groupings or time windows, run your own SQL on the `events.d1Queries` dataset with `cf sql query`. For examples, see https://developers.cloudflare.com/d1/observability/find-expensive-queries/ */
-export const insightsQueries: API.OperationMethod<
-  InsightsQueriesRequest,
-  InsightsQueriesResponse,
-  InsightsQueriesError,
+export const getInsightQueries: API.OperationMethod<
+  GetInsightQueriesRequest,
+  GetInsightQueriesResponse,
+  GetInsightQueriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<InsightsQueriesRequest>,
-  output: __S(51, __c3, 3) as any as S.Schema<InsightsQueriesResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetInsightQueriesRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<GetInsightQueriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "InsightsQueries",
+  span: "GetInsightQueries",
 }));
 
-export type InsightsRecommendationsError = CloudflareOpError;
+export type GetInsightRecommendationsError = CloudflareOpError;
 /** List D1 Index Recommendations List index recommendations for the databases in your account, or for the databases in `database_id`, from highest to lowest estimated impact. D1 generates recommendations in the background from recent query usage. Each run replaces the recommendations of the databases it analyzed. Recommendations that are not refreshed expire after 7 days. Not every database has recommendations. Recommendations are only generated and returned while `ai_enabled` is true in the account's D1 Insights settings. When it is false, the response is an empty list. To check or change the setting, use `GET` or `PUT /accounts/{account_id}/d1/insights/settings`. */
-export const insightsRecommendations: API.OperationMethod<
-  InsightsRecommendationsRequest,
-  InsightsRecommendationsResponse,
-  InsightsRecommendationsError,
+export const getInsightRecommendations: API.OperationMethod<
+  GetInsightRecommendationsRequest,
+  GetInsightRecommendationsResponse,
+  GetInsightRecommendationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(65, __c4, 1) as any as S.Schema<InsightsRecommendationsRequest>,
-  output: __S(75, __c4, 11) as any as S.Schema<InsightsRecommendationsResponse>,
+  input: __S(33, __c2, 1) as any as S.Schema<GetInsightRecommendationsRequest>,
+  output: __S(43, __c2, 11) as any as S.Schema<GetInsightRecommendationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "InsightsRecommendations",
+  span: "GetInsightRecommendations",
 }));
 
-export type UpdateInsightsSettingsError = CloudflareOpError;
-/** Update D1 Insights Settings Turn AI use for D1 Insights on or off for every database in this account. When you turn it off, D1 stops generating index recommendations for the account and `GET /accounts/{account_id}/d1/insights/recommendations` returns an empty list. Existing recommendations are not deleted. They expire 7 days after they were generated, so any that have not expired are returned again if you turn it back on. Requires the Account Settings Write permission. */
-export const updateInsightsSettings: API.OperationMethod<
-  UpdateInsightsSettingsRequest,
-  UpdateInsightsSettingsResponse,
-  UpdateInsightsSettingsError,
+export type GetInsightSettingsError = CloudflareOpError;
+/** Get D1 Insights Settings Get whether D1 Insights uses AI on this account's query data. While `ai_enabled` is true, D1 sends the account's query statements, query usage and database schemas to Workers AI to generate index recommendations, and `GET /accounts/{account_id}/d1/insights/recommendations` returns them. Until the account changes the setting with `PUT`, the default depends on the account's plan. Requires the Account Settings Read permission. */
+export const getInsightSettings: API.OperationMethod<
+  GetInsightSettingsRequest,
+  GetInsightSettingsResponse,
+  GetInsightSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<UpdateInsightsSettingsRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<UpdateInsightsSettingsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetInsightSettingsRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<GetInsightSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateInsightsSettings",
+  span: "GetInsightSettings",
+}));
+
+export type UpdateInsightSettingsError = CloudflareOpError;
+/** Update D1 Insights Settings Turn AI use for D1 Insights on or off for every database in this account. When you turn it off, D1 stops generating index recommendations for the account and `GET /accounts/{account_id}/d1/insights/recommendations` returns an empty list. Existing recommendations are not deleted. They expire 7 days after they were generated, so any that have not expired are returned again if you turn it back on. Requires the Account Settings Write permission. */
+export const updateInsightSettings: API.OperationMethod<
+  UpdateInsightSettingsRequest,
+  UpdateInsightSettingsResponse,
+  UpdateInsightSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<UpdateInsightSettingsRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<UpdateInsightSettingsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateInsightSettings",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/d1/insights/settings",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetInsightsSettingsRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          aiEnabled: S.Boolean.pipe(T.Body("ai_enabled")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetInsightsSettingsResponse" });
-  }
-}
-function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -371,7 +343,7 @@ function __c2(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InsightsDatabasesRequest" });
+      ).annotate({ identifier: "GetInsightDatabasesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -381,16 +353,16 @@ function __c2(j: number): any {
           rowsRead: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_read"))),
           rowsWritten: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_written"))),
         }),
-      ).annotate({ identifier: "D1InsightsDatabaseUsage" });
+      ).annotate({ identifier: "InsightsDatabaseUsage" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(1, __c0, 1));
     case 3:
       return S.suspend(() =>
-        __S(34, __c2, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InsightsDatabasesResponse" });
+        __S(2, __c0, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInsightDatabasesResponse" });
   }
 }
-function __c3(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -406,7 +378,7 @@ function __c3(j: number): any {
             T.Http({ method: "GET", uri: "/accounts/{account_id}/d1/insights/queries", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InsightsQueriesRequest" });
+      ).annotate({ identifier: "GetInsightQueriesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -419,16 +391,16 @@ function __c3(j: number): any {
           rowsWritten: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_written"))),
           totalDurationMs: S.optional(S.NullOr(S.Number).pipe(T.Body("total_duration_ms"))),
         }),
-      ).annotate({ identifier: "D1InsightsQueryUsage" });
+      ).annotate({ identifier: "InsightsQueryUsage" });
     case 2:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(17, __c1, 1));
     case 3:
       return S.suspend(() =>
-        __S(50, __c3, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InsightsQueriesResponse" });
+        __S(18, __c1, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInsightQueriesResponse" });
   }
 }
-function __c4(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -436,7 +408,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          databaseId: S.optional(__S(64, __c4, 0).pipe(T.Query("database_id"))),
+          databaseId: S.optional(__S(32, __c2, 0).pipe(T.Query("database_id"), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         })
@@ -448,7 +420,7 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InsightsRecommendationsRequest" });
+      ).annotate({ identifier: "GetInsightRecommendationsRequest" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -457,32 +429,32 @@ function __c4(j: number): any {
           totalRowsRead: S.Number.pipe(T.Body("total_rows_read")),
           totalRowsWritten: S.Number.pipe(T.Body("total_rows_written")),
         }),
-      ).annotate({ identifier: "D1InsightsRecommendationImpactedQueriesItemMetrics" });
+      ).annotate({ identifier: "InsightsRecommendationImpactedQueryMetrics" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          metrics: __S(66, __c4, 2),
+          metrics: __S(34, __c2, 2),
           query: S.String,
         }),
-      ).annotate({ identifier: "D1InsightsRecommendationImpactedQueriesItem" });
+      ).annotate({ identifier: "InsightsRecommendationImpactedQuery" });
     case 4:
-      return S.Array(__S(67, __c4, 3));
+      return S.Array(__S(35, __c2, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           from: S.String,
           to: S.String,
         }),
-      ).annotate({ identifier: "D1InsightsRecommendationQueryWindow" });
+      ).annotate({ identifier: "InsightsRecommendationQueryWindow" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           kind: S.String,
           sql: S.String,
         }),
-      ).annotate({ identifier: "D1InsightsRecommendationSuggestionsItem" });
+      ).annotate({ identifier: "InsightsRecommendationSuggestion" });
     case 7:
-      return S.Array(__S(70, __c4, 6));
+      return S.Array(__S(38, __c2, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -490,29 +462,57 @@ function __c4(j: number): any {
           databaseName: S.String.pipe(T.Body("database_name")),
           generatedAt: S.String.pipe(T.Body("generated_at")),
           id: S.String,
-          impactedQueries: __S(68, __c4, 4).pipe(T.Body("impacted_queries")),
+          impactedQueries: __S(36, __c2, 4).pipe(T.Body("impacted_queries")),
           priority: S.String,
-          queryWindow: __S(69, __c4, 5).pipe(T.Body("query_window")),
+          queryWindow: __S(37, __c2, 5).pipe(T.Body("query_window")),
           reasoning: S.String,
-          suggestions: __S(71, __c4, 7),
+          suggestions: __S(39, __c2, 7),
           summary: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "D1InsightsRecommendation" });
+      ).annotate({ identifier: "InsightsRecommendation" });
     case 9:
-      return S.Array(__S(72, __c4, 8));
+      return S.Array(__S(40, __c2, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(S.NullOr(__S(73, __c4, 9))),
+          items: S.optional(S.NullOr(__S(41, __c2, 9))),
         }),
-      ).annotate({ identifier: "InsightsRecommendationsResponseRecommendations" });
+      ).annotate({ identifier: "GetInsightRecommendationsResponseRecommendations" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          recommendations: S.optional(S.NullOr(__S(74, __c4, 10))),
+          recommendations: S.optional(S.NullOr(__S(42, __c2, 10))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "InsightsRecommendationsResponse" });
+      ).annotate({ identifier: "GetInsightRecommendationsResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/d1/insights/settings",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInsightSettingsRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          aiEnabled: S.Boolean.pipe(T.Body("ai_enabled")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetInsightSettingsResponse" });
   }
 }
 function __c5(j: number): any {
@@ -531,7 +531,7 @@ function __c5(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateInsightsSettingsRequest" });
+      ).annotate({ identifier: "UpdateInsightSettingsRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

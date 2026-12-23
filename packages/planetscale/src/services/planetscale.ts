@@ -8,6 +8,8 @@ import { PlanetScaleServiceErrors } from "../errors.ts";
 import { paginatePageNumber } from "../pagination.ts";
 import {
   PlanetScaleProtocol,
+  PlanetScalePublicProtocol,
+  type PlanetScalePublicOpContext,
   type PlanetScaleOpError,
   type PlanetScaleOpContext,
 } from "../protocol.ts";
@@ -99,6 +101,130 @@ export class UnprocessableEntity
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** The IDs of the suggestions to apply */
+export type AcceptInsightsAgentSuggestionsRequestIdsList = Array<string>;
+export interface AcceptInsightsAgentSuggestionsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The branch tuning run number from `list_insights_agent_runs`. Example: `12`. */
+  number: number;
+  /** The IDs of the suggestions to apply */
+  ids: AcceptInsightsAgentSuggestionsRequestIdsList;
+}
+/** What the suggestion changes */
+export type InsightsAgentSuggestionKind = "cluster_size" | "replicas" | "parameter";
+/** The kind of target */
+export type InsightsAgentSuggestionTargetType = "cluster" | "keyspace" | "shard" | "vtgate";
+/** The cluster, keyspace, shard, or VTGates the suggestion changes */
+export interface InsightsAgentSuggestionTarget {
+  /** The kind of target */
+  type: InsightsAgentSuggestionTargetType;
+  /** The keyspace name, for keyspace and shard targets */
+  name: string | null;
+  /** The shard name, for shard targets */
+  shard: string | null;
+}
+/** The parameter's namespace and name, for parameter suggestions */
+export interface InsightsAgentSuggestionParameter {
+  /** The parameter namespace */
+  namespace: string;
+  /** The parameter name */
+  name: string;
+}
+/** The current cluster size, for cluster size suggestions */
+export interface InsightsAgentSuggestionCurrentCluster {
+  /** The cluster size's display name */
+  display_name: string;
+  /** Where the cluster size sorts among sizes, smallest first */
+  sort_order: number;
+  /** Whether the cluster size uses PlanetScale Metal storage */
+  metal: boolean;
+}
+/** The suggested cluster size, for cluster size suggestions */
+export type InsightsAgentSuggestionProposedCluster = InsightsAgentSuggestionCurrentCluster;
+/** How the metric was aggregated */
+export type InsightsAgentSuggestionEvidenceItemStatistic =
+  | "avg"
+  | "p50"
+  | "p95"
+  | "max"
+  | "count"
+  | "total";
+export interface InsightsAgentSuggestionEvidenceItem {
+  /** The measured metric */
+  metric: string;
+  /** How the metric was aggregated */
+  statistic: InsightsAgentSuggestionEvidenceItemStatistic;
+  /** The measured value */
+  value: number;
+  /** The value's unit */
+  unit: string;
+}
+/** The measurements behind the suggestion */
+export type InsightsAgentSuggestionEvidenceList = Array<InsightsAgentSuggestionEvidenceItem>;
+/** The agent's estimate of the change's risk */
+export type InsightsAgentSuggestionRisk = "low" | "medium" | "high";
+/** The suggestion state */
+export type InsightsAgentSuggestionState =
+  | "open"
+  | "queued"
+  | "applying"
+  | "applied"
+  | "dismissed"
+  | "expired"
+  | "superseded"
+  | "failed"
+  | "skipped";
+export interface InsightsAgentSuggestion {
+  /** The ID of the suggestion */
+  id: string;
+  /** What the suggestion changes */
+  kind: InsightsAgentSuggestionKind;
+  /** The cluster, keyspace, shard, or VTGates the suggestion changes */
+  target: InsightsAgentSuggestionTarget;
+  /** The parameter's namespace and name, for parameter suggestions */
+  parameter: InsightsAgentSuggestionParameter | null;
+  /** The value the suggestion was made against */
+  current_value: string | null;
+  /** The suggested value. A cluster size name, a replica count, or a parameter value. */
+  proposed_value: string;
+  /** The current cluster size, for cluster size suggestions */
+  current_cluster: InsightsAgentSuggestionCurrentCluster | null;
+  /** The suggested cluster size, for cluster size suggestions */
+  proposed_cluster: InsightsAgentSuggestionCurrentCluster | null;
+  /** Why the agent suggests the change */
+  rationale: string;
+  /** The rationale rendered as sanitized HTML */
+  html_rationale: string;
+  /** The measurements behind the suggestion */
+  evidence: InsightsAgentSuggestionEvidenceList;
+  /** The agent's estimate of the change's risk */
+  risk: InsightsAgentSuggestionRisk;
+  /** Whether applying the suggestion restarts the database or fails it over, interrupting open connections */
+  restart_required: boolean;
+  /** The estimated change in monthly cost, in cents */
+  monthly_cost_delta_cents: number | null;
+  /** The suggestion state */
+  state: InsightsAgentSuggestionState;
+  /** When the suggestion can no longer be accepted */
+  expires_at: string;
+  /** Why the suggestion was skipped or could not be applied */
+  error: string | null;
+  /** Why the suggestion can't be applied yet, such as a resize of its keyspace, shard, or cluster in progress */
+  blocked_reason: string | null;
+  /** The number of the newer branch tuning run on the same branch that superseded the suggestion */
+  superseded_by_run_number: number | null;
+  /** When the suggestion was created */
+  created_at: string;
+  /** When the suggestion was last updated */
+  updated_at: string;
+}
+export type AcceptInsightsAgentSuggestionsResponseBodyList = Array<InsightsAgentSuggestion>;
+export type AcceptInsightsAgentSuggestionsResponse = AcceptInsightsAgentSuggestionsResponseBodyList;
 export interface AddOrganizationTeamMemberRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -107,6 +233,7 @@ export interface AddOrganizationTeamMemberRequest {
   /** The ID of the organization member to add to the team */
   user_id: string;
 }
+/** The default organization for the user. */
 export interface OrganizationTeamMembershipUserDefaultOrganization {
   /** The ID for the resource */
   id: string;
@@ -119,6 +246,7 @@ export interface OrganizationTeamMembershipUserDefaultOrganization {
   /** When the resource was deleted, if deleted */
   deleted_at: string | null;
 }
+/** The user who is a member of the team */
 export interface OrganizationTeamMembershipUser {
   /** The ID of the user */
   id: string;
@@ -136,6 +264,7 @@ export interface OrganizationTeamMembershipUser {
   updated_at: string;
   /** Whether or not the user has configured two factor authentication */
   two_factor_auth_configured: boolean;
+  /** The default organization for the user. */
   default_organization?: OrganizationTeamMembershipUserDefaultOrganization | null | undefined;
   /** Whether or not the user is managed by SSO. */
   sso?: boolean | null | undefined;
@@ -146,6 +275,7 @@ export interface OrganizationTeamMembershipUser {
   /** Whether or not the user is verified by email. */
   email_verified?: boolean | null | undefined;
 }
+/** The actor who added the member to the team */
 export interface OrganizationTeamMembershipActor {
   /** The ID of the actor */
   id: string;
@@ -160,17 +290,21 @@ export interface OrganizationTeamMembershipPasswordsItem {
   /** The display name for the password */
   name: string;
 }
+/** IDs and display names of passwords this member created on databases assigned to the team. */
 export type OrganizationTeamMembershipPasswordsList =
   Array<OrganizationTeamMembershipPasswordsItem>;
 export interface OrganizationTeamMembership {
   /** The ID of the team membership */
   id: string;
+  /** The user who is a member of the team */
   user: OrganizationTeamMembershipUser;
+  /** The actor who added the member to the team */
   actor: OrganizationTeamMembershipActor;
   /** When the membership was created */
   created_at: string;
   /** When the membership was last updated */
   updated_at: string;
+  /** IDs and display names of passwords this member created on databases assigned to the team. */
   passwords: OrganizationTeamMembershipPasswordsList;
 }
 export type ServiceTokenAccessNames = Array<string>;
@@ -215,13 +349,15 @@ export interface AssignShardConfigurationProfileShardsRequest {
   /** The IDs of the shards to assign */
   shard_ids: AssignShardConfigurationProfileShardsRequestShardIdsList;
 }
+/** The outcome of assigning the shard to the configuration profile */
+export type NekiShardAssignmentStatus = "assigned" | "unchanged" | "failed";
 /** The assignment error */
 export type NekiShardAssignmentErrorMap = { [key: string]: unknown | undefined };
 export interface NekiShardAssignment {
   /** The public ID of the shard */
   id: string;
-  /** One of assigned, unchanged, or failed */
-  status: string;
+  /** The outcome of assigning the shard to the configuration profile */
+  status: NekiShardAssignmentStatus;
   /** The assignment error */
   error?: NekiShardAssignmentErrorMap | null | undefined;
 }
@@ -318,8 +454,11 @@ export interface CancelDeployRequestRequest {
   /** The number of the deploy request */
   number: number;
 }
+/** The actor who created the deploy request */
 export type DatabaseDeployRequestActor = OrganizationTeamMembershipActor;
+/** The actor who closed the deploy request. Excluded from the slim view. */
 export type DatabaseDeployRequestClosedBy = OrganizationTeamMembershipActor;
+/** The actor who deleted the deploy request branch. Excluded from the slim view. */
 export type DatabaseDeployRequestBranchDeletedBy = OrganizationTeamMembershipActor;
 /** Whether the deploy request is open or closed */
 export type DatabaseDeployRequestState = "open" | "closed";
@@ -433,6 +572,7 @@ export interface DatabaseDeployRequestDeploymentDeployOperationsItem {
   /** The table the failed lock wait was for. Null when the failure was not a lock wait timeout */
   locked_table: string | null;
 }
+/** The schema operations the deployment will perform */
 export type DatabaseDeployRequestDeploymentDeployOperationsList =
   Array<DatabaseDeployRequestDeploymentDeployOperationsItem>;
 /** The phase that failed waiting on a table lock: copy_start, cut_over or foreign_key_shadow. Null when the failure was not a lock wait timeout */
@@ -452,6 +592,7 @@ export interface DatabaseDeployRequestDeploymentDeployOperationSummariesItemDepl
   /** The table the failed lock wait was for. Null when the failure was not a lock wait timeout */
   locked_table: string | null;
 }
+/** Deploy errors for the deploy operation summary */
 export type DatabaseDeployRequestDeploymentDeployOperationSummariesItemDeployErrorsList =
   Array<DatabaseDeployRequestDeploymentDeployOperationSummariesItemDeployErrorsItem>;
 /** The state of the deploy operation summary */
@@ -487,6 +628,7 @@ export interface DatabaseDeployRequestDeploymentDeployOperationSummariesItemOper
   /** The estimated seconds until completion for the deploy operation */
   eta_seconds: number | null;
 }
+/** The individual deploy operations that make up this summary */
 export type DatabaseDeployRequestDeploymentDeployOperationSummariesItemOperationsList =
   Array<DatabaseDeployRequestDeploymentDeployOperationSummariesItemOperationsItem>;
 export interface DatabaseDeployRequestDeploymentDeployOperationSummariesItem {
@@ -494,6 +636,7 @@ export interface DatabaseDeployRequestDeploymentDeployOperationSummariesItem {
   id: string;
   /** When the deploy operation summary was created */
   created_at: string;
+  /** Deploy errors for the deploy operation summary */
   deploy_errors: DatabaseDeployRequestDeploymentDeployOperationSummariesItemDeployErrorsList;
   /** The DDL statement for the deploy operation summary */
   ddl_statement: string;
@@ -527,8 +670,10 @@ export interface DatabaseDeployRequestDeploymentDeployOperationSummariesItem {
   table_recently_used: boolean;
   /** Whether or not the keyspace modified by the deploy operation summary is sharded */
   sharded: boolean;
+  /** The individual deploy operations that make up this summary */
   operations: DatabaseDeployRequestDeploymentDeployOperationSummariesItemOperationsList;
 }
+/** The summary of schema operations the deployment will perform */
 export type DatabaseDeployRequestDeploymentDeployOperationSummariesList =
   Array<DatabaseDeployRequestDeploymentDeployOperationSummariesItem>;
 export type DatabaseDeployRequestDeploymentLintErrorsItemMap = {
@@ -557,9 +702,13 @@ export type DatabaseDeployRequestDeploymentThrottlerConfigurationsMap = {
 export type DatabaseDeployRequestDeploymentDeploymentRevertRequestMap = {
   [key: string]: unknown | undefined;
 };
+/** The actor that initiated the deployment. */
 export type DatabaseDeployRequestDeploymentActor = OrganizationTeamMembershipActor;
+/** The actor that initiated the cutover for the deployment. */
 export type DatabaseDeployRequestDeploymentCutoverActor = OrganizationTeamMembershipActor;
+/** The actor that cancelled the deployment. */
 export type DatabaseDeployRequestDeploymentCancelledActor = OrganizationTeamMembershipActor;
+/** The deployment for the deploy request */
 export interface DatabaseDeployRequestDeployment {
   /** The ID of the deployment */
   id: string;
@@ -605,7 +754,9 @@ export interface DatabaseDeployRequestDeployment {
   deployable: boolean;
   /** The deployments ahead of this one in the queue */
   preceding_deployments: DatabaseDeployRequestDeploymentPrecedingDeploymentsList;
+  /** The schema operations the deployment will perform */
   deploy_operations: DatabaseDeployRequestDeploymentDeployOperationsList;
+  /** The summary of schema operations the deployment will perform */
   deploy_operation_summaries: DatabaseDeployRequestDeploymentDeployOperationSummariesList;
   /** Schema lint errors preventing the deployment from completing */
   lint_errors: DatabaseDeployRequestDeploymentLintErrorsList;
@@ -620,8 +771,11 @@ export interface DatabaseDeployRequestDeployment {
     | undefined;
   /** The request to revert the schema operations in this deployment */
   deployment_revert_request: DatabaseDeployRequestDeploymentDeploymentRevertRequestMap | null;
+  /** The actor that initiated the deployment. */
   actor?: OrganizationTeamMembershipActor | null | undefined;
+  /** The actor that initiated the cutover for the deployment. */
   cutover_actor?: OrganizationTeamMembershipActor | null | undefined;
+  /** The actor that cancelled the deployment. */
   cancelled_actor?: OrganizationTeamMembershipActor | null | undefined;
   /** When the schema was last updated for the deployment */
   schema_last_updated_at: string | null;
@@ -643,7 +797,9 @@ export interface DatabaseDeployRequest {
   id: string;
   /** The number of the deploy request */
   number: number;
+  /** The actor who created the deploy request */
   actor: OrganizationTeamMembershipActor;
+  /** The actor who closed the deploy request. Excluded from the slim view. */
   closed_by?: OrganizationTeamMembershipActor | null | undefined;
   /** The name of the branch the deploy request was created from */
   branch: string;
@@ -651,6 +807,7 @@ export interface DatabaseDeployRequest {
   branch_id: string;
   /** Whether or not the deploy request branch was deleted */
   branch_deleted: boolean;
+  /** The actor who deleted the deploy request branch. Excluded from the slim view. */
   branch_deleted_by?: OrganizationTeamMembershipActor | null | undefined;
   /** When the deploy request branch was deleted */
   branch_deleted_at: string | null;
@@ -668,6 +825,7 @@ export interface DatabaseDeployRequest {
   state: DatabaseDeployRequestState;
   /** The deployment state of the deploy request */
   deployment_state: DatabaseDeployRequestDeploymentState;
+  /** The deployment for the deploy request */
   deployment: DatabaseDeployRequestDeployment;
   /** The number of comments on the deploy request */
   num_comments: number;
@@ -725,7 +883,9 @@ export type InsightsAgentRunSuggestionStatesItem =
   | "skipped";
 /** The states of the run's suggestions, each listed once */
 export type InsightsAgentRunSuggestionStatesList = Array<InsightsAgentRunSuggestionStatesItem>;
+/** The user or service token that started the run, or the PlanetScale bot for scheduled runs */
 export type InsightsAgentRunActor = OrganizationTeamMembershipActor;
+/** The branch the run belongs to */
 export type InsightsAgentRunBranch = OrganizationTeamMembershipUserDefaultOrganization;
 /** The scheduled run type */
 export type InsightsAgentRunScheduleRunType =
@@ -734,7 +894,9 @@ export type InsightsAgentRunScheduleRunType =
   | "branch_tuning";
 /** The cadence unit */
 export type InsightsAgentRunScheduleFrequencyUnit = "day" | "week" | "month";
+/** Who created the schedule */
 export type InsightsAgentRunScheduleActor = OrganizationTeamMembershipActor;
+/** The schedule that started the run */
 export interface InsightsAgentRunSchedule {
   /** The schedule ID */
   id: string;
@@ -756,6 +918,9 @@ export interface InsightsAgentRunSchedule {
   next_run_at: string | null;
   /** When the schedule was paused after repeated publish failures. Enabling the schedule clears it. */
   paused_at: string | null;
+  /** Whether scheduled runs are skipped until some of the database's open Insights Agent pull requests are merged or closed */
+  open_pull_request_limit_reached: boolean;
+  /** Who created the schedule */
   actor: OrganizationTeamMembershipActor;
 }
 /** The repository snapshot and analyzed commit, null when the run has no repository */
@@ -774,6 +939,7 @@ export interface InsightsAgentRunQueryPatternsItem {
   /** The PlanetScale API URL for the query pattern's insights */
   url: string;
 }
+/** The slow query patterns the run reviews */
 export type InsightsAgentRunQueryPatternsList = Array<InsightsAgentRunQueryPatternsItem>;
 /** The state of the schema recommendation */
 export type InsightsAgentRunSchemaRecommendationsItemState =
@@ -793,10 +959,12 @@ export interface InsightsAgentRunSchemaRecommendationsItem {
   /** The PlanetScale app URL for the schema recommendation */
   html_url: string;
 }
+/** The schema recommendations the run implements */
 export type InsightsAgentRunSchemaRecommendationsList =
   Array<InsightsAgentRunSchemaRecommendationsItem>;
 /** The pull request state */
 export type InsightsAgentRunPullRequestState = "open" | "merged" | "closed" | "inaccessible";
+/** The deploy request opened for the pull request's migration */
 export interface InsightsAgentRunPullRequestDeployRequest {
   /** The ID of the deploy request */
   id: string;
@@ -805,6 +973,7 @@ export interface InsightsAgentRunPullRequestDeployRequest {
   /** The PlanetScale app address for the deploy request */
   html_url: string;
 }
+/** The pull request the run opened */
 export interface InsightsAgentRunPullRequest {
   /** The pull request number */
   number: number;
@@ -816,28 +985,49 @@ export interface InsightsAgentRunPullRequest {
   merged_at: string | null;
   /** When the pull request was closed */
   closed_at: string | null;
+  /** The deploy request opened for the pull request's migration */
   deploy_request: InsightsAgentRunPullRequestDeployRequest | null;
 }
 /** What the suggestion changes */
 export type InsightsAgentRunSuggestionsItemKind = "cluster_size" | "replicas" | "parameter";
+/** The kind of target */
+export type InsightsAgentRunSuggestionsItemTargetType = "cluster" | "keyspace" | "shard" | "vtgate";
 /** The cluster, keyspace, shard, or VTGates the suggestion changes */
-export type InsightsAgentRunSuggestionsItemTargetMap = { [key: string]: unknown | undefined };
-/** The parameter's namespace and name, for parameter suggestions */
-export type InsightsAgentRunSuggestionsItemParameterMap = { [key: string]: unknown | undefined };
-export interface InsightsAgentRunSuggestionsItemCurrentCluster {
-  /** The cluster size's display name */
-  display_name: string;
-  /** Where the cluster size sorts among sizes, smallest first */
-  sort_order: number;
-  /** Whether the cluster size uses PlanetScale Metal storage */
-  metal: boolean;
+export interface InsightsAgentRunSuggestionsItemTarget {
+  /** The kind of target */
+  type: InsightsAgentRunSuggestionsItemTargetType;
+  /** The keyspace name, for keyspace and shard targets */
+  name: string | null;
+  /** The shard name, for shard targets */
+  shard: string | null;
 }
-export type InsightsAgentRunSuggestionsItemProposedCluster =
-  InsightsAgentRunSuggestionsItemCurrentCluster;
-export type InsightsAgentRunSuggestionsItemEvidenceItemMap = { [key: string]: unknown | undefined };
-/** The measurements behind the suggestion, each with a metric, statistic, value, and unit */
+/** The parameter's namespace and name, for parameter suggestions */
+export type InsightsAgentRunSuggestionsItemParameter = InsightsAgentSuggestionParameter;
+/** The current cluster size, for cluster size suggestions */
+export type InsightsAgentRunSuggestionsItemCurrentCluster = InsightsAgentSuggestionCurrentCluster;
+/** The suggested cluster size, for cluster size suggestions */
+export type InsightsAgentRunSuggestionsItemProposedCluster = InsightsAgentSuggestionCurrentCluster;
+/** How the metric was aggregated */
+export type InsightsAgentRunSuggestionsItemEvidenceItemStatistic =
+  | "avg"
+  | "p50"
+  | "p95"
+  | "max"
+  | "count"
+  | "total";
+export interface InsightsAgentRunSuggestionsItemEvidenceItem {
+  /** The measured metric */
+  metric: string;
+  /** How the metric was aggregated */
+  statistic: InsightsAgentRunSuggestionsItemEvidenceItemStatistic;
+  /** The measured value */
+  value: number;
+  /** The value's unit */
+  unit: string;
+}
+/** The measurements behind the suggestion */
 export type InsightsAgentRunSuggestionsItemEvidenceList =
-  Array<InsightsAgentRunSuggestionsItemEvidenceItemMap>;
+  Array<InsightsAgentRunSuggestionsItemEvidenceItem>;
 /** The agent's estimate of the change's risk */
 export type InsightsAgentRunSuggestionsItemRisk = "low" | "medium" | "high";
 /** The suggestion state */
@@ -857,20 +1047,22 @@ export interface InsightsAgentRunSuggestionsItem {
   /** What the suggestion changes */
   kind: InsightsAgentRunSuggestionsItemKind;
   /** The cluster, keyspace, shard, or VTGates the suggestion changes */
-  target: InsightsAgentRunSuggestionsItemTargetMap;
+  target: InsightsAgentRunSuggestionsItemTarget;
   /** The parameter's namespace and name, for parameter suggestions */
-  parameter: InsightsAgentRunSuggestionsItemParameterMap | null;
-  /** The value when the suggestion was last checked */
+  parameter: InsightsAgentSuggestionParameter | null;
+  /** The value the suggestion was made against */
   current_value: string | null;
   /** The suggested value. A cluster size name, a replica count, or a parameter value. */
   proposed_value: string;
-  current_cluster: InsightsAgentRunSuggestionsItemCurrentCluster | null;
-  proposed_cluster: InsightsAgentRunSuggestionsItemCurrentCluster | null;
+  /** The current cluster size, for cluster size suggestions */
+  current_cluster: InsightsAgentSuggestionCurrentCluster | null;
+  /** The suggested cluster size, for cluster size suggestions */
+  proposed_cluster: InsightsAgentSuggestionCurrentCluster | null;
   /** Why the agent suggests the change */
   rationale: string;
   /** The rationale rendered as sanitized HTML */
   html_rationale: string;
-  /** The measurements behind the suggestion, each with a metric, statistic, value, and unit */
+  /** The measurements behind the suggestion */
   evidence: InsightsAgentRunSuggestionsItemEvidenceList;
   /** The agent's estimate of the change's risk */
   risk: InsightsAgentRunSuggestionsItemRisk;
@@ -884,6 +1076,8 @@ export interface InsightsAgentRunSuggestionsItem {
   expires_at: string;
   /** Why the suggestion was skipped or could not be applied */
   error: string | null;
+  /** Why the suggestion can't be applied yet, such as a resize of its keyspace, shard, or cluster in progress */
+  blocked_reason: string | null;
   /** The number of the newer branch tuning run on the same branch that superseded the suggestion */
   superseded_by_run_number: number | null;
   /** When the suggestion was created */
@@ -891,6 +1085,7 @@ export interface InsightsAgentRunSuggestionsItem {
   /** When the suggestion was last updated */
   updated_at: string;
 }
+/** The configuration changes a branch tuning run suggests */
 export type InsightsAgentRunSuggestionsList = Array<InsightsAgentRunSuggestionsItem>;
 /** The stage of the run */
 export type InsightsAgentRunStagesItemName =
@@ -915,6 +1110,7 @@ export interface InsightsAgentRunStagesItem {
   /** When the stage finished */
   finished_at: string | null;
 }
+/** The stages of the run's latest attempt, in the order they started */
 export type InsightsAgentRunStagesList = Array<InsightsAgentRunStagesItem>;
 /** Whether the run was useful */
 export type InsightsAgentRunFeedbackRating = "useful" | "not_useful";
@@ -926,6 +1122,7 @@ export type InsightsAgentRunFeedbackReason =
   | "already_known"
   | "doesnt_fit"
   | "other";
+/** The caller's feedback on the run */
 export interface InsightsAgentRunFeedback {
   /** Whether the run was useful */
   rating: InsightsAgentRunFeedbackRating;
@@ -965,14 +1162,21 @@ export interface InsightsAgentRun {
   deploy_request_error: string | null;
   /** The PlanetScale app URL for the run */
   html_url: string;
+  /** The user or service token that started the run, or the PlanetScale bot for scheduled runs */
   actor: OrganizationTeamMembershipActor;
+  /** The branch the run belongs to */
   branch: OrganizationTeamMembershipUserDefaultOrganization;
+  /** The schedule that started the run */
   schedule: InsightsAgentRunSchedule | null;
   /** The repository snapshot and analyzed commit, null when the run has no repository */
   repository: InsightsAgentRunRepositoryMap | null;
+  /** The slow query patterns the run reviews */
   query_patterns: InsightsAgentRunQueryPatternsList;
+  /** The schema recommendations the run implements */
   schema_recommendations: InsightsAgentRunSchemaRecommendationsList;
+  /** The pull request the run opened */
   pull_request: InsightsAgentRunPullRequest | null;
+  /** The configuration changes a branch tuning run suggests */
   suggestions: InsightsAgentRunSuggestionsList;
   /** The run cost */
   cost: string | null;
@@ -980,9 +1184,11 @@ export interface InsightsAgentRun {
   agent_model: string;
   /** The run's latest attempt, starting at 1, once it has reported a stage */
   attempt?: number | null | undefined;
+  /** The stages of the run's latest attempt, in the order they started */
   stages?: InsightsAgentRunStagesList | null | undefined;
   /** Whether the caller can rate the run */
   feedback_requested?: boolean | null | undefined;
+  /** The caller's feedback on the run */
   feedback?: InsightsAgentRunFeedback | null | undefined;
   /** When the run was sent to the agent */
   submitted_at: string | null;
@@ -1094,6 +1300,57 @@ export interface CancelShardConfigurationProfileChangeRequestRequest {
   id: string;
 }
 export interface CancelShardConfigurationProfileChangeRequestResponse {}
+export interface CancelShardResizeRequestRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The name of the keyspace */
+  keyspace: string;
+  /** The ID of the shard resize request */
+  id: string;
+}
+/** The state of the resize request */
+export type KeyspaceShardResizeRequestState =
+  | "pending"
+  | "resizing"
+  | "completed"
+  | "canceled"
+  | "queued";
+/** The actor who created the resize request */
+export type KeyspaceShardResizeRequestActor = OrganizationTeamMembershipActor;
+export interface KeyspaceShardResizeRequest {
+  /** The ID of the shard resize request */
+  id: string;
+  /** The state of the resize request */
+  state: KeyspaceShardResizeRequestState;
+  /** The shard key range */
+  key_range: string;
+  /** The SKU representing the shard cluster size */
+  cluster_name: string | null;
+  /** Display name for the shard cluster size */
+  cluster_display_name: string | null;
+  /** Previous SKU representing the shard cluster size */
+  previous_cluster_name: string | null;
+  /** Display name for the previous cluster size */
+  previous_cluster_display_name: string | null;
+  /** Whether the resize resets to inherit keyspace cluster size */
+  reset: boolean;
+  /** When the resize request started */
+  started_at: string | null;
+  /** When the resize request completed */
+  completed_at: string | null;
+  /** When the resize request was created */
+  created_at: string;
+  /** When the resize request was last updated */
+  updated_at: string;
+  /** When the resize request is expected to run */
+  queued_until: string | null;
+  /** The actor who created the resize request */
+  actor: OrganizationTeamMembershipActor;
+}
 export interface CompleteRevertRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -1183,6 +1440,7 @@ export type AuthAttemptExportFiltersBackendRoutesItem =
 /** Authentication backend routes */
 export type AuthAttemptExportFiltersBackendRoutesList =
   Array<AuthAttemptExportFiltersBackendRoutesItem>;
+/** The filters used for the export */
 export interface AuthAttemptExportFilters {
   /** Source IP addresses or CIDR ranges */
   source_ips?: AuthAttemptExportFiltersSourceIpsList | null | undefined;
@@ -1220,6 +1478,7 @@ export interface AuthAttemptExport {
   start_at: string;
   /** The exclusive UTC end of the export window */
   end_at: string;
+  /** The filters used for the export */
   filters: AuthAttemptExportFilters;
   /** The data format inside the ZIP archive */
   format: AuthAttemptExportFormat;
@@ -1267,10 +1526,13 @@ export type BackupState = "pending" | "running" | "success" | "failed" | "cancel
 /** The tablet type a MySQL clone backup was taken from */
 export type BackupEmergencySource = "replica" | "rdonly" | "primary";
 export type BackupRestoredBranchesItem = OrganizationTeamMembershipUserDefaultOrganization;
+/** Branches that have been restored with this backup */
 export type BackupRestoredBranchesList = Array<OrganizationTeamMembershipUserDefaultOrganization>;
+/** The actor who created the backup */
 export type BackupActor = OrganizationTeamMembershipActor;
 /** Whether the policy is for production or development branches */
 export type BackupBackupPolicyTarget = "production" | "development";
+/** The backup policy that created this backup */
 export interface BackupBackupPolicy {
   /** The ID of the backup policy */
   id: string;
@@ -1305,6 +1567,7 @@ export interface BackupBackupPolicy {
   /** Whether the policy is a required system backup */
   required: boolean;
 }
+/** The schema snapshot associated with this backup */
 export interface BackupSchemaSnapshot {
   /** The ID of the schema snapshot */
   id: string;
@@ -1319,6 +1582,7 @@ export interface BackupSchemaSnapshot {
   /** The URL to the schema snapshot in the PlanetScale app */
   url: string;
 }
+/** The database branch that this backup belongs to */
 export type BackupDatabaseBranch = OrganizationTeamMembershipUserDefaultOrganization;
 export interface Backup {
   /** The ID of the backup */
@@ -1355,10 +1619,15 @@ export interface Backup {
   emergency: boolean;
   /** The tablet type a MySQL clone backup was taken from */
   emergency_source?: BackupEmergencySource | null | undefined;
+  /** Branches that have been restored with this backup */
   restored_branches: BackupRestoredBranchesList;
+  /** The actor who created the backup */
   actor: OrganizationTeamMembershipActor | null;
+  /** The backup policy that created this backup */
   backup_policy?: BackupBackupPolicy | null | undefined;
+  /** The schema snapshot associated with this backup */
   schema_snapshot?: BackupSchemaSnapshot | null | undefined;
+  /** The database branch that this backup belongs to */
   database_branch?: OrganizationTeamMembershipUserDefaultOrganization | null | undefined;
 }
 /** Whether the policy is for production or development branches */
@@ -1456,6 +1725,7 @@ export interface CreateBouncerRequest {
   /** The ID of the dedicated read replica where the bouncer should run */
   dedicated_read_replica_id?: string | undefined;
 }
+/** The size of the bouncer */
 export interface PostgresBouncerSku {
   /** The name of the Postgres bouncer SKU */
   name: string;
@@ -1471,8 +1741,11 @@ export interface PostgresBouncerSku {
 /** The instance type the bouncer targets */
 export type PostgresBouncerTarget = "primary" | "replica" | "replica_az_affinity";
 export type PostgresBouncerReplicasPerZoneItem = CreateBouncerRequestReplicasPerZoneItem;
+/** Beta: the replica count for each zone that overrides replicas_per_cell. Only zones the bouncer runs in are listed */
 export type PostgresBouncerReplicasPerZoneList = Array<CreateBouncerRequestReplicasPerZoneItem>;
+/** The actor who created the bouncer */
 export type PostgresBouncerActor = OrganizationTeamMembershipActor;
+/** The branch that owns the bouncer */
 export type PostgresBouncerBranch = OrganizationTeamMembershipUserDefaultOrganization;
 /** The namespace of the parameter */
 export type PostgresBouncerParametersItemNamespace = "patroni" | "pgbouncer" | "pgconf";
@@ -1492,6 +1765,7 @@ export type PostgresBouncerParametersItemRequiresUpdate = "cluster";
 export type PostgresBouncerParametersItemOptionsList = Array<string>;
 /** The units of the parameter value */
 export type PostgresBouncerParametersItemUnitsList = Array<string>;
+/** The actor who created the parameter */
 export type PostgresBouncerParametersItemActor = OrganizationTeamMembershipActor;
 export interface PostgresBouncerParametersItem {
   /** The ID of the parameter */
@@ -1538,19 +1812,23 @@ export interface PostgresBouncerParametersItem {
   units?: PostgresBouncerParametersItemUnitsList | null | undefined;
   /** The URL of the parameter */
   url: string;
+  /** The actor who created the parameter */
   actor: OrganizationTeamMembershipActor;
 }
+/** The configured parameters */
 export type PostgresBouncerParametersList = Array<PostgresBouncerParametersItem>;
 export interface PostgresBouncer {
   /** The ID of the bouncer */
   id: string;
   /** The name of the bouncer */
   name: string;
+  /** The size of the bouncer */
   sku: PostgresBouncerSku;
   /** The instance type the bouncer targets */
   target: PostgresBouncerTarget;
   /** The count of replicas in each cell */
   replicas_per_cell: number;
+  /** Beta: the replica count for each zone that overrides replicas_per_cell. Only zones the bouncer runs in are listed */
   replicas_per_zone?: PostgresBouncerReplicasPerZoneList | null | undefined;
   /** When the bouncer was created */
   created_at: string;
@@ -1558,8 +1836,11 @@ export interface PostgresBouncer {
   updated_at: string;
   /** When the bouncer was deleted */
   deleted_at: string | null;
+  /** The actor who created the bouncer */
   actor: OrganizationTeamMembershipActor;
+  /** The branch that owns the bouncer */
   branch: OrganizationTeamMembershipUserDefaultOrganization;
+  /** The configured parameters */
   parameters: PostgresBouncerParametersList;
 }
 export interface CreateBouncerRestartRequest {
@@ -1581,6 +1862,7 @@ export type PostgresBouncerRestartState =
   | "canceled";
 /** `dedicated` restarts a dedicated bouncer; `local` restarts the built-in PgBouncer of the primary instance. */
 export type PostgresBouncerRestartTarget = "dedicated" | "local";
+/** The actor who requested the restart */
 export type PostgresBouncerRestartActor = OrganizationTeamMembershipActor;
 export interface PostgresBouncerRestart {
   /** The ID of the restart */
@@ -1601,6 +1883,7 @@ export interface PostgresBouncerRestart {
   created_at: string;
   /** When the restart was last updated */
   updated_at: string;
+  /** The actor who requested the restart */
   actor: OrganizationTeamMembershipActor;
 }
 /** If provided, restores the last successful backup's schema and data to the new branch. Must have `restore_production_branch_backup(s)` or `restore_backup(s)` access to do this, in addition to Data Branching(TM) being enabled for the branch. */
@@ -1623,6 +1906,8 @@ export interface CreateBranchRequestStorage {
 }
 /** The kind of branch to create. Required when create_database_if_missing is set. */
 export type CreateBranchRequestKind = "mysql" | "postgresql" | "neki";
+/** Beta: for PostgreSQL branch creation, backup restores, and point-in-time recovery on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the branch's region. Requires an isolated cluster size with Direct-to-DB network peering. */
+export type CreateBranchRequestSecurityGroupIdsList = Array<string>;
 export interface CreateBranchRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -1655,12 +1940,16 @@ export interface CreateBranchRequest {
   storage?: CreateBranchRequestStorage | undefined;
   /** For PostgreSQL and Neki databases, the PostgreSQL major version to use for the branch. Defaults to the major version of the parent branch if it exists or the database's default branch major version. Ignored for branches restored from backups. */
   major_version?: string | undefined;
+  /** For a Neki database, the PostgreSQL minor version to use for the branch. Ignored for branches restored from backup. */
+  minor_version?: string | undefined;
   /** Create a new database for the branch if the database does not exist. Defaults to false. */
   create_database_if_missing?: boolean | undefined;
   /** The kind of branch to create. Required when create_database_if_missing is set. */
   kind?: CreateBranchRequestKind | (string & {}) | undefined;
   /** Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. Used when create_database_if_missing creates the database; for an existing database, it must match the database's key. */
   encryption_key_id?: string | undefined;
+  /** Beta: for PostgreSQL branch creation, backup restores, and point-in-time recovery on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the branch's region. Requires an isolated cluster size with Direct-to-DB network peering. */
+  security_group_ids?: CreateBranchRequestSecurityGroupIdsList | undefined;
 }
 /** The kind of branch */
 export type DatabaseBranchKind = "mysql" | "postgresql" | "neki";
@@ -1671,7 +1960,9 @@ export type DatabaseBranchState =
   | "sleeping"
   | "awakening"
   | "ready";
+/** The actor who created the branch */
 export type DatabaseBranchActor = OrganizationTeamMembershipActor;
+/** The parent branch from which the branch was restored */
 export type DatabaseBranchRestoredFromBranch = OrganizationTeamMembershipUserDefaultOrganization;
 /** Public IP addresses for the region */
 export type DatabaseBranchRegionPublicIpAddressesList = Array<string>;
@@ -1685,8 +1976,10 @@ export interface DatabaseBranchRegionAvailabilityZonesItem {
   /** Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token) */
   default: boolean;
 }
+/** Availability zones in this region */
 export type DatabaseBranchRegionAvailabilityZonesList =
   Array<DatabaseBranchRegionAvailabilityZonesItem>;
+/** Region in which the branch is deployed */
 export interface DatabaseBranchRegion {
   /** The ID of the region */
   id: string;
@@ -1714,6 +2007,7 @@ export interface DatabaseBranchRegion {
   tenancy: DatabaseBranchRegionTenancy;
   /** Whether new databases can be created in the region */
   available?: boolean | null | undefined;
+  /** Availability zones in this region */
   availability_zones?: DatabaseBranchRegionAvailabilityZonesList | null | undefined;
 }
 /** VTGate configuration options */
@@ -1779,7 +2073,9 @@ export interface DatabaseBranch {
   keyspace_count?: number | undefined;
   /** Whether or not the branch has a stale schema */
   stale_schema: boolean;
+  /** The actor who created the branch */
   actor: OrganizationTeamMembershipActor | null;
+  /** The parent branch from which the branch was restored */
   restored_from_branch: OrganizationTeamMembershipUserDefaultOrganization | null;
   /** True if private connections are enabled */
   private_edge_connectivity: boolean;
@@ -1791,6 +2087,7 @@ export interface DatabaseBranch {
   html_url: string;
   /** Planetscale API URL for the branch */
   url: string;
+  /** Region in which the branch is deployed */
   region: DatabaseBranchRegion;
   /** The name of the parent branch from which the branch was created */
   parent_branch: string | null;
@@ -1801,6 +2098,70 @@ export interface DatabaseBranch {
   /** VTGate configuration options */
   vtgate_options?: DatabaseBranchVtgateOptionsMap | null | undefined;
   cluster_architecture?: string | undefined;
+}
+export interface CreateBranchAuthOidcPrincipalRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The AWS IAM role or user ARN (not an STS session ARN). Each principal maps to one role (maximum 256 per branch). */
+  principal: string;
+  /** The ID of an existing, non-expiring Postgres role on this branch from `list_roles`. */
+  role_id: string;
+}
+/** Whether this target is the primary branch or a dedicated read replica */
+export type PostgresClusterAuthOidcAudiencesItemKind = "primary" | "dedicated_read_replica";
+/** The region in which the target runs */
+export interface PostgresClusterAuthOidcAudiencesItemRegion {
+  /** The slug of the region */
+  slug: string;
+  /** Name of the region */
+  display_name: string;
+}
+export interface PostgresClusterAuthOidcAudiencesItem {
+  /** The ID of the branch or dedicated read replica */
+  id: string;
+  /** Whether this target is the primary branch or a dedicated read replica */
+  kind: PostgresClusterAuthOidcAudiencesItemKind;
+  /** The name of the branch or dedicated read replica */
+  name: string;
+  /** The region in which the target runs */
+  region: PostgresClusterAuthOidcAudiencesItemRegion | null;
+  /** The audience that OIDC tokens must use for this target */
+  audience: string;
+}
+/** The audiences that OIDC tokens must use for the primary branch and each dedicated read replica */
+export type PostgresClusterAuthOidcAudiencesList = Array<PostgresClusterAuthOidcAudiencesItem>;
+/** The OIDC provider */
+export type PostgresClusterAuthOidcTrustProvider = "aws";
+/** The OIDC issuer settings */
+export interface PostgresClusterAuthOidcTrust {
+  /** The OIDC provider */
+  provider: PostgresClusterAuthOidcTrustProvider;
+  /** The OIDC issuer URL */
+  issuer_url: string;
+  /** The maximum token lifetime in seconds */
+  max_token_lifetime_seconds: number | null;
+  /** The maximum token age in seconds */
+  max_token_age_seconds: number | null;
+}
+export interface PostgresClusterAuth {
+  /** The ID of the authentication settings. Null until the settings are first saved. */
+  id: string | null;
+  /** Whether roles can log in with a password */
+  scram_enabled: boolean;
+  /** Whether roles can log in with an OIDC token */
+  oidc_enabled: boolean;
+  /** The audience that OIDC tokens must use for this branch */
+  oidc_audience: string;
+  /** The audiences that OIDC tokens must use for the primary branch and each dedicated read replica */
+  oidc_audiences: PostgresClusterAuthOidcAudiencesList;
+  /** The OIDC issuer settings */
+  oidc_trust: PostgresClusterAuthOidcTrust | null;
+  /** When the settings were last updated */
+  updated_at: string | null;
 }
 /** The component to configure. Always `vtgate`. */
 export type CreateBranchConfigChangeRequestRequestChangeType = "vtgate";
@@ -1835,6 +2196,7 @@ export type BranchConfigChangeRequestChangeType = "vtgate";
 export type BranchConfigChangeRequestPreviousOptionsMap = { [key: string]: unknown | undefined };
 /** The new option values */
 export type BranchConfigChangeRequestNewOptionsMap = { [key: string]: unknown | undefined };
+/** The actor who created the config change request */
 export type BranchConfigChangeRequestActor = OrganizationTeamMembershipActor;
 export interface BranchConfigChangeRequest {
   /** The ID of the config change request */
@@ -1861,6 +2223,7 @@ export interface BranchConfigChangeRequest {
   keyspace_name: string | null;
   /** When the config change is expected to be applied (only set when queued) */
   queued_until: string | null;
+  /** The actor who created the config change request */
   actor: OrganizationTeamMembershipActor;
 }
 export interface CreateBranchLogSignatureRequest {
@@ -1887,6 +2250,8 @@ export interface CreateDatabaseRequestStorage {
   /** The maximum storage size in bytes for autoscaling. */
   maximum_storage_bytes?: number | undefined;
 }
+/** Beta: for PostgreSQL databases on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the database's region. Requires an isolated cluster size with Direct-to-DB network peering. */
+export type CreateDatabaseRequestSecurityGroupIdsList = Array<string>;
 export interface CreateDatabaseRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -1902,9 +2267,15 @@ export interface CreateDatabaseRequest {
   kind?: CreateDatabaseRequestKind | (string & {}) | undefined;
   /** For PostgreSQL and Neki databases, the PostgreSQL major version to use for the database. Defaults to the latest available major version. */
   major_version?: string | undefined;
+  /** For Neki databases, the PostgreSQL minor version to use, such as `3` for PostgreSQL 18.3. */
+  minor_version?: string | undefined;
   storage?: CreateDatabaseRequestStorage | undefined;
   /** Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. It encrypts backups and EBS volumes (on Metal, backups only) and can't be changed after creation. */
   encryption_key_id?: string | undefined;
+  /** Beta: for PostgreSQL databases on AWS, the name of an S3 bucket in the database's region that stores its backups and WAL archive. Can't be changed after creation. */
+  backup_bucket?: string | undefined;
+  /** Beta: for PostgreSQL databases on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the database's region. Requires an isolated cluster size with Direct-to-DB network peering. */
+  security_group_ids?: CreateDatabaseRequestSecurityGroupIdsList | undefined;
   /** The Cloudflare account that pays for the database. Set with `cloudflare_timestamp` and `cloudflare_signature`, from Cloudflare's create database signature call. */
   cloudflare_account_id?: string | undefined;
   /** The Unix timestamp, in seconds, at which Cloudflare issued the signature. */
@@ -1917,7 +2288,9 @@ export type DatabaseRegionPublicIpAddressesList = Array<string>;
 /** Whether the region is shared, or private to the organization (single or managed) */
 export type DatabaseRegionTenancy = "shared" | "single" | "managed";
 export type DatabaseRegionAvailabilityZonesItem = DatabaseBranchRegionAvailabilityZonesItem;
+/** Availability zones in this region */
 export type DatabaseRegionAvailabilityZonesList = Array<DatabaseBranchRegionAvailabilityZonesItem>;
+/** The default branch region */
 export interface DatabaseRegion {
   /** The ID of the region */
   id: string;
@@ -1945,6 +2318,7 @@ export interface DatabaseRegion {
   tenancy: DatabaseRegionTenancy;
   /** Whether new databases can be created in the region */
   available?: boolean | null | undefined;
+  /** Availability zones in this region */
   availability_zones?: DatabaseRegionAvailabilityZonesList | null | undefined;
 }
 /** State of the database */
@@ -1985,6 +2359,7 @@ export interface Database {
   at_backup_restore_branches_limit?: boolean | undefined;
   /** If the database has reached its development branch limit */
   at_development_branch_usage_limit?: boolean | undefined;
+  /** The default branch region */
   region: DatabaseRegion;
   /** The URL to see this database's branches in the web UI */
   html_url: string;
@@ -2024,6 +2399,8 @@ export interface Database {
   restrict_branch_region?: boolean | undefined;
   /** Whether deploy requests default to instant deploy when it is available */
   prefer_instant?: boolean | undefined;
+  /** Whether a repository is connected to the database */
+  repository_connected: boolean;
   /** Whether raw SQL queries are collected */
   insights_raw_queries?: boolean | undefined;
   /** The database plan */
@@ -2046,6 +2423,8 @@ export interface Database {
   kind: DatabaseKind;
   /** Beta: the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only) */
   encryption_key_id?: string | null | undefined;
+  /** Beta: the S3 bucket that stores the database's backups and WAL archive */
+  backup_bucket?: string | null | undefined;
 }
 /** List of IPv4 CIDR ranges allowed by this rule (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain between 1 and 1500 valid IPv4 addresses or ranges. */
 export type CreateDatabasePostgresCidrRequestCidrsList = Array<string>;
@@ -2065,6 +2444,7 @@ export interface CreateDatabasePostgresCidrRequest {
 }
 /** List of IPv4 CIDR ranges allowed by this rule (maximum 1500 entries) */
 export type PostgresClusterCidrCidrsList = Array<string>;
+/** The actor who created the entry */
 export type PostgresClusterCidrActor = OrganizationTeamMembershipActor;
 export interface PostgresClusterCidr {
   /** The ID of the IP allowlist entry */
@@ -2083,6 +2463,7 @@ export interface PostgresClusterCidr {
   updated_at: string;
   /** When the entry was deleted */
   deleted_at: string | null;
+  /** The actor who created the entry */
   actor: OrganizationTeamMembershipActor;
 }
 export interface CreateDatabaseSubscriptionRequest {
@@ -2097,6 +2478,7 @@ export type SubscriptionType = "Subscription";
 export type SubscriptionState = "subscribed" | "unsubscribed";
 /** How often the report is sent */
 export type SubscriptionFrequency = "daily" | "weekly" | "monthly";
+/** The database the report covers */
 export type SubscriptionDatabase = OrganizationTeamMembershipUserDefaultOrganization;
 export interface Subscription {
   /** The resource type */
@@ -2113,6 +2495,7 @@ export interface Subscription {
   created_at: string;
   /** When the subscription was last updated */
   updated_at: string;
+  /** The database the report covers */
   database: OrganizationTeamMembershipUserDefaultOrganization;
 }
 export interface CreateDedicatedReadReplicaRequestStorage {
@@ -2144,6 +2527,8 @@ export interface CreateDedicatedReadReplicaRequest {
   cluster_size?: string | undefined;
   storage?: CreateDedicatedReadReplicaRequestStorage | undefined;
 }
+/** The state of the dedicated read replica */
+export type PostgresReadOnlyReplicaState = "pending" | "ready" | "deleting";
 /** The storage type */
 export type PostgresReadOnlyReplicaStorageType =
   | "gp3"
@@ -2151,6 +2536,7 @@ export type PostgresReadOnlyReplicaStorageType =
   | "pd_ssd"
   | "hyperdisk_balanced"
   | "premium_v2_lrs";
+/** The actor who created the dedicated read replica */
 export type PostgresReadOnlyReplicaActor = OrganizationTeamMembershipActor;
 /** Public IP addresses for the region */
 export type PostgresReadOnlyReplicaRegionPublicIpAddressesList = Array<string>;
@@ -2158,8 +2544,10 @@ export type PostgresReadOnlyReplicaRegionPublicIpAddressesList = Array<string>;
 export type PostgresReadOnlyReplicaRegionTenancy = "shared" | "single" | "managed";
 export type PostgresReadOnlyReplicaRegionAvailabilityZonesItem =
   DatabaseBranchRegionAvailabilityZonesItem;
+/** Availability zones in this region */
 export type PostgresReadOnlyReplicaRegionAvailabilityZonesList =
   Array<DatabaseBranchRegionAvailabilityZonesItem>;
+/** The region in which the dedicated read replica was created */
 export interface PostgresReadOnlyReplicaRegion {
   /** The ID of the region */
   id: string;
@@ -2187,6 +2575,7 @@ export interface PostgresReadOnlyReplicaRegion {
   tenancy: PostgresReadOnlyReplicaRegionTenancy;
   /** Whether new databases can be created in the region */
   available?: boolean | null | undefined;
+  /** Availability zones in this region */
   availability_zones?: PostgresReadOnlyReplicaRegionAvailabilityZonesList | null | undefined;
 }
 /** The namespace of the parameter */
@@ -2207,6 +2596,7 @@ export type PostgresReadOnlyReplicaParametersItemRequiresUpdate = "cluster";
 export type PostgresReadOnlyReplicaParametersItemOptionsList = Array<string>;
 /** The units of the parameter value */
 export type PostgresReadOnlyReplicaParametersItemUnitsList = Array<string>;
+/** The actor who created the parameter */
 export type PostgresReadOnlyReplicaParametersItemActor = OrganizationTeamMembershipActor;
 export interface PostgresReadOnlyReplicaParametersItem {
   /** The ID of the parameter */
@@ -2253,16 +2643,18 @@ export interface PostgresReadOnlyReplicaParametersItem {
   units?: PostgresReadOnlyReplicaParametersItemUnitsList | null | undefined;
   /** The URL of the parameter */
   url: string;
+  /** The actor who created the parameter */
   actor: OrganizationTeamMembershipActor;
 }
+/** The configured parameters */
 export type PostgresReadOnlyReplicaParametersList = Array<PostgresReadOnlyReplicaParametersItem>;
 export interface PostgresReadOnlyReplica {
   /** The ID of the dedicated read replica */
   id: string;
   /** The name of the dedicated read replica */
   name: string;
-  /** The state of the dedicated read replica: pending, ready, or deleting */
-  state: string;
+  /** The state of the dedicated read replica */
+  state: PostgresReadOnlyReplicaState;
   /** The number of instances serving reads in this dedicated read replica */
   replicas: number;
   /** The SKU representing the cluster size of the dedicated read replica */
@@ -2297,8 +2689,11 @@ export interface PostgresReadOnlyReplica {
   ready_at: string | null;
   /** Whether or not the dedicated read replica is ready to serve queries */
   ready: boolean;
+  /** The actor who created the dedicated read replica */
   actor: OrganizationTeamMembershipActor;
+  /** The region in which the dedicated read replica was created */
   region: PostgresReadOnlyReplicaRegion;
+  /** The configured parameters */
   parameters: PostgresReadOnlyReplicaParametersList;
 }
 export interface CreateDeployRequestRequest {
@@ -2318,6 +2713,122 @@ export interface CreateDeployRequestRequest {
   auto_delete_branch?: boolean | undefined;
   /** Whether or not to enable aggressive cutover for this deploy request. When enabled, Vitess kills blocking queries and transactions on the first cutover attempt instead of retrying for up to an hour. Does not change the database setting. */
   aggressive_cutover?: boolean | undefined;
+}
+/** The SSL mode. Only `require` is accepted. Defaults to `require`. */
+export type CreateExternalShardRequestPrimarySslMode = "require";
+/** Primary Postgres connection details. Required unless `postgres_branch` is provided. */
+export interface CreateExternalShardRequestPrimary {
+  /** The hostname or IP address */
+  host: string;
+  /** The database name */
+  database: string;
+  /** The username */
+  user: string;
+  /** The password */
+  password: Redacted.Redacted<string>;
+  /** The port number. Defaults to 5432. */
+  port?: number | undefined;
+  /** The SSL mode. Only `require` is accepted. Defaults to `require`. */
+  ssl_mode?: CreateExternalShardRequestPrimarySslMode | (string & {}) | undefined;
+}
+/** The SSL mode. Only `require` is accepted. Defaults to `require`. */
+export type CreateExternalShardRequestReplicaSslMode = "require";
+/** Optional replica Postgres connection details. */
+export interface CreateExternalShardRequestReplica {
+  /** The hostname or IP address */
+  host: string;
+  /** The database name */
+  database: string;
+  /** The username */
+  user: string;
+  /** The password */
+  password: Redacted.Redacted<string>;
+  /** The port number. Defaults to 5432. */
+  port?: number | undefined;
+  /** The SSL mode. Only `require` is accepted. Defaults to `require`. */
+  ssl_mode?: CreateExternalShardRequestReplicaSslMode | (string & {}) | undefined;
+}
+export interface CreateExternalShardRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The name of the external shard */
+  name: string;
+  /** Whether the primary sidecar is read-only. Defaults to false. */
+  read_only?: boolean | undefined;
+  /** The number of sidecar replicas for the external shard. Defaults to 0. */
+  replicas?: number | undefined;
+  /** The external sidecar size, such as `PS-20E`, or a full SKU name such as `PS_20E_AWS_X86_NEKI`. Defaults to `PS-10E`. */
+  cluster_size?: string | undefined;
+  /** The ID of a PlanetScale Postgres branch in the organization to connect to. Cannot be combined with `primary` or `replica`. */
+  postgres_branch?: string | undefined;
+  /** The database name on the Postgres branch. Defaults to `postgres`. Requires `postgres_branch`. The created role inherits table-owner roles in this database and is deleted with the external shard. */
+  postgres_database?: string | undefined;
+  /** Primary Postgres connection details. Required unless `postgres_branch` is provided. */
+  primary?: CreateExternalShardRequestPrimary | undefined;
+  /** Optional replica Postgres connection details. */
+  replica?: CreateExternalShardRequestReplica | undefined;
+}
+/** The SSL mode. New and updated connections always use `require`. */
+export type NekiExternalShardPrimarySslMode = "disable" | "prefer" | "require";
+/** The primary Postgres connection */
+export interface NekiExternalShardPrimary {
+  /** The hostname or IP address */
+  host: string;
+  /** The port number */
+  port: number;
+  /** The database name */
+  database: string;
+  /** The username */
+  user: string;
+  /** The SSL mode. New and updated connections always use `require`. */
+  ssl_mode: NekiExternalShardPrimarySslMode;
+}
+/** The SSL mode. New and updated connections always use `require`. */
+export type NekiExternalShardReplicaSslMode = "disable" | "prefer" | "require";
+/** The replica Postgres connection, or null if not configured */
+export interface NekiExternalShardReplica {
+  /** The hostname or IP address */
+  host: string;
+  /** The port number */
+  port: number;
+  /** The database name */
+  database: string;
+  /** The username */
+  user: string;
+  /** The SSL mode. New and updated connections always use `require`. */
+  ssl_mode: NekiExternalShardReplicaSslMode;
+}
+export interface NekiExternalShard {
+  /** The ID of the external shard */
+  id: string;
+  /** The name of the external shard */
+  name: string;
+  /** The name of the external sidecar size SKU */
+  cluster_name: string;
+  /** The display name of the external sidecar size SKU */
+  cluster_display_name: string;
+  /** The number of sidecar replicas for the external shard */
+  replicas: number;
+  /** Whether the primary sidecar is read-only */
+  read_only: boolean;
+  /** Whether the external shard has been created on the cluster */
+  ready: boolean;
+  /** Whether the external shard is connected to a PlanetScale Postgres branch */
+  postgres_branch_connected: boolean;
+  /** The primary Postgres connection */
+  primary: NekiExternalShardPrimary;
+  /** The replica Postgres connection, or null if not configured */
+  replica: NekiExternalShardReplica | null;
+  /** When billing starts for the external shard */
+  billing_starts_at: string;
+  /** When the external shard was created */
+  created_at: string;
+  /** When the external shard was last updated */
+  updated_at: string;
 }
 /** The slow query patterns to review, each identified by its fingerprint and keyspace */
 export type CreateInsightsAgentRunRequestQueryPatternsList = Array<string>;
@@ -2365,6 +2876,7 @@ export type DatabaseBranchKeyspaceNodeTtlStrategy =
   | "node_ttl_off";
 /** The disk scaling strategy */
 export type DatabaseBranchKeyspaceStorageDiskScalingStrategy = "grow" | "disable" | "shrink";
+/** Disk storage configuration for the keyspace's dedicated disks */
 export interface DatabaseBranchKeyspaceStorage {
   /** The current provisioned disk size in bytes. Disks grow from and shrink to this size. Custom shards may have staff-set overrides */
   storage_bytes: number;
@@ -2380,10 +2892,12 @@ export type DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy =
   | "available"
   | "lag"
   | "always";
+/** Replication durability configuration */
 export interface DatabaseBranchKeyspaceReplicationDurabilityConstraints {
   /** The replication durability strategy */
   strategy?: DatabaseBranchKeyspaceReplicationDurabilityConstraintsStrategy | null | undefined;
 }
+/** VReplication configuration */
 export interface DatabaseBranchKeyspaceVreplicationFlags {
   /** Enable optimized inserts */
   optimize_inserts: boolean;
@@ -2392,6 +2906,7 @@ export interface DatabaseBranchKeyspaceVreplicationFlags {
   /** Enable VPlayer batching */
   vplayer_batching: boolean;
 }
+/** Tablet throttler configuration */
 export interface DatabaseBranchKeyspaceThrottler {
   /** Whether the keyspace throttler is enabled */
   enabled: boolean;
@@ -2447,11 +2962,15 @@ export interface DatabaseBranchKeyspace {
   vector_pool_allocation: number | null;
   /** Controls when node TTL drains are allowed */
   node_ttl_strategy: DatabaseBranchKeyspaceNodeTtlStrategy;
+  /** Disk storage configuration for the keyspace's dedicated disks */
   storage: DatabaseBranchKeyspaceStorage;
   /** The maximum number of shards rolled out in parallel. Null uses the infrastructure default of 1. Effective concurrency is capped at 32. */
   max_rollout: number | null;
+  /** Replication durability configuration */
   replication_durability_constraints: DatabaseBranchKeyspaceReplicationDurabilityConstraints;
+  /** VReplication configuration */
   vreplication_flags: DatabaseBranchKeyspaceVreplicationFlags;
+  /** Tablet throttler configuration */
   throttler: DatabaseBranchKeyspaceThrottler;
   /** MySQL daemon configuration options */
   mysqld_options: DatabaseBranchKeyspaceMysqldOptionsMap;
@@ -2493,6 +3012,7 @@ export type KeyspaceConfigChangeRequestChangeType = "mysqld" | "vttablet";
 export type KeyspaceConfigChangeRequestPreviousOptionsMap = { [key: string]: unknown | undefined };
 /** The new option values */
 export type KeyspaceConfigChangeRequestNewOptionsMap = { [key: string]: unknown | undefined };
+/** The actor who created the config change request */
 export type KeyspaceConfigChangeRequestActor = OrganizationTeamMembershipActor;
 export interface KeyspaceConfigChangeRequest {
   /** The ID of the config change request */
@@ -2519,6 +3039,7 @@ export interface KeyspaceConfigChangeRequest {
   keyspace_name: string | null;
   /** When the config change is expected to be applied (only set when queued) */
   queued_until: string | null;
+  /** The actor who created the config change request */
   actor: OrganizationTeamMembershipActor;
 }
 export interface CreateMoveTablesWorkflowRequest {
@@ -2552,6 +3073,7 @@ export interface CreateOauthTokenRequest {
 }
 /** List of IP addresses or CIDR ranges that can use this service token. Empty means unrestricted. */
 export type ServiceTokenCidrsList = Array<string>;
+/** The resource the service token access grants access to */
 export type ServiceTokenServiceTokenAccessesItemResource =
   OrganizationTeamMembershipUserDefaultOrganization;
 export interface ServiceTokenServiceTokenAccessesItem {
@@ -2567,8 +3089,10 @@ export interface ServiceTokenServiceTokenAccessesItem {
   resource_id: string;
   /** The type of the resource the service token access gives access to */
   resource_type: string;
+  /** The resource the service token access grants access to */
   resource: OrganizationTeamMembershipUserDefaultOrganization;
 }
+/** The accesses issued to this service token */
 export type ServiceTokenServiceTokenAccessesList = Array<ServiceTokenServiceTokenAccessesItem>;
 export interface ServiceTokenOauthAccessesByResourceDatabaseDatabasesItem {
   /** the name of the database the token has access to */
@@ -2580,6 +3104,7 @@ export interface ServiceTokenOauthAccessesByResourceDatabaseDatabasesItem {
   /** the planetscale app url for the database */
   url: string;
 }
+/** Databases the token can access */
 export type ServiceTokenOauthAccessesByResourceDatabaseDatabasesList =
   Array<ServiceTokenOauthAccessesByResourceDatabaseDatabasesItem>;
 export interface ServiceTokenOauthAccessesByResourceDatabaseAccessesItem {
@@ -2588,10 +3113,14 @@ export interface ServiceTokenOauthAccessesByResourceDatabaseAccessesItem {
   /** The scope description */
   description: string;
 }
+/** Accesses the token has on the resources */
 export type ServiceTokenOauthAccessesByResourceDatabaseAccessesList =
   Array<ServiceTokenOauthAccessesByResourceDatabaseAccessesItem>;
+/** Database access for the token */
 export interface ServiceTokenOauthAccessesByResourceDatabase {
+  /** Databases the token can access */
   databases: ServiceTokenOauthAccessesByResourceDatabaseDatabasesList;
+  /** Accesses the token has on the resources */
   accesses: ServiceTokenOauthAccessesByResourceDatabaseAccessesList;
 }
 export interface ServiceTokenOauthAccessesByResourceOrganizationOrganizationsItem {
@@ -2602,14 +3131,19 @@ export interface ServiceTokenOauthAccessesByResourceOrganizationOrganizationsIte
   /** the planetscale app url for the organization */
   url: string;
 }
+/** Organizations the token can access */
 export type ServiceTokenOauthAccessesByResourceOrganizationOrganizationsList =
   Array<ServiceTokenOauthAccessesByResourceOrganizationOrganizationsItem>;
 export type ServiceTokenOauthAccessesByResourceOrganizationAccessesItem =
   ServiceTokenOauthAccessesByResourceDatabaseAccessesItem;
+/** Accesses the token has on the resources */
 export type ServiceTokenOauthAccessesByResourceOrganizationAccessesList =
   Array<ServiceTokenOauthAccessesByResourceDatabaseAccessesItem>;
+/** Organization access for the token */
 export interface ServiceTokenOauthAccessesByResourceOrganization {
+  /** Organizations the token can access */
   organizations: ServiceTokenOauthAccessesByResourceOrganizationOrganizationsList;
+  /** Accesses the token has on the resources */
   accesses: ServiceTokenOauthAccessesByResourceOrganizationAccessesList;
 }
 export interface ServiceTokenOauthAccessesByResourceBranchBranchesItem {
@@ -2624,14 +3158,19 @@ export interface ServiceTokenOauthAccessesByResourceBranchBranchesItem {
   /** the planetscale app url for the branch */
   url: string;
 }
+/** Branches the token can access */
 export type ServiceTokenOauthAccessesByResourceBranchBranchesList =
   Array<ServiceTokenOauthAccessesByResourceBranchBranchesItem>;
 export type ServiceTokenOauthAccessesByResourceBranchAccessesItem =
   ServiceTokenOauthAccessesByResourceDatabaseAccessesItem;
+/** Accesses the token has on the resources */
 export type ServiceTokenOauthAccessesByResourceBranchAccessesList =
   Array<ServiceTokenOauthAccessesByResourceDatabaseAccessesItem>;
+/** Branch access for the token */
 export interface ServiceTokenOauthAccessesByResourceBranch {
+  /** Branches the token can access */
   branches: ServiceTokenOauthAccessesByResourceBranchBranchesList;
+  /** Accesses the token has on the resources */
   accesses: ServiceTokenOauthAccessesByResourceBranchAccessesList;
 }
 export interface ServiceTokenOauthAccessesByResourceUserUsersItem {
@@ -2640,20 +3179,30 @@ export interface ServiceTokenOauthAccessesByResourceUserUsersItem {
   /** the id of the user */
   id: string;
 }
+/** Users the token can access */
 export type ServiceTokenOauthAccessesByResourceUserUsersList =
   Array<ServiceTokenOauthAccessesByResourceUserUsersItem>;
 export type ServiceTokenOauthAccessesByResourceUserAccessesItem =
   ServiceTokenOauthAccessesByResourceDatabaseAccessesItem;
+/** Accesses the token has on the resources */
 export type ServiceTokenOauthAccessesByResourceUserAccessesList =
   Array<ServiceTokenOauthAccessesByResourceDatabaseAccessesItem>;
+/** User access for the token */
 export interface ServiceTokenOauthAccessesByResourceUser {
+  /** Users the token can access */
   users: ServiceTokenOauthAccessesByResourceUserUsersList;
+  /** Accesses the token has on the resources */
   accesses: ServiceTokenOauthAccessesByResourceUserAccessesList;
 }
+/** The oauth accesses issued to this service token */
 export interface ServiceTokenOauthAccessesByResource {
+  /** Database access for the token */
   database: ServiceTokenOauthAccessesByResourceDatabase;
+  /** Organization access for the token */
   organization: ServiceTokenOauthAccessesByResourceOrganization;
+  /** Branch access for the token */
   branch: ServiceTokenOauthAccessesByResourceBranch;
+  /** User access for the token */
   user: ServiceTokenOauthAccessesByResourceUser;
 }
 export interface ServiceToken {
@@ -2693,315 +3242,109 @@ export interface ServiceToken {
   actor_display_name: string | null;
   /** The type of the actor on whose behalf the service token was created */
   actor_type: string | null;
+  /** The accesses issued to this service token */
   service_token_accesses?: ServiceTokenServiceTokenAccessesList | null | undefined;
+  /** The oauth accesses issued to this service token */
   oauth_accesses_by_resource?: ServiceTokenOauthAccessesByResource | null | undefined;
 }
-export type CreateOrganizationCustomRoleRequestPermissionsItem =
-  | "add_billing_source"
-  | "add_team_member"
-  | "approve_planetscale_admin_access_request"
-  | "cancel_organization_invite"
-  | "create_baa_request"
-  | "create_oauth_application"
-  | "create_production_service_token_grant"
-  | "create_team"
-  | "delete_databases"
-  | "delete_oauth_authorizations"
-  | "delete_oauth_tokens"
-  | "deny_planetscale_admin_access_request"
-  | "destroy_organization"
-  | "destroy_team"
-  | "download_organization_invoice"
-  | "export_auth_attempts"
-  | "invite_organization_member"
-  | "list_baa_requests"
-  | "list_billing_sources"
-  | "list_billing_summaries"
-  | "list_organization_audit_logs"
-  | "list_organization_invitations"
-  | "list_organization_invoices"
-  | "list_planetscale_admin_access_requests"
-  | "manage_all_service_tokens"
-  | "manage_organization_webhooks"
-  | "pay_organization_invoice"
-  | "read_oauth_authorizations"
-  | "read_oidc_trusts"
-  | "remove_organization_member"
-  | "remove_team_member"
-  | "revoke_planetscale_admin_access"
-  | "update_billing_plan"
-  | "update_bulk_database_accesses"
-  | "update_integration"
-  | "update_organization"
-  | "update_organization_beta_feature"
-  | "update_organization_member"
-  | "update_sso"
-  | "update_team"
-  | "write_oauth_tokens"
-  | "write_oauth_applications"
-  | "create_databases"
-  | "create_schema_recommendation_requests"
-  | "create_service_token"
-  | "create_service_token_grant"
-  | "destroy_service_token"
-  | "destroy_service_token_grant"
-  | "list_databases"
-  | "list_organization_members"
-  | "list_service_token_grants"
-  | "list_service_tokens"
-  | "list_team_members"
-  | "list_teams"
-  | "list_vercel_projects"
-  | "read_metrics_endpoints"
-  | "read_oauth_applications"
-  | "read_oauth_tokens"
-  | "read_organization_webhooks"
-  | "read_schema_recommendations"
-  | "show_database"
-  | "show_organization"
-  | "show_organization_member"
-  | "show_service_token"
-  | "show_service_token_grant"
-  | "show_team"
-  | "show_team_member"
-  | "update_service_token_grant"
-  | "close_schema_recommendations"
-  | "connect_branch_console"
-  | "create_branch"
-  | "create_branch_keyspace"
-  | "create_branch_password"
-  | "delete_backups"
-  | "deploy_deploy_request"
-  | "destroy_branch"
-  | "destroy_branch_keyspace"
-  | "destroy_branch_password"
-  | "list_database_members"
-  | "list_live_connections"
-  | "list_query_stats"
-  | "list_workflows"
-  | "manage_branch_password_cidrs"
-  | "manage_live_connections"
-  | "read_backups"
-  | "read_backup_policies"
-  | "read_database_webhooks"
-  | "read_maintenance_schedules"
-  | "rename_branch"
-  | "request_deploy"
-  | "restore_backup"
-  | "review_deploy_request"
-  | "show_branch"
-  | "show_database_member"
-  | "update_branch_vschema"
-  | "write_backups"
-  | "connect_production_read_only_branch"
-  | "connect_production_read_only_branch_console"
-  | "create_production_read_only_branch_password"
-  | "destroy_production_read_only_branch_password"
-  | "add_database_member"
-  | "add_vercel_integration"
-  | "approve_deploy_request"
-  | "connect_production_branch"
-  | "connect_production_branch_console"
-  | "create_production_branch_keyspace"
-  | "create_production_branch_password"
-  | "create_read_only_region"
-  | "create_workflow"
-  | "delete_production_branch_backups"
-  | "destroy_database"
-  | "destroy_production_branch"
-  | "destroy_production_branch_keyspace"
-  | "destroy_production_branch_password"
-  | "destroy_workflow"
-  | "import_database"
-  | "manage_branch_topology"
-  | "manage_database_branches"
-  | "manage_database_throttler"
-  | "manage_database_webhooks"
-  | "manage_insights_agent"
-  | "manage_production_branch_password_cidrs"
-  | "manage_production_branch_topology"
-  | "manage_production_live_connections"
-  | "remove_database_member"
-  | "rename_production_branch"
-  | "restore_production_branch_backup"
-  | "update_database"
-  | "update_database_beta_feature"
-  | "update_database_billing"
-  | "update_database_member"
-  | "update_maintenance_schedule"
-  | "update_production_branch_vschema"
-  | "write_backup_policies"
-  | "list_production_live_connections";
-/** The actions granted by the custom role. Must include show_organization. Replaces the full set. */
-export type CreateOrganizationCustomRoleRequestPermissionsList = Array<
-  CreateOrganizationCustomRoleRequestPermissionsItem | (string & {})
->;
-export interface CreateOrganizationCustomRoleRequest {
+/** The OIDC provider that issues trusted tokens */
+export type CreateOidcTrustRequestProvider =
+  | "github_actions"
+  | "depot_ci"
+  | "cursor"
+  | "buildkite"
+  | "aws";
+export interface CreateOidcTrustRequestConditionsItem {
+  /** The OIDC token claim that must match */
+  claim: string;
+  /** The value the OIDC token claim must equal */
+  value: string;
+}
+/** Claims that an OIDC token must match exactly */
+export type CreateOidcTrustRequestConditionsList = Array<CreateOidcTrustRequestConditionsItem>;
+export interface CreateOidcTrustRequestAccessesItem {
+  /** The name of the access to grant */
+  access: string;
+  /** The name of the database the access applies to. Omit for organization-level accesses. */
+  database?: string | undefined;
+}
+/** Accesses granted to service tokens issued by the OIDC trust */
+export type CreateOidcTrustRequestAccessesList = Array<CreateOidcTrustRequestAccessesItem>;
+/** Database accesses granted on every database in the organization to service tokens issued by the OIDC trust */
+export type CreateOidcTrustRequestBulkDatabaseAccessesList = Array<string>;
+export interface CreateOidcTrustRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
-  /** The custom role name */
-  name: string;
-  /** An optional description of the custom role */
-  description?: string | undefined;
-  /** The actions granted by the custom role. Must include show_organization. Replaces the full set. */
-  permissions: CreateOrganizationCustomRoleRequestPermissionsList;
+  /** The display name of the OIDC trust */
+  display_name: string;
+  /** The OIDC provider that issues trusted tokens */
+  provider: CreateOidcTrustRequestProvider | (string & {});
+  /** The issuer URL of trusted tokens. Required for the `aws` provider (the AWS account's outbound identity federation issuer); not allowed for other providers. */
+  issuer_url?: string | undefined;
+  /** The time to live, in seconds, for service tokens issued by the OIDC trust */
+  max_ttl_seconds: number;
+  /** Claims that an OIDC token must match exactly */
+  conditions: CreateOidcTrustRequestConditionsList;
+  /** Accesses granted to service tokens issued by the OIDC trust */
+  accesses: CreateOidcTrustRequestAccessesList;
+  /** Database accesses granted on every database in the organization to service tokens issued by the OIDC trust */
+  bulk_database_accesses?: CreateOidcTrustRequestBulkDatabaseAccessesList | undefined;
 }
-/** The action granted by the custom role */
-export type OrganizationCustomRolePermissionsItemAction =
-  | "add_billing_source"
-  | "add_team_member"
-  | "approve_planetscale_admin_access_request"
-  | "cancel_organization_invite"
-  | "create_baa_request"
-  | "create_oauth_application"
-  | "create_production_service_token_grant"
-  | "create_team"
-  | "delete_databases"
-  | "delete_oauth_authorizations"
-  | "delete_oauth_tokens"
-  | "deny_planetscale_admin_access_request"
-  | "destroy_organization"
-  | "destroy_team"
-  | "download_organization_invoice"
-  | "export_auth_attempts"
-  | "invite_organization_member"
-  | "list_baa_requests"
-  | "list_billing_sources"
-  | "list_billing_summaries"
-  | "list_organization_audit_logs"
-  | "list_organization_invitations"
-  | "list_organization_invoices"
-  | "list_planetscale_admin_access_requests"
-  | "manage_all_service_tokens"
-  | "manage_organization_webhooks"
-  | "pay_organization_invoice"
-  | "read_oauth_authorizations"
-  | "read_oidc_trusts"
-  | "remove_organization_member"
-  | "remove_team_member"
-  | "revoke_planetscale_admin_access"
-  | "update_billing_plan"
-  | "update_bulk_database_accesses"
-  | "update_integration"
-  | "update_organization"
-  | "update_organization_beta_feature"
-  | "update_organization_member"
-  | "update_sso"
-  | "update_team"
-  | "write_oauth_tokens"
-  | "write_oauth_applications"
-  | "create_databases"
-  | "create_schema_recommendation_requests"
-  | "create_service_token"
-  | "create_service_token_grant"
-  | "destroy_service_token"
-  | "destroy_service_token_grant"
-  | "list_databases"
-  | "list_organization_members"
-  | "list_service_token_grants"
-  | "list_service_tokens"
-  | "list_team_members"
-  | "list_teams"
-  | "list_vercel_projects"
-  | "read_metrics_endpoints"
-  | "read_oauth_applications"
-  | "read_oauth_tokens"
-  | "read_organization_webhooks"
-  | "read_schema_recommendations"
-  | "show_database"
-  | "show_organization"
-  | "show_organization_member"
-  | "show_service_token"
-  | "show_service_token_grant"
-  | "show_team"
-  | "show_team_member"
-  | "update_service_token_grant"
-  | "close_schema_recommendations"
-  | "connect_branch_console"
-  | "create_branch"
-  | "create_branch_keyspace"
-  | "create_branch_password"
-  | "delete_backups"
-  | "deploy_deploy_request"
-  | "destroy_branch"
-  | "destroy_branch_keyspace"
-  | "destroy_branch_password"
-  | "list_database_members"
-  | "list_live_connections"
-  | "list_query_stats"
-  | "list_workflows"
-  | "manage_branch_password_cidrs"
-  | "manage_live_connections"
-  | "read_backups"
-  | "read_backup_policies"
-  | "read_database_webhooks"
-  | "read_maintenance_schedules"
-  | "rename_branch"
-  | "request_deploy"
-  | "restore_backup"
-  | "review_deploy_request"
-  | "show_branch"
-  | "show_database_member"
-  | "update_branch_vschema"
-  | "write_backups"
-  | "connect_production_read_only_branch"
-  | "connect_production_read_only_branch_console"
-  | "create_production_read_only_branch_password"
-  | "destroy_production_read_only_branch_password"
-  | "add_database_member"
-  | "add_vercel_integration"
-  | "approve_deploy_request"
-  | "connect_production_branch"
-  | "connect_production_branch_console"
-  | "create_production_branch_keyspace"
-  | "create_production_branch_password"
-  | "create_read_only_region"
-  | "create_workflow"
-  | "delete_production_branch_backups"
-  | "destroy_database"
-  | "destroy_production_branch"
-  | "destroy_production_branch_keyspace"
-  | "destroy_production_branch_password"
-  | "destroy_workflow"
-  | "import_database"
-  | "manage_branch_topology"
-  | "manage_database_branches"
-  | "manage_database_throttler"
-  | "manage_database_webhooks"
-  | "manage_insights_agent"
-  | "manage_production_branch_password_cidrs"
-  | "manage_production_branch_topology"
-  | "manage_production_live_connections"
-  | "remove_database_member"
-  | "rename_production_branch"
-  | "restore_production_branch_backup"
-  | "update_database"
-  | "update_database_beta_feature"
-  | "update_database_billing"
-  | "update_database_member"
-  | "update_maintenance_schedule"
-  | "update_production_branch_vschema"
-  | "write_backup_policies"
-  | "list_production_live_connections";
-export interface OrganizationCustomRolePermissionsItem {
-  /** The action granted by the custom role */
-  action: OrganizationCustomRolePermissionsItemAction;
-}
-export type OrganizationCustomRolePermissionsList = Array<OrganizationCustomRolePermissionsItem>;
-export interface OrganizationCustomRole {
-  /** The ID of the custom role */
+/** The OIDC provider that issues trusted tokens */
+export type OidcTrustProvider = "github_actions" | "depot_ci" | "cursor" | "buildkite" | "aws";
+export interface OidcTrustConditionsItem {
+  /** The ID of the OIDC trust condition */
   id: string;
-  /** The name of the custom role */
-  name: string;
-  /** The unique slug of the custom role in the organization */
-  slug: string;
-  /** The description of the custom role */
-  description: string | null;
-  permissions: OrganizationCustomRolePermissionsList;
-  /** When the custom role was created */
+  /** The OIDC token claim that must match */
+  claim: string;
+  /** The value the OIDC token claim must equal */
+  value: string;
+}
+/** The claims an OIDC token must match to be exchanged for a service token */
+export type OidcTrustConditionsList = Array<OidcTrustConditionsItem>;
+/** The resource the access applies to */
+export type OidcTrustAccessesItemResource = OrganizationTeamMembershipUserDefaultOrganization;
+export interface OidcTrustAccessesItem {
+  /** The ID of the OIDC trust access */
+  id: string;
+  /** The access granted to service tokens issued by the OIDC trust */
+  access: string;
+  /** The name of the resource the access applies to */
+  resource_name: string;
+  /** The ID of the resource the access applies to */
+  resource_id: string;
+  /** The type of the resource the access applies to */
+  resource_type: string;
+  /** The resource the access applies to */
+  resource: OrganizationTeamMembershipUserDefaultOrganization;
+}
+/** The accesses granted to service tokens issued by the OIDC trust */
+export type OidcTrustAccessesList = Array<OidcTrustAccessesItem>;
+/** The database accesses granted on every database in the organization to service tokens issued by the OIDC trust */
+export type OidcTrustBulkDatabaseAccessesList = Array<string>;
+export interface OidcTrust {
+  /** The ID of the OIDC trust */
+  id: string;
+  /** The display name of the OIDC trust */
+  display_name: string;
+  /** The OIDC provider that issues trusted tokens */
+  provider: OidcTrustProvider;
+  /** The issuer URL of trusted tokens for providers that require a per-trust issuer, or null otherwise */
+  issuer_url: string | null;
+  /** The audience (`aud`) claim required in OIDC tokens exchanged with the OIDC trust */
+  audience: string;
+  /** The time to live, in seconds, for service tokens issued by the OIDC trust */
+  max_ttl_seconds: number;
+  /** When the OIDC trust was created */
   created_at: string;
-  /** When the custom role was last updated */
+  /** When the OIDC trust was last updated */
   updated_at: string;
+  /** The claims an OIDC token must match to be exchanged for a service token */
+  conditions: OidcTrustConditionsList;
+  /** The accesses granted to service tokens issued by the OIDC trust */
+  accesses: OidcTrustAccessesList;
+  /** The database accesses granted on every database in the organization to service tokens issued by the OIDC trust */
+  bulk_database_accesses: OidcTrustBulkDatabaseAccessesList;
 }
 export interface CreateOrganizationDatabaseSubscriptionsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -3018,11 +3361,15 @@ export interface CreateOrganizationInvitationRequest {
   /** The role granted when the invitation is accepted: a built-in name or a custom role slug. Defaults to member. */
   role?: string | undefined;
 }
+/** The default organization for the user. */
 export type OrganizationInvitationSenderDefaultOrganization =
   OrganizationTeamMembershipUserDefaultOrganization;
+/** The user who sent the invitation */
 export type OrganizationInvitationSender = OrganizationTeamMembershipUser;
+/** The default organization for the user. */
 export type OrganizationInvitationRecipientDefaultOrganization =
   OrganizationTeamMembershipUserDefaultOrganization;
+/** The invited user, if they already have an account */
 export type OrganizationInvitationRecipient = OrganizationTeamMembershipUser;
 export interface OrganizationInvitation {
   /** The ID of the invitation */
@@ -3031,7 +3378,9 @@ export interface OrganizationInvitation {
   email: string;
   /** The role granted when the invitation is accepted. A built-in name or a custom role slug. Invitations sent by service tokens are always member. */
   role: string;
+  /** The user who sent the invitation */
   sender: OrganizationTeamMembershipUser;
+  /** The invited user, if they already have an account */
   recipient: OrganizationTeamMembershipUser | null;
   /** Whether the invitation has expired */
   expired: boolean;
@@ -3041,6 +3390,73 @@ export interface OrganizationInvitation {
   created_at: string;
   /** The URL of the avatar shown for the invitation */
   avatar_url: string;
+}
+export interface CreateOrganizationSecurityGroupRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** The slug or ID of the AWS region */
+  region: string;
+  /** The AWS security group ID (`sg-` followed by 8 or 17 lowercase hex characters) */
+  group_id: string;
+  /** The 12-digit AWS account ID that owns the security group */
+  owner_id: string;
+  /** An optional description for the security group */
+  description?: string | null | undefined;
+}
+/** Public IP addresses for the region */
+export type SecurityGroupRegionPublicIpAddressesList = Array<string>;
+/** Whether the region is shared, or private to the organization (single or managed) */
+export type SecurityGroupRegionTenancy = "shared" | "single" | "managed";
+export type SecurityGroupRegionAvailabilityZonesItem = DatabaseBranchRegionAvailabilityZonesItem;
+/** Availability zones in this region */
+export type SecurityGroupRegionAvailabilityZonesList =
+  Array<DatabaseBranchRegionAvailabilityZonesItem>;
+/** The AWS region for the security group */
+export interface SecurityGroupRegion {
+  /** The ID of the region */
+  id: string;
+  /** Provider for the region (ex. AWS) */
+  provider: string;
+  /** Whether or not the region is currently active */
+  enabled: boolean;
+  /** Public IP addresses for the region */
+  public_ip_addresses: SecurityGroupRegionPublicIpAddressesList;
+  /** Name of the region */
+  display_name: string;
+  /** Location of the region */
+  location: string;
+  /** The slug of the region */
+  slug: string;
+  /** True if the region is the default for new branch creation */
+  current_default: boolean;
+  /** Whether the region supports MySQL/Vitess databases */
+  mysql_supported: boolean;
+  /** Whether the region supports PostgreSQL databases */
+  postgresql_supported: boolean;
+  /** Whether the region supports Neki databases */
+  neki_supported: boolean;
+  /** Whether the region is shared, or private to the organization (single or managed) */
+  tenancy: SecurityGroupRegionTenancy;
+  /** Whether new databases can be created in the region */
+  available?: boolean | null | undefined;
+  /** Availability zones in this region */
+  availability_zones?: SecurityGroupRegionAvailabilityZonesList | null | undefined;
+}
+export interface SecurityGroup {
+  /** The ID of the security group */
+  id: string;
+  /** The AWS security group ID (e.g., sg-0123456789abcdef0) */
+  group_id: string;
+  /** The 12-digit AWS account ID that owns the security group */
+  owner_id: string;
+  /** The description for the security group */
+  description: string | null;
+  /** The AWS region for the security group */
+  region: SecurityGroupRegion;
+  /** When the security group was registered */
+  created_at: string;
+  /** When the security group was last updated */
+  updated_at: string;
 }
 export interface CreateOrganizationSsoDomainRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -3058,10 +3474,13 @@ export interface CreateOrganizationTeamRequest {
   /** A description of the team's purpose */
   description?: string | undefined;
 }
+/** The creator of the team */
 export type OrganizationTeamCreator = OrganizationTeamMembershipActor;
+/** The default organization for the user. */
 export type OrganizationTeamMembersItemDefaultOrganization =
   OrganizationTeamMembershipUserDefaultOrganization;
 export type OrganizationTeamMembersItem = OrganizationTeamMembershipUser;
+/** The members of the team */
 export type OrganizationTeamMembersList = Array<OrganizationTeamMembershipUser>;
 export interface OrganizationTeamDatabasesItem {
   /** The ID of the database */
@@ -3073,17 +3492,23 @@ export interface OrganizationTeamDatabasesItem {
   /** The URL to retrieve this database's branches via the API */
   branches_url: string;
 }
+/** The databases in which the team has the admin role */
 export type OrganizationTeamDatabasesList = Array<OrganizationTeamDatabasesItem>;
 export type OrganizationTeamAnalystDatabasesItem = OrganizationTeamDatabasesItem;
+/** The databases in which the team has the analyst role */
 export type OrganizationTeamAnalystDatabasesList = Array<OrganizationTeamDatabasesItem>;
 export interface OrganizationTeam {
   /** The ID of the team */
   id: string;
   /** The display name of the team */
   display_name: string;
+  /** The creator of the team */
   creator: OrganizationTeamMembershipActor;
+  /** The members of the team */
   members: OrganizationTeamMembersList;
+  /** The databases in which the team has the admin role */
   databases: OrganizationTeamDatabasesList;
+  /** The databases in which the team has the analyst role */
   analyst_databases: OrganizationTeamAnalystDatabasesList;
   /** The name of the team */
   name: string;
@@ -3130,6 +3555,7 @@ export type DatabaseBranchPasswordWithSecretCidrsList = Array<string>;
 export type DatabaseBranchPasswordWithSecretDirectVtgateAddressesList = Array<string>;
 /** The read-only replica host URLs */
 export type DatabaseBranchPasswordWithSecretAccessHostRegionalUrlsList = Array<string>;
+/** The user who created the password */
 export type DatabaseBranchPasswordWithSecretActor = OrganizationTeamMembershipActor;
 /** Public IP addresses for the region */
 export type DatabaseBranchPasswordWithSecretRegionPublicIpAddressesList = Array<string>;
@@ -3137,8 +3563,10 @@ export type DatabaseBranchPasswordWithSecretRegionPublicIpAddressesList = Array<
 export type DatabaseBranchPasswordWithSecretRegionTenancy = "shared" | "single" | "managed";
 export type DatabaseBranchPasswordWithSecretRegionAvailabilityZonesItem =
   DatabaseBranchRegionAvailabilityZonesItem;
+/** Availability zones in this region */
 export type DatabaseBranchPasswordWithSecretRegionAvailabilityZonesList =
   Array<DatabaseBranchRegionAvailabilityZonesItem>;
+/** The region in which the password's branch operates */
 export interface DatabaseBranchPasswordWithSecretRegion {
   /** The ID of the region */
   id: string;
@@ -3166,11 +3594,13 @@ export interface DatabaseBranchPasswordWithSecretRegion {
   tenancy: DatabaseBranchPasswordWithSecretRegionTenancy;
   /** Whether new databases can be created in the region */
   available?: boolean | null | undefined;
+  /** Availability zones in this region */
   availability_zones?:
     | DatabaseBranchPasswordWithSecretRegionAvailabilityZonesList
     | null
     | undefined;
 }
+/** The branch for which the password was issued */
 export interface DatabaseBranchPasswordWithSecretDatabaseBranch {
   /** The name for the branch */
   name: string;
@@ -3214,7 +3644,9 @@ export interface DatabaseBranchPasswordWithSecret {
   access_host_regional_url: string;
   /** The read-only replica host URLs */
   access_host_regional_urls: DatabaseBranchPasswordWithSecretAccessHostRegionalUrlsList;
+  /** The user who created the password */
   actor: OrganizationTeamMembershipActor | null;
+  /** The region in which the password's branch operates */
   region: DatabaseBranchPasswordWithSecretRegion;
   /** The username for the password */
   username: string;
@@ -3226,6 +3658,7 @@ export interface DatabaseBranchPasswordWithSecret {
   read_only_region: boolean;
   /** Whether or not the password can be renewed */
   renewable: boolean;
+  /** The branch for which the password was issued */
   database_branch: DatabaseBranchPasswordWithSecretDatabaseBranch;
 }
 export interface CreateQueryPatternsReportRequest {
@@ -3238,6 +3671,7 @@ export interface CreateQueryPatternsReportRequest {
 }
 /** The state of the download */
 export type QueryPatternsDownloadState = "pending" | "completed" | "failed";
+/** The actor who initiated the download */
 export type QueryPatternsDownloadActor = OrganizationTeamMembershipActor;
 export interface QueryPatternsDownload {
   /** The ID of the query patterns download */
@@ -3252,6 +3686,7 @@ export interface QueryPatternsDownload {
   url: string;
   /** The URL to download the query patterns file */
   download_url: string;
+  /** The actor who initiated the download */
   actor: OrganizationTeamMembershipActor;
 }
 export type CreateRoleRequestInheritedRolesItem =
@@ -3308,12 +3743,15 @@ export type PostgresRoleInheritedRolesItem =
   | "postgres";
 /** Database roles these credentials inherit */
 export type PostgresRoleInheritedRolesList = Array<PostgresRoleInheritedRolesItem>;
+/** The branch that owns the role */
 export type PostgresRoleBranch = OrganizationTeamMembershipUserDefaultOrganization;
+/** The actor who created the role */
 export type PostgresRoleActor = OrganizationTeamMembershipActor;
 /** Require WHERE clause on DELETE statements */
 export type PostgresRoleQuerySafetySettingsRequireWhereOnDelete = "off" | "warn" | "on";
 /** Require WHERE clause on UPDATE statements */
 export type PostgresRoleQuerySafetySettingsRequireWhereOnUpdate = "off" | "warn" | "on";
+/** Query safety settings for the role */
 export interface PostgresRoleQuerySafetySettings {
   /** Require WHERE clause on DELETE statements */
   require_where_on_delete: PostgresRoleQuerySafetySettingsRequireWhereOnDelete;
@@ -3367,8 +3805,11 @@ export interface PostgresRole {
   inherited_roles: PostgresRoleInheritedRolesList;
   /** Whether the role has the REPLICATION attribute */
   with_replication: boolean;
+  /** The branch that owns the role */
   branch: OrganizationTeamMembershipUserDefaultOrganization;
+  /** The actor who created the role */
   actor: OrganizationTeamMembershipActor;
+  /** Query safety settings for the role */
   query_safety_settings: PostgresRoleQuerySafetySettings;
 }
 export interface CreateRouterRequest {
@@ -3385,6 +3826,7 @@ export interface CreateRouterRequest {
   /** The number of router instances per availability zone. Defaults to the service's default count. */
   replicas_per_cell?: number | undefined;
 }
+/** The size of the router */
 export interface NekiRouterSku {
   /** The name of the Neki router SKU */
   name: string;
@@ -3401,6 +3843,8 @@ export interface NekiRouterSku {
   /** Whether or not the router SKU is enabled for the organization */
   enabled: boolean;
 }
+/** The target average CPU utilization percentage when autoscaling */
+export type NekiRouterTargetCpuUtilization = 40 | 50 | 60 | 70;
 /** The current state of the router */
 export type NekiRouterState = "pending" | "applying" | "ready";
 export interface NekiRouter {
@@ -3410,6 +3854,7 @@ export interface NekiRouter {
   name: string;
   /** Whether this is the default router */
   default: boolean;
+  /** The size of the router */
   sku: NekiRouterSku;
   /** The router size SKU name */
   router_size: string;
@@ -3419,8 +3864,8 @@ export interface NekiRouter {
   autoscaling: boolean;
   /** The maximum count of replicas in each cell when autoscaling */
   max_replicas_per_cell: number | null;
-  /** The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70 */
-  target_cpu_utilization: number | null;
+  /** The target average CPU utilization percentage when autoscaling */
+  target_cpu_utilization: NekiRouterTargetCpuUtilization | null;
   /** The current state of the router */
   state: NekiRouterState;
   /** When the router was created */
@@ -3472,6 +3917,7 @@ export interface CreateShardConfigurationProfileRequest {
   postgres_minor_version?: string | undefined;
   storage?: CreateDedicatedReadReplicaRequestStorage | undefined;
 }
+/** The storage configuration for the configuration profile */
 export interface NekiShardConfigurationProfileStorage {
   /** The minimum storage size in bytes */
   minimum_storage_bytes: number | null;
@@ -3517,6 +3963,7 @@ export interface NekiShardConfigurationProfile {
   latest_postgres_minor_version: number;
   /** The number of shards using this configuration profile */
   shards: number;
+  /** The storage configuration for the configuration profile */
   storage: NekiShardConfigurationProfileStorage;
   /** The current state of the configuration profile */
   state: NekiShardConfigurationProfileState;
@@ -3553,6 +4000,22 @@ export interface NekiShard {
   /** Whether the shard is the authoritative shard of the cluster */
   authoritative: boolean;
 }
+export interface CreateShardResizeRequestRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The name of the keyspace */
+  keyspace: string;
+  /** The shard key range to resize */
+  key_range: string;
+  /** The target cluster size name (e.g., 'PS_20') */
+  cluster_size?: string | undefined;
+  /** Set to true to reset shard to inherit keyspace size */
+  reset?: boolean | undefined;
+}
 export interface CreateSwitchoverRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -3567,6 +4030,7 @@ export interface CreateSwitchoverRequest {
 export type PostgresSwitchoverState = "pending" | "running" | "succeeded" | "failed" | "canceled";
 /** How the primary was moved. `switchover` promotes a replica on a highly available branch; `restart` restarts the single instance of a branch that has no replicas. Absent until the operator selects one. */
 export type PostgresSwitchoverMethod = "switchover" | "restart";
+/** The actor who requested the switchover */
 export type PostgresSwitchoverActor = OrganizationTeamMembershipActor;
 export interface PostgresSwitchover {
   /** The ID of the switchover */
@@ -3585,6 +4049,7 @@ export interface PostgresSwitchover {
   created_at: string;
   /** When the switchover was last updated */
   updated_at: string;
+  /** The actor who requested the switchover */
   actor: OrganizationTeamMembershipActor;
 }
 /** The mode of the traffic budget */
@@ -3617,6 +4082,7 @@ export interface CreateTrafficBudgetRequest {
 }
 /** The mode of the budget */
 export type TrafficBudgetMode = "enforce" | "warn" | "off";
+/** The actor who created the budget */
 export type TrafficBudgetActor = OrganizationTeamMembershipActor;
 /** The kind of rule */
 export type TrafficBudgetRulesItemKind = "match" | "each";
@@ -3632,18 +4098,22 @@ export interface TrafficBudgetRulesItemTagsItem {
   /** The source of this tag */
   source: TrafficBudgetRulesItemTagsItemSource;
 }
+/** The tags associated with this rule */
 export type TrafficBudgetRulesItemTagsList = Array<TrafficBudgetRulesItemTagsItem>;
+/** The actor who created the rule */
 export type TrafficBudgetRulesItemActor = OrganizationTeamMembershipActor;
 export interface TrafficBudgetRulesItem {
   /** The ID of the traffic rule */
   id: string;
   /** The kind of rule */
   kind: TrafficBudgetRulesItemKind;
+  /** The tags associated with this rule */
   tags: TrafficBudgetRulesItemTagsList;
   /** The query fingerprint targeted by this rule */
   fingerprint?: string | null | undefined;
   /** The keyspace of the fingerprint */
   keyspace?: string | null | undefined;
+  /** The actor who created the rule */
   actor: OrganizationTeamMembershipActor;
   /** Syntax highlighted SQL for rules with SQL keys */
   syntax_highlighted_sql: string;
@@ -3652,6 +4122,7 @@ export interface TrafficBudgetRulesItem {
   /** When the rule was updated */
   updated_at: string;
 }
+/** Traffic rules */
 export type TrafficBudgetRulesList = Array<TrafficBudgetRulesItem>;
 export interface TrafficBudget {
   /** The ID of the traffic budget */
@@ -3670,7 +4141,9 @@ export interface TrafficBudget {
   concurrency?: number | null | undefined;
   /** A percentage of capacity, burst, or concurrency thresholds to emit warnings for enforced budgets (0-100). */
   warning_threshold?: number | null | undefined;
+  /** The actor who created the budget */
   actor: OrganizationTeamMembershipActor;
+  /** Traffic rules */
   rules: TrafficBudgetRulesList;
   /** When the budget was created */
   created_at: string;
@@ -3713,18 +4186,22 @@ export interface TrafficRuleTagsItem {
   /** The source of this tag */
   source: TrafficRuleTagsItemSource;
 }
+/** The tags associated with this rule */
 export type TrafficRuleTagsList = Array<TrafficRuleTagsItem>;
+/** The actor who created the rule */
 export type TrafficRuleActor = OrganizationTeamMembershipActor;
 export interface TrafficRule {
   /** The ID of the traffic rule */
   id: string;
   /** The kind of rule */
   kind: TrafficRuleKind;
+  /** The tags associated with this rule */
   tags: TrafficRuleTagsList;
   /** The query fingerprint targeted by this rule */
   fingerprint?: string | null | undefined;
   /** The keyspace of the fingerprint */
   keyspace?: string | null | undefined;
+  /** The actor who created the rule */
   actor: OrganizationTeamMembershipActor;
   /** Syntax highlighted SQL for rules with SQL keys */
   syntax_highlighted_sql: string;
@@ -3783,6 +4260,7 @@ export type DatabaseWebhookEventsItem =
   | "webhook.test";
 /** The events this webhook subscribes to */
 export type DatabaseWebhookEventsList = Array<DatabaseWebhookEventsItem>;
+/** The user or service token that created the webhook */
 export type DatabaseWebhookActor = OrganizationTeamMembershipActor;
 export interface DatabaseWebhook {
   /** The ID of the webhook */
@@ -3811,6 +4289,7 @@ export interface DatabaseWebhook {
   expires_at: string | null;
   /** The events this webhook subscribes to */
   events: DatabaseWebhookEventsList;
+  /** The user or service token that created the webhook */
   actor: OrganizationTeamMembershipActor | null;
 }
 export interface DeleteBackupRequest {
@@ -3855,6 +4334,16 @@ export interface DeleteBranchRequest {
   delete_descendants?: boolean | undefined;
 }
 export interface DeleteBranchResponse {}
+export interface DeleteBranchAuthOidcPrincipalRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** OIDC principal ID from `list_branch_auth_oidc_principals`. Example: `aabb12123434`. */
+  id: string;
+}
 export interface DeleteDatabaseRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -3888,6 +4377,17 @@ export interface DeleteDedicatedReadReplicaRequest {
   dedicated_read_replica: string;
 }
 export interface DeleteDedicatedReadReplicaResponse {}
+export interface DeleteExternalShardRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** External shard ID from `list_external_shards`. */
+  id: string;
+}
+export interface DeleteExternalShardResponse {}
 export interface DeleteKeyspaceRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -3908,18 +4408,18 @@ export interface DeleteOauthTokenRequest {
   token_id: string;
 }
 export interface DeleteOauthTokenResponse {}
+export interface DeleteOidcTrustRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** OIDC trust ID from `list_oidc_trusts`. Example: `aabb12123434`. */
+  id: string;
+}
+export interface DeleteOidcTrustResponse {}
 export interface DeleteOrganizationBillingPaymentMethodRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
 }
 export interface DeleteOrganizationBillingPaymentMethodResponse {}
-export interface DeleteOrganizationCustomRoleRequest {
-  /** Organization name slug from `list_organizations`. Example: `acme`. */
-  organization: string;
-  /** The slug of the custom role */
-  id: string;
-}
-export interface DeleteOrganizationCustomRoleResponse {}
 export interface DeleteOrganizationDatabaseSubscriptionsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -3927,6 +4427,13 @@ export interface DeleteOrganizationDatabaseSubscriptionsRequest {
 export type DeleteOrganizationDatabaseSubscriptionsResponseBodyList = Array<Subscription>;
 export type DeleteOrganizationDatabaseSubscriptionsResponse =
   DeleteOrganizationDatabaseSubscriptionsResponseBodyList;
+export interface DeleteOrganizationSecurityGroupRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Security group ID from `list_organization_security_groups`. Example: `aabb12123434`. */
+  id: string;
+}
+export interface DeleteOrganizationSecurityGroupResponse {}
 export interface DeleteOrganizationSsoDomainRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -4196,6 +4703,7 @@ export interface DeployReviewRequestRequest {
 }
 /** Whether the review is a comment or approval */
 export type DeployRequestReviewState = "commented" | "approved";
+/** The user who created the review */
 export type DeployRequestReviewActor = OrganizationTeamMembershipActor;
 export interface DeployRequestReview {
   /** The ID of the review */
@@ -4210,6 +4718,7 @@ export interface DeployRequestReview {
   created_at: string;
   /** When the review was last updated */
   updated_at: string;
+  /** The user who created the review */
   actor: OrganizationTeamMembershipActor;
 }
 export interface DetachDedicatedReadReplicaRequest {
@@ -4250,6 +4759,7 @@ export interface OrganizationSsoDomainsItem {
   /** When the domain was last updated */
   updated_at: string;
 }
+/** Email domains registered for SSO */
 export type OrganizationSsoDomainsList = Array<OrganizationSsoDomainsItem>;
 export interface OrganizationSso {
   /** The resource type */
@@ -4264,6 +4774,7 @@ export interface OrganizationSso {
   directory: boolean;
   /** Whether the organization has at least one verified email domain */
   has_verified_domain: boolean;
+  /** Email domains registered for SSO */
   domains: OrganizationSsoDomainsList;
   /** URL to open for verifying an email domain, returned when SSO is enabled */
   domain_verification_url: string | null;
@@ -4279,6 +4790,18 @@ export interface DisableSafeMigrationsRequest {
   database: string;
   /** Branch name from `list_branches`. Example: `main`. */
   branch: string;
+}
+export interface DismissInsightsAgentSuggestionRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The branch tuning run number from `list_insights_agent_runs`. Example: `12`. */
+  number: number;
+  /** The suggestion ID from `list_insights_agent_suggestions` */
+  id: string;
 }
 export interface DismissSchemaRecommendationRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -4303,6 +4826,7 @@ export type SchemaRecommendationRecommendationType =
   | "encoding_upgrade"
   | "bloated_table"
   | "bloated_index";
+/** The deploy request that closed this recommendation */
 export interface SchemaRecommendationClosedByDeployRequest {
   /** The ID of the deploy request */
   id: string;
@@ -4311,6 +4835,7 @@ export interface SchemaRecommendationClosedByDeployRequest {
   /** The number of the deploy request */
   number: number;
 }
+/** The actor who dismissed the recommendation */
 export type SchemaRecommendationDismissedBy = OrganizationTeamMembershipActor;
 export interface SchemaRecommendation {
   /** The ID of the schema recommendation */
@@ -4339,7 +4864,9 @@ export interface SchemaRecommendation {
   applied_at: string | null;
   /** When the recommendation was dismissed */
   dismissed_at: string | null;
+  /** The deploy request that closed this recommendation */
   closed_by_deploy_request: SchemaRecommendationClosedByDeployRequest | null;
+  /** The actor who dismissed the recommendation */
   dismissed_by: OrganizationTeamMembershipActor | null;
 }
 export interface DownloadAuthAttemptExportRequest {
@@ -4371,6 +4898,59 @@ export interface DuplicateShardConfigurationProfileRequest {
   /** The name of the new configuration profile */
   name: string;
 }
+export interface EnableKeyspacePerShardSizingRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The name of the keyspace */
+  keyspace: string;
+  /** If provided, specifies the page offset of returned results */
+  page?: number | undefined;
+  /** If provided, specifies the number of returned results */
+  per_page?: number | undefined;
+}
+export interface PaginatedDatabaseBranchKeyspaceShardDataItem {
+  /** The shard identifier (key range) */
+  id: string;
+  /** The shard key range */
+  key_range: string;
+  /** The shard-specific cluster size override */
+  override_cluster_size: string | null;
+  /** The effective cluster size for this shard */
+  effective_cluster_size: string;
+  /** Display name for the effective cluster size */
+  effective_cluster_display_name: string;
+  /** Whether the shard has a cluster size override */
+  has_override: boolean;
+  /** Whether the shard has an active resize request */
+  active_resize: boolean;
+  /** When the shard override was created */
+  created_at: string;
+  /** When the shard override was last updated */
+  updated_at: string;
+}
+export type PaginatedDatabaseBranchKeyspaceShardDataList =
+  Array<PaginatedDatabaseBranchKeyspaceShardDataItem>;
+export interface PaginatedDatabaseBranchKeyspaceShard {
+  /** The response type. Always "list" for paginated responses. */
+  type: string;
+  /** The current page number */
+  current_page: number;
+  /** The maximum number of results per page */
+  per_page: number;
+  /** The next page number, or null when this is the last page */
+  next_page: number | null;
+  /** The next page of results, or null when this is the last page */
+  next_page_url: string | null;
+  /** The previous page number, or null when this is the first page */
+  prev_page: number | null;
+  /** The previous page of results, or null when this is the first page */
+  prev_page_url: string | null;
+  data: PaginatedDatabaseBranchKeyspaceShardDataList;
+}
 export interface EnableOrganizationSsoRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -4399,6 +4979,7 @@ export interface GetAdminRequest {
   /** Branch name from `list_branches`. Example: `main`. */
   branch: string;
 }
+/** The size of the admin */
 export interface NekiAdminSku {
   /** The name of the Neki admin SKU */
   name: string;
@@ -4416,6 +4997,7 @@ export type NekiAdminState = "pending" | "applying" | "ready";
 export interface NekiAdmin {
   /** The ID of the admin */
   id: string;
+  /** The size of the admin */
   sku: NekiAdminSku;
   /** The admin size SKU name */
   admin_size: string;
@@ -4519,6 +5101,7 @@ export interface AnomalyCorrelationsItem {
   /** The tablet type the query ran against */
   tablet_type: AnomalyCorrelationsItemTabletType;
 }
+/** Queries correlated with the anomaly. Only included when retrieving a single anomaly. */
 export type AnomalyCorrelationsList = Array<AnomalyCorrelationsItem>;
 export interface Anomaly {
   /** The ID of the anomaly */
@@ -4537,7 +5120,40 @@ export interface Anomaly {
   metrics_start: string;
   /** End of the metrics window surrounding the anomaly */
   metrics_end: string;
+  /** Queries correlated with the anomaly. Only included when retrieving a single anomaly. */
   correlations?: AnomalyCorrelationsList | null | undefined;
+}
+export interface GetBranchAuthRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+}
+export interface GetBranchAuthOidcPrincipalRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** OIDC principal ID from `list_branch_auth_oidc_principals`. Example: `aabb12123434`. */
+  id: string;
+}
+export interface PostgresClusterOidcPrincipal {
+  /** The ID of the principal */
+  id: string;
+  /** The IAM principal ARN */
+  principal: string;
+  /** The ID of the Postgres role the principal logs in as */
+  role_id: string;
+  /** The PlanetScale name of the role */
+  role_name: string;
+  /** The database user name of the role */
+  role_username: string | null;
+  /** The base username of the role without branch routing suffix */
+  role_base_username: string | null;
 }
 export interface GetBranchChangeRequestRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -4556,6 +5172,7 @@ export type PostgresClusterResizeRequestState =
   | "resizing"
   | "canceled"
   | "completed";
+/** The user who initiated the branch change request */
 export type PostgresClusterResizeRequestActor = OrganizationTeamMembershipActor;
 /** The branch parameters */
 export type PostgresClusterResizeRequestParametersMap = { [key: string]: unknown | undefined };
@@ -4570,6 +5187,13 @@ export type PostgresClusterResizeRequestStorageType =
   | "pd_ssd"
   | "hyperdisk_balanced"
   | "premium_v2_lrs";
+/** Beta: the requested authentication method for the branch */
+export type PostgresClusterResizeRequestAuthMethod = "password" | "oidc" | "password_and_oidc";
+/** Beta: the previous authentication method for the branch */
+export type PostgresClusterResizeRequestPreviousAuthMethod =
+  | "password"
+  | "oidc"
+  | "password_and_oidc";
 export interface PostgresClusterResizeRequest {
   /** The ID of the branch change request */
   id: string;
@@ -4583,6 +5207,7 @@ export interface PostgresClusterResizeRequest {
   created_at: string;
   /** The time the branch change request was last updated */
   updated_at: string;
+  /** The user who initiated the branch change request */
   actor: OrganizationTeamMembershipActor;
   /** The SKU representing the branch cluster */
   cluster_name: string;
@@ -4638,6 +5263,10 @@ export interface PostgresClusterResizeRequest {
   previous_storage_throughput_mibs: number;
   /** Whether the change re-applies the current minimum disk size to shrink the provisioned disk */
   confirm_shrink: boolean;
+  /** Beta: the requested authentication method for the branch */
+  auth_method: PostgresClusterResizeRequestAuthMethod;
+  /** Beta: the previous authentication method for the branch */
+  previous_auth_method: PostgresClusterResizeRequestPreviousAuthMethod;
 }
 export interface GetBranchConfigChangeRequestRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -4733,6 +5362,7 @@ export type GetBranchMetricsRequestMetricsItem =
   | "max_egress_bytes"
   | "max_ingress_bytes"
   | "max_shard_queries"
+  | "missing_statistics_count"
   | "planetscale_dedicated_pgbouncer_cpu_usage"
   | "planetscale_dedicated_pgbouncer_current_connections"
   | "planetscale_dedicated_pgbouncer_memory_usage"
@@ -4749,13 +5379,9 @@ export type GetBranchMetricsRequestMetricsItem =
   | "planetscale_neki_router_queries"
   | "planetscale_neki_router_query_errors"
   | "planetscale_neki_router_query_latency_avg"
-  | "planetscale_neki_router_query_latency_avg_by_database"
   | "planetscale_neki_router_query_latency_p50"
-  | "planetscale_neki_router_query_latency_p50_by_database"
   | "planetscale_neki_router_query_latency_p95"
-  | "planetscale_neki_router_query_latency_p95_by_database"
   | "planetscale_neki_router_query_latency_p99"
-  | "planetscale_neki_router_query_latency_p99_by_database"
   | "planetscale_neki_sidecar_pool_capacity"
   | "planetscale_neki_sidecar_pool_connections_active"
   | "planetscale_neki_sidecar_pool_connections_available"
@@ -4827,6 +5453,9 @@ export type GetBranchMetricsRequestMetricsItem =
   | "total_duration_millis"
   | "traffic_control_throttled"
   | "traffic_control_warnings"
+  | "underestimated_1000x_count"
+  | "underestimated_100x_count"
+  | "underestimated_10x_count"
   | "violations"
   | "vtgate_cpu_avg_by_az"
   | "vtgate_cpu_by_az"
@@ -4914,6 +5543,7 @@ export interface MetricSeriesSeriesItem {
   /** Sampled data points as [Unix timestamp, value] pairs */
   points: MetricSeriesSeriesItemPointsList;
 }
+/** A list of the time series metric data */
 export type MetricSeriesSeriesList = Array<MetricSeriesSeriesItem>;
 export interface MetricSeries {
   /** The metrics response type */
@@ -4924,6 +5554,7 @@ export interface MetricSeries {
   end_date: string;
   /** The step interval in seconds between data points */
   interval: number;
+  /** A list of the time series metric data */
   series: MetricSeriesSeriesList;
 }
 export interface GetBranchQueryRequest {
@@ -5067,6 +5698,7 @@ export type GetBranchQueryMetricsRequestMetricsItem =
   | "max_egress_bytes"
   | "max_ingress_bytes"
   | "max_shard_queries"
+  | "missing_statistics_count"
   | "plan_change_score"
   | "queries"
   | "query_errors"
@@ -5080,7 +5712,10 @@ export type GetBranchQueryMetricsRequestMetricsItem =
   | "rows_written"
   | "total_duration_millis"
   | "traffic_control_throttled"
-  | "traffic_control_warnings";
+  | "traffic_control_warnings"
+  | "underestimated_1000x_count"
+  | "underestimated_100x_count"
+  | "underestimated_10x_count";
 export type GetBranchQueryMetricsRequestMetricsList = Array<
   GetBranchQueryMetricsRequestMetricsItem | (string & {})
 >;
@@ -5233,6 +5868,7 @@ export interface QueryTagValuesItem {
   /** The kind of tag value */
   kind: QueryTagValuesItemKind;
 }
+/** The tag values */
 export type QueryTagValuesList = Array<QueryTagValuesItem>;
 export interface QueryTag {
   /** The ID of the tag */
@@ -5243,6 +5879,7 @@ export interface QueryTag {
   source: QueryTagSource;
   /** The number of queries that have this tag */
   query_count: number;
+  /** The tag values */
   values: QueryTagValuesList;
 }
 export interface GetBranchResizeRequestRequest {
@@ -5262,6 +5899,7 @@ export type MysqlClusterResizeRequestState =
   | "canceled"
   | "completed"
   | "queued";
+/** The user who initiated the branch resize request */
 export type MysqlClusterResizeRequestActor = OrganizationTeamMembershipActor;
 export interface MysqlClusterResizeRequest {
   /** The ID of the branch resize request */
@@ -5304,6 +5942,7 @@ export interface MysqlClusterResizeRequest {
   previous_vtgate_name: string;
   /** The previous SKU representing the vtgate cluster size for display */
   previous_vtgate_display_name: string;
+  /** The user who initiated the branch resize request */
   actor: OrganizationTeamMembershipActor;
 }
 export interface GetBranchSchemaRequest {
@@ -5362,6 +6001,7 @@ export type GetBranchTagMetricsRequestMetricsItem =
   | "max_egress_bytes"
   | "max_ingress_bytes"
   | "max_shard_queries"
+  | "missing_statistics_count"
   | "queries"
   | "query_errors"
   | "rows_affected_per_query"
@@ -5373,7 +6013,10 @@ export type GetBranchTagMetricsRequestMetricsItem =
   | "rows_written"
   | "total_duration_millis"
   | "traffic_control_throttled"
-  | "traffic_control_warnings";
+  | "traffic_control_warnings"
+  | "underestimated_1000x_count"
+  | "underestimated_100x_count"
+  | "underestimated_10x_count";
 export type GetBranchTagMetricsRequestMetricsList = Array<
   GetBranchTagMetricsRequestMetricsItem | (string & {})
 >;
@@ -5437,6 +6080,7 @@ export type ChangeRequestType =
   | "PostgresBouncerChangeRequest";
 /** The state of the change request */
 export type ChangeRequestState = "draft" | "pending" | "applying" | "canceled" | "completed";
+/** The user who initiated the change request */
 export type ChangeRequestActor = OrganizationTeamMembershipActor;
 /** The type of resource being changed */
 export type ChangeRequestTargetType =
@@ -5450,13 +6094,19 @@ export type ChangeRequestTargetType =
 export type ChangeRequestParametersMap = { [key: string]: unknown | undefined };
 /** The target resource parameters before the change */
 export type ChangeRequestPreviousParametersMap = { [key: string]: unknown | undefined };
+/** The target average CPU utilization percentage when autoscaling */
+export type ChangeRequestTargetCpuUtilization = 40 | 50 | 60 | 70;
+/** The storage configuration */
 export type ChangeRequestStorage = NekiShardConfigurationProfileStorage;
+/** The previous storage configuration */
 export type ChangeRequestPreviousStorage = NekiShardConfigurationProfileStorage;
 export type ChangeRequestReplicasPerZoneItem = CreateBouncerRequestReplicasPerZoneItem;
+/** Beta: the replica count for each zone that overrides replicas_per_cell after the change. Only zones the bouncer runs in are listed */
 export type ChangeRequestReplicasPerZoneList = Array<CreateBouncerRequestReplicasPerZoneItem>;
 /** The type of server the bouncer targets */
 export type ChangeRequestTarget = "primary" | "replica" | "replica_az_affinity";
 export type ChangeRequestPreviousReplicasPerZoneItem = CreateBouncerRequestReplicasPerZoneItem;
+/** Beta: the replica count for each zone that overrides replicas_per_cell before the change. Only zones the bouncer runs in are listed */
 export type ChangeRequestPreviousReplicasPerZoneList =
   Array<CreateBouncerRequestReplicasPerZoneItem>;
 /** The previous type of server the bouncer targets */
@@ -5478,6 +6128,7 @@ export interface ChangeRequest {
   created_at: string;
   /** The time the change request was last updated */
   updated_at: string;
+  /** The user who initiated the change request */
   actor: OrganizationTeamMembershipActor;
   /** The ID of the resource being changed */
   target_id: string | null;
@@ -5519,8 +6170,8 @@ export interface ChangeRequest {
   autoscaling?: boolean | null | undefined;
   /** The maximum number of replicas in each cell when autoscaling */
   max_replicas_per_cell?: number | null | undefined;
-  /** The target average CPU utilization percentage when autoscaling, one of 40, 50, 60 or 70 */
-  target_cpu_utilization?: number | null | undefined;
+  /** The target average CPU utilization percentage when autoscaling */
+  target_cpu_utilization?: ChangeRequestTargetCpuUtilization | null | undefined;
   /** The previous name of the router size SKU */
   previous_router_size?: string | null | undefined;
   /** The previous display name of the router size SKU */
@@ -5547,6 +6198,7 @@ export interface ChangeRequest {
   shards?: number | null | undefined;
   /** The PostgreSQL image */
   postgres_image_version?: string | null | undefined;
+  /** The storage configuration */
   storage?: NekiShardConfigurationProfileStorage | null | undefined;
   /** The previous name of the cluster size SKU */
   previous_cluster_size?: string | null | undefined;
@@ -5558,6 +6210,7 @@ export interface ChangeRequest {
   previous_shards?: number | null | undefined;
   /** The previous PostgreSQL image */
   previous_postgres_image_version?: string | null | undefined;
+  /** The previous storage configuration */
   previous_storage?: NekiShardConfigurationProfileStorage | null | undefined;
   /** The name of the bouncer size SKU */
   bouncer_size?: string | null | undefined;
@@ -5565,6 +6218,7 @@ export interface ChangeRequest {
   bouncer_size_display_name?: string | null | undefined;
   /** The display order of the bouncer size SKU */
   bouncer_rank?: number | null | undefined;
+  /** Beta: the replica count for each zone that overrides replicas_per_cell after the change. Only zones the bouncer runs in are listed */
   replicas_per_zone?: ChangeRequestReplicasPerZoneList | null | undefined;
   /** The type of server the bouncer targets */
   target?: ChangeRequestTarget | null | undefined;
@@ -5574,11 +6228,13 @@ export interface ChangeRequest {
   previous_bouncer_size_display_name?: string | null | undefined;
   /** The previous display order of the bouncer size SKU */
   previous_bouncer_rank?: number | null | undefined;
+  /** Beta: the replica count for each zone that overrides replicas_per_cell before the change. Only zones the bouncer runs in are listed */
   previous_replicas_per_zone?: ChangeRequestPreviousReplicasPerZoneList | null | undefined;
   /** The previous type of server the bouncer targets */
   previous_target?: ChangeRequestPreviousTarget | null | undefined;
 }
 export interface GetCurrentUserRequest {}
+/** The default organization for the user. */
 export type UserDefaultOrganization = OrganizationTeamMembershipUserDefaultOrganization;
 export interface User {
   /** The ID of the user */
@@ -5597,6 +6253,7 @@ export interface User {
   updated_at: string;
   /** Whether or not the user has configured two factor authentication */
   two_factor_auth_configured: boolean;
+  /** The default organization for the user. */
   default_organization?: OrganizationTeamMembershipUserDefaultOrganization | null | undefined;
   /** Whether or not the user is managed by SSO. */
   sso?: boolean | null | undefined;
@@ -5629,6 +6286,7 @@ export interface GetDatabaseThrottlerRequest {
 }
 /** Keyspaces that are eligible for throttler configuration in the configurable resource (database or deploy request) */
 export type ThrottlerConfigurationsKeyspacesList = Array<string>;
+/** The resource that owns the throttler configurations; either a database or deploy request */
 export type ThrottlerConfigurationsConfigurable = OrganizationTeamMembershipUserDefaultOrganization;
 export interface ThrottlerConfigurationsConfigurationsItem {
   /** Name of keyspace this throttler ratio applies to */
@@ -5636,12 +6294,15 @@ export interface ThrottlerConfigurationsConfigurationsItem {
   /** A throttler ratio between 0 and 95 that applies to migrations in this specific keyspace */
   ratio: number;
 }
+/** Keyspace throttler configurations that exist in the configurable resource (database or deploy request) */
 export type ThrottlerConfigurationsConfigurationsList =
   Array<ThrottlerConfigurationsConfigurationsItem>;
 export interface ThrottlerConfigurations {
   /** Keyspaces that are eligible for throttler configuration in the configurable resource (database or deploy request) */
   keyspaces: ThrottlerConfigurationsKeyspacesList;
+  /** The resource that owns the throttler configurations; either a database or deploy request */
   configurable: OrganizationTeamMembershipUserDefaultOrganization;
+  /** Keyspace throttler configurations that exist in the configurable resource (database or deploy request) */
   configurations: ThrottlerConfigurationsConfigurationsList;
 }
 export interface GetDataTopologyRequest {
@@ -5779,6 +6440,7 @@ export interface DeploymentDeployOperationsItem {
   /** The table the failed lock wait was for. Null when the failure was not a lock wait timeout */
   locked_table: string | null;
 }
+/** The schema operations the deployment will perform */
 export type DeploymentDeployOperationsList = Array<DeploymentDeployOperationsItem>;
 /** The phase that failed waiting on a table lock: copy_start, cut_over or foreign_key_shadow. Null when the failure was not a lock wait timeout */
 export type DeploymentDeployOperationSummariesItemDeployErrorsItemLockFailurePhase =
@@ -5797,6 +6459,7 @@ export interface DeploymentDeployOperationSummariesItemDeployErrorsItem {
   /** The table the failed lock wait was for. Null when the failure was not a lock wait timeout */
   locked_table: string | null;
 }
+/** Deploy errors for the deploy operation summary */
 export type DeploymentDeployOperationSummariesItemDeployErrorsList =
   Array<DeploymentDeployOperationSummariesItemDeployErrorsItem>;
 /** The state of the deploy operation summary */
@@ -5830,6 +6493,7 @@ export interface DeploymentDeployOperationSummariesItemOperationsItem {
   /** The estimated seconds until completion for the deploy operation */
   eta_seconds: number | null;
 }
+/** The individual deploy operations that make up this summary */
 export type DeploymentDeployOperationSummariesItemOperationsList =
   Array<DeploymentDeployOperationSummariesItemOperationsItem>;
 export interface DeploymentDeployOperationSummariesItem {
@@ -5837,6 +6501,7 @@ export interface DeploymentDeployOperationSummariesItem {
   id: string;
   /** When the deploy operation summary was created */
   created_at: string;
+  /** Deploy errors for the deploy operation summary */
   deploy_errors: DeploymentDeployOperationSummariesItemDeployErrorsList;
   /** The DDL statement for the deploy operation summary */
   ddl_statement: string;
@@ -5870,8 +6535,10 @@ export interface DeploymentDeployOperationSummariesItem {
   table_recently_used: boolean;
   /** Whether or not the keyspace modified by the deploy operation summary is sharded */
   sharded: boolean;
+  /** The individual deploy operations that make up this summary */
   operations: DeploymentDeployOperationSummariesItemOperationsList;
 }
+/** The summary of schema operations the deployment will perform */
 export type DeploymentDeployOperationSummariesList = Array<DeploymentDeployOperationSummariesItem>;
 export type DeploymentLintErrorsItemMap = { [key: string]: unknown | undefined };
 /** Schema lint errors preventing the deployment from completing */
@@ -5887,8 +6554,11 @@ export type DeploymentLookupVindexOperationsList = Array<DeploymentLookupVindexO
 export type DeploymentThrottlerConfigurationsMap = { [key: string]: unknown | undefined };
 /** The request to revert the schema operations in this deployment */
 export type DeploymentDeploymentRevertRequestMap = { [key: string]: unknown | undefined };
+/** The actor that initiated the deployment. */
 export type DeploymentActor = OrganizationTeamMembershipActor;
+/** The actor that initiated the cutover for the deployment. */
 export type DeploymentCutoverActor = OrganizationTeamMembershipActor;
+/** The actor that cancelled the deployment. */
 export type DeploymentCancelledActor = OrganizationTeamMembershipActor;
 export interface Deployment {
   /** The ID of the deployment */
@@ -5935,7 +6605,9 @@ export interface Deployment {
   deployable: boolean;
   /** The deployments ahead of this one in the queue */
   preceding_deployments: DeploymentPrecedingDeploymentsList;
+  /** The schema operations the deployment will perform */
   deploy_operations: DeploymentDeployOperationsList;
+  /** The summary of schema operations the deployment will perform */
   deploy_operation_summaries: DeploymentDeployOperationSummariesList;
   /** Schema lint errors preventing the deployment from completing */
   lint_errors: DeploymentLintErrorsList;
@@ -5947,8 +6619,11 @@ export interface Deployment {
   throttler_configurations?: DeploymentThrottlerConfigurationsMap | null | undefined;
   /** The request to revert the schema operations in this deployment */
   deployment_revert_request: DeploymentDeploymentRevertRequestMap | null;
+  /** The actor that initiated the deployment. */
   actor?: OrganizationTeamMembershipActor | null | undefined;
+  /** The actor that initiated the cutover for the deployment. */
   cutover_actor?: OrganizationTeamMembershipActor | null | undefined;
+  /** The actor that cancelled the deployment. */
   cancelled_actor?: OrganizationTeamMembershipActor | null | undefined;
   /** When the schema was last updated for the deployment */
   schema_last_updated_at: string | null;
@@ -6009,6 +6684,16 @@ export interface GetDeployRequestThrottlerRequest {
   /** The number of the deploy request */
   number: number;
 }
+export interface GetExternalShardRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** External shard ID from `list_external_shards`. */
+  id: string;
+}
 export interface GetInsightsAgentRunRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -6053,7 +6738,9 @@ export interface InsightsAgentRunFeedback2 {
 }
 export type GetInstantBranchMetricsRequestMetricsItem =
   | "planetscale_backup_fetch_percent"
+  | "planetscale_backup_push_percent"
   | "planetscale_backup_restore_active"
+  | "planetscale_backup_wal_replay_percent"
   | "planetscale_dedicated_pgbouncer_cpu_usage"
   | "planetscale_dedicated_pgbouncer_current_client_connections"
   | "planetscale_dedicated_pgbouncer_current_connections"
@@ -6072,6 +6759,7 @@ export type GetInstantBranchMetricsRequestMetricsItem =
 export type GetInstantBranchMetricsRequestMetricsList = Array<
   GetInstantBranchMetricsRequestMetricsItem | (string & {})
 >;
+export type GetInstantBranchMetricsRequestComponent = "hzinstance" | "hzbackupjob";
 export interface GetInstantBranchMetricsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -6091,7 +6779,10 @@ export interface GetInstantBranchMetricsRequest {
   container?: string | undefined;
   /** Filter by pod */
   pod?: string | undefined;
+  /** Filter by component */
+  component?: GetInstantBranchMetricsRequestComponent | (string & {}) | undefined;
 }
+/** The branch these metrics belong to */
 export type HorizonInstantMetricsBranch = OrganizationTeamMembershipUserDefaultOrganization;
 export interface HorizonInstantMetricsMetricsItemValuesItem {
   /** Pod name */
@@ -6101,6 +6792,7 @@ export interface HorizonInstantMetricsMetricsItemValuesItem {
   /** Current metric value */
   value: number;
 }
+/** Metric values grouped by their dimensions. Common keys are pod, role, and value; additional dimension keys may be present. */
 export type HorizonInstantMetricsMetricsItemValuesList =
   Array<HorizonInstantMetricsMetricsItemValuesItem>;
 export interface HorizonInstantMetricsMetricsItem {
@@ -6108,13 +6800,17 @@ export interface HorizonInstantMetricsMetricsItem {
   metric: string;
   /** A human-readable metric label */
   label: string;
+  /** Metric values grouped by their dimensions. Common keys are pod, role, and value; additional dimension keys may be present. */
   values: HorizonInstantMetricsMetricsItemValuesList;
 }
+/** The current metric values */
 export type HorizonInstantMetricsMetricsList = Array<HorizonInstantMetricsMetricsItem>;
 export interface HorizonInstantMetrics {
   /** The metrics response type */
   type: string;
+  /** The branch these metrics belong to */
   branch: OrganizationTeamMembershipUserDefaultOrganization;
+  /** The current metric values */
   metrics: HorizonInstantMetricsMetricsList;
 }
 export type GetInstantTabletMetricsRequestMetricsItem =
@@ -6140,8 +6836,10 @@ export interface GetInstantTabletMetricsRequest {
   /** Filter by shard */
   shard?: string | undefined;
 }
+/** The branch these metrics belong to */
 export type TabletInstantMetricsBranch = OrganizationTeamMembershipUserDefaultOrganization;
 export type TabletInstantMetricsMetricsItemValuesItem = HorizonInstantMetricsMetricsItemValuesItem;
+/** Metric values grouped by their dimensions. Common keys are pod, role, and value; additional dimension keys may be present. */
 export type TabletInstantMetricsMetricsItemValuesList =
   Array<HorizonInstantMetricsMetricsItemValuesItem>;
 export interface TabletInstantMetricsMetricsItem {
@@ -6149,13 +6847,17 @@ export interface TabletInstantMetricsMetricsItem {
   metric: string;
   /** A human-readable metric label */
   label: string;
+  /** Metric values grouped by their dimensions. Common keys are pod, role, and value; additional dimension keys may be present. */
   values: TabletInstantMetricsMetricsItemValuesList;
 }
+/** The current metric values */
 export type TabletInstantMetricsMetricsList = Array<TabletInstantMetricsMetricsItem>;
 export interface TabletInstantMetrics {
   /** The metrics response type */
   type: string;
+  /** The branch these metrics belong to */
   branch: OrganizationTeamMembershipUserDefaultOrganization;
+  /** The current metric values */
   metrics: TabletInstantMetricsMetricsList;
 }
 export interface GetInvoiceRequest {
@@ -6188,6 +6890,7 @@ export interface GetInvoiceLineItemsRequest {
   /** If provided, specifies the number of returned results */
   per_page?: number | undefined;
 }
+/** The resource for the line item, like a branch or database. */
 export type PaginatedLineItemDataItemResource = OrganizationTeamMembershipUserDefaultOrganization;
 export interface PaginatedLineItemDataItem {
   /** The ID for the line item */
@@ -6204,6 +6907,7 @@ export interface PaginatedLineItemDataItem {
   database_id: string;
   /** The name for the billed database */
   database_name: string;
+  /** The resource for the line item, like a branch or database. */
   resource: OrganizationTeamMembershipUserDefaultOrganization;
 }
 export type PaginatedLineItemDataList = Array<PaginatedLineItemDataItem>;
@@ -6265,6 +6969,7 @@ export type KeyspaceResizeRequestState =
   | "canceled"
   | "completed"
   | "queued";
+/** The actor who created the resize request */
 export type KeyspaceResizeRequestActor = OrganizationTeamMembershipActor;
 export interface KeyspaceResizeRequest {
   /** The ID of the keyspace resize request */
@@ -6301,6 +7006,7 @@ export interface KeyspaceResizeRequest {
   rdonly_replicas: number | null;
   /** Number of rdonly replicas per shard in the primary region before resize */
   previous_rdonly_replicas: number;
+  /** The actor who created the resize request */
   actor: OrganizationTeamMembershipActor;
 }
 export interface GetKeyspaceRolloutStatusRequest {
@@ -6360,6 +7066,7 @@ export type PostgresBranchMaintenanceEventState =
   | "completed"
   | "canceled"
   | "expired";
+/** The branch the maintenance applies to */
 export type PostgresBranchMaintenanceEventBranch =
   OrganizationTeamMembershipUserDefaultOrganization;
 /** The times the maintenance can be rescheduled to */
@@ -6387,6 +7094,9 @@ export interface PostgresBranchMaintenanceEvent {
   completed_at: string | null;
   /** How many more times the maintenance can be rescheduled */
   reschedules_remaining: number;
+  /** Whether this maintenance can be rescheduled at all */
+  reschedulable: boolean;
+  /** The branch the maintenance applies to */
   branch: OrganizationTeamMembershipUserDefaultOrganization;
   /** The times the maintenance can be rescheduled to */
   available_times: PostgresBranchMaintenanceEventAvailableTimesList;
@@ -6529,12 +7239,20 @@ export interface GetOauthTokenRequest {
   /** The ID of the OAuth application token */
   token_id: string;
 }
+export interface GetOidcTrustRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** OIDC trust ID from `list_oidc_trusts`. Example: `aabb12123434`. */
+  id: string;
+}
 export interface GetOrganizationRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
 }
 /** Features that can be enabled on the organization */
 export type OrganizationFeaturesMap = { [key: string]: unknown | undefined };
+/** The query access level MCP clients can be granted for the organization */
+export type OrganizationMcpAccessLevel = "none" | "read_only" | "read_write";
 export interface Organization {
   /** The ID for the organization */
   id: string;
@@ -6582,8 +7300,8 @@ export interface Organization {
   allow_llm_usage: boolean;
   /** Whether or not LLM usage is blocked for the organization. When true, LLM-powered features are disabled and can't be enabled */
   llm_usage_blocked: boolean;
-  /** The query access level MCP clients can be granted for the organization (none, read_only, or read_write) */
-  mcp_access_level: string;
+  /** The query access level MCP clients can be granted for the organization */
+  mcp_access_level: OrganizationMcpAccessLevel;
   /** Whether deleting any database in the organization needs approval from two admins */
   multiple_admins_required_for_database_deletion: boolean;
 }
@@ -6615,8 +7333,10 @@ export interface GetOrganizationMembershipRequest {
   /** The ID of the user */
   id: string;
 }
+/** The default organization for the user. */
 export type OrganizationMembershipUserDefaultOrganization =
   OrganizationTeamMembershipUserDefaultOrganization;
+/** The user who is a member of the organization */
 export interface OrganizationMembershipUser {
   /** The ID of the user */
   id: string;
@@ -6634,6 +7354,7 @@ export interface OrganizationMembershipUser {
   updated_at: string;
   /** Whether or not the user has configured two factor authentication */
   two_factor_auth_configured: boolean;
+  /** The default organization for the user. */
   default_organization?: OrganizationTeamMembershipUserDefaultOrganization | null | undefined;
   /** Whether or not the user is managed by SSO. */
   sso?: boolean | null | undefined;
@@ -6647,6 +7368,7 @@ export interface OrganizationMembershipUser {
 export interface OrganizationMembership {
   /** The ID of the membership */
   id: string;
+  /** The user who is a member of the organization */
   user: OrganizationMembershipUser;
   /** The role of the user in the organization. A built-in name (admin, member, analyst) or a custom role slug. */
   role: string;
@@ -6654,6 +7376,12 @@ export interface OrganizationMembership {
   created_at: string;
   /** When the membership was last updated */
   updated_at: string;
+}
+export interface GetOrganizationSecurityGroupRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Security group ID from `list_organization_security_groups`. Example: `aabb12123434`. */
+  id: string;
 }
 export interface GetOrganizationSsoRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -6719,6 +7447,7 @@ export type DatabaseBranchPasswordCidrsList = Array<string>;
 export type DatabaseBranchPasswordDirectVtgateAddressesList = Array<string>;
 /** The read-only replica host URLs */
 export type DatabaseBranchPasswordAccessHostRegionalUrlsList = Array<string>;
+/** The user who created the password */
 export type DatabaseBranchPasswordActor = OrganizationTeamMembershipActor;
 /** Public IP addresses for the region */
 export type DatabaseBranchPasswordRegionPublicIpAddressesList = Array<string>;
@@ -6726,8 +7455,10 @@ export type DatabaseBranchPasswordRegionPublicIpAddressesList = Array<string>;
 export type DatabaseBranchPasswordRegionTenancy = "shared" | "single" | "managed";
 export type DatabaseBranchPasswordRegionAvailabilityZonesItem =
   DatabaseBranchRegionAvailabilityZonesItem;
+/** Availability zones in this region */
 export type DatabaseBranchPasswordRegionAvailabilityZonesList =
   Array<DatabaseBranchRegionAvailabilityZonesItem>;
+/** The region in which the password's branch operates */
 export interface DatabaseBranchPasswordRegion {
   /** The ID of the region */
   id: string;
@@ -6755,8 +7486,10 @@ export interface DatabaseBranchPasswordRegion {
   tenancy: DatabaseBranchPasswordRegionTenancy;
   /** Whether new databases can be created in the region */
   available?: boolean | null | undefined;
+  /** Availability zones in this region */
   availability_zones?: DatabaseBranchPasswordRegionAvailabilityZonesList | null | undefined;
 }
+/** The branch for which the password was issued */
 export type DatabaseBranchPasswordDatabaseBranch = DatabaseBranchPasswordWithSecretDatabaseBranch;
 export interface DatabaseBranchPassword {
   /** The ID for the password */
@@ -6789,7 +7522,9 @@ export interface DatabaseBranchPassword {
   access_host_regional_url: string;
   /** The read-only replica host URLs */
   access_host_regional_urls: DatabaseBranchPasswordAccessHostRegionalUrlsList;
+  /** The user who created the password */
   actor: OrganizationTeamMembershipActor | null;
+  /** The region in which the password's branch operates */
   region: DatabaseBranchPasswordRegion;
   /** The username for the password */
   username: string;
@@ -6801,6 +7536,7 @@ export interface DatabaseBranchPassword {
   read_only_region: boolean;
   /** Whether or not the password can be renewed */
   renewable: boolean;
+  /** The branch for which the password was issued */
   database_branch: DatabaseBranchPasswordWithSecretDatabaseBranch;
 }
 export interface GetPaymentMethodSetupRequest {
@@ -7130,6 +7866,18 @@ export interface GetShardConfigurationProfileShardRequest {
   /** The ID of the shard */
   id: string;
 }
+export interface GetShardResizeRequestRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The name of the keyspace */
+  keyspace: string;
+  /** The ID of the shard resize request */
+  id: string;
+}
 export interface GetSwitchoverRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -7384,6 +8132,7 @@ export type NekiParameterRequiresUpdate = "cluster" | "configuration_profile";
 export type NekiParameterOptionsList = Array<string>;
 /** The units of the parameter value */
 export type NekiParameterUnitsList = Array<string>;
+/** The actor who created the parameter */
 export type NekiParameterActor = OrganizationTeamMembershipActor;
 export interface NekiParameter {
   /** The ID of the parameter */
@@ -7430,6 +8179,7 @@ export interface NekiParameter {
   units?: NekiParameterUnitsList | null | undefined;
   /** The URL of the parameter */
   url: string;
+  /** The actor who created the parameter */
   actor: OrganizationTeamMembershipActor;
 }
 export type ListAdminParametersResponseBodyList = Array<NekiParameter>;
@@ -7623,6 +8373,7 @@ export interface ListBouncerResizeRequestsRequest {
 export type PostgresBouncerResizeRequestState = "pending" | "resizing" | "canceled" | "completed";
 export type PostgresBouncerResizeRequestReplicasPerZoneItem =
   CreateBouncerRequestReplicasPerZoneItem;
+/** Beta: the replica count for each zone that overrides replicas_per_cell after the resize. Only zones the bouncer runs in are listed */
 export type PostgresBouncerResizeRequestReplicasPerZoneList =
   Array<CreateBouncerRequestReplicasPerZoneItem>;
 /** The backend target for the bouncer after the resize */
@@ -7631,6 +8382,7 @@ export type PostgresBouncerResizeRequestTarget = "primary" | "replica" | "replic
 export type PostgresBouncerResizeRequestParametersMap = { [key: string]: unknown | undefined };
 export type PostgresBouncerResizeRequestPreviousReplicasPerZoneItem =
   CreateBouncerRequestReplicasPerZoneItem;
+/** Beta: the replica count for each zone that overrides replicas_per_cell before the resize. Only zones the bouncer runs in are listed */
 export type PostgresBouncerResizeRequestPreviousReplicasPerZoneList =
   Array<CreateBouncerRequestReplicasPerZoneItem>;
 /** The backend target for the bouncer before the resize */
@@ -7642,9 +8394,13 @@ export type PostgresBouncerResizeRequestPreviousTarget =
 export type PostgresBouncerResizeRequestPreviousParametersMap = {
   [key: string]: unknown | undefined;
 };
+/** The user who initiated the bouncer resize */
 export type PostgresBouncerResizeRequestActor = OrganizationTeamMembershipActor;
+/** The bouncer that is resizing */
 export type PostgresBouncerResizeRequestBouncer = OrganizationTeamMembershipUserDefaultOrganization;
+/** The new size of the bouncer */
 export type PostgresBouncerResizeRequestSku = PostgresBouncerSku;
+/** The old size of the bouncer */
 export type PostgresBouncerResizeRequestPreviousSku = PostgresBouncerSku;
 export interface PostgresBouncerResizeRequest {
   /** The ID of the bouncer resize */
@@ -7653,6 +8409,7 @@ export interface PostgresBouncerResizeRequest {
   state: PostgresBouncerResizeRequestState;
   /** The number of replicas per cell for the bouncer after the resize */
   replicas_per_cell: number;
+  /** Beta: the replica count for each zone that overrides replicas_per_cell after the resize. Only zones the bouncer runs in are listed */
   replicas_per_zone?: PostgresBouncerResizeRequestReplicasPerZoneList | null | undefined;
   /** The backend target for the bouncer after the resize */
   target: PostgresBouncerResizeRequestTarget;
@@ -7660,6 +8417,7 @@ export interface PostgresBouncerResizeRequest {
   parameters: PostgresBouncerResizeRequestParametersMap;
   /** The number of replicas per cell for the bouncer before the resize */
   previous_replicas_per_cell: number;
+  /** Beta: the replica count for each zone that overrides replicas_per_cell before the resize. Only zones the bouncer runs in are listed */
   previous_replicas_per_zone?:
     | PostgresBouncerResizeRequestPreviousReplicasPerZoneList
     | null
@@ -7676,9 +8434,13 @@ export interface PostgresBouncerResizeRequest {
   created_at: string;
   /** The time the bouncer resize was last updated */
   updated_at: string;
+  /** The user who initiated the bouncer resize */
   actor: OrganizationTeamMembershipActor;
+  /** The bouncer that is resizing */
   bouncer: OrganizationTeamMembershipUserDefaultOrganization;
+  /** The new size of the bouncer */
   sku: PostgresBouncerSku;
+  /** The old size of the bouncer */
   previous_sku: PostgresBouncerSku;
 }
 export type PaginatedPostgresBouncerResizeRequestDataList = Array<PostgresBouncerResizeRequest>;
@@ -7807,6 +8569,42 @@ export interface PaginatedAnomaly {
   prev_page_url: string | null;
   data: PaginatedAnomalyDataList;
 }
+export interface ListBranchAuthOidcPrincipalsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** Search principals by ARN, role name, or role base username */
+  q?: string | undefined;
+  /** If provided, specifies the page offset of returned results */
+  page?: number | undefined;
+  /** If provided, specifies the number of returned results */
+  per_page?: number | undefined;
+}
+export type PaginatedPostgresClusterOidcPrincipalDataList = Array<PostgresClusterOidcPrincipal>;
+export interface PaginatedPostgresClusterOidcPrincipal {
+  /** The response type. Always "list" for paginated responses. */
+  type: string;
+  /** The current page number */
+  current_page: number;
+  /** The maximum number of results per page */
+  per_page: number;
+  /** The next page number, or null when this is the last page */
+  next_page: number | null;
+  /** The next page of results, or null when this is the last page */
+  next_page_url: string | null;
+  /** The previous page number, or null when this is the first page */
+  prev_page: number | null;
+  /** The previous page of results, or null when this is the first page */
+  prev_page_url: string | null;
+  /** The total number of matching results */
+  total_count: number;
+  /** The total number of pages of matching results */
+  total_pages: number;
+  data: PaginatedPostgresClusterOidcPrincipalDataList;
+}
 export interface ListBranchBouncerResizeRequestsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -7883,6 +8681,7 @@ export type PaginatedConfigChangeRequestDataItemPreviousOptionsMap = {
 export type PaginatedConfigChangeRequestDataItemNewOptionsMap = {
   [key: string]: unknown | undefined;
 };
+/** The actor who created the config change request */
 export type PaginatedConfigChangeRequestDataItemActor = OrganizationTeamMembershipActor;
 export interface PaginatedConfigChangeRequestDataItem {
   /** The ID of the config change request */
@@ -7909,6 +8708,7 @@ export interface PaginatedConfigChangeRequestDataItem {
   keyspace_name: string | null;
   /** When the config change is expected to be applied (only set when queued) */
   queued_until: string | null;
+  /** The actor who created the config change request */
   actor: OrganizationTeamMembershipActor;
 }
 export type PaginatedConfigChangeRequestDataList = Array<PaginatedConfigChangeRequestDataItem>;
@@ -8539,6 +9339,7 @@ export interface VitessParameterDefinitionBranchParametersVtgateItem {
   /** The allowed values for `select` parameters */
   options?: VitessParameterDefinitionBranchParametersVtgateItemOptionsList | undefined;
 }
+/** The VTGate parameters for the branch. `min` and `max` are included when a parameter has a range: numbers for integer, float, and bytes parameters, and duration strings such as `720h` for duration parameters. */
 export type VitessParameterDefinitionBranchParametersVtgateList =
   Array<VitessParameterDefinitionBranchParametersVtgateItem>;
 /** The VTTablet parameters for the keyspace */
@@ -8558,12 +9359,22 @@ export type VitessParameterDefinitionBranchParametersKeyspacesMap = {
 export interface VitessParameterDefinitionBranchParameters {
   /** The response type. Always "VitessParameters". */
   type: string;
+  /** The VTGate parameters for the branch. `min` and `max` are included when a parameter has a range: numbers for integer, float, and bytes parameters, and duration strings such as `720h` for duration parameters. */
   vtgate: VitessParameterDefinitionBranchParametersVtgateList;
   /** The parameters for each keyspace, keyed by keyspace name. Each value has `vttablet` and `mysqld` arrays of parameters in the same format as `vtgate`. */
   keyspaces: VitessParameterDefinitionBranchParametersKeyspacesMap;
 }
 export type ListChangeRequestsRequestStateList = Array<string>;
-export type ListChangeRequestsRequestTargetTypesList = Array<string>;
+export type ListChangeRequestsRequestTargetTypesItem =
+  | "NekiAdmin"
+  | "NekiCluster"
+  | "NekiConfigurationProfile"
+  | "NekiExternalShard"
+  | "NekiRouter"
+  | "PostgresBouncer";
+export type ListChangeRequestsRequestTargetTypesList = Array<
+  ListChangeRequestsRequestTargetTypesItem | (string & {})
+>;
 export type ListChangeRequestsRequestPeriod =
   | "15m"
   | "1h"
@@ -8583,7 +9394,7 @@ export interface ListChangeRequestsRequest {
   branch: string;
   /** Filter change requests by state */
   state?: ListChangeRequestsRequestStateList | undefined;
-  /** Filter change requests by target type. Must contain one or more of: NekiAdmin, NekiCluster, NekiConfigurationProfile, NekiExternalShard, NekiRouter, or PostgresBouncer */
+  /** Filter change requests by target type */
   target_types?: ListChangeRequestsRequestTargetTypesList | undefined;
   /** Filter change requests for one target. Requires exactly one target type */
   target_id?: string | undefined;
@@ -8632,6 +9443,8 @@ export interface ListClusterSizeSkusRequest {
   /** When true, list cluster sizes for external keyspaces. Defaults to false. */
   external?: boolean | undefined;
 }
+/** The provider of the cluster SKU */
+export type ClusterSizeSkuProvider = "AWS" | "AZURE" | "GCP";
 export interface ClusterSizeSku {
   /** The name of the cluster SKU */
   name: string;
@@ -8649,8 +9462,8 @@ export interface ClusterSizeSku {
   external: boolean;
   /** Whether or not the cluster SKU is enabled for the organization */
   enabled: boolean;
-  /** The provider of the cluster SKU (nil, AWS or GCP) */
-  provider?: string | null | undefined;
+  /** The provider of the cluster SKU */
+  provider?: ClusterSizeSkuProvider | null | undefined;
   /** The default vtgate size for the cluster SKU */
   default_vtgate: string;
   /** The default vtgate rate for the cluster SKU */
@@ -8689,8 +9502,11 @@ export type ApprovalRequestAction =
   | "disable_multi_admin_deletion"
   | "delete_keyspace"
   | "delete_database";
+/** The organization, database or keyspace the action applies to */
 export type ApprovalRequestTarget = OrganizationTeamMembershipUserDefaultOrganization;
+/** The user who requested the action */
 export type ApprovalRequestActor = OrganizationTeamMembershipActor;
+/** The admin who approved the request */
 export type ApprovalRequestApprovedBy = OrganizationTeamMembershipActor;
 export interface ApprovalRequest {
   /** The ID of the approval request */
@@ -8705,8 +9521,11 @@ export interface ApprovalRequest {
   created_at: string;
   /** When the request was last updated */
   updated_at: string;
+  /** The organization, database or keyspace the action applies to */
   target: OrganizationTeamMembershipUserDefaultOrganization;
+  /** The user who requested the action */
   actor: OrganizationTeamMembershipActor;
+  /** The admin who approved the request */
   approved_by: OrganizationTeamMembershipActor | null;
 }
 export type PaginatedApprovalRequestDataList = Array<ApprovalRequest>;
@@ -8775,6 +9594,7 @@ export type PaginatedPlanetscaleRegionDataItemPublicIpAddressesList = Array<stri
 export type PaginatedPlanetscaleRegionDataItemTenancy = "shared" | "single" | "managed";
 export type PaginatedPlanetscaleRegionDataItemAvailabilityZonesItem =
   DatabaseBranchRegionAvailabilityZonesItem;
+/** Availability zones in this region */
 export type PaginatedPlanetscaleRegionDataItemAvailabilityZonesList =
   Array<DatabaseBranchRegionAvailabilityZonesItem>;
 export interface PaginatedPlanetscaleRegionDataItem {
@@ -8804,6 +9624,7 @@ export interface PaginatedPlanetscaleRegionDataItem {
   tenancy: PaginatedPlanetscaleRegionDataItemTenancy;
   /** Whether new databases can be created in the region */
   available?: boolean | null | undefined;
+  /** Availability zones in this region */
   availability_zones?: PaginatedPlanetscaleRegionDataItemAvailabilityZonesList | null | undefined;
 }
 export type PaginatedPlanetscaleRegionDataList = Array<PaginatedPlanetscaleRegionDataItem>;
@@ -8906,8 +9727,10 @@ export type PaginatedPostgresReadOnlyReplicaChangeRequestDataItemStorageType =
 export type PaginatedPostgresReadOnlyReplicaChangeRequestDataItemPreviousParametersMap = {
   [key: string]: unknown | undefined;
 };
+/** The actor who initiated the change */
 export type PaginatedPostgresReadOnlyReplicaChangeRequestDataItemActor =
   OrganizationTeamMembershipActor;
+/** The dedicated read replica being changed */
 export type PaginatedPostgresReadOnlyReplicaChangeRequestDataItemReplica =
   OrganizationTeamMembershipUserDefaultOrganization;
 export interface PaginatedPostgresReadOnlyReplicaChangeRequestDataItem {
@@ -8967,7 +9790,9 @@ export interface PaginatedPostgresReadOnlyReplicaChangeRequestDataItem {
   created_at: string;
   /** When the change request was last updated */
   updated_at: string;
+  /** The actor who initiated the change */
   actor: OrganizationTeamMembershipActor;
+  /** The dedicated read replica being changed */
   replica: OrganizationTeamMembershipUserDefaultOrganization;
 }
 export type PaginatedPostgresReadOnlyReplicaChangeRequestDataList =
@@ -9118,13 +9943,14 @@ export interface PaginatedDeployRequestReview {
   prev_page_url: string | null;
   data: PaginatedDeployRequestReviewDataList;
 }
+export type ListDeployRequestsRequestState = "open" | "closed" | "deployed";
 export interface ListDeployRequestsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
   /** Database name slug from `list_databases`. Example: `app-db`. */
   database: string;
-  /** Filter by state of the deploy request (open, closed, deployed) */
-  state?: string | undefined;
+  /** Filter by state of the deploy request */
+  state?: ListDeployRequestsRequestState | (string & {}) | undefined;
   /** Filter by the name of the branch the deploy request is created from */
   branch?: string | undefined;
   /** Filter by the name of the branch the deploy request will be merged into */
@@ -9180,6 +10006,7 @@ export interface ListEventsRequest {
 export type PaginatedDatabaseEventDataItemPayloadResourceMap = {
   [key: string]: unknown | undefined;
 };
+/** The payload webhooks receive for the event */
 export interface PaginatedDatabaseEventDataItemPayload {
   /** When the payload was built, in Unix seconds */
   timestamp: number;
@@ -9197,6 +10024,7 @@ export interface PaginatedDatabaseEventDataItem {
   id: string;
   /** When the event happened */
   occurred_at: string;
+  /** The payload webhooks receive for the event */
   payload: PaginatedDatabaseEventDataItemPayload;
 }
 export type PaginatedDatabaseEventDataList = Array<PaginatedDatabaseEventDataItem>;
@@ -9239,6 +10067,7 @@ export type PostgresExtensionParametersItemRequiresUpdate = "cluster";
 export type PostgresExtensionParametersItemOptionsList = Array<string>;
 /** The units of the parameter value */
 export type PostgresExtensionParametersItemUnitsList = Array<string>;
+/** The actor who created the parameter */
 export type PostgresExtensionParametersItemActor = OrganizationTeamMembershipActor;
 export interface PostgresExtensionParametersItem {
   /** The ID of the parameter */
@@ -9285,8 +10114,10 @@ export interface PostgresExtensionParametersItem {
   units?: PostgresExtensionParametersItemUnitsList | null | undefined;
   /** The URL of the parameter */
   url: string;
+  /** The actor who created the parameter */
   actor: OrganizationTeamMembershipActor;
 }
+/** Parameter settings for the extension */
 export type PostgresExtensionParametersList = Array<PostgresExtensionParametersItem>;
 /** The update required before the extension can be used */
 export type PostgresExtensionRequiresUpdate = "cluster";
@@ -9301,6 +10132,7 @@ export interface PostgresExtension {
   enabled?: boolean | null | undefined;
   /** The internal state of the extension */
   internal: boolean;
+  /** Parameter settings for the extension */
   parameters: PostgresExtensionParametersList;
   /** The update required before the extension can be used */
   requires_update: PostgresExtensionRequiresUpdate | null;
@@ -9309,6 +10141,40 @@ export interface PostgresExtension {
 }
 export type ListExtensionsResponseBodyList = Array<PostgresExtension>;
 export type ListExtensionsResponse = ListExtensionsResponseBodyList;
+export interface ListExternalShardsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** If provided, specifies the page offset of returned results */
+  page?: number | undefined;
+  /** If provided, specifies the number of returned results */
+  per_page?: number | undefined;
+}
+export type PaginatedNekiExternalShardDataList = Array<NekiExternalShard>;
+export interface PaginatedNekiExternalShard {
+  /** The response type. Always "list" for paginated responses. */
+  type: string;
+  /** The current page number */
+  current_page: number;
+  /** The maximum number of results per page */
+  per_page: number;
+  /** The next page number, or null when this is the last page */
+  next_page: number | null;
+  /** The next page of results, or null when this is the last page */
+  next_page_url: string | null;
+  /** The previous page number, or null when this is the first page */
+  prev_page: number | null;
+  /** The previous page of results, or null when this is the first page */
+  prev_page_url: string | null;
+  /** The total number of matching results */
+  total_count: number;
+  /** The total number of pages of matching results */
+  total_pages: number;
+  data: PaginatedNekiExternalShardDataList;
+}
 export interface ListGeneratedQueryPatternsReportsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -9371,6 +10237,8 @@ export interface ListInsightsAgentRunsRequest {
   outcome?: ListInsightsAgentRunsRequestOutcomeList | undefined;
   /** Only return runs whose suggestions were all superseded by a newer run */
   superseded?: boolean | undefined;
+  /** Only return runs with an open pull request or an open or failed branch tuning suggestion */
+  actionable?: boolean | undefined;
   /** If provided, specifies the page offset of returned results */
   page?: number | undefined;
   /** If provided, specifies the number of returned results */
@@ -9410,6 +10278,7 @@ export interface ListInsightsAgentSchedulesRequest {
 export type InsightsAgentScheduleRunType = "schema_recommendation" | "slow_query" | "branch_tuning";
 /** The cadence unit */
 export type InsightsAgentScheduleFrequencyUnit = "day" | "week" | "month";
+/** Who created the schedule */
 export type InsightsAgentScheduleActor = OrganizationTeamMembershipActor;
 export interface InsightsAgentSchedule {
   /** The schedule ID */
@@ -9432,10 +10301,25 @@ export interface InsightsAgentSchedule {
   next_run_at: string | null;
   /** When the schedule was paused after repeated publish failures. Enabling the schedule clears it. */
   paused_at: string | null;
+  /** Whether scheduled runs are skipped until some of the database's open Insights Agent pull requests are merged or closed */
+  open_pull_request_limit_reached: boolean;
+  /** Who created the schedule */
   actor: OrganizationTeamMembershipActor;
 }
 export type ListInsightsAgentSchedulesResponseBodyList = Array<InsightsAgentSchedule>;
 export type ListInsightsAgentSchedulesResponse = ListInsightsAgentSchedulesResponseBodyList;
+export interface ListInsightsAgentSuggestionsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The branch tuning run number from `list_insights_agent_runs`. Example: `12`. */
+  number: number;
+}
+export type ListInsightsAgentSuggestionsResponseBodyList = Array<InsightsAgentSuggestion>;
+export type ListInsightsAgentSuggestionsResponse = ListInsightsAgentSuggestionsResponseBodyList;
 export interface ListInvoicesRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -9572,6 +10456,20 @@ export interface PaginatedDatabaseBranchKeyspace {
   prev_page_url: string | null;
   data: PaginatedDatabaseBranchKeyspaceDataList;
 }
+export interface ListKeyspaceShardsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The name of the keyspace */
+  keyspace: string;
+  /** If provided, specifies the page offset of returned results */
+  page?: number | undefined;
+  /** If provided, specifies the number of returned results */
+  per_page?: number | undefined;
+}
 export type ListMaintenanceEventsRequestState =
   | "scheduled"
   | "in_progress"
@@ -9705,7 +10603,15 @@ export interface ListMoveTablesWorkflowsResponse {
   data: ListMoveTablesWorkflowsResponseData;
 }
 export type ListNekiChangeRequestsRequestStateList = Array<string>;
-export type ListNekiChangeRequestsRequestTargetTypesList = Array<string>;
+export type ListNekiChangeRequestsRequestTargetTypesItem =
+  | "NekiAdmin"
+  | "NekiCluster"
+  | "NekiConfigurationProfile"
+  | "NekiExternalShard"
+  | "NekiRouter";
+export type ListNekiChangeRequestsRequestTargetTypesList = Array<
+  ListNekiChangeRequestsRequestTargetTypesItem | (string & {})
+>;
 export type ListNekiChangeRequestsRequestPeriod =
   | "15m"
   | "1h"
@@ -9729,7 +10635,7 @@ export interface ListNekiChangeRequestsRequest {
   per_page?: number | undefined;
   /** Filter change requests by state */
   state?: ListNekiChangeRequestsRequestStateList | undefined;
-  /** Filter change requests by target type. Must contain one or more of: NekiAdmin, NekiCluster, NekiConfigurationProfile, NekiExternalShard, or NekiRouter */
+  /** Filter change requests by target type */
   target_types?: ListNekiChangeRequestsRequestTargetTypesList | undefined;
   /** Filter change requests for one target. Requires exactly one target type */
   target_id?: string | undefined;
@@ -9801,6 +10707,105 @@ export interface PaginatedServiceToken {
   total_pages: number;
   data: PaginatedServiceTokenDataList;
 }
+export interface ListOidcTrustProvidersRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Ignored. This endpoint is not paginated and always returns all available providers. */
+  page?: number | undefined;
+  /** Ignored. This endpoint is not paginated and always returns all available providers. */
+  per_page?: number | undefined;
+}
+/** The name of the OIDC provider */
+export type PaginatedOidcTrustProviderDataItemName =
+  | "github_actions"
+  | "depot_ci"
+  | "cursor"
+  | "buildkite"
+  | "aws";
+/** Metadata for the issuer URL field when each OIDC trust sets its own issuer, or null when the provider has a fixed issuer */
+export interface PaginatedOidcTrustProviderDataItemIssuerUrl {
+  /** The human-readable label for the issuer URL field */
+  label: string;
+  /** Help text for the issuer URL field */
+  description: string;
+  /** An example issuer URL */
+  placeholder: string;
+}
+/** The claim names that every OIDC trust for this provider must include in its conditions */
+export type PaginatedOidcTrustProviderDataItemRequiredClaimsList = Array<string>;
+export interface PaginatedOidcTrustProviderDataItemClaimsItem {
+  /** The name of the claim */
+  name: string;
+  /** The human-readable label for the claim */
+  label: string;
+  /** A description of the claim */
+  description: string;
+  /** Whether every OIDC trust for this provider must include a condition for this claim */
+  required: boolean;
+  /** An example value for the claim */
+  placeholder?: string | null | undefined;
+}
+/** The token claims supported in conditions for this provider */
+export type PaginatedOidcTrustProviderDataItemClaimsList =
+  Array<PaginatedOidcTrustProviderDataItemClaimsItem>;
+export interface PaginatedOidcTrustProviderDataItem {
+  /** The name of the OIDC provider */
+  name: PaginatedOidcTrustProviderDataItemName;
+  /** The human-readable name of the OIDC provider */
+  display_name: string;
+  /** The issuer URL for tokens from the OIDC provider, or null when each OIDC trust sets its own issuer */
+  issuer: string | null;
+  /** Metadata for the issuer URL field when each OIDC trust sets its own issuer, or null when the provider has a fixed issuer */
+  issuer_url: PaginatedOidcTrustProviderDataItemIssuerUrl | null;
+  /** The claim names that every OIDC trust for this provider must include in its conditions */
+  required_claims: PaginatedOidcTrustProviderDataItemRequiredClaimsList;
+  /** The token claims supported in conditions for this provider */
+  claims: PaginatedOidcTrustProviderDataItemClaimsList;
+}
+export type PaginatedOidcTrustProviderDataList = Array<PaginatedOidcTrustProviderDataItem>;
+export interface PaginatedOidcTrustProvider {
+  /** The response type. Always "list" for paginated responses. */
+  type: string;
+  /** The current page number */
+  current_page?: number | null | undefined;
+  /** The maximum number of results per page */
+  per_page?: number | null | undefined;
+  /** The next page number, or null when this is the last page */
+  next_page: number | null;
+  /** The next page of results, or null when this is the last page */
+  next_page_url?: string | null | undefined;
+  /** The previous page number, or null when this is the first page */
+  prev_page: number | null;
+  /** The previous page of results, or null when this is the first page */
+  prev_page_url?: string | null | undefined;
+  data: PaginatedOidcTrustProviderDataList;
+}
+export interface ListOidcTrustsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** If provided, specifies the page offset of returned results */
+  page?: number | undefined;
+  /** If provided, specifies the number of returned results */
+  per_page?: number | undefined;
+}
+export type PaginatedOidcTrustDataList = Array<OidcTrust>;
+export interface PaginatedOidcTrust {
+  /** The response type. Always "list" for paginated responses. */
+  type: string;
+  /** The current page number */
+  current_page: number;
+  /** The maximum number of results per page */
+  per_page: number;
+  /** The next page number, or null when this is the last page */
+  next_page: number | null;
+  /** The next page of results, or null when this is the last page */
+  next_page_url: string | null;
+  /** The previous page number, or null when this is the first page */
+  prev_page: number | null;
+  /** The previous page of results, or null when this is the first page */
+  prev_page_url: string | null;
+  data: PaginatedOidcTrustDataList;
+}
 export interface ListOrganizationApprovalRequestsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -9817,7 +10822,169 @@ export interface ListOrganizationCustomRolesRequest {
   /** If provided, specifies the number of returned results */
   per_page?: number | undefined;
 }
-export type PaginatedOrganizationCustomRoleDataList = Array<OrganizationCustomRole>;
+/** The action granted by the custom role */
+export type PaginatedOrganizationCustomRoleDataItemPermissionsItemAction =
+  | "add_billing_source"
+  | "add_team_member"
+  | "approve_planetscale_admin_access_request"
+  | "cancel_organization_invite"
+  | "create_baa_request"
+  | "create_oauth_application"
+  | "create_production_service_token_grant"
+  | "create_team"
+  | "delete_databases"
+  | "delete_oauth_authorizations"
+  | "delete_oauth_tokens"
+  | "deny_planetscale_admin_access_request"
+  | "destroy_organization"
+  | "destroy_team"
+  | "download_organization_invoice"
+  | "export_auth_attempts"
+  | "invite_organization_member"
+  | "list_baa_requests"
+  | "list_billing_sources"
+  | "list_billing_summaries"
+  | "list_organization_audit_logs"
+  | "list_organization_invitations"
+  | "list_organization_invoices"
+  | "list_planetscale_admin_access_requests"
+  | "manage_all_service_tokens"
+  | "manage_organization_webhooks"
+  | "pay_organization_invoice"
+  | "read_oauth_authorizations"
+  | "read_oauth_trusted_issuers"
+  | "read_oidc_trusts"
+  | "remove_organization_member"
+  | "remove_team_member"
+  | "revoke_planetscale_admin_access"
+  | "update_billing_plan"
+  | "update_bulk_database_accesses"
+  | "update_integration"
+  | "update_organization"
+  | "update_organization_beta_feature"
+  | "update_organization_member"
+  | "update_sso"
+  | "update_team"
+  | "write_oauth_tokens"
+  | "write_oauth_applications"
+  | "create_databases"
+  | "create_schema_recommendation_requests"
+  | "create_service_token"
+  | "create_service_token_grant"
+  | "destroy_service_token"
+  | "destroy_service_token_grant"
+  | "list_databases"
+  | "list_organization_members"
+  | "list_service_token_grants"
+  | "list_service_tokens"
+  | "list_team_members"
+  | "list_teams"
+  | "list_vercel_projects"
+  | "read_metrics_endpoints"
+  | "read_oauth_applications"
+  | "read_oauth_tokens"
+  | "read_organization_webhooks"
+  | "read_schema_recommendations"
+  | "show_database"
+  | "show_organization"
+  | "show_organization_member"
+  | "show_service_token"
+  | "show_service_token_grant"
+  | "show_team"
+  | "show_team_member"
+  | "update_service_token_grant"
+  | "close_schema_recommendations"
+  | "connect_branch_console"
+  | "create_branch"
+  | "create_branch_keyspace"
+  | "create_branch_password"
+  | "delete_backups"
+  | "deploy_deploy_request"
+  | "destroy_branch"
+  | "destroy_branch_keyspace"
+  | "destroy_branch_password"
+  | "list_database_members"
+  | "list_live_connections"
+  | "list_query_stats"
+  | "list_workflows"
+  | "manage_branch_password_cidrs"
+  | "manage_live_connections"
+  | "read_backups"
+  | "read_backup_policies"
+  | "read_database_webhooks"
+  | "read_maintenance_schedules"
+  | "rename_branch"
+  | "request_deploy"
+  | "restore_backup"
+  | "review_deploy_request"
+  | "show_branch"
+  | "show_database_member"
+  | "update_branch_vschema"
+  | "write_backups"
+  | "connect_production_read_only_branch"
+  | "connect_production_read_only_branch_console"
+  | "create_production_read_only_branch_password"
+  | "destroy_production_read_only_branch_password"
+  | "add_database_member"
+  | "add_vercel_integration"
+  | "approve_deploy_request"
+  | "connect_production_branch"
+  | "connect_production_branch_console"
+  | "create_production_branch_keyspace"
+  | "create_production_branch_password"
+  | "create_read_only_region"
+  | "create_workflow"
+  | "delete_production_branch_backups"
+  | "destroy_database"
+  | "destroy_production_branch"
+  | "destroy_production_branch_keyspace"
+  | "destroy_production_branch_password"
+  | "destroy_workflow"
+  | "import_database"
+  | "manage_branch_topology"
+  | "manage_database_branches"
+  | "manage_database_throttler"
+  | "manage_database_webhooks"
+  | "manage_insights_agent"
+  | "manage_production_branch_password_cidrs"
+  | "manage_production_branch_topology"
+  | "manage_production_live_connections"
+  | "remove_database_member"
+  | "rename_production_branch"
+  | "restore_production_branch_backup"
+  | "update_database"
+  | "update_database_beta_feature"
+  | "update_database_billing"
+  | "update_database_member"
+  | "update_maintenance_schedule"
+  | "update_production_branch_vschema"
+  | "write_backup_policies"
+  | "list_production_live_connections";
+export interface PaginatedOrganizationCustomRoleDataItemPermissionsItem {
+  /** The action granted by the custom role */
+  action: PaginatedOrganizationCustomRoleDataItemPermissionsItemAction;
+}
+/** The permissions granted by the custom role. Must include show_organization. */
+export type PaginatedOrganizationCustomRoleDataItemPermissionsList =
+  Array<PaginatedOrganizationCustomRoleDataItemPermissionsItem>;
+export interface PaginatedOrganizationCustomRoleDataItem {
+  /** The ID of the custom role */
+  id: string;
+  /** The name of the custom role */
+  name: string;
+  /** The unique slug of the custom role in the organization */
+  slug: string;
+  /** The description of the custom role */
+  description: string | null;
+  /** The permissions granted by the custom role. Must include show_organization. */
+  permissions: PaginatedOrganizationCustomRoleDataItemPermissionsList;
+  /** When the custom role was created */
+  created_at: string;
+  /** When the custom role was last updated */
+  updated_at: string;
+}
+export type PaginatedOrganizationCustomRoleDataList =
+  Array<PaginatedOrganizationCustomRoleDataItem>;
 export interface PaginatedOrganizationCustomRole {
   /** The response type. Always "list" for paginated responses. */
   type: string;
@@ -9940,6 +11107,32 @@ export interface PaginatedOrganization {
   prev_page_url: string | null;
   data: PaginatedOrganizationDataList;
 }
+export interface ListOrganizationSecurityGroupsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** If provided, specifies the page offset of returned results */
+  page?: number | undefined;
+  /** If provided, specifies the number of returned results */
+  per_page?: number | undefined;
+}
+export type PaginatedSecurityGroupDataList = Array<SecurityGroup>;
+export interface PaginatedSecurityGroup {
+  /** The response type. Always "list" for paginated responses. */
+  type: string;
+  /** The current page number */
+  current_page: number;
+  /** The maximum number of results per page */
+  per_page: number;
+  /** The next page number, or null when this is the last page */
+  next_page: number | null;
+  /** The next page of results, or null when this is the last page */
+  next_page_url: string | null;
+  /** The previous page number, or null when this is the first page */
+  prev_page: number | null;
+  /** The previous page of results, or null when this is the first page */
+  prev_page_url: string | null;
+  data: PaginatedSecurityGroupDataList;
+}
 export type ListOrganizationSsoChangesRequestKind = "role" | "team";
 export interface ListOrganizationSsoChangesRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -9974,6 +11167,7 @@ export type PaginatedSsoChangeDataItemOutcome =
   | "failed";
 /** Group names the identity provider sent, when the role came from the WorkOS role */
 export type PaginatedSsoChangeDataItemIdpGroupsList = Array<string>;
+/** The team, for team changes */
 export interface PaginatedSsoChangeDataItemTeam {
   /** The ID of the team */
   id: string;
@@ -9982,6 +11176,7 @@ export interface PaginatedSsoChangeDataItemTeam {
   /** The slug of the team */
   slug: string;
 }
+/** The member the change applies to */
 export interface PaginatedSsoChangeDataItemUser {
   /** The ID of the user */
   id: string;
@@ -10021,7 +11216,9 @@ export interface PaginatedSsoChangeDataItem {
   role_attribute_missing: boolean;
   /** Group names the identity provider sent, when the role came from the WorkOS role */
   idp_groups: PaginatedSsoChangeDataItemIdpGroupsList | null;
+  /** The team, for team changes */
   team: PaginatedSsoChangeDataItemTeam | null;
+  /** The member the change applies to */
   user: PaginatedSsoChangeDataItemUser;
   /** Who made the change */
   actor_display_name: string;
@@ -10165,6 +11362,7 @@ export type PostgresParameterRequiresUpdate = "cluster";
 export type PostgresParameterOptionsList = Array<string>;
 /** The units of the parameter value */
 export type PostgresParameterUnitsList = Array<string>;
+/** The actor who created the parameter */
 export type PostgresParameterActor = OrganizationTeamMembershipActor;
 export interface PostgresParameter {
   /** The ID of the parameter */
@@ -10211,6 +11409,7 @@ export interface PostgresParameter {
   units?: PostgresParameterUnitsList | null | undefined;
   /** The URL of the parameter */
   url: string;
+  /** The actor who created the parameter */
   actor: OrganizationTeamMembershipActor;
 }
 export type ListParametersResponseBodyList = Array<PostgresParameter>;
@@ -10314,6 +11513,7 @@ export interface ListReadOnlyRegionsRequest {
   /** If provided, specifies the number of returned results */
   per_page?: number | undefined;
 }
+/** The actor who created the read-only region */
 export type PaginatedDatabaseBranchReadOnlyRegionDataItemActor = OrganizationTeamMembershipActor;
 /** Public IP addresses for the region */
 export type PaginatedDatabaseBranchReadOnlyRegionDataItemRegionPublicIpAddressesList =
@@ -10325,8 +11525,10 @@ export type PaginatedDatabaseBranchReadOnlyRegionDataItemRegionTenancy =
   | "managed";
 export type PaginatedDatabaseBranchReadOnlyRegionDataItemRegionAvailabilityZonesItem =
   DatabaseBranchRegionAvailabilityZonesItem;
+/** Availability zones in this region */
 export type PaginatedDatabaseBranchReadOnlyRegionDataItemRegionAvailabilityZonesList =
   Array<DatabaseBranchRegionAvailabilityZonesItem>;
+/** The region in which the read-only region was created */
 export interface PaginatedDatabaseBranchReadOnlyRegionDataItemRegion {
   /** The ID of the region */
   id: string;
@@ -10354,6 +11556,7 @@ export interface PaginatedDatabaseBranchReadOnlyRegionDataItemRegion {
   tenancy: PaginatedDatabaseBranchReadOnlyRegionDataItemRegionTenancy;
   /** Whether new databases can be created in the region */
   available?: boolean | null | undefined;
+  /** Availability zones in this region */
   availability_zones?:
     | PaginatedDatabaseBranchReadOnlyRegionDataItemRegionAvailabilityZonesList
     | null
@@ -10372,7 +11575,9 @@ export interface PaginatedDatabaseBranchReadOnlyRegionDataItem {
   ready_at: string | null;
   /** Whether or not the read-only region is ready to serve queries */
   ready: boolean;
+  /** The actor who created the read-only region */
   actor: OrganizationTeamMembershipActor;
+  /** The region in which the read-only region was created */
   region: PaginatedDatabaseBranchReadOnlyRegionDataItemRegion;
 }
 export type PaginatedDatabaseBranchReadOnlyRegionDataList =
@@ -10615,6 +11820,7 @@ export type NekiExtensionParametersItemRequiresUpdate = "cluster" | "configurati
 export type NekiExtensionParametersItemOptionsList = Array<string>;
 /** The units of the parameter value */
 export type NekiExtensionParametersItemUnitsList = Array<string>;
+/** The actor who created the parameter */
 export type NekiExtensionParametersItemActor = OrganizationTeamMembershipActor;
 export interface NekiExtensionParametersItem {
   /** The ID of the parameter */
@@ -10661,8 +11867,10 @@ export interface NekiExtensionParametersItem {
   units?: NekiExtensionParametersItemUnitsList | null | undefined;
   /** The URL of the parameter */
   url: string;
+  /** The actor who created the parameter */
   actor: OrganizationTeamMembershipActor;
 }
+/** Parameter settings for the extension */
 export type NekiExtensionParametersList = Array<NekiExtensionParametersItem>;
 /** The update required before the extension can be used */
 export type NekiExtensionRequiresUpdate = "cluster" | "configuration_profile";
@@ -10677,6 +11885,7 @@ export interface NekiExtension {
   enabled?: boolean | null | undefined;
   /** The internal state of the extension */
   internal: boolean;
+  /** Parameter settings for the extension */
   parameters: NekiExtensionParametersList;
   /** The update required before the extension can be used */
   requires_update: NekiExtensionRequiresUpdate | null;
@@ -10748,6 +11957,40 @@ export interface PaginatedNekiShard {
   /** The total number of pages of matching results */
   total_pages: number;
   data: PaginatedNekiShardDataList;
+}
+export interface ListShardResizeRequestsRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The name of the keyspace */
+  keyspace: string;
+  /** Filter by shard key range */
+  key_range?: string | undefined;
+  /** If provided, specifies the page offset of returned results */
+  page?: number | undefined;
+  /** If provided, specifies the number of returned results */
+  per_page?: number | undefined;
+}
+export type PaginatedKeyspaceShardResizeRequestDataList = Array<KeyspaceShardResizeRequest>;
+export interface PaginatedKeyspaceShardResizeRequest {
+  /** The response type. Always "list" for paginated responses. */
+  type: string;
+  /** The current page number */
+  current_page: number;
+  /** The maximum number of results per page */
+  per_page: number;
+  /** The next page number, or null when this is the last page */
+  next_page: number | null;
+  /** The next page of results, or null when this is the last page */
+  next_page_url: string | null;
+  /** The previous page number, or null when this is the first page */
+  prev_page: number | null;
+  /** The previous page of results, or null when this is the first page */
+  prev_page_url: string | null;
+  data: PaginatedKeyspaceShardResizeRequestDataList;
 }
 export interface ListShardsRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -11305,6 +12548,31 @@ export interface UpdateBranchRequest {
   /** Whether deletion protection is enabled for the branch */
   deletion_protected?: boolean | undefined;
 }
+/** The OIDC provider */
+export type UpdateBranchAuthRequestOidcTrustProvider = "aws";
+/** The OIDC issuer settings. Set to `null` to remove when OIDC is disabled. All fields are required when creating a trust; omitted fields keep their current values when updating. */
+export interface UpdateBranchAuthRequestOidcTrust {
+  /** The OIDC provider */
+  provider?: UpdateBranchAuthRequestOidcTrustProvider | (string & {}) | undefined;
+  /** The AWS outbound identity federation issuer URL, in the form `https://<id>.tokens.sts.global.api.aws` */
+  issuer_url?: string | undefined;
+  /** The maximum token lifetime in seconds, from 1 to 3600 */
+  max_token_lifetime_seconds?: number | undefined;
+  /** The maximum token age in seconds, from 1 to 3600. Must not exceed `max_token_lifetime_seconds`. */
+  max_token_age_seconds?: number | undefined;
+}
+export interface UpdateBranchAuthRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** The OIDC issuer settings. Set to `null` to remove when OIDC is disabled. All fields are required when creating a trust; omitted fields keep their current values when updating. */
+  oidc_trust?: UpdateBranchAuthRequestOidcTrust | null | undefined;
+}
+/** Beta: the authentication method for the branch. Enabling OIDC requires configuring an OIDC trust with `update_branch_auth` first. Also requires the same access as `update_branch_auth`. */
+export type UpdateBranchChangeRequestRequestAuthMethod = "password" | "oidc" | "password_and_oidc";
 /** Extensions to enable. This replaces the current set; omit it to leave them unchanged. */
 export type UpdateBranchChangeRequestRequestExtensionsList = Array<string>;
 /** Cluster configuration parameters nested by namespace (e.g., {"pgconf": {"max_connections": "200"}}). Use the 'List cluster parameters' endpoint to retrieve available parameters. Supported namespaces include 'patroni', 'pgconf', and 'pgbouncer'. */
@@ -11323,6 +12591,8 @@ export interface UpdateBranchChangeRequestRequestStorage {
   /** Re-apply the current minimum disk size to shrink the provisioned disk. */
   confirm_shrink?: boolean | undefined;
 }
+/** Beta: for PostgreSQL branches on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the branch's region. This replaces the current set; omit it to leave them unchanged. Requires an isolated cluster size with Direct-to-DB network peering. */
+export type UpdateBranchChangeRequestRequestSecurityGroupIdsList = Array<string>;
 export interface UpdateBranchChangeRequestRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -11334,11 +12604,15 @@ export interface UpdateBranchChangeRequestRequest {
   cluster_size?: string | undefined;
   /** The total number of replicas */
   replicas?: number | undefined;
+  /** Beta: the authentication method for the branch. Enabling OIDC requires configuring an OIDC trust with `update_branch_auth` first. Also requires the same access as `update_branch_auth`. */
+  auth_method?: UpdateBranchChangeRequestRequestAuthMethod | (string & {}) | undefined;
   /** Extensions to enable. This replaces the current set; omit it to leave them unchanged. */
   extensions?: UpdateBranchChangeRequestRequestExtensionsList | undefined;
   /** Cluster configuration parameters nested by namespace (e.g., {"pgconf": {"max_connections": "200"}}). Use the 'List cluster parameters' endpoint to retrieve available parameters. Supported namespaces include 'patroni', 'pgconf', and 'pgbouncer'. */
   parameters?: UpdateBranchChangeRequestRequestParametersMap | undefined;
   storage?: UpdateBranchChangeRequestRequestStorage | undefined;
+  /** Beta: for PostgreSQL branches on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the branch's region. This replaces the current set; omit it to leave them unchanged. Requires an isolated cluster size with Direct-to-DB network peering. */
+  security_group_ids?: UpdateBranchChangeRequestRequestSecurityGroupIdsList | undefined;
 }
 export interface UpdateBranchClusterConfigRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -11491,6 +12765,58 @@ export interface UpdateDeployRequestThrottlerRequest {
   /** If specifying throttler ratios per keyspace, an array of { "keyspace_name": "mykeyspace", "ratio": 10 }, one for each eligible keyspace */
   configurations?: UpdateDeployRequestThrottlerRequestConfigurationsList | undefined;
 }
+/** The SSL mode. Only `require` is accepted. */
+export type UpdateExternalShardRequestPrimarySslMode = "require";
+/** Primary Postgres connection details to update. */
+export interface UpdateExternalShardRequestPrimary {
+  /** The hostname or IP address */
+  host?: string | undefined;
+  /** The database name */
+  database?: string | undefined;
+  /** The username */
+  user?: string | undefined;
+  /** The password. Required when `host`, `port`, `user`, or `database` changes. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The port number */
+  port?: number | undefined;
+  /** The SSL mode. Only `require` is accepted. */
+  ssl_mode?: UpdateExternalShardRequestPrimarySslMode | (string & {}) | undefined;
+}
+/** The SSL mode. Only `require` is accepted. Defaults to `require` when adding a replica. */
+export type UpdateExternalShardRequestReplicaSslMode = "require";
+/** Replica Postgres connection details to update, or null to remove the replica. */
+export interface UpdateExternalShardRequestReplica {
+  /** The hostname or IP address */
+  host?: string | undefined;
+  /** The database name */
+  database?: string | undefined;
+  /** The username */
+  user?: string | undefined;
+  /** The password. Required when `host`, `port`, `user`, or `database` changes. */
+  password?: Redacted.Redacted<string> | undefined;
+  /** The port number. Defaults to 5432 when adding a replica. */
+  port?: number | undefined;
+  /** The SSL mode. Only `require` is accepted. Defaults to `require` when adding a replica. */
+  ssl_mode?: UpdateExternalShardRequestReplicaSslMode | (string & {}) | undefined;
+}
+export interface UpdateExternalShardRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Database name slug from `list_databases`. Example: `app-db`. */
+  database: string;
+  /** Branch name from `list_branches`. Example: `main`. */
+  branch: string;
+  /** External shard ID from `list_external_shards`. */
+  id: string;
+  /** The new number of sidecar replicas for the external shard */
+  replicas?: number | undefined;
+  /** The new external sidecar size, such as `PS-20E`, or a full SKU name such as `PS_20E_AWS_X86_NEKI` */
+  cluster_size?: string | undefined;
+  /** Primary Postgres connection details to update. */
+  primary?: UpdateExternalShardRequestPrimary | undefined;
+  /** Replica Postgres connection details to update, or null to remove the replica. */
+  replica?: UpdateExternalShardRequestReplica | null | undefined;
+}
 /** Whether the run was useful */
 export type UpdateInsightsAgentRunFeedbackRequestRating = "useful" | "not_useful";
 /** Why the run was not useful */
@@ -11573,7 +12899,7 @@ export interface UpdateKeyspaceRequestStorage {
     | undefined;
   /** The maximum size in bytes that disks can automatically grow to. Must be at least the size of the largest current disk and no more than the organization's storage limit (4 TB by default). */
   max_storage_bytes?: number | undefined;
-  /** The disk size in bytes to shrink to. Only applies when `disk_scaling_strategy` is `shrink`. Must be a multiple of 1 GB and no more than the organization's storage limit (4 TB by default). Rejected if any disk is using more than 80% of the requested size. */
+  /** The disk size in bytes to shrink to. Only applies when `disk_scaling_strategy` is `shrink`. Must be a multiple of 1 GB, at least 12 GB, and no more than the organization's storage limit (4 TB by default). Rejected if any disk is using more than 80% of the requested size, or if gp3 disks with IOPS set would allow fewer IOPS than they use, at 500 IOPS per GB. */
   storage_bytes?: number | undefined;
 }
 export interface UpdateKeyspaceRequest {
@@ -11640,6 +12966,32 @@ export interface UpdateMaintenanceScheduleRequest {
   /** Hour of the day in UTC (0-23) */
   hour?: number | undefined;
 }
+export type UpdateOidcTrustRequestConditionsItem = CreateOidcTrustRequestConditionsItem;
+/** Claims that an OIDC token must match exactly */
+export type UpdateOidcTrustRequestConditionsList = Array<CreateOidcTrustRequestConditionsItem>;
+export type UpdateOidcTrustRequestAccessesItem = CreateOidcTrustRequestAccessesItem;
+/** Accesses granted to service tokens issued by the OIDC trust */
+export type UpdateOidcTrustRequestAccessesList = Array<CreateOidcTrustRequestAccessesItem>;
+/** Database accesses granted on every database in the organization to service tokens issued by the OIDC trust */
+export type UpdateOidcTrustRequestBulkDatabaseAccessesList = Array<string>;
+export interface UpdateOidcTrustRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** OIDC trust ID from `list_oidc_trusts`. Example: `aabb12123434`. */
+  id: string;
+  /** The display name of the OIDC trust */
+  display_name?: string | undefined;
+  /** The time to live, in seconds, for service tokens issued by the OIDC trust */
+  max_ttl_seconds?: number | undefined;
+  /** Claims that an OIDC token must match exactly */
+  conditions?: UpdateOidcTrustRequestConditionsList | undefined;
+  /** Accesses granted to service tokens issued by the OIDC trust */
+  accesses?: UpdateOidcTrustRequestAccessesList | undefined;
+  /** Database accesses granted on every database in the organization to service tokens issued by the OIDC trust */
+  bulk_database_accesses?: UpdateOidcTrustRequestBulkDatabaseAccessesList | undefined;
+}
+/** The query access level MCP clients can be granted for the organization */
+export type UpdateOrganizationRequestMcpAccessLevel = "none" | "read_only" | "read_write";
 export interface UpdateOrganizationRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
   organization: string;
@@ -11649,162 +13001,10 @@ export interface UpdateOrganizationRequest {
   idp_managed_roles?: boolean | undefined;
   /** The expected monthly budget for the organization */
   invoice_budget_amount?: number | undefined;
-  /** The query access level MCP clients can be granted for the organization (none, read_only, or read_write) */
-  mcp_access_level?: string | undefined;
+  /** The query access level MCP clients can be granted for the organization */
+  mcp_access_level?: UpdateOrganizationRequestMcpAccessLevel | (string & {}) | undefined;
   /** Whether deleting any database in the organization needs approval from two admins */
   multiple_admins_required_for_database_deletion?: boolean | undefined;
-}
-export type UpdateOrganizationCustomRoleRequestPermissionsItem =
-  | "add_billing_source"
-  | "add_team_member"
-  | "approve_planetscale_admin_access_request"
-  | "cancel_organization_invite"
-  | "create_baa_request"
-  | "create_oauth_application"
-  | "create_production_service_token_grant"
-  | "create_team"
-  | "delete_databases"
-  | "delete_oauth_authorizations"
-  | "delete_oauth_tokens"
-  | "deny_planetscale_admin_access_request"
-  | "destroy_organization"
-  | "destroy_team"
-  | "download_organization_invoice"
-  | "export_auth_attempts"
-  | "invite_organization_member"
-  | "list_baa_requests"
-  | "list_billing_sources"
-  | "list_billing_summaries"
-  | "list_organization_audit_logs"
-  | "list_organization_invitations"
-  | "list_organization_invoices"
-  | "list_planetscale_admin_access_requests"
-  | "manage_all_service_tokens"
-  | "manage_organization_webhooks"
-  | "pay_organization_invoice"
-  | "read_oauth_authorizations"
-  | "read_oidc_trusts"
-  | "remove_organization_member"
-  | "remove_team_member"
-  | "revoke_planetscale_admin_access"
-  | "update_billing_plan"
-  | "update_bulk_database_accesses"
-  | "update_integration"
-  | "update_organization"
-  | "update_organization_beta_feature"
-  | "update_organization_member"
-  | "update_sso"
-  | "update_team"
-  | "write_oauth_tokens"
-  | "write_oauth_applications"
-  | "create_databases"
-  | "create_schema_recommendation_requests"
-  | "create_service_token"
-  | "create_service_token_grant"
-  | "destroy_service_token"
-  | "destroy_service_token_grant"
-  | "list_databases"
-  | "list_organization_members"
-  | "list_service_token_grants"
-  | "list_service_tokens"
-  | "list_team_members"
-  | "list_teams"
-  | "list_vercel_projects"
-  | "read_metrics_endpoints"
-  | "read_oauth_applications"
-  | "read_oauth_tokens"
-  | "read_organization_webhooks"
-  | "read_schema_recommendations"
-  | "show_database"
-  | "show_organization"
-  | "show_organization_member"
-  | "show_service_token"
-  | "show_service_token_grant"
-  | "show_team"
-  | "show_team_member"
-  | "update_service_token_grant"
-  | "close_schema_recommendations"
-  | "connect_branch_console"
-  | "create_branch"
-  | "create_branch_keyspace"
-  | "create_branch_password"
-  | "delete_backups"
-  | "deploy_deploy_request"
-  | "destroy_branch"
-  | "destroy_branch_keyspace"
-  | "destroy_branch_password"
-  | "list_database_members"
-  | "list_live_connections"
-  | "list_query_stats"
-  | "list_workflows"
-  | "manage_branch_password_cidrs"
-  | "manage_live_connections"
-  | "read_backups"
-  | "read_backup_policies"
-  | "read_database_webhooks"
-  | "read_maintenance_schedules"
-  | "rename_branch"
-  | "request_deploy"
-  | "restore_backup"
-  | "review_deploy_request"
-  | "show_branch"
-  | "show_database_member"
-  | "update_branch_vschema"
-  | "write_backups"
-  | "connect_production_read_only_branch"
-  | "connect_production_read_only_branch_console"
-  | "create_production_read_only_branch_password"
-  | "destroy_production_read_only_branch_password"
-  | "add_database_member"
-  | "add_vercel_integration"
-  | "approve_deploy_request"
-  | "connect_production_branch"
-  | "connect_production_branch_console"
-  | "create_production_branch_keyspace"
-  | "create_production_branch_password"
-  | "create_read_only_region"
-  | "create_workflow"
-  | "delete_production_branch_backups"
-  | "destroy_database"
-  | "destroy_production_branch"
-  | "destroy_production_branch_keyspace"
-  | "destroy_production_branch_password"
-  | "destroy_workflow"
-  | "import_database"
-  | "manage_branch_topology"
-  | "manage_database_branches"
-  | "manage_database_throttler"
-  | "manage_database_webhooks"
-  | "manage_insights_agent"
-  | "manage_production_branch_password_cidrs"
-  | "manage_production_branch_topology"
-  | "manage_production_live_connections"
-  | "remove_database_member"
-  | "rename_production_branch"
-  | "restore_production_branch_backup"
-  | "update_database"
-  | "update_database_beta_feature"
-  | "update_database_billing"
-  | "update_database_member"
-  | "update_maintenance_schedule"
-  | "update_production_branch_vschema"
-  | "write_backup_policies"
-  | "list_production_live_connections";
-/** The actions granted by the custom role. Must include show_organization. Replaces the full set when provided. */
-export type UpdateOrganizationCustomRoleRequestPermissionsList = Array<
-  UpdateOrganizationCustomRoleRequestPermissionsItem | (string & {})
->;
-export interface UpdateOrganizationCustomRoleRequest {
-  /** Organization name slug from `list_organizations`. Example: `acme`. */
-  organization: string;
-  /** The slug of the custom role */
-  id: string;
-  /** The custom role name */
-  name?: string | undefined;
-  /** The description of the custom role */
-  description?: string | undefined;
-  /** The actions granted by the custom role. Must include show_organization. Replaces the full set when provided. */
-  permissions?: UpdateOrganizationCustomRoleRequestPermissionsList | undefined;
 }
 export interface UpdateOrganizationMembershipRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -11813,6 +13013,14 @@ export interface UpdateOrganizationMembershipRequest {
   id: string;
   /** The role to assign: a built-in name (admin, member, analyst) or a custom role slug. Cannot update your own role. Roles managed by IdP cannot be updated via API. */
   role: string;
+}
+export interface UpdateOrganizationSecurityGroupRequest {
+  /** Organization name slug from `list_organizations`. Example: `acme`. */
+  organization: string;
+  /** Security group ID from `list_organization_security_groups`. Example: `aabb12123434`. */
+  id: string;
+  /** A description for the security group. Pass `null` to clear it. */
+  description?: string | null | undefined;
 }
 export interface UpdateOrganizationTeamRequest {
   /** Organization name slug from `list_organizations`. Example: `acme`. */
@@ -12023,6 +13231,28 @@ export interface WakeDatabaseRequest {
   database: string;
 }
 export interface WakeDatabaseResponse {}
+export type AcceptInsightsAgentSuggestionsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Accept Insights Agent suggestions Applies the suggestions as the caller. Postgres suggestions are combined into one queued change request. MySQL suggestions resize keyspaces, then submit parameter changes, which apply right away unless the branch's cluster updates wait for a maintenance window. If a suggestion no longer applies, it is marked failed and nothing is changed. If the keyspace resizes go through but the parameter changes can't be submitted, only the parameter suggestions are marked failed. OAuth apps can apply any suggestion with `manage_insights_agent_suggestions`. Otherwise, MySQL suggestions require a keyspace creation scope for the branch, including the production-specific scope for database or organization grants on production branches. Postgres suggestions require `database:write_database` or `organization:write_databases`. Service tokens need `write_database` for Postgres suggestions and MySQL resizes on production branches, and `write_database` or `create_branch` for MySQL resizes on development branches. MySQL parameter suggestions also need `create_branch`, plus `delete_production_branch` on production branches. */
+export const acceptInsightsAgentSuggestions: API.OperationMethod<
+  AcceptInsightsAgentSuggestionsRequest,
+  AcceptInsightsAgentSuggestionsResponse,
+  AcceptInsightsAgentSuggestionsError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5840, __c365, 0) as any as S.Schema<AcceptInsightsAgentSuggestionsRequest>,
+  output: __S(5888, __c368, 0) as any as S.Schema<AcceptInsightsAgentSuggestionsResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AcceptInsightsAgentSuggestions",
+}));
+
 export type AddOrganizationTeamMemberError =
   | BadRequest
   | Forbidden
@@ -12036,8 +13266,8 @@ export const addOrganizationTeamMember: API.OperationMethod<
   AddOrganizationTeamMemberError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c332, 0) as any as S.Schema<AddOrganizationTeamMemberRequest>,
-  output: __S(5362, __c335, 2) as any as S.Schema<OrganizationTeamMembership>,
+  input: __S(6224, __c389, 0) as any as S.Schema<AddOrganizationTeamMemberRequest>,
+  output: __S(6274, __c392, 2) as any as S.Schema<OrganizationTeamMembership>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12058,8 +13288,8 @@ export const addServiceTokenAccess: API.OperationMethod<
   AddServiceTokenAccessError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c354, 0) as any as S.Schema<AddServiceTokenAccessRequest>,
-  output: __S(5683, __c355, 3) as any as S.Schema<ServiceTokenAccessesResponse>,
+  input: __S(6624, __c414, 0) as any as S.Schema<AddServiceTokenAccessRequest>,
+  output: __S(6643, __c415, 3) as any as S.Schema<ServiceTokenAccessesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12080,8 +13310,8 @@ export const assignShardConfigurationProfileShards: API.OperationMethod<
   AssignShardConfigurationProfileShardsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6064, __c379, 0) as any as S.Schema<AssignShardConfigurationProfileShardsRequest>,
-  output: __S(6067, __c379, 3) as any as S.Schema<AssignShardConfigurationProfileShardsResponse>,
+  input: __S(6928, __c433, 0) as any as S.Schema<AssignShardConfigurationProfileShardsRequest>,
+  output: __S(6931, __c433, 3) as any as S.Schema<AssignShardConfigurationProfileShardsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12102,10 +13332,10 @@ export const bulkCreateShardConfigurationProfileShards: API.OperationMethod<
   BulkCreateShardConfigurationProfileShardsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c392, 0) as any as S.Schema<BulkCreateShardConfigurationProfileShardsRequest>,
+  input: __S(7120, __c445, 0) as any as S.Schema<BulkCreateShardConfigurationProfileShardsRequest>,
   output: __S(
-    6273,
-    __c392,
+    7121,
+    __c445,
     1,
   ) as any as S.Schema<BulkCreateShardConfigurationProfileShardsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -12128,8 +13358,8 @@ export const cancelAdminChangeRequest: API.OperationMethod<
   CancelAdminChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6448, __c403, 0) as any as S.Schema<CancelAdminChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelAdminChangeRequestResponse>,
+  input: __S(7296, __c456, 0) as any as S.Schema<CancelAdminChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelAdminChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12150,8 +13380,8 @@ export const cancelBouncerResizeRequest: API.OperationMethod<
   CancelBouncerResizeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6640, __c415, 0) as any as S.Schema<CancelBouncerResizeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelBouncerResizeRequestResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CancelBouncerResizeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelBouncerResizeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12165,15 +13395,15 @@ export type CancelBranchChangeRequestError =
   | NotFound
   | UnprocessableEntity
   | PlanetScaleOpError;
-/** Cancel a change request */
+/** Cancel a change request Canceling an unfinished authentication method change also requires the same access as `update_branch_auth`. */
 export const cancelBranchChangeRequest: API.OperationMethod<
   CancelBranchChangeRequestRequest,
   CancelBranchChangeRequestResponse,
   CancelBranchChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CancelBranchChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelBranchChangeRequestResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<CancelBranchChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelBranchChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12194,8 +13424,8 @@ export const cancelBranchConfigChangeRequest: API.OperationMethod<
   CancelBranchConfigChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<CancelBranchConfigChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelBranchConfigChangeRequestResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<CancelBranchConfigChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelBranchConfigChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12216,8 +13446,8 @@ export const cancelChangeRequest: API.OperationMethod<
   CancelChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<CancelChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelChangeRequestResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<CancelChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12238,8 +13468,8 @@ export const cancelDatabaseApprovalRequest: API.OperationMethod<
   CancelDatabaseApprovalRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<CancelDatabaseApprovalRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelDatabaseApprovalRequestResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<CancelDatabaseApprovalRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelDatabaseApprovalRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12260,8 +13490,8 @@ export const cancelDeployRequest: API.OperationMethod<
   CancelDeployRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<CancelDeployRequestRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(1200, __c75, 0) as any as S.Schema<CancelDeployRequestRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12282,8 +13512,8 @@ export const cancelInsightsAgentRun: API.OperationMethod<
   CancelInsightsAgentRunError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<CancelInsightsAgentRunRequest>,
-  output: __S(1259, __c78, 11) as any as S.Schema<InsightsAgentRun>,
+  input: __S(1456, __c91, 0) as any as S.Schema<CancelInsightsAgentRunRequest>,
+  output: __S(1512, __c94, 8) as any as S.Schema<InsightsAgentRun>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12304,8 +13534,8 @@ export const cancelKeyspaceApprovalRequest: API.OperationMethod<
   CancelKeyspaceApprovalRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<CancelKeyspaceApprovalRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelKeyspaceApprovalRequestResponse>,
+  input: __S(1760, __c110, 0) as any as S.Schema<CancelKeyspaceApprovalRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelKeyspaceApprovalRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12326,8 +13556,8 @@ export const cancelKeyspaceConfigChangeRequest: API.OperationMethod<
   CancelKeyspaceConfigChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<CancelKeyspaceConfigChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelKeyspaceConfigChangeRequestResponse>,
+  input: __S(1984, __c124, 0) as any as S.Schema<CancelKeyspaceConfigChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelKeyspaceConfigChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12348,8 +13578,8 @@ export const cancelKeyspaceResizeRequest: API.OperationMethod<
   CancelKeyspaceResizeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<CancelKeyspaceResizeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelKeyspaceResizeRequestResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<CancelKeyspaceResizeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelKeyspaceResizeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12370,8 +13600,8 @@ export const cancelMoveTablesWorkflow: API.OperationMethod<
   CancelMoveTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<CancelMoveTablesWorkflowRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelMoveTablesWorkflowResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<CancelMoveTablesWorkflowRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelMoveTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12392,8 +13622,8 @@ export const cancelNekiChangeRequest: API.OperationMethod<
   CancelNekiChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<CancelNekiChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelNekiChangeRequestResponse>,
+  input: __S(2576, __c161, 0) as any as S.Schema<CancelNekiChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelNekiChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12414,8 +13644,8 @@ export const cancelOrganizationApprovalRequest: API.OperationMethod<
   CancelOrganizationApprovalRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<CancelOrganizationApprovalRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelOrganizationApprovalRequestResponse>,
+  input: __S(2784, __c174, 0) as any as S.Schema<CancelOrganizationApprovalRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelOrganizationApprovalRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12436,8 +13666,8 @@ export const cancelOrganizationInvitation: API.OperationMethod<
   CancelOrganizationInvitationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<CancelOrganizationInvitationRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelOrganizationInvitationResponse>,
+  input: __S(2992, __c187, 0) as any as S.Schema<CancelOrganizationInvitationRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelOrganizationInvitationResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12458,8 +13688,8 @@ export const cancelRouterChangeRequest: API.OperationMethod<
   CancelRouterChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c184, 0) as any as S.Schema<CancelRouterChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CancelRouterChangeRequestResponse>,
+  input: __S(3200, __c200, 0) as any as S.Schema<CancelRouterChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CancelRouterChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12481,13 +13711,13 @@ export const cancelShardConfigurationProfileChangeRequest: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3136,
-    __c196,
+    3392,
+    __c212,
     0,
   ) as any as S.Schema<CancelShardConfigurationProfileChangeRequestRequest>,
   output: __S(
-    6464,
-    __c404,
+    7312,
+    __c457,
     0,
   ) as any as S.Schema<CancelShardConfigurationProfileChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -12498,6 +13728,28 @@ export const cancelShardConfigurationProfileChangeRequest: API.OperationMethod<
   span: "CancelShardConfigurationProfileChangeRequest",
 }));
 
+export type CancelShardResizeRequestError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Cancel a shard resize request */
+export const cancelShardResizeRequest: API.OperationMethod<
+  CancelShardResizeRequestRequest,
+  KeyspaceShardResizeRequest,
+  CancelShardResizeRequestError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3584, __c224, 0) as any as S.Schema<CancelShardResizeRequestRequest>,
+  output: __S(3600, __c225, 0) as any as S.Schema<KeyspaceShardResizeRequest>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CancelShardResizeRequest",
+}));
+
 export type CompleteRevertError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
 /** Complete a revert */
 export const completeRevert: API.OperationMethod<
@@ -12506,8 +13758,8 @@ export const completeRevert: API.OperationMethod<
   CompleteRevertError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3312, __c207, 0) as any as S.Schema<CompleteRevertRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(3776, __c236, 0) as any as S.Schema<CompleteRevertRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12528,8 +13780,8 @@ export const configureOrganizationSso: API.OperationMethod<
   ConfigureOrganizationSsoError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c218, 0) as any as S.Schema<ConfigureOrganizationSsoRequest>,
-  output: __S(3504, __c219, 0) as any as S.Schema<ConfigureOrganizationSsoResponse>,
+  input: __S(3952, __c247, 0) as any as S.Schema<ConfigureOrganizationSsoRequest>,
+  output: __S(3968, __c248, 0) as any as S.Schema<ConfigureOrganizationSsoResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12550,8 +13802,8 @@ export const createAuthAttemptExport: API.OperationMethod<
   CreateAuthAttemptExportError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3697, __c231, 1) as any as S.Schema<CreateAuthAttemptExportRequest>,
-  output: __S(3713, __c232, 1) as any as S.Schema<AuthAttemptExport>,
+  input: __S(4145, __c259, 1) as any as S.Schema<CreateAuthAttemptExportRequest>,
+  output: __S(4161, __c260, 1) as any as S.Schema<AuthAttemptExport>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12568,8 +13820,8 @@ export const createBackup: API.OperationMethod<
   CreateBackupError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3904, __c244, 0) as any as S.Schema<CreateBackupRequest>,
-  output: __S(3922, __c245, 2) as any as S.Schema<Backup>,
+  input: __S(4368, __c273, 0) as any as S.Schema<CreateBackupRequest>,
+  output: __S(4386, __c274, 2) as any as S.Schema<Backup>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12590,8 +13842,8 @@ export const createBackupPolicy: API.OperationMethod<
   CreateBackupPolicyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4112, __c257, 0) as any as S.Schema<CreateBackupPolicyRequest>,
-  output: __S(3936, __c246, 0) as any as S.Schema<BackupPolicy>,
+  input: __S(4576, __c286, 0) as any as S.Schema<CreateBackupPolicyRequest>,
+  output: __S(4400, __c275, 0) as any as S.Schema<BackupPolicy>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12608,8 +13860,8 @@ export const createBouncer: API.OperationMethod<
   CreateBouncerError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4304, __c269, 0) as any as S.Schema<CreateBouncerRequest>,
-  output: __S(4352, __c272, 0) as any as S.Schema<PostgresBouncer>,
+  input: __S(4752, __c297, 0) as any as S.Schema<CreateBouncerRequest>,
+  output: __S(4800, __c300, 0) as any as S.Schema<PostgresBouncer>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12630,8 +13882,8 @@ export const createBouncerRestart: API.OperationMethod<
   CreateBouncerRestartError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4544, __c284, 0) as any as S.Schema<CreateBouncerRestartRequest>,
-  output: __S(4560, __c285, 0) as any as S.Schema<PostgresBouncerRestart>,
+  input: __S(5008, __c313, 0) as any as S.Schema<CreateBouncerRestartRequest>,
+  output: __S(5024, __c314, 0) as any as S.Schema<PostgresBouncerRestart>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12648,14 +13900,36 @@ export const createBranch: API.OperationMethod<
   CreateBranchError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4737, __c296, 1) as any as S.Schema<CreateBranchRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(5201, __c325, 1) as any as S.Schema<CreateBranchRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateBranch",
+}));
+
+export type CreateBranchAuthOidcPrincipalError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Add an OIDC principal */
+export const createBranchAuthOidcPrincipal: API.OperationMethod<
+  CreateBranchAuthOidcPrincipalRequest,
+  PostgresClusterAuth,
+  CreateBranchAuthOidcPrincipalError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5408, __c338, 0) as any as S.Schema<CreateBranchAuthOidcPrincipalRequest>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBranchAuthOidcPrincipal",
 }));
 
 export type CreateBranchConfigChangeRequestError =
@@ -12670,8 +13944,8 @@ export const createBranchConfigChangeRequest: API.OperationMethod<
   CreateBranchConfigChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4944, __c309, 0) as any as S.Schema<CreateBranchConfigChangeRequestRequest>,
-  output: __S(4960, __c310, 0) as any as S.Schema<BranchConfigChangeRequest>,
+  input: __S(5600, __c350, 0) as any as S.Schema<CreateBranchConfigChangeRequestRequest>,
+  output: __S(5616, __c351, 0) as any as S.Schema<BranchConfigChangeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12692,8 +13966,8 @@ export const createBranchLogSignature: API.OperationMethod<
   CreateBranchLogSignatureError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5136, __c321, 0) as any as S.Schema<CreateBranchLogSignatureRequest>,
-  output: __S(5137, __c321, 1) as any as S.Schema<CreateBranchLogSignatureResponse>,
+  input: __S(5760, __c360, 0) as any as S.Schema<CreateBranchLogSignatureRequest>,
+  output: __S(5761, __c360, 1) as any as S.Schema<CreateBranchLogSignatureResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12710,8 +13984,8 @@ export const createDatabase: API.OperationMethod<
   CreateDatabaseError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5153, __c322, 1) as any as S.Schema<CreateDatabaseRequest>,
-  output: __S(5168, __c323, 0) as any as S.Schema<Database>,
+  input: __S(5777, __c361, 1) as any as S.Schema<CreateDatabaseRequest>,
+  output: __S(5792, __c362, 0) as any as S.Schema<Database>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12732,8 +14006,8 @@ export const createDatabasePostgresCidr: API.OperationMethod<
   CreateDatabasePostgresCidrError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c324, 0) as any as S.Schema<CreateDatabasePostgresCidrRequest>,
-  output: __S(5200, __c325, 0) as any as S.Schema<PostgresClusterCidr>,
+  input: __S(5808, __c363, 0) as any as S.Schema<CreateDatabasePostgresCidrRequest>,
+  output: __S(5824, __c364, 0) as any as S.Schema<PostgresClusterCidr>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12754,8 +14028,8 @@ export const createDatabaseSubscription: API.OperationMethod<
   CreateDatabaseSubscriptionError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c326, 0) as any as S.Schema<CreateDatabaseSubscriptionRequest>,
-  output: __S(5232, __c327, 0) as any as S.Schema<Subscription>,
+  input: __S(5920, __c370, 0) as any as S.Schema<CreateDatabaseSubscriptionRequest>,
+  output: __S(5936, __c371, 0) as any as S.Schema<Subscription>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12776,8 +14050,8 @@ export const createDedicatedReadReplica: API.OperationMethod<
   CreateDedicatedReadReplicaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c328, 0) as any as S.Schema<CreateDedicatedReadReplicaRequest>,
-  output: __S(5264, __c329, 0) as any as S.Schema<PostgresReadOnlyReplica>,
+  input: __S(5952, __c372, 0) as any as S.Schema<CreateDedicatedReadReplicaRequest>,
+  output: __S(5968, __c373, 0) as any as S.Schema<PostgresReadOnlyReplica>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12798,14 +14072,36 @@ export const createDeployRequest: API.OperationMethod<
   CreateDeployRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5296, __c331, 0) as any as S.Schema<CreateDeployRequestRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(6000, __c375, 0) as any as S.Schema<CreateDeployRequestRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDeployRequest",
+}));
+
+export type CreateExternalShardError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Create an external shard for a Neki branch */
+export const createExternalShard: API.OperationMethod<
+  CreateExternalShardRequest,
+  NekiExternalShard,
+  CreateExternalShardError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6017, __c376, 1) as any as S.Schema<CreateExternalShardRequest>,
+  output: __S(6033, __c377, 1) as any as S.Schema<NekiExternalShard>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateExternalShard",
 }));
 
 export type CreateInsightsAgentRunError =
@@ -12820,8 +14116,8 @@ export const createInsightsAgentRun: API.OperationMethod<
   CreateInsightsAgentRunError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5392, __c337, 0) as any as S.Schema<CreateInsightsAgentRunRequest>,
-  output: __S(1259, __c78, 11) as any as S.Schema<InsightsAgentRun>,
+  input: __S(6048, __c378, 0) as any as S.Schema<CreateInsightsAgentRunRequest>,
+  output: __S(1512, __c94, 8) as any as S.Schema<InsightsAgentRun>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12838,8 +14134,8 @@ export const createKeyspace: API.OperationMethod<
   CreateKeyspaceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c338, 0) as any as S.Schema<CreateKeyspaceRequest>,
-  output: __S(5428, __c339, 4) as any as S.Schema<DatabaseBranchKeyspace>,
+  input: __S(6064, __c379, 0) as any as S.Schema<CreateKeyspaceRequest>,
+  output: __S(6084, __c380, 4) as any as S.Schema<DatabaseBranchKeyspace>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12860,8 +14156,8 @@ export const createKeyspaceConfigChangeRequest: API.OperationMethod<
   CreateKeyspaceConfigChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c340, 0) as any as S.Schema<CreateKeyspaceConfigChangeRequestRequest>,
-  output: __S(4960, __c310, 0) as any as S.Schema<KeyspaceConfigChangeRequest>,
+  input: __S(6096, __c381, 0) as any as S.Schema<CreateKeyspaceConfigChangeRequestRequest>,
+  output: __S(5616, __c351, 0) as any as S.Schema<KeyspaceConfigChangeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12882,8 +14178,8 @@ export const createMoveTablesWorkflow: API.OperationMethod<
   CreateMoveTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5456, __c341, 0) as any as S.Schema<CreateMoveTablesWorkflowRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CreateMoveTablesWorkflowResponse>,
+  input: __S(6112, __c382, 0) as any as S.Schema<CreateMoveTablesWorkflowRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CreateMoveTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12900,8 +14196,8 @@ export const createOauthToken: API.OperationMethod<
   CreateOauthTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c342, 0) as any as S.Schema<CreateOauthTokenRequest>,
-  output: __S(5519, __c344, 15) as any as S.Schema<ServiceToken>,
+  input: __S(6128, __c383, 0) as any as S.Schema<CreateOauthTokenRequest>,
+  output: __S(6175, __c385, 15) as any as S.Schema<ServiceToken>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12910,26 +14206,22 @@ export const createOauthToken: API.OperationMethod<
   span: "CreateOauthToken",
 }));
 
-export type CreateOrganizationCustomRoleError =
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | PlanetScaleOpError;
-/** Create a custom organization role */
-export const createOrganizationCustomRole: API.OperationMethod<
-  CreateOrganizationCustomRoleRequest,
-  OrganizationCustomRole,
-  CreateOrganizationCustomRoleError,
+export type CreateOidcTrustError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** Create an OIDC trust Create an OIDC trust to exchange matching OIDC tokens for short-lived service tokens */
+export const createOidcTrust: API.OperationMethod<
+  CreateOidcTrustRequest,
+  OidcTrust,
+  CreateOidcTrustError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5520, __c345, 0) as any as S.Schema<CreateOrganizationCustomRoleRequest>,
-  output: __S(5538, __c346, 2) as any as S.Schema<OrganizationCustomRole>,
+  input: __S(6176, __c386, 0) as any as S.Schema<CreateOidcTrustRequest>,
+  output: __S(6196, __c387, 4) as any as S.Schema<OidcTrust>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateOrganizationCustomRole",
+  span: "CreateOidcTrust",
 }));
 
 export type CreateOrganizationDatabaseSubscriptionsError =
@@ -12944,8 +14236,8 @@ export const createOrganizationDatabaseSubscriptions: API.OperationMethod<
   CreateOrganizationDatabaseSubscriptionsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5552, __c347, 0) as any as S.Schema<CreateOrganizationDatabaseSubscriptionsRequest>,
-  output: __S(5569, __c348, 1) as any as S.Schema<CreateOrganizationDatabaseSubscriptionsResponse>,
+  input: __S(6304, __c394, 0) as any as S.Schema<CreateOrganizationDatabaseSubscriptionsRequest>,
+  output: __S(6321, __c395, 1) as any as S.Schema<CreateOrganizationDatabaseSubscriptionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -12966,14 +14258,36 @@ export const createOrganizationInvitation: API.OperationMethod<
   CreateOrganizationInvitationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5584, __c349, 0) as any as S.Schema<CreateOrganizationInvitationRequest>,
-  output: __S(5600, __c350, 0) as any as S.Schema<OrganizationInvitation>,
+  input: __S(6336, __c396, 0) as any as S.Schema<CreateOrganizationInvitationRequest>,
+  output: __S(6352, __c397, 0) as any as S.Schema<OrganizationInvitation>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateOrganizationInvitation",
+}));
+
+export type CreateOrganizationSecurityGroupError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Register a security group Register an AWS security group for an organization in a region */
+export const createOrganizationSecurityGroup: API.OperationMethod<
+  CreateOrganizationSecurityGroupRequest,
+  SecurityGroup,
+  CreateOrganizationSecurityGroupError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6368, __c398, 0) as any as S.Schema<CreateOrganizationSecurityGroupRequest>,
+  output: __S(6384, __c399, 0) as any as S.Schema<SecurityGroup>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOrganizationSecurityGroup",
 }));
 
 export type CreateOrganizationSsoDomainError =
@@ -12988,8 +14302,8 @@ export const createOrganizationSsoDomain: API.OperationMethod<
   CreateOrganizationSsoDomainError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5616, __c351, 0) as any as S.Schema<CreateOrganizationSsoDomainRequest>,
-  output: __S(3504, __c219, 0) as any as S.Schema<CreateOrganizationSsoDomainResponse>,
+  input: __S(6400, __c400, 0) as any as S.Schema<CreateOrganizationSsoDomainRequest>,
+  output: __S(3968, __c248, 0) as any as S.Schema<CreateOrganizationSsoDomainResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13011,8 +14325,8 @@ export const createOrganizationTeam: API.OperationMethod<
   CreateOrganizationTeamError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c352, 0) as any as S.Schema<CreateOrganizationTeamRequest>,
-  output: __S(5651, __c353, 3) as any as S.Schema<OrganizationTeam>,
+  input: __S(6416, __c401, 0) as any as S.Schema<CreateOrganizationTeamRequest>,
+  output: __S(6435, __c402, 3) as any as S.Schema<OrganizationTeam>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13029,8 +14343,8 @@ export const createPassword: API.OperationMethod<
   CreatePasswordError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5712, __c357, 0) as any as S.Schema<CreatePasswordRequest>,
-  output: __S(5744, __c359, 0) as any as S.Schema<DatabaseBranchPasswordWithSecret>,
+  input: __S(6448, __c403, 0) as any as S.Schema<CreatePasswordRequest>,
+  output: __S(6480, __c405, 0) as any as S.Schema<DatabaseBranchPasswordWithSecret>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13051,8 +14365,8 @@ export const createQueryPatternsReport: API.OperationMethod<
   CreateQueryPatternsReportError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c360, 0) as any as S.Schema<CreateQueryPatternsReportRequest>,
-  output: __S(5776, __c361, 0) as any as S.Schema<QueryPatternsDownload>,
+  input: __S(6496, __c406, 0) as any as S.Schema<CreateQueryPatternsReportRequest>,
+  output: __S(6512, __c407, 0) as any as S.Schema<QueryPatternsDownload>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13069,8 +14383,8 @@ export const createRole: API.OperationMethod<
   CreateRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c362, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(5809, __c363, 1) as any as S.Schema<PostgresRole>,
+  input: __S(6528, __c408, 0) as any as S.Schema<CreateRoleRequest>,
+  output: __S(6545, __c409, 1) as any as S.Schema<PostgresRole>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13087,8 +14401,8 @@ export const createRouter: API.OperationMethod<
   CreateRouterError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c364, 0) as any as S.Schema<CreateRouterRequest>,
-  output: __S(5856, __c366, 0) as any as S.Schema<NekiRouter>,
+  input: __S(6560, __c410, 0) as any as S.Schema<CreateRouterRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<NekiRouter>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13109,8 +14423,8 @@ export const createServiceToken: API.OperationMethod<
   CreateServiceTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5872, __c367, 0) as any as S.Schema<CreateServiceTokenRequest>,
-  output: __S(5519, __c344, 15) as any as S.Schema<ServiceToken>,
+  input: __S(6608, __c413, 0) as any as S.Schema<CreateServiceTokenRequest>,
+  output: __S(6175, __c385, 15) as any as S.Schema<ServiceToken>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13127,8 +14441,8 @@ export const createShard: API.OperationMethod<
   CreateShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c368, 0) as any as S.Schema<CreateShardRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<CreateShardResponse>,
+  input: __S(6656, __c416, 0) as any as S.Schema<CreateShardRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<CreateShardResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13149,8 +14463,8 @@ export const createShardConfigurationProfile: API.OperationMethod<
   CreateShardConfigurationProfileError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5904, __c369, 0) as any as S.Schema<CreateShardConfigurationProfileRequest>,
-  output: __S(5936, __c371, 0) as any as S.Schema<NekiShardConfigurationProfile>,
+  input: __S(6672, __c417, 0) as any as S.Schema<CreateShardConfigurationProfileRequest>,
+  output: __S(6704, __c419, 0) as any as S.Schema<NekiShardConfigurationProfile>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13171,14 +14485,36 @@ export const createShardConfigurationProfileShard: API.OperationMethod<
   CreateShardConfigurationProfileShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c372, 0) as any as S.Schema<CreateShardConfigurationProfileShardRequest>,
-  output: __S(5968, __c373, 0) as any as S.Schema<NekiShard>,
+  input: __S(6720, __c420, 0) as any as S.Schema<CreateShardConfigurationProfileShardRequest>,
+  output: __S(6736, __c421, 0) as any as S.Schema<NekiShard>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateShardConfigurationProfileShard",
+}));
+
+export type CreateShardResizeRequestError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Create a shard resize request */
+export const createShardResizeRequest: API.OperationMethod<
+  CreateShardResizeRequestRequest,
+  KeyspaceShardResizeRequest,
+  CreateShardResizeRequestError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6752, __c422, 0) as any as S.Schema<CreateShardResizeRequestRequest>,
+  output: __S(3600, __c225, 0) as any as S.Schema<KeyspaceShardResizeRequest>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateShardResizeRequest",
 }));
 
 export type CreateSwitchoverError =
@@ -13194,8 +14530,8 @@ export const createSwitchover: API.OperationMethod<
   CreateSwitchoverError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c374, 0) as any as S.Schema<CreateSwitchoverRequest>,
-  output: __S(6000, __c375, 0) as any as S.Schema<PostgresSwitchover>,
+  input: __S(6768, __c423, 0) as any as S.Schema<CreateSwitchoverRequest>,
+  output: __S(6784, __c424, 0) as any as S.Schema<PostgresSwitchover>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13216,8 +14552,8 @@ export const createTrafficBudget: API.OperationMethod<
   CreateTrafficBudgetError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c376, 0) as any as S.Schema<CreateTrafficBudgetRequest>,
-  output: __S(6033, __c377, 1) as any as S.Schema<TrafficBudget>,
+  input: __S(6800, __c425, 0) as any as S.Schema<CreateTrafficBudgetRequest>,
+  output: __S(6817, __c426, 1) as any as S.Schema<TrafficBudget>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13238,8 +14574,8 @@ export const createTrafficRule: API.OperationMethod<
   CreateTrafficRuleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6096, __c381, 0) as any as S.Schema<CreateTrafficRuleRequest>,
-  output: __S(6050, __c378, 2) as any as S.Schema<TrafficRule>,
+  input: __S(6848, __c428, 0) as any as S.Schema<CreateTrafficRuleRequest>,
+  output: __S(6834, __c427, 2) as any as S.Schema<TrafficRule>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13256,8 +14592,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c382, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(6128, __c383, 0) as any as S.Schema<DatabaseWebhook>,
+  input: __S(6864, __c429, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(6880, __c430, 0) as any as S.Schema<DatabaseWebhook>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13274,8 +14610,8 @@ export const deleteBackup: API.OperationMethod<
   DeleteBackupError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c384, 0) as any as S.Schema<DeleteBackupRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteBackupResponse>,
+  input: __S(6896, __c431, 0) as any as S.Schema<DeleteBackupRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteBackupResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13296,8 +14632,8 @@ export const deleteBackupPolicy: API.OperationMethod<
   DeleteBackupPolicyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6160, __c385, 0) as any as S.Schema<DeleteBackupPolicyRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteBackupPolicyResponse>,
+  input: __S(6912, __c432, 0) as any as S.Schema<DeleteBackupPolicyRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteBackupPolicyResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13314,8 +14650,8 @@ export const deleteBouncer: API.OperationMethod<
   DeleteBouncerError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c386, 0) as any as S.Schema<DeleteBouncerRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteBouncerResponse>,
+  input: __S(6960, __c435, 0) as any as S.Schema<DeleteBouncerRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteBouncerResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13332,14 +14668,36 @@ export const deleteBranch: API.OperationMethod<
   DeleteBranchError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6192, __c387, 0) as any as S.Schema<DeleteBranchRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteBranchResponse>,
+  input: __S(6976, __c436, 0) as any as S.Schema<DeleteBranchRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteBranchResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteBranch",
+}));
+
+export type DeleteBranchAuthOidcPrincipalError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Remove an OIDC principal */
+export const deleteBranchAuthOidcPrincipal: API.OperationMethod<
+  DeleteBranchAuthOidcPrincipalRequest,
+  PostgresClusterAuth,
+  DeleteBranchAuthOidcPrincipalError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(6992, __c437, 0) as any as S.Schema<DeleteBranchAuthOidcPrincipalRequest>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBranchAuthOidcPrincipal",
 }));
 
 export type DeleteDatabaseError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
@@ -13350,8 +14708,8 @@ export const deleteDatabase: API.OperationMethod<
   DeleteDatabaseError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c388, 0) as any as S.Schema<DeleteDatabaseRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteDatabaseResponse>,
+  input: __S(7008, __c438, 0) as any as S.Schema<DeleteDatabaseRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteDatabaseResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13372,8 +14730,8 @@ export const deleteDatabasePostgresCidr: API.OperationMethod<
   DeleteDatabasePostgresCidrError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6224, __c389, 0) as any as S.Schema<DeleteDatabasePostgresCidrRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteDatabasePostgresCidrResponse>,
+  input: __S(7024, __c439, 0) as any as S.Schema<DeleteDatabasePostgresCidrRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteDatabasePostgresCidrResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13394,8 +14752,8 @@ export const deleteDatabaseSubscription: API.OperationMethod<
   DeleteDatabaseSubscriptionError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c390, 0) as any as S.Schema<DeleteDatabaseSubscriptionRequest>,
-  output: __S(5232, __c327, 0) as any as S.Schema<Subscription>,
+  input: __S(7040, __c440, 0) as any as S.Schema<DeleteDatabaseSubscriptionRequest>,
+  output: __S(5936, __c371, 0) as any as S.Schema<Subscription>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13416,14 +14774,36 @@ export const deleteDedicatedReadReplica: API.OperationMethod<
   DeleteDedicatedReadReplicaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6256, __c391, 0) as any as S.Schema<DeleteDedicatedReadReplicaRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteDedicatedReadReplicaResponse>,
+  input: __S(7056, __c441, 0) as any as S.Schema<DeleteDedicatedReadReplicaRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteDedicatedReadReplicaResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDedicatedReadReplica",
+}));
+
+export type DeleteExternalShardError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Delete an external shard from a Neki branch */
+export const deleteExternalShard: API.OperationMethod<
+  DeleteExternalShardRequest,
+  DeleteExternalShardResponse,
+  DeleteExternalShardError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7072, __c442, 0) as any as S.Schema<DeleteExternalShardRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteExternalShardResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteExternalShard",
 }));
 
 export type DeleteKeyspaceError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
@@ -13434,8 +14814,8 @@ export const deleteKeyspace: API.OperationMethod<
   DeleteKeyspaceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6288, __c393, 0) as any as S.Schema<DeleteKeyspaceRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteKeyspaceResponse>,
+  input: __S(7088, __c443, 0) as any as S.Schema<DeleteKeyspaceRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteKeyspaceResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13452,14 +14832,32 @@ export const deleteOauthToken: API.OperationMethod<
   DeleteOauthTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c394, 0) as any as S.Schema<DeleteOauthTokenRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteOauthTokenResponse>,
+  input: __S(7104, __c444, 0) as any as S.Schema<DeleteOauthTokenRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteOauthTokenResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteOauthToken",
+}));
+
+export type DeleteOidcTrustError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** Delete an OIDC trust Delete an OIDC trust and expire any active service tokens it issued */
+export const deleteOidcTrust: API.OperationMethod<
+  DeleteOidcTrustRequest,
+  DeleteOidcTrustResponse,
+  DeleteOidcTrustError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7136, __c446, 0) as any as S.Schema<DeleteOidcTrustRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteOidcTrustResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteOidcTrust",
 }));
 
 export type DeleteOrganizationBillingPaymentMethodError =
@@ -13474,36 +14872,14 @@ export const deleteOrganizationBillingPaymentMethod: API.OperationMethod<
   DeleteOrganizationBillingPaymentMethodError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6320, __c395, 0) as any as S.Schema<DeleteOrganizationBillingPaymentMethodRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteOrganizationBillingPaymentMethodResponse>,
+  input: __S(7152, __c447, 0) as any as S.Schema<DeleteOrganizationBillingPaymentMethodRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteOrganizationBillingPaymentMethodResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteOrganizationBillingPaymentMethod",
-}));
-
-export type DeleteOrganizationCustomRoleError =
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | PlanetScaleOpError;
-/** Delete a custom organization role */
-export const deleteOrganizationCustomRole: API.OperationMethod<
-  DeleteOrganizationCustomRoleRequest,
-  DeleteOrganizationCustomRoleResponse,
-  DeleteOrganizationCustomRoleError,
-  PlanetScaleOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c396, 0) as any as S.Schema<DeleteOrganizationCustomRoleRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteOrganizationCustomRoleResponse>,
-  errors: [Forbidden, NotFound, UnprocessableEntity],
-  serviceErrors: PlanetScaleServiceErrors,
-  protocol: PlanetScaleProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteOrganizationCustomRole",
 }));
 
 export type DeleteOrganizationDatabaseSubscriptionsError =
@@ -13518,14 +14894,36 @@ export const deleteOrganizationDatabaseSubscriptions: API.OperationMethod<
   DeleteOrganizationDatabaseSubscriptionsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6352, __c397, 0) as any as S.Schema<DeleteOrganizationDatabaseSubscriptionsRequest>,
-  output: __S(5569, __c348, 1) as any as S.Schema<DeleteOrganizationDatabaseSubscriptionsResponse>,
+  input: __S(7168, __c448, 0) as any as S.Schema<DeleteOrganizationDatabaseSubscriptionsRequest>,
+  output: __S(6321, __c395, 1) as any as S.Schema<DeleteOrganizationDatabaseSubscriptionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteOrganizationDatabaseSubscriptions",
+}));
+
+export type DeleteOrganizationSecurityGroupError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Delete a security group Delete a registered AWS security group. Security groups in use by a branch or an unfinished branch change can't be deleted. */
+export const deleteOrganizationSecurityGroup: API.OperationMethod<
+  DeleteOrganizationSecurityGroupRequest,
+  DeleteOrganizationSecurityGroupResponse,
+  DeleteOrganizationSecurityGroupError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7184, __c449, 0) as any as S.Schema<DeleteOrganizationSecurityGroupRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteOrganizationSecurityGroupResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteOrganizationSecurityGroup",
 }));
 
 export type DeleteOrganizationSsoDomainError =
@@ -13540,8 +14938,8 @@ export const deleteOrganizationSsoDomain: API.OperationMethod<
   DeleteOrganizationSsoDomainError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c398, 0) as any as S.Schema<DeleteOrganizationSsoDomainRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteOrganizationSsoDomainResponse>,
+  input: __S(7200, __c450, 0) as any as S.Schema<DeleteOrganizationSsoDomainRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteOrganizationSsoDomainResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13563,8 +14961,8 @@ export const deleteOrganizationTeam: API.OperationMethod<
   DeleteOrganizationTeamError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6384, __c399, 0) as any as S.Schema<DeleteOrganizationTeamRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteOrganizationTeamResponse>,
+  input: __S(7216, __c451, 0) as any as S.Schema<DeleteOrganizationTeamRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteOrganizationTeamResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13581,8 +14979,8 @@ export const deletePassword: API.OperationMethod<
   DeletePasswordError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c400, 0) as any as S.Schema<DeletePasswordRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeletePasswordResponse>,
+  input: __S(7232, __c452, 0) as any as S.Schema<DeletePasswordRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeletePasswordResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13603,8 +15001,8 @@ export const deleteQueryPatternsReport: API.OperationMethod<
   DeleteQueryPatternsReportError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6416, __c401, 0) as any as S.Schema<DeleteQueryPatternsReportRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteQueryPatternsReportResponse>,
+  input: __S(7248, __c453, 0) as any as S.Schema<DeleteQueryPatternsReportRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteQueryPatternsReportResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13621,8 +15019,8 @@ export const deleteRole: API.OperationMethod<
   DeleteRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c402, 0) as any as S.Schema<DeleteRoleRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteRoleResponse>,
+  input: __S(7264, __c454, 0) as any as S.Schema<DeleteRoleRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteRoleResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13639,8 +15037,8 @@ export const deleteRouter: API.OperationMethod<
   DeleteRouterError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6480, __c405, 0) as any as S.Schema<DeleteRouterRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteRouterResponse>,
+  input: __S(7280, __c455, 0) as any as S.Schema<DeleteRouterRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteRouterResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13661,8 +15059,8 @@ export const deleteServiceToken: API.OperationMethod<
   DeleteServiceTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c406, 0) as any as S.Schema<DeleteServiceTokenRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteServiceTokenResponse>,
+  input: __S(7328, __c458, 0) as any as S.Schema<DeleteServiceTokenRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteServiceTokenResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13679,8 +15077,8 @@ export const deleteShard: API.OperationMethod<
   DeleteShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6512, __c407, 0) as any as S.Schema<DeleteShardRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteShardResponse>,
+  input: __S(7344, __c459, 0) as any as S.Schema<DeleteShardRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteShardResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13701,8 +15099,8 @@ export const deleteShardConfigurationProfile: API.OperationMethod<
   DeleteShardConfigurationProfileError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c408, 0) as any as S.Schema<DeleteShardConfigurationProfileRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteShardConfigurationProfileResponse>,
+  input: __S(7360, __c460, 0) as any as S.Schema<DeleteShardConfigurationProfileRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteShardConfigurationProfileResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13723,8 +15121,8 @@ export const deleteShardConfigurationProfileShard: API.OperationMethod<
   DeleteShardConfigurationProfileShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6544, __c409, 0) as any as S.Schema<DeleteShardConfigurationProfileShardRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteShardConfigurationProfileShardResponse>,
+  input: __S(7376, __c461, 0) as any as S.Schema<DeleteShardConfigurationProfileShardRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteShardConfigurationProfileShardResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13745,8 +15143,8 @@ export const deleteShardConfigurationProfileShards: API.OperationMethod<
   DeleteShardConfigurationProfileShardsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c410, 0) as any as S.Schema<DeleteShardConfigurationProfileShardsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteShardConfigurationProfileShardsResponse>,
+  input: __S(7392, __c462, 0) as any as S.Schema<DeleteShardConfigurationProfileShardsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteShardConfigurationProfileShardsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13767,8 +15165,8 @@ export const deleteTrafficBudget: API.OperationMethod<
   DeleteTrafficBudgetError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6576, __c411, 0) as any as S.Schema<DeleteTrafficBudgetRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteTrafficBudgetResponse>,
+  input: __S(7408, __c463, 0) as any as S.Schema<DeleteTrafficBudgetRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteTrafficBudgetResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13789,8 +15187,8 @@ export const deleteTrafficRule: API.OperationMethod<
   DeleteTrafficRuleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c412, 0) as any as S.Schema<DeleteTrafficRuleRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteTrafficRuleResponse>,
+  input: __S(7424, __c464, 0) as any as S.Schema<DeleteTrafficRuleRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteTrafficRuleResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13807,8 +15205,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6608, __c413, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(7440, __c465, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13825,8 +15223,8 @@ export const demoteBranch: API.OperationMethod<
   DemoteBranchError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6624, __c414, 0) as any as S.Schema<DemoteBranchRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(7456, __c466, 0) as any as S.Schema<DemoteBranchRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13847,8 +15245,8 @@ export const deployCheckRequestStorage: API.OperationMethod<
   DeployCheckRequestStorageError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c416, 0) as any as S.Schema<DeployCheckRequestStorageRequest>,
-  output: __S(6660, __c416, 4) as any as S.Schema<DeployCheckRequestStorageResponse>,
+  input: __S(7472, __c467, 0) as any as S.Schema<DeployCheckRequestStorageRequest>,
+  output: __S(7476, __c467, 4) as any as S.Schema<DeployCheckRequestStorageResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13869,8 +15267,8 @@ export const deployCloseRequest: API.OperationMethod<
   DeployCloseRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6672, __c417, 0) as any as S.Schema<DeployCloseRequestRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(16, __c1, 0) as any as S.Schema<DeployCloseRequestRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13891,8 +15289,8 @@ export const deployCompleteErrored: API.OperationMethod<
   DeployCompleteErroredError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c418, 0) as any as S.Schema<DeployCompleteErroredRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(32, __c2, 0) as any as S.Schema<DeployCompleteErroredRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13913,8 +15311,8 @@ export const deployCompleteGatedRequest: API.OperationMethod<
   DeployCompleteGatedRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6704, __c419, 0) as any as S.Schema<DeployCompleteGatedRequestRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(48, __c3, 0) as any as S.Schema<DeployCompleteGatedRequestRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13935,8 +15333,8 @@ export const deployForceCutoverRequest: API.OperationMethod<
   DeployForceCutoverRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c420, 0) as any as S.Schema<DeployForceCutoverRequestRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(64, __c4, 0) as any as S.Schema<DeployForceCutoverRequestRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13957,8 +15355,8 @@ export const deployQueueRequest: API.OperationMethod<
   DeployQueueRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6736, __c421, 0) as any as S.Schema<DeployQueueRequestRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(80, __c5, 0) as any as S.Schema<DeployQueueRequestRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -13979,8 +15377,8 @@ export const deployReviewRequest: API.OperationMethod<
   DeployReviewRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c422, 0) as any as S.Schema<DeployReviewRequestRequest>,
-  output: __S(6768, __c423, 0) as any as S.Schema<DeployRequestReview>,
+  input: __S(96, __c6, 0) as any as S.Schema<DeployReviewRequestRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<DeployRequestReview>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14001,8 +15399,8 @@ export const detachDedicatedReadReplica: API.OperationMethod<
   DetachDedicatedReadReplicaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c424, 0) as any as S.Schema<DetachDedicatedReadReplicaRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(128, __c8, 0) as any as S.Schema<DetachDedicatedReadReplicaRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14023,8 +15421,8 @@ export const disableOrganizationSso: API.OperationMethod<
   DisableOrganizationSsoError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6800, __c425, 0) as any as S.Schema<DisableOrganizationSsoRequest>,
-  output: __S(6816, __c426, 0) as any as S.Schema<OrganizationSso>,
+  input: __S(144, __c9, 0) as any as S.Schema<DisableOrganizationSsoRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<OrganizationSso>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14045,8 +15443,8 @@ export const disableOrganizationSsoDirectory: API.OperationMethod<
   DisableOrganizationSsoDirectoryError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6864, __c429, 0) as any as S.Schema<DisableOrganizationSsoDirectoryRequest>,
-  output: __S(6816, __c426, 0) as any as S.Schema<OrganizationSso>,
+  input: __S(208, __c13, 0) as any as S.Schema<DisableOrganizationSsoDirectoryRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<OrganizationSso>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14067,14 +15465,36 @@ export const disableSafeMigrations: API.OperationMethod<
   DisableSafeMigrationsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<DisableSafeMigrationsRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(224, __c14, 0) as any as S.Schema<DisableSafeMigrationsRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DisableSafeMigrations",
+}));
+
+export type DismissInsightsAgentSuggestionError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Dismiss an Insights Agent suggestion */
+export const dismissInsightsAgentSuggestion: API.OperationMethod<
+  DismissInsightsAgentSuggestionRequest,
+  InsightsAgentSuggestion,
+  DismissInsightsAgentSuggestionError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c16, 0) as any as S.Schema<DismissInsightsAgentSuggestionRequest>,
+  output: __S(5861, __c366, 5) as any as S.Schema<InsightsAgentSuggestion>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DismissInsightsAgentSuggestion",
 }));
 
 export type DismissSchemaRecommendationError =
@@ -14089,8 +15509,8 @@ export const dismissSchemaRecommendation: API.OperationMethod<
   DismissSchemaRecommendationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<DismissSchemaRecommendationRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<SchemaRecommendation>,
+  input: __S(272, __c17, 0) as any as S.Schema<DismissSchemaRecommendationRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<SchemaRecommendation>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14111,8 +15531,8 @@ export const downloadAuthAttemptExport: API.OperationMethod<
   DownloadAuthAttemptExportError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DownloadAuthAttemptExportRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<DownloadAuthAttemptExportResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DownloadAuthAttemptExportRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<DownloadAuthAttemptExportResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14133,8 +15553,8 @@ export const duplicateServiceToken: API.OperationMethod<
   DuplicateServiceTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DuplicateServiceTokenRequest>,
-  output: __S(5519, __c344, 15) as any as S.Schema<ServiceToken>,
+  input: __S(320, __c20, 0) as any as S.Schema<DuplicateServiceTokenRequest>,
+  output: __S(6175, __c385, 15) as any as S.Schema<ServiceToken>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14155,8 +15575,8 @@ export const duplicateShardConfigurationProfile: API.OperationMethod<
   DuplicateShardConfigurationProfileError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DuplicateShardConfigurationProfileRequest>,
-  output: __S(5936, __c371, 0) as any as S.Schema<NekiShardConfigurationProfile>,
+  input: __S(336, __c21, 0) as any as S.Schema<DuplicateShardConfigurationProfileRequest>,
+  output: __S(6704, __c419, 0) as any as S.Schema<NekiShardConfigurationProfile>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14164,6 +15584,38 @@ export const duplicateShardConfigurationProfile: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "DuplicateShardConfigurationProfile",
 }));
+
+export type EnableKeyspacePerShardSizingError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Enable per-shard sizing for a keyspace */
+export const enableKeyspacePerShardSizing: API.PaginatedOperationMethod<
+  EnableKeyspacePerShardSizingRequest,
+  PaginatedDatabaseBranchKeyspaceShard,
+  EnableKeyspacePerShardSizingError,
+  PlanetScaleOpContext,
+  PaginatedDatabaseBranchKeyspaceShardDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(352, __c22, 0) as any as S.Schema<EnableKeyspacePerShardSizingRequest>,
+    output: __S(370, __c23, 2) as any as S.Schema<PaginatedDatabaseBranchKeyspaceShard>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "EnableKeyspacePerShardSizing",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
 
 export type EnableOrganizationSsoError =
   | Forbidden
@@ -14177,8 +15629,8 @@ export const enableOrganizationSso: API.OperationMethod<
   EnableOrganizationSsoError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<EnableOrganizationSsoRequest>,
-  output: __S(6816, __c426, 0) as any as S.Schema<OrganizationSso>,
+  input: __S(384, __c24, 0) as any as S.Schema<EnableOrganizationSsoRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<OrganizationSso>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14199,8 +15651,8 @@ export const enableOrganizationSsoDirectory: API.OperationMethod<
   EnableOrganizationSsoDirectoryError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<EnableOrganizationSsoDirectoryRequest>,
-  output: __S(3504, __c219, 0) as any as S.Schema<EnableOrganizationSsoDirectoryResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<EnableOrganizationSsoDirectoryRequest>,
+  output: __S(3968, __c248, 0) as any as S.Schema<EnableOrganizationSsoDirectoryResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14221,8 +15673,8 @@ export const enableSafeMigrations: API.OperationMethod<
   EnableSafeMigrationsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<EnableSafeMigrationsRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(416, __c26, 0) as any as S.Schema<EnableSafeMigrationsRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14239,8 +15691,8 @@ export const getAdmin: API.OperationMethod<
   GetAdminError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<GetAdminRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<NekiAdmin>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetAdminRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<NekiAdmin>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14261,8 +15713,8 @@ export const getAdminChangeRequest: API.OperationMethod<
   GetAdminChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetAdminChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<GetAdminChangeRequestResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetAdminChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<GetAdminChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14283,8 +15735,8 @@ export const getAuthAttemptExportStatus: API.OperationMethod<
   GetAuthAttemptExportStatusError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetAuthAttemptExportStatusRequest>,
-  output: __S(3713, __c232, 1) as any as S.Schema<AuthAttemptExport>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetAuthAttemptExportStatusRequest>,
+  output: __S(4161, __c260, 1) as any as S.Schema<AuthAttemptExport>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14301,8 +15753,8 @@ export const getBackup: API.OperationMethod<
   GetBackupError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetBackupRequest>,
-  output: __S(3922, __c245, 2) as any as S.Schema<Backup>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetBackupRequest>,
+  output: __S(4386, __c274, 2) as any as S.Schema<Backup>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14319,8 +15771,8 @@ export const getBackupPolicy: API.OperationMethod<
   GetBackupPolicyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetBackupPolicyRequest>,
-  output: __S(3936, __c246, 0) as any as S.Schema<BackupPolicy>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetBackupPolicyRequest>,
+  output: __S(4400, __c275, 0) as any as S.Schema<BackupPolicy>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14337,8 +15789,8 @@ export const getBouncer: API.OperationMethod<
   GetBouncerError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<GetBouncerRequest>,
-  output: __S(4352, __c272, 0) as any as S.Schema<PostgresBouncer>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetBouncerRequest>,
+  output: __S(4800, __c300, 0) as any as S.Schema<PostgresBouncer>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14359,8 +15811,8 @@ export const getBouncerRestart: API.OperationMethod<
   GetBouncerRestartError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetBouncerRestartRequest>,
-  output: __S(4560, __c285, 0) as any as S.Schema<PostgresBouncerRestart>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetBouncerRestartRequest>,
+  output: __S(5024, __c314, 0) as any as S.Schema<PostgresBouncerRestart>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14377,8 +15829,8 @@ export const getBranch: API.OperationMethod<
   GetBranchError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetBranchRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetBranchRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14395,14 +15847,54 @@ export const getBranchAnomaly: API.OperationMethod<
   GetBranchAnomalyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetBranchAnomalyRequest>,
-  output: __S(338, __c21, 2) as any as S.Schema<Anomaly>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetBranchAnomalyRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<Anomaly>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBranchAnomaly",
+}));
+
+export type GetBranchAuthError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** Get branch authentication settings */
+export const getBranchAuth: API.OperationMethod<
+  GetBranchAuthRequest,
+  PostgresClusterAuth,
+  GetBranchAuthError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(624, __c39, 0) as any as S.Schema<GetBranchAuthRequest>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBranchAuth",
+}));
+
+export type GetBranchAuthOidcPrincipalError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Get an OIDC principal */
+export const getBranchAuthOidcPrincipal: API.OperationMethod<
+  GetBranchAuthOidcPrincipalRequest,
+  PostgresClusterOidcPrincipal,
+  GetBranchAuthOidcPrincipalError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c40, 0) as any as S.Schema<GetBranchAuthOidcPrincipalRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<PostgresClusterOidcPrincipal>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBranchAuthOidcPrincipal",
 }));
 
 export type GetBranchChangeRequestError =
@@ -14417,8 +15909,8 @@ export const getBranchChangeRequest: API.OperationMethod<
   GetBranchChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetBranchChangeRequestRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<PostgresClusterResizeRequest>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetBranchChangeRequestRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<PostgresClusterResizeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14439,8 +15931,8 @@ export const getBranchConfigChangeRequest: API.OperationMethod<
   GetBranchConfigChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetBranchConfigChangeRequestRequest>,
-  output: __S(4960, __c310, 0) as any as S.Schema<BranchConfigChangeRequest>,
+  input: __S(720, __c45, 0) as any as S.Schema<GetBranchConfigChangeRequestRequest>,
+  output: __S(5616, __c351, 0) as any as S.Schema<BranchConfigChangeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14461,8 +15953,8 @@ export const getBranchKeyspaceTableMetrics: API.OperationMethod<
   GetBranchKeyspaceTableMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetBranchKeyspaceTableMetricsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<GetBranchKeyspaceTableMetricsResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetBranchKeyspaceTableMetricsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<GetBranchKeyspaceTableMetricsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14483,8 +15975,8 @@ export const getBranchMaintenanceWindow: API.OperationMethod<
   GetBranchMaintenanceWindowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetBranchMaintenanceWindowRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<BranchMaintenanceSchedule>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetBranchMaintenanceWindowRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<BranchMaintenanceSchedule>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14506,8 +15998,8 @@ export const getBranchMetrics: API.OperationMethod<
   GetBranchMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetBranchMetricsRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<MetricSeries>,
+  input: __S(784, __c49, 0) as any as S.Schema<GetBranchMetricsRequest>,
+  output: __S(804, __c50, 4) as any as S.Schema<MetricSeries>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14524,8 +16016,8 @@ export const getBranchQuery: API.OperationMethod<
   GetBranchQueryError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetBranchQueryRequest>,
-  output: __S(512, __c32, 0) as any as S.Schema<Query>,
+  input: __S(816, __c51, 0) as any as S.Schema<GetBranchQueryRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<Query>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14535,6 +16027,7 @@ export const getBranchQuery: API.OperationMethod<
 }));
 
 export type GetBranchQueryErrorError =
+  | BadRequest
   | Forbidden
   | NotFound
   | UnprocessableEntity
@@ -14548,9 +16041,9 @@ export const getBranchQueryError: API.PaginatedOperationMethod<
   Query
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(528, __c33, 0) as any as S.Schema<GetBranchQueryErrorRequest>,
-    output: __S(545, __c34, 1) as any as S.Schema<PaginatedQuery>,
-    errors: [Forbidden, NotFound, UnprocessableEntity],
+    input: __S(848, __c53, 0) as any as S.Schema<GetBranchQueryErrorRequest>,
+    output: __S(865, __c54, 1) as any as S.Schema<PaginatedQuery>,
+    errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
@@ -14579,8 +16072,8 @@ export const getBranchQueryMetrics: API.OperationMethod<
   GetBranchQueryMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetBranchQueryMetricsRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<MetricSeries>,
+  input: __S(880, __c55, 0) as any as S.Schema<GetBranchQueryMetricsRequest>,
+  output: __S(804, __c50, 4) as any as S.Schema<MetricSeries>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14602,8 +16095,8 @@ export const getBranchQueryTag: API.OperationMethod<
   GetBranchQueryTagError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetBranchQueryTagRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<QueryTag>,
+  input: __S(896, __c56, 0) as any as S.Schema<GetBranchQueryTagRequest>,
+  output: __S(914, __c57, 2) as any as S.Schema<QueryTag>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14624,8 +16117,8 @@ export const getBranchResizeRequest: API.OperationMethod<
   GetBranchResizeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetBranchResizeRequestRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<MysqlClusterResizeRequest>,
+  input: __S(928, __c58, 0) as any as S.Schema<GetBranchResizeRequestRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<MysqlClusterResizeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14642,8 +16135,8 @@ export const getBranchSchema: API.OperationMethod<
   GetBranchSchemaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<GetBranchSchemaRequest>,
-  output: __S(643, __c40, 3) as any as S.Schema<GetBranchSchemaResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<GetBranchSchemaRequest>,
+  output: __S(979, __c61, 3) as any as S.Schema<GetBranchSchemaResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14664,8 +16157,8 @@ export const getBranchTableMetrics: API.OperationMethod<
   GetBranchTableMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetBranchTableMetricsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<GetBranchTableMetricsResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<GetBranchTableMetricsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<GetBranchTableMetricsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14687,8 +16180,8 @@ export const getBranchTagMetrics: API.OperationMethod<
   GetBranchTagMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetBranchTagMetricsRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<MetricSeries>,
+  input: __S(1008, __c63, 0) as any as S.Schema<GetBranchTagMetricsRequest>,
+  output: __S(804, __c50, 4) as any as S.Schema<MetricSeries>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14705,8 +16198,8 @@ export const getChangeRequest: API.OperationMethod<
   GetChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetChangeRequestRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ChangeRequest>,
+  input: __S(1024, __c64, 0) as any as S.Schema<GetChangeRequestRequest>,
+  output: __S(1040, __c65, 0) as any as S.Schema<ChangeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14723,8 +16216,8 @@ export const getCurrentUser: API.OperationMethod<
   GetCurrentUserError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<GetCurrentUserRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<User>,
+  input: __S(1056, __c66, 0) as any as S.Schema<GetCurrentUserRequest>,
+  output: __S(1072, __c67, 0) as any as S.Schema<User>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14741,8 +16234,8 @@ export const getDatabase: API.OperationMethod<
   GetDatabaseError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<GetDatabaseRequest>,
-  output: __S(5168, __c323, 0) as any as S.Schema<Database>,
+  input: __S(1088, __c68, 0) as any as S.Schema<GetDatabaseRequest>,
+  output: __S(5792, __c362, 0) as any as S.Schema<Database>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14763,8 +16256,8 @@ export const getDatabasePostgresCidr: API.OperationMethod<
   GetDatabasePostgresCidrError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<GetDatabasePostgresCidrRequest>,
-  output: __S(5200, __c325, 0) as any as S.Schema<PostgresClusterCidr>,
+  input: __S(1104, __c69, 0) as any as S.Schema<GetDatabasePostgresCidrRequest>,
+  output: __S(5824, __c364, 0) as any as S.Schema<PostgresClusterCidr>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14785,8 +16278,8 @@ export const getDatabaseThrottler: API.OperationMethod<
   GetDatabaseThrottlerError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<GetDatabaseThrottlerRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<ThrottlerConfigurations>,
+  input: __S(1120, __c70, 0) as any as S.Schema<GetDatabaseThrottlerRequest>,
+  output: __S(1138, __c71, 2) as any as S.Schema<ThrottlerConfigurations>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14803,8 +16296,8 @@ export const getDataTopology: API.OperationMethod<
   GetDataTopologyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<GetDataTopologyRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<NekiDataTopology>,
+  input: __S(1152, __c72, 0) as any as S.Schema<GetDataTopologyRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<NekiDataTopology>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14825,8 +16318,8 @@ export const getDedicatedReadReplica: API.OperationMethod<
   GetDedicatedReadReplicaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<GetDedicatedReadReplicaRequest>,
-  output: __S(5264, __c329, 0) as any as S.Schema<PostgresReadOnlyReplica>,
+  input: __S(1184, __c74, 0) as any as S.Schema<GetDedicatedReadReplicaRequest>,
+  output: __S(5968, __c373, 0) as any as S.Schema<PostgresReadOnlyReplica>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14843,8 +16336,8 @@ export const getDefaultRole: API.OperationMethod<
   GetDefaultRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<GetDefaultRoleRequest>,
-  output: __S(5809, __c363, 1) as any as S.Schema<PostgresRole>,
+  input: __S(1280, __c80, 0) as any as S.Schema<GetDefaultRoleRequest>,
+  output: __S(6545, __c409, 1) as any as S.Schema<PostgresRole>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14865,8 +16358,8 @@ export const getDefaultShardConfigurationProfile: API.OperationMethod<
   GetDefaultShardConfigurationProfileError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<GetDefaultShardConfigurationProfileRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<GetDefaultShardConfigurationProfileResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<GetDefaultShardConfigurationProfileRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<GetDefaultShardConfigurationProfileResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14883,8 +16376,8 @@ export const getDeployment: API.OperationMethod<
   GetDeploymentError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<GetDeploymentRequest>,
-  output: __S(982, __c61, 6) as any as S.Schema<Deployment>,
+  input: __S(1312, __c82, 0) as any as S.Schema<GetDeploymentRequest>,
+  output: __S(1254, __c78, 6) as any as S.Schema<Deployment>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14903,8 +16396,8 @@ export const getDeployQueue: API.PaginatedOperationMethod<
   Deployment
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1008, __c63, 0) as any as S.Schema<GetDeployQueueRequest>,
-    output: __S(1010, __c63, 2) as any as S.Schema<PaginatedDeployment>,
+    input: __S(1328, __c83, 0) as any as S.Schema<GetDeployQueueRequest>,
+    output: __S(1330, __c83, 2) as any as S.Schema<PaginatedDeployment>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -14929,8 +16422,8 @@ export const getDeployRequest: API.OperationMethod<
   GetDeployRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<GetDeployRequestRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(1344, __c84, 0) as any as S.Schema<GetDeployRequestRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14951,14 +16444,32 @@ export const getDeployRequestThrottler: API.OperationMethod<
   GetDeployRequestThrottlerError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<GetDeployRequestThrottlerRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<ThrottlerConfigurations>,
+  input: __S(1360, __c85, 0) as any as S.Schema<GetDeployRequestThrottlerRequest>,
+  output: __S(1138, __c71, 2) as any as S.Schema<ThrottlerConfigurations>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDeployRequestThrottler",
+}));
+
+export type GetExternalShardError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** Get an external shard for a Neki branch */
+export const getExternalShard: API.OperationMethod<
+  GetExternalShardRequest,
+  NekiExternalShard,
+  GetExternalShardError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1376, __c86, 0) as any as S.Schema<GetExternalShardRequest>,
+  output: __S(6033, __c377, 1) as any as S.Schema<NekiExternalShard>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetExternalShard",
 }));
 
 export type GetInsightsAgentRunError =
@@ -14973,8 +16484,8 @@ export const getInsightsAgentRun: API.OperationMethod<
   GetInsightsAgentRunError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<GetInsightsAgentRunRequest>,
-  output: __S(1259, __c78, 11) as any as S.Schema<InsightsAgentRun>,
+  input: __S(1392, __c87, 0) as any as S.Schema<GetInsightsAgentRunRequest>,
+  output: __S(1512, __c94, 8) as any as S.Schema<InsightsAgentRun>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -14995,8 +16506,8 @@ export const getInsightsAgentRunFeedback: API.OperationMethod<
   GetInsightsAgentRunFeedbackError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<GetInsightsAgentRunFeedbackRequest>,
-  output: __S(1232, __c77, 0) as any as S.Schema<InsightsAgentRunFeedback2>,
+  input: __S(1408, __c88, 0) as any as S.Schema<GetInsightsAgentRunFeedbackRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<InsightsAgentRunFeedback2>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15018,8 +16529,8 @@ export const getInstantBranchMetrics: API.OperationMethod<
   GetInstantBranchMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<GetInstantBranchMetricsRequest>,
-  output: __S(1108, __c69, 4) as any as S.Schema<HorizonInstantMetrics>,
+  input: __S(1424, __c89, 0) as any as S.Schema<GetInstantBranchMetricsRequest>,
+  output: __S(1444, __c90, 4) as any as S.Schema<HorizonInstantMetrics>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15041,8 +16552,8 @@ export const getInstantTabletMetrics: API.OperationMethod<
   GetInstantTabletMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<GetInstantTabletMetricsRequest>,
-  output: __S(1108, __c69, 4) as any as S.Schema<TabletInstantMetrics>,
+  input: __S(1536, __c96, 0) as any as S.Schema<GetInstantTabletMetricsRequest>,
+  output: __S(1444, __c90, 4) as any as S.Schema<TabletInstantMetrics>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15059,8 +16570,8 @@ export const getInvoice: API.OperationMethod<
   GetInvoiceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<GetInvoiceRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<Invoice>,
+  input: __S(1552, __c97, 0) as any as S.Schema<GetInvoiceRequest>,
+  output: __S(1568, __c98, 0) as any as S.Schema<Invoice>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15083,8 +16594,8 @@ export const getInvoiceLineItems: API.PaginatedOperationMethod<
   PaginatedLineItemDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1168, __c73, 0) as any as S.Schema<GetInvoiceLineItemsRequest>,
-    output: __S(1171, __c73, 3) as any as S.Schema<PaginatedLineItem>,
+    input: __S(1584, __c99, 0) as any as S.Schema<GetInvoiceLineItemsRequest>,
+    output: __S(1587, __c99, 3) as any as S.Schema<PaginatedLineItem>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -15109,8 +16620,8 @@ export const getKeyspace: API.OperationMethod<
   GetKeyspaceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<GetKeyspaceRequest>,
-  output: __S(5428, __c339, 4) as any as S.Schema<DatabaseBranchKeyspace>,
+  input: __S(1600, __c100, 0) as any as S.Schema<GetKeyspaceRequest>,
+  output: __S(6084, __c380, 4) as any as S.Schema<DatabaseBranchKeyspace>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15131,8 +16642,8 @@ export const getKeyspaceConfigChangeRequest: API.OperationMethod<
   GetKeyspaceConfigChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<GetKeyspaceConfigChangeRequestRequest>,
-  output: __S(4960, __c310, 0) as any as S.Schema<KeyspaceConfigChangeRequest>,
+  input: __S(1616, __c101, 0) as any as S.Schema<GetKeyspaceConfigChangeRequestRequest>,
+  output: __S(5616, __c351, 0) as any as S.Schema<KeyspaceConfigChangeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15153,8 +16664,8 @@ export const getKeyspaceResizeRequest: API.OperationMethod<
   GetKeyspaceResizeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<GetKeyspaceResizeRequestRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<KeyspaceResizeRequest>,
+  input: __S(1632, __c102, 0) as any as S.Schema<GetKeyspaceResizeRequestRequest>,
+  output: __S(1648, __c103, 0) as any as S.Schema<KeyspaceResizeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15175,8 +16686,8 @@ export const getKeyspaceRolloutStatus: API.OperationMethod<
   GetKeyspaceRolloutStatusError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<GetKeyspaceRolloutStatusRequest>,
-  output: __S(1331, __c83, 3) as any as S.Schema<BranchInfrastructureKeyspace>,
+  input: __S(1664, __c104, 0) as any as S.Schema<GetKeyspaceRolloutStatusRequest>,
+  output: __S(1667, __c104, 3) as any as S.Schema<BranchInfrastructureKeyspace>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15197,8 +16708,8 @@ export const getKeyspaceVschema: API.OperationMethod<
   GetKeyspaceVschemaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<GetKeyspaceVschemaRequest>,
-  output: __S(1360, __c85, 0) as any as S.Schema<GetKeyspaceVschemaResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<GetKeyspaceVschemaRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<GetKeyspaceVschemaResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15219,8 +16730,8 @@ export const getMaintenanceEvent: API.OperationMethod<
   GetMaintenanceEventError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<GetMaintenanceEventRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<PostgresBranchMaintenanceEvent>,
+  input: __S(1712, __c107, 0) as any as S.Schema<GetMaintenanceEventRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<PostgresBranchMaintenanceEvent>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15241,8 +16752,8 @@ export const getMaintenanceSchedule: API.OperationMethod<
   GetMaintenanceScheduleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<GetMaintenanceScheduleRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<BranchMaintenanceSchedule>,
+  input: __S(1744, __c109, 0) as any as S.Schema<GetMaintenanceScheduleRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<BranchMaintenanceSchedule>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15263,8 +16774,8 @@ export const getMoveTablesWorkflow: API.OperationMethod<
   GetMoveTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<GetMoveTablesWorkflowRequest>,
-  output: __S(1426, __c89, 2) as any as S.Schema<GetMoveTablesWorkflowResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<GetMoveTablesWorkflowRequest>,
+  output: __S(1778, __c111, 2) as any as S.Schema<GetMoveTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15285,8 +16796,8 @@ export const getMoveTablesWorkflowStatus: API.OperationMethod<
   GetMoveTablesWorkflowStatusError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<GetMoveTablesWorkflowStatusRequest>,
-  output: __S(1444, __c90, 4) as any as S.Schema<GetMoveTablesWorkflowStatusResponse>,
+  input: __S(1792, __c112, 0) as any as S.Schema<GetMoveTablesWorkflowStatusRequest>,
+  output: __S(1796, __c112, 4) as any as S.Schema<GetMoveTablesWorkflowStatusResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15307,8 +16818,8 @@ export const getNekiChangeRequest: API.OperationMethod<
   GetNekiChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<GetNekiChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<GetNekiChangeRequestResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<GetNekiChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<GetNekiChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15329,8 +16840,8 @@ export const getOauthApplication: API.OperationMethod<
   GetOauthApplicationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<GetOauthApplicationRequest>,
-  output: __S(1488, __c93, 0) as any as S.Schema<OauthApplication>,
+  input: __S(1824, __c114, 0) as any as S.Schema<GetOauthApplicationRequest>,
+  output: __S(1840, __c115, 0) as any as S.Schema<OauthApplication>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15347,14 +16858,32 @@ export const getOauthToken: API.OperationMethod<
   GetOauthTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<GetOauthTokenRequest>,
-  output: __S(5519, __c344, 15) as any as S.Schema<ServiceToken>,
+  input: __S(1856, __c116, 0) as any as S.Schema<GetOauthTokenRequest>,
+  output: __S(6175, __c385, 15) as any as S.Schema<ServiceToken>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOauthToken",
+}));
+
+export type GetOidcTrustError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** Get an OIDC trust Get an OIDC trust, including its conditions and accesses */
+export const getOidcTrust: API.OperationMethod<
+  GetOidcTrustRequest,
+  OidcTrust,
+  GetOidcTrustError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1872, __c117, 0) as any as S.Schema<GetOidcTrustRequest>,
+  output: __S(6196, __c387, 4) as any as S.Schema<OidcTrust>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOidcTrust",
 }));
 
 export type GetOrganizationError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
@@ -15365,8 +16894,8 @@ export const getOrganization: API.OperationMethod<
   GetOrganizationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<GetOrganizationRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<Organization>,
+  input: __S(1888, __c118, 0) as any as S.Schema<GetOrganizationRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<Organization>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15387,8 +16916,8 @@ export const getOrganizationBillingPaymentMethod: API.OperationMethod<
   GetOrganizationBillingPaymentMethodError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<GetOrganizationBillingPaymentMethodRequest>,
-  output: __S(1569, __c98, 1) as any as S.Schema<BillingPaymentMethod>,
+  input: __S(1920, __c120, 0) as any as S.Schema<GetOrganizationBillingPaymentMethodRequest>,
+  output: __S(1921, __c120, 1) as any as S.Schema<BillingPaymentMethod>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15409,14 +16938,36 @@ export const getOrganizationMembership: API.OperationMethod<
   GetOrganizationMembershipError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<GetOrganizationMembershipRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<OrganizationMembership>,
+  input: __S(1936, __c121, 0) as any as S.Schema<GetOrganizationMembershipRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<OrganizationMembership>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrganizationMembership",
+}));
+
+export type GetOrganizationSecurityGroupError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Get a security group Get a registered AWS security group */
+export const getOrganizationSecurityGroup: API.OperationMethod<
+  GetOrganizationSecurityGroupRequest,
+  SecurityGroup,
+  GetOrganizationSecurityGroupError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1968, __c123, 0) as any as S.Schema<GetOrganizationSecurityGroupRequest>,
+  output: __S(6384, __c399, 0) as any as S.Schema<SecurityGroup>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOrganizationSecurityGroup",
 }));
 
 export type GetOrganizationSsoError =
@@ -15431,8 +16982,8 @@ export const getOrganizationSso: API.OperationMethod<
   GetOrganizationSsoError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<GetOrganizationSsoRequest>,
-  output: __S(6816, __c426, 0) as any as S.Schema<OrganizationSso>,
+  input: __S(2000, __c125, 0) as any as S.Schema<GetOrganizationSsoRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<OrganizationSso>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15453,8 +17004,8 @@ export const getOrganizationSsoDomain: API.OperationMethod<
   GetOrganizationSsoDomainError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<GetOrganizationSsoDomainRequest>,
-  output: __S(6832, __c427, 0) as any as S.Schema<OrganizationDomain>,
+  input: __S(2016, __c126, 0) as any as S.Schema<GetOrganizationSsoDomainRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<OrganizationDomain>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15476,8 +17027,8 @@ export const getOrganizationTeam: API.OperationMethod<
   GetOrganizationTeamError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<GetOrganizationTeamRequest>,
-  output: __S(5651, __c353, 3) as any as S.Schema<OrganizationTeam>,
+  input: __S(2032, __c127, 0) as any as S.Schema<GetOrganizationTeamRequest>,
+  output: __S(6435, __c402, 3) as any as S.Schema<OrganizationTeam>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15499,8 +17050,8 @@ export const getOrganizationTeamMember: API.OperationMethod<
   GetOrganizationTeamMemberError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c104, 0) as any as S.Schema<GetOrganizationTeamMemberRequest>,
-  output: __S(5362, __c335, 2) as any as S.Schema<OrganizationTeamMembership>,
+  input: __S(2048, __c128, 0) as any as S.Schema<GetOrganizationTeamMemberRequest>,
+  output: __S(6274, __c392, 2) as any as S.Schema<OrganizationTeamMembership>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15517,8 +17068,8 @@ export const getPassword: API.OperationMethod<
   GetPasswordError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<GetPasswordRequest>,
-  output: __S(1696, __c106, 0) as any as S.Schema<DatabaseBranchPassword>,
+  input: __S(2064, __c129, 0) as any as S.Schema<GetPasswordRequest>,
+  output: __S(2080, __c130, 0) as any as S.Schema<DatabaseBranchPassword>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15539,8 +17090,8 @@ export const getPaymentMethodSetup: API.OperationMethod<
   GetPaymentMethodSetupError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<GetPaymentMethodSetupRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<BillingPaymentMethodSetup>,
+  input: __S(2096, __c131, 0) as any as S.Schema<GetPaymentMethodSetupRequest>,
+  output: __S(2112, __c132, 0) as any as S.Schema<BillingPaymentMethodSetup>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15561,8 +17112,8 @@ export const getQueryPatternsReport: API.OperationMethod<
   GetQueryPatternsReportError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<GetQueryPatternsReportRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<GetQueryPatternsReportResponse>,
+  input: __S(2128, __c133, 0) as any as S.Schema<GetQueryPatternsReportRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<GetQueryPatternsReportResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15583,8 +17134,8 @@ export const getQueryPatternsReportStatus: API.OperationMethod<
   GetQueryPatternsReportStatusError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<GetQueryPatternsReportStatusRequest>,
-  output: __S(5776, __c361, 0) as any as S.Schema<QueryPatternsDownload>,
+  input: __S(2144, __c134, 0) as any as S.Schema<GetQueryPatternsReportStatusRequest>,
+  output: __S(6512, __c407, 0) as any as S.Schema<QueryPatternsDownload>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15594,6 +17145,7 @@ export const getQueryPatternsReportStatus: API.OperationMethod<
 }));
 
 export type GetQueryStatisticsError =
+  | BadRequest
   | Forbidden
   | NotFound
   | UnprocessableEntity
@@ -15607,9 +17159,9 @@ export const getQueryStatistics: API.PaginatedOperationMethod<
   Query
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1792, __c112, 0) as any as S.Schema<GetQueryStatisticsRequest>,
-    output: __S(545, __c34, 1) as any as S.Schema<PaginatedQuery>,
-    errors: [Forbidden, NotFound, UnprocessableEntity],
+    input: __S(2160, __c135, 0) as any as S.Schema<GetQueryStatisticsRequest>,
+    output: __S(865, __c54, 1) as any as S.Schema<PaginatedQuery>,
+    errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
@@ -15638,8 +17190,8 @@ export const getQuerySummary: API.OperationMethod<
   GetQuerySummaryError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<GetQuerySummaryRequest>,
-  output: __S(1824, __c114, 0) as any as S.Schema<QuerySummary>,
+  input: __S(2176, __c136, 0) as any as S.Schema<GetQuerySummaryRequest>,
+  output: __S(2192, __c137, 0) as any as S.Schema<QuerySummary>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15656,8 +17208,8 @@ export const getRole: API.OperationMethod<
   GetRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<GetRoleRequest>,
-  output: __S(5809, __c363, 1) as any as S.Schema<PostgresRole>,
+  input: __S(2224, __c139, 0) as any as S.Schema<GetRoleRequest>,
+  output: __S(6545, __c409, 1) as any as S.Schema<PostgresRole>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15674,8 +17226,8 @@ export const getRouter: API.OperationMethod<
   GetRouterError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<GetRouterRequest>,
-  output: __S(5856, __c366, 0) as any as S.Schema<NekiRouter>,
+  input: __S(2240, __c140, 0) as any as S.Schema<GetRouterRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<NekiRouter>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15696,8 +17248,8 @@ export const getRouterChangeRequest: API.OperationMethod<
   GetRouterChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<GetRouterChangeRequestRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<GetRouterChangeRequestResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<GetRouterChangeRequestRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<GetRouterChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15718,8 +17270,8 @@ export const getSchemaRecommendation: API.OperationMethod<
   GetSchemaRecommendationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<GetSchemaRecommendationRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<SchemaRecommendation>,
+  input: __S(2272, __c142, 0) as any as S.Schema<GetSchemaRecommendationRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<SchemaRecommendation>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15736,8 +17288,8 @@ export const getServiceToken: API.OperationMethod<
   GetServiceTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetServiceTokenRequest>,
-  output: __S(5519, __c344, 15) as any as S.Schema<ServiceToken>,
+  input: __S(2288, __c143, 0) as any as S.Schema<GetServiceTokenRequest>,
+  output: __S(6175, __c385, 15) as any as S.Schema<ServiceToken>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15754,8 +17306,8 @@ export const getShard: API.OperationMethod<
   GetShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<GetShardRequest>,
-  output: __S(5968, __c373, 0) as any as S.Schema<NekiShard>,
+  input: __S(2304, __c144, 0) as any as S.Schema<GetShardRequest>,
+  output: __S(6736, __c421, 0) as any as S.Schema<NekiShard>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15776,8 +17328,8 @@ export const getShardConfigurationProfile: API.OperationMethod<
   GetShardConfigurationProfileError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetShardConfigurationProfileRequest>,
-  output: __S(5936, __c371, 0) as any as S.Schema<NekiShardConfigurationProfile>,
+  input: __S(2320, __c145, 0) as any as S.Schema<GetShardConfigurationProfileRequest>,
+  output: __S(6704, __c419, 0) as any as S.Schema<NekiShardConfigurationProfile>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15798,10 +17350,10 @@ export const getShardConfigurationProfileChangeRequest: API.OperationMethod<
   GetShardConfigurationProfileChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetShardConfigurationProfileChangeRequestRequest>,
+  input: __S(2336, __c146, 0) as any as S.Schema<GetShardConfigurationProfileChangeRequestRequest>,
   output: __S(
-    6464,
-    __c404,
+    7312,
+    __c457,
     0,
   ) as any as S.Schema<GetShardConfigurationProfileChangeRequestResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -15824,14 +17376,36 @@ export const getShardConfigurationProfileShard: API.OperationMethod<
   GetShardConfigurationProfileShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<GetShardConfigurationProfileShardRequest>,
-  output: __S(5968, __c373, 0) as any as S.Schema<NekiShard>,
+  input: __S(2352, __c147, 0) as any as S.Schema<GetShardConfigurationProfileShardRequest>,
+  output: __S(6736, __c421, 0) as any as S.Schema<NekiShard>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetShardConfigurationProfileShard",
+}));
+
+export type GetShardResizeRequestError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Get a shard resize request */
+export const getShardResizeRequest: API.OperationMethod<
+  GetShardResizeRequestRequest,
+  KeyspaceShardResizeRequest,
+  GetShardResizeRequestError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2368, __c148, 0) as any as S.Schema<GetShardResizeRequestRequest>,
+  output: __S(3600, __c225, 0) as any as S.Schema<KeyspaceShardResizeRequest>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetShardResizeRequest",
 }));
 
 export type GetSwitchoverError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
@@ -15842,8 +17416,8 @@ export const getSwitchover: API.OperationMethod<
   GetSwitchoverError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetSwitchoverRequest>,
-  output: __S(6000, __c375, 0) as any as S.Schema<PostgresSwitchover>,
+  input: __S(2400, __c150, 0) as any as S.Schema<GetSwitchoverRequest>,
+  output: __S(6784, __c424, 0) as any as S.Schema<PostgresSwitchover>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15865,8 +17439,8 @@ export const getTabletMetrics: API.OperationMethod<
   GetTabletMetricsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<GetTabletMetricsRequest>,
-  output: __S(484, __c30, 4) as any as S.Schema<MetricSeries>,
+  input: __S(2416, __c151, 0) as any as S.Schema<GetTabletMetricsRequest>,
+  output: __S(804, __c50, 4) as any as S.Schema<MetricSeries>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15883,8 +17457,8 @@ export const getTrafficBudget: API.OperationMethod<
   GetTrafficBudgetError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<GetTrafficBudgetRequest>,
-  output: __S(6033, __c377, 1) as any as S.Schema<TrafficBudget>,
+  input: __S(2432, __c152, 0) as any as S.Schema<GetTrafficBudgetRequest>,
+  output: __S(6817, __c426, 1) as any as S.Schema<TrafficBudget>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15905,8 +17479,8 @@ export const getVtctldOperation: API.OperationMethod<
   GetVtctldOperationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<GetVtctldOperationRequest>,
-  output: __S(2049, __c128, 1) as any as S.Schema<VtctldOperation>,
+  input: __S(2448, __c153, 0) as any as S.Schema<GetVtctldOperationRequest>,
+  output: __S(2449, __c153, 1) as any as S.Schema<VtctldOperation>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15923,8 +17497,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(6128, __c383, 0) as any as S.Schema<DatabaseWebhook>,
+  input: __S(2464, __c154, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(6880, __c430, 0) as any as S.Schema<DatabaseWebhook>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15943,8 +17517,8 @@ export const lintBranchSchema: API.PaginatedOperationMethod<
   PaginatedSchemaLintErrorDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2080, __c130, 0) as any as S.Schema<LintBranchSchemaRequest>,
-    output: __S(2083, __c130, 3) as any as S.Schema<PaginatedSchemaLintError>,
+    input: __S(2480, __c155, 0) as any as S.Schema<LintBranchSchemaRequest>,
+    output: __S(2483, __c155, 3) as any as S.Schema<PaginatedSchemaLintError>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -15973,8 +17547,8 @@ export const listAdminChangeRequests: API.OperationMethod<
   ListAdminChangeRequestsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2096, __c131, 0) as any as S.Schema<ListAdminChangeRequestsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<ListAdminChangeRequestsResponse>,
+  input: __S(2496, __c156, 0) as any as S.Schema<ListAdminChangeRequestsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<ListAdminChangeRequestsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -15995,8 +17569,8 @@ export const listAdminParameters: API.OperationMethod<
   ListAdminParametersError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<ListAdminParametersRequest>,
-  output: __S(2144, __c134, 0) as any as S.Schema<ListAdminParametersResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<ListAdminParametersRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<ListAdminParametersResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16017,8 +17591,8 @@ export const listAdminSizeSkus: API.OperationMethod<
   ListAdminSizeSkusError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<ListAdminSizeSkusRequest>,
-  output: __S(2162, __c135, 2) as any as S.Schema<ListAdminSizeSkusResponse>,
+  input: __S(2544, __c159, 0) as any as S.Schema<ListAdminSizeSkusRequest>,
+  output: __S(2546, __c159, 2) as any as S.Schema<ListAdminSizeSkusResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16035,8 +17609,8 @@ export const listAuditLogs: API.OperationMethod<
   ListAuditLogsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<ListAuditLogsRequest>,
-  output: __S(2179, __c136, 3) as any as S.Schema<PaginatedAuditLogEvent>,
+  input: __S(2560, __c160, 0) as any as S.Schema<ListAuditLogsRequest>,
+  output: __S(2563, __c160, 3) as any as S.Schema<PaginatedAuditLogEvent>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16053,8 +17627,8 @@ export const listAuthAttempts: API.OperationMethod<
   ListAuthAttemptsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<ListAuthAttemptsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<ListAuthAttemptsResponse>,
+  input: __S(2592, __c162, 0) as any as S.Schema<ListAuthAttemptsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<ListAuthAttemptsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16077,8 +17651,8 @@ export const listBackupPolicies: API.PaginatedOperationMethod<
   BackupPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2208, __c138, 0) as any as S.Schema<ListBackupPoliciesRequest>,
-    output: __S(2210, __c138, 2) as any as S.Schema<PaginatedBackupPolicy>,
+    input: __S(2608, __c163, 0) as any as S.Schema<ListBackupPoliciesRequest>,
+    output: __S(2610, __c163, 2) as any as S.Schema<PaginatedBackupPolicy>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16105,8 +17679,8 @@ export const listBackups: API.PaginatedOperationMethod<
   Backup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2224, __c139, 0) as any as S.Schema<ListBackupsRequest>,
-    output: __S(2226, __c139, 2) as any as S.Schema<PaginatedBackup>,
+    input: __S(2624, __c164, 0) as any as S.Schema<ListBackupsRequest>,
+    output: __S(2626, __c164, 2) as any as S.Schema<PaginatedBackup>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16137,8 +17711,8 @@ export const listBouncerResizeRequests: API.PaginatedOperationMethod<
   PostgresBouncerResizeRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2240, __c140, 0) as any as S.Schema<ListBouncerResizeRequestsRequest>,
-    output: __S(2257, __c141, 1) as any as S.Schema<PaginatedPostgresBouncerResizeRequest>,
+    input: __S(2640, __c165, 0) as any as S.Schema<ListBouncerResizeRequestsRequest>,
+    output: __S(2657, __c166, 1) as any as S.Schema<PaginatedPostgresBouncerResizeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16169,8 +17743,8 @@ export const listBouncerRestarts: API.PaginatedOperationMethod<
   PostgresBouncerRestart
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2288, __c143, 0) as any as S.Schema<ListBouncerRestartsRequest>,
-    output: __S(2290, __c143, 2) as any as S.Schema<PaginatedPostgresBouncerRestart>,
+    input: __S(2688, __c168, 0) as any as S.Schema<ListBouncerRestartsRequest>,
+    output: __S(2690, __c168, 2) as any as S.Schema<PaginatedPostgresBouncerRestart>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16197,8 +17771,8 @@ export const listBouncers: API.PaginatedOperationMethod<
   PostgresBouncer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2304, __c144, 0) as any as S.Schema<ListBouncersRequest>,
-    output: __S(2306, __c144, 2) as any as S.Schema<PaginatedPostgresBouncer>,
+    input: __S(2704, __c169, 0) as any as S.Schema<ListBouncersRequest>,
+    output: __S(2706, __c169, 2) as any as S.Schema<PaginatedPostgresBouncer>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16229,14 +17803,46 @@ export const listBranchAnomalies: API.PaginatedOperationMethod<
   Anomaly
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2320, __c145, 0) as any as S.Schema<ListBranchAnomaliesRequest>,
-    output: __S(2322, __c145, 2) as any as S.Schema<PaginatedAnomaly>,
+    input: __S(2720, __c170, 0) as any as S.Schema<ListBranchAnomaliesRequest>,
+    output: __S(2722, __c170, 2) as any as S.Schema<PaginatedAnomaly>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListBranchAnomalies",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
+
+export type ListBranchAuthOidcPrincipalsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** List OIDC principals */
+export const listBranchAuthOidcPrincipals: API.PaginatedOperationMethod<
+  ListBranchAuthOidcPrincipalsRequest,
+  PaginatedPostgresClusterOidcPrincipal,
+  ListBranchAuthOidcPrincipalsError,
+  PlanetScaleOpContext,
+  PostgresClusterOidcPrincipal
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2736, __c171, 0) as any as S.Schema<ListBranchAuthOidcPrincipalsRequest>,
+    output: __S(2738, __c171, 2) as any as S.Schema<PaginatedPostgresClusterOidcPrincipal>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListBranchAuthOidcPrincipals",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -16261,8 +17867,8 @@ export const listBranchBouncerResizeRequests: API.PaginatedOperationMethod<
   PostgresBouncerResizeRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2352, __c147, 0) as any as S.Schema<ListBranchBouncerResizeRequestsRequest>,
-    output: __S(2257, __c141, 1) as any as S.Schema<PaginatedPostgresBouncerResizeRequest>,
+    input: __S(2752, __c172, 0) as any as S.Schema<ListBranchBouncerResizeRequestsRequest>,
+    output: __S(2657, __c166, 1) as any as S.Schema<PaginatedPostgresBouncerResizeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16293,8 +17899,8 @@ export const listBranchChangeRequests: API.PaginatedOperationMethod<
   PostgresClusterResizeRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2368, __c148, 0) as any as S.Schema<ListBranchChangeRequestsRequest>,
-    output: __S(2370, __c148, 2) as any as S.Schema<PaginatedPostgresClusterResizeRequest>,
+    input: __S(2768, __c173, 0) as any as S.Schema<ListBranchChangeRequestsRequest>,
+    output: __S(2770, __c173, 2) as any as S.Schema<PaginatedPostgresClusterResizeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16325,8 +17931,8 @@ export const listBranchConfigChangeRequests: API.PaginatedOperationMethod<
   PaginatedConfigChangeRequestDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2384, __c149, 0) as any as S.Schema<ListBranchConfigChangeRequestsRequest>,
-    output: __S(2401, __c150, 1) as any as S.Schema<PaginatedConfigChangeRequest>,
+    input: __S(2800, __c175, 0) as any as S.Schema<ListBranchConfigChangeRequestsRequest>,
+    output: __S(2817, __c176, 1) as any as S.Schema<PaginatedConfigChangeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16353,8 +17959,8 @@ export const listBranches: API.PaginatedOperationMethod<
   DatabaseBranch
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2416, __c151, 0) as any as S.Schema<ListBranchesRequest>,
-    output: __S(2418, __c151, 2) as any as S.Schema<PaginatedDatabaseBranch>,
+    input: __S(2832, __c177, 0) as any as S.Schema<ListBranchesRequest>,
+    output: __S(2834, __c177, 2) as any as S.Schema<PaginatedDatabaseBranch>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16383,8 +17989,8 @@ export const listBranchPostgresVersions: API.OperationMethod<
   ListBranchPostgresVersionsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<ListBranchPostgresVersionsRequest>,
-  output: __S(2450, __c153, 2) as any as S.Schema<ListBranchPostgresVersionsResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<ListBranchPostgresVersionsRequest>,
+  output: __S(2866, __c179, 2) as any as S.Schema<ListBranchPostgresVersionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16408,8 +18014,8 @@ export const listBranchQueries: API.PaginatedOperationMethod<
   QuerySummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2464, __c154, 0) as any as S.Schema<ListBranchQueriesRequest>,
-    output: __S(2466, __c154, 2) as any as S.Schema<PaginatedQuerySummary>,
+    input: __S(2880, __c180, 0) as any as S.Schema<ListBranchQueriesRequest>,
+    output: __S(2882, __c180, 2) as any as S.Schema<PaginatedQuerySummary>,
     errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16427,6 +18033,7 @@ export const listBranchQueries: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListBranchQueryErrorsError =
+  | BadRequest
   | Forbidden
   | NotFound
   | UnprocessableEntity
@@ -16440,9 +18047,9 @@ export const listBranchQueryErrors: API.PaginatedOperationMethod<
   PaginatedErrorSummaryDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2480, __c155, 0) as any as S.Schema<ListBranchQueryErrorsRequest>,
-    output: __S(2483, __c155, 3) as any as S.Schema<PaginatedErrorSummary>,
-    errors: [Forbidden, NotFound, UnprocessableEntity],
+    input: __S(2896, __c181, 0) as any as S.Schema<ListBranchQueryErrorsRequest>,
+    output: __S(2899, __c181, 3) as any as S.Schema<PaginatedErrorSummary>,
+    errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
@@ -16473,8 +18080,8 @@ export const listBranchQueryTags: API.PaginatedOperationMethod<
   QueryTag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2496, __c156, 0) as any as S.Schema<ListBranchQueryTagsRequest>,
-    output: __S(2498, __c156, 2) as any as S.Schema<PaginatedQueryTag>,
+    input: __S(2912, __c182, 0) as any as S.Schema<ListBranchQueryTagsRequest>,
+    output: __S(2914, __c182, 2) as any as S.Schema<PaginatedQueryTag>,
     errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16506,8 +18113,8 @@ export const listBranchQueryTagSummaries: API.PaginatedOperationMethod<
   PaginatedDimensionsQuerySummaryDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2512, __c157, 0) as any as S.Schema<ListBranchQueryTagSummariesRequest>,
-    output: __S(2515, __c157, 3) as any as S.Schema<PaginatedDimensionsQuerySummary>,
+    input: __S(2928, __c183, 0) as any as S.Schema<ListBranchQueryTagSummariesRequest>,
+    output: __S(2931, __c183, 3) as any as S.Schema<PaginatedDimensionsQuerySummary>,
     errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16538,8 +18145,8 @@ export const listBranchResizeRequests: API.PaginatedOperationMethod<
   MysqlClusterResizeRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2528, __c158, 0) as any as S.Schema<ListBranchResizeRequestsRequest>,
-    output: __S(2530, __c158, 2) as any as S.Schema<PaginatedMysqlClusterResizeRequest>,
+    input: __S(2944, __c184, 0) as any as S.Schema<ListBranchResizeRequestsRequest>,
+    output: __S(2946, __c184, 2) as any as S.Schema<PaginatedMysqlClusterResizeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16568,8 +18175,8 @@ export const listBranchVitessParameters: API.OperationMethod<
   ListBranchVitessParametersError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<ListBranchVitessParametersRequest>,
-  output: __S(2566, __c160, 6) as any as S.Schema<VitessParameterDefinitionBranchParameters>,
+  input: __S(2960, __c185, 0) as any as S.Schema<ListBranchVitessParametersRequest>,
+  output: __S(2966, __c185, 6) as any as S.Schema<VitessParameterDefinitionBranchParameters>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16592,8 +18199,8 @@ export const listChangeRequests: API.PaginatedOperationMethod<
   ChangeRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2576, __c161, 0) as any as S.Schema<ListChangeRequestsRequest>,
-    output: __S(2578, __c161, 2) as any as S.Schema<PaginatedChangeRequest>,
+    input: __S(2976, __c186, 0) as any as S.Schema<ListChangeRequestsRequest>,
+    output: __S(2978, __c186, 2) as any as S.Schema<PaginatedChangeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16622,8 +18229,8 @@ export const listClusterSizeSkus: API.OperationMethod<
   ListClusterSizeSkusError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c162, 0) as any as S.Schema<ListClusterSizeSkusRequest>,
-  output: __S(2595, __c162, 3) as any as S.Schema<ListClusterSizeSkusResponse>,
+  input: __S(3008, __c188, 0) as any as S.Schema<ListClusterSizeSkusRequest>,
+  output: __S(3011, __c188, 3) as any as S.Schema<ListClusterSizeSkusResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16646,8 +18253,8 @@ export const listDatabaseApprovalRequests: API.PaginatedOperationMethod<
   ApprovalRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2608, __c163, 0) as any as S.Schema<ListDatabaseApprovalRequestsRequest>,
-    output: __S(2626, __c164, 2) as any as S.Schema<PaginatedApprovalRequest>,
+    input: __S(3024, __c189, 0) as any as S.Schema<ListDatabaseApprovalRequestsRequest>,
+    output: __S(3042, __c190, 2) as any as S.Schema<PaginatedApprovalRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16678,8 +18285,8 @@ export const listDatabasePostgresCidrs: API.PaginatedOperationMethod<
   PostgresClusterCidr
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2640, __c165, 0) as any as S.Schema<ListDatabasePostgresCidrsRequest>,
-    output: __S(2642, __c165, 2) as any as S.Schema<PaginatedPostgresClusterCidr>,
+    input: __S(3056, __c191, 0) as any as S.Schema<ListDatabasePostgresCidrsRequest>,
+    output: __S(3058, __c191, 2) as any as S.Schema<PaginatedPostgresClusterCidr>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16710,8 +18317,8 @@ export const listDatabaseRegions: API.PaginatedOperationMethod<
   PaginatedPlanetscaleRegionDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2656, __c166, 0) as any as S.Schema<ListDatabaseRegionsRequest>,
-    output: __S(2673, __c167, 1) as any as S.Schema<PaginatedPlanetscaleRegion>,
+    input: __S(3072, __c192, 0) as any as S.Schema<ListDatabaseRegionsRequest>,
+    output: __S(3089, __c193, 1) as any as S.Schema<PaginatedPlanetscaleRegion>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16738,8 +18345,8 @@ export const listDatabases: API.PaginatedOperationMethod<
   Database
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2688, __c168, 0) as any as S.Schema<ListDatabasesRequest>,
-    output: __S(2690, __c168, 2) as any as S.Schema<PaginatedDatabase>,
+    input: __S(3104, __c194, 0) as any as S.Schema<ListDatabasesRequest>,
+    output: __S(3106, __c194, 2) as any as S.Schema<PaginatedDatabase>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16770,8 +18377,8 @@ export const listDedicatedReadReplicaChangeRequests: API.PaginatedOperationMetho
   PaginatedPostgresReadOnlyReplicaChangeRequestDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2704, __c169, 0) as any as S.Schema<ListDedicatedReadReplicaChangeRequestsRequest>,
-    output: __S(2707, __c169, 3) as any as S.Schema<PaginatedPostgresReadOnlyReplicaChangeRequest>,
+    input: __S(3120, __c195, 0) as any as S.Schema<ListDedicatedReadReplicaChangeRequestsRequest>,
+    output: __S(3123, __c195, 3) as any as S.Schema<PaginatedPostgresReadOnlyReplicaChangeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16800,8 +18407,8 @@ export const listDedicatedReadReplicas: API.OperationMethod<
   ListDedicatedReadReplicasError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<ListDedicatedReadReplicasRequest>,
-  output: __S(2722, __c170, 2) as any as S.Schema<ListDedicatedReadReplicasResponse>,
+  input: __S(3136, __c196, 0) as any as S.Schema<ListDedicatedReadReplicasRequest>,
+  output: __S(3138, __c196, 2) as any as S.Schema<ListDedicatedReadReplicasResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16824,8 +18431,8 @@ export const listDeployOperations: API.PaginatedOperationMethod<
   PaginatedDeployOperationDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2736, __c171, 0) as any as S.Schema<ListDeployOperationsRequest>,
-    output: __S(2737, __c171, 1) as any as S.Schema<PaginatedDeployOperation>,
+    input: __S(3152, __c197, 0) as any as S.Schema<ListDeployOperationsRequest>,
+    output: __S(3153, __c197, 1) as any as S.Schema<PaginatedDeployOperation>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16856,8 +18463,8 @@ export const listDeployRequestReviews: API.PaginatedOperationMethod<
   DeployRequestReview
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2768, __c173, 0) as any as S.Schema<ListDeployRequestReviewsRequest>,
-    output: __S(2770, __c173, 2) as any as S.Schema<PaginatedDeployRequestReview>,
+    input: __S(3168, __c198, 0) as any as S.Schema<ListDeployRequestReviewsRequest>,
+    output: __S(3170, __c198, 2) as any as S.Schema<PaginatedDeployRequestReview>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16888,8 +18495,8 @@ export const listDeployRequests: API.PaginatedOperationMethod<
   DatabaseDeployRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2784, __c174, 0) as any as S.Schema<ListDeployRequestsRequest>,
-    output: __S(2786, __c174, 2) as any as S.Schema<PaginatedDatabaseDeployRequest>,
+    input: __S(3184, __c199, 0) as any as S.Schema<ListDeployRequestsRequest>,
+    output: __S(3186, __c199, 2) as any as S.Schema<PaginatedDatabaseDeployRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -16914,8 +18521,8 @@ export const listEvents: API.OperationMethod<
   ListEventsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2800, __c175, 0) as any as S.Schema<ListEventsRequest>,
-  output: __S(2804, __c175, 4) as any as S.Schema<PaginatedDatabaseEvent>,
+  input: __S(3216, __c201, 0) as any as S.Schema<ListEventsRequest>,
+  output: __S(3220, __c201, 4) as any as S.Schema<PaginatedDatabaseEvent>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16932,8 +18539,8 @@ export const listExtensions: API.OperationMethod<
   ListExtensionsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<ListExtensionsRequest>,
-  output: __S(2834, __c177, 2) as any as S.Schema<ListExtensionsResponse>,
+  input: __S(3232, __c202, 0) as any as S.Schema<ListExtensionsRequest>,
+  output: __S(3250, __c203, 2) as any as S.Schema<ListExtensionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16941,6 +18548,38 @@ export const listExtensions: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "ListExtensions",
 }));
+
+export type ListExternalShardsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** List external shards for a Neki branch */
+export const listExternalShards: API.PaginatedOperationMethod<
+  ListExternalShardsRequest,
+  PaginatedNekiExternalShard,
+  ListExternalShardsError,
+  PlanetScaleOpContext,
+  NekiExternalShard
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3264, __c204, 0) as any as S.Schema<ListExternalShardsRequest>,
+    output: __S(3266, __c204, 2) as any as S.Schema<PaginatedNekiExternalShard>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListExternalShards",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
 
 export type ListGeneratedQueryPatternsReportsError =
   | Forbidden
@@ -16954,8 +18593,8 @@ export const listGeneratedQueryPatternsReports: API.OperationMethod<
   ListGeneratedQueryPatternsReportsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<ListGeneratedQueryPatternsReportsRequest>,
-  output: __S(2850, __c178, 2) as any as S.Schema<PaginatedQueryPatternsDownload>,
+  input: __S(3280, __c205, 0) as any as S.Schema<ListGeneratedQueryPatternsReportsRequest>,
+  output: __S(3282, __c205, 2) as any as S.Schema<PaginatedQueryPatternsDownload>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -16978,8 +18617,8 @@ export const listInsightsAgentRuns: API.PaginatedOperationMethod<
   InsightsAgentRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2864, __c179, 0) as any as S.Schema<ListInsightsAgentRunsRequest>,
-    output: __S(2866, __c179, 2) as any as S.Schema<PaginatedInsightsAgentRun>,
+    input: __S(3296, __c206, 0) as any as S.Schema<ListInsightsAgentRunsRequest>,
+    output: __S(3298, __c206, 2) as any as S.Schema<PaginatedInsightsAgentRun>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17008,14 +18647,36 @@ export const listInsightsAgentSchedules: API.OperationMethod<
   ListInsightsAgentSchedulesError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<ListInsightsAgentSchedulesRequest>,
-  output: __S(2882, __c180, 2) as any as S.Schema<ListInsightsAgentSchedulesResponse>,
+  input: __S(3312, __c207, 0) as any as S.Schema<ListInsightsAgentSchedulesRequest>,
+  output: __S(3314, __c207, 2) as any as S.Schema<ListInsightsAgentSchedulesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListInsightsAgentSchedules",
+}));
+
+export type ListInsightsAgentSuggestionsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** List Insights Agent suggestions */
+export const listInsightsAgentSuggestions: API.OperationMethod<
+  ListInsightsAgentSuggestionsRequest,
+  ListInsightsAgentSuggestionsResponse,
+  ListInsightsAgentSuggestionsError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(3328, __c208, 0) as any as S.Schema<ListInsightsAgentSuggestionsRequest>,
+  output: __S(5888, __c368, 0) as any as S.Schema<ListInsightsAgentSuggestionsResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListInsightsAgentSuggestions",
 }));
 
 export type ListInvoicesError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
@@ -17028,8 +18689,8 @@ export const listInvoices: API.PaginatedOperationMethod<
   Invoice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2896, __c181, 0) as any as S.Schema<ListInvoicesRequest>,
-    output: __S(2898, __c181, 2) as any as S.Schema<PaginatedInvoice>,
+    input: __S(3344, __c209, 0) as any as S.Schema<ListInvoicesRequest>,
+    output: __S(3346, __c209, 2) as any as S.Schema<PaginatedInvoice>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17060,8 +18721,8 @@ export const listKeyspaceApprovalRequests: API.PaginatedOperationMethod<
   ApprovalRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2912, __c182, 0) as any as S.Schema<ListKeyspaceApprovalRequestsRequest>,
-    output: __S(2626, __c164, 2) as any as S.Schema<PaginatedApprovalRequest>,
+    input: __S(3360, __c210, 0) as any as S.Schema<ListKeyspaceApprovalRequestsRequest>,
+    output: __S(3042, __c190, 2) as any as S.Schema<PaginatedApprovalRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17092,8 +18753,8 @@ export const listKeyspaceConfigChangeRequests: API.PaginatedOperationMethod<
   KeyspaceConfigChangeRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2928, __c183, 0) as any as S.Schema<ListKeyspaceConfigChangeRequestsRequest>,
-    output: __S(2401, __c150, 1) as any as S.Schema<PaginatedKeyspaceConfigChangeRequest>,
+    input: __S(3376, __c211, 0) as any as S.Schema<ListKeyspaceConfigChangeRequestsRequest>,
+    output: __S(2817, __c176, 1) as any as S.Schema<PaginatedKeyspaceConfigChangeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17124,8 +18785,8 @@ export const listKeyspaceResizeRequests: API.PaginatedOperationMethod<
   KeyspaceResizeRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2960, __c185, 0) as any as S.Schema<ListKeyspaceResizeRequestsRequest>,
-    output: __S(2962, __c185, 2) as any as S.Schema<PaginatedKeyspaceResizeRequest>,
+    input: __S(3408, __c213, 0) as any as S.Schema<ListKeyspaceResizeRequestsRequest>,
+    output: __S(3410, __c213, 2) as any as S.Schema<PaginatedKeyspaceResizeRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17152,14 +18813,46 @@ export const listKeyspaces: API.PaginatedOperationMethod<
   DatabaseBranchKeyspace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2976, __c186, 0) as any as S.Schema<ListKeyspacesRequest>,
-    output: __S(2978, __c186, 2) as any as S.Schema<PaginatedDatabaseBranchKeyspace>,
+    input: __S(3424, __c214, 0) as any as S.Schema<ListKeyspacesRequest>,
+    output: __S(3426, __c214, 2) as any as S.Schema<PaginatedDatabaseBranchKeyspace>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListKeyspaces",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
+
+export type ListKeyspaceShardsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** List per-shard sizing for a keyspace Lists the keyspace's shards with their per-shard sizes once per-shard sizing is enabled. Returns an empty list until per-shard sizing is enabled with `POST /organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shards`. */
+export const listKeyspaceShards: API.PaginatedOperationMethod<
+  ListKeyspaceShardsRequest,
+  PaginatedDatabaseBranchKeyspaceShard,
+  ListKeyspaceShardsError,
+  PlanetScaleOpContext,
+  PaginatedDatabaseBranchKeyspaceShardDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3440, __c215, 0) as any as S.Schema<ListKeyspaceShardsRequest>,
+    output: __S(370, __c23, 2) as any as S.Schema<PaginatedDatabaseBranchKeyspaceShard>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListKeyspaceShards",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -17184,8 +18877,8 @@ export const listMaintenanceEvents: API.PaginatedOperationMethod<
   PostgresBranchMaintenanceEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2992, __c187, 0) as any as S.Schema<ListMaintenanceEventsRequest>,
-    output: __S(2994, __c187, 2) as any as S.Schema<PaginatedPostgresBranchMaintenanceEvent>,
+    input: __S(3456, __c216, 0) as any as S.Schema<ListMaintenanceEventsRequest>,
+    output: __S(3458, __c216, 2) as any as S.Schema<PaginatedPostgresBranchMaintenanceEvent>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17216,8 +18909,8 @@ export const listMaintenanceSchedules: API.PaginatedOperationMethod<
   BranchMaintenanceSchedule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3008, __c188, 0) as any as S.Schema<ListMaintenanceSchedulesRequest>,
-    output: __S(3010, __c188, 2) as any as S.Schema<PaginatedBranchMaintenanceSchedule>,
+    input: __S(3472, __c217, 0) as any as S.Schema<ListMaintenanceSchedulesRequest>,
+    output: __S(3474, __c217, 2) as any as S.Schema<PaginatedBranchMaintenanceSchedule>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17248,8 +18941,8 @@ export const listMaintenanceWindows: API.PaginatedOperationMethod<
   PaginatedBranchMaintenanceWindowDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3024, __c189, 0) as any as S.Schema<ListMaintenanceWindowsRequest>,
-    output: __S(3027, __c189, 3) as any as S.Schema<PaginatedBranchMaintenanceWindow>,
+    input: __S(3488, __c218, 0) as any as S.Schema<ListMaintenanceWindowsRequest>,
+    output: __S(3491, __c218, 3) as any as S.Schema<PaginatedBranchMaintenanceWindow>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17278,8 +18971,8 @@ export const listMoveTablesWorkflows: API.OperationMethod<
   ListMoveTablesWorkflowsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c190, 0) as any as S.Schema<ListMoveTablesWorkflowsRequest>,
-  output: __S(3042, __c190, 2) as any as S.Schema<ListMoveTablesWorkflowsResponse>,
+  input: __S(3504, __c219, 0) as any as S.Schema<ListMoveTablesWorkflowsRequest>,
+  output: __S(3506, __c219, 2) as any as S.Schema<ListMoveTablesWorkflowsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17300,8 +18993,8 @@ export const listNekiChangeRequests: API.OperationMethod<
   ListNekiChangeRequestsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3056, __c191, 0) as any as S.Schema<ListNekiChangeRequestsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<ListNekiChangeRequestsResponse>,
+  input: __S(3520, __c220, 0) as any as S.Schema<ListNekiChangeRequestsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<ListNekiChangeRequestsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17324,8 +19017,8 @@ export const listOauthApplications: API.PaginatedOperationMethod<
   OauthApplication
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3072, __c192, 0) as any as S.Schema<ListOauthApplicationsRequest>,
-    output: __S(3074, __c192, 2) as any as S.Schema<PaginatedOauthApplication>,
+    input: __S(3536, __c221, 0) as any as S.Schema<ListOauthApplicationsRequest>,
+    output: __S(3538, __c221, 2) as any as S.Schema<PaginatedOauthApplication>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17352,14 +19045,74 @@ export const listOauthTokens: API.PaginatedOperationMethod<
   ServiceToken
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3088, __c193, 0) as any as S.Schema<ListOauthTokensRequest>,
-    output: __S(3105, __c194, 1) as any as S.Schema<PaginatedServiceToken>,
+    input: __S(3552, __c222, 0) as any as S.Schema<ListOauthTokensRequest>,
+    output: __S(3569, __c223, 1) as any as S.Schema<PaginatedServiceToken>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListOauthTokens",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
+
+export type ListOidcTrustProvidersError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** List OIDC trust providers List the OIDC providers available to an organization and their supported token claims */
+export const listOidcTrustProviders: API.PaginatedOperationMethod<
+  ListOidcTrustProvidersRequest,
+  PaginatedOidcTrustProvider,
+  ListOidcTrustProvidersError,
+  PlanetScaleOpContext,
+  PaginatedOidcTrustProviderDataItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3616, __c226, 0) as any as S.Schema<ListOidcTrustProvidersRequest>,
+    output: __S(3622, __c226, 6) as any as S.Schema<PaginatedOidcTrustProvider>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListOidcTrustProviders",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
+
+export type ListOidcTrustsError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** List OIDC trusts List the OIDC trusts for an organization */
+export const listOidcTrusts: API.PaginatedOperationMethod<
+  ListOidcTrustsRequest,
+  PaginatedOidcTrust,
+  ListOidcTrustsError,
+  PlanetScaleOpContext,
+  OidcTrust
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3632, __c227, 0) as any as S.Schema<ListOidcTrustsRequest>,
+    output: __S(3634, __c227, 2) as any as S.Schema<PaginatedOidcTrust>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListOidcTrusts",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -17384,8 +19137,8 @@ export const listOrganizationApprovalRequests: API.PaginatedOperationMethod<
   ApprovalRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3120, __c195, 0) as any as S.Schema<ListOrganizationApprovalRequestsRequest>,
-    output: __S(2626, __c164, 2) as any as S.Schema<PaginatedApprovalRequest>,
+    input: __S(3648, __c228, 0) as any as S.Schema<ListOrganizationApprovalRequestsRequest>,
+    output: __S(3042, __c190, 2) as any as S.Schema<PaginatedApprovalRequest>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17413,11 +19166,11 @@ export const listOrganizationCustomRoles: API.PaginatedOperationMethod<
   PaginatedOrganizationCustomRole,
   ListOrganizationCustomRolesError,
   PlanetScaleOpContext,
-  OrganizationCustomRole
+  PaginatedOrganizationCustomRoleDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3152, __c197, 0) as any as S.Schema<ListOrganizationCustomRolesRequest>,
-    output: __S(3154, __c197, 2) as any as S.Schema<PaginatedOrganizationCustomRole>,
+    input: __S(3664, __c229, 0) as any as S.Schema<ListOrganizationCustomRolesRequest>,
+    output: __S(3669, __c229, 5) as any as S.Schema<PaginatedOrganizationCustomRole>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17448,8 +19201,8 @@ export const listOrganizationInvitations: API.PaginatedOperationMethod<
   OrganizationInvitation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3168, __c198, 0) as any as S.Schema<ListOrganizationInvitationsRequest>,
-    output: __S(3170, __c198, 2) as any as S.Schema<PaginatedOrganizationInvitation>,
+    input: __S(3680, __c230, 0) as any as S.Schema<ListOrganizationInvitationsRequest>,
+    output: __S(3682, __c230, 2) as any as S.Schema<PaginatedOrganizationInvitation>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17480,8 +19233,8 @@ export const listOrganizationMembers: API.PaginatedOperationMethod<
   OrganizationMembership
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3184, __c199, 0) as any as S.Schema<ListOrganizationMembersRequest>,
-    output: __S(3186, __c199, 2) as any as S.Schema<PaginatedOrganizationMembership>,
+    input: __S(3696, __c231, 0) as any as S.Schema<ListOrganizationMembersRequest>,
+    output: __S(3698, __c231, 2) as any as S.Schema<PaginatedOrganizationMembership>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17510,8 +19263,8 @@ export const listOrganizationPostgresVersions: API.OperationMethod<
   ListOrganizationPostgresVersionsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c200, 0) as any as S.Schema<ListOrganizationPostgresVersionsRequest>,
-  output: __S(2450, __c153, 2) as any as S.Schema<ListOrganizationPostgresVersionsResponse>,
+  input: __S(3712, __c232, 0) as any as S.Schema<ListOrganizationPostgresVersionsRequest>,
+  output: __S(2866, __c179, 2) as any as S.Schema<ListOrganizationPostgresVersionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17534,14 +19287,46 @@ export const listOrganizations: API.PaginatedOperationMethod<
   Organization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3216, __c201, 0) as any as S.Schema<ListOrganizationsRequest>,
-    output: __S(3218, __c201, 2) as any as S.Schema<PaginatedOrganization>,
+    input: __S(3728, __c233, 0) as any as S.Schema<ListOrganizationsRequest>,
+    output: __S(3730, __c233, 2) as any as S.Schema<PaginatedOrganization>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListOrganizations",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
+
+export type ListOrganizationSecurityGroupsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** List security groups List the registered AWS security groups for an organization */
+export const listOrganizationSecurityGroups: API.PaginatedOperationMethod<
+  ListOrganizationSecurityGroupsRequest,
+  PaginatedSecurityGroup,
+  ListOrganizationSecurityGroupsError,
+  PlanetScaleOpContext,
+  SecurityGroup
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(3744, __c234, 0) as any as S.Schema<ListOrganizationSecurityGroupsRequest>,
+    output: __S(3746, __c234, 2) as any as S.Schema<PaginatedSecurityGroup>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListOrganizationSecurityGroups",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -17564,8 +19349,8 @@ export const listOrganizationSsoChanges: API.OperationMethod<
   ListOrganizationSsoChangesError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3232, __c202, 0) as any as S.Schema<ListOrganizationSsoChangesRequest>,
-  output: __S(3237, __c202, 5) as any as S.Schema<PaginatedSsoChange>,
+  input: __S(3760, __c235, 0) as any as S.Schema<ListOrganizationSsoChangesRequest>,
+  output: __S(3765, __c235, 5) as any as S.Schema<PaginatedSsoChange>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17586,8 +19371,8 @@ export const listOrganizationSsoDomains: API.OperationMethod<
   ListOrganizationSsoDomainsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3248, __c203, 0) as any as S.Schema<ListOrganizationSsoDomainsRequest>,
-  output: __S(3249, __c203, 1) as any as S.Schema<ListOrganizationSsoDomainsResponse>,
+  input: __S(3792, __c237, 0) as any as S.Schema<ListOrganizationSsoDomainsRequest>,
+  output: __S(3793, __c237, 1) as any as S.Schema<ListOrganizationSsoDomainsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17611,8 +19396,8 @@ export const listOrganizationTeamMembers: API.PaginatedOperationMethod<
   OrganizationTeamMembership
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3264, __c204, 0) as any as S.Schema<ListOrganizationTeamMembersRequest>,
-    output: __S(3266, __c204, 2) as any as S.Schema<PaginatedOrganizationTeamMembership>,
+    input: __S(3808, __c238, 0) as any as S.Schema<ListOrganizationTeamMembersRequest>,
+    output: __S(3810, __c238, 2) as any as S.Schema<PaginatedOrganizationTeamMembership>,
     errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17644,8 +19429,8 @@ export const listOrganizationTeams: API.PaginatedOperationMethod<
   OrganizationTeam
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3280, __c205, 0) as any as S.Schema<ListOrganizationTeamsRequest>,
-    output: __S(3282, __c205, 2) as any as S.Schema<PaginatedOrganizationTeam>,
+    input: __S(3824, __c239, 0) as any as S.Schema<ListOrganizationTeamsRequest>,
+    output: __S(3826, __c239, 2) as any as S.Schema<PaginatedOrganizationTeam>,
     errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17674,8 +19459,8 @@ export const listOrganizationWebhookEventTypes: API.OperationMethod<
   ListOrganizationWebhookEventTypesError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c206, 0) as any as S.Schema<ListOrganizationWebhookEventTypesRequest>,
-  output: __S(3299, __c206, 3) as any as S.Schema<ListOrganizationWebhookEventTypesResponse>,
+  input: __S(3840, __c240, 0) as any as S.Schema<ListOrganizationWebhookEventTypesRequest>,
+  output: __S(3843, __c240, 3) as any as S.Schema<ListOrganizationWebhookEventTypesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17692,8 +19477,8 @@ export const listParameters: API.OperationMethod<
   ListParametersError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c208, 0) as any as S.Schema<ListParametersRequest>,
-  output: __S(2144, __c134, 0) as any as S.Schema<ListParametersResponse>,
+  input: __S(3856, __c241, 0) as any as S.Schema<ListParametersRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<ListParametersResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17712,8 +19497,8 @@ export const listPasswords: API.PaginatedOperationMethod<
   DatabaseBranchPassword
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3344, __c209, 0) as any as S.Schema<ListPasswordsRequest>,
-    output: __S(3346, __c209, 2) as any as S.Schema<PaginatedDatabaseBranchPassword>,
+    input: __S(3872, __c242, 0) as any as S.Schema<ListPasswordsRequest>,
+    output: __S(3874, __c242, 2) as any as S.Schema<PaginatedDatabaseBranchPassword>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17742,8 +19527,8 @@ export const listPostgresVersions: API.OperationMethod<
   ListPostgresVersionsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c210, 0) as any as S.Schema<ListPostgresVersionsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<ListPostgresVersionsResponse>,
+  input: __S(3888, __c243, 0) as any as S.Schema<ListPostgresVersionsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<ListPostgresVersionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17762,15 +19547,15 @@ export const listPublicRegions: API.PaginatedOperationMethod<
   ListPublicRegionsRequest,
   PaginatedPublicPlanetscaleRegion,
   ListPublicRegionsError,
-  PlanetScaleOpContext,
+  PlanetScalePublicOpContext,
   PaginatedPublicPlanetscaleRegionDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3376, __c211, 0) as any as S.Schema<ListPublicRegionsRequest>,
-    output: __S(3379, __c211, 3) as any as S.Schema<PaginatedPublicPlanetscaleRegion>,
+    input: __S(3904, __c244, 0) as any as S.Schema<ListPublicRegionsRequest>,
+    output: __S(3907, __c244, 3) as any as S.Schema<PaginatedPublicPlanetscaleRegion>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
-    protocol: PlanetScaleProtocol,
+    protocol: PlanetScalePublicProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListPublicRegions",
@@ -17798,8 +19583,8 @@ export const listReadOnlyRegions: API.PaginatedOperationMethod<
   PaginatedDatabaseBranchReadOnlyRegionDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3392, __c212, 0) as any as S.Schema<ListReadOnlyRegionsRequest>,
-    output: __S(3395, __c212, 3) as any as S.Schema<PaginatedDatabaseBranchReadOnlyRegion>,
+    input: __S(3920, __c245, 0) as any as S.Schema<ListReadOnlyRegionsRequest>,
+    output: __S(3923, __c245, 3) as any as S.Schema<PaginatedDatabaseBranchReadOnlyRegion>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17830,8 +19615,8 @@ export const listRegionsForOrganization: API.PaginatedOperationMethod<
   PaginatedPlanetscaleRegionDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3408, __c213, 0) as any as S.Schema<ListRegionsForOrganizationRequest>,
-    output: __S(2673, __c167, 1) as any as S.Schema<PaginatedPlanetscaleRegion>,
+    input: __S(3936, __c246, 0) as any as S.Schema<ListRegionsForOrganizationRequest>,
+    output: __S(3089, __c193, 1) as any as S.Schema<PaginatedPlanetscaleRegion>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17858,8 +19643,8 @@ export const listRoles: API.PaginatedOperationMethod<
   PostgresRole
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3424, __c214, 0) as any as S.Schema<ListRolesRequest>,
-    output: __S(3426, __c214, 2) as any as S.Schema<PaginatedPostgresRole>,
+    input: __S(3984, __c249, 0) as any as S.Schema<ListRolesRequest>,
+    output: __S(3986, __c249, 2) as any as S.Schema<PaginatedPostgresRole>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -17888,8 +19673,8 @@ export const listRouterChangeRequests: API.OperationMethod<
   ListRouterChangeRequestsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3440, __c215, 0) as any as S.Schema<ListRouterChangeRequestsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<ListRouterChangeRequestsResponse>,
+  input: __S(4000, __c250, 0) as any as S.Schema<ListRouterChangeRequestsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<ListRouterChangeRequestsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17910,8 +19695,8 @@ export const listRouterParameters: API.OperationMethod<
   ListRouterParametersError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c216, 0) as any as S.Schema<ListRouterParametersRequest>,
-  output: __S(2144, __c134, 0) as any as S.Schema<ListRouterParametersResponse>,
+  input: __S(4016, __c251, 0) as any as S.Schema<ListRouterParametersRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<ListRouterParametersResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17928,8 +19713,8 @@ export const listRouters: API.OperationMethod<
   ListRoutersError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3472, __c217, 0) as any as S.Schema<ListRoutersRequest>,
-  output: __S(3474, __c217, 2) as any as S.Schema<ListRoutersResponse>,
+  input: __S(4032, __c252, 0) as any as S.Schema<ListRoutersRequest>,
+  output: __S(4034, __c252, 2) as any as S.Schema<ListRoutersResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17950,8 +19735,8 @@ export const listRouterSizeSkus: API.OperationMethod<
   ListRouterSizeSkusError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c220, 0) as any as S.Schema<ListRouterSizeSkusRequest>,
-  output: __S(3522, __c220, 2) as any as S.Schema<ListRouterSizeSkusResponse>,
+  input: __S(4048, __c253, 0) as any as S.Schema<ListRouterSizeSkusRequest>,
+  output: __S(4050, __c253, 2) as any as S.Schema<ListRouterSizeSkusResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -17974,8 +19759,8 @@ export const listSchemaRecommendations: API.PaginatedOperationMethod<
   SchemaRecommendation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3536, __c221, 0) as any as S.Schema<ListSchemaRecommendationsRequest>,
-    output: __S(3538, __c221, 2) as any as S.Schema<PaginatedSchemaRecommendation>,
+    input: __S(4064, __c254, 0) as any as S.Schema<ListSchemaRecommendationsRequest>,
+    output: __S(4066, __c254, 2) as any as S.Schema<PaginatedSchemaRecommendation>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -18004,8 +19789,8 @@ export const listServiceTokenAccesses: API.OperationMethod<
   ListServiceTokenAccessesError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c222, 0) as any as S.Schema<ListServiceTokenAccessesRequest>,
-  output: __S(5683, __c355, 3) as any as S.Schema<ServiceTokenAccessesResponse>,
+  input: __S(4080, __c255, 0) as any as S.Schema<ListServiceTokenAccessesRequest>,
+  output: __S(6643, __c415, 3) as any as S.Schema<ServiceTokenAccessesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18028,8 +19813,8 @@ export const listServiceTokens: API.PaginatedOperationMethod<
   ServiceToken
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3568, __c223, 0) as any as S.Schema<ListServiceTokensRequest>,
-    output: __S(3105, __c194, 1) as any as S.Schema<PaginatedServiceToken>,
+    input: __S(4096, __c256, 0) as any as S.Schema<ListServiceTokensRequest>,
+    output: __S(3569, __c223, 1) as any as S.Schema<PaginatedServiceToken>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -18059,13 +19844,13 @@ export const listShardConfigurationProfileChangeRequests: API.OperationMethod<
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3584,
-    __c224,
+    4112,
+    __c257,
     0,
   ) as any as S.Schema<ListShardConfigurationProfileChangeRequestsRequest>,
   output: __S(
-    6464,
-    __c404,
+    7312,
+    __c457,
     0,
   ) as any as S.Schema<ListShardConfigurationProfileChangeRequestsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -18088,8 +19873,8 @@ export const listShardConfigurationProfileExtensions: API.OperationMethod<
   ListShardConfigurationProfileExtensionsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3600, __c225, 0) as any as S.Schema<ListShardConfigurationProfileExtensionsRequest>,
-  output: __S(2834, __c177, 2) as any as S.Schema<ListShardConfigurationProfileExtensionsResponse>,
+  input: __S(4128, __c258, 0) as any as S.Schema<ListShardConfigurationProfileExtensionsRequest>,
+  output: __S(3250, __c203, 2) as any as S.Schema<ListShardConfigurationProfileExtensionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18110,8 +19895,8 @@ export const listShardConfigurationProfileParameters: API.OperationMethod<
   ListShardConfigurationProfileParametersError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c226, 0) as any as S.Schema<ListShardConfigurationProfileParametersRequest>,
-  output: __S(2144, __c134, 0) as any as S.Schema<ListShardConfigurationProfileParametersResponse>,
+  input: __S(4176, __c261, 0) as any as S.Schema<ListShardConfigurationProfileParametersRequest>,
+  output: __S(2528, __c158, 0) as any as S.Schema<ListShardConfigurationProfileParametersResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18132,8 +19917,8 @@ export const listShardConfigurationProfiles: API.OperationMethod<
   ListShardConfigurationProfilesError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3632, __c227, 0) as any as S.Schema<ListShardConfigurationProfilesRequest>,
-  output: __S(3634, __c227, 2) as any as S.Schema<ListShardConfigurationProfilesResponse>,
+  input: __S(4192, __c262, 0) as any as S.Schema<ListShardConfigurationProfilesRequest>,
+  output: __S(4194, __c262, 2) as any as S.Schema<ListShardConfigurationProfilesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18156,14 +19941,46 @@ export const listShardConfigurationProfileShards: API.PaginatedOperationMethod<
   NekiShard
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3648, __c228, 0) as any as S.Schema<ListShardConfigurationProfileShardsRequest>,
-    output: __S(3665, __c229, 1) as any as S.Schema<PaginatedNekiShard>,
+    input: __S(4208, __c263, 0) as any as S.Schema<ListShardConfigurationProfileShardsRequest>,
+    output: __S(4225, __c264, 1) as any as S.Schema<PaginatedNekiShard>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListShardConfigurationProfileShards",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "next_page",
+      items: "data",
+    } as const,
+  }),
+  paginatePageNumber,
+) as any;
+
+export type ListShardResizeRequestsError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** List shard resize requests for a keyspace */
+export const listShardResizeRequests: API.PaginatedOperationMethod<
+  ListShardResizeRequestsRequest,
+  PaginatedKeyspaceShardResizeRequest,
+  ListShardResizeRequestsError,
+  PlanetScaleOpContext,
+  KeyspaceShardResizeRequest
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(4240, __c265, 0) as any as S.Schema<ListShardResizeRequestsRequest>,
+    output: __S(4242, __c265, 2) as any as S.Schema<PaginatedKeyspaceShardResizeRequest>,
+    errors: [Forbidden, NotFound, UnprocessableEntity],
+    serviceErrors: PlanetScaleServiceErrors,
+    protocol: PlanetScaleProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListShardResizeRequests",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -18184,8 +20001,8 @@ export const listShards: API.PaginatedOperationMethod<
   NekiShard
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3680, __c230, 0) as any as S.Schema<ListShardsRequest>,
-    output: __S(3665, __c229, 1) as any as S.Schema<PaginatedNekiShard>,
+    input: __S(4256, __c266, 0) as any as S.Schema<ListShardsRequest>,
+    output: __S(4225, __c264, 1) as any as S.Schema<PaginatedNekiShard>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -18212,8 +20029,8 @@ export const listSwitchovers: API.PaginatedOperationMethod<
   PostgresSwitchover
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3728, __c233, 0) as any as S.Schema<ListSwitchoversRequest>,
-    output: __S(3730, __c233, 2) as any as S.Schema<PaginatedPostgresSwitchover>,
+    input: __S(4272, __c267, 0) as any as S.Schema<ListSwitchoversRequest>,
+    output: __S(4274, __c267, 2) as any as S.Schema<PaginatedPostgresSwitchover>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -18244,8 +20061,8 @@ export const listTrafficBudgets: API.PaginatedOperationMethod<
   TrafficBudget
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3744, __c234, 0) as any as S.Schema<ListTrafficBudgetsRequest>,
-    output: __S(3761, __c235, 1) as any as S.Schema<PaginatedTrafficBudget>,
+    input: __S(4288, __c268, 0) as any as S.Schema<ListTrafficBudgetsRequest>,
+    output: __S(4305, __c269, 1) as any as S.Schema<PaginatedTrafficBudget>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -18276,8 +20093,8 @@ export const listTrafficBudgetsForQuery: API.PaginatedOperationMethod<
   TrafficBudget
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3776, __c236, 0) as any as S.Schema<ListTrafficBudgetsForQueryRequest>,
-    output: __S(3761, __c235, 1) as any as S.Schema<PaginatedTrafficBudget>,
+    input: __S(4320, __c270, 0) as any as S.Schema<ListTrafficBudgetsForQueryRequest>,
+    output: __S(4305, __c269, 1) as any as S.Schema<PaginatedTrafficBudget>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -18306,8 +20123,8 @@ export const listWebhookEventTypes: API.OperationMethod<
   ListWebhookEventTypesError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3792, __c237, 0) as any as S.Schema<ListWebhookEventTypesRequest>,
-  output: __S(3793, __c237, 1) as any as S.Schema<ListWebhookEventTypesResponse>,
+  input: __S(4336, __c271, 0) as any as S.Schema<ListWebhookEventTypesRequest>,
+  output: __S(4337, __c271, 1) as any as S.Schema<ListWebhookEventTypesResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18326,8 +20143,8 @@ export const listWebhooks: API.PaginatedOperationMethod<
   DatabaseWebhook
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(3808, __c238, 0) as any as S.Schema<ListWebhooksRequest>,
-    output: __S(3810, __c238, 2) as any as S.Schema<PaginatedDatabaseWebhook>,
+    input: __S(4352, __c272, 0) as any as S.Schema<ListWebhooksRequest>,
+    output: __S(4354, __c272, 2) as any as S.Schema<PaginatedDatabaseWebhook>,
     errors: [Forbidden, NotFound, UnprocessableEntity],
     serviceErrors: PlanetScaleServiceErrors,
     protocol: PlanetScaleProtocol,
@@ -18356,8 +20173,8 @@ export const moveCompleteTablesWorkflow: API.OperationMethod<
   MoveCompleteTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3824, __c239, 0) as any as S.Schema<MoveCompleteTablesWorkflowRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<MoveCompleteTablesWorkflowResponse>,
+  input: __S(4416, __c276, 0) as any as S.Schema<MoveCompleteTablesWorkflowRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<MoveCompleteTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18378,8 +20195,8 @@ export const moveReverseTrafficTablesWorkflow: API.OperationMethod<
   MoveReverseTrafficTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c240, 0) as any as S.Schema<MoveReverseTrafficTablesWorkflowRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<MoveReverseTrafficTablesWorkflowResponse>,
+  input: __S(4432, __c277, 0) as any as S.Schema<MoveReverseTrafficTablesWorkflowRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<MoveReverseTrafficTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18400,8 +20217,8 @@ export const moveSwitchTrafficTablesWorkflow: API.OperationMethod<
   MoveSwitchTrafficTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3856, __c241, 0) as any as S.Schema<MoveSwitchTrafficTablesWorkflowRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<MoveSwitchTrafficTablesWorkflowResponse>,
+  input: __S(4448, __c278, 0) as any as S.Schema<MoveSwitchTrafficTablesWorkflowRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<MoveSwitchTrafficTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18418,8 +20235,8 @@ export const promoteBranch: API.OperationMethod<
   PromoteBranchError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c242, 0) as any as S.Schema<PromoteBranchRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(4464, __c279, 0) as any as S.Schema<PromoteBranchRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18440,8 +20257,8 @@ export const readUpgradeDedicatedReplica: API.OperationMethod<
   ReadUpgradeDedicatedReplicaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3888, __c243, 0) as any as S.Schema<ReadUpgradeDedicatedReplicaRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(4480, __c280, 0) as any as S.Schema<ReadUpgradeDedicatedReplicaRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18462,8 +20279,8 @@ export const reassignRoleObjects: API.OperationMethod<
   ReassignRoleObjectsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3952, __c247, 0) as any as S.Schema<ReassignRoleObjectsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<ReassignRoleObjectsResponse>,
+  input: __S(4496, __c281, 0) as any as S.Schema<ReassignRoleObjectsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<ReassignRoleObjectsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18484,8 +20301,8 @@ export const removeOrganizationMember: API.OperationMethod<
   RemoveOrganizationMemberError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3968, __c248, 0) as any as S.Schema<RemoveOrganizationMemberRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<RemoveOrganizationMemberResponse>,
+  input: __S(4512, __c282, 0) as any as S.Schema<RemoveOrganizationMemberRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<RemoveOrganizationMemberResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18507,8 +20324,8 @@ export const removeOrganizationTeamMember: API.OperationMethod<
   RemoveOrganizationTeamMemberError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3984, __c249, 0) as any as S.Schema<RemoveOrganizationTeamMemberRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<RemoveOrganizationTeamMemberResponse>,
+  input: __S(4528, __c283, 0) as any as S.Schema<RemoveOrganizationTeamMemberRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<RemoveOrganizationTeamMemberResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18529,8 +20346,8 @@ export const removeServiceTokenAccess: API.OperationMethod<
   RemoveServiceTokenAccessError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c250, 0) as any as S.Schema<RemoveServiceTokenAccessRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<RemoveServiceTokenAccessResponse>,
+  input: __S(4544, __c284, 0) as any as S.Schema<RemoveServiceTokenAccessRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<RemoveServiceTokenAccessResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18547,8 +20364,8 @@ export const renewPassword: API.OperationMethod<
   RenewPasswordError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4016, __c251, 0) as any as S.Schema<RenewPasswordRequest>,
-  output: __S(5744, __c359, 0) as any as S.Schema<DatabaseBranchPasswordWithSecret>,
+  input: __S(4560, __c285, 0) as any as S.Schema<RenewPasswordRequest>,
+  output: __S(6480, __c405, 0) as any as S.Schema<DatabaseBranchPasswordWithSecret>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18565,8 +20382,8 @@ export const renewRole: API.OperationMethod<
   RenewRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c252, 0) as any as S.Schema<RenewRoleRequest>,
-  output: __S(5809, __c363, 1) as any as S.Schema<PostgresRole>,
+  input: __S(4592, __c287, 0) as any as S.Schema<RenewRoleRequest>,
+  output: __S(6545, __c409, 1) as any as S.Schema<PostgresRole>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18587,8 +20404,8 @@ export const rescheduleMaintenanceEvent: API.OperationMethod<
   RescheduleMaintenanceEventError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4048, __c253, 0) as any as S.Schema<RescheduleMaintenanceEventRequest>,
-  output: __S(1392, __c87, 0) as any as S.Schema<PostgresBranchMaintenanceEvent>,
+  input: __S(4608, __c288, 0) as any as S.Schema<RescheduleMaintenanceEventRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<PostgresBranchMaintenanceEvent>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18605,8 +20422,8 @@ export const resetDefaultRole: API.OperationMethod<
   ResetDefaultRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c254, 0) as any as S.Schema<ResetDefaultRoleRequest>,
-  output: __S(5809, __c363, 1) as any as S.Schema<PostgresRole>,
+  input: __S(4624, __c289, 0) as any as S.Schema<ResetDefaultRoleRequest>,
+  output: __S(6545, __c409, 1) as any as S.Schema<PostgresRole>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18623,8 +20440,8 @@ export const resetRole: API.OperationMethod<
   ResetRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4080, __c255, 0) as any as S.Schema<ResetRoleRequest>,
-  output: __S(5809, __c363, 1) as any as S.Schema<PostgresRole>,
+  input: __S(4640, __c290, 0) as any as S.Schema<ResetRoleRequest>,
+  output: __S(6545, __c409, 1) as any as S.Schema<PostgresRole>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18645,8 +20462,8 @@ export const runBranchMaintenance: API.OperationMethod<
   RunBranchMaintenanceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c256, 0) as any as S.Schema<RunBranchMaintenanceRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<RunBranchMaintenanceResponse>,
+  input: __S(4656, __c291, 0) as any as S.Schema<RunBranchMaintenanceRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<RunBranchMaintenanceResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18667,8 +20484,8 @@ export const runShardConfigurationProfileMaintenance: API.OperationMethod<
   RunShardConfigurationProfileMaintenanceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c258, 0) as any as S.Schema<RunShardConfigurationProfileMaintenanceRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<RunShardConfigurationProfileMaintenanceResponse>,
+  input: __S(4672, __c292, 0) as any as S.Schema<RunShardConfigurationProfileMaintenanceRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<RunShardConfigurationProfileMaintenanceResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18689,8 +20506,8 @@ export const runShardConfigurationProfilesMaintenance: API.OperationMethod<
   RunShardConfigurationProfilesMaintenanceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4144, __c259, 0) as any as S.Schema<RunShardConfigurationProfilesMaintenanceRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<RunShardConfigurationProfilesMaintenanceResponse>,
+  input: __S(4688, __c293, 0) as any as S.Schema<RunShardConfigurationProfilesMaintenanceRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<RunShardConfigurationProfilesMaintenanceResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18711,8 +20528,8 @@ export const setDefaultShardConfigurationProfile: API.OperationMethod<
   SetDefaultShardConfigurationProfileError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c260, 0) as any as S.Schema<SetDefaultShardConfigurationProfileRequest>,
-  output: __S(5936, __c371, 0) as any as S.Schema<NekiShardConfigurationProfile>,
+  input: __S(4704, __c294, 0) as any as S.Schema<SetDefaultShardConfigurationProfileRequest>,
+  output: __S(6704, __c419, 0) as any as S.Schema<NekiShardConfigurationProfile>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18729,8 +20546,8 @@ export const skipRevertPeriod: API.OperationMethod<
   SkipRevertPeriodError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4176, __c261, 0) as any as S.Schema<SkipRevertPeriodRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(4720, __c295, 0) as any as S.Schema<SkipRevertPeriodRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18747,8 +20564,8 @@ export const sleepDatabase: API.OperationMethod<
   SleepDatabaseError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c262, 0) as any as S.Schema<SleepDatabaseRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<SleepDatabaseResponse>,
+  input: __S(4736, __c296, 0) as any as S.Schema<SleepDatabaseRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<SleepDatabaseResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18769,8 +20586,8 @@ export const startListMoveTablesWorkflows: API.OperationMethod<
   StartListMoveTablesWorkflowsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4208, __c263, 0) as any as S.Schema<StartListMoveTablesWorkflowsRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<StartListMoveTablesWorkflowsResponse>,
+  input: __S(4832, __c302, 0) as any as S.Schema<StartListMoveTablesWorkflowsRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<StartListMoveTablesWorkflowsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18791,8 +20608,8 @@ export const startMoveTablesWorkflow: API.OperationMethod<
   StartMoveTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c264, 0) as any as S.Schema<StartMoveTablesWorkflowRequest>,
-  output: __S(4241, __c265, 1) as any as S.Schema<StartMoveTablesWorkflowResponse>,
+  input: __S(4848, __c303, 0) as any as S.Schema<StartMoveTablesWorkflowRequest>,
+  output: __S(4865, __c304, 1) as any as S.Schema<StartMoveTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18813,8 +20630,8 @@ export const stopMoveTablesWorkflow: API.OperationMethod<
   StopMoveTablesWorkflowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c266, 0) as any as S.Schema<StopMoveTablesWorkflowRequest>,
-  output: __S(4241, __c265, 1) as any as S.Schema<StopMoveTablesWorkflowResponse>,
+  input: __S(4880, __c305, 0) as any as S.Schema<StopMoveTablesWorkflowRequest>,
+  output: __S(4865, __c304, 1) as any as S.Schema<StopMoveTablesWorkflowResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18835,8 +20652,8 @@ export const submitBranchConfigChangeRequests: API.OperationMethod<
   SubmitBranchConfigChangeRequestsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4272, __c267, 0) as any as S.Schema<SubmitBranchConfigChangeRequestsRequest>,
-  output: __S(4273, __c267, 1) as any as S.Schema<SubmitBranchConfigChangeRequestsResponse>,
+  input: __S(4896, __c306, 0) as any as S.Schema<SubmitBranchConfigChangeRequestsRequest>,
+  output: __S(4897, __c306, 1) as any as S.Schema<SubmitBranchConfigChangeRequestsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18853,8 +20670,8 @@ export const testWebhook: API.OperationMethod<
   TestWebhookError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c268, 0) as any as S.Schema<TestWebhookRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<TestWebhookResponse>,
+  input: __S(4912, __c307, 0) as any as S.Schema<TestWebhookRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<TestWebhookResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18871,8 +20688,8 @@ export const updateAdmin: API.OperationMethod<
   UpdateAdminError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c274, 0) as any as S.Schema<UpdateAdminRequest>,
-  output: __S(176, __c11, 0) as any as S.Schema<NekiAdmin>,
+  input: __S(4928, __c308, 0) as any as S.Schema<UpdateAdminRequest>,
+  output: __S(448, __c28, 0) as any as S.Schema<NekiAdmin>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18893,8 +20710,8 @@ export const updateAggressiveCutover: API.OperationMethod<
   UpdateAggressiveCutoverError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4400, __c275, 0) as any as S.Schema<UpdateAggressiveCutoverRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(4944, __c309, 0) as any as S.Schema<UpdateAggressiveCutoverRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18911,8 +20728,8 @@ export const updateAutoApply: API.OperationMethod<
   UpdateAutoApplyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c276, 0) as any as S.Schema<UpdateAutoApplyRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(4960, __c310, 0) as any as S.Schema<UpdateAutoApplyRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18933,8 +20750,8 @@ export const updateAutoDeleteBranch: API.OperationMethod<
   UpdateAutoDeleteBranchError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4432, __c277, 0) as any as S.Schema<UpdateAutoDeleteBranchRequest>,
-  output: __S(992, __c62, 0) as any as S.Schema<DatabaseDeployRequest>,
+  input: __S(4976, __c311, 0) as any as S.Schema<UpdateAutoDeleteBranchRequest>,
+  output: __S(1264, __c79, 0) as any as S.Schema<DatabaseDeployRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18951,8 +20768,8 @@ export const updateBackup: API.OperationMethod<
   UpdateBackupError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c278, 0) as any as S.Schema<UpdateBackupRequest>,
-  output: __S(3922, __c245, 2) as any as S.Schema<Backup>,
+  input: __S(4992, __c312, 0) as any as S.Schema<UpdateBackupRequest>,
+  output: __S(4386, __c274, 2) as any as S.Schema<Backup>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18973,8 +20790,8 @@ export const updateBackupPolicy: API.OperationMethod<
   UpdateBackupPolicyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4464, __c279, 0) as any as S.Schema<UpdateBackupPolicyRequest>,
-  output: __S(3936, __c246, 0) as any as S.Schema<BackupPolicy>,
+  input: __S(5040, __c315, 0) as any as S.Schema<UpdateBackupPolicyRequest>,
+  output: __S(4400, __c275, 0) as any as S.Schema<BackupPolicy>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -18995,8 +20812,8 @@ export const updateBouncerResizeRequest: API.OperationMethod<
   UpdateBouncerResizeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c280, 0) as any as S.Schema<UpdateBouncerResizeRequestRequest>,
-  output: __S(2272, __c142, 0) as any as S.Schema<PostgresBouncerResizeRequest>,
+  input: __S(5056, __c316, 0) as any as S.Schema<UpdateBouncerResizeRequestRequest>,
+  output: __S(2672, __c167, 0) as any as S.Schema<PostgresBouncerResizeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19013,14 +20830,32 @@ export const updateBranch: API.OperationMethod<
   UpdateBranchError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4496, __c281, 0) as any as S.Schema<UpdateBranchRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(5072, __c317, 0) as any as S.Schema<UpdateBranchRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateBranch",
+}));
+
+export type UpdateBranchAuthError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** Update branch authentication settings Configures the branch's OIDC trust. To enable or disable password or OIDC login, set `auth_method` with `update_branch_change_request`. */
+export const updateBranchAuth: API.OperationMethod<
+  UpdateBranchAuthRequest,
+  PostgresClusterAuth,
+  UpdateBranchAuthError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5089, __c318, 1) as any as S.Schema<UpdateBranchAuthRequest>,
+  output: __S(5428, __c339, 4) as any as S.Schema<PostgresClusterAuth>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateBranchAuth",
 }));
 
 export type UpdateBranchChangeRequestError =
@@ -19035,8 +20870,8 @@ export const updateBranchChangeRequest: API.OperationMethod<
   UpdateBranchChangeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4513, __c282, 1) as any as S.Schema<UpdateBranchChangeRequestRequest>,
-  output: __S(368, __c23, 0) as any as S.Schema<PostgresClusterResizeRequest>,
+  input: __S(5105, __c319, 1) as any as S.Schema<UpdateBranchChangeRequestRequest>,
+  output: __S(704, __c44, 0) as any as S.Schema<PostgresClusterResizeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19057,8 +20892,8 @@ export const updateBranchClusterConfig: API.OperationMethod<
   UpdateBranchClusterConfigError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4528, __c283, 0) as any as S.Schema<UpdateBranchClusterConfigRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<UpdateBranchClusterConfigResponse>,
+  input: __S(5120, __c320, 0) as any as S.Schema<UpdateBranchClusterConfigRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<UpdateBranchClusterConfigResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19079,8 +20914,8 @@ export const updateBranchMaintenanceWindow: API.OperationMethod<
   UpdateBranchMaintenanceWindowError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c286, 0) as any as S.Schema<UpdateBranchMaintenanceWindowRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<BranchMaintenanceSchedule>,
+  input: __S(5136, __c321, 0) as any as S.Schema<UpdateBranchMaintenanceWindowRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<BranchMaintenanceSchedule>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19101,8 +20936,8 @@ export const updateBranchResizeRequest: API.OperationMethod<
   UpdateBranchResizeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4592, __c287, 0) as any as S.Schema<UpdateBranchResizeRequestRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<MysqlClusterResizeRequest>,
+  input: __S(5152, __c322, 0) as any as S.Schema<UpdateBranchResizeRequestRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<MysqlClusterResizeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19123,8 +20958,8 @@ export const updateDatabasePostgresCidr: API.OperationMethod<
   UpdateDatabasePostgresCidrError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c288, 0) as any as S.Schema<UpdateDatabasePostgresCidrRequest>,
-  output: __S(5200, __c325, 0) as any as S.Schema<PostgresClusterCidr>,
+  input: __S(5168, __c323, 0) as any as S.Schema<UpdateDatabasePostgresCidrRequest>,
+  output: __S(5824, __c364, 0) as any as S.Schema<PostgresClusterCidr>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19145,8 +20980,8 @@ export const updateDatabaseSettings: API.OperationMethod<
   UpdateDatabaseSettingsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4624, __c289, 0) as any as S.Schema<UpdateDatabaseSettingsRequest>,
-  output: __S(5168, __c323, 0) as any as S.Schema<Database>,
+  input: __S(5184, __c324, 0) as any as S.Schema<UpdateDatabaseSettingsRequest>,
+  output: __S(5792, __c362, 0) as any as S.Schema<Database>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19167,8 +21002,8 @@ export const updateDatabaseThrottler: API.OperationMethod<
   UpdateDatabaseThrottlerError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c290, 0) as any as S.Schema<UpdateDatabaseThrottlerRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<ThrottlerConfigurations>,
+  input: __S(5248, __c328, 0) as any as S.Schema<UpdateDatabaseThrottlerRequest>,
+  output: __S(1138, __c71, 2) as any as S.Schema<ThrottlerConfigurations>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19189,8 +21024,8 @@ export const updateDataTopology: API.OperationMethod<
   UpdateDataTopologyError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4656, __c291, 0) as any as S.Schema<UpdateDataTopologyRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<NekiDataTopology>,
+  input: __S(5264, __c329, 0) as any as S.Schema<UpdateDataTopologyRequest>,
+  output: __S(1168, __c73, 0) as any as S.Schema<NekiDataTopology>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19211,8 +21046,8 @@ export const updateDedicatedReadReplica: API.OperationMethod<
   UpdateDedicatedReadReplicaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c292, 0) as any as S.Schema<UpdateDedicatedReadReplicaRequest>,
-  output: __S(5264, __c329, 0) as any as S.Schema<PostgresReadOnlyReplica>,
+  input: __S(5280, __c330, 0) as any as S.Schema<UpdateDedicatedReadReplicaRequest>,
+  output: __S(5968, __c373, 0) as any as S.Schema<PostgresReadOnlyReplica>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19233,14 +21068,36 @@ export const updateDeployRequestThrottler: API.OperationMethod<
   UpdateDeployRequestThrottlerError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4688, __c293, 0) as any as S.Schema<UpdateDeployRequestThrottlerRequest>,
-  output: __S(818, __c51, 2) as any as S.Schema<ThrottlerConfigurations>,
+  input: __S(5296, __c331, 0) as any as S.Schema<UpdateDeployRequestThrottlerRequest>,
+  output: __S(1138, __c71, 2) as any as S.Schema<ThrottlerConfigurations>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDeployRequestThrottler",
+}));
+
+export type UpdateExternalShardError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Update an external shard for a Neki branch */
+export const updateExternalShard: API.OperationMethod<
+  UpdateExternalShardRequest,
+  NekiExternalShard,
+  UpdateExternalShardError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5313, __c332, 1) as any as S.Schema<UpdateExternalShardRequest>,
+  output: __S(6033, __c377, 1) as any as S.Schema<NekiExternalShard>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateExternalShard",
 }));
 
 export type UpdateInsightsAgentRunFeedbackError =
@@ -19255,8 +21112,8 @@ export const updateInsightsAgentRunFeedback: API.OperationMethod<
   UpdateInsightsAgentRunFeedbackError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c294, 0) as any as S.Schema<UpdateInsightsAgentRunFeedbackRequest>,
-  output: __S(1232, __c77, 0) as any as S.Schema<InsightsAgentRunFeedback2>,
+  input: __S(5328, __c333, 0) as any as S.Schema<UpdateInsightsAgentRunFeedbackRequest>,
+  output: __S(1488, __c93, 0) as any as S.Schema<InsightsAgentRunFeedback2>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19277,8 +21134,8 @@ export const updateInsightsAgentSchedule: API.OperationMethod<
   UpdateInsightsAgentScheduleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4720, __c295, 0) as any as S.Schema<UpdateInsightsAgentScheduleRequest>,
-  output: __S(1264, __c79, 0) as any as S.Schema<InsightsAgentSchedule>,
+  input: __S(5344, __c334, 0) as any as S.Schema<UpdateInsightsAgentScheduleRequest>,
+  output: __S(1520, __c95, 0) as any as S.Schema<InsightsAgentSchedule>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19295,8 +21152,8 @@ export const updateKeyspace: API.OperationMethod<
   UpdateKeyspaceError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4788, __c299, 4) as any as S.Schema<UpdateKeyspaceRequest>,
-  output: __S(5428, __c339, 4) as any as S.Schema<DatabaseBranchKeyspace>,
+  input: __S(5364, __c335, 4) as any as S.Schema<UpdateKeyspaceRequest>,
+  output: __S(6084, __c380, 4) as any as S.Schema<DatabaseBranchKeyspace>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19317,8 +21174,8 @@ export const updateKeyspaceResizeRequest: API.OperationMethod<
   UpdateKeyspaceResizeRequestError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c300, 0) as any as S.Schema<UpdateKeyspaceResizeRequestRequest>,
-  output: __S(1312, __c82, 0) as any as S.Schema<KeyspaceResizeRequest>,
+  input: __S(5376, __c336, 0) as any as S.Schema<UpdateKeyspaceResizeRequestRequest>,
+  output: __S(1648, __c103, 0) as any as S.Schema<KeyspaceResizeRequest>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19339,8 +21196,8 @@ export const updateKeyspaceVschema: API.OperationMethod<
   UpdateKeyspaceVschemaError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4816, __c301, 0) as any as S.Schema<UpdateKeyspaceVschemaRequest>,
-  output: __S(1360, __c85, 0) as any as S.Schema<UpdateKeyspaceVschemaResponse>,
+  input: __S(5392, __c337, 0) as any as S.Schema<UpdateKeyspaceVschemaRequest>,
+  output: __S(1696, __c106, 0) as any as S.Schema<UpdateKeyspaceVschemaResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19361,14 +21218,32 @@ export const updateMaintenanceSchedule: API.OperationMethod<
   UpdateMaintenanceScheduleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c302, 0) as any as S.Schema<UpdateMaintenanceScheduleRequest>,
-  output: __S(448, __c28, 0) as any as S.Schema<BranchMaintenanceSchedule>,
+  input: __S(5440, __c340, 0) as any as S.Schema<UpdateMaintenanceScheduleRequest>,
+  output: __S(768, __c48, 0) as any as S.Schema<BranchMaintenanceSchedule>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateMaintenanceSchedule",
+}));
+
+export type UpdateOidcTrustError = Forbidden | NotFound | UnprocessableEntity | PlanetScaleOpError;
+/** Update an OIDC trust Update an OIDC trust. Provided conditions, accesses, and bulk database accesses replace the existing ones. */
+export const updateOidcTrust: API.OperationMethod<
+  UpdateOidcTrustRequest,
+  OidcTrust,
+  UpdateOidcTrustError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5456, __c341, 0) as any as S.Schema<UpdateOidcTrustRequest>,
+  output: __S(6196, __c387, 4) as any as S.Schema<OidcTrust>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateOidcTrust",
 }));
 
 export type UpdateOrganizationError =
@@ -19383,36 +21258,14 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4848, __c303, 0) as any as S.Schema<UpdateOrganizationRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<Organization>,
+  input: __S(5472, __c342, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<Organization>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateOrganization",
-}));
-
-export type UpdateOrganizationCustomRoleError =
-  | Forbidden
-  | NotFound
-  | UnprocessableEntity
-  | PlanetScaleOpError;
-/** Update a custom organization role */
-export const updateOrganizationCustomRole: API.OperationMethod<
-  UpdateOrganizationCustomRoleRequest,
-  OrganizationCustomRole,
-  UpdateOrganizationCustomRoleError,
-  PlanetScaleOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c304, 0) as any as S.Schema<UpdateOrganizationCustomRoleRequest>,
-  output: __S(5538, __c346, 2) as any as S.Schema<OrganizationCustomRole>,
-  errors: [Forbidden, NotFound, UnprocessableEntity],
-  serviceErrors: PlanetScaleServiceErrors,
-  protocol: PlanetScaleProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateOrganizationCustomRole",
 }));
 
 export type UpdateOrganizationMembershipError =
@@ -19427,14 +21280,36 @@ export const updateOrganizationMembership: API.OperationMethod<
   UpdateOrganizationMembershipError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4880, __c305, 0) as any as S.Schema<UpdateOrganizationMembershipRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<OrganizationMembership>,
+  input: __S(5488, __c343, 0) as any as S.Schema<UpdateOrganizationMembershipRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<OrganizationMembership>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateOrganizationMembership",
+}));
+
+export type UpdateOrganizationSecurityGroupError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | PlanetScaleOpError;
+/** Update a security group Update a registered AWS security group's description */
+export const updateOrganizationSecurityGroup: API.OperationMethod<
+  UpdateOrganizationSecurityGroupRequest,
+  SecurityGroup,
+  UpdateOrganizationSecurityGroupError,
+  PlanetScaleOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5504, __c344, 0) as any as S.Schema<UpdateOrganizationSecurityGroupRequest>,
+  output: __S(6384, __c399, 0) as any as S.Schema<SecurityGroup>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: PlanetScaleServiceErrors,
+  protocol: PlanetScaleProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateOrganizationSecurityGroup",
 }));
 
 export type UpdateOrganizationTeamError =
@@ -19450,8 +21325,8 @@ export const updateOrganizationTeam: API.OperationMethod<
   UpdateOrganizationTeamError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c306, 0) as any as S.Schema<UpdateOrganizationTeamRequest>,
-  output: __S(5651, __c353, 3) as any as S.Schema<OrganizationTeam>,
+  input: __S(5520, __c345, 0) as any as S.Schema<UpdateOrganizationTeamRequest>,
+  output: __S(6435, __c402, 3) as any as S.Schema<OrganizationTeam>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19468,8 +21343,8 @@ export const updatePassword: API.OperationMethod<
   UpdatePasswordError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4912, __c307, 0) as any as S.Schema<UpdatePasswordRequest>,
-  output: __S(1696, __c106, 0) as any as S.Schema<DatabaseBranchPassword>,
+  input: __S(5536, __c346, 0) as any as S.Schema<UpdatePasswordRequest>,
+  output: __S(2080, __c130, 0) as any as S.Schema<DatabaseBranchPassword>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19490,8 +21365,8 @@ export const updatePaymentMethod: API.OperationMethod<
   UpdatePaymentMethodError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c308, 0) as any as S.Schema<UpdatePaymentMethodRequest>,
-  output: __S(1728, __c108, 0) as any as S.Schema<BillingPaymentMethodSetup>,
+  input: __S(5552, __c347, 0) as any as S.Schema<UpdatePaymentMethodRequest>,
+  output: __S(2112, __c132, 0) as any as S.Schema<BillingPaymentMethodSetup>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19508,8 +21383,8 @@ export const updateRole: API.OperationMethod<
   UpdateRoleError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4976, __c311, 0) as any as S.Schema<UpdateRoleRequest>,
-  output: __S(5809, __c363, 1) as any as S.Schema<PostgresRole>,
+  input: __S(5568, __c348, 0) as any as S.Schema<UpdateRoleRequest>,
+  output: __S(6545, __c409, 1) as any as S.Schema<PostgresRole>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19526,8 +21401,8 @@ export const updateRouter: API.OperationMethod<
   UpdateRouterError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c312, 0) as any as S.Schema<UpdateRouterRequest>,
-  output: __S(5856, __c366, 0) as any as S.Schema<NekiRouter>,
+  input: __S(5584, __c349, 0) as any as S.Schema<UpdateRouterRequest>,
+  output: __S(6592, __c412, 0) as any as S.Schema<NekiRouter>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19548,8 +21423,8 @@ export const updateSafeMigrations: API.OperationMethod<
   UpdateSafeMigrationsError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5008, __c313, 0) as any as S.Schema<UpdateSafeMigrationsRequest>,
-  output: __S(4768, __c298, 0) as any as S.Schema<DatabaseBranch>,
+  input: __S(5632, __c352, 0) as any as S.Schema<UpdateSafeMigrationsRequest>,
+  output: __S(5232, __c327, 0) as any as S.Schema<DatabaseBranch>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19570,8 +21445,8 @@ export const updateServiceToken: API.OperationMethod<
   UpdateServiceTokenError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c314, 0) as any as S.Schema<UpdateServiceTokenRequest>,
-  output: __S(5519, __c344, 15) as any as S.Schema<ServiceToken>,
+  input: __S(5648, __c353, 0) as any as S.Schema<UpdateServiceTokenRequest>,
+  output: __S(6175, __c385, 15) as any as S.Schema<ServiceToken>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19588,8 +21463,8 @@ export const updateShard: API.OperationMethod<
   UpdateShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5040, __c315, 0) as any as S.Schema<UpdateShardRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<UpdateShardResponse>,
+  input: __S(5664, __c354, 0) as any as S.Schema<UpdateShardRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<UpdateShardResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19610,8 +21485,8 @@ export const updateShardConfigurationProfile: API.OperationMethod<
   UpdateShardConfigurationProfileError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c316, 0) as any as S.Schema<UpdateShardConfigurationProfileRequest>,
-  output: __S(5936, __c371, 0) as any as S.Schema<NekiShardConfigurationProfile>,
+  input: __S(5680, __c355, 0) as any as S.Schema<UpdateShardConfigurationProfileRequest>,
+  output: __S(6704, __c419, 0) as any as S.Schema<NekiShardConfigurationProfile>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19632,8 +21507,8 @@ export const updateShardConfigurationProfileShard: API.OperationMethod<
   UpdateShardConfigurationProfileShardError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5072, __c317, 0) as any as S.Schema<UpdateShardConfigurationProfileShardRequest>,
-  output: __S(5968, __c373, 0) as any as S.Schema<NekiShard>,
+  input: __S(5696, __c356, 0) as any as S.Schema<UpdateShardConfigurationProfileShardRequest>,
+  output: __S(6736, __c421, 0) as any as S.Schema<NekiShard>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19654,8 +21529,8 @@ export const updateTrafficBudget: API.OperationMethod<
   UpdateTrafficBudgetError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5088, __c318, 0) as any as S.Schema<UpdateTrafficBudgetRequest>,
-  output: __S(6033, __c377, 1) as any as S.Schema<TrafficBudget>,
+  input: __S(5712, __c357, 0) as any as S.Schema<UpdateTrafficBudgetRequest>,
+  output: __S(6817, __c426, 1) as any as S.Schema<TrafficBudget>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19672,8 +21547,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5104, __c319, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(6128, __c383, 0) as any as S.Schema<DatabaseWebhook>,
+  input: __S(5728, __c358, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(6880, __c430, 0) as any as S.Schema<DatabaseWebhook>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19690,8 +21565,8 @@ export const wakeDatabase: API.OperationMethod<
   WakeDatabaseError,
   PlanetScaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c320, 0) as any as S.Schema<WakeDatabaseRequest>,
-  output: __S(6464, __c404, 0) as any as S.Schema<WakeDatabaseResponse>,
+  input: __S(5744, __c359, 0) as any as S.Schema<WakeDatabaseRequest>,
+  output: __S(7312, __c457, 0) as any as S.Schema<WakeDatabaseResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PlanetScaleServiceErrors,
   protocol: PlanetScaleProtocol,
@@ -19702,6 +21577,8 @@ export const wakeDatabase: API.OperationMethod<
 
 // v0 surface parity: the distilled v0 SDK named operation I/O types
 // `<Op>Input` / `<Op>Output`.
+export type AcceptInsightsAgentSuggestionsInput = AcceptInsightsAgentSuggestionsRequest;
+export type AcceptInsightsAgentSuggestionsOutput = AcceptInsightsAgentSuggestionsResponse;
 export type AddOrganizationTeamMemberInput = AddOrganizationTeamMemberRequest;
 export type AddOrganizationTeamMemberOutput = OrganizationTeamMembership;
 export type AddServiceTokenAccessInput = AddServiceTokenAccessRequest;
@@ -19750,6 +21627,8 @@ export type CancelShardConfigurationProfileChangeRequestInput =
   CancelShardConfigurationProfileChangeRequestRequest;
 export type CancelShardConfigurationProfileChangeRequestOutput =
   CancelShardConfigurationProfileChangeRequestResponse;
+export type CancelShardResizeRequestInput = CancelShardResizeRequestRequest;
+export type CancelShardResizeRequestOutput = KeyspaceShardResizeRequest;
 export type CompleteRevertInput = CompleteRevertRequest;
 export type CompleteRevertOutput = DatabaseDeployRequest;
 export type ConfigureOrganizationSsoInput = ConfigureOrganizationSsoRequest;
@@ -19766,6 +21645,8 @@ export type CreateBouncerRestartInput = CreateBouncerRestartRequest;
 export type CreateBouncerRestartOutput = PostgresBouncerRestart;
 export type CreateBranchInput = CreateBranchRequest;
 export type CreateBranchOutput = DatabaseBranch;
+export type CreateBranchAuthOidcPrincipalInput = CreateBranchAuthOidcPrincipalRequest;
+export type CreateBranchAuthOidcPrincipalOutput = PostgresClusterAuth;
 export type CreateBranchConfigChangeRequestInput = CreateBranchConfigChangeRequestRequest;
 export type CreateBranchConfigChangeRequestOutput = BranchConfigChangeRequest;
 export type CreateBranchLogSignatureInput = CreateBranchLogSignatureRequest;
@@ -19780,6 +21661,8 @@ export type CreateDedicatedReadReplicaInput = CreateDedicatedReadReplicaRequest;
 export type CreateDedicatedReadReplicaOutput = PostgresReadOnlyReplica;
 export type CreateDeployRequestInput = CreateDeployRequestRequest;
 export type CreateDeployRequestOutput = DatabaseDeployRequest;
+export type CreateExternalShardInput = CreateExternalShardRequest;
+export type CreateExternalShardOutput = NekiExternalShard;
 export type CreateInsightsAgentRunInput = CreateInsightsAgentRunRequest;
 export type CreateInsightsAgentRunOutput = InsightsAgentRun;
 export type CreateKeyspaceInput = CreateKeyspaceRequest;
@@ -19790,14 +21673,16 @@ export type CreateMoveTablesWorkflowInput = CreateMoveTablesWorkflowRequest;
 export type CreateMoveTablesWorkflowOutput = CreateMoveTablesWorkflowResponse;
 export type CreateOauthTokenInput = CreateOauthTokenRequest;
 export type CreateOauthTokenOutput = ServiceToken;
-export type CreateOrganizationCustomRoleInput = CreateOrganizationCustomRoleRequest;
-export type CreateOrganizationCustomRoleOutput = OrganizationCustomRole;
+export type CreateOidcTrustInput = CreateOidcTrustRequest;
+export type CreateOidcTrustOutput = OidcTrust;
 export type CreateOrganizationDatabaseSubscriptionsInput =
   CreateOrganizationDatabaseSubscriptionsRequest;
 export type CreateOrganizationDatabaseSubscriptionsOutput =
   CreateOrganizationDatabaseSubscriptionsResponse;
 export type CreateOrganizationInvitationInput = CreateOrganizationInvitationRequest;
 export type CreateOrganizationInvitationOutput = OrganizationInvitation;
+export type CreateOrganizationSecurityGroupInput = CreateOrganizationSecurityGroupRequest;
+export type CreateOrganizationSecurityGroupOutput = SecurityGroup;
 export type CreateOrganizationSsoDomainInput = CreateOrganizationSsoDomainRequest;
 export type CreateOrganizationSsoDomainOutput = CreateOrganizationSsoDomainResponse;
 export type CreateOrganizationTeamInput = CreateOrganizationTeamRequest;
@@ -19818,6 +21703,8 @@ export type CreateShardConfigurationProfileInput = CreateShardConfigurationProfi
 export type CreateShardConfigurationProfileOutput = NekiShardConfigurationProfile;
 export type CreateShardConfigurationProfileShardInput = CreateShardConfigurationProfileShardRequest;
 export type CreateShardConfigurationProfileShardOutput = NekiShard;
+export type CreateShardResizeRequestInput = CreateShardResizeRequestRequest;
+export type CreateShardResizeRequestOutput = KeyspaceShardResizeRequest;
 export type CreateSwitchoverInput = CreateSwitchoverRequest;
 export type CreateSwitchoverOutput = PostgresSwitchover;
 export type CreateTrafficBudgetInput = CreateTrafficBudgetRequest;
@@ -19834,6 +21721,8 @@ export type DeleteBouncerInput = DeleteBouncerRequest;
 export type DeleteBouncerOutput = DeleteBouncerResponse;
 export type DeleteBranchInput = DeleteBranchRequest;
 export type DeleteBranchOutput = DeleteBranchResponse;
+export type DeleteBranchAuthOidcPrincipalInput = DeleteBranchAuthOidcPrincipalRequest;
+export type DeleteBranchAuthOidcPrincipalOutput = PostgresClusterAuth;
 export type DeleteDatabaseInput = DeleteDatabaseRequest;
 export type DeleteDatabaseOutput = DeleteDatabaseResponse;
 export type DeleteDatabasePostgresCidrInput = DeleteDatabasePostgresCidrRequest;
@@ -19842,20 +21731,24 @@ export type DeleteDatabaseSubscriptionInput = DeleteDatabaseSubscriptionRequest;
 export type DeleteDatabaseSubscriptionOutput = Subscription;
 export type DeleteDedicatedReadReplicaInput = DeleteDedicatedReadReplicaRequest;
 export type DeleteDedicatedReadReplicaOutput = DeleteDedicatedReadReplicaResponse;
+export type DeleteExternalShardInput = DeleteExternalShardRequest;
+export type DeleteExternalShardOutput = DeleteExternalShardResponse;
 export type DeleteKeyspaceInput = DeleteKeyspaceRequest;
 export type DeleteKeyspaceOutput = DeleteKeyspaceResponse;
 export type DeleteOauthTokenInput = DeleteOauthTokenRequest;
 export type DeleteOauthTokenOutput = DeleteOauthTokenResponse;
+export type DeleteOidcTrustInput = DeleteOidcTrustRequest;
+export type DeleteOidcTrustOutput = DeleteOidcTrustResponse;
 export type DeleteOrganizationBillingPaymentMethodInput =
   DeleteOrganizationBillingPaymentMethodRequest;
 export type DeleteOrganizationBillingPaymentMethodOutput =
   DeleteOrganizationBillingPaymentMethodResponse;
-export type DeleteOrganizationCustomRoleInput = DeleteOrganizationCustomRoleRequest;
-export type DeleteOrganizationCustomRoleOutput = DeleteOrganizationCustomRoleResponse;
 export type DeleteOrganizationDatabaseSubscriptionsInput =
   DeleteOrganizationDatabaseSubscriptionsRequest;
 export type DeleteOrganizationDatabaseSubscriptionsOutput =
   DeleteOrganizationDatabaseSubscriptionsResponse;
+export type DeleteOrganizationSecurityGroupInput = DeleteOrganizationSecurityGroupRequest;
+export type DeleteOrganizationSecurityGroupOutput = DeleteOrganizationSecurityGroupResponse;
 export type DeleteOrganizationSsoDomainInput = DeleteOrganizationSsoDomainRequest;
 export type DeleteOrganizationSsoDomainOutput = DeleteOrganizationSsoDomainResponse;
 export type DeleteOrganizationTeamInput = DeleteOrganizationTeamRequest;
@@ -19911,6 +21804,8 @@ export type DisableOrganizationSsoDirectoryInput = DisableOrganizationSsoDirecto
 export type DisableOrganizationSsoDirectoryOutput = OrganizationSso;
 export type DisableSafeMigrationsInput = DisableSafeMigrationsRequest;
 export type DisableSafeMigrationsOutput = DatabaseBranch;
+export type DismissInsightsAgentSuggestionInput = DismissInsightsAgentSuggestionRequest;
+export type DismissInsightsAgentSuggestionOutput = InsightsAgentSuggestion;
 export type DismissSchemaRecommendationInput = DismissSchemaRecommendationRequest;
 export type DismissSchemaRecommendationOutput = SchemaRecommendation;
 export type DownloadAuthAttemptExportInput = DownloadAuthAttemptExportRequest;
@@ -19919,6 +21814,8 @@ export type DuplicateServiceTokenInput = DuplicateServiceTokenRequest;
 export type DuplicateServiceTokenOutput = ServiceToken;
 export type DuplicateShardConfigurationProfileInput = DuplicateShardConfigurationProfileRequest;
 export type DuplicateShardConfigurationProfileOutput = NekiShardConfigurationProfile;
+export type EnableKeyspacePerShardSizingInput = EnableKeyspacePerShardSizingRequest;
+export type EnableKeyspacePerShardSizingOutput = PaginatedDatabaseBranchKeyspaceShard;
 export type EnableOrganizationSsoInput = EnableOrganizationSsoRequest;
 export type EnableOrganizationSsoOutput = OrganizationSso;
 export type EnableOrganizationSsoDirectoryInput = EnableOrganizationSsoDirectoryRequest;
@@ -19943,6 +21840,10 @@ export type GetBranchInput = GetBranchRequest;
 export type GetBranchOutput = DatabaseBranch;
 export type GetBranchAnomalyInput = GetBranchAnomalyRequest;
 export type GetBranchAnomalyOutput = Anomaly;
+export type GetBranchAuthInput = GetBranchAuthRequest;
+export type GetBranchAuthOutput = PostgresClusterAuth;
+export type GetBranchAuthOidcPrincipalInput = GetBranchAuthOidcPrincipalRequest;
+export type GetBranchAuthOidcPrincipalOutput = PostgresClusterOidcPrincipal;
 export type GetBranchChangeRequestInput = GetBranchChangeRequestRequest;
 export type GetBranchChangeRequestOutput = PostgresClusterResizeRequest;
 export type GetBranchConfigChangeRequestInput = GetBranchConfigChangeRequestRequest;
@@ -19995,6 +21896,8 @@ export type GetDeployRequestInput = GetDeployRequestRequest;
 export type GetDeployRequestOutput = DatabaseDeployRequest;
 export type GetDeployRequestThrottlerInput = GetDeployRequestThrottlerRequest;
 export type GetDeployRequestThrottlerOutput = ThrottlerConfigurations;
+export type GetExternalShardInput = GetExternalShardRequest;
+export type GetExternalShardOutput = NekiExternalShard;
 export type GetInsightsAgentRunInput = GetInsightsAgentRunRequest;
 export type GetInsightsAgentRunOutput = InsightsAgentRun;
 export type GetInsightsAgentRunFeedbackInput = GetInsightsAgentRunFeedbackRequest;
@@ -20031,12 +21934,16 @@ export type GetOauthApplicationInput = GetOauthApplicationRequest;
 export type GetOauthApplicationOutput = OauthApplication;
 export type GetOauthTokenInput = GetOauthTokenRequest;
 export type GetOauthTokenOutput = ServiceToken;
+export type GetOidcTrustInput = GetOidcTrustRequest;
+export type GetOidcTrustOutput = OidcTrust;
 export type GetOrganizationInput = GetOrganizationRequest;
 export type GetOrganizationOutput = Organization;
 export type GetOrganizationBillingPaymentMethodInput = GetOrganizationBillingPaymentMethodRequest;
 export type GetOrganizationBillingPaymentMethodOutput = BillingPaymentMethod;
 export type GetOrganizationMembershipInput = GetOrganizationMembershipRequest;
 export type GetOrganizationMembershipOutput = OrganizationMembership;
+export type GetOrganizationSecurityGroupInput = GetOrganizationSecurityGroupRequest;
+export type GetOrganizationSecurityGroupOutput = SecurityGroup;
 export type GetOrganizationSsoInput = GetOrganizationSsoRequest;
 export type GetOrganizationSsoOutput = OrganizationSso;
 export type GetOrganizationSsoDomainInput = GetOrganizationSsoDomainRequest;
@@ -20077,6 +21984,8 @@ export type GetShardConfigurationProfileChangeRequestOutput =
   GetShardConfigurationProfileChangeRequestResponse;
 export type GetShardConfigurationProfileShardInput = GetShardConfigurationProfileShardRequest;
 export type GetShardConfigurationProfileShardOutput = NekiShard;
+export type GetShardResizeRequestInput = GetShardResizeRequestRequest;
+export type GetShardResizeRequestOutput = KeyspaceShardResizeRequest;
 export type GetSwitchoverInput = GetSwitchoverRequest;
 export type GetSwitchoverOutput = PostgresSwitchover;
 export type GetTabletMetricsInput = GetTabletMetricsRequest;
@@ -20111,6 +22020,8 @@ export type ListBouncersInput = ListBouncersRequest;
 export type ListBouncersOutput = PaginatedPostgresBouncer;
 export type ListBranchAnomaliesInput = ListBranchAnomaliesRequest;
 export type ListBranchAnomaliesOutput = PaginatedAnomaly;
+export type ListBranchAuthOidcPrincipalsInput = ListBranchAuthOidcPrincipalsRequest;
+export type ListBranchAuthOidcPrincipalsOutput = PaginatedPostgresClusterOidcPrincipal;
 export type ListBranchBouncerResizeRequestsInput = ListBranchBouncerResizeRequestsRequest;
 export type ListBranchBouncerResizeRequestsOutput = PaginatedPostgresBouncerResizeRequest;
 export type ListBranchChangeRequestsInput = ListBranchChangeRequestsRequest;
@@ -20161,12 +22072,16 @@ export type ListEventsInput = ListEventsRequest;
 export type ListEventsOutput = PaginatedDatabaseEvent;
 export type ListExtensionsInput = ListExtensionsRequest;
 export type ListExtensionsOutput = ListExtensionsResponse;
+export type ListExternalShardsInput = ListExternalShardsRequest;
+export type ListExternalShardsOutput = PaginatedNekiExternalShard;
 export type ListGeneratedQueryPatternsReportsInput = ListGeneratedQueryPatternsReportsRequest;
 export type ListGeneratedQueryPatternsReportsOutput = PaginatedQueryPatternsDownload;
 export type ListInsightsAgentRunsInput = ListInsightsAgentRunsRequest;
 export type ListInsightsAgentRunsOutput = PaginatedInsightsAgentRun;
 export type ListInsightsAgentSchedulesInput = ListInsightsAgentSchedulesRequest;
 export type ListInsightsAgentSchedulesOutput = ListInsightsAgentSchedulesResponse;
+export type ListInsightsAgentSuggestionsInput = ListInsightsAgentSuggestionsRequest;
+export type ListInsightsAgentSuggestionsOutput = ListInsightsAgentSuggestionsResponse;
 export type ListInvoicesInput = ListInvoicesRequest;
 export type ListInvoicesOutput = PaginatedInvoice;
 export type ListKeyspaceApprovalRequestsInput = ListKeyspaceApprovalRequestsRequest;
@@ -20177,6 +22092,8 @@ export type ListKeyspaceResizeRequestsInput = ListKeyspaceResizeRequestsRequest;
 export type ListKeyspaceResizeRequestsOutput = PaginatedKeyspaceResizeRequest;
 export type ListKeyspacesInput = ListKeyspacesRequest;
 export type ListKeyspacesOutput = PaginatedDatabaseBranchKeyspace;
+export type ListKeyspaceShardsInput = ListKeyspaceShardsRequest;
+export type ListKeyspaceShardsOutput = PaginatedDatabaseBranchKeyspaceShard;
 export type ListMaintenanceEventsInput = ListMaintenanceEventsRequest;
 export type ListMaintenanceEventsOutput = PaginatedPostgresBranchMaintenanceEvent;
 export type ListMaintenanceSchedulesInput = ListMaintenanceSchedulesRequest;
@@ -20191,6 +22108,10 @@ export type ListOauthApplicationsInput = ListOauthApplicationsRequest;
 export type ListOauthApplicationsOutput = PaginatedOauthApplication;
 export type ListOauthTokensInput = ListOauthTokensRequest;
 export type ListOauthTokensOutput = PaginatedServiceToken;
+export type ListOidcTrustProvidersInput = ListOidcTrustProvidersRequest;
+export type ListOidcTrustProvidersOutput = PaginatedOidcTrustProvider;
+export type ListOidcTrustsInput = ListOidcTrustsRequest;
+export type ListOidcTrustsOutput = PaginatedOidcTrust;
 export type ListOrganizationApprovalRequestsInput = ListOrganizationApprovalRequestsRequest;
 export type ListOrganizationApprovalRequestsOutput = PaginatedApprovalRequest;
 export type ListOrganizationCustomRolesInput = ListOrganizationCustomRolesRequest;
@@ -20203,6 +22124,8 @@ export type ListOrganizationPostgresVersionsInput = ListOrganizationPostgresVers
 export type ListOrganizationPostgresVersionsOutput = ListOrganizationPostgresVersionsResponse;
 export type ListOrganizationsInput = ListOrganizationsRequest;
 export type ListOrganizationsOutput = PaginatedOrganization;
+export type ListOrganizationSecurityGroupsInput = ListOrganizationSecurityGroupsRequest;
+export type ListOrganizationSecurityGroupsOutput = PaginatedSecurityGroup;
 export type ListOrganizationSsoChangesInput = ListOrganizationSsoChangesRequest;
 export type ListOrganizationSsoChangesOutput = PaginatedSsoChange;
 export type ListOrganizationSsoDomainsInput = ListOrganizationSsoDomainsRequest;
@@ -20257,6 +22180,8 @@ export type ListShardConfigurationProfilesInput = ListShardConfigurationProfiles
 export type ListShardConfigurationProfilesOutput = ListShardConfigurationProfilesResponse;
 export type ListShardConfigurationProfileShardsInput = ListShardConfigurationProfileShardsRequest;
 export type ListShardConfigurationProfileShardsOutput = PaginatedNekiShard;
+export type ListShardResizeRequestsInput = ListShardResizeRequestsRequest;
+export type ListShardResizeRequestsOutput = PaginatedKeyspaceShardResizeRequest;
 export type ListShardsInput = ListShardsRequest;
 export type ListShardsOutput = PaginatedNekiShard;
 export type ListSwitchoversInput = ListSwitchoversRequest;
@@ -20339,6 +22264,8 @@ export type UpdateBouncerResizeRequestInput = UpdateBouncerResizeRequestRequest;
 export type UpdateBouncerResizeRequestOutput = PostgresBouncerResizeRequest;
 export type UpdateBranchInput = UpdateBranchRequest;
 export type UpdateBranchOutput = DatabaseBranch;
+export type UpdateBranchAuthInput = UpdateBranchAuthRequest;
+export type UpdateBranchAuthOutput = PostgresClusterAuth;
 export type UpdateBranchChangeRequestInput = UpdateBranchChangeRequestRequest;
 export type UpdateBranchChangeRequestOutput = PostgresClusterResizeRequest;
 export type UpdateBranchClusterConfigInput = UpdateBranchClusterConfigRequest;
@@ -20359,6 +22286,8 @@ export type UpdateDedicatedReadReplicaInput = UpdateDedicatedReadReplicaRequest;
 export type UpdateDedicatedReadReplicaOutput = PostgresReadOnlyReplica;
 export type UpdateDeployRequestThrottlerInput = UpdateDeployRequestThrottlerRequest;
 export type UpdateDeployRequestThrottlerOutput = ThrottlerConfigurations;
+export type UpdateExternalShardInput = UpdateExternalShardRequest;
+export type UpdateExternalShardOutput = NekiExternalShard;
 export type UpdateInsightsAgentRunFeedbackInput = UpdateInsightsAgentRunFeedbackRequest;
 export type UpdateInsightsAgentRunFeedbackOutput = InsightsAgentRunFeedback2;
 export type UpdateInsightsAgentScheduleInput = UpdateInsightsAgentScheduleRequest;
@@ -20371,12 +22300,14 @@ export type UpdateKeyspaceVschemaInput = UpdateKeyspaceVschemaRequest;
 export type UpdateKeyspaceVschemaOutput = UpdateKeyspaceVschemaResponse;
 export type UpdateMaintenanceScheduleInput = UpdateMaintenanceScheduleRequest;
 export type UpdateMaintenanceScheduleOutput = BranchMaintenanceSchedule;
+export type UpdateOidcTrustInput = UpdateOidcTrustRequest;
+export type UpdateOidcTrustOutput = OidcTrust;
 export type UpdateOrganizationInput = UpdateOrganizationRequest;
 export type UpdateOrganizationOutput = Organization;
-export type UpdateOrganizationCustomRoleInput = UpdateOrganizationCustomRoleRequest;
-export type UpdateOrganizationCustomRoleOutput = OrganizationCustomRole;
 export type UpdateOrganizationMembershipInput = UpdateOrganizationMembershipRequest;
 export type UpdateOrganizationMembershipOutput = OrganizationMembership;
+export type UpdateOrganizationSecurityGroupInput = UpdateOrganizationSecurityGroupRequest;
+export type UpdateOrganizationSecurityGroupOutput = SecurityGroup;
 export type UpdateOrganizationTeamInput = UpdateOrganizationTeamRequest;
 export type UpdateOrganizationTeamOutput = OrganizationTeam;
 export type UpdatePasswordInput = UpdatePasswordRequest;
@@ -20413,17 +22344,232 @@ function __c0(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
+          bouncer: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/resizes",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/bouncers/{bouncer}/resizes",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CancelBranchChangeRequestRequest" });
+      ).annotate({ identifier: "CancelBouncerResizeRequestRequest" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+          state: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeployCloseRequestRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/complete-deploy",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeployCompleteErroredRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/apply-deploy",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeployCompleteGatedRequestRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/force-cutover",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeployForceCutoverRequestRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+          instant_ddl: S.optional(S.Boolean),
+          strategy: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/deploy",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeployQueueRequestRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+          state: S.optional(S.String),
+          body: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/reviews",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeployReviewRequestRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          body: S.String,
+          html_body: S.String,
+          state: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+          actor: __S(6240, __c390, 0),
+        }),
+      ).annotate({ identifier: "DeployRequestReview" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          dedicated_read_replica: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}/detachment",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DetachDedicatedReadReplicaRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/organizations/{organization}/sso", code: 200 })),
+      ).annotate({ identifier: "DisableOrganizationSsoRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          enabled: S.Boolean,
+          configured: S.Boolean,
+          directory: S.Boolean,
+          has_verified_domain: S.Boolean,
+          domains: __S(192, __c12, 0),
+          domain_verification_url: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "OrganizationSso" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          domain: S.String,
+          state: S.String,
+          verified_at: S.NullOr(S.String),
+          failure_reason: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "OrganizationSsoDomainsItem" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(176, __c11, 0));
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/sso/directory",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DisableOrganizationSsoDirectoryRequest" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20441,7 +22587,45 @@ function __c1(j: number): any {
       ).annotate({ identifier: "DisableSafeMigrationsRequest" });
   }
 }
-function __c2(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/changes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelBranchChangeRequestRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/suggestions/{id}/dismiss",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DismissInsightsAgentSuggestionRequest" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20460,7 +22644,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DismissSchemaRecommendationRequest" });
   }
 }
-function __c3(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20486,13 +22670,13 @@ function __c3(j: number): any {
           updated_at: S.String,
           applied_at: S.NullOr(S.String),
           dismissed_at: S.NullOr(S.String),
-          closed_by_deploy_request: S.NullOr(__S(48, __c3, 0)),
-          dismissed_by: S.NullOr(__S(5328, __c333, 0)),
+          closed_by_deploy_request: S.NullOr(__S(288, __c18, 0)),
+          dismissed_by: S.NullOr(__S(6240, __c390, 0)),
         }),
       ).annotate({ identifier: "SchemaRecommendation" });
   }
 }
-function __c4(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20509,7 +22693,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DownloadAuthAttemptExportRequest" });
   }
 }
-function __c5(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20528,7 +22712,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DuplicateServiceTokenRequest" });
   }
 }
-function __c6(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20548,7 +22732,61 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DuplicateShardConfigurationProfileRequest" });
   }
 }
-function __c7(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shards",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EnableKeyspacePerShardSizingRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          key_range: S.String,
+          override_cluster_size: S.NullOr(S.String),
+          effective_cluster_size: S.String,
+          effective_cluster_display_name: S.String,
+          has_override: S.Boolean,
+          active_resize: S.Boolean,
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "PaginatedDatabaseBranchKeyspaceShardDataItem" });
+    case 1:
+      return S.Array(__S(368, __c23, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          current_page: S.Number,
+          per_page: S.Number,
+          next_page: S.NullOr(S.Number),
+          next_page_url: S.NullOr(S.String),
+          prev_page: S.NullOr(S.Number),
+          prev_page_url: S.NullOr(S.String),
+          data: __S(369, __c23, 1),
+        }),
+      ).annotate({ identifier: "PaginatedDatabaseBranchKeyspaceShard" });
+  }
+}
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20558,7 +22796,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "EnableOrganizationSsoRequest" });
   }
 }
-function __c8(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20570,7 +22808,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "EnableOrganizationSsoDirectoryRequest" });
   }
 }
-function __c9(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20588,7 +22826,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "EnableSafeMigrationsRequest" });
   }
 }
-function __c10(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20606,13 +22844,13 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetAdminRequest" });
   }
 }
-function __c11(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          sku: __S(4320, __c270, 0),
+          sku: __S(4768, __c298, 0),
           admin_size: S.String,
           state: S.String,
           created_at: S.String,
@@ -20621,26 +22859,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "NekiAdmin" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/admin/change-requests/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAdminChangeRequestRequest" });
-  }
-}
-function __c13(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20659,7 +22878,26 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CancelBranchConfigChangeRequestRequest" });
   }
 }
-function __c14(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/admin/change-requests/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetAdminChangeRequestRequest" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20676,7 +22914,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetAuthAttemptExportStatusRequest" });
   }
 }
-function __c15(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20695,7 +22933,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetBackupRequest" });
   }
 }
-function __c16(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20713,7 +22951,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetBackupPolicyRequest" });
   }
 }
-function __c17(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20732,7 +22970,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetBouncerRequest" });
   }
 }
-function __c18(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20752,7 +22990,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetBouncerRestartRequest" });
   }
 }
-function __c19(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20770,7 +23008,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetBranchRequest" });
   }
 }
-function __c20(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20789,7 +23027,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetBranchAnomalyRequest" });
   }
 }
-function __c21(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20804,7 +23042,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "AnomalyCorrelationsItem" });
     case 1:
-      return S.Array(__S(336, __c21, 0));
+      return S.Array(__S(608, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -20816,12 +23054,30 @@ function __c21(j: number): any {
           duration: S.Number,
           metrics_start: S.String,
           metrics_end: S.String,
-          correlations: S.optional(S.NullOr(__S(337, __c21, 1))),
+          correlations: S.optional(S.NullOr(__S(609, __c38, 1))),
         }),
       ).annotate({ identifier: "Anomaly" });
   }
 }
-function __c22(j: number): any {
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/auth",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBranchAuthRequest" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20833,94 +23089,29 @@ function __c22(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/changes/{id}",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/auth/oidc-principals/{id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetBranchChangeRequestRequest" });
+      ).annotate({ identifier: "GetBranchAuthOidcPrincipalRequest" });
   }
 }
-function __c23(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          state: S.String,
-          started_at: S.NullOr(S.String),
-          completed_at: S.NullOr(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-          actor: __S(5328, __c333, 0),
-          cluster_name: S.String,
-          cluster_display_name: S.String,
-          cluster_metal: S.Boolean,
-          replicas: S.Number,
-          version: S.String,
-          parameters: __S(6080, __c380, 0),
-          previous_cluster_name: S.String,
-          previous_cluster_display_name: S.String,
-          previous_cluster_metal: S.Boolean,
-          previous_replicas: S.Number,
-          previous_version: S.String,
-          previous_parameters: __S(6080, __c380, 0),
-          minimum_storage_bytes: S.Number,
-          maximum_storage_bytes: S.Number,
-          storage_autoscaling: S.Boolean,
-          storage_shrinking: S.Boolean,
-          storage_type: S.String,
-          storage_iops: S.Number,
-          storage_throughput_mibs: S.Number,
-          previous_minimum_storage_bytes: S.Number,
-          previous_maximum_storage_bytes: S.Number,
-          previous_storage_autoscaling: S.Boolean,
-          previous_storage_shrinking: S.Boolean,
-          previous_storage_type: S.String,
-          previous_storage_iops: S.Number,
-          previous_storage_throughput_mibs: S.Number,
-          confirm_shrink: S.Boolean,
+          principal: S.String,
+          role_id: S.String,
+          role_name: S.String,
+          role_username: S.NullOr(S.String),
+          role_base_username: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "PostgresClusterResizeRequest" });
+      ).annotate({ identifier: "PostgresClusterOidcPrincipal" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/config-changes/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetBranchConfigChangeRequestRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/metrics/keyspace-tables",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetBranchKeyspaceTableMetricsRequest" });
-  }
-}
-function __c26(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20939,7 +23130,108 @@ function __c26(j: number): any {
       ).annotate({ identifier: "CancelChangeRequestRequest" });
   }
 }
-function __c27(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/changes/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBranchChangeRequestRequest" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          state: S.String,
+          started_at: S.NullOr(S.String),
+          completed_at: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+          actor: __S(6240, __c390, 0),
+          cluster_name: S.String,
+          cluster_display_name: S.String,
+          cluster_metal: S.Boolean,
+          replicas: S.Number,
+          version: S.String,
+          parameters: __S(6944, __c434, 0),
+          previous_cluster_name: S.String,
+          previous_cluster_display_name: S.String,
+          previous_cluster_metal: S.Boolean,
+          previous_replicas: S.Number,
+          previous_version: S.String,
+          previous_parameters: __S(6944, __c434, 0),
+          minimum_storage_bytes: S.Number,
+          maximum_storage_bytes: S.Number,
+          storage_autoscaling: S.Boolean,
+          storage_shrinking: S.Boolean,
+          storage_type: S.String,
+          storage_iops: S.Number,
+          storage_throughput_mibs: S.Number,
+          previous_minimum_storage_bytes: S.Number,
+          previous_maximum_storage_bytes: S.Number,
+          previous_storage_autoscaling: S.Boolean,
+          previous_storage_shrinking: S.Boolean,
+          previous_storage_type: S.String,
+          previous_storage_iops: S.Number,
+          previous_storage_throughput_mibs: S.Number,
+          confirm_shrink: S.Boolean,
+          auth_method: S.String,
+          previous_auth_method: S.String,
+        }),
+      ).annotate({ identifier: "PostgresClusterResizeRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/config-changes/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBranchConfigChangeRequestRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/metrics/keyspace-tables",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetBranchKeyspaceTableMetricsRequest" });
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20957,7 +23249,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetBranchMaintenanceWindowRequest" });
   }
 }
-function __c28(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20986,7 +23278,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "BranchMaintenanceSchedule" });
   }
 }
-function __c29(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20994,7 +23286,7 @@ function __c29(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          metrics: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
+          metrics: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
           period: S.optional(S.String.pipe(T.Query())),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
@@ -21007,8 +23299,8 @@ function __c29(j: number): any {
           role: S.optional(S.String.pipe(T.Query())),
           container: S.optional(S.String.pipe(T.Query())),
           pod: S.optional(S.String.pipe(T.Query())),
-          pods: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
-          query_ids: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          pods: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
+          query_ids: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           budget_id: S.optional(S.String.pipe(T.Query())),
           rule_id: S.optional(S.String.pipe(T.Query())),
@@ -21023,24 +23315,24 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetBranchMetricsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
     case 1:
-      return S.Array(__S(480, __c30, 0));
+      return S.Array(__S(800, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           metric: S.String,
           label: S.String,
-          labels: __S(6080, __c380, 0),
-          points: __S(481, __c30, 1),
+          labels: __S(6944, __c434, 0),
+          points: __S(801, __c50, 1),
         }),
       ).annotate({ identifier: "MetricSeriesSeriesItem" });
     case 3:
-      return S.Array(__S(482, __c30, 2));
+      return S.Array(__S(802, __c50, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -21048,12 +23340,12 @@ function __c30(j: number): any {
           start_date: S.String,
           end_date: S.String,
           interval: S.Number,
-          series: __S(483, __c30, 3),
+          series: __S(803, __c50, 3),
         }),
       ).annotate({ identifier: "MetricSeries" });
   }
 }
-function __c31(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21072,19 +23364,19 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetBranchQueryRequest" });
   }
 }
-function __c32(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          password: __S(6080, __c380, 0),
-          tags: __S(944, __c59, 0),
+          password: __S(6944, __c434, 0),
+          tags: __S(1216, __c76, 0),
           fingerprint: S.String,
           started_at: S.NullOr(S.String),
           statement_type: S.String,
           keyspace: S.String,
-          tables: __S(5696, __c356, 0),
+          tables: __S(5904, __c369, 0),
           username: S.String,
           remote_address: S.String,
           shard_queries: S.Number,
@@ -21106,7 +23398,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "Query" });
   }
 }
-function __c33(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21130,10 +23422,10 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetBranchQueryErrorRequest" });
   }
 }
-function __c34(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(512, __c32, 0));
+      return S.Array(__S(832, __c52, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -21144,12 +23436,12 @@ function __c34(j: number): any {
           next_page_url: S.optional(S.NullOr(S.String)),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.optional(S.NullOr(S.String)),
-          data: __S(544, __c34, 0),
+          data: __S(864, __c54, 0),
         }),
       ).annotate({ identifier: "PaginatedQuery" });
   }
 }
-function __c35(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21157,8 +23449,8 @@ function __c35(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          metrics: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
-          query_ids: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          metrics: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
+          query_ids: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
           fingerprint: S.optional(S.String.pipe(T.Query())),
           keyspace: S.optional(S.String.pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
@@ -21183,7 +23475,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetBranchQueryMetricsRequest" });
   }
 }
-function __c36(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21210,7 +23502,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetBranchQueryTagRequest" });
   }
 }
-function __c37(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21221,7 +23513,7 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "QueryTagValuesItem" });
     case 1:
-      return S.Array(__S(592, __c37, 0));
+      return S.Array(__S(912, __c57, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21229,12 +23521,12 @@ function __c37(j: number): any {
           name: S.String,
           source: S.String,
           query_count: S.Number,
-          values: __S(593, __c37, 1),
+          values: __S(913, __c57, 1),
         }),
       ).annotate({ identifier: "QueryTag" });
   }
 }
-function __c38(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21253,7 +23545,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetBranchResizeRequestRequest" });
   }
 }
-function __c39(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21278,12 +23570,30 @@ function __c39(j: number): any {
           vtgate_display_name: S.String,
           previous_vtgate_name: S.String,
           previous_vtgate_display_name: S.String,
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
         }),
       ).annotate({ identifier: "MysqlClusterResizeRequest" });
   }
 }
-function __c40(j: number): any {
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/approval-requests/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelDatabaseApprovalRequestRequest" });
+  }
+}
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21310,16 +23620,16 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "GetBranchSchemaResponseDataItem" });
     case 2:
-      return S.Array(__S(641, __c40, 1));
+      return S.Array(__S(977, __c61, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(642, __c40, 2),
+          data: __S(978, __c61, 2),
         }),
       ).annotate({ identifier: "GetBranchSchemaResponse" });
   }
 }
-function __c41(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21337,7 +23647,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetBranchTableMetricsRequest" });
   }
 }
-function __c42(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21345,8 +23655,8 @@ function __c42(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          metrics: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
-          tag_sets: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          metrics: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
+          tag_sets: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
           period: S.optional(S.String.pipe(T.Query())),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
@@ -21365,25 +23675,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetBranchTagMetricsRequest" });
   }
 }
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/approval-requests/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelDatabaseApprovalRequestRequest" });
-  }
-}
-function __c44(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21402,7 +23694,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetChangeRequestRequest" });
   }
 }
-function __c45(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21415,16 +23707,16 @@ function __c45(j: number): any {
           completed_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
           target_id: S.NullOr(S.String),
           target_type: S.String,
           target_name: S.String,
           admin_size: S.optional(S.NullOr(S.String)),
           admin_size_display_name: S.optional(S.NullOr(S.String)),
-          parameters: S.optional(S.NullOr(__S(6080, __c380, 0))),
+          parameters: S.optional(S.NullOr(__S(6944, __c434, 0))),
           previous_admin_size: S.optional(S.NullOr(S.String)),
           previous_admin_size_display_name: S.optional(S.NullOr(S.String)),
-          previous_parameters: S.optional(S.NullOr(__S(6080, __c380, 0))),
+          previous_parameters: S.optional(S.NullOr(__S(6944, __c434, 0))),
           replicas: S.optional(S.NullOr(S.Number)),
           previous_replicas: S.optional(S.NullOr(S.Number)),
           cluster_name: S.optional(S.NullOr(S.String)),
@@ -21450,28 +23742,28 @@ function __c45(j: number): any {
           cluster_rank: S.optional(S.NullOr(S.Number)),
           shards: S.optional(S.NullOr(S.Number)),
           postgres_image_version: S.optional(S.NullOr(S.String)),
-          storage: S.optional(S.NullOr(__S(5920, __c370, 0))),
+          storage: S.optional(S.NullOr(__S(6688, __c418, 0))),
           previous_cluster_size: S.optional(S.NullOr(S.String)),
           previous_metal: S.optional(S.NullOr(S.Boolean)),
           previous_cluster_rank: S.optional(S.NullOr(S.Number)),
           previous_shards: S.optional(S.NullOr(S.Number)),
           previous_postgres_image_version: S.optional(S.NullOr(S.String)),
-          previous_storage: S.optional(S.NullOr(__S(5920, __c370, 0))),
+          previous_storage: S.optional(S.NullOr(__S(6688, __c418, 0))),
           bouncer_size: S.optional(S.NullOr(S.String)),
           bouncer_size_display_name: S.optional(S.NullOr(S.String)),
           bouncer_rank: S.optional(S.NullOr(S.Number)),
-          replicas_per_zone: S.optional(S.NullOr(__S(4337, __c271, 1))),
+          replicas_per_zone: S.optional(S.NullOr(__S(4785, __c299, 1))),
           target: S.optional(S.NullOr(S.String)),
           previous_bouncer_size: S.optional(S.NullOr(S.String)),
           previous_bouncer_size_display_name: S.optional(S.NullOr(S.String)),
           previous_bouncer_rank: S.optional(S.NullOr(S.Number)),
-          previous_replicas_per_zone: S.optional(S.NullOr(__S(4337, __c271, 1))),
+          previous_replicas_per_zone: S.optional(S.NullOr(__S(4785, __c299, 1))),
           previous_target: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ChangeRequest" });
   }
 }
-function __c46(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21479,7 +23771,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetCurrentUserRequest" });
   }
 }
-function __c47(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21492,7 +23784,7 @@ function __c47(j: number): any {
           created_at: S.String,
           updated_at: S.String,
           two_factor_auth_configured: S.Boolean,
-          default_organization: S.optional(S.NullOr(__S(5344, __c334, 0))),
+          default_organization: S.optional(S.NullOr(__S(6256, __c391, 0))),
           sso: S.optional(S.NullOr(S.Boolean)),
           managed: S.optional(S.NullOr(S.Boolean)),
           directory_managed: S.optional(S.NullOr(S.Boolean)),
@@ -21501,7 +23793,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c48(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21518,7 +23810,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetDatabaseRequest" });
   }
 }
-function __c49(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21536,7 +23828,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetDatabasePostgresCidrRequest" });
   }
 }
-function __c50(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21553,7 +23845,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetDatabaseThrottlerRequest" });
   }
 }
-function __c51(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21563,18 +23855,18 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "ThrottlerConfigurationsConfigurationsItem" });
     case 1:
-      return S.Array(__S(816, __c51, 0));
+      return S.Array(__S(1136, __c71, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keyspaces: __S(5696, __c356, 0),
-          configurable: __S(5344, __c334, 0),
-          configurations: __S(817, __c51, 1),
+          keyspaces: __S(5904, __c369, 0),
+          configurable: __S(6256, __c391, 0),
+          configurations: __S(1137, __c71, 1),
         }),
       ).annotate({ identifier: "ThrottlerConfigurations" });
   }
 }
-function __c52(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21592,18 +23884,18 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetDataTopologyRequest" });
   }
 }
-function __c53(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data_topology: __S(6080, __c380, 0),
+          data_topology: __S(6944, __c434, 0),
           synced_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "NekiDataTopology" });
   }
 }
-function __c54(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21622,61 +23914,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetDedicatedReadReplicaRequest" });
   }
 }
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/default",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDefaultRoleRequest" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/default-configuration-profile",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDefaultShardConfigurationProfileRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/deployment",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDeploymentRequest" });
-  }
-}
-function __c58(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21694,13 +23932,13 @@ function __c58(j: number): any {
       ).annotate({ identifier: "CancelDeployRequestRequest" });
   }
 }
-function __c59(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6080, __c380, 0));
+      return S.Array(__S(6944, __c434, 0));
   }
 }
-function __c60(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21722,17 +23960,17 @@ function __c60(j: number): any {
           table_locked: S.Boolean,
           table_recently_used: S.Boolean,
           table_recently_used_at: S.NullOr(S.String),
-          removed_foreign_key_names: S.NullOr(__S(5696, __c356, 0)),
+          removed_foreign_key_names: S.NullOr(__S(5904, __c369, 0)),
           deploy_errors: S.NullOr(S.String),
           lock_failure_phase: S.NullOr(S.String),
           locked_table: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DatabaseDeployRequestDeploymentDeployOperationsItem" });
     case 1:
-      return S.Array(__S(960, __c60, 0));
+      return S.Array(__S(1232, __c77, 0));
   }
 }
-function __c61(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21747,7 +23985,7 @@ function __c61(j: number): any {
         identifier: "DatabaseDeployRequestDeploymentDeployOperationSummariesItemDeployErrorsItem",
       });
     case 1:
-      return S.Array(__S(976, __c61, 0));
+      return S.Array(__S(1248, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21761,13 +23999,13 @@ function __c61(j: number): any {
         identifier: "DatabaseDeployRequestDeploymentDeployOperationSummariesItemOperationsItem",
       });
     case 3:
-      return S.Array(__S(978, __c61, 2));
+      return S.Array(__S(1250, __c78, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           created_at: S.String,
-          deploy_errors: __S(977, __c61, 1),
+          deploy_errors: __S(1249, __c78, 1),
           ddl_statement: S.String,
           eta_seconds: S.NullOr(S.Number),
           keyspace_name: S.String,
@@ -21778,17 +24016,17 @@ function __c61(j: number): any {
           table_name: S.String,
           table_recently_used_at: S.NullOr(S.String),
           throttled_at: S.NullOr(S.String),
-          removed_foreign_key_names: __S(5696, __c356, 0),
+          removed_foreign_key_names: __S(5904, __c369, 0),
           shard_count: S.Number,
-          shard_names: __S(5696, __c356, 0),
+          shard_names: __S(5904, __c369, 0),
           can_drop_data: S.Boolean,
           table_recently_used: S.Boolean,
           sharded: S.Boolean,
-          operations: __S(979, __c61, 3),
+          operations: __S(1251, __c78, 3),
         }),
       ).annotate({ identifier: "DatabaseDeployRequestDeploymentDeployOperationSummariesItem" });
     case 5:
-      return S.Array(__S(980, __c61, 4));
+      return S.Array(__S(1252, __c78, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -21813,17 +24051,17 @@ function __c61(j: number): any {
           into_branch: S.String,
           deploy_request_number: S.Number,
           deployable: S.Boolean,
-          preceding_deployments: __S(944, __c59, 0),
-          deploy_operations: __S(961, __c60, 1),
-          deploy_operation_summaries: __S(981, __c61, 5),
-          lint_errors: __S(944, __c59, 0),
-          sequential_diff_dependencies: __S(944, __c59, 0),
-          lookup_vindex_operations: __S(944, __c59, 0),
-          throttler_configurations: S.optional(S.NullOr(__S(6080, __c380, 0))),
-          deployment_revert_request: S.NullOr(__S(6080, __c380, 0)),
-          actor: S.optional(S.NullOr(__S(5328, __c333, 0))),
-          cutover_actor: S.optional(S.NullOr(__S(5328, __c333, 0))),
-          cancelled_actor: S.optional(S.NullOr(__S(5328, __c333, 0))),
+          preceding_deployments: __S(1216, __c76, 0),
+          deploy_operations: __S(1233, __c77, 1),
+          deploy_operation_summaries: __S(1253, __c78, 5),
+          lint_errors: __S(1216, __c76, 0),
+          sequential_diff_dependencies: __S(1216, __c76, 0),
+          lookup_vindex_operations: __S(1216, __c76, 0),
+          throttler_configurations: S.optional(S.NullOr(__S(6944, __c434, 0))),
+          deployment_revert_request: S.NullOr(__S(6944, __c434, 0)),
+          actor: S.optional(S.NullOr(__S(6240, __c390, 0))),
+          cutover_actor: S.optional(S.NullOr(__S(6240, __c390, 0))),
+          cancelled_actor: S.optional(S.NullOr(__S(6240, __c390, 0))),
           schema_last_updated_at: S.NullOr(S.String),
           table_locked: S.Boolean,
           locked_table_name: S.optional(S.NullOr(S.String)),
@@ -21835,19 +24073,19 @@ function __c61(j: number): any {
       ).annotate({ identifier: "DatabaseDeployRequestDeployment" });
   }
 }
-function __c62(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           number: S.Number,
-          actor: __S(5328, __c333, 0),
-          closed_by: S.optional(S.NullOr(__S(5328, __c333, 0))),
+          actor: __S(6240, __c390, 0),
+          closed_by: S.optional(S.NullOr(__S(6240, __c390, 0))),
           branch: S.String,
           branch_id: S.String,
           branch_deleted: S.Boolean,
-          branch_deleted_by: S.optional(S.NullOr(__S(5328, __c333, 0))),
+          branch_deleted_by: S.optional(S.NullOr(__S(6240, __c390, 0))),
           branch_deleted_at: S.NullOr(S.String),
           into_branch: S.String,
           into_branch_sharded: S.Boolean,
@@ -21856,7 +24094,7 @@ function __c62(j: number): any {
           approved: S.Boolean,
           state: S.String,
           deployment_state: S.String,
-          deployment: __S(982, __c61, 6),
+          deployment: __S(1254, __c78, 6),
           num_comments: S.Number,
           html_url: S.String,
           notes: S.String,
@@ -21869,7 +24107,61 @@ function __c62(j: number): any {
       ).annotate({ identifier: "DatabaseDeployRequest" });
   }
 }
-function __c63(j: number): any {
+function __c80(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/default",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDefaultRoleRequest" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/default-configuration-profile",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDefaultShardConfigurationProfileRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/deployment",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDeploymentRequest" });
+  }
+}
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21887,7 +24179,7 @@ function __c63(j: number): any {
         ),
       ).annotate({ identifier: "GetDeployQueueRequest" });
     case 1:
-      return S.Array(__S(982, __c61, 6));
+      return S.Array(__S(1254, __c78, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -21898,12 +24190,12 @@ function __c63(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(1009, __c63, 1),
+          data: __S(1329, __c83, 1),
         }),
       ).annotate({ identifier: "PaginatedDeployment" });
   }
 }
-function __c64(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21921,7 +24213,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetDeployRequestRequest" });
   }
 }
-function __c65(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21939,7 +24231,26 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetDeployRequestThrottlerRequest" });
   }
 }
-function __c66(j: number): any {
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetExternalShardRequest" });
+  }
+}
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21958,7 +24269,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetInsightsAgentRunRequest" });
   }
 }
-function __c67(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21977,7 +24288,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetInsightsAgentRunFeedbackRequest" });
   }
 }
-function __c68(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21985,12 +24296,13 @@ function __c68(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          metrics: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
+          metrics: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
           role: S.optional(S.String.pipe(T.Query())),
           shard: S.optional(S.String.pipe(T.Query())),
           shard_config_profile: S.optional(S.String.pipe(T.Query())),
           container: S.optional(S.String.pipe(T.Query())),
           pod: S.optional(S.String.pipe(T.Query())),
+          component: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -22001,7 +24313,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetInstantBranchMetricsRequest" });
   }
 }
-function __c69(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22012,28 +24324,28 @@ function __c69(j: number): any {
         }),
       ).annotate({ identifier: "HorizonInstantMetricsMetricsItemValuesItem" });
     case 1:
-      return S.Array(__S(1104, __c69, 0));
+      return S.Array(__S(1440, __c90, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           metric: S.String,
           label: S.String,
-          values: __S(1105, __c69, 1),
+          values: __S(1441, __c90, 1),
         }),
       ).annotate({ identifier: "HorizonInstantMetricsMetricsItem" });
     case 3:
-      return S.Array(__S(1106, __c69, 2));
+      return S.Array(__S(1442, __c90, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          branch: __S(5344, __c334, 0),
-          metrics: __S(1107, __c69, 3),
+          branch: __S(6256, __c391, 0),
+          metrics: __S(1443, __c90, 3),
         }),
       ).annotate({ identifier: "HorizonInstantMetrics" });
   }
 }
-function __c70(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22041,7 +24353,164 @@ function __c70(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          metrics: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelInsightsAgentRunRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          rating: S.String,
+          reason: S.NullOr(S.String),
+          note: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentRunFeedback" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fingerprint: S.String,
+          keyspace: S.String,
+          normalized_sql: S.NullOr(S.String),
+          normalized_sql_highlighted: S.NullOr(S.String),
+          html_url: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentRunQueryPatternsItem" });
+    case 1:
+      return S.Array(__S(1504, __c94, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          number: S.Number,
+          title: S.String,
+          state: S.String,
+          html_url: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentRunSchemaRecommendationsItem" });
+    case 3:
+      return S.Array(__S(1506, __c94, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          number: S.Number,
+          html_url: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentRunPullRequestDeployRequest" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          number: S.Number,
+          url: S.String,
+          state: S.String,
+          merged_at: S.NullOr(S.String),
+          closed_at: S.NullOr(S.String),
+          deploy_request: S.NullOr(__S(1508, __c94, 4)),
+        }),
+      ).annotate({ identifier: "InsightsAgentRunPullRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          status: S.String,
+          message: S.NullOr(S.String),
+          started_at: S.String,
+          finished_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "InsightsAgentRunStagesItem" });
+    case 7:
+      return S.Array(__S(1510, __c94, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          number: S.Number,
+          run_type: S.String,
+          state: S.String,
+          outcome: S.NullOr(S.String),
+          superseded_by_run_number: S.NullOr(S.Number),
+          suggestion_states: __S(1472, __c92, 0),
+          title: S.NullOr(S.String),
+          summary: S.NullOr(S.String),
+          html_summary: S.NullOr(S.String),
+          failure_message: S.NullOr(S.String),
+          deploy_request_error: S.NullOr(S.String),
+          html_url: S.String,
+          actor: __S(6240, __c390, 0),
+          branch: __S(6256, __c391, 0),
+          schedule: S.NullOr(__S(1520, __c95, 0)),
+          repository: S.NullOr(__S(6944, __c434, 0)),
+          query_patterns: __S(1505, __c94, 1),
+          schema_recommendations: __S(1507, __c94, 3),
+          pull_request: S.NullOr(__S(1509, __c94, 5)),
+          suggestions: __S(5872, __c367, 0),
+          cost: S.NullOr(S.String),
+          agent_model: S.String,
+          attempt: S.optional(S.NullOr(S.Number)),
+          stages: S.optional(S.NullOr(__S(1511, __c94, 7))),
+          feedback_requested: S.optional(S.NullOr(S.Boolean)),
+          feedback: S.optional(S.NullOr(__S(1488, __c93, 0))),
+          submitted_at: S.NullOr(S.String),
+          started_at: S.NullOr(S.String),
+          finished_at: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentRun" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          run_type: S.String,
+          enabled: S.Boolean,
+          frequency_unit: S.String,
+          schedule_time: S.String,
+          time_zone: S.String,
+          day_of_week: S.NullOr(S.Number),
+          day_of_month: S.NullOr(S.Number),
+          next_run_at: S.NullOr(S.String),
+          paused_at: S.NullOr(S.String),
+          open_pull_request_limit_reached: S.Boolean,
+          actor: __S(6240, __c390, 0),
+        }),
+      ).annotate({ identifier: "InsightsAgentRunSchedule" });
+  }
+}
+function __c96(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          metrics: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
           keyspace: S.optional(S.String.pipe(T.Query())),
           shard: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -22054,7 +24523,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetInstantTabletMetricsRequest" });
   }
 }
-function __c71(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22067,7 +24536,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetInvoiceRequest" });
   }
 }
-function __c72(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22082,7 +24551,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "Invoice" });
   }
 }
-function __c73(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22109,11 +24578,11 @@ function __c73(j: number): any {
           cloudflare_billed: S.Boolean,
           database_id: S.String,
           database_name: S.String,
-          resource: __S(5344, __c334, 0),
+          resource: __S(6256, __c391, 0),
         }),
       ).annotate({ identifier: "PaginatedLineItemDataItem" });
     case 2:
-      return S.Array(__S(1169, __c73, 1));
+      return S.Array(__S(1585, __c99, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -22124,12 +24593,12 @@ function __c73(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(1170, __c73, 2),
+          data: __S(1586, __c99, 2),
         }),
       ).annotate({ identifier: "PaginatedLineItem" });
   }
 }
-function __c74(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22148,198 +24617,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetKeyspaceRequest" });
   }
 }
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/cancel",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelInsightsAgentRunRequest" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          rating: S.String,
-          reason: S.NullOr(S.String),
-          note: S.NullOr(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "InsightsAgentRunFeedback" });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          fingerprint: S.String,
-          keyspace: S.String,
-          normalized_sql: S.NullOr(S.String),
-          normalized_sql_highlighted: S.NullOr(S.String),
-          html_url: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "InsightsAgentRunQueryPatternsItem" });
-    case 1:
-      return S.Array(__S(1248, __c78, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          number: S.Number,
-          title: S.String,
-          state: S.String,
-          html_url: S.String,
-        }),
-      ).annotate({ identifier: "InsightsAgentRunSchemaRecommendationsItem" });
-    case 3:
-      return S.Array(__S(1250, __c78, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          number: S.Number,
-          html_url: S.String,
-        }),
-      ).annotate({ identifier: "InsightsAgentRunPullRequestDeployRequest" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          number: S.Number,
-          url: S.String,
-          state: S.String,
-          merged_at: S.NullOr(S.String),
-          closed_at: S.NullOr(S.String),
-          deploy_request: S.NullOr(__S(1252, __c78, 4)),
-        }),
-      ).annotate({ identifier: "InsightsAgentRunPullRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          display_name: S.String,
-          sort_order: S.Number,
-          metal: S.Boolean,
-        }),
-      ).annotate({ identifier: "InsightsAgentRunSuggestionsItemCurrentCluster" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          kind: S.String,
-          target: __S(6080, __c380, 0),
-          parameter: S.NullOr(__S(6080, __c380, 0)),
-          current_value: S.NullOr(S.String),
-          proposed_value: S.String,
-          current_cluster: S.NullOr(__S(1254, __c78, 6)),
-          proposed_cluster: S.NullOr(__S(1254, __c78, 6)),
-          rationale: S.String,
-          html_rationale: S.String,
-          evidence: __S(944, __c59, 0),
-          risk: S.String,
-          restart_required: S.Boolean,
-          monthly_cost_delta_cents: S.NullOr(S.Number),
-          state: S.String,
-          expires_at: S.String,
-          error: S.NullOr(S.String),
-          superseded_by_run_number: S.NullOr(S.Number),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "InsightsAgentRunSuggestionsItem" });
-    case 8:
-      return S.Array(__S(1255, __c78, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          status: S.String,
-          message: S.NullOr(S.String),
-          started_at: S.String,
-          finished_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "InsightsAgentRunStagesItem" });
-    case 10:
-      return S.Array(__S(1257, __c78, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          number: S.Number,
-          run_type: S.String,
-          state: S.String,
-          outcome: S.NullOr(S.String),
-          superseded_by_run_number: S.NullOr(S.Number),
-          suggestion_states: __S(1216, __c76, 0),
-          title: S.NullOr(S.String),
-          summary: S.NullOr(S.String),
-          html_summary: S.NullOr(S.String),
-          failure_message: S.NullOr(S.String),
-          deploy_request_error: S.NullOr(S.String),
-          html_url: S.String,
-          actor: __S(5328, __c333, 0),
-          branch: __S(5344, __c334, 0),
-          schedule: S.NullOr(__S(1264, __c79, 0)),
-          repository: S.NullOr(__S(6080, __c380, 0)),
-          query_patterns: __S(1249, __c78, 1),
-          schema_recommendations: __S(1251, __c78, 3),
-          pull_request: S.NullOr(__S(1253, __c78, 5)),
-          suggestions: __S(1256, __c78, 8),
-          cost: S.NullOr(S.String),
-          agent_model: S.String,
-          attempt: S.optional(S.NullOr(S.Number)),
-          stages: S.optional(S.NullOr(__S(1258, __c78, 10))),
-          feedback_requested: S.optional(S.NullOr(S.Boolean)),
-          feedback: S.optional(S.NullOr(__S(1232, __c77, 0))),
-          submitted_at: S.NullOr(S.String),
-          started_at: S.NullOr(S.String),
-          finished_at: S.NullOr(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "InsightsAgentRun" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          run_type: S.String,
-          enabled: S.Boolean,
-          frequency_unit: S.String,
-          schedule_time: S.String,
-          time_zone: S.String,
-          day_of_week: S.NullOr(S.Number),
-          day_of_month: S.NullOr(S.Number),
-          next_run_at: S.NullOr(S.String),
-          paused_at: S.NullOr(S.String),
-          actor: __S(5328, __c333, 0),
-        }),
-      ).annotate({ identifier: "InsightsAgentRunSchedule" });
-  }
-}
-function __c80(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22359,7 +24637,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetKeyspaceConfigChangeRequestRequest" });
   }
 }
-function __c81(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22379,7 +24657,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetKeyspaceResizeRequestRequest" });
   }
 }
-function __c82(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22401,12 +24679,12 @@ function __c82(j: number): any {
           previous_replicas: S.Number,
           rdonly_replicas: S.NullOr(S.Number),
           previous_rdonly_replicas: S.Number,
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
         }),
       ).annotate({ identifier: "KeyspaceResizeRequest" });
   }
 }
-function __c83(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22433,18 +24711,18 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "BranchInfrastructureKeyspaceShardsItem" });
     case 2:
-      return S.Array(__S(1329, __c83, 1));
+      return S.Array(__S(1665, __c104, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           state: S.String,
-          shards: __S(1330, __c83, 2),
+          shards: __S(1666, __c104, 2),
         }),
       ).annotate({ identifier: "BranchInfrastructureKeyspace" });
   }
 }
-function __c84(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22463,7 +24741,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetKeyspaceVschemaRequest" });
   }
 }
-function __c85(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22473,7 +24751,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "GetKeyspaceVschemaResponse" });
   }
 }
-function __c86(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22491,7 +24769,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "GetMaintenanceEventRequest" });
   }
 }
-function __c87(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22507,13 +24785,14 @@ function __c87(j: number): any {
           not_after: S.String,
           completed_at: S.NullOr(S.String),
           reschedules_remaining: S.Number,
-          branch: __S(5344, __c334, 0),
-          available_times: __S(5696, __c356, 0),
+          reschedulable: S.Boolean,
+          branch: __S(6256, __c391, 0),
+          available_times: __S(5904, __c369, 0),
         }),
       ).annotate({ identifier: "PostgresBranchMaintenanceEvent" });
   }
 }
-function __c88(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22531,7 +24810,27 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetMaintenanceScheduleRequest" });
   }
 }
-function __c89(j: number): any {
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/approval-requests/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelKeyspaceApprovalRequestRequest" });
+  }
+}
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22552,18 +24851,18 @@ function __c89(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workflows: S.optional(__S(944, __c59, 0)),
+          workflows: S.optional(__S(1216, __c76, 0)),
         }),
       ).annotate({ identifier: "GetMoveTablesWorkflowResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1425, __c89, 1),
+          data: __S(1777, __c111, 1),
         }),
       ).annotate({ identifier: "GetMoveTablesWorkflowResponse" });
   }
 }
-function __c90(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22593,24 +24892,24 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "GetMoveTablesWorkflowStatusResponseDataTableCopyStateValue" });
     case 2:
-      return S.Record(S.String, __S(1441, __c90, 1));
+      return S.Record(S.String, __S(1793, __c112, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           traffic_state: S.optional(S.String),
-          table_copy_state: S.optional(__S(1442, __c90, 2)),
-          shard_streams: S.optional(__S(6080, __c380, 0)),
+          table_copy_state: S.optional(__S(1794, __c112, 2)),
+          shard_streams: S.optional(__S(6944, __c434, 0)),
         }),
       ).annotate({ identifier: "GetMoveTablesWorkflowStatusResponseData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1443, __c90, 3),
+          data: __S(1795, __c112, 3),
         }),
       ).annotate({ identifier: "GetMoveTablesWorkflowStatusResponse" });
   }
 }
-function __c91(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22629,7 +24928,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetNekiChangeRequestRequest" });
   }
 }
-function __c92(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22646,7 +24945,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetOauthApplicationRequest" });
   }
 }
-function __c93(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22664,34 +24963,14 @@ function __c93(j: number): any {
           dcr: S.Boolean,
           single_org_authorization: S.Boolean,
           requires_org_scope: S.Boolean,
-          scopes_by_resource: __S(6080, __c380, 0),
-          all_scopes_by_resource: __S(6080, __c380, 0),
-          mcp_tool_groups: S.optional(S.NullOr(__S(944, __c59, 0))),
+          scopes_by_resource: __S(6944, __c434, 0),
+          all_scopes_by_resource: __S(6944, __c434, 0),
+          mcp_tool_groups: S.optional(S.NullOr(__S(1216, __c76, 0))),
         }),
       ).annotate({ identifier: "OauthApplication" });
   }
 }
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          keyspace: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/approval-requests/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelKeyspaceApprovalRequestRequest" });
-  }
-}
-function __c95(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22709,7 +24988,24 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetOauthTokenRequest" });
   }
 }
-function __c96(j: number): any {
+function __c117(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/oidc-trusts/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetOidcTrustRequest" });
+  }
+}
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22719,7 +25015,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetOrganizationRequest" });
   }
 }
-function __c97(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22738,7 +25034,7 @@ function __c97(j: number): any {
           has_past_due_invoices: S.optional(S.NullOr(S.Boolean)),
           database_count: S.Number,
           sso_portal_url: S.optional(S.NullOr(S.String)),
-          features: __S(6080, __c380, 0),
+          features: __S(6944, __c434, 0),
           idp_managed_roles: S.Boolean,
           invoice_budget_amount: S.String,
           keyspace_shard_limit: S.Number,
@@ -22753,7 +25049,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c98(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22781,7 +25077,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "BillingPaymentMethod" });
   }
 }
-function __c99(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22794,13 +25090,13 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetOrganizationMembershipRequest" });
   }
 }
-function __c100(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          user: __S(752, __c47, 0),
+          user: __S(1072, __c67, 0),
           role: S.String,
           created_at: S.String,
           updated_at: S.String,
@@ -22808,17 +25104,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "OrganizationMembership" });
   }
 }
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/organizations/{organization}/sso", code: 200 })),
-      ).annotate({ identifier: "GetOrganizationSsoRequest" });
-  }
-}
-function __c102(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22828,130 +25114,14 @@ function __c102(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
-            uri: "/organizations/{organization}/sso/domains/{id}",
+            uri: "/organizations/{organization}/security-groups/{id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "GetOrganizationSsoDomainRequest" });
+      ).annotate({ identifier: "GetOrganizationSecurityGroupRequest" });
   }
 }
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          team: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/organizations/{organization}/teams/{team}", code: 200 }),
-        ),
-      ).annotate({ identifier: "GetOrganizationTeamRequest" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          team: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/teams/{team}/members/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetOrganizationTeamMemberRequest" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/passwords/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPasswordRequest" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          role: S.String,
-          cidrs: S.NullOr(__S(5696, __c356, 0)),
-          created_at: S.String,
-          deleted_at: S.NullOr(S.String),
-          expires_at: S.NullOr(S.String),
-          last_used_at: S.NullOr(S.String),
-          expired: S.Boolean,
-          direct_vtgate: S.Boolean,
-          direct_vtgate_addresses: __S(5696, __c356, 0),
-          ttl_seconds: S.NullOr(S.Number),
-          access_host_url: S.String,
-          access_host_regional_url: S.String,
-          access_host_regional_urls: __S(5696, __c356, 0),
-          actor: S.NullOr(__S(5328, __c333, 0)),
-          region: __S(4754, __c297, 2),
-          username: S.String,
-          plain_text: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          replica: S.Boolean,
-          read_only_region: S.Boolean,
-          renewable: S.Boolean,
-          database_branch: __S(5728, __c358, 0),
-        }),
-      ).annotate({ identifier: "DatabaseBranchPassword" });
-  }
-}
-function __c107(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/organizations/{organization}/billing/payment-method-setups/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPaymentMethodSetupRequest" });
-  }
-}
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          state: S.String,
-          checkout_url: S.NullOr(S.String),
-          error: S.NullOr(S.String),
-          expires_at: S.NullOr(S.String),
-          completed_at: S.NullOr(S.String),
-          failed_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "BillingPaymentMethodSetup" });
-  }
-}
-function __c109(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22971,7 +25141,150 @@ function __c109(j: number): any {
       ).annotate({ identifier: "CancelKeyspaceConfigChangeRequestRequest" });
   }
 }
-function __c110(j: number): any {
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/organizations/{organization}/sso", code: 200 })),
+      ).annotate({ identifier: "GetOrganizationSsoRequest" });
+  }
+}
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/sso/domains/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetOrganizationSsoDomainRequest" });
+  }
+}
+function __c127(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          team: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/organizations/{organization}/teams/{team}", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetOrganizationTeamRequest" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          team: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/teams/{team}/members/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetOrganizationTeamMemberRequest" });
+  }
+}
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/passwords/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPasswordRequest" });
+  }
+}
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          role: S.String,
+          cidrs: S.NullOr(__S(5904, __c369, 0)),
+          created_at: S.String,
+          deleted_at: S.NullOr(S.String),
+          expires_at: S.NullOr(S.String),
+          last_used_at: S.NullOr(S.String),
+          expired: S.Boolean,
+          direct_vtgate: S.Boolean,
+          direct_vtgate_addresses: __S(5904, __c369, 0),
+          ttl_seconds: S.NullOr(S.Number),
+          access_host_url: S.String,
+          access_host_regional_url: S.String,
+          access_host_regional_urls: __S(5904, __c369, 0),
+          actor: S.NullOr(__S(6240, __c390, 0)),
+          region: __S(5218, __c326, 2),
+          username: S.String,
+          plain_text: S.NullOr(S.String).pipe(T.SensitiveValue({})),
+          replica: S.Boolean,
+          read_only_region: S.Boolean,
+          renewable: S.Boolean,
+          database_branch: __S(6464, __c404, 0),
+        }),
+      ).annotate({ identifier: "DatabaseBranchPassword" });
+  }
+}
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/billing/payment-method-setups/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPaymentMethodSetupRequest" });
+  }
+}
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          state: S.String,
+          checkout_url: S.NullOr(S.String),
+          error: S.NullOr(S.String),
+          expires_at: S.NullOr(S.String),
+          completed_at: S.NullOr(S.String),
+          failed_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "BillingPaymentMethodSetup" });
+  }
+}
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22990,7 +25303,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetQueryPatternsReportRequest" });
   }
 }
-function __c111(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23009,7 +25322,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "GetQueryPatternsReportStatusRequest" });
   }
 }
-function __c112(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23034,7 +25347,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetQueryStatisticsRequest" });
   }
 }
-function __c113(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23057,7 +25370,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "GetQuerySummaryRequest" });
   }
 }
-function __c114(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23072,11 +25385,11 @@ function __c114(j: number): any {
           comment_count: S.Number,
           query_count: S.Number,
           error_count: S.Number,
-          tables: __S(5696, __c356, 0),
-          qualified_tables: __S(5696, __c356, 0),
-          table_keyspaces: __S(5696, __c356, 0),
-          index_usages: __S(944, __c59, 0),
-          routing_index_usages: __S(944, __c59, 0),
+          tables: __S(5904, __c369, 0),
+          qualified_tables: __S(5904, __c369, 0),
+          table_keyspaces: __S(5904, __c369, 0),
+          index_usages: __S(1216, __c76, 0),
+          routing_index_usages: __S(1216, __c76, 0),
           sum_shard_queries: S.Number,
           max_shard_queries: S.Number,
           avg_shard_queries: S.Number,
@@ -23117,7 +25430,26 @@ function __c114(j: number): any {
       ).annotate({ identifier: "QuerySummary" });
   }
 }
-function __c115(j: number): any {
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/resizes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelKeyspaceResizeRequestRequest" });
+  }
+}
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23141,7 +25473,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "GetRoleRequest" });
   }
 }
-function __c116(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23160,7 +25492,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "GetRouterRequest" });
   }
 }
-function __c117(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23180,7 +25512,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetRouterChangeRequestRequest" });
   }
 }
-function __c118(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23198,7 +25530,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetSchemaRecommendationRequest" });
   }
 }
-function __c119(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23215,7 +25547,7 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetServiceTokenRequest" });
   }
 }
-function __c120(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23234,26 +25566,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetShardRequest" });
   }
 }
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          keyspace: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/resizes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelKeyspaceResizeRequestRequest" });
-  }
-}
-function __c122(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23272,7 +25585,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetShardConfigurationProfileRequest" });
   }
 }
-function __c123(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23292,7 +25605,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetShardConfigurationProfileChangeRequestRequest" });
   }
 }
-function __c124(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23312,7 +25625,46 @@ function __c124(j: number): any {
       ).annotate({ identifier: "GetShardConfigurationProfileShardRequest" });
   }
 }
-function __c125(j: number): any {
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetShardResizeRequestRequest" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          workflow: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/cancel",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelMoveTablesWorkflowRequest" });
+  }
+}
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23331,7 +25683,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GetSwitchoverRequest" });
   }
 }
-function __c126(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23339,7 +25691,7 @@ function __c126(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          metrics: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
+          metrics: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
           period: S.optional(S.String.pipe(T.Query())),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
@@ -23358,7 +25710,7 @@ function __c126(j: number): any {
       ).annotate({ identifier: "GetTabletMetricsRequest" });
   }
 }
-function __c127(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23377,7 +25729,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetTrafficBudgetRequest" });
   }
 }
-function __c128(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23405,14 +25757,14 @@ function __c128(j: number): any {
           completed_at: S.NullOr(S.String),
           state: S.String,
           completed: S.Boolean,
-          metadata: S.optional(__S(6080, __c380, 0)),
-          result: S.optional(__S(6080, __c380, 0)),
+          metadata: S.optional(__S(6944, __c434, 0)),
+          result: S.optional(__S(6944, __c434, 0)),
           error: S.optional(S.String),
         }),
       ).annotate({ identifier: "VtctldOperation" });
   }
 }
-function __c129(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23430,7 +25782,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c130(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23458,8 +25810,8 @@ function __c130(j: number): any {
           error_description: S.NullOr(S.String),
           docs_url: S.String,
           column_name: S.NullOr(S.String),
-          foreign_key_column_names: S.NullOr(__S(5696, __c356, 0)),
-          auto_increment_column_names: S.NullOr(__S(5696, __c356, 0)),
+          foreign_key_column_names: S.NullOr(__S(5904, __c369, 0)),
+          auto_increment_column_names: S.NullOr(__S(5904, __c369, 0)),
           charset_name: S.NullOr(S.String),
           engine_name: S.NullOr(S.String),
           vindex_name: S.NullOr(S.String),
@@ -23471,7 +25823,7 @@ function __c130(j: number): any {
         }),
       ).annotate({ identifier: "PaginatedSchemaLintErrorDataItem" });
     case 2:
-      return S.Array(__S(2081, __c130, 1));
+      return S.Array(__S(2481, __c155, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23482,12 +25834,12 @@ function __c130(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2082, __c130, 2),
+          data: __S(2482, __c155, 2),
         }),
       ).annotate({ identifier: "PaginatedSchemaLintError" });
   }
 }
-function __c131(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23509,26 +25861,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "ListAdminChangeRequestsRequest" });
   }
 }
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          workflow: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/cancel",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelMoveTablesWorkflowRequest" });
-  }
-}
-function __c133(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23547,15 +25880,15 @@ function __c133(j: number): any {
       ).annotate({ identifier: "ListAdminParametersRequest" });
   }
 }
-function __c134(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => __S(4369, __c273, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4817, __c301, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAdminParametersResponse",
       });
   }
 }
-function __c135(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23572,14 +25905,14 @@ function __c135(j: number): any {
         ),
       ).annotate({ identifier: "ListAdminSizeSkusRequest" });
     case 1:
-      return S.Array(__S(4320, __c270, 0));
+      return S.Array(__S(4768, __c298, 0));
     case 2:
-      return S.suspend(() => __S(2161, __c135, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2545, __c159, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAdminSizeSkusResponse",
       });
   }
 }
-function __c136(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23613,11 +25946,11 @@ function __c136(j: number): any {
           remote_ip: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          metadata: S.NullOr(__S(6080, __c380, 0)),
+          metadata: S.NullOr(__S(6944, __c434, 0)),
         }),
       ).annotate({ identifier: "PaginatedAuditLogEventDataItem" });
     case 2:
-      return S.Array(__S(2177, __c136, 1));
+      return S.Array(__S(2561, __c160, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -23626,12 +25959,31 @@ function __c136(j: number): any {
           has_prev: S.Boolean,
           cursor_start: S.NullOr(S.String),
           cursor_end: S.NullOr(S.String),
-          data: __S(2178, __c136, 2),
+          data: __S(2562, __c160, 2),
         }),
       ).annotate({ identifier: "PaginatedAuditLogEvent" });
   }
 }
-function __c137(j: number): any {
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/neki-changes/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelNekiChangeRequestRequest" });
+  }
+}
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23646,7 +25998,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "ListAuthAttemptsRequest" });
   }
 }
-function __c138(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23664,7 +26016,7 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "ListBackupPoliciesRequest" });
     case 1:
-      return S.Array(__S(3936, __c246, 0));
+      return S.Array(__S(4400, __c275, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23675,12 +26027,12 @@ function __c138(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2209, __c138, 1),
+          data: __S(2609, __c163, 1),
         }),
       ).annotate({ identifier: "PaginatedBackupPolicy" });
   }
 }
-function __c139(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23706,7 +26058,7 @@ function __c139(j: number): any {
         ),
       ).annotate({ identifier: "ListBackupsRequest" });
     case 1:
-      return S.Array(__S(3922, __c245, 2));
+      return S.Array(__S(4386, __c274, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23719,12 +26071,12 @@ function __c139(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(2225, __c139, 1),
+          data: __S(2625, __c164, 1),
         }),
       ).annotate({ identifier: "PaginatedBackup" });
   }
 }
-function __c140(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23745,10 +26097,10 @@ function __c140(j: number): any {
       ).annotate({ identifier: "ListBouncerResizeRequestsRequest" });
   }
 }
-function __c141(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2272, __c142, 0));
+      return S.Array(__S(2672, __c167, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -23759,12 +26111,12 @@ function __c141(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2256, __c141, 0),
+          data: __S(2656, __c166, 0),
         }),
       ).annotate({ identifier: "PaginatedPostgresBouncerResizeRequest" });
   }
 }
-function __c142(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23772,26 +26124,26 @@ function __c142(j: number): any {
           id: S.String,
           state: S.String,
           replicas_per_cell: S.Number,
-          replicas_per_zone: S.optional(S.NullOr(__S(4337, __c271, 1))),
+          replicas_per_zone: S.optional(S.NullOr(__S(4785, __c299, 1))),
           target: S.String,
-          parameters: __S(6080, __c380, 0),
+          parameters: __S(6944, __c434, 0),
           previous_replicas_per_cell: S.Number,
-          previous_replicas_per_zone: S.optional(S.NullOr(__S(4337, __c271, 1))),
+          previous_replicas_per_zone: S.optional(S.NullOr(__S(4785, __c299, 1))),
           previous_target: S.String,
-          previous_parameters: __S(6080, __c380, 0),
+          previous_parameters: __S(6944, __c434, 0),
           started_at: S.NullOr(S.String),
           completed_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          actor: __S(5328, __c333, 0),
-          bouncer: __S(5344, __c334, 0),
-          sku: __S(4320, __c270, 0),
-          previous_sku: __S(4320, __c270, 0),
+          actor: __S(6240, __c390, 0),
+          bouncer: __S(6256, __c391, 0),
+          sku: __S(4768, __c298, 0),
+          previous_sku: __S(4768, __c298, 0),
         }),
       ).annotate({ identifier: "PostgresBouncerResizeRequest" });
   }
 }
-function __c143(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23811,7 +26163,7 @@ function __c143(j: number): any {
         ),
       ).annotate({ identifier: "ListBouncerRestartsRequest" });
     case 1:
-      return S.Array(__S(4560, __c285, 0));
+      return S.Array(__S(5024, __c314, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23822,12 +26174,12 @@ function __c143(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2289, __c143, 1),
+          data: __S(2689, __c168, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresBouncerRestart" });
   }
 }
-function __c144(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23846,7 +26198,7 @@ function __c144(j: number): any {
         ),
       ).annotate({ identifier: "ListBouncersRequest" });
     case 1:
-      return S.Array(__S(4352, __c272, 0));
+      return S.Array(__S(4800, __c300, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23857,12 +26209,12 @@ function __c144(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2305, __c144, 1),
+          data: __S(2705, __c169, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresBouncer" });
   }
 }
-function __c145(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23884,7 +26236,7 @@ function __c145(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchAnomaliesRequest" });
     case 1:
-      return S.Array(__S(338, __c21, 2));
+      return S.Array(__S(610, __c38, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23895,12 +26247,12 @@ function __c145(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2321, __c145, 1),
+          data: __S(2721, __c170, 1),
         }),
       ).annotate({ identifier: "PaginatedAnomaly" });
   }
 }
-function __c146(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23908,18 +26260,37 @@ function __c146(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          q: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/neki-changes/{id}",
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/auth/oidc-principals",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CancelNekiChangeRequestRequest" });
+      ).annotate({ identifier: "ListBranchAuthOidcPrincipalsRequest" });
+    case 1:
+      return S.Array(__S(656, __c41, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          current_page: S.Number,
+          per_page: S.Number,
+          next_page: S.NullOr(S.Number),
+          next_page_url: S.NullOr(S.String),
+          prev_page: S.NullOr(S.Number),
+          prev_page_url: S.NullOr(S.String),
+          total_count: S.Number,
+          total_pages: S.Number,
+          data: __S(2737, __c171, 1),
+        }),
+      ).annotate({ identifier: "PaginatedPostgresClusterOidcPrincipal" });
   }
 }
-function __c147(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23939,7 +26310,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "ListBranchBouncerResizeRequestsRequest" });
   }
 }
-function __c148(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23958,7 +26329,7 @@ function __c148(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchChangeRequestsRequest" });
     case 1:
-      return S.Array(__S(368, __c23, 0));
+      return S.Array(__S(704, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23969,12 +26340,29 @@ function __c148(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2369, __c148, 1),
+          data: __S(2769, __c173, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresClusterResizeRequest" });
   }
 }
-function __c149(j: number): any {
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/approval-requests/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelOrganizationApprovalRequestRequest" });
+  }
+}
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23995,10 +26383,10 @@ function __c149(j: number): any {
       ).annotate({ identifier: "ListBranchConfigChangeRequestsRequest" });
   }
 }
-function __c150(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4960, __c310, 0));
+      return S.Array(__S(5616, __c351, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -24009,12 +26397,12 @@ function __c150(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2400, __c150, 0),
+          data: __S(2816, __c176, 0),
         }),
       ).annotate({ identifier: "PaginatedConfigChangeRequest" });
   }
 }
-function __c151(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24036,7 +26424,7 @@ function __c151(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchesRequest" });
     case 1:
-      return S.Array(__S(4768, __c298, 0));
+      return S.Array(__S(5232, __c327, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24049,12 +26437,12 @@ function __c151(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(2417, __c151, 1),
+          data: __S(2833, __c177, 1),
         }),
       ).annotate({ identifier: "PaginatedDatabaseBranch" });
   }
 }
-function __c152(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24072,7 +26460,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "ListBranchPostgresVersionsRequest" });
   }
 }
-function __c153(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24088,14 +26476,14 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "PostgresVersion" });
     case 1:
-      return S.Array(__S(2448, __c153, 0));
+      return S.Array(__S(2864, __c179, 0));
     case 2:
-      return S.suspend(() => __S(2449, __c153, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2865, __c179, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListBranchPostgresVersionsResponse",
       });
   }
 }
-function __c154(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24113,7 +26501,7 @@ function __c154(j: number): any {
           dir: S.optional(S.String.pipe(T.Query())),
           tablet_type: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          fields: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -24123,7 +26511,7 @@ function __c154(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchQueriesRequest" });
     case 1:
-      return S.Array(__S(1824, __c114, 0));
+      return S.Array(__S(2192, __c137, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24134,12 +26522,12 @@ function __c154(j: number): any {
           next_page_url: S.optional(S.NullOr(S.String)),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.optional(S.NullOr(S.String)),
-          data: __S(2465, __c154, 1),
+          data: __S(2881, __c180, 1),
         }),
       ).annotate({ identifier: "PaginatedQuerySummary" });
   }
 }
-function __c155(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24177,7 +26565,7 @@ function __c155(j: number): any {
         }),
       ).annotate({ identifier: "PaginatedErrorSummaryDataItem" });
     case 2:
-      return S.Array(__S(2481, __c155, 1));
+      return S.Array(__S(2897, __c181, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -24188,12 +26576,12 @@ function __c155(j: number): any {
           next_page_url: S.optional(S.NullOr(S.String)),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.optional(S.NullOr(S.String)),
-          data: __S(2482, __c155, 2),
+          data: __S(2898, __c181, 2),
         }),
       ).annotate({ identifier: "PaginatedErrorSummary" });
   }
 }
-function __c156(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24221,7 +26609,7 @@ function __c156(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchQueryTagsRequest" });
     case 1:
-      return S.Array(__S(594, __c37, 2));
+      return S.Array(__S(914, __c57, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24232,12 +26620,12 @@ function __c156(j: number): any {
           next_page_url: S.optional(S.NullOr(S.String)),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.optional(S.NullOr(S.String)),
-          data: __S(2497, __c156, 1),
+          data: __S(2913, __c182, 1),
         }),
       ).annotate({ identifier: "PaginatedQueryTag" });
   }
 }
-function __c157(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24247,7 +26635,7 @@ function __c157(j: number): any {
           branch: S.String.pipe(T.Label()),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          tags: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          tags: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
           q: S.optional(S.String.pipe(T.Query())),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
@@ -24256,7 +26644,7 @@ function __c157(j: number): any {
           dir: S.optional(S.String.pipe(T.Query())),
           tablet_type: S.optional(S.String.pipe(T.Query())),
           type: S.optional(S.String.pipe(T.Query())),
-          fields: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          fields: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -24268,14 +26656,14 @@ function __c157(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dimensions: __S(6080, __c380, 0),
+          dimensions: __S(6944, __c434, 0),
           query_count: S.Number,
           error_count: S.Number,
-          tables: __S(5696, __c356, 0),
-          qualified_tables: __S(5696, __c356, 0),
-          table_keyspaces: __S(5696, __c356, 0),
-          index_usages: __S(944, __c59, 0),
-          routing_index_usages: __S(944, __c59, 0),
+          tables: __S(5904, __c369, 0),
+          qualified_tables: __S(5904, __c369, 0),
+          table_keyspaces: __S(5904, __c369, 0),
+          index_usages: __S(1216, __c76, 0),
+          routing_index_usages: __S(1216, __c76, 0),
           sum_shard_queries: S.Number,
           max_shard_queries: S.Number,
           avg_shard_queries: S.Number,
@@ -24315,7 +26703,7 @@ function __c157(j: number): any {
         }),
       ).annotate({ identifier: "PaginatedDimensionsQuerySummaryDataItem" });
     case 2:
-      return S.Array(__S(2513, __c157, 1));
+      return S.Array(__S(2929, __c183, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -24326,12 +26714,12 @@ function __c157(j: number): any {
           next_page_url: S.optional(S.NullOr(S.String)),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.optional(S.NullOr(S.String)),
-          data: __S(2514, __c157, 2),
+          data: __S(2930, __c183, 2),
         }),
       ).annotate({ identifier: "PaginatedDimensionsQuerySummary" });
   }
 }
-function __c158(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24350,7 +26738,7 @@ function __c158(j: number): any {
         ),
       ).annotate({ identifier: "ListBranchResizeRequestsRequest" });
     case 1:
-      return S.Array(__S(624, __c39, 0));
+      return S.Array(__S(944, __c59, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24361,29 +26749,12 @@ function __c158(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2529, __c158, 1),
+          data: __S(2945, __c184, 1),
         }),
       ).annotate({ identifier: "PaginatedMysqlClusterResizeRequest" });
   }
 }
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/approval-requests/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelOrganizationApprovalRequestRequest" });
-  }
-}
-function __c160(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24413,33 +26784,33 @@ function __c160(j: number): any {
           value: S.NullOr(S.String),
           override: S.Boolean,
           restart: S.Boolean,
-          options: S.optional(__S(5696, __c356, 0)),
+          options: S.optional(__S(5904, __c369, 0)),
         }),
       ).annotate({ identifier: "VitessParameterDefinitionBranchParametersVtgateItem" });
     case 2:
-      return S.Array(__S(2561, __c160, 1));
+      return S.Array(__S(2961, __c185, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
       return S.suspend(() =>
         S.Struct({
-          vttablet: S.optional(__S(2563, __c160, 3)),
-          mysqld: S.optional(__S(2563, __c160, 3)),
+          vttablet: S.optional(__S(2963, __c185, 3)),
+          mysqld: S.optional(__S(2963, __c185, 3)),
         }),
       ).annotate({ identifier: "VitessParameterDefinitionBranchParametersKeyspacesValue" });
     case 5:
-      return S.Record(S.String, __S(2564, __c160, 4));
+      return S.Record(S.String, __S(2964, __c185, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          vtgate: __S(2562, __c160, 2),
-          keyspaces: __S(2565, __c160, 5),
+          vtgate: __S(2962, __c185, 2),
+          keyspaces: __S(2965, __c185, 5),
         }),
       ).annotate({ identifier: "VitessParameterDefinitionBranchParameters" });
   }
 }
-function __c161(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24447,8 +26818,8 @@ function __c161(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          state: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
-          target_types: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          state: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
+          target_types: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
           target_id: S.optional(S.String.pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
           completed_at: S.optional(S.String.pipe(T.Query())),
@@ -24463,7 +26834,7 @@ function __c161(j: number): any {
         ),
       ).annotate({ identifier: "ListChangeRequestsRequest" });
     case 1:
-      return S.Array(__S(720, __c45, 0));
+      return S.Array(__S(1040, __c65, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24474,12 +26845,29 @@ function __c161(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2577, __c161, 1),
+          data: __S(2977, __c186, 1),
         }),
       ).annotate({ identifier: "PaginatedChangeRequest" });
   }
 }
-function __c162(j: number): any {
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/invitations/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelOrganizationInvitationRequest" });
+  }
+}
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24524,14 +26912,14 @@ function __c162(j: number): any {
         }),
       ).annotate({ identifier: "ClusterSizeSku" });
     case 2:
-      return S.Array(__S(2593, __c162, 1));
+      return S.Array(__S(3009, __c188, 1));
     case 3:
-      return S.suspend(() => __S(2594, __c162, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3010, __c188, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListClusterSizeSkusResponse",
       });
   }
 }
-function __c163(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24550,7 +26938,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "ListDatabaseApprovalRequestsRequest" });
   }
 }
-function __c164(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24561,13 +26949,13 @@ function __c164(j: number): any {
           approved_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          target: __S(5344, __c334, 0),
-          actor: __S(5328, __c333, 0),
-          approved_by: S.NullOr(__S(5328, __c333, 0)),
+          target: __S(6256, __c391, 0),
+          actor: __S(6240, __c390, 0),
+          approved_by: S.NullOr(__S(6240, __c390, 0)),
         }),
       ).annotate({ identifier: "ApprovalRequest" });
     case 1:
-      return S.Array(__S(2624, __c164, 0));
+      return S.Array(__S(3040, __c190, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24578,12 +26966,12 @@ function __c164(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2625, __c164, 1),
+          data: __S(3041, __c190, 1),
         }),
       ).annotate({ identifier: "PaginatedApprovalRequest" });
   }
 }
-function __c165(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24601,7 +26989,7 @@ function __c165(j: number): any {
         ),
       ).annotate({ identifier: "ListDatabasePostgresCidrsRequest" });
     case 1:
-      return S.Array(__S(5200, __c325, 0));
+      return S.Array(__S(5824, __c364, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24614,12 +27002,12 @@ function __c165(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(2641, __c165, 1),
+          data: __S(3057, __c191, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresClusterCidr" });
   }
 }
-function __c166(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24638,10 +27026,10 @@ function __c166(j: number): any {
       ).annotate({ identifier: "ListDatabaseRegionsRequest" });
   }
 }
-function __c167(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(4754, __c297, 2));
+      return S.Array(__S(5218, __c326, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -24652,12 +27040,12 @@ function __c167(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2672, __c167, 0),
+          data: __S(3088, __c193, 0),
         }),
       ).annotate({ identifier: "PaginatedPlanetscaleRegion" });
   }
 }
-function __c168(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24672,7 +27060,7 @@ function __c168(j: number): any {
         ),
       ).annotate({ identifier: "ListDatabasesRequest" });
     case 1:
-      return S.Array(__S(5168, __c323, 0));
+      return S.Array(__S(5792, __c362, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24685,12 +27073,12 @@ function __c168(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(2689, __c168, 1),
+          data: __S(3105, __c194, 1),
         }),
       ).annotate({ identifier: "PaginatedDatabase" });
   }
 }
-function __c169(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24719,7 +27107,7 @@ function __c169(j: number): any {
           cluster_display_name: S.String,
           cluster_rank: S.Number,
           replicas: S.Number,
-          parameters: __S(6080, __c380, 0),
+          parameters: __S(6944, __c434, 0),
           minimum_storage_bytes: S.NullOr(S.Number),
           maximum_storage_bytes: S.NullOr(S.Number),
           storage_autoscaling: S.NullOr(S.Boolean),
@@ -24730,7 +27118,7 @@ function __c169(j: number): any {
           previous_cluster_display_name: S.String,
           previous_cluster_rank: S.Number,
           previous_replicas: S.Number,
-          previous_parameters: __S(6080, __c380, 0),
+          previous_parameters: __S(6944, __c434, 0),
           previous_minimum_storage_bytes: S.NullOr(S.Number),
           previous_maximum_storage_bytes: S.NullOr(S.Number),
           previous_storage_autoscaling: S.NullOr(S.Boolean),
@@ -24741,12 +27129,12 @@ function __c169(j: number): any {
           completed_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          actor: __S(5328, __c333, 0),
-          replica: __S(5344, __c334, 0),
+          actor: __S(6240, __c390, 0),
+          replica: __S(6256, __c391, 0),
         }),
       ).annotate({ identifier: "PaginatedPostgresReadOnlyReplicaChangeRequestDataItem" });
     case 2:
-      return S.Array(__S(2705, __c169, 1));
+      return S.Array(__S(3121, __c195, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -24757,12 +27145,12 @@ function __c169(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2706, __c169, 2),
+          data: __S(3122, __c195, 2),
         }),
       ).annotate({ identifier: "PaginatedPostgresReadOnlyReplicaChangeRequest" });
   }
 }
-function __c170(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24779,14 +27167,14 @@ function __c170(j: number): any {
         ),
       ).annotate({ identifier: "ListDedicatedReadReplicasRequest" });
     case 1:
-      return S.Array(__S(5264, __c329, 0));
+      return S.Array(__S(5968, __c373, 0));
     case 2:
-      return S.suspend(() => __S(2721, __c170, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3137, __c196, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListDedicatedReadReplicasResponse",
       });
   }
 }
-function __c171(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24814,29 +27202,12 @@ function __c171(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(961, __c60, 1),
+          data: __S(1233, __c77, 1),
         }),
       ).annotate({ identifier: "PaginatedDeployOperation" });
   }
 }
-function __c172(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/invitations/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelOrganizationInvitationRequest" });
-  }
-}
-function __c173(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24855,7 +27226,7 @@ function __c173(j: number): any {
         ),
       ).annotate({ identifier: "ListDeployRequestReviewsRequest" });
     case 1:
-      return S.Array(__S(6768, __c423, 0));
+      return S.Array(__S(112, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24866,12 +27237,12 @@ function __c173(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2769, __c173, 1),
+          data: __S(3169, __c198, 1),
         }),
       ).annotate({ identifier: "PaginatedDeployRequestReview" });
   }
 }
-function __c174(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24894,7 +27265,7 @@ function __c174(j: number): any {
         ),
       ).annotate({ identifier: "ListDeployRequestsRequest" });
     case 1:
-      return S.Array(__S(992, __c62, 0));
+      return S.Array(__S(1264, __c79, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24907,12 +27278,32 @@ function __c174(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(2785, __c174, 1),
+          data: __S(3185, __c199, 1),
         }),
       ).annotate({ identifier: "PaginatedDatabaseDeployRequest" });
   }
 }
-function __c175(j: number): any {
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          router: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/routers/{router}/change-requests/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelRouterChangeRequestRequest" });
+  }
+}
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24939,7 +27330,7 @@ function __c175(j: number): any {
           event: S.String,
           organization: S.String,
           database: S.String,
-          resource: __S(6080, __c380, 0),
+          resource: __S(6944, __c434, 0),
         }),
       ).annotate({ identifier: "PaginatedDatabaseEventDataItemPayload" });
     case 2:
@@ -24947,11 +27338,11 @@ function __c175(j: number): any {
         S.Struct({
           id: S.String,
           occurred_at: S.String,
-          payload: __S(2801, __c175, 1),
+          payload: __S(3217, __c201, 1),
         }),
       ).annotate({ identifier: "PaginatedDatabaseEventDataItem" });
     case 3:
-      return S.Array(__S(2802, __c175, 2));
+      return S.Array(__S(3218, __c201, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -24960,12 +27351,12 @@ function __c175(j: number): any {
           has_prev: S.Boolean,
           cursor_start: S.NullOr(S.String),
           cursor_end: S.NullOr(S.String),
-          data: __S(2803, __c175, 3),
+          data: __S(3219, __c201, 3),
         }),
       ).annotate({ identifier: "PaginatedDatabaseEvent" });
   }
 }
-function __c176(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24983,7 +27374,7 @@ function __c176(j: number): any {
       ).annotate({ identifier: "ListExtensionsRequest" });
   }
 }
-function __c177(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24993,20 +27384,57 @@ function __c177(j: number): any {
           description: S.String,
           enabled: S.optional(S.NullOr(S.Boolean)),
           internal: S.Boolean,
-          parameters: __S(4369, __c273, 1),
+          parameters: __S(4817, __c301, 1),
           requires_update: S.NullOr(S.String),
           url: S.String,
         }),
       ).annotate({ identifier: "PostgresExtension" });
     case 1:
-      return S.Array(__S(2832, __c177, 0));
+      return S.Array(__S(3248, __c203, 0));
     case 2:
-      return S.suspend(() => __S(2833, __c177, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3249, __c203, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListExtensionsResponse",
       });
   }
 }
-function __c178(j: number): any {
+function __c204(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListExternalShardsRequest" });
+    case 1:
+      return S.Array(__S(6033, __c377, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          current_page: S.Number,
+          per_page: S.Number,
+          next_page: S.NullOr(S.Number),
+          next_page_url: S.NullOr(S.String),
+          prev_page: S.NullOr(S.Number),
+          prev_page_url: S.NullOr(S.String),
+          total_count: S.Number,
+          total_pages: S.Number,
+          data: __S(3265, __c204, 1),
+        }),
+      ).annotate({ identifier: "PaginatedNekiExternalShard" });
+  }
+}
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25026,7 +27454,7 @@ function __c178(j: number): any {
         ),
       ).annotate({ identifier: "ListGeneratedQueryPatternsReportsRequest" });
     case 1:
-      return S.Array(__S(5776, __c361, 0));
+      return S.Array(__S(6512, __c407, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25035,12 +27463,12 @@ function __c178(j: number): any {
           has_prev: S.Boolean,
           cursor_start: S.NullOr(S.String),
           cursor_end: S.NullOr(S.String),
-          data: __S(2849, __c178, 1),
+          data: __S(3281, __c205, 1),
         }),
       ).annotate({ identifier: "PaginatedQueryPatternsDownload" });
   }
 }
-function __c179(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25051,9 +27479,10 @@ function __c179(j: number): any {
           fingerprint: S.optional(S.String.pipe(T.Query())),
           keyspace: S.optional(S.String.pipe(T.Query())),
           schema_recommendation: S.optional(S.Number.pipe(T.Query())),
-          state: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
-          outcome: S.optional(__S(1216, __c76, 0).pipe(T.Query())),
+          state: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
+          outcome: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
           superseded: S.optional(S.Boolean.pipe(T.Query())),
+          actionable: S.optional(S.Boolean.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -25065,7 +27494,7 @@ function __c179(j: number): any {
         ),
       ).annotate({ identifier: "ListInsightsAgentRunsRequest" });
     case 1:
-      return S.Array(__S(1259, __c78, 11));
+      return S.Array(__S(1512, __c94, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25078,12 +27507,12 @@ function __c179(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(2865, __c179, 1),
+          data: __S(3297, __c206, 1),
         }),
       ).annotate({ identifier: "PaginatedInsightsAgentRun" });
   }
 }
-function __c180(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25100,14 +27529,33 @@ function __c180(j: number): any {
         ),
       ).annotate({ identifier: "ListInsightsAgentSchedulesRequest" });
     case 1:
-      return S.Array(__S(1264, __c79, 0));
+      return S.Array(__S(1520, __c95, 0));
     case 2:
-      return S.suspend(() => __S(2881, __c180, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3313, __c207, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListInsightsAgentSchedulesResponse",
       });
   }
 }
-function __c181(j: number): any {
+function __c208(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/suggestions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListInsightsAgentSuggestionsRequest" });
+  }
+}
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25120,7 +27568,7 @@ function __c181(j: number): any {
         ),
       ).annotate({ identifier: "ListInvoicesRequest" });
     case 1:
-      return S.Array(__S(1152, __c72, 0));
+      return S.Array(__S(1568, __c98, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25131,12 +27579,12 @@ function __c181(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2897, __c181, 1),
+          data: __S(3345, __c209, 1),
         }),
       ).annotate({ identifier: "PaginatedInvoice" });
   }
 }
-function __c182(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25157,7 +27605,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "ListKeyspaceApprovalRequestsRequest" });
   }
 }
-function __c183(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25178,7 +27626,7 @@ function __c183(j: number): any {
       ).annotate({ identifier: "ListKeyspaceConfigChangeRequestsRequest" });
   }
 }
-function __c184(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25186,19 +27634,19 @@ function __c184(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          router: S.String.pipe(T.Label()),
+          configuration_profile: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/routers/{router}/change-requests/{id}",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/change-requests/{id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CancelRouterChangeRequestRequest" });
+      ).annotate({ identifier: "CancelShardConfigurationProfileChangeRequestRequest" });
   }
 }
-function __c185(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25219,7 +27667,7 @@ function __c185(j: number): any {
         ),
       ).annotate({ identifier: "ListKeyspaceResizeRequestsRequest" });
     case 1:
-      return S.Array(__S(1312, __c82, 0));
+      return S.Array(__S(1648, __c103, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25230,12 +27678,12 @@ function __c185(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2961, __c185, 1),
+          data: __S(3409, __c213, 1),
         }),
       ).annotate({ identifier: "PaginatedKeyspaceResizeRequest" });
   }
 }
-function __c186(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25254,7 +27702,7 @@ function __c186(j: number): any {
         ),
       ).annotate({ identifier: "ListKeyspacesRequest" });
     case 1:
-      return S.Array(__S(5428, __c339, 4));
+      return S.Array(__S(6084, __c380, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25265,12 +27713,33 @@ function __c186(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2977, __c186, 1),
+          data: __S(3425, __c214, 1),
         }),
       ).annotate({ identifier: "PaginatedDatabaseBranchKeyspace" });
   }
 }
-function __c187(j: number): any {
+function __c215(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shards",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListKeyspaceShardsRequest" });
+  }
+}
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25290,7 +27759,7 @@ function __c187(j: number): any {
         ),
       ).annotate({ identifier: "ListMaintenanceEventsRequest" });
     case 1:
-      return S.Array(__S(1392, __c87, 0));
+      return S.Array(__S(1728, __c108, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25301,12 +27770,12 @@ function __c187(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(2993, __c187, 1),
+          data: __S(3457, __c216, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresBranchMaintenanceEvent" });
   }
 }
-function __c188(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25324,7 +27793,7 @@ function __c188(j: number): any {
         ),
       ).annotate({ identifier: "ListMaintenanceSchedulesRequest" });
     case 1:
-      return S.Array(__S(448, __c28, 0));
+      return S.Array(__S(768, __c48, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25335,12 +27804,12 @@ function __c188(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3009, __c188, 1),
+          data: __S(3473, __c217, 1),
         }),
       ).annotate({ identifier: "PaginatedBranchMaintenanceSchedule" });
   }
 }
-function __c189(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25369,7 +27838,7 @@ function __c189(j: number): any {
         }),
       ).annotate({ identifier: "PaginatedBranchMaintenanceWindowDataItem" });
     case 2:
-      return S.Array(__S(3025, __c189, 1));
+      return S.Array(__S(3489, __c218, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -25380,12 +27849,12 @@ function __c189(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3026, __c189, 2),
+          data: __S(3490, __c218, 2),
         }),
       ).annotate({ identifier: "PaginatedBranchMaintenanceWindow" });
   }
 }
-function __c190(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25405,18 +27874,18 @@ function __c190(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          workflows: __S(944, __c59, 0),
+          workflows: __S(1216, __c76, 0),
         }),
       ).annotate({ identifier: "ListMoveTablesWorkflowsResponseData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3041, __c190, 1),
+          data: __S(3505, __c219, 1),
         }),
       ).annotate({ identifier: "ListMoveTablesWorkflowsResponse" });
   }
 }
-function __c191(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25426,8 +27895,8 @@ function __c191(j: number): any {
           branch: S.String.pipe(T.Label()),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          state: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
-          target_types: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          state: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
+          target_types: S.optional(__S(1472, __c92, 0).pipe(T.Query(), T.CommaDelimited())),
           target_id: S.optional(S.String.pipe(T.Query())),
           period: S.optional(S.String.pipe(T.Query())),
           completed_at: S.optional(S.String.pipe(T.Query())),
@@ -25441,7 +27910,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "ListNekiChangeRequestsRequest" });
   }
 }
-function __c192(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25458,7 +27927,7 @@ function __c192(j: number): any {
         ),
       ).annotate({ identifier: "ListOauthApplicationsRequest" });
     case 1:
-      return S.Array(__S(1488, __c93, 0));
+      return S.Array(__S(1840, __c115, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25471,12 +27940,12 @@ function __c192(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3073, __c192, 1),
+          data: __S(3537, __c221, 1),
         }),
       ).annotate({ identifier: "PaginatedOauthApplication" });
   }
 }
-function __c193(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25495,10 +27964,10 @@ function __c193(j: number): any {
       ).annotate({ identifier: "ListOauthTokensRequest" });
   }
 }
-function __c194(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5519, __c344, 15));
+      return S.Array(__S(6175, __c385, 15));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -25511,12 +27980,148 @@ function __c194(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3104, __c194, 0),
+          data: __S(3568, __c223, 0),
         }),
       ).annotate({ identifier: "PaginatedServiceToken" });
   }
 }
-function __c195(j: number): any {
+function __c224(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelShardResizeRequestRequest" });
+  }
+}
+function __c225(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          state: S.String,
+          key_range: S.String,
+          cluster_name: S.NullOr(S.String),
+          cluster_display_name: S.NullOr(S.String),
+          previous_cluster_name: S.NullOr(S.String),
+          previous_cluster_display_name: S.NullOr(S.String),
+          reset: S.Boolean,
+          started_at: S.NullOr(S.String),
+          completed_at: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+          queued_until: S.NullOr(S.String),
+          actor: __S(6240, __c390, 0),
+        }),
+      ).annotate({ identifier: "KeyspaceShardResizeRequest" });
+  }
+}
+function __c226(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/oidc-trust-providers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListOidcTrustProvidersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          label: S.String,
+          description: S.String,
+          placeholder: S.String,
+        }),
+      ).annotate({ identifier: "PaginatedOidcTrustProviderDataItemIssuerUrl" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          label: S.String,
+          description: S.String,
+          required: S.Boolean,
+          placeholder: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PaginatedOidcTrustProviderDataItemClaimsItem" });
+    case 3:
+      return S.Array(__S(3618, __c226, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          display_name: S.String,
+          issuer: S.NullOr(S.String),
+          issuer_url: S.NullOr(__S(3617, __c226, 1)),
+          required_claims: __S(5904, __c369, 0),
+          claims: __S(3619, __c226, 3),
+        }),
+      ).annotate({ identifier: "PaginatedOidcTrustProviderDataItem" });
+    case 5:
+      return S.Array(__S(3620, __c226, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          current_page: S.optional(S.NullOr(S.Number)),
+          per_page: S.optional(S.NullOr(S.Number)),
+          next_page: S.NullOr(S.Number),
+          next_page_url: S.optional(S.NullOr(S.String)),
+          prev_page: S.NullOr(S.Number),
+          prev_page_url: S.optional(S.NullOr(S.String)),
+          data: __S(3621, __c226, 5),
+        }),
+      ).annotate({ identifier: "PaginatedOidcTrustProvider" });
+  }
+}
+function __c227(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/organizations/{organization}/oidc-trusts", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListOidcTrustsRequest" });
+    case 1:
+      return S.Array(__S(6196, __c387, 4));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          current_page: S.Number,
+          per_page: S.Number,
+          next_page: S.NullOr(S.Number),
+          next_page_url: S.NullOr(S.String),
+          prev_page: S.NullOr(S.Number),
+          prev_page_url: S.NullOr(S.String),
+          data: __S(3633, __c227, 1),
+        }),
+      ).annotate({ identifier: "PaginatedOidcTrust" });
+  }
+}
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25534,27 +28139,7 @@ function __c195(j: number): any {
       ).annotate({ identifier: "ListOrganizationApprovalRequestsRequest" });
   }
 }
-function __c196(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          configuration_profile: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/change-requests/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelShardConfigurationProfileChangeRequestRequest" });
-  }
-}
-function __c197(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25567,8 +28152,28 @@ function __c197(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationCustomRolesRequest" });
     case 1:
-      return S.Array(__S(5538, __c346, 2));
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+        }),
+      ).annotate({ identifier: "PaginatedOrganizationCustomRoleDataItemPermissionsItem" });
     case 2:
+      return S.Array(__S(3665, __c229, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+          description: S.NullOr(S.String),
+          permissions: __S(3666, __c229, 2),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "PaginatedOrganizationCustomRoleDataItem" });
+    case 4:
+      return S.Array(__S(3667, __c229, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -25580,12 +28185,12 @@ function __c197(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3153, __c197, 1),
+          data: __S(3668, __c229, 4),
         }),
       ).annotate({ identifier: "PaginatedOrganizationCustomRole" });
   }
 }
-function __c198(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25598,7 +28203,7 @@ function __c198(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationInvitationsRequest" });
     case 1:
-      return S.Array(__S(5600, __c350, 0));
+      return S.Array(__S(6352, __c397, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25611,12 +28216,12 @@ function __c198(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3169, __c198, 1),
+          data: __S(3681, __c230, 1),
         }),
       ).annotate({ identifier: "PaginatedOrganizationInvitation" });
   }
 }
-function __c199(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25624,13 +28229,13 @@ function __c199(j: number): any {
           organization: S.String.pipe(T.Label()),
           q: S.optional(S.String.pipe(T.Query())),
           mfa_configured: S.optional(S.Boolean.pipe(T.Query())),
-          role: S.optional(__S(5696, __c356, 0).pipe(T.Query())),
+          role: S.optional(__S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organizations/{organization}/members", code: 200 })),
       ).annotate({ identifier: "ListOrganizationMembersRequest" });
     case 1:
-      return S.Array(__S(1600, __c100, 0));
+      return S.Array(__S(1952, __c122, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25643,12 +28248,12 @@ function __c199(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3185, __c199, 1),
+          data: __S(3697, __c231, 1),
         }),
       ).annotate({ identifier: "PaginatedOrganizationMembership" });
   }
 }
-function __c200(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25665,7 +28270,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "ListOrganizationPostgresVersionsRequest" });
   }
 }
-function __c201(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25675,7 +28280,7 @@ function __c201(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 })),
       ).annotate({ identifier: "ListOrganizationsRequest" });
     case 1:
-      return S.Array(__S(1552, __c97, 0));
+      return S.Array(__S(1904, __c119, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25686,12 +28291,45 @@ function __c201(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3217, __c201, 1),
+          data: __S(3729, __c233, 1),
         }),
       ).annotate({ identifier: "PaginatedOrganization" });
   }
 }
-function __c202(j: number): any {
+function __c234(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/security-groups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListOrganizationSecurityGroupsRequest" });
+    case 1:
+      return S.Array(__S(6384, __c399, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          current_page: S.Number,
+          per_page: S.Number,
+          next_page: S.NullOr(S.Number),
+          next_page_url: S.NullOr(S.String),
+          prev_page: S.NullOr(S.Number),
+          prev_page_url: S.NullOr(S.String),
+          data: __S(3745, __c234, 1),
+        }),
+      ).annotate({ identifier: "PaginatedSecurityGroup" });
+  }
+}
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25740,9 +28378,9 @@ function __c202(j: number): any {
           role_attribute_key: S.NullOr(S.String),
           role_attribute_value: S.NullOr(S.String),
           role_attribute_missing: S.Boolean,
-          idp_groups: S.NullOr(__S(5696, __c356, 0)),
-          team: S.NullOr(__S(3233, __c202, 1)),
-          user: __S(3234, __c202, 2),
+          idp_groups: S.NullOr(__S(5904, __c369, 0)),
+          team: S.NullOr(__S(3761, __c235, 1)),
+          user: __S(3762, __c235, 2),
           actor_display_name: S.String,
           no_changes: S.Boolean,
           reason: S.String,
@@ -25751,7 +28389,7 @@ function __c202(j: number): any {
         }),
       ).annotate({ identifier: "PaginatedSsoChangeDataItem" });
     case 4:
-      return S.Array(__S(3235, __c202, 3));
+      return S.Array(__S(3763, __c235, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -25760,12 +28398,30 @@ function __c202(j: number): any {
           has_prev: S.Boolean,
           cursor_start: S.NullOr(S.String),
           cursor_end: S.NullOr(S.String),
-          data: __S(3236, __c202, 4),
+          data: __S(3764, __c235, 4),
         }),
       ).annotate({ identifier: "PaginatedSsoChange" });
   }
 }
-function __c203(j: number): any {
+function __c236(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/revert",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CompleteRevertRequest" });
+  }
+}
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25776,12 +28432,12 @@ function __c203(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationSsoDomainsRequest" });
     case 1:
-      return S.suspend(() => __S(6848, __c428, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(192, __c12, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOrganizationSsoDomainsResponse",
       });
   }
 }
-function __c204(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25799,7 +28455,7 @@ function __c204(j: number): any {
         ),
       ).annotate({ identifier: "ListOrganizationTeamMembersRequest" });
     case 1:
-      return S.Array(__S(5362, __c335, 2));
+      return S.Array(__S(6274, __c392, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25812,12 +28468,12 @@ function __c204(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3265, __c204, 1),
+          data: __S(3809, __c238, 1),
         }),
       ).annotate({ identifier: "PaginatedOrganizationTeamMembership" });
   }
 }
-function __c205(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25829,7 +28485,7 @@ function __c205(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/organizations/{organization}/teams", code: 200 })),
       ).annotate({ identifier: "ListOrganizationTeamsRequest" });
     case 1:
-      return S.Array(__S(5651, __c353, 3));
+      return S.Array(__S(6435, __c402, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25842,12 +28498,12 @@ function __c205(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3281, __c205, 1),
+          data: __S(3825, __c239, 1),
         }),
       ).annotate({ identifier: "PaginatedOrganizationTeam" });
   }
 }
-function __c206(j: number): any {
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25866,36 +28522,18 @@ function __c206(j: number): any {
         S.Struct({
           name: S.String,
           description: S.String,
-          database_kinds: __S(1216, __c76, 0),
+          database_kinds: __S(1472, __c92, 0),
         }),
       ).annotate({ identifier: "OrganizationWebhookEventType" });
     case 2:
-      return S.Array(__S(3297, __c206, 1));
+      return S.Array(__S(3841, __c240, 1));
     case 3:
-      return S.suspend(() => __S(3298, __c206, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3842, __c240, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListOrganizationWebhookEventTypesResponse",
       });
   }
 }
-function __c207(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/revert",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CompleteRevertRequest" });
-  }
-}
-function __c208(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25914,7 +28552,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "ListParametersRequest" });
   }
 }
-function __c209(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25936,7 +28574,7 @@ function __c209(j: number): any {
         ),
       ).annotate({ identifier: "ListPasswordsRequest" });
     case 1:
-      return S.Array(__S(1696, __c106, 0));
+      return S.Array(__S(2080, __c130, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25949,12 +28587,12 @@ function __c209(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3345, __c209, 1),
+          data: __S(3873, __c242, 1),
         }),
       ).annotate({ identifier: "PaginatedDatabaseBranchPassword" });
   }
 }
-function __c210(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25964,7 +28602,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "ListPostgresVersionsRequest" });
   }
 }
-function __c211(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25979,14 +28617,14 @@ function __c211(j: number): any {
           id: S.String,
           provider: S.String,
           enabled: S.Boolean,
-          public_ip_addresses: __S(5696, __c356, 0),
+          public_ip_addresses: __S(5904, __c369, 0),
           display_name: S.String,
           location: S.String,
           slug: S.String,
         }),
       ).annotate({ identifier: "PaginatedPublicPlanetscaleRegionDataItem" });
     case 2:
-      return S.Array(__S(3377, __c211, 1));
+      return S.Array(__S(3905, __c244, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -25997,12 +28635,12 @@ function __c211(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3378, __c211, 2),
+          data: __S(3906, __c244, 2),
         }),
       ).annotate({ identifier: "PaginatedPublicPlanetscaleRegion" });
   }
 }
-function __c212(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26028,12 +28666,12 @@ function __c212(j: number): any {
           updated_at: S.String,
           ready_at: S.NullOr(S.String),
           ready: S.Boolean,
-          actor: __S(5328, __c333, 0),
-          region: __S(4754, __c297, 2),
+          actor: __S(6240, __c390, 0),
+          region: __S(5218, __c326, 2),
         }),
       ).annotate({ identifier: "PaginatedDatabaseBranchReadOnlyRegionDataItem" });
     case 2:
-      return S.Array(__S(3393, __c212, 1));
+      return S.Array(__S(3921, __c245, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -26044,12 +28682,12 @@ function __c212(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3394, __c212, 2),
+          data: __S(3922, __c245, 2),
         }),
       ).annotate({ identifier: "PaginatedDatabaseBranchReadOnlyRegion" });
   }
 }
-function __c213(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26061,7 +28699,29 @@ function __c213(j: number): any {
       ).annotate({ identifier: "ListRegionsForOrganizationRequest" });
   }
 }
-function __c214(j: number): any {
+function __c247(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/organizations/{organization}/sso/configure", code: 200 }),
+        ),
+      ).annotate({ identifier: "ConfigureOrganizationSsoRequest" });
+  }
+}
+function __c248(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          portal_url: S.String,
+        }),
+      ).annotate({ identifier: "ConfigureOrganizationSsoResponse" });
+  }
+}
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26082,7 +28742,7 @@ function __c214(j: number): any {
         ),
       ).annotate({ identifier: "ListRolesRequest" });
     case 1:
-      return S.Array(__S(5809, __c363, 1));
+      return S.Array(__S(6545, __c409, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26095,12 +28755,12 @@ function __c214(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3425, __c214, 1),
+          data: __S(3985, __c249, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresRole" });
   }
 }
-function __c215(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26123,7 +28783,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "ListRouterChangeRequestsRequest" });
   }
 }
-function __c216(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26143,7 +28803,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "ListRouterParametersRequest" });
   }
 }
-function __c217(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26160,36 +28820,14 @@ function __c217(j: number): any {
         ),
       ).annotate({ identifier: "ListRoutersRequest" });
     case 1:
-      return S.Array(__S(5856, __c366, 0));
+      return S.Array(__S(6592, __c412, 0));
     case 2:
-      return S.suspend(() => __S(3473, __c217, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4033, __c252, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRoutersResponse",
       });
   }
 }
-function __c218(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/organizations/{organization}/sso/configure", code: 200 }),
-        ),
-      ).annotate({ identifier: "ConfigureOrganizationSsoRequest" });
-  }
-}
-function __c219(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          portal_url: S.String,
-        }),
-      ).annotate({ identifier: "ConfigureOrganizationSsoResponse" });
-  }
-}
-function __c220(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26206,14 +28844,14 @@ function __c220(j: number): any {
         ),
       ).annotate({ identifier: "ListRouterSizeSkusRequest" });
     case 1:
-      return S.Array(__S(5840, __c365, 0));
+      return S.Array(__S(6576, __c411, 0));
     case 2:
-      return S.suspend(() => __S(3521, __c220, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4049, __c253, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRouterSizeSkusResponse",
       });
   }
 }
-function __c221(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26233,7 +28871,7 @@ function __c221(j: number): any {
         ),
       ).annotate({ identifier: "ListSchemaRecommendationsRequest" });
     case 1:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(289, __c18, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26246,12 +28884,12 @@ function __c221(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3537, __c221, 1),
+          data: __S(4065, __c254, 1),
         }),
       ).annotate({ identifier: "PaginatedSchemaRecommendation" });
   }
 }
-function __c222(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26268,7 +28906,7 @@ function __c222(j: number): any {
       ).annotate({ identifier: "ListServiceTokenAccessesRequest" });
   }
 }
-function __c223(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26282,7 +28920,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "ListServiceTokensRequest" });
   }
 }
-function __c224(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26305,7 +28943,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "ListShardConfigurationProfileChangeRequestsRequest" });
   }
 }
-function __c225(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26324,7 +28962,77 @@ function __c225(j: number): any {
       ).annotate({ identifier: "ListShardConfigurationProfileExtensionsRequest" });
   }
 }
-function __c226(j: number): any {
+function __c259(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source_ips: S.optional(__S(5904, __c369, 0)),
+          branches: S.optional(__S(5904, __c369, 0)),
+          outcomes: S.optional(__S(5904, __c369, 0)),
+          usernames: S.optional(__S(5904, __c369, 0)),
+          startup_databases: S.optional(__S(5904, __c369, 0)),
+          failure_reasons: S.optional(__S(5904, __c369, 0)),
+          backend_routes: S.optional(__S(5904, __c369, 0)),
+        }),
+      ).annotate({ identifier: "CreateAuthAttemptExportRequestFilters" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          start_at: S.String,
+          end_at: S.String,
+          format: S.optional(S.String),
+          filters: S.optional(__S(4144, __c259, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/auth-attempt-exports",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateAuthAttemptExportRequest" });
+  }
+}
+function __c260(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          source_ips: S.optional(S.NullOr(__S(5904, __c369, 0))),
+          branches: S.optional(S.NullOr(__S(5904, __c369, 0))),
+          outcomes: S.optional(S.NullOr(__S(1472, __c92, 0))),
+          usernames: S.optional(S.NullOr(__S(5904, __c369, 0))),
+          startup_databases: S.optional(S.NullOr(__S(5904, __c369, 0))),
+          failure_reasons: S.optional(S.NullOr(__S(1472, __c92, 0))),
+          backend_routes: S.optional(S.NullOr(__S(1472, __c92, 0))),
+        }),
+      ).annotate({ identifier: "AuthAttemptExportFilters" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          state: S.String,
+          start_at: S.String,
+          end_at: S.String,
+          filters: __S(4160, __c260, 0),
+          format: S.String,
+          resolved_branch_public_ids: __S(5904, __c369, 0),
+          created_at: S.String,
+          started_at: S.optional(S.NullOr(S.String)),
+          generated_at: S.optional(S.NullOr(S.String)),
+          finished_at: S.optional(S.NullOr(S.String)),
+          expires_at: S.optional(S.NullOr(S.String)),
+          expired: S.Boolean,
+          failure_reason: S.optional(S.NullOr(S.String)),
+          failure_detail: S.optional(S.NullOr(S.String)),
+          recovery_hint: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AuthAttemptExport" });
+  }
+}
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26344,7 +29052,7 @@ function __c226(j: number): any {
       ).annotate({ identifier: "ListShardConfigurationProfileParametersRequest" });
   }
 }
-function __c227(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26361,14 +29069,14 @@ function __c227(j: number): any {
         ),
       ).annotate({ identifier: "ListShardConfigurationProfilesRequest" });
     case 1:
-      return S.Array(__S(5936, __c371, 0));
+      return S.Array(__S(6704, __c419, 0));
     case 2:
-      return S.suspend(() => __S(3633, __c227, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4193, __c262, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListShardConfigurationProfilesResponse",
       });
   }
 }
-function __c228(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26390,10 +29098,10 @@ function __c228(j: number): any {
       ).annotate({ identifier: "ListShardConfigurationProfileShardsRequest" });
   }
 }
-function __c229(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5968, __c373, 0));
+      return S.Array(__S(6736, __c421, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -26406,12 +29114,49 @@ function __c229(j: number): any {
           prev_page_url: S.NullOr(S.String),
           total_count: S.Number,
           total_pages: S.Number,
-          data: __S(3664, __c229, 0),
+          data: __S(4224, __c264, 0),
         }),
       ).annotate({ identifier: "PaginatedNekiShard" });
   }
 }
-function __c230(j: number): any {
+function __c265(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+          key_range: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListShardResizeRequestsRequest" });
+    case 1:
+      return S.Array(__S(3600, __c225, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          current_page: S.Number,
+          per_page: S.Number,
+          next_page: S.NullOr(S.Number),
+          next_page_url: S.NullOr(S.String),
+          prev_page: S.NullOr(S.Number),
+          prev_page_url: S.NullOr(S.String),
+          data: __S(4241, __c265, 1),
+        }),
+      ).annotate({ identifier: "PaginatedKeyspaceShardResizeRequest" });
+  }
+}
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26433,77 +29178,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "ListShardsRequest" });
   }
 }
-function __c231(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          source_ips: S.optional(__S(5696, __c356, 0)),
-          branches: S.optional(__S(5696, __c356, 0)),
-          outcomes: S.optional(__S(5696, __c356, 0)),
-          usernames: S.optional(__S(5696, __c356, 0)),
-          startup_databases: S.optional(__S(5696, __c356, 0)),
-          failure_reasons: S.optional(__S(5696, __c356, 0)),
-          backend_routes: S.optional(__S(5696, __c356, 0)),
-        }),
-      ).annotate({ identifier: "CreateAuthAttemptExportRequestFilters" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          start_at: S.String,
-          end_at: S.String,
-          format: S.optional(S.String),
-          filters: S.optional(__S(3696, __c231, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/auth-attempt-exports",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateAuthAttemptExportRequest" });
-  }
-}
-function __c232(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          source_ips: S.optional(S.NullOr(__S(5696, __c356, 0))),
-          branches: S.optional(S.NullOr(__S(5696, __c356, 0))),
-          outcomes: S.optional(S.NullOr(__S(1216, __c76, 0))),
-          usernames: S.optional(S.NullOr(__S(5696, __c356, 0))),
-          startup_databases: S.optional(S.NullOr(__S(5696, __c356, 0))),
-          failure_reasons: S.optional(S.NullOr(__S(1216, __c76, 0))),
-          backend_routes: S.optional(S.NullOr(__S(1216, __c76, 0))),
-        }),
-      ).annotate({ identifier: "AuthAttemptExportFilters" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          state: S.String,
-          start_at: S.String,
-          end_at: S.String,
-          filters: __S(3712, __c232, 0),
-          format: S.String,
-          resolved_branch_public_ids: __S(5696, __c356, 0),
-          created_at: S.String,
-          started_at: S.optional(S.NullOr(S.String)),
-          generated_at: S.optional(S.NullOr(S.String)),
-          finished_at: S.optional(S.NullOr(S.String)),
-          expires_at: S.optional(S.NullOr(S.String)),
-          expired: S.Boolean,
-          failure_reason: S.optional(S.NullOr(S.String)),
-          failure_detail: S.optional(S.NullOr(S.String)),
-          recovery_hint: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AuthAttemptExport" });
-  }
-}
-function __c233(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26522,7 +29197,7 @@ function __c233(j: number): any {
         ),
       ).annotate({ identifier: "ListSwitchoversRequest" });
     case 1:
-      return S.Array(__S(6000, __c375, 0));
+      return S.Array(__S(6784, __c424, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26533,12 +29208,12 @@ function __c233(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3729, __c233, 1),
+          data: __S(4273, __c267, 1),
         }),
       ).annotate({ identifier: "PaginatedPostgresSwitchover" });
   }
 }
-function __c234(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26561,10 +29236,10 @@ function __c234(j: number): any {
       ).annotate({ identifier: "ListTrafficBudgetsRequest" });
   }
 }
-function __c235(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6033, __c377, 1));
+      return S.Array(__S(6817, __c426, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -26575,12 +29250,12 @@ function __c235(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3760, __c235, 0),
+          data: __S(4304, __c269, 0),
         }),
       ).annotate({ identifier: "PaginatedTrafficBudget" });
   }
 }
-function __c236(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26602,7 +29277,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "ListTrafficBudgetsForQueryRequest" });
   }
 }
-function __c237(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26618,12 +29293,12 @@ function __c237(j: number): any {
         ),
       ).annotate({ identifier: "ListWebhookEventTypesRequest" });
     case 1:
-      return S.suspend(() => __S(5489, __c343, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6145, __c384, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListWebhookEventTypesResponse",
       });
   }
 }
-function __c238(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26641,7 +29316,7 @@ function __c238(j: number): any {
         ),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(6128, __c383, 0));
+      return S.Array(__S(6880, __c430, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -26652,109 +29327,12 @@ function __c238(j: number): any {
           next_page_url: S.NullOr(S.String),
           prev_page: S.NullOr(S.Number),
           prev_page_url: S.NullOr(S.String),
-          data: __S(3809, __c238, 1),
+          data: __S(4353, __c272, 1),
         }),
       ).annotate({ identifier: "PaginatedDatabaseWebhook" });
   }
 }
-function __c239(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          workflow: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/complete",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "MoveCompleteTablesWorkflowRequest" });
-  }
-}
-function __c240(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          workflow: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/reverse-traffic",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "MoveReverseTrafficTablesWorkflowRequest" });
-  }
-}
-function __c241(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          workflow: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/switch-traffic",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "MoveSwitchTrafficTablesWorkflowRequest" });
-  }
-}
-function __c242(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          cluster_size: S.optional(S.String),
-          replicas: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/promote",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "PromoteBranchRequest" });
-  }
-}
-function __c243(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          dedicated_read_replica: S.String.pipe(T.Label()),
-          postgres_major_version: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}/upgrade",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ReadUpgradeDedicatedReplicaRequest" });
-  }
-}
-function __c244(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26776,10 +29354,10 @@ function __c244(j: number): any {
       ).annotate({ identifier: "CreateBackupRequest" });
   }
 }
-function __c245(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5344, __c334, 0));
+      return S.Array(__S(6256, __c391, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -26811,16 +29389,16 @@ function __c245(j: number): any {
           required: S.Boolean,
           emergency: S.Boolean,
           emergency_source: S.optional(S.NullOr(S.String)),
-          restored_branches: __S(3920, __c245, 0),
-          actor: S.NullOr(__S(5328, __c333, 0)),
-          backup_policy: S.optional(S.NullOr(__S(3936, __c246, 0))),
-          schema_snapshot: S.optional(S.NullOr(__S(3921, __c245, 1))),
-          database_branch: S.optional(S.NullOr(__S(5344, __c334, 0))),
+          restored_branches: __S(4384, __c274, 0),
+          actor: S.NullOr(__S(6240, __c390, 0)),
+          backup_policy: S.optional(S.NullOr(__S(4400, __c275, 0))),
+          schema_snapshot: S.optional(S.NullOr(__S(4385, __c274, 1))),
+          database_branch: S.optional(S.NullOr(__S(6256, __c391, 0))),
         }),
       ).annotate({ identifier: "Backup" });
   }
 }
-function __c246(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26845,7 +29423,104 @@ function __c246(j: number): any {
       ).annotate({ identifier: "BackupBackupPolicy" });
   }
 }
-function __c247(j: number): any {
+function __c276(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          workflow: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/complete",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MoveCompleteTablesWorkflowRequest" });
+  }
+}
+function __c277(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          workflow: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/reverse-traffic",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MoveReverseTrafficTablesWorkflowRequest" });
+  }
+}
+function __c278(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          workflow: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/switch-traffic",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "MoveSwitchTrafficTablesWorkflowRequest" });
+  }
+}
+function __c279(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          cluster_size: S.optional(S.String),
+          replicas: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/promote",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "PromoteBranchRequest" });
+  }
+}
+function __c280(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          dedicated_read_replica: S.String.pipe(T.Label()),
+          postgres_major_version: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}/upgrade",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ReadUpgradeDedicatedReplicaRequest" });
+  }
+}
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26865,7 +29540,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "ReassignRoleObjectsRequest" });
   }
 }
-function __c248(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26884,7 +29559,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "RemoveOrganizationMemberRequest" });
   }
 }
-function __c249(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26903,7 +29578,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "RemoveOrganizationTeamMemberRequest" });
   }
 }
-function __c250(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26911,7 +29586,7 @@ function __c250(j: number): any {
           organization: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           database: S.String,
-          access: __S(5696, __c356, 0),
+          access: __S(5904, __c369, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -26922,7 +29597,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "RemoveServiceTokenAccessRequest" });
   }
 }
-function __c251(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26941,101 +29616,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "RenewPasswordRequest" });
   }
 }
-function __c252(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/{id}/renew",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RenewRoleRequest" });
-  }
-}
-function __c253(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          scheduled_at: S.String,
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/databases/{database}/maintenance-events/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RescheduleMaintenanceEventRequest" });
-  }
-}
-function __c254(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/reset-default",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ResetDefaultRoleRequest" });
-  }
-}
-function __c255(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/{id}/reset",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ResetRoleRequest" });
-  }
-}
-function __c256(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          update_postgres_minor_version: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/maintenance",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RunBranchMaintenanceRequest" });
-  }
-}
-function __c257(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27061,7 +29642,101 @@ function __c257(j: number): any {
       ).annotate({ identifier: "CreateBackupPolicyRequest" });
   }
 }
-function __c258(j: number): any {
+function __c287(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/{id}/renew",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RenewRoleRequest" });
+  }
+}
+function __c288(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          scheduled_at: S.String,
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/maintenance-events/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RescheduleMaintenanceEventRequest" });
+  }
+}
+function __c289(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/reset-default",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ResetDefaultRoleRequest" });
+  }
+}
+function __c290(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/roles/{id}/reset",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ResetRoleRequest" });
+  }
+}
+function __c291(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          update_postgres_minor_version: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/maintenance",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RunBranchMaintenanceRequest" });
+  }
+}
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27080,7 +29755,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "RunShardConfigurationProfileMaintenanceRequest" });
   }
 }
-function __c259(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27088,7 +29763,7 @@ function __c259(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          configuration_profile_names: __S(5696, __c356, 0),
+          configuration_profile_names: __S(5904, __c369, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -27099,7 +29774,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "RunShardConfigurationProfilesMaintenanceRequest" });
   }
 }
-function __c260(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27118,7 +29793,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "SetDefaultShardConfigurationProfileRequest" });
   }
 }
-function __c261(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27136,7 +29811,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "SkipRevertPeriodRequest" });
   }
 }
-function __c262(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27154,122 +29829,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "SleepDatabaseRequest" });
   }
 }
-function __c263(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/list-workflows",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StartListMoveTablesWorkflowsRequest" });
-  }
-}
-function __c264(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          workflow: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/start",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StartMoveTablesWorkflowRequest" });
-  }
-}
-function __c265(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          summary: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StartMoveTablesWorkflowResponseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(4240, __c265, 0),
-        }),
-      ).annotate({ identifier: "StartMoveTablesWorkflowResponse" });
-  }
-}
-function __c266(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          workflow: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/stop",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "StopMoveTablesWorkflowRequest" });
-  }
-}
-function __c267(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          ids: __S(5696, __c356, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/config-changes/submit",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SubmitBranchConfigChangeRequestsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          submitted: S.Number,
-        }),
-      ).annotate({ identifier: "SubmitBranchConfigChangeRequestsResponse" });
-  }
-}
-function __c268(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/webhooks/{id}/test",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "TestWebhookRequest" });
-  }
-}
-function __c269(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27281,7 +29841,7 @@ function __c269(j: number): any {
           target: S.optional(S.String),
           bouncer_size: S.optional(S.String),
           replicas_per_cell: S.optional(S.Number),
-          replicas_per_zone: S.optional(S.NullOr(__S(4337, __c271, 1))),
+          replicas_per_zone: S.optional(S.NullOr(__S(4785, __c299, 1))),
           dedicated_read_replica_id: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -27293,7 +29853,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "CreateBouncerRequest" });
   }
 }
-function __c270(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27307,7 +29867,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "PostgresBouncerSku" });
   }
 }
-function __c271(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27317,31 +29877,31 @@ function __c271(j: number): any {
         }),
       ).annotate({ identifier: "CreateBouncerRequestReplicasPerZoneItem" });
     case 1:
-      return S.Array(__S(4336, __c271, 0));
+      return S.Array(__S(4784, __c299, 0));
   }
 }
-function __c272(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           name: S.String,
-          sku: __S(4320, __c270, 0),
+          sku: __S(4768, __c298, 0),
           target: S.String,
           replicas_per_cell: S.Number,
-          replicas_per_zone: S.optional(S.NullOr(__S(4337, __c271, 1))),
+          replicas_per_zone: S.optional(S.NullOr(__S(4785, __c299, 1))),
           created_at: S.String,
           updated_at: S.String,
           deleted_at: S.NullOr(S.String),
-          actor: __S(5328, __c333, 0),
-          branch: __S(5344, __c334, 0),
-          parameters: __S(4369, __c273, 1),
+          actor: __S(6240, __c390, 0),
+          branch: __S(6256, __c391, 0),
+          parameters: __S(4817, __c301, 1),
         }),
       ).annotate({ identifier: "PostgresBouncer" });
   }
 }
-function __c273(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27365,17 +29925,132 @@ function __c273(j: number): any {
           restart: S.Boolean,
           max: S.optional(S.NullOr(S.String)),
           min: S.optional(S.NullOr(S.String)),
-          options: S.optional(S.NullOr(__S(5696, __c356, 0))),
-          units: S.optional(S.NullOr(__S(5696, __c356, 0))),
+          options: S.optional(S.NullOr(__S(5904, __c369, 0))),
+          units: S.optional(S.NullOr(__S(5904, __c369, 0))),
           url: S.String,
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
         }),
       ).annotate({ identifier: "PostgresBouncerParametersItem" });
     case 1:
-      return S.Array(__S(4368, __c273, 0));
+      return S.Array(__S(4816, __c301, 0));
   }
 }
-function __c274(j: number): any {
+function __c302(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/list-workflows",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartListMoveTablesWorkflowsRequest" });
+  }
+}
+function __c303(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          workflow: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/start",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StartMoveTablesWorkflowRequest" });
+  }
+}
+function __c304(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          summary: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StartMoveTablesWorkflowResponseData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(4864, __c304, 0),
+        }),
+      ).annotate({ identifier: "StartMoveTablesWorkflowResponse" });
+  }
+}
+function __c305(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          workflow: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/move-tables/workflows/{workflow}/stop",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "StopMoveTablesWorkflowRequest" });
+  }
+}
+function __c306(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          ids: __S(5904, __c369, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/config-changes/submit",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SubmitBranchConfigChangeRequestsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          submitted: S.Number,
+        }),
+      ).annotate({ identifier: "SubmitBranchConfigChangeRequestsResponse" });
+  }
+}
+function __c307(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/webhooks/{id}/test",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TestWebhookRequest" });
+  }
+}
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27384,7 +30059,7 @@ function __c274(j: number): any {
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
           admin_size: S.optional(S.String),
-          parameters: S.optional(__S(6080, __c380, 0)),
+          parameters: S.optional(__S(6944, __c434, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -27395,7 +30070,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "UpdateAdminRequest" });
   }
 }
-function __c275(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27414,7 +30089,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "UpdateAggressiveCutoverRequest" });
   }
 }
-function __c276(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27433,7 +30108,7 @@ function __c276(j: number): any {
       ).annotate({ identifier: "UpdateAutoApplyRequest" });
   }
 }
-function __c277(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27452,7 +30127,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "UpdateAutoDeleteBranchRequest" });
   }
 }
-function __c278(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27472,7 +30147,45 @@ function __c278(j: number): any {
       ).annotate({ identifier: "UpdateBackupRequest" });
   }
 }
-function __c279(j: number): any {
+function __c313(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          bouncer: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/bouncers/{bouncer}/restarts",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBouncerRestartRequest" });
+  }
+}
+function __c314(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          state: S.String,
+          target: S.String,
+          bouncer: S.String,
+          error: S.optional(S.NullOr(S.String)),
+          started_at: S.NullOr(S.String),
+          completed_at: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+          actor: __S(6240, __c390, 0),
+        }),
+      ).annotate({ identifier: "PostgresBouncerRestart" });
+  }
+}
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27499,7 +30212,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "UpdateBackupPolicyRequest" });
   }
 }
-function __c280(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27510,9 +30223,9 @@ function __c280(j: number): any {
           bouncer: S.String.pipe(T.Label()),
           bouncer_size: S.optional(S.String),
           replicas_per_cell: S.optional(S.Number),
-          replicas_per_zone: S.optional(S.NullOr(__S(4337, __c271, 1))),
+          replicas_per_zone: S.optional(S.NullOr(__S(4785, __c299, 1))),
           target: S.optional(S.String),
-          parameters: S.optional(__S(6080, __c380, 0)),
+          parameters: S.optional(__S(6944, __c434, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -27523,7 +30236,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "UpdateBouncerResizeRequestRequest" });
   }
 }
-function __c281(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27543,7 +30256,35 @@ function __c281(j: number): any {
       ).annotate({ identifier: "UpdateBranchRequest" });
   }
 }
-function __c282(j: number): any {
+function __c318(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.optional(S.String),
+          issuer_url: S.optional(S.String),
+          max_token_lifetime_seconds: S.optional(S.Number),
+          max_token_age_seconds: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "UpdateBranchAuthRequestOidcTrust" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          oidc_trust: S.optional(S.NullOr(__S(5088, __c318, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/auth",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateBranchAuthRequest" });
+  }
+}
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27564,9 +30305,11 @@ function __c282(j: number): any {
           branch: S.String.pipe(T.Label()),
           cluster_size: S.optional(S.String),
           replicas: S.optional(S.Number),
-          extensions: S.optional(__S(5696, __c356, 0)),
-          parameters: S.optional(__S(6080, __c380, 0)),
-          storage: S.optional(__S(4512, __c282, 0)),
+          auth_method: S.optional(S.String),
+          extensions: S.optional(__S(5904, __c369, 0)),
+          parameters: S.optional(__S(6944, __c434, 0)),
+          storage: S.optional(__S(5104, __c319, 0)),
+          security_group_ids: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -27577,7 +30320,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "UpdateBranchChangeRequestRequest" });
   }
 }
-function __c283(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27596,45 +30339,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "UpdateBranchClusterConfigRequest" });
   }
 }
-function __c284(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          bouncer: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/bouncers/{bouncer}/restarts",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateBouncerRestartRequest" });
-  }
-}
-function __c285(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          state: S.String,
-          target: S.String,
-          bouncer: S.String,
-          error: S.optional(S.NullOr(S.String)),
-          started_at: S.NullOr(S.String),
-          completed_at: S.NullOr(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-          actor: __S(5328, __c333, 0),
-        }),
-      ).annotate({ identifier: "PostgresBouncerRestart" });
-  }
-}
-function __c286(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27654,7 +30359,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "UpdateBranchMaintenanceWindowRequest" });
   }
 }
-function __c287(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27677,7 +30382,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "UpdateBranchResizeRequestRequest" });
   }
 }
-function __c288(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27687,7 +30392,7 @@ function __c288(j: number): any {
           id: S.String.pipe(T.Label()),
           schema: S.optional(S.String),
           role: S.optional(S.String),
-          cidrs: S.optional(__S(5696, __c356, 0)),
+          cidrs: S.optional(__S(5904, __c369, 0)),
           description: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -27699,7 +30404,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "UpdateDatabasePostgresCidrRequest" });
   }
 }
-function __c289(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27730,135 +30435,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "UpdateDatabaseSettingsRequest" });
   }
 }
-function __c290(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          ratio: S.optional(S.Number),
-          configurations: S.optional(__S(5696, __c356, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/databases/{database}/throttler",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDatabaseThrottlerRequest" });
-  }
-}
-function __c291(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          data_topology: __S(6080, __c380, 0),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/data-topology",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDataTopologyRequest" });
-  }
-}
-function __c292(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          dedicated_read_replica: S.String.pipe(T.Label()),
-          replicas: S.optional(S.Number),
-          cluster_size: S.optional(S.String),
-          parameters: S.optional(__S(6080, __c380, 0)),
-          storage: S.optional(__S(5280, __c330, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDedicatedReadReplicaRequest" });
-  }
-}
-function __c293(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-          ratio: S.optional(S.Number),
-          configurations: S.optional(__S(5696, __c356, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/throttler",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDeployRequestThrottlerRequest" });
-  }
-}
-function __c294(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-          rating: S.String,
-          reason: S.optional(S.String),
-          note: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/feedback",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateInsightsAgentRunFeedbackRequest" });
-  }
-}
-function __c295(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          run_type: S.String.pipe(T.Label()),
-          enabled: S.optional(S.Boolean),
-          frequency_unit: S.optional(S.String),
-          schedule_time: S.optional(S.String),
-          time_zone: S.optional(S.String),
-          day_of_week: S.optional(S.Number),
-          day_of_month: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/schedules/{run_type}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateInsightsAgentScheduleRequest" });
-  }
-}
-function __c296(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27883,14 +30460,16 @@ function __c296(j: number): any {
           replicas: S.optional(S.Number),
           seed_data: S.optional(S.String),
           cluster_size: S.optional(S.String),
-          keyspace_cluster_sizes: S.optional(__S(5696, __c356, 0)),
-          configuration_profile_sizes: S.optional(__S(5696, __c356, 0)),
-          router_sizes: S.optional(__S(5696, __c356, 0)),
-          storage: S.optional(__S(4736, __c296, 0)),
+          keyspace_cluster_sizes: S.optional(__S(5904, __c369, 0)),
+          configuration_profile_sizes: S.optional(__S(5904, __c369, 0)),
+          router_sizes: S.optional(__S(5904, __c369, 0)),
+          storage: S.optional(__S(5200, __c325, 0)),
           major_version: S.optional(S.String),
+          minor_version: S.optional(S.String),
           create_database_if_missing: S.optional(S.Boolean),
           kind: S.optional(S.String),
           encryption_key_id: S.optional(S.String),
+          security_group_ids: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -27901,7 +30480,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "CreateBranchRequest" });
   }
 }
-function __c297(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27912,14 +30491,14 @@ function __c297(j: number): any {
         }),
       ).annotate({ identifier: "DatabaseBranchRegionAvailabilityZonesItem" });
     case 1:
-      return S.Array(__S(4752, __c297, 0));
+      return S.Array(__S(5216, __c326, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           provider: S.String,
           enabled: S.Boolean,
-          public_ip_addresses: __S(5696, __c356, 0),
+          public_ip_addresses: __S(5904, __c369, 0),
           display_name: S.String,
           location: S.String,
           slug: S.String,
@@ -27929,12 +30508,12 @@ function __c297(j: number): any {
           neki_supported: S.Boolean,
           tenancy: S.String,
           available: S.optional(S.NullOr(S.Boolean)),
-          availability_zones: S.optional(S.NullOr(__S(4753, __c297, 1))),
+          availability_zones: S.optional(S.NullOr(__S(5217, __c326, 1))),
         }),
       ).annotate({ identifier: "DatabaseBranchRegion" });
   }
 }
-function __c298(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -27969,24 +30548,186 @@ function __c298(j: number): any {
           shard_count: S.optional(S.NullOr(S.Number)),
           keyspace_count: S.optional(S.Number),
           stale_schema: S.Boolean,
-          actor: S.NullOr(__S(5328, __c333, 0)),
-          restored_from_branch: S.NullOr(__S(5344, __c334, 0)),
+          actor: S.NullOr(__S(6240, __c390, 0)),
+          restored_from_branch: S.NullOr(__S(6256, __c391, 0)),
           private_edge_connectivity: S.Boolean,
           has_replicas: S.Boolean,
           has_read_only_replicas: S.Boolean,
           html_url: S.String,
           url: S.String,
-          region: __S(4754, __c297, 2),
+          region: __S(5218, __c326, 2),
           parent_branch: S.NullOr(S.String),
           encryption_key_id: S.optional(S.NullOr(S.String)),
           default_configuration_profile: S.optional(S.NullOr(S.String)),
-          vtgate_options: S.optional(S.NullOr(__S(6080, __c380, 0))),
+          vtgate_options: S.optional(S.NullOr(__S(6944, __c434, 0))),
           cluster_architecture: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatabaseBranch" });
   }
 }
-function __c299(j: number): any {
+function __c328(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          ratio: S.optional(S.Number),
+          configurations: S.optional(__S(5904, __c369, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/throttler",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDatabaseThrottlerRequest" });
+  }
+}
+function __c329(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          data_topology: __S(6944, __c434, 0),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/data-topology",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDataTopologyRequest" });
+  }
+}
+function __c330(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          dedicated_read_replica: S.String.pipe(T.Label()),
+          replicas: S.optional(S.Number),
+          cluster_size: S.optional(S.String),
+          parameters: S.optional(__S(6944, __c434, 0)),
+          storage: S.optional(__S(5984, __c374, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDedicatedReadReplicaRequest" });
+  }
+}
+function __c331(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+          ratio: S.optional(S.Number),
+          configurations: S.optional(__S(5904, __c369, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/throttler",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDeployRequestThrottlerRequest" });
+  }
+}
+function __c332(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.optional(S.String),
+          database: S.optional(S.String),
+          user: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          port: S.optional(S.Number),
+          ssl_mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateExternalShardRequestPrimary" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          replicas: S.optional(S.Number),
+          cluster_size: S.optional(S.String),
+          primary: S.optional(__S(5312, __c332, 0)),
+          replica: S.optional(S.NullOr(__S(5312, __c332, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateExternalShardRequest" });
+  }
+}
+function __c333(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+          rating: S.String,
+          reason: S.optional(S.String),
+          note: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/feedback",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateInsightsAgentRunFeedbackRequest" });
+  }
+}
+function __c334(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          run_type: S.String.pipe(T.Label()),
+          enabled: S.optional(S.Boolean),
+          frequency_unit: S.optional(S.String),
+          schedule_time: S.optional(S.String),
+          time_zone: S.optional(S.String),
+          day_of_week: S.optional(S.Number),
+          day_of_month: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/schedules/{run_type}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateInsightsAgentScheduleRequest" });
+  }
+}
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28024,11 +30765,11 @@ function __c299(j: number): any {
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
           keyspace: S.String.pipe(T.Label()),
-          replication_durability_constraints: S.optional(__S(4784, __c299, 0)),
-          vreplication_flags: S.optional(__S(4785, __c299, 1)),
+          replication_durability_constraints: S.optional(__S(5360, __c335, 0)),
+          vreplication_flags: S.optional(__S(5361, __c335, 1)),
           max_rollout: S.optional(S.NullOr(S.Number)),
-          throttler: S.optional(__S(4786, __c299, 2)),
-          storage: S.optional(__S(4787, __c299, 3)),
+          throttler: S.optional(__S(5362, __c335, 2)),
+          storage: S.optional(__S(5363, __c335, 3)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -28039,7 +30780,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "UpdateKeyspaceRequest" });
   }
 }
-function __c300(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28062,7 +30803,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "UpdateKeyspaceResizeRequestRequest" });
   }
 }
-function __c301(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28082,7 +30823,71 @@ function __c301(j: number): any {
       ).annotate({ identifier: "UpdateKeyspaceVschemaRequest" });
   }
 }
-function __c302(j: number): any {
+function __c338(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          principal: S.String,
+          role_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/auth/oidc-principals",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBranchAuthOidcPrincipalRequest" });
+  }
+}
+function __c339(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+          display_name: S.String,
+        }),
+      ).annotate({ identifier: "PostgresClusterAuthOidcAudiencesItemRegion" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          name: S.String,
+          region: S.NullOr(__S(5424, __c339, 0)),
+          audience: S.String,
+        }),
+      ).annotate({ identifier: "PostgresClusterAuthOidcAudiencesItem" });
+    case 2:
+      return S.Array(__S(5425, __c339, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+          issuer_url: S.String,
+          max_token_lifetime_seconds: S.NullOr(S.Number),
+          max_token_age_seconds: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "PostgresClusterAuthOidcTrust" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.NullOr(S.String),
+          scram_enabled: S.Boolean,
+          oidc_enabled: S.Boolean,
+          oidc_audience: S.String,
+          oidc_audiences: __S(5426, __c339, 2),
+          oidc_trust: S.NullOr(__S(5427, __c339, 3)),
+          updated_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PostgresClusterAuth" });
+  }
+}
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28102,7 +30907,29 @@ function __c302(j: number): any {
       ).annotate({ identifier: "UpdateMaintenanceScheduleRequest" });
   }
 }
-function __c303(j: number): any {
+function __c341(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          display_name: S.optional(S.String),
+          max_ttl_seconds: S.optional(S.Number),
+          conditions: S.optional(__S(6209, __c388, 1)),
+          accesses: S.optional(__S(6211, __c388, 3)),
+          bulk_database_accesses: S.optional(__S(5904, __c369, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/oidc-trusts/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateOidcTrustRequest" });
+  }
+}
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28117,27 +30944,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }
 }
-function __c304(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          permissions: S.optional(__S(1216, __c76, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/custom-roles/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateOrganizationCustomRoleRequest" });
-  }
-}
-function __c305(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28151,7 +30958,25 @@ function __c305(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationMembershipRequest" });
   }
 }
-function __c306(j: number): any {
+function __c344(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          description: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/security-groups/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateOrganizationSecurityGroupRequest" });
+  }
+}
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28166,7 +30991,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationTeamRequest" });
   }
 }
-function __c307(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28176,7 +31001,7 @@ function __c307(j: number): any {
           branch: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          cidrs: S.optional(__S(5696, __c356, 0)),
+          cidrs: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -28187,7 +31012,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "UpdatePasswordRequest" });
   }
 }
-function __c308(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28203,49 +31028,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "UpdatePaymentMethodRequest" });
   }
 }
-function __c309(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          change_type: S.String,
-          options: __S(6080, __c380, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/config-changes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateBranchConfigChangeRequestRequest" });
-  }
-}
-function __c310(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          state: S.String,
-          change_type: S.String,
-          previous_options: __S(6080, __c380, 0),
-          new_options: __S(6080, __c380, 0),
-          error_message: S.NullOr(S.String),
-          started_at: S.NullOr(S.String),
-          completed_at: S.NullOr(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-          keyspace_name: S.NullOr(S.String),
-          queued_until: S.NullOr(S.String),
-          actor: __S(5328, __c333, 0),
-        }),
-      ).annotate({ identifier: "BranchConfigChangeRequest" });
-  }
-}
-function __c311(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28267,7 +31050,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "UpdateRoleRequest" });
   }
 }
-function __c312(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28281,7 +31064,7 @@ function __c312(j: number): any {
           autoscaling: S.optional(S.Boolean),
           max_replicas_per_cell: S.optional(S.Number),
           target_cpu_utilization: S.optional(S.Number),
-          parameters: S.optional(__S(6080, __c380, 0)),
+          parameters: S.optional(__S(6944, __c434, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -28292,7 +31075,49 @@ function __c312(j: number): any {
       ).annotate({ identifier: "UpdateRouterRequest" });
   }
 }
-function __c313(j: number): any {
+function __c350(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          change_type: S.String,
+          options: __S(6944, __c434, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/config-changes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateBranchConfigChangeRequestRequest" });
+  }
+}
+function __c351(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          state: S.String,
+          change_type: S.String,
+          previous_options: __S(6944, __c434, 0),
+          new_options: __S(6944, __c434, 0),
+          error_message: S.NullOr(S.String),
+          started_at: S.NullOr(S.String),
+          completed_at: S.NullOr(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+          keyspace_name: S.NullOr(S.String),
+          queued_until: S.NullOr(S.String),
+          actor: __S(6240, __c390, 0),
+        }),
+      ).annotate({ identifier: "BranchConfigChangeRequest" });
+  }
+}
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28311,7 +31136,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "UpdateSafeMigrationsRequest" });
   }
 }
-function __c314(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28320,7 +31145,7 @@ function __c314(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           ttl: S.optional(S.Number),
-          cidrs: S.optional(__S(5696, __c356, 0)),
+          cidrs: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -28331,7 +31156,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "UpdateServiceTokenRequest" });
   }
 }
-function __c315(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28350,7 +31175,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "UpdateShardRequest" });
   }
 }
-function __c316(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28361,13 +31186,13 @@ function __c316(j: number): any {
           configuration_profile: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           cluster_size: S.optional(S.String),
-          extensions: S.optional(__S(5696, __c356, 0)),
+          extensions: S.optional(__S(5904, __c369, 0)),
           replicas: S.optional(S.Number),
           read_only_replicas: S.optional(S.Number),
-          parameters: S.optional(__S(6080, __c380, 0)),
+          parameters: S.optional(__S(6944, __c434, 0)),
           postgres_major_version: S.optional(S.String),
           postgres_minor_version: S.optional(S.String),
-          storage: S.optional(__S(5280, __c330, 0)),
+          storage: S.optional(__S(5984, __c374, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -28378,7 +31203,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "UpdateShardConfigurationProfileRequest" });
   }
 }
-function __c317(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28399,7 +31224,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "UpdateShardConfigurationProfileShardRequest" });
   }
 }
-function __c318(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28415,7 +31240,7 @@ function __c318(j: number): any {
           burst: S.optional(S.Number),
           concurrency: S.optional(S.Number),
           warning_threshold: S.optional(S.Number),
-          rules: S.optional(__S(5696, __c356, 0)),
+          rules: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -28426,7 +31251,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "UpdateTrafficBudgetRequest" });
   }
 }
-function __c319(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28437,7 +31262,7 @@ function __c319(j: number): any {
           url: S.optional(S.String),
           authorization_header: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          events: S.optional(__S(5696, __c356, 0)),
+          events: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -28448,7 +31273,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c320(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28465,7 +31290,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "WakeDatabaseRequest" });
   }
 }
-function __c321(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28491,7 +31316,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "CreateBranchLogSignatureResponse" });
   }
 }
-function __c322(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28510,8 +31335,11 @@ function __c322(j: number): any {
           replicas: S.optional(S.Number),
           kind: S.optional(S.String),
           major_version: S.optional(S.String),
-          storage: S.optional(__S(5152, __c322, 0)),
+          minor_version: S.optional(S.String),
+          storage: S.optional(__S(5776, __c361, 0)),
           encryption_key_id: S.optional(S.String),
+          backup_bucket: S.optional(S.String),
+          security_group_ids: S.optional(__S(5904, __c369, 0)),
           cloudflare_account_id: S.optional(S.String),
           cloudflare_timestamp: S.optional(S.String),
           cloudflare_signature: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -28521,7 +31349,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "CreateDatabaseRequest" });
   }
 }
-function __c323(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28539,7 +31367,7 @@ function __c323(j: number): any {
           ready: S.Boolean,
           at_backup_restore_branches_limit: S.optional(S.Boolean),
           at_development_branch_usage_limit: S.optional(S.Boolean),
-          region: __S(4754, __c297, 2),
+          region: __S(5218, __c326, 2),
           html_url: S.String,
           name: S.String,
           state: S.String,
@@ -28559,6 +31387,7 @@ function __c323(j: number): any {
           automatic_migrations: S.optional(S.NullOr(S.Boolean)),
           restrict_branch_region: S.optional(S.Boolean),
           prefer_instant: S.optional(S.Boolean),
+          repository_connected: S.Boolean,
           insights_raw_queries: S.optional(S.Boolean),
           plan: S.optional(S.String),
           insights_enabled: S.optional(S.Boolean),
@@ -28570,11 +31399,12 @@ function __c323(j: number): any {
           schema_last_updated_at: S.optional(S.NullOr(S.String)),
           kind: S.String,
           encryption_key_id: S.optional(S.NullOr(S.String)),
+          backup_bucket: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "Database" });
   }
 }
-function __c324(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28583,7 +31413,7 @@ function __c324(j: number): any {
           database: S.String.pipe(T.Label()),
           schema: S.optional(S.String),
           role: S.optional(S.String),
-          cidrs: __S(5696, __c356, 0),
+          cidrs: __S(5904, __c369, 0),
           description: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -28595,7 +31425,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "CreateDatabasePostgresCidrRequest" });
   }
 }
-function __c325(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28603,17 +31433,121 @@ function __c325(j: number): any {
           id: S.String,
           schema: S.String,
           role: S.String,
-          cidrs: __S(5696, __c356, 0),
+          cidrs: __S(5904, __c369, 0),
           description: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
           deleted_at: S.NullOr(S.String),
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
         }),
       ).annotate({ identifier: "PostgresClusterCidr" });
   }
 }
-function __c326(j: number): any {
+function __c365(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          number: S.Number.pipe(T.Label()),
+          ids: __S(5904, __c369, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/suggestions/accept",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AcceptInsightsAgentSuggestionsRequest" });
+  }
+}
+function __c366(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          name: S.NullOr(S.String),
+          shard: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "InsightsAgentSuggestionTarget" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          namespace: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentSuggestionParameter" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          display_name: S.String,
+          sort_order: S.Number,
+          metal: S.Boolean,
+        }),
+      ).annotate({ identifier: "InsightsAgentSuggestionCurrentCluster" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          metric: S.String,
+          statistic: S.String,
+          value: S.Number,
+          unit: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentSuggestionEvidenceItem" });
+    case 4:
+      return S.Array(__S(5859, __c366, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          kind: S.String,
+          target: __S(5856, __c366, 0),
+          parameter: S.NullOr(__S(5857, __c366, 1)),
+          current_value: S.NullOr(S.String),
+          proposed_value: S.String,
+          current_cluster: S.NullOr(__S(5858, __c366, 2)),
+          proposed_cluster: S.NullOr(__S(5858, __c366, 2)),
+          rationale: S.String,
+          html_rationale: S.String,
+          evidence: __S(5860, __c366, 4),
+          risk: S.String,
+          restart_required: S.Boolean,
+          monthly_cost_delta_cents: S.NullOr(S.Number),
+          state: S.String,
+          expires_at: S.String,
+          error: S.NullOr(S.String),
+          blocked_reason: S.NullOr(S.String),
+          superseded_by_run_number: S.NullOr(S.Number),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "InsightsAgentSuggestion" });
+  }
+}
+function __c367(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(5861, __c366, 5));
+  }
+}
+function __c368(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => __S(5872, __c367, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "AcceptInsightsAgentSuggestionsResponse",
+      });
+  }
+}
+function __c369(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28630,7 +31564,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "CreateDatabaseSubscriptionRequest" });
   }
 }
-function __c327(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28642,12 +31576,12 @@ function __c327(j: number): any {
           delivered_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          database: __S(5344, __c334, 0),
+          database: __S(6256, __c391, 0),
         }),
       ).annotate({ identifier: "Subscription" });
   }
 }
-function __c328(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28659,7 +31593,7 @@ function __c328(j: number): any {
           region: S.String,
           replicas: S.optional(S.Number),
           cluster_size: S.optional(S.String),
-          storage: S.optional(__S(5280, __c330, 0)),
+          storage: S.optional(__S(5984, __c374, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -28670,7 +31604,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "CreateDedicatedReadReplicaRequest" });
   }
 }
-function __c329(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28695,14 +31629,14 @@ function __c329(j: number): any {
           updated_at: S.String,
           ready_at: S.NullOr(S.String),
           ready: S.Boolean,
-          actor: __S(5328, __c333, 0),
-          region: __S(4754, __c297, 2),
-          parameters: __S(4369, __c273, 1),
+          actor: __S(6240, __c390, 0),
+          region: __S(5218, __c326, 2),
+          parameters: __S(4817, __c301, 1),
         }),
       ).annotate({ identifier: "PostgresReadOnlyReplica" });
   }
 }
-function __c330(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28716,7 +31650,7 @@ function __c330(j: number): any {
       ).annotate({ identifier: "CreateDedicatedReadReplicaRequestStorage" });
   }
 }
-function __c331(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28739,97 +31673,76 @@ function __c331(j: number): any {
       ).annotate({ identifier: "CreateDeployRequestRequest" });
   }
 }
-function __c332(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          host: S.String,
+          database: S.String,
+          user: S.String,
+          password: S.String.pipe(T.SensitiveValue({})),
+          port: S.optional(S.Number),
+          ssl_mode: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateExternalShardRequestPrimary" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           organization: S.String.pipe(T.Label()),
-          team: S.String.pipe(T.Label()),
-          user_id: S.String,
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          name: S.String,
+          read_only: S.optional(S.Boolean),
+          replicas: S.optional(S.Number),
+          cluster_size: S.optional(S.String),
+          postgres_branch: S.optional(S.String),
+          postgres_database: S.optional(S.String),
+          primary: S.optional(__S(6016, __c376, 0)),
+          replica: S.optional(__S(6016, __c376, 0)),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/organizations/{organization}/teams/{team}/members",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "AddOrganizationTeamMemberRequest" });
+      ).annotate({ identifier: "CreateExternalShardRequest" });
   }
 }
-function __c333(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          display_name: S.String,
-          avatar_url: S.String,
+          host: S.String,
+          port: S.Number,
+          database: S.String,
+          user: S.String,
+          ssl_mode: S.String,
         }),
-      ).annotate({ identifier: "OrganizationTeamMembershipActor" });
-  }
-}
-function __c334(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          created_at: S.String,
-          updated_at: S.String,
-          deleted_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "OrganizationTeamMembershipUserDefaultOrganization" });
-  }
-}
-function __c335(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "OrganizationTeamMembershipPasswordsItem" });
+      ).annotate({ identifier: "NekiExternalShardPrimary" });
     case 1:
-      return S.Array(__S(5360, __c335, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          user: __S(5376, __c336, 0),
-          actor: __S(5328, __c333, 0),
+          name: S.String,
+          cluster_name: S.String,
+          cluster_display_name: S.String,
+          replicas: S.Number,
+          read_only: S.Boolean,
+          ready: S.Boolean,
+          postgres_branch_connected: S.Boolean,
+          primary: __S(6032, __c377, 0),
+          replica: S.NullOr(__S(6032, __c377, 0)),
+          billing_starts_at: S.String,
           created_at: S.String,
           updated_at: S.String,
-          passwords: __S(5361, __c335, 1),
         }),
-      ).annotate({ identifier: "OrganizationTeamMembership" });
+      ).annotate({ identifier: "NekiExternalShard" });
   }
 }
-function __c336(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          display_name: S.String,
-          name: S.NullOr(S.String),
-          email: S.String,
-          avatar_url: S.String,
-          created_at: S.String,
-          updated_at: S.String,
-          two_factor_auth_configured: S.Boolean,
-          default_organization: S.optional(S.NullOr(__S(5344, __c334, 0))),
-          sso: S.optional(S.NullOr(S.Boolean)),
-          managed: S.optional(S.NullOr(S.Boolean)),
-          directory_managed: S.optional(S.NullOr(S.Boolean)),
-          email_verified: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "OrganizationTeamMembershipUser" });
-  }
-}
-function __c337(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28837,8 +31750,8 @@ function __c337(j: number): any {
           organization: S.String.pipe(T.Label()),
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
-          query_patterns: S.optional(__S(5696, __c356, 0)),
-          schema_recommendations: S.optional(__S(5696, __c356, 0)),
+          query_patterns: S.optional(__S(5904, __c369, 0)),
+          schema_recommendations: S.optional(__S(5904, __c369, 0)),
           run_type: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -28850,7 +31763,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "CreateInsightsAgentRunRequest" });
   }
 }
-function __c338(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28872,7 +31785,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "CreateKeyspaceRequest" });
   }
 }
-function __c339(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28929,18 +31842,18 @@ function __c339(j: number): any {
           imported: S.Boolean,
           vector_pool_allocation: S.NullOr(S.Number),
           node_ttl_strategy: S.String,
-          storage: __S(5424, __c339, 0),
+          storage: __S(6080, __c380, 0),
           max_rollout: S.NullOr(S.Number),
-          replication_durability_constraints: __S(5425, __c339, 1),
-          vreplication_flags: __S(5426, __c339, 2),
-          throttler: __S(5427, __c339, 3),
-          mysqld_options: __S(6080, __c380, 0),
-          vttablet_options: __S(6080, __c380, 0),
+          replication_durability_constraints: __S(6081, __c380, 1),
+          vreplication_flags: __S(6082, __c380, 2),
+          throttler: __S(6083, __c380, 3),
+          mysqld_options: __S(6944, __c434, 0),
+          vttablet_options: __S(6944, __c434, 0),
         }),
       ).annotate({ identifier: "DatabaseBranchKeyspace" });
   }
 }
-function __c340(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28950,7 +31863,7 @@ function __c340(j: number): any {
           branch: S.String.pipe(T.Label()),
           keyspace: S.String.pipe(T.Label()),
           change_type: S.String,
-          options: __S(6080, __c380, 0),
+          options: __S(6944, __c434, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -28961,7 +31874,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "CreateKeyspaceConfigChangeRequestRequest" });
   }
 }
-function __c341(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -28979,7 +31892,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "CreateMoveTablesWorkflowRequest" });
   }
 }
-function __c342(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29002,7 +31915,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "CreateOauthTokenRequest" });
   }
 }
-function __c343(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29012,10 +31925,10 @@ function __c343(j: number): any {
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceDatabaseAccessesItem" });
     case 1:
-      return S.Array(__S(5488, __c343, 0));
+      return S.Array(__S(6144, __c384, 0));
   }
 }
-function __c344(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29026,11 +31939,11 @@ function __c344(j: number): any {
           resource_name: S.String,
           resource_id: S.String,
           resource_type: S.String,
-          resource: __S(5344, __c334, 0),
+          resource: __S(6256, __c391, 0),
         }),
       ).annotate({ identifier: "ServiceTokenServiceTokenAccessesItem" });
     case 1:
-      return S.Array(__S(5504, __c344, 0));
+      return S.Array(__S(6160, __c385, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -29041,12 +31954,12 @@ function __c344(j: number): any {
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceDatabaseDatabasesItem" });
     case 3:
-      return S.Array(__S(5506, __c344, 2));
+      return S.Array(__S(6162, __c385, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          databases: __S(5507, __c344, 3),
-          accesses: __S(5489, __c343, 1),
+          databases: __S(6163, __c385, 3),
+          accesses: __S(6145, __c384, 1),
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceDatabase" });
     case 5:
@@ -29060,12 +31973,12 @@ function __c344(j: number): any {
         identifier: "ServiceTokenOauthAccessesByResourceOrganizationOrganizationsItem",
       });
     case 6:
-      return S.Array(__S(5509, __c344, 5));
+      return S.Array(__S(6165, __c385, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          organizations: __S(5510, __c344, 6),
-          accesses: __S(5489, __c343, 1),
+          organizations: __S(6166, __c385, 6),
+          accesses: __S(6145, __c384, 1),
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceOrganization" });
     case 8:
@@ -29079,12 +31992,12 @@ function __c344(j: number): any {
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceBranchBranchesItem" });
     case 9:
-      return S.Array(__S(5512, __c344, 8));
+      return S.Array(__S(6168, __c385, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          branches: __S(5513, __c344, 9),
-          accesses: __S(5489, __c343, 1),
+          branches: __S(6169, __c385, 9),
+          accesses: __S(6145, __c384, 1),
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceBranch" });
     case 11:
@@ -29095,21 +32008,21 @@ function __c344(j: number): any {
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceUserUsersItem" });
     case 12:
-      return S.Array(__S(5515, __c344, 11));
+      return S.Array(__S(6171, __c385, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          users: __S(5516, __c344, 12),
-          accesses: __S(5489, __c343, 1),
+          users: __S(6172, __c385, 12),
+          accesses: __S(6145, __c384, 1),
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResourceUser" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          database: __S(5508, __c344, 4),
-          organization: __S(5511, __c344, 7),
-          branch: __S(5514, __c344, 10),
-          user: __S(5517, __c344, 13),
+          database: __S(6164, __c385, 4),
+          organization: __S(6167, __c385, 7),
+          branch: __S(6170, __c385, 10),
+          user: __S(6173, __c385, 13),
         }),
       ).annotate({ identifier: "ServiceTokenOauthAccessesByResource" });
     case 15:
@@ -29117,7 +32030,7 @@ function __c344(j: number): any {
         S.Struct({
           id: S.String,
           name: S.optional(S.NullOr(S.String)),
-          cidrs: S.NullOr(__S(5696, __c356, 0)),
+          cidrs: S.NullOr(__S(5904, __c369, 0)),
           display_name: S.String,
           token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           plain_text_refresh_token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
@@ -29133,52 +32046,187 @@ function __c344(j: number): any {
           actor_id: S.NullOr(S.String),
           actor_display_name: S.NullOr(S.String),
           actor_type: S.NullOr(S.String),
-          service_token_accesses: S.optional(S.NullOr(__S(5505, __c344, 1))),
-          oauth_accesses_by_resource: S.optional(S.NullOr(__S(5518, __c344, 14))),
+          service_token_accesses: S.optional(S.NullOr(__S(6161, __c385, 1))),
+          oauth_accesses_by_resource: S.optional(S.NullOr(__S(6174, __c385, 14))),
         }),
       ).annotate({ identifier: "ServiceToken" });
   }
 }
-function __c345(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization: S.String.pipe(T.Label()),
-          name: S.String,
-          description: S.optional(S.String),
-          permissions: __S(1216, __c76, 0),
+          display_name: S.String,
+          provider: S.String,
+          issuer_url: S.optional(S.String),
+          max_ttl_seconds: S.Number,
+          conditions: __S(6209, __c388, 1),
+          accesses: __S(6211, __c388, 3),
+          bulk_database_accesses: S.optional(__S(5904, __c369, 0)),
         }).pipe(
-          T.Http({ method: "POST", uri: "/organizations/{organization}/custom-roles", code: 200 }),
+          T.Http({ method: "POST", uri: "/organizations/{organization}/oidc-trusts", code: 200 }),
         ),
-      ).annotate({ identifier: "CreateOrganizationCustomRoleRequest" });
+      ).annotate({ identifier: "CreateOidcTrustRequest" });
   }
 }
-function __c346(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
+          id: S.String,
+          claim: S.String,
+          value: S.String,
         }),
-      ).annotate({ identifier: "OrganizationCustomRolePermissionsItem" });
+      ).annotate({ identifier: "OidcTrustConditionsItem" });
     case 1:
-      return S.Array(__S(5536, __c346, 0));
+      return S.Array(__S(6192, __c387, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          name: S.String,
-          slug: S.String,
-          description: S.NullOr(S.String),
-          permissions: __S(5537, __c346, 1),
+          access: S.String,
+          resource_name: S.String,
+          resource_id: S.String,
+          resource_type: S.String,
+          resource: __S(6256, __c391, 0),
+        }),
+      ).annotate({ identifier: "OidcTrustAccessesItem" });
+    case 3:
+      return S.Array(__S(6194, __c387, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          display_name: S.String,
+          provider: S.String,
+          issuer_url: S.NullOr(S.String),
+          audience: S.String,
+          max_ttl_seconds: S.Number,
           created_at: S.String,
           updated_at: S.String,
+          conditions: __S(6193, __c387, 1),
+          accesses: __S(6195, __c387, 3),
+          bulk_database_accesses: __S(5904, __c369, 0),
         }),
-      ).annotate({ identifier: "OrganizationCustomRole" });
+      ).annotate({ identifier: "OidcTrust" });
   }
 }
-function __c347(j: number): any {
+function __c388(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          claim: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreateOidcTrustRequestConditionsItem" });
+    case 1:
+      return S.Array(__S(6208, __c388, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          access: S.String,
+          database: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateOidcTrustRequestAccessesItem" });
+    case 3:
+      return S.Array(__S(6210, __c388, 2));
+  }
+}
+function __c389(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          team: S.String.pipe(T.Label()),
+          user_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/teams/{team}/members",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddOrganizationTeamMemberRequest" });
+  }
+}
+function __c390(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          display_name: S.String,
+          avatar_url: S.String,
+        }),
+      ).annotate({ identifier: "OrganizationTeamMembershipActor" });
+  }
+}
+function __c391(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+          deleted_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "OrganizationTeamMembershipUserDefaultOrganization" });
+  }
+}
+function __c392(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "OrganizationTeamMembershipPasswordsItem" });
+    case 1:
+      return S.Array(__S(6272, __c392, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          user: __S(6288, __c393, 0),
+          actor: __S(6240, __c390, 0),
+          created_at: S.String,
+          updated_at: S.String,
+          passwords: __S(6273, __c392, 1),
+        }),
+      ).annotate({ identifier: "OrganizationTeamMembership" });
+  }
+}
+function __c393(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          display_name: S.String,
+          name: S.NullOr(S.String),
+          email: S.String,
+          avatar_url: S.String,
+          created_at: S.String,
+          updated_at: S.String,
+          two_factor_auth_configured: S.Boolean,
+          default_organization: S.optional(S.NullOr(__S(6256, __c391, 0))),
+          sso: S.optional(S.NullOr(S.Boolean)),
+          managed: S.optional(S.NullOr(S.Boolean)),
+          directory_managed: S.optional(S.NullOr(S.Boolean)),
+          email_verified: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "OrganizationTeamMembershipUser" });
+  }
+}
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29194,17 +32242,17 @@ function __c347(j: number): any {
       ).annotate({ identifier: "CreateOrganizationDatabaseSubscriptionsRequest" });
   }
 }
-function __c348(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5232, __c327, 0));
+      return S.Array(__S(5936, __c371, 0));
     case 1:
-      return S.suspend(() => __S(5568, __c348, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(6320, __c395, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateOrganizationDatabaseSubscriptionsResponse",
       });
   }
 }
-function __c349(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29218,7 +32266,7 @@ function __c349(j: number): any {
       ).annotate({ identifier: "CreateOrganizationInvitationRequest" });
   }
 }
-function __c350(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29226,8 +32274,8 @@ function __c350(j: number): any {
           id: S.String,
           email: S.String,
           role: S.String,
-          sender: __S(5376, __c336, 0),
-          recipient: S.NullOr(__S(5376, __c336, 0)),
+          sender: __S(6288, __c393, 0),
+          recipient: S.NullOr(__S(6288, __c393, 0)),
           expired: S.Boolean,
           expires_at: S.String,
           created_at: S.String,
@@ -29236,7 +32284,43 @@ function __c350(j: number): any {
       ).annotate({ identifier: "OrganizationInvitation" });
   }
 }
-function __c351(j: number): any {
+function __c398(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          region: S.String,
+          group_id: S.String,
+          owner_id: S.String,
+          description: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/security-groups",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateOrganizationSecurityGroupRequest" });
+  }
+}
+function __c399(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          group_id: S.String,
+          owner_id: S.String,
+          description: S.NullOr(S.String),
+          region: __S(5218, __c326, 2),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "SecurityGroup" });
+  }
+}
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29248,7 +32332,7 @@ function __c351(j: number): any {
       ).annotate({ identifier: "CreateOrganizationSsoDomainRequest" });
   }
 }
-function __c352(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29260,10 +32344,10 @@ function __c352(j: number): any {
       ).annotate({ identifier: "CreateOrganizationTeamRequest" });
   }
 }
-function __c353(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5376, __c336, 0));
+      return S.Array(__S(6288, __c393, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -29274,16 +32358,16 @@ function __c353(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationTeamDatabasesItem" });
     case 2:
-      return S.Array(__S(5649, __c353, 1));
+      return S.Array(__S(6433, __c402, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           display_name: S.String,
-          creator: __S(5328, __c333, 0),
-          members: __S(5648, __c353, 0),
-          databases: __S(5650, __c353, 2),
-          analyst_databases: __S(5650, __c353, 2),
+          creator: __S(6240, __c390, 0),
+          members: __S(6432, __c402, 0),
+          databases: __S(6434, __c402, 2),
+          analyst_databases: __S(6434, __c402, 2),
           name: S.String,
           slug: S.String,
           created_at: S.String,
@@ -29294,66 +32378,7 @@ function __c353(j: number): any {
       ).annotate({ identifier: "OrganizationTeam" });
   }
 }
-function __c354(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          database: S.String,
-          access: __S(5696, __c356, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/service-tokens/{id}/access",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AddServiceTokenAccessRequest" });
-  }
-}
-function __c355(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceTokenAccessResource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          type: S.String,
-          access: S.String,
-          resource: __S(5680, __c355, 0),
-        }),
-      ).annotate({ identifier: "ServiceTokenAccess" });
-    case 2:
-      return S.Array(__S(5681, __c355, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          next_page: S.NullOr(S.Number),
-          prev_page: S.NullOr(S.Number),
-          data: __S(5682, __c355, 2),
-        }),
-      ).annotate({ identifier: "ServiceTokenAccessesResponse" });
-  }
-}
-function __c356(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c357(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29365,7 +32390,7 @@ function __c357(j: number): any {
           role: S.optional(S.String),
           replica: S.optional(S.Boolean),
           ttl: S.optional(S.Number),
-          cidrs: S.optional(__S(5696, __c356, 0)),
+          cidrs: S.optional(__S(5904, __c369, 0)),
           direct_vtgate: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -29377,7 +32402,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "CreatePasswordRequest" });
   }
 }
-function __c358(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29391,7 +32416,7 @@ function __c358(j: number): any {
       ).annotate({ identifier: "DatabaseBranchPasswordWithSecretDatabaseBranch" });
   }
 }
-function __c359(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29399,31 +32424,31 @@ function __c359(j: number): any {
           id: S.String,
           name: S.String,
           role: S.String,
-          cidrs: S.NullOr(__S(5696, __c356, 0)),
+          cidrs: S.NullOr(__S(5904, __c369, 0)),
           created_at: S.String,
           deleted_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
           last_used_at: S.NullOr(S.String),
           expired: S.Boolean,
           direct_vtgate: S.Boolean,
-          direct_vtgate_addresses: __S(5696, __c356, 0),
+          direct_vtgate_addresses: __S(5904, __c369, 0),
           ttl_seconds: S.NullOr(S.Number),
           access_host_url: S.String,
           access_host_regional_url: S.String,
-          access_host_regional_urls: __S(5696, __c356, 0),
-          actor: S.NullOr(__S(5328, __c333, 0)),
-          region: __S(4754, __c297, 2),
+          access_host_regional_urls: __S(5904, __c369, 0),
+          actor: S.NullOr(__S(6240, __c390, 0)),
+          region: __S(5218, __c326, 2),
           username: S.String,
           plain_text: S.String.pipe(T.SensitiveValue({})),
           replica: S.Boolean,
           read_only_region: S.Boolean,
           renewable: S.Boolean,
-          database_branch: __S(5728, __c358, 0),
+          database_branch: __S(6464, __c404, 0),
         }),
       ).annotate({ identifier: "DatabaseBranchPasswordWithSecret" });
   }
 }
-function __c360(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29441,7 +32466,7 @@ function __c360(j: number): any {
       ).annotate({ identifier: "CreateQueryPatternsReportRequest" });
   }
 }
-function __c361(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29452,12 +32477,12 @@ function __c361(j: number): any {
           finished_at: S.NullOr(S.String),
           url: S.String,
           download_url: S.String,
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
         }),
       ).annotate({ identifier: "QueryPatternsDownload" });
   }
 }
-function __c362(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29467,7 +32492,7 @@ function __c362(j: number): any {
           branch: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           ttl: S.optional(S.Number),
-          inherited_roles: S.optional(__S(1216, __c76, 0)),
+          inherited_roles: S.optional(__S(1472, __c92, 0)),
           with_replication: S.optional(S.Boolean),
           require_where_on_delete: S.optional(S.String),
           require_where_on_update: S.optional(S.String),
@@ -29481,7 +32506,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "CreateRoleRequest" });
   }
 }
-function __c363(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29514,16 +32539,16 @@ function __c363(j: number): any {
           expired: S.Boolean,
           default: S.Boolean,
           ttl: S.NullOr(S.Number),
-          inherited_roles: __S(1216, __c76, 0),
+          inherited_roles: __S(1472, __c92, 0),
           with_replication: S.Boolean,
-          branch: __S(5344, __c334, 0),
-          actor: __S(5328, __c333, 0),
-          query_safety_settings: __S(5808, __c363, 0),
+          branch: __S(6256, __c391, 0),
+          actor: __S(6240, __c390, 0),
+          query_safety_settings: __S(6544, __c409, 0),
         }),
       ).annotate({ identifier: "PostgresRole" });
   }
 }
-function __c364(j: number): any {
+function __c410(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29544,7 +32569,7 @@ function __c364(j: number): any {
       ).annotate({ identifier: "CreateRouterRequest" });
   }
 }
-function __c365(j: number): any {
+function __c411(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29560,7 +32585,7 @@ function __c365(j: number): any {
       ).annotate({ identifier: "NekiRouterSku" });
   }
 }
-function __c366(j: number): any {
+function __c412(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29568,7 +32593,7 @@ function __c366(j: number): any {
           id: S.String,
           name: S.String,
           default: S.Boolean,
-          sku: __S(5840, __c365, 0),
+          sku: __S(6576, __c411, 0),
           router_size: S.String,
           replicas_per_cell: S.Number,
           autoscaling: S.Boolean,
@@ -29581,7 +32606,7 @@ function __c366(j: number): any {
       ).annotate({ identifier: "NekiRouter" });
   }
 }
-function __c367(j: number): any {
+function __c413(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29589,7 +32614,7 @@ function __c367(j: number): any {
           organization: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           ttl: S.Number,
-          cidrs: S.optional(__S(5696, __c356, 0)),
+          cidrs: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -29600,7 +32625,60 @@ function __c367(j: number): any {
       ).annotate({ identifier: "CreateServiceTokenRequest" });
   }
 }
-function __c368(j: number): any {
+function __c414(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          database: S.String,
+          access: __S(5904, __c369, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/service-tokens/{id}/access",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AddServiceTokenAccessRequest" });
+  }
+}
+function __c415(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          type: S.String,
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceTokenAccessResource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          type: S.String,
+          access: S.String,
+          resource: __S(6640, __c415, 0),
+        }),
+      ).annotate({ identifier: "ServiceTokenAccess" });
+    case 2:
+      return S.Array(__S(6641, __c415, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          next_page: S.NullOr(S.Number),
+          prev_page: S.NullOr(S.Number),
+          data: __S(6642, __c415, 2),
+        }),
+      ).annotate({ identifier: "ServiceTokenAccessesResponse" });
+  }
+}
+function __c416(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29618,7 +32696,7 @@ function __c368(j: number): any {
       ).annotate({ identifier: "CreateShardRequest" });
   }
 }
-function __c369(j: number): any {
+function __c417(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29632,7 +32710,7 @@ function __c369(j: number): any {
           read_only_replicas: S.optional(S.Number),
           postgres_major_version: S.optional(S.String),
           postgres_minor_version: S.optional(S.String),
-          storage: S.optional(__S(5280, __c330, 0)),
+          storage: S.optional(__S(5984, __c374, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -29643,7 +32721,7 @@ function __c369(j: number): any {
       ).annotate({ identifier: "CreateShardConfigurationProfileRequest" });
   }
 }
-function __c370(j: number): any {
+function __c418(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29657,7 +32735,7 @@ function __c370(j: number): any {
       ).annotate({ identifier: "NekiShardConfigurationProfileStorage" });
   }
 }
-function __c371(j: number): any {
+function __c419(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29677,7 +32755,7 @@ function __c371(j: number): any {
           postgres_minor_version: S.Number,
           latest_postgres_minor_version: S.Number,
           shards: S.Number,
-          storage: __S(5920, __c370, 0),
+          storage: __S(6688, __c418, 0),
           state: S.String,
           created_at: S.String,
           updated_at: S.String,
@@ -29685,7 +32763,7 @@ function __c371(j: number): any {
       ).annotate({ identifier: "NekiShardConfigurationProfile" });
   }
 }
-function __c372(j: number): any {
+function __c420(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29705,7 +32783,7 @@ function __c372(j: number): any {
       ).annotate({ identifier: "CreateShardConfigurationProfileShardRequest" });
   }
 }
-function __c373(j: number): any {
+function __c421(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29721,7 +32799,29 @@ function __c373(j: number): any {
       ).annotate({ identifier: "NekiShard" });
   }
 }
-function __c374(j: number): any {
+function __c422(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+          key_range: S.String,
+          cluster_size: S.optional(S.String),
+          reset: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}/shard-resizes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateShardResizeRequestRequest" });
+  }
+}
+function __c423(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29740,7 +32840,7 @@ function __c374(j: number): any {
       ).annotate({ identifier: "CreateSwitchoverRequest" });
   }
 }
-function __c375(j: number): any {
+function __c424(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29753,12 +32853,12 @@ function __c375(j: number): any {
           completed_at: S.NullOr(S.String),
           created_at: S.String,
           updated_at: S.String,
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
         }),
       ).annotate({ identifier: "PostgresSwitchover" });
   }
 }
-function __c376(j: number): any {
+function __c425(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29773,7 +32873,7 @@ function __c376(j: number): any {
           burst: S.optional(S.Number),
           concurrency: S.optional(S.Number),
           warning_threshold: S.optional(S.Number),
-          rules: S.optional(__S(5696, __c356, 0)),
+          rules: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -29784,10 +32884,10 @@ function __c376(j: number): any {
       ).annotate({ identifier: "CreateTrafficBudgetRequest" });
   }
 }
-function __c377(j: number): any {
+function __c426(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(6050, __c378, 2));
+      return S.Array(__S(6834, __c427, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -29799,15 +32899,15 @@ function __c377(j: number): any {
           burst: S.optional(S.NullOr(S.Number)),
           concurrency: S.optional(S.NullOr(S.Number)),
           warning_threshold: S.optional(S.NullOr(S.Number)),
-          actor: __S(5328, __c333, 0),
-          rules: __S(6032, __c377, 0),
+          actor: __S(6240, __c390, 0),
+          rules: __S(6816, __c426, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "TrafficBudget" });
   }
 }
-function __c378(j: number): any {
+function __c427(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29819,16 +32919,16 @@ function __c378(j: number): any {
         }),
       ).annotate({ identifier: "TrafficBudgetRulesItemTagsItem" });
     case 1:
-      return S.Array(__S(6048, __c378, 0));
+      return S.Array(__S(6832, __c427, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           kind: S.String,
-          tags: __S(6049, __c378, 1),
+          tags: __S(6833, __c427, 1),
           fingerprint: S.optional(S.NullOr(S.String)),
           keyspace: S.optional(S.NullOr(S.String)),
-          actor: __S(5328, __c333, 0),
+          actor: __S(6240, __c390, 0),
           syntax_highlighted_sql: S.String,
           created_at: S.String,
           updated_at: S.String,
@@ -29836,47 +32936,7 @@ function __c378(j: number): any {
       ).annotate({ identifier: "TrafficBudgetRulesItem" });
   }
 }
-function __c379(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          configuration_profile: S.String.pipe(T.Label()),
-          shard_ids: __S(5696, __c356, 0),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/shards",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "AssignShardConfigurationProfileShardsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          status: S.String,
-          error: S.optional(S.NullOr(__S(6080, __c380, 0))),
-        }),
-      ).annotate({ identifier: "NekiShardAssignment" });
-    case 2:
-      return S.Array(__S(6065, __c379, 1));
-    case 3:
-      return S.suspend(() => __S(6066, __c379, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "AssignShardConfigurationProfileShardsResponse",
-      });
-  }
-}
-function __c380(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c381(j: number): any {
+function __c428(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29888,7 +32948,7 @@ function __c381(j: number): any {
           kind: S.optional(S.String),
           keyspace: S.optional(S.String),
           fingerprint: S.optional(S.String),
-          tags: S.optional(__S(5696, __c356, 0)),
+          tags: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -29899,7 +32959,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "CreateTrafficRuleRequest" });
   }
 }
-function __c382(j: number): any {
+function __c429(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29909,7 +32969,7 @@ function __c382(j: number): any {
           url: S.String,
           authorization_header: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          events: S.optional(__S(5696, __c356, 0)),
+          events: S.optional(__S(5904, __c369, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -29920,7 +32980,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c383(j: number): any {
+function __c430(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29937,13 +32997,13 @@ function __c383(j: number): any {
           created_at: S.String,
           updated_at: S.String,
           expires_at: S.NullOr(S.String),
-          events: __S(1216, __c76, 0),
-          actor: S.NullOr(__S(5328, __c333, 0)),
+          events: __S(1472, __c92, 0),
+          actor: S.NullOr(__S(6240, __c390, 0)),
         }),
       ).annotate({ identifier: "DatabaseWebhook" });
   }
 }
-function __c384(j: number): any {
+function __c431(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29962,7 +33022,7 @@ function __c384(j: number): any {
       ).annotate({ identifier: "DeleteBackupRequest" });
   }
 }
-function __c385(j: number): any {
+function __c432(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29980,7 +33040,47 @@ function __c385(j: number): any {
       ).annotate({ identifier: "DeleteBackupPolicyRequest" });
   }
 }
-function __c386(j: number): any {
+function __c433(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          configuration_profile: S.String.pipe(T.Label()),
+          shard_ids: __S(5904, __c369, 0),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/configuration-profiles/{configuration_profile}/shards",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "AssignShardConfigurationProfileShardsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          status: S.String,
+          error: S.optional(S.NullOr(__S(6944, __c434, 0))),
+        }),
+      ).annotate({ identifier: "NekiShardAssignment" });
+    case 2:
+      return S.Array(__S(6929, __c433, 1));
+    case 3:
+      return S.suspend(() => __S(6930, __c433, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "AssignShardConfigurationProfileShardsResponse",
+      });
+  }
+}
+function __c434(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c435(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -29999,7 +33099,7 @@ function __c386(j: number): any {
       ).annotate({ identifier: "DeleteBouncerRequest" });
   }
 }
-function __c387(j: number): any {
+function __c436(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30018,7 +33118,26 @@ function __c387(j: number): any {
       ).annotate({ identifier: "DeleteBranchRequest" });
   }
 }
-function __c388(j: number): any {
+function __c437(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/auth/oidc-principals/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteBranchAuthOidcPrincipalRequest" });
+  }
+}
+function __c438(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30035,7 +33154,7 @@ function __c388(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseRequest" });
   }
 }
-function __c389(j: number): any {
+function __c439(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30053,7 +33172,7 @@ function __c389(j: number): any {
       ).annotate({ identifier: "DeleteDatabasePostgresCidrRequest" });
   }
 }
-function __c390(j: number): any {
+function __c440(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30070,7 +33189,7 @@ function __c390(j: number): any {
       ).annotate({ identifier: "DeleteDatabaseSubscriptionRequest" });
   }
 }
-function __c391(j: number): any {
+function __c441(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30089,7 +33208,63 @@ function __c391(j: number): any {
       ).annotate({ identifier: "DeleteDedicatedReadReplicaRequest" });
   }
 }
-function __c392(j: number): any {
+function __c442(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteExternalShardRequest" });
+  }
+}
+function __c443(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          keyspace: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteKeyspaceRequest" });
+  }
+}
+function __c444(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          application_id: S.String.pipe(T.Label()),
+          token_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/oauth-applications/{application_id}/tokens/{token_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOauthTokenRequest" });
+  }
+}
+function __c445(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30111,49 +33286,29 @@ function __c392(j: number): any {
       return S.suspend(() =>
         S.Struct({
           created: S.Number,
-          shard_ids: __S(5696, __c356, 0),
+          shard_ids: __S(5904, __c369, 0),
         }),
       ).annotate({ identifier: "BulkCreateShardConfigurationProfileShardsResponse" });
   }
 }
-function __c393(j: number): any {
+function __c446(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          keyspace: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/keyspaces/{keyspace}",
+            uri: "/organizations/{organization}/oidc-trusts/{id}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "DeleteKeyspaceRequest" });
+      ).annotate({ identifier: "DeleteOidcTrustRequest" });
   }
 }
-function __c394(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          application_id: S.String.pipe(T.Label()),
-          token_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/oauth-applications/{application_id}/tokens/{token_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOauthTokenRequest" });
-  }
-}
-function __c395(j: number): any {
+function __c447(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30169,24 +33324,7 @@ function __c395(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationBillingPaymentMethodRequest" });
   }
 }
-function __c396(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/custom-roles/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeleteOrganizationCustomRoleRequest" });
-  }
-}
-function __c397(j: number): any {
+function __c448(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30202,7 +33340,24 @@ function __c397(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationDatabaseSubscriptionsRequest" });
   }
 }
-function __c398(j: number): any {
+function __c449(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/security-groups/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeleteOrganizationSecurityGroupRequest" });
+  }
+}
+function __c450(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30219,7 +33374,7 @@ function __c398(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationSsoDomainRequest" });
   }
 }
-function __c399(j: number): any {
+function __c451(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30236,7 +33391,7 @@ function __c399(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationTeamRequest" });
   }
 }
-function __c400(j: number): any {
+function __c452(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30255,7 +33410,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "DeletePasswordRequest" });
   }
 }
-function __c401(j: number): any {
+function __c453(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30274,7 +33429,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "DeleteQueryPatternsReportRequest" });
   }
 }
-function __c402(j: number): any {
+function __c454(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30294,34 +33449,7 @@ function __c402(j: number): any {
       ).annotate({ identifier: "DeleteRoleRequest" });
   }
 }
-function __c403(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/admin/change-requests/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelAdminChangeRequestRequest" });
-  }
-}
-function __c404(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "CancelAdminChangeRequestResponse",
-      });
-  }
-}
-function __c405(j: number): any {
+function __c455(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30340,7 +33468,34 @@ function __c405(j: number): any {
       ).annotate({ identifier: "DeleteRouterRequest" });
   }
 }
-function __c406(j: number): any {
+function __c456(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization: S.String.pipe(T.Label()),
+          database: S.String.pipe(T.Label()),
+          branch: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/admin/change-requests/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelAdminChangeRequestRequest" });
+  }
+}
+function __c457(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "CancelAdminChangeRequestResponse",
+      });
+  }
+}
+function __c458(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30357,7 +33512,7 @@ function __c406(j: number): any {
       ).annotate({ identifier: "DeleteServiceTokenRequest" });
   }
 }
-function __c407(j: number): any {
+function __c459(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30376,7 +33531,7 @@ function __c407(j: number): any {
       ).annotate({ identifier: "DeleteShardRequest" });
   }
 }
-function __c408(j: number): any {
+function __c460(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30395,7 +33550,7 @@ function __c408(j: number): any {
       ).annotate({ identifier: "DeleteShardConfigurationProfileRequest" });
   }
 }
-function __c409(j: number): any {
+function __c461(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30415,7 +33570,7 @@ function __c409(j: number): any {
       ).annotate({ identifier: "DeleteShardConfigurationProfileShardRequest" });
   }
 }
-function __c410(j: number): any {
+function __c462(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30424,7 +33579,7 @@ function __c410(j: number): any {
           database: S.String.pipe(T.Label()),
           branch: S.String.pipe(T.Label()),
           configuration_profile: S.String.pipe(T.Label()),
-          shard_ids: __S(5696, __c356, 0).pipe(T.Query()),
+          shard_ids: __S(5904, __c369, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -30435,7 +33590,7 @@ function __c410(j: number): any {
       ).annotate({ identifier: "DeleteShardConfigurationProfileShardsRequest" });
   }
 }
-function __c411(j: number): any {
+function __c463(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30454,7 +33609,7 @@ function __c411(j: number): any {
       ).annotate({ identifier: "DeleteTrafficBudgetRequest" });
   }
 }
-function __c412(j: number): any {
+function __c464(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30474,7 +33629,7 @@ function __c412(j: number): any {
       ).annotate({ identifier: "DeleteTrafficRuleRequest" });
   }
 }
-function __c413(j: number): any {
+function __c465(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30492,7 +33647,7 @@ function __c413(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c414(j: number): any {
+function __c466(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30512,26 +33667,7 @@ function __c414(j: number): any {
       ).annotate({ identifier: "DemoteBranchRequest" });
   }
 }
-function __c415(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          bouncer: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/bouncers/{bouncer}/resizes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelBouncerResizeRequestRequest" });
-  }
-}
-function __c416(j: number): any {
+function __c467(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -30560,232 +33696,18 @@ function __c416(j: number): any {
         }),
       ).annotate({ identifier: "DeployCheckRequestStorageResponseStorageReportValueValue" });
     case 2:
-      return S.Record(S.String, __S(6657, __c416, 1));
+      return S.Record(S.String, __S(7473, __c467, 1));
     case 3:
-      return S.Record(S.String, __S(6658, __c416, 2));
+      return S.Record(S.String, __S(7474, __c467, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           enough_storage: S.Boolean,
           upgradeable: S.Boolean,
           storage_bytes_needed: S.Number,
-          storage_report: __S(6659, __c416, 3),
+          storage_report: __S(7475, __c467, 3),
         }),
       ).annotate({ identifier: "DeployCheckRequestStorageResponse" });
-  }
-}
-function __c417(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-          state: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeployCloseRequestRequest" });
-  }
-}
-function __c418(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/complete-deploy",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeployCompleteErroredRequest" });
-  }
-}
-function __c419(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/apply-deploy",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeployCompleteGatedRequestRequest" });
-  }
-}
-function __c420(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/force-cutover",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeployForceCutoverRequestRequest" });
-  }
-}
-function __c421(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-          instant_ddl: S.optional(S.Boolean),
-          strategy: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/deploy",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeployQueueRequestRequest" });
-  }
-}
-function __c422(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          number: S.Number.pipe(T.Label()),
-          state: S.optional(S.String),
-          body: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/deploy-requests/{number}/reviews",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DeployReviewRequestRequest" });
-  }
-}
-function __c423(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          body: S.String,
-          html_body: S.String,
-          state: S.String,
-          created_at: S.String,
-          updated_at: S.String,
-          actor: __S(5328, __c333, 0),
-        }),
-      ).annotate({ identifier: "DeployRequestReview" });
-  }
-}
-function __c424(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-          database: S.String.pipe(T.Label()),
-          branch: S.String.pipe(T.Label()),
-          dedicated_read_replica: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}/detachment",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DetachDedicatedReadReplicaRequest" });
-  }
-}
-function __c425(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/organizations/{organization}/sso", code: 200 })),
-      ).annotate({ identifier: "DisableOrganizationSsoRequest" });
-  }
-}
-function __c426(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          enabled: S.Boolean,
-          configured: S.Boolean,
-          directory: S.Boolean,
-          has_verified_domain: S.Boolean,
-          domains: __S(6848, __c428, 0),
-          domain_verification_url: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "OrganizationSso" });
-  }
-}
-function __c427(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          domain: S.String,
-          state: S.String,
-          verified_at: S.NullOr(S.String),
-          failure_reason: S.NullOr(S.String),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "OrganizationSsoDomainsItem" });
-  }
-}
-function __c428(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(6832, __c427, 0));
-  }
-}
-function __c429(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/organizations/{organization}/sso/directory",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DisableOrganizationSsoDirectoryRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

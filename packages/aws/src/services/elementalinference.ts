@@ -401,15 +401,15 @@ export interface PassthroughFunctionTarget {}
 export type FunctionTarget =
   | { bedrock: BedrockFunctionTarget; passthrough?: undefined }
   | { bedrock?: undefined; passthrough: PassthroughFunctionTarget };
-export type JsonataExpression = string | redacted.Redacted<string>;
-export type FunctionDescription = string | redacted.Redacted<string>;
+export type JsonataExpression = redacted.Redacted<string>;
+export type FunctionDescription = redacted.Redacted<string>;
 export type EventBridgeDeliveryMode = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateFunctionRequest {
   name: string;
   target: FunctionTarget;
-  requestExpression: string | redacted.Redacted<string>;
-  responseExpression?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  requestExpression: redacted.Redacted<string>;
+  responseExpression?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   eventBridgeDelivery?: EventBridgeDeliveryMode | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -431,9 +431,9 @@ export type ContextTypeList = ContextType[];
 export interface CreateFunctionResponse {
   name: string;
   target: FunctionTarget;
-  requestExpression: string | redacted.Redacted<string>;
-  responseExpression?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  requestExpression: redacted.Redacted<string>;
+  responseExpression?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   eventBridgeDelivery?: EventBridgeDeliveryMode | undefined;
   arn: string;
   id: string;
@@ -683,9 +683,9 @@ export interface GetFunctionRequest {
 export interface GetFunctionResponse {
   name: string;
   target: FunctionTarget;
-  requestExpression: string | redacted.Redacted<string>;
-  responseExpression?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  requestExpression: redacted.Redacted<string>;
+  responseExpression?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   eventBridgeDelivery?: EventBridgeDeliveryMode | undefined;
   arn: string;
   id: string;
@@ -752,7 +752,7 @@ export interface FunctionSummary {
   arn: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: FunctionStatus;
   target?: FunctionTarget | undefined;
   contextTypes?: ContextType[] | undefined;
@@ -913,17 +913,17 @@ export interface UpdateFunctionRequest {
   id: string;
   name?: string | undefined;
   target?: FunctionTarget | undefined;
-  requestExpression?: string | redacted.Redacted<string> | undefined;
-  responseExpression?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  requestExpression?: redacted.Redacted<string> | undefined;
+  responseExpression?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   eventBridgeDelivery?: EventBridgeDeliveryMode | undefined;
 }
 export interface UpdateFunctionResponse {
   name: string;
   target: FunctionTarget;
-  requestExpression: string | redacted.Redacted<string>;
-  responseExpression?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  requestExpression: redacted.Redacted<string>;
+  responseExpression?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   eventBridgeDelivery?: EventBridgeDeliveryMode | undefined;
   arn: string;
   id: string;

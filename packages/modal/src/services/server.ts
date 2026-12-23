@@ -155,12 +155,17 @@ export interface StatsPercentileDistribution {
 export type StatsPercentileDistributionMap = {
   [key: string]: StatsPercentileDistribution | undefined;
 };
-export type LLMEngine = "LLM_ENGINE_UNSPECIFIED" | "LLM_ENGINE_SGLANG" | "LLM_ENGINE_VLLM";
+export type LLMEngine =
+  | "LLM_ENGINE_UNSPECIFIED"
+  | "LLM_ENGINE_SGLANG"
+  | "LLM_ENGINE_VLLM"
+  | (string & {});
 export type ServerInferenceStatsStatus =
   | "SERVER_INFERENCE_STATS_STATUS_UNSPECIFIED"
   | "SERVER_INFERENCE_STATS_STATUS_AVAILABLE"
   | "SERVER_INFERENCE_STATS_STATUS_NO_DATA"
-  | "SERVER_INFERENCE_STATS_STATUS_UNAVAILABLE";
+  | "SERVER_INFERENCE_STATS_STATUS_UNAVAILABLE"
+  | (string & {});
 export type DoubleMap = { [key: string]: number | undefined };
 export interface ServerGetTimeRangeStatsResponseServerInferenceStats {
   engine: LLMEngine;

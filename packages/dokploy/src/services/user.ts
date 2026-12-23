@@ -129,7 +129,7 @@ export interface CreateUserApiKeyRequest {
 export type CreateUserApiKeyResponse = unknown;
 export interface CreateUserWithCredentialsRequest {
   email: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   role: string;
 }
 export type CreateUserWithCredentialsResponse = unknown;
@@ -162,20 +162,13 @@ export type GetUserBackupsResponse = unknown;
 export interface GetUserBookmarkedTemplatesRequest {}
 export type GetUserBookmarkedTemplatesResponse = unknown;
 export interface GetUserByTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type GetUserByTokenResponse = unknown;
-export interface GetUserContainerMetricsRequest {
-  url: string;
-  token: string | Redacted.Redacted<string>;
-  appName: string;
-  dataPoints: string;
-}
-export type GetUserContainerMetricsResponse = unknown;
 export interface GetUserInvitationsRequest {}
 export type GetUserInvitationsResponse = unknown;
-export interface GetUserMetricsTokenRequest {}
-export type GetUserMetricsTokenResponse = unknown;
+export interface GetUserMonitoringStatusRequest {}
+export type GetUserMonitoringStatusResponse = unknown;
 export interface GetUserPermissionsRequest {}
 export type GetUserPermissionsResponse = unknown;
 export interface GetUserServerMetricsRequest {}
@@ -190,6 +183,10 @@ export interface HasPasswordRequest {}
 export type HasPasswordResponse = unknown;
 export interface HaveRootAccessRequest {}
 export type HaveRootAccessResponse = unknown;
+export interface ListImpersonatableUsersRequest {
+  search?: string | undefined;
+}
+export type ListImpersonatableUsersResponse = unknown;
 export interface ListUserPasskeysRequest {}
 export type ListUserPasskeysResponse = unknown;
 export interface ListUsersRequest {}
@@ -197,7 +194,7 @@ export type ListUsersResponse = unknown;
 export interface ListUserSessionsRequest {}
 export type ListUserSessionsResponse = unknown;
 export interface RequestUserAccountDeletionCodeRequest {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type RequestUserAccountDeletionCodeResponse = unknown;
 export interface RevokeUserSessionRequest {
@@ -217,8 +214,8 @@ export interface UpdateUserRequest {
   image?: string | null | undefined;
   allowImpersonation?: boolean | undefined;
   email?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
-  currentPassword?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
+  currentPassword?: Redacted.Redacted<string> | undefined;
   firstName?: string | undefined;
   lastName?: string | undefined;
 }
@@ -499,23 +496,6 @@ export const getUserByToken: API.OperationMethod<
   span: "GetUserByToken",
 }));
 
-export type GetUserContainerMetricsError = BadRequest | Forbidden | NotFound | DokployOpError;
-export const getUserContainerMetrics: API.OperationMethod<
-  GetUserContainerMetricsRequest,
-  GetUserContainerMetricsResponse,
-  GetUserContainerMetricsError,
-  DokployOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetUserContainerMetricsRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<GetUserContainerMetricsResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: DokployServiceErrors,
-  protocol: DokployProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUserContainerMetrics",
-}));
-
 export type GetUserInvitationsError = BadRequest | Forbidden | NotFound | DokployOpError;
 export const getUserInvitations: API.OperationMethod<
   GetUserInvitationsRequest,
@@ -523,7 +503,7 @@ export const getUserInvitations: API.OperationMethod<
   GetUserInvitationsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<GetUserInvitationsRequest>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetUserInvitationsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetUserInvitationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -533,21 +513,21 @@ export const getUserInvitations: API.OperationMethod<
   span: "GetUserInvitations",
 }));
 
-export type GetUserMetricsTokenError = BadRequest | Forbidden | NotFound | DokployOpError;
-export const getUserMetricsToken: API.OperationMethod<
-  GetUserMetricsTokenRequest,
-  GetUserMetricsTokenResponse,
-  GetUserMetricsTokenError,
+export type GetUserMonitoringStatusError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getUserMonitoringStatus: API.OperationMethod<
+  GetUserMonitoringStatusRequest,
+  GetUserMonitoringStatusResponse,
+  GetUserMonitoringStatusError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetUserMetricsTokenRequest>,
-  output: __S(88, __c22, 0) as any as S.Schema<GetUserMetricsTokenResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetUserMonitoringStatusRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<GetUserMonitoringStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetUserMetricsToken",
+  span: "GetUserMonitoringStatus",
 }));
 
 export type GetUserPermissionsError = BadRequest | Forbidden | NotFound | DokployOpError;
@@ -557,7 +537,7 @@ export const getUserPermissions: API.OperationMethod<
   GetUserPermissionsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetUserPermissionsRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetUserPermissionsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetUserPermissionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -574,7 +554,7 @@ export const getUserServerMetrics: API.OperationMethod<
   GetUserServerMetricsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetUserServerMetricsRequest>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetUserServerMetricsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetUserServerMetricsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -591,7 +571,7 @@ export const getUserSession: API.OperationMethod<
   GetUserSessionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetUserSessionRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetUserSessionRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetUserSessionResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -608,7 +588,7 @@ export const getUserSignInRequirementOrgs: API.OperationMethod<
   GetUserSignInRequirementOrgsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetUserSignInRequirementOrgsRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetUserSignInRequirementOrgsRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetUserSignInRequirementOrgsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -629,7 +609,7 @@ export const getUserSignInRequirementStatus: API.OperationMethod<
   GetUserSignInRequirementStatusError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetUserSignInRequirementStatusRequest>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetUserSignInRequirementStatusRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<GetUserSignInRequirementStatusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -646,7 +626,7 @@ export const hasPassword: API.OperationMethod<
   HasPasswordError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<HasPasswordRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<HasPasswordRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<HasPasswordResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -663,7 +643,7 @@ export const haveRootAccess: API.OperationMethod<
   HaveRootAccessError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<HaveRootAccessRequest>,
+  input: __S(64, __c16, 0) as any as S.Schema<HaveRootAccessRequest>,
   output: __S(88, __c22, 0) as any as S.Schema<HaveRootAccessResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
@@ -671,6 +651,23 @@ export const haveRootAccess: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "HaveRootAccess",
+}));
+
+export type ListImpersonatableUsersError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const listImpersonatableUsers: API.OperationMethod<
+  ListImpersonatableUsersRequest,
+  ListImpersonatableUsersResponse,
+  ListImpersonatableUsersError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(68, __c17, 0) as any as S.Schema<ListImpersonatableUsersRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<ListImpersonatableUsersResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListImpersonatableUsers",
 }));
 
 export type ListUserPasskeysError = BadRequest | Forbidden | NotFound | DokployOpError;
@@ -898,32 +895,19 @@ function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({
-          url: S.String.pipe(T.Query()),
-          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
-          appName: S.String.pipe(T.Query()),
-          dataPoints: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "GET", uri: "/user.getContainerMetrics", code: 200 })),
-      ).annotate({ identifier: "GetUserContainerMetricsRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/user.getInvitations", code: 200 })),
+      ).annotate({ identifier: "GetUserInvitationsRequest" });
   }
 }
 function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/user.getInvitations", code: 200 })),
-      ).annotate({ identifier: "GetUserInvitationsRequest" });
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/user.getMonitoringStatus", code: 200 })),
+      ).annotate({ identifier: "GetUserMonitoringStatusRequest" });
   }
 }
 function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/user.getMetricsToken", code: 200 })),
-      ).annotate({ identifier: "GetUserMetricsTokenRequest" });
-  }
-}
-function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -931,7 +915,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetUserPermissionsRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -939,7 +923,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetUserServerMetricsRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -947,7 +931,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetUserSessionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -955,7 +939,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetUserSignInRequirementOrgsRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -965,7 +949,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetUserSignInRequirementStatusRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -973,12 +957,22 @@ function __c16(j: number): any {
       ).annotate({ identifier: "HasPasswordRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/user.haveRootAccess", code: 200 })),
       ).annotate({ identifier: "HaveRootAccessRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          search: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/user.listImpersonatableUsers", code: 200 })),
+      ).annotate({ identifier: "ListImpersonatableUsersRequest" });
   }
 }
 function __c18(j: number): any {

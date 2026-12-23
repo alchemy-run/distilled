@@ -2,16 +2,6 @@
   "description": "Align queues#MessagesPush with distilled cloudflare/queues pushMessage",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#PushMessage/input/target",
-      "value": "com.cloudflare.queues#PushMessageRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#PushMessage/output/target",
-      "value": "com.cloudflare.queues#PushMessageResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#PushMessage/errors",
       "value": [

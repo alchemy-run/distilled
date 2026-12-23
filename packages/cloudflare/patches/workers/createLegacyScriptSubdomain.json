@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ScriptsSubdomainCreate with distilled cloudflare/workers createScriptSubdomain",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#CreateLegacyScriptSubdomain/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

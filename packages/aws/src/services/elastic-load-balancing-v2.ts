@@ -735,7 +735,7 @@ export interface AuthenticateOidcActionConfig {
   TokenEndpoint?: string | undefined;
   UserInfoEndpoint?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   SessionCookieName?: string | undefined;
   Scope?: string | undefined;
   SessionTimeout?: number | undefined;

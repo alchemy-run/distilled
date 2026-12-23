@@ -212,8 +212,6 @@ export type BatchExportModelEnum = "events" | "persons" | "sessions" | "hogql";
 export type DatabricksDestinationRequestTypeEnum = "Databricks";
 /** Typed configuration for a Databricks batch-export destination. Credentials live in the linked Integration, not in this config. Mirrors `DatabricksBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface DatabricksDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Databricks SQL warehouse HTTP path. */
   http_path: string;
   /** Unity Catalog name. */
@@ -242,8 +240,6 @@ export type CompressionEnum = "brotli" | "gzip" | "lz4" | "snappy" | "zstd";
 export type FileFormatEnum = "Parquet" | "JSONLines";
 /** Typed configuration for an Azure Blob Storage batch-export destination. Credentials live in the linked Integration, not in this config. Mirrors `AzureBlobBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface AzureBlobDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Azure Blob Storage container name. */
   container_name: string;
   /** Object key prefix applied to every exported file. */
@@ -268,8 +264,6 @@ export interface AzureBlobDestinationRequest {
 export type BigQueryDestinationRequestTypeEnum = "BigQuery";
 /** Typed configuration for a BigQuery batch-export destination. Credentials live in the linked Integration, not in this config. Mirrors the non-credential fields of `BigQueryBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface BigQueryDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** BigQuery dataset ID to write to. */
   dataset_id: string;
   /** BigQuery table ID inside the dataset. */
@@ -288,16 +282,12 @@ export interface BigQueryDestinationRequest {
 export type PostgresDestinationRequestTypeEnum = "Postgres";
 /** Typed configuration for a PostgreSQL batch-export destination. Connection credentials live in the linked Integration, never here. Mirrors the non-credential fields of `PostgresBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface PostgresDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** PostgreSQL database name to connect to. */
   database: string;
   /** PostgreSQL schema name containing the destination table. */
   schema?: string | undefined;
   /** PostgreSQL table name to write exported rows into. */
   table_name?: string | undefined;
-  /** Legacy SSL option for direct credential configuration. Ignored when using a PostgreSQL integration. */
-  has_self_signed_cert?: boolean | undefined;
 }
 /** Request shape for creating or updating a PostgreSQL batch-export destination. */
 export interface PostgresDestinationRequest {
@@ -310,8 +300,6 @@ export interface PostgresDestinationRequest {
 export type AwsS3DestinationRequestTypeEnum = "AwsS3";
 /** Typed configuration for an AWS S3 batch-export destination. AWS credentials live in the linked aws-s3 Integration. Mirrors the non-credential fields of `AwsS3BatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface AwsS3DestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Name of the destination bucket. */
   bucket_name: string;
   /** Region the bucket is in (e.g. 'us-east-1'). */
@@ -342,8 +330,6 @@ export interface AwsS3DestinationRequest {
 export type S3CompatibleDestinationRequestTypeEnum = "S3Compatible";
 /** Typed configuration for an S3-compatible batch-export destination (Cloudflare R2, DigitalOcean Spaces, etc.). Credentials and the provider `endpoint_url` live in the linked s3-compatible Integration. Mirrors the non-credential fields of `S3CompatibleBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface S3CompatibleDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Name of the destination bucket. */
   bucket_name: string;
   /** Region the bucket is in (e.g. 'us-east-1'). */
@@ -372,8 +358,6 @@ export interface S3CompatibleDestinationRequest {
 export type SnowflakeDestinationRequestTypeEnum = "Snowflake";
 /** Typed configuration for a Snowflake batch-export destination. Account, user, authentication type and credentials live in the linked Integration, never here. Mirrors the non-credential fields of `SnowflakeBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface SnowflakeDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Snowflake database to write to. */
   database: string;
   /** Snowflake compute warehouse to use. */
@@ -415,8 +399,6 @@ export interface RedshiftCopyInputs {
 }
 /** Typed configuration for a Redshift batch-export destination. Connection credentials live in the linked Integration, never here. Mirrors the non-credential fields of `RedshiftBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface RedshiftDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Redshift database name to connect to. */
   database: string;
   /** Redshift cluster or Serverless workgroup endpoint. Required when using an AWS Redshift integration; plain Redshift integrations store the host themselves. */
@@ -631,7 +613,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */

@@ -2,16 +2,6 @@
   "description": "Align ai_gateway#DynamicRoutingDelete with distilled cloudflare/ai-gateway deleteDynamicRouting",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#DeleteDynamicRouting/input/target",
-      "value": "com.cloudflare.ai_gateway#DeleteDynamicRoutingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#DeleteDynamicRouting/output/target",
-      "value": "com.cloudflare.ai_gateway#DeleteDynamicRoutingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_gateway#DeleteDynamicRouting/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align magic_network_monitoring#ConfigsCreate with distilled cloudflare/magic-network-monitoring createConfig",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#CreateConfig/input/target",
-      "value": "com.cloudflare.magic_network_monitoring#CreateConfigRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#CreateConfig/output/target",
-      "value": "com.cloudflare.magic_network_monitoring#CreateConfigResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_network_monitoring#CreateConfig/errors",
       "value": [

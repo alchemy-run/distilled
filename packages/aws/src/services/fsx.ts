@@ -885,7 +885,7 @@ export interface FileSystemEndpoints {
 }
 export type RouteTableId = string;
 export type RouteTableIds = string[];
-export type AdminPassword = string | redacted.Redacted<string>;
+export type AdminPassword = redacted.Redacted<string>;
 export type HAPairs = number;
 export type ThroughputCapacityPerHAPair = number;
 export type Ipv6AddressRange = string;
@@ -900,7 +900,7 @@ export interface OntapFileSystemConfiguration {
   RouteTableIds?: string[] | undefined;
   ThroughputCapacity?: number | undefined;
   WeeklyMaintenanceStartTime?: string | undefined;
-  FsxAdminPassword?: string | redacted.Redacted<string> | undefined;
+  FsxAdminPassword?: redacted.Redacted<string> | undefined;
   HAPairs?: number | undefined;
   ThroughputCapacityPerHAPair?: number | undefined;
   EndpointIpv6AddressRange?: string | undefined;
@@ -1642,13 +1642,13 @@ export interface CreateFileCacheResponse {
       })
     | undefined;
 }
-export type DirectoryPassword = string | redacted.Redacted<string>;
+export type DirectoryPassword = redacted.Redacted<string>;
 export interface SelfManagedActiveDirectoryConfiguration {
   DomainName?: string | undefined;
   OrganizationalUnitDistinguishedName?: string | undefined;
   FileSystemAdministratorsGroup?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   DnsIps?: string[] | undefined;
   DomainJoinServiceAccountSecret?: string | undefined;
 }
@@ -1705,7 +1705,7 @@ export interface CreateFileSystemOntapConfiguration {
   DailyAutomaticBackupStartTime?: string | undefined;
   DeploymentType?: OntapDeploymentType | undefined;
   EndpointIpAddressRange?: string | undefined;
-  FsxAdminPassword?: string | redacted.Redacted<string> | undefined;
+  FsxAdminPassword?: redacted.Redacted<string> | undefined;
   DiskIopsConfiguration?: DiskIopsConfiguration | undefined;
   PreferredSubnetId?: string | undefined;
   RouteTableIds?: string[] | undefined;
@@ -2166,7 +2166,7 @@ export interface CreateStorageVirtualMachineRequest {
   ClientRequestToken?: string | undefined;
   FileSystemId?: string | undefined;
   Name?: string | undefined;
-  SvmAdminPassword?: string | redacted.Redacted<string> | undefined;
+  SvmAdminPassword?: redacted.Redacted<string> | undefined;
   Tags?: Tag[] | undefined;
   RootVolumeSecurityStyle?: StorageVirtualMachineRootVolumeSecurityStyle | undefined;
 }
@@ -3470,7 +3470,7 @@ export interface UpdateFileCacheResponse {
 }
 export interface SelfManagedActiveDirectoryConfigurationUpdates {
   UserName?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   DnsIps?: string[] | undefined;
   DomainName?: string | undefined;
   OrganizationalUnitDistinguishedName?: string | undefined;
@@ -3509,7 +3509,7 @@ export interface UpdateFileSystemLustreConfiguration {
 export interface UpdateFileSystemOntapConfiguration {
   AutomaticBackupRetentionDays?: number | undefined;
   DailyAutomaticBackupStartTime?: string | undefined;
-  FsxAdminPassword?: string | redacted.Redacted<string> | undefined;
+  FsxAdminPassword?: redacted.Redacted<string> | undefined;
   WeeklyMaintenanceStartTime?: string | undefined;
   DiskIopsConfiguration?: DiskIopsConfiguration | undefined;
   ThroughputCapacity?: number | undefined;
@@ -3728,7 +3728,7 @@ export interface UpdateStorageVirtualMachineRequest {
   ActiveDirectoryConfiguration?: UpdateSvmActiveDirectoryConfiguration | undefined;
   ClientRequestToken?: string | undefined;
   StorageVirtualMachineId?: string | undefined;
-  SvmAdminPassword?: string | redacted.Redacted<string> | undefined;
+  SvmAdminPassword?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateStorageVirtualMachineResponse {
   StorageVirtualMachine?:

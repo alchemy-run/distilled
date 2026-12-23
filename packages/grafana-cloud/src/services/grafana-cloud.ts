@@ -8,6 +8,8 @@ import { GrafanaCloudServiceErrors } from "../errors.ts";
 import { paginateCursor, paginatePageNumber } from "../pagination.ts";
 import {
   GrafanaCloudProtocol,
+  GrafanaCloudPublicProtocol,
+  type GrafanaCloudPublicOpContext,
   type GrafanaCloudOpError,
   type GrafanaCloudOpContext,
 } from "../protocol.ts";
@@ -85,6 +87,36 @@ export class NotFound
   declare readonly code: number;
   declare readonly message: string;
   declare readonly body?: ErrorNotFound | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class ServiceAccountNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ServiceAccountNotFound>()("ServiceAccountNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    [{ status: 404, message: { includes: "service account not found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class ServiceAccountTokenNameTaken
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ServiceAccountTokenNameTaken>()("ServiceAccountTokenNameTaken", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError, C.withAlreadyExistsError),
+    [{ status: 400, message: { includes: "with given name already exists" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -334,6 +366,7 @@ export type FormattedApiInstanceHmInstancePromStatus =
   | "unknown";
 export type FormattedApiInstanceHtInstanceStatus = "active" | "deleted" | "suspended" | "unknown";
 export type FormattedApiInstanceHpInstanceStatus = "active" | "deleted" | "suspended" | "unknown";
+export type FormattedApiInstanceLabelsMap = { [key: string]: string | undefined };
 export type FormattedApiInstancePlan =
   | "advanced"
   | "basic"
@@ -450,7 +483,7 @@ export interface FormattedApiInstance {
   hpInstanceBillingUsage: number;
   id: number;
   incident: number;
-  labels?: unknown | undefined;
+  labels?: FormattedApiInstanceLabelsMap | undefined;
   machineLearning: number;
   name: string;
   orgId: number;
@@ -487,7 +520,7 @@ export interface FormattedApiInstance {
   type: FormattedApiInstanceType;
   stackType: string;
   k6OrgId: number | null;
-  machineLearningLogsToken: string | Redacted.Redacted<string>;
+  machineLearningLogsToken: Redacted.Redacted<string>;
   usageStatsId: string;
   regionStackStateServiceUrl: string;
   regionSyntheticMonitoringApiUrl: string;
@@ -577,7 +610,7 @@ export interface NewApiKeyResult {
   /** service account token id */
   id: number;
   /** the generated service account token secret */
-  key: string;
+  key: Redacted.Redacted<string>;
   /** service account token name */
   name: string;
 }
@@ -807,14 +840,14 @@ export interface CreateTokenResponse {
   /** Will be set to `name` if not provided. */
   displayName?: string | undefined;
   /** Token does not expire if not provided. */
-  expiresAt?: string | undefined;
-  firstUsedAt?: string | undefined;
-  lastUsedAt?: string | undefined;
+  expiresAt?: string | null | undefined;
+  firstUsedAt?: string | null | undefined;
+  lastUsedAt?: string | null | undefined;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
   orgId?: string | undefined;
   /** This token is auto generated and will be shown only once. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteAccessPolicyRequest {
   id: string;
@@ -1959,7 +1992,7 @@ export interface FormattedApiPluginJsonRoutesItemTokenAuthParams {
   /** OAuth client ID */
   client_id?: string | undefined;
   /** OAuth client secret. Usually populated by decrypting the secret from the SecureJson blob. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** OAuth resource */
   resource?: string | undefined;
   [key: string]: unknown;
@@ -1979,7 +2012,7 @@ export type FormattedApiPluginJsonRoutesItemJwtTokenAuthScopesList = Array<strin
 export interface FormattedApiPluginJsonRoutesItemJwtTokenAuthParams {
   token_uri?: string | undefined;
   client_email?: string | undefined;
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
 }
 /** For data source plugins. Token authentication section used with an JWT OAuth API. */
 export interface FormattedApiPluginJsonRoutesItemJwtTokenAuth {
@@ -2347,9 +2380,9 @@ export interface AuthToken {
   /** Will be set to `name` if not provided. */
   displayName?: string | undefined;
   /** Token does not expire if not provided. */
-  expiresAt?: string | undefined;
-  firstUsedAt?: string | undefined;
-  lastUsedAt?: string | undefined;
+  expiresAt?: string | null | undefined;
+  firstUsedAt?: string | null | undefined;
+  lastUsedAt?: string | null | undefined;
   createdAt?: string | undefined;
   updatedAt?: string | undefined;
   orgId?: string | undefined;
@@ -2364,7 +2397,7 @@ export interface ListAccessPoliciesRequest {
   realmType?: string | undefined;
   status?: string | undefined;
 }
-export type AccessPolicyListResponseItemsList = Array<unknown>;
+export type AccessPolicyListResponseItemsList = Array<AuthAccessPolicy>;
 export interface AccessPolicyListResponseMetadataPagination {
   pageCursor?: string | null | undefined;
   nextPage?: string | null | undefined;
@@ -2881,11 +2914,16 @@ export interface ListTokensRequest {
   pageCursor?: string | undefined;
   pageSize?: number | undefined;
 }
+export type TokenListResponseItemsList = Array<AuthToken>;
+export interface TokenListResponse {
+  items: TokenListResponseItemsList;
+  metadata: AccessPolicyListResponseMetadata;
+}
 export interface RenewMarketplaceLicenseRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface MarketplaceLicenseRenewalResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface SearchInstanceServiceAccountsRequest {
   /** id or slug of the instance */
@@ -3019,10 +3057,11 @@ export interface UpdateOrgMemberRequest {
   role?: string | undefined;
   security?: number | undefined;
 }
+export type UpdateOrgSettingsRequestAllowedInviteDomainsList = Array<string>;
 export interface UpdateOrgSettingsRequest {
   slugOrId: string;
   aiDataSharingOptOut?: boolean | null | undefined;
-  allowedInviteDomains?: string | null | undefined;
+  allowedInviteDomains?: UpdateOrgSettingsRequestAllowedInviteDomainsList | null | undefined;
   disableTokenExpirationEmails?: boolean | null | undefined;
   maxTokenExpirationDays?: number | null | undefined;
   mfaAdminRecoveryOnly?: boolean | null | undefined;
@@ -3076,8 +3115,8 @@ export const checkOrgVisibility: API.OperationMethod<
   CheckOrgVisibilityError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CheckOrgVisibilityRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<CheckOrgVisibilityResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<CheckOrgVisibilityRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<CheckOrgVisibilityResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3093,8 +3132,8 @@ export const checkStackReadiness: API.OperationMethod<
   CheckStackReadinessError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<CheckStackReadinessRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<StackCheckReadinessV1>,
+  input: __S(2080, __c65, 0) as any as S.Schema<CheckStackReadinessRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<StackCheckReadinessV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3110,8 +3149,8 @@ export const checkStackSlug: API.OperationMethod<
   CheckStackSlugError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<CheckStackSlugRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<StackCheckV1>,
+  input: __S(2144, __c67, 0) as any as S.Schema<CheckStackSlugRequest>,
+  output: __S(2145, __c67, 1) as any as S.Schema<StackCheckV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3128,8 +3167,8 @@ export const createAccessPolicy: API.OperationMethod<
   CreateAccessPolicyError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<CreateAccessPolicyRequest>,
-  output: __S(2120, __c66, 8) as any as S.Schema<AuthAccessPolicy>,
+  input: __S(2176, __c68, 0) as any as S.Schema<CreateAccessPolicyRequest>,
+  output: __S(2248, __c70, 8) as any as S.Schema<AuthAccessPolicy>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3146,8 +3185,8 @@ export const createInstance: API.OperationMethod<
   CreateInstanceError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<CreateInstanceRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<FormattedApiInstance>,
+  input: __S(2336, __c73, 0) as any as S.Schema<CreateInstanceRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3163,8 +3202,8 @@ export const createInstancePlugin: API.OperationMethod<
   CreateInstancePluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<CreateInstancePluginRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<FormattedApiInstancePlugin>,
+  input: __S(32, __c1, 0) as any as S.Schema<CreateInstancePluginRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<FormattedApiInstancePlugin>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3181,8 +3220,8 @@ export const createInstanceServiceAccount: API.OperationMethod<
   CreateInstanceServiceAccountError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<CreateInstanceServiceAccountRequest>,
-  output: __S(2464, __c77, 0) as any as S.Schema<ServiceAccountDTO>,
+  input: __S(96, __c3, 0) as any as S.Schema<CreateInstanceServiceAccountRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<ServiceAccountDTO>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3191,7 +3230,10 @@ export const createInstanceServiceAccount: API.OperationMethod<
   span: "CreateInstanceServiceAccount",
 }));
 
-export type CreateInstanceServiceAccountTokenError = GrafanaCloudOpError;
+export type CreateInstanceServiceAccountTokenError =
+  | ServiceAccountTokenNameTaken
+  | ServiceAccountNotFound
+  | GrafanaCloudOpError;
 /** Creates a service account token on a Grafana instance */
 export const createInstanceServiceAccountToken: API.OperationMethod<
   CreateInstanceServiceAccountTokenRequest,
@@ -3199,9 +3241,9 @@ export const createInstanceServiceAccountToken: API.OperationMethod<
   CreateInstanceServiceAccountTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<CreateInstanceServiceAccountTokenRequest>,
-  output: __S(33, __c1, 1) as any as S.Schema<NewApiKeyResult>,
-  errors: [],
+  input: __S(192, __c6, 0) as any as S.Schema<CreateInstanceServiceAccountTokenRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<NewApiKeyResult>,
+  errors: [ServiceAccountTokenNameTaken, ServiceAccountNotFound],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
   retry: Retry.Retry,
@@ -3216,8 +3258,8 @@ export const createOrgMember: API.OperationMethod<
   CreateOrgMemberError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<CreateOrgMemberRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<FormattedOrgMembership>,
+  input: __S(224, __c7, 0) as any as S.Schema<CreateOrgMemberRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<FormattedOrgMembership>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3233,8 +3275,8 @@ export const createStack: API.OperationMethod<
   CreateStackError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<CreateStackRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<StackV1>,
+  input: __S(320, __c10, 0) as any as S.Schema<CreateStackRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<StackV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3251,8 +3293,8 @@ export const createToken: API.OperationMethod<
   CreateTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<CreateTokenRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<CreateTokenResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<CreateTokenRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<CreateTokenResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3269,8 +3311,8 @@ export const deleteAccessPolicy: API.OperationMethod<
   DeleteAccessPolicyError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<DeleteAccessPolicyRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<DeleteAccessPolicyResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<DeleteAccessPolicyRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<DeleteAccessPolicyResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3287,8 +3329,8 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<DeleteInstanceRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<FormattedApiInstance>,
+  input: __S(448, __c14, 0) as any as S.Schema<DeleteInstanceRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3304,8 +3346,8 @@ export const deleteInstancePlugin: API.OperationMethod<
   DeleteInstancePluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<DeleteInstancePluginRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<FormattedApiInstancePlugin>,
+  input: __S(480, __c15, 0) as any as S.Schema<DeleteInstancePluginRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<FormattedApiInstancePlugin>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3322,8 +3364,8 @@ export const deleteInstanceServiceAccount: API.OperationMethod<
   DeleteInstanceServiceAccountError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<DeleteInstanceServiceAccountRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<DeleteInstanceServiceAccountResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteInstanceServiceAccountRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<DeleteInstanceServiceAccountResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3340,8 +3382,8 @@ export const deleteInstanceServiceAccountToken: API.OperationMethod<
   DeleteInstanceServiceAccountTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<DeleteInstanceServiceAccountTokenRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<DeleteInstanceServiceAccountTokenResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<DeleteInstanceServiceAccountTokenRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<DeleteInstanceServiceAccountTokenResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3357,8 +3399,8 @@ export const deleteOrgMember: API.OperationMethod<
   DeleteOrgMemberError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<DeleteOrgMemberRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<DeleteOrgMemberResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteOrgMemberRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<DeleteOrgMemberResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3374,8 +3416,8 @@ export const deleteStack: API.OperationMethod<
   DeleteStackError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<DeleteStackRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<StackV1>,
+  input: __S(608, __c19, 0) as any as S.Schema<DeleteStackRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<StackV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3392,8 +3434,8 @@ export const deleteToken: API.OperationMethod<
   DeleteTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<DeleteTokenRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<DeleteTokenResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteTokenRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<DeleteTokenResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3410,8 +3452,8 @@ export const getAccessPoliciesConfig: API.OperationMethod<
   GetAccessPoliciesConfigError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<GetAccessPoliciesConfigRequest>,
-  output: __S(518, __c16, 6) as any as S.Schema<AccessPoliciesConfig>,
+  input: __S(672, __c21, 0) as any as S.Schema<GetAccessPoliciesConfigRequest>,
+  output: __S(678, __c21, 6) as any as S.Schema<AccessPoliciesConfig>,
   errors: [Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3428,8 +3470,8 @@ export const getAccessPolicy: API.OperationMethod<
   GetAccessPolicyError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<GetAccessPolicyRequest>,
-  output: __S(2120, __c66, 8) as any as S.Schema<AuthAccessPolicy>,
+  input: __S(704, __c22, 0) as any as S.Schema<GetAccessPolicyRequest>,
+  output: __S(2248, __c70, 8) as any as S.Schema<AuthAccessPolicy>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3445,8 +3487,8 @@ export const getClosestStackRegion: API.OperationMethod<
   GetClosestStackRegionError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<GetClosestStackRegionRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<GetClosestStackRegionResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<GetClosestStackRegionRequest>,
+  output: __S(737, __c23, 1) as any as S.Schema<GetClosestStackRegionResponse>,
   errors: [Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3463,8 +3505,8 @@ export const getInstance: API.OperationMethod<
   GetInstanceError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<GetInstanceRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<FormattedApiInstance>,
+  input: __S(768, __c24, 0) as any as S.Schema<GetInstanceRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3480,8 +3522,8 @@ export const getInstancePlugin: API.OperationMethod<
   GetInstancePluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<GetInstancePluginRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<FormattedApiInstancePlugin>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetInstancePluginRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<FormattedApiInstancePlugin>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3498,8 +3540,8 @@ export const getInstanceReadiness: API.OperationMethod<
   GetInstanceReadinessError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<GetInstanceReadinessRequest>,
-  output: __S(1344, __c42, 0) as any as S.Schema<FormattedApiInstanceReadiness>,
+  input: __S(832, __c26, 0) as any as S.Schema<GetInstanceReadinessRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<FormattedApiInstanceReadiness>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3516,8 +3558,8 @@ export const getInstanceServiceAccount: API.OperationMethod<
   GetInstanceServiceAccountError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<GetInstanceServiceAccountRequest>,
-  output: __S(705, __c22, 1) as any as S.Schema<ServiceAccountProfileDTO>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetInstanceServiceAccountRequest>,
+  output: __S(865, __c27, 1) as any as S.Schema<ServiceAccountProfileDTO>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3533,8 +3575,8 @@ export const getOrg: API.OperationMethod<
   GetOrgError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<GetOrgRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<FormattedApiOrgPublic>,
+  input: __S(896, __c28, 0) as any as S.Schema<GetOrgRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<FormattedApiOrgPublic>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3551,8 +3593,8 @@ export const getOrgBilledUsage: API.OperationMethod<
   GetOrgBilledUsageError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetOrgBilledUsageRequest>,
-  output: __S(839, __c26, 7) as any as S.Schema<GetOrgBilledUsageResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<GetOrgBilledUsageRequest>,
+  output: __S(935, __c29, 7) as any as S.Schema<GetOrgBilledUsageResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3569,8 +3611,8 @@ export const getOrgBilledUsageHistory: API.OperationMethod<
   GetOrgBilledUsageHistoryError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<GetOrgBilledUsageHistoryRequest>,
-  output: __S(867, __c27, 3) as any as S.Schema<OrgBilledUsageHistory>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetOrgBilledUsageHistoryRequest>,
+  output: __S(963, __c30, 3) as any as S.Schema<OrgBilledUsageHistory>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3586,8 +3628,8 @@ export const getOrgMember: API.OperationMethod<
   GetOrgMemberError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetOrgMemberRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<FormattedOrgMembership>,
+  input: __S(992, __c31, 0) as any as S.Schema<GetOrgMemberRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<FormattedOrgMembership>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3604,8 +3646,8 @@ export const getOrgSettings: API.OperationMethod<
   GetOrgSettingsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<GetOrgSettingsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<FormattedApiOrgSettings>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetOrgSettingsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<FormattedApiOrgSettings>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3622,8 +3664,8 @@ export const getPlugin: API.OperationMethod<
   GetPluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetPluginRequest>,
-  output: __S(1031, __c32, 7) as any as S.Schema<FormattedApiPlugin>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetPluginRequest>,
+  output: __S(1128, __c35, 8) as any as S.Schema<FormattedApiPlugin>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3639,8 +3681,8 @@ export const getStack: API.OperationMethod<
   GetStackError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetStackRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<StackV1>,
+  input: __S(1152, __c36, 0) as any as S.Schema<GetStackRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<StackV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3656,8 +3698,8 @@ export const getStackConnections: API.OperationMethod<
   GetStackConnectionsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<GetStackConnectionsRequest>,
-  output: __S(1128, __c35, 8) as any as S.Schema<StackConnectionsV1>,
+  input: __S(1184, __c37, 0) as any as S.Schema<GetStackConnectionsRequest>,
+  output: __S(1192, __c37, 8) as any as S.Schema<StackConnectionsV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3674,8 +3716,8 @@ export const getToken: API.OperationMethod<
   GetTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetTokenRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<AuthToken>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetTokenRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<AuthToken>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3691,11 +3733,11 @@ export const listAccessPolicies: API.PaginatedOperationMethod<
   AccessPolicyListResponse,
   ListAccessPoliciesError,
   GrafanaCloudOpContext,
-  unknown
+  AuthAccessPolicy
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1216, __c38, 0) as any as S.Schema<ListAccessPoliciesRequest>,
-    output: __S(1250, __c39, 2) as any as S.Schema<AccessPolicyListResponse>,
+    input: __S(1280, __c40, 0) as any as S.Schema<ListAccessPoliciesRequest>,
+    output: __S(1282, __c40, 2) as any as S.Schema<AccessPolicyListResponse>,
     errors: [Forbidden, Conflict],
     serviceErrors: GrafanaCloudServiceErrors,
     protocol: GrafanaCloudProtocol,
@@ -3720,8 +3762,8 @@ export const listInstancePlugins: API.OperationMethod<
   ListInstancePluginsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<ListInstancePluginsRequest>,
-  output: __S(1282, __c40, 2) as any as S.Schema<ListInstancePluginsResponse>,
+  input: __S(1344, __c42, 0) as any as S.Schema<ListInstancePluginsRequest>,
+  output: __S(1346, __c42, 2) as any as S.Schema<ListInstancePluginsResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3896,14 +3938,14 @@ export type ListTokensError = Forbidden | Conflict | GrafanaCloudOpError;
 /** Get a list of tokens */
 export const listTokens: API.PaginatedOperationMethod<
   ListTokensRequest,
-  AccessPolicyListResponse,
+  TokenListResponse,
   ListTokensError,
   GrafanaCloudOpContext,
-  unknown
+  AuthToken
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1696, __c53, 0) as any as S.Schema<ListTokensRequest>,
-    output: __S(1250, __c39, 2) as any as S.Schema<AccessPolicyListResponse>,
+    input: __S(1760, __c55, 0) as any as S.Schema<ListTokensRequest>,
+    output: __S(1762, __c55, 2) as any as S.Schema<TokenListResponse>,
     errors: [Forbidden, Conflict],
     serviceErrors: GrafanaCloudServiceErrors,
     protocol: GrafanaCloudProtocol,
@@ -3927,13 +3969,13 @@ export const renewMarketplaceLicense: API.OperationMethod<
   RenewMarketplaceLicenseRequest,
   MarketplaceLicenseRenewalResponse,
   RenewMarketplaceLicenseError,
-  GrafanaCloudOpContext
+  GrafanaCloudPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<RenewMarketplaceLicenseRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<MarketplaceLicenseRenewalResponse>,
+  input: __S(1792, __c56, 0) as any as S.Schema<RenewMarketplaceLicenseRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<MarketplaceLicenseRenewalResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
-  protocol: GrafanaCloudProtocol,
+  protocol: GrafanaCloudPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RenewMarketplaceLicense",
@@ -3947,8 +3989,8 @@ export const searchInstanceServiceAccounts: API.OperationMethod<
   SearchInstanceServiceAccountsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<SearchInstanceServiceAccountsRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<ServiceAccountSearchResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<SearchInstanceServiceAccountsRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<ServiceAccountSearchResponse>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3965,8 +4007,8 @@ export const updateAccessPolicy: API.OperationMethod<
   UpdateAccessPolicyError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<UpdateAccessPolicyRequest>,
-  output: __S(2120, __c66, 8) as any as S.Schema<AuthAccessPolicy>,
+  input: __S(1856, __c58, 0) as any as S.Schema<UpdateAccessPolicyRequest>,
+  output: __S(2248, __c70, 8) as any as S.Schema<AuthAccessPolicy>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -3983,8 +4025,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<FormattedApiInstance>,
+  input: __S(1888, __c59, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<FormattedApiInstance>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4000,8 +4042,8 @@ export const updateInstancePlugin: API.OperationMethod<
   UpdateInstancePluginError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<UpdateInstancePluginRequest>,
-  output: __S(2368, __c74, 0) as any as S.Schema<FormattedApiInstancePlugin>,
+  input: __S(1920, __c60, 0) as any as S.Schema<UpdateInstancePluginRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<FormattedApiInstancePlugin>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4017,8 +4059,8 @@ export const updateOrgMember: API.OperationMethod<
   UpdateOrgMemberError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<UpdateOrgMemberRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<FormattedOrgMembership>,
+  input: __S(1952, __c61, 0) as any as S.Schema<UpdateOrgMemberRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<FormattedOrgMembership>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4035,8 +4077,8 @@ export const updateOrgSettings: API.OperationMethod<
   UpdateOrgSettingsError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<UpdateOrgSettingsRequest>,
-  output: __S(960, __c30, 0) as any as S.Schema<FormattedApiOrgSettings>,
+  input: __S(1984, __c62, 0) as any as S.Schema<UpdateOrgSettingsRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<FormattedApiOrgSettings>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4052,8 +4094,8 @@ export const updateStack: API.OperationMethod<
   UpdateStackError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<UpdateStackRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<StackV1>,
+  input: __S(2016, __c63, 0) as any as S.Schema<UpdateStackRequest>,
+  output: __S(352, __c11, 0) as any as S.Schema<StackV1>,
   errors: [],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4070,8 +4112,8 @@ export const updateToken: API.OperationMethod<
   UpdateTokenError,
   GrafanaCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<UpdateTokenRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<AuthToken>,
+  input: __S(2048, __c64, 0) as any as S.Schema<UpdateTokenRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<AuthToken>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: GrafanaCloudServiceErrors,
   protocol: GrafanaCloudProtocol,
@@ -4098,6 +4140,81 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           instanceId: S.String.pipe(T.Label()),
+          noRestart: S.optional(S.Boolean),
+          plugin: S.String,
+          version: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/instances/{instanceId}/plugins", code: 200 })),
+      ).annotate({ identifier: "CreateInstancePluginRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.Number,
+          instanceId: S.Number,
+          instanceUrl: S.String,
+          instanceSlug: S.String,
+          pluginId: S.Number,
+          pluginSlug: S.String,
+          pluginName: S.String,
+          version: S.String,
+          latestVersion: S.String,
+          createdAt: S.String,
+          updatedAt: S.optional(S.String),
+          links: __S(2369, __c74, 1),
+        }),
+      ).annotate({ identifier: "FormattedApiInstancePlugin" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceId: S.String.pipe(T.Label()),
+          isDisabled: S.optional(S.Unknown),
+          name: S.String,
+          role: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/instances/{instanceId}/api/serviceaccounts", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateInstanceServiceAccountRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Boolean);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accessControl: S.optional(__S(128, __c4, 0)),
+          avatarUrl: S.String,
+          id: S.Number,
+          isDisabled: S.Boolean,
+          isExternal: S.optional(S.Boolean),
+          login: S.String,
+          name: S.String,
+          orgId: S.Number,
+          role: S.String,
+          tokens: S.Number,
+          uid: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ServiceAccountDTO" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          instanceId: S.String.pipe(T.Label()),
           serviceAccountId: S.String.pipe(T.Label()),
           name: S.String,
           secondsToLive: S.optional(S.Number),
@@ -4113,13 +4230,13 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
-          key: S.String,
+          key: S.String.pipe(T.SensitiveValue({})),
           name: S.String,
         }),
       ).annotate({ identifier: "NewApiKeyResult" });
   }
 }
-function __c2(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4134,7 +4251,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateOrgMemberRequest" });
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4153,7 +4270,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "FormattedOrgMembershipGrafanaStaffAccess" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4189,25 +4306,25 @@ function __c4(j: number): any {
           userEmail: S.String,
           userName: S.String,
           subscriptions: S.Unknown,
-          marketplaceSubscription: S.NullOr(__S(96, __c3, 0)),
+          marketplaceSubscription: S.NullOr(__S(256, __c8, 0)),
           mfaEnabled: S.optional(S.Boolean),
-          extraPermissions: S.optional(__S(2080, __c65, 0)),
-          grafanaStaffAccess: S.optional(S.NullOr(__S(97, __c3, 1))),
+          extraPermissions: S.optional(__S(2208, __c69, 0)),
+          grafanaStaffAccess: S.optional(S.NullOr(__S(257, __c8, 1))),
         }),
       ).annotate({ identifier: "FormattedOrgMembership" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deleteProtection: S.optional(S.NullOr(S.Boolean)),
           description: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(2240, __c70, 0)),
+          labels: S.optional(__S(2400, __c75, 0)),
           name: S.String,
           org: S.String,
-          plugins: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          plugins: S.optional(S.NullOr(__S(2304, __c72, 0))),
           region: S.String,
           slug: S.String,
           stackType: S.optional(S.String),
@@ -4216,7 +4333,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateStackRequest" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4224,7 +4341,7 @@ function __c6(j: number): any {
           deleteProtection: S.Boolean,
           description: S.NullOr(S.String),
           id: S.Number,
-          labels: __S(2240, __c70, 0),
+          labels: __S(2400, __c75, 0),
           name: S.String,
           orgId: S.Number,
           orgSlug: S.String,
@@ -4235,7 +4352,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "StackV1" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4255,9 +4372,9 @@ function __c7(j: number): any {
           accessPolicyId: S.String,
           name: S.String,
           displayName: S.optional(S.String),
-          expiresAt: S.optional(S.String),
-          firstUsedAt: S.optional(S.String),
-          lastUsedAt: S.optional(S.String),
+          expiresAt: S.optional(S.NullOr(S.String)),
+          firstUsedAt: S.optional(S.NullOr(S.String)),
+          lastUsedAt: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           orgId: S.optional(S.String),
@@ -4266,7 +4383,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateTokenResponse" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4278,7 +4395,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteAccessPolicyRequest" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4288,7 +4405,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteInstanceRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4306,7 +4423,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteInstancePluginRequest" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4323,7 +4440,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteInstanceServiceAccountRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4341,7 +4458,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteInstanceServiceAccountTokenRequest" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4354,7 +4471,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteOrgMemberRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4364,7 +4481,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteStackRequest" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4380,7 +4497,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4401,27 +4518,27 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "AccessPoliciesConfigScopesItem" });
     case 3:
-      return S.Array(__S(514, __c16, 2));
+      return S.Array(__S(674, __c21, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          scopes: S.optional(__S(2176, __c68, 0)),
+          scopes: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "AccessPoliciesConfigSetsItem" });
     case 5:
-      return S.Array(__S(516, __c16, 4));
+      return S.Array(__S(676, __c21, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          realms: __S(513, __c16, 1),
-          scopes: __S(515, __c16, 3),
-          sets: __S(517, __c16, 5),
+          realms: __S(673, __c21, 1),
+          scopes: __S(675, __c21, 3),
+          sets: __S(677, __c21, 5),
         }),
       ).annotate({ identifier: "AccessPoliciesConfig" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4433,7 +4550,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "GetAccessPolicyRequest" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4448,7 +4565,7 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4459,7 +4576,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetInstanceRequest" });
   }
 }
-function __c20(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4476,7 +4593,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetInstancePluginRequest" });
   }
 }
-function __c21(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4486,7 +4603,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetInstanceReadinessRequest" });
   }
 }
-function __c22(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4504,7 +4621,7 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessControl: S.optional(__S(2432, __c76, 0)),
+          accessControl: S.optional(__S(128, __c4, 0)),
           avatarUrl: S.String,
           createdAt: S.String,
           id: S.Number,
@@ -4515,7 +4632,7 @@ function __c22(j: number): any {
           orgId: S.Number,
           requiredBy: S.optional(S.String),
           role: S.String,
-          teams: S.NullOr(__S(2176, __c68, 0)),
+          teams: S.NullOr(__S(2304, __c72, 0)),
           tokens: S.optional(S.Number),
           uid: S.optional(S.String),
           updatedAt: S.String,
@@ -4523,7 +4640,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ServiceAccountProfileDTO" });
   }
 }
-function __c23(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4557,7 +4674,7 @@ function __c23(j: number): any {
           msaSignedAt: S.NullOr(S.String),
           msaSignedBy: S.NullOr(S.String),
           enterprisePlugins: S.Number,
-          licenseProducts: __S(2176, __c68, 0),
+          licenseProducts: __S(2304, __c72, 0),
           grafanaCloud: S.Number,
           privacy: S.String,
           reseller: S.String,
@@ -4604,29 +4721,13 @@ function __c23(j: number): any {
           maxTokenExpirationDays: S.Number,
           mfaRequired: S.optional(S.Boolean),
           mfaAdminRecoveryOnly: S.optional(S.Boolean),
-          links: __S(2305, __c72, 1),
+          links: __S(2369, __c74, 1),
           subscriptions: S.Unknown,
         }),
       ).annotate({ identifier: "FormattedApiOrgPublic" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slugOrId: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/orgs/{slugOrId}/check-visibility", code: 200 })),
-      ).annotate({ identifier: "CheckOrgVisibilityRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "CheckOrgVisibilityResponse" });
-  }
-}
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4646,7 +4747,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "BilledUsageUsagesItemCreditsItem" });
     case 2:
-      return S.Array(__S(833, __c26, 1));
+      return S.Array(__S(929, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4656,7 +4757,7 @@ function __c26(j: number): any {
           attributedCost: S.optional(S.Number),
           attributedUsage: S.optional(S.Number),
           browserUsage: S.optional(S.Number),
-          credits: S.optional(__S(834, __c26, 2)),
+          credits: S.optional(__S(930, __c29, 2)),
           dpm: S.optional(S.Number),
           grafanaUsage: S.optional(S.Number),
           id: S.Number,
@@ -4675,7 +4776,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "BilledUsageUsagesItem" });
     case 4:
-      return S.Array(__S(835, __c26, 3));
+      return S.Array(__S(931, __c29, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4692,15 +4793,15 @@ function __c26(j: number): any {
           dimensionName: S.String,
           includedUsage: S.Number,
           unit: S.String,
-          usages: __S(836, __c26, 4),
+          usages: __S(932, __c29, 4),
         }),
       ).annotate({ identifier: "BilledUsage" });
     case 6:
-      return S.Array(__S(837, __c26, 5));
+      return S.Array(__S(933, __c29, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          items: __S(838, __c26, 6),
+          items: __S(934, __c29, 6),
           orderBy: S.String,
           direction: S.String,
           total: S.Number,
@@ -4711,7 +4812,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetOrgBilledUsageResponse" });
   }
 }
-function __c27(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4729,17 +4830,17 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "OrgBilledUsageHistoryItemsItem" });
     case 2:
-      return S.Array(__S(865, __c27, 1));
+      return S.Array(__S(961, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          items: __S(866, __c27, 2),
+          items: __S(962, __c30, 2),
         }),
       ).annotate({ identifier: "OrgBilledUsageHistory" });
   }
 }
-function __c28(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4752,7 +4853,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetOrgMemberRequest" });
   }
 }
-function __c29(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4762,7 +4863,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetOrgSettingsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4772,12 +4873,12 @@ function __c30(j: number): any {
           maxTokenExpirationDays: S.optional(S.NullOr(S.Number)),
           mfaAdminRecoveryOnly: S.optional(S.NullOr(S.Boolean)),
           mfaRequired: S.optional(S.NullOr(S.Boolean)),
-          allowedInviteDomains: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          allowedInviteDomains: S.optional(S.NullOr(__S(2304, __c72, 0))),
         }),
       ).annotate({ identifier: "FormattedApiOrgSettings" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4815,7 +4916,7 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonInfoLinksItem" });
     case 4:
-      return S.Array(__S(995, __c31, 3));
+      return S.Array(__S(1091, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -4831,17 +4932,17 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonInfoScreenshotsItem" });
     case 7:
-      return S.Array(__S(998, __c31, 6));
+      return S.Array(__S(1094, __c34, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          author: S.optional(__S(993, __c31, 1)),
-          build: S.optional(__S(994, __c31, 2)),
+          author: S.optional(__S(1089, __c34, 1)),
+          build: S.optional(__S(1090, __c34, 2)),
           description: S.optional(S.String),
-          keywords: __S(2176, __c68, 0),
-          links: S.optional(__S(996, __c31, 4)),
-          logos: __S(997, __c31, 5),
-          screenshots: S.optional(__S(999, __c31, 7)),
+          keywords: __S(2304, __c72, 0),
+          links: S.optional(__S(1092, __c34, 4)),
+          logos: __S(1093, __c34, 5),
+          screenshots: S.optional(__S(1095, __c34, 7)),
           updated: S.String,
           version: S.String,
         }),
@@ -4858,12 +4959,12 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonDependenciesPluginsItem" });
     case 10:
-      return S.Array(__S(1001, __c31, 9));
+      return S.Array(__S(1097, __c34, 9));
     case 11:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            exposedComponents: S.optional(__S(2176, __c68, 0)),
+            exposedComponents: S.optional(__S(2304, __c72, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -4873,8 +4974,8 @@ function __c31(j: number): any {
         S.Struct({
           grafanaVersion: S.optional(S.String),
           grafanaDependency: S.String,
-          plugins: S.optional(__S(1002, __c31, 10)),
-          extensions: S.optional(__S(1003, __c31, 11)),
+          plugins: S.optional(__S(1098, __c34, 10)),
+          extensions: S.optional(__S(1099, __c34, 11)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonDependencies" });
     case 13:
@@ -4905,7 +5006,7 @@ function __c31(j: number): any {
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonIncludesItem" });
     case 15:
-      return S.Array(__S(1006, __c31, 14));
+      return S.Array(__S(1102, __c34, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -4915,8 +5016,10 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonQueryOptions" });
     case 17:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.Unknown);
     case 18:
+      return S.Record(S.String, S.Unknown);
+    case 19:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -4928,15 +5031,15 @@ function __c31(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItemTokenAuthParams" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.String),
-          scopes: S.optional(__S(2176, __c68, 0)),
-          params: S.optional(__S(1010, __c31, 18)),
+          scopes: S.optional(__S(2304, __c72, 0)),
+          params: S.optional(__S(1107, __c34, 19)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItemTokenAuth" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           token_uri: S.optional(S.String),
@@ -4944,27 +5047,27 @@ function __c31(j: number): any {
           private_key: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItemJwtTokenAuthParams" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             url: S.optional(S.String),
-            scopes: S.optional(__S(2176, __c68, 0)),
-            params: S.optional(__S(1012, __c31, 20)),
+            scopes: S.optional(__S(2304, __c72, 0)),
+            params: S.optional(__S(1109, __c34, 21)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItemJwtTokenAuth" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           content: S.optional(S.String),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItemUrlParamsItem" });
-    case 23:
-      return S.Array(__S(1014, __c31, 22));
     case 24:
+      return S.Array(__S(1111, __c34, 23));
+    case 25:
       return S.suspend(() =>
         S.Struct({
           path: S.String,
@@ -4973,68 +5076,68 @@ function __c31(j: number): any {
           reqSignedIn: S.optional(S.Boolean),
           reqRole: S.optional(S.String),
           reqAction: S.optional(S.String),
-          headers: S.optional(__S(1056, __c33, 0)),
-          body: S.optional(__S(1009, __c31, 17)),
-          tokenAuth: S.optional(__S(1011, __c31, 19)),
-          jwtTokenAuth: S.optional(__S(1013, __c31, 21)),
-          urlParams: S.optional(__S(1015, __c31, 23)),
+          headers: S.optional(__S(1105, __c34, 17)),
+          body: S.optional(__S(1106, __c34, 18)),
+          tokenAuth: S.optional(__S(1108, __c34, 20)),
+          jwtTokenAuth: S.optional(__S(1110, __c34, 22)),
+          urlParams: S.optional(__S(1112, __c34, 24)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRoutesItem" });
-    case 25:
-      return S.Array(__S(1016, __c31, 24));
     case 26:
+      return S.Array(__S(1113, __c34, 25));
+    case 27:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
           scope: S.optional(S.String),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonIamPermissionsItem" });
-    case 27:
-      return S.Array(__S(1018, __c31, 26));
     case 28:
+      return S.Array(__S(1115, __c34, 27));
+    case 29:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            permissions: S.optional(__S(1019, __c31, 27)),
+            permissions: S.optional(__S(1116, __c34, 28)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonIam" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           description: S.optional(S.String),
-          permissions: S.optional(__S(1019, __c31, 27)),
+          permissions: S.optional(__S(1116, __c34, 28)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRolesItemRole" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          role: S.optional(__S(1021, __c31, 29)),
-          grants: S.optional(__S(2176, __c68, 0)),
+          role: S.optional(__S(1118, __c34, 30)),
+          grants: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJsonRolesItem" });
-    case 31:
-      return S.Array(__S(1022, __c31, 30));
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(1119, __c34, 31));
+    case 1:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            targets: __S(2176, __c68, 0),
+            targets: __S(2304, __c72, 0),
             title: S.String,
             description: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonExtensionsAddedComponentsItem" });
-    case 1:
-      return S.Array(__S(1024, __c32, 0));
     case 2:
+      return S.Array(__S(1121, __c35, 1));
+    case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
@@ -5045,29 +5148,29 @@ function __c32(j: number): any {
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonExtensionsExposedComponentsItem" });
-    case 3:
-      return S.Array(__S(1026, __c32, 2));
     case 4:
+      return S.Array(__S(1123, __c35, 3));
+    case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            addedComponents: S.optional(__S(1025, __c32, 1)),
-            addedLinks: S.optional(__S(1025, __c32, 1)),
-            addedFunctions: S.optional(__S(1025, __c32, 1)),
-            exposedComponents: S.optional(__S(1027, __c32, 3)),
-            extensionPoints: S.optional(__S(1027, __c32, 3)),
+            addedComponents: S.optional(__S(1122, __c35, 2)),
+            addedLinks: S.optional(__S(1122, __c35, 2)),
+            addedFunctions: S.optional(__S(1122, __c35, 2)),
+            exposedComponents: S.optional(__S(1124, __c35, 4)),
+            extensionPoints: S.optional(__S(1124, __c35, 4)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "FormattedApiPluginJsonExtensions" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
-          info: __S(1000, __c31, 8),
+          info: __S(1096, __c34, 8),
           name: S.String,
-          dependencies: __S(1004, __c31, 12),
+          dependencies: __S(1100, __c34, 12),
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
           alerting: S.optional(S.Boolean),
           annotations: S.optional(S.Boolean),
@@ -5077,10 +5180,10 @@ function __c32(j: number): any {
           builtIn: S.optional(S.Boolean),
           category: S.optional(S.String),
           docsPath: S.optional(S.String),
-          enterpriseFeatures: S.optional(__S(1005, __c31, 13)),
+          enterpriseFeatures: S.optional(__S(1101, __c34, 13)),
           executable: S.optional(S.String),
           hideFromList: S.optional(S.Boolean),
-          includes: S.optional(__S(1007, __c31, 15)),
+          includes: S.optional(__S(1103, __c34, 15)),
           logs: S.optional(S.Boolean),
           metrics: S.optional(S.Boolean),
           mixed: S.optional(S.Boolean),
@@ -5088,27 +5191,27 @@ function __c32(j: number): any {
           pascalName: S.optional(S.String),
           preload: S.optional(S.Boolean),
           suggestions: S.optional(S.Boolean),
-          queryOptions: S.optional(__S(1008, __c31, 16)),
-          routes: S.optional(__S(1017, __c31, 25)),
+          queryOptions: S.optional(__S(1104, __c34, 16)),
+          routes: S.optional(__S(1114, __c34, 26)),
           skipDataQuery: S.optional(S.Boolean),
           skipDefaultQuery: S.optional(S.Boolean),
           state: S.optional(S.String),
           streaming: S.optional(S.Boolean),
           tracing: S.optional(S.Boolean),
-          iam: S.optional(__S(1020, __c31, 28)),
-          roles: S.optional(__S(1023, __c31, 31)),
-          extensions: S.optional(__S(1028, __c32, 4)),
-          languages: S.optional(__S(2176, __c68, 0)),
+          iam: S.optional(__S(1117, __c34, 29)),
+          roles: S.optional(__S(1120, __c35, 0)),
+          extensions: S.optional(__S(1125, __c35, 5)),
+          languages: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "FormattedApiPluginJson" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           strategy: S.optional(S.String),
         }),
       ).annotate({ identifier: "FormattedApiPluginManaged" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
@@ -5144,26 +5247,20 @@ function __c32(j: number): any {
           datasourceQueryCount: S.optional(S.NullOr(S.Number)),
           signatureType: S.String,
           packages: S.Unknown,
-          links: __S(2305, __c72, 1),
+          links: __S(2369, __c74, 1),
           angularDetected: S.Boolean,
           licenseUrl: S.optional(S.String),
           documentationUrl: S.optional(S.String),
-          json: S.optional(__S(1029, __c32, 5)),
+          json: S.optional(__S(1126, __c35, 6)),
           category: S.optional(S.String),
-          managed: S.optional(__S(1030, __c32, 6)),
+          managed: S.optional(__S(1127, __c35, 7)),
           hasDocumentation: S.optional(S.Boolean),
           prices: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "FormattedApiPlugin" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5173,7 +5270,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetStackRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5192,12 +5289,12 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alias: S.optional(S.String),
-          availabilityZoneIds: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          availabilityZones: S.optional(S.NullOr(__S(2176, __c68, 0))),
-          domainNames: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          availabilityZoneIds: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          availabilityZones: S.optional(S.NullOr(__S(2304, __c72, 0))),
+          domainNames: S.optional(S.NullOr(__S(2304, __c72, 0))),
           endpointName: S.optional(S.String),
           privateDNS: S.optional(S.String),
-          regions: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          regions: S.optional(S.NullOr(__S(2304, __c72, 0))),
           serviceAttachment: S.optional(S.String),
           serviceName: S.optional(S.String),
         }),
@@ -5206,15 +5303,15 @@ function __c35(j: number): any {
       return S.suspend(() =>
         S.Struct({
           multiAZ: S.Boolean,
-          privateConnectivityInfo: S.optional(__S(1122, __c35, 2)),
+          privateConnectivityInfo: S.optional(__S(1186, __c37, 2)),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "StackConnectionOtlpV1" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          api: __S(1122, __c35, 2),
-          gateway: __S(1122, __c35, 2),
+          api: __S(1186, __c37, 2),
+          gateway: __S(1186, __c37, 2),
         }),
       ).annotate({ identifier: "StackConnectionPdcV1" });
     case 5:
@@ -5230,26 +5327,26 @@ function __c35(j: number): any {
         S.Struct({
           allowlistUrl: S.optional(S.String),
           id: S.Number,
-          privateConnectivityInfo: S.optional(__S(1122, __c35, 2)),
+          privateConnectivityInfo: S.optional(__S(1186, __c37, 2)),
           type: S.String,
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "StackConnectionTenantV1" });
     case 7:
-      return S.Array(__S(1126, __c35, 6));
+      return S.Array(__S(1190, __c37, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          appPlatform: S.optional(__S(1121, __c35, 1)),
-          otlp: S.optional(__S(1123, __c35, 3)),
-          pdc: S.optional(__S(1124, __c35, 4)),
-          services: S.optional(__S(1125, __c35, 5)),
-          tenants: S.NullOr(__S(1127, __c35, 7)),
+          appPlatform: S.optional(__S(1185, __c37, 1)),
+          otlp: S.optional(__S(1187, __c37, 3)),
+          pdc: S.optional(__S(1188, __c37, 4)),
+          services: S.optional(__S(1189, __c37, 5)),
+          tenants: S.NullOr(__S(1191, __c37, 7)),
         }),
       ).annotate({ identifier: "StackConnectionsV1" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5261,7 +5358,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetTokenRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5270,9 +5367,9 @@ function __c37(j: number): any {
           accessPolicyId: S.String,
           name: S.String,
           displayName: S.optional(S.String),
-          expiresAt: S.optional(S.String),
-          firstUsedAt: S.optional(S.String),
-          lastUsedAt: S.optional(S.String),
+          expiresAt: S.optional(S.NullOr(S.String)),
+          firstUsedAt: S.optional(S.NullOr(S.String)),
+          lastUsedAt: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           orgId: S.optional(S.String),
@@ -5280,7 +5377,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "AuthToken" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5295,9 +5392,18 @@ function __c38(j: number): any {
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/accesspolicies", code: 200 })),
       ).annotate({ identifier: "ListAccessPoliciesRequest" });
+    case 1:
+      return S.Array(__S(2248, __c70, 8));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1281, __c40, 1),
+          metadata: __S(1313, __c41, 1),
+        }),
+      ).annotate({ identifier: "AccessPolicyListResponse" });
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5310,19 +5416,12 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(1248, __c39, 0),
+          pagination: __S(1312, __c41, 0),
         }),
       ).annotate({ identifier: "AccessPolicyListResponseMetadata" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(1056, __c33, 0),
-          metadata: __S(1249, __c39, 1),
-        }),
-      ).annotate({ identifier: "AccessPolicyListResponse" });
   }
 }
-function __c40(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5333,11 +5432,11 @@ function __c40(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/instances/{instanceId}/plugins", code: 200 })),
       ).annotate({ identifier: "ListInstancePluginsRequest" });
     case 1:
-      return S.Array(__S(2368, __c74, 0));
+      return S.Array(__S(64, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          items: __S(1281, __c40, 1),
+          items: __S(1345, __c42, 1),
           orderBy: S.String,
           direction: S.String,
           total: S.Number,
@@ -5346,26 +5445,6 @@ function __c40(j: number): any {
           page: S.Number,
         }),
       ).annotate({ identifier: "ListInstancePluginsResponse" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          idOrSlug: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/stacks/{idOrSlug}/readiness", code: 200 })),
-      ).annotate({ identifier: "CheckStackReadinessRequest" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ready: S.Boolean,
-        }),
-      ).annotate({ identifier: "StackCheckReadinessV1" });
   }
 }
 function __c43(j: number): any {
@@ -5383,7 +5462,7 @@ function __c43(j: number): any {
           idMin: S.optional(S.Number.pipe(T.Query())),
           includeLabels: S.optional(S.Boolean.pipe(T.Query())),
           includePromCurrentActiveSeries: S.optional(S.Boolean.pipe(T.Query())),
-          labels: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          labels: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
           nameIn: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
@@ -5397,16 +5476,16 @@ function __c43(j: number): any {
           planIn: S.optional(S.String.pipe(T.Query())),
           planNot: S.optional(S.String.pipe(T.Query())),
           region: S.optional(S.String.pipe(T.Query())),
-          regionIn: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          regionIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           slugIn: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           updatedOrCreatedAtMin: S.optional(S.String.pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
           version: S.optional(S.String.pipe(T.Query())),
-          versionIn: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          versionIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
           versionNot: S.optional(S.String.pipe(T.Query())),
-          versionNotIn: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          versionNotIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/instances", code: 200 })),
       ).annotate({ identifier: "ListInstancesRequest" });
   }
@@ -5414,7 +5493,7 @@ function __c43(j: number): any {
 function __c44(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2272, __c71, 0));
+      return S.Array(__S(2432, __c76, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -5517,15 +5596,15 @@ function __c48(j: number): any {
           id: S.optional(S.Number.pipe(T.Query())),
           idIn: S.optional(__S(1440, __c45, 0).pipe(T.Query())),
           name: S.optional(S.String.pipe(T.Query())),
-          nameIn: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          nameIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           plan: S.optional(S.String.pipe(T.Query())),
-          planIn: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
+          planIn: S.optional(__S(2208, __c69, 0).pipe(T.Query())),
           planNot: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          slugIn: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          slugIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
           url: S.optional(S.String.pipe(T.Query())),
-          urlIn: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          urlIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/orgs/{orgSlug}/instances", code: 200 })),
       ).annotate({ identifier: "ListOrgInstancesRequest" });
   }
@@ -5577,10 +5656,10 @@ function __c49(j: number): any {
           userEmail: S.String,
           userName: S.String,
           subscriptions: S.Unknown,
-          marketplaceSubscription: S.NullOr(__S(96, __c3, 0)),
+          marketplaceSubscription: S.NullOr(__S(256, __c8, 0)),
           mfaEnabled: S.optional(S.Boolean),
-          extraPermissions: S.optional(__S(2080, __c65, 0)),
-          grafanaStaffAccess: S.optional(S.NullOr(__S(97, __c3, 1))),
+          extraPermissions: S.optional(__S(2208, __c69, 0)),
+          grafanaStaffAccess: S.optional(S.NullOr(__S(257, __c8, 1))),
         }),
       ).annotate({ identifier: "OrgMemberListResponseItemsItem" });
     case 2:
@@ -5598,7 +5677,7 @@ function __c49(j: number): any {
           cursor: S.optional(S.Number),
           nextCursor: S.optional(S.Number),
           items: __S(1570, __c49, 2),
-          links: __S(2305, __c72, 1),
+          links: __S(2369, __c74, 1),
         }),
       ).annotate({ identifier: "OrgMemberListResponse" });
   }
@@ -5647,13 +5726,13 @@ function __c51(j: number): any {
           direction: S.optional(S.String.pipe(T.Query())),
           id: S.optional(S.Number.pipe(T.Query())),
           idIn: S.optional(__S(1440, __c45, 0).pipe(T.Query())),
-          labels: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          labels: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           orgId: S.optional(S.Number.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
           providerRegion: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          slugIn: S.optional(__S(2176, __c68, 0).pipe(T.Query())),
+          slugIn: S.optional(__S(2304, __c72, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/stack-regions", code: 200 })),
       ).annotate({ identifier: "ListStackRegionsRequest" });
     case 1:
@@ -5683,7 +5762,7 @@ function __c52(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/stacks", code: 200 })),
       ).annotate({ identifier: "ListStacksRequest" });
     case 1:
-      return S.Array(__S(192, __c6, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5697,6 +5776,22 @@ function __c52(j: number): any {
   }
 }
 function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slugOrId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/orgs/{slugOrId}/check-visibility", code: 200 })),
+      ).annotate({ identifier: "CheckOrgVisibilityRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CheckOrgVisibilityResponse" });
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5717,9 +5812,18 @@ function __c53(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/tokens", code: 200 })),
       ).annotate({ identifier: "ListTokensRequest" });
+    case 1:
+      return S.Array(__S(1248, __c39, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(1761, __c55, 1),
+          metadata: __S(1313, __c41, 1),
+        }),
+      ).annotate({ identifier: "TokenListResponse" });
   }
 }
-function __c54(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5735,25 +5839,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "MarketplaceLicenseRenewalResponse" });
   }
 }
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.optional(S.String),
-          url: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/stacks/checkUrl", code: 200 })),
-      ).annotate({ identifier: "CheckStackSlugRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          slug: S.String,
-          url: S.String,
-        }),
-      ).annotate({ identifier: "StackCheckV1" });
-  }
-}
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5771,19 +5857,19 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "SearchInstanceServiceAccountsRequest" });
     case 1:
-      return S.Array(__S(2464, __c77, 0));
+      return S.Array(__S(160, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           page: S.Number,
           perPage: S.Number,
-          serviceAccounts: __S(1793, __c56, 1),
+          serviceAccounts: __S(1825, __c57, 1),
           totalCount: S.Number,
         }),
       ).annotate({ identifier: "ServiceAccountSearchResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5791,17 +5877,17 @@ function __c57(j: number): any {
           id: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Query()),
           orgId: S.optional(S.Number.pipe(T.Query())),
-          attributes: S.optional(S.NullOr(__S(2146, __c67, 2))),
-          conditions: S.optional(S.NullOr(__S(2147, __c67, 3))),
+          attributes: S.optional(S.NullOr(__S(2274, __c71, 2))),
+          conditions: S.optional(S.NullOr(__S(2275, __c71, 3))),
           displayName: S.optional(S.String),
-          realms: S.optional(__S(2151, __c67, 7)),
-          scopes: S.optional(__S(2176, __c68, 0)),
+          realms: S.optional(__S(2279, __c71, 7)),
+          scopes: S.optional(__S(2304, __c72, 0)),
           status: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/accesspolicies/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAccessPolicyRequest" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5813,7 +5899,7 @@ function __c58(j: number): any {
           graphite: S.optional(S.Boolean),
           issueLink: S.optional(S.String),
           k6OrgId: S.optional(S.NullOr(S.Number)),
-          labels: S.optional(__S(2240, __c70, 0)),
+          labels: S.optional(__S(2400, __c75, 0)),
           logs: S.optional(S.Boolean),
           name: S.optional(S.String),
           plan: S.optional(S.String),
@@ -5827,7 +5913,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "UpdateInstanceRequest" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5846,7 +5932,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateInstancePluginRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5864,14 +5950,14 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateOrgMemberRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slugOrId: S.String.pipe(T.Label()),
           aiDataSharingOptOut: S.optional(S.NullOr(S.Boolean)),
-          allowedInviteDomains: S.optional(S.NullOr(S.String)),
+          allowedInviteDomains: S.optional(S.NullOr(__S(2304, __c72, 0))),
           disableTokenExpirationEmails: S.optional(S.NullOr(S.Boolean)),
           maxTokenExpirationDays: S.optional(S.NullOr(S.Number)),
           mfaAdminRecoveryOnly: S.optional(S.NullOr(S.Boolean)),
@@ -5880,7 +5966,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateOrgSettingsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5888,7 +5974,7 @@ function __c62(j: number): any {
           idOrSlug: S.String.pipe(T.Label()),
           deleteProtection: S.optional(S.NullOr(S.Boolean)),
           description: S.optional(S.NullOr(S.String)),
-          labels: S.optional(__S(2240, __c70, 0)),
+          labels: S.optional(__S(2400, __c75, 0)),
           name: S.optional(S.NullOr(S.String)),
           slug: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
@@ -5896,7 +5982,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateStackRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5910,30 +5996,68 @@ function __c63(j: number): any {
       ).annotate({ identifier: "UpdateTokenRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          idOrSlug: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/stacks/{idOrSlug}/readiness", code: 200 })),
+      ).annotate({ identifier: "CheckStackReadinessRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ready: S.Boolean,
+        }),
+      ).annotate({ identifier: "StackCheckReadinessV1" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.optional(S.String),
+          url: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/stacks/checkUrl", code: 200 })),
+      ).annotate({ identifier: "CheckStackSlugRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "StackCheckV1" });
+  }
+}
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           region: S.String.pipe(T.Query()),
           orgId: S.optional(S.Number.pipe(T.Query())),
-          attributes: S.optional(S.NullOr(__S(2146, __c67, 2))),
-          conditions: S.optional(S.NullOr(__S(2147, __c67, 3))),
+          attributes: S.optional(S.NullOr(__S(2274, __c71, 2))),
+          conditions: S.optional(S.NullOr(__S(2275, __c71, 3))),
           displayName: S.optional(S.String),
           name: S.String,
-          realms: __S(2151, __c67, 7),
-          scopes: __S(2176, __c68, 0),
+          realms: __S(2279, __c71, 7),
+          scopes: __S(2304, __c72, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/accesspolicies", code: 200 })),
       ).annotate({ identifier: "CreateAccessPolicyRequest" });
   }
 }
-function __c65(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c66(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5942,21 +6066,21 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "AuthAccessPolicyRealmsItemLabelPoliciesItem" });
     case 1:
-      return S.Array(__S(2112, __c66, 0));
+      return S.Array(__S(2240, __c70, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           identifier: S.optional(S.String),
-          labelPolicies: S.optional(__S(2113, __c66, 1)),
+          labelPolicies: S.optional(__S(2241, __c70, 1)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyRealmsItem" });
     case 3:
-      return S.Array(__S(2114, __c66, 2));
+      return S.Array(__S(2242, __c70, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          allowedSubnets: S.optional(__S(2176, __c68, 0)),
+          allowedSubnets: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyConditions" });
     case 5:
@@ -5971,16 +6095,16 @@ function __c66(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          limitedHosts: S.optional(__S(2176, __c68, 0)),
+          limitedHosts: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyAttributesPdcConfiguration" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          lokiQueryPolicy: S.optional(__S(2117, __c66, 5)),
-          allowedScopes: S.optional(__S(2176, __c68, 0)),
-          pdcConfiguration: S.optional(__S(2118, __c66, 6)),
-          allowedAudiences: S.optional(__S(2176, __c68, 0)),
+          lokiQueryPolicy: S.optional(__S(2245, __c70, 5)),
+          allowedScopes: S.optional(__S(2304, __c72, 0)),
+          pdcConfiguration: S.optional(__S(2246, __c70, 6)),
+          allowedAudiences: S.optional(__S(2304, __c72, 0)),
         }),
       ).annotate({ identifier: "AuthAccessPolicyAttributes" });
     case 8:
@@ -5991,18 +6115,18 @@ function __c66(j: number): any {
           name: S.String,
           displayName: S.optional(S.String),
           source: S.optional(S.String),
-          scopes: __S(2080, __c65, 0),
-          realms: __S(2115, __c66, 3),
+          scopes: __S(2208, __c69, 0),
+          realms: __S(2243, __c70, 3),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          conditions: S.optional(__S(2116, __c66, 4)),
-          attributes: S.optional(__S(2119, __c66, 7)),
+          conditions: S.optional(__S(2244, __c70, 4)),
+          attributes: S.optional(__S(2247, __c70, 7)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthAccessPolicy" });
   }
 }
-function __c67(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6014,26 +6138,26 @@ function __c67(j: number): any {
           maxQueryLookback: S.optional(S.NullOr(S.String)),
           maxQueryTime: S.optional(S.NullOr(S.String)),
           minimumLabelsNumber: S.optional(S.NullOr(S.Number)),
-          requiredLabels: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          requiredLabels: S.optional(S.NullOr(__S(2304, __c72, 0))),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestAttributesLokiQueryPolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          limitedHosts: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          limitedHosts: S.optional(S.NullOr(__S(2304, __c72, 0))),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestAttributesPdcConfiguration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lokiQueryPolicy: S.optional(__S(2144, __c67, 0)),
-          pdcConfiguration: S.optional(__S(2145, __c67, 1)),
+          lokiQueryPolicy: S.optional(__S(2272, __c71, 0)),
+          pdcConfiguration: S.optional(__S(2273, __c71, 1)),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          allowedSubnets: S.optional(S.NullOr(__S(2176, __c68, 0))),
+          allowedSubnets: S.optional(S.NullOr(__S(2304, __c72, 0))),
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestConditions" });
     case 4:
@@ -6043,26 +6167,26 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestRealmsItemLabelPoliciesItem" });
     case 5:
-      return S.Array(__S(2148, __c67, 4));
+      return S.Array(__S(2276, __c71, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           identifier: S.String,
-          labelPolicies: S.optional(__S(2149, __c67, 5)),
+          labelPolicies: S.optional(__S(2277, __c71, 5)),
           type: S.String,
         }),
       ).annotate({ identifier: "CreateAccessPolicyRequestRealmsItem" });
     case 7:
-      return S.Array(__S(2150, __c67, 6));
+      return S.Array(__S(2278, __c71, 6));
   }
 }
-function __c68(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c69(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6085,12 +6209,12 @@ function __c69(j: number): any {
           htCluster: S.optional(S.String),
           issueLink: S.optional(S.String),
           k6OrgId: S.optional(S.Number),
-          labels: S.optional(__S(2240, __c70, 0)),
+          labels: S.optional(__S(2400, __c75, 0)),
           logs: S.optional(S.Boolean),
           name: S.String,
           org: S.optional(S.String),
           plan: S.optional(S.String),
-          plugins: S.optional(__S(2176, __c68, 0)),
+          plugins: S.optional(__S(2304, __c72, 0)),
           prometheus: S.optional(S.Boolean),
           publicInstance: S.optional(S.Boolean),
           reasonType: S.optional(S.String),
@@ -6105,13 +6229,26 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreateInstanceRequest" });
   }
 }
-function __c70(j: number): any {
+function __c74(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          rel: S.String,
+          href: S.String,
+        }),
+      ).annotate({ identifier: "FormattedApiInstanceLinksItem" });
+    case 1:
+      return S.Array(__S(2368, __c74, 0));
+  }
+}
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c71(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6189,7 +6326,7 @@ function __c71(j: number): any {
           hpInstanceBillingUsage: S.Number,
           id: S.Number,
           incident: S.Number,
-          labels: S.optional(S.Unknown),
+          labels: S.optional(__S(2400, __c75, 0)),
           machineLearning: S.Number,
           name: S.String,
           orgId: S.Number,
@@ -6238,98 +6375,10 @@ function __c71(j: number): any {
           regionAssistantUrl: S.String,
           regionSigilUrl: S.String,
           regionAgentO11YUrl: S.String,
-          links: __S(2305, __c72, 1),
+          links: __S(2369, __c74, 1),
           deleteProtection: S.Boolean,
         }),
       ).annotate({ identifier: "FormattedApiInstance" });
-  }
-}
-function __c72(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          rel: S.String,
-          href: S.String,
-        }),
-      ).annotate({ identifier: "FormattedApiInstanceLinksItem" });
-    case 1:
-      return S.Array(__S(2304, __c72, 0));
-  }
-}
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceId: S.String.pipe(T.Label()),
-          noRestart: S.optional(S.Boolean),
-          plugin: S.String,
-          version: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/instances/{instanceId}/plugins", code: 200 })),
-      ).annotate({ identifier: "CreateInstancePluginRequest" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.Number,
-          instanceId: S.Number,
-          instanceUrl: S.String,
-          instanceSlug: S.String,
-          pluginId: S.Number,
-          pluginSlug: S.String,
-          pluginName: S.String,
-          version: S.String,
-          latestVersion: S.String,
-          createdAt: S.String,
-          updatedAt: S.optional(S.String),
-          links: __S(2305, __c72, 1),
-        }),
-      ).annotate({ identifier: "FormattedApiInstancePlugin" });
-  }
-}
-function __c75(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          instanceId: S.String.pipe(T.Label()),
-          isDisabled: S.optional(S.Unknown),
-          name: S.String,
-          role: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/instances/{instanceId}/api/serviceaccounts", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateInstanceServiceAccountRequest" });
-  }
-}
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Boolean);
-  }
-}
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accessControl: S.optional(__S(2432, __c76, 0)),
-          avatarUrl: S.String,
-          id: S.Number,
-          isDisabled: S.Boolean,
-          isExternal: S.optional(S.Boolean),
-          login: S.String,
-          name: S.String,
-          orgId: S.Number,
-          role: S.String,
-          tokens: S.Number,
-          uid: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ServiceAccountDTO" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

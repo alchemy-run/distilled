@@ -27,7 +27,7 @@ import { bulkArchive, getFile } from "../src/services/admin.ts";
 import { postMessage } from "../src/services/chat.ts";
 import { addRemote } from "../src/services/files.ts";
 import { migrationExchange } from "../src/services/migration.ts";
-import { v2Exchange } from "../src/services/oauth.ts";
+import { v2Access, v2Exchange } from "../src/services/oauth.ts";
 
 interface Reply {
   readonly status?: number;
@@ -160,11 +160,10 @@ describe("request encoding", () => {
     expect(url.searchParams.get("to_old")).toBe("true");
   });
 
-  test("an empty token omits Authorization; Redacted inputs are sent unwrapped", async () => {
+  test("an operation that takes no credentials omits Authorization; Redacted inputs are sent unwrapped", async () => {
     const { requests, promise } = run(
-      v2Exchange({ client_id: "cid", client_secret: Redacted.make("shh") }),
+      v2Access({ client_id: "cid", client_secret: Redacted.make("shh") }),
       { body: ok(exchanged) },
-      credentials({ token: Redacted.make("") }),
     );
     await promise;
     const request = requests[0]!;
@@ -182,9 +181,12 @@ describe("ok:true responses", () => {
   });
 
   test("sensitive output members are wrapped in Redacted", async () => {
-    const result = await succeed(v2Exchange({ client_id: "cid", client_secret: "s" }), {
-      body: ok(exchanged),
-    });
+    const result = await succeed(
+      v2Exchange({ client_id: "cid", client_secret: Redacted.make("s") }),
+      {
+        body: ok(exchanged),
+      },
+    );
     expect(Redacted.isRedacted(result.access_token)).toBe(true);
     expect(Redacted.value(result.access_token as Redacted.Redacted<string>)).toBe("xoxe.xoxb-new");
     expect(Redacted.value(result.refresh_token as Redacted.Redacted<string>)).toBe(
@@ -206,7 +208,7 @@ describe("ok:true responses", () => {
     expect([...(strictResult as Uint8Array)]).toEqual([...bytes]);
   });
 
-  const exchange = v2Exchange({ client_id: "cid", client_secret: "s" });
+  const exchange = v2Exchange({ client_id: "cid", client_secret: Redacted.make("s") });
 
   test("a body cut off mid-secret fails in both modes without exposing it", async () => {
     for (const mode of [ResponseValidation.lenient, ResponseValidation.strict]) {

@@ -2,18 +2,8 @@
   "description": "Align firewall#AccessRulesDeleteForAccount with distilled cloudflare/firewall deleteAccessRuleForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForAccount/input/target",
-      "value": "com.cloudflare.firewall#DeleteAccessRuleForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForAccount/output/target",
-      "value": "com.cloudflare.firewall#DeleteAccessRuleForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForAccount/errors",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountDeleteAnIpAccessRule/errors",
       "value": [
         {
           "target": "com.cloudflare.firewall#AccessRuleNotFound"

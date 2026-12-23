@@ -1,0 +1,22 @@
+{
+  "description": "Align r2#BucketsDomainsCustomList with distilled cloudflare/r2 listBucketDomainCustoms",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#ListBucketDomainCustom/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        },
+        {
+          "target": "com.cloudflare.r2#InvalidRoute"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#ListBucketDomainCustomRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#ListBucketDomainCustomRequest/members/jurisdiction"
+    }
+  ]
+}

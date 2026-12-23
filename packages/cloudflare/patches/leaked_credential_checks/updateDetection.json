@@ -2,16 +2,6 @@
   "description": "Align leaked_credential_checks#DetectionsUpdate with distilled cloudflare/leaked-credential-checks updateDetection",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.leaked_credential_checks#UpdateDetection/input/target",
-      "value": "com.cloudflare.leaked_credential_checks#UpdateDetectionRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.leaked_credential_checks#UpdateDetection/output/target",
-      "value": "com.cloudflare.leaked_credential_checks#UpdateDetectionResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.leaked_credential_checks#UpdateDetection/errors",
       "value": [

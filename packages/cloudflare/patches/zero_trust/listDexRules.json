@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DexRulesList with distilled cloudflare/zero-trust listDexRules",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDexRules/input/target",
-      "value": "com.cloudflare.zero_trust#ListDexRulesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDexRules/output/target",
-      "value": "com.cloudflare.zero_trust#ListDexRulesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListDexRules/traits/smithy.api#paginated",
       "value": {

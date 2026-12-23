@@ -77,7 +77,7 @@ export interface FileSystemExternalS3FileSystem {
   /** AWS access key. */
   awsAccessKey?: string | undefined;
   /** AWS secret key. */
-  awsSecretKey?: string | Redacted.Redacted<string> | undefined;
+  awsSecretKey?: Redacted.Redacted<string> | undefined;
   /** AWS endpoint. */
   awsEndpoint?: string | undefined;
   /** AWS region. */
@@ -103,11 +103,11 @@ export type IcebergConnector = HiveConnector;
 export type DeltaLakeConnector = HiveConnector;
 export interface PostgresqlConnectionOnPremise {
   /** Connection to the Postgresql. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Postgresql user. */
   userName?: string | undefined;
   /** Password of the Postgresql user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface PostgresqlConnectionConnectionManager {
   /** Connection ID. */
@@ -131,11 +131,11 @@ export interface PostgresqlConnector {
 }
 export interface ClickhouseConnectionOnPremise {
   /** Connection to the Clickhouse. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Clickhouse user. */
   userName?: string | undefined;
   /** Password of the Clickhouse user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ClickhouseConnectionConnectionManager = PostgresqlConnectionConnectionManager;
 export interface ClickhouseConnection {
@@ -157,11 +157,11 @@ export interface TPCHConnector {
 export type TPCDSConnector = TPCHConnector;
 export interface OracleConnectionOnPremise {
   /** Connection to the Oracle. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Oracle user. */
   userName?: string | undefined;
   /** Password of the Oracle user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface OracleConnection {
   /** Connection configured manually. */
@@ -175,11 +175,11 @@ export interface OracleConnector {
 }
 export interface SQLServerConnectionOnPremise {
   /** Connection to the SQLServer. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the SQLServer user. */
   userName?: string | undefined;
   /** Password of the SQLServer user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface SQLServerConnection {
   /** Connection configured manually. */
@@ -194,11 +194,11 @@ export interface SQLServerConnector {
 export type HudiConnector = HiveConnector;
 export interface MysqlConnectionOnPremise {
   /** Connection to the MySQL. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the MySQL user. */
   userName?: string | undefined;
   /** Password of the MySQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MysqlConnectionConnectionManager {
   /** Connection ID. */
@@ -220,11 +220,11 @@ export interface MysqlConnector {
 }
 export interface GreenplumConnectionOnPremise {
   /** Connection to the Greenplum/Cloudberry. */
-  connectionUrl?: string | Redacted.Redacted<string> | undefined;
+  connectionUrl?: Redacted.Redacted<string> | undefined;
   /** Name of the Greenplum/Cloudberry user. */
   userName?: string | undefined;
   /** Password of the Greenplum/Cloudberry user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type GreenplumConnectionConnectionManager = PostgresqlConnectionConnectionManager;
 export interface GreenplumConnection {
@@ -554,20 +554,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -605,7 +605,7 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
+          uri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           authorization: S.optional(__S(67, __c2, 3)),
         }),
       ).annotate({ identifier: "MetastoreRestMetastore" });
@@ -619,10 +619,12 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          awsAccessKey: S.optional(S.String),
-          awsSecretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          awsEndpoint: S.optional(S.String),
-          awsRegion: S.optional(S.String),
+          awsAccessKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          awsSecretKey: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          awsEndpoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          awsRegion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "FileSystemExternalS3FileSystem" });
     case 7:
@@ -639,23 +641,27 @@ function __c2(j: number): any {
         S.Struct({
           metastore: S.optional(__S(69, __c2, 5)),
           filesystem: S.optional(__S(71, __c2, 7)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "HiveConnector" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          userName: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          connectionUrl: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          userName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
         }),
       ).annotate({ identifier: "PostgresqlConnectionOnPremise" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.optional(S.String),
-          database: S.optional(S.String),
-          connectionProperties: S.optional(__S(72, __c2, 8)),
+          connectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          database: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          connectionProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "PostgresqlConnectionConnectionManager" });
     case 12:
@@ -669,13 +675,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(76, __c2, 12)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "PostgresqlConnector" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "TPCHConnector" });
     case 15:
@@ -688,14 +694,14 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(79, __c2, 15)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "OracleConnector" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.optional(S.String),
-          connectionProperties: S.optional(__S(72, __c2, 8)),
+          connectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          connectionProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "MysqlConnectionConnectionManager" });
     case 18:
@@ -709,7 +715,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           connection: S.optional(__S(82, __c2, 18)),
-          additionalProperties: S.optional(__S(72, __c2, 8)),
+          additionalProperties: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "MysqlConnector" });
     case 20:
@@ -785,11 +791,11 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           connector: S.optional(__S(84, __c2, 20)),
-          description: S.String,
-          labels: __S(72, __c2, 8),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(72, __c2, 8).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetCatalogResponse" });
   }
@@ -817,8 +823,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          catalogs: __S(225, __c7, 1),
-          nextPageToken: S.String,
+          catalogs: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListCatalogsResponse" });
   }

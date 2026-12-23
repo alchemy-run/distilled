@@ -2,18 +2,8 @@
   "description": "Align logpush#JobsDeleteForZone with distilled cloudflare/logpush deleteJobForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.logpush#DeleteJobForZone/input/target",
-      "value": "com.cloudflare.logpush#DeleteJobForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.logpush#DeleteJobForZone/output/target",
-      "value": "com.cloudflare.logpush#DeleteJobForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.logpush#DeleteJobForZone/errors",
+      "path": "/shapes/com.cloudflare.logpush#DeleteZonesZoneIdLogpushJobsJobId/errors",
       "value": [
         {
           "target": "com.cloudflare.logpush#JobNotFound"

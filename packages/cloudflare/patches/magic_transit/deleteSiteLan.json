@@ -2,16 +2,6 @@
   "description": "Align magic_transit#SitesLansDelete with distilled cloudflare/magic-transit deleteSiteLan",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#DeleteSiteLan/input/target",
-      "value": "com.cloudflare.magic_transit#DeleteSiteLanRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#DeleteSiteLan/output/target",
-      "value": "com.cloudflare.magic_transit#DeleteSiteLanResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#DeleteSiteLan/errors",
       "value": [

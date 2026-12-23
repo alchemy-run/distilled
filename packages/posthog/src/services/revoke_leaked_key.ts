@@ -5,7 +5,12 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { PosthogServiceErrors } from "../errors.ts";
-import { PosthogProtocol, type PosthogOpError, type PosthogOpContext } from "../protocol.ts";
+import {
+  PosthogPublicProtocol,
+  type PosthogPublicOpContext,
+  type PosthogOpError,
+  type PosthogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -44,7 +49,7 @@ export class BadRequest
 
 export interface RevokeLeakedKeyCreateRequest {
   /** The leaked PostHog personal API key, project secret API key, legacy feature flags secure API key, or OAuth access/refresh token to revoke. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** * `personal_api_key` - Personal API key * `project_secret_api_key` - Project secret API key * `oauth_access_token` - OAuth access token * `oauth_refresh_token` - OAuth refresh token */
 export type LeakedKeyTypeEnum =
@@ -64,13 +69,13 @@ export const revokeLeakedKeyCreate: API.OperationMethod<
   RevokeLeakedKeyCreateRequest,
   LeakedKeyReportResponse,
   RevokeLeakedKeyCreateError,
-  PosthogOpContext
+  PosthogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<RevokeLeakedKeyCreateRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<LeakedKeyReportResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
+  protocol: PosthogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeLeakedKeyCreate",

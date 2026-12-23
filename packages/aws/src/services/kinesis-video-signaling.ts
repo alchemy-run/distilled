@@ -148,7 +148,7 @@ export type Ttl = number;
 export interface IceServer {
   Uris?: string[] | undefined;
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Ttl?: number | undefined;
 }
 export type IceServerList = IceServer[];

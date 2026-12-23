@@ -49,7 +49,11 @@ export class Conflict
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(16, __c1, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -58,7 +62,10 @@ export class Conflict
 {
   declare readonly code: number;
   declare readonly message: string;
-  declare readonly body?: ErrorTrackingIssueSummarizeError | string;
+  declare readonly body?:
+    | ErrorTrackingIssueSummarizeError
+    | ErrorTrackingScoutEnableRefusal
+    | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -68,7 +75,7 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(16, __c1, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -104,7 +111,7 @@ export class UnprocessableEntity
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(16, __c1, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -117,131 +124,6 @@ export class UnprocessableEntity
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** * `issue_created` - issue_created * `issue_reopened` - issue_reopened * `issue_spiking` - issue_spiking * `issue_assigned` - issue_assigned */
-export type TriggersEnum = "issue_created" | "issue_reopened" | "issue_spiking" | "issue_assigned";
-/** Issue lifecycle events that open a notification thread for an issue. */
-export type CreateErrorTrackingAlertRequestTriggersList = Array<TriggersEnum | (string & {})>;
-export type ErrorTrackingAlertFiltersInputEventsItemMap = { [key: string]: unknown | undefined };
-/** Event filters a transition must match. */
-export type ErrorTrackingAlertFiltersInputEventsList =
-  Array<ErrorTrackingAlertFiltersInputEventsItemMap>;
-export type ErrorTrackingAlertFiltersInputActionsItemMap = { [key: string]: unknown | undefined };
-/** Action filters a transition must match. */
-export type ErrorTrackingAlertFiltersInputActionsList =
-  Array<ErrorTrackingAlertFiltersInputActionsItemMap>;
-export type ErrorTrackingAlertFiltersInputPropertiesItemMap = {
-  [key: string]: unknown | undefined;
-};
-/** Property filters a transition must match. */
-export type ErrorTrackingAlertFiltersInputPropertiesList =
-  Array<ErrorTrackingAlertFiltersInputPropertiesItemMap>;
-export interface ErrorTrackingAlertFiltersInput {
-  /** Event filters a transition must match. */
-  events?: ErrorTrackingAlertFiltersInputEventsList | undefined;
-  /** Action filters a transition must match. */
-  actions?: ErrorTrackingAlertFiltersInputActionsList | undefined;
-  /** Property filters a transition must match. */
-  properties?: ErrorTrackingAlertFiltersInputPropertiesList | undefined;
-  /** Whether to exclude internal and test accounts. */
-  filter_test_accounts?: boolean | undefined;
-}
-/** * `slack` - slack */
-export type ChannelTypeEnum = "slack";
-export interface ErrorTrackingAlertSlackConfig {
-  /** Slack channel ID notifications are delivered to. */
-  channel: string;
-  /** Human-readable Slack channel name, stored for display only. */
-  channel_name?: string | undefined;
-}
-export interface ErrorTrackingAlertDestinationRequest {
-  /** Delivery channel for notifications. * `slack` - slack */
-  channel_type: ChannelTypeEnum | (string & {});
-  /** ID of the workspace integration used to deliver notifications (required for Slack). */
-  integration_id?: number | null | undefined;
-  /** Channel-specific delivery settings, e.g. {"channel": "C0123"} for Slack. */
-  config: ErrorTrackingAlertSlackConfig;
-}
-/** Delivery targets notifications fan out to. */
-export type CreateErrorTrackingAlertRequestDestinationsList =
-  Array<ErrorTrackingAlertDestinationRequest>;
-export interface CreateErrorTrackingAlertRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** Human-readable name of the alert. */
-  name: string;
-  /** Issue lifecycle events that open a notification thread for an issue. */
-  triggers: CreateErrorTrackingAlertRequestTriggersList;
-  /** Property filters a transition must match to open a notification thread. Same shape as hog function filters; the bytecode is compiled on save. */
-  filters?: ErrorTrackingAlertFiltersInput | undefined;
-  /** Minimum seconds between thread-opening notifications per issue, at most 30 days. 0 disables the throttle. */
-  throttle_seconds?: number | undefined;
-  /** Delivery targets notifications fan out to. */
-  destinations: CreateErrorTrackingAlertRequestDestinationsList;
-}
-/** Issue lifecycle events that open a notification thread for an issue. */
-export type ErrorTrackingAlertTriggersList = Array<TriggersEnum>;
-export type ErrorTrackingAlertFiltersEventsItemMap = { [key: string]: unknown | undefined };
-/** Event filters a transition must match. */
-export type ErrorTrackingAlertFiltersEventsList = Array<ErrorTrackingAlertFiltersEventsItemMap>;
-export type ErrorTrackingAlertFiltersActionsItemMap = { [key: string]: unknown | undefined };
-/** Action filters a transition must match. */
-export type ErrorTrackingAlertFiltersActionsList = Array<ErrorTrackingAlertFiltersActionsItemMap>;
-export type ErrorTrackingAlertFiltersPropertiesItemMap = { [key: string]: unknown | undefined };
-/** Property filters a transition must match. */
-export type ErrorTrackingAlertFiltersPropertiesList =
-  Array<ErrorTrackingAlertFiltersPropertiesItemMap>;
-export interface ErrorTrackingAlertFilters {
-  /** Event filters a transition must match. */
-  events?: ErrorTrackingAlertFiltersEventsList | undefined;
-  /** Action filters a transition must match. */
-  actions?: ErrorTrackingAlertFiltersActionsList | undefined;
-  /** Property filters a transition must match. */
-  properties?: ErrorTrackingAlertFiltersPropertiesList | undefined;
-  /** Whether to exclude internal and test accounts. */
-  filter_test_accounts?: boolean | undefined;
-  /** Compiled filter bytecode. Generated by the server on save. */
-  bytecode: unknown;
-}
-export interface ErrorTrackingAlertDestination {
-  /** Delivery channel for notifications. * `slack` - slack */
-  channel_type: ChannelTypeEnum;
-  /** ID of the workspace integration used to deliver notifications (required for Slack). */
-  integration_id?: number | null | undefined;
-  /** Channel-specific delivery settings, e.g. {"channel": "C0123"} for Slack. */
-  config: ErrorTrackingAlertSlackConfig;
-  /** Unique identifier of the destination. */
-  id: string;
-  /** When a notification last reached this destination. */
-  last_delivered_at: string | null;
-  /** When delivery to this destination last failed. */
-  last_failure_at: string | null;
-  /** Message of the most recent delivery failure. */
-  last_error: string;
-  /** Delivery failures since the last successful delivery. */
-  consecutive_failures: number;
-}
-/** Delivery targets notifications fan out to. */
-export type ErrorTrackingAlertDestinationsList = Array<ErrorTrackingAlertDestination>;
-export interface ErrorTrackingAlert {
-  /** Unique identifier of the alert. */
-  id: string;
-  /** Human-readable name of the alert. */
-  name: string;
-  /** Whether the alert currently fires notifications. */
-  enabled: boolean;
-  /** Issue lifecycle events that open a notification thread for an issue. */
-  triggers: ErrorTrackingAlertTriggersList;
-  /** Property filters a transition must match to open a notification thread. Same shape as hog function filters, including the compiled bytecode. */
-  filters: ErrorTrackingAlertFilters;
-  /** Minimum seconds between thread-opening notifications per issue. 0 disables the throttle. */
-  throttle_seconds: number;
-  /** Delivery targets notifications fan out to. */
-  destinations: ErrorTrackingAlertDestinationsList;
-  /** When the alert was created. */
-  created_at: string;
-  /** When the alert was last updated. */
-  updated_at: string;
-}
 export type FilterLogicalOperator = "AND" | "OR";
 export type PropertyOperator =
   | "exact"
@@ -385,8 +267,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value?: number | undefined;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -1335,7 +1220,7 @@ export interface CreateErrorTrackingSentryMigrationPreviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
   /** Slug of the Sentry organization. */
@@ -1405,7 +1290,7 @@ export interface CreateErrorTrackingSentryMigrationProjectRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
 }
@@ -1566,12 +1451,6 @@ export interface ErrorTrackingIssueTagRule {
   /** When the rule was last updated. */
   updated_at: string;
 }
-export interface ErrorTrackingAlertsDestroyRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  id: string;
-}
-export interface ErrorTrackingAlertsDestroyResponse {}
 export interface ErrorTrackingAssignmentRulesDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1817,13 +1696,39 @@ export interface ErrorTrackingReleasesDestroyRequest {
   id: string;
 }
 export interface ErrorTrackingReleasesDestroyResponse {}
+export interface ErrorTrackingScoutTemplatesEnableCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  skill_name: string;
+}
+/** * `ai_not_approved` - Ai Not Approved * `no_skill_access` - No Skill Access * `at_limit` - At Limit * `not_skill_author` - Not Skill Author * `paused` - Paused */
+export type ScoutEnableRefusalEnum =
+  | "ai_not_approved"
+  | "no_skill_access"
+  | "at_limit"
+  | "not_skill_author"
+  | "paused";
+export interface ErrorTrackingScoutTemplate {
+  /** The scout's skill name, which identifies it across the scout APIs. */
+  skill_name: string;
+  /** The name shown for the scout. */
+  display_name: string;
+  /** What the scout watches for. */
+  description: string;
+  /** The project's scout config for this scout, or null until the scout is switched on for the first time. Pause and resume an existing config through the scout config API. */
+  config_id: string | null;
+  /** Whether the scout runs on its schedule for this project. */
+  enabled: boolean;
+  /** Why switching the scout on would be refused for the caller, or null when it would not. `ai_not_approved`: the organization has not approved AI data processing. `no_skill_access`: the caller cannot edit skills. `at_limit`: the project already runs its maximum number of scouts. `not_skill_author`: only the scout's author or a project admin may grant its access. `paused`: the scout is paused and is resumed through the scout config API. * `ai_not_approved` - Ai Not Approved * `no_skill_access` - No Skill Access * `at_limit` - At Limit * `not_skill_author` - Not Skill Author * `paused` - Paused */
+  enable_refusal: ScoutEnableRefusalEnum | null;
+}
 /** IDs of the preview items to import. */
 export type ErrorTrackingSentryMigrationApplyCreateRequestItemIdsList = Array<string>;
 export interface ErrorTrackingSentryMigrationApplyCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** Sentry auth token with the `org:read` and `project:read` scopes. PostHog uses it for this request only and doesn't store it. */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Base URL of the Sentry instance. It must use `https://`. Defaults to `https://sentry.io`. Use your own URL for self-hosted Sentry. */
   base_url?: string | undefined;
   /** Slug of the Sentry organization. */
@@ -2082,11 +1987,6 @@ export interface ErrorTrackingTagRulesDestroyRequest {
   id: string;
 }
 export interface ErrorTrackingTagRulesDestroyResponse {}
-export interface GetErrorTrackingAlertRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  id: string;
-}
 export interface GetErrorTrackingAssignmentRuleRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2418,21 +2318,6 @@ export interface GetErrorTrackingTagRuleRequest {
   project_id: string;
   id: string;
 }
-export interface ListErrorTrackingAlertsRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  /** Number of results to return per page. */
-  limit?: number | undefined;
-  /** The initial index from which to return the results. */
-  offset?: number | undefined;
-}
-export type PaginatedErrorTrackingAlertListResultsList = Array<ErrorTrackingAlert>;
-export interface PaginatedErrorTrackingAlertList {
-  count: number;
-  next?: string | null | undefined;
-  previous?: string | null | undefined;
-  results: PaginatedErrorTrackingAlertListResultsList;
-}
 export interface ListErrorTrackingAssignmentRulesRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2580,6 +2465,13 @@ export interface PaginatedErrorTrackingReleaseList {
   previous?: string | null | undefined;
   results?: PaginatedErrorTrackingReleaseListResultsList | undefined;
 }
+export interface ListErrorTrackingScoutTemplatesRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export type ListErrorTrackingScoutTemplatesResponseBodyList = Array<ErrorTrackingScoutTemplate>;
+export type ListErrorTrackingScoutTemplatesResponse =
+  ListErrorTrackingScoutTemplatesResponseBodyList;
 export interface ListErrorTrackingSeverityRulesRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2707,52 +2599,6 @@ export interface ErrorTrackingIssueTagRuleListResponse {
   results: ErrorTrackingIssueTagRuleListResponseResultsList;
   /** Whether the project can create `decision_model` rules. `available` means it can. `ai_data_processing_not_approved` means it can after an organization admin approves AI data processing in organization settings. `unavailable` means it cannot. * `available` - Available * `ai_data_processing_not_approved` - AI data processing not approved * `unavailable` - Unavailable */
   decision_model_rule_availability: DecisionModelRuleAvailabilityEnum;
-}
-/** Issue lifecycle events that open a notification thread for an issue. */
-export type UpdateErrorTrackingAlertRequestTriggersList = Array<TriggersEnum | (string & {})>;
-/** Delivery targets notifications fan out to. */
-export type UpdateErrorTrackingAlertRequestDestinationsList =
-  Array<ErrorTrackingAlertDestinationRequest>;
-export interface UpdateErrorTrackingAlertRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  id: string;
-  /** Human-readable name of the alert. */
-  name: string;
-  /** Issue lifecycle events that open a notification thread for an issue. */
-  triggers: UpdateErrorTrackingAlertRequestTriggersList;
-  /** Property filters a transition must match to open a notification thread. Same shape as hog function filters; the bytecode is compiled on save. */
-  filters?: ErrorTrackingAlertFiltersInput | undefined;
-  /** Minimum seconds between thread-opening notifications per issue, at most 30 days. 0 disables the throttle. */
-  throttle_seconds?: number | undefined;
-  /** Delivery targets notifications fan out to. */
-  destinations: UpdateErrorTrackingAlertRequestDestinationsList;
-  /** Whether the alert fires notifications. Defaults to enabled. */
-  enabled?: boolean | undefined;
-}
-/** Issue lifecycle events that open a notification thread. Omit to keep the current triggers. */
-export type UpdateErrorTrackingAlertsPartialRequestTriggersList = Array<
-  TriggersEnum | (string & {})
->;
-/** Delivery targets notifications fan out to. When provided, replaces all current destinations. */
-export type UpdateErrorTrackingAlertsPartialRequestDestinationsList =
-  Array<ErrorTrackingAlertDestinationRequest>;
-export interface UpdateErrorTrackingAlertsPartialRequest {
-  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
-  project_id: string;
-  id: string;
-  /** Human-readable name of the alert. Omit to keep the current name. */
-  name?: string | undefined;
-  /** Whether the alert fires notifications. Omit to keep the current state. */
-  enabled?: boolean | undefined;
-  /** Issue lifecycle events that open a notification thread. Omit to keep the current triggers. */
-  triggers?: UpdateErrorTrackingAlertsPartialRequestTriggersList | undefined;
-  /** Property filters a transition must match to open a notification thread. Omit to keep the current filters. */
-  filters?: ErrorTrackingAlertFiltersInput | undefined;
-  /** Minimum seconds between thread-opening notifications per issue, at most 30 days. Omit to keep the current value. */
-  throttle_seconds?: number | undefined;
-  /** Delivery targets notifications fan out to. When provided, replaces all current destinations. */
-  destinations?: UpdateErrorTrackingAlertsPartialRequestDestinationsList | undefined;
 }
 export interface UpdateErrorTrackingAssignmentRuleRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -3068,23 +2914,12 @@ export interface ErrorTrackingIssueSummarizeError {
   /** Always null for this endpoint. */
   attr: string | null;
 }
-export type CreateErrorTrackingAlertError = PosthogOpError;
-export const createErrorTrackingAlert: API.OperationMethod<
-  CreateErrorTrackingAlertRequest,
-  ErrorTrackingAlert,
-  CreateErrorTrackingAlertError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<CreateErrorTrackingAlertRequest>,
-  output: __S(1381, __c86, 5) as any as S.Schema<ErrorTrackingAlert>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateErrorTrackingAlert",
-}));
-
+export interface ErrorTrackingScoutEnableRefusal {
+  /** A sentence a person can read. */
+  detail: string;
+  /** Why the scout was not switched on. * `ai_not_approved` - Ai Not Approved * `no_skill_access` - No Skill Access * `at_limit` - At Limit * `not_skill_author` - Not Skill Author * `paused` - Paused */
+  refusal: ScoutEnableRefusalEnum;
+}
 export type CreateErrorTrackingAssignmentRuleError = PosthogOpError;
 export const createErrorTrackingAssignmentRule: API.OperationMethod<
   CreateErrorTrackingAssignmentRuleRequest,
@@ -3092,8 +2927,8 @@ export const createErrorTrackingAssignmentRule: API.OperationMethod<
   CreateErrorTrackingAssignmentRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<CreateErrorTrackingAssignmentRuleRequest>,
-  output: __S(1633, __c102, 1) as any as S.Schema<ErrorTrackingAssignmentRule>,
+  input: __S(1296, __c81, 0) as any as S.Schema<CreateErrorTrackingAssignmentRuleRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<ErrorTrackingAssignmentRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3109,8 +2944,8 @@ export const createErrorTrackingBypassRule: API.OperationMethod<
   CreateErrorTrackingBypassRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<CreateErrorTrackingBypassRuleRequest>,
-  output: __S(1872, __c117, 0) as any as S.Schema<ErrorTrackingBypassRule>,
+  input: __S(1552, __c97, 0) as any as S.Schema<CreateErrorTrackingBypassRuleRequest>,
+  output: __S(1568, __c98, 0) as any as S.Schema<ErrorTrackingBypassRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3126,8 +2961,8 @@ export const createErrorTrackingExternalReference: API.OperationMethod<
   CreateErrorTrackingExternalReferenceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<CreateErrorTrackingExternalReferenceRequest>,
-  output: __S(2113, __c132, 1) as any as S.Schema<ErrorTrackingExternalReferenceResult>,
+  input: __S(1760, __c110, 0) as any as S.Schema<CreateErrorTrackingExternalReferenceRequest>,
+  output: __S(1777, __c111, 1) as any as S.Schema<ErrorTrackingExternalReferenceResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3145,11 +2980,11 @@ export const createErrorTrackingExternalReferencesLinkIssue: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2288,
-    __c143,
+    2000,
+    __c125,
     0,
   ) as any as S.Schema<CreateErrorTrackingExternalReferencesLinkIssueRequest>,
-  output: __S(2113, __c132, 1) as any as S.Schema<ErrorTrackingExternalReferenceResult>,
+  output: __S(1777, __c111, 1) as any as S.Schema<ErrorTrackingExternalReferenceResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3165,8 +3000,8 @@ export const createErrorTrackingGroupingRule: API.OperationMethod<
   CreateErrorTrackingGroupingRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c1, 1) as any as S.Schema<CreateErrorTrackingGroupingRuleRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<ErrorTrackingGroupingRule>,
+  input: __S(2193, __c137, 1) as any as S.Schema<CreateErrorTrackingGroupingRuleRequest>,
+  output: __S(2209, __c138, 1) as any as S.Schema<ErrorTrackingGroupingRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3182,8 +3017,8 @@ export const createErrorTrackingIssuesMerge: API.OperationMethod<
   CreateErrorTrackingIssuesMergeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<CreateErrorTrackingIssuesMergeRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<ErrorTrackingIssueMergeResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateErrorTrackingIssuesMergeRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<ErrorTrackingIssueMergeResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3199,8 +3034,8 @@ export const createErrorTrackingIssuesSplit: API.OperationMethod<
   CreateErrorTrackingIssuesSplitError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(402, __c25, 2) as any as S.Schema<CreateErrorTrackingIssuesSplitRequest>,
-  output: __S(403, __c25, 3) as any as S.Schema<ErrorTrackingIssueSplitResponse>,
+  input: __S(226, __c14, 2) as any as S.Schema<CreateErrorTrackingIssuesSplitRequest>,
+  output: __S(227, __c14, 3) as any as S.Schema<ErrorTrackingIssueSplitResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3222,8 +3057,8 @@ export const createErrorTrackingIssuesSummarize: API.OperationMethod<
   CreateErrorTrackingIssuesSummarizeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateErrorTrackingIssuesSummarizeRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<ErrorTrackingIssueSummaryResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateErrorTrackingIssuesSummarizeRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<ErrorTrackingIssueSummaryResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3240,8 +3075,8 @@ export const createErrorTrackingQueryIssue: API.OperationMethod<
   CreateErrorTrackingQueryIssueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<CreateErrorTrackingQueryIssueRequest>,
-  output: __S(477, __c29, 13) as any as S.Schema<ErrorTrackingIssueDetail>,
+  input: __S(384, __c24, 0) as any as S.Schema<CreateErrorTrackingQueryIssueRequest>,
+  output: __S(397, __c24, 13) as any as S.Schema<ErrorTrackingIssueDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3258,8 +3093,8 @@ export const createErrorTrackingQueryIssueEvent: API.OperationMethod<
   CreateErrorTrackingQueryIssueEventError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<CreateErrorTrackingQueryIssueEventRequest>,
-  output: __S(531, __c33, 3) as any as S.Schema<ErrorTrackingIssueEventsResponse>,
+  input: __S(449, __c28, 1) as any as S.Schema<CreateErrorTrackingQueryIssueEventRequest>,
+  output: __S(452, __c28, 4) as any as S.Schema<ErrorTrackingIssueEventsResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3275,8 +3110,8 @@ export const createErrorTrackingRecommendationsDismiss: API.OperationMethod<
   CreateErrorTrackingRecommendationsDismissError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<CreateErrorTrackingRecommendationsDismissRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<ErrorTrackingRecommendation>,
+  input: __S(480, __c30, 0) as any as S.Schema<CreateErrorTrackingRecommendationsDismissRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<ErrorTrackingRecommendation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3292,8 +3127,8 @@ export const createErrorTrackingRelease: API.OperationMethod<
   CreateErrorTrackingReleaseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<CreateErrorTrackingReleaseRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<ErrorTrackingRelease>,
+  input: __S(512, __c32, 0) as any as S.Schema<CreateErrorTrackingReleaseRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<ErrorTrackingRelease>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3310,8 +3145,8 @@ export const createErrorTrackingSentryMigrationPreview: API.OperationMethod<
   CreateErrorTrackingSentryMigrationPreviewError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<CreateErrorTrackingSentryMigrationPreviewRequest>,
-  output: __S(629, __c39, 5) as any as S.Schema<SentryMigrationPreviewResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<CreateErrorTrackingSentryMigrationPreviewRequest>,
+  output: __S(549, __c34, 5) as any as S.Schema<SentryMigrationPreviewResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3328,8 +3163,8 @@ export const createErrorTrackingSentryMigrationProject: API.OperationMethod<
   CreateErrorTrackingSentryMigrationProjectError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<CreateErrorTrackingSentryMigrationProjectRequest>,
-  output: __S(643, __c40, 3) as any as S.Schema<SentryProjectListResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<CreateErrorTrackingSentryMigrationProjectRequest>,
+  output: __S(563, __c35, 3) as any as S.Schema<SentryProjectListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3345,8 +3180,8 @@ export const createErrorTrackingSeverityRule: API.OperationMethod<
   CreateErrorTrackingSeverityRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<CreateErrorTrackingSeverityRuleRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<ErrorTrackingSeverityRule>,
+  input: __S(576, __c36, 0) as any as S.Schema<CreateErrorTrackingSeverityRuleRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<ErrorTrackingSeverityRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3362,8 +3197,8 @@ export const createErrorTrackingSuppressionRule: API.OperationMethod<
   CreateErrorTrackingSuppressionRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateErrorTrackingSuppressionRuleRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingSuppressionRule>,
+  input: __S(624, __c39, 0) as any as S.Schema<CreateErrorTrackingSuppressionRuleRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<ErrorTrackingSuppressionRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3379,31 +3214,14 @@ export const createErrorTrackingTagRule: API.OperationMethod<
   CreateErrorTrackingTagRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<CreateErrorTrackingTagRuleRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ErrorTrackingIssueTagRule>,
+  input: __S(656, __c41, 0) as any as S.Schema<CreateErrorTrackingTagRuleRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<ErrorTrackingIssueTagRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateErrorTrackingTagRule",
-}));
-
-export type ErrorTrackingAlertsDestroyError = PosthogOpError;
-export const errorTrackingAlertsDestroy: API.OperationMethod<
-  ErrorTrackingAlertsDestroyRequest,
-  ErrorTrackingAlertsDestroyResponse,
-  ErrorTrackingAlertsDestroyError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ErrorTrackingAlertsDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingAlertsDestroyResponse>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ErrorTrackingAlertsDestroy",
 }));
 
 export type ErrorTrackingAssignmentRulesDestroyError = PosthogOpError;
@@ -3413,8 +3231,8 @@ export const errorTrackingAssignmentRulesDestroy: API.OperationMethod<
   ErrorTrackingAssignmentRulesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ErrorTrackingAssignmentRulesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingAssignmentRulesDestroyResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<ErrorTrackingAssignmentRulesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingAssignmentRulesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3430,8 +3248,8 @@ export const errorTrackingBypassRulesDestroy: API.OperationMethod<
   ErrorTrackingBypassRulesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<ErrorTrackingBypassRulesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingBypassRulesDestroyResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<ErrorTrackingBypassRulesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingBypassRulesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3448,8 +3266,8 @@ export const errorTrackingExternalReferencesDestroy: API.OperationMethod<
   ErrorTrackingExternalReferencesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<ErrorTrackingExternalReferencesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingExternalReferencesDestroyResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<ErrorTrackingExternalReferencesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingExternalReferencesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3467,11 +3285,11 @@ export const errorTrackingExternalReferencesSearchIssuesRetrieve: API.OperationM
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    864,
-    __c54,
+    768,
+    __c48,
     0,
   ) as any as S.Schema<ErrorTrackingExternalReferencesSearchIssuesRetrieveRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<ErrorTrackingExternalIssueSearchResult>,
+  output: __S(771, __c48, 3) as any as S.Schema<ErrorTrackingExternalIssueSearchResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3488,8 +3306,8 @@ export const errorTrackingFingerprintsDestroy: API.OperationMethod<
   ErrorTrackingFingerprintsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ErrorTrackingFingerprintsDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingFingerprintsDestroyResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ErrorTrackingFingerprintsDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingFingerprintsDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3505,8 +3323,8 @@ export const errorTrackingGroupingRulesDestroy: API.OperationMethod<
   ErrorTrackingGroupingRulesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<ErrorTrackingGroupingRulesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingGroupingRulesDestroyResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingGroupingRulesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingGroupingRulesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3522,8 +3340,8 @@ export const errorTrackingIssuesAssignPartialUpdate: API.OperationMethod<
   ErrorTrackingIssuesAssignPartialUpdateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<ErrorTrackingIssuesAssignPartialUpdateRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<ErrorTrackingIssueAssignResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ErrorTrackingIssuesAssignPartialUpdateRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<ErrorTrackingIssueAssignResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3539,8 +3357,8 @@ export const errorTrackingIssuesBulkCreate: API.OperationMethod<
   ErrorTrackingIssuesBulkCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ErrorTrackingIssuesBulkCreateRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<ErrorTrackingIssueSuccessResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ErrorTrackingIssuesBulkCreateRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<ErrorTrackingIssueSuccessResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3557,8 +3375,8 @@ export const errorTrackingIssuesDestroy: API.OperationMethod<
   ErrorTrackingIssuesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ErrorTrackingIssuesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingIssuesDestroyResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<ErrorTrackingIssuesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingIssuesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3575,8 +3393,8 @@ export const errorTrackingQueryIssuesListCreate: API.OperationMethod<
   ErrorTrackingQueryIssuesListCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(993, __c62, 1) as any as S.Schema<ErrorTrackingQueryIssuesListCreateRequest>,
-  output: __S(996, __c62, 4) as any as S.Schema<ErrorTrackingIssuesListResponse>,
+  input: __S(897, __c56, 1) as any as S.Schema<ErrorTrackingQueryIssuesListCreateRequest>,
+  output: __S(900, __c56, 4) as any as S.Schema<ErrorTrackingIssuesListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3592,8 +3410,8 @@ export const errorTrackingRecommendationsRefreshCreate: API.OperationMethod<
   ErrorTrackingRecommendationsRefreshCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<ErrorTrackingRecommendationsRefreshCreateRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<ErrorTrackingRecommendation>,
+  input: __S(912, __c57, 0) as any as S.Schema<ErrorTrackingRecommendationsRefreshCreateRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<ErrorTrackingRecommendation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3609,8 +3427,8 @@ export const errorTrackingRecommendationsRestoreCreate: API.OperationMethod<
   ErrorTrackingRecommendationsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<ErrorTrackingRecommendationsRestoreCreateRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<ErrorTrackingRecommendation>,
+  input: __S(928, __c58, 0) as any as S.Schema<ErrorTrackingRecommendationsRestoreCreateRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<ErrorTrackingRecommendation>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3626,14 +3444,32 @@ export const errorTrackingReleasesDestroy: API.OperationMethod<
   ErrorTrackingReleasesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<ErrorTrackingReleasesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingReleasesDestroyResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ErrorTrackingReleasesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingReleasesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ErrorTrackingReleasesDestroy",
+}));
+
+export type ErrorTrackingScoutTemplatesEnableCreateError = NotFound | Conflict | PosthogOpError;
+/** Switch an error tracking scout template on Creates the project's config for the scout and switches it on, acting as the caller. Returns the template unchanged when the scout already runs. A paused scout is resumed through the scout config API instead. */
+export const errorTrackingScoutTemplatesEnableCreate: API.OperationMethod<
+  ErrorTrackingScoutTemplatesEnableCreateRequest,
+  ErrorTrackingScoutTemplate,
+  ErrorTrackingScoutTemplatesEnableCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(960, __c60, 0) as any as S.Schema<ErrorTrackingScoutTemplatesEnableCreateRequest>,
+  output: __S(976, __c61, 0) as any as S.Schema<ErrorTrackingScoutTemplate>,
+  errors: [NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ErrorTrackingScoutTemplatesEnableCreate",
 }));
 
 export type ErrorTrackingSentryMigrationApplyCreateError = PosthogOpError;
@@ -3644,8 +3480,8 @@ export const errorTrackingSentryMigrationApplyCreate: API.OperationMethod<
   ErrorTrackingSentryMigrationApplyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ErrorTrackingSentryMigrationApplyCreateRequest>,
-  output: __S(1057, __c66, 1) as any as S.Schema<SentryMigrationApplyResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ErrorTrackingSentryMigrationApplyCreateRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<SentryMigrationApplyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3662,11 +3498,11 @@ export const errorTrackingSettingsRetrieveSettingsRetrieve: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1072,
-    __c67,
+    1008,
+    __c63,
     0,
   ) as any as S.Schema<ErrorTrackingSettingsRetrieveSettingsRetrieveRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ErrorTrackingSettings>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ErrorTrackingSettings>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3683,11 +3519,11 @@ export const errorTrackingSettingsUpdateSettingsPartialUpdate: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1104,
-    __c69,
+    1040,
+    __c65,
     0,
   ) as any as S.Schema<ErrorTrackingSettingsUpdateSettingsPartialUpdateRequest>,
-  output: __S(1088, __c68, 0) as any as S.Schema<ErrorTrackingSettings>,
+  output: __S(1024, __c64, 0) as any as S.Schema<ErrorTrackingSettings>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3703,8 +3539,8 @@ export const errorTrackingSeverityRulesDestroy: API.OperationMethod<
   ErrorTrackingSeverityRulesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<ErrorTrackingSeverityRulesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingSeverityRulesDestroyResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<ErrorTrackingSeverityRulesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingSeverityRulesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3721,11 +3557,11 @@ export const errorTrackingSpikeDetectionConfigUpdateConfigPartialUpdate: API.Ope
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1136,
-    __c71,
+    1072,
+    __c67,
     0,
   ) as any as S.Schema<ErrorTrackingSpikeDetectionConfigUpdateConfigPartialUpdateRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<ErrorTrackingSpikeDetectionConfig>,
+  output: __S(1088, __c68, 0) as any as S.Schema<ErrorTrackingSpikeDetectionConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3741,8 +3577,8 @@ export const errorTrackingStackFramesBatchGetCreate: API.OperationMethod<
   ErrorTrackingStackFramesBatchGetCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ErrorTrackingStackFramesBatchGetCreateRequest>,
-  output: __S(1169, __c73, 1) as any as S.Schema<ErrorTrackingStackFrameBatchGetResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<ErrorTrackingStackFramesBatchGetCreateRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<ErrorTrackingStackFrameBatchGetResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3759,8 +3595,8 @@ export const errorTrackingStackFramesDestroy: API.OperationMethod<
   ErrorTrackingStackFramesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<ErrorTrackingStackFramesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingStackFramesDestroyResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<ErrorTrackingStackFramesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingStackFramesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3776,8 +3612,8 @@ export const errorTrackingSuppressionRulesDestroy: API.OperationMethod<
   ErrorTrackingSuppressionRulesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<ErrorTrackingSuppressionRulesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingSuppressionRulesDestroyResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<ErrorTrackingSuppressionRulesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingSuppressionRulesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3795,11 +3631,11 @@ export const errorTrackingSymbolSetsBulkCheckUploadCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1248,
-    __c78,
+    1184,
+    __c74,
     0,
   ) as any as S.Schema<ErrorTrackingSymbolSetsBulkCheckUploadCreateRequest>,
-  output: __S(1249, __c78, 1) as any as S.Schema<ErrorTrackingSymbolSetBulkCheckUploadResponse>,
+  output: __S(1185, __c74, 1) as any as S.Schema<ErrorTrackingSymbolSetBulkCheckUploadResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3819,8 +3655,8 @@ export const errorTrackingSymbolSetsBulkDeleteCreate: API.OperationMethod<
   ErrorTrackingSymbolSetsBulkDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<ErrorTrackingSymbolSetsBulkDeleteCreateRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingSymbolSetsBulkDeleteCreateResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<ErrorTrackingSymbolSetsBulkDeleteCreateRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingSymbolSetsBulkDeleteCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3841,13 +3677,13 @@ export const errorTrackingSymbolSetsBulkFinishUploadCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1296,
-    __c81,
+    1232,
+    __c77,
     0,
   ) as any as S.Schema<ErrorTrackingSymbolSetsBulkFinishUploadCreateRequest>,
   output: __S(
-    800,
-    __c50,
+    720,
+    __c45,
     0,
   ) as any as S.Schema<ErrorTrackingSymbolSetsBulkFinishUploadCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -3870,11 +3706,11 @@ export const errorTrackingSymbolSetsBulkStartUploadCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1312,
-    __c82,
+    1248,
+    __c78,
     0,
   ) as any as S.Schema<ErrorTrackingSymbolSetsBulkStartUploadCreateRequest>,
-  output: __S(1316, __c82, 4) as any as S.Schema<ErrorTrackingSymbolSetBulkStartUploadResponse>,
+  output: __S(1252, __c78, 4) as any as S.Schema<ErrorTrackingSymbolSetBulkStartUploadResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3890,8 +3726,8 @@ export const errorTrackingSymbolSetsDestroy: API.OperationMethod<
   ErrorTrackingSymbolSetsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<ErrorTrackingSymbolSetsDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingSymbolSetsDestroyResponse>,
+  input: __S(1264, __c79, 0) as any as S.Schema<ErrorTrackingSymbolSetsDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingSymbolSetsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3908,8 +3744,8 @@ export const errorTrackingSymbolSetsDownloadRetrieve: API.OperationMethod<
   ErrorTrackingSymbolSetsDownloadRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<ErrorTrackingSymbolSetsDownloadRetrieveRequest>,
-  output: __S(1425, __c89, 1) as any as S.Schema<SymbolSetDownloadResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<ErrorTrackingSymbolSetsDownloadRetrieveRequest>,
+  output: __S(1281, __c80, 1) as any as S.Schema<SymbolSetDownloadResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3929,8 +3765,8 @@ export const errorTrackingSymbolSetsFinishUploadUpdate: API.OperationMethod<
   ErrorTrackingSymbolSetsFinishUploadUpdateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<ErrorTrackingSymbolSetsFinishUploadUpdateRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingSymbolSetsFinishUploadUpdateResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<ErrorTrackingSymbolSetsFinishUploadUpdateRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingSymbolSetsFinishUploadUpdateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3946,31 +3782,14 @@ export const errorTrackingTagRulesDestroy: API.OperationMethod<
   ErrorTrackingTagRulesDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<ErrorTrackingTagRulesDestroyRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<ErrorTrackingTagRulesDestroyResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<ErrorTrackingTagRulesDestroyRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingTagRulesDestroyResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ErrorTrackingTagRulesDestroy",
-}));
-
-export type GetErrorTrackingAlertError = PosthogOpError;
-export const getErrorTrackingAlert: API.OperationMethod<
-  GetErrorTrackingAlertRequest,
-  ErrorTrackingAlert,
-  GetErrorTrackingAlertError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<GetErrorTrackingAlertRequest>,
-  output: __S(1381, __c86, 5) as any as S.Schema<ErrorTrackingAlert>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetErrorTrackingAlert",
 }));
 
 export type GetErrorTrackingAssignmentRuleError = PosthogOpError;
@@ -3980,8 +3799,8 @@ export const getErrorTrackingAssignmentRule: API.OperationMethod<
   GetErrorTrackingAssignmentRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<GetErrorTrackingAssignmentRuleRequest>,
-  output: __S(1633, __c102, 1) as any as S.Schema<ErrorTrackingAssignmentRule>,
+  input: __S(1392, __c87, 0) as any as S.Schema<GetErrorTrackingAssignmentRuleRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<ErrorTrackingAssignmentRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3997,8 +3816,8 @@ export const getErrorTrackingBypassRule: API.OperationMethod<
   GetErrorTrackingBypassRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<GetErrorTrackingBypassRuleRequest>,
-  output: __S(1872, __c117, 0) as any as S.Schema<ErrorTrackingBypassRule>,
+  input: __S(1408, __c88, 0) as any as S.Schema<GetErrorTrackingBypassRuleRequest>,
+  output: __S(1568, __c98, 0) as any as S.Schema<ErrorTrackingBypassRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4014,8 +3833,8 @@ export const getErrorTrackingExternalReference: API.OperationMethod<
   GetErrorTrackingExternalReferenceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<GetErrorTrackingExternalReferenceRequest>,
-  output: __S(2113, __c132, 1) as any as S.Schema<ErrorTrackingExternalReferenceResult>,
+  input: __S(1424, __c89, 0) as any as S.Schema<GetErrorTrackingExternalReferenceRequest>,
+  output: __S(1777, __c111, 1) as any as S.Schema<ErrorTrackingExternalReferenceResult>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4031,8 +3850,8 @@ export const getErrorTrackingFingerprint: API.OperationMethod<
   GetErrorTrackingFingerprintError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<GetErrorTrackingFingerprintRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<ErrorTrackingFingerprint>,
+  input: __S(1440, __c90, 0) as any as S.Schema<GetErrorTrackingFingerprintRequest>,
+  output: __S(1456, __c91, 0) as any as S.Schema<ErrorTrackingFingerprint>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4048,8 +3867,8 @@ export const getErrorTrackingFingerprintsResolve: API.OperationMethod<
   GetErrorTrackingFingerprintsResolveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<GetErrorTrackingFingerprintsResolveRequest>,
-  output: __S(1552, __c97, 0) as any as S.Schema<ErrorTrackingFingerprint>,
+  input: __S(1472, __c92, 0) as any as S.Schema<GetErrorTrackingFingerprintsResolveRequest>,
+  output: __S(1456, __c91, 0) as any as S.Schema<ErrorTrackingFingerprint>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4066,11 +3885,11 @@ export const getErrorTrackingGitProviderFileLinksResolveGithub: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1584,
-    __c99,
+    1488,
+    __c93,
     0,
   ) as any as S.Schema<GetErrorTrackingGitProviderFileLinksResolveGithubRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<GitProviderFileLinkResolveResponse>,
+  output: __S(1504, __c94, 0) as any as S.Schema<GitProviderFileLinkResolveResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4087,11 +3906,11 @@ export const getErrorTrackingGitProviderFileLinksResolveGitlab: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1680,
-    __c105,
+    1520,
+    __c95,
     0,
   ) as any as S.Schema<GetErrorTrackingGitProviderFileLinksResolveGitlabRequest>,
-  output: __S(1600, __c100, 0) as any as S.Schema<GitProviderFileLinkResolveResponse>,
+  output: __S(1504, __c94, 0) as any as S.Schema<GitProviderFileLinkResolveResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4107,8 +3926,8 @@ export const getErrorTrackingGroupingRule: API.OperationMethod<
   GetErrorTrackingGroupingRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<GetErrorTrackingGroupingRuleRequest>,
-  output: __S(33, __c2, 1) as any as S.Schema<ErrorTrackingGroupingRule>,
+  input: __S(1536, __c96, 0) as any as S.Schema<GetErrorTrackingGroupingRuleRequest>,
+  output: __S(2209, __c138, 1) as any as S.Schema<ErrorTrackingGroupingRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4124,8 +3943,8 @@ export const getErrorTrackingIssue: API.OperationMethod<
   GetErrorTrackingIssueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<GetErrorTrackingIssueRequest>,
-  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
+  input: __S(1584, __c99, 0) as any as S.Schema<GetErrorTrackingIssueRequest>,
+  output: __S(1605, __c100, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4141,8 +3960,8 @@ export const getErrorTrackingIssuesActivity: API.OperationMethod<
   GetErrorTrackingIssuesActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<GetErrorTrackingIssuesActivityRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<GetErrorTrackingIssuesActivityResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<GetErrorTrackingIssuesActivityRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<GetErrorTrackingIssuesActivityResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4158,8 +3977,8 @@ export const getErrorTrackingIssuesAllActivity: API.OperationMethod<
   GetErrorTrackingIssuesAllActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<GetErrorTrackingIssuesAllActivityRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<GetErrorTrackingIssuesAllActivityResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<GetErrorTrackingIssuesAllActivityRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<GetErrorTrackingIssuesAllActivityResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4175,8 +3994,8 @@ export const getErrorTrackingIssuesExist: API.OperationMethod<
   GetErrorTrackingIssuesExistError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<GetErrorTrackingIssuesExistRequest>,
-  output: __S(1777, __c111, 1) as any as S.Schema<ErrorTrackingIssueExistsResponse>,
+  input: __S(1648, __c103, 0) as any as S.Schema<GetErrorTrackingIssuesExistRequest>,
+  output: __S(1649, __c103, 1) as any as S.Schema<ErrorTrackingIssueExistsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4192,8 +4011,8 @@ export const getErrorTrackingIssuesSummary: API.OperationMethod<
   GetErrorTrackingIssuesSummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<GetErrorTrackingIssuesSummaryRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<ErrorTrackingIssueSummaryResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<GetErrorTrackingIssuesSummaryRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<ErrorTrackingIssueSummaryResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4209,8 +4028,8 @@ export const getErrorTrackingIssuesTagDefinition: API.OperationMethod<
   GetErrorTrackingIssuesTagDefinitionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<GetErrorTrackingIssuesTagDefinitionRequest>,
-  output: __S(1811, __c113, 3) as any as S.Schema<ErrorTrackingIssueTagDefinitionsResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<GetErrorTrackingIssuesTagDefinitionRequest>,
+  output: __S(1683, __c105, 3) as any as S.Schema<ErrorTrackingIssueTagDefinitionsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4226,8 +4045,8 @@ export const getErrorTrackingIssuesValue: API.OperationMethod<
   GetErrorTrackingIssuesValueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<GetErrorTrackingIssuesValueRequest>,
-  output: __S(1827, __c114, 3) as any as S.Schema<ErrorTrackingIssueValuesResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<GetErrorTrackingIssuesValueRequest>,
+  output: __S(1699, __c106, 3) as any as S.Schema<ErrorTrackingIssueValuesResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4245,11 +4064,11 @@ export const getErrorTrackingRecommendationsSourceMapsExample: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1840,
-    __c115,
+    1712,
+    __c107,
     0,
   ) as any as S.Schema<GetErrorTrackingRecommendationsSourceMapsExampleRequest>,
-  output: __S(1848, __c115, 8) as any as S.Schema<MissingSymbolsExamples>,
+  output: __S(1720, __c107, 8) as any as S.Schema<MissingSymbolsExamples>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4265,8 +4084,8 @@ export const getErrorTrackingRelease: API.OperationMethod<
   GetErrorTrackingReleaseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c118, 0) as any as S.Schema<GetErrorTrackingReleaseRequest>,
-  output: __S(608, __c38, 0) as any as S.Schema<ErrorTrackingRelease>,
+  input: __S(1728, __c108, 0) as any as S.Schema<GetErrorTrackingReleaseRequest>,
+  output: __S(528, __c33, 0) as any as S.Schema<ErrorTrackingRelease>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4282,8 +4101,8 @@ export const getErrorTrackingReleasesHash: API.OperationMethod<
   GetErrorTrackingReleasesHashError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<GetErrorTrackingReleasesHashRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<GetErrorTrackingReleasesHashResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<GetErrorTrackingReleasesHashRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<GetErrorTrackingReleasesHashResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4299,8 +4118,8 @@ export const getErrorTrackingSeverityRule: API.OperationMethod<
   GetErrorTrackingSeverityRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<GetErrorTrackingSeverityRuleRequest>,
-  output: __S(688, __c43, 0) as any as S.Schema<ErrorTrackingSeverityRule>,
+  input: __S(1808, __c113, 0) as any as S.Schema<GetErrorTrackingSeverityRuleRequest>,
+  output: __S(608, __c38, 0) as any as S.Schema<ErrorTrackingSeverityRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4316,8 +4135,8 @@ export const getErrorTrackingStackFrame: API.OperationMethod<
   GetErrorTrackingStackFrameError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1936, __c121, 0) as any as S.Schema<GetErrorTrackingStackFrameRequest>,
-  output: __S(1184, __c74, 0) as any as S.Schema<ErrorTrackingStackFrame>,
+  input: __S(1824, __c114, 0) as any as S.Schema<GetErrorTrackingStackFrameRequest>,
+  output: __S(1120, __c70, 0) as any as S.Schema<ErrorTrackingStackFrame>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4333,8 +4152,8 @@ export const getErrorTrackingSuppressionRule: API.OperationMethod<
   GetErrorTrackingSuppressionRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<GetErrorTrackingSuppressionRuleRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ErrorTrackingSuppressionRule>,
+  input: __S(1840, __c115, 0) as any as S.Schema<GetErrorTrackingSuppressionRuleRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<ErrorTrackingSuppressionRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4350,8 +4169,8 @@ export const getErrorTrackingSymbolSet: API.OperationMethod<
   GetErrorTrackingSymbolSetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<GetErrorTrackingSymbolSetRequest>,
-  output: __S(1984, __c124, 0) as any as S.Schema<ErrorTrackingSymbolSet>,
+  input: __S(1856, __c116, 0) as any as S.Schema<GetErrorTrackingSymbolSetRequest>,
+  output: __S(1872, __c117, 0) as any as S.Schema<ErrorTrackingSymbolSet>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4367,31 +4186,14 @@ export const getErrorTrackingTagRule: API.OperationMethod<
   GetErrorTrackingTagRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2000, __c125, 0) as any as S.Schema<GetErrorTrackingTagRuleRequest>,
-  output: __S(752, __c47, 0) as any as S.Schema<ErrorTrackingIssueTagRule>,
+  input: __S(1888, __c118, 0) as any as S.Schema<GetErrorTrackingTagRuleRequest>,
+  output: __S(672, __c42, 0) as any as S.Schema<ErrorTrackingIssueTagRule>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetErrorTrackingTagRule",
-}));
-
-export type ListErrorTrackingAlertsError = PosthogOpError;
-export const listErrorTrackingAlerts: API.OperationMethod<
-  ListErrorTrackingAlertsRequest,
-  PaginatedErrorTrackingAlertList,
-  ListErrorTrackingAlertsError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<ListErrorTrackingAlertsRequest>,
-  output: __S(2018, __c126, 2) as any as S.Schema<PaginatedErrorTrackingAlertList>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListErrorTrackingAlerts",
 }));
 
 export type ListErrorTrackingAssignmentRulesError = PosthogOpError;
@@ -4401,8 +4203,8 @@ export const listErrorTrackingAssignmentRules: API.OperationMethod<
   ListErrorTrackingAssignmentRulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<ListErrorTrackingAssignmentRulesRequest>,
-  output: __S(2034, __c127, 2) as any as S.Schema<PaginatedErrorTrackingAssignmentRuleList>,
+  input: __S(1904, __c119, 0) as any as S.Schema<ListErrorTrackingAssignmentRulesRequest>,
+  output: __S(1906, __c119, 2) as any as S.Schema<PaginatedErrorTrackingAssignmentRuleList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4418,8 +4220,8 @@ export const listErrorTrackingBuiltInFilters: API.OperationMethod<
   ListErrorTrackingBuiltInFiltersError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c128, 0) as any as S.Schema<ListErrorTrackingBuiltInFiltersRequest>,
-  output: __S(2050, __c128, 2) as any as S.Schema<ListErrorTrackingBuiltInFiltersResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<ListErrorTrackingBuiltInFiltersRequest>,
+  output: __S(1922, __c120, 2) as any as S.Schema<ListErrorTrackingBuiltInFiltersResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4435,8 +4237,8 @@ export const listErrorTrackingBypassRules: API.OperationMethod<
   ListErrorTrackingBypassRulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<ListErrorTrackingBypassRulesRequest>,
-  output: __S(2130, __c133, 2) as any as S.Schema<PaginatedErrorTrackingBypassRuleList>,
+  input: __S(1952, __c122, 0) as any as S.Schema<ListErrorTrackingBypassRulesRequest>,
+  output: __S(1954, __c122, 2) as any as S.Schema<PaginatedErrorTrackingBypassRuleList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4452,10 +4254,10 @@ export const listErrorTrackingExternalReferences: API.OperationMethod<
   ListErrorTrackingExternalReferencesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c134, 0) as any as S.Schema<ListErrorTrackingExternalReferencesRequest>,
+  input: __S(1968, __c123, 0) as any as S.Schema<ListErrorTrackingExternalReferencesRequest>,
   output: __S(
-    2145,
-    __c134,
+    1969,
+    __c123,
     1,
   ) as any as S.Schema<PaginatedErrorTrackingExternalReferenceResultList>,
   errors: [],
@@ -4473,8 +4275,8 @@ export const listErrorTrackingFingerprints: API.OperationMethod<
   ListErrorTrackingFingerprintsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<ListErrorTrackingFingerprintsRequest>,
-  output: __S(2162, __c135, 2) as any as S.Schema<PaginatedErrorTrackingFingerprintList>,
+  input: __S(1984, __c124, 0) as any as S.Schema<ListErrorTrackingFingerprintsRequest>,
+  output: __S(1986, __c124, 2) as any as S.Schema<PaginatedErrorTrackingFingerprintList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4490,8 +4292,8 @@ export const listErrorTrackingGroupingRules: API.OperationMethod<
   ListErrorTrackingGroupingRulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<ListErrorTrackingGroupingRulesRequest>,
-  output: __S(2178, __c136, 2) as any as S.Schema<ErrorTrackingGroupingRuleListResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<ListErrorTrackingGroupingRulesRequest>,
+  output: __S(2034, __c127, 2) as any as S.Schema<ErrorTrackingGroupingRuleListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4507,8 +4309,8 @@ export const listErrorTrackingIssues: API.OperationMethod<
   ListErrorTrackingIssuesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<ListErrorTrackingIssuesRequest>,
-  output: __S(2194, __c137, 2) as any as S.Schema<PaginatedErrorTrackingIssueReadList>,
+  input: __S(2048, __c128, 0) as any as S.Schema<ListErrorTrackingIssuesRequest>,
+  output: __S(2050, __c128, 2) as any as S.Schema<PaginatedErrorTrackingIssueReadList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4524,8 +4326,8 @@ export const listErrorTrackingRecommendations: API.OperationMethod<
   ListErrorTrackingRecommendationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<ListErrorTrackingRecommendationsRequest>,
-  output: __S(2210, __c138, 2) as any as S.Schema<PaginatedErrorTrackingRecommendationList>,
+  input: __S(2064, __c129, 0) as any as S.Schema<ListErrorTrackingRecommendationsRequest>,
+  output: __S(2066, __c129, 2) as any as S.Schema<PaginatedErrorTrackingRecommendationList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4541,14 +4343,32 @@ export const listErrorTrackingReleases: API.OperationMethod<
   ListErrorTrackingReleasesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2224, __c139, 0) as any as S.Schema<ListErrorTrackingReleasesRequest>,
-  output: __S(2226, __c139, 2) as any as S.Schema<PaginatedErrorTrackingReleaseList>,
+  input: __S(2080, __c130, 0) as any as S.Schema<ListErrorTrackingReleasesRequest>,
+  output: __S(2082, __c130, 2) as any as S.Schema<PaginatedErrorTrackingReleaseList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListErrorTrackingReleases",
+}));
+
+export type ListErrorTrackingScoutTemplatesError = PosthogOpError;
+/** List error tracking scout templates The built-in scouts that watch error tracking data, and switching them on for the project. */
+export const listErrorTrackingScoutTemplates: API.OperationMethod<
+  ListErrorTrackingScoutTemplatesRequest,
+  ListErrorTrackingScoutTemplatesResponse,
+  ListErrorTrackingScoutTemplatesError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2096, __c131, 0) as any as S.Schema<ListErrorTrackingScoutTemplatesRequest>,
+  output: __S(2098, __c131, 2) as any as S.Schema<ListErrorTrackingScoutTemplatesResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListErrorTrackingScoutTemplates",
 }));
 
 export type ListErrorTrackingSeverityRulesError = PosthogOpError;
@@ -4558,8 +4378,8 @@ export const listErrorTrackingSeverityRules: API.OperationMethod<
   ListErrorTrackingSeverityRulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<ListErrorTrackingSeverityRulesRequest>,
-  output: __S(2242, __c140, 2) as any as S.Schema<ErrorTrackingSeverityRuleListResponse>,
+  input: __S(2112, __c132, 0) as any as S.Schema<ListErrorTrackingSeverityRulesRequest>,
+  output: __S(2114, __c132, 2) as any as S.Schema<ErrorTrackingSeverityRuleListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4575,8 +4395,8 @@ export const listErrorTrackingSpikeDetectionConfig: API.OperationMethod<
   ListErrorTrackingSpikeDetectionConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<ListErrorTrackingSpikeDetectionConfigRequest>,
-  output: __S(1152, __c72, 0) as any as S.Schema<ErrorTrackingSpikeDetectionConfig>,
+  input: __S(2128, __c133, 0) as any as S.Schema<ListErrorTrackingSpikeDetectionConfigRequest>,
+  output: __S(1088, __c68, 0) as any as S.Schema<ErrorTrackingSpikeDetectionConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4592,8 +4412,8 @@ export const listErrorTrackingSpikeEvents: API.OperationMethod<
   ListErrorTrackingSpikeEventsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<ListErrorTrackingSpikeEventsRequest>,
-  output: __S(2276, __c142, 4) as any as S.Schema<PaginatedErrorTrackingSpikeEventList>,
+  input: __S(2144, __c134, 0) as any as S.Schema<ListErrorTrackingSpikeEventsRequest>,
+  output: __S(2148, __c134, 4) as any as S.Schema<PaginatedErrorTrackingSpikeEventList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4609,8 +4429,8 @@ export const listErrorTrackingStackFrames: API.OperationMethod<
   ListErrorTrackingStackFramesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c144, 0) as any as S.Schema<ListErrorTrackingStackFramesRequest>,
-  output: __S(2305, __c144, 1) as any as S.Schema<PaginatedErrorTrackingStackFrameList>,
+  input: __S(2160, __c135, 0) as any as S.Schema<ListErrorTrackingStackFramesRequest>,
+  output: __S(2161, __c135, 1) as any as S.Schema<PaginatedErrorTrackingStackFrameList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4626,8 +4446,8 @@ export const listErrorTrackingSuppressionRules: API.OperationMethod<
   ListErrorTrackingSuppressionRulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2320, __c145, 0) as any as S.Schema<ListErrorTrackingSuppressionRulesRequest>,
-  output: __S(2322, __c145, 2) as any as S.Schema<PaginatedErrorTrackingSuppressionRuleList>,
+  input: __S(2176, __c136, 0) as any as S.Schema<ListErrorTrackingSuppressionRulesRequest>,
+  output: __S(2178, __c136, 2) as any as S.Schema<PaginatedErrorTrackingSuppressionRuleList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4643,8 +4463,8 @@ export const listErrorTrackingSymbolSets: API.OperationMethod<
   ListErrorTrackingSymbolSetsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<ListErrorTrackingSymbolSetsRequest>,
-  output: __S(2338, __c146, 2) as any as S.Schema<PaginatedErrorTrackingSymbolSetList>,
+  input: __S(2224, __c139, 0) as any as S.Schema<ListErrorTrackingSymbolSetsRequest>,
+  output: __S(2226, __c139, 2) as any as S.Schema<PaginatedErrorTrackingSymbolSetList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4660,48 +4480,14 @@ export const listErrorTrackingTagRules: API.OperationMethod<
   ListErrorTrackingTagRulesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<ListErrorTrackingTagRulesRequest>,
-  output: __S(2354, __c147, 2) as any as S.Schema<ErrorTrackingIssueTagRuleListResponse>,
+  input: __S(2240, __c140, 0) as any as S.Schema<ListErrorTrackingTagRulesRequest>,
+  output: __S(2242, __c140, 2) as any as S.Schema<ErrorTrackingIssueTagRuleListResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListErrorTrackingTagRules",
-}));
-
-export type UpdateErrorTrackingAlertError = PosthogOpError;
-export const updateErrorTrackingAlert: API.OperationMethod<
-  UpdateErrorTrackingAlertRequest,
-  ErrorTrackingAlert,
-  UpdateErrorTrackingAlertError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<UpdateErrorTrackingAlertRequest>,
-  output: __S(1381, __c86, 5) as any as S.Schema<ErrorTrackingAlert>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateErrorTrackingAlert",
-}));
-
-export type UpdateErrorTrackingAlertsPartialError = PosthogOpError;
-export const updateErrorTrackingAlertsPartial: API.OperationMethod<
-  UpdateErrorTrackingAlertsPartialRequest,
-  ErrorTrackingAlert,
-  UpdateErrorTrackingAlertsPartialError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<UpdateErrorTrackingAlertsPartialRequest>,
-  output: __S(1381, __c86, 5) as any as S.Schema<ErrorTrackingAlert>,
-  errors: [],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateErrorTrackingAlertsPartial",
 }));
 
 export type UpdateErrorTrackingAssignmentRuleError = PosthogOpError;
@@ -4711,8 +4497,8 @@ export const updateErrorTrackingAssignmentRule: API.OperationMethod<
   UpdateErrorTrackingAssignmentRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRuleRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRuleResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRuleRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRuleResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4728,8 +4514,8 @@ export const updateErrorTrackingAssignmentRulesPartial: API.OperationMethod<
   UpdateErrorTrackingAssignmentRulesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRulesPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRulesPartialResponse>,
+  input: __S(2272, __c142, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRulesPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingAssignmentRulesPartialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4746,13 +4532,13 @@ export const updateErrorTrackingAssignmentRulesReorderPartial: API.OperationMeth
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2432,
-    __c152,
+    2288,
+    __c143,
     0,
   ) as any as S.Schema<UpdateErrorTrackingAssignmentRulesReorderPartialRequest>,
   output: __S(
-    800,
-    __c50,
+    720,
+    __c45,
     0,
   ) as any as S.Schema<UpdateErrorTrackingAssignmentRulesReorderPartialResponse>,
   errors: [],
@@ -4770,8 +4556,8 @@ export const updateErrorTrackingBuiltInFiltersPartial: API.OperationMethod<
   UpdateErrorTrackingBuiltInFiltersPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<UpdateErrorTrackingBuiltInFiltersPartialRequest>,
-  output: __S(2064, __c129, 0) as any as S.Schema<ErrorTrackingBuiltInFilter>,
+  input: __S(2320, __c145, 0) as any as S.Schema<UpdateErrorTrackingBuiltInFiltersPartialRequest>,
+  output: __S(1936, __c121, 0) as any as S.Schema<ErrorTrackingBuiltInFilter>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4787,8 +4573,8 @@ export const updateErrorTrackingBypassRule: API.OperationMethod<
   UpdateErrorTrackingBypassRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<UpdateErrorTrackingBypassRuleRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingBypassRuleResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<UpdateErrorTrackingBypassRuleRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingBypassRuleResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4804,8 +4590,8 @@ export const updateErrorTrackingBypassRulesPartial: API.OperationMethod<
   UpdateErrorTrackingBypassRulesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<UpdateErrorTrackingBypassRulesPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingBypassRulesPartialResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<UpdateErrorTrackingBypassRulesPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingBypassRulesPartialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4821,10 +4607,14 @@ export const updateErrorTrackingBypassRulesReorderPartial: API.OperationMethod<
   UpdateErrorTrackingBypassRulesReorderPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<UpdateErrorTrackingBypassRulesReorderPartialRequest>,
+  input: __S(
+    2368,
+    __c148,
+    0,
+  ) as any as S.Schema<UpdateErrorTrackingBypassRulesReorderPartialRequest>,
   output: __S(
-    800,
-    __c50,
+    720,
+    __c45,
     0,
   ) as any as S.Schema<UpdateErrorTrackingBypassRulesReorderPartialResponse>,
   errors: [],
@@ -4842,8 +4632,8 @@ export const updateErrorTrackingGroupingRule: API.OperationMethod<
   UpdateErrorTrackingGroupingRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<UpdateErrorTrackingGroupingRuleRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingGroupingRuleResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<UpdateErrorTrackingGroupingRuleRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingGroupingRuleResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4859,8 +4649,8 @@ export const updateErrorTrackingGroupingRulesPartial: API.OperationMethod<
   UpdateErrorTrackingGroupingRulesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<UpdateErrorTrackingGroupingRulesPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingGroupingRulesPartialResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<UpdateErrorTrackingGroupingRulesPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingGroupingRulesPartialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4876,14 +4666,10 @@ export const updateErrorTrackingGroupingRulesReorderPartial: API.OperationMethod
   UpdateErrorTrackingGroupingRulesReorderPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(
-    128,
-    __c8,
-    0,
-  ) as any as S.Schema<UpdateErrorTrackingGroupingRulesReorderPartialRequest>,
+  input: __S(80, __c5, 0) as any as S.Schema<UpdateErrorTrackingGroupingRulesReorderPartialRequest>,
   output: __S(
-    800,
-    __c50,
+    720,
+    __c45,
     0,
   ) as any as S.Schema<UpdateErrorTrackingGroupingRulesReorderPartialResponse>,
   errors: [],
@@ -4901,8 +4687,8 @@ export const updateErrorTrackingIssue: API.OperationMethod<
   UpdateErrorTrackingIssueError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<UpdateErrorTrackingIssueRequest>,
-  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
+  input: __S(96, __c6, 0) as any as S.Schema<UpdateErrorTrackingIssueRequest>,
+  output: __S(1605, __c100, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4918,8 +4704,8 @@ export const updateErrorTrackingIssuesCohort: API.OperationMethod<
   UpdateErrorTrackingIssuesCohortError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<UpdateErrorTrackingIssuesCohortRequest>,
-  output: __S(944, __c59, 0) as any as S.Schema<ErrorTrackingIssueSuccessResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<UpdateErrorTrackingIssuesCohortRequest>,
+  output: __S(848, __c53, 0) as any as S.Schema<ErrorTrackingIssueSuccessResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4935,8 +4721,8 @@ export const updateErrorTrackingIssuesPartial: API.OperationMethod<
   UpdateErrorTrackingIssuesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<UpdateErrorTrackingIssuesPartialRequest>,
-  output: __S(1733, __c108, 5) as any as S.Schema<ErrorTrackingIssueRead>,
+  input: __S(128, __c8, 0) as any as S.Schema<UpdateErrorTrackingIssuesPartialRequest>,
+  output: __S(1605, __c100, 5) as any as S.Schema<ErrorTrackingIssueRead>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4952,8 +4738,8 @@ export const updateErrorTrackingIssuesTagPartial: API.OperationMethod<
   UpdateErrorTrackingIssuesTagPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<UpdateErrorTrackingIssuesTagPartialRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<ErrorTrackingIssueTagCorrection>,
+  input: __S(144, __c9, 0) as any as S.Schema<UpdateErrorTrackingIssuesTagPartialRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<ErrorTrackingIssueTagCorrection>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4969,8 +4755,8 @@ export const updateErrorTrackingRelease: API.OperationMethod<
   UpdateErrorTrackingReleaseError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<UpdateErrorTrackingReleaseRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingReleaseResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<UpdateErrorTrackingReleaseRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingReleaseResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -4990,8 +4776,8 @@ export const updateErrorTrackingReleasesPartial: API.OperationMethod<
   UpdateErrorTrackingReleasesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<UpdateErrorTrackingReleasesPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingReleasesPartialResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<UpdateErrorTrackingReleasesPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingReleasesPartialResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5007,8 +4793,8 @@ export const updateErrorTrackingSeverityRule: API.OperationMethod<
   UpdateErrorTrackingSeverityRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<UpdateErrorTrackingSeverityRuleRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingSeverityRuleResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<UpdateErrorTrackingSeverityRuleRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingSeverityRuleResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5024,8 +4810,8 @@ export const updateErrorTrackingSeverityRulesPartial: API.OperationMethod<
   UpdateErrorTrackingSeverityRulesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<UpdateErrorTrackingSeverityRulesPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingSeverityRulesPartialResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<UpdateErrorTrackingSeverityRulesPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingSeverityRulesPartialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5042,13 +4828,13 @@ export const updateErrorTrackingSeverityRulesReorderPartial: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    304,
-    __c19,
+    240,
+    __c15,
     0,
   ) as any as S.Schema<UpdateErrorTrackingSeverityRulesReorderPartialRequest>,
   output: __S(
-    800,
-    __c50,
+    720,
+    __c45,
     0,
   ) as any as S.Schema<UpdateErrorTrackingSeverityRulesReorderPartialResponse>,
   errors: [],
@@ -5066,8 +4852,8 @@ export const updateErrorTrackingSuppressionRule: API.OperationMethod<
   UpdateErrorTrackingSuppressionRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRuleRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRuleResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRuleRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRuleResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5083,8 +4869,8 @@ export const updateErrorTrackingSuppressionRulesPartial: API.OperationMethod<
   UpdateErrorTrackingSuppressionRulesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRulesPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRulesPartialResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRulesPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingSuppressionRulesPartialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5101,13 +4887,13 @@ export const updateErrorTrackingSuppressionRulesReorderPartial: API.OperationMet
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    352,
-    __c22,
+    288,
+    __c18,
     0,
   ) as any as S.Schema<UpdateErrorTrackingSuppressionRulesReorderPartialRequest>,
   output: __S(
-    800,
-    __c50,
+    720,
+    __c45,
     0,
   ) as any as S.Schema<UpdateErrorTrackingSuppressionRulesReorderPartialResponse>,
   errors: [],
@@ -5125,8 +4911,8 @@ export const updateErrorTrackingTagRule: API.OperationMethod<
   UpdateErrorTrackingTagRuleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<UpdateErrorTrackingTagRuleRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingTagRuleResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<UpdateErrorTrackingTagRuleRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingTagRuleResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5142,8 +4928,8 @@ export const updateErrorTrackingTagRulesPartial: API.OperationMethod<
   UpdateErrorTrackingTagRulesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<UpdateErrorTrackingTagRulesPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingTagRulesPartialResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<UpdateErrorTrackingTagRulesPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingTagRulesPartialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5159,8 +4945,8 @@ export const updateErrorTrackingTagRulesReorderPartial: API.OperationMethod<
   UpdateErrorTrackingTagRulesReorderPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<UpdateErrorTrackingTagRulesReorderPartialRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<UpdateErrorTrackingTagRulesReorderPartialResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<UpdateErrorTrackingTagRulesReorderPartialRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateErrorTrackingTagRulesReorderPartialResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -5175,6 +4961,17 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          detail: S.String,
+          refusal: S.String,
+        }),
+      ).annotate({ identifier: "ErrorTrackingScoutEnableRefusal" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
           code: S.String,
           detail: S.String,
@@ -5183,73 +4980,34 @@ function __c0(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssueSummarizeError" });
   }
 }
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          id: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "ErrorTrackingGroupingRuleAssigneeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
-          assignee: S.optional(S.NullOr(__S(16, __c1, 0))),
-          description: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/error_tracking/grouping_rules/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateErrorTrackingGroupingRuleRequest" });
-  }
-}
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          id: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "ErrorTrackingGroupingRuleAssignee" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          filters: S.optional(S.Unknown),
-          assignee: S.optional(S.NullOr(__S(32, __c2, 0))),
-          description: S.optional(S.NullOr(S.String)),
-          issue: S.optional(S.NullOr(__S(2096, __c131, 0))),
-          order_key: S.optional(S.Number),
-          disabled_data: S.optional(S.Unknown),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorTrackingGroupingRule" });
-  }
-}
-function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
+          ids: S.optional(__S(48, __c3, 0)),
         }).pipe(
           T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/{id}/",
+            method: "POST",
+            uri: "/api/projects/{project_id}/error_tracking/issues/{id}/merge/",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "UpdateErrorTrackingBypassRuleRequest" });
+      ).annotate({ identifier: "CreateErrorTrackingIssuesMergeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ErrorTrackingIssueMergeResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c4(j: number): any {
@@ -5259,60 +5017,7 @@ function __c4(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingBypassRulesPartialRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          orders: S.optional(__S(2448, __c153, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/reorder/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingBypassRulesReorderPartialRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          filters: S.optional(S.NullOr(__S(1649, __c103, 1))),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/error_tracking/grouping_rules/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingGroupingRuleRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          filters: S.optional(S.NullOr(__S(1649, __c103, 1))),
+          filters: S.optional(S.NullOr(__S(1329, __c83, 1))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5323,13 +5028,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingGroupingRulesPartialRequest" });
   }
 }
-function __c8(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          orders: S.optional(__S(2448, __c153, 0)),
+          orders: S.optional(__S(2304, __c144, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5340,7 +5045,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingGroupingRulesReorderPartialRequest" });
   }
 }
-function __c9(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5362,7 +5067,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingIssueRequest" });
   }
 }
-function __c10(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5380,7 +5085,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingIssuesCohortRequest" });
   }
 }
-function __c11(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5402,7 +5107,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingIssuesPartialRequest" });
   }
 }
-function __c12(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5432,37 +5137,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssueTagCorrection" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          ids: S.optional(__S(224, __c14, 0)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/error_tracking/issues/{id}/merge/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateErrorTrackingIssuesMergeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          success: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ErrorTrackingIssueMergeResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c15(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5472,7 +5147,7 @@ function __c15(j: number): any {
           version: S.optional(S.NullOr(S.String)),
           project: S.optional(S.NullOr(S.String)),
           hash_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1392, __c87, 0))),
+          metadata: S.optional(S.NullOr(__S(2016, __c126, 0))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5483,7 +5158,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingReleaseRequest" });
   }
 }
-function __c16(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5493,7 +5168,7 @@ function __c16(j: number): any {
           version: S.optional(S.NullOr(S.String)),
           project: S.optional(S.NullOr(S.String)),
           hash_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1392, __c87, 0))),
+          metadata: S.optional(S.NullOr(__S(2016, __c126, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5504,14 +5179,14 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingReleasesPartialRequest" });
   }
 }
-function __c17(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
+          filters: S.optional(__S(1329, __c83, 1)),
           severity: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -5523,14 +5198,14 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingSeverityRuleRequest" });
   }
 }
-function __c18(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
+          filters: S.optional(__S(1329, __c83, 1)),
           severity: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -5542,123 +5217,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingSeverityRulesPartialRequest" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          orders: S.optional(__S(2448, __c153, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/error_tracking/severity_rules/reorder/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingSeverityRulesReorderPartialRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
-          sampling_rate: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/error_tracking/suppression_rules/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingSuppressionRuleRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
-          sampling_rate: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/error_tracking/suppression_rules/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingSuppressionRulesPartialRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          orders: S.optional(__S(2448, __c153, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/error_tracking/suppression_rules/reorder/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingSuppressionRulesReorderPartialRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          label: S.optional(S.String),
-          description: S.optional(S.String),
-          color: S.optional(S.NullOr(S.String)),
-          filters: S.optional(__S(769, __c48, 1)),
-          question: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/error_tracking/tag_rules/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingTagRuleRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          label: S.optional(S.String),
-          description: S.optional(S.String),
-          color: S.optional(S.NullOr(S.String)),
-          filters: S.optional(__S(769, __c48, 1)),
-          question: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/error_tracking/tag_rules/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingTagRulesPartialRequest" });
-  }
-}
-function __c25(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5669,13 +5228,13 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingIssueSplitFingerprint" });
     case 1:
-      return S.Array(__S(400, __c25, 0));
+      return S.Array(__S(224, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          fingerprints: S.optional(__S(401, __c25, 1)),
+          fingerprints: S.optional(__S(225, __c14, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -5688,18 +5247,134 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           success: S.optional(S.Boolean),
-          new_issue_ids: S.optional(__S(224, __c14, 0)),
+          new_issue_ids: S.optional(__S(48, __c3, 0)),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueSplitResponse" });
   }
 }
-function __c26(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          orders: S.optional(__S(2448, __c153, 0)),
+          orders: S.optional(__S(2304, __c144, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/error_tracking/severity_rules/reorder/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingSeverityRulesReorderPartialRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          filters: S.optional(__S(1329, __c83, 1)),
+          sampling_rate: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/error_tracking/suppression_rules/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingSuppressionRuleRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          filters: S.optional(__S(1329, __c83, 1)),
+          sampling_rate: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/error_tracking/suppression_rules/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingSuppressionRulesPartialRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          orders: S.optional(__S(2304, __c144, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/error_tracking/suppression_rules/reorder/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingSuppressionRulesReorderPartialRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          label: S.optional(S.String),
+          description: S.optional(S.String),
+          color: S.optional(S.NullOr(S.String)),
+          filters: S.optional(__S(689, __c43, 1)),
+          question: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/error_tracking/tag_rules/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingTagRuleRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          label: S.optional(S.String),
+          description: S.optional(S.String),
+          color: S.optional(S.NullOr(S.String)),
+          filters: S.optional(__S(689, __c43, 1)),
+          question: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/error_tracking/tag_rules/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingTagRulesPartialRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          orders: S.optional(__S(2304, __c144, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5710,7 +5385,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingTagRulesReorderPartialRequest" });
   }
 }
-function __c27(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5727,7 +5402,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "CreateErrorTrackingIssuesSummarizeRequest" });
   }
 }
-function __c28(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5745,20 +5420,20 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          summary: S.NullOr(__S(448, __c28, 0)),
+          summary: S.NullOr(__S(368, __c23, 0)),
           reason: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueSummaryResponse" });
   }
 }
-function __c29(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           issueId: S.String,
-          dateRange: S.optional(__S(480, __c30, 0)),
+          dateRange: S.optional(__S(400, __c25, 0)),
           filterTestAccounts: S.optional(S.Boolean),
           volumeResolution: S.optional(S.Number),
           includeSparkline: S.optional(S.Boolean),
@@ -5790,13 +5465,13 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingMissingSymbolsReason" });
     case 3:
-      return S.Array(__S(466, __c29, 2));
+      return S.Array(__S(386, __c24, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           frames: S.Number,
           in_app_frames: S.Number,
-          reasons: __S(467, __c29, 3),
+          reasons: __S(387, __c24, 3),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueMissingSymbols" });
     case 5:
@@ -5838,18 +5513,18 @@ function __c29(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingBreakdownValue" });
     case 9:
-      return S.Array(__S(472, __c29, 8));
+      return S.Array(__S(392, __c24, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(__S(473, __c29, 9)),
-          url: S.optional(__S(473, __c29, 9)),
-          screen: S.optional(__S(473, __c29, 9)),
-          browser: S.optional(__S(473, __c29, 9)),
-          os: S.optional(__S(473, __c29, 9)),
-          library: S.optional(__S(473, __c29, 9)),
-          library_version: S.optional(__S(473, __c29, 9)),
-          app_version: S.optional(__S(473, __c29, 9)),
+          path: S.optional(__S(393, __c24, 9)),
+          url: S.optional(__S(393, __c24, 9)),
+          screen: S.optional(__S(393, __c24, 9)),
+          browser: S.optional(__S(393, __c24, 9)),
+          os: S.optional(__S(393, __c24, 9)),
+          library: S.optional(__S(393, __c24, 9)),
+          library_version: S.optional(__S(393, __c24, 9)),
+          app_version: S.optional(__S(393, __c24, 9)),
         }),
       ).annotate({ identifier: "ErrorTrackingBreakdownTopValues" });
     case 11:
@@ -5859,8 +5534,8 @@ function __c29(j: number): any {
           date_to: S.String,
           range_limited: S.Boolean,
           occurrences: S.Number,
-          sample_session_ids: __S(224, __c14, 0),
-          top_values: __S(474, __c29, 10),
+          sample_session_ids: __S(48, __c3, 0),
+          top_values: __S(394, __c24, 10),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueBreakdown" });
     case 12:
@@ -5885,26 +5560,26 @@ function __c29(j: number): any {
           last_seen: S.optional(S.NullOr(S.String)),
           library: S.optional(S.NullOr(S.String)),
           source: S.optional(S.NullOr(S.String)),
-          assignee: S.optional(S.NullOr(__S(496, __c31, 0))),
-          aggregations: S.optional(S.NullOr(__S(500, __c31, 4))),
+          assignee: S.optional(S.NullOr(__S(416, __c26, 0))),
+          aggregations: S.optional(S.NullOr(__S(420, __c26, 4))),
           function: S.optional(S.NullOr(S.String)),
-          top_in_app_frame: S.optional(__S(465, __c29, 1)),
-          missing_symbols: S.optional(__S(468, __c29, 4)),
-          latest_release: S.optional(__S(469, __c29, 5)),
-          first_release: S.optional(__S(469, __c29, 5)),
-          impact: S.optional(__S(470, __c29, 6)),
-          trend: S.optional(__S(471, __c29, 7)),
-          sparkline: S.optional(__S(497, __c31, 1)),
-          breakdown: S.optional(__S(475, __c29, 11)),
-          external_issues: S.optional(__S(512, __c32, 0)),
-          summary: S.optional(__S(476, __c29, 12)),
+          top_in_app_frame: S.optional(__S(385, __c24, 1)),
+          missing_symbols: S.optional(__S(388, __c24, 4)),
+          latest_release: S.optional(__S(389, __c24, 5)),
+          first_release: S.optional(__S(389, __c24, 5)),
+          impact: S.optional(__S(390, __c24, 6)),
+          trend: S.optional(__S(391, __c24, 7)),
+          sparkline: S.optional(__S(417, __c26, 1)),
+          breakdown: S.optional(__S(395, __c24, 11)),
+          external_issues: S.optional(__S(432, __c27, 0)),
+          summary: S.optional(__S(396, __c24, 12)),
           summary_status: S.String,
           summary_reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueDetail" });
   }
 }
-function __c30(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5915,7 +5590,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ErrorTrackingDateRange" });
   }
 }
-function __c31(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5934,40 +5609,42 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingVolumeBucket" });
     case 3:
-      return S.Array(__S(498, __c31, 2));
+      return S.Array(__S(418, __c26, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           occurrences: S.optional(S.Number),
           users: S.optional(S.Number),
           sessions: S.optional(S.Number),
-          volumeRange: S.optional(__S(497, __c31, 1)),
-          volume_buckets: S.optional(__S(499, __c31, 3)),
+          volumeRange: S.optional(__S(417, __c26, 1)),
+          volume_buckets: S.optional(__S(419, __c26, 3)),
         }),
       ).annotate({ identifier: "ErrorTrackingAggregations" });
   }
 }
-function __c32(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2113, __c132, 1));
+      return S.Array(__S(1777, __c111, 1));
   }
 }
-function __c33(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           issueId: S.String,
-          dateRange: S.optional(__S(480, __c30, 0)),
+          dateRange: S.optional(__S(400, __c25, 0)),
           filterTestAccounts: S.optional(S.Boolean),
-          filterGroup: S.optional(__S(545, __c34, 1)),
+          filterGroup: S.optional(__S(465, __c29, 1)),
           searchQuery: S.optional(S.String),
           orderDirection: S.optional(S.String),
           limit: S.optional(S.Number),
           offset: S.optional(S.Number),
-          include: S.optional(__S(1360, __c85, 0)),
+          include: S.optional(__S(448, __c28, 0)),
           onlyAppFrames: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -5977,21 +5654,21 @@ function __c33(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateErrorTrackingQueryIssueEventRequest" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           uuid: S.optional(S.String),
           distinct_id: S.optional(S.String),
           timestamp: S.optional(S.String),
-          properties: S.optional(__S(1392, __c87, 0)),
+          properties: S.optional(__S(2016, __c126, 0)),
         }),
       ).annotate({ identifier: "ErrorTrackingEvent" });
-    case 2:
-      return S.Array(__S(529, __c33, 1));
     case 3:
+      return S.Array(__S(450, __c28, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          results: __S(530, __c33, 2),
+          results: __S(451, __c28, 3),
           hasMore: S.Boolean,
           limit: S.Number,
           offset: S.Number,
@@ -6000,7 +5677,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssueEventsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6012,10 +5689,10 @@ function __c34(j: number): any {
         }),
       ).annotate({ identifier: "PropertyItem" });
     case 1:
-      return S.Array(__S(544, __c34, 0));
+      return S.Array(__S(464, __c29, 0));
   }
 }
-function __c35(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6032,7 +5709,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateErrorTrackingRecommendationsDismissRequest" });
   }
 }
-function __c36(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6050,7 +5727,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ErrorTrackingRecommendation" });
   }
 }
-function __c37(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6059,7 +5736,7 @@ function __c37(j: number): any {
           version: S.String,
           project: S.String,
           hash_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(S.NullOr(__S(1392, __c87, 0))),
+          metadata: S.optional(S.NullOr(__S(2016, __c126, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6070,7 +5747,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "CreateErrorTrackingReleaseRequest" });
   }
 }
-function __c38(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6079,14 +5756,14 @@ function __c38(j: number): any {
           hash_id: S.optional(S.String),
           team_id: S.optional(S.Number),
           created_at: S.optional(S.String),
-          metadata: S.optional(S.NullOr(__S(1392, __c87, 0))),
+          metadata: S.optional(S.NullOr(__S(2016, __c126, 0))),
           version: S.optional(S.String),
           project: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorTrackingRelease" });
   }
 }
-function __c39(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6118,7 +5795,7 @@ function __c39(j: number): any {
           key: S.String,
           name: S.String,
           description: S.String,
-          compared_with_sentry: __S(224, __c14, 0),
+          compared_with_sentry: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "SentryMigrationBuiltInFilter" });
     case 3:
@@ -6130,24 +5807,24 @@ function __c39(j: number): any {
           sentry_value: S.String,
           fit: S.String,
           note: S.NullOr(S.String),
-          suppression_rule_filters: S.NullOr(__S(1649, __c103, 1)),
-          rate_limit: S.NullOr(__S(625, __c39, 1)),
-          built_in_filter: S.NullOr(__S(626, __c39, 2)),
+          suppression_rule_filters: S.NullOr(__S(1329, __c83, 1)),
+          rate_limit: S.NullOr(__S(545, __c34, 1)),
+          built_in_filter: S.NullOr(__S(546, __c34, 2)),
           already_in_posthog: S.Boolean,
           limits_other_client_keys: S.Boolean,
         }),
       ).annotate({ identifier: "SentryMigrationItem" });
     case 4:
-      return S.Array(__S(627, __c39, 3));
+      return S.Array(__S(547, __c34, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          items: __S(628, __c39, 4),
+          items: __S(548, __c34, 4),
         }),
       ).annotate({ identifier: "SentryMigrationPreviewResponse" });
   }
 }
-function __c40(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6175,22 +5852,22 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "SentryProject" });
     case 2:
-      return S.Array(__S(641, __c40, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(642, __c40, 2),
+          projects: __S(562, __c35, 2),
         }),
       ).annotate({ identifier: "SentryProjectListResponse" });
   }
 }
-function __c41(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          filters: __S(1649, __c103, 1),
+          filters: __S(1329, __c83, 1),
           severity: S.String,
           order_key: S.optional(S.Number),
         }).pipe(
@@ -6203,41 +5880,41 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateErrorTrackingSeverityRuleRequest" });
   }
 }
-function __c42(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          issue: S.optional(__S(1392, __c87, 0)),
-          properties: S.optional(__S(1392, __c87, 0)),
+          issue: S.optional(__S(2016, __c126, 0)),
+          properties: S.optional(__S(2016, __c126, 0)),
         }),
       ).annotate({ identifier: "ErrorTrackingSeverityRuleDisabledData" });
   }
 }
-function __c43(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          filters: __S(1649, __c103, 1),
+          filters: __S(1329, __c83, 1),
           severity: S.String,
           order_key: S.Number,
-          disabled_data: S.NullOr(__S(672, __c42, 0)),
+          disabled_data: S.NullOr(__S(592, __c37, 0)),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingSeverityRule" });
   }
 }
-function __c44(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
+          filters: S.optional(__S(1329, __c83, 1)),
           sampling_rate: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -6249,7 +5926,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "CreateErrorTrackingSuppressionRuleRequest" });
   }
 }
-function __c45(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6265,7 +5942,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSuppressionRule" });
   }
 }
-function __c46(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6275,7 +5952,7 @@ function __c46(j: number): any {
           description: S.optional(S.String),
           color: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
-          filters: S.optional(__S(769, __c48, 1)),
+          filters: S.optional(__S(689, __c43, 1)),
           question: S.optional(S.String),
           order_key: S.optional(S.Number),
         }).pipe(
@@ -6288,7 +5965,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "CreateErrorTrackingTagRuleRequest" });
   }
 }
-function __c47(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6300,17 +5977,17 @@ function __c47(j: number): any {
           color: S.NullOr(S.String),
           kind: S.String,
           question: S.String,
-          filters: __S(769, __c48, 1),
+          filters: __S(689, __c43, 1),
           version: S.Number,
           order_key: S.Number,
-          disabled_data: S.NullOr(__S(672, __c42, 0)),
+          disabled_data: S.NullOr(__S(592, __c37, 0)),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTagRule" });
   }
 }
-function __c48(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -6318,37 +5995,12 @@ function __c48(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          values: __S(768, __c48, 0),
+          values: __S(688, __c43, 0),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTagRuleFilters" });
   }
 }
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/api/projects/{project_id}/error_tracking/alerts/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ErrorTrackingAlertsDestroyRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "ErrorTrackingAlertsDestroyResponse",
-      });
-  }
-}
-function __c51(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6365,7 +6017,15 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ErrorTrackingAssignmentRulesDestroyRequest" });
   }
 }
-function __c52(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "ErrorTrackingAssignmentRulesDestroyResponse",
+      });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6382,7 +6042,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "ErrorTrackingBypassRulesDestroyRequest" });
   }
 }
-function __c53(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6399,7 +6059,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ErrorTrackingExternalReferencesDestroyRequest" });
   }
 }
-function __c54(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6422,20 +6082,20 @@ function __c54(j: number): any {
           id: S.String,
           title: S.String,
           url: S.String,
-          external_context: __S(1392, __c87, 0),
+          external_context: __S(2016, __c126, 0),
         }),
       ).annotate({ identifier: "ErrorTrackingExternalIssueResult" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          issues: __S(866, __c54, 2),
+          issues: __S(770, __c48, 2),
         }),
       ).annotate({ identifier: "ErrorTrackingExternalIssueSearchResult" });
   }
 }
-function __c55(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6452,7 +6112,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ErrorTrackingFingerprintsDestroyRequest" });
   }
 }
-function __c56(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6469,14 +6129,14 @@ function __c56(j: number): any {
       ).annotate({ identifier: "ErrorTrackingGroupingRulesDestroyRequest" });
   }
 }
-function __c57(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          assignee: S.optional(S.NullOr(__S(928, __c58, 0))),
+          assignee: S.optional(S.NullOr(__S(832, __c52, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -6487,7 +6147,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssuesAssignPartialUpdateRequest" });
   }
 }
-function __c58(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6498,7 +6158,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssueAssigneeWrite" });
   }
 }
-function __c59(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6508,16 +6168,16 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssueAssignResponse" });
   }
 }
-function __c60(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           action: S.String,
-          ids: __S(224, __c14, 0),
+          ids: __S(48, __c3, 0),
           status: S.optional(S.String),
-          assignee: S.optional(S.NullOr(__S(928, __c58, 0))),
+          assignee: S.optional(S.NullOr(__S(832, __c52, 0))),
           resolved_until: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -6529,7 +6189,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssuesBulkCreateRequest" });
   }
 }
-function __c61(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6546,7 +6206,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssuesDestroyRequest" });
   }
 }
-function __c62(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6560,12 +6220,12 @@ function __c62(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           firstSeenAfter: S.optional(S.String),
-          dateRange: S.optional(__S(480, __c30, 0)),
+          dateRange: S.optional(__S(400, __c25, 0)),
           status: S.optional(S.String),
-          assignee: S.optional(S.NullOr(__S(992, __c62, 0))),
+          assignee: S.optional(S.NullOr(__S(896, __c56, 0))),
           filterTestAccounts: S.optional(S.Boolean),
           searchQuery: S.optional(S.String),
-          filterGroup: S.optional(__S(545, __c34, 1)),
+          filterGroup: S.optional(__S(465, __c29, 1)),
           orderBy: S.optional(S.String),
           orderDirection: S.optional(S.String),
           limit: S.optional(S.Number),
@@ -6598,16 +6258,16 @@ function __c62(j: number): any {
           last_seen: S.optional(S.NullOr(S.String)),
           library: S.optional(S.NullOr(S.String)),
           source: S.optional(S.NullOr(S.String)),
-          assignee: S.optional(S.NullOr(__S(496, __c31, 0))),
-          aggregations: S.optional(S.NullOr(__S(500, __c31, 4))),
+          assignee: S.optional(S.NullOr(__S(416, __c26, 0))),
+          aggregations: S.optional(S.NullOr(__S(420, __c26, 4))),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueListItem" });
     case 3:
-      return S.Array(__S(994, __c62, 2));
+      return S.Array(__S(898, __c56, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          results: __S(995, __c62, 3),
+          results: __S(899, __c56, 3),
           hasMore: S.Boolean,
           limit: S.Number,
           offset: S.Number,
@@ -6616,7 +6276,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssuesListResponse" });
   }
 }
-function __c63(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6634,7 +6294,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "ErrorTrackingRecommendationsRefreshCreateRequest" });
   }
 }
-function __c64(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6651,7 +6311,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "ErrorTrackingRecommendationsRestoreCreateRequest" });
   }
 }
-function __c65(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6668,7 +6328,39 @@ function __c65(j: number): any {
       ).annotate({ identifier: "ErrorTrackingReleasesDestroyRequest" });
   }
 }
-function __c66(j: number): any {
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          skill_name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/error_tracking/scout_templates/{skill_name}/enable/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ErrorTrackingScoutTemplatesEnableCreateRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          skill_name: S.String,
+          display_name: S.String,
+          description: S.String,
+          config_id: S.NullOr(S.String),
+          enabled: S.Boolean,
+          enable_refusal: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ErrorTrackingScoutTemplate" });
+  }
+}
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6679,7 +6371,7 @@ function __c66(j: number): any {
           organization_slug: S.String,
           project_slug: S.String,
           region_url: S.optional(S.NullOr(S.String)),
-          item_ids: __S(224, __c14, 0),
+          item_ids: __S(48, __c3, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6698,7 +6390,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "SentryMigrationApplyResponse" });
   }
 }
-function __c67(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6714,7 +6406,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSettingsRetrieveSettingsRetrieveRequest" });
   }
 }
-function __c68(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6731,7 +6423,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSettings" });
   }
 }
-function __c69(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6755,7 +6447,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSettingsUpdateSettingsPartialUpdateRequest" });
   }
 }
-function __c70(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6772,7 +6464,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSeverityRulesDestroyRequest" });
   }
 }
-function __c71(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6793,7 +6485,7 @@ function __c71(j: number): any {
       });
   }
 }
-function __c72(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6805,13 +6497,13 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSpikeDetectionConfig" });
   }
 }
-function __c73(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          raw_ids: S.optional(__S(224, __c14, 0)),
+          raw_ids: S.optional(__S(48, __c3, 0)),
           symbol_set: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -6824,12 +6516,12 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          results: __S(1200, __c75, 0),
+          results: __S(1136, __c71, 0),
         }),
       ).annotate({ identifier: "ErrorTrackingStackFrameBatchGetResponse" });
   }
 }
-function __c74(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6837,22 +6529,22 @@ function __c74(j: number): any {
           id: S.optional(S.String),
           raw_id: S.optional(S.String),
           created_at: S.optional(S.String),
-          contents: S.optional(__S(1392, __c87, 0)),
+          contents: S.optional(__S(2016, __c126, 0)),
           resolved: S.optional(S.Boolean),
-          context: S.optional(S.NullOr(__S(1392, __c87, 0))),
+          context: S.optional(S.NullOr(__S(2016, __c126, 0))),
           symbol_set_ref: S.optional(S.NullOr(S.String)),
-          release: S.optional(S.NullOr(__S(608, __c38, 0))),
+          release: S.optional(S.NullOr(__S(528, __c33, 0))),
         }),
       ).annotate({ identifier: "ErrorTrackingStackFrame" });
   }
 }
-function __c75(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1184, __c74, 0));
+      return S.Array(__S(1120, __c70, 0));
   }
 }
-function __c76(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6869,7 +6561,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "ErrorTrackingStackFramesDestroyRequest" });
   }
 }
-function __c77(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6886,13 +6578,13 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSuppressionRulesDestroyRequest" });
   }
 }
-function __c78(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          symbol_sets: __S(1265, __c79, 1),
+          symbol_sets: __S(1201, __c75, 1),
           force: S.optional(S.Boolean),
           skip_on_conflict: S.optional(S.Boolean),
         }).pipe(
@@ -6906,12 +6598,12 @@ function __c78(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          chunk_ids_to_upload: __S(224, __c14, 0),
+          chunk_ids_to_upload: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "ErrorTrackingSymbolSetBulkCheckUploadResponse" });
   }
 }
-function __c79(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6923,16 +6615,16 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingSymbolSetUpload" });
     case 1:
-      return S.Array(__S(1264, __c79, 0));
+      return S.Array(__S(1200, __c75, 0));
   }
 }
-function __c80(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: __S(224, __c14, 0),
+          ids: __S(48, __c3, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6943,7 +6635,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSymbolSetsBulkDeleteCreateRequest" });
   }
 }
-function __c81(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6951,7 +6643,7 @@ function __c81(j: number): any {
           project_id: S.String.pipe(T.Label()),
           upload_attempt_id: S.optional(S.String),
           upload_run_id: S.optional(S.String),
-          content_hashes: __S(2096, __c131, 0),
+          content_hashes: __S(1792, __c112, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -6962,18 +6654,18 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSymbolSetsBulkFinishUploadCreateRequest" });
   }
 }
-function __c82(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          symbol_sets: S.optional(__S(1265, __c79, 1)),
+          symbol_sets: S.optional(__S(1201, __c75, 1)),
           force: S.optional(S.Boolean),
           skip_on_conflict: S.optional(S.Boolean),
           upload_attempt_id: S.optional(S.String),
           upload_run_id: S.optional(S.String),
-          chunk_ids: S.optional(__S(224, __c14, 0)),
+          chunk_ids: S.optional(__S(48, __c3, 0)),
           release_id: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -6987,30 +6679,30 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           url: S.String,
-          fields: __S(2096, __c131, 0),
+          fields: __S(1792, __c112, 0),
         }),
       ).annotate({ identifier: "ErrorTrackingSymbolSetPresignedPost" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           symbol_set_id: S.String,
-          presigned_url: __S(1313, __c82, 1),
-          fallback_presigned_url: S.optional(__S(1313, __c82, 1)),
+          presigned_url: __S(1249, __c78, 1),
+          fallback_presigned_url: S.optional(__S(1249, __c78, 1)),
           presigned_put_url: S.optional(S.String),
           fallback_presigned_put_url: S.optional(S.String),
         }),
       ).annotate({ identifier: "ErrorTrackingSymbolSetBulkStartUploadEntry" });
     case 3:
-      return S.Record(S.String, __S(1314, __c82, 2));
+      return S.Record(S.String, __S(1250, __c78, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id_map: __S(1315, __c82, 3),
+          id_map: __S(1251, __c78, 3),
         }),
       ).annotate({ identifier: "ErrorTrackingSymbolSetBulkStartUploadResponse" });
   }
 }
-function __c83(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7027,115 +6719,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSymbolSetsDestroyRequest" });
   }
 }
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          name: S.String,
-          triggers: __S(1360, __c85, 0),
-          filters: S.optional(__S(1408, __c88, 0)),
-          throttle_seconds: S.optional(S.Number),
-          destinations: __S(1410, __c88, 2),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/error_tracking/alerts/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateErrorTrackingAlertRequest" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1392, __c87, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          channel: S.String,
-          channel_name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorTrackingAlertSlackConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          events: S.optional(__S(1376, __c86, 0)),
-          actions: S.optional(__S(1376, __c86, 0)),
-          properties: S.optional(__S(1376, __c86, 0)),
-          filter_test_accounts: S.optional(S.Boolean),
-          bytecode: S.Unknown,
-        }),
-      ).annotate({ identifier: "ErrorTrackingAlertFilters" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          channel_type: S.String,
-          integration_id: S.optional(S.NullOr(S.Number)),
-          config: __S(1377, __c86, 1),
-          id: S.String,
-          last_delivered_at: S.NullOr(S.String),
-          last_failure_at: S.NullOr(S.String),
-          last_error: S.String,
-          consecutive_failures: S.Number,
-        }),
-      ).annotate({ identifier: "ErrorTrackingAlertDestination" });
-    case 4:
-      return S.Array(__S(1379, __c86, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          name: S.String,
-          enabled: S.Boolean,
-          triggers: __S(1360, __c85, 0),
-          filters: __S(1378, __c86, 2),
-          throttle_seconds: S.Number,
-          destinations: __S(1380, __c86, 4),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "ErrorTrackingAlert" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          events: S.optional(__S(1376, __c86, 0)),
-          actions: S.optional(__S(1376, __c86, 0)),
-          properties: S.optional(__S(1376, __c86, 0)),
-          filter_test_accounts: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ErrorTrackingAlertFiltersInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          channel_type: S.String,
-          integration_id: S.optional(S.NullOr(S.Number)),
-          config: __S(1377, __c86, 1),
-        }),
-      ).annotate({ identifier: "ErrorTrackingAlertDestinationRequest" });
-    case 2:
-      return S.Array(__S(1409, __c88, 1));
-  }
-}
-function __c89(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7158,7 +6742,73 @@ function __c89(j: number): any {
       ).annotate({ identifier: "SymbolSetDownloadResponse" });
   }
 }
-function __c90(j: number): any {
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          filters: S.optional(__S(1329, __c83, 1)),
+          assignee: S.optional(__S(1344, __c84, 0)),
+          order_key: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/error_tracking/assignment_rules/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateErrorTrackingAssignmentRuleRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          id: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ErrorTrackingAssignmentRuleAssignee" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          filters: S.optional(S.Unknown),
+          assignee: S.optional(S.NullOr(__S(1312, __c82, 0))),
+          order_key: S.optional(S.Number),
+          disabled_data: S.optional(S.Unknown),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ErrorTrackingAssignmentRule" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          values: S.optional(__S(1328, __c83, 0)),
+        }),
+      ).annotate({ identifier: "PropertyGroupFilterValue" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          id: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ErrorTrackingAssignmentRuleAssigneeRequest" });
+  }
+}
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7176,7 +6826,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "ErrorTrackingSymbolSetsFinishUploadUpdateRequest" });
   }
 }
-function __c91(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7193,24 +6843,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "ErrorTrackingTagRulesDestroyRequest" });
   }
 }
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/error_tracking/alerts/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetErrorTrackingAlertRequest" });
-  }
-}
-function __c93(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7227,7 +6860,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingAssignmentRuleRequest" });
   }
 }
-function __c94(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7244,7 +6877,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingBypassRuleRequest" });
   }
 }
-function __c95(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7261,7 +6894,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingExternalReferenceRequest" });
   }
 }
-function __c96(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7278,7 +6911,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingFingerprintRequest" });
   }
 }
-function __c97(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7291,7 +6924,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "ErrorTrackingFingerprint" });
   }
 }
-function __c98(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7308,7 +6941,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingFingerprintsResolveRequest" });
   }
 }
-function __c99(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7328,7 +6961,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingGitProviderFileLinksResolveGithubRequest" });
   }
 }
-function __c100(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7340,73 +6973,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "GitProviderFileLinkResolveResponse" });
   }
 }
-function __c101(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(1649, __c103, 1)),
-          assignee: S.optional(__S(1664, __c104, 0)),
-          order_key: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/error_tracking/assignment_rules/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateErrorTrackingAssignmentRuleRequest" });
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          id: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "ErrorTrackingAssignmentRuleAssignee" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          filters: S.optional(S.Unknown),
-          assignee: S.optional(S.NullOr(__S(1632, __c102, 0))),
-          order_key: S.optional(S.Number),
-          disabled_data: S.optional(S.Unknown),
-          created_at: S.optional(S.String),
-          updated_at: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorTrackingAssignmentRule" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          values: S.optional(__S(1648, __c103, 0)),
-        }),
-      ).annotate({ identifier: "PropertyGroupFilterValue" });
-  }
-}
-function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          id: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "ErrorTrackingAssignmentRuleAssigneeRequest" });
-  }
-}
-function __c105(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7426,7 +6993,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingGitProviderFileLinksResolveGitlabRequest" });
   }
 }
-function __c106(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7443,7 +7010,39 @@ function __c106(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingGroupingRuleRequest" });
   }
 }
-function __c107(j: number): any {
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          filters: __S(1329, __c83, 1),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateErrorTrackingBypassRuleRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          filters: S.Unknown,
+          order_key: S.Number,
+          disabled_data: S.Unknown,
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "ErrorTrackingBypassRule" });
+  }
+}
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7461,7 +7060,7 @@ function __c107(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingIssueRequest" });
   }
 }
-function __c108(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7488,7 +7087,7 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTagRead" });
     case 3:
-      return S.Array(__S(1730, __c108, 2));
+      return S.Array(__S(1602, __c100, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7507,18 +7106,18 @@ function __c108(j: number): any {
           name: S.NullOr(S.String),
           description: S.NullOr(S.String),
           first_seen: S.NullOr(S.String),
-          assignee: S.NullOr(__S(1728, __c108, 0)),
-          external_issues: __S(512, __c32, 0),
-          cohort: S.NullOr(__S(1729, __c108, 1)),
-          tags: S.optional(__S(1731, __c108, 3)),
+          assignee: S.NullOr(__S(1600, __c100, 0)),
+          external_issues: __S(432, __c27, 0),
+          cohort: S.NullOr(__S(1601, __c100, 1)),
+          tags: S.optional(__S(1603, __c100, 3)),
           resolved_at: S.NullOr(S.String),
           resolved_until: S.NullOr(S.String),
-          latest_release: S.NullOr(__S(1732, __c108, 4)),
+          latest_release: S.NullOr(__S(1604, __c100, 4)),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueRead" });
   }
 }
-function __c109(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7535,7 +7134,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingIssuesActivityRequest" });
   }
 }
-function __c110(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7551,7 +7150,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingIssuesAllActivityRequest" });
   }
 }
-function __c111(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7573,7 +7172,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "ErrorTrackingIssueExistsResponse" });
   }
 }
-function __c112(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7590,7 +7189,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingIssuesSummaryRequest" });
   }
 }
-function __c113(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7614,16 +7213,16 @@ function __c113(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTagDefinition" });
     case 2:
-      return S.Array(__S(1809, __c113, 1));
+      return S.Array(__S(1681, __c105, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(1810, __c113, 2),
+          results: __S(1682, __c105, 2),
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTagDefinitionsResponse" });
   }
 }
-function __c114(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7646,17 +7245,17 @@ function __c114(j: number): any {
         }),
       ).annotate({ identifier: "ErrorTrackingIssueValue" });
     case 2:
-      return S.Array(__S(1825, __c114, 1));
+      return S.Array(__S(1697, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(1826, __c114, 2),
+          results: __S(1698, __c106, 2),
           refreshing: S.Boolean,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueValuesResponse" });
   }
 }
-function __c115(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7681,7 +7280,7 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "MissingSymbolsIssue" });
     case 2:
-      return S.Array(__S(1841, __c115, 1));
+      return S.Array(__S(1713, __c107, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7694,7 +7293,7 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "MissingSymbolsStackFrame" });
     case 4:
-      return S.Array(__S(1843, __c115, 3));
+      return S.Array(__S(1715, __c107, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -7703,7 +7302,7 @@ function __c115(j: number): any {
           timestamp: S.String,
           type: S.NullOr(S.String),
           value: S.NullOr(S.String),
-          frames: __S(1844, __c115, 4),
+          frames: __S(1716, __c107, 4),
         }),
       ).annotate({ identifier: "MissingSymbolsExampleException" });
     case 6:
@@ -7714,58 +7313,26 @@ function __c115(j: number): any {
           symbol_id: S.NullOr(S.String),
           http_status: S.NullOr(S.Number),
           frames: S.Number,
-          issues: __S(1842, __c115, 2),
+          issues: __S(1714, __c107, 2),
           issue_count: S.Number,
           issue_count_capped: S.Boolean,
-          example_exception: S.NullOr(__S(1845, __c115, 5)),
+          example_exception: S.NullOr(__S(1717, __c107, 5)),
         }),
       ).annotate({ identifier: "MissingSymbolsExample" });
     case 7:
-      return S.Array(__S(1846, __c115, 6));
+      return S.Array(__S(1718, __c107, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
           platform: S.String,
           lookback_hours: S.Number,
           exceptions_loaded: S.Boolean,
-          results: __S(1847, __c115, 7),
+          results: __S(1719, __c107, 7),
         }),
       ).annotate({ identifier: "MissingSymbolsExamples" });
   }
 }
-function __c116(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          filters: __S(1649, __c103, 1),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateErrorTrackingBypassRuleRequest" });
-  }
-}
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          filters: S.Unknown,
-          order_key: S.Number,
-          disabled_data: S.Unknown,
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "ErrorTrackingBypassRule" });
-  }
-}
-function __c118(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7782,7 +7349,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingReleaseRequest" });
   }
 }
-function __c119(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7799,7 +7366,54 @@ function __c119(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingReleasesHashRequest" });
   }
 }
-function __c120(j: number): any {
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_id: S.Number,
+          config: __S(1792, __c112, 0),
+          issue: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/error_tracking/external_references/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateErrorTrackingExternalReferenceRequest" });
+  }
+}
+function __c111(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.Number),
+          kind: S.optional(S.String),
+          display_name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ErrorTrackingExternalReferenceIntegrationResult" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          integration: S.optional(__S(1776, __c111, 0)),
+          external_url: S.optional(S.String),
+          external_id: S.optional(S.String),
+          title: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ErrorTrackingExternalReferenceResult" });
+  }
+}
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7816,7 +7430,7 @@ function __c120(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingSeverityRuleRequest" });
   }
 }
-function __c121(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7833,7 +7447,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingStackFrameRequest" });
   }
 }
-function __c122(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7850,7 +7464,7 @@ function __c122(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingSuppressionRuleRequest" });
   }
 }
-function __c123(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7867,7 +7481,7 @@ function __c123(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingSymbolSetRequest" });
   }
 }
-function __c124(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7879,12 +7493,12 @@ function __c124(j: number): any {
           last_used: S.optional(S.NullOr(S.String)),
           failure_reason: S.optional(S.NullOr(S.String)),
           has_uploaded_file: S.optional(S.Boolean),
-          release: S.optional(S.NullOr(__S(608, __c38, 0))),
+          release: S.optional(S.NullOr(__S(528, __c33, 0))),
         }),
       ).annotate({ identifier: "ErrorTrackingSymbolSet" });
   }
 }
-function __c125(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7901,36 +7515,7 @@ function __c125(j: number): any {
       ).annotate({ identifier: "GetErrorTrackingTagRuleRequest" });
   }
 }
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/error_tracking/alerts/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListErrorTrackingAlertsRequest" });
-    case 1:
-      return S.Array(__S(1381, __c86, 5));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: __S(2017, __c126, 1),
-        }),
-      ).annotate({ identifier: "PaginatedErrorTrackingAlertList" });
-  }
-}
-function __c127(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7947,19 +7532,19 @@ function __c127(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingAssignmentRulesRequest" });
     case 1:
-      return S.Array(__S(1633, __c102, 1));
+      return S.Array(__S(1313, __c82, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(2033, __c127, 1)),
+          results: S.optional(__S(1905, __c119, 1)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingAssignmentRuleList" });
   }
 }
-function __c128(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7974,14 +7559,14 @@ function __c128(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingBuiltInFiltersRequest" });
     case 1:
-      return S.Array(__S(2064, __c129, 0));
+      return S.Array(__S(1936, __c121, 0));
     case 2:
-      return S.suspend(() => __S(2049, __c128, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1921, __c120, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListErrorTrackingBuiltInFiltersResponse",
       });
   }
 }
-function __c129(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7996,54 +7581,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "ErrorTrackingBuiltInFilter" });
   }
 }
-function __c130(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          integration_id: S.Number,
-          config: __S(2096, __c131, 0),
-          issue: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/error_tracking/external_references/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateErrorTrackingExternalReferenceRequest" });
-  }
-}
-function __c131(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.Number),
-          kind: S.optional(S.String),
-          display_name: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorTrackingExternalReferenceIntegrationResult" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          integration: S.optional(__S(2112, __c132, 0)),
-          external_url: S.optional(S.String),
-          external_id: S.optional(S.String),
-          title: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ErrorTrackingExternalReferenceResult" });
-  }
-}
-function __c133(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8060,19 +7598,19 @@ function __c133(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingBypassRulesRequest" });
     case 1:
-      return S.Array(__S(1872, __c117, 0));
+      return S.Array(__S(1568, __c98, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(2129, __c133, 1),
+          results: __S(1953, __c122, 1),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingBypassRuleList" });
   }
 }
-function __c134(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8094,12 +7632,12 @@ function __c134(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(512, __c32, 0),
+          results: __S(432, __c27, 0),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingExternalReferenceResultList" });
   }
 }
-function __c135(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8117,19 +7655,44 @@ function __c135(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingFingerprintsRequest" });
     case 1:
-      return S.Array(__S(1552, __c97, 0));
+      return S.Array(__S(1456, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(2161, __c135, 1)),
+          results: S.optional(__S(1985, __c124, 1)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingFingerprintList" });
   }
 }
-function __c136(j: number): any {
+function __c125(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          integration_id: S.Number,
+          issue: S.String,
+          external_context: __S(2016, __c126, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/error_tracking/external_references/link_issue/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateErrorTrackingExternalReferencesLinkIssueRequest" });
+  }
+}
+function __c126(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8144,16 +7707,16 @@ function __c136(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingGroupingRulesRequest" });
     case 1:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(2209, __c138, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(2177, __c136, 1)),
+          results: S.optional(__S(2033, __c127, 1)),
         }),
       ).annotate({ identifier: "ErrorTrackingGroupingRuleListResponse" });
   }
 }
-function __c137(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8170,19 +7733,19 @@ function __c137(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingIssuesRequest" });
     case 1:
-      return S.Array(__S(1733, __c108, 5));
+      return S.Array(__S(1605, __c100, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(2193, __c137, 1),
+          results: __S(2049, __c128, 1),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingIssueReadList" });
   }
 }
-function __c138(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8200,19 +7763,19 @@ function __c138(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingRecommendationsRequest" });
     case 1:
-      return S.Array(__S(576, __c36, 0));
+      return S.Array(__S(496, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(2209, __c138, 1)),
+          results: S.optional(__S(2065, __c129, 1)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingRecommendationList" });
   }
 }
-function __c139(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8231,19 +7794,41 @@ function __c139(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingReleasesRequest" });
     case 1:
-      return S.Array(__S(608, __c38, 0));
+      return S.Array(__S(528, __c33, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(2225, __c139, 1)),
+          results: S.optional(__S(2081, __c130, 1)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingReleaseList" });
   }
 }
-function __c140(j: number): any {
+function __c131(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/error_tracking/scout_templates/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListErrorTrackingScoutTemplatesRequest" });
+    case 1:
+      return S.Array(__S(976, __c61, 0));
+    case 2:
+      return S.suspend(() => __S(2097, __c131, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListErrorTrackingScoutTemplatesResponse",
+      });
+  }
+}
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8258,16 +7843,16 @@ function __c140(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingSeverityRulesRequest" });
     case 1:
-      return S.Array(__S(688, __c43, 0));
+      return S.Array(__S(608, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(2241, __c140, 1),
+          results: __S(2113, __c132, 1),
         }),
       ).annotate({ identifier: "ErrorTrackingSeverityRuleListResponse" });
   }
 }
-function __c141(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8283,7 +7868,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "ListErrorTrackingSpikeDetectionConfigRequest" });
   }
 }
-function __c142(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8315,45 +7900,26 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          issue: S.optional(__S(2273, __c142, 1)),
+          issue: S.optional(__S(2145, __c134, 1)),
           detected_at: S.optional(S.String),
           computed_baseline: S.optional(S.Number),
           current_bucket_value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ErrorTrackingSpikeEvent" });
     case 3:
-      return S.Array(__S(2274, __c142, 2));
+      return S.Array(__S(2146, __c134, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(2275, __c142, 3)),
+          results: S.optional(__S(2147, __c134, 3)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingSpikeEventList" });
   }
 }
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          integration_id: S.Number,
-          issue: S.String,
-          external_context: __S(1392, __c87, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/error_tracking/external_references/link_issue/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateErrorTrackingExternalReferencesLinkIssueRequest" });
-  }
-}
-function __c144(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8375,12 +7941,12 @@ function __c144(j: number): any {
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(1200, __c75, 0)),
+          results: S.optional(__S(1136, __c71, 0)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingStackFrameList" });
   }
 }
-function __c145(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8397,19 +7963,70 @@ function __c145(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingSuppressionRulesRequest" });
     case 1:
-      return S.Array(__S(720, __c45, 0));
+      return S.Array(__S(640, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(2321, __c145, 1)),
+          results: S.optional(__S(2177, __c136, 1)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingSuppressionRuleList" });
   }
 }
-function __c146(j: number): any {
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          id: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ErrorTrackingGroupingRuleAssigneeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          filters: S.optional(__S(1329, __c83, 1)),
+          assignee: S.optional(S.NullOr(__S(2192, __c137, 0))),
+          description: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/error_tracking/grouping_rules/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateErrorTrackingGroupingRuleRequest" });
+  }
+}
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          id: S.optional(S.Unknown),
+        }),
+      ).annotate({ identifier: "ErrorTrackingGroupingRuleAssignee" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          filters: S.optional(S.Unknown),
+          assignee: S.optional(S.NullOr(__S(2208, __c138, 0))),
+          description: S.optional(S.NullOr(S.String)),
+          issue: S.optional(S.NullOr(__S(1792, __c112, 0))),
+          order_key: S.optional(S.Number),
+          disabled_data: S.optional(S.Unknown),
+          created_at: S.optional(S.String),
+          updated_at: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ErrorTrackingGroupingRule" });
+  }
+}
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8430,19 +8047,19 @@ function __c146(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingSymbolSetsRequest" });
     case 1:
-      return S.Array(__S(1984, __c124, 0));
+      return S.Array(__S(1872, __c117, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(2337, __c146, 1)),
+          results: S.optional(__S(2225, __c139, 1)),
         }),
       ).annotate({ identifier: "PaginatedErrorTrackingSymbolSetList" });
   }
 }
-function __c147(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8457,71 +8074,25 @@ function __c147(j: number): any {
         ),
       ).annotate({ identifier: "ListErrorTrackingTagRulesRequest" });
     case 1:
-      return S.Array(__S(752, __c47, 0));
+      return S.Array(__S(672, __c42, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(2353, __c147, 1),
+          results: __S(2241, __c140, 1),
           decision_model_rule_availability: S.String,
         }),
       ).annotate({ identifier: "ErrorTrackingIssueTagRuleListResponse" });
   }
 }
-function __c148(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          name: S.String,
-          triggers: __S(1360, __c85, 0),
-          filters: S.optional(__S(1408, __c88, 0)),
-          throttle_seconds: S.optional(S.Number),
-          destinations: __S(1410, __c88, 2),
-          enabled: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "PUT",
-            uri: "/api/projects/{project_id}/error_tracking/alerts/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingAlertRequest" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          triggers: S.optional(__S(1360, __c85, 0)),
-          filters: S.optional(__S(1408, __c88, 0)),
-          throttle_seconds: S.optional(S.Number),
-          destinations: S.optional(__S(1410, __c88, 2)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/api/projects/{project_id}/error_tracking/alerts/{id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateErrorTrackingAlertsPartialRequest" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          filters: S.optional(S.NullOr(__S(1649, __c103, 1))),
-          assignee: S.optional(S.NullOr(__S(1664, __c104, 0))),
+          filters: S.optional(S.NullOr(__S(1329, __c83, 1))),
+          assignee: S.optional(S.NullOr(__S(1344, __c84, 0))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -8532,15 +8103,15 @@ function __c150(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingAssignmentRuleRequest" });
   }
 }
-function __c151(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          filters: S.optional(S.NullOr(__S(1649, __c103, 1))),
-          assignee: S.optional(S.NullOr(__S(1664, __c104, 0))),
+          filters: S.optional(S.NullOr(__S(1329, __c83, 1))),
+          assignee: S.optional(S.NullOr(__S(1344, __c84, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -8551,13 +8122,13 @@ function __c151(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingAssignmentRulesPartialRequest" });
   }
 }
-function __c152(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          orders: S.optional(__S(2448, __c153, 0)),
+          orders: S.optional(__S(2304, __c144, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -8568,13 +8139,13 @@ function __c152(j: number): any {
       ).annotate({ identifier: "UpdateErrorTrackingAssignmentRulesReorderPartialRequest" });
   }
 }
-function __c153(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
   }
 }
-function __c154(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8590,6 +8161,77 @@ function __c154(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateErrorTrackingBuiltInFiltersPartialRequest" });
+  }
+}
+function __c146(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          filters: S.optional(__S(1329, __c83, 1)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingBypassRuleRequest" });
+  }
+}
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          filters: S.optional(__S(1329, __c83, 1)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingBypassRulesPartialRequest" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          orders: S.optional(__S(2304, __c144, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/api/projects/{project_id}/error_tracking/bypass_rules/reorder/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingBypassRulesReorderPartialRequest" });
+  }
+}
+function __c149(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          filters: S.optional(S.NullOr(__S(1329, __c83, 1))),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/error_tracking/grouping_rules/{id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateErrorTrackingGroupingRuleRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

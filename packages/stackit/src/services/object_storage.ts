@@ -146,7 +146,7 @@ export interface CreateAccessKeyResponse {
   /** Project ID */
   project: string;
   /** Secret access key */
-  secretAccessKey: string | Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 export interface CreateBucketRequest {
   /** STACKIT project ID */

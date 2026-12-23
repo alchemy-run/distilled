@@ -61,7 +61,7 @@ export interface GenerateOfferAccessTokenResponse {
   /** The access token creation status. */
   status?: string | undefined;
   /** The access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** The Location header contains the URL where the status of the long running operation can be checked. */
   location?: string | undefined;
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
@@ -255,7 +255,7 @@ export interface DiskAccessToken {
   /** The access token creation status. */
   status?: string | undefined;
   /** The access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface GetPublisherRequest {
   /** The fully qualified Azure Resource manager identifier of the resource. */

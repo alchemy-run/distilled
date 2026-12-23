@@ -107,7 +107,7 @@ export class XrpcNotFound
 
 export interface AckPushNotificationsItem {
   id: number;
-  leaseToken: string | Redacted.Redacted<string>;
+  leaseToken: Redacted.Redacted<string>;
 }
 export type AckPushNotificationsRequestItemsList = Array<AckPushNotificationsItem>;
 export interface AckPushNotificationsRequest {
@@ -266,7 +266,7 @@ export interface StandingRef {
 export type ClaimPushNotificationsItemTarget = ReportRef | SubjectRef | StandingRef;
 export interface ClaimPushNotificationsItem {
   id: number;
-  leaseToken: string | Redacted.Redacted<string>;
+  leaseToken: Redacted.Redacted<string>;
   recipientDid: string;
   reason: string;
   category: string;

@@ -117,20 +117,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreview/errors",
-      "before": "traits",
-      "value": [
-        {
-          "target": "com.cloudflare.workers#PreviewNotFound"
-        },
-        {
-          "target": "com.cloudflare.workers#WorkerNotFound"
-        }
-      ]
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workers#DeletePreview/errors",
+      "path": "/shapes/com.cloudflare.workers#EditPreview/errors",
       "before": "traits",
       "value": [
         {
@@ -191,23 +178,23 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreviewRequest/members/name/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.workers#EditPreviewRequest/members/name/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreviewRequest/members/logpush/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.workers#EditPreviewRequest/members/logpush/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreviewRequest/members/observability/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.workers#EditPreviewRequest/members/observability/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreviewRequest/members/tags/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.workers#EditPreviewRequest/members/tags/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreviewRequest/members/tail_consumers/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.workers#EditPreviewRequest/members/tail_consumers/traits/smithy.api#required"
     },
     {
       "op": "add",
@@ -233,7 +220,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreviewResponse/members/worker_name",
+      "path": "/shapes/com.cloudflare.workers#EditPreviewResponse/members/worker_name",
       "value": {
         "target": "smithy.api#String",
         "traits": {
@@ -244,7 +231,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workers#UpdatePreviewForAccountResponse/members/worker_name",
+      "path": "/shapes/com.cloudflare.workers#UpdatePreviewResponse/members/worker_name",
       "value": {
         "target": "smithy.api#String",
         "traits": {

@@ -2,16 +2,6 @@
   "description": "Align addressing#LoaDocumentsCreate with distilled cloudflare/addressing createLoaDocument",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#CreateLoaDocument/input/target",
-      "value": "com.cloudflare.addressing#CreateLoaDocumentRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#CreateLoaDocument/output/target",
-      "value": "com.cloudflare.addressing#CreateLoaDocumentResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.addressing#CreateLoaDocument/errors",
       "value": [

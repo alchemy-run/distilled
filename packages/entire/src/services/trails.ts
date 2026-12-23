@@ -289,6 +289,11 @@ export interface TrailDetailResponseActionsSetAutoMerge {
   reason: string | null;
   state: TrailDetailResponseActionsSetAutoMergeState;
 }
+export type TrailDetailResponseActionsWithdrawApprovalState = "enabled" | "blocked" | "unavailable";
+export interface TrailDetailResponseActionsWithdrawApproval {
+  reason: string | null;
+  state: TrailDetailResponseActionsWithdrawApprovalState;
+}
 export interface TrailDetailResponseActions {
   approve: TrailActionAvailability;
   create_ci_pr: TrailActionAvailability;
@@ -299,6 +304,7 @@ export interface TrailDetailResponseActions {
   restore_branch: TrailActionAvailability;
   set_auto_merge: TrailDetailResponseActionsSetAutoMerge;
   update_branch: TrailActionAvailability;
+  withdraw_approval: TrailDetailResponseActionsWithdrawApproval;
 }
 export interface TrailAgentRefJSONPreset {
   /** Preset id (GET /agents/presets). */
@@ -313,10 +319,11 @@ export interface TrailAgentRefJSON {
   name: string;
   preset: TrailAgentRefJSONPreset;
 }
-/** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+/** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
 export type TrailAgentHistoryEntryJSONFieldsMap = { [key: string]: unknown | undefined };
 /** reading = a succeeded run that produced a signal value; canceled = a canceled run preserved on the chart. */
 export type TrailAgentHistoryEntryJSONKind = "reading" | "canceled";
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentHistoryEntryJSONSizeValue = "small" | "medium" | "large";
 export interface TrailAgentHistoryEntryJSONVerdicts {
   /** Verdicts a person's decision overrode (already_closed, reopened_by_person); not counted above. */
@@ -327,7 +334,7 @@ export interface TrailAgentHistoryEntryJSONVerdicts {
 }
 export interface TrailAgentHistoryEntryJSON {
   boolean_value: boolean | null;
-  /** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+  /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
   fields?: TrailAgentHistoryEntryJSONFieldsMap | undefined;
   /** The head it reviewed. */
   head_sha: string | null;
@@ -335,12 +342,15 @@ export interface TrailAgentHistoryEntryJSON {
   kind?: TrailAgentHistoryEntryJSONKind | undefined;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
+  /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentHistoryEntryJSONSizeValue | null;
-  /** The review as a whole; null for a result from before summaries. */
+  /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
   updated_at: string;
   verdicts: TrailAgentHistoryEntryJSONVerdicts;
@@ -348,7 +358,7 @@ export interface TrailAgentHistoryEntryJSON {
 /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
 export type TrailAgentJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
 export interface TrailAgentJSONLatestRunError {
-  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance) or failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected); null otherwise. */
+  /** Set when the run was refused for billing (billing_trial_ended, billing_credit_exhausted, billing_over_limit, billing_blocked, billing_not_enrolled or billing_no_paid_balance), failed on the repository's own model key (llm_key_quota_exhausted or llm_key_rejected), hit the free plan's per-run cost cap (free_run_cap), never started because Core's runner admission stayed unavailable (admission_unavailable), or failed in a hosted workflow review session (workflow_review_workspace_failed, workflow_review_workspace_expired, workflow_review_turn_failed, workflow_review_not_published or workflow_review_failed); failed or timed-out write runs also carry an execution code such as sandbox_prepare_failed, sandbox_unavailable, timeout, harness_crashed, model_unavailable, write_result_unavailable or platform_error. This is an open vocabulary; older runs may have null codes. */
   code: string | null;
   message: string;
 }
@@ -367,24 +377,28 @@ export interface TrailAgentJSONLatestRun {
   id: string;
   status: TrailAgentJSONLatestRunStatus;
 }
-/** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+/** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
 export type TrailAgentJSONReadingFieldsMap = { [key: string]: unknown | undefined };
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
 export type TrailAgentJSONReadingSizeValue = "small" | "medium" | "large";
 export type TrailAgentJSONReadingVerdicts = TrailAgentHistoryEntryJSONVerdicts;
 export interface TrailAgentJSONReading {
   boolean_value: boolean | null;
-  /** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
+  /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
   fields?: TrailAgentJSONReadingFieldsMap | undefined;
   /** The head it reviewed. */
   head_sha: string | null;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
+  /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
   size_value: TrailAgentJSONReadingSizeValue | null;
-  /** The review as a whole; null for a result from before summaries. */
+  /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
   updated_at: string;
   verdicts: TrailAgentHistoryEntryJSONVerdicts;
@@ -679,158 +693,162 @@ export interface TrailRunnerItemJSON {
   state: string;
 }
 export type TrailDetailResponseRunnersList = Array<TrailRunnerItemJSON>;
-/** The least value that holds: a level's name for a levels field, a number for percent and number. */
-export type WorkflowAfterFieldAtLeast = string | number;
+export type ChangeWorkflowClassifierJSONAnswer = boolean | string;
+/** Classifier type (boolean or level). Read a level classifier's ordered levels from GET /{host}/{project}/workflows/{id}. */
+export type ChangeWorkflowClassifierJSONType = "boolean" | "level";
+export interface ChangeWorkflowClassifierJSON {
+  /** As an if writes it: true or false for boolean, the level's name for level. Null until asked, or when unanswered. */
+  answer: ChangeWorkflowClassifierJSONAnswer | null;
+  /** The decision model that answers, as the workflow's file names it. */
+  model: string;
+  name: string;
+  /** The model's probability, from 0 to 1: of yes for boolean (true when at or above threshold), of the level for level. Null with answer. */
+  probability: number | null;
+  /** boolean only: the probability of yes at or above which the answer is true, as the file sets it. Null for level. */
+  threshold: number | null;
+  /** Classifier type (boolean or level). Read a level classifier's ordered levels from GET /{host}/{project}/workflows/{id}. */
+  type: ChangeWorkflowClassifierJSONType;
+}
+/** Each classifier with its answer at the Change's head, in file order. */
+export type ChangeWorkflowJSONClassifiersList = Array<ChangeWorkflowClassifierJSON>;
+export type WorkflowSkippedJSONReason = "invalid" | "disabled" | "base" | "head" | "paths";
+export interface WorkflowSkippedJSON {
+  /** One sentence, as in: This Change touches none of src/**. */
+  message: string;
+  reason: WorkflowSkippedJSONReason;
+}
+/** all: every entry must hold. any: one must. */
+export type WorkflowAfterMatch = "all" | "any";
 export interface WorkflowAfterField {
-  /** The least value that holds: a level's name for a levels field, a number for percent and number. */
-  at_least?: WorkflowAfterFieldAtLeast | undefined;
-  /** The most value that holds, for percent and number. */
-  at_most?: number | undefined;
+  /** A level field's least level that holds. */
+  at_least?: string | undefined;
   /** The output field's name. */
   field: string;
   /** A boolean field's expected value. */
   is?: boolean | undefined;
 }
-/** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
-export type WorkflowAfterAgentFieldsList = Array<WorkflowAfterField>;
-/** finished: it finished, whatever the outcome. clean: it finished without findings. findings: it finished with findings. errored: it failed or timed out. Absent when fields is set. */
-export type WorkflowAfterAgentOutcome = "finished" | "clean" | "findings" | "errored";
-export interface WorkflowAfterAgent {
-  /** The other agent's name in the workflow. */
-  agent: string;
-  /** Tests on its output fields, every one of which must hold; a test on an agent that errored or was skipped does not. Absent when outcome is set. */
-  fields?: WorkflowAfterAgentFieldsList | null | undefined;
-  /** finished: it finished, whatever the outcome. clean: it finished without findings. findings: it finished with findings. errored: it failed or timed out. Absent when fields is set. */
-  outcome?: WorkflowAfterAgentOutcome | undefined;
+/** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
+export type WorkflowAfterStepFieldsList = Array<WorkflowAfterField>;
+/** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
+export type WorkflowAfterStepOutcome = "clean" | "findings";
+export interface WorkflowAfterStep {
+  /** Tests on its output fields, every one of which must hold; a test on a step that errored or was skipped does not. Absent when outcome is set or when waiting for any settled outcome (after: all). */
+  fields?: WorkflowAfterStepFieldsList | null | undefined;
+  /** clean: its run filed no findings itself. findings: its run filed findings itself. Absent when fields is set or when waiting for any settled outcome (after: all). */
+  outcome?: WorkflowAfterStepOutcome | undefined;
+  /** The other step's name in the workflow. */
+  step: string;
 }
-/** In the order written. */
-export type WorkflowAfterAgentsList = Array<WorkflowAfterAgent>;
-/** all: every entry must hold. any: one must. */
-export type WorkflowAfterMatch = "all" | "any";
+/** In the order written, or in file order for after: all. */
+export type WorkflowAfterStepsList = Array<WorkflowAfterStep>;
 export interface WorkflowAfter {
-  /** In the order written. */
-  agents: WorkflowAfterAgentsList | null;
   /** all: every entry must hold. any: one must. */
   match: WorkflowAfterMatch;
+  /** In the order written, or in file order for after: all. */
+  steps: WorkflowAfterStepsList | null;
 }
 /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
-export type ChangeWorkflowAgentJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
-export type ChangeWorkflowAgentJSONLatestRunError = TrailAgentJSONLatestRunError;
-export type ChangeWorkflowAgentJSONLatestRunStatus =
+export type ChangeWorkflowStepJSONHistoryList = Array<TrailAgentHistoryEntryJSON>;
+export type TrailAgentRunJSONError = TrailAgentJSONLatestRunError;
+export type TrailAgentRunJSONStatus =
   | "queued"
   | "running"
   | "succeeded"
   | "failed"
   | "timed_out"
   | "canceled";
-export interface ChangeWorkflowAgentJSONLatestRun {
+export interface TrailAgentRunJSON {
   created_at: string;
   error: TrailAgentJSONLatestRunError;
   head_sha: string | null;
   /** The run (GET .../runs/{id}). */
   id: string;
-  status: ChangeWorkflowAgentJSONLatestRunStatus;
+  status: TrailAgentRunJSONStatus;
 }
 /** level only: the levels, lowest first. */
 export type WorkflowOutputFieldLevelsList = Array<string>;
-/** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
-export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better" | "neutral";
-/** level: one of levels. text_list: a list of texts, written [text] in the file. */
-export type WorkflowOutputFieldType =
-  | "boolean"
-  | "percent"
-  | "number"
-  | "level"
-  | "text"
-  | "text_list";
+/** Only on the score, the one field the Change shows as the step's reading: which values are good. */
+export type WorkflowOutputFieldPolarity = "higher_is_better" | "lower_is_better";
+/** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
+export type WorkflowOutputFieldType = "boolean" | "level" | "text";
 export interface WorkflowOutputField {
-  /** eval only: the name a Change shows for the reading; absent when the file sets none. */
-  label?: string | undefined;
+  /** What the field means, as the file writes it; the model is given it. */
+  description: string;
   /** level only: the levels, lowest first. */
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
-  /** The field's name; eval is the reading a Change shows. */
+  /** Unique field name in the agent's declared output. */
   name: string;
-  /** eval only, and always on it: which readings are good, as a run's signal says it; neutral when the file sets none. */
+  /** Only on the score, the one field the Change shows as the step's reading: which values are good. */
   polarity?: WorkflowOutputFieldPolarity | undefined;
-  /** level: one of levels. text_list: a list of texts, written [text] in the file. */
+  /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
   type: WorkflowOutputFieldType;
 }
-/** The fields each run reports, as GET .../workflows/{id} serves them; the one named eval is the reading the agent's runs show. */
-export type ChangeWorkflowAgentJSONOutputList = Array<WorkflowOutputField>;
-/** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
-export type ChangeWorkflowAgentJSONReadingFieldsMap = { [key: string]: unknown | undefined };
-export type ChangeWorkflowAgentJSONReadingSizeValue = "small" | "medium" | "large";
-export type ChangeWorkflowAgentJSONReadingVerdicts = TrailAgentHistoryEntryJSONVerdicts;
-export interface ChangeWorkflowAgentJSONReading {
+/** The fields each run reports, as GET .../workflows/{id} serves them; the one with polarity is the score, the reading the step's runs show. */
+export type ChangeWorkflowStepJSONOutputList = Array<WorkflowOutputField>;
+/** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
+export type TrailAgentReadingJSONFieldsMap = { [key: string]: unknown | undefined };
+/** Value for legacy or dashboard size signals. Always null for workflow steps. */
+export type TrailAgentReadingJSONSizeValue = "small" | "medium" | "large";
+export type TrailAgentReadingJSONVerdicts = TrailAgentHistoryEntryJSONVerdicts;
+export interface TrailAgentReadingJSON {
   boolean_value: boolean | null;
-  /** A workflow agent's other output fields, by name, as the run reported them; absent when it declares none. */
-  fields?: ChangeWorkflowAgentJSONReadingFieldsMap | undefined;
+  /** A workflow agent's output fields, by name, as the run reported them, a text as {text, truncated}; absent when it declares none. */
+  fields?: TrailAgentReadingJSONFieldsMap | undefined;
   /** The head it reviewed. */
   head_sha: string | null;
   /** Set for value_type level: one of the signal's levels. */
   level_value: string | null;
+  /** Value for legacy or dashboard percent signals. Always null for workflow steps. */
   percent_value: number | null;
+  /** Why the signal has its value; null for a workflow agent that declares no score, whose values are null too. */
   rationale: string | null;
   /** The run that produced it. */
   run_id: string;
-  size_value: ChangeWorkflowAgentJSONReadingSizeValue | null;
-  /** The review as a whole; null for a result from before summaries. */
+  /** Value for legacy or dashboard size signals. Always null for workflow steps. */
+  size_value: TrailAgentReadingJSONSizeValue | null;
+  /** The review as a whole; null for a result from before summaries, and for a workflow agent's run, which reports none. */
   summary: string | null;
   updated_at: string;
   verdicts: TrailAgentHistoryEntryJSONVerdicts;
 }
-export type ChangeWorkflowAgentJSONSkippedReason = "condition" | "paths" | "author_unknown";
-export interface ChangeWorkflowAgentJSONSkipped {
+/** What did not hold; the step is not required at this head: if, an entry of its if (a classifier's answer); after, an entry of its after (how a step it names ended, or what it reported); paths, none of its own paths changed; change_closed, the Change is merged or closed. */
+export type StepSkippedJSONReason = "if" | "after" | "paths" | "change_closed";
+export interface StepSkippedJSON {
   /** One sentence naming what did not hold, as in: risky was no. */
   message: string;
-  reason: ChangeWorkflowAgentJSONSkippedReason;
+  /** What did not hold; the step is not required at this head: if, an entry of its if (a classifier's answer); after, an entry of its after (how a step it names ended, or what it reported); paths, none of its own paths changed; change_closed, the Change is merged or closed. */
+  reason: StepSkippedJSONReason;
 }
-/** Set while it waits: ready, it runs once the Change is ready for review; not_ready, it runs only before; push, it runs on the next push (or run it now); agents, its after names agents that have not finished at the Change's head. */
-export type ChangeWorkflowAgentJSONWaitingFor = "ready" | "not_ready" | "push" | "agents";
-export interface ChangeWorkflowAgentJSON {
-  /** The agents it runs after and how they must end, as GET .../workflows/{id} serves it; null when it has none. */
+/** Where it stands at the Change's head: pending, the head is not processed yet and nothing is decided; starting, it will run and has no run yet; ran, it has a run at this head, and latest_run.status says how it is going or how it ended; skipped, it will not run at this head; waiting, it waits for what waiting_for names. */
+export type ChangeWorkflowStepJSONState = "pending" | "starting" | "ran" | "skipped" | "waiting";
+/** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; steps, its after names steps that have not finished at the Change's head; manual_start, neither the Change nor its Trail was created by someone with an Entire account to run it as, so it does not start on its own: it is still required, and a member starts it or re-runs the review. Null otherwise. */
+export type ChangeWorkflowStepJSONWaitingFor = "ready" | "not_ready" | "steps" | "manual_start";
+export interface ChangeWorkflowStepJSON {
+  /** The steps it runs after and how they must end, as GET .../workflows/{id} serves it; null when it has none. */
   after: WorkflowAfter | null;
   /** At most six entries, newest first. By default, finished readings of the current value type. With agent_history=runs, includes preserved canceled runs and a kind discriminator on every entry. */
-  history: ChangeWorkflowAgentJSONHistoryList | null;
-  /** The agent (ULID), as runs and findings name it. */
+  history: ChangeWorkflowStepJSONHistoryList | null;
+  /** The step (ULID), as runs and findings name it. */
   id: string;
-  latest_run: ChangeWorkflowAgentJSONLatestRun;
+  /** The agent's latest run on the Change, finished or not; null while it waits for its first. */
+  latest_run: TrailAgentRunJSON | null;
   name: string;
-  /** The fields each run reports, as GET .../workflows/{id} serves them; the one named eval is the reading the agent's runs show. */
-  output: ChangeWorkflowAgentJSONOutputList | null;
-  reading: ChangeWorkflowAgentJSONReading;
-  skipped: ChangeWorkflowAgentJSONSkipped;
+  /** The fields each run reports, as GET .../workflows/{id} serves them; the one with polarity is the score, the reading the step's runs show. */
+  output: ChangeWorkflowStepJSONOutputList | null;
+  /** The latest finished reading of the signal's current value type; null until one exists. */
+  reading: TrailAgentReadingJSON | null;
+  /** Why it will not run at the Change's head, with state skipped; null otherwise, and when its workflow was skipped, whose skipped says why. */
+  skipped: StepSkippedJSON | null;
+  /** Where it stands at the Change's head: pending, the head is not processed yet and nothing is decided; starting, it will run and has no run yet; ran, it has a run at this head, and latest_run.status says how it is going or how it ended; skipped, it will not run at this head; waiting, it waits for what waiting_for names. */
+  state: ChangeWorkflowStepJSONState;
   /** The reading minus the one before it (percent points, or steps of small/medium/large, false/true); null without two. Canceled entries do not contribute. */
   trend_delta: number | null;
-  /** Set while it waits: ready, it runs once the Change is ready for review; not_ready, it runs only before; push, it runs on the next push (or run it now); agents, its after names agents that have not finished at the Change's head. */
-  waiting_for: ChangeWorkflowAgentJSONWaitingFor | null;
+  /** What it waits for, with state waiting: ready, it runs once the Change is ready for review; not_ready, it runs only before; steps, its after names steps that have not finished at the Change's head; manual_start, neither the Change nor its Trail was created by someone with an Entire account to run it as, so it does not start on its own: it is still required, and a member starts it or re-runs the review. Null otherwise. */
+  waiting_for: ChangeWorkflowStepJSONWaitingFor | null;
 }
-/** The workflow's agents in file order, each with its state and runs on the Change. An agent's latest_run is its latest at the Change's head: null when it has none there. */
-export type ChangeWorkflowJSONAgentsList = Array<ChangeWorkflowAgentJSON>;
-export type ChangeWorkflowClassifierJSONKind = "yes_no" | "one_of" | "level";
-export interface ChangeWorkflowClassifierJSON {
-  /** As an if writes it: true or false for yes_no, the option for one_of, the level's name for level. Null until asked, or when unanswered. */
-  answer: unknown;
-  kind: ChangeWorkflowClassifierJSONKind;
-  /** The decision model that answers, as the workflow's file names it. */
-  model: string;
-  name: string;
-  /** The model's probability, from 0 to 1: of yes for yes_no (true when at or above threshold), of the answer otherwise. Null with answer. */
-  probability: number | null;
-  /** yes_no only: the probability of yes at or above which the answer is yes, as the file sets it. Null for one_of and level. */
-  threshold: number | null;
-}
-/** Each classifier with its answer at the Change's head, in file order. */
-export type ChangeWorkflowJSONClassifiersList = Array<ChangeWorkflowClassifierJSON>;
-export type ChangeWorkflowJSONSkippedReason = "invalid" | "disabled" | "base" | "head" | "paths";
-export interface ChangeWorkflowJSONSkipped {
-  /** One sentence, as in: This Change touches none of src/**. */
-  message: string;
-  reason: ChangeWorkflowJSONSkippedReason;
-}
+/** The workflow's steps in file order, each with its state and runs on the Change. A step's latest_run is its latest at the Change's head: null when it has none there. */
+export type ChangeWorkflowJSONStepsList = Array<ChangeWorkflowStepJSON>;
 export interface ChangeWorkflowJSON {
-  /** The workflow's agents in file order, each with its state and runs on the Change. An agent's latest_run is its latest at the Change's head: null when it has none there. */
-  agents: ChangeWorkflowJSONAgentsList | null;
   /** Why the classifiers could not be answered at the head, for a person; every entry of an if then counted as true. Null when they were answered or not asked. */
   classifier_error: string | null;
   /** Each classifier with its answer at the Change's head, in file order. */
@@ -838,9 +856,12 @@ export interface ChangeWorkflowJSON {
   /** The workflow (GET .../workflows/{id}). */
   id: string;
   name: string;
-  skipped: ChangeWorkflowJSONSkipped;
+  /** Why the workflow was not considered for this Change; null when it was. A skipped workflow asks no classifiers, has no step skips and blocks nothing. */
+  skipped: WorkflowSkippedJSON | null;
+  /** The workflow's steps in file order, each with its state and runs on the Change. A step's latest_run is its latest at the Change's head: null when it has none there. */
+  steps: ChangeWorkflowJSONStepsList | null;
 }
-/** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its agents in file order, each with its state and runs. */
+/** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its steps in file order, each with its state and runs. */
 export type TrailDetailResponseWorkflowsList = Array<ChangeWorkflowJSON>;
 export interface TrailDetailResponse {
   /** A URL to the JSON Schema for this object. */
@@ -888,7 +909,7 @@ export interface TrailDetailResponse {
   updated_at: string;
   /** Web app page for this code work; absent when this deployment has no frontend origin */
   url?: string | undefined;
-  /** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its agents in file order, each with its state and runs. */
+  /** The repository's workflows: whether each one was considered for this Change or why not, classifier answers at its head and its steps in file order, each with its state and runs. */
   workflows: TrailDetailResponseWorkflowsList | null;
 }
 export interface GetChangeStackRequest {
@@ -1361,7 +1382,7 @@ export const createTrailCIPrBySlug: API.OperationMethod<
 }));
 
 export type DeleteChangeBranchError = EntireOpError;
-/** Delete a merged native Change's branch at its saved head Answers 204 once the branch is gone, including a branch that was already gone. Open and draft Trails based on the branch are first moved to the base the Trail was merged into, as the caller. A kept branch answers 409 with `code` set to why: branch_moved, branch_protected, default_branch, stacked (a Trail based on it could not be moved) or base; a branch name another Trail has taken answers 409 with `code` branch_claimed, and a merge still finishing 409 with merge_in_progress. A storage refusal or outage carries the same `code` as the other branch routes (unauthenticated, permission_denied, rate_limited, service_unavailable or provider_error). A branch state that could not be read and a move of a Trail based on it that failed carry `code` failed. */
+/** Delete a merged native Change's branch at its saved head Answers 204 once the branch is gone, including a branch that was already gone. Open and draft Trails based on the branch are first moved to the base the Trail was merged into, as the caller. A kept branch answers 409 with `code` set to why: branch_moved, branch_protected, default_branch, stacked (a Trail based on it could not be moved) or base; a branch name another Trail has taken answers 409 with `code` branch_claimed, and a merge still finishing 409 with merge_in_progress. A storage refusal or outage carries the same `code` as the other branch routes (unauthenticated, permission_denied, upstream_permission_refused, rate_limited, service_unavailable or provider_error). A branch state that could not be read and a move of a Trail based on it that failed carry `code` failed. */
 export const deleteChangeBranch: API.OperationMethod<
   DeleteChangeBranchRequest,
   DeleteChangeBranchResponse,
@@ -1561,7 +1582,7 @@ export const updateChange: API.OperationMethod<
 }));
 
 export type UpdateChangeBranchError = EntireOpError;
-/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `branch_conflict` (resolve manually), `branch_moved` or `upstream_refused`. 422: `branch_not_found`, `head_unresolved`, `merge_not_mergeable`, `invalid_request`, `no_linked_branch` or `trail_not_open`. 403: `merge_forbidden`. 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `service_unavailable` (Entire's own services) or `repo_not_synced`. 502: `provider_error` or `comparison_unavailable`. */
+/** Update a Change branch from its base Updates a Trail branch by merging its base branch into it. Native repositories need write access and an open Trail, and merge in repository storage with both tips fenced at their resolved SHAs. GitHub-backed repositories need only read access because the merge runs on GitHub as the caller; the new head arrives through the mirror sync. Content conflicts leave the branch unchanged and must be resolved manually. Failures carry a stable `code` and a sentence for people; a 4xx adds `detail` with the reason when there is one. 409: `branch_conflict` (resolve manually), `branch_moved` or `upstream_refused`. 422: `branch_not_found`, `head_unresolved`, `merge_not_mergeable`, `invalid_request`, `no_linked_branch` or `trail_not_open`. 403: `merge_forbidden` or `upstream_permission_refused` (the upstream repository refused the push). 401: `reconnect_required`, `credential_unavailable` or `unauthenticated`. 429: `rate_limited`, Entire limiting the caller; honour `Retry-After`. 503: `provider_rate_limited`, the code host limiting Entire (`Retry-After` is when its limit resets), `service_unavailable` (Entire's own services) or `repo_not_synced`. 502: `provider_error` or `comparison_unavailable`. */
 export const updateChangeBranch: API.OperationMethod<
   UpdateChangeBranchRequest,
   TrailUpdateBranchResponse,
@@ -2200,6 +2221,7 @@ function __c23(j: number): any {
           restore_branch: __S(736, __c23, 0),
           set_auto_merge: __S(736, __c23, 0),
           update_branch: __S(736, __c23, 0),
+          withdraw_approval: __S(736, __c23, 0),
         }),
       ).annotate({ identifier: "TrailDetailResponseActions" });
     case 2:
@@ -2508,89 +2530,89 @@ function __c24(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          at_least: S.optional(S.Unknown),
-          at_most: S.optional(S.Number),
-          field: S.String,
-          is: S.optional(S.Boolean),
+          answer: S.NullOr(S.Unknown),
+          model: S.String,
+          name: S.String,
+          probability: S.NullOr(S.Number),
+          threshold: S.NullOr(S.Number),
+          type: S.String,
         }),
-      ).annotate({ identifier: "WorkflowAfterField" });
+      ).annotate({ identifier: "ChangeWorkflowClassifierJSON" });
     case 4:
       return S.Array(__S(771, __c24, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          agent: S.String,
-          fields: S.optional(S.NullOr(__S(772, __c24, 4))),
-          outcome: S.optional(S.String),
+          message: S.String,
+          reason: S.String,
         }),
-      ).annotate({ identifier: "WorkflowAfterAgent" });
+      ).annotate({ identifier: "WorkflowSkippedJSON" });
     case 6:
-      return S.Array(__S(773, __c24, 5));
-    case 7:
       return S.suspend(() =>
         S.Struct({
-          agents: S.NullOr(__S(774, __c24, 6)),
-          match: S.String,
+          at_least: S.optional(S.String),
+          field: S.String,
+          is: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "WorkflowAfter" });
+      ).annotate({ identifier: "WorkflowAfterField" });
+    case 7:
+      return S.Array(__S(774, __c24, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          label: S.optional(S.String),
+          fields: S.optional(S.NullOr(__S(775, __c24, 7))),
+          outcome: S.optional(S.String),
+          step: S.String,
+        }),
+      ).annotate({ identifier: "WorkflowAfterStep" });
+    case 9:
+      return S.Array(__S(776, __c24, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          match: S.String,
+          steps: S.NullOr(__S(777, __c24, 9)),
+        }),
+      ).annotate({ identifier: "WorkflowAfter" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
           levels: S.optional(S.NullOr(__S(800, __c25, 0))),
           name: S.String,
           polarity: S.optional(S.String),
           type: S.String,
         }),
       ).annotate({ identifier: "WorkflowOutputField" });
-    case 9:
-      return S.Array(__S(776, __c24, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          reason: S.String,
-        }),
-      ).annotate({ identifier: "ChangeWorkflowAgentJSONSkipped" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          after: S.NullOr(__S(775, __c24, 7)),
-          history: S.NullOr(__S(742, __c23, 6)),
-          id: S.String,
-          latest_run: __S(744, __c23, 8),
-          name: S.String,
-          output: S.NullOr(__S(777, __c24, 9)),
-          reading: __S(745, __c23, 9),
-          skipped: __S(778, __c24, 10),
-          trend_delta: S.NullOr(S.Number),
-          waiting_for: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ChangeWorkflowAgentJSON" });
     case 12:
       return S.Array(__S(779, __c24, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          answer: S.Unknown,
-          kind: S.String,
-          model: S.String,
+          after: S.NullOr(__S(778, __c24, 10)),
+          history: S.NullOr(__S(742, __c23, 6)),
+          id: S.String,
+          latest_run: S.NullOr(__S(744, __c23, 8)),
           name: S.String,
-          probability: S.NullOr(S.Number),
-          threshold: S.NullOr(S.Number),
+          output: S.NullOr(__S(780, __c24, 12)),
+          reading: S.NullOr(__S(745, __c23, 9)),
+          skipped: S.NullOr(__S(773, __c24, 5)),
+          state: S.String,
+          trend_delta: S.NullOr(S.Number),
+          waiting_for: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "ChangeWorkflowClassifierJSON" });
+      ).annotate({ identifier: "ChangeWorkflowStepJSON" });
     case 14:
       return S.Array(__S(781, __c24, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          agents: S.NullOr(__S(780, __c24, 12)),
           classifier_error: S.NullOr(S.String),
-          classifiers: S.NullOr(__S(782, __c24, 14)),
+          classifiers: S.NullOr(__S(772, __c24, 4)),
           id: S.String,
           name: S.String,
-          skipped: __S(778, __c24, 10),
+          skipped: S.NullOr(__S(773, __c24, 5)),
+          steps: S.NullOr(__S(782, __c24, 14)),
         }),
       ).annotate({ identifier: "ChangeWorkflowJSON" });
     case 16:

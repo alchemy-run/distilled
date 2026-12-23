@@ -314,6 +314,7 @@ export * as vi from "./vi.ts";
 export * as vmware from "./vmware.ts";
 export * as vmwarecloudsimple from "./vmwarecloudsimple.ts";
 export * as web from "./web.ts";
+export * as webpubsub_chat from "./webpubsub-chat.ts";
 export * as webpubsub_data from "./webpubsub-data.ts";
 export * as webpubsub from "./webpubsub.ts";
 export * as widget from "./widget.ts";

@@ -73,7 +73,7 @@ export interface SetRepoSecretRequest {
   repo_id: string;
   secretKey: string;
   /** The secret value to store (e.g. an Anthropic or OpenAI API key). Stored encrypted; never returned by any endpoint. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface SetRepoSecretResponse {}
 export interface UpdateRepoPublicSharingRequest {
@@ -118,6 +118,8 @@ export interface ApiError {
   code?: string | undefined;
   detail?: string | undefined;
   error: string;
+  field?: string | undefined;
+  repo?: string | undefined;
 }
 export type DeleteRepoSecretError = RepoNotInRegion | EntireOpError;
 /** Delete a repository secret Deletes a repository secret, removing the stored ciphertext and its key from the live store; a backup taken before the deletion still holds them until it ages out. Idempotent -- deleting a key that is not configured succeeds. Requires repo-admin (manage_settings), and on a GitHub mirror a live GitHub admin. */
@@ -248,6 +250,8 @@ function __c0(j: number): any {
           code: S.optional(S.String),
           detail: S.optional(S.String),
           error: S.String,
+          field: S.optional(S.String),
+          repo: S.optional(S.String),
         }),
       ).annotate({ identifier: "ApiError" });
   }

@@ -161,7 +161,7 @@ export interface GetChannelGuestStarSettingsResponseDataItem {
   /** This setting determines how the guests within a session should be laid out within the browser source. Layouts other than the ones listed here are reported as "TILED". Possible values: - `TILED`: All live guests are tiled within the browser source with the same size. - `SCREENSHARE`: All live guests are tiled within the browser source with the same size. If there is an active screen share, it is sized larger than the other guests. */
   group_layout?: string | undefined;
   /** View only token to generate browser source URLs. Is **null** if the user in *moderator_id* isn't the broadcaster. */
-  browser_source_token?: string | Redacted.Redacted<string> | null | undefined;
+  browser_source_token?: Redacted.Redacted<string> | null | undefined;
 }
 /** A list that contains the channel's Guest Star settings. */
 export type GetChannelGuestStarSettingsResponseDataList =

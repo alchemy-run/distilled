@@ -1,5 +1,5 @@
 {
-  "description": "Type deleteUserInvite under a non-user-owned credential as UserOwnedKeyRequired instead of a generic Forbidden: 403 'operation only permitted for user-owned keys' (live, 2026-10-03).",
+  "description": "Type an operation refused because the credential is not user-owned as UserOwnedKeyRequired instead of a generic Forbidden or BadRequest (live, 2026-10-03 and 2026-12-13): deleteUserInvite answers 403 'operation only permitted for user-owned keys', and createDeviceInvites, resendDeviceInvite, and acceptDeviceInvite under an OAuth client answer 400 'API access token must be user-owned'.",
   "patches": [
     {
       "op": "add",
@@ -14,12 +14,18 @@
         "traits": {
           "smithy.api#error": "client",
           "smithy.api#httpError": 403,
-          "smithy.api#documentation": "The operation is only permitted for user-owned keys, such as a user's API access token, and the credential is not one (HTTP 403, 'operation only permitted for user-owned keys').",
+          "smithy.api#documentation": "The operation is only permitted for user-owned keys, such as a user's API access token, and the credential is not one (HTTP 403 'operation only permitted for user-owned keys', or HTTP 400 'API access token must be user-owned').",
           "com.distilled.openapi#errorMatchers": [
             {
               "status": 403,
               "message": {
                 "includes": "operation only permitted for user-owned keys"
+              }
+            },
+            {
+              "status": 400,
+              "message": {
+                "includes": "must be user-owned"
               }
             }
           ]
@@ -29,6 +35,27 @@
     {
       "op": "add",
       "path": "/shapes/com.tailscale.api#DeleteUserInvite/errors/-",
+      "value": {
+        "target": "com.tailscale.api#UserOwnedKeyRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#CreateDeviceInvites/errors/-",
+      "value": {
+        "target": "com.tailscale.api#UserOwnedKeyRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ResendDeviceInvite/errors/-",
+      "value": {
+        "target": "com.tailscale.api#UserOwnedKeyRequired"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#AcceptDeviceInvite/errors/-",
       "value": {
         "target": "com.tailscale.api#UserOwnedKeyRequired"
       }

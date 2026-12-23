@@ -2,19 +2,15 @@
   "description": "Align rulesets#CreateForAccount with distilled cloudflare/rulesets createRulesetForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForAccount/input/target",
-      "value": "com.cloudflare.rulesets#CreateRulesetForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForAccount/output/target",
-      "value": "com.cloudflare.rulesets#CreateRulesetForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForAccount/errors",
+      "path": "/shapes/com.cloudflare.rulesets#CreateAccountRuleset/errors",
       "value": [
+        {
+          "target": "com.cloudflare.rulesets#GlobalRateLimitNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#InvalidRateLimitCharacteristics"
+        },
         {
           "target": "com.cloudflare.rulesets#PhaseNotEntitled"
         },

@@ -2,16 +2,6 @@
   "description": "Align accounts#RolesGet with distilled cloudflare/accounts getRole",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetRole/input/target",
-      "value": "com.cloudflare.accounts#GetRoleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetRole/output/target",
-      "value": "com.cloudflare.accounts#GetRoleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#GetRole/errors",
       "value": [

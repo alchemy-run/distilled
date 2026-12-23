@@ -33,7 +33,7 @@ export interface PXFDatasourceS3 {
   /** Public key to access S3 storage. */
   accessKey?: string | undefined;
   /** Secret key to access S3 storage. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** Manages a fast upload of big files to S3 storage. In case of the `false` value, the PXF generates files on disk before sending them to the S3 storage. In case of the `true` value, the PXF generates files in RAM (the PXF writes to disc only if there is not enough RAM). The fast upload is enabled by default. */
   fastUpload?: boolean | undefined;
   /** S3 storage address. The default value is `storage.yandexcloud.net` used for Yandex Object Storage. */
@@ -47,7 +47,7 @@ export interface PXFDatasourceJDBC {
   /** Username of the DB owner. */
   user?: string | undefined;
   /** Password of the DB owner. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Number of rows to read in an external table, in a batch. The default value is `100`. */
   statementBatchSize?: string | undefined;
   /** Number of rows to fetch (buffer) when reading from an external table. The default value is `1000`. */
@@ -389,20 +389,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -415,19 +415,23 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessKey: S.optional(S.String),
-          secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          accessKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretKey: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           fastUpload: S.optional(S.Boolean),
-          endpoint: S.optional(S.String),
+          endpoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PXFDatasourceS3" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          driver: S.optional(S.String),
-          url: S.optional(S.String),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          driver: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          url: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           statementBatchSize: S.optional(S.String),
           statementFetchSize: S.optional(S.String),
           statementQueryTimeout: S.optional(S.String),
@@ -441,8 +445,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultFs: S.optional(S.String),
-          securityAuthToLocal: S.optional(S.String),
+          defaultFs: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          securityAuthToLocal: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PXFDatasourceCore" });
     case 3:
@@ -451,21 +455,21 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enable: S.optional(S.Boolean),
-          primary: S.optional(S.String),
-          realm: S.optional(S.String),
-          kdcServers: S.optional(__S(35, __c2, 3)),
-          adminServer: S.optional(S.String),
-          defaultDomain: S.optional(S.String),
-          keytabBase64: S.optional(S.String),
+          primary: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          realm: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          kdcServers: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
+          adminServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          defaultDomain: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          keytabBase64: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PXFDatasourceKerberos" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rpcAddress: S.optional(S.String),
-          serviceRpcAddress: S.optional(S.String),
-          httpAddress: S.optional(S.String),
-          httpsAddress: S.optional(S.String),
+          rpcAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceRpcAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          httpAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          httpsAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PXFDatasourceHDFSDfsNamenode" });
     case 6:
@@ -476,19 +480,23 @@ function __c2(j: number): any {
           haAutomaticFailoverEnabled: S.optional(S.Boolean),
           blockAccessTokenEnabled: S.optional(S.Boolean),
           useDatanodeHostname: S.optional(S.Boolean),
-          namenodes: S.optional(__S(38, __c2, 6)),
-          nameservices: S.optional(S.String),
+          namenodes: S.optional(__S(38, __c2, 6)).pipe(S.withDecodingDefaultKey({})),
+          nameservices: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PXFDatasourceHDFSDfs" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          resourcemanagerAddress: S.optional(S.String),
-          resourcemanagerSchedulerAddress: S.optional(S.String),
-          resourcemanagerResourceTrackerAddress: S.optional(S.String),
-          resourcemanagerAdminAddress: S.optional(S.String),
-          resourcemanagerWebappAddress: S.optional(S.String),
-          resourcemanagerWebappHttpsAddress: S.optional(S.String),
+          resourcemanagerAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourcemanagerSchedulerAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourcemanagerResourceTrackerAddress: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          resourcemanagerAdminAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourcemanagerWebappAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourcemanagerWebappHttpsAddress: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
         }),
       ).annotate({ identifier: "PXFDatasourceHDFSYarnHaRm" });
     case 9:
@@ -499,8 +507,8 @@ function __c2(j: number): any {
           resourcemanagerHaEnabled: S.optional(S.Boolean),
           resourcemanagerHaAutoFailoverEnabled: S.optional(S.Boolean),
           resourcemanagerHaAutoFailoverEmbedded: S.optional(S.Boolean),
-          resourcemanagerClusterId: S.optional(S.String),
-          haRm: S.optional(__S(41, __c2, 9)),
+          resourcemanagerClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          haRm: S.optional(__S(41, __c2, 9)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "PXFDatasourceHDFSYarn" });
     case 11:
@@ -509,9 +517,9 @@ function __c2(j: number): any {
           core: S.optional(__S(34, __c2, 2)),
           kerberos: S.optional(__S(36, __c2, 4)),
           userImpersonation: S.optional(S.Boolean),
-          username: S.optional(S.String),
+          username: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           saslConnectionRetries: S.optional(S.String),
-          zkHosts: S.optional(__S(35, __c2, 3)),
+          zkHosts: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
           dfs: S.optional(__S(39, __c2, 7)),
           yarn: S.optional(__S(42, __c2, 10)),
         }),
@@ -522,19 +530,19 @@ function __c2(j: number): any {
           core: S.optional(__S(34, __c2, 2)),
           kerberos: S.optional(__S(36, __c2, 4)),
           userImpersonation: S.optional(S.Boolean),
-          username: S.optional(S.String),
+          username: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           saslConnectionRetries: S.optional(S.String),
-          zkHosts: S.optional(__S(35, __c2, 3)),
+          zkHosts: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
           ppd: S.optional(S.Boolean),
-          metastoreUris: S.optional(__S(35, __c2, 3)),
-          metastoreKerberosPrincipal: S.optional(S.String),
-          authKerberosPrincipal: S.optional(S.String),
+          metastoreUris: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
+          metastoreKerberosPrincipal: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          authKerberosPrincipal: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PXFDatasourceHive" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           s3: S.optional(__S(32, __c2, 0)),
           jdbc: S.optional(__S(33, __c2, 1)),
           hdfs: S.optional(__S(43, __c2, 11)),
@@ -581,7 +589,7 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          datasources: __S(65, __c4, 1),
+          datasources: __S(65, __c4, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListPXFDatasourcesResponse" });
   }

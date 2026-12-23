@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DevicesOverrideCodesList with distilled cloudflare/zero-trust listDeviceOverrideCodes",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDeviceOverrideCodes/input/target",
-      "value": "com.cloudflare.zero_trust#ListDeviceOverrideCodesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDeviceOverrideCodes/output/target",
-      "value": "com.cloudflare.zero_trust#ListDeviceOverrideCodesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListDeviceOverrideCodes/traits/smithy.api#paginated",
       "value": {

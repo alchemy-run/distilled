@@ -467,7 +467,7 @@ export interface AddProjectSymbolSourceRequest {
   /** The user name for accessing the source. Optional for HTTP sources, invalid for all others. */
   username?: string | undefined;
   /** The password for accessing the source. Optional for HTTP sources, invalid for all others. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The GCS or S3 bucket where the source resides. Required for GCS and S3 source, invalid for HTTP sources. */
   bucket?: string | undefined;
   /** The source's [S3 region](https://docs.aws.amazon.com/general/latest/gr/s3.html). Required for S3 sources, invalid for all others. * `us-east-2` - US East (Ohio) * `us-east-1` - US East (N. Virginia) * `us-west-1` - US West (N. California) * `us-west-2` - US West (Oregon) * `ap-east-1` - Asia Pacific (Hong Kong) * `ap-south-1` - Asia Pacific (Mumbai) * `ap-northeast-2` - Asia Pacific (Seoul) * `ap-southeast-1` - Asia Pacific (Singapore) * `ap-southeast-2` - Asia Pacific (Sydney) * `ap-northeast-1` - Asia Pacific (Tokyo) * `ca-central-1` - Canada (Central) * `cn-north-1` - China (Beijing) * `cn-northwest-1` - China (Ningxia) * `eu-central-1` - EU (Frankfurt) * `eu-west-1` - EU (Ireland) * `eu-west-2` - EU (London) * `eu-west-3` - EU (Paris) * `eu-north-1` - EU (Stockholm) * `sa-east-1` - South America (São Paulo) * `us-gov-east-1` - AWS GovCloud (US-East) * `us-gov-west-1` - AWS GovCloud (US) */
@@ -475,13 +475,13 @@ export interface AddProjectSymbolSourceRequest {
   /** The [AWS Access Key](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html#access-keys-and-secret-access-keys).Required for S3 sources, invalid for all others. */
   access_key?: string | undefined;
   /** The [AWS Secret Access Key](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html#access-keys-and-secret-access-keys).Required for S3 sources, invalid for all others. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** The GCS, Azure or [S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html) prefix. Optional for GCS, Azure and S3 sources, invalid for HTTP. */
   prefix?: string | undefined;
   /** The GCS email address for authentication. Required for GCS sources, invalid for all others. */
   client_email?: string | undefined;
   /** The GCS private key. Required for GCS sources if not using impersonated tokens. Invalid for all others. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The Azure storage account name. Required for Azure sources, invalid for all others. */
   account?: string | undefined;
   /** The Azure blob container name. Required for Azure sources, invalid for all others. */
@@ -491,7 +491,7 @@ export interface AddProjectSymbolSourceRequest {
   /** The Microsoft Entra application (client) ID. Required for Azure sources, invalid for all others. */
   client_id?: string | undefined;
   /** The Microsoft Entra client secret. Required for Azure sources, invalid for all others. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** The source type, always `http`. */
 export type AddProjectSymbolSourceResponseBodyCase0Type = "http";
@@ -857,7 +857,7 @@ export interface AddProjectSymbolSourceResponseBodyCase4 {
   /** The key ID of the App Store Connect API key. */
   appconnectKey: string;
   /** The private key of the App Store Connect API key. */
-  appconnectPrivateKey: string | Redacted.Redacted<string>;
+  appconnectPrivateKey: Redacted.Redacted<string>;
   /** The name of the app in App Store Connect. */
   appName: string;
   /** The ID of the app in App Store Connect. */
@@ -1288,7 +1288,7 @@ export interface CreateOrganizationAuthTokenResponse {
   /** ID of the project the token was last used with, or null */
   projectLastUsedId: string | null;
   /** The full token. Only included in the response that creates the token, and can't be retrieved again */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateOrganizationCodeMappingRequest {
   /** The ID or slug of the organization the resource belongs to. */
@@ -11732,7 +11732,7 @@ export interface CreateProjectKeyResponseRateLimit {
 /** DSN and ingestion endpoints for the key */
 export interface CreateProjectKeyResponseDsn {
   /** DSN that includes the secret key */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Public DSN to configure SDKs with */
   public: string;
   /** Endpoint for Content Security Policy reports */
@@ -11790,7 +11790,7 @@ export interface CreateProjectKeyResponse {
   /** Public key */
   public: string | null;
   /** Secret key */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** ID of the project the key belongs to */
   projectId: number;
   /** Whether the client key accepts events */
@@ -12958,7 +12958,7 @@ export interface GetAServiceHookResponse {
   /** The ID of the service hook. */
   id: string;
   /** The secret used to sign the requests that Sentry sends to the hook URL. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The status of the service hook, such as `active` or `disabled`. */
   status: string;
   /** The URL that receives the service hook requests. */
@@ -36066,7 +36066,7 @@ export interface GetProjectResponse {
   /** Email subject used for individual alerts, excluding the prefix */
   subjectTemplate: string;
   /** Token sent with security reports (CSP, Expect-CT, HPKP) so Sentry can verify their origin */
-  securityToken: string | Redacted.Redacted<string>;
+  securityToken: Redacted.Redacted<string>;
   /** Name of the header carrying the security token on inbound security reports */
   securityTokenHeader: string | null;
   /** Whether SSL certificates are verified when delivering outbound webhooks and service hooks */
@@ -38177,7 +38177,7 @@ export interface GetProjectKeyResponse {
   /** Public key */
   public: string | null;
   /** Secret key */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** ID of the project the key belongs to */
   projectId: number;
   /** Whether the client key accepts events */
@@ -39006,7 +39006,7 @@ export interface GetSentryAppResponse {
   /** Webhook destination URL */
   webhookUrl?: string | null | undefined;
   /** OAuth client secret. Only shown to authorized users within 5 minutes of creation, and masked otherwise */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** When the integration was published (ISO 8601). Only set for published integrations */
   datePublished?: string | undefined;
   /** OAuth client ID. Only included for members of the owner organization */
@@ -39550,7 +39550,7 @@ export interface ListAProjectSServiceHooksResponseBodyItem {
   /** The ID of the service hook. */
   id: string;
   /** The secret used to sign the requests that Sentry sends to the hook URL. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The status of the service hook, such as `active` or `disabled`. */
   status: string;
   /** The URL that receives the service hook requests. */
@@ -39945,7 +39945,7 @@ export interface ListOrganizationAuthTokensResponseBodyItem {
   /** ID of the project the token was last used with, or null */
   projectLastUsedId: string | null;
   /** The full token. Only included in the response that creates the token, and can't be retrieved again */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type ListOrganizationAuthTokensResponseBodyList =
   Array<ListOrganizationAuthTokensResponseBodyItem>;
@@ -45651,7 +45651,7 @@ export interface ListOrganizationProjectKeysResponseBodyItem {
   /** Public key */
   public: string | null;
   /** Secret key */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** ID of the project the key belongs to */
   projectId: number;
   /** Whether the client key accepts events */
@@ -47954,7 +47954,7 @@ export interface ListOrganizationSentryAppsResponseBodyItem {
   /** Webhook destination URL */
   webhookUrl?: string | null | undefined;
   /** OAuth client secret. Only shown to authorized users within 5 minutes of creation, and masked otherwise */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** When the integration was published (ISO 8601). Only set for published integrations */
   datePublished?: string | undefined;
   /** OAuth client ID. Only included for members of the owner organization */
@@ -51962,7 +51962,7 @@ export interface ListProjectKeysResponseBodyItem {
   /** Public key */
   public: string | null;
   /** Secret key */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** ID of the project the key belongs to */
   projectId: number;
   /** Whether the client key accepts events */
@@ -53844,7 +53844,7 @@ export interface ListProjectSymbolSourcesResponseBodyItemCase4 {
   /** The key ID of the App Store Connect API key. */
   appconnectKey: string;
   /** The private key of the App Store Connect API key. */
-  appconnectPrivateKey: string | Redacted.Redacted<string>;
+  appconnectPrivateKey: Redacted.Redacted<string>;
   /** The name of the app in App Store Connect. */
   appName: string;
   /** The ID of the app in App Store Connect. */
@@ -54346,7 +54346,7 @@ export interface RegisterANewServiceHookResponse {
   /** The ID of the service hook. */
   id: string;
   /** The secret used to sign the requests that Sentry sends to the hook URL. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The status of the service hook, such as `active` or `disabled`. */
   status: string;
   /** The URL that receives the service hook requests. */
@@ -55981,7 +55981,7 @@ export interface UpdateAServiceHookResponse {
   /** The ID of the service hook. */
   id: string;
   /** The secret used to sign the requests that Sentry sends to the hook URL. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The status of the service hook, such as `active` or `disabled`. */
   status: string;
   /** The URL that receives the service hook requests. */
@@ -71815,7 +71815,7 @@ export interface UpdateProjectRequest {
   /** Maximum time in seconds to wait before sending an issue digest email. */
   digestsMaxDelay: number;
   /** Token sent with security reports (CSP, Expect-CT, HPKP) so Sentry can verify their origin. */
-  securityToken: string | Redacted.Redacted<string>;
+  securityToken: Redacted.Redacted<string>;
   /** Name of the header carrying the security token on inbound security reports. */
   securityTokenHeader: string;
   /** Enables starring the project within the projects tab. Can be updated with **`project:read`** permission. */
@@ -72212,7 +72212,7 @@ export interface UpdateProjectResponse {
   /** Email subject used for individual alerts, excluding the prefix */
   subjectTemplate: string;
   /** Token sent with security reports (CSP, Expect-CT, HPKP) so Sentry can verify their origin */
-  securityToken: string | Redacted.Redacted<string>;
+  securityToken: Redacted.Redacted<string>;
   /** Name of the header carrying the security token on inbound security reports */
   securityTokenHeader: string | null;
   /** Whether SSL certificates are verified when delivering outbound webhooks and service hooks */
@@ -72553,7 +72553,7 @@ export interface UpdateProjectKeyResponse {
   /** Public key */
   public: string | null;
   /** Secret key */
-  secret: string | Redacted.Redacted<string> | null;
+  secret: Redacted.Redacted<string> | null;
   /** ID of the project the key belongs to */
   projectId: number;
   /** Whether the client key accepts events */
@@ -73632,7 +73632,7 @@ export interface UpdateProjectSymbolSourceRequest {
   /** The user name for accessing the source. Optional for HTTP sources, invalid for all others. */
   username?: string | undefined;
   /** The password for accessing the source. Optional for HTTP sources, invalid for all others. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The GCS or S3 bucket where the source resides. Required for GCS and S3 source, invalid for HTTP sources. */
   bucket?: string | undefined;
   /** The source's [S3 region](https://docs.aws.amazon.com/general/latest/gr/s3.html). Required for S3 sources, invalid for all others. * `us-east-2` - US East (Ohio) * `us-east-1` - US East (N. Virginia) * `us-west-1` - US West (N. California) * `us-west-2` - US West (Oregon) * `ap-east-1` - Asia Pacific (Hong Kong) * `ap-south-1` - Asia Pacific (Mumbai) * `ap-northeast-2` - Asia Pacific (Seoul) * `ap-southeast-1` - Asia Pacific (Singapore) * `ap-southeast-2` - Asia Pacific (Sydney) * `ap-northeast-1` - Asia Pacific (Tokyo) * `ca-central-1` - Canada (Central) * `cn-north-1` - China (Beijing) * `cn-northwest-1` - China (Ningxia) * `eu-central-1` - EU (Frankfurt) * `eu-west-1` - EU (Ireland) * `eu-west-2` - EU (London) * `eu-west-3` - EU (Paris) * `eu-north-1` - EU (Stockholm) * `sa-east-1` - South America (São Paulo) * `us-gov-east-1` - AWS GovCloud (US-East) * `us-gov-west-1` - AWS GovCloud (US) */
@@ -73640,13 +73640,13 @@ export interface UpdateProjectSymbolSourceRequest {
   /** The [AWS Access Key](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html#access-keys-and-secret-access-keys).Required for S3 sources, invalid for all others. */
   access_key?: string | undefined;
   /** The [AWS Secret Access Key](https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html#access-keys-and-secret-access-keys).Required for S3 sources, invalid for all others. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
   /** The GCS, Azure or [S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html) prefix. Optional for GCS, Azure and S3 sources, invalid for HTTP. */
   prefix?: string | undefined;
   /** The GCS email address for authentication. Required for GCS sources, invalid for all others. */
   client_email?: string | undefined;
   /** The GCS private key. Required for GCS sources if not using impersonated tokens. Invalid for all others. */
-  private_key?: string | Redacted.Redacted<string> | undefined;
+  private_key?: Redacted.Redacted<string> | undefined;
   /** The Azure storage account name. Required for Azure sources, invalid for all others. */
   account?: string | undefined;
   /** The Azure blob container name. Required for Azure sources, invalid for all others. */
@@ -73656,7 +73656,7 @@ export interface UpdateProjectSymbolSourceRequest {
   /** The Microsoft Entra application (client) ID. Required for Azure sources, invalid for all others. */
   client_id?: string | undefined;
   /** The Microsoft Entra client secret. Required for Azure sources, invalid for all others. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** The source type, always `http`. */
 export type UpdateProjectSymbolSourceResponseBodyCase0Type = "http";
@@ -74020,7 +74020,7 @@ export interface UpdateProjectSymbolSourceResponseBodyCase4 {
   /** The key ID of the App Store Connect API key. */
   appconnectKey: string;
   /** The private key of the App Store Connect API key. */
-  appconnectPrivateKey: string | Redacted.Redacted<string>;
+  appconnectPrivateKey: Redacted.Redacted<string>;
   /** The name of the app in App Store Connect. */
   appName: string;
   /** The ID of the app in App Store Connect. */
@@ -74149,7 +74149,7 @@ export interface UpdateSentryAppResponse {
   /** Webhook destination URL */
   webhookUrl?: string | null | undefined;
   /** OAuth client secret. Only shown to authorized users within 5 minutes of creation, and masked otherwise */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** When the integration was published (ISO 8601). Only set for published integrations */
   datePublished?: string | undefined;
   /** OAuth client ID. Only included for members of the owner organization */

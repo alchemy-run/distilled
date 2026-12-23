@@ -2,16 +2,6 @@
   "description": "Align user#TokensPermissionGroupsList with distilled cloudflare/user listTokenPermissionGroups",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#ListTokenPermissionGroups/input/target",
-      "value": "com.cloudflare.user#ListTokenPermissionGroupsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#ListTokenPermissionGroups/output/target",
-      "value": "com.cloudflare.user#ListTokenPermissionGroupsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.user#ListTokenPermissionGroups/traits/smithy.api#paginated",
       "value": {

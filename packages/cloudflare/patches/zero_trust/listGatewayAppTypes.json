@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayAppTypesList with distilled cloudflare/zero-trust listGatewayAppTypes",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayAppTypes/input/target",
-      "value": "com.cloudflare.zero_trust#ListGatewayAppTypesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayAppTypes/output/target",
-      "value": "com.cloudflare.zero_trust#ListGatewayAppTypesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListGatewayAppTypes/traits/smithy.api#paginated",
       "value": {

@@ -2,16 +2,6 @@
   "description": "Align argo#TieredCachingGet with distilled cloudflare/argo getTieredCaching",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.argo#GetTieredCaching/input/target",
-      "value": "com.cloudflare.argo#GetTieredCachingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.argo#GetTieredCaching/output/target",
-      "value": "com.cloudflare.argo#GetTieredCachingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.argo#GetTieredCaching/errors",
       "value": [

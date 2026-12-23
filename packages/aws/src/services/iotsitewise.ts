@@ -1228,7 +1228,7 @@ export interface CreatePipelineResponse {
   version: string;
   status: ResourceStatus;
 }
-export type Email = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
 export type ImageFileData = Uint8Array;
 export type ImageFileType = "PNG" | (string & {});
 export interface ImageFile {
@@ -1250,13 +1250,13 @@ export type PortalTypeConfiguration = { [key: string]: PortalTypeEntry | undefin
 export interface CreatePortalRequest {
   portalName: string;
   portalDescription?: string | undefined;
-  portalContactEmail: string | redacted.Redacted<string>;
+  portalContactEmail: redacted.Redacted<string>;
   clientToken?: string | undefined;
   portalLogoImageFile?: ImageFile | undefined;
   roleArn: string;
   tags?: { [key: string]: string | undefined } | undefined;
   portalAuthMode?: AuthMode | undefined;
-  notificationSenderEmail?: string | redacted.Redacted<string> | undefined;
+  notificationSenderEmail?: redacted.Redacted<string> | undefined;
   alarms?: Alarms | undefined;
   portalType?: PortalType | undefined;
   portalTypeConfiguration?: { [key: string]: PortalTypeEntry | undefined } | undefined;
@@ -1303,8 +1303,8 @@ export interface CreateProjectResponse {
   projectId: string;
   projectArn: string;
 }
-export type EcrUri = string | redacted.Redacted<string>;
-export type IamRoleArn = string | redacted.Redacted<string>;
+export type EcrUri = redacted.Redacted<string>;
+export type IamRoleArn = redacted.Redacted<string>;
 export type ProcessingType =
   | "GENERIC_COMPUTE_PROCESSING"
   | "HARDWARE_ACCELERATED_PROCESSING"
@@ -1355,8 +1355,8 @@ export interface Mount {
 }
 export type MountList = Mount[];
 export interface ContainerTaskConfiguration {
-  ecrUri: string | redacted.Redacted<string>;
-  taskExecutionRole: string | redacted.Redacted<string>;
+  ecrUri: redacted.Redacted<string>;
+  taskExecutionRole: redacted.Redacted<string>;
   processingType: ProcessingType;
   processingUnit: ProcessingUnit;
   ephemeralStorageConfiguration?: EphemeralStorageConfiguration | undefined;
@@ -2185,14 +2185,14 @@ export interface DescribePortalResponse {
   portalDescription?: string | undefined;
   portalClientId: string;
   portalStartUrl: string;
-  portalContactEmail: string | redacted.Redacted<string>;
+  portalContactEmail: redacted.Redacted<string>;
   portalStatus: PortalStatus;
   portalCreationDate: Date;
   portalLastUpdateDate: Date;
   portalLogoImageLocation?: ImageLocation | undefined;
   roleArn?: string | undefined;
   portalAuthMode?: AuthMode | undefined;
-  notificationSenderEmail?: string | redacted.Redacted<string> | undefined;
+  notificationSenderEmail?: redacted.Redacted<string> | undefined;
   alarms?: Alarms | undefined;
   portalType?: PortalType | undefined;
   portalTypeConfiguration?: { [key: string]: PortalTypeEntry | undefined } | undefined;
@@ -2233,14 +2233,14 @@ export interface DescribeSearchRequest {
   searchId: string;
 }
 export type SearchStatus = "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED" | (string & {});
-export type SearchQueryStatement = string | redacted.Redacted<string>;
+export type SearchQueryStatement = redacted.Redacted<string>;
 export type SearchType = "DEEP" | "QUICK" | (string & {});
 export type GroupId = string;
 export interface DescribeSearchResponse {
   searchId: string;
   workspaceName: string;
   status: SearchStatus;
-  queryStatement: string | redacted.Redacted<string>;
+  queryStatement: redacted.Redacted<string>;
   searchType: SearchType;
   statusReason?: string | undefined;
   startedAt?: Date | undefined;
@@ -2353,11 +2353,11 @@ export interface ExecuteActionRequest {
 export interface ExecuteActionResponse {
   actionId: string;
 }
-export type QueryStatement = string | redacted.Redacted<string>;
+export type QueryStatement = redacted.Redacted<string>;
 export type ExecuteQueryNextToken = string;
 export type ExecuteQueryMaxResults = number;
 export interface ExecuteQueryRequest {
-  queryStatement: string | redacted.Redacted<string>;
+  queryStatement: redacted.Redacted<string>;
   nextToken?: string | undefined;
   maxResults?: number | undefined;
   clientToken?: string | undefined;
@@ -2523,10 +2523,10 @@ export interface GetSearchResultsResponse {
   nextToken?: string | undefined;
 }
 export type ConversationId = string;
-export type MessageInput = string | redacted.Redacted<string>;
+export type MessageInput = redacted.Redacted<string>;
 export interface InvokeAssistantRequest {
   conversationId?: string | undefined;
-  message: string | redacted.Redacted<string>;
+  message: redacted.Redacted<string>;
   enableTrace?: boolean | undefined;
 }
 export interface Trace {
@@ -3329,7 +3329,7 @@ export interface SearchSummary {
   searchId: string;
   workspaceName: string;
   status: SearchStatus;
-  queryStatement: string | redacted.Redacted<string>;
+  queryStatement: redacted.Redacted<string>;
   searchType: SearchType;
   statusReason?: string | undefined;
   startedAt?: Date | undefined;
@@ -3487,11 +3487,11 @@ export interface StartPipelineExecutionRequest {
 export interface StartPipelineExecutionResponse {
   pipelineExecutionId: string;
 }
-export type QueryString = string | redacted.Redacted<string>;
+export type QueryString = redacted.Redacted<string>;
 export interface StartQueryRequest {
   clientToken?: string | undefined;
   workspaceName: string;
-  queryStatement: string | redacted.Redacted<string>;
+  queryStatement: redacted.Redacted<string>;
 }
 export interface StartQueryResponse {
   queryId: string;
@@ -3511,7 +3511,7 @@ export interface SearchFilters {
 }
 export interface StartSearchRequest {
   workspaceName: string;
-  queryStatement: string | redacted.Redacted<string>;
+  queryStatement: redacted.Redacted<string>;
   clientToken?: string | undefined;
   searchType?: SearchType | undefined;
   searchFilters?: SearchFilters | undefined;
@@ -3664,11 +3664,11 @@ export interface UpdatePortalRequest {
   portalId: string;
   portalName: string;
   portalDescription?: string | undefined;
-  portalContactEmail: string | redacted.Redacted<string>;
+  portalContactEmail: redacted.Redacted<string>;
   portalLogoImage?: Image | undefined;
   roleArn: string;
   clientToken?: string | undefined;
-  notificationSenderEmail?: string | redacted.Redacted<string> | undefined;
+  notificationSenderEmail?: redacted.Redacted<string> | undefined;
   alarms?: Alarms | undefined;
   portalType?: PortalType | undefined;
   portalTypeConfiguration?: { [key: string]: PortalTypeEntry | undefined } | undefined;

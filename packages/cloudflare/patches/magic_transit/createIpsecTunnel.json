@@ -2,16 +2,6 @@
   "description": "Align magic_transit#IpsecTunnelsCreate with distilled cloudflare/magic-transit createIpsecTunnel",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateIpsecTunnel/input/target",
-      "value": "com.cloudflare.magic_transit#CreateIpsecTunnelRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateIpsecTunnel/output/target",
-      "value": "com.cloudflare.magic_transit#CreateIpsecTunnelResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#CreateIpsecTunnel/errors",
       "value": [

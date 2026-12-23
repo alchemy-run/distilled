@@ -28,9 +28,9 @@ const TELEMETRY = {
 } as const;
 
 export interface ChangePasswordRequest {
-  pass: string | Redacted.Redacted<string>;
-  newPass: string | Redacted.Redacted<string>;
-  totp?: string | Redacted.Redacted<string> | undefined;
+  pass: Redacted.Redacted<string>;
+  newPass: Redacted.Redacted<string>;
+  totp?: Redacted.Redacted<string> | undefined;
   iterations?: number | undefined;
 }
 export interface ChangePasswordResponse {}
@@ -47,8 +47,8 @@ export interface CheckForUpdateResponse {
 }
 export interface CreateApiTokenRequest {
   user?: string | undefined;
-  pass?: string | Redacted.Redacted<string> | undefined;
-  totp?: string | Redacted.Redacted<string> | undefined;
+  pass?: Redacted.Redacted<string> | undefined;
+  totp?: Redacted.Redacted<string> | undefined;
   tokenName: string;
 }
 export interface CreateApiTokenResponse {
@@ -68,7 +68,7 @@ export interface DeleteUserSessionResponse {}
 export interface Disable2faRequest {}
 export interface Disable2faResponse {}
 export interface Enable2faRequest {
-  totp: string | Redacted.Redacted<string>;
+  totp: Redacted.Redacted<string>;
 }
 export interface Enable2faResponse {}
 export interface GetSessionInfoRequest {}
@@ -165,8 +165,8 @@ export interface Initialize2faResponse {
 }
 export interface LoginRequest {
   user: string;
-  pass: string | Redacted.Redacted<string>;
-  totp?: string | Redacted.Redacted<string> | undefined;
+  pass: Redacted.Redacted<string>;
+  totp?: Redacted.Redacted<string> | undefined;
   includeInfo?: boolean | undefined;
 }
 export type LoginResponseInfoPermissionsAdministration =

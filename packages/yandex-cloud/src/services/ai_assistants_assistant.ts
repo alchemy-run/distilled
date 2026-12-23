@@ -32,9 +32,10 @@ const TELEMETRY = {
 export type ExpirationConfigExpirationPolicy =
   | "EXPIRATION_POLICY_UNSPECIFIED"
   | "STATIC"
-  | "SINCE_LAST_ACTIVE";
+  | "SINCE_LAST_ACTIVE"
+  | (string & {});
 export interface ExpirationConfig {
-  expirationPolicy?: ExpirationConfigExpirationPolicy | (string & {}) | undefined;
+  expirationPolicy?: ExpirationConfigExpirationPolicy | undefined;
   ttlDays?: string | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
@@ -125,14 +126,15 @@ export type GenSearchOptionsSearchFilterDocFormat =
   | "DOC_FORMAT_SWF"
   | "DOC_FORMAT_ODT"
   | "DOC_FORMAT_ODG"
-  | "DOC_FORMAT_DOC";
+  | "DOC_FORMAT_DOC"
+  | (string & {});
 export interface GenSearchOptionsSearchFilter {
   /** Restrict by document date */
   date?: string | undefined;
   /** Restrict by document language. Use ISO 639-1 language codes. */
   lang?: string | undefined;
   /** Restrict by document format. */
-  format?: GenSearchOptionsSearchFilterDocFormat | (string & {}) | undefined;
+  format?: GenSearchOptionsSearchFilterDocFormat | undefined;
 }
 export type GenSearchOptionsSearchFilterList = Array<GenSearchOptionsSearchFilter>;
 export interface GenSearchOptions {
@@ -583,8 +585,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expirationPolicy: S.optional(S.String),
-          ttlDays: S.optional(S.String),
+          expirationPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
+          ),
+          ttlDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 1:
@@ -592,7 +596,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          numMessages: S.optional(S.String),
+          numMessages: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PromptTruncationOptionsLastMessagesStrategy" });
     case 3:
@@ -615,14 +619,14 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rephraserUri: S.optional(S.String),
+          rephraserUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RephraserOptions" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          instruction: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          instruction: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CallStrategyAutoCall" });
     case 8:
@@ -635,7 +639,7 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          searchIndexIds: S.optional(__S(69, __c2, 5)),
+          searchIndexIds: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           maxNumResults: S.optional(S.String),
           rephraserOptions: S.optional(__S(70, __c2, 6)),
           callStrategy: S.optional(__S(72, __c2, 8)),
@@ -644,27 +648,27 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           parameters: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "FunctionTool" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          site: S.optional(__S(69, __c2, 5)),
+          site: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptionsSiteOption" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(__S(69, __c2, 5)),
+          host: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptionsHostOption" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(__S(69, __c2, 5)),
+          url: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptionsUrlOption" });
     case 14:
@@ -683,15 +687,15 @@ function __c2(j: number): any {
           site: S.optional(__S(75, __c2, 11)),
           host: S.optional(__S(76, __c2, 12)),
           url: S.optional(__S(77, __c2, 13)),
-          enableNrfmDocs: S.optional(S.Boolean),
-          searchFilters: S.optional(__S(79, __c2, 15)),
+          enableNrfmDocs: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          searchFilters: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptions" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           options: S.optional(__S(80, __c2, 16)),
-          description: S.optional(S.String),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GenSearchTool" });
     case 18:
@@ -720,22 +724,22 @@ function __c2(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          updatedBy: S.String,
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           expirationConfig: S.optional(__S(64, __c2, 0)),
           expiresAt: S.optional(S.String),
-          labels: __S(65, __c2, 1),
-          modelUri: S.String,
-          instruction: S.String,
+          labels: __S(65, __c2, 1).pipe(S.withDecodingDefaultKey({})),
+          modelUri: S.String.pipe(S.withDecodingDefaultKey("")),
+          instruction: S.String.pipe(S.withDecodingDefaultKey("")),
           promptTruncationOptions: S.optional(__S(67, __c2, 3)),
           completionOptions: S.optional(__S(68, __c2, 4)),
-          tools: __S(83, __c2, 19),
+          tools: __S(83, __c2, 19).pipe(S.withDecodingDefaultKey([])),
           responseFormat: S.optional(__S(85, __c2, 21)),
         }),
       ).annotate({ identifier: "CreateAssistantResponse" });
@@ -797,8 +801,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assistants: __S(161, __c5, 1),
-          nextPageToken: S.String,
+          assistants: __S(161, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAssistantsResponse" });
   }
@@ -823,7 +827,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           updateMask: S.optional(S.String),
           assistant: S.optional(__S(86, __c2, 22)),
         }),
@@ -833,8 +837,8 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          versions: __S(194, __c6, 2),
-          nextPageToken: S.String,
+          versions: __S(194, __c6, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }

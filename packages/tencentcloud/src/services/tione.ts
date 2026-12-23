@@ -215,7 +215,7 @@ export interface CreateDataSourceResponse {
 export interface ImageSecret {
   KeyId?: string | null | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   SecretId?: string | null | undefined;
 }
 export interface ImageInfo {
@@ -297,7 +297,7 @@ export interface ModelServiceAPIInfo {
   ServiceVersion?: string | undefined;
   URLPrefix?: string | undefined;
   PathSuffix?: string | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | undefined;
+  AuthToken?: Redacted.Redacted<string> | undefined;
 }
 export interface AuthorizationHTTPHeader {
   Key?: string | undefined;
@@ -1012,6 +1012,7 @@ export interface SSHConfig {
   LoginCommand?: string | null | undefined;
   IsAddressChanged?: boolean | null | undefined;
   PodSSHInfo?: PodSSHInfo | null | undefined;
+  DisableSharedPublicAccess?: boolean | undefined;
 }
 export interface CreateNotebookRequest {
   Name: string;
@@ -1542,7 +1543,7 @@ export interface DeleteModelServiceResponse {
 export interface DeleteModelServiceAuthTokenRequest {
   ServiceGroupId: string;
   TiProjectId?: string | undefined;
-  AuthTokenValue?: string | Redacted.Redacted<string> | undefined;
+  AuthTokenValue?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1710,8 +1711,8 @@ export interface DescribeAggregatedMetricsFilesCredentialRequest {
 }
 export interface EvaluationCOSCredential {
   TempSecretId?: string | undefined;
-  TempSecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  TempSecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   StartTime?: number | undefined;
   Expiration?: string | undefined;
@@ -3324,7 +3325,7 @@ export interface ServiceCallInfo {
   OuterHttpAddr?: string | null | undefined;
   OuterHttpsAddr?: string | null | undefined;
   AppKey?: string | null | undefined;
-  AppSecret?: string | Redacted.Redacted<string> | null | undefined;
+  AppSecret?: Redacted.Redacted<string> | null | undefined;
   AuthorizationEnable?: boolean | null | undefined;
 }
 export interface InferGatewayCallInfo {
@@ -3339,7 +3340,7 @@ export interface DefaultNginxGatewayCallInfo {
 }
 export interface TJCallInfo {
   HttpAddr?: string | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
   CallExample?: string | null | undefined;
 }
 export interface IngressPrivateLinkInfo {
@@ -3401,7 +3402,7 @@ export interface ServiceCallInfoV2 {
   ServiceGroupId?: string | null | undefined;
   InternetEndpoint?: string | null | undefined;
   AuthorizationEnable?: boolean | null | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | null | undefined;
+  AuthToken?: Redacted.Redacted<string> | null | undefined;
   AuthTokens?: AuthTokenList | undefined;
   EnableLimit?: boolean | undefined;
   GrpcHost?: string | undefined;
@@ -3450,6 +3451,7 @@ export interface SmartRouterComponent {
   ResourceSpec?: SmartRouterResourceSpec | null | undefined;
   BusinessStatus?: string | undefined;
   BillingInfo?: string | undefined;
+  PodInfos?: PodList | null | undefined;
 }
 export type SmartRouterComponentList = Array<SmartRouterComponent>;
 export interface SmartRouter {
@@ -9339,6 +9341,7 @@ function __c21(j: number): any {
           ResourceSpec: S.optional(S.NullOr(__S(674, __c21, 2))),
           BusinessStatus: S.optional(S.String),
           BillingInfo: S.optional(S.String),
+          PodInfos: S.optional(S.NullOr(__S(1463, __c45, 23))),
         }),
       ).annotate({ identifier: "SmartRouterComponent" });
     case 4:
@@ -11986,6 +11989,7 @@ function __c93(j: number): any {
           LoginCommand: S.optional(S.NullOr(S.String)),
           IsAddressChanged: S.optional(S.NullOr(S.Boolean)),
           PodSSHInfo: S.optional(S.NullOr(__S(2976, __c93, 0))),
+          DisableSharedPublicAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SSHConfig" });
   }

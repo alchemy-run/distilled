@@ -2,18 +2,8 @@
   "description": "Align email_routing#Enable with distilled cloudflare/email-routing enableEmailRouting",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_routing#EnableEmailRouting/input/target",
-      "value": "com.cloudflare.email_routing#EnableEmailRoutingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_routing#EnableEmailRouting/output/target",
-      "value": "com.cloudflare.email_routing#EnableEmailRoutingResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.email_routing#EnableEmailRouting/errors",
+      "path": "/shapes/com.cloudflare.email_routing#EmailRoutingSettingsEnableEmailRouting/errors",
       "value": [
         {
           "target": "com.cloudflare.email_routing#Forbidden"

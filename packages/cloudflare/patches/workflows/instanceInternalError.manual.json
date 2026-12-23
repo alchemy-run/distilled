@@ -17,7 +17,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.workflows#PatchInstanceStatus/errors/-",
+      "path": "/shapes/com.cloudflare.workflows#EditInstanceStatus/errors/-",
       "value": {
         "target": "com.cloudflare.workflows#WorkflowInternalError"
       }

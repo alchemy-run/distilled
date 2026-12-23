@@ -2,16 +2,6 @@
   "description": "Align magic_network_monitoring#RulesList with distilled cloudflare/magic-network-monitoring listRules",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#ListRules/input/target",
-      "value": "com.cloudflare.magic_network_monitoring#ListRulesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#ListRules/output/target",
-      "value": "com.cloudflare.magic_network_monitoring#ListRulesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_network_monitoring#ListRules/traits/smithy.api#paginated",
       "value": {

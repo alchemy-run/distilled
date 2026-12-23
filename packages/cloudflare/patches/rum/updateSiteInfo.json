@@ -2,16 +2,6 @@
   "description": "Align rum#SiteInfoUpdate with distilled cloudflare/rum updateSiteInfo",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rum#UpdateSiteInfo/input/target",
-      "value": "com.cloudflare.rum#UpdateSiteInfoRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rum#UpdateSiteInfo/output/target",
-      "value": "com.cloudflare.rum#UpdateSiteInfoResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rum#UpdateSiteInfo/errors",
       "value": [

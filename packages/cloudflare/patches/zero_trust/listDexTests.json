@@ -1,16 +1,6 @@
 {
-  "description": "Align zero_trust#DexTestsList with distilled cloudflare/zero-trust listDexTests",
+  "description": "Align zero_trust#DevicesDexTestsList with distilled cloudflare/zero-trust listDeviceDexTests",
   "patches": [
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDexTests/input/target",
-      "value": "com.cloudflare.zero_trust#ListDexTestsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListDexTests/output/target",
-      "value": "com.cloudflare.zero_trust#ListDexTestsResponse"
-    },
     {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListDexTests/traits/smithy.api#paginated",
@@ -18,9 +8,18 @@
         "mode": "page",
         "inputToken": "page",
         "outputToken": "resultInfo.page",
-        "items": "result.items",
+        "items": "result",
         "pageSize": "perPage"
       }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ListDexTests/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
     }
   ]
 }

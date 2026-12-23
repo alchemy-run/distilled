@@ -2,16 +2,6 @@
   "description": "Align waiting_rooms#RulesCreate with distilled cloudflare/waiting-rooms createRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#CreateRule/input/target",
-      "value": "com.cloudflare.waiting_rooms#CreateRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#CreateRule/output/target",
-      "value": "com.cloudflare.waiting_rooms#CreateRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.waiting_rooms#CreateRule/traits/smithy.api#paginated",
       "value": {

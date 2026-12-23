@@ -2,16 +2,6 @@
   "description": "Align accounts#MembersUpdate with distilled cloudflare/accounts updateMember",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#UpdateMember/input/target",
-      "value": "com.cloudflare.accounts#UpdateMemberRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#UpdateMember/output/target",
-      "value": "com.cloudflare.accounts#UpdateMemberResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#UpdateMember/errors",
       "value": [

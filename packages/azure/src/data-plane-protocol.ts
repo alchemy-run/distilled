@@ -13,8 +13,10 @@
  *             goes in a header where the service wants one (Storage's
  *             `x-ms-version`), and the token is `Config.token(audience)`.
  *             A data-plane operation with no known audience fails with
- *             `MissingTokenAudience`; an `anonymous` one (Confidential
- *             Ledger identity) and a SAS-signed Storage URL send none.
+ *             `MissingTokenAudience`; a SAS-signed Storage URL sends none.
+ *             An operation that takes no credentials (Confidential Ledger
+ *             identity) uses `AzurePublicDataPlaneProtocol`, which sends
+ *             none either.
  *
  *             Container Registry (`tokenExchange: "acr"`) trades the Entra
  *             token for a registry refresh token (`/oauth2/exchange`) and
@@ -35,6 +37,7 @@
  */
 
 import { fromBase64Url } from "@distilled.cloud/core/base64";
+import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
 import type { DecodeArgs, EncodeArgs, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import {
@@ -46,6 +49,7 @@ import {
   resolveNode,
 } from "@distilled.cloud/core/protocol-http";
 import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
+import * as Send from "@distilled.cloud/core/send";
 import { httpSymbol } from "@distilled.cloud/core/trait";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -56,6 +60,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schedule from "effect/Schedule";
 import type * as AST from "effect/SchemaAST";
 import {
+  type Config,
   Credentials,
   DEFAULT_API_BASE_URL,
   MissingTokenAudience,
@@ -93,12 +98,11 @@ import { jsonHeaderSymbol, type HttpTrait } from "./traits.ts";
 // Encode
 // ---------------------------------------------------------------------------
 
-// The protocol is one module-level value shared by every operation, so it
-// must not capture credentials -- `encode` resolves Credentials from the
-// calling fiber's context on every request.
-const encode = ({ input, inputAst }: EncodeArgs) =>
+const encodeRequest = (
+  { input, inputAst }: EncodeArgs,
+  resolveCredentials: Effect.Effect<Checked<Config>> | undefined,
+) =>
   Effect.gen(function* () {
-    const resolveCredentials = yield* Credentials;
     const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
     let unwrapped = unwrapRedactedDeep(input);
     // Storage / Tables: an endpoint URL that already carries a SAS query
@@ -116,10 +120,9 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
         break;
       }
     }
-    // An unauthenticated data-plane operation (or a SAS-signed one) needs no
-    // credentials, so it never mints a token.
+    // A SAS-signed operation needs no credentials, so it never mints a token.
     const creds =
-      http?.anonymous === true || sas !== undefined ? undefined : yield* resolveCredentials;
+      resolveCredentials === undefined || sas !== undefined ? undefined : yield* resolveCredentials;
 
     // Data-plane operations name their own endpoint (`{vaultBaseUrl}`,
     // `https://{dpsName}.azure-devices-provisioning.net`) and token audience;
@@ -310,6 +313,14 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
     return request;
   });
 
+// The protocol is one module-level value shared by every operation, so it
+// must not capture credentials -- `encode` resolves Credentials from the
+// calling fiber's context on every request.
+const encode = (args: EncodeArgs) =>
+  Effect.flatMap(Effect.service(Credentials), (resolve) => encodeRequest(args, resolve));
+
+const encodePublic = (args: EncodeArgs) => encodeRequest(args, undefined);
+
 /** The operation's audience, or the one its `audienceByHost` names for this endpoint. */
 const audienceFor = (http: HttpTrait, fallback: string, baseUrl: string): string => {
   if (http.audienceByHost === undefined) return fallback;
@@ -450,7 +461,7 @@ const acrTokenRequest = (
       ),
     );
     // A throttled or failing token server is retried: 0.2 s + 0.4 s + 0.8 s.
-    const { response, text } = yield* client.execute(request).pipe(
+    const { response, text } = yield* Send.execute(client, request).pipe(
       Effect.flatMap((response) => Effect.map(response.text, (text) => ({ response, text }))),
       Effect.repeat({
         until: (sent) => sent.response.status !== 429 && sent.response.status < 500,
@@ -752,3 +763,12 @@ const azureDataPlaneProtocolMethods = {
 
 export const AzureDataPlaneProtocol: ProtocolOf<typeof azureDataPlaneProtocolMethods> =
   azureDataPlaneProtocolMethods;
+
+const azurePublicDataPlaneProtocolMethods = {
+  encode: encodePublic,
+  decode,
+} satisfies Protocol<unknown, unknown>;
+
+/** The data-plane protocol of an operation that takes no credentials: it sends no token. */
+export const AzurePublicDataPlaneProtocol: ProtocolOf<typeof azurePublicDataPlaneProtocolMethods> =
+  azurePublicDataPlaneProtocolMethods;

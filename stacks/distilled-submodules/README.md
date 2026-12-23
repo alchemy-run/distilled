@@ -91,7 +91,7 @@ Shared files live in [`scaffold/`](./scaffold); per-repository files live in
 [`spec-repos/<package>/`](./spec-repos). **There is no generic fetch script** —
 no two upstreams publish their specs the same way. The existing ones are a
 plain URL fetch (`planetscale`, `neon`, `supabase`, …), a GraphQL
-introspection (`railway`), a discovery-directory crawl (`gcp`), a raw file
+introspection (`railway`), a discovery-directory crawl (`google`), a raw file
 download (`github`, `kubernetes`, `stripe`, `turso`, …), and a sparse partial
 clone (`aws`, `azure`).
 
@@ -124,6 +124,12 @@ to the fetch step. Only `spec-mirror-aws` holds them; every other mirror sees
 them empty. They are minted and written by
 [`stacks/distilled-monorepo`](../distilled-monorepo), not by this stack: its
 token has no Secrets permission, and minting an AWS key is an admin deploy.
+
+`motherduck` also mirrors the tools of MotherDuck's remote MCP server, from
+its `tools/list`, and their public reference pages. The server answers 401 without a token, so the
+fetch step gets the repository's `MOTHERDUCK_TOKEN` Actions secret. Only
+`spec-mirror-motherduck` holds it, and `stacks/distilled-monorepo` writes it
+from `MOTHERDUCK_SPEC_MIRROR_TOKEN`.
 
 ### Issues in alchemy-run/distilled
 

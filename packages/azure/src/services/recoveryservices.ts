@@ -739,7 +739,7 @@ export interface VaultExtendedInfo {
   /** Integrity key. */
   integrityKey?: string | undefined;
   /** Encryption key. */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Encryption key thumbprint. */
   encryptionKeyThumbprint?: string | undefined;
   /** Algorithm for Vault ExtendedInfo */

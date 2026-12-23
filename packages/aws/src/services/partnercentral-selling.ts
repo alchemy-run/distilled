@@ -154,16 +154,16 @@ export interface AcceptEngagementInvitationRequest {
 }
 export interface AcceptEngagementInvitationResponse {}
 export type OpportunityIdentifier = string;
-export type Email = string | redacted.Redacted<string>;
-export type Name = string | redacted.Redacted<string>;
-export type PhoneNumber = string | redacted.Redacted<string>;
-export type JobTitle = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
+export type Name = redacted.Redacted<string>;
+export type PhoneNumber = redacted.Redacted<string>;
+export type JobTitle = redacted.Redacted<string>;
 export interface AssigneeContact {
-  Email: string | redacted.Redacted<string>;
-  FirstName: string | redacted.Redacted<string>;
-  LastName: string | redacted.Redacted<string>;
-  Phone?: string | redacted.Redacted<string> | undefined;
-  BusinessTitle: string | redacted.Redacted<string>;
+  Email: redacted.Redacted<string>;
+  FirstName: redacted.Redacted<string>;
+  LastName: redacted.Redacted<string>;
+  Phone?: redacted.Redacted<string> | undefined;
+  BusinessTitle: redacted.Redacted<string>;
 }
 export interface AssignOpportunityRequest {
   Catalog: string;
@@ -186,9 +186,9 @@ export interface AssociateOpportunityRequest {
   RelatedEntityIdentifier: string;
 }
 export interface AssociateOpportunityResponse {}
-export type WebsiteUrl = string | redacted.Redacted<string>;
-export type DunsNumber = string | redacted.Redacted<string>;
-export type AddressPart = string | redacted.Redacted<string>;
+export type WebsiteUrl = redacted.Redacted<string>;
+export type DunsNumber = redacted.Redacted<string>;
+export type AddressPart = redacted.Redacted<string>;
 export type CountryCode =
   | "US"
   | "AF"
@@ -441,22 +441,22 @@ export type CountryCode =
   | "ZW"
   | (string & {});
 export interface Address {
-  City?: string | redacted.Redacted<string> | undefined;
-  PostalCode?: string | redacted.Redacted<string> | undefined;
-  StateOrRegion?: string | redacted.Redacted<string> | undefined;
+  City?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
+  StateOrRegion?: redacted.Redacted<string> | undefined;
   CountryCode?: CountryCode | undefined;
-  StreetAddress?: string | redacted.Redacted<string> | undefined;
+  StreetAddress?: redacted.Redacted<string> | undefined;
 }
-export type Domain = string | redacted.Redacted<string>;
+export type Domain = redacted.Redacted<string>;
 export interface CustomerAccountData {
-  CompanyName: string | redacted.Redacted<string>;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
-  Duns?: string | redacted.Redacted<string> | undefined;
+  CompanyName: redacted.Redacted<string>;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
+  Duns?: redacted.Redacted<string> | undefined;
   Address?: Address | undefined;
   Industry?: string | undefined;
   OtherIndustry?: string | undefined;
-  Domain?: string | redacted.Redacted<string> | undefined;
-  ParentCompanyName?: string | redacted.Redacted<string> | undefined;
+  Domain?: redacted.Redacted<string> | undefined;
+  ParentCompanyName?: redacted.Redacted<string> | undefined;
 }
 export type PartnerAccountIdentifier = string;
 export type TagKey = string;
@@ -529,19 +529,19 @@ export type Industry =
   | "Wholesale and Distribution"
   | "Other"
   | (string & {});
-export type CompanyName = string | redacted.Redacted<string>;
-export type CompanyWebsiteUrl = string | redacted.Redacted<string>;
+export type CompanyName = redacted.Redacted<string>;
+export type CompanyWebsiteUrl = redacted.Redacted<string>;
 export interface EngagementCustomer {
   Industry: Industry;
-  CompanyName: string | redacted.Redacted<string>;
-  WebsiteUrl: string | redacted.Redacted<string>;
+  CompanyName: redacted.Redacted<string>;
+  WebsiteUrl: redacted.Redacted<string>;
   CountryCode: CountryCode;
 }
 export type EngagementCustomerProjectTitle = string;
-export type EngagementCustomerBusinessProblem = string | redacted.Redacted<string>;
+export type EngagementCustomerBusinessProblem = redacted.Redacted<string>;
 export interface EngagementCustomerProjectDetails {
   Title: string;
-  BusinessProblem: string | redacted.Redacted<string>;
+  BusinessProblem: redacted.Redacted<string>;
   TargetCompletionDate: string;
 }
 export interface CustomerProjectsContext {
@@ -575,20 +575,20 @@ export interface LeadInsights {
 }
 export type LeadQualificationStatus = string;
 export type LeadIndustry = string;
-export type LeadWebsiteUrl = string | redacted.Redacted<string>;
-export type LeadCountryCode = string | redacted.Redacted<string>;
+export type LeadWebsiteUrl = redacted.Redacted<string>;
+export type LeadCountryCode = redacted.Redacted<string>;
 export interface LeadAddress {
   City?: string | undefined;
   PostalCode?: string | undefined;
   StateOrRegion?: string | undefined;
-  CountryCode?: string | redacted.Redacted<string> | undefined;
+  CountryCode?: redacted.Redacted<string> | undefined;
 }
 export type AwsMaturity = string;
 export type LeadMarketSegment = string;
 export interface LeadCustomer {
   Industry?: string | undefined;
-  CompanyName: string | redacted.Redacted<string>;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
+  CompanyName: redacted.Redacted<string>;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
   Address?: LeadAddress | undefined;
   AwsMaturity?: string | undefined;
   MarketSegment?: string | undefined;
@@ -598,16 +598,16 @@ export type LeadSourceId = string;
 export type LeadSourceName = string;
 export type EngagementUseCase = string;
 export type CustomerAction = string;
-export type LeadBusinessProblem = string | redacted.Redacted<string>;
-export type LeadJobTitle = string | redacted.Redacted<string>;
-export type LeadEmail = string | redacted.Redacted<string>;
-export type LeadPhoneNumber = string | redacted.Redacted<string>;
+export type LeadBusinessProblem = redacted.Redacted<string>;
+export type LeadJobTitle = redacted.Redacted<string>;
+export type LeadEmail = redacted.Redacted<string>;
+export type LeadPhoneNumber = redacted.Redacted<string>;
 export interface LeadContact {
-  BusinessTitle: string | redacted.Redacted<string>;
-  Email: string | redacted.Redacted<string>;
-  FirstName: string | redacted.Redacted<string>;
-  LastName: string | redacted.Redacted<string>;
-  Phone?: string | redacted.Redacted<string> | undefined;
+  BusinessTitle: redacted.Redacted<string>;
+  Email: redacted.Redacted<string>;
+  FirstName: redacted.Redacted<string>;
+  LastName: redacted.Redacted<string>;
+  Phone?: redacted.Redacted<string> | undefined;
 }
 export interface LeadInteraction {
   SourceType?: string | undefined;
@@ -616,7 +616,7 @@ export interface LeadInteraction {
   Usecase?: string | undefined;
   InteractionDate?: Date | undefined;
   CustomerAction?: string | undefined;
-  BusinessProblem?: string | redacted.Redacted<string> | undefined;
+  BusinessProblem?: redacted.Redacted<string> | undefined;
   Contact: LeadContact;
 }
 export type LeadInteractionList = LeadInteraction[];
@@ -671,11 +671,11 @@ export interface ProspectingResult {
   Aws?: ProspectingResultAws | undefined;
 }
 export type CustomerAccountArnOrIdentifier = string;
-export type AccountWebsiteUrl = string | redacted.Redacted<string>;
+export type AccountWebsiteUrl = redacted.Redacted<string>;
 export interface AccountCustomer {
   Industry?: string | undefined;
-  CompanyName: string | redacted.Redacted<string>;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
+  CompanyName: redacted.Redacted<string>;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
   CountryCode?: CountryCode | undefined;
 }
 export interface CustomerAccountContext {
@@ -741,21 +741,21 @@ export interface CreateEngagementContextResponse {
   EngagementLastModifiedAt?: Date | undefined;
   ContextId?: string | undefined;
 }
-export type InvitationMessage = string | redacted.Redacted<string>;
-export type Alias = string | redacted.Redacted<string>;
-export type AwsAccount = string | redacted.Redacted<string>;
+export type InvitationMessage = redacted.Redacted<string>;
+export type Alias = redacted.Redacted<string>;
+export type AwsAccount = redacted.Redacted<string>;
 export interface AccountReceiver {
-  Alias?: string | redacted.Redacted<string> | undefined;
-  AwsAccountId: string | redacted.Redacted<string>;
+  Alias?: redacted.Redacted<string> | undefined;
+  AwsAccountId: redacted.Redacted<string>;
 }
 export type Receiver = { Account: AccountReceiver };
-export type SenderContactEmail = string | redacted.Redacted<string>;
+export type SenderContactEmail = redacted.Redacted<string>;
 export interface SenderContact {
-  Email: string | redacted.Redacted<string>;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
-  BusinessTitle?: string | redacted.Redacted<string> | undefined;
-  Phone?: string | redacted.Redacted<string> | undefined;
+  Email: redacted.Redacted<string>;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
+  BusinessTitle?: redacted.Redacted<string> | undefined;
+  Phone?: redacted.Redacted<string> | undefined;
 }
 export type SenderContactList = SenderContact[];
 export type ReceiverResponsibility =
@@ -770,7 +770,7 @@ export type ReceiverResponsibility =
   | "Facilitator"
   | (string & {});
 export type ReceiverResponsibilityList = ReceiverResponsibility[];
-export type Amount = string | redacted.Redacted<string>;
+export type Amount = redacted.Redacted<string>;
 export type CurrencyCode =
   | "USD"
   | "EUR"
@@ -944,7 +944,7 @@ export type CurrencyCode =
 export type PaymentFrequency = "Monthly" | (string & {});
 export type EstimationUrl = string;
 export interface ExpectedCustomerSpend {
-  Amount?: string | redacted.Redacted<string> | undefined;
+  Amount?: redacted.Redacted<string> | undefined;
   CurrencyCode: CurrencyCode;
   Frequency: PaymentFrequency;
   TargetCompany: string;
@@ -952,7 +952,7 @@ export interface ExpectedCustomerSpend {
 }
 export type ExpectedCustomerSpendList = ExpectedCustomerSpend[];
 export interface ProjectDetails {
-  BusinessProblem: string | redacted.Redacted<string>;
+  BusinessProblem: redacted.Redacted<string>;
   Title: string;
   TargetCompletionDate: string;
   ExpectedCustomerSpend: ExpectedCustomerSpend[];
@@ -967,9 +967,9 @@ export interface OpportunityInvitationPayload {
 }
 export interface LeadInvitationCustomer {
   Industry?: string | undefined;
-  CompanyName: string | redacted.Redacted<string>;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
-  CountryCode?: string | redacted.Redacted<string> | undefined;
+  CompanyName: redacted.Redacted<string>;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
+  CountryCode?: redacted.Redacted<string> | undefined;
   AwsMaturity?: string | undefined;
   MarketSegment?: string | undefined;
 }
@@ -978,7 +978,7 @@ export interface LeadInvitationInteraction {
   SourceId?: string | undefined;
   SourceName?: string | undefined;
   Usecase?: string | undefined;
-  ContactBusinessTitle: string | redacted.Redacted<string>;
+  ContactBusinessTitle: redacted.Redacted<string>;
 }
 export interface LeadInvitationPayload {
   Customer: LeadInvitationCustomer;
@@ -1012,7 +1012,7 @@ export type Payload =
       AccountPlanningInvitation: AccountPlanningInvitationPayload;
     };
 export interface Invitation {
-  Message: string | redacted.Redacted<string>;
+  Message: redacted.Redacted<string>;
   Receiver: Receiver;
   Payload: Payload;
 }
@@ -1043,18 +1043,18 @@ export type NationalSecurity = "Yes" | "No" | (string & {});
 export interface Account {
   Industry?: Industry | undefined;
   OtherIndustry?: string | undefined;
-  CompanyName: string | redacted.Redacted<string>;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
-  AwsAccountId?: string | redacted.Redacted<string> | undefined;
+  CompanyName: redacted.Redacted<string>;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
+  AwsAccountId?: redacted.Redacted<string> | undefined;
   Address?: Address | undefined;
-  Duns?: string | redacted.Redacted<string> | undefined;
+  Duns?: redacted.Redacted<string> | undefined;
 }
 export interface Contact {
-  Email?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
-  BusinessTitle?: string | redacted.Redacted<string> | undefined;
-  Phone?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
+  BusinessTitle?: redacted.Redacted<string> | undefined;
+  Phone?: redacted.Redacted<string> | undefined;
 }
 export type CustomerContactsList = Contact[];
 export interface Customer {
@@ -1075,7 +1075,7 @@ export interface ExpectedContractDuration {
   Term: ExpectedContractDurationTerm;
   Value: string;
 }
-export type PiiString = string | redacted.Redacted<string>;
+export type PiiString = redacted.Redacted<string>;
 export type ApnPrograms = string[];
 export type SalesActivity =
   | "Initialized discussions with customer"
@@ -1106,15 +1106,15 @@ export interface Project {
   DeliveryModels?: DeliveryModel[] | undefined;
   ExpectedCustomerSpend?: ExpectedCustomerSpend[] | undefined;
   ExpectedContractDuration?: ExpectedContractDuration | undefined;
-  Title?: string | redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
   ApnPrograms?: string[] | undefined;
-  CustomerBusinessProblem?: string | redacted.Redacted<string> | undefined;
+  CustomerBusinessProblem?: redacted.Redacted<string> | undefined;
   CustomerUseCase?: string | undefined;
   RelatedOpportunityIdentifier?: string | undefined;
   SalesActivities?: SalesActivity[] | undefined;
   CompetitorName?: CompetitorName | undefined;
   OtherCompetitorNames?: string | undefined;
-  OtherSolutionDescription?: string | redacted.Redacted<string> | undefined;
+  OtherSolutionDescription?: redacted.Redacted<string> | undefined;
   AdditionalComments?: string | undefined;
   AwsPartition?: AwsPartition | undefined;
 }
@@ -1201,7 +1201,7 @@ export type NextStepsHistories = NextStepsHistory[];
 export interface LifeCycle {
   Stage?: Stage | undefined;
   ClosedLostReason?: ClosedLostReason | undefined;
-  NextSteps?: string | redacted.Redacted<string> | undefined;
+  NextSteps?: redacted.Redacted<string> | undefined;
   TargetCloseDate?: string | undefined;
   ReviewStatus?: ReviewStatus | undefined;
   ReviewComments?: string | undefined;
@@ -1372,7 +1372,7 @@ export interface AwsOpportunityLifeCycle {
   TargetCloseDate?: string | undefined;
   ClosedLostReason?: AwsClosedLostReason | undefined;
   Stage?: AwsOpportunityStage | undefined;
-  NextSteps?: string | redacted.Redacted<string> | undefined;
+  NextSteps?: redacted.Redacted<string> | undefined;
   NextStepsHistory?: ProfileNextStepsHistory[] | undefined;
 }
 export type AwsMemberBusinessTitle =
@@ -1385,38 +1385,38 @@ export type AwsMemberBusinessTitle =
   | "Signatory"
   | (string & {});
 export interface AwsTeamMember {
-  Email?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   BusinessTitle?: AwsMemberBusinessTitle | undefined;
 }
 export type AwsOpportunityTeamMembersList = AwsTeamMember[];
 export type EngagementScore = "High" | "Medium" | "Low" | (string & {});
-export type MonetaryAmount = string | redacted.Redacted<string>;
-export type AmountMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type MonetaryAmount = redacted.Redacted<string>;
+export type AmountMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type StringList = string[];
 export interface AwsProductOptimization {
   Description: string;
-  SavingsAmount: string | redacted.Redacted<string>;
+  SavingsAmount: redacted.Redacted<string>;
 }
 export type AwsProductOptimizationsList = AwsProductOptimization[];
 export interface AwsProductDetails {
   ProductCode: string;
   ServiceCode?: string | undefined;
   Categories: string[];
-  Amount?: string | redacted.Redacted<string> | undefined;
-  OptimizedAmount?: string | redacted.Redacted<string> | undefined;
-  PotentialSavingsAmount?: string | redacted.Redacted<string> | undefined;
+  Amount?: redacted.Redacted<string> | undefined;
+  OptimizedAmount?: redacted.Redacted<string> | undefined;
+  PotentialSavingsAmount?: redacted.Redacted<string> | undefined;
   Optimizations: AwsProductOptimization[];
 }
 export type AwsProductsList = AwsProductDetails[];
 export interface AwsProductInsights {
   CurrencyCode: CurrencyCode;
   Frequency: PaymentFrequency;
-  TotalAmount?: string | redacted.Redacted<string> | undefined;
-  TotalOptimizedAmount?: string | redacted.Redacted<string> | undefined;
-  TotalPotentialSavingsAmount?: string | redacted.Redacted<string> | undefined;
-  TotalAmountByCategory: { [key: string]: string | redacted.Redacted<string> | undefined };
+  TotalAmount?: redacted.Redacted<string> | undefined;
+  TotalOptimizedAmount?: redacted.Redacted<string> | undefined;
+  TotalPotentialSavingsAmount?: redacted.Redacted<string> | undefined;
+  TotalAmountByCategory: { [key: string]: redacted.Redacted<string> | undefined };
   AwsProducts: AwsProductDetails[];
 }
 export interface AwsProductsSpendInsightsBySource {
@@ -1583,11 +1583,11 @@ export type BulkReportStatus =
   | "FAILED"
   | "EXPIRED"
   | (string & {});
-export type BulkReportUrl = string | redacted.Redacted<string>;
+export type BulkReportUrl = redacted.Redacted<string>;
 export interface GetCustomerAccountBulkJobReportUrlResponse {
   ReportStatus: BulkReportStatus;
   ReportType: BulkReportType;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
   ExpiresAt?: Date | undefined;
   FailureReason?: string | undefined;
 }
@@ -1700,10 +1700,10 @@ export interface GetEngagementResponse {
   Title?: string | undefined;
   Description?: string | undefined;
   CreatedAt?: Date | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
   MemberCount?: number | undefined;
   ModifiedAt?: Date | undefined;
-  ModifiedBy?: string | redacted.Redacted<string> | undefined;
+  ModifiedBy?: redacted.Redacted<string> | undefined;
   Contexts?: EngagementContextDetails[] | undefined;
 }
 export interface GetEngagementInvitationRequest {
@@ -1717,9 +1717,9 @@ export type EngagementInvitationPayloadType =
   | (string & {});
 export type InvitationStatus = "ACCEPTED" | "PENDING" | "REJECTED" | "EXPIRED" | (string & {});
 export type RejectionReasonString = string;
-export type MemberCompanyName = string | redacted.Redacted<string>;
+export type MemberCompanyName = redacted.Redacted<string>;
 export interface EngagementMemberSummary {
-  CompanyName?: string | redacted.Redacted<string> | undefined;
+  CompanyName?: redacted.Redacted<string> | undefined;
   WebsiteUrl?: string | undefined;
 }
 export type EngagementMemberSummaries = EngagementMemberSummary[];
@@ -1740,13 +1740,13 @@ export interface GetEngagementInvitationResponse {
   Status?: InvitationStatus | undefined;
   InvitationDate?: Date | undefined;
   ExpirationDate?: Date | undefined;
-  SenderAwsAccountId?: string | redacted.Redacted<string> | undefined;
+  SenderAwsAccountId?: redacted.Redacted<string> | undefined;
   SenderCompanyName?: string | undefined;
   Receiver?: Receiver | undefined;
   Catalog: string;
   RejectionReason?: string | undefined;
   Payload?: Payload | undefined;
-  InvitationMessage?: string | redacted.Redacted<string> | undefined;
+  InvitationMessage?: redacted.Redacted<string> | undefined;
   EngagementDescription?: string | undefined;
   ExistingMembers?: EngagementMemberSummary[] | undefined;
   EnrichmentContext?: EnrichmentContext | undefined;
@@ -1798,7 +1798,7 @@ export interface GetOpportunityBulkJobReportUrlResponse {
   ReportStatus: BulkReportStatus;
   ReportType: BulkReportType;
   ReportFormat: BulkFileFormat;
-  Url?: string | redacted.Redacted<string> | undefined;
+  Url?: redacted.Redacted<string> | undefined;
   ExpiresAt?: Date | undefined;
   FailureReason?: string | undefined;
 }
@@ -1841,7 +1841,7 @@ export interface LifeCycleForView {
   TargetCloseDate?: string | undefined;
   ReviewStatus?: ReviewStatus | undefined;
   Stage?: Stage | undefined;
-  NextSteps?: string | redacted.Redacted<string> | undefined;
+  NextSteps?: redacted.Redacted<string> | undefined;
 }
 export interface ProjectView {
   DeliveryModels?: DeliveryModel[] | undefined;
@@ -1849,7 +1849,7 @@ export interface ProjectView {
   ExpectedContractDuration?: ExpectedContractDuration | undefined;
   CustomerUseCase?: string | undefined;
   SalesActivities?: SalesActivity[] | undefined;
-  OtherSolutionDescription?: string | redacted.Redacted<string> | undefined;
+  OtherSolutionDescription?: redacted.Redacted<string> | undefined;
 }
 export interface OpportunitySummaryView {
   OpportunityType?: OpportunityType | undefined;
@@ -1882,11 +1882,11 @@ export type ResourceSnapshotPayload =
       OpportunitySummary?: undefined;
       AwsOpportunitySummaryFullView: AwsOpportunitySummaryFullView;
     };
-export type AwsAccountIdOrAliasList = (string | redacted.Redacted<string>)[];
+export type AwsAccountIdOrAliasList = redacted.Redacted<string>[];
 export interface GetResourceSnapshotResponse {
   Catalog: string;
   Arn?: string | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   EngagementId?: string | undefined;
   ResourceType?: ResourceType | undefined;
@@ -1894,7 +1894,7 @@ export interface GetResourceSnapshotResponse {
   ResourceSnapshotTemplateName?: string | undefined;
   Revision?: number | undefined;
   Payload?: ResourceSnapshotPayload | undefined;
-  TargetMemberAccounts?: (string | redacted.Redacted<string>)[] | undefined;
+  TargetMemberAccounts?: redacted.Redacted<string>[] | undefined;
 }
 export interface GetResourceSnapshotJobRequest {
   Catalog: string;
@@ -2120,7 +2120,7 @@ export interface ListEngagementInvitationsRequest {
   ParticipantType: ParticipantType;
   Status?: InvitationStatus[] | undefined;
   EngagementIdentifier?: string[] | undefined;
-  SenderAwsAccountId?: (string | redacted.Redacted<string>)[] | undefined;
+  SenderAwsAccountId?: redacted.Redacted<string>[] | undefined;
 }
 export interface EngagementInvitationSummary {
   Arn?: string | undefined;
@@ -2131,7 +2131,7 @@ export interface EngagementInvitationSummary {
   Status?: InvitationStatus | undefined;
   InvitationDate?: Date | undefined;
   ExpirationDate?: Date | undefined;
-  SenderAwsAccountId?: string | redacted.Redacted<string> | undefined;
+  SenderAwsAccountId?: redacted.Redacted<string> | undefined;
   SenderCompanyName?: string | undefined;
   Receiver?: Receiver | undefined;
   Catalog: string;
@@ -2150,9 +2150,9 @@ export interface ListEngagementMembersRequest {
   NextToken?: string | undefined;
 }
 export interface EngagementMember {
-  CompanyName?: string | redacted.Redacted<string> | undefined;
+  CompanyName?: redacted.Redacted<string> | undefined;
   WebsiteUrl?: string | undefined;
-  AccountId?: string | redacted.Redacted<string> | undefined;
+  AccountId?: redacted.Redacted<string> | undefined;
 }
 export type EngagementMembers = EngagementMember[];
 export interface ListEngagementMembersResponse {
@@ -2166,21 +2166,21 @@ export interface ListEngagementResourceAssociationsRequest {
   EngagementIdentifier?: string | undefined;
   ResourceType?: ResourceType | undefined;
   ResourceIdentifier?: string | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
 }
 export interface EngagementResourceAssociationSummary {
   Catalog: string;
   EngagementId?: string | undefined;
   ResourceType?: ResourceType | undefined;
   ResourceId?: string | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
 }
 export type EngagementResourceAssociationSummaryList = EngagementResourceAssociationSummary[];
 export interface ListEngagementResourceAssociationsResponse {
   EngagementResourceAssociationSummaries: EngagementResourceAssociationSummary[];
   NextToken?: string | undefined;
 }
-export type AwsAccountList = (string | redacted.Redacted<string>)[];
+export type AwsAccountList = redacted.Redacted<string>[];
 export type EngagementContextTypeList = EngagementContextType[];
 export type EngagementSortName = "CreatedDate" | (string & {});
 export interface EngagementSort {
@@ -2190,8 +2190,8 @@ export interface EngagementSort {
 export type EngagementPageSize = number;
 export interface ListEngagementsRequest {
   Catalog: string;
-  CreatedBy?: (string | redacted.Redacted<string>)[] | undefined;
-  ExcludeCreatedBy?: (string | redacted.Redacted<string>)[] | undefined;
+  CreatedBy?: redacted.Redacted<string>[] | undefined;
+  ExcludeCreatedBy?: redacted.Redacted<string>[] | undefined;
   ContextTypes?: EngagementContextType[] | undefined;
   ExcludeContextTypes?: EngagementContextType[] | undefined;
   Sort?: EngagementSort | undefined;
@@ -2204,10 +2204,10 @@ export interface EngagementSummary {
   Id?: string | undefined;
   Title?: string | undefined;
   CreatedAt?: Date | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
   MemberCount?: number | undefined;
   ModifiedAt?: Date | undefined;
-  ModifiedBy?: string | redacted.Redacted<string> | undefined;
+  ModifiedBy?: redacted.Redacted<string> | undefined;
   ContextTypes?: EngagementContextType[] | undefined;
 }
 export type EngagementSummaryList = EngagementSummary[];
@@ -2257,23 +2257,23 @@ export interface ListOpportunitiesRequest {
 export interface LifeCycleSummary {
   Stage?: Stage | undefined;
   ClosedLostReason?: ClosedLostReason | undefined;
-  NextSteps?: string | redacted.Redacted<string> | undefined;
+  NextSteps?: redacted.Redacted<string> | undefined;
   TargetCloseDate?: string | undefined;
   ReviewStatus?: ReviewStatus | undefined;
   ReviewComments?: string | undefined;
   ReviewStatusReason?: string | undefined;
 }
 export interface AddressSummary {
-  City?: string | redacted.Redacted<string> | undefined;
-  PostalCode?: string | redacted.Redacted<string> | undefined;
-  StateOrRegion?: string | redacted.Redacted<string> | undefined;
+  City?: redacted.Redacted<string> | undefined;
+  PostalCode?: redacted.Redacted<string> | undefined;
+  StateOrRegion?: redacted.Redacted<string> | undefined;
   CountryCode?: CountryCode | undefined;
 }
 export interface AccountSummary {
   Industry?: Industry | undefined;
   OtherIndustry?: string | undefined;
-  CompanyName: string | redacted.Redacted<string>;
-  WebsiteUrl?: string | redacted.Redacted<string> | undefined;
+  CompanyName: redacted.Redacted<string>;
+  WebsiteUrl?: redacted.Redacted<string> | undefined;
   Address?: AddressSummary | undefined;
 }
 export interface CustomerSummary {
@@ -2438,7 +2438,7 @@ export interface ListResourceSnapshotsRequest {
   ResourceType?: ResourceType | undefined;
   ResourceIdentifier?: string | undefined;
   ResourceSnapshotTemplateIdentifier?: string | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
 }
 export type ResourceSnapshotArn = string;
 export interface ResourceSnapshotSummary {
@@ -2447,7 +2447,7 @@ export interface ResourceSnapshotSummary {
   ResourceType?: ResourceType | undefined;
   ResourceId?: string | undefined;
   ResourceSnapshotTemplateName?: string | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
 }
 export type ResourceSnapshotSummaryList = ResourceSnapshotSummary[];
 export interface ListResourceSnapshotsResponse {
@@ -2536,7 +2536,7 @@ export interface SearchCustomerAccountsRequest {
   NextToken?: string | undefined;
 }
 export interface CustomerAccountDetailsSummary {
-  CompanyName: string | redacted.Redacted<string>;
+  CompanyName: redacted.Redacted<string>;
 }
 export type EnrichmentValue = string;
 export interface AwsEnrichmentCustomerSummary {
@@ -2572,7 +2572,7 @@ export interface SearchCustomerAccountsResponse {
   CustomerAccountSummaries: CustomerAccountSummary[];
   NextToken?: string | undefined;
 }
-export type EngagementSearchKeyword = string | redacted.Redacted<string>;
+export type EngagementSearchKeyword = redacted.Redacted<string>;
 export type EngagementSearchFilterList = EngagementSearchFilter[];
 export type EngagementSearchFilterName =
   | "EngagementId"
@@ -2605,18 +2605,18 @@ export type EngagementSearchFilterName =
   | "LeadInteractionsContactBusinessTitle"
   | "ContextType"
   | (string & {});
-export type EngagementSearchStringValue = string | redacted.Redacted<string>;
-export type EngagementSearchFilterValues = (string | redacted.Redacted<string>)[];
+export type EngagementSearchStringValue = redacted.Redacted<string>;
+export type EngagementSearchFilterValues = redacted.Redacted<string>[];
 export type EngagementSearchFilterValue =
   | {
-      StringValue: string | redacted.Redacted<string>;
+      StringValue: redacted.Redacted<string>;
       StringListValue?: undefined;
       LongValue?: undefined;
       DateValue?: undefined;
     }
   | {
       StringValue?: undefined;
-      StringListValue: (string | redacted.Redacted<string>)[];
+      StringListValue: redacted.Redacted<string>[];
       LongValue?: undefined;
       DateValue?: undefined;
     }
@@ -2682,7 +2682,7 @@ export interface EngagementSearchSort {
 }
 export interface SearchEngagementsRequest {
   Catalog: string;
-  Keyword?: string | redacted.Redacted<string> | undefined;
+  Keyword?: redacted.Redacted<string> | undefined;
   Filter?: EngagementSearchFilter | undefined;
   GroupId?: string | undefined;
   Sort?: EngagementSearchSort | undefined;
@@ -2695,10 +2695,10 @@ export interface EngagementSearchSummary {
   Title?: string | undefined;
   Description?: string | undefined;
   CreatedAt?: Date | undefined;
-  CreatedBy?: string | redacted.Redacted<string> | undefined;
+  CreatedBy?: redacted.Redacted<string> | undefined;
   MemberCount?: number | undefined;
   ModifiedAt?: Date | undefined;
-  ModifiedBy?: string | redacted.Redacted<string> | undefined;
+  ModifiedBy?: redacted.Redacted<string> | undefined;
   Contexts?: EngagementContextDetails[] | undefined;
 }
 export type EngagementSearchSummaryList = EngagementSearchSummary[];
@@ -2706,7 +2706,7 @@ export interface SearchEngagementsResponse {
   EngagementSearchSummaries?: EngagementSearchSummary[] | undefined;
   NextToken?: string | undefined;
 }
-export type SearchKeyword = string | redacted.Redacted<string>;
+export type SearchKeyword = redacted.Redacted<string>;
 export type OpportunitySearchFilterList = OpportunitySearchFilter[];
 export type OpportunitySearchFilterName =
   | "OpportunityId"
@@ -2734,11 +2734,11 @@ export type OpportunitySearchFilterName =
   | "EstimatedMrr"
   | "EngagementScore"
   | (string & {});
-export type SearchFilterValue = string | redacted.Redacted<string>;
-export type OpportunitySearchFilterValues = (string | redacted.Redacted<string>)[];
+export type SearchFilterValue = redacted.Redacted<string>;
+export type OpportunitySearchFilterValues = redacted.Redacted<string>[];
 export type OpportunitySearchFilterValue =
   | {
-      StringValue: string | redacted.Redacted<string>;
+      StringValue: redacted.Redacted<string>;
       StringListValue?: undefined;
       LongValue?: undefined;
       DoubleValue?: undefined;
@@ -2746,7 +2746,7 @@ export type OpportunitySearchFilterValue =
     }
   | {
       StringValue?: undefined;
-      StringListValue: (string | redacted.Redacted<string>)[];
+      StringListValue: redacted.Redacted<string>[];
       LongValue?: undefined;
       DoubleValue?: undefined;
       DateValue?: undefined;
@@ -2821,37 +2821,37 @@ export interface SearchOpportunitiesRequest {
   Catalog: string;
   MaxResults?: number | undefined;
   NextToken?: string | undefined;
-  Keyword?: string | redacted.Redacted<string> | undefined;
+  Keyword?: redacted.Redacted<string> | undefined;
   Filter?: OpportunitySearchFilter | undefined;
   Sort?: OpportunitySearchSort | undefined;
 }
 export interface OpportunitySearchLifeCycle {
   ReviewStatus?: ReviewStatus | undefined;
   Stage?: Stage | undefined;
-  NextSteps?: string | redacted.Redacted<string> | undefined;
+  NextSteps?: redacted.Redacted<string> | undefined;
   TargetCloseDate?: string | undefined;
 }
-export type SearchCompanyName = string | redacted.Redacted<string>;
-export type SearchAwsAccount = string | redacted.Redacted<string>;
+export type SearchCompanyName = redacted.Redacted<string>;
+export type SearchAwsAccount = redacted.Redacted<string>;
 export interface OpportunitySearchAddress {
   CountryCode?: CountryCode | undefined;
 }
 export interface OpportunitySearchAccount {
-  CompanyName?: string | redacted.Redacted<string> | undefined;
+  CompanyName?: redacted.Redacted<string> | undefined;
   Industry?: Industry | undefined;
-  AwsAccountId?: string | redacted.Redacted<string> | undefined;
+  AwsAccountId?: redacted.Redacted<string> | undefined;
   Address?: OpportunitySearchAddress | undefined;
 }
 export interface OpportunitySearchCustomer {
   Account?: OpportunitySearchAccount | undefined;
 }
 export interface OpportunitySearchExpectedCustomerSpend {
-  Amount?: string | redacted.Redacted<string> | undefined;
+  Amount?: redacted.Redacted<string> | undefined;
   CurrencyCode: CurrencyCode;
 }
 export type OpportunitySearchExpectedCustomerSpendList = OpportunitySearchExpectedCustomerSpend[];
 export interface OpportunitySearchProject {
-  Title?: string | redacted.Redacted<string> | undefined;
+  Title?: redacted.Redacted<string> | undefined;
   ApnPrograms?: string[] | undefined;
   ExpectedCustomerSpend?: OpportunitySearchExpectedCustomerSpend[] | undefined;
 }
@@ -2861,14 +2861,14 @@ export interface OpportunitySearchRelatedEntityIdentifiers {
   AwsMarketplaceSolutions?: string[] | undefined;
   Solutions?: string[] | undefined;
 }
-export type SearchTeamMemberName = string | redacted.Redacted<string>;
+export type SearchTeamMemberName = redacted.Redacted<string>;
 export interface OpportunitySearchTeamMember {
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
-  BusinessTitle?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
+  BusinessTitle?: redacted.Redacted<string> | undefined;
 }
 export type OpportunitySearchTeamMembersList = OpportunitySearchTeamMember[];
-export type CosellMotion = string | redacted.Redacted<string>;
+export type CosellMotion = redacted.Redacted<string>;
 export type SearchEngagementScore = "High" | "Medium" | "Low" | (string & {});
 export interface OpportunitySearchOpportunityQuality {
   Score?: number | undefined;
@@ -2879,7 +2879,7 @@ export interface OpportunitySearchInsights {
 }
 export interface OpportunitySearchAwsSummary {
   Origin?: OpportunityOrigin | undefined;
-  CosellMotion?: string | redacted.Redacted<string> | undefined;
+  CosellMotion?: redacted.Redacted<string> | undefined;
   Insights?: OpportunitySearchInsights | undefined;
 }
 export interface OpportunitySearchSummary {
@@ -2901,11 +2901,11 @@ export interface SearchOpportunitiesResponse {
   OpportunitySearchSummaries: OpportunitySearchSummary[];
   NextToken?: string | undefined;
 }
-export type FileUri = string | redacted.Redacted<string>;
+export type FileUri = redacted.Redacted<string>;
 export interface StartCustomerAccountBulkJobRequest {
   Catalog: string;
   ClientToken?: string | undefined;
-  FileUri: string | redacted.Redacted<string>;
+  FileUri: redacted.Redacted<string>;
 }
 export interface StartCustomerAccountBulkJobResponse {
   Arn: string;
@@ -2956,7 +2956,7 @@ export interface StartEngagementFromOpportunityTaskResponse {
 export interface StartOpportunityBulkJobRequest {
   Catalog: string;
   ClientToken?: string | undefined;
-  FileURI: string | redacted.Redacted<string>;
+  FileURI: redacted.Redacted<string>;
   FileFormat: BulkFileFormat;
 }
 export interface StartOpportunityBulkJobResponse {

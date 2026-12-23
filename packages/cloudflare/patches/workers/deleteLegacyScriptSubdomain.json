@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ScriptsSubdomainDelete with distilled cloudflare/workers deleteScriptSubdomain",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#DeleteLegacyScriptSubdomain/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

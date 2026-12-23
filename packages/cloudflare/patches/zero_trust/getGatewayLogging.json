@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayLoggingGet with distilled cloudflare/zero-trust getGatewayLogging",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetGatewayLogging/input/target",
-      "value": "com.cloudflare.zero_trust#GetGatewayLoggingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetGatewayLogging/output/target",
-      "value": "com.cloudflare.zero_trust#GetGatewayLoggingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#GetGatewayLogging/errors",
       "value": [

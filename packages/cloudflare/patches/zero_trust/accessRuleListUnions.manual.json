@@ -3,42 +3,42 @@
   "patches": [
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountRequest/members/exclude/target",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsCreateAnAccessGroupRequest/members/exclude/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountRequest/members/require/target",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsCreateAnAccessGroupRequest/members/require/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountRequest/members/exclude/target",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsUpdateAnAccessGroupRequest/members/exclude/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountRequest/members/require/target",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsUpdateAnAccessGroupRequest/members/require/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZoneRequest/members/exclude/target",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsCreateAnAccessGroupRequest/members/exclude/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForZoneRequest/members/require/target",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsCreateAnAccessGroupRequest/members/require/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZoneRequest/members/exclude/target",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsUpdateAnAccessGroupRequest/members/exclude/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForZoneRequest/members/require/target",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsUpdateAnAccessGroupRequest/members/require/target",
       "value": "com.cloudflare.zero_trust#AccessInclude"
     },
     {

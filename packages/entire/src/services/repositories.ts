@@ -157,6 +157,8 @@ export interface CreateMergeRequest {
   expectedHeadSHA?: string | undefined;
   headRef: string;
   strategy: CreateMergeRequestStrategy | (string & {});
+  /** entire-api only: marks a Trail merge; ignored from any other caller. */
+  trailMerge?: boolean | undefined;
 }
 export type MergeResponseConflictReason = "treeType" | "treeMode" | "blobOverlap" | "blobBinary";
 export type MergeResponseConflictedPathsList = Array<string>;
@@ -481,6 +483,8 @@ export interface RefEntry {
   oid?: string | undefined;
   /** The first non-tag object an annotated tag dereferences to (usually a commit). Present only when peel=true and the ref is an annotated tag. */
   peeled?: string | undefined;
+  /** Opaque ID of the committed write that set this oid, read with it from one row. The ref event for that write carries the same value when one was emitted. Compare for equality within one repo and ref only. Absent when unknown, which says nothing about any other observation. */
+  refWriteId?: string | undefined;
   /** Fully-qualified target of a symbolic ref (e.g. HEAD -> refs/heads/main). Present only when symrefs=true. */
   symrefTarget?: string | undefined;
   /** True for a HEAD whose symref target has no commit yet (oid omitted). Only emitted when unborn=true. */
@@ -770,7 +774,7 @@ export const createRevert: API.OperationMethod<
 }));
 
 export type DeleteBranchError = EntireOpError;
-/** Delete branch The delete succeeds only while the branch still points at expectedSHA. Read the problem type, not only the status. - 404 `https://entire.com/errors/git-write/branch-not-found`: the branch is absent on this placement. - 412 `https://entire.com/errors/merge-preview/expected-sha-mismatch`: the branch is not at expectedSHA. - 403 `https://entire.com/errors/git-write/branch-protected`: branch protection refuses the delete. Protection is checked before the default-branch rule, so a protected default branch also answers this. - 409 `https://entire.com/errors/git-write/default-branch`: HEAD points at the branch. - 403 with no type: the token does not permit the delete, or the name is in a reserved namespace. - 404 with no type: the token cannot read the repository, or this node does not serve the route. It never means that the branch is gone. - 400: the branch name is not a valid branch, the ref is symbolic, or expectedSHA is the zero hash or does not match the repository's hash format. - 422: a parameter fails validation, such as a missing or malformed expectedSHA. - 503: a dependency could not answer, such as the protection check, authorization, or a re-read after a lost race. Retry. - Types under `https://entire.com/errors/mirror/` are the mirror problems that every write shares. A read-only placement answers 403 `https://entire.com/errors/mirror/read-only-placement`. On a GitHub mirror, GitHub owns the ordinary branches. A ref in the Entire-owned namespace (refs/heads/entire/native/*) belongs to its owning placement. When this placement does not own the ref, the delete goes to the owner. The 404 and 412 answers then reflect this placement's view, which can lag the owner. A caller that acts on a mirror must not treat that 404 as final. Every refusal at the owner answers 409 `https://entire.com/errors/mirror/upstream-refused`. That includes a branch that is already deleted, that moved, or that is protected at the owner. An unreachable owner answers 502. */
+/** Delete branch The delete succeeds only while the branch still points at expectedSHA. Read the problem type, not only the status. - 404 `https://entire.com/errors/git-write/branch-not-found`: the branch is absent on this placement. - 412 `https://entire.com/errors/merge-preview/expected-sha-mismatch`: the branch is not at expectedSHA. - 403 `https://entire.com/errors/git-write/branch-protected`: branch protection refuses the delete. Protection is checked before the default-branch rule, so a protected default branch also answers this. - 409 `https://entire.com/errors/git-write/default-branch`: HEAD points at the branch. - 403 with no type: the token does not permit the delete, or the name is in a reserved namespace. - 404 with no type: the token cannot read the repository, or this node does not serve the route. It never means that the branch is gone. - 400: the branch name is not a valid branch, the ref is symbolic, or expectedSHA is the zero hash or does not match the repository's hash format. - 422: a parameter fails validation, such as a missing or malformed expectedSHA. - 503: a dependency could not answer, such as the protection check, authorization, or a re-read after a lost race. Retry. - Types under `https://entire.com/errors/mirror/` are the mirror problems that every write shares. A read-only placement answers 403 `https://entire.com/errors/mirror/read-only-placement`. On a GitHub mirror, GitHub owns the ordinary branches. A ref in the Entire-owned namespace (refs/heads/entire/native/*) belongs to its owning placement. When this placement does not own the ref, the delete goes to the owner. The 404 and 412 answers then reflect this placement's view, which can lag the owner. A caller that acts on a mirror must not treat that 404 as final. An owner that refuses the caller's write access answers 403 `https://entire.com/errors/mirror/upstream-permission-refused`. Every other refusal at the owner answers 409 `https://entire.com/errors/mirror/upstream-refused`. That includes a branch that is already deleted, that moved, or that is protected at the owner. An unreachable owner answers 502. */
 export const deleteBranch: API.OperationMethod<
   DeleteBranchRequest,
   DeleteBranchResponse,
@@ -1651,6 +1655,7 @@ function __c20(j: number): any {
             name: S.String,
             oid: S.optional(S.String),
             peeled: S.optional(S.String),
+            refWriteId: S.optional(S.String),
             symrefTarget: S.optional(S.String),
             unborn: S.optional(S.Boolean),
           }),
@@ -1908,6 +1913,7 @@ function __c28(j: number): any {
           expectedHeadSHA: S.optional(S.String),
           headRef: S.String,
           strategy: S.String,
+          trailMerge: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/api/v1/git/repos/{repoId}/merges", code: 200 })),
       ).annotate({ identifier: "CreateMergeRequest" });
     case 1:

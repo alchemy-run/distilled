@@ -134,6 +134,11 @@ export type CreateStorageStoresBlobRequestRegion =
   | "yul1";
 export type CreateStorageStoresBlobRequestAccess = "public" | "private";
 export interface CreateStorageStoresBlobRequest {
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** Name of the Blob store. It must be 5 to 70 characters long and unique within the team, ignoring case. */
   name: string;
   region?: CreateStorageStoresBlobRequestRegion | (string & {}) | undefined;
   access?: CreateStorageStoresBlobRequestAccess | (string & {}) | undefined;
@@ -178,6 +183,7 @@ export type CreateStorageStoresBlobResponseStoreProjectsMetadataItemEnvironmentV
   Array<string>;
 export type CreateStorageStoresBlobResponseStoreProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -299,6 +305,9 @@ export type CreateStorageStoresBlobResponseStoreRegion =
   | "sin1"
   | "syd1"
   | "yul1";
+export type CreateStorageStoresBlobResponseStoreBillingState = "active" | "suspended";
+export type CreateStorageStoresBlobResponseStoreType = "blob";
+/** The newly created Blob store. */
 export interface CreateStorageStoresBlobResponseStore {
   projectFilter?: CreateStorageStoresBlobResponseStoreProjectFilter | undefined;
   projectsMetadata: CreateStorageStoresBlobResponseStoreProjectsMetadataList;
@@ -314,12 +323,28 @@ export interface CreateStorageStoresBlobResponseStore {
   isTokenExpired: boolean;
   region: CreateStorageStoresBlobResponseStoreRegion;
   size: number;
+  billingState: CreateStorageStoresBlobResponseStoreBillingState;
+  createdAt: number;
+  id: string;
+  inactiveDeletesAt?: number | null | undefined;
+  locked?: boolean | undefined;
+  lockedUpdatedAt?: number | undefined;
+  lockedUpdatedBy?: string | undefined;
+  name: string;
+  ownerId: string;
+  type: CreateStorageStoresBlobResponseStoreType;
+  updatedAt: number | null;
 }
 export interface CreateStorageStoresBlobResponse {
+  /** The newly created Blob store. */
   store: CreateStorageStoresBlobResponseStore | null;
 }
 export interface DeleteStorageStoresBlobRequest {
   id: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
 }
 export interface DeleteStorageStoresBlobResponse {
   id: string;
@@ -328,6 +353,10 @@ export interface GetStorageStoreRequest {
   id: string;
   skip_metadata?: boolean | undefined;
   include_guides?: boolean | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
 }
 export type GetStorageStoreResponseStoreProjectFilterGitOwnersList = Array<string>;
 export type GetStorageStoreResponseStoreProjectFilterGitProvidersCase0Item =
@@ -366,6 +395,7 @@ export type GetStorageStoreResponseStoreProjectsMetadataItemEnvironmentVariables
   Array<string>;
 export type GetStorageStoreResponseStoreProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -463,14 +493,34 @@ export type GetStorageStoreResponseStoreStatus =
   | "onboarding"
   | "suspended"
   | "uninstalled";
+export type GetStorageStoreResponseStoreBillingState = "active" | "suspended";
+export type GetStorageStoreResponseStoreType =
+  | "blob"
+  | "edge-config"
+  | "integration"
+  | "postgres"
+  | "redis";
+/** The requested store. */
 export interface GetStorageStoreResponseStore {
   projectFilter?: GetStorageStoreResponseStoreProjectFilter | undefined;
   projectsMetadata: GetStorageStoreResponseStoreProjectsMetadataList;
   status: GetStorageStoreResponseStoreStatus | null;
   totalConnectedProjects?: number | undefined;
   usageQuotaExceeded: boolean;
+  billingState: GetStorageStoreResponseStoreBillingState;
+  createdAt: number;
+  id: string;
+  inactiveDeletesAt?: number | null | undefined;
+  locked?: boolean | undefined;
+  lockedUpdatedAt?: number | undefined;
+  lockedUpdatedBy?: string | undefined;
+  name: string;
+  ownerId: string;
+  type: GetStorageStoreResponseStoreType;
+  updatedAt: number | null;
 }
 export interface GetStorageStoreResponse {
+  /** The requested store. */
   store: GetStorageStoreResponseStore;
 }
 export type CreateStorageStoresBlobError =
@@ -544,6 +594,8 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
           name: S.String,
           region: S.optional(S.String),
           access: S.optional(S.String),
@@ -579,6 +631,17 @@ function __c0(j: number): any {
           isTokenExpired: S.Boolean,
           region: S.String,
           size: S.Number,
+          billingState: S.String,
+          createdAt: S.Number,
+          id: S.String,
+          inactiveDeletesAt: S.optional(S.NullOr(S.Number)),
+          locked: S.optional(S.Boolean),
+          lockedUpdatedAt: S.optional(S.Number),
+          lockedUpdatedBy: S.optional(S.String),
+          name: S.String,
+          ownerId: S.String,
+          type: S.String,
+          updatedAt: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "CreateStorageStoresBlobResponseStore" });
     case 4:
@@ -640,6 +703,8 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/storage/stores/blob/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteStorageStoresBlobRequest" });
     case 1:
@@ -658,6 +723,8 @@ function __c3(j: number): any {
           id: S.String.pipe(T.Label()),
           skip_metadata: S.optional(S.Boolean.pipe(T.Query("skip-metadata"))),
           include_guides: S.optional(S.Boolean.pipe(T.Query("include-guides"))),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/storage/stores/{id}", code: 200 })),
       ).annotate({ identifier: "GetStorageStoreRequest" });
     case 1:
@@ -682,6 +749,17 @@ function __c3(j: number): any {
           status: S.NullOr(S.String),
           totalConnectedProjects: S.optional(S.Number),
           usageQuotaExceeded: S.Boolean,
+          billingState: S.String,
+          createdAt: S.Number,
+          id: S.String,
+          inactiveDeletesAt: S.optional(S.NullOr(S.Number)),
+          locked: S.optional(S.Boolean),
+          lockedUpdatedAt: S.optional(S.Number),
+          lockedUpdatedBy: S.optional(S.String),
+          name: S.String,
+          ownerId: S.String,
+          type: S.String,
+          updatedAt: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "GetStorageStoreResponseStore" });
     case 4:

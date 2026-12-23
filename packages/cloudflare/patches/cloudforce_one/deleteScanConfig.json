@@ -2,16 +2,6 @@
   "description": "Align cloudforce_one#ScansConfigDelete with distilled cloudflare/cloudforce-one deleteScanConfig",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cloudforce_one#DeleteScanConfig/input/target",
-      "value": "com.cloudflare.cloudforce_one#DeleteScanConfigRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cloudforce_one#DeleteScanConfig/output/target",
-      "value": "com.cloudflare.cloudforce_one#DeleteScanConfigResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.cloudforce_one#DeleteScanConfig/errors",
       "value": [

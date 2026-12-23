@@ -128,21 +128,12 @@ export interface CreateDetectionRequest {
   username?: string | undefined;
 }
 export interface CreateDetectionResponse {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
   /** Defines the ruleset expression to use in matching the username in a request. */
   username?: string | null | undefined;
-}
-export interface CreateLeakedCredentialCheckRequest {
-  /** Defines an identifier. */
-  zoneId: string;
-  /** Determines whether or not Leaked Credential Checks are enabled. */
-  enabled?: boolean | undefined;
-}
-export interface CreateLeakedCredentialCheckResponse {
-  /** Determines whether or not Leaked Credential Checks are enabled. */
-  enabled?: boolean | null | undefined;
 }
 export interface DeleteDetectionRequest {
   /** Defines an identifier. */
@@ -150,9 +141,9 @@ export interface DeleteDetectionRequest {
   /** Defines the unique ID for this custom detection. */
   detectionId: string;
 }
-export type DeleteDetectionResponseBodyCase1List = Array<unknown>;
-export type DeleteDetectionResponseBody = unknown | DeleteDetectionResponseBodyCase1List | string;
-export type DeleteDetectionResponse = DeleteDetectionResponseBody;
+export type DeleteDetectionResponseResultList = Array<unknown>;
+export type DeleteDetectionResponseResult = unknown | DeleteDetectionResponseResultList | string;
+export type DeleteDetectionResponse = DeleteDetectionResponseResult;
 export interface GetDetectionRequest {
   /** Defines an identifier. */
   zoneId: string;
@@ -160,6 +151,7 @@ export interface GetDetectionRequest {
   detectionId: string;
 }
 export interface GetDetectionResponse {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
@@ -179,16 +171,17 @@ export interface ListDetectionsRequest {
   zoneId: string;
 }
 /** Defines a custom set of username/password expressions to match Leaked Credential Checks on. */
-export interface WadPublicCustomDetection {
+export interface CustomDetection {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
   /** Defines the ruleset expression to use in matching the username in a request. */
   username?: string | null | undefined;
 }
-export type ListDetectionsResponseBodyList = Array<WadPublicCustomDetection>;
+export type ListDetectionsResponseResult = Array<CustomDetection>;
 export interface ListDetectionsResponse {
-  result: ListDetectionsResponseBodyList;
+  result: ListDetectionsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -203,11 +196,22 @@ export interface UpdateDetectionRequest {
   username?: string | undefined;
 }
 export interface UpdateDetectionResponse {
+  /** Defines the unique ID for this custom detection. */
   id?: string | null | undefined;
   /** Defines ehe ruleset expression to use in matching the password in a request. */
   password?: string | null | undefined;
   /** Defines the ruleset expression to use in matching the username in a request. */
   username?: string | null | undefined;
+}
+export interface UpdateLeakedCredentialCheckRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** Determines whether or not Leaked Credential Checks are enabled. */
+  enabled?: boolean | undefined;
+}
+export interface UpdateLeakedCredentialCheckResponse {
+  /** Determines whether or not Leaked Credential Checks are enabled. */
+  enabled?: boolean | null | undefined;
 }
 export type CreateDetectionError =
   | DetectionQuotaExceeded
@@ -237,24 +241,6 @@ export const createDetection: API.OperationMethod<
   span: "CreateDetection",
 }));
 
-export type CreateLeakedCredentialCheckError = Forbidden | CloudflareOpError;
-/** Update the Leaked Credential Checks status for a zone. Update the Leaked Credential Checks status for the zone, enabling or disabling the detection. While enabled, the detection populates the `cf.waf.credential_check.*` fields, which you can reference in custom rules and rate limiting rules to challenge or block requests carrying compromised credentials. */
-export const createLeakedCredentialCheck: API.OperationMethod<
-  CreateLeakedCredentialCheckRequest,
-  CreateLeakedCredentialCheckResponse,
-  CreateLeakedCredentialCheckError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<CreateLeakedCredentialCheckRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<CreateLeakedCredentialCheckResponse>,
-  errors: [Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateLeakedCredentialCheck",
-}));
-
 export type DeleteDetectionError =
   | DetectionNotFound
   | LeakedCredentialChecksDisabled
@@ -267,8 +253,8 @@ export const deleteDetection: API.OperationMethod<
   DeleteDetectionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteDetectionRequest>,
-  output: __S(27, __c6, 3) as any as S.Schema<DeleteDetectionResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteDetectionRequest>,
+  output: __S(19, __c4, 3) as any as S.Schema<DeleteDetectionResponse>,
   errors: [DetectionNotFound, LeakedCredentialChecksDisabled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -289,7 +275,7 @@ export const getDetection: API.OperationMethod<
   GetDetectionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetDetectionRequest>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetDetectionRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<GetDetectionResponse>,
   errors: [DetectionNotFound, LeakedCredentialChecksDisabled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -307,8 +293,8 @@ export const getLeakedCredentialCheck: API.OperationMethod<
   GetLeakedCredentialCheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetLeakedCredentialCheckRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<GetLeakedCredentialCheckResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetLeakedCredentialCheckRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<GetLeakedCredentialCheckResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -324,11 +310,11 @@ export const listDetections: API.PaginatedOperationMethod<
   ListDetectionsResponse,
   ListDetectionsError,
   CloudflareOpContext,
-  WadPublicCustomDetection
+  CustomDetection
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<ListDetectionsRequest>,
-    output: __S(2, __c0, 2) as any as S.Schema<ListDetectionsResponse>,
+    input: __S(32, __c8, 0) as any as S.Schema<ListDetectionsRequest>,
+    output: __S(34, __c8, 2) as any as S.Schema<ListDetectionsResponse>,
     errors: [LeakedCredentialChecksDisabled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -353,7 +339,7 @@ export const updateDetection: API.OperationMethod<
   UpdateDetectionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<UpdateDetectionRequest>,
+  input: __S(0, __c0, 0) as any as S.Schema<UpdateDetectionRequest>,
   output: __S(12, __c3, 0) as any as S.Schema<UpdateDetectionResponse>,
   errors: [DetectionNotFound, LeakedCredentialChecksDisabled, Forbidden, DetectionAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
@@ -363,33 +349,26 @@ export const updateDetection: API.OperationMethod<
   span: "UpdateDetection",
 }));
 
+export type UpdateLeakedCredentialCheckError = Forbidden | CloudflareOpError;
+/** Update the Leaked Credential Checks status for a zone. Update the Leaked Credential Checks status for the zone, enabling or disabling the detection. While enabled, the detection populates the `cf.waf.credential_check.*` fields, which you can reference in custom rules and rate limiting rules to challenge or block requests carrying compromised credentials. */
+export const updateLeakedCredentialCheck: API.OperationMethod<
+  UpdateLeakedCredentialCheckRequest,
+  UpdateLeakedCredentialCheckResponse,
+  UpdateLeakedCredentialCheckError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c1, 0) as any as S.Schema<UpdateLeakedCredentialCheckRequest>,
+  output: __S(28, __c7, 0) as any as S.Schema<UpdateLeakedCredentialCheckResponse>,
+  errors: [Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateLeakedCredentialCheck",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/zones/{zone_id}/leaked-credential-checks/detections",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListDetectionsRequest" });
-    case 1:
-      return S.Array(__S(12, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(1, __c0, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListDetectionsResponse" });
-  }
-}
-function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -406,6 +385,19 @@ function __c1(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateDetectionRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          enabled: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/zones/{zone_id}/leaked-credential-checks", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateLeakedCredentialCheckRequest" });
   }
 }
 function __c2(j: number): any {
@@ -444,29 +436,6 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/zones/{zone_id}/leaked-credential-checks", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateLeakedCredentialCheckRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "CreateLeakedCredentialCheckResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
           detectionId: S.String.pipe(T.Label("detection_id")),
         }).pipe(
           T.Http({
@@ -479,14 +448,14 @@ function __c6(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.Union([S.Unknown, __S(25, __c6, 1), S.String]);
+      return S.Union([S.Unknown, __S(17, __c4, 1), S.String]);
     case 3:
-      return S.suspend(() => __S(26, __c6, 2).pipe(T.EnvelopePayloadRoot())).annotate({
+      return S.suspend(() => __S(18, __c4, 2).pipe(T.EnvelopePayloadRoot())).annotate({
         identifier: "DeleteDetectionResponse",
       });
   }
 }
-function __c7(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -503,7 +472,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetDetectionRequest" });
   }
 }
-function __c8(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -513,6 +482,41 @@ function __c8(j: number): any {
           T.Http({ method: "GET", uri: "/zones/{zone_id}/leaked-credential-checks", code: 200 }),
         ),
       ).annotate({ identifier: "GetLeakedCredentialCheckRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "GetLeakedCredentialCheckResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/zones/{zone_id}/leaked-credential-checks/detections",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDetectionsRequest" });
+    case 1:
+      return S.Array(__S(12, __c3, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(33, __c8, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }),
+      ).annotate({ identifier: "ListDetectionsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

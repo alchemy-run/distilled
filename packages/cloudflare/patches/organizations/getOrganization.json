@@ -2,16 +2,6 @@
   "description": "Align organizations#Get with distilled cloudflare/organizations getOrganization",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#GetOrganization/input/target",
-      "value": "com.cloudflare.organizations#GetOrganizationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#GetOrganization/output/target",
-      "value": "com.cloudflare.organizations#GetOrganizationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.organizations#GetOrganization/errors",
       "value": [

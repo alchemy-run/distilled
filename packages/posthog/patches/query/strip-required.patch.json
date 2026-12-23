@@ -1575,51 +1575,51 @@
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingType/members/end_time/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.query#RecordingsQueryRecording/members/end_time/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingType/members/id/traits"
+      "path": "/shapes/com.posthog.query#RecordingsQueryRecording/members/id/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingType/members/recording_duration/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.query#RecordingsQueryRecording/members/recording_duration/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingType/members/snapshot_source/traits"
+      "path": "/shapes/com.posthog.query#RecordingsQueryRecording/members/snapshot_source/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingType/members/start_time/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.query#RecordingsQueryRecording/members/start_time/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingType/members/viewed/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.query#RecordingsQueryRecording/members/viewed/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingType/members/viewers/traits/smithy.api#required"
+      "path": "/shapes/com.posthog.query#RecordingsQueryRecording/members/viewers/traits/smithy.api#required"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingExternalReference/members/external_url/traits"
+      "path": "/shapes/com.posthog.query#RecordingsQueryExternalReference/members/external_url/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingExternalReference/members/id/traits"
+      "path": "/shapes/com.posthog.query#RecordingsQueryExternalReference/members/id/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingExternalReference/members/integration/traits"
+      "path": "/shapes/com.posthog.query#RecordingsQueryExternalReference/members/integration/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingExternalReference/members/issue_id/traits"
+      "path": "/shapes/com.posthog.query#RecordingsQueryExternalReference/members/issue_id/traits"
     },
     {
       "op": "remove",
-      "path": "/shapes/com.posthog.query#SessionRecordingExternalReference/members/title/traits"
+      "path": "/shapes/com.posthog.query#RecordingsQueryExternalReference/members/title/traits"
     },
     {
       "op": "remove",

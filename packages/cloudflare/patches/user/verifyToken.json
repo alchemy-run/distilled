@@ -2,11 +2,6 @@
   "description": "Align user#TokensVerify with distilled cloudflare/user verifyToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#VerifyToken/output/target",
-      "value": "com.cloudflare.user#VerifyTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.user#VerifyToken/errors",
       "value": [

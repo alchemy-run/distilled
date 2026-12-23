@@ -2,27 +2,6 @@
   "description": "Align resource_sharing#RecipientsList with distilled cloudflare/resource-sharing listRecipients",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.resource_sharing#ListRecipients/input/target",
-      "value": "com.cloudflare.resource_sharing#ListRecipientsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.resource_sharing#ListRecipients/output/target",
-      "value": "com.cloudflare.resource_sharing#ListRecipientsResponse"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.resource_sharing#ListRecipients/traits/smithy.api#paginated",
-      "value": {
-        "mode": "page",
-        "inputToken": "page",
-        "outputToken": "resultInfo.page",
-        "items": "result",
-        "pageSize": "perPage"
-      }
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.resource_sharing#ListRecipients/errors",
       "value": [

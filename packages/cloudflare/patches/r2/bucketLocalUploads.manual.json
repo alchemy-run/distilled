@@ -3,25 +3,33 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLocalUploadsResponse/members/enabled/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.r2#GetBucketLocalUploadResponse/members/enabled/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLocalUploads/errors",
+      "path": "/shapes/com.cloudflare.r2#GetBucketLocalUpload/errors",
       "before": "traits",
       "value": [
-        { "target": "com.cloudflare.r2#NoSuchBucket" },
-        { "target": "com.cloudflare.r2#InvalidRoute" }
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        },
+        {
+          "target": "com.cloudflare.r2#InvalidRoute"
+        }
       ]
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.r2#PutBucketLocalUploads/errors",
+      "path": "/shapes/com.cloudflare.r2#ReplaceBucketLocalUpload/errors",
       "before": "traits",
       "value": [
-        { "target": "com.cloudflare.r2#NoSuchBucket" },
-        { "target": "com.cloudflare.r2#InvalidRoute" }
+        {
+          "target": "com.cloudflare.r2#NoSuchBucket"
+        },
+        {
+          "target": "com.cloudflare.r2#InvalidRoute"
+        }
       ]
     }
   ]

@@ -17,7 +17,13 @@
 export * from "./credentials.ts";
 export * from "./errors.ts";
 export * as T from "./traits.ts";
-export { GustoProtocol, type GustoOpError, type GustoOpContext } from "./protocol.ts";
+export {
+  GustoProtocol,
+  GustoPublicProtocol,
+  type GustoOpError,
+  type GustoOpContext,
+  type GustoPublicOpContext,
+} from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";
 export * as Services from "./services/index.ts";

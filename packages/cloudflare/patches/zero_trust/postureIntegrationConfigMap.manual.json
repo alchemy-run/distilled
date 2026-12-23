@@ -16,7 +16,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#PatchDevicePostureIntegrationRequestConfig",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateDevicePostureIntegrationRequestConfig",
       "value": {
         "type": "map",
         "key": {

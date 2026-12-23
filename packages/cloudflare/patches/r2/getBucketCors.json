@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsCorsGet with distilled cloudflare/r2 getBucketCors",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketCors/input/target",
-      "value": "com.cloudflare.r2#GetBucketCorsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketCors/output/target",
-      "value": "com.cloudflare.r2#GetBucketCorsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#GetBucketCors/errors",
       "value": [

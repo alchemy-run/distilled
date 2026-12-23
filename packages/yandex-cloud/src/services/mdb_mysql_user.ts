@@ -50,8 +50,9 @@ export type PermissionPrivilege =
   | "SHOW_VIEW"
   | "TRIGGER"
   | "UPDATE"
-  | "REFERENCES";
-export type PermissionPrivilegeList = Array<PermissionPrivilege | (string & {})>;
+  | "REFERENCES"
+  | (string & {});
+export type PermissionPrivilegeList = Array<PermissionPrivilege>;
 export interface Permission {
   /** Name of the database that the permission grants access to. */
   databaseName?: string | undefined;
@@ -66,8 +67,9 @@ export type GlobalPermission =
   | "PROCESS"
   | "FLUSH_OPTIMIZER_COSTS"
   | "SHOW_ROUTINE"
-  | "MDB_ADMIN";
-export type GlobalPermissionList = Array<GlobalPermission | (string & {})>;
+  | "MDB_ADMIN"
+  | (string & {});
+export type GlobalPermissionList = Array<GlobalPermission>;
 export interface ConnectionLimits {
   /** The maximum permitted number of user questions per hour. */
   maxQuestionsPerHour?: string | undefined;
@@ -84,12 +86,14 @@ export type AuthPlugin =
   | "CACHING_SHA2_PASSWORD"
   | "SHA256_PASSWORD"
   | "MYSQL_NO_LOGIN"
-  | "MDB_IAMPROXY_AUTH";
+  | "MDB_IAMPROXY_AUTH"
+  | (string & {});
 export type DeletionProtectionMode =
   | "DELETION_PROTECTION_MODE_UNSPECIFIED"
   | "DELETION_PROTECTION_MODE_DISABLED"
   | "DELETION_PROTECTION_MODE_ENABLED"
-  | "DELETION_PROTECTION_MODE_INHERITED";
+  | "DELETION_PROTECTION_MODE_INHERITED"
+  | (string & {});
 /** A message representing Connection Manager integration details and settings for a user in a cluster. */
 export interface UserConnectionManager {
   /** ID of the Connection Manager connection corresponding to the user. Ignored if specified in update requests. */
@@ -103,7 +107,7 @@ export interface UserSpec {
   /** Name of the user. */
   name?: string | undefined;
   /** Password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user to access specific databases. One permission per database. When a permission for a database is set, the user will have access to the database. */
   permissions?: PermissionList | undefined;
   /** Set of global permissions to grant to the user. */
@@ -111,11 +115,11 @@ export interface UserSpec {
   /** Set of user connection limits. */
   connectionLimits?: ConnectionLimits | undefined;
   /** User authentication plugin. */
-  authenticationPlugin?: AuthPlugin | (string & {}) | undefined;
+  authenticationPlugin?: AuthPlugin | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Deletion Protection inhibits deletion of the user Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
   /** Connection Manager Connection and settings associated with user */
   userConnectionManager?: UserConnectionManager | undefined;
 }
@@ -312,7 +316,7 @@ export interface UpdateUserRequest {
   /** Field mask that specifies which settings of the user should be updated. */
   updateMask?: string | undefined;
   /** New password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** A new set of permissions that should be granted to the user. */
   permissions?: PermissionList | undefined;
   /** New set of global permissions to grant to the user. */
@@ -320,11 +324,11 @@ export interface UpdateUserRequest {
   /** Set of changed user connection limits. */
   connectionLimits?: ConnectionLimits | undefined;
   /** New user authentication plugin. */
-  authenticationPlugin?: AuthPlugin | (string & {}) | undefined;
+  authenticationPlugin?: AuthPlugin | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Deletion Protection inhibits deletion of the user Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export interface UpdateUserResponse {
   /** ID of the operation. */
@@ -522,20 +526,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -550,8 +554,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          databaseName: S.optional(S.String),
-          roles: S.optional(__S(8, __c2, 0)),
+          databaseName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          roles: S.optional(__S(8, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Permission" });
   }
@@ -561,9 +565,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.optional(S.String),
-          connectionFolderId: S.optional(S.String),
-          secretFolderId: S.optional(S.String),
+          connectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          connectionFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UserConnectionManager" });
   }
@@ -624,20 +628,22 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.String,
+          connectionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ConnectionManager" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          permissions: __S(16, __c4, 0),
-          globalPermissions: __S(8, __c2, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          permissions: __S(16, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          globalPermissions: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           connectionLimits: S.optional(__S(17, __c4, 1)),
-          authenticationPlugin: S.String,
+          authenticationPlugin: S.String.pipe(S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED")),
           connectionManager: S.optional(__S(28, __c7, 0)),
-          deletionProtectionMode: S.String,
+          deletionProtectionMode: S.String.pipe(
+            S.withDecodingDefaultKey("DELETION_PROTECTION_MODE_UNSPECIFIED"),
+          ),
           userConnectionManager: S.optional(__S(12, __c3, 0)),
         }),
       ).annotate({ identifier: "GetUserResponse" });
@@ -684,8 +690,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(37, __c9, 1),
-          nextPageToken: S.String,
+          users: __S(37, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }

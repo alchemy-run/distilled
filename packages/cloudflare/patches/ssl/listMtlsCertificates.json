@@ -1,0 +1,13 @@
+{
+  "description": "Align mtls_certificates#List with distilled cloudflare/mtls-certificates listMtlsCertificates",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#ListMtlsCertificates/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

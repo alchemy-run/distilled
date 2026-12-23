@@ -2,16 +2,6 @@
   "description": "Align accounts#Get with distilled cloudflare/accounts getAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetAccount/input/target",
-      "value": "com.cloudflare.accounts#GetAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#GetAccount/output/target",
-      "value": "com.cloudflare.accounts#GetAccountResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#GetAccount/errors",
       "value": [

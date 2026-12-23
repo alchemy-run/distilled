@@ -2,18 +2,8 @@
   "description": "Align kv#NamespacesBulkGet with distilled cloudflare/kv bulkGetNamespaces",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkGet/input/target",
-      "value": "com.cloudflare.kv#NamespacesKeysBulkGetRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkGet/output/target",
-      "value": "com.cloudflare.kv#NamespacesKeysBulkGetResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkGet/errors",
+      "path": "/shapes/com.cloudflare.kv#BulkGetKeys/errors",
       "value": [
         {
           "target": "com.cloudflare.kv#InvalidRequestBody"

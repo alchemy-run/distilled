@@ -2,16 +2,6 @@
   "description": "Align flagship#AppsFlagsGet with distilled cloudflare/flagship getAppFlag",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#GetAppFlag/input/target",
-      "value": "com.cloudflare.flagship#GetAppFlagRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#GetAppFlag/output/target",
-      "value": "com.cloudflare.flagship#GetAppFlagResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.flagship#GetAppFlag/errors",
       "value": [

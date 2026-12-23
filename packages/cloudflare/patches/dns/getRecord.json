@@ -2,16 +2,6 @@
   "description": "Align dns#RecordsGet with distilled cloudflare/dns getRecord; classify DNS error 81044 (Record does not exist.) as RecordNotFound",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#GetRecord/input/target",
-      "value": "com.cloudflare.dns#GetRecordRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#GetRecord/output/target",
-      "value": "com.cloudflare.dns#GetRecordResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#GetRecord/errors",
       "value": [

@@ -441,9 +441,9 @@ export interface AddPermissionInput {
   ActionName: string[];
 }
 export interface AddPermissionResponse {}
-export type PhoneNumber = string | redacted.Redacted<string>;
+export type PhoneNumber = redacted.Redacted<string>;
 export interface CheckIfPhoneNumberIsOptedOutInput {
-  phoneNumber: string | redacted.Redacted<string>;
+  phoneNumber: redacted.Redacted<string>;
 }
 export interface CheckIfPhoneNumberIsOptedOutResponse {
   isOptedOut?: boolean | undefined;
@@ -477,7 +477,7 @@ export interface CreatePlatformEndpointInput {
 export interface CreateEndpointResponse {
   EndpointArn?: string | undefined;
 }
-export type PhoneNumberString = string | redacted.Redacted<string>;
+export type PhoneNumberString = redacted.Redacted<string>;
 export type LanguageCodeString =
   | "en-US"
   | "en-GB"
@@ -494,7 +494,7 @@ export type LanguageCodeString =
   | "zh-TW"
   | (string & {});
 export interface CreateSMSSandboxPhoneNumberInput {
-  PhoneNumber: string | redacted.Redacted<string>;
+  PhoneNumber: redacted.Redacted<string>;
   LanguageCode?: LanguageCodeString | undefined;
 }
 export interface CreateSMSSandboxPhoneNumberResult {}
@@ -527,7 +527,7 @@ export interface DeletePlatformApplicationInput {
 }
 export interface DeletePlatformApplicationResponse {}
 export interface DeleteSMSSandboxPhoneNumberInput {
-  PhoneNumber: string | redacted.Redacted<string>;
+  PhoneNumber: redacted.Redacted<string>;
 }
 export interface DeleteSMSSandboxPhoneNumberResult {}
 export interface DeleteTopicInput {
@@ -602,7 +602,7 @@ export type NumberCapability = "SMS" | "MMS" | "VOICE" | (string & {});
 export type NumberCapabilityList = NumberCapability[];
 export interface PhoneNumberInformation {
   CreatedAt?: Date | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
   Status?: string | undefined;
   Iso2CountryCode?: string | undefined;
   RouteType?: RouteType | undefined;
@@ -616,9 +616,9 @@ export interface ListOriginationNumbersResult {
 export interface ListPhoneNumbersOptedOutInput {
   nextToken?: string | undefined;
 }
-export type PhoneNumberList = (string | redacted.Redacted<string>)[];
+export type PhoneNumberList = redacted.Redacted<string>[];
 export interface ListPhoneNumbersOptedOutResponse {
-  phoneNumbers?: (string | redacted.Redacted<string>)[] | undefined;
+  phoneNumbers?: redacted.Redacted<string>[] | undefined;
   nextToken?: string | undefined;
 }
 export interface ListPlatformApplicationsInput {
@@ -640,7 +640,7 @@ export interface ListSMSSandboxPhoneNumbersInput {
 }
 export type SMSSandboxPhoneNumberVerificationStatus = "Pending" | "Verified" | (string & {});
 export interface SMSSandboxPhoneNumber {
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
   Status?: SMSSandboxPhoneNumberVerificationStatus | undefined;
 }
 export type SMSSandboxPhoneNumberList = SMSSandboxPhoneNumber[];
@@ -693,7 +693,7 @@ export interface ListTopicsResponse {
   NextToken?: string | undefined;
 }
 export interface OptInPhoneNumberInput {
-  phoneNumber: string | redacted.Redacted<string>;
+  phoneNumber: redacted.Redacted<string>;
 }
 export interface OptInPhoneNumberResponse {}
 export type Message = string;
@@ -709,7 +709,7 @@ export type MessageAttributeMap = { [key: string]: MessageAttributeValue | undef
 export interface PublishInput {
   TopicArn?: string | undefined;
   TargetArn?: string | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
   Message: string;
   Subject?: string | undefined;
   MessageStructure?: string | undefined;
@@ -816,7 +816,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export type OTPCode = string;
 export interface VerifySMSSandboxPhoneNumberInput {
-  PhoneNumber: string | redacted.Redacted<string>;
+  PhoneNumber: redacted.Redacted<string>;
   OneTimePassword: string;
 }
 export interface VerifySMSSandboxPhoneNumberResult {}

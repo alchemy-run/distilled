@@ -2,16 +2,6 @@
   "description": "Align zones#HoldsGet with distilled cloudflare/zones getHold",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#GetHold/input/target",
-      "value": "com.cloudflare.zones#GetHoldRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#GetHold/output/target",
-      "value": "com.cloudflare.zones#GetHoldResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#GetHold/errors",
       "value": [

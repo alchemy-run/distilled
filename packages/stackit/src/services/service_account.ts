@@ -192,7 +192,7 @@ export interface CreateServiceAccountKeyResponseCredentials {
   /** Key id to use */
   kid: string;
   /** Private key. Only present, if the service account API was generating the key. Not recoverable later. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Service account id */
   sub: string;
   /** Endpoint used to obtain access tokens for the service account. */
@@ -226,15 +226,15 @@ export interface CreateShortLivedAccessTokenRequest {
   /** Always use URL encoded values. E.g. urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer */
   grant_type: CreateShortLivedAccessTokenRequestGrantType | (string & {});
   /** Refresh token provided by a previous call with a self signed token. Must be given when grant_type is refresh_token */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export type CreateShortLivedAccessTokenResponseTokenType = "Bearer";
 export interface CreateShortLivedAccessTokenResponse {
   /** The short lived token that can be used for API access */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   expires_in: number;
   /** Refresh token that can be used to request a new access token when it expires (and before refresh token expires). Tokens are rotated. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** scope field of the self signed token */
   scope: string;
   token_type: CreateShortLivedAccessTokenResponseTokenType;

@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayRulesList with distilled cloudflare/zero-trust listGatewayRules",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayRules/input/target",
-      "value": "com.cloudflare.zero_trust#ListGatewayRulesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayRules/output/target",
-      "value": "com.cloudflare.zero_trust#ListGatewayRulesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListGatewayRules/traits/smithy.api#paginated",
       "value": {

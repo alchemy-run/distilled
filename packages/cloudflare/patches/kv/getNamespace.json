@@ -2,16 +2,6 @@
   "description": "Align kv#NamespacesGet with distilled cloudflare/kv getNamespace",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#GetNamespace/input/target",
-      "value": "com.cloudflare.kv#GetNamespaceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#GetNamespace/output/target",
-      "value": "com.cloudflare.kv#GetNamespaceResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.kv#GetNamespace/errors",
       "value": [

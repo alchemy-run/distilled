@@ -94,7 +94,7 @@ export interface CreateRunnerResponse {
   /** The ID of the runner */
   id: string;
   /** The API key for the runner */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface DeleteRunnerRequest {
   /** Runner ID */
@@ -185,7 +185,7 @@ export interface RunnerFull {
   /** Deprecated runner class property */
   class?: string | undefined;
   /** The API key for the runner */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   /** The region type of the runner */
   regionType?: RegionType | undefined;
 }
@@ -272,9 +272,8 @@ export interface Runner {
 export interface GetRunnerBySandboxIdRequest {
   sandboxId: string;
 }
-export interface GetRunnerFullByIdRequest {
-  /** Runner ID */
-  id: string;
+export interface GetRunnerBySnapshotIdRequest {
+  snapshotId: string;
 }
 export interface GetRunnersBySnapshotRefRequest {
   /** Snapshot ref */
@@ -321,7 +320,7 @@ export interface RotateRunnerApiKeyResponse {
   /** The ID of the runner */
   id: string;
   /** The staged API key for the runner. It is accepted for authentication immediately, but only sent to the runner once the rotation is committed. This is the only time it is exposed. */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface RotateRunnerApiKeyRequest {
   /** Runner ID */
@@ -554,22 +553,22 @@ export const getRunnerBySandboxId: API.OperationMethod<
   span: "GetRunnerBySandboxId",
 }));
 
-export type GetRunnerFullByIdError = RunnerNotFound | DaytonaOpError;
-/** Get runner by ID */
-export const getRunnerFullById: API.OperationMethod<
-  GetRunnerFullByIdRequest,
+export type GetRunnerBySnapshotIdError = DaytonaOpError;
+/** Get the runner that built a snapshot */
+export const getRunnerBySnapshotId: API.OperationMethod<
+  GetRunnerBySnapshotIdRequest,
   RunnerFull,
-  GetRunnerFullByIdError,
+  GetRunnerBySnapshotIdError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetRunnerFullByIdRequest>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetRunnerBySnapshotIdRequest>,
   output: __S(144, __c18, 0) as any as S.Schema<RunnerFull>,
-  errors: [RunnerNotFound],
+  errors: [],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetRunnerFullById",
+  span: "GetRunnerBySnapshotId",
 }));
 
 export type GetRunnersBySnapshotRefError = DaytonaOpError;
@@ -645,7 +644,7 @@ export const revokeRunnerPreviousApiKey: API.OperationMethod<
 }));
 
 export type RollbackRunnerApiKeyRotationError = DaytonaOpError;
-/** Roll back runner API key rotation Reverts a committed rotation while the previous key is still inside its grace period: swaps the active and previous keys and refreshes the grace deadline. */
+/** Roll back runner API key rotation Reverts a committed rotation while the previous key is still inside its grace period: swaps the active and previous keys and refreshes the grace deadline. The runner itself is not rolled back: a runner that rotated its own key stops accepting the restored key 5 minutes after it confirmed the commit, and an API version 2 runner stops accepting its environment keys once the API rejects the first one. To recover such a runner, re-key it instead: stage a key, start the runner with it first in its environment, then commit. */
 export const rollbackRunnerApiKeyRotation: API.OperationMethod<
   RollbackRunnerApiKeyRotationRequest,
   RollbackRunnerApiKeyRotationResponse,
@@ -681,7 +680,7 @@ export const rotateApiKeyForAuthenticatedRunner: API.OperationMethod<
 }));
 
 export type RotateRunnerApiKeyError = DaytonaOpError;
-/** Stage runner API key rotation Generates and stages a new API key for the runner. The staged key is accepted for authentication immediately, but the API and proxy keep sending the current key to the runner until the rotation is committed. Restart the runner with both keys configured (new key first), then commit. The runner accepts every key in its environment for as long as it is there: once the rotation is committed, remove the old key from the runner environment and restart it. */
+/** Stage runner API key rotation Generates and stages a new API key for the runner. The staged key is accepted for authentication immediately, but the API and proxy keep sending the current key to the runner until the rotation is committed. Restart the runner with both keys configured (new key first), then commit. Once the rotation is committed, remove the old key from the runner environment and restart it: an API version 2 runner accepts every key in its environment while the API accepts the first one, so a secondary key stays accepted on the runner until then. A runner that has rotated its own key no longer accepts its environment keys; never put a retired key back into a runner environment, not even as a secondary key. */
 export const rotateRunnerApiKey: API.OperationMethod<
   RotateRunnerApiKeyRequest,
   RotateRunnerApiKeyResponse,
@@ -1147,9 +1146,9 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/runners/{id}/full", code: 200 })),
-      ).annotate({ identifier: "GetRunnerFullByIdRequest" });
+          snapshotId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/runners/by-snapshot/{snapshotId}", code: 200 })),
+      ).annotate({ identifier: "GetRunnerBySnapshotIdRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

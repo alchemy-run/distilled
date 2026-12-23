@@ -31,11 +31,15 @@ const TELEMETRY = {
 
 export type StringMap = { [key: string]: string | undefined };
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
-  pciTopology?: PCITopology | (string & {}) | undefined;
+  pciTopology?: PCITopology | undefined;
 }
 /** A second hardware generation, which by default assumes PCI_TOPOLOGY_V2 and UEFI boot (with UEFI related features). */
 export interface Generation2HardwareFeatures {
@@ -124,7 +128,13 @@ export interface GetSnapshotRequest {
   snapshotId: string;
 }
 export type StringList = Array<string>;
-export type SnapshotStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type SnapshotStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 export interface KMSKey {
   /** ID of KMS symmetric key */
   keyId: string;
@@ -297,10 +307,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -585,20 +599,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -611,14 +625,16 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pciTopology: S.optional(S.String),
+          pciTopology: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PCI_TOPOLOGY_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "LegacyHardwareFeatures" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          secureBootTemplateId: S.optional(S.String),
-          vtpmEnabled: S.optional(S.Boolean),
+          secureBootTemplateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          vtpmEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Generation2HardwareFeatures" });
     case 2:
@@ -677,24 +693,24 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          versionId: S.String,
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "KMSKey" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(12, __c3, 0),
-          storageSize: S.String,
-          diskSize: S.String,
-          productIds: __S(24, __c6, 0),
-          status: S.String,
-          sourceDiskId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          storageSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          productIds: __S(24, __c6, 0).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          sourceDiskId: S.String.pipe(S.withDecodingDefaultKey("")),
           hardwareGeneration: S.optional(__S(10, __c2, 2)),
           kmsKey: S.optional(__S(25, __c6, 1)),
         }),
@@ -721,8 +737,8 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(32, __c8, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(32, __c8, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -738,16 +754,16 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(36, __c9, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -774,8 +790,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(41, __c10, 1),
-          nextPageToken: S.String,
+          operations: __S(41, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -804,8 +820,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(45, __c11, 1),
-          nextPageToken: S.String,
+          snapshots: __S(45, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }

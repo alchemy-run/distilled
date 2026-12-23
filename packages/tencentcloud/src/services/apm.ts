@@ -128,7 +128,7 @@ export interface DescribeApmAgentRequest {
 export interface ApmAgentInfo {
   AgentDownloadURL?: string | undefined;
   CollectorURL?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   PublicCollectorURL?: string | undefined;
   InnerCollectorURL?: string | undefined;
   PrivateLinkCollectorURL?: string | undefined;
@@ -365,7 +365,7 @@ export interface ApmInstanceDetail {
   IsJNIInjectionAnalysis?: number | undefined;
   IsWebshellBackdoorAnalysis?: number | undefined;
   IsDeserializationAnalysis?: number | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   UrlLongSegmentThreshold?: number | undefined;
   UrlNumberSegmentThreshold?: number | undefined;
   LogSpanIdKey?: string | undefined;

@@ -2,16 +2,6 @@
   "description": "Align dns#ZoneTransfersOutgoingEnable with distilled cloudflare/dns enableZoneTransferOutgoing",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#EnableZoneTransferOutgoing/input/target",
-      "value": "com.cloudflare.dns#EnableZoneTransferOutgoingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#EnableZoneTransferOutgoing/output/target",
-      "value": "com.cloudflare.dns#EnableZoneTransferOutgoingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#EnableZoneTransferOutgoing/errors",
       "value": [

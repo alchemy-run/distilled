@@ -2,16 +2,6 @@
   "description": "Align iam#UserGroupsCreate with distilled cloudflare/iam createUserGroup",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#CreateUserGroup/input/target",
-      "value": "com.cloudflare.iam#CreateUserGroupRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#CreateUserGroup/output/target",
-      "value": "com.cloudflare.iam#CreateUserGroupResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.iam#CreateUserGroup/errors",
       "value": [

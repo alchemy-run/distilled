@@ -62,13 +62,13 @@ export interface ApiKey {
   /** API key expiration timestamp. */
   expiresAt?: string | undefined;
   /** Masked value of the API key's secret part: `\*{4}[a-zA-Z0-9_]{6}` */
-  maskedSecret: string | Redacted.Redacted<string>;
+  maskedSecret: Redacted.Redacted<string>;
 }
 export interface CreateApiKeyResponse {
   /** ApiKey resource. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: ApiKey | undefined;
   /** Secret part of the API key. This secret key you may use in the requests for authentication. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DeleteApiKeyRequest {
   /** ID of the API key to delete. To get the API key ID, use a [ApiKeyService.List] request. */
@@ -126,7 +126,7 @@ export interface GetApiKeyResponse {
   /** API key expiration timestamp. */
   expiresAt?: string | undefined;
   /** Masked value of the API key's secret part: `\*{4}[a-zA-Z0-9_]{6}` */
-  maskedSecret: string | Redacted.Redacted<string>;
+  maskedSecret: Redacted.Redacted<string>;
 }
 export interface ListApiKeysRequest {
   /** ID of the service account to list API keys for. To get the service account ID, use a [yandex.cloud.iam.v1.ServiceAccountService.List] request. If not specified, it defaults to the subject that made the request. */
@@ -403,7 +403,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           apiKey: S.optional(__S(4, __c1, 0).pipe(T.SensitiveValue({}))),
-          secret: S.String.pipe(T.SensitiveValue({})),
+          secret: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CreateApiKeyResponse" });
   }
@@ -413,15 +413,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          serviceAccountId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          description: S.String,
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           lastUsedAt: S.optional(S.String),
-          scope: S.String,
-          scopes: __S(8, __c2, 0),
+          scope: S.String.pipe(S.withDecodingDefaultKey("")),
+          scopes: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           expiresAt: S.optional(S.String),
-          maskedSecret: S.String.pipe(T.SensitiveValue({})),
+          maskedSecret: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ApiKey" });
   }
@@ -456,20 +456,20 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c4, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c4, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c4, 1)),
           response: S.optional(S.Unknown),
@@ -516,8 +516,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiKeys: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          apiKeys: __S(25, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListApiKeysResponse" });
   }
@@ -544,8 +544,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(29, __c7, 1),
-          nextPageToken: S.String,
+          operations: __S(29, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -569,8 +569,8 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scopes: __S(8, __c2, 0),
-          nextPageToken: S.String,
+          scopes: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListScopesResponse" });
   }

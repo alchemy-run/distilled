@@ -2,16 +2,6 @@
   "description": "Align zones#PlansList with distilled cloudflare/zones listPlans",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#ListPlans/input/target",
-      "value": "com.cloudflare.zones#ListPlansRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#ListPlans/output/target",
-      "value": "com.cloudflare.zones#ListPlansResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#ListPlans/traits/smithy.api#paginated",
       "value": {

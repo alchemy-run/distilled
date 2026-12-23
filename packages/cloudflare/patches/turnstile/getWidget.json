@@ -2,16 +2,6 @@
   "description": "Align turnstile#WidgetsGet with distilled cloudflare/turnstile getWidget",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.turnstile#GetWidget/input/target",
-      "value": "com.cloudflare.turnstile#GetWidgetRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.turnstile#GetWidget/output/target",
-      "value": "com.cloudflare.turnstile#GetWidgetResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.turnstile#GetWidget/errors",
       "value": [

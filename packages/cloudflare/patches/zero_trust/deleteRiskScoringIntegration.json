@@ -2,16 +2,6 @@
   "description": "Align zero_trust#RiskScoringIntegrationsDelete with distilled cloudflare/zero-trust deleteRiskScoringIntegration",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteRiskScoringIntegration/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteRiskScoringIntegrationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteRiskScoringIntegration/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteRiskScoringIntegrationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteRiskScoringIntegration/errors",
       "value": [

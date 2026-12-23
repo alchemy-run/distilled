@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessServiceTokensGetForAccount with distilled cloudflare/zero-trust getAccessServiceTokenForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForAccount/input/target",
-      "value": "com.cloudflare.zero_trust#GetAccessServiceTokenForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForAccount/output/target",
-      "value": "com.cloudflare.zero_trust#GetAccessServiceTokenForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensGetAServiceToken/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessServiceTokenNotFound"

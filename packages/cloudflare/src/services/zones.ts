@@ -19,6 +19,9 @@ export type { CloudflareOpError, CloudflareOpContext };
 
 /** Fallback camelCase->wire mapping for opaque content (mined from the distilled SDK). */
 const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
+  createdAt: "created_at",
+  updatedAt: "updated_at",
+  modifiedOn: "modified_on",
   activatedOn: "activated_on",
   cacheByDeviceType: "cache_by_device_type",
   canSubscribe: "can_subscribe",
@@ -42,7 +45,6 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   legacyId: "legacy_id",
   lockedOnDeployment: "locked_on_deployment",
   maxAge: "max_age",
-  modifiedOn: "modified_on",
   nameServers: "name_servers",
   nsSet: "ns_set",
   originalDnshost: "original_dnshost",
@@ -79,6 +81,26 @@ const TELEMETRY = {
   labels: "cloudflare",
   propagate: "w3c",
 } as const;
+
+export class AdvancedCertificateManagerRequired
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AdvancedCertificateManagerRequired>()(
+      "AdvancedCertificateManagerRequired",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ code: 1450 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CustomNameserverSetNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -123,6 +145,23 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class HostnameTlsSettingNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<HostnameTlsSettingNotFound>()("HostnameTlsSettingNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404 }],
   )
 {
   declare readonly code: number;
@@ -267,1094 +306,131 @@ export class ZoneQuotaExceeded
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface KaminoEnvironmentPosition {
-  after?: string | null | undefined;
-  before?: string | null | undefined;
-}
-export interface KaminoEnvironment {
-  expression: string;
-  httpApplicationId?: string | null | undefined;
-  lockedOnDeployment: boolean | null;
-  name: string;
-  position: KaminoEnvironmentPosition;
-  ref: string;
-  version: number | null;
-}
-export type CreateEnvironmentRequestEnvironmentsList = Array<KaminoEnvironment>;
-export interface CreateEnvironmentRequest {
-  /** Identifier of the zone. */
-  zoneId: string;
-  environments: CreateEnvironmentRequestEnvironmentsList;
-}
-export type CreateEnvironmentResponseEnvironmentsList = Array<KaminoEnvironment>;
-export interface CreateEnvironmentResponse {
-  environments: CreateEnvironmentResponseEnvironmentsList;
-}
-export interface CreateHoldRequest {
+export interface ActivateActivationCheckRequest {
   /** Zone ID */
   zoneId: string;
-  /** If provided, the zone hold will extend to block any subdomain of the given zone, as well as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname 'example.com' and include_subdomains=true will block 'example.com', 'staging.example.com', 'api.staging.example.com', etc. */
-  includeSubdomains?: boolean | undefined;
 }
-export interface CreateHoldResponse {
-  hold?: boolean | null | undefined;
-  holdAfter?: string | null | undefined;
-  includeSubdomains?: unknown | null | undefined;
-}
-export interface CreateOhttpGatewayRequest {
-  /** The zone tag. */
-  zoneId: string;
-}
-export type CreateOhttpGatewayResponseBody = "on";
-export type CreateOhttpGatewayResponse = CreateOhttpGatewayResponseBody;
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export interface CreateSubscriptionRequestApp {
-  installId?: string | undefined;
-}
-/** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
-export type BillSubsComponentValueKind = "enum" | "sum" | "usage";
-/** A component value for a subscription. */
-export interface BillSubsComponentValue {
-  /** The default amount assigned. */
-  default?: number | null | undefined;
-  /** A human-readable version of the component name. */
-  displayName?: string | null | undefined;
-  /** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
-  kind?: BillSubsComponentValueKind | (string & {}) | null | undefined;
-  /** The name of the component value. */
-  name?: string | null | undefined;
-  /** The unit price for the component value. */
-  price?: number | null | undefined;
-  /** The amount of the component value assigned. */
-  value?: number | null | undefined;
-}
-/** Configurable component values for the subscription. */
-export type BillSubsComponentValues = Array<BillSubsComponentValue>;
-/** How often the subscription is renewed automatically. */
-export type BillSubsFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
-/** The list of sets this rate plan applies to. Returns array of strings. */
-export type BillSubsRatePlanSetsList = Array<string>;
-/** The rate plan applied to the subscription. */
-export interface BillSubsRatePlan {
-  /** The currency applied to the rate plan subscription. */
-  currency?: string | null | undefined;
-  /** Whether this rate plan is managed externally from Cloudflare. */
-  externallyManaged?: boolean | null | undefined;
-  /** The ID of the rate plan. */
-  id?: string | null | undefined;
-  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
-  isContract?: boolean | null | undefined;
-  /** The full name of the rate plan. */
-  publicName?: string | null | undefined;
-  /** The scope that this rate plan applies to. */
-  scope?: string | null | undefined;
-  /** The list of sets this rate plan applies to. Returns array of strings. */
-  sets?: BillSubsRatePlanSetsList | null | undefined;
-}
-/** A simple zone object. May have null properties if not a zone subscription. */
-export interface BillSubsZoneInput {}
-export interface CreateSubscriptionRequest {
-  /** Identifier */
-  zoneId: string;
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
-  frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
-  zone?: BillSubsZoneInput | undefined;
-}
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export interface CreateSubscriptionResponseApp {
-  installId?: string | null | undefined;
-}
-/** The state that the subscription is in. */
-export type BillSubsState =
-  | "Trial"
-  | "Provisioned"
-  | "Paid"
-  | "AwaitingPayment"
-  | "Cancelled"
-  | "Failed"
-  | "Expired";
-/** A simple zone object. May have null properties if not a zone subscription. */
-export interface BillSubsZone {
-  id?: string | null | undefined;
-  name?: string | null | undefined;
-}
-export interface CreateSubscriptionResponse {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
-  currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
-  id?: string | null | undefined;
-  price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
-}
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type CreateSubscriptionForZoneRequestApp = CreateSubscriptionRequestApp;
-export interface CreateSubscriptionForZoneRequest {
-  /** Identifier */
-  zoneId: string;
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
-  frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
-  zone?: BillSubsZoneInput | undefined;
-}
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type CreateSubscriptionForZoneResponseApp = CreateSubscriptionResponseApp;
-export interface CreateSubscriptionForZoneResponse {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
-  currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
-  id?: string | null | undefined;
-  price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
-}
-export interface CreateZoneRequestAccount {
-  id?: string | undefined;
-}
-/** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. */
-export type ZonesType = "full" | "partial" | "secondary" | "internal";
-export interface CreateZoneRequest {
-  account: CreateZoneRequestAccount;
-  name: string;
-  type?: ZonesType | (string & {}) | undefined;
-}
-/** The account the zone belongs to. */
-export interface CreateZoneResponseAccount {
-  /** Identifier */
-  id?: string | null | undefined;
-  /** The name of the account. */
-  name?: string | null | undefined;
-}
-/** Metadata about the zone. */
-export interface CreateZoneResponseMeta {
-  /** The zone is only configured for CDN. */
-  cdnOnly?: boolean | null | undefined;
-  /** Number of Custom Certificates the zone can have. */
-  customCertificateQuota?: number | null | undefined;
-  /** The zone is only configured for DNS. */
-  dnsOnly?: boolean | null | undefined;
-  /** The zone is setup with Foundation DNS. */
-  foundationDns?: boolean | null | undefined;
-  /** Number of Page Rules a zone can have. */
-  pageRuleQuota?: number | null | undefined;
-  /** The zone has been flagged for phishing. */
-  phishingDetected?: boolean | null | undefined;
-  step?: number | null | undefined;
-}
-/** The name servers Cloudflare assigns to a zone. */
-export type CreateZoneResponseNameServersList = Array<string>;
-/** Original name servers before moving to Cloudflare. */
-export type CreateZoneResponseOriginalNameServersList = Array<string>;
-/** The owner of the zone. */
-export interface CreateZoneResponseOwner {
-  id?: string | null | undefined;
-  /** Name of the owner. */
-  name?: string | null | undefined;
-  /** The type of owner. */
-  type?: string | null | undefined;
-}
-/** Legacy permissions based on legacy user membership information. */
-export type CreateZoneResponsePermissionsList = Array<string>;
-/** A Zones subscription information. */
-export interface CreateZoneResponsePlan {
-  /** States if the subscription can be activated. */
-  canSubscribe?: boolean | null | undefined;
-  /** The denomination of the customer. */
-  currency?: string | null | undefined;
-  /** If this Zone is managed by another company. */
-  externallyManaged?: boolean | null | undefined;
-  /** How often the customer is billed. */
-  frequency?: string | null | undefined;
-  id?: string | null | undefined;
-  /** States if the subscription active. */
-  isSubscribed?: boolean | null | undefined;
-  /** If the legacy discount applies to this Zone. */
-  legacyDiscount?: boolean | null | undefined;
-  /** The legacy name of the plan. */
-  legacyId?: string | null | undefined;
-  /** Name of the owner. */
-  name?: string | null | undefined;
-  /** How much the customer is paying. */
-  price?: number | null | undefined;
-}
-/** The zone status on Cloudflare. */
-export type CreateZoneResponseStatus = "initializing" | "pending" | "active" | "moved";
-/** The root organizational unit that this zone belongs to (such as a tenant or organization). */
-export interface CreateZoneResponseTenant {
-  id?: string | null | undefined;
-  /** The name of the Tenant account. */
-  name?: string | null | undefined;
-}
-/** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
-export interface CreateZoneResponseTenantUnit {
-  id?: string | null | undefined;
-}
-/** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-export type CreateZoneResponseVanityNameServersList = Array<string>;
-export interface CreateZoneResponse {
-  /** The account the zone belongs to. */
-  account: CreateZoneResponseAccount;
-  /** The last time proof of ownership was detected and the zone was made active. */
-  activatedOn: string | null;
-  /** Allows the customer to use a custom apex. *Tenants Only Configuration*. */
-  cnameSuffix?: string | null | undefined;
-  /** When the zone was created. */
-  createdOn: string;
-  /** The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is 0. */
-  developmentMode: number;
-  /** Identifier */
-  id: string;
-  /** Metadata about the zone. */
-  meta: CreateZoneResponseMeta;
-  /** When the zone was last modified. */
-  modifiedOn: string;
-  /** The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters. */
-  name: string;
-  /** The name servers Cloudflare assigns to a zone. */
-  nameServers: CreateZoneResponseNameServersList;
-  /** DNS host at the time of switching to Cloudflare. */
-  originalDnshost: string | null;
-  /** Original name servers before moving to Cloudflare. */
-  originalNameServers: CreateZoneResponseOriginalNameServersList | null;
-  /** Registrar for the domain at the time of switching to Cloudflare. */
-  originalRegistrar: string | null;
-  /** The owner of the zone. */
-  owner: CreateZoneResponseOwner;
-  paused?: boolean | null | undefined;
-  /** Legacy permissions based on legacy user membership information. */
-  permissions?: CreateZoneResponsePermissionsList | null | undefined;
-  /** A Zones subscription information. */
-  plan: CreateZoneResponsePlan;
-  /** The zone status on Cloudflare. */
-  status?: CreateZoneResponseStatus | null | undefined;
-  /** The root organizational unit that this zone belongs to (such as a tenant or organization). */
-  tenant?: CreateZoneResponseTenant | null | undefined;
-  /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
-  tenantUnit?: CreateZoneResponseTenantUnit | null | undefined;
-  type?: ZonesType | null | undefined;
-  /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-  vanityNameServers?: CreateZoneResponseVanityNameServersList | null | undefined;
-  /** Verification key for partial zone setup. */
-  verificationKey?: string | null | undefined;
-}
-export interface DeleteAegisRequest {
+export interface ActivateActivationCheckResponse {
   /** Identifier. */
-  zoneId: string;
+  id?: string | null | undefined;
 }
+/** ID of the zone setting. */
+export type Zones0rttInputId = "0rtt";
+/** Value of the 0-RTT setting. */
+export type Zones0rttValue = "on" | "off";
+/** 0-RTT session resumption enabled for this zone. Changing this setting does not enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT: `zrt` enables it, and `on` or `off` disables it. */
+export interface Zones0rttInput {
+  /** ID of the zone setting. */
+  id: Zones0rttInputId;
+  /** Value of the 0-RTT setting. */
+  value: Zones0rttValue | (string & {});
+}
+/** ID of the zone setting. */
+export type AdvancedDdosInputId = "advanced_ddos";
+/** Value of the zone setting. Notes: Defaults to on for Business+ plans */
+export type AdvancedDdosValue = "on" | "off";
+/** Advanced protection from Distributed Denial of Service (DDoS) attacks on your website. This is an uneditable value that is 'on' in the case of Business and Enterprise zones. */
+export interface AdvancedDdosInput {
+  /** ID of the zone setting. */
+  id: AdvancedDdosInputId;
+  /** Value of the zone setting. Notes: Defaults to on for Business+ plans */
+  value: AdvancedDdosValue | (string & {});
+}
+/** ID of the zone setting. */
+export type CacheRulesAegisInputId = "aegis";
 /** Value of the zone setting. */
-export interface CacheSettingsAegisValue {
+export interface CacheRulesAegisValue {
   /** Whether the feature is enabled or not. */
   enabled?: boolean | null | undefined;
   /** Egress pool id which refers to a grouping of dedicated egress IPs through which Cloudflare will connect to origin. */
   poolId?: string | null | undefined;
 }
-export interface DeleteAegisResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: CacheSettingsAegisValue | null | undefined;
-}
-export interface DeleteEnvironmentRequest {
-  /** Identifier of the zone. */
-  zoneId: string;
-  /** Reference identifier for the environment. */
-  environmentId: string;
-}
-export type DeleteEnvironmentResponseEnvironmentsList = Array<KaminoEnvironment>;
-export interface DeleteEnvironmentResponse {
-  environments: DeleteEnvironmentResponseEnvironmentsList;
-}
-export interface DeleteHoldRequest {
-  /** Zone ID */
-  zoneId: string;
-  /** If `hold_after` is provided, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. Otherwise, the hold will be disabled indefinitely. `hold_after` cannot be provided for CDN-only zones. */
-  holdAfter?: string | undefined;
-}
-export interface DeleteHoldResponse {
-  hold?: boolean | null | undefined;
-  holdAfter?: string | null | undefined;
-  includeSubdomains?: unknown | null | undefined;
-}
-export interface DeleteObservabilityTracingRuleRequest {
-  /** Specify the zone ID. */
-  zoneId: string;
-}
-export type DeleteObservabilityTracingRuleResponseRulesItemAction = "set_trace_settings";
-export interface DeleteObservabilityTracingRuleResponseRulesItemActionParameters {
-  /** The ratio of requests sampled for tracing, from 0 to 1. */
-  samplingRatio: number;
-}
-export interface DeleteObservabilityTracingRuleResponseRulesItem {
-  action: DeleteObservabilityTracingRuleResponseRulesItemAction;
-  actionParameters: DeleteObservabilityTracingRuleResponseRulesItemActionParameters;
-  description: string;
-  enabled: boolean;
-  /** A Rules language expression that selects requests. */
-  expression: string;
-}
-/** Trace rules in evaluation order. */
-export type DeleteObservabilityTracingRuleResponseRulesList =
-  Array<DeleteObservabilityTracingRuleResponseRulesItem>;
-export interface DeleteObservabilityTracingRuleResponse {
-  /** Trace rules in evaluation order. */
-  rules: DeleteObservabilityTracingRuleResponseRulesList;
-}
-export interface DeleteObservabilityTracingSettingsRequest {
-  /** Specify the zone ID. */
-  zoneId: string;
-}
-/** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-export type DeleteObservabilityTracingSettingsResponseDestinationsList = Array<string>;
-/** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-export type DeleteObservabilityTracingSettingsResponsePropagationPolicy =
-  | "accept"
-  | "authenticated"
-  | "reject";
-export interface DeleteObservabilityTracingSettingsResponse {
-  /** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-  destinations: DeleteObservabilityTracingSettingsResponseDestinationsList;
-  /** Whether Cloudflare Traces is enabled for the zone. */
-  enabled: boolean;
-  /** Whether trace context is sent externally or across a zone boundary. */
-  forwardContext: boolean;
-  /** Whether traces are persisted in Cloudflare. */
-  persist: boolean;
-  /** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-  propagationPolicy: DeleteObservabilityTracingSettingsResponsePropagationPolicy;
-  /** The ratio of requests sampled for tracing, from 0 to 1. */
-  samplingRatio: number;
-}
-export interface DeleteOhttpGatewayRequest {
-  /** The zone tag. */
-  zoneId: string;
-}
-export type DeleteOhttpGatewayResponseBody = "off";
-export type DeleteOhttpGatewayResponse = DeleteOhttpGatewayResponseBody;
-export interface DeleteSubscriptionRequest {
-  /** Identifier */
-  zoneId: string;
-}
-export interface DeleteSubscriptionResponse {
-  subscriptionId?: string | null | undefined;
-}
-export interface DeleteZoneRequest {
-  /** Identifier */
-  zoneId: string;
-}
-export interface DeleteZoneResponse {
-  id: string;
-}
-export interface EditAegisRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: CacheSettingsAegisValue;
-}
-export interface EditAegisResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: CacheSettingsAegisValue | null | undefined;
-}
-/** Disable Automatic Platform Optimization. On a zone with no APO configuration this is a no-op. */
-export type SpeedAutomaticPlatformOptimizationPatchValueCase0 = "off";
-/** List of hostnames where APO is active. */
-export type SpeedAutomaticPlatformOptimizationPatchValueCase1HostnamesList = Array<string>;
-export interface SpeedAutomaticPlatformOptimizationPatchValueCase1 {
-  /** Whether to cache by device type. */
-  cacheByDeviceType?: boolean | undefined;
-  /** Whether the zone is proxied through Cloudflare. */
-  cf?: boolean | undefined;
-  /** Whether APO is enabled. */
-  enabled?: boolean | undefined;
-  /** List of hostnames where APO is active. */
-  hostnames?: SpeedAutomaticPlatformOptimizationPatchValueCase1HostnamesList | undefined;
-  /** Whether to recheck WordPress and plugin detection. When an APO configuration already exists, an omitted `recheck` is false, not its stored value. */
-  recheck?: boolean | undefined;
-  /** Whether the site is a WordPress site. */
-  wordpress?: boolean | undefined;
-  /** Whether the Cloudflare WordPress plugin is installed. */
-  wpPlugin?: boolean | undefined;
-}
-/** Configuration for Automatic Platform Optimization (APO) for WordPress. Set to "off" to disable, or provide an object to configure APO settings. When an APO configuration already exists, fields omitted from the object keep their current value, and "off" disables APO without erasing the detected zone/site/plugin facts. On the first write for a zone (no existing configuration) an object must include `enabled`, `cf`, `wordpress` and `wp_plugin`; otherwise the request fails with error 1023 and no configuration is created. Setting "off" when no configuration exists is a no-op. */
-export type SpeedAutomaticPlatformOptimizationPatchValue =
-  | SpeedAutomaticPlatformOptimizationPatchValueCase0
-  | (string & {})
-  | SpeedAutomaticPlatformOptimizationPatchValueCase1;
-export interface EditAutomaticPlatformOptimizationRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: SpeedAutomaticPlatformOptimizationPatchValue;
-}
-/** Current value of the zone setting. */
-export type EditAutomaticPlatformOptimizationResponseValue = "on" | "off";
-export interface EditAutomaticPlatformOptimizationResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditAutomaticPlatformOptimizationResponseValue | null | undefined;
-}
-/** Controls Binary AST behavior: - "off": Feature disabled. - "on": Binary AST enabled. - "latest": Binary AST enabled using the latest version. */
-export type SpeedBinaryAstValue = "off" | "on" | "latest";
-export interface EditBinaryAstRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: SpeedBinaryAstValue | (string & {});
-}
-/** Current value of the zone setting. */
-export type EditBinaryAstResponseValue = "on" | "off";
-export interface EditBinaryAstResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditBinaryAstResponseValue | null | undefined;
-}
-/** Whether the feature is enabled or disabled. */
-export type SpeedCloudflareFontsValue = "on" | "off";
-export interface EditFontRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: SpeedCloudflareFontsValue | (string & {});
-}
-/** Current value of the zone setting. */
-export type EditFontResponseValue = "on" | "off";
-export interface EditFontResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditFontResponseValue | null | undefined;
-}
-/** Controls HTTP/2 Prioritization behavior: - "off": Use browser default prioritization. - "on": Use Cloudflare's optimized prioritization. - "custom": Use custom prioritization rules. */
-export type SpeedH2PrioritizationValue = "off" | "on" | "custom";
-export interface EditH2PrioritizationRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: SpeedH2PrioritizationValue | (string & {});
-}
-/** Current value of the zone setting. */
-export type EditH2PrioritizationResponseValue = "on" | "off";
-export interface EditH2PrioritizationResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditH2PrioritizationResponseValue | null | undefined;
-}
-/** Controls Image Resizing behavior: - "off": Feature disabled. - "on": Resizing is enabled for same-zone images only. - "open": Resizing is enabled for images from any origin. - "latest": Resizing is enabled for same-zone images using the latest version. */
-export type SpeedImageResizingValue = "off" | "on" | "open" | "latest";
-export interface EditImageResizingRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: SpeedImageResizingValue | (string & {});
-}
-/** Current value of the zone setting. */
-export type EditImageResizingResponseValue = "on" | "off";
-export interface EditImageResizingResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditImageResizingResponseValue | null | undefined;
-}
-/** The NEL configuration value. */
-export interface NelConfigNelValue {
-  /** Whether Network Error Logging is enabled for the zone. When enabled, browsers report network errors to Cloudflare's NEL endpoint. */
-  enabled: boolean;
-}
-export interface EditNelRequest {
-  /** Identifier of the zone. */
-  zoneId: string;
-  value: NelConfigNelValue;
-}
-/** Zone setting identifier. */
-export type EditNelResponseId = "nel";
-export interface EditNelResponse {
-  /** Whether the setting is editable. This is false when the zone's plan does not include NEL or the NEL product feature is not enabled. */
-  editable: boolean;
-  /** Zone setting identifier. */
-  id: EditNelResponseId;
-  /** When the setting was last modified. A zero value (0001-01-01T00:00:00Z) indicates the setting has never been explicitly set and is using the default value. */
-  modifiedOn: string;
-  value: NelConfigNelValue;
-}
-export interface EditOriginH2MaxStreamRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: number;
-}
-export interface EditOriginH2MaxStreamResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: number | null | undefined;
-}
-/** Value of the Origin Max HTTP Version Setting. */
-export type CacheSettingsOriginMaxHttpVersionValue = "2" | "1";
-export interface EditOriginMaxHttpVersionRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: CacheSettingsOriginMaxHttpVersionValue | (string & {});
-}
-export interface EditOriginMaxHttpVersionResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: CacheSettingsOriginMaxHttpVersionValue | null | undefined;
-}
-export interface EditRumRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Value can either be On or Off. */
-  value?: string | undefined;
-}
-export interface EditRumResponse {
-  editable?: boolean | null | undefined;
-  id?: string | null | undefined;
-  value?: string | null | undefined;
-}
-/** Whether the feature is enabled or disabled. */
-export type EditSpeedBrainRequestValue = "on" | "off";
-export interface EditSpeedBrainRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Whether the feature is enabled or disabled. */
-  value: EditSpeedBrainRequestValue | (string & {});
-}
-/** Current value of the zone setting. */
-export type EditSpeedBrainResponseValue = "on" | "off";
-export interface EditSpeedBrainResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditSpeedBrainResponseValue | null | undefined;
-}
-export interface EditTransformationsAllowedOriginRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: string;
-}
-/** Current value of the zone setting. */
-export type EditTransformationsAllowedOriginResponseValue = "on" | "off";
-export interface EditTransformationsAllowedOriginResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditTransformationsAllowedOriginResponseValue | null | undefined;
-}
-/** Whether C2PA signing is enabled for image transformations. */
-export type SpeedTransformationsC2paValue = "off" | "on";
-export interface EditTransformationsC2paRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: SpeedTransformationsC2paValue | (string & {});
-}
-/** Current value of the zone setting. */
-export type EditTransformationsC2paResponseValue = "on" | "off";
-export interface EditTransformationsC2paResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: EditTransformationsC2paResponseValue | null | undefined;
-}
-/** Whether C2PA signing is enabled for image transformations. */
-export type SpeedTransformationsConfigValueC2pa = "off" | "on";
-/** Controls Image Transformations behavior: - "off": Feature disabled. - "on": Transformations enabled for same-zone images only. - "open": Transformations enabled for images from any origin. - "latest": Transformations enabled using the latest version. */
-export type SpeedTransformationsConfigValueTransformations = "off" | "on" | "open" | "latest";
-/** Combined configuration value for Transformations. All fields are optional on PATCH; omitted fields are left unchanged. */
-export interface SpeedTransformationsConfigValue {
-  /** Comma-separated list of allowed origin domains for image and video transformations. Use "*" to allow all origins (default). */
-  allowedOrigins?: string | null | undefined;
-  /** Whether C2PA signing is enabled for image transformations. */
-  c2pa?: SpeedTransformationsConfigValueC2pa | (string & {}) | null | undefined;
-  /** Controls Image Transformations behavior: - "off": Feature disabled. - "on": Transformations enabled for same-zone images only. - "open": Transformations enabled for images from any origin. - "latest": Transformations enabled using the latest version. */
-  transformations?:
-    | SpeedTransformationsConfigValueTransformations
-    | (string & {})
-    | null
-    | undefined;
-}
-export interface EditTransformationsConfigRequest {
-  /** Identifier. */
-  zoneId: string;
-  value: SpeedTransformationsConfigValue;
-}
-export interface EditTransformationsConfigResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: SpeedTransformationsConfigValue | null | undefined;
-}
-export interface GetAegisRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-export interface GetAegisResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: CacheSettingsAegisValue | null | undefined;
-}
-export interface GetAutomaticPlatformOptimizationRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-/** Current value of the zone setting. */
-export type GetAutomaticPlatformOptimizationResponseValue = "on" | "off";
-export interface GetAutomaticPlatformOptimizationResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: GetAutomaticPlatformOptimizationResponseValue | null | undefined;
-}
-export interface GetBinaryAstRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-/** Current value of the zone setting. */
-export type GetBinaryAstResponseValue = "on" | "off";
-export interface GetBinaryAstResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: GetBinaryAstResponseValue | null | undefined;
-}
-export interface GetCtAlertingRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-/** Email addresses that receive CT alert notifications for the zone. A maximum of 100 addresses may be configured. Each address must be a valid RFC 5322 email address and must not contain a comma. Omitted from responses when no addresses are configured. */
-export type TlsCertificatesAndHostnamesCtAlertingEmails = Array<string>;
-export interface GetCtAlertingResponse {
-  emails?: TlsCertificatesAndHostnamesCtAlertingEmails | null | undefined;
-  enabled: boolean;
-}
-export interface GetCustomNameserverRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-export interface DnsCustomNameserversMessagesItemSource {
-  pointer?: string | null | undefined;
-}
-export interface DnsCustomNameserversMessagesItem {
-  code: number;
-  documentationUrl?: string | null | undefined;
-  message: string;
-  source?: DnsCustomNameserversMessagesItemSource | null | undefined;
-}
-export type DnsCustomNameserversMessages = Array<DnsCustomNameserversMessagesItem>;
-export interface GetCustomNameserverResponseResultInfo {
-  /** Total number of results for the requested service. */
-  count?: number | null | undefined;
-  /** Current page within paginated list of results. */
-  page?: number | null | undefined;
-  /** Number of results per page of results. */
-  perPage?: number | null | undefined;
-  /** Total results available without any search parameters. */
-  totalCount?: number | null | undefined;
-  /** The number of total pages in the entire result set. */
-  totalPages?: number | null | undefined;
-}
-export interface GetCustomNameserverResponse {
-  errors: DnsCustomNameserversMessages;
-  messages: DnsCustomNameserversMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-  resultInfo?: GetCustomNameserverResponseResultInfo | null | undefined;
-  /** Whether zone uses account-level custom nameservers. */
-  enabled?: boolean | null | undefined;
-  /** The number of the name server set to assign to the zone. */
-  nsSet?: number | null | undefined;
-}
-export interface GetFontRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-/** Current value of the zone setting. */
-export type GetFontResponseValue = "on" | "off";
-export interface GetFontResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: GetFontResponseValue | null | undefined;
-}
-export interface GetH2PrioritizationRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-/** Current value of the zone setting. */
-export type GetH2PrioritizationResponseValue = "on" | "off";
-export interface GetH2PrioritizationResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: GetH2PrioritizationResponseValue | null | undefined;
-}
-export interface GetHoldRequest {
-  /** Zone ID */
-  zoneId: string;
-}
-export interface GetHoldResponse {
-  hold?: boolean | null | undefined;
-  holdAfter?: string | null | undefined;
-  includeSubdomains?: unknown | null | undefined;
-}
-export interface GetImageResizingRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-/** Current value of the zone setting. */
-export type GetImageResizingResponseValue = "on" | "off";
-export interface GetImageResizingResponse {
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Current value of the zone setting. */
-  value?: GetImageResizingResponseValue | null | undefined;
-}
-export interface GetNelRequest {
-  /** Identifier of the zone. */
-  zoneId: string;
-}
-/** Zone setting identifier. */
-export type GetNelResponseId = "nel";
-export interface GetNelResponse {
-  /** Whether the setting is editable. This is false when the zone's plan does not include NEL or the NEL product feature is not enabled. */
-  editable: boolean;
-  /** Zone setting identifier. */
-  id: GetNelResponseId;
-  /** When the setting was last modified. A zero value (0001-01-01T00:00:00Z) indicates the setting has never been explicitly set and is using the default value. */
-  modifiedOn: string;
-  value: NelConfigNelValue;
-}
-export interface GetObservabilityTracingRuleRequest {
-  /** Specify the zone ID. */
-  zoneId: string;
-}
-export type GetObservabilityTracingRuleResponseRulesItemAction = "set_trace_settings";
-export type GetObservabilityTracingRuleResponseRulesItemActionParameters =
-  DeleteObservabilityTracingRuleResponseRulesItemActionParameters;
-export interface GetObservabilityTracingRuleResponseRulesItem {
-  action: GetObservabilityTracingRuleResponseRulesItemAction;
-  actionParameters: DeleteObservabilityTracingRuleResponseRulesItemActionParameters;
-  description: string;
-  enabled: boolean;
-  /** A Rules language expression that selects requests. */
-  expression: string;
-}
-/** Trace rules in evaluation order. */
-export type GetObservabilityTracingRuleResponseRulesList =
-  Array<GetObservabilityTracingRuleResponseRulesItem>;
-export interface GetObservabilityTracingRuleResponse {
-  /** Trace rules in evaluation order. */
-  rules: GetObservabilityTracingRuleResponseRulesList;
-}
-export interface GetObservabilityTracingSettingsRequest {
-  /** Specify the zone ID. */
-  zoneId: string;
-}
-/** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-export type GetObservabilityTracingSettingsResponseDestinationsList = Array<string>;
-/** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-export type GetObservabilityTracingSettingsResponsePropagationPolicy =
-  | "accept"
-  | "authenticated"
-  | "reject";
-export interface GetObservabilityTracingSettingsResponse {
-  /** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-  destinations: GetObservabilityTracingSettingsResponseDestinationsList;
-  /** Whether Cloudflare Traces is enabled for the zone. */
-  enabled: boolean;
-  /** Whether trace context is sent externally or across a zone boundary. */
-  forwardContext: boolean;
-  /** Whether traces are persisted in Cloudflare. */
-  persist: boolean;
-  /** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-  propagationPolicy: GetObservabilityTracingSettingsResponsePropagationPolicy;
-  /** The ratio of requests sampled for tracing, from 0 to 1. */
-  samplingRatio: number;
-}
-export interface GetOhttpGatewayRequest {
-  /** The zone tag. */
-  zoneId: string;
-}
-export type GetOhttpGatewayResponseBody = "on" | "off";
-export type GetOhttpGatewayResponse = GetOhttpGatewayResponseBody;
-export interface GetOriginH2MaxStreamRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-export interface GetOriginH2MaxStreamResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: number | null | undefined;
-}
-export interface GetOriginMaxHttpVersionRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-export interface GetOriginMaxHttpVersionResponse {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: CacheSettingsOriginMaxHttpVersionValue | null | undefined;
-}
-export interface GetPlanRequest {
-  /** Identifier */
-  zoneId: string;
-  /** Identifier */
-  planIdentifier: string;
-}
-/** The frequency at which you will be billed for this plan. */
-export type BillSubsSchemasFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
-export interface GetPlanResponse {
-  canSubscribe?: boolean | null | undefined;
-  currency?: string | null | undefined;
-  externallyManaged?: boolean | null | undefined;
-  frequency?: BillSubsSchemasFrequency | null | undefined;
-  id?: string | null | undefined;
-  isSubscribed?: boolean | null | undefined;
-  legacyId?: string | null | undefined;
-  name?: string | null | undefined;
-  price?: number | null | undefined;
-}
-export interface GetRatePlanRequest {
-  /** Identifier */
-  zoneId: string;
-}
-/** The unique component. */
-export type BillSubsComponentsSchemasName =
-  | "zones"
-  | "page_rules"
-  | "dedicated_certificates"
-  | "dedicated_certificates_custom";
-export interface BillSubsPlanComponentValue {
-  default?: number | null | undefined;
-  name?: BillSubsComponentsSchemasName | null | undefined;
-  unitPrice?: number | null | undefined;
-}
-/** Array of available components values for the plan. */
-export type BillSubsSchemasComponentValues = Array<BillSubsPlanComponentValue>;
-export interface BillSubsPlanRatePlan {
-  components?: BillSubsSchemasComponentValues | null | undefined;
-  currency?: string | null | undefined;
-  duration?: number | null | undefined;
-  frequency?: BillSubsSchemasFrequency | null | undefined;
-  id?: string | null | undefined;
-  name?: string | null | undefined;
-}
-export type GetRatePlanResponseBodyList = Array<BillSubsPlanRatePlan>;
-export interface GetRatePlanResponse {
-  result: GetRatePlanResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface GetRumRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-export interface GetRumResponse {
-  editable?: boolean | null | undefined;
-  id?: string | null | undefined;
-  value?: string | null | undefined;
-}
-export interface GetSettingRequest {
-  /** Identifier */
-  zoneId: string;
-  /** Setting name */
-  settingId: string;
-}
-/** Value of the 0-RTT setting. */
-export type Zones0rttValue = "on" | "off";
-/** 0-RTT session resumption enabled for this zone. Changing this setting does not enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT: `zrt` enables it, and `on` or `off` disables it. */
-export interface Zones0rtt {
-  value: Zones0rttValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-}
-/** Value of the zone setting. Notes: Defaults to on for Business+ plans */
-export type ZonesAdvancedDdosValue = "on" | "off";
-/** Advanced protection from Distributed Denial of Service (DDoS) attacks on your website. This is an uneditable value that is 'on' in the case of Business and Enterprise zones. */
-export interface ZonesAdvancedDdos {
-  value: ZonesAdvancedDdosValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-}
-/** Value of the zone setting. */
-export type ZonesCacheRulesAegisValue = CacheSettingsAegisValue;
 /** Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses. */
-export interface ZonesCacheRulesAegis {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: CacheSettingsAegisValue | null | undefined;
+export interface CacheRulesAegisInput {
+  /** ID of the zone setting. */
+  id: CacheRulesAegisInputId;
+  /** Value of the zone setting. */
+  value?: CacheRulesAegisValue | undefined;
 }
+/** ID of the zone setting. */
+export type AlwaysOnlineInputId = "always_online";
 /** Value of the zone setting. */
-export type ZonesAlwaysOnlineValue = "on" | "off";
+export type AlwaysOnlineValue = "on" | "off";
 /** When enabled, Cloudflare serves limited copies of web pages available from the [Internet Archive's Wayback Machine](https://archive.org/web/) if your server is offline. Refer to [Always Online](https://developers.cloudflare.com/cache/about/always-online) for more information. */
-export interface ZonesAlwaysOnline {
-  value: ZonesAlwaysOnlineValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface AlwaysOnlineInput {
+  /** ID of the zone setting. */
+  id: AlwaysOnlineInputId;
+  /** Value of the zone setting. */
+  value: AlwaysOnlineValue | (string & {});
 }
+/** ID of the zone setting. */
+export type AlwaysUseHttpsInputId = "always_use_https";
 /** Value of the zone setting. */
-export type ZonesAlwaysUseHttpsValue = "on" | "off";
+export type AlwaysUseHttpsValue = "on" | "off";
 /** Reply to all requests for URLs that use "http" with a 301 redirect to the equivalent "https" URL. If you only want to redirect for a subset of requests, consider creating an "Always use HTTPS" page rule. */
-export interface ZonesAlwaysUseHttps2 {
-  value: ZonesAlwaysUseHttpsValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface AlwaysUseHttpsInput {
+  /** ID of the zone setting. */
+  id: AlwaysUseHttpsInputId;
+  /** Value of the zone setting. */
+  value: AlwaysUseHttpsValue | (string & {});
 }
+/** ID of the zone setting. */
+export type AutomaticHttpsRewritesInputId = "automatic_https_rewrites";
 /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
-export type ZonesAutomaticHttpsRewritesValue = "on" | "off";
+export type AutomaticHttpsRewritesValue = "on" | "off";
 /** Enable the Automatic HTTPS Rewrites feature for this zone. */
-export interface ZonesAutomaticHttpsRewrites2 {
-  value: ZonesAutomaticHttpsRewritesValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface AutomaticHttpsRewritesInput {
+  /** ID of the zone setting. */
+  id: AutomaticHttpsRewritesInputId;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: AutomaticHttpsRewritesValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ZonesBrotliInputId = "brotli";
 /** Value of the zone setting. */
-export type ZonesBrotliValue = "off" | "on";
+export type BrotliValue = "off" | "on";
 /** When the client requesting an asset supports the Brotli compression algorithm, Cloudflare will serve a Brotli compressed version of the asset. */
-export interface ZonesBrotli {
-  value: ZonesBrotliValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesBrotliInput {
+  /** ID of the zone setting. */
+  id: ZonesBrotliInputId;
+  /** Value of the zone setting. */
+  value: BrotliValue | (string & {});
 }
+/** ID of the zone setting. */
+export type BrowserCacheTtlInputId = "browser_cache_ttl";
 /** Browser Cache TTL (in seconds) specifies how long Cloudflare-cached resources will remain on your visitors' computers. Cloudflare will honor any larger times specified by your server. (https://support.cloudflare.com/hc/en-us/articles/200168276). */
-export interface ZonesBrowserCacheTtl2 {
+export interface BrowserCacheTtlInput {
+  /** ID of the zone setting. */
+  id: BrowserCacheTtlInputId;
+  /** Value of the zone setting in seconds. Minimum values by plan: - Free: 1 second - Pro: 1 second - Business: 1 second - Enterprise: 1 second Setting a TTL of 0 is equivalent to selecting `Respect Existing Headers` and is allowed for all plans. */
   value: number;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
 }
+/** ID of the zone setting. */
+export type BrowserCheckInputId = "browser_check";
 /** Value of the zone setting. */
-export type ZonesBrowserCheckValue = "on" | "off";
+export type BrowserCheckValue = "on" | "off";
 /** Browser Integrity Check is similar to Bad Behavior and looks for common HTTP headers abused most commonly by spammers and denies access to your page. It will also challenge visitors that do not have a user agent or a non standard user agent (also commonly used by abuse bots, crawlers or visitors). (https://support.cloudflare.com/hc/en-us/articles/200170086). */
-export interface ZonesBrowserCheck2 {
-  value: ZonesBrowserCheckValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface BrowserCheckInput {
+  /** ID of the zone setting. */
+  id: BrowserCheckInputId;
+  /** Value of the zone setting. */
+  value: BrowserCheckValue | (string & {});
 }
+/** ID of the zone setting. */
+export type CacheLevelInputId = "cache_level";
 /** Value of the zone setting. */
-export type ZonesCacheLevelValue = "aggressive" | "basic" | "simplified";
+export type CacheLevelValue = "aggressive" | "basic" | "simplified";
 /** Cache Level functions based off the setting level. The basic setting will cache most static resources (i.e., css, images, and JavaScript). The simplified setting will ignore the query string when delivering a cached resource. The aggressive setting will cache all static resources, including ones with a query string. (https://support.cloudflare.com/hc/en-us/articles/200168256). */
-export interface ZonesCacheLevel2 {
-  value: ZonesCacheLevelValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface CacheLevelInput {
+  /** ID of the zone setting. */
+  id: CacheLevelInputId;
+  /** Value of the zone setting. */
+  value: CacheLevelValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ChallengeTtlInputId = "challenge_ttl";
 /** Value of the zone setting. */
-export type ZonesChallengeTtlValue =
+export type ChallengeTtlValue =
   | 300
   | 900
   | 1800
@@ -1370,91 +446,78 @@ export type ZonesChallengeTtlValue =
   | 2592000
   | 31536000;
 /** Specify how long a visitor is allowed access to your site after successfully completing a challenge (such as a CAPTCHA). After the TTL has expired the visitor will have to complete a new challenge. We recommend a 15 - 45 minute setting and will attempt to honor any setting above 45 minutes. (https://support.cloudflare.com/hc/en-us/articles/200170136). */
-export interface ZonesChallengeTtl {
-  value: ZonesChallengeTtlValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ChallengeTtlInput {
+  /** ID of the zone setting. */
+  id: ChallengeTtlInputId;
+  /** Value of the zone setting. */
+  value: ChallengeTtlValue | (number & {});
 }
-/** Value of the zone setting. */
-export type ZonesChinaNetworkEnabledValue = "on" | "off";
+/** ID of the zone setting. */
+export type ChinaNetworkEnabledInputId = "china_network_enabled";
 /** Determines whether or not the china network is enabled. */
-export interface ZonesChinaNetworkEnabled {
-  value: ZonesChinaNetworkEnabledValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ChinaNetworkEnabledInput {
+  /** ID of the zone setting. */
+  id: ChinaNetworkEnabledInputId;
 }
+/** ID of the zone setting. */
+export type ContentConverterInputId = "content_converter";
 /** Value of the zone setting. */
-export type ZonesContentConverterValue = "off" | "on";
+export type ContentConverterValue = "off" | "on";
 /** When enabled and the client sends an Accept header requesting text/markdown, Cloudflare will convert HTML responses to Markdown format using the toMarkdown() service. Refer to the [developer documentation](https://developers.cloudflare.com/workers-ai/features/markdown-conversion/) for more information. */
-export interface ZonesContentConverter {
-  value: ZonesContentConverterValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ContentConverterInput {
+  /** ID of the zone setting. */
+  id: ContentConverterInputId;
+  /** Value of the zone setting. */
+  value: ContentConverterValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ZonesCiphersInputId = "ciphers";
 /** Value of the zone setting. */
-export type ZonesCiphersValue = Array<string>;
+export type CiphersValue = Array<string>;
 /** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export interface ZonesCiphers {
-  value: ZonesCiphersValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesCiphersInput {
+  /** ID of the zone setting. */
+  id: ZonesCiphersInputId;
+  /** Value of the zone setting. */
+  value: CiphersValue;
 }
+/** How to flatten the cname destination. */
+export type CnameFlatteningInputId = "cname_flattening";
 /** Value of the cname flattening setting. */
-export type ZonesCnameFlatteningValue = "flatten_at_root" | "flatten_all";
+export type CnameFlatteningValue = "flatten_at_root" | "flatten_all";
 /** Whether or not cname flattening is on. */
-export interface ZonesCnameFlattening {
-  value: ZonesCnameFlatteningValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface CnameFlatteningInput {
+  /** How to flatten the cname destination. */
+  id: CnameFlatteningInputId;
+  /** Value of the cname flattening setting. */
+  value: CnameFlatteningValue | (string & {});
 }
+/** ID of the zone setting. */
+export type DevelopmentModeInputId = "development_mode";
 /** Value of the zone setting. */
-export type ZonesDevelopmentModeValue = "on" | "off";
+export type DevelopmentModeValue = "on" | "off";
 /** Development Mode temporarily allows you to enter development mode for your websites if you need to make changes to your site. This will bypass Cloudflare's accelerated cache and slow down your site, but is useful if you are making changes to cacheable content (like images, css, or JavaScript) and would like to see those changes right away. Once entered, development mode will last for 3 hours and then automatically toggle off. */
-export interface ZonesDevelopmentMode {
-  value: ZonesDevelopmentModeValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  /** Value of the zone setting. Notes: The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is false. */
-  timeRemaining?: number | null | undefined;
+export interface DevelopmentModeInput {
+  /** ID of the zone setting. */
+  id: DevelopmentModeInputId;
+  /** Value of the zone setting. */
+  value: DevelopmentModeValue | (string & {});
 }
+/** ID of the zone setting. */
+export type EarlyHintsInputId = "early_hints";
 /** Value of the zone setting. */
-export type ZonesEarlyHintsValue = "on" | "off";
+export type EarlyHintsValue = "on" | "off";
 /** When enabled, Cloudflare will attempt to speed up overall page loads by serving `103` responses with `Link` headers from the final response. Refer to [Early Hints](https://developers.cloudflare.com/cache/about/early-hints) for more information. */
-export interface ZonesEarlyHints {
-  value: ZonesEarlyHintsValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface EarlyHintsInput {
+  /** ID of the zone setting. */
+  id: EarlyHintsInputId;
+  /** Value of the zone setting. */
+  value: EarlyHintsValue | (string & {});
 }
+/** ID of the zone setting. */
+export type EdgeCacheTtlInputId = "edge_cache_ttl";
 /** Value of the zone setting. Notes: The minimum TTL available depends on the plan level of the zone. (Enterprise = 30, Business = 1800, Pro = 3600, Free = 7200) */
-export type ZonesEdgeCacheTtlValue =
+export type EdgeCacheTtlValue =
   | 30
   | 60
   | 300
@@ -1477,113 +540,93 @@ export type ZonesEdgeCacheTtlValue =
   | 518400
   | 604800;
 /** Time (in seconds) that a resource will be ensured to remain on Cloudflare's cache servers. */
-export interface ZonesEdgeCacheTtl2 {
-  value: ZonesEdgeCacheTtlValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface EdgeCacheTtlInput {
+  /** ID of the zone setting. */
+  id: EdgeCacheTtlInputId;
+  /** Value of the zone setting. Notes: The minimum TTL available depends on the plan level of the zone. (Enterprise = 30, Business = 1800, Pro = 3600, Free = 7200) */
+  value: EdgeCacheTtlValue | (number & {});
 }
+/** ID of the zone setting. */
+export type EmailObfuscationInputId = "email_obfuscation";
 /** Value of the zone setting. */
-export type ZonesEmailObfuscationValue = "on" | "off";
+export type EmailObfuscationValue = "on" | "off";
 /** Encrypt email adresses on your web page from bots, while keeping them visible to humans. (https://support.cloudflare.com/hc/en-us/articles/200170016). */
-export interface ZonesEmailObfuscation2 {
-  value: ZonesEmailObfuscationValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface EmailObfuscationInput {
+  /** ID of the zone setting. */
+  id: EmailObfuscationInputId;
+  /** Value of the zone setting. */
+  value: EmailObfuscationValue | (string & {});
 }
+/** ID of the zone setting. */
+export type H2PrioritizationInputId = "h2_prioritization";
 /** Value of the zone setting. */
-export type ZonesH2PrioritizationValue = "on" | "off" | "custom";
+export type H2PrioritizationValue = "on" | "off" | "custom";
 /** HTTP/2 Edge Prioritization optimises the delivery of resources served through HTTP/2 to improve page load performance. It also supports fine control of content delivery when used in conjunction with Workers. */
-export interface ZonesH2Prioritization {
-  value: ZonesH2PrioritizationValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface H2PrioritizationInput {
+  /** ID of the zone setting. */
+  id: H2PrioritizationInputId;
+  /** Value of the zone setting. */
+  value: H2PrioritizationValue | (string & {});
 }
+/** ID of the zone setting. */
+export type HotlinkProtectionInputId = "hotlink_protection";
 /** Value of the zone setting. */
-export type ZonesHotlinkProtectionValue = "on" | "off";
+export type HotlinkProtectionValue = "on" | "off";
 /** When enabled, the Hotlink Protection option ensures that other sites cannot suck up your bandwidth by building pages that use images hosted on your site. Anytime a request for an image on your site hits Cloudflare, we check to ensure that it's not another site requesting them. People will still be able to download and view images from your page, but other sites won't be able to steal them for use on their own pages. (https://support.cloudflare.com/hc/en-us/articles/200170026). */
-export interface ZonesHotlinkProtection {
-  value: ZonesHotlinkProtectionValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface HotlinkProtectionInput {
+  /** ID of the zone setting. */
+  id: HotlinkProtectionInputId;
+  /** Value of the zone setting. */
+  value: HotlinkProtectionValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ZonesHttp2InputId = "http2";
 /** Value of the HTTP2 setting. */
-export type ZonesHttp2Value = "on" | "off";
+export type Http2Value = "on" | "off";
 /** HTTP2 enabled for this zone. */
-export interface ZonesHttp2 {
-  value: ZonesHttp2Value;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesHttp2Input {
+  /** ID of the zone setting. */
+  id: ZonesHttp2InputId;
+  /** Value of the HTTP2 setting. */
+  value: Http2Value | (string & {});
 }
+/** ID of the zone setting. */
+export type ZonesHttp3InputId = "http3";
 /** Value of the HTTP3 setting. */
-export type ZonesHttp3Value = "on" | "off";
+export type Http3Value = "on" | "off";
 /** HTTP3 enabled for this zone. */
-export interface ZonesHttp3 {
-  value: ZonesHttp3Value;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesHttp3Input {
+  /** ID of the zone setting. */
+  id: ZonesHttp3InputId;
+  /** Value of the HTTP3 setting. */
+  value: Http3Value | (string & {});
 }
-/** Whether the feature is enabled, disabled, or enabled in `open proxy` mode. */
-export type ZonesImageResizingValue = "on" | "off" | "open";
-/** Image Transformations provides on-demand resizing, conversion and optimization for images served through Cloudflare's network. Refer to the [Image Transformations documentation](https://developers.cloudflare.com/images/) for more information. */
-export interface ZonesImageResizing {
-  value: ZonesImageResizingValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-}
+/** ID of the zone setting. */
+export type IpGeolocationInputId = "ip_geolocation";
 /** Value of the zone setting. */
-export type ZonesIpGeolocationValue = "on" | "off";
+export type IpGeolocationValue = "on" | "off";
 /** Enable IP Geolocation to have Cloudflare geolocate visitors to your website and pass the country code to you. (https://support.cloudflare.com/hc/en-us/articles/200168236). */
-export interface ZonesIpGeolocation2 {
-  value: ZonesIpGeolocationValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface IpGeolocationInput {
+  /** ID of the zone setting. */
+  id: IpGeolocationInputId;
+  /** Value of the zone setting. */
+  value: IpGeolocationValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ZonesIpv6InputId = "ipv6";
 /** Value of the zone setting. */
-export type ZonesIpv6Value = "off" | "on";
+export type Ipv6Value = "off" | "on";
 /** Enable IPv6 on all subdomains that are Cloudflare enabled. (https://support.cloudflare.com/hc/en-us/articles/200168586). */
-export interface ZonesIpv6 {
-  value: ZonesIpv6Value;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesIpv6Input {
+  /** ID of the zone setting. */
+  id: ZonesIpv6InputId;
+  /** Value of the zone setting. */
+  value: Ipv6Value | (string & {});
 }
+/** identifier of the zone setting. */
+export type MaxUploadInputId = "max_upload";
 /** Value of the zone setting. Notes: The size depends on the plan level of the zone. (Enterprise = 5000, Business = 200, Pro = 100, Free = 100) */
-export type ZonesMaxUploadValue =
+export type MaxUploadValue =
   | 100
   | 125
   | 150
@@ -1611,232 +654,224 @@ export type ZonesMaxUploadValue =
   | 4500
   | 5000;
 /** Maximum size of an allowable upload. */
-export interface ZonesMaxUpload {
-  value: ZonesMaxUploadValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface MaxUploadInput {
+  /** identifier of the zone setting. */
+  id: MaxUploadInputId;
+  /** Value of the zone setting. Notes: The size depends on the plan level of the zone. (Enterprise = 5000, Business = 200, Pro = 100, Free = 100) */
+  value: MaxUploadValue | (number & {});
 }
+/** ID of the zone setting. */
+export type MinTlsVersionInputId = "min_tls_version";
 /** Value of the zone setting. */
-export type ZonesMinTlsVersionValue = "1.0" | "1.1" | "1.2" | "1.3";
+export type MinTlsVersionValue = "1.0" | "1.1" | "1.2" | "1.3";
 /** Only accepts HTTPS requests that use at least the TLS protocol version specified. For example, if TLS 1.1 is selected, TLS 1.0 connections will be rejected, while 1.1, 1.2, and 1.3 (if enabled) will be permitted. */
-export interface ZonesMinTlsVersion {
-  value: ZonesMinTlsVersionValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface MinTlsVersionInput {
+  /** ID of the zone setting. */
+  id: MinTlsVersionInputId;
+  /** Value of the zone setting. */
+  value: MinTlsVersionValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ZonesMirageInputId = "mirage";
 /** Value of the zone setting. */
-export type ZonesMirageValue = "on" | "off";
+export type MirageValue = "on" | "off";
 /** Automatically optimize image loading for website visitors on mobile devices. Refer to [our blog post](http://blog.cloudflare.com/mirage2-solving-mobile-speed) for more information. */
-export interface ZonesMirage2 {
-  value: ZonesMirageValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesMirageInput {
+  /** ID of the zone setting. */
+  id: ZonesMirageInputId;
+  /** Value of the zone setting. */
+  value: MirageValue | (string & {});
 }
+/** Zone setting identifier. */
+export type ZonesNelInputId = "nel";
 /** Value of the zone setting. */
-export interface ZonesNelValue {
+export interface NelValue {
   enabled?: boolean | null | undefined;
 }
 /** Enable Network Error Logging reporting on your zone. (Beta) */
-export interface ZonesNel {
-  value: ZonesNelValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesNelInput {
+  /** Zone setting identifier. */
+  id: ZonesNelInputId;
+  /** Value of the zone setting. */
+  value: NelValue;
 }
+/** ID of the zone setting. */
+export type OpportunisticEncryptionInputId = "opportunistic_encryption";
 /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
-export type ZonesOpportunisticEncryptionValue = "on" | "off";
+export type OpportunisticEncryptionValue = "on" | "off";
 /** Enables the Opportunistic Encryption feature for a zone. */
-export interface ZonesOpportunisticEncryption2 {
-  value: ZonesOpportunisticEncryptionValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface OpportunisticEncryptionInput {
+  /** ID of the zone setting. */
+  id: OpportunisticEncryptionInputId;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: OpportunisticEncryptionValue | (string & {});
 }
+/** ID of the zone setting. */
+export type OpportunisticOnionInputId = "opportunistic_onion";
 /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
-export type ZonesOpportunisticOnionValue = "on" | "off";
+export type OpportunisticOnionValue = "on" | "off";
 /** Add an Alt-Svc header to all legitimate requests from Tor, allowing the connection to use our onion services instead of exit nodes. */
-export interface ZonesOpportunisticOnion {
-  value: ZonesOpportunisticOnionValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface OpportunisticOnionInput {
+  /** ID of the zone setting. */
+  id: OpportunisticOnionInputId;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: OpportunisticOnionValue | (string & {});
 }
+/** ID of the zone setting. */
+export type OrangeToOrangeInputId = "orange_to_orange";
 /** Value of the zone setting. */
-export type ZonesOrangeToOrangeValue = "on" | "off";
+export type OrangeToOrangeValue = "on" | "off";
 /** Orange to Orange (O2O) allows zones on Cloudflare to CNAME to other zones also on Cloudflare. */
-export interface ZonesOrangeToOrange {
-  value: ZonesOrangeToOrangeValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface OrangeToOrangeInput {
+  /** ID of the zone setting. */
+  id: OrangeToOrangeInputId;
+  /** Value of the zone setting. */
+  value: OrangeToOrangeValue | (string & {});
 }
+/** ID of the zone setting. */
+export type OriginErrorPagePassThruInputId = "origin_error_page_pass_thru";
 /** Value of the zone setting. */
-export type ZonesOriginErrorPagePassThruValue = "on" | "off";
+export type OriginErrorPagePassThruValue = "on" | "off";
 /** Cloudflare will proxy customer error pages on any 502,504 errors on origin server instead of showing a default Cloudflare error page. This does not apply to 522 errors and is limited to Enterprise Zones. */
-export interface ZonesOriginErrorPagePassThru2 {
-  value: ZonesOriginErrorPagePassThruValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface OriginErrorPagePassThruInput {
+  /** ID of the zone setting. */
+  id: OriginErrorPagePassThruInputId;
+  /** Value of the zone setting. */
+  value: OriginErrorPagePassThruValue | (string & {});
 }
+/** Value of the zone setting. */
+export type CacheRulesOriginH2MaxStreamsInputId = "origin_h2_max_streams";
 /** Origin H2 Max Streams configures the max number of concurrent requests that Cloudflare will send within the same connection when communicating with the origin server, if the origin supports it. Note that if your origin does not support H2 multiplexing, 5xx errors may be observed, particularly 520s. Also note that the default value is `100` for all plan types except Enterprise where it is `1`. `1` means that H2 multiplexing is disabled. */
-export interface ZonesCacheRulesOriginH2MaxStreams {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: number | null | undefined;
+export interface CacheRulesOriginH2MaxStreamsInput {
+  /** Value of the zone setting. */
+  id: CacheRulesOriginH2MaxStreamsInputId;
+  /** Value of the Origin H2 Max Streams Setting. */
+  value?: number | undefined;
 }
+/** Value of the zone setting. */
+export type CacheRulesOriginMaxHttpVersionInputId = "origin_max_http_version";
 /** Value of the Origin Max HTTP Version Setting. */
-export type ZonesCacheRulesOriginMaxHttpVersionValue = "2" | "1";
+export type CacheRulesOriginMaxHttpVersionValue = "2" | "1";
 /** Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to [Enable HTTP/2 to Origin](https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/), for more information.). The default value is "2" for all plan types except Enterprise where it is "1". */
-export interface ZonesCacheRulesOriginMaxHttpVersion {
-  /** Identifier of the zone setting. */
-  id: string;
-  /** Last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
-  value?: ZonesCacheRulesOriginMaxHttpVersionValue | null | undefined;
+export interface CacheRulesOriginMaxHttpVersionInput {
+  /** Value of the zone setting. */
+  id: CacheRulesOriginMaxHttpVersionInputId;
+  /** Value of the Origin Max HTTP Version Setting. */
+  value?: CacheRulesOriginMaxHttpVersionValue | (string & {}) | undefined;
 }
+/** ID of the zone setting. */
+export type ZonesPolishInputId = "polish";
 /** Value of the zone setting. */
-export type ZonesPolishValue = "off" | "lossless" | "lossy";
+export type PolishValue = "off" | "lossless" | "lossy";
 /** Removes metadata and compresses your images for faster page load times. Basic (Lossless): Reduce the size of PNG, JPEG, and GIF files - no impact on visual quality. Basic + JPEG (Lossy): Further reduce the size of JPEG files for faster image loading. Larger JPEGs are converted to progressive images, loading a lower-resolution image first and ending in a higher-resolution version. Not recommended for hi-res photography sites. */
-export interface ZonesPolish2 {
-  value: ZonesPolishValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesPolishInput {
+  /** ID of the zone setting. */
+  id: ZonesPolishInputId;
+  /** Value of the zone setting. */
+  value: PolishValue | (string & {});
 }
+/** ID of the zone setting. */
+export type PrefetchPreloadInputId = "prefetch_preload";
 /** Value of the zone setting. */
-export type ZonesPrefetchPreloadValue = "on" | "off";
+export type PrefetchPreloadValue = "on" | "off";
 /** Cloudflare will prefetch any URLs that are included in the response headers. This is limited to Enterprise Zones. */
-export interface ZonesPrefetchPreload {
-  value: ZonesPrefetchPreloadValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface PrefetchPreloadInput {
+  /** ID of the zone setting. */
+  id: PrefetchPreloadInputId;
+  /** Value of the zone setting. */
+  value: PrefetchPreloadValue | (string & {});
 }
+/** ID of the zone setting. */
+export type PreRenderInputId = "pre_render";
 /** Value of the zone setting. */
-export type ZonesPreRenderValue = "off" | "on";
+export type PreRenderValue = "off" | "on";
 /** When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI crawlers instead of the origin's unrendered response. */
-export interface ZonesPreRender {
-  value: ZonesPreRenderValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface PreRenderInput {
+  /** ID of the zone setting. */
+  id: PreRenderInputId;
+  /** Value of the zone setting. */
+  value: PreRenderValue | (string & {});
 }
+/** ID of the zone setting. */
+export type PrivacyPassInputId = "privacy_pass";
 /** Value of the Privacy Pass v1 (deprecated) zone setting */
-export type ZonesPrivacyPassValue = "on" | "off";
+export type PrivacyPassValue = "on" | "off";
 /** Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to improve the browsing experience for your visitors by allowing users to reduce the number of CAPTCHAs shown. (https://support.cloudflare.com/hc/en-us/articles/115001992652-Privacy-Pass). */
-export interface ZonesPrivacyPass {
-  value: ZonesPrivacyPassValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface PrivacyPassInput {
+  /** ID of the zone setting. */
+  id: PrivacyPassInputId;
+  /** Value of the Privacy Pass v1 (deprecated) zone setting */
+  value: PrivacyPassValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ProxyReadTimeoutInputId = "proxy_read_timeout";
 /** Maximum time in seconds between two read operations from origin. */
-export type ZonesProxyReadTimeout = ZonesBrowserCacheTtl2;
+export interface ProxyReadTimeoutInput {
+  /** ID of the zone setting. */
+  id: ProxyReadTimeoutInputId;
+  /** Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000 */
+  value: number;
+}
 /** Value of the Pseudo IPv4 setting. */
-export type ZonesPseudoIpv4Value = "off" | "add_header" | "overwrite_header";
+export type PseudoIpv4InputId = "pseudo_ipv4";
+/** Value of the Pseudo IPv4 setting. */
+export type PseudoIpv4Value = "off" | "add_header" | "overwrite_header";
 /** The value set for the Pseudo IPv4 setting. */
-export interface ZonesPseudoIpv4 {
-  value: ZonesPseudoIpv4Value;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface PseudoIpv4Input {
+  /** Value of the Pseudo IPv4 setting. */
+  id: PseudoIpv4InputId;
+  /** Value of the Pseudo IPv4 setting. */
+  value: PseudoIpv4Value | (string & {});
 }
+/** ID of the zone setting. */
+export type RedirectsForAiTrainingInputId = "redirects_for_ai_training";
 /** Value of the zone setting. */
-export type ZonesRedirectsForAiTrainingValue = "off" | "on";
+export type RedirectsForAiTrainingValue = "off" | "on";
 /** When enabled, Cloudflare will redirect verified AI training crawlers to canonical URLs found in the HTML response, ensuring AI models train on authoritative content. */
-export interface ZonesRedirectsForAiTraining {
-  value: ZonesRedirectsForAiTrainingValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface RedirectsForAiTrainingInput {
+  /** ID of the zone setting. */
+  id: RedirectsForAiTrainingInputId;
+  /** Value of the zone setting. */
+  value: RedirectsForAiTrainingValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ReplaceInsecureJsInputId = "replace_insecure_js";
 /** Value of the zone setting. */
-export type ZonesReplaceInsecureJsValue = "on" | "off";
+export type ReplaceInsecureJsValue = "on" | "off";
 /** Automatically replace insecure JavaScript libraries with safer and faster alternatives provided under cdnjs and powered by Cloudflare. Currently supports the following libraries: Polyfill under polyfill.io. */
-export interface ZonesReplaceInsecureJs {
-  value: ZonesReplaceInsecureJsValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ReplaceInsecureJsInput {
+  /** ID of the zone setting. */
+  id: ReplaceInsecureJsInputId;
+  /** Value of the zone setting. */
+  value: ReplaceInsecureJsValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ResponseBufferingInputId = "response_buffering";
 /** Value of the zone setting. */
-export type ZonesResponseBufferingValue = "on" | "off";
+export type ResponseBufferingValue = "on" | "off";
 /** Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones. */
-export interface ZonesResponseBuffering2 {
-  value: ZonesResponseBufferingValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ResponseBufferingInput {
+  /** ID of the zone setting. */
+  id: ResponseBufferingInputId;
+  /** Value of the zone setting. */
+  value: ResponseBufferingValue | (string & {});
 }
+/** ID of the zone setting. */
+export type RocketLoaderInputId = "rocket_loader";
 /** Value of the zone setting. */
-export type ZonesRocketLoaderValue = "on" | "off";
+export type RocketLoaderValue = "on" | "off";
 /** Rocket Loader is a general-purpose asynchronous JavaScript optimisation that prioritises rendering your content while loading your site's Javascript asynchronously. Turning on Rocket Loader will immediately improve a web page's rendering time sometimes measured as Time to First Paint (TTFP), and also the `window.onload` time (assuming there is JavaScript on the page). This can have a positive impact on your Google search ranking. When turned on, Rocket Loader will automatically defer the loading of all Javascript referenced in your HTML, with no configuration required. Refer to [Understanding Rocket Loader](https://support.cloudflare.com/hc/articles/200168056) for more information. */
-export interface ZonesRocketLoader2 {
-  value: ZonesRocketLoaderValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface RocketLoaderInput {
+  /** ID of the zone setting. */
+  id: RocketLoaderInputId;
+  /** Value of the zone setting. */
+  value: RocketLoaderValue | (string & {});
 }
+/** ID of the zone setting. */
+export type SchemasAutomaticPlatformOptimizationInputId = "automatic_platform_optimization";
 /** An array of hostnames where Automatic Platform Optimization for WordPress is activated. */
-export type ZonesAutomaticPlatformOptimizationHostnamesList = Array<string>;
-export interface ZonesAutomaticPlatformOptimization {
+export type AutomaticPlatformOptimizationHostnames = Array<string>;
+export interface AutomaticPlatformOptimization {
   /** Indicates whether or not [cache by device type](https://developers.cloudflare.com/automatic-platform-optimization/reference/cache-device-type/) is enabled. */
   cacheByDeviceType: boolean;
   /** Indicates whether or not Cloudflare proxy is enabled. */
@@ -1844,36 +879,33 @@ export interface ZonesAutomaticPlatformOptimization {
   /** Indicates whether or not Automatic Platform Optimization is enabled. */
   enabled: boolean;
   /** An array of hostnames where Automatic Platform Optimization for WordPress is activated. */
-  hostnames: ZonesAutomaticPlatformOptimizationHostnamesList;
+  hostnames: AutomaticPlatformOptimizationHostnames;
   /** Indicates whether or not site is powered by WordPress. */
   wordpress: boolean;
   /** Indicates whether or not [Cloudflare for WordPress plugin](https://wordpress.org/plugins/cloudflare/) is installed. */
   wpPlugin: boolean;
 }
 /** [Automatic Platform Optimization for WordPress](https://developers.cloudflare.com/automatic-platform-optimization/) serves your WordPress site from Cloudflare's edge network and caches third-party fonts. */
-export interface ZonesSchemasAutomaticPlatformOptimization {
-  value: ZonesAutomaticPlatformOptimization;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface SchemasAutomaticPlatformOptimizationInput {
+  /** ID of the zone setting. */
+  id: SchemasAutomaticPlatformOptimizationInputId;
+  value: AutomaticPlatformOptimization;
 }
+/** ID of the zone setting. */
+export type SearchForAgentsInputId = "search_for_agents";
 /** Value of the zone setting. */
-export type ZonesSearchForAgentsValue = "off" | "on";
+export type SearchForAgentsValue = "off" | "on";
 /** When enabled, Cloudflare provisions an AI Search instance for the zone and exposes a /.well-known/search endpoint that AI agents can query. Available on all plans. Markdown responses also receive an agent: YAML capability block advertising the search endpoint. */
-export interface ZonesSearchForAgents {
-  value: ZonesSearchForAgentsValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface SearchForAgentsInput {
+  /** ID of the zone setting. */
+  id: SearchForAgentsInputId;
+  /** Value of the zone setting. */
+  value: SearchForAgentsValue | (string & {});
 }
+/** ID of the zone's security header. */
+export type SecurityHeaderInputId = "security_header";
 /** Strict Transport Security. */
-export interface ZonesSecurityHeaderValueStrictTransportSecurity {
+export interface SecurityHeaderValueStrictTransportSecurity {
   /** Whether or not strict transport security is enabled. */
   enabled?: boolean | null | undefined;
   /** Include all subdomains for strict transport security. */
@@ -1885,22 +917,20 @@ export interface ZonesSecurityHeaderValueStrictTransportSecurity {
   /** Enable automatic preload of the HSTS configuration. */
   preload?: boolean | null | undefined;
 }
-export interface ZonesSecurityHeaderValue {
+export interface SecurityHeaderValue {
   /** Strict Transport Security. */
-  strictTransportSecurity?: ZonesSecurityHeaderValueStrictTransportSecurity | null | undefined;
+  strictTransportSecurity?: SecurityHeaderValueStrictTransportSecurity | null | undefined;
 }
 /** Cloudflare security header for a zone. */
-export interface ZonesSecurityHeader {
-  value: ZonesSecurityHeaderValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface SecurityHeaderInput {
+  /** ID of the zone's security header. */
+  id: SecurityHeaderInputId;
+  value: SecurityHeaderValue;
 }
+/** ID of the zone setting. */
+export type SecurityLevelInputId = "security_level";
 /** Value of the zone setting. */
-export type ZonesSecurityLevelValue =
+export type SecurityLevelValue =
   | "off"
   | "essentially_off"
   | "low"
@@ -1908,264 +938,2490 @@ export type ZonesSecurityLevelValue =
   | "high"
   | "under_attack";
 /** Choose the appropriate security profile for your website, which will automatically adjust each of the security settings. If you choose to customize an individual security setting, the profile will become Custom. (https://support.cloudflare.com/hc/en-us/articles/200170056). */
-export interface ZonesSecurityLevel2 {
-  value: ZonesSecurityLevelValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface SecurityLevelInput {
+  /** ID of the zone setting. */
+  id: SecurityLevelInputId;
+  /** Value of the zone setting. */
+  value: SecurityLevelValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ServerSideExcludeInputId = "server_side_exclude";
 /** Value of the zone setting. */
-export type ZonesServerSideExcludeValue = "on" | "off";
+export type ServerSideExcludeValue = "on" | "off";
 /** If there is sensitive content on your website that you want visible to real visitors, but that you want to hide from suspicious visitors, all you have to do is wrap the content with Cloudflare SSE tags. Wrap any content that you want to be excluded from suspicious visitors in the following SSE tags: <!--sse--><!--/sse-->. For example: <!--sse--> Bad visitors won't see my phone number, 555-555-5555 <!--/sse-->. Note: SSE only will work with HTML. If you have HTML minification enabled, you won't see the SSE tags in your HTML source when it's served through Cloudflare. SSE will still function in this case, as Cloudflare's HTML minification and SSE functionality occur on-the-fly as the resource moves through our network to the visitor's computer. (https://support.cloudflare.com/hc/en-us/articles/200170036). */
-export interface ZonesServerSideExclude {
-  value: ZonesServerSideExcludeValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ServerSideExcludeInput {
+  /** ID of the zone setting. */
+  id: ServerSideExcludeInputId;
+  /** Value of the zone setting. */
+  value: ServerSideExcludeValue | (string & {});
 }
+/** Zone setting identifier. */
+export type Sha1SupportInputId = "sha1_support";
 /** Value of the zone setting. */
-export type ZonesSha1SupportValue = "off" | "on";
+export type Sha1SupportValue = "off" | "on";
 /** Allow SHA1 support. */
-export interface ZonesSha1Support {
-  value: ZonesSha1SupportValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface Sha1SupportInput {
+  /** Zone setting identifier. */
+  id: Sha1SupportInputId;
+  /** Value of the zone setting. */
+  value: Sha1SupportValue | (string & {});
 }
+/** ID of the zone setting. */
+export type SortQueryStringForCacheInputId = "sort_query_string_for_cache";
 /** Value of the zone setting. */
-export type ZonesSortQueryStringForCacheValue = "on" | "off";
+export type SortQueryStringForCacheValue = "on" | "off";
 /** Cloudflare will treat files with the same query strings as the same file in cache, regardless of the order of the query strings. This is limited to Enterprise Zones. */
-export interface ZonesSortQueryStringForCache2 {
-  value: ZonesSortQueryStringForCacheValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface SortQueryStringForCacheInput {
+  /** ID of the zone setting. */
+  id: SortQueryStringForCacheInputId;
+  /** Value of the zone setting. */
+  value: SortQueryStringForCacheValue | (string & {});
 }
+/** ID of the zone setting. */
+export type ZonesSslInputId = "ssl";
 /** Value of the zone setting. Notes: Depends on the zone's plan level */
-export type ZonesSslValue = "off" | "flexible" | "full" | "strict";
+export type SslValue = "off" | "flexible" | "full" | "strict";
 /** SSL encrypts your visitor's connection and safeguards credit card numbers and other personal data to and from your website. SSL can take up to 5 minutes to fully activate. Requires Cloudflare active on your root domain or www domain. Off: no SSL between the visitor and Cloudflare, and no SSL between Cloudflare and your web server (all HTTP traffic). Flexible: SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, but no SSL between Cloudflare and your web server. You don't need to have an SSL cert on your web server, but your vistors will still see the site as being HTTPS enabled. Full: SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, and SSL between Cloudflare and your web server. You'll need to have your own SSL cert or self-signed cert at the very least. Full (Strict): SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, and SSL between Cloudflare and your web server. You'll need to have a valid SSL certificate installed on your web server. This certificate must be signed by a certificate authority, have an expiration date in the future, and respond for the request domain name (hostname). (https://support.cloudflare.com/hc/en-us/articles/200170416). */
-export interface ZonesSsl2 {
-  value: ZonesSslValue;
-  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
-  editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
-  /** last time this setting was modified. */
-  modifiedOn?: string | null | undefined;
+export interface ZonesSslInput {
+  /** ID of the zone setting. */
+  id: ZonesSslInputId;
+  /** Value of the zone setting. Notes: Depends on the zone's plan level */
+  value: SslValue | (string & {});
 }
 /** Enrollment value for SSL/TLS Recommender. */
-export type ZonesSslRecommenderId = "ssl_recommender";
-export interface ZonesSslRecommender {
+export type SslRecommenderId = "ssl_recommender";
+export interface SslRecommender {
+  /** ssl-recommender enrollment setting. */
   enabled?: boolean | null | undefined;
   /** Enrollment value for SSL/TLS Recommender. */
-  id?: ZonesSslRecommenderId | (string & {}) | null | undefined;
+  id?: SslRecommenderId | (string & {}) | null | undefined;
+}
+/** Zone setting identifier. */
+export type Tls12OnlyInputId = "tls_1_2_only";
+/** Value of the zone setting. */
+export type Tls12OnlyValue = "off" | "on";
+/** Only allows TLS1.2. */
+export interface Tls12OnlyInput {
+  /** Zone setting identifier. */
+  id: Tls12OnlyInputId;
+  /** Value of the zone setting. */
+  value: Tls12OnlyValue | (string & {});
+}
+/** ID of the zone setting. */
+export type Tls13InputId = "tls_1_3";
+/** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+export type Tls13Value = "on" | "off" | "zrt";
+/** Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. `zrt` enables TLS 1.3 and 0-RTT, `on` enables TLS 1.3 and disables 0-RTT, and `off` disables both. Reads return `zrt` when TLS 1.3 and 0-RTT are both enabled, so setting `on` while 0-RTT is enabled turns 0-RTT off. */
+export interface Tls13Input {
+  /** ID of the zone setting. */
+  id: Tls13InputId;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: Tls13Value | (string & {});
+}
+/** ID of the zone setting. */
+export type TlsClientAuthInputId = "tls_client_auth";
+/** value of the zone setting. */
+export type TlsClientAuthValue = "on" | "off";
+/** TLS Client Auth requires Cloudflare to connect to your origin server using a client certificate (Enterprise Only). */
+export interface TlsClientAuthInput {
+  /** ID of the zone setting. */
+  id: TlsClientAuthInputId;
+  /** value of the zone setting. */
+  value: TlsClientAuthValue | (string & {});
+}
+/** ID of the zone setting. */
+export type TrueClientIpHeaderInputId = "true_client_ip_header";
+/** Value of the zone setting. */
+export type TrueClientIpHeaderValue = "on" | "off";
+/** Allows customer to continue to use True Client IP (Akamai feature) in the headers we send to the origin. This is limited to Enterprise Zones. */
+export interface TrueClientIpHeaderInput {
+  /** ID of the zone setting. */
+  id: TrueClientIpHeaderInputId;
+  /** Value of the zone setting. */
+  value: TrueClientIpHeaderValue | (string & {});
+}
+/** ID of the zone setting. */
+export type ZonesWafInputId = "waf";
+/** Value of the zone setting. */
+export type WafValue = "on" | "off";
+/** The WAF examines HTTP requests to your website. It inspects both GET and POST requests and applies rules to help filter out illegitimate traffic from legitimate website visitors. The Cloudflare WAF inspects website addresses or URLs to detect anything out of the ordinary. If the Cloudflare WAF determines suspicious user behavior, then the WAF will 'challenge' the web visitor with a page that asks them to submit a CAPTCHA successfully to continue their action. If the challenge is failed, the action will be stopped. What this means is that Cloudflare's WAF will block any traffic identified as illegitimate before it reaches your origin web server. (https://support.cloudflare.com/hc/en-us/articles/200172016). */
+export interface ZonesWafInput {
+  /** ID of the zone setting. */
+  id: ZonesWafInputId;
+  /** Value of the zone setting. */
+  value: WafValue | (string & {});
+}
+/** ID of the zone setting. */
+export type WebmcpEnabledInputId = "webmcp_enabled";
+/** Value of the zone setting. */
+export type WebmcpEnabledValue = "off" | "on";
+/** When enabled, Cloudflare injects the WebMCP bridge (bridge.js) into HTML responses for this zone, exposing DOM and Content Credentials tools to an in-browser AI agent via navigator.modelContext. No origin-side code changes are required. This setting is currently in beta and its behavior may change. */
+export interface WebmcpEnabledInput {
+  /** ID of the zone setting. */
+  id: WebmcpEnabledInputId;
+  /** Value of the zone setting. */
+  value: WebmcpEnabledValue | (string & {});
+}
+/** ID of the zone setting. */
+export type WebmcpMcpUrlInputId = "webmcp_mcp_url";
+/** Optional per-zone path of the site's own MCP server, used by the WebMCP mcp-server-client tool pack to list and call the site's MCP tools from the browser. The path is resolved against the page's origin, so it applies to every hostname in the zone. Only takes effect when webmcp_enabled is on and the mcp-server-client pack is active. Leave empty to use /mcp. This setting is currently in beta and its behavior may change. */
+export interface WebmcpMcpUrlInput {
+  /** ID of the zone setting. */
+  id: WebmcpMcpUrlInputId;
+  /** Root-relative path (with optional query string) of this zone's MCP endpoint, for example "/api/mcp". Surfaced to the injected bridge as the data-mcp-url attribute. Absolute and protocol-relative URLs, fragments, and characters outside RFC 3986 paths and queries are rejected. An empty value clears the override so the bridge uses /mcp. */
+  value: string;
+}
+/** ID of the zone setting. */
+export type WebmcpPacksInputId = "webmcp_packs";
+/** Optional per-zone override of which bundled WebMCP tool packs the injected bridge.js activates. Only takes effect when webmcp_enabled is on. Leave empty to use the bridge's default pack set. Unknown pack names are ignored by the bridge. This setting is currently in beta and its behavior may change. */
+export interface WebmcpPacksInput {
+  /** ID of the zone setting. */
+  id: WebmcpPacksInputId;
+  /** Comma-separated list of WebMCP tool-pack names to activate for this zone (for example, "c2pa,mcp-server-client"), surfaced to the injected bridge as the data-packs attribute. An empty value clears the override so the bridge uses its built-in default pack set. */
+  value: string;
+}
+/** ID of the zone setting. */
+export type ZonesWebpInputId = "webp";
+/** Value of the zone setting. */
+export type WebpValue = "off" | "on";
+/** When the client requesting the image supports the WebP image codec, and WebP offers a performance advantage over the original image format, Cloudflare will serve a WebP version of the original image. */
+export interface ZonesWebpInput {
+  /** ID of the zone setting. */
+  id: ZonesWebpInputId;
+  /** Value of the zone setting. */
+  value: WebpValue | (string & {});
+}
+/** ID of the zone setting. */
+export type ZonesAvifInputId = "avif";
+/** Value of the zone setting. */
+export type AvifValue = "off" | "on";
+/** When the client requesting the image supports the AVIF image codec, and AVIF offers a performance advantage over the original image format, Cloudflare will serve an AVIF version of the original image. */
+export interface ZonesAvifInput {
+  /** ID of the zone setting. */
+  id: ZonesAvifInputId;
+  /** Value of the zone setting. */
+  value: AvifValue | (string & {});
+}
+/** ID of the zone setting. */
+export type ZonesWebsocketsInputId = "websockets";
+/** Value of the zone setting. */
+export type WebsocketsValue = "off" | "on";
+/** WebSockets are open connections sustained between the client and the origin server. Inside a WebSockets connection, the client and the origin can pass data back and forth without having to reestablish sessions. This makes exchanging data within a WebSockets connection fast. WebSockets are often used for real-time applications such as live chat and gaming. For more information refer to [Can I use Cloudflare with Websockets](https://support.cloudflare.com/hc/en-us/articles/200169466-Can-I-use-Cloudflare-with-WebSockets-). */
+export interface ZonesWebsocketsInput {
+  /** ID of the zone setting. */
+  id: ZonesWebsocketsInputId;
+  /** Value of the zone setting. */
+  value: WebsocketsValue | (string & {});
+}
+export type MultipleSettingsInputItem =
+  | Zones0rttInput
+  | AdvancedDdosInput
+  | CacheRulesAegisInput
+  | AlwaysOnlineInput
+  | AlwaysUseHttpsInput
+  | AutomaticHttpsRewritesInput
+  | ZonesBrotliInput
+  | BrowserCacheTtlInput
+  | BrowserCheckInput
+  | CacheLevelInput
+  | ChallengeTtlInput
+  | ChinaNetworkEnabledInput
+  | ContentConverterInput
+  | ZonesCiphersInput
+  | CnameFlatteningInput
+  | DevelopmentModeInput
+  | EarlyHintsInput
+  | EdgeCacheTtlInput
+  | EmailObfuscationInput
+  | H2PrioritizationInput
+  | HotlinkProtectionInput
+  | ZonesHttp2Input
+  | ZonesHttp3Input
+  | IpGeolocationInput
+  | ZonesIpv6Input
+  | MaxUploadInput
+  | MinTlsVersionInput
+  | ZonesMirageInput
+  | ZonesNelInput
+  | OpportunisticEncryptionInput
+  | OpportunisticOnionInput
+  | OrangeToOrangeInput
+  | OriginErrorPagePassThruInput
+  | CacheRulesOriginH2MaxStreamsInput
+  | CacheRulesOriginMaxHttpVersionInput
+  | ZonesPolishInput
+  | PrefetchPreloadInput
+  | PreRenderInput
+  | PrivacyPassInput
+  | ProxyReadTimeoutInput
+  | PseudoIpv4Input
+  | RedirectsForAiTrainingInput
+  | ReplaceInsecureJsInput
+  | ResponseBufferingInput
+  | RocketLoaderInput
+  | SchemasAutomaticPlatformOptimizationInput
+  | SearchForAgentsInput
+  | SecurityHeaderInput
+  | SecurityLevelInput
+  | ServerSideExcludeInput
+  | Sha1SupportInput
+  | SortQueryStringForCacheInput
+  | ZonesSslInput
+  | SslRecommender
+  | Tls12OnlyInput
+  | Tls13Input
+  | TlsClientAuthInput
+  | TrueClientIpHeaderInput
+  | ZonesWafInput
+  | WebmcpEnabledInput
+  | WebmcpMcpUrlInput
+  | WebmcpPacksInput
+  | ZonesWebpInput
+  | ZonesAvifInput
+  | ZonesWebsocketsInput;
+export type MultipleSettingsInput = Array<MultipleSettingsInputItem>;
+export interface BulkEditSettingsRequest {
+  /** Identifier */
+  zoneId: string;
+  body: MultipleSettingsInput;
+}
+/** ID of the zone setting. */
+export type Zones0rttId = "0rtt";
+/** 0-RTT session resumption enabled for this zone. Changing this setting does not enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT: `zrt` enables it, and `on` or `off` disables it. */
+export interface Zones0rtt {
+  /** ID of the zone setting. */
+  id: Zones0rttId;
+  /** Value of the 0-RTT setting. */
+  value: Zones0rttValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type AdvancedDdosId = "advanced_ddos";
+/** Advanced protection from Distributed Denial of Service (DDoS) attacks on your website. This is an uneditable value that is 'on' in the case of Business and Enterprise zones. */
+export interface AdvancedDdos {
+  /** ID of the zone setting. */
+  id: AdvancedDdosId;
+  /** Value of the zone setting. Notes: Defaults to on for Business+ plans */
+  value: AdvancedDdosValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type CacheRulesAegisId = "aegis";
+/** Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses. */
+export interface CacheRulesAegis {
+  /** ID of the zone setting. */
+  id: CacheRulesAegisId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the zone setting. */
+  value?: CacheRulesAegisValue | null | undefined;
+}
+/** ID of the zone setting. */
+export type AlwaysOnlineId = "always_online";
+/** When enabled, Cloudflare serves limited copies of web pages available from the [Internet Archive's Wayback Machine](https://archive.org/web/) if your server is offline. Refer to [Always Online](https://developers.cloudflare.com/cache/about/always-online) for more information. */
+export interface AlwaysOnline {
+  /** ID of the zone setting. */
+  id: AlwaysOnlineId;
+  /** Value of the zone setting. */
+  value: AlwaysOnlineValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type AlwaysUseHttpsId = "always_use_https";
+/** Reply to all requests for URLs that use "http" with a 301 redirect to the equivalent "https" URL. If you only want to redirect for a subset of requests, consider creating an "Always use HTTPS" page rule. */
+export interface AlwaysUseHttps {
+  /** ID of the zone setting. */
+  id: AlwaysUseHttpsId;
+  /** Value of the zone setting. */
+  value: AlwaysUseHttpsValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type AutomaticHttpsRewritesId = "automatic_https_rewrites";
+/** Enable the Automatic HTTPS Rewrites feature for this zone. */
+export interface AutomaticHttpsRewrites {
+  /** ID of the zone setting. */
+  id: AutomaticHttpsRewritesId;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: AutomaticHttpsRewritesValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesBrotliId = "brotli";
+/** When the client requesting an asset supports the Brotli compression algorithm, Cloudflare will serve a Brotli compressed version of the asset. */
+export interface ZonesBrotli {
+  /** ID of the zone setting. */
+  id: ZonesBrotliId;
+  /** Value of the zone setting. */
+  value: BrotliValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type BrowserCacheTtlId = "browser_cache_ttl";
+/** Browser Cache TTL (in seconds) specifies how long Cloudflare-cached resources will remain on your visitors' computers. Cloudflare will honor any larger times specified by your server. (https://support.cloudflare.com/hc/en-us/articles/200168276). */
+export interface BrowserCacheTtl {
+  /** ID of the zone setting. */
+  id: BrowserCacheTtlId;
+  /** Value of the zone setting in seconds. Minimum values by plan: - Free: 1 second - Pro: 1 second - Business: 1 second - Enterprise: 1 second Setting a TTL of 0 is equivalent to selecting `Respect Existing Headers` and is allowed for all plans. */
+  value: number;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type BrowserCheckId = "browser_check";
+/** Browser Integrity Check is similar to Bad Behavior and looks for common HTTP headers abused most commonly by spammers and denies access to your page. It will also challenge visitors that do not have a user agent or a non standard user agent (also commonly used by abuse bots, crawlers or visitors). (https://support.cloudflare.com/hc/en-us/articles/200170086). */
+export interface BrowserCheck {
+  /** ID of the zone setting. */
+  id: BrowserCheckId;
+  /** Value of the zone setting. */
+  value: BrowserCheckValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type CacheLevelId = "cache_level";
+/** Cache Level functions based off the setting level. The basic setting will cache most static resources (i.e., css, images, and JavaScript). The simplified setting will ignore the query string when delivering a cached resource. The aggressive setting will cache all static resources, including ones with a query string. (https://support.cloudflare.com/hc/en-us/articles/200168256). */
+export interface CacheLevel {
+  /** ID of the zone setting. */
+  id: CacheLevelId;
+  /** Value of the zone setting. */
+  value: CacheLevelValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ChallengeTtlId = "challenge_ttl";
+/** Specify how long a visitor is allowed access to your site after successfully completing a challenge (such as a CAPTCHA). After the TTL has expired the visitor will have to complete a new challenge. We recommend a 15 - 45 minute setting and will attempt to honor any setting above 45 minutes. (https://support.cloudflare.com/hc/en-us/articles/200170136). */
+export interface ChallengeTtl {
+  /** ID of the zone setting. */
+  id: ChallengeTtlId;
+  /** Value of the zone setting. */
+  value: ChallengeTtlValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesCiphersId = "ciphers";
+/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
+export interface ZonesCiphers {
+  /** ID of the zone setting. */
+  id: ZonesCiphersId;
+  /** Value of the zone setting. */
+  value: CiphersValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ContentConverterId = "content_converter";
+/** When enabled and the client sends an Accept header requesting text/markdown, Cloudflare will convert HTML responses to Markdown format using the toMarkdown() service. Refer to the [developer documentation](https://developers.cloudflare.com/workers-ai/features/markdown-conversion/) for more information. */
+export interface ContentConverter {
+  /** ID of the zone setting. */
+  id: ContentConverterId;
+  /** Value of the zone setting. */
+  value: ContentConverterValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** How to flatten the cname destination. */
+export type CnameFlatteningId = "cname_flattening";
+/** Whether or not cname flattening is on. */
+export interface CnameFlattening {
+  /** How to flatten the cname destination. */
+  id: CnameFlatteningId;
+  /** Value of the cname flattening setting. */
+  value: CnameFlatteningValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type DevelopmentModeId = "development_mode";
+/** Development Mode temporarily allows you to enter development mode for your websites if you need to make changes to your site. This will bypass Cloudflare's accelerated cache and slow down your site, but is useful if you are making changes to cacheable content (like images, css, or JavaScript) and would like to see those changes right away. Once entered, development mode will last for 3 hours and then automatically toggle off. */
+export interface DevelopmentMode {
+  /** ID of the zone setting. */
+  id: DevelopmentModeId;
+  /** Value of the zone setting. */
+  value: DevelopmentModeValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the zone setting. Notes: The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is false. */
+  timeRemaining?: number | null | undefined;
+}
+/** ID of the zone setting. */
+export type EarlyHintsId = "early_hints";
+/** When enabled, Cloudflare will attempt to speed up overall page loads by serving `103` responses with `Link` headers from the final response. Refer to [Early Hints](https://developers.cloudflare.com/cache/about/early-hints) for more information. */
+export interface EarlyHints {
+  /** ID of the zone setting. */
+  id: EarlyHintsId;
+  /** Value of the zone setting. */
+  value: EarlyHintsValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type EdgeCacheTtlId = "edge_cache_ttl";
+/** Time (in seconds) that a resource will be ensured to remain on Cloudflare's cache servers. */
+export interface EdgeCacheTtl {
+  /** ID of the zone setting. */
+  id: EdgeCacheTtlId;
+  /** Value of the zone setting. Notes: The minimum TTL available depends on the plan level of the zone. (Enterprise = 30, Business = 1800, Pro = 3600, Free = 7200) */
+  value: EdgeCacheTtlValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type EmailObfuscationId = "email_obfuscation";
+/** Encrypt email adresses on your web page from bots, while keeping them visible to humans. (https://support.cloudflare.com/hc/en-us/articles/200170016). */
+export interface EmailObfuscation {
+  /** ID of the zone setting. */
+  id: EmailObfuscationId;
+  /** Value of the zone setting. */
+  value: EmailObfuscationValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type H2PrioritizationId = "h2_prioritization";
+/** HTTP/2 Edge Prioritization optimises the delivery of resources served through HTTP/2 to improve page load performance. It also supports fine control of content delivery when used in conjunction with Workers. */
+export interface H2Prioritization {
+  /** ID of the zone setting. */
+  id: H2PrioritizationId;
+  /** Value of the zone setting. */
+  value: H2PrioritizationValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type HotlinkProtectionId = "hotlink_protection";
+/** When enabled, the Hotlink Protection option ensures that other sites cannot suck up your bandwidth by building pages that use images hosted on your site. Anytime a request for an image on your site hits Cloudflare, we check to ensure that it's not another site requesting them. People will still be able to download and view images from your page, but other sites won't be able to steal them for use on their own pages. (https://support.cloudflare.com/hc/en-us/articles/200170026). */
+export interface HotlinkProtection {
+  /** ID of the zone setting. */
+  id: HotlinkProtectionId;
+  /** Value of the zone setting. */
+  value: HotlinkProtectionValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesHttp2Id = "http2";
+/** HTTP2 enabled for this zone. */
+export interface ZonesHttp2 {
+  /** ID of the zone setting. */
+  id: ZonesHttp2Id;
+  /** Value of the HTTP2 setting. */
+  value: Http2Value;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesHttp3Id = "http3";
+/** HTTP3 enabled for this zone. */
+export interface ZonesHttp3 {
+  /** ID of the zone setting. */
+  id: ZonesHttp3Id;
+  /** Value of the HTTP3 setting. */
+  value: Http3Value;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ImageResizingId = "image_resizing";
+/** Whether the feature is enabled, disabled, or enabled in `open proxy` mode. */
+export type ImageResizingValue = "on" | "off" | "open";
+/** Image Transformations provides on-demand resizing, conversion and optimization for images served through Cloudflare's network. Refer to the [Image Transformations documentation](https://developers.cloudflare.com/images/) for more information. */
+export interface ImageResizing {
+  /** ID of the zone setting. */
+  id: ImageResizingId;
+  /** Whether the feature is enabled, disabled, or enabled in `open proxy` mode. */
+  value: ImageResizingValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type IpGeolocationId = "ip_geolocation";
+/** Enable IP Geolocation to have Cloudflare geolocate visitors to your website and pass the country code to you. (https://support.cloudflare.com/hc/en-us/articles/200168236). */
+export interface IpGeolocation {
+  /** ID of the zone setting. */
+  id: IpGeolocationId;
+  /** Value of the zone setting. */
+  value: IpGeolocationValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesIpv6Id = "ipv6";
+/** Enable IPv6 on all subdomains that are Cloudflare enabled. (https://support.cloudflare.com/hc/en-us/articles/200168586). */
+export interface ZonesIpv6 {
+  /** ID of the zone setting. */
+  id: ZonesIpv6Id;
+  /** Value of the zone setting. */
+  value: Ipv6Value;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** identifier of the zone setting. */
+export type MaxUploadId = "max_upload";
+/** Maximum size of an allowable upload. */
+export interface MaxUpload {
+  /** identifier of the zone setting. */
+  id: MaxUploadId;
+  /** Value of the zone setting. Notes: The size depends on the plan level of the zone. (Enterprise = 5000, Business = 200, Pro = 100, Free = 100) */
+  value: MaxUploadValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type MinTlsVersionId = "min_tls_version";
+/** Only accepts HTTPS requests that use at least the TLS protocol version specified. For example, if TLS 1.1 is selected, TLS 1.0 connections will be rejected, while 1.1, 1.2, and 1.3 (if enabled) will be permitted. */
+export interface MinTlsVersion {
+  /** ID of the zone setting. */
+  id: MinTlsVersionId;
+  /** Value of the zone setting. */
+  value: MinTlsVersionValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesMirageId = "mirage";
+/** Automatically optimize image loading for website visitors on mobile devices. Refer to [our blog post](http://blog.cloudflare.com/mirage2-solving-mobile-speed) for more information. */
+export interface ZonesMirage {
+  /** ID of the zone setting. */
+  id: ZonesMirageId;
+  /** Value of the zone setting. */
+  value: MirageValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** Zone setting identifier. */
+export type ZonesNelId = "nel";
+/** Enable Network Error Logging reporting on your zone. (Beta) */
+export interface ZonesNel {
+  /** Zone setting identifier. */
+  id: ZonesNelId;
+  /** Value of the zone setting. */
+  value: NelValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type OpportunisticEncryptionId = "opportunistic_encryption";
+/** Enables the Opportunistic Encryption feature for a zone. */
+export interface OpportunisticEncryption {
+  /** ID of the zone setting. */
+  id: OpportunisticEncryptionId;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: OpportunisticEncryptionValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type OpportunisticOnionId = "opportunistic_onion";
+/** Add an Alt-Svc header to all legitimate requests from Tor, allowing the connection to use our onion services instead of exit nodes. */
+export interface OpportunisticOnion {
+  /** ID of the zone setting. */
+  id: OpportunisticOnionId;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: OpportunisticOnionValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type OrangeToOrangeId = "orange_to_orange";
+/** Orange to Orange (O2O) allows zones on Cloudflare to CNAME to other zones also on Cloudflare. */
+export interface OrangeToOrange {
+  /** ID of the zone setting. */
+  id: OrangeToOrangeId;
+  /** Value of the zone setting. */
+  value: OrangeToOrangeValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type OriginErrorPagePassThruId = "origin_error_page_pass_thru";
+/** Cloudflare will proxy customer error pages on any 502,504 errors on origin server instead of showing a default Cloudflare error page. This does not apply to 522 errors and is limited to Enterprise Zones. */
+export interface OriginErrorPagePassThru {
+  /** ID of the zone setting. */
+  id: OriginErrorPagePassThruId;
+  /** Value of the zone setting. */
+  value: OriginErrorPagePassThruValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
 }
 /** Value of the zone setting. */
-export type ZonesTls12OnlyValue = "off" | "on";
+export type CacheRulesOriginH2MaxStreamsId = "origin_h2_max_streams";
+/** Origin H2 Max Streams configures the max number of concurrent requests that Cloudflare will send within the same connection when communicating with the origin server, if the origin supports it. Note that if your origin does not support H2 multiplexing, 5xx errors may be observed, particularly 520s. Also note that the default value is `100` for all plan types except Enterprise where it is `1`. `1` means that H2 multiplexing is disabled. */
+export interface CacheRulesOriginH2MaxStreams {
+  /** Value of the zone setting. */
+  id: CacheRulesOriginH2MaxStreamsId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the Origin H2 Max Streams Setting. */
+  value?: number | null | undefined;
+}
+/** Value of the zone setting. */
+export type CacheRulesOriginMaxHttpVersionId = "origin_max_http_version";
+/** Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to [Enable HTTP/2 to Origin](https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/), for more information.). The default value is "2" for all plan types except Enterprise where it is "1". */
+export interface CacheRulesOriginMaxHttpVersion {
+  /** Value of the zone setting. */
+  id: CacheRulesOriginMaxHttpVersionId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the Origin Max HTTP Version Setting. */
+  value?: CacheRulesOriginMaxHttpVersionValue | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesPolishId = "polish";
+/** Removes metadata and compresses your images for faster page load times. Basic (Lossless): Reduce the size of PNG, JPEG, and GIF files - no impact on visual quality. Basic + JPEG (Lossy): Further reduce the size of JPEG files for faster image loading. Larger JPEGs are converted to progressive images, loading a lower-resolution image first and ending in a higher-resolution version. Not recommended for hi-res photography sites. */
+export interface ZonesPolish {
+  /** ID of the zone setting. */
+  id: ZonesPolishId;
+  /** Value of the zone setting. */
+  value: PolishValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type PrefetchPreloadId = "prefetch_preload";
+/** Cloudflare will prefetch any URLs that are included in the response headers. This is limited to Enterprise Zones. */
+export interface PrefetchPreload {
+  /** ID of the zone setting. */
+  id: PrefetchPreloadId;
+  /** Value of the zone setting. */
+  value: PrefetchPreloadValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type PreRenderId = "pre_render";
+/** When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI crawlers instead of the origin's unrendered response. */
+export interface PreRender {
+  /** ID of the zone setting. */
+  id: PreRenderId;
+  /** Value of the zone setting. */
+  value: PreRenderValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type PrivacyPassId = "privacy_pass";
+/** Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to improve the browsing experience for your visitors by allowing users to reduce the number of CAPTCHAs shown. (https://support.cloudflare.com/hc/en-us/articles/115001992652-Privacy-Pass). */
+export interface PrivacyPass {
+  /** ID of the zone setting. */
+  id: PrivacyPassId;
+  /** Value of the Privacy Pass v1 (deprecated) zone setting */
+  value: PrivacyPassValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ProxyReadTimeoutId = "proxy_read_timeout";
+/** Maximum time in seconds between two read operations from origin. */
+export interface ProxyReadTimeout {
+  /** ID of the zone setting. */
+  id: ProxyReadTimeoutId;
+  /** Value of the zone setting, in seconds. Notes: Value must be between 1 and 6000 */
+  value: number;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** Value of the Pseudo IPv4 setting. */
+export type PseudoIpv4Id = "pseudo_ipv4";
+/** The value set for the Pseudo IPv4 setting. */
+export interface PseudoIpv4 {
+  /** Value of the Pseudo IPv4 setting. */
+  id: PseudoIpv4Id;
+  /** Value of the Pseudo IPv4 setting. */
+  value: PseudoIpv4Value;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type RedirectsForAiTrainingId = "redirects_for_ai_training";
+/** When enabled, Cloudflare will redirect verified AI training crawlers to canonical URLs found in the HTML response, ensuring AI models train on authoritative content. */
+export interface RedirectsForAiTraining {
+  /** ID of the zone setting. */
+  id: RedirectsForAiTrainingId;
+  /** Value of the zone setting. */
+  value: RedirectsForAiTrainingValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ReplaceInsecureJsId = "replace_insecure_js";
+/** Automatically replace insecure JavaScript libraries with safer and faster alternatives provided under cdnjs and powered by Cloudflare. Currently supports the following libraries: Polyfill under polyfill.io. */
+export interface ReplaceInsecureJs {
+  /** ID of the zone setting. */
+  id: ReplaceInsecureJsId;
+  /** Value of the zone setting. */
+  value: ReplaceInsecureJsValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ResponseBufferingId = "response_buffering";
+/** Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones. */
+export interface ResponseBuffering {
+  /** ID of the zone setting. */
+  id: ResponseBufferingId;
+  /** Value of the zone setting. */
+  value: ResponseBufferingValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type RocketLoaderId = "rocket_loader";
+/** Rocket Loader is a general-purpose asynchronous JavaScript optimisation that prioritises rendering your content while loading your site's Javascript asynchronously. Turning on Rocket Loader will immediately improve a web page's rendering time sometimes measured as Time to First Paint (TTFP), and also the `window.onload` time (assuming there is JavaScript on the page). This can have a positive impact on your Google search ranking. When turned on, Rocket Loader will automatically defer the loading of all Javascript referenced in your HTML, with no configuration required. Refer to [Understanding Rocket Loader](https://support.cloudflare.com/hc/articles/200168056) for more information. */
+export interface RocketLoader {
+  /** ID of the zone setting. */
+  id: RocketLoaderId;
+  /** Value of the zone setting. */
+  value: RocketLoaderValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type SchemasAutomaticPlatformOptimizationId = "automatic_platform_optimization";
+/** [Automatic Platform Optimization for WordPress](https://developers.cloudflare.com/automatic-platform-optimization/) serves your WordPress site from Cloudflare's edge network and caches third-party fonts. */
+export interface SchemasAutomaticPlatformOptimization {
+  /** ID of the zone setting. */
+  id: SchemasAutomaticPlatformOptimizationId;
+  value: AutomaticPlatformOptimization;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type SearchForAgentsId = "search_for_agents";
+/** When enabled, Cloudflare provisions an AI Search instance for the zone and exposes a /.well-known/search endpoint that AI agents can query. Available on all plans. Markdown responses also receive an agent: YAML capability block advertising the search endpoint. */
+export interface SearchForAgents {
+  /** ID of the zone setting. */
+  id: SearchForAgentsId;
+  /** Value of the zone setting. */
+  value: SearchForAgentsValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone's security header. */
+export type SecurityHeaderId = "security_header";
+/** Cloudflare security header for a zone. */
+export interface SecurityHeader {
+  /** ID of the zone's security header. */
+  id: SecurityHeaderId;
+  value: SecurityHeaderValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type SecurityLevelId = "security_level";
+/** Choose the appropriate security profile for your website, which will automatically adjust each of the security settings. If you choose to customize an individual security setting, the profile will become Custom. (https://support.cloudflare.com/hc/en-us/articles/200170056). */
+export interface SecurityLevel {
+  /** ID of the zone setting. */
+  id: SecurityLevelId;
+  /** Value of the zone setting. */
+  value: SecurityLevelValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ServerSideExcludeId = "server_side_exclude";
+/** If there is sensitive content on your website that you want visible to real visitors, but that you want to hide from suspicious visitors, all you have to do is wrap the content with Cloudflare SSE tags. Wrap any content that you want to be excluded from suspicious visitors in the following SSE tags: <!--sse--><!--/sse-->. For example: <!--sse--> Bad visitors won't see my phone number, 555-555-5555 <!--/sse-->. Note: SSE only will work with HTML. If you have HTML minification enabled, you won't see the SSE tags in your HTML source when it's served through Cloudflare. SSE will still function in this case, as Cloudflare's HTML minification and SSE functionality occur on-the-fly as the resource moves through our network to the visitor's computer. (https://support.cloudflare.com/hc/en-us/articles/200170036). */
+export interface ServerSideExclude {
+  /** ID of the zone setting. */
+  id: ServerSideExcludeId;
+  /** Value of the zone setting. */
+  value: ServerSideExcludeValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** Zone setting identifier. */
+export type Sha1SupportId = "sha1_support";
+/** Allow SHA1 support. */
+export interface Sha1Support {
+  /** Zone setting identifier. */
+  id: Sha1SupportId;
+  /** Value of the zone setting. */
+  value: Sha1SupportValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type SortQueryStringForCacheId = "sort_query_string_for_cache";
+/** Cloudflare will treat files with the same query strings as the same file in cache, regardless of the order of the query strings. This is limited to Enterprise Zones. */
+export interface SortQueryStringForCache {
+  /** ID of the zone setting. */
+  id: SortQueryStringForCacheId;
+  /** Value of the zone setting. */
+  value: SortQueryStringForCacheValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesSslId = "ssl";
+/** SSL encrypts your visitor's connection and safeguards credit card numbers and other personal data to and from your website. SSL can take up to 5 minutes to fully activate. Requires Cloudflare active on your root domain or www domain. Off: no SSL between the visitor and Cloudflare, and no SSL between Cloudflare and your web server (all HTTP traffic). Flexible: SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, but no SSL between Cloudflare and your web server. You don't need to have an SSL cert on your web server, but your vistors will still see the site as being HTTPS enabled. Full: SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, and SSL between Cloudflare and your web server. You'll need to have your own SSL cert or self-signed cert at the very least. Full (Strict): SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, and SSL between Cloudflare and your web server. You'll need to have a valid SSL certificate installed on your web server. This certificate must be signed by a certificate authority, have an expiration date in the future, and respond for the request domain name (hostname). (https://support.cloudflare.com/hc/en-us/articles/200170416). */
+export interface ZonesSsl {
+  /** ID of the zone setting. */
+  id: ZonesSslId;
+  /** Value of the zone setting. Notes: Depends on the zone's plan level */
+  value: SslValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** Zone setting identifier. */
+export type Tls12OnlyId = "tls_1_2_only";
 /** Only allows TLS1.2. */
-export interface ZonesTls12Only {
-  value: ZonesTls12OnlyValue;
+export interface Tls12Only {
+  /** Zone setting identifier. */
+  id: Tls12OnlyId;
+  /** Value of the zone setting. */
+  value: Tls12OnlyValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
-/** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
-export type ZonesTls13Value = "on" | "off" | "zrt";
+/** ID of the zone setting. */
+export type Tls13Id = "tls_1_3";
 /** Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. `zrt` enables TLS 1.3 and 0-RTT, `on` enables TLS 1.3 and disables 0-RTT, and `off` disables both. Reads return `zrt` when TLS 1.3 and 0-RTT are both enabled, so setting `on` while 0-RTT is enabled turns 0-RTT off. */
-export interface ZonesTls13 {
-  value: ZonesTls13Value;
+export interface Tls13 {
+  /** ID of the zone setting. */
+  id: Tls13Id;
+  /** Value of the zone setting. Notes: Default value depends on the zone's plan level. */
+  value: Tls13Value;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
-/** value of the zone setting. */
-export type ZonesTlsClientAuthValue = "on" | "off";
+/** ID of the zone setting. */
+export type TlsClientAuthId = "tls_client_auth";
 /** TLS Client Auth requires Cloudflare to connect to your origin server using a client certificate (Enterprise Only). */
-export interface ZonesTlsClientAuth {
-  value: ZonesTlsClientAuthValue;
+export interface TlsClientAuth {
+  /** ID of the zone setting. */
+  id: TlsClientAuthId;
+  /** value of the zone setting. */
+  value: TlsClientAuthValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
+/** ID of the zone setting. Shared between Image Transformations and Video Transformations. */
+export type ZonesTransformationsId = "transformations";
 /** Media Transformations provides on-demand resizing, conversion and optimization for images and video served through Cloudflare's network. Refer to the [Image Transformations](https://developers.cloudflare.com/images/) and [Video Transformations](https://developers.cloudflare.com/stream/transform-videos/#getting-started) documentation for more information. */
-export type ZonesTransformations = ZonesImageResizing;
+export interface ZonesTransformations {
+  /** ID of the zone setting. Shared between Image Transformations and Video Transformations. */
+  id: ZonesTransformationsId;
+  /** Whether the feature is enabled, disabled, or enabled in `open proxy` mode. */
+  value: ImageResizingValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. Shared between Image Transformations and Video Transformations. */
+export type TransformationsAllowedOriginsId = "transformations_allowed_origins";
 /** Media Transformations Allowed Origins restricts transformations for images and video served through Cloudflare's network. Refer to the [Image Transformations](https://developers.cloudflare.com/images/) and [Video Transformations](https://developers.cloudflare.com/stream/transform-videos/#getting-started) documentation for more information. */
-export interface ZonesTransformationsAllowedOrigins {
+export interface TransformationsAllowedOrigins {
+  /** ID of the zone setting. Shared between Image Transformations and Video Transformations. */
+  id: TransformationsAllowedOriginsId;
+  /** Comma-separated list of allowed origins. Refer to the [Image Transformations](https://developers.cloudflare.com/images/transform-images/sources/) and [Video Transformations](https://developers.cloudflare.com/stream/transform-videos/#getting-started) documentation for more information. */
   value: string;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
-/** Value of the zone setting. */
-export type ZonesTrueClientIpHeaderValue = "on" | "off";
+/** ID of the zone setting. */
+export type TrueClientIpHeaderId = "true_client_ip_header";
 /** Allows customer to continue to use True Client IP (Akamai feature) in the headers we send to the origin. This is limited to Enterprise Zones. */
-export interface ZonesTrueClientIpHeader2 {
-  value: ZonesTrueClientIpHeaderValue;
+export interface TrueClientIpHeader {
+  /** ID of the zone setting. */
+  id: TrueClientIpHeaderId;
+  /** Value of the zone setting. */
+  value: TrueClientIpHeaderValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
-/** Value of the zone setting. */
-export type ZonesWafValue = "on" | "off";
+/** ID of the zone setting. */
+export type ZonesWafId = "waf";
 /** The WAF examines HTTP requests to your website. It inspects both GET and POST requests and applies rules to help filter out illegitimate traffic from legitimate website visitors. The Cloudflare WAF inspects website addresses or URLs to detect anything out of the ordinary. If the Cloudflare WAF determines suspicious user behavior, then the WAF will 'challenge' the web visitor with a page that asks them to submit a CAPTCHA successfully to continue their action. If the challenge is failed, the action will be stopped. What this means is that Cloudflare's WAF will block any traffic identified as illegitimate before it reaches your origin web server. (https://support.cloudflare.com/hc/en-us/articles/200172016). */
-export interface ZonesWaf2 {
-  value: ZonesWafValue;
+export interface ZonesWaf {
+  /** ID of the zone setting. */
+  id: ZonesWafId;
+  /** Value of the zone setting. */
+  value: WafValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
-/** Value of the zone setting. */
-export type ZonesWebmcpEnabledValue = "off" | "on";
+/** ID of the zone setting. */
+export type WebmcpEnabledId = "webmcp_enabled";
 /** When enabled, Cloudflare injects the WebMCP bridge (bridge.js) into HTML responses for this zone, exposing DOM and Content Credentials tools to an in-browser AI agent via navigator.modelContext. No origin-side code changes are required. This setting is currently in beta and its behavior may change. */
-export interface ZonesWebmcpEnabled {
-  value: ZonesWebmcpEnabledValue;
+export interface WebmcpEnabled {
+  /** ID of the zone setting. */
+  id: WebmcpEnabledId;
+  /** Value of the zone setting. */
+  value: WebmcpEnabledValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
+/** ID of the zone setting. */
+export type WebmcpMcpUrlId = "webmcp_mcp_url";
 /** Optional per-zone path of the site's own MCP server, used by the WebMCP mcp-server-client tool pack to list and call the site's MCP tools from the browser. The path is resolved against the page's origin, so it applies to every hostname in the zone. Only takes effect when webmcp_enabled is on and the mcp-server-client pack is active. Leave empty to use /mcp. This setting is currently in beta and its behavior may change. */
-export type ZonesWebmcpMcpUrl = ZonesTransformationsAllowedOrigins;
+export interface WebmcpMcpUrl {
+  /** ID of the zone setting. */
+  id: WebmcpMcpUrlId;
+  /** Root-relative path (with optional query string) of this zone's MCP endpoint, for example "/api/mcp". Surfaced to the injected bridge as the data-mcp-url attribute. Absolute and protocol-relative URLs, fragments, and characters outside RFC 3986 paths and queries are rejected. An empty value clears the override so the bridge uses /mcp. */
+  value: string;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type WebmcpPacksId = "webmcp_packs";
 /** Optional per-zone override of which bundled WebMCP tool packs the injected bridge.js activates. Only takes effect when webmcp_enabled is on. Leave empty to use the bridge's default pack set. Unknown pack names are ignored by the bridge. This setting is currently in beta and its behavior may change. */
-export type ZonesWebmcpPacks = ZonesTransformationsAllowedOrigins;
-/** Value of the zone setting. */
-export type ZonesWebpValue = "off" | "on";
+export interface WebmcpPacks {
+  /** ID of the zone setting. */
+  id: WebmcpPacksId;
+  /** Comma-separated list of WebMCP tool-pack names to activate for this zone (for example, "c2pa,mcp-server-client"), surfaced to the injected bridge as the data-packs attribute. An empty value clears the override so the bridge uses its built-in default pack set. */
+  value: string;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+/** ID of the zone setting. */
+export type ZonesWebpId = "webp";
 /** When the client requesting the image supports the WebP image codec, and WebP offers a performance advantage over the original image format, Cloudflare will serve a WebP version of the original image. */
 export interface ZonesWebp {
-  value: ZonesWebpValue;
+  /** ID of the zone setting. */
+  id: ZonesWebpId;
+  /** Value of the zone setting. */
+  value: WebpValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
-/** Value of the zone setting. */
-export type ZonesAvifValue = "off" | "on";
+/** ID of the zone setting. */
+export type ZonesAvifId = "avif";
 /** When the client requesting the image supports the AVIF image codec, and AVIF offers a performance advantage over the original image format, Cloudflare will serve an AVIF version of the original image. */
 export interface ZonesAvif {
-  value: ZonesAvifValue;
+  /** ID of the zone setting. */
+  id: ZonesAvifId;
+  /** Value of the zone setting. */
+  value: AvifValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id: string;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
-/** Value of the zone setting. */
-export type ZonesWebsocketsValue = "off" | "on";
+/** ID of the zone setting. */
+export type ZonesWebsocketsId = "websockets";
 /** WebSockets are open connections sustained between the client and the origin server. Inside a WebSockets connection, the client and the origin can pass data back and forth without having to reestablish sessions. This makes exchanging data within a WebSockets connection fast. WebSockets are often used for real-time applications such as live chat and gaming. For more information refer to [Can I use Cloudflare with Websockets](https://support.cloudflare.com/hc/en-us/articles/200169466-Can-I-use-Cloudflare-with-WebSockets-). */
 export interface ZonesWebsockets {
-  value: ZonesWebsocketsValue;
+  /** ID of the zone setting. */
+  id: ZonesWebsocketsId;
+  /** Value of the zone setting. */
+  value: WebsocketsValue;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+export type BulkEditSettingsResponseResultItem =
+  | Zones0rtt
+  | AdvancedDdos
+  | CacheRulesAegis
+  | AlwaysOnline
+  | AlwaysUseHttps
+  | AutomaticHttpsRewrites
+  | ZonesBrotli
+  | BrowserCacheTtl
+  | BrowserCheck
+  | CacheLevel
+  | ChallengeTtl
+  | ZonesCiphers
+  | ContentConverter
+  | CnameFlattening
+  | DevelopmentMode
+  | EarlyHints
+  | EdgeCacheTtl
+  | EmailObfuscation
+  | H2Prioritization
+  | HotlinkProtection
+  | ZonesHttp2
+  | ZonesHttp3
+  | ImageResizing
+  | IpGeolocation
+  | ZonesIpv6
+  | MaxUpload
+  | MinTlsVersion
+  | ZonesMirage
+  | ZonesNel
+  | OpportunisticEncryption
+  | OpportunisticOnion
+  | OrangeToOrange
+  | OriginErrorPagePassThru
+  | CacheRulesOriginH2MaxStreams
+  | CacheRulesOriginMaxHttpVersion
+  | ZonesPolish
+  | PrefetchPreload
+  | PreRender
+  | PrivacyPass
+  | ProxyReadTimeout
+  | PseudoIpv4
+  | RedirectsForAiTraining
+  | ReplaceInsecureJs
+  | ResponseBuffering
+  | RocketLoader
+  | SchemasAutomaticPlatformOptimization
+  | SearchForAgents
+  | SecurityHeader
+  | SecurityLevel
+  | ServerSideExclude
+  | Sha1Support
+  | SortQueryStringForCache
+  | ZonesSsl
+  | SslRecommender
+  | Tls12Only
+  | Tls13
+  | TlsClientAuth
+  | ZonesTransformations
+  | TransformationsAllowedOrigins
+  | TrueClientIpHeader
+  | ZonesWaf
+  | WebmcpEnabled
+  | WebmcpMcpUrl
+  | WebmcpPacks
+  | ZonesWebp
+  | ZonesAvif
+  | ZonesWebsockets;
+export type BulkEditSettingsResponseResult = Array<BulkEditSettingsResponseResultItem>;
+export type BulkEditSettingsResponse = BulkEditSettingsResponseResult;
+export interface EnvironmentPosition {
+  after?: string | null | undefined;
+  before?: string | null | undefined;
+}
+export interface KaminoEnvironment {
+  expression: string;
+  httpApplicationId?: string | null | undefined;
+  lockedOnDeployment: boolean | null;
+  name: string;
+  position: EnvironmentPosition;
+  ref: string;
+  version: number | null;
+}
+export type CreateEnvironmentRequestEnvironments = Array<KaminoEnvironment>;
+export interface CreateEnvironmentRequest {
+  /** Identifier of the zone. */
+  zoneId: string;
+  environments: CreateEnvironmentRequestEnvironments;
+}
+export type CreateEnvironmentResponseEnvironments = Array<KaminoEnvironment>;
+export interface CreateEnvironmentResponse {
+  environments: CreateEnvironmentResponseEnvironments;
+}
+export interface CreateHoldRequest {
+  /** Zone ID */
+  zoneId: string;
+  /** If provided, the zone hold will extend to block any subdomain of the given zone, as well as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname 'example.com' and include_subdomains=true will block 'example.com', 'staging.example.com', 'api.staging.example.com', etc. */
+  includeSubdomains?: boolean | undefined;
+}
+export interface CreateHoldResponse {
+  hold?: boolean | null | undefined;
+  holdAfter?: string | null | undefined;
+  includeSubdomains?: unknown | null | undefined;
+}
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export interface CreateSubscriptionRequestApp {
+  /** app install id. */
+  installId?: string | undefined;
+}
+/** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
+export type ComponentValueKind = "enum" | "sum" | "usage";
+/** A component value for a subscription. */
+export interface ComponentValue {
+  /** The default amount assigned. */
+  default?: number | null | undefined;
+  /** A human-readable version of the component name. */
+  displayName?: string | null | undefined;
+  /** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. */
+  kind?: ComponentValueKind | (string & {}) | null | undefined;
+  /** The name of the component value. */
+  name?: string | null | undefined;
+  /** The unit price for the component value. */
+  price?: number | null | undefined;
+  /** The amount of the component value assigned. */
+  value?: number | null | undefined;
+}
+/** Configurable component values for the subscription. */
+export type ComponentValues = Array<ComponentValue>;
+/** How often the subscription is renewed automatically. */
+export type BillSubsFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+/** The list of sets this rate plan applies to. Returns array of strings. */
+export type RatePlanSets = Array<string>;
+/** The rate plan applied to the subscription. */
+export interface RatePlan {
+  /** The currency applied to the rate plan subscription. */
+  currency?: string | null | undefined;
+  /** Whether this rate plan is managed externally from Cloudflare. */
+  externallyManaged?: boolean | null | undefined;
+  /** The ID of the rate plan. */
+  id?: string | null | undefined;
+  /** Whether a rate plan is enterprise-based (or newly adopted term contract). */
+  isContract?: boolean | null | undefined;
+  /** The full name of the rate plan. */
+  publicName?: string | null | undefined;
+  /** The scope that this rate plan applies to. */
+  scope?: string | null | undefined;
+  /** The list of sets this rate plan applies to. Returns array of strings. */
+  sets?: RatePlanSets | null | undefined;
+}
+/** A simple zone object. May have null properties if not a zone subscription. */
+export interface BillSubsZoneInput {}
+export interface CreateSubscriptionRequest {
+  /** Identifier */
+  zoneId: string;
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: CreateSubscriptionRequestApp | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | (string & {}) | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZoneInput | undefined;
+}
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export interface CreateSubscriptionResponseApp {
+  /** app install id. */
+  installId?: string | null | undefined;
+}
+/** The state that the subscription is in. */
+export type BillSubsState =
+  | "Trial"
+  | "Provisioned"
+  | "Paid"
+  | "AwaitingPayment"
+  | "Cancelled"
+  | "Failed"
+  | "Expired";
+/** A simple zone object. May have null properties if not a zone subscription. */
+export interface BillSubsZone {
+  /** Identifier */
+  id?: string | null | undefined;
+  /** The domain name */
+  name?: string | null | undefined;
+}
+export interface CreateSubscriptionResponse {
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: CreateSubscriptionResponseApp | null | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | null | undefined;
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: BillSubsState | null | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZone | null | undefined;
+}
+export interface CreateZoneRequestAccount {
+  /** Identifier */
+  id?: string | undefined;
+}
+/** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. */
+export type ZonesType = "full" | "partial" | "secondary" | "internal";
+export interface CreateZoneRequest {
+  account: CreateZoneRequestAccount;
+  /** The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters. */
+  name: string;
+  /** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. */
+  type?: ZonesType | (string & {}) | undefined;
+}
+/** The account the zone belongs to. */
+export interface CreateZoneResponseAccount {
+  /** Identifier */
+  id?: string | null | undefined;
+  /** The name of the account. */
+  name?: string | null | undefined;
+}
+/** Metadata about the zone. */
+export interface CreateZoneResponseMeta {
+  /** The zone is only configured for CDN. */
+  cdnOnly?: boolean | null | undefined;
+  /** Number of Custom Certificates the zone can have. */
+  customCertificateQuota?: number | null | undefined;
+  /** The zone is only configured for DNS. */
+  dnsOnly?: boolean | null | undefined;
+  /** The zone is setup with Foundation DNS. */
+  foundationDns?: boolean | null | undefined;
+  /** Number of Page Rules a zone can have. */
+  pageRuleQuota?: number | null | undefined;
+  /** The zone has been flagged for phishing. */
+  phishingDetected?: boolean | null | undefined;
+  step?: number | null | undefined;
+}
+/** The name servers Cloudflare assigns to a zone. */
+export type CreateZoneResponseNameServers = Array<string>;
+/** Original name servers before moving to Cloudflare. */
+export type CreateZoneResponseOriginalNameServers = Array<string>;
+/** The owner of the zone. */
+export interface CreateZoneResponseOwner {
+  /** Identifier */
+  id?: string | null | undefined;
+  /** Name of the owner. */
+  name?: string | null | undefined;
+  /** The type of owner. */
+  type?: string | null | undefined;
+}
+/** Legacy permissions based on legacy user membership information. */
+export type CreateZoneResponsePermissions = Array<string>;
+/** A Zones subscription information. */
+export interface CreateZoneResponsePlan {
+  /** States if the subscription can be activated. */
+  canSubscribe?: boolean | null | undefined;
+  /** The denomination of the customer. */
+  currency?: string | null | undefined;
+  /** If this Zone is managed by another company. */
+  externallyManaged?: boolean | null | undefined;
+  /** How often the customer is billed. */
+  frequency?: string | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  /** States if the subscription active. */
+  isSubscribed?: boolean | null | undefined;
+  /** If the legacy discount applies to this Zone. */
+  legacyDiscount?: boolean | null | undefined;
+  /** The legacy name of the plan. */
+  legacyId?: string | null | undefined;
+  /** Name of the owner. */
+  name?: string | null | undefined;
+  /** How much the customer is paying. */
+  price?: number | null | undefined;
+}
+/** The zone status on Cloudflare. */
+export type CreateZoneResponseStatus = "initializing" | "pending" | "active" | "moved";
+/** The root organizational unit that this zone belongs to (such as a tenant or organization). */
+export interface CreateZoneResponseTenant {
+  /** Identifier */
+  id?: string | null | undefined;
+  /** The name of the Tenant account. */
+  name?: string | null | undefined;
+}
+/** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
+export interface CreateZoneResponseTenantUnit {
+  /** Identifier */
+  id?: string | null | undefined;
+}
+/** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
+export type CreateZoneResponseVanityNameServers = Array<string>;
+export interface CreateZoneResponse {
+  /** The account the zone belongs to. */
+  account: CreateZoneResponseAccount;
+  /** The last time proof of ownership was detected and the zone was made active. */
+  activatedOn: string | null;
+  /** Allows the customer to use a custom apex. *Tenants Only Configuration*. */
+  cnameSuffix?: string | null | undefined;
+  /** When the zone was created. */
+  createdOn: string;
+  /** The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is 0. */
+  developmentMode: number;
+  /** Identifier */
   id: string;
+  /** Metadata about the zone. */
+  meta: CreateZoneResponseMeta;
+  /** When the zone was last modified. */
+  modifiedOn: string;
+  /** The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters. */
+  name: string;
+  /** The name servers Cloudflare assigns to a zone. */
+  nameServers: CreateZoneResponseNameServers;
+  /** DNS host at the time of switching to Cloudflare. */
+  originalDnshost: string | null;
+  /** Original name servers before moving to Cloudflare. */
+  originalNameServers: CreateZoneResponseOriginalNameServers | null;
+  /** Registrar for the domain at the time of switching to Cloudflare. */
+  originalRegistrar: string | null;
+  /** The owner of the zone. */
+  owner: CreateZoneResponseOwner;
+  /** Indicates whether the zone is only using Cloudflare DNS services. A true value means the zone will not receive security or performance benefits. */
+  paused?: boolean | null | undefined;
+  /** Legacy permissions based on legacy user membership information. */
+  permissions?: CreateZoneResponsePermissions | null | undefined;
+  /** A Zones subscription information. */
+  plan: CreateZoneResponsePlan;
+  /** The zone status on Cloudflare. */
+  status?: CreateZoneResponseStatus | null | undefined;
+  /** The root organizational unit that this zone belongs to (such as a tenant or organization). */
+  tenant?: CreateZoneResponseTenant | null | undefined;
+  /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
+  tenantUnit?: CreateZoneResponseTenantUnit | null | undefined;
+  /** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. */
+  type?: ZonesType | null | undefined;
+  /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
+  vanityNameServers?: CreateZoneResponseVanityNameServers | null | undefined;
+  /** Verification key for partial zone setup. */
+  verificationKey?: string | null | undefined;
+}
+export interface DeleteAegisRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type DeleteAegisResponseId = "aegis";
+/** Value of the zone setting. */
+export type AegisValue = CacheRulesAegisValue;
+export interface DeleteAegisResponse {
+  /** ID of the zone setting. */
+  id: DeleteAegisResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the zone setting. */
+  value?: CacheRulesAegisValue | null | undefined;
+}
+export interface DeleteEnvironmentRequest {
+  /** Identifier of the zone. */
+  zoneId: string;
+  /** Reference identifier for the environment. */
+  environmentId: string;
+}
+export type DeleteEnvironmentResponseEnvironments = Array<KaminoEnvironment>;
+export interface DeleteEnvironmentResponse {
+  environments: DeleteEnvironmentResponseEnvironments;
+}
+export interface DeleteHoldRequest {
+  /** Zone ID */
+  zoneId: string;
+  /** If `hold_after` is provided, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. Otherwise, the hold will be disabled indefinitely. `hold_after` cannot be provided for CDN-only zones. */
+  holdAfter?: string | undefined;
+}
+export interface DeleteHoldResponse {
+  hold?: boolean | null | undefined;
+  holdAfter?: string | null | undefined;
+  includeSubdomains?: unknown | null | undefined;
+}
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+export type DeleteHostnameSettingsTlsRequestSettingId = "ciphers" | "min_tls_version" | "http2";
+export interface DeleteHostnameSettingsTlsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+  settingId: DeleteHostnameSettingsTlsRequestSettingId | (string & {});
+  /** The hostname for which the tls settings are set. */
+  hostname: string;
+}
+/** Used when `setting_id` is `ciphers`. An array of allowed cipher suite strings. */
+export type TlsCertificatesAndHostnamesValueList = Array<string>;
+/** Used when `setting_id` is `min_tls_version`. The minimum TLS version. */
+export type TlsCertificatesAndHostnamesValueEnum = "1.0" | "1.1" | "1.2" | "1.3";
+/** Used when `setting_id` is `http2`. Whether HTTP/2 is enabled. */
+export type TlsCertificatesAndHostnamesValueEnum2 = "on" | "off";
+/** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
+export type TlsCertificatesAndHostnamesValue =
+  | TlsCertificatesAndHostnamesValueList
+  | TlsCertificatesAndHostnamesValueEnum
+  | (string & {})
+  | TlsCertificatesAndHostnamesValueEnum2
+  | (string & {});
+export interface DeleteHostnameSettingsTlsResponse {
+  /** This is the time the tls setting was originally created for this hostname. */
+  createdAt?: string | null | undefined;
+  /** The hostname for which the tls settings are set. */
+  hostname?: string | null | undefined;
+  /** Deployment status for the given tls setting. */
+  status?: string | null | undefined;
+  /** This is the time the tls setting was updated. */
+  updatedAt?: string | null | undefined;
+  /** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
+}
+export interface DeleteOriginTlsComplianceModeRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type DeleteOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export interface DeleteOriginTlsComplianceModeResponse {
+  /** ID of the zone setting. */
+  id: DeleteOriginTlsComplianceModeResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+}
+export interface DeleteSubscriptionRequest {
+  /** Identifier */
+  zoneId: string;
+}
+export interface DeleteSubscriptionResponse {
+  /** Subscription identifier tag. */
+  subscriptionId?: string | null | undefined;
+}
+export interface DeleteSubscriptionBulkRequest {
+  /** Identifier */
+  zoneId: string;
+}
+export interface DeleteSubscriptionBulkResponse {
+  /** Subscription identifier tag. */
+  subscriptionId?: string | null | undefined;
+}
+export interface DeleteZoneRequest {
+  /** Identifier */
+  zoneId: string;
+}
+export interface DeleteZoneResponse {
+  /** Identifier */
+  id: string;
+}
+export interface EditAegisRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Value of the zone setting. */
+  value: CacheRulesAegisValue;
+}
+/** ID of the zone setting. */
+export type EditAegisResponseId = "aegis";
+export interface EditAegisResponse {
+  /** ID of the zone setting. */
+  id: EditAegisResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the zone setting. */
+  value?: CacheRulesAegisValue | null | undefined;
+}
+/** Disable Automatic Platform Optimization. On a zone with no APO configuration this is a no-op. */
+export type AutomaticPlatformOptimizationPatchValueOff = "off";
+/** List of hostnames where APO is active. */
+export type AutomaticPlatformOptimizationPatchValueHostnames = Array<string>;
+export interface AutomaticPlatformOptimizationPatchValueCacheByDeviceType {
+  /** Whether to cache by device type. */
+  cacheByDeviceType?: boolean | undefined;
+  /** Whether the zone is proxied through Cloudflare. */
+  cf?: boolean | undefined;
+  /** Whether APO is enabled. */
+  enabled?: boolean | undefined;
+  /** List of hostnames where APO is active. */
+  hostnames?: AutomaticPlatformOptimizationPatchValueHostnames | undefined;
+  /** Whether to recheck WordPress and plugin detection. When an APO configuration already exists, an omitted `recheck` is false, not its stored value. */
+  recheck?: boolean | undefined;
+  /** Whether the site is a WordPress site. */
+  wordpress?: boolean | undefined;
+  /** Whether the Cloudflare WordPress plugin is installed. */
+  wpPlugin?: boolean | undefined;
+}
+/** Configuration for Automatic Platform Optimization (APO) for WordPress. Set to "off" to disable, or provide an object to configure APO settings. When an APO configuration already exists, fields omitted from the object keep their current value, and "off" disables APO without erasing the detected zone/site/plugin facts. On the first write for a zone (no existing configuration) an object must include `enabled`, `cf`, `wordpress` and `wp_plugin`; otherwise the request fails with error 1023 and no configuration is created. Setting "off" when no configuration exists is a no-op. */
+export type AutomaticPlatformOptimizationPatchValue =
+  | AutomaticPlatformOptimizationPatchValueOff
+  | (string & {})
+  | AutomaticPlatformOptimizationPatchValueCacheByDeviceType;
+export interface EditAutomaticPlatformOptimizationRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Configuration for Automatic Platform Optimization (APO) for WordPress. Set to "off" to disable, or provide an object to configure APO settings. When an APO configuration already exists, fields omitted from the object keep their current value, and "off" disables APO without erasing the detected zone/site/plugin facts. On the first write for a zone (no existing configuration) an object must include `enabled`, `cf`, `wordpress` and `wp_plugin`; otherwise the request fails with error 1023 and no configuration is created. Setting "off" when no configuration exists is a no-op. */
+  value: AutomaticPlatformOptimizationPatchValue;
+}
+/** ID of the zone setting. */
+export type EditAutomaticPlatformOptimizationResponseId = "automatic_platform_optimization";
+/** Current value of the zone setting. */
+export type EditAutomaticPlatformOptimizationResponseValue = "on" | "off";
+export interface EditAutomaticPlatformOptimizationResponse {
+  /** ID of the zone setting. */
+  id?: EditAutomaticPlatformOptimizationResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditAutomaticPlatformOptimizationResponseValue | null | undefined;
+}
+/** Controls Binary AST behavior: - "off": Feature disabled. - "on": Binary AST enabled. - "latest": Binary AST enabled using the latest version. */
+export type BinaryAstValue = "off" | "on" | "latest";
+export interface EditBinaryAstRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Controls Binary AST behavior: - "off": Feature disabled. - "on": Binary AST enabled. - "latest": Binary AST enabled using the latest version. */
+  value: BinaryAstValue | (string & {});
+}
+/** ID of the zone setting. */
+export type EditBinaryAstResponseId = "binary_ast";
+/** Current value of the zone setting. */
+export type EditBinaryAstResponseValue = "on" | "off";
+export interface EditBinaryAstResponse {
+  /** ID of the zone setting. */
+  id?: EditBinaryAstResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditBinaryAstResponseValue | null | undefined;
+}
+export type EditEnvironmentRequestEnvironments = Array<KaminoEnvironment>;
+export interface EditEnvironmentRequest {
+  /** Identifier of the zone. */
+  zoneId: string;
+  environments: EditEnvironmentRequestEnvironments;
+}
+export type EditEnvironmentResponseEnvironments = Array<KaminoEnvironment>;
+export interface EditEnvironmentResponse {
+  environments: EditEnvironmentResponseEnvironments;
+}
+/** Whether the feature is enabled or disabled. */
+export type CloudflareFontsValue = "on" | "off";
+export interface EditFontRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Whether the feature is enabled or disabled. */
+  value: CloudflareFontsValue | (string & {});
+}
+/** ID of the zone setting. */
+export type EditFontResponseId = "fonts";
+/** Current value of the zone setting. */
+export type EditFontResponseValue = "on" | "off";
+export interface EditFontResponse {
+  /** ID of the zone setting. */
+  id?: EditFontResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditFontResponseValue | null | undefined;
+}
+/** Controls HTTP/2 Prioritization behavior: - "off": Use browser default prioritization. - "on": Use Cloudflare's optimized prioritization. - "custom": Use custom prioritization rules. */
+export type SpeedH2PrioritizationValue = "off" | "on" | "custom";
+export interface EditH2PrioritizationRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Controls HTTP/2 Prioritization behavior: - "off": Use browser default prioritization. - "on": Use Cloudflare's optimized prioritization. - "custom": Use custom prioritization rules. */
+  value: SpeedH2PrioritizationValue | (string & {});
+}
+/** ID of the zone setting. */
+export type EditH2PrioritizationResponseId = "h2_prioritization";
+/** Current value of the zone setting. */
+export type EditH2PrioritizationResponseValue = "on" | "off";
+export interface EditH2PrioritizationResponse {
+  /** ID of the zone setting. */
+  id?: EditH2PrioritizationResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditH2PrioritizationResponseValue | null | undefined;
+}
+export interface EditHoldRequest {
+  /** Zone ID */
+  zoneId: string;
+  /** If `hold_after` is provided and future-dated, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. A past-dated `hold_after` value will have no effect on an existing, enabled hold. Providing an empty string will set its value to the current time. Providing `null` will disable the hold indefinitely. */
+  holdAfter?: string | null | undefined;
+  /** If `true`, the zone hold will extend to block any subdomain of the given zone, as well as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname 'example.com' and include_subdomains=true will block 'example.com', 'staging.example.com', 'api.staging.example.com', etc. */
+  includeSubdomains?: boolean | undefined;
+}
+export interface EditHoldResponse {
+  hold?: boolean | null | undefined;
+  holdAfter?: string | null | undefined;
+  includeSubdomains?: unknown | null | undefined;
+}
+/** Controls Image Resizing behavior: - "off": Feature disabled. - "on": Resizing is enabled for same-zone images only. - "open": Resizing is enabled for images from any origin. - "latest": Resizing is enabled for same-zone images using the latest version. */
+export type SpeedImageResizingValue = "off" | "on" | "open" | "latest";
+export interface EditImageResizingRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Controls Image Resizing behavior: - "off": Feature disabled. - "on": Resizing is enabled for same-zone images only. - "open": Resizing is enabled for images from any origin. - "latest": Resizing is enabled for same-zone images using the latest version. */
+  value: SpeedImageResizingValue | (string & {});
+}
+/** ID of the zone setting. */
+export type EditImageResizingResponseId = "image_resizing";
+/** Current value of the zone setting. */
+export type EditImageResizingResponseValue = "on" | "off";
+export interface EditImageResizingResponse {
+  /** ID of the zone setting. */
+  id?: EditImageResizingResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditImageResizingResponseValue | null | undefined;
+}
+/** The NEL configuration value. */
+export interface NelConfigNelValue {
+  /** Whether Network Error Logging is enabled for the zone. When enabled, browsers report network errors to Cloudflare's NEL endpoint. */
+  enabled: boolean;
+}
+export interface EditNelSettingRequest {
+  /** Identifier of the zone. */
+  zoneId: string;
+  /** The NEL configuration value. */
+  value: NelConfigNelValue;
+}
+/** Zone setting identifier. */
+export type EditNelSettingResponseId = "nel";
+export interface EditNelSettingResponse {
+  /** Whether the setting is editable. This is false when the zone's plan does not include NEL or the NEL product feature is not enabled. */
+  editable: boolean;
+  /** Zone setting identifier. */
+  id: EditNelSettingResponseId;
+  /** When the setting was last modified. A zero value (0001-01-01T00:00:00Z) indicates the setting has never been explicitly set and is using the default value. */
+  modifiedOn: string;
+  /** The NEL configuration value. */
+  value: NelConfigNelValue;
+}
+export interface EditOriginH2MaxStreamRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Value of the Origin H2 Max Streams Setting. */
+  value: number;
+}
+/** Value of the zone setting. */
+export type EditOriginH2MaxStreamResponseId = "origin_h2_max_streams";
+export interface EditOriginH2MaxStreamResponse {
+  /** Value of the zone setting. */
+  id: EditOriginH2MaxStreamResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the Origin H2 Max Streams Setting. */
+  value?: number | null | undefined;
+}
+/** Value of the Origin Max HTTP Version Setting. */
+export type OriginMaxHttpVersionValue = "2" | "1";
+export interface EditOriginMaxHttpVersionRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Value of the Origin Max HTTP Version Setting. */
+  value: OriginMaxHttpVersionValue | (string & {});
+}
+/** Value of the zone setting. */
+export type EditOriginMaxHttpVersionResponseId = "origin_max_http_version";
+export interface EditOriginMaxHttpVersionResponse {
+  /** Value of the zone setting. */
+  id: EditOriginMaxHttpVersionResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the Origin Max HTTP Version Setting. */
+  value?: OriginMaxHttpVersionValue | null | undefined;
+}
+/** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+export type OriginTlsComplianceModesValue = Array<string>;
+export interface EditOriginTlsComplianceModeRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: OriginTlsComplianceModesValue;
+}
+/** ID of the zone setting. */
+export type EditOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export interface EditOriginTlsComplianceModeResponse {
+  /** ID of the zone setting. */
+  id: EditOriginTlsComplianceModeResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: OriginTlsComplianceModesValue;
+}
+export interface EditRumRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Value can either be On or Off. */
+  value?: string | undefined;
+}
+export interface EditRumResponse {
+  editable?: boolean | null | undefined;
+  id?: string | null | undefined;
+  /** Current state of RUM. Returns On, Off, or Manual. */
+  value?: string | null | undefined;
+}
+/** Value of the zone setting. */
+export type ChinaNetworkEnabledValueInput = "on" | "off";
+export type SettingValueInput =
+  | Zones0rttValue
+  | (string & {})
+  | AdvancedDdosValue
+  | (string & {})
+  | CacheRulesAegisValue
+  | AlwaysOnlineValue
+  | (string & {})
+  | AlwaysUseHttpsValue
+  | (string & {})
+  | AutomaticHttpsRewritesValue
+  | (string & {})
+  | BrotliValue
+  | (string & {})
+  | number
+  | BrowserCheckValue
+  | (string & {})
+  | CacheLevelValue
+  | (string & {})
+  | ChallengeTtlValue
+  | (number & {})
+  | ChinaNetworkEnabledValueInput
+  | (string & {})
+  | ContentConverterValue
+  | (string & {})
+  | CiphersValue
+  | CnameFlatteningValue
+  | (string & {})
+  | DevelopmentModeValue
+  | (string & {})
+  | EarlyHintsValue
+  | (string & {})
+  | EdgeCacheTtlValue
+  | (number & {})
+  | EmailObfuscationValue
+  | (string & {})
+  | H2PrioritizationValue
+  | (string & {})
+  | HotlinkProtectionValue
+  | (string & {})
+  | Http2Value
+  | (string & {})
+  | Http3Value
+  | (string & {})
+  | ImageResizingValue
+  | (string & {})
+  | IpGeolocationValue
+  | (string & {})
+  | Ipv6Value
+  | (string & {})
+  | MaxUploadValue
+  | (number & {})
+  | MinTlsVersionValue
+  | (string & {})
+  | MirageValue
+  | (string & {})
+  | NelValue
+  | OpportunisticEncryptionValue
+  | (string & {})
+  | OpportunisticOnionValue
+  | (string & {})
+  | OrangeToOrangeValue
+  | (string & {})
+  | OriginErrorPagePassThruValue
+  | (string & {})
+  | CacheRulesOriginMaxHttpVersionValue
+  | (string & {})
+  | PolishValue
+  | (string & {})
+  | PrefetchPreloadValue
+  | (string & {})
+  | PreRenderValue
+  | (string & {})
+  | PrivacyPassValue
+  | (string & {})
+  | number
+  | PseudoIpv4Value
+  | (string & {})
+  | RedirectsForAiTrainingValue
+  | (string & {})
+  | ReplaceInsecureJsValue
+  | (string & {})
+  | ResponseBufferingValue
+  | (string & {})
+  | RocketLoaderValue
+  | (string & {})
+  | AutomaticPlatformOptimization
+  | SearchForAgentsValue
+  | (string & {})
+  | SecurityHeaderValue
+  | SecurityLevelValue
+  | (string & {})
+  | ServerSideExcludeValue
+  | (string & {})
+  | Sha1SupportValue
+  | (string & {})
+  | SortQueryStringForCacheValue
+  | (string & {})
+  | SslValue
+  | (string & {})
+  | Tls12OnlyValue
+  | (string & {})
+  | Tls13Value
+  | (string & {})
+  | TlsClientAuthValue
+  | (string & {})
+  | TrueClientIpHeaderValue
+  | (string & {})
+  | WafValue
+  | (string & {})
+  | WebmcpEnabledValue
+  | (string & {})
+  | string
+  | WebpValue
+  | (string & {})
+  | AvifValue
+  | (string & {})
+  | WebsocketsValue
+  | (string & {});
+export interface EditSettingsRequest {
+  /** Identifier */
+  zoneId: string;
+  /** Setting name */
+  settingId: string;
+  /** ssl-recommender enrollment setting. */
+  enabled?: boolean | undefined;
+  value?: SettingValueInput | undefined;
+}
+/** ID of the zone setting. */
+export type ChinaNetworkEnabledId = "china_network_enabled";
+/** Value of the zone setting. */
+export type ChinaNetworkEnabledValue = "on" | "off";
+/** Determines whether or not the china network is enabled. */
+export interface ChinaNetworkEnabled {
+  /** ID of the zone setting. */
+  id: ChinaNetworkEnabledId;
+  /** Value of the zone setting. */
+  value: ChinaNetworkEnabledValue;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
 }
 export type ZonesSetting =
   | Zones0rtt
-  | ZonesAdvancedDdos
-  | ZonesCacheRulesAegis
-  | ZonesAlwaysOnline
-  | ZonesAlwaysUseHttps2
-  | ZonesAutomaticHttpsRewrites2
+  | AdvancedDdos
+  | CacheRulesAegis
+  | AlwaysOnline
+  | AlwaysUseHttps
+  | AutomaticHttpsRewrites
   | ZonesBrotli
-  | ZonesBrowserCacheTtl2
-  | ZonesBrowserCheck2
-  | ZonesCacheLevel2
-  | ZonesChallengeTtl
-  | ZonesChinaNetworkEnabled
-  | ZonesContentConverter
+  | BrowserCacheTtl
+  | BrowserCheck
+  | CacheLevel
+  | ChallengeTtl
+  | ChinaNetworkEnabled
+  | ContentConverter
   | ZonesCiphers
-  | ZonesCnameFlattening
-  | ZonesDevelopmentMode
-  | ZonesEarlyHints
-  | ZonesEdgeCacheTtl2
-  | ZonesEmailObfuscation2
-  | ZonesH2Prioritization
-  | ZonesHotlinkProtection
+  | CnameFlattening
+  | DevelopmentMode
+  | EarlyHints
+  | EdgeCacheTtl
+  | EmailObfuscation
+  | H2Prioritization
+  | HotlinkProtection
   | ZonesHttp2
   | ZonesHttp3
-  | ZonesImageResizing
-  | ZonesIpGeolocation2
+  | ImageResizing
+  | IpGeolocation
   | ZonesIpv6
-  | ZonesMaxUpload
-  | ZonesMinTlsVersion
-  | ZonesMirage2
+  | MaxUpload
+  | MinTlsVersion
+  | ZonesMirage
   | ZonesNel
-  | ZonesOpportunisticEncryption2
-  | ZonesOpportunisticOnion
-  | ZonesOrangeToOrange
-  | ZonesOriginErrorPagePassThru2
-  | ZonesCacheRulesOriginH2MaxStreams
-  | ZonesCacheRulesOriginMaxHttpVersion
-  | ZonesPolish2
-  | ZonesPrefetchPreload
-  | ZonesPreRender
-  | ZonesPrivacyPass
-  | ZonesBrowserCacheTtl2
-  | ZonesPseudoIpv4
-  | ZonesRedirectsForAiTraining
-  | ZonesReplaceInsecureJs
-  | ZonesResponseBuffering2
-  | ZonesRocketLoader2
-  | ZonesSchemasAutomaticPlatformOptimization
-  | ZonesSearchForAgents
-  | ZonesSecurityHeader
-  | ZonesSecurityLevel2
-  | ZonesServerSideExclude
-  | ZonesSha1Support
-  | ZonesSortQueryStringForCache2
-  | ZonesSsl2
-  | ZonesSslRecommender
-  | ZonesTls12Only
-  | ZonesTls13
-  | ZonesTlsClientAuth
-  | ZonesImageResizing
-  | ZonesTransformationsAllowedOrigins
-  | ZonesTrueClientIpHeader2
-  | ZonesWaf2
-  | ZonesWebmcpEnabled
-  | ZonesTransformationsAllowedOrigins
-  | ZonesTransformationsAllowedOrigins
+  | OpportunisticEncryption
+  | OpportunisticOnion
+  | OrangeToOrange
+  | OriginErrorPagePassThru
+  | CacheRulesOriginH2MaxStreams
+  | CacheRulesOriginMaxHttpVersion
+  | ZonesPolish
+  | PrefetchPreload
+  | PreRender
+  | PrivacyPass
+  | ProxyReadTimeout
+  | PseudoIpv4
+  | RedirectsForAiTraining
+  | ReplaceInsecureJs
+  | ResponseBuffering
+  | RocketLoader
+  | SchemasAutomaticPlatformOptimization
+  | SearchForAgents
+  | SecurityHeader
+  | SecurityLevel
+  | ServerSideExclude
+  | Sha1Support
+  | SortQueryStringForCache
+  | ZonesSsl
+  | SslRecommender
+  | Tls12Only
+  | Tls13
+  | TlsClientAuth
+  | ZonesTransformations
+  | TransformationsAllowedOrigins
+  | TrueClientIpHeader
+  | ZonesWaf
+  | WebmcpEnabled
+  | WebmcpMcpUrl
+  | WebmcpPacks
   | ZonesWebp
   | ZonesAvif
   | ZonesWebsockets;
-export type GetSettingResponse = ZonesSetting;
+export type EditSettingsResponse = ZonesSetting;
+/** Whether the feature is enabled or disabled. */
+export type EditSpeedBrainRequestValue = "on" | "off";
+export interface EditSpeedBrainRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Whether the feature is enabled or disabled. */
+  value: EditSpeedBrainRequestValue | (string & {});
+}
+/** Current value of the zone setting. */
+export type EditSpeedBrainResponseValue = "on" | "off";
+export interface EditSpeedBrainResponse {
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** Identifier of the zone setting. */
+  id?: string | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditSpeedBrainResponseValue | null | undefined;
+}
+export interface EditTransformationsAllowedOriginRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Comma-separated list of allowed origin domains for image and video transformations. Use "*" to allow all origins (default). */
+  value: string;
+}
+/** ID of the zone setting. */
+export type EditTransformationsAllowedOriginResponseId = "image_resizing_allowed_origins";
+/** Current value of the zone setting. */
+export type EditTransformationsAllowedOriginResponseValue = "on" | "off";
+export interface EditTransformationsAllowedOriginResponse {
+  /** ID of the zone setting. */
+  id?: EditTransformationsAllowedOriginResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditTransformationsAllowedOriginResponseValue | null | undefined;
+}
+/** Whether C2PA signing is enabled for image transformations. */
+export type TransformationsC2paValue = "off" | "on";
+export interface EditTransformationsC2paRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Whether C2PA signing is enabled for image transformations. */
+  value: TransformationsC2paValue | (string & {});
+}
+/** ID of the zone setting. */
+export type EditTransformationsC2paResponseId = "image_resizing_c2pa";
+/** Current value of the zone setting. */
+export type EditTransformationsC2paResponseValue = "on" | "off";
+export interface EditTransformationsC2paResponse {
+  /** ID of the zone setting. */
+  id?: EditTransformationsC2paResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: EditTransformationsC2paResponseValue | null | undefined;
+}
+/** Whether C2PA signing is enabled for image transformations. */
+export type TransformationsConfigValueC2pa = "off" | "on";
+/** Controls Image Transformations behavior: - "off": Feature disabled. - "on": Transformations enabled for same-zone images only. - "open": Transformations enabled for images from any origin. - "latest": Transformations enabled using the latest version. */
+export type TransformationsConfigValueTransformations = "off" | "on" | "open" | "latest";
+/** Combined configuration value for Transformations. All fields are optional on PATCH; omitted fields are left unchanged. */
+export interface TransformationsConfigValue {
+  /** Comma-separated list of allowed origin domains for image and video transformations. Use "*" to allow all origins (default). */
+  allowedOrigins?: string | null | undefined;
+  /** Whether C2PA signing is enabled for image transformations. */
+  c2pa?: TransformationsConfigValueC2pa | (string & {}) | null | undefined;
+  /** Controls Image Transformations behavior: - "off": Feature disabled. - "on": Transformations enabled for same-zone images only. - "open": Transformations enabled for images from any origin. - "latest": Transformations enabled using the latest version. */
+  transformations?: TransformationsConfigValueTransformations | (string & {}) | null | undefined;
+}
+export interface EditTransformationsConfigRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Combined configuration value for Transformations. All fields are optional on PATCH; omitted fields are left unchanged. */
+  value: TransformationsConfigValue;
+}
+/** ID of the zone setting. */
+export type EditTransformationsConfigResponseId = "transformations_config";
+export interface EditTransformationsConfigResponse {
+  /** ID of the zone setting. */
+  id?: EditTransformationsConfigResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Combined configuration value for Transformations. All fields are optional on PATCH; omitted fields are left unchanged. */
+  value?: TransformationsConfigValue | null | undefined;
+}
+/** (Deprecated) Please use the `/zones/{zone_id}/subscription` API to update a zone's plan. Changing this value will create/cancel associated subscriptions. To view available plans for this zone, see Zone Plans. */
+export type EditZoneRequestPlan = CreateZoneRequestAccount;
+/** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. This parameter is only available to Enterprise customers or if it has been explicitly enabled on a zone. */
+export type EditZoneRequestType = "full" | "partial" | "secondary" | "internal";
+/** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
+export type VanityNameServers = Array<string>;
+export interface EditZoneRequest {
+  /** Identifier */
+  zoneId: string;
+  /** Indicates whether the zone is only using Cloudflare DNS services. A true value means the zone will not receive security or performance benefits. */
+  paused?: boolean | undefined;
+  /** (Deprecated) Please use the `/zones/{zone_id}/subscription` API to update a zone's plan. Changing this value will create/cancel associated subscriptions. To view available plans for this zone, see Zone Plans. */
+  plan?: CreateZoneRequestAccount | undefined;
+  /** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. This parameter is only available to Enterprise customers or if it has been explicitly enabled on a zone. */
+  type?: EditZoneRequestType | (string & {}) | undefined;
+  /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
+  vanityNameServers?: VanityNameServers | undefined;
+}
+/** The account the zone belongs to. */
+export type EditZoneResponseAccount = CreateZoneResponseAccount;
+/** Metadata about the zone. */
+export type EditZoneResponseMeta = CreateZoneResponseMeta;
+/** The name servers Cloudflare assigns to a zone. */
+export type EditZoneResponseNameServers = Array<string>;
+/** Original name servers before moving to Cloudflare. */
+export type EditZoneResponseOriginalNameServers = Array<string>;
+/** The owner of the zone. */
+export type EditZoneResponseOwner = CreateZoneResponseOwner;
+/** Legacy permissions based on legacy user membership information. */
+export type EditZoneResponsePermissions = Array<string>;
+/** A Zones subscription information. */
+export type EditZoneResponsePlan = CreateZoneResponsePlan;
+/** The zone status on Cloudflare. */
+export type EditZoneResponseStatus = "initializing" | "pending" | "active" | "moved";
+/** The root organizational unit that this zone belongs to (such as a tenant or organization). */
+export type EditZoneResponseTenant = CreateZoneResponseTenant;
+/** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
+export type EditZoneResponseTenantUnit = CreateZoneResponseTenantUnit;
+/** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
+export type EditZoneResponseVanityNameServers = Array<string>;
+export interface EditZoneResponse {
+  /** The account the zone belongs to. */
+  account: CreateZoneResponseAccount;
+  /** The last time proof of ownership was detected and the zone was made active. */
+  activatedOn: string | null;
+  /** Allows the customer to use a custom apex. *Tenants Only Configuration*. */
+  cnameSuffix?: string | null | undefined;
+  /** When the zone was created. */
+  createdOn: string;
+  /** The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is 0. */
+  developmentMode: number;
+  /** Identifier */
+  id: string;
+  /** Metadata about the zone. */
+  meta: CreateZoneResponseMeta;
+  /** When the zone was last modified. */
+  modifiedOn: string;
+  /** The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters. */
+  name: string;
+  /** The name servers Cloudflare assigns to a zone. */
+  nameServers: EditZoneResponseNameServers;
+  /** DNS host at the time of switching to Cloudflare. */
+  originalDnshost: string | null;
+  /** Original name servers before moving to Cloudflare. */
+  originalNameServers: EditZoneResponseOriginalNameServers | null;
+  /** Registrar for the domain at the time of switching to Cloudflare. */
+  originalRegistrar: string | null;
+  /** The owner of the zone. */
+  owner: CreateZoneResponseOwner;
+  /** Indicates whether the zone is only using Cloudflare DNS services. A true value means the zone will not receive security or performance benefits. */
+  paused?: boolean | null | undefined;
+  /** Legacy permissions based on legacy user membership information. */
+  permissions?: EditZoneResponsePermissions | null | undefined;
+  /** A Zones subscription information. */
+  plan: CreateZoneResponsePlan;
+  /** The zone status on Cloudflare. */
+  status?: EditZoneResponseStatus | null | undefined;
+  /** The root organizational unit that this zone belongs to (such as a tenant or organization). */
+  tenant?: CreateZoneResponseTenant | null | undefined;
+  /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
+  tenantUnit?: CreateZoneResponseTenantUnit | null | undefined;
+  /** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. */
+  type?: ZonesType | null | undefined;
+  /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
+  vanityNameServers?: EditZoneResponseVanityNameServers | null | undefined;
+  /** Verification key for partial zone setup. */
+  verificationKey?: string | null | undefined;
+}
+export interface GetAegisRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type GetAegisResponseId = "aegis";
+export interface GetAegisResponse {
+  /** ID of the zone setting. */
+  id: GetAegisResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the zone setting. */
+  value?: CacheRulesAegisValue | null | undefined;
+}
+export interface GetAutomaticPlatformOptimizationRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type GetAutomaticPlatformOptimizationResponseId = "automatic_platform_optimization";
+/** Current value of the zone setting. */
+export type GetAutomaticPlatformOptimizationResponseValue = "on" | "off";
+export interface GetAutomaticPlatformOptimizationResponse {
+  /** ID of the zone setting. */
+  id?: GetAutomaticPlatformOptimizationResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: GetAutomaticPlatformOptimizationResponseValue | null | undefined;
+}
+export interface GetBinaryAstRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type GetBinaryAstResponseId = "binary_ast";
+/** Current value of the zone setting. */
+export type GetBinaryAstResponseValue = "on" | "off";
+export interface GetBinaryAstResponse {
+  /** ID of the zone setting. */
+  id?: GetBinaryAstResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: GetBinaryAstResponseValue | null | undefined;
+}
+export interface GetFontRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type GetFontResponseId = "fonts";
+/** Current value of the zone setting. */
+export type GetFontResponseValue = "on" | "off";
+export interface GetFontResponse {
+  /** ID of the zone setting. */
+  id?: GetFontResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: GetFontResponseValue | null | undefined;
+}
+export interface GetH2PrioritizationRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type GetH2PrioritizationResponseId = "h2_prioritization";
+/** Current value of the zone setting. */
+export type GetH2PrioritizationResponseValue = "on" | "off";
+export interface GetH2PrioritizationResponse {
+  /** ID of the zone setting. */
+  id?: GetH2PrioritizationResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: GetH2PrioritizationResponseValue | null | undefined;
+}
+export interface GetHoldRequest {
+  /** Zone ID */
+  zoneId: string;
+}
+export interface GetHoldResponse {
+  hold?: boolean | null | undefined;
+  holdAfter?: string | null | undefined;
+  includeSubdomains?: unknown | null | undefined;
+}
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+export type GetHostnameSettingsTlsRequestSettingId = "ciphers" | "min_tls_version" | "http2";
+export interface GetHostnameSettingsTlsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+  settingId: GetHostnameSettingsTlsRequestSettingId | (string & {});
+  /** Page number, starting at 1. Defaults to 1. Ignored when offset is provided. */
+  page?: number | undefined;
+  /** Number of results per page. Defaults to 50 when neither per_page nor limit is provided. Ignored when limit is provided. Values above 1000 are capped at 1000. */
+  perPage?: number | undefined;
+  /** Alias for per_page. Defaults to 50 when neither per_page nor limit is provided. Takes precedence over per_page. Values above 1000 are capped at 1000. */
+  limit?: number | undefined;
+  /** Number of results to skip. Defaults to 0. Takes precedence over page, including when offset is 0. */
+  offset?: number | undefined;
+}
+export interface HostnameTlsSetting {
+  /** This is the time the tls setting was originally created for this hostname. */
+  createdAt?: string | null | undefined;
+  /** The hostname for which the tls settings are set. */
+  hostname?: string | null | undefined;
+  /** Deployment status for the given tls setting. */
+  status?: string | null | undefined;
+  /** This is the time the tls setting was updated. */
+  updatedAt?: string | null | undefined;
+  /** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
+}
+export type GetHostnameSettingsTlsResponseResult = Array<HostnameTlsSetting>;
+export interface GetHostnameSettingsTlsResponse {
+  result: GetHostnameSettingsTlsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+export type GetHostnameSettingsTlsSingleRequestSettingId = "ciphers" | "min_tls_version" | "http2";
+export interface GetHostnameSettingsTlsSingleRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+  settingId: GetHostnameSettingsTlsSingleRequestSettingId | (string & {});
+  /** The hostname for which the tls settings are set. */
+  hostname: string;
+}
+export interface GetHostnameSettingsTlsSingleResponse {
+  /** This is the time the tls setting was originally created for this hostname. */
+  createdAt?: string | null | undefined;
+  /** The hostname for which the tls settings are set. */
+  hostname?: string | null | undefined;
+  /** Deployment status for the given tls setting. */
+  status?: string | null | undefined;
+  /** This is the time the tls setting was updated. */
+  updatedAt?: string | null | undefined;
+  /** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
+}
+export interface GetImageResizingRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type GetImageResizingResponseId = "image_resizing";
+/** Current value of the zone setting. */
+export type GetImageResizingResponseValue = "on" | "off";
+export interface GetImageResizingResponse {
+  /** ID of the zone setting. */
+  id?: GetImageResizingResponseId | null | undefined;
+  /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
+  editable?: boolean | null | undefined;
+  /** last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Current value of the zone setting. */
+  value?: GetImageResizingResponseValue | null | undefined;
+}
+export interface GetNelSettingRequest {
+  /** Identifier of the zone. */
+  zoneId: string;
+}
+/** Zone setting identifier. */
+export type GetNelSettingResponseId = "nel";
+export interface GetNelSettingResponse {
+  /** Whether the setting is editable. This is false when the zone's plan does not include NEL or the NEL product feature is not enabled. */
+  editable: boolean;
+  /** Zone setting identifier. */
+  id: GetNelSettingResponseId;
+  /** When the setting was last modified. A zero value (0001-01-01T00:00:00Z) indicates the setting has never been explicitly set and is using the default value. */
+  modifiedOn: string;
+  /** The NEL configuration value. */
+  value: NelConfigNelValue;
+}
+export interface GetOriginH2MaxStreamRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** Value of the zone setting. */
+export type GetOriginH2MaxStreamResponseId = "origin_h2_max_streams";
+export interface GetOriginH2MaxStreamResponse {
+  /** Value of the zone setting. */
+  id: GetOriginH2MaxStreamResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the Origin H2 Max Streams Setting. */
+  value?: number | null | undefined;
+}
+export interface GetOriginMaxHttpVersionRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** Value of the zone setting. */
+export type GetOriginMaxHttpVersionResponseId = "origin_max_http_version";
+export interface GetOriginMaxHttpVersionResponse {
+  /** Value of the zone setting. */
+  id: GetOriginMaxHttpVersionResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** Value of the Origin Max HTTP Version Setting. */
+  value?: OriginMaxHttpVersionValue | null | undefined;
+}
+export interface GetOriginTlsComplianceModeRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+/** ID of the zone setting. */
+export type GetOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export interface GetOriginTlsComplianceModeResponse {
+  /** ID of the zone setting. */
+  id: GetOriginTlsComplianceModeResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: OriginTlsComplianceModesValue;
+}
+export interface GetPlanRequest {
+  /** Identifier */
+  zoneId: string;
+  /** Identifier */
+  planIdentifier: string;
+}
+/** The frequency at which you will be billed for this plan. */
+export type SchemasFrequency = "weekly" | "monthly" | "quarterly" | "yearly";
+export interface GetPlanResponse {
+  /** Indicates whether you can subscribe to this plan. */
+  canSubscribe?: boolean | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** Indicates whether this plan is managed externally. */
+  externallyManaged?: boolean | null | undefined;
+  /** The frequency at which you will be billed for this plan. */
+  frequency?: SchemasFrequency | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  /** Indicates whether you are currently subscribed to this plan. */
+  isSubscribed?: boolean | null | undefined;
+  /** The legacy identifier for this rate plan, if any. */
+  legacyId?: string | null | undefined;
+  /** The plan name. */
+  name?: string | null | undefined;
+  /** The amount you will be billed for this plan. */
+  price?: number | null | undefined;
+}
+export interface GetRumRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+export interface GetRumResponse {
+  editable?: boolean | null | undefined;
+  id?: string | null | undefined;
+  /** Current state of RUM. Returns On, Off, or Manual. */
+  value?: string | null | undefined;
+}
+export interface GetSettingsRequest {
+  /** Identifier */
+  zoneId: string;
+  /** Setting name */
+  settingId: string;
+}
+export type GetSettingsResponse = ZonesSetting;
 export interface GetSpeedBrainRequest {
   /** Identifier. */
   zoneId: string;
@@ -2191,28 +3447,40 @@ export type GetSubscriptionResponseApp = CreateSubscriptionResponseApp;
 export interface GetSubscriptionResponse {
   /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
   app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
   currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
   currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
   currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
   frequency?: BillSubsFrequency | null | undefined;
+  /** Subscription identifier tag. */
   id?: string | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
   price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | null | undefined;
+  /** The state that the subscription is in. */
   state?: BillSubsState | null | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
   zone?: BillSubsZone | null | undefined;
 }
 export interface GetTransformationsAllowedOriginRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** ID of the zone setting. */
+export type GetTransformationsAllowedOriginResponseId = "image_resizing_allowed_origins";
 /** Current value of the zone setting. */
 export type GetTransformationsAllowedOriginResponseValue = "on" | "off";
 export interface GetTransformationsAllowedOriginResponse {
+  /** ID of the zone setting. */
+  id?: GetTransformationsAllowedOriginResponseId | null | undefined;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Current value of the zone setting. */
@@ -2222,13 +3490,15 @@ export interface GetTransformationsC2paRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** ID of the zone setting. */
+export type GetTransformationsC2paResponseId = "image_resizing_c2pa";
 /** Current value of the zone setting. */
 export type GetTransformationsC2paResponseValue = "on" | "off";
 export interface GetTransformationsC2paResponse {
+  /** ID of the zone setting. */
+  id?: GetTransformationsC2paResponseId | null | undefined;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
   /** Current value of the zone setting. */
@@ -2238,14 +3508,17 @@ export interface GetTransformationsConfigRequest {
   /** Identifier. */
   zoneId: string;
 }
+/** ID of the zone setting. */
+export type GetTransformationsConfigResponseId = "transformations_config";
 export interface GetTransformationsConfigResponse {
+  /** ID of the zone setting. */
+  id?: GetTransformationsConfigResponseId | null | undefined;
   /** Whether or not this setting can be modified for this zone (based on your Cloudflare plan level). */
   editable?: boolean | null | undefined;
-  /** Identifier of the zone setting. */
-  id?: string | null | undefined;
   /** last time this setting was modified. */
   modifiedOn?: string | null | undefined;
-  value?: SpeedTransformationsConfigValue | null | undefined;
+  /** Combined configuration value for Transformations. All fields are optional on PATCH; omitted fields are left unchanged. */
+  value?: TransformationsConfigValue | null | undefined;
 }
 export interface GetZoneRequest {
   /** Identifier */
@@ -2256,13 +3529,13 @@ export type GetZoneResponseAccount = CreateZoneResponseAccount;
 /** Metadata about the zone. */
 export type GetZoneResponseMeta = CreateZoneResponseMeta;
 /** The name servers Cloudflare assigns to a zone. */
-export type GetZoneResponseNameServersList = Array<string>;
+export type GetZoneResponseNameServers = Array<string>;
 /** Original name servers before moving to Cloudflare. */
-export type GetZoneResponseOriginalNameServersList = Array<string>;
+export type GetZoneResponseOriginalNameServers = Array<string>;
 /** The owner of the zone. */
 export type GetZoneResponseOwner = CreateZoneResponseOwner;
 /** Legacy permissions based on legacy user membership information. */
-export type GetZoneResponsePermissionsList = Array<string>;
+export type GetZoneResponsePermissions = Array<string>;
 /** A Zones subscription information. */
 export type GetZoneResponsePlan = CreateZoneResponsePlan;
 /** The zone status on Cloudflare. */
@@ -2272,7 +3545,7 @@ export type GetZoneResponseTenant = CreateZoneResponseTenant;
 /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
 export type GetZoneResponseTenantUnit = CreateZoneResponseTenantUnit;
 /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-export type GetZoneResponseVanityNameServersList = Array<string>;
+export type GetZoneResponseVanityNameServers = Array<string>;
 export interface GetZoneResponse {
   /** The account the zone belongs to. */
   account: CreateZoneResponseAccount;
@@ -2293,18 +3566,19 @@ export interface GetZoneResponse {
   /** The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters. */
   name: string;
   /** The name servers Cloudflare assigns to a zone. */
-  nameServers: GetZoneResponseNameServersList;
+  nameServers: GetZoneResponseNameServers;
   /** DNS host at the time of switching to Cloudflare. */
   originalDnshost: string | null;
   /** Original name servers before moving to Cloudflare. */
-  originalNameServers: GetZoneResponseOriginalNameServersList | null;
+  originalNameServers: GetZoneResponseOriginalNameServers | null;
   /** Registrar for the domain at the time of switching to Cloudflare. */
   originalRegistrar: string | null;
   /** The owner of the zone. */
   owner: CreateZoneResponseOwner;
+  /** Indicates whether the zone is only using Cloudflare DNS services. A true value means the zone will not receive security or performance benefits. */
   paused?: boolean | null | undefined;
   /** Legacy permissions based on legacy user membership information. */
-  permissions?: GetZoneResponsePermissionsList | null | undefined;
+  permissions?: GetZoneResponsePermissions | null | undefined;
   /** A Zones subscription information. */
   plan: CreateZoneResponsePlan;
   /** The zone status on Cloudflare. */
@@ -2313,90 +3587,88 @@ export interface GetZoneResponse {
   tenant?: CreateZoneResponseTenant | null | undefined;
   /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
   tenantUnit?: CreateZoneResponseTenantUnit | null | undefined;
+  /** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. */
   type?: ZonesType | null | undefined;
   /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-  vanityNameServers?: GetZoneResponseVanityNameServersList | null | undefined;
+  vanityNameServers?: GetZoneResponseVanityNameServers | null | undefined;
   /** Verification key for partial zone setup. */
   verificationKey?: string | null | undefined;
 }
-export interface ListEntitlementsRequest {
-  /** Identifier of the zone. */
-  zoneId: string;
-}
-/** Allocation type discriminator. */
-export type EntitlementsAllocationType = "bool" | "max_count" | "enum_number" | "range" | "string";
-export type EntitlementsAllocationValueCase3List = Array<number>;
-export interface EntitlementsAllocationValueCase4 {
-  max: number;
-  min: number;
-}
-/** Contains the allocation value whose concrete type the `type` field determines: bool yields a boolean, max_count yields an integer, enum_number yields an array of numbers, range yields an object with `min` and `max`, and string yields a string. */
-export type EntitlementsAllocationValue =
-  | boolean
-  | number
-  | string
-  | EntitlementsAllocationValueCase3List
-  | EntitlementsAllocationValueCase4;
-/** Represents the allocation value for an entitlement. The shape of `value` depends on `type`: `bool` uses a boolean, `max_count` uses an integer, `enum_number` uses an array of numbers, `range` uses an object with `min` and `max` integer fields, and `string` uses a string. */
-export interface EntitlementsAllocation {
-  /** Allocation type discriminator. */
-  type: EntitlementsAllocationType;
-  /** Contains the allocation value whose concrete type the `type` field determines: bool yields a boolean, max_count yields an integer, enum_number yields an array of numbers, range yields an object with `min` and `max`, and string yields a string. */
-  value: EntitlementsAllocationValue;
-}
-/** Describes a product feature associated with an entitlement. */
-export interface EntitlementsFeature {
-  /** The logical grouping (set) this feature belongs to. */
-  featureSet: string;
-  /** Numeric identifier of the feature. */
-  id: number;
-  /** Unique string key for the feature. */
-  key: string;
-  /** Human-readable name of the feature. */
-  name: string;
-}
-/** A single entitlement record for a zone or account. */
-export interface EntitlementsEntitlement {
-  allocation: EntitlementsAllocation;
-  /** ISO 8601 timestamp (microsecond precision, no timezone offset) when the entitlement was created. Format: `YYYY-MM-DDTHH:MM:SS.ffffff`. */
-  createdDate: string;
-  /** ISO 8601 timestamp when the entitlement was deleted, or empty string if not deleted. */
-  deletedDate: string;
-  /** ISO 8601 timestamp (microsecond precision, no timezone offset) when the entitlement was last edited. */
-  editedDate: string;
-  feature: EntitlementsFeature;
-  /** Entitlement identifier -- equal to the feature key. */
-  id: string;
-}
-/** List of entitlements for the requested object. */
-export type ListEntitlementsResponseBodyList = Array<EntitlementsEntitlement>;
-export type ListEntitlementsResponse = ListEntitlementsResponseBodyList;
 export interface ListEnvironmentsRequest {
   /** Identifier of the zone. */
   zoneId: string;
 }
-export type ListEnvironmentsResponseEnvironmentsList = Array<KaminoEnvironment>;
+export type ListEnvironmentsResponseEnvironments = Array<KaminoEnvironment>;
 export interface ListEnvironmentsResponse {
-  environments: ListEnvironmentsResponseEnvironmentsList;
+  environments: ListEnvironmentsResponseEnvironments;
 }
 export interface ListPlansRequest {
   /** Identifier */
   zoneId: string;
 }
-export interface BillSubsAvailableRatePlan {
+export interface AvailableRatePlan {
+  /** Indicates whether you can subscribe to this plan. */
   canSubscribe?: boolean | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
   currency?: string | null | undefined;
+  /** Indicates whether this plan is managed externally. */
   externallyManaged?: boolean | null | undefined;
-  frequency?: BillSubsSchemasFrequency | null | undefined;
+  /** The frequency at which you will be billed for this plan. */
+  frequency?: SchemasFrequency | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
+  /** Indicates whether you are currently subscribed to this plan. */
   isSubscribed?: boolean | null | undefined;
+  /** The legacy identifier for this rate plan, if any. */
   legacyId?: string | null | undefined;
+  /** The plan name. */
   name?: string | null | undefined;
+  /** The amount you will be billed for this plan. */
   price?: number | null | undefined;
 }
-export type ListPlansResponseBodyList = Array<BillSubsAvailableRatePlan>;
+export type ListPlansResponseResult = Array<AvailableRatePlan>;
 export interface ListPlansResponse {
-  result: ListPlansResponseBodyList;
+  result: ListPlansResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListRatePlansRequest {
+  /** Identifier */
+  zoneId: string;
+}
+/** The unique component. */
+export type ComponentsSchemasName =
+  | "zones"
+  | "page_rules"
+  | "dedicated_certificates"
+  | "dedicated_certificates_custom";
+export interface PlanComponentValue {
+  /** The default amount allocated. */
+  default?: number | null | undefined;
+  /** The unique component. */
+  name?: ComponentsSchemasName | null | undefined;
+  /** The unit price of the component. */
+  unitPrice?: number | null | undefined;
+}
+/** Array of available components values for the plan. */
+export type SchemasComponentValues = Array<PlanComponentValue>;
+export interface PlanRatePlan {
+  /** Array of available components values for the plan. */
+  components?: SchemasComponentValues | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The duration of the plan subscription. */
+  duration?: number | null | undefined;
+  /** The frequency at which you will be billed for this plan. */
+  frequency?: SchemasFrequency | null | undefined;
+  /** Plan identifier tag. */
+  id?: string | null | undefined;
+  /** The plan name. */
+  name?: string | null | undefined;
+}
+export type ListRatePlansResponseResult = Array<PlanRatePlan>;
+export interface ListRatePlansResponse {
+  result: ListRatePlansResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -2404,81 +3676,81 @@ export interface ListSettingsRequest {
   /** Identifier */
   zoneId: string;
 }
-export type ListSettingsResponseBodyItem =
+export type ListSettingsResponseResultItem =
   | Zones0rtt
-  | ZonesAdvancedDdos
-  | ZonesCacheRulesAegis
-  | ZonesAlwaysOnline
-  | ZonesAlwaysUseHttps2
-  | ZonesAutomaticHttpsRewrites2
+  | AdvancedDdos
+  | CacheRulesAegis
+  | AlwaysOnline
+  | AlwaysUseHttps
+  | AutomaticHttpsRewrites
   | ZonesBrotli
-  | ZonesBrowserCacheTtl2
-  | ZonesBrowserCheck2
-  | ZonesCacheLevel2
-  | ZonesChallengeTtl
+  | BrowserCacheTtl
+  | BrowserCheck
+  | CacheLevel
+  | ChallengeTtl
   | ZonesCiphers
-  | ZonesContentConverter
-  | ZonesCnameFlattening
-  | ZonesDevelopmentMode
-  | ZonesEarlyHints
-  | ZonesEdgeCacheTtl2
-  | ZonesEmailObfuscation2
-  | ZonesH2Prioritization
-  | ZonesHotlinkProtection
+  | ContentConverter
+  | CnameFlattening
+  | DevelopmentMode
+  | EarlyHints
+  | EdgeCacheTtl
+  | EmailObfuscation
+  | H2Prioritization
+  | HotlinkProtection
   | ZonesHttp2
   | ZonesHttp3
-  | ZonesImageResizing
-  | ZonesIpGeolocation2
+  | ImageResizing
+  | IpGeolocation
   | ZonesIpv6
-  | ZonesMaxUpload
-  | ZonesMinTlsVersion
-  | ZonesMirage2
+  | MaxUpload
+  | MinTlsVersion
+  | ZonesMirage
   | ZonesNel
-  | ZonesOpportunisticEncryption2
-  | ZonesOpportunisticOnion
-  | ZonesOrangeToOrange
-  | ZonesOriginErrorPagePassThru2
-  | ZonesCacheRulesOriginH2MaxStreams
-  | ZonesCacheRulesOriginMaxHttpVersion
-  | ZonesPolish2
-  | ZonesPrefetchPreload
-  | ZonesPreRender
-  | ZonesPrivacyPass
-  | ZonesBrowserCacheTtl2
-  | ZonesPseudoIpv4
-  | ZonesRedirectsForAiTraining
-  | ZonesReplaceInsecureJs
-  | ZonesResponseBuffering2
-  | ZonesRocketLoader2
-  | ZonesSchemasAutomaticPlatformOptimization
-  | ZonesSearchForAgents
-  | ZonesSecurityHeader
-  | ZonesSecurityLevel2
-  | ZonesServerSideExclude
-  | ZonesSha1Support
-  | ZonesSortQueryStringForCache2
-  | ZonesSsl2
-  | ZonesSslRecommender
-  | ZonesTls12Only
-  | ZonesTls13
-  | ZonesTlsClientAuth
-  | ZonesImageResizing
-  | ZonesTransformationsAllowedOrigins
-  | ZonesTrueClientIpHeader2
-  | ZonesWaf2
-  | ZonesWebmcpEnabled
-  | ZonesTransformationsAllowedOrigins
-  | ZonesTransformationsAllowedOrigins
+  | OpportunisticEncryption
+  | OpportunisticOnion
+  | OrangeToOrange
+  | OriginErrorPagePassThru
+  | CacheRulesOriginH2MaxStreams
+  | CacheRulesOriginMaxHttpVersion
+  | ZonesPolish
+  | PrefetchPreload
+  | PreRender
+  | PrivacyPass
+  | ProxyReadTimeout
+  | PseudoIpv4
+  | RedirectsForAiTraining
+  | ReplaceInsecureJs
+  | ResponseBuffering
+  | RocketLoader
+  | SchemasAutomaticPlatformOptimization
+  | SearchForAgents
+  | SecurityHeader
+  | SecurityLevel
+  | ServerSideExclude
+  | Sha1Support
+  | SortQueryStringForCache
+  | ZonesSsl
+  | SslRecommender
+  | Tls12Only
+  | Tls13
+  | TlsClientAuth
+  | ZonesTransformations
+  | TransformationsAllowedOrigins
+  | TrueClientIpHeader
+  | ZonesWaf
+  | WebmcpEnabled
+  | WebmcpMcpUrl
+  | WebmcpPacks
   | ZonesWebp
   | ZonesAvif
   | ZonesWebsockets;
-export type ListSettingsResponseBodyList = Array<ListSettingsResponseBodyItem>;
-export type ListSettingsResponse = ListSettingsResponseBodyList;
+export type ListSettingsResponseResult = Array<ListSettingsResponseResultItem>;
+export type ListSettingsResponse = ListSettingsResponseResult;
 /** Specify a zone status to filter by. */
 export type ListZonesRequestStatus = "initializing" | "pending" | "active" | "moved";
 export type ListZonesRequestTypeItem = "full" | "partial" | "secondary" | "internal";
 /** Zone types to filter by. Multiple types can be specified as a comma-separated list (e.g., ?type=full,partial,secondary). When this parameter is not provided, zones with type "internal" are excluded from the results. */
-export type ListZonesRequestTypeList = Array<ListZonesRequestTypeItem | (string & {})>;
+export type ListZonesRequestType = Array<ListZonesRequestTypeItem | (string & {})>;
 /** Field to order zones by. */
 export type ListZonesRequestOrder = "name" | "status" | "account.id" | "account.name" | "plan.id";
 /** Direction to order zones. */
@@ -2497,7 +3769,7 @@ export interface ListZonesRequest {
   /** Specify a zone status to filter by. */
   status?: ListZonesRequestStatus | (string & {}) | undefined;
   /** Zone types to filter by. Multiple types can be specified as a comma-separated list (e.g., ?type=full,partial,secondary). When this parameter is not provided, zones with type "internal" are excluded from the results. */
-  type?: ListZonesRequestTypeList | undefined;
+  type?: ListZonesRequestType | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Number of zones per page. */
@@ -2511,28 +3783,28 @@ export interface ListZonesRequest {
   account?: ListZonesRequestAccount | undefined;
 }
 /** The account the zone belongs to. */
-export type ZonesZoneAccount = CreateZoneResponseAccount;
+export type ZoneAccount = CreateZoneResponseAccount;
 /** Metadata about the zone. */
-export type ZonesZoneMeta = CreateZoneResponseMeta;
+export type ZoneMeta = CreateZoneResponseMeta;
 /** The name servers Cloudflare assigns to a zone. */
-export type ZonesZoneNameServersList = Array<string>;
+export type ZoneNameServers = Array<string>;
 /** Original name servers before moving to Cloudflare. */
-export type ZonesZoneOriginalNameServersList = Array<string>;
+export type ZoneOriginalNameServers = Array<string>;
 /** The owner of the zone. */
-export type ZonesZoneOwner = CreateZoneResponseOwner;
+export type ZoneOwner = CreateZoneResponseOwner;
 /** Legacy permissions based on legacy user membership information. */
-export type ZonesZonePermissionsList = Array<string>;
+export type ZonePermissions = Array<string>;
 /** A Zones subscription information. */
-export type ZonesZonePlan = CreateZoneResponsePlan;
+export type ZonePlan = CreateZoneResponsePlan;
 /** The zone status on Cloudflare. */
-export type ZonesZoneStatus = "initializing" | "pending" | "active" | "moved";
+export type ZoneStatus = "initializing" | "pending" | "active" | "moved";
 /** The root organizational unit that this zone belongs to (such as a tenant or organization). */
-export type ZonesZoneTenant = CreateZoneResponseTenant;
+export type ZoneTenant = CreateZoneResponseTenant;
 /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
-export type ZonesZoneTenantUnit = CreateZoneResponseTenantUnit;
+export type ZoneTenantUnit = CreateZoneResponseTenantUnit;
 /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-export type ZonesZoneVanityNameServersList = Array<string>;
-export interface ZonesZone {
+export type ZoneVanityNameServers = Array<string>;
+export interface Zone {
   /** The account the zone belongs to. */
   account: CreateZoneResponseAccount;
   /** The last time proof of ownership was detected and the zone was made active. */
@@ -2552,296 +3824,37 @@ export interface ZonesZone {
   /** The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters. */
   name: string;
   /** The name servers Cloudflare assigns to a zone. */
-  nameServers: ZonesZoneNameServersList;
+  nameServers: ZoneNameServers;
   /** DNS host at the time of switching to Cloudflare. */
   originalDnshost: string | null;
   /** Original name servers before moving to Cloudflare. */
-  originalNameServers: ZonesZoneOriginalNameServersList | null;
+  originalNameServers: ZoneOriginalNameServers | null;
   /** Registrar for the domain at the time of switching to Cloudflare. */
   originalRegistrar: string | null;
   /** The owner of the zone. */
   owner: CreateZoneResponseOwner;
+  /** Indicates whether the zone is only using Cloudflare DNS services. A true value means the zone will not receive security or performance benefits. */
   paused?: boolean | null | undefined;
   /** Legacy permissions based on legacy user membership information. */
-  permissions?: ZonesZonePermissionsList | null | undefined;
+  permissions?: ZonePermissions | null | undefined;
   /** A Zones subscription information. */
   plan: CreateZoneResponsePlan;
   /** The zone status on Cloudflare. */
-  status?: ZonesZoneStatus | null | undefined;
+  status?: ZoneStatus | null | undefined;
   /** The root organizational unit that this zone belongs to (such as a tenant or organization). */
   tenant?: CreateZoneResponseTenant | null | undefined;
   /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
   tenantUnit?: CreateZoneResponseTenantUnit | null | undefined;
+  /** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. */
   type?: ZonesType | null | undefined;
   /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-  vanityNameServers?: ZonesZoneVanityNameServersList | null | undefined;
+  vanityNameServers?: ZoneVanityNameServers | null | undefined;
   /** Verification key for partial zone setup. */
   verificationKey?: string | null | undefined;
 }
-export type ListZonesResponseBodyList = Array<ZonesZone>;
+export type ListZonesResponseResult = Array<Zone>;
 export interface ListZonesResponse {
-  result: ListZonesResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface PatchCtAlertingRequest {
-  /** Identifier. */
-  zoneId: string;
-  emails?: TlsCertificatesAndHostnamesCtAlertingEmails | undefined;
-  enabled: boolean;
-}
-export interface PatchCtAlertingResponse {
-  emails?: TlsCertificatesAndHostnamesCtAlertingEmails | null | undefined;
-  enabled: boolean;
-}
-export type PatchEnvironmentRequestEnvironmentsList = Array<KaminoEnvironment>;
-export interface PatchEnvironmentRequest {
-  /** Identifier of the zone. */
-  zoneId: string;
-  environments: PatchEnvironmentRequestEnvironmentsList;
-}
-export type PatchEnvironmentResponseEnvironmentsList = Array<KaminoEnvironment>;
-export interface PatchEnvironmentResponse {
-  environments: PatchEnvironmentResponseEnvironmentsList;
-}
-export interface PatchHoldRequest {
-  /** Zone ID */
-  zoneId: string;
-  /** If `hold_after` is provided and future-dated, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. A past-dated `hold_after` value will have no effect on an existing, enabled hold. Providing an empty string will set its value to the current time. Providing `null` will disable the hold indefinitely. */
-  holdAfter?: string | null | undefined;
-  /** If `true`, the zone hold will extend to block any subdomain of the given zone, as well as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname 'example.com' and include_subdomains=true will block 'example.com', 'staging.example.com', 'api.staging.example.com', etc. */
-  includeSubdomains?: boolean | undefined;
-}
-export interface PatchHoldResponse {
-  hold?: boolean | null | undefined;
-  holdAfter?: string | null | undefined;
-  includeSubdomains?: unknown | null | undefined;
-}
-/** Value of the zone setting. */
-export type ZonesChinaNetworkEnabledValueInput = "on" | "off";
-export type ZonesSettingValueInput =
-  | Zones0rttValue
-  | (string & {})
-  | ZonesAdvancedDdosValue
-  | (string & {})
-  | CacheSettingsAegisValue
-  | ZonesAlwaysOnlineValue
-  | (string & {})
-  | ZonesAlwaysUseHttpsValue
-  | (string & {})
-  | ZonesAutomaticHttpsRewritesValue
-  | (string & {})
-  | ZonesBrotliValue
-  | (string & {})
-  | number
-  | ZonesBrowserCheckValue
-  | (string & {})
-  | ZonesCacheLevelValue
-  | (string & {})
-  | ZonesChallengeTtlValue
-  | (number & {})
-  | ZonesChinaNetworkEnabledValueInput
-  | (string & {})
-  | ZonesContentConverterValue
-  | (string & {})
-  | ZonesCiphersValue
-  | ZonesCnameFlatteningValue
-  | (string & {})
-  | ZonesDevelopmentModeValue
-  | (string & {})
-  | ZonesEarlyHintsValue
-  | (string & {})
-  | ZonesEdgeCacheTtlValue
-  | (number & {})
-  | ZonesEmailObfuscationValue
-  | (string & {})
-  | ZonesH2PrioritizationValue
-  | (string & {})
-  | ZonesHotlinkProtectionValue
-  | (string & {})
-  | ZonesHttp2Value
-  | (string & {})
-  | ZonesHttp3Value
-  | (string & {})
-  | ZonesImageResizingValue
-  | (string & {})
-  | ZonesIpGeolocationValue
-  | (string & {})
-  | ZonesIpv6Value
-  | (string & {})
-  | ZonesMaxUploadValue
-  | (number & {})
-  | ZonesMinTlsVersionValue
-  | (string & {})
-  | ZonesMirageValue
-  | (string & {})
-  | ZonesNelValue
-  | ZonesOpportunisticEncryptionValue
-  | (string & {})
-  | ZonesOpportunisticOnionValue
-  | (string & {})
-  | ZonesOrangeToOrangeValue
-  | (string & {})
-  | ZonesOriginErrorPagePassThruValue
-  | (string & {})
-  | ZonesCacheRulesOriginMaxHttpVersionValue
-  | (string & {})
-  | ZonesPolishValue
-  | (string & {})
-  | ZonesPrefetchPreloadValue
-  | (string & {})
-  | ZonesPreRenderValue
-  | (string & {})
-  | ZonesPrivacyPassValue
-  | (string & {})
-  | number
-  | ZonesPseudoIpv4Value
-  | (string & {})
-  | ZonesRedirectsForAiTrainingValue
-  | (string & {})
-  | ZonesReplaceInsecureJsValue
-  | (string & {})
-  | ZonesResponseBufferingValue
-  | (string & {})
-  | ZonesRocketLoaderValue
-  | (string & {})
-  | ZonesAutomaticPlatformOptimization
-  | ZonesSearchForAgentsValue
-  | (string & {})
-  | ZonesSecurityHeaderValue
-  | ZonesSecurityLevelValue
-  | (string & {})
-  | ZonesServerSideExcludeValue
-  | (string & {})
-  | ZonesSha1SupportValue
-  | (string & {})
-  | ZonesSortQueryStringForCacheValue
-  | (string & {})
-  | ZonesSslValue
-  | (string & {})
-  | ZonesTls12OnlyValue
-  | (string & {})
-  | ZonesTls13Value
-  | (string & {})
-  | ZonesTlsClientAuthValue
-  | (string & {})
-  | ZonesTrueClientIpHeaderValue
-  | (string & {})
-  | ZonesWafValue
-  | (string & {})
-  | ZonesWebmcpEnabledValue
-  | (string & {})
-  | string
-  | ZonesWebpValue
-  | (string & {})
-  | ZonesAvifValue
-  | (string & {})
-  | ZonesWebsocketsValue
-  | (string & {});
-export interface PatchSettingRequest {
-  /** Identifier */
-  zoneId: string;
-  /** Setting name */
-  settingId: string;
-  enabled?: boolean | undefined;
-  value?: ZonesSettingValueInput | undefined;
-}
-export type PatchSettingResponse = ZonesSetting;
-/** (Deprecated) Please use the `/zones/{zone_id}/subscription` API to update a zone's plan. Changing this value will create/cancel associated subscriptions. To view available plans for this zone, see Zone Plans. */
-export type PatchZoneRequestPlan = CreateZoneRequestAccount;
-/** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. This parameter is only available to Enterprise customers or if it has been explicitly enabled on a zone. */
-export type PatchZoneRequestType = "full" | "partial" | "secondary" | "internal";
-/** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-export type ZonesVanityNameServers = Array<string>;
-export interface PatchZoneRequest {
-  /** Identifier */
-  zoneId: string;
-  paused?: boolean | undefined;
-  /** (Deprecated) Please use the `/zones/{zone_id}/subscription` API to update a zone's plan. Changing this value will create/cancel associated subscriptions. To view available plans for this zone, see Zone Plans. */
-  plan?: CreateZoneRequestAccount | undefined;
-  /** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup. This parameter is only available to Enterprise customers or if it has been explicitly enabled on a zone. */
-  type?: PatchZoneRequestType | (string & {}) | undefined;
-  vanityNameServers?: ZonesVanityNameServers | undefined;
-}
-/** The account the zone belongs to. */
-export type PatchZoneResponseAccount = CreateZoneResponseAccount;
-/** Metadata about the zone. */
-export type PatchZoneResponseMeta = CreateZoneResponseMeta;
-/** The name servers Cloudflare assigns to a zone. */
-export type PatchZoneResponseNameServersList = Array<string>;
-/** Original name servers before moving to Cloudflare. */
-export type PatchZoneResponseOriginalNameServersList = Array<string>;
-/** The owner of the zone. */
-export type PatchZoneResponseOwner = CreateZoneResponseOwner;
-/** Legacy permissions based on legacy user membership information. */
-export type PatchZoneResponsePermissionsList = Array<string>;
-/** A Zones subscription information. */
-export type PatchZoneResponsePlan = CreateZoneResponsePlan;
-/** The zone status on Cloudflare. */
-export type PatchZoneResponseStatus = "initializing" | "pending" | "active" | "moved";
-/** The root organizational unit that this zone belongs to (such as a tenant or organization). */
-export type PatchZoneResponseTenant = CreateZoneResponseTenant;
-/** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
-export type PatchZoneResponseTenantUnit = CreateZoneResponseTenantUnit;
-/** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-export type PatchZoneResponseVanityNameServersList = Array<string>;
-export interface PatchZoneResponse {
-  /** The account the zone belongs to. */
-  account: CreateZoneResponseAccount;
-  /** The last time proof of ownership was detected and the zone was made active. */
-  activatedOn: string | null;
-  /** Allows the customer to use a custom apex. *Tenants Only Configuration*. */
-  cnameSuffix?: string | null | undefined;
-  /** When the zone was created. */
-  createdOn: string;
-  /** The interval (in seconds) from when development mode expires (positive integer) or last expired (negative integer) for the domain. If development mode has never been enabled, this value is 0. */
-  developmentMode: number;
-  /** Identifier */
-  id: string;
-  /** Metadata about the zone. */
-  meta: CreateZoneResponseMeta;
-  /** When the zone was last modified. */
-  modifiedOn: string;
-  /** The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters. */
-  name: string;
-  /** The name servers Cloudflare assigns to a zone. */
-  nameServers: PatchZoneResponseNameServersList;
-  /** DNS host at the time of switching to Cloudflare. */
-  originalDnshost: string | null;
-  /** Original name servers before moving to Cloudflare. */
-  originalNameServers: PatchZoneResponseOriginalNameServersList | null;
-  /** Registrar for the domain at the time of switching to Cloudflare. */
-  originalRegistrar: string | null;
-  /** The owner of the zone. */
-  owner: CreateZoneResponseOwner;
-  paused?: boolean | null | undefined;
-  /** Legacy permissions based on legacy user membership information. */
-  permissions?: PatchZoneResponsePermissionsList | null | undefined;
-  /** A Zones subscription information. */
-  plan: CreateZoneResponsePlan;
-  /** The zone status on Cloudflare. */
-  status?: PatchZoneResponseStatus | null | undefined;
-  /** The root organizational unit that this zone belongs to (such as a tenant or organization). */
-  tenant?: CreateZoneResponseTenant | null | undefined;
-  /** The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization). */
-  tenantUnit?: CreateZoneResponseTenantUnit | null | undefined;
-  type?: ZonesType | null | undefined;
-  /** An array of domains used for custom name servers. This is only available for Business and Enterprise plans. */
-  vanityNameServers?: PatchZoneResponseVanityNameServersList | null | undefined;
-  /** Verification key for partial zone setup. */
-  verificationKey?: string | null | undefined;
-}
-export interface PutCustomNameserverRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Whether zone uses account-level custom nameservers. */
-  enabled?: boolean | undefined;
-  /** The number of the name server set to assign to the zone. */
-  nsSet?: number | undefined;
-}
-export type PutCustomNameserverResponseBodyList = Array<string>;
-export interface PutCustomNameserverResponse {
-  result: PutCustomNameserverResponseBodyList;
+  result: ListZonesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -2851,663 +3864,73 @@ export interface RollbackEnvironmentRequest {
   /** Reference identifier for the environment. */
   environmentId: string;
 }
-export type RollbackEnvironmentResponseEnvironmentsList = Array<KaminoEnvironment>;
+export type RollbackEnvironmentResponseEnvironments = Array<KaminoEnvironment>;
 export interface RollbackEnvironmentResponse {
-  environments: RollbackEnvironmentResponseEnvironmentsList;
+  environments: RollbackEnvironmentResponseEnvironments;
 }
-/** 0-RTT session resumption enabled for this zone. Changing this setting does not enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT: `zrt` enables it, and `on` or `off` disables it. */
-export interface Zones0rttInput {
-  value: Zones0rttValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Advanced protection from Distributed Denial of Service (DDoS) attacks on your website. This is an uneditable value that is 'on' in the case of Business and Enterprise zones. */
-export interface ZonesAdvancedDdosInput {
-  value: ZonesAdvancedDdosValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Aegis provides dedicated egress IPs (from Cloudflare to your origin) for your layer 7 WAF and CDN services. The egress IPs are reserved exclusively for your account so that you can increase your origin security by only allowing traffic from a small list of IP addresses. */
-export interface ZonesCacheRulesAegisInput {
-  /** Identifier of the zone setting. */
-  id: string;
-  value?: CacheSettingsAegisValue | undefined;
-}
-/** When enabled, Cloudflare serves limited copies of web pages available from the [Internet Archive's Wayback Machine](https://archive.org/web/) if your server is offline. Refer to [Always Online](https://developers.cloudflare.com/cache/about/always-online) for more information. */
-export interface ZonesAlwaysOnlineInput {
-  value: ZonesAlwaysOnlineValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Reply to all requests for URLs that use "http" with a 301 redirect to the equivalent "https" URL. If you only want to redirect for a subset of requests, consider creating an "Always use HTTPS" page rule. */
-export interface ZonesAlwaysUseHttps2Input {
-  value: ZonesAlwaysUseHttpsValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Enable the Automatic HTTPS Rewrites feature for this zone. */
-export interface ZonesAutomaticHttpsRewrites2Input {
-  value: ZonesAutomaticHttpsRewritesValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When the client requesting an asset supports the Brotli compression algorithm, Cloudflare will serve a Brotli compressed version of the asset. */
-export interface ZonesBrotliInput {
-  value: ZonesBrotliValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Browser Cache TTL (in seconds) specifies how long Cloudflare-cached resources will remain on your visitors' computers. Cloudflare will honor any larger times specified by your server. (https://support.cloudflare.com/hc/en-us/articles/200168276). */
-export interface ZonesBrowserCacheTtl2Input {
-  value: number;
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Browser Integrity Check is similar to Bad Behavior and looks for common HTTP headers abused most commonly by spammers and denies access to your page. It will also challenge visitors that do not have a user agent or a non standard user agent (also commonly used by abuse bots, crawlers or visitors). (https://support.cloudflare.com/hc/en-us/articles/200170086). */
-export interface ZonesBrowserCheck2Input {
-  value: ZonesBrowserCheckValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Cache Level functions based off the setting level. The basic setting will cache most static resources (i.e., css, images, and JavaScript). The simplified setting will ignore the query string when delivering a cached resource. The aggressive setting will cache all static resources, including ones with a query string. (https://support.cloudflare.com/hc/en-us/articles/200168256). */
-export interface ZonesCacheLevel2Input {
-  value: ZonesCacheLevelValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Specify how long a visitor is allowed access to your site after successfully completing a challenge (such as a CAPTCHA). After the TTL has expired the visitor will have to complete a new challenge. We recommend a 15 - 45 minute setting and will attempt to honor any setting above 45 minutes. (https://support.cloudflare.com/hc/en-us/articles/200170136). */
-export interface ZonesChallengeTtlInput {
-  value: ZonesChallengeTtlValue | (number & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Determines whether or not the china network is enabled. */
-export interface ZonesChinaNetworkEnabledInput {
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When enabled and the client sends an Accept header requesting text/markdown, Cloudflare will convert HTML responses to Markdown format using the toMarkdown() service. Refer to the [developer documentation](https://developers.cloudflare.com/workers-ai/features/markdown-conversion/) for more information. */
-export interface ZonesContentConverterInput {
-  value: ZonesContentConverterValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. */
-export interface ZonesCiphersInput {
-  value: ZonesCiphersValue;
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Whether or not cname flattening is on. */
-export interface ZonesCnameFlatteningInput {
-  value: ZonesCnameFlatteningValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Development Mode temporarily allows you to enter development mode for your websites if you need to make changes to your site. This will bypass Cloudflare's accelerated cache and slow down your site, but is useful if you are making changes to cacheable content (like images, css, or JavaScript) and would like to see those changes right away. Once entered, development mode will last for 3 hours and then automatically toggle off. */
-export interface ZonesDevelopmentModeInput {
-  value: ZonesDevelopmentModeValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When enabled, Cloudflare will attempt to speed up overall page loads by serving `103` responses with `Link` headers from the final response. Refer to [Early Hints](https://developers.cloudflare.com/cache/about/early-hints) for more information. */
-export interface ZonesEarlyHintsInput {
-  value: ZonesEarlyHintsValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Time (in seconds) that a resource will be ensured to remain on Cloudflare's cache servers. */
-export interface ZonesEdgeCacheTtl2Input {
-  value: ZonesEdgeCacheTtlValue | (number & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Encrypt email adresses on your web page from bots, while keeping them visible to humans. (https://support.cloudflare.com/hc/en-us/articles/200170016). */
-export interface ZonesEmailObfuscation2Input {
-  value: ZonesEmailObfuscationValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** HTTP/2 Edge Prioritization optimises the delivery of resources served through HTTP/2 to improve page load performance. It also supports fine control of content delivery when used in conjunction with Workers. */
-export interface ZonesH2PrioritizationInput {
-  value: ZonesH2PrioritizationValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When enabled, the Hotlink Protection option ensures that other sites cannot suck up your bandwidth by building pages that use images hosted on your site. Anytime a request for an image on your site hits Cloudflare, we check to ensure that it's not another site requesting them. People will still be able to download and view images from your page, but other sites won't be able to steal them for use on their own pages. (https://support.cloudflare.com/hc/en-us/articles/200170026). */
-export interface ZonesHotlinkProtectionInput {
-  value: ZonesHotlinkProtectionValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** HTTP2 enabled for this zone. */
-export interface ZonesHttp2Input {
-  value: ZonesHttp2Value | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** HTTP3 enabled for this zone. */
-export interface ZonesHttp3Input {
-  value: ZonesHttp3Value | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Enable IP Geolocation to have Cloudflare geolocate visitors to your website and pass the country code to you. (https://support.cloudflare.com/hc/en-us/articles/200168236). */
-export interface ZonesIpGeolocation2Input {
-  value: ZonesIpGeolocationValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Enable IPv6 on all subdomains that are Cloudflare enabled. (https://support.cloudflare.com/hc/en-us/articles/200168586). */
-export interface ZonesIpv6Input {
-  value: ZonesIpv6Value | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Maximum size of an allowable upload. */
-export interface ZonesMaxUploadInput {
-  value: ZonesMaxUploadValue | (number & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Only accepts HTTPS requests that use at least the TLS protocol version specified. For example, if TLS 1.1 is selected, TLS 1.0 connections will be rejected, while 1.1, 1.2, and 1.3 (if enabled) will be permitted. */
-export interface ZonesMinTlsVersionInput {
-  value: ZonesMinTlsVersionValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Automatically optimize image loading for website visitors on mobile devices. Refer to [our blog post](http://blog.cloudflare.com/mirage2-solving-mobile-speed) for more information. */
-export interface ZonesMirage2Input {
-  value: ZonesMirageValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Enable Network Error Logging reporting on your zone. (Beta) */
-export interface ZonesNelInput {
-  value: ZonesNelValue;
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Enables the Opportunistic Encryption feature for a zone. */
-export interface ZonesOpportunisticEncryption2Input {
-  value: ZonesOpportunisticEncryptionValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Add an Alt-Svc header to all legitimate requests from Tor, allowing the connection to use our onion services instead of exit nodes. */
-export interface ZonesOpportunisticOnionInput {
-  value: ZonesOpportunisticOnionValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Orange to Orange (O2O) allows zones on Cloudflare to CNAME to other zones also on Cloudflare. */
-export interface ZonesOrangeToOrangeInput {
-  value: ZonesOrangeToOrangeValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Cloudflare will proxy customer error pages on any 502,504 errors on origin server instead of showing a default Cloudflare error page. This does not apply to 522 errors and is limited to Enterprise Zones. */
-export interface ZonesOriginErrorPagePassThru2Input {
-  value: ZonesOriginErrorPagePassThruValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Origin H2 Max Streams configures the max number of concurrent requests that Cloudflare will send within the same connection when communicating with the origin server, if the origin supports it. Note that if your origin does not support H2 multiplexing, 5xx errors may be observed, particularly 520s. Also note that the default value is `100` for all plan types except Enterprise where it is `1`. `1` means that H2 multiplexing is disabled. */
-export interface ZonesCacheRulesOriginH2MaxStreamsInput {
-  /** Identifier of the zone setting. */
-  id: string;
-  value?: number | undefined;
-}
-/** Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to [Enable HTTP/2 to Origin](https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/), for more information.). The default value is "2" for all plan types except Enterprise where it is "1". */
-export interface ZonesCacheRulesOriginMaxHttpVersionInput {
-  /** Identifier of the zone setting. */
-  id: string;
-  value?: ZonesCacheRulesOriginMaxHttpVersionValue | (string & {}) | undefined;
-}
-/** Removes metadata and compresses your images for faster page load times. Basic (Lossless): Reduce the size of PNG, JPEG, and GIF files - no impact on visual quality. Basic + JPEG (Lossy): Further reduce the size of JPEG files for faster image loading. Larger JPEGs are converted to progressive images, loading a lower-resolution image first and ending in a higher-resolution version. Not recommended for hi-res photography sites. */
-export interface ZonesPolish2Input {
-  value: ZonesPolishValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Cloudflare will prefetch any URLs that are included in the response headers. This is limited to Enterprise Zones. */
-export interface ZonesPrefetchPreloadInput {
-  value: ZonesPrefetchPreloadValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When enabled, Cloudflare serves pre-rendered HTML to eligible search and AI crawlers instead of the origin's unrendered response. */
-export interface ZonesPreRenderInput {
-  value: ZonesPreRenderValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Privacy Pass v1 was a browser extension developed by the Privacy Pass Team to improve the browsing experience for your visitors by allowing users to reduce the number of CAPTCHAs shown. (https://support.cloudflare.com/hc/en-us/articles/115001992652-Privacy-Pass). */
-export interface ZonesPrivacyPassInput {
-  value: ZonesPrivacyPassValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Maximum time in seconds between two read operations from origin. */
-export type ZonesProxyReadTimeoutInput = ZonesBrowserCacheTtl2Input;
-/** The value set for the Pseudo IPv4 setting. */
-export interface ZonesPseudoIpv4Input {
-  value: ZonesPseudoIpv4Value | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When enabled, Cloudflare will redirect verified AI training crawlers to canonical URLs found in the HTML response, ensuring AI models train on authoritative content. */
-export interface ZonesRedirectsForAiTrainingInput {
-  value: ZonesRedirectsForAiTrainingValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Automatically replace insecure JavaScript libraries with safer and faster alternatives provided under cdnjs and powered by Cloudflare. Currently supports the following libraries: Polyfill under polyfill.io. */
-export interface ZonesReplaceInsecureJsInput {
-  value: ZonesReplaceInsecureJsValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Enables or disables buffering of responses from the proxied server. Cloudflare may buffer the whole payload to deliver it at once to the client versus allowing it to be delivered in chunks. By default, the proxied server streams directly and is not buffered by Cloudflare. This is limited to Enterprise Zones. */
-export interface ZonesResponseBuffering2Input {
-  value: ZonesResponseBufferingValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Rocket Loader is a general-purpose asynchronous JavaScript optimisation that prioritises rendering your content while loading your site's Javascript asynchronously. Turning on Rocket Loader will immediately improve a web page's rendering time sometimes measured as Time to First Paint (TTFP), and also the `window.onload` time (assuming there is JavaScript on the page). This can have a positive impact on your Google search ranking. When turned on, Rocket Loader will automatically defer the loading of all Javascript referenced in your HTML, with no configuration required. Refer to [Understanding Rocket Loader](https://support.cloudflare.com/hc/articles/200168056) for more information. */
-export interface ZonesRocketLoader2Input {
-  value: ZonesRocketLoaderValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** [Automatic Platform Optimization for WordPress](https://developers.cloudflare.com/automatic-platform-optimization/) serves your WordPress site from Cloudflare's edge network and caches third-party fonts. */
-export interface ZonesSchemasAutomaticPlatformOptimizationInput {
-  value: ZonesAutomaticPlatformOptimization;
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When enabled, Cloudflare provisions an AI Search instance for the zone and exposes a /.well-known/search endpoint that AI agents can query. Available on all plans. Markdown responses also receive an agent: YAML capability block advertising the search endpoint. */
-export interface ZonesSearchForAgentsInput {
-  value: ZonesSearchForAgentsValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Cloudflare security header for a zone. */
-export interface ZonesSecurityHeaderInput {
-  value: ZonesSecurityHeaderValue;
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Choose the appropriate security profile for your website, which will automatically adjust each of the security settings. If you choose to customize an individual security setting, the profile will become Custom. (https://support.cloudflare.com/hc/en-us/articles/200170056). */
-export interface ZonesSecurityLevel2Input {
-  value: ZonesSecurityLevelValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** If there is sensitive content on your website that you want visible to real visitors, but that you want to hide from suspicious visitors, all you have to do is wrap the content with Cloudflare SSE tags. Wrap any content that you want to be excluded from suspicious visitors in the following SSE tags: <!--sse--><!--/sse-->. For example: <!--sse--> Bad visitors won't see my phone number, 555-555-5555 <!--/sse-->. Note: SSE only will work with HTML. If you have HTML minification enabled, you won't see the SSE tags in your HTML source when it's served through Cloudflare. SSE will still function in this case, as Cloudflare's HTML minification and SSE functionality occur on-the-fly as the resource moves through our network to the visitor's computer. (https://support.cloudflare.com/hc/en-us/articles/200170036). */
-export interface ZonesServerSideExcludeInput {
-  value: ZonesServerSideExcludeValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Allow SHA1 support. */
-export interface ZonesSha1SupportInput {
-  value: ZonesSha1SupportValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Cloudflare will treat files with the same query strings as the same file in cache, regardless of the order of the query strings. This is limited to Enterprise Zones. */
-export interface ZonesSortQueryStringForCache2Input {
-  value: ZonesSortQueryStringForCacheValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** SSL encrypts your visitor's connection and safeguards credit card numbers and other personal data to and from your website. SSL can take up to 5 minutes to fully activate. Requires Cloudflare active on your root domain or www domain. Off: no SSL between the visitor and Cloudflare, and no SSL between Cloudflare and your web server (all HTTP traffic). Flexible: SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, but no SSL between Cloudflare and your web server. You don't need to have an SSL cert on your web server, but your vistors will still see the site as being HTTPS enabled. Full: SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, and SSL between Cloudflare and your web server. You'll need to have your own SSL cert or self-signed cert at the very least. Full (Strict): SSL between the visitor and Cloudflare -- visitor sees HTTPS on your site, and SSL between Cloudflare and your web server. You'll need to have a valid SSL certificate installed on your web server. This certificate must be signed by a certificate authority, have an expiration date in the future, and respond for the request domain name (hostname). (https://support.cloudflare.com/hc/en-us/articles/200170416). */
-export interface ZonesSsl2Input {
-  value: ZonesSslValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Only allows TLS1.2. */
-export interface ZonesTls12OnlyInput {
-  value: ZonesTls12OnlyValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Enables Crypto TLS 1.3 feature for a zone. This setting also controls 0-RTT. `zrt` enables TLS 1.3 and 0-RTT, `on` enables TLS 1.3 and disables 0-RTT, and `off` disables both. Reads return `zrt` when TLS 1.3 and 0-RTT are both enabled, so setting `on` while 0-RTT is enabled turns 0-RTT off. */
-export interface ZonesTls13Input {
-  value: ZonesTls13Value | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** TLS Client Auth requires Cloudflare to connect to your origin server using a client certificate (Enterprise Only). */
-export interface ZonesTlsClientAuthInput {
-  value: ZonesTlsClientAuthValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Allows customer to continue to use True Client IP (Akamai feature) in the headers we send to the origin. This is limited to Enterprise Zones. */
-export interface ZonesTrueClientIpHeader2Input {
-  value: ZonesTrueClientIpHeaderValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** The WAF examines HTTP requests to your website. It inspects both GET and POST requests and applies rules to help filter out illegitimate traffic from legitimate website visitors. The Cloudflare WAF inspects website addresses or URLs to detect anything out of the ordinary. If the Cloudflare WAF determines suspicious user behavior, then the WAF will 'challenge' the web visitor with a page that asks them to submit a CAPTCHA successfully to continue their action. If the challenge is failed, the action will be stopped. What this means is that Cloudflare's WAF will block any traffic identified as illegitimate before it reaches your origin web server. (https://support.cloudflare.com/hc/en-us/articles/200172016). */
-export interface ZonesWaf2Input {
-  value: ZonesWafValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When enabled, Cloudflare injects the WebMCP bridge (bridge.js) into HTML responses for this zone, exposing DOM and Content Credentials tools to an in-browser AI agent via navigator.modelContext. No origin-side code changes are required. This setting is currently in beta and its behavior may change. */
-export interface ZonesWebmcpEnabledInput {
-  value: ZonesWebmcpEnabledValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Optional per-zone path of the site's own MCP server, used by the WebMCP mcp-server-client tool pack to list and call the site's MCP tools from the browser. The path is resolved against the page's origin, so it applies to every hostname in the zone. Only takes effect when webmcp_enabled is on and the mcp-server-client pack is active. Leave empty to use /mcp. This setting is currently in beta and its behavior may change. */
-export interface ZonesWebmcpMcpUrlInput {
-  value: string;
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** Optional per-zone override of which bundled WebMCP tool packs the injected bridge.js activates. Only takes effect when webmcp_enabled is on. Leave empty to use the bridge's default pack set. Unknown pack names are ignored by the bridge. This setting is currently in beta and its behavior may change. */
-export type ZonesWebmcpPacksInput = ZonesWebmcpMcpUrlInput;
-/** When the client requesting the image supports the WebP image codec, and WebP offers a performance advantage over the original image format, Cloudflare will serve a WebP version of the original image. */
-export interface ZonesWebpInput {
-  value: ZonesWebpValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** When the client requesting the image supports the AVIF image codec, and AVIF offers a performance advantage over the original image format, Cloudflare will serve an AVIF version of the original image. */
-export interface ZonesAvifInput {
-  value: ZonesAvifValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-/** WebSockets are open connections sustained between the client and the origin server. Inside a WebSockets connection, the client and the origin can pass data back and forth without having to reestablish sessions. This makes exchanging data within a WebSockets connection fast. WebSockets are often used for real-time applications such as live chat and gaming. For more information refer to [Can I use Cloudflare with Websockets](https://support.cloudflare.com/hc/en-us/articles/200169466-Can-I-use-Cloudflare-with-WebSockets-). */
-export interface ZonesWebsocketsInput {
-  value: ZonesWebsocketsValue | (string & {});
-  /** Identifier of the zone setting. */
-  id: string;
-}
-export type ZonesMultipleSettingsInputItem =
-  | Zones0rttInput
-  | ZonesAdvancedDdosInput
-  | ZonesCacheRulesAegisInput
-  | ZonesAlwaysOnlineInput
-  | ZonesAlwaysUseHttps2Input
-  | ZonesAutomaticHttpsRewrites2Input
-  | ZonesBrotliInput
-  | ZonesBrowserCacheTtl2Input
-  | ZonesBrowserCheck2Input
-  | ZonesCacheLevel2Input
-  | ZonesChallengeTtlInput
-  | ZonesChinaNetworkEnabledInput
-  | ZonesContentConverterInput
-  | ZonesCiphersInput
-  | ZonesCnameFlatteningInput
-  | ZonesDevelopmentModeInput
-  | ZonesEarlyHintsInput
-  | ZonesEdgeCacheTtl2Input
-  | ZonesEmailObfuscation2Input
-  | ZonesH2PrioritizationInput
-  | ZonesHotlinkProtectionInput
-  | ZonesHttp2Input
-  | ZonesHttp3Input
-  | ZonesIpGeolocation2Input
-  | ZonesIpv6Input
-  | ZonesMaxUploadInput
-  | ZonesMinTlsVersionInput
-  | ZonesMirage2Input
-  | ZonesNelInput
-  | ZonesOpportunisticEncryption2Input
-  | ZonesOpportunisticOnionInput
-  | ZonesOrangeToOrangeInput
-  | ZonesOriginErrorPagePassThru2Input
-  | ZonesCacheRulesOriginH2MaxStreamsInput
-  | ZonesCacheRulesOriginMaxHttpVersionInput
-  | ZonesPolish2Input
-  | ZonesPrefetchPreloadInput
-  | ZonesPreRenderInput
-  | ZonesPrivacyPassInput
-  | ZonesBrowserCacheTtl2Input
-  | ZonesPseudoIpv4Input
-  | ZonesRedirectsForAiTrainingInput
-  | ZonesReplaceInsecureJsInput
-  | ZonesResponseBuffering2Input
-  | ZonesRocketLoader2Input
-  | ZonesSchemasAutomaticPlatformOptimizationInput
-  | ZonesSearchForAgentsInput
-  | ZonesSecurityHeaderInput
-  | ZonesSecurityLevel2Input
-  | ZonesServerSideExcludeInput
-  | ZonesSha1SupportInput
-  | ZonesSortQueryStringForCache2Input
-  | ZonesSsl2Input
-  | ZonesSslRecommender
-  | ZonesTls12OnlyInput
-  | ZonesTls13Input
-  | ZonesTlsClientAuthInput
-  | ZonesTrueClientIpHeader2Input
-  | ZonesWaf2Input
-  | ZonesWebmcpEnabledInput
-  | ZonesWebmcpMcpUrlInput
-  | ZonesWebmcpMcpUrlInput
-  | ZonesWebpInput
-  | ZonesAvifInput
-  | ZonesWebsocketsInput;
-export type ZonesMultipleSettingsInput = Array<ZonesMultipleSettingsInputItem>;
-export interface SettingsBulkEditRequest {
-  /** Identifier */
+export interface UpdateCustomNameserverRequest {
+  /** Identifier. */
   zoneId: string;
-  body: ZonesMultipleSettingsInput;
+  /** Whether zone uses account-level custom nameservers. */
+  enabled?: boolean | undefined;
+  /** The number of the name server set to assign to the zone. */
+  nsSet?: number | undefined;
 }
-export type SettingsBulkEditResponseBodyItem =
-  | Zones0rtt
-  | ZonesAdvancedDdos
-  | ZonesCacheRulesAegis
-  | ZonesAlwaysOnline
-  | ZonesAlwaysUseHttps2
-  | ZonesAutomaticHttpsRewrites2
-  | ZonesBrotli
-  | ZonesBrowserCacheTtl2
-  | ZonesBrowserCheck2
-  | ZonesCacheLevel2
-  | ZonesChallengeTtl
-  | ZonesCiphers
-  | ZonesContentConverter
-  | ZonesCnameFlattening
-  | ZonesDevelopmentMode
-  | ZonesEarlyHints
-  | ZonesEdgeCacheTtl2
-  | ZonesEmailObfuscation2
-  | ZonesH2Prioritization
-  | ZonesHotlinkProtection
-  | ZonesHttp2
-  | ZonesHttp3
-  | ZonesImageResizing
-  | ZonesIpGeolocation2
-  | ZonesIpv6
-  | ZonesMaxUpload
-  | ZonesMinTlsVersion
-  | ZonesMirage2
-  | ZonesNel
-  | ZonesOpportunisticEncryption2
-  | ZonesOpportunisticOnion
-  | ZonesOrangeToOrange
-  | ZonesOriginErrorPagePassThru2
-  | ZonesCacheRulesOriginH2MaxStreams
-  | ZonesCacheRulesOriginMaxHttpVersion
-  | ZonesPolish2
-  | ZonesPrefetchPreload
-  | ZonesPreRender
-  | ZonesPrivacyPass
-  | ZonesBrowserCacheTtl2
-  | ZonesPseudoIpv4
-  | ZonesRedirectsForAiTraining
-  | ZonesReplaceInsecureJs
-  | ZonesResponseBuffering2
-  | ZonesRocketLoader2
-  | ZonesSchemasAutomaticPlatformOptimization
-  | ZonesSearchForAgents
-  | ZonesSecurityHeader
-  | ZonesSecurityLevel2
-  | ZonesServerSideExclude
-  | ZonesSha1Support
-  | ZonesSortQueryStringForCache2
-  | ZonesSsl2
-  | ZonesSslRecommender
-  | ZonesTls12Only
-  | ZonesTls13
-  | ZonesTlsClientAuth
-  | ZonesImageResizing
-  | ZonesTransformationsAllowedOrigins
-  | ZonesTrueClientIpHeader2
-  | ZonesWaf2
-  | ZonesWebmcpEnabled
-  | ZonesTransformationsAllowedOrigins
-  | ZonesTransformationsAllowedOrigins
-  | ZonesWebp
-  | ZonesAvif
-  | ZonesWebsockets;
-export type SettingsBulkEditResponseBodyList = Array<SettingsBulkEditResponseBodyItem>;
-export type SettingsBulkEditResponse = SettingsBulkEditResponseBodyList;
-export interface SubscriptionsDeleteBulkRequest {
-  /** Identifier */
-  zoneId: string;
+export type UpdateCustomNameserverResponseResult = Array<string>;
+export interface UpdateCustomNameserverResponse {
+  result: UpdateCustomNameserverResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
-export interface SubscriptionsDeleteBulkResponse {
-  subscriptionId?: string | null | undefined;
-}
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type SubscriptionsUpdateBulkRequestApp = CreateSubscriptionRequestApp;
-export interface SubscriptionsUpdateBulkRequest {
-  /** Identifier */
-  zoneId: string;
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
-  frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
-  zone?: BillSubsZoneInput | undefined;
-}
-/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-export type SubscriptionsUpdateBulkResponseApp = CreateSubscriptionResponseApp;
-export interface SubscriptionsUpdateBulkResponse {
-  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
-  app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
-  currency?: string | null | undefined;
-  currentPeriodEnd?: string | null | undefined;
-  currentPeriodStart?: string | null | undefined;
-  frequency?: BillSubsFrequency | null | undefined;
-  id?: string | null | undefined;
-  price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
-  state?: BillSubsState | null | undefined;
-  zone?: BillSubsZone | null | undefined;
-}
-export interface TriggerActivationCheckRequest {
-  /** Zone ID */
-  zoneId: string;
-}
-export interface TriggerActivationCheckResponse {
-  id?: string | null | undefined;
-}
-export type UpdateEnvironmentRequestEnvironmentsList = Array<KaminoEnvironment>;
+export type UpdateEnvironmentRequestEnvironments = Array<KaminoEnvironment>;
 export interface UpdateEnvironmentRequest {
   /** Identifier of the zone. */
   zoneId: string;
-  environments: UpdateEnvironmentRequestEnvironmentsList;
+  environments: UpdateEnvironmentRequestEnvironments;
 }
-export type UpdateEnvironmentResponseEnvironmentsList = Array<KaminoEnvironment>;
+export type UpdateEnvironmentResponseEnvironments = Array<KaminoEnvironment>;
 export interface UpdateEnvironmentResponse {
-  environments: UpdateEnvironmentResponseEnvironmentsList;
+  environments: UpdateEnvironmentResponseEnvironments;
 }
-export type UpdateObservabilityTracingRuleRequestRulesItemAction = "set_trace_settings";
-export type UpdateObservabilityTracingRuleRequestRulesItemActionParameters =
-  DeleteObservabilityTracingRuleResponseRulesItemActionParameters;
-export interface UpdateObservabilityTracingRuleRequestRulesItem {
-  action: UpdateObservabilityTracingRuleRequestRulesItemAction | (string & {});
-  actionParameters: DeleteObservabilityTracingRuleResponseRulesItemActionParameters;
-  description: string;
-  enabled: boolean;
-  /** A Rules language expression that selects requests. */
-  expression: string;
-}
-/** Trace rules in evaluation order. */
-export type UpdateObservabilityTracingRuleRequestRulesList =
-  Array<UpdateObservabilityTracingRuleRequestRulesItem>;
-export interface UpdateObservabilityTracingRuleRequest {
-  /** Specify the zone ID. */
+/** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+export type UpdateHostnameSettingsTlsRequestSettingId = "ciphers" | "min_tls_version" | "http2";
+export interface UpdateHostnameSettingsTlsRequest {
+  /** Identifier. */
   zoneId: string;
-  /** Trace rules in evaluation order. */
-  rules: UpdateObservabilityTracingRuleRequestRulesList;
+  /** The TLS Setting name. The value type depends on the setting: - `ciphers`: value is an array of cipher suite strings (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: value is a TLS version string (`"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"`). - `http2`: value is `"on"` or `"off"`. */
+  settingId: UpdateHostnameSettingsTlsRequestSettingId | (string & {});
+  /** The hostname for which the tls settings are set. */
+  hostname: string;
+  /** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
+  value: TlsCertificatesAndHostnamesValue;
 }
-export type UpdateObservabilityTracingRuleResponseRulesItemAction = "set_trace_settings";
-export type UpdateObservabilityTracingRuleResponseRulesItemActionParameters =
-  DeleteObservabilityTracingRuleResponseRulesItemActionParameters;
-export interface UpdateObservabilityTracingRuleResponseRulesItem {
-  action: UpdateObservabilityTracingRuleResponseRulesItemAction;
-  actionParameters: DeleteObservabilityTracingRuleResponseRulesItemActionParameters;
-  description: string;
-  enabled: boolean;
-  /** A Rules language expression that selects requests. */
-  expression: string;
+export interface UpdateHostnameSettingsTlsResponse {
+  /** This is the time the tls setting was originally created for this hostname. */
+  createdAt?: string | null | undefined;
+  /** The hostname for which the tls settings are set. */
+  hostname?: string | null | undefined;
+  /** Deployment status for the given tls setting. */
+  status?: string | null | undefined;
+  /** This is the time the tls setting was updated. */
+  updatedAt?: string | null | undefined;
+  /** The TLS setting value. The type depends on the `setting_id` used in the request path: - `ciphers`: an array of allowed cipher suite strings in BoringSSL format (e.g., `["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]`). - `min_tls_version`: a string indicating the minimum TLS version -- one of `"1.0"`, `"1.1"`, `"1.2"`, or `"1.3"` (e.g., `"1.2"`). - `http2`: a string indicating whether HTTP/2 is enabled -- `"on"` or `"off"` (e.g., `"on"`). */
+  value?: TlsCertificatesAndHostnamesValue | null | undefined;
 }
-/** Trace rules in evaluation order. */
-export type UpdateObservabilityTracingRuleResponseRulesList =
-  Array<UpdateObservabilityTracingRuleResponseRulesItem>;
-export interface UpdateObservabilityTracingRuleResponse {
-  /** Trace rules in evaluation order. */
-  rules: UpdateObservabilityTracingRuleResponseRulesList;
-}
-/** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-export type UpdateObservabilityTracingSettingsRequestDestinationsList = Array<string>;
-/** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-export type UpdateObservabilityTracingSettingsRequestPropagationPolicy =
-  | "accept"
-  | "authenticated"
-  | "reject";
-export interface UpdateObservabilityTracingSettingsRequest {
-  /** Specify the zone ID. */
+export interface UpdateOriginTlsComplianceModeRequest {
+  /** Identifier. */
   zoneId: string;
-  /** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-  destinations?: UpdateObservabilityTracingSettingsRequestDestinationsList | undefined;
-  /** Whether Cloudflare Traces is enabled for the zone. */
-  enabled?: boolean | undefined;
-  /** Whether trace context is sent externally or across a zone boundary. */
-  forwardContext?: boolean | undefined;
-  /** Whether traces are persisted in Cloudflare. */
-  persist?: boolean | undefined;
-  /** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-  propagationPolicy?:
-    | UpdateObservabilityTracingSettingsRequestPropagationPolicy
-    | (string & {})
-    | undefined;
-  /** The ratio of requests sampled for tracing, from 0 to 1. */
-  samplingRatio?: number | undefined;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: OriginTlsComplianceModesValue;
 }
-/** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-export type UpdateObservabilityTracingSettingsResponseDestinationsList = Array<string>;
-/** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-export type UpdateObservabilityTracingSettingsResponsePropagationPolicy =
-  | "accept"
-  | "authenticated"
-  | "reject";
-export interface UpdateObservabilityTracingSettingsResponse {
-  /** Up to 100 OpenTelemetry destination identifiers that receive traces. */
-  destinations: UpdateObservabilityTracingSettingsResponseDestinationsList;
-  /** Whether Cloudflare Traces is enabled for the zone. */
-  enabled: boolean;
-  /** Whether trace context is sent externally or across a zone boundary. */
-  forwardContext: boolean;
-  /** Whether traces are persisted in Cloudflare. */
-  persist: boolean;
-  /** When inbound trace context may be continued. Authenticated propagation is not supported yet. */
-  propagationPolicy: UpdateObservabilityTracingSettingsResponsePropagationPolicy;
-  /** The ratio of requests sampled for tracing, from 0 to 1. */
-  samplingRatio: number;
+/** ID of the zone setting. */
+export type UpdateOriginTlsComplianceModeResponseId = "origin_tls_compliance_modes";
+export interface UpdateOriginTlsComplianceModeResponse {
+  /** ID of the zone setting. */
+  id: UpdateOriginTlsComplianceModeResponseId;
+  /** Last time this setting was modified. */
+  modifiedOn?: string | null | undefined;
+  /** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint. */
+  value: OriginTlsComplianceModesValue;
 }
 /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
 export type UpdateSubscriptionRequestApp = CreateSubscriptionRequestApp;
@@ -3516,9 +3939,13 @@ export interface UpdateSubscriptionRequest {
   zoneId: string;
   /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
   app?: CreateSubscriptionRequestApp | undefined;
-  componentValues?: BillSubsComponentValues | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | undefined;
+  /** How often the subscription is renewed automatically. */
   frequency?: BillSubsFrequency | (string & {}) | undefined;
-  ratePlan?: BillSubsRatePlan | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
   zone?: BillSubsZoneInput | undefined;
 }
 /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
@@ -3526,17 +3953,105 @@ export type UpdateSubscriptionResponseApp = CreateSubscriptionResponseApp;
 export interface UpdateSubscriptionResponse {
   /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
   app?: CreateSubscriptionResponseApp | null | undefined;
-  componentValues?: BillSubsComponentValues | null | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
   currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
   currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
   currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
   frequency?: BillSubsFrequency | null | undefined;
+  /** Subscription identifier tag. */
   id?: string | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
   price?: number | null | undefined;
-  ratePlan?: BillSubsRatePlan | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | null | undefined;
+  /** The state that the subscription is in. */
   state?: BillSubsState | null | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
   zone?: BillSubsZone | null | undefined;
 }
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export type UpdateSubscriptionBulkRequestApp = CreateSubscriptionRequestApp;
+export interface UpdateSubscriptionBulkRequest {
+  /** Identifier */
+  zoneId: string;
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: CreateSubscriptionRequestApp | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | (string & {}) | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZoneInput | undefined;
+}
+/** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+export type UpdateSubscriptionBulkResponseApp = CreateSubscriptionResponseApp;
+export interface UpdateSubscriptionBulkResponse {
+  /** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. */
+  app?: CreateSubscriptionResponseApp | null | undefined;
+  /** Configurable component values for the subscription. */
+  componentValues?: ComponentValues | null | undefined;
+  /** The monetary unit in which pricing information is displayed. */
+  currency?: string | null | undefined;
+  /** The end of the current period and also when the next billing is due. */
+  currentPeriodEnd?: string | null | undefined;
+  /** When the current billing period started. May match initial_period_start if this is the first period. */
+  currentPeriodStart?: string | null | undefined;
+  /** How often the subscription is renewed automatically. */
+  frequency?: BillSubsFrequency | null | undefined;
+  /** Subscription identifier tag. */
+  id?: string | null | undefined;
+  /** The price of the subscription that will be billed, in US dollars. */
+  price?: number | null | undefined;
+  /** The rate plan applied to the subscription. */
+  ratePlan?: RatePlan | null | undefined;
+  /** The state that the subscription is in. */
+  state?: BillSubsState | null | undefined;
+  /** A simple zone object. May have null properties if not a zone subscription. */
+  zone?: BillSubsZone | null | undefined;
+}
+export type ActivateActivationCheckError = CloudflareOpError;
+/** Rerun the Activation Check Triggeres a new activation check for a PENDING Zone. This can be triggered every 5 min for paygo/ent customers, every hour for FREE Zones. */
+export const activateActivationCheck: API.OperationMethod<
+  ActivateActivationCheckRequest,
+  ActivateActivationCheckResponse,
+  ActivateActivationCheckError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<ActivateActivationCheckRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<ActivateActivationCheckResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ActivateActivationCheck",
+}));
+
+export type BulkEditSettingsError = CloudflareOpError;
+/** Edit multiple zone settings Edit settings for a zone. */
+export const bulkEditSettings: API.OperationMethod<
+  BulkEditSettingsRequest,
+  BulkEditSettingsResponse,
+  BulkEditSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(46, __c1, 14) as any as S.Schema<BulkEditSettingsRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<BulkEditSettingsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkEditSettings",
+}));
+
 export type CreateEnvironmentError = CloudflareOpError;
 /** Create zone environments Creates environments for a zone. */
 export const createEnvironment: API.OperationMethod<
@@ -3545,8 +4060,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(35, __c1, 3) as any as S.Schema<CreateEnvironmentResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3567,32 +4082,14 @@ export const createHold: API.OperationMethod<
   CreateHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<CreateHoldRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<CreateHoldResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<CreateHoldRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<CreateHoldResponse>,
   errors: [ZoneHoldsRequireEnterprise, InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateHold",
-}));
-
-export type CreateOhttpGatewayError = CloudflareOpError;
-/** Enable OHTTP Gateway Idempotently enables OHTTP Gateway for the zone. Requires product subscription to call. */
-export const createOhttpGateway: API.OperationMethod<
-  CreateOhttpGatewayRequest,
-  CreateOhttpGatewayResponse,
-  CreateOhttpGatewayError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<CreateOhttpGatewayRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<CreateOhttpGatewayResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateOhttpGateway",
 }));
 
 export type CreateSubscriptionError = CloudflareOpError;
@@ -3603,32 +4100,14 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(292, __c9, 4) as any as S.Schema<CreateSubscriptionResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSubscription",
-}));
-
-export type CreateSubscriptionForZoneError = CloudflareOpError;
-/** Create Zone Subscription Create a zone subscription, either plan or add-ons. Retained for audit-log coverage. Use the singular `/zones/{zone_id}/subscription` path instead. */
-export const createSubscriptionForZone: API.OperationMethod<
-  CreateSubscriptionForZoneRequest,
-  CreateSubscriptionForZoneResponse,
-  CreateSubscriptionForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<CreateSubscriptionForZoneRequest>,
-  output: __S(292, __c9, 4) as any as S.Schema<CreateSubscriptionForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateSubscriptionForZone",
 }));
 
 export type CreateZoneError =
@@ -3646,8 +4125,8 @@ export const createZone: API.OperationMethod<
   CreateZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<CreateZoneRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<CreateZoneResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<CreateZoneRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CreateZoneResponse>,
   errors: [
     ZoneAlreadyExists,
     ZoneCreationBlocked,
@@ -3671,8 +4150,8 @@ export const deleteAegis: API.OperationMethod<
   DeleteAegisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<DeleteAegisRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<DeleteAegisResponse>,
+  input: __S(576, __c18, 0) as any as S.Schema<DeleteAegisRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<DeleteAegisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3689,8 +4168,8 @@ export const deleteEnvironment: API.OperationMethod<
   DeleteEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<DeleteEnvironmentRequest>,
-  output: __S(35, __c1, 3) as any as S.Schema<DeleteEnvironmentResponse>,
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteEnvironmentRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<DeleteEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3707,8 +4186,8 @@ export const deleteHold: API.OperationMethod<
   DeleteHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteHoldRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<DeleteHoldResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteHoldRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<DeleteHoldResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3717,58 +4196,44 @@ export const deleteHold: API.OperationMethod<
   span: "DeleteHold",
 }));
 
-export type DeleteObservabilityTracingRuleError = CloudflareOpError;
-/** Delete zone trace rules Delete every sampling override from a zone's managed Cloudflare Traces ruleset. */
-export const deleteObservabilityTracingRule: API.OperationMethod<
-  DeleteObservabilityTracingRuleRequest,
-  DeleteObservabilityTracingRuleResponse,
-  DeleteObservabilityTracingRuleError,
+export type DeleteHostnameSettingsTlsError =
+  | AdvancedCertificateManagerRequired
+  | HostnameTlsSettingNotFound
+  | Forbidden
+  | CloudflareOpError;
+/** Delete TLS setting for hostname Delete the tls setting value for the hostname. */
+export const deleteHostnameSettingsTls: API.OperationMethod<
+  DeleteHostnameSettingsTlsRequest,
+  DeleteHostnameSettingsTlsResponse,
+  DeleteHostnameSettingsTlsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteObservabilityTracingRuleRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<DeleteObservabilityTracingRuleResponse>,
-  errors: [],
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteHostnameSettingsTlsRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteHostnameSettingsTlsResponse>,
+  errors: [AdvancedCertificateManagerRequired, HostnameTlsSettingNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteObservabilityTracingRule",
+  span: "DeleteHostnameSettingsTls",
 }));
 
-export type DeleteObservabilityTracingSettingsError = CloudflareOpError;
-/** Reset zone tracing settings Reset the zone-level Cloudflare Traces settings to their defaults while preserving the sampling rules. */
-export const deleteObservabilityTracingSettings: API.OperationMethod<
-  DeleteObservabilityTracingSettingsRequest,
-  DeleteObservabilityTracingSettingsResponse,
-  DeleteObservabilityTracingSettingsError,
+export type DeleteOriginTlsComplianceModeError = CloudflareOpError;
+/** Delete Origin TLS Compliance Modes setting Delete the Origin TLS Compliance Modes setting for the zone, removing any configured compliance constraint. After deletion, Cloudflare's default behavior applies (no compliance filtering of the key-exchange algorithm list sent to the origin). */
+export const deleteOriginTlsComplianceMode: API.OperationMethod<
+  DeleteOriginTlsComplianceModeRequest,
+  DeleteOriginTlsComplianceModeResponse,
+  DeleteOriginTlsComplianceModeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<DeleteObservabilityTracingSettingsRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<DeleteObservabilityTracingSettingsResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteOriginTlsComplianceModeRequest>,
+  output: __S(801, __c25, 1) as any as S.Schema<DeleteOriginTlsComplianceModeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteObservabilityTracingSettings",
-}));
-
-export type DeleteOhttpGatewayError = CloudflareOpError;
-/** Disable OHTTP Gateway Idempotently disables Oblivious HTTP Gateway for the zone. Requires product subscription to call. */
-export const deleteOhttpGateway: API.OperationMethod<
-  DeleteOhttpGatewayRequest,
-  DeleteOhttpGatewayResponse,
-  DeleteOhttpGatewayError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteOhttpGatewayRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<DeleteOhttpGatewayResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteOhttpGateway",
+  span: "DeleteOriginTlsComplianceMode",
 }));
 
 export type DeleteSubscriptionError = CloudflareOpError;
@@ -3789,6 +4254,24 @@ export const deleteSubscription: API.OperationMethod<
   span: "DeleteSubscription",
 }));
 
+export type DeleteSubscriptionBulkError = CloudflareOpError;
+/** Delete Zone Subscription Deletes a zone's subscription. Retained for audit-log coverage. Use the singular `/zones/{zone_id}/subscription` path instead. */
+export const deleteSubscriptionBulk: API.OperationMethod<
+  DeleteSubscriptionBulkRequest,
+  DeleteSubscriptionBulkResponse,
+  DeleteSubscriptionBulkError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteSubscriptionBulkRequest>,
+  output: __S(864, __c27, 0) as any as S.Schema<DeleteSubscriptionBulkResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSubscriptionBulk",
+}));
+
 export type DeleteZoneError = InvalidZoneIdentifier | CloudflareOpError;
 /** Delete Zone Deletes an existing zone. */
 export const deleteZone: API.OperationMethod<
@@ -3797,8 +4280,8 @@ export const deleteZone: API.OperationMethod<
   DeleteZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteZoneRequest>,
-  output: __S(897, __c28, 1) as any as S.Schema<DeleteZoneResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteZoneRequest>,
+  output: __S(929, __c29, 1) as any as S.Schema<DeleteZoneResponse>,
   errors: [InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3815,8 +4298,8 @@ export const editAegis: API.OperationMethod<
   EditAegisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<EditAegisRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<EditAegisResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<EditAegisRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<EditAegisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3833,8 +4316,8 @@ export const editAutomaticPlatformOptimization: API.OperationMethod<
   EditAutomaticPlatformOptimizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(962, __c30, 2) as any as S.Schema<EditAutomaticPlatformOptimizationRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditAutomaticPlatformOptimizationResponse>,
+  input: __S(994, __c31, 2) as any as S.Schema<EditAutomaticPlatformOptimizationRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<EditAutomaticPlatformOptimizationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3851,14 +4334,32 @@ export const editBinaryAst: API.OperationMethod<
   EditBinaryAstError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<EditBinaryAstRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditBinaryAstResponse>,
+  input: __S(1056, __c33, 0) as any as S.Schema<EditBinaryAstRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<EditBinaryAstResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EditBinaryAst",
+}));
+
+export type EditEnvironmentError = CloudflareOpError;
+/** Partially update zone environments Applies partial updates to zone environments. */
+export const editEnvironment: API.OperationMethod<
+  EditEnvironmentRequest,
+  EditEnvironmentResponse,
+  EditEnvironmentError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c34, 0) as any as S.Schema<EditEnvironmentRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<EditEnvironmentResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditEnvironment",
 }));
 
 export type EditFontError = CloudflareOpError;
@@ -3869,8 +4370,8 @@ export const editFont: API.OperationMethod<
   EditFontError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<EditFontRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditFontResponse>,
+  input: __S(1120, __c35, 0) as any as S.Schema<EditFontRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<EditFontResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3887,14 +4388,37 @@ export const editH2Prioritization: API.OperationMethod<
   EditH2PrioritizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<EditH2PrioritizationRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditH2PrioritizationResponse>,
+  input: __S(1152, __c36, 0) as any as S.Schema<EditH2PrioritizationRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<EditH2PrioritizationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EditH2Prioritization",
+}));
+
+export type EditHoldError =
+  | ZoneHoldNotFound
+  | ZoneHoldsRequireEnterprise
+  | InvalidZoneIdentifier
+  | Forbidden
+  | CloudflareOpError;
+/** Update Zone Hold Update the `hold_after` and/or `include_subdomains` values on an existing zone hold. The hold is enabled if the `hold_after` date-time value is in the past. Existing zone holds can be removed from CDN-only zones by setting `hold_after` to `null`. Other zone hold updates cannot be made on CDN-only zones. Active holds are automatically disabled when a zone transitions to CDN-only mode. */
+export const editHold: API.OperationMethod<
+  EditHoldRequest,
+  EditHoldResponse,
+  EditHoldError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1184, __c37, 0) as any as S.Schema<EditHoldRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<EditHoldResponse>,
+  errors: [ZoneHoldNotFound, ZoneHoldsRequireEnterprise, InvalidZoneIdentifier, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditHold",
 }));
 
 export type EditImageResizingError = CloudflareOpError;
@@ -3905,8 +4429,8 @@ export const editImageResizing: API.OperationMethod<
   EditImageResizingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<EditImageResizingRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditImageResizingResponse>,
+  input: __S(1216, __c38, 0) as any as S.Schema<EditImageResizingRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<EditImageResizingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3915,22 +4439,22 @@ export const editImageResizing: API.OperationMethod<
   span: "EditImageResizing",
 }));
 
-export type EditNelError = CloudflareOpError;
+export type EditNelSettingError = CloudflareOpError;
 /** Edit NEL setting Updates the Network Error Logging (NEL) setting for a zone. Requires the NEL product feature to be enabled for the zone. The setting controls whether browsers report network errors to Cloudflare's NEL endpoint. */
-export const editNel: API.OperationMethod<
-  EditNelRequest,
-  EditNelResponse,
-  EditNelError,
+export const editNelSetting: API.OperationMethod<
+  EditNelSettingRequest,
+  EditNelSettingResponse,
+  EditNelSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<EditNelRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<EditNelResponse>,
+  input: __S(1248, __c39, 0) as any as S.Schema<EditNelSettingRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<EditNelSettingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "EditNel",
+  span: "EditNelSetting",
 }));
 
 export type EditOriginH2MaxStreamError = CloudflareOpError;
@@ -3941,8 +4465,8 @@ export const editOriginH2MaxStream: API.OperationMethod<
   EditOriginH2MaxStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<EditOriginH2MaxStreamRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<EditOriginH2MaxStreamResponse>,
+  input: __S(1312, __c41, 0) as any as S.Schema<EditOriginH2MaxStreamRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<EditOriginH2MaxStreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3959,14 +4483,32 @@ export const editOriginMaxHttpVersion: API.OperationMethod<
   EditOriginMaxHttpVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<EditOriginMaxHttpVersionRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<EditOriginMaxHttpVersionResponse>,
+  input: __S(1376, __c43, 0) as any as S.Schema<EditOriginMaxHttpVersionRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<EditOriginMaxHttpVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EditOriginMaxHttpVersion",
+}));
+
+export type EditOriginTlsComplianceModeError = CloudflareOpError;
+/** Change Origin TLS Compliance Modes setting Update the set of TLS compliance modes for the zone. PATCH performs a full replace of the modes list, not a merge -- the request body is treated as the complete new list, and any modes not present in it are removed. (To remove a single mode from an existing configuration, send the updated list without it.) The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response. */
+export const editOriginTlsComplianceMode: API.OperationMethod<
+  EditOriginTlsComplianceModeRequest,
+  EditOriginTlsComplianceModeResponse,
+  EditOriginTlsComplianceModeError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1440, __c45, 0) as any as S.Schema<EditOriginTlsComplianceModeRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<EditOriginTlsComplianceModeResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditOriginTlsComplianceMode",
 }));
 
 export type EditRumError = CloudflareOpError;
@@ -3977,14 +4519,32 @@ export const editRum: API.OperationMethod<
   EditRumError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c42, 0) as any as S.Schema<EditRumRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<EditRumResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<EditRumRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<EditRumResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EditRum",
+}));
+
+export type EditSettingsError = InvalidZoneIdentifier | Forbidden | CloudflareOpError;
+/** Edit zone setting Updates a single zone setting by the identifier */
+export const editSettings: API.OperationMethod<
+  EditSettingsRequest,
+  EditSettingsResponse,
+  EditSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1569, __c49, 1) as any as S.Schema<EditSettingsRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<EditSettingsResponse>,
+  errors: [InvalidZoneIdentifier, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSettings",
 }));
 
 export type EditSpeedBrainError = CloudflareOpError;
@@ -3995,8 +4555,8 @@ export const editSpeedBrain: API.OperationMethod<
   EditSpeedBrainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<EditSpeedBrainRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditSpeedBrainResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<EditSpeedBrainRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<EditSpeedBrainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4013,8 +4573,8 @@ export const editTransformationsAllowedOrigin: API.OperationMethod<
   EditTransformationsAllowedOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<EditTransformationsAllowedOriginRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditTransformationsAllowedOriginResponse>,
+  input: __S(1696, __c53, 0) as any as S.Schema<EditTransformationsAllowedOriginRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<EditTransformationsAllowedOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4031,8 +4591,8 @@ export const editTransformationsC2pa: API.OperationMethod<
   EditTransformationsC2paError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<EditTransformationsC2paRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<EditTransformationsC2paResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<EditTransformationsC2paRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<EditTransformationsC2paResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4049,14 +4609,32 @@ export const editTransformationsConfig: API.OperationMethod<
   EditTransformationsConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<EditTransformationsConfigRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<EditTransformationsConfigResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<EditTransformationsConfigRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<EditTransformationsConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EditTransformationsConfig",
+}));
+
+export type EditZoneError = InvalidZoneIdentifier | CloudflareOpError;
+/** Edit Zone Edits a zone. Only one zone property can be changed at a time. */
+export const editZone: API.OperationMethod<
+  EditZoneRequest,
+  EditZoneResponse,
+  EditZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1824, __c57, 0) as any as S.Schema<EditZoneRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<EditZoneResponse>,
+  errors: [InvalidZoneIdentifier],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditZone",
 }));
 
 export type GetAegisError = CloudflareOpError;
@@ -4067,8 +4645,8 @@ export const getAegis: API.OperationMethod<
   GetAegisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetAegisRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<GetAegisResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetAegisRequest>,
+  output: __S(608, __c19, 0) as any as S.Schema<GetAegisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4085,8 +4663,8 @@ export const getAutomaticPlatformOptimization: API.OperationMethod<
   GetAutomaticPlatformOptimizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetAutomaticPlatformOptimizationRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetAutomaticPlatformOptimizationResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetAutomaticPlatformOptimizationRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetAutomaticPlatformOptimizationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4103,50 +4681,14 @@ export const getBinaryAst: API.OperationMethod<
   GetBinaryAstError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetBinaryAstRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetBinaryAstResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetBinaryAstRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetBinaryAstResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBinaryAst",
-}));
-
-export type GetCtAlertingError = CloudflareOpError;
-/** Get CT Alerting Subscription Retrieve the Certificate Transparency alerting subscription settings for a zone. Returns whether CT monitoring is enabled and the list of email addresses that receive alerts, if any have been configured. */
-export const getCtAlerting: API.OperationMethod<
-  GetCtAlertingRequest,
-  GetCtAlertingResponse,
-  GetCtAlertingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetCtAlertingRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<GetCtAlertingResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetCtAlerting",
-}));
-
-export type GetCustomNameserverError = InvalidZoneIdentifier | Forbidden | CloudflareOpError;
-/** Get Account Custom Nameserver Related Zone Metadata Get metadata for account-level custom nameservers on a zone. Deprecated in favor of [Show DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-a-zone-list-dns-settings). */
-export const getCustomNameserver: API.OperationMethod<
-  GetCustomNameserverRequest,
-  GetCustomNameserverResponse,
-  GetCustomNameserverError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetCustomNameserverRequest>,
-  output: __S(1733, __c54, 5) as any as S.Schema<GetCustomNameserverResponse>,
-  errors: [InvalidZoneIdentifier, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetCustomNameserver",
 }));
 
 export type GetFontError = CloudflareOpError;
@@ -4157,8 +4699,8 @@ export const getFont: API.OperationMethod<
   GetFontError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetFontRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetFontResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<GetFontRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetFontResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4175,8 +4717,8 @@ export const getH2Prioritization: API.OperationMethod<
   GetH2PrioritizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetH2PrioritizationRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetH2PrioritizationResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<GetH2PrioritizationRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetH2PrioritizationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4193,14 +4735,64 @@ export const getHold: API.OperationMethod<
   GetHoldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetHoldRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<GetHoldResponse>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetHoldRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<GetHoldResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetHold",
+}));
+
+export type GetHostnameSettingsTlsError = CloudflareOpError;
+/** List TLS setting for hostnames List the requested TLS setting for the hostnames under this zone. */
+export const getHostnameSettingsTls: API.PaginatedOperationMethod<
+  GetHostnameSettingsTlsRequest,
+  GetHostnameSettingsTlsResponse,
+  GetHostnameSettingsTlsError,
+  CloudflareOpContext,
+  HostnameTlsSetting
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2048, __c64, 0) as any as S.Schema<GetHostnameSettingsTlsRequest>,
+    output: __S(2051, __c64, 3) as any as S.Schema<GetHostnameSettingsTlsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetHostnameSettingsTls",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type GetHostnameSettingsTlsSingleError =
+  | AdvancedCertificateManagerRequired
+  | Forbidden
+  | CloudflareOpError;
+/** Get TLS setting for hostname Get the requested TLS setting for the hostname. */
+export const getHostnameSettingsTlsSingle: API.OperationMethod<
+  GetHostnameSettingsTlsSingleRequest,
+  GetHostnameSettingsTlsSingleResponse,
+  GetHostnameSettingsTlsSingleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2080, __c65, 0) as any as S.Schema<GetHostnameSettingsTlsSingleRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<GetHostnameSettingsTlsSingleResponse>,
+  errors: [AdvancedCertificateManagerRequired, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetHostnameSettingsTlsSingle",
 }));
 
 export type GetImageResizingError = CloudflareOpError;
@@ -4211,8 +4803,8 @@ export const getImageResizing: API.OperationMethod<
   GetImageResizingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetImageResizingRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetImageResizingResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<GetImageResizingRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetImageResizingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4221,76 +4813,22 @@ export const getImageResizing: API.OperationMethod<
   span: "GetImageResizing",
 }));
 
-export type GetNelError = CloudflareOpError;
+export type GetNelSettingError = CloudflareOpError;
 /** Get NEL setting Fetches the Network Error Logging (NEL) setting for a zone. NEL allows browsers to report network errors to a configured endpoint. The setting is enabled by default for free and pro zones, and disabled by default for business and enterprise zones unless the NEL product feature is enabled. */
-export const getNel: API.OperationMethod<
-  GetNelRequest,
-  GetNelResponse,
-  GetNelError,
+export const getNelSetting: API.OperationMethod<
+  GetNelSettingRequest,
+  GetNelSettingResponse,
+  GetNelSettingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<GetNelRequest>,
-  output: __S(1185, __c37, 1) as any as S.Schema<GetNelResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetNelSettingRequest>,
+  output: __S(1281, __c40, 1) as any as S.Schema<GetNelSettingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetNel",
-}));
-
-export type GetObservabilityTracingRuleError = CloudflareOpError;
-/** View zone trace rules Retrieve the ordered sampling overrides for a zone's managed Cloudflare Traces ruleset. */
-export const getObservabilityTracingRule: API.OperationMethod<
-  GetObservabilityTracingRuleRequest,
-  GetObservabilityTracingRuleResponse,
-  GetObservabilityTracingRuleError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetObservabilityTracingRuleRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<GetObservabilityTracingRuleResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetObservabilityTracingRule",
-}));
-
-export type GetObservabilityTracingSettingsError = CloudflareOpError;
-/** View zone tracing settings Retrieve the zone-level Cloudflare Traces settings. */
-export const getObservabilityTracingSettings: API.OperationMethod<
-  GetObservabilityTracingSettingsRequest,
-  GetObservabilityTracingSettingsResponse,
-  GetObservabilityTracingSettingsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetObservabilityTracingSettingsRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<GetObservabilityTracingSettingsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetObservabilityTracingSettings",
-}));
-
-export type GetOhttpGatewayError = CloudflareOpError;
-/** Get OHTTP Gateway enablement Returns the state of Oblivious HTTP enablement for the zone. Requires product subscription to call. */
-export const getOhttpGateway: API.OperationMethod<
-  GetOhttpGatewayRequest,
-  GetOhttpGatewayResponse,
-  GetOhttpGatewayError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetOhttpGatewayRequest>,
-  output: __S(160, __c5, 0) as any as S.Schema<GetOhttpGatewayResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetOhttpGateway",
+  span: "GetNelSetting",
 }));
 
 export type GetOriginH2MaxStreamError = CloudflareOpError;
@@ -4301,8 +4839,8 @@ export const getOriginH2MaxStream: API.OperationMethod<
   GetOriginH2MaxStreamError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetOriginH2MaxStreamRequest>,
-  output: __S(1248, __c39, 0) as any as S.Schema<GetOriginH2MaxStreamResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<GetOriginH2MaxStreamRequest>,
+  output: __S(1344, __c42, 0) as any as S.Schema<GetOriginH2MaxStreamResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4319,14 +4857,32 @@ export const getOriginMaxHttpVersion: API.OperationMethod<
   GetOriginMaxHttpVersionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetOriginMaxHttpVersionRequest>,
-  output: __S(1312, __c41, 0) as any as S.Schema<GetOriginMaxHttpVersionResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<GetOriginMaxHttpVersionRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<GetOriginMaxHttpVersionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOriginMaxHttpVersion",
+}));
+
+export type GetOriginTlsComplianceModeError = CloudflareOpError;
+/** Get Origin TLS Compliance Modes setting Origin TLS Compliance Modes constrains the set of TLS key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. The value is a list of named compliance modes (currently `fips` and `pqh`). Multiple modes are combined as the intersection of their permitted algorithm lists. An empty list (or no rule configured) means no compliance constraint is applied. */
+export const getOriginTlsComplianceMode: API.OperationMethod<
+  GetOriginTlsComplianceModeRequest,
+  GetOriginTlsComplianceModeResponse,
+  GetOriginTlsComplianceModeError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2240, __c70, 0) as any as S.Schema<GetOriginTlsComplianceModeRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<GetOriginTlsComplianceModeResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetOriginTlsComplianceMode",
 }));
 
 export type GetPlanError = CloudflareOpError;
@@ -4337,8 +4893,8 @@ export const getPlan: API.OperationMethod<
   GetPlanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<GetPlanRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<GetPlanResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<GetPlanRequest>,
+  output: __S(2273, __c71, 1) as any as S.Schema<GetPlanResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4346,29 +4902,6 @@ export const getPlan: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetPlan",
 }));
-
-export type GetRatePlanError = CloudflareOpError;
-/** List Available Rate Plans Lists all rate plans the zone can subscribe to. */
-export const getRatePlan: API.PaginatedOperationMethod<
-  GetRatePlanRequest,
-  GetRatePlanResponse,
-  GetRatePlanError,
-  CloudflareOpContext,
-  BillSubsPlanRatePlan
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(2112, __c66, 0) as any as S.Schema<GetRatePlanRequest>,
-    output: __S(2117, __c66, 5) as any as S.Schema<GetRatePlanResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetRatePlan",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
 
 export type GetRumError = CloudflareOpError;
 /** Get RUM status for a zone Retrieves RUM status for a zone. */
@@ -4378,8 +4911,8 @@ export const getRum: API.OperationMethod<
   GetRumError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<GetRumRequest>,
-  output: __S(1376, __c43, 0) as any as S.Schema<GetRumResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<GetRumRequest>,
+  output: __S(1536, __c48, 0) as any as S.Schema<GetRumResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4388,22 +4921,22 @@ export const getRum: API.OperationMethod<
   span: "GetRum",
 }));
 
-export type GetSettingError = InvalidZoneIdentifier | Forbidden | CloudflareOpError;
+export type GetSettingsError = InvalidZoneIdentifier | Forbidden | CloudflareOpError;
 /** Get zone setting Fetch a single zone setting by name */
-export const getSetting: API.OperationMethod<
-  GetSettingRequest,
-  GetSettingResponse,
-  GetSettingError,
+export const getSettings: API.OperationMethod<
+  GetSettingsRequest,
+  GetSettingsResponse,
+  GetSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<GetSettingResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<GetSettingsResponse>,
   errors: [InvalidZoneIdentifier, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSetting",
+  span: "GetSettings",
 }));
 
 export type GetSpeedBrainError = CloudflareOpError;
@@ -4414,8 +4947,8 @@ export const getSpeedBrain: API.OperationMethod<
   GetSpeedBrainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<GetSpeedBrainRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetSpeedBrainResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetSpeedBrainRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GetSpeedBrainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4432,8 +4965,8 @@ export const getSubscription: API.OperationMethod<
   GetSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<GetSubscriptionRequest>,
-  output: __S(292, __c9, 4) as any as S.Schema<GetSubscriptionResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetSubscriptionRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<GetSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4450,8 +4983,8 @@ export const getTransformationsAllowedOrigin: API.OperationMethod<
   GetTransformationsAllowedOriginError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetTransformationsAllowedOriginRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetTransformationsAllowedOriginResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetTransformationsAllowedOriginRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetTransformationsAllowedOriginResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4468,8 +5001,8 @@ export const getTransformationsC2pa: API.OperationMethod<
   GetTransformationsC2paError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<GetTransformationsC2paRequest>,
-  output: __S(992, __c31, 0) as any as S.Schema<GetTransformationsC2paResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetTransformationsC2paRequest>,
+  output: __S(1024, __c32, 0) as any as S.Schema<GetTransformationsC2paResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4486,8 +5019,8 @@ export const getTransformationsConfig: API.OperationMethod<
   GetTransformationsConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetTransformationsConfigRequest>,
-  output: __S(1537, __c48, 1) as any as S.Schema<GetTransformationsConfigResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetTransformationsConfigRequest>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetTransformationsConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4504,32 +5037,14 @@ export const getZone: API.OperationMethod<
   GetZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetZoneRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<GetZoneResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetZoneRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<GetZoneResponse>,
   errors: [InvalidZoneIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetZone",
-}));
-
-export type ListEntitlementsError = CloudflareOpError;
-/** Get Zone Entitlements Returns the list of entitlements (features and their allocations) for a given zone. Each entitlement describes a product feature the zone is permitted to use and the allocation value (boolean, count, range, enum, or string) that governs its behaviour. */
-export const listEntitlements: API.OperationMethod<
-  ListEntitlementsRequest,
-  ListEntitlementsResponse,
-  ListEntitlementsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<ListEntitlementsRequest>,
-  output: __S(2472, __c77, 8) as any as S.Schema<ListEntitlementsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListEntitlements",
 }));
 
 export type ListEnvironmentsError = CloudflareOpError;
@@ -4540,8 +5055,8 @@ export const listEnvironments: API.OperationMethod<
   ListEnvironmentsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<ListEnvironmentsRequest>,
-  output: __S(35, __c1, 3) as any as S.Schema<ListEnvironmentsResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ListEnvironmentsRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<ListEnvironmentsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4557,17 +5072,40 @@ export const listPlans: API.PaginatedOperationMethod<
   ListPlansResponse,
   ListPlansError,
   CloudflareOpContext,
-  BillSubsAvailableRatePlan
+  AvailableRatePlan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2528, __c79, 0) as any as S.Schema<ListPlansRequest>,
-    output: __S(2531, __c79, 3) as any as S.Schema<ListPlansResponse>,
+    input: __S(2592, __c81, 0) as any as S.Schema<ListPlansRequest>,
+    output: __S(2595, __c81, 3) as any as S.Schema<ListPlansResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListPlans",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListRatePlansError = CloudflareOpError;
+/** List Available Rate Plans Lists all rate plans the zone can subscribe to. */
+export const listRatePlans: API.PaginatedOperationMethod<
+  ListRatePlansRequest,
+  ListRatePlansResponse,
+  ListRatePlansError,
+  CloudflareOpContext,
+  PlanRatePlan
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2624, __c82, 0) as any as S.Schema<ListRatePlansRequest>,
+    output: __S(2629, __c82, 5) as any as S.Schema<ListRatePlansResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListRatePlans",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -4581,8 +5119,8 @@ export const listSettings: API.OperationMethod<
   ListSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<ListSettingsRequest>,
-  output: __S(2594, __c81, 2) as any as S.Schema<ListSettingsResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ListSettingsRequest>,
+  output: __S(162, __c5, 2) as any as S.Schema<ListSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4598,11 +5136,11 @@ export const listZones: API.PaginatedOperationMethod<
   ListZonesResponse,
   ListZonesError,
   CloudflareOpContext,
-  ZonesZone
+  Zone
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2626, __c82, 2) as any as S.Schema<ListZonesRequest>,
-    output: __S(2629, __c82, 5) as any as S.Schema<ListZonesResponse>,
+    input: __S(2690, __c84, 2) as any as S.Schema<ListZonesRequest>,
+    output: __S(2693, __c84, 5) as any as S.Schema<ListZonesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4620,128 +5158,6 @@ export const listZones: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchCtAlertingError = CloudflareOpError;
-/** Update CT Alerting Subscription Create or update the Certificate Transparency alerting subscription for a zone. Enables or disables email notifications when certificates are issued for the zone's domains. The `enabled` field is required on every request and controls whether the subscription is active. The `emails` field is optional and, when provided, replaces the stored recipient list for the zone. When `emails` is omitted, the stored recipient list is preserved and only the enabled state is toggled. A maximum of 100 email addresses may be configured per zone. Requests that omit `enabled` are rejected with error code 1008. Subscribe and unsubscribe notification emails are only sent for recipients whose effective subscription state changes. Idempotent requests (no state change) send no notification email. */
-export const patchCtAlerting: API.OperationMethod<
-  PatchCtAlertingRequest,
-  PatchCtAlertingResponse,
-  PatchCtAlertingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<PatchCtAlertingRequest>,
-  output: __S(1696, __c53, 0) as any as S.Schema<PatchCtAlertingResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchCtAlerting",
-}));
-
-export type PatchEnvironmentError = CloudflareOpError;
-/** Partially update zone environments Applies partial updates to zone environments. */
-export const patchEnvironment: API.OperationMethod<
-  PatchEnvironmentRequest,
-  PatchEnvironmentResponse,
-  PatchEnvironmentError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<PatchEnvironmentRequest>,
-  output: __S(35, __c1, 3) as any as S.Schema<PatchEnvironmentResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchEnvironment",
-}));
-
-export type PatchHoldError =
-  | ZoneHoldNotFound
-  | ZoneHoldsRequireEnterprise
-  | InvalidZoneIdentifier
-  | Forbidden
-  | CloudflareOpError;
-/** Update Zone Hold Update the `hold_after` and/or `include_subdomains` values on an existing zone hold. The hold is enabled if the `hold_after` date-time value is in the past. Existing zone holds can be removed from CDN-only zones by setting `hold_after` to `null`. Other zone hold updates cannot be made on CDN-only zones. Active holds are automatically disabled when a zone transitions to CDN-only mode. */
-export const patchHold: API.OperationMethod<
-  PatchHoldRequest,
-  PatchHoldResponse,
-  PatchHoldError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<PatchHoldRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<PatchHoldResponse>,
-  errors: [ZoneHoldNotFound, ZoneHoldsRequireEnterprise, InvalidZoneIdentifier, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchHold",
-}));
-
-export type PatchSettingError = InvalidZoneIdentifier | Forbidden | CloudflareOpError;
-/** Edit zone setting Updates a single zone setting by the identifier */
-export const patchSetting: API.OperationMethod<
-  PatchSettingRequest,
-  PatchSettingResponse,
-  PatchSettingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2753, __c86, 1) as any as S.Schema<PatchSettingRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<PatchSettingResponse>,
-  errors: [InvalidZoneIdentifier, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSetting",
-}));
-
-export type PatchZoneError = InvalidZoneIdentifier | CloudflareOpError;
-/** Edit Zone Edits a zone. Only one zone property can be changed at a time. */
-export const patchZone: API.OperationMethod<
-  PatchZoneRequest,
-  PatchZoneResponse,
-  PatchZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<PatchZoneRequest>,
-  output: __S(448, __c14, 0) as any as S.Schema<PatchZoneResponse>,
-  errors: [InvalidZoneIdentifier],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchZone",
-}));
-
-export type PutCustomNameserverError =
-  | InvalidZoneIdentifier
-  | CustomNameserverSetNotFound
-  | Forbidden
-  | CloudflareOpError;
-/** Set Account Custom Nameserver Related Zone Metadata Set metadata for account-level custom nameservers on a zone. If you would like new zones in the account to use account custom nameservers by default, use PUT /accounts/:identifier to set the account setting use_account_custom_ns_by_default to true. Deprecated in favor of [Update DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-a-zone-update-dns-settings). */
-export const putCustomNameserver: API.PaginatedOperationMethod<
-  PutCustomNameserverRequest,
-  PutCustomNameserverResponse,
-  PutCustomNameserverError,
-  CloudflareOpContext,
-  string
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(2816, __c88, 0) as any as S.Schema<PutCustomNameserverRequest>,
-    output: __S(2817, __c88, 1) as any as S.Schema<PutCustomNameserverResponse>,
-    errors: [InvalidZoneIdentifier, CustomNameserverSetNotFound, Forbidden],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "PutCustomNameserver",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
 export type RollbackEnvironmentError = CloudflareOpError;
 /** Roll back zone environment Rolls a zone environment back to its previous version. */
 export const rollbackEnvironment: API.OperationMethod<
@@ -4750,8 +5166,8 @@ export const rollbackEnvironment: API.OperationMethod<
   RollbackEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<RollbackEnvironmentRequest>,
-  output: __S(35, __c1, 3) as any as S.Schema<RollbackEnvironmentResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<RollbackEnvironmentRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<RollbackEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4760,77 +5176,32 @@ export const rollbackEnvironment: API.OperationMethod<
   span: "RollbackEnvironment",
 }));
 
-export type SettingsBulkEditError = CloudflareOpError;
-/** Edit multiple zone settings Edit settings for a zone. */
-export const settingsBulkEdit: API.OperationMethod<
-  SettingsBulkEditRequest,
-  SettingsBulkEditResponse,
-  SettingsBulkEditError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2894, __c90, 14) as any as S.Schema<SettingsBulkEditRequest>,
-  output: __S(2594, __c81, 2) as any as S.Schema<SettingsBulkEditResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SettingsBulkEdit",
-}));
-
-export type SubscriptionsDeleteBulkError = CloudflareOpError;
-/** Delete Zone Subscription Deletes a zone's subscription. Retained for audit-log coverage. Use the singular `/zones/{zone_id}/subscription` path instead. */
-export const subscriptionsDeleteBulk: API.OperationMethod<
-  SubscriptionsDeleteBulkRequest,
-  SubscriptionsDeleteBulkResponse,
-  SubscriptionsDeleteBulkError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<SubscriptionsDeleteBulkRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<SubscriptionsDeleteBulkResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SubscriptionsDeleteBulk",
-}));
-
-export type SubscriptionsUpdateBulkError = CloudflareOpError;
-/** Update Zone Subscription Updates zone subscriptions, either plan or add-ons. Retained for audit-log coverage. Use the singular `/zones/{zone_id}/subscription` path instead. */
-export const subscriptionsUpdateBulk: API.OperationMethod<
-  SubscriptionsUpdateBulkRequest,
-  SubscriptionsUpdateBulkResponse,
-  SubscriptionsUpdateBulkError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<SubscriptionsUpdateBulkRequest>,
-  output: __S(292, __c9, 4) as any as S.Schema<SubscriptionsUpdateBulkResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SubscriptionsUpdateBulk",
-}));
-
-export type TriggerActivationCheckError = CloudflareOpError;
-/** Rerun the Activation Check Triggeres a new activation check for a PENDING Zone. This can be triggered every 5 min for paygo/ent customers, every hour for FREE Zones. */
-export const triggerActivationCheck: API.OperationMethod<
-  TriggerActivationCheckRequest,
-  TriggerActivationCheckResponse,
-  TriggerActivationCheckError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<TriggerActivationCheckRequest>,
-  output: __S(2977, __c93, 1) as any as S.Schema<TriggerActivationCheckResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TriggerActivationCheck",
-}));
+export type UpdateCustomNameserverError =
+  | InvalidZoneIdentifier
+  | CustomNameserverSetNotFound
+  | Forbidden
+  | CloudflareOpError;
+/** Set Account Custom Nameserver Related Zone Metadata Set metadata for account-level custom nameservers on a zone. If you would like new zones in the account to use account custom nameservers by default, use PUT /accounts/:identifier to set the account setting use_account_custom_ns_by_default to true. Deprecated in favor of [Update DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-a-zone-update-dns-settings). */
+export const updateCustomNameserver: API.PaginatedOperationMethod<
+  UpdateCustomNameserverRequest,
+  UpdateCustomNameserverResponse,
+  UpdateCustomNameserverError,
+  CloudflareOpContext,
+  string
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2752, __c86, 0) as any as S.Schema<UpdateCustomNameserverRequest>,
+    output: __S(2753, __c86, 1) as any as S.Schema<UpdateCustomNameserverResponse>,
+    errors: [InvalidZoneIdentifier, CustomNameserverSetNotFound, Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "UpdateCustomNameserver",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type UpdateEnvironmentError = CloudflareOpError;
 /** Upsert zone environments Replaces the full environment configuration for a zone. */
@@ -4840,8 +5211,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<UpdateEnvironmentRequest>,
-  output: __S(35, __c1, 3) as any as S.Schema<UpdateEnvironmentResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateEnvironmentRequest>,
+  output: __S(227, __c7, 3) as any as S.Schema<UpdateEnvironmentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4850,40 +5221,43 @@ export const updateEnvironment: API.OperationMethod<
   span: "UpdateEnvironment",
 }));
 
-export type UpdateObservabilityTracingRuleError = CloudflareOpError;
-/** Replace zone trace rules Replace all sampling overrides in a zone's managed Cloudflare Traces ruleset. Rules are evaluated in the supplied order. */
-export const updateObservabilityTracingRule: API.OperationMethod<
-  UpdateObservabilityTracingRuleRequest,
-  UpdateObservabilityTracingRuleResponse,
-  UpdateObservabilityTracingRuleError,
+export type UpdateHostnameSettingsTlsError =
+  | AdvancedCertificateManagerRequired
+  | Forbidden
+  | CloudflareOpError;
+/** Edit TLS setting for hostname Update the tls setting value for the hostname. */
+export const updateHostnameSettingsTls: API.OperationMethod<
+  UpdateHostnameSettingsTlsRequest,
+  UpdateHostnameSettingsTlsResponse,
+  UpdateHostnameSettingsTlsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<UpdateObservabilityTracingRuleRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<UpdateObservabilityTracingRuleResponse>,
-  errors: [],
+  input: __S(2816, __c88, 0) as any as S.Schema<UpdateHostnameSettingsTlsRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<UpdateHostnameSettingsTlsResponse>,
+  errors: [AdvancedCertificateManagerRequired, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateObservabilityTracingRule",
+  span: "UpdateHostnameSettingsTls",
 }));
 
-export type UpdateObservabilityTracingSettingsError = CloudflareOpError;
-/** Update zone tracing settings Update the zone-level Cloudflare Traces settings. */
-export const updateObservabilityTracingSettings: API.OperationMethod<
-  UpdateObservabilityTracingSettingsRequest,
-  UpdateObservabilityTracingSettingsResponse,
-  UpdateObservabilityTracingSettingsError,
+export type UpdateOriginTlsComplianceModeError = CloudflareOpError;
+/** Replace Origin TLS Compliance Modes setting Replace the entire set of TLS compliance modes for the zone with the list provided in the request body. PUT performs a full replace, not a merge -- any modes not present in the request body are removed. The request body must be of the form `{"value": ["fips", "pqh"]}`. Currently supported modes are `fips` and `pqh`; an empty list clears the constraint. Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response. */
+export const updateOriginTlsComplianceMode: API.OperationMethod<
+  UpdateOriginTlsComplianceModeRequest,
+  UpdateOriginTlsComplianceModeResponse,
+  UpdateOriginTlsComplianceModeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<UpdateObservabilityTracingSettingsRequest>,
-  output: __S(768, __c24, 0) as any as S.Schema<UpdateObservabilityTracingSettingsResponse>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UpdateOriginTlsComplianceModeRequest>,
+  output: __S(1472, __c46, 0) as any as S.Schema<UpdateOriginTlsComplianceModeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateObservabilityTracingSettings",
+  span: "UpdateOriginTlsComplianceMode",
 }));
 
 export type UpdateSubscriptionError = CloudflareOpError;
@@ -4894,14 +5268,32 @@ export const updateSubscription: API.OperationMethod<
   UpdateSubscriptionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<UpdateSubscriptionRequest>,
-  output: __S(292, __c9, 4) as any as S.Schema<UpdateSubscriptionResponse>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UpdateSubscriptionRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<UpdateSubscriptionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSubscription",
+}));
+
+export type UpdateSubscriptionBulkError = CloudflareOpError;
+/** Update Zone Subscription Updates zone subscriptions, either plan or add-ons. Retained for audit-log coverage. Use the singular `/zones/{zone_id}/subscription` path instead. */
+export const updateSubscriptionBulk: API.OperationMethod<
+  UpdateSubscriptionBulkRequest,
+  UpdateSubscriptionBulkResponse,
+  UpdateSubscriptionBulkError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2912, __c91, 0) as any as S.Schema<UpdateSubscriptionBulkRequest>,
+  output: __S(388, __c12, 4) as any as S.Schema<UpdateSubscriptionBulkResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSubscriptionBulk",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -4911,11 +5303,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          environments: __S(34, __c1, 2),
         })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/environments", code: 200 }))
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/activation_check", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateEnvironmentRequest" });
+      ).annotate({ identifier: "ActivateActivationCheckRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ActivateActivationCheckResponse" });
   }
 }
 function __c1(j: number): any {
@@ -4923,10 +5320,438 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "Zones0rttInput" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "CacheRulesAegisInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "BrowserCacheTtlInput" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+        }),
+      ).annotate({ identifier: "ChallengeTtlInput" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "ChinaNetworkEnabledInput" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "ZonesCiphersInput" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(128, __c4, 0),
+        }),
+      ).annotate({ identifier: "ZonesNelInput" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CacheRulesOriginH2MaxStreamsInput" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CacheRulesOriginMaxHttpVersionInput" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(129, __c4, 1),
+        }),
+      ).annotate({ identifier: "SchemasAutomaticPlatformOptimizationInput" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(131, __c4, 3),
+        }),
+      ).annotate({ identifier: "SecurityHeaderInput" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "WebmcpMcpUrlInput" });
+    case 12:
+      return S.Union([
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(33, __c1, 1),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(34, __c1, 2),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(35, __c1, 3),
+        __S(36, __c1, 4),
+        __S(32, __c1, 0),
+        __S(37, __c1, 5),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(35, __c1, 3),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(35, __c1, 3),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(38, __c1, 6),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(39, __c1, 7),
+        __S(40, __c1, 8),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(34, __c1, 2),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(41, __c1, 9),
+        __S(32, __c1, 0),
+        __S(42, __c1, 10),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(132, __c4, 4),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(43, __c1, 11),
+        __S(43, __c1, 11),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+        __S(32, __c1, 0),
+      ]);
+    case 13:
+      return S.Array(__S(44, __c1, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          body: __S(45, __c1, 13).pipe(T.HttpBody()),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkEditSettingsRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          poolId: S.optional(S.NullOr(S.String).pipe(T.Body("pool_id"))),
+        }),
+      ).annotate({ identifier: "CacheRulesAegisValue" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "NelValue" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cacheByDeviceType: S.Boolean.pipe(T.Body("cache_by_device_type")),
+          cf: S.Boolean,
+          enabled: S.Boolean,
+          hostnames: __S(64, __c2, 0),
+          wordpress: S.Boolean,
+          wpPlugin: S.Boolean.pipe(T.Body("wp_plugin")),
+        }),
+      ).annotate({ identifier: "AutomaticPlatformOptimization" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          includeSubdomains: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_subdomains"))),
+          maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
+          nosniff: S.optional(S.NullOr(S.Boolean)),
+          preload: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "SecurityHeaderValueStrictTransportSecurity" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          strictTransportSecurity: S.optional(
+            S.NullOr(__S(130, __c4, 2)).pipe(T.Body("strict_transport_security")),
+          ),
+        }),
+      ).annotate({ identifier: "SecurityHeaderValue" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SslRecommender" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "Zones0rtt" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.optional(S.NullOr(__S(96, __c3, 0))),
+        }),
+      ).annotate({ identifier: "CacheRulesAegis" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "BrowserCacheTtl" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.Number,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "ChallengeTtl" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(64, __c2, 0),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "ZonesCiphers" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          timeRemaining: S.optional(S.NullOr(S.Number).pipe(T.Body("time_remaining"))),
+        }),
+      ).annotate({ identifier: "DevelopmentMode" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(128, __c4, 0),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "ZonesNel" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CacheRulesOriginH2MaxStreams" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CacheRulesOriginMaxHttpVersion" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(129, __c4, 1),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SchemasAutomaticPlatformOptimization" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: __S(131, __c4, 3),
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "SecurityHeader" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          value: S.String,
+          editable: S.optional(S.NullOr(S.Boolean)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }),
+      ).annotate({ identifier: "TransformationsAllowedOrigins" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(134, __c4, 6),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(135, __c4, 7),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(136, __c4, 8),
+        __S(137, __c4, 9),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(138, __c4, 10),
+        __S(133, __c4, 5),
+        __S(136, __c4, 8),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(136, __c4, 8),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(139, __c4, 11),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(140, __c4, 12),
+        __S(141, __c4, 13),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(135, __c4, 7),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(142, __c4, 14),
+        __S(133, __c4, 5),
+        __S(143, __c4, 15),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(132, __c4, 4),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(144, __c4, 16),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(144, __c4, 16),
+        __S(144, __c4, 16),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+      ]);
+    case 1:
+      return S.Array(__S(160, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(161, __c5, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkEditSettingsResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          environments: __S(226, __c7, 2),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/environments", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateEnvironmentRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           after: S.optional(S.NullOr(S.String)),
           before: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "KaminoEnvironmentPosition" });
+      ).annotate({ identifier: "EnvironmentPosition" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4934,22 +5759,22 @@ function __c1(j: number): any {
           httpApplicationId: S.optional(S.NullOr(S.String).pipe(T.Body("http_application_id"))),
           lockedOnDeployment: S.NullOr(S.Boolean).pipe(T.Body("locked_on_deployment")),
           name: S.String,
-          position: __S(32, __c1, 0),
+          position: __S(224, __c7, 0),
           ref: S.String,
           version: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "KaminoEnvironment" });
     case 2:
-      return S.Array(__S(33, __c1, 1));
+      return S.Array(__S(225, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          environments: __S(34, __c1, 2),
+          environments: __S(226, __c7, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateEnvironmentResponse" });
   }
 }
-function __c2(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4962,7 +5787,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateHoldRequest" });
   }
 }
-function __c3(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4974,52 +5799,24 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateHoldResponse" });
   }
 }
-function __c4(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({ method: "PUT", uri: "/zones/{zone_id}/settings/ohttp-gateway", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOhttpGatewayRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOhttpGatewayResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          app: S.optional(__S(320, __c10, 0)),
-          componentValues: S.optional(__S(289, __c9, 1).pipe(T.Body("component_values"))),
+          app: S.optional(__S(416, __c13, 0)),
+          componentValues: S.optional(__S(385, __c12, 1).pipe(T.Body("component_values"))),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(290, __c9, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(321, __c10, 1)),
+          ratePlan: S.optional(__S(386, __c12, 2).pipe(T.Body("rate_plan"))),
+          zone: S.optional(__S(417, __c13, 1)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/subscription", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubscriptionRequest" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5030,7 +5827,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "BillSubsZone" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5042,9 +5839,9 @@ function __c9(j: number): any {
           price: S.optional(S.NullOr(S.Number)),
           value: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "BillSubsComponentValue" });
+      ).annotate({ identifier: "ComponentValue" });
     case 1:
-      return S.Array(__S(288, __c9, 0));
+      return S.Array(__S(384, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5054,9 +5851,9 @@ function __c9(j: number): any {
           isContract: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_contract"))),
           publicName: S.optional(S.NullOr(S.String).pipe(T.Body("public_name"))),
           scope: S.optional(S.NullOr(S.String)),
-          sets: S.optional(S.NullOr(__S(224, __c7, 0))),
+          sets: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
-      ).annotate({ identifier: "BillSubsRatePlan" });
+      ).annotate({ identifier: "RatePlan" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5066,22 +5863,24 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.NullOr(__S(291, __c9, 3))),
-          componentValues: S.optional(S.NullOr(__S(289, __c9, 1)).pipe(T.Body("component_values"))),
+          app: S.optional(S.NullOr(__S(387, __c12, 3))),
+          componentValues: S.optional(
+            S.NullOr(__S(385, __c12, 1)).pipe(T.Body("component_values")),
+          ),
           currency: S.optional(S.NullOr(S.String)),
           currentPeriodEnd: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_end"))),
           currentPeriodStart: S.optional(S.NullOr(S.String).pipe(T.Body("current_period_start"))),
           frequency: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
           price: S.optional(S.NullOr(S.Number)),
-          ratePlan: S.optional(S.NullOr(__S(290, __c9, 2)).pipe(T.Body("rate_plan"))),
+          ratePlan: S.optional(S.NullOr(__S(386, __c12, 2)).pipe(T.Body("rate_plan"))),
           state: S.optional(S.NullOr(S.String)),
-          zone: S.optional(S.NullOr(__S(256, __c8, 0))),
+          zone: S.optional(S.NullOr(__S(352, __c11, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSubscriptionResponse" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5093,24 +5892,7 @@ function __c10(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "BillSubsZoneInput" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          app: S.optional(__S(320, __c10, 0)),
-          componentValues: S.optional(__S(289, __c9, 1).pipe(T.Body("component_values"))),
-          frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(290, __c9, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(321, __c10, 1)),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/subscriptions", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSubscriptionForZoneRequest" });
-  }
-}
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5124,7 +5906,51 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreateZoneRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateZoneRequestAccount" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          account: __S(352, __c11, 0),
+          activatedOn: S.NullOr(S.String).pipe(T.Body("activated_on")),
+          cnameSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("cname_suffix"))),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          developmentMode: S.Number.pipe(T.Body("development_mode")),
+          id: S.String,
+          meta: __S(544, __c17, 0),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          nameServers: __S(64, __c2, 0).pipe(T.Body("name_servers")),
+          originalDnshost: S.NullOr(S.String).pipe(T.Body("original_dnshost")),
+          originalNameServers: S.NullOr(__S(64, __c2, 0)).pipe(T.Body("original_name_servers")),
+          originalRegistrar: S.NullOr(S.String).pipe(T.Body("original_registrar")),
+          owner: __S(545, __c17, 1),
+          paused: S.optional(S.NullOr(S.Boolean)),
+          permissions: S.optional(S.NullOr(__S(64, __c2, 0))),
+          plan: __S(546, __c17, 2),
+          status: S.optional(S.NullOr(S.String)),
+          tenant: S.optional(S.NullOr(__S(352, __c11, 0))),
+          tenantUnit: S.optional(S.NullOr(__S(547, __c17, 3)).pipe(T.Body("tenant_unit"))),
+          type: S.optional(S.NullOr(S.String)),
+          vanityNameServers: S.optional(
+            S.NullOr(__S(64, __c2, 0)).pipe(T.Body("vanity_name_servers")),
+          ),
+          verificationKey: S.optional(S.NullOr(S.String).pipe(T.Body("verification_key"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateZoneResponse" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5171,51 +5997,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateZoneResponseTenantUnit" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          account: __S(256, __c8, 0),
-          activatedOn: S.NullOr(S.String).pipe(T.Body("activated_on")),
-          cnameSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("cname_suffix"))),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          developmentMode: S.Number.pipe(T.Body("development_mode")),
-          id: S.String,
-          meta: __S(416, __c13, 0),
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          name: S.String,
-          nameServers: __S(224, __c7, 0).pipe(T.Body("name_servers")),
-          originalDnshost: S.NullOr(S.String).pipe(T.Body("original_dnshost")),
-          originalNameServers: S.NullOr(__S(224, __c7, 0)).pipe(T.Body("original_name_servers")),
-          originalRegistrar: S.NullOr(S.String).pipe(T.Body("original_registrar")),
-          owner: __S(417, __c13, 1),
-          paused: S.optional(S.NullOr(S.Boolean)),
-          permissions: S.optional(S.NullOr(__S(224, __c7, 0))),
-          plan: __S(418, __c13, 2),
-          status: S.optional(S.NullOr(S.String)),
-          tenant: S.optional(S.NullOr(__S(256, __c8, 0))),
-          tenantUnit: S.optional(S.NullOr(__S(419, __c13, 3)).pipe(T.Body("tenant_unit"))),
-          type: S.optional(S.NullOr(S.String)),
-          vanityNameServers: S.optional(
-            S.NullOr(__S(224, __c7, 0)).pipe(T.Body("vanity_name_servers")),
-          ),
-          verificationKey: S.optional(S.NullOr(S.String).pipe(T.Body("verification_key"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateZoneResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateZoneRequestAccount" });
-  }
-}
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5227,30 +6009,19 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteAegisRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.optional(S.NullOr(__S(576, __c18, 0))),
+          value: S.optional(S.NullOr(__S(96, __c3, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteAegisResponse" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          poolId: S.optional(S.NullOr(S.String).pipe(T.Body("pool_id"))),
-        }),
-      ).annotate({ identifier: "CacheSettingsAegisValue" });
-  }
-}
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5269,7 +6040,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5282,68 +6053,30 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteHoldRequest" });
   }
 }
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/observability/tracing/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteObservabilityTracingRuleRequest" });
-  }
-}
 function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          samplingRatio: S.Number.pipe(T.Body("sampling_ratio")),
-        }),
-      ).annotate({ identifier: "DeleteObservabilityTracingRuleResponseRulesItemActionParameters" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionParameters: __S(704, __c22, 0).pipe(T.Body("action_parameters")),
-          description: S.String,
-          enabled: S.Boolean,
-          expression: S.String,
-        }),
-      ).annotate({ identifier: "DeleteObservabilityTracingRuleResponseRulesItem" });
-    case 2:
-      return S.Array(__S(705, __c22, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          rules: __S(706, __c22, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteObservabilityTracingRuleResponse" });
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          settingId: S.String.pipe(T.Label("setting_id")),
+          hostname: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteHostnameSettingsTlsRequest" });
   }
 }
 function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/observability/tracing/settings",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteObservabilityTracingSettingsRequest" });
+      return S.Union([__S(64, __c2, 0), S.String, S.String]);
   }
 }
 function __c24(j: number): any {
@@ -5351,14 +6084,13 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinations: __S(224, __c7, 0),
-          enabled: S.Boolean,
-          forwardContext: S.Boolean.pipe(T.Body("forward_context")),
-          persist: S.Boolean,
-          propagationPolicy: S.String.pipe(T.Body("propagation_policy")),
-          samplingRatio: S.Number.pipe(T.Body("sampling_ratio")),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          hostname: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          value: S.optional(S.NullOr(__S(736, __c23, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteObservabilityTracingSettingsResponse" });
+      ).annotate({ identifier: "DeleteHostnameSettingsTlsResponse" });
   }
 }
 function __c25(j: number): any {
@@ -5369,10 +6101,21 @@ function __c25(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
         })
           .pipe(
-            T.Http({ method: "DELETE", uri: "/zones/{zone_id}/settings/ohttp-gateway", code: 200 }),
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/settings/origin_tls_compliance_modes",
+              code: 200,
+            }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteOhttpGatewayRequest" });
+      ).annotate({ identifier: "DeleteOriginTlsComplianceModeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteOriginTlsComplianceModeResponse" });
   }
 }
 function __c26(j: number): any {
@@ -5404,6 +6147,18 @@ function __c28(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
         })
+          .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}/subscriptions", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSubscriptionBulkRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
           .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteZoneRequest" });
@@ -5415,20 +6170,20 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteZoneResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          value: __S(576, __c18, 0),
+          value: __S(96, __c3, 0),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings/aegis", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditAegisRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5436,19 +6191,19 @@ function __c30(j: number): any {
           cacheByDeviceType: S.optional(S.Boolean.pipe(T.Body("cache_by_device_type"))),
           cf: S.optional(S.Boolean),
           enabled: S.optional(S.Boolean),
-          hostnames: S.optional(__S(224, __c7, 0)),
+          hostnames: S.optional(__S(64, __c2, 0)),
           recheck: S.optional(S.Boolean),
           wordpress: S.optional(S.Boolean),
           wpPlugin: S.optional(S.Boolean.pipe(T.Body("wp_plugin"))),
         }),
-      ).annotate({ identifier: "SpeedAutomaticPlatformOptimizationPatchValueCase1" });
+      ).annotate({ identifier: "AutomaticPlatformOptimizationPatchValueCacheByDeviceType" });
     case 1:
-      return S.Union([S.String, __S(960, __c30, 0)]);
+      return S.Union([S.String, __S(992, __c31, 0)]);
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          value: __S(961, __c30, 1),
+          value: __S(993, __c31, 1),
         })
           .pipe(
             T.Http({
@@ -5461,20 +6216,20 @@ function __c30(j: number): any {
       ).annotate({ identifier: "EditAutomaticPlatformOptimizationRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          editable: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
+          editable: S.optional(S.NullOr(S.Boolean)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           value: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditAutomaticPlatformOptimizationResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5487,7 +6242,20 @@ function __c32(j: number): any {
       ).annotate({ identifier: "EditBinaryAstRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          environments: __S(226, __c7, 2),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/environments", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditEnvironmentRequest" });
+  }
+}
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5500,7 +6268,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "EditFontRequest" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5519,7 +6287,21 @@ function __c34(j: number): any {
       ).annotate({ identifier: "EditH2PrioritizationRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          holdAfter: S.optional(S.NullOr(S.String).pipe(T.Body("hold_after"))),
+          includeSubdomains: S.optional(S.Boolean.pipe(T.Body("include_subdomains"))),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/hold", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditHoldRequest" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5534,20 +6316,20 @@ function __c35(j: number): any {
       ).annotate({ identifier: "EditImageResizingRequest" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          value: __S(1184, __c37, 0),
+          value: __S(1280, __c40, 0),
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings/nel", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditNelRequest" });
+      ).annotate({ identifier: "EditNelSettingRequest" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5561,12 +6343,12 @@ function __c37(j: number): any {
           editable: S.Boolean,
           id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
-          value: __S(1184, __c37, 0),
+          value: __S(1280, __c40, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditNelResponse" });
+      ).annotate({ identifier: "EditNelSettingResponse" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5585,7 +6367,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "EditOriginH2MaxStreamRequest" });
   }
 }
-function __c39(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5597,7 +6379,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "EditOriginH2MaxStreamResponse" });
   }
 }
-function __c40(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5616,7 +6398,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "EditOriginMaxHttpVersionRequest" });
   }
 }
-function __c41(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5628,7 +6410,38 @@ function __c41(j: number): any {
       ).annotate({ identifier: "EditOriginMaxHttpVersionResponse" });
   }
 }
-function __c42(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          value: __S(64, __c2, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/settings/origin_tls_compliance_modes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditOriginTlsComplianceModeRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: __S(64, __c2, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditOriginTlsComplianceModeResponse" });
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5641,7 +6454,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "EditRumRequest" });
   }
 }
-function __c43(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5653,7 +6466,169 @@ function __c43(j: number): any {
       ).annotate({ identifier: "EditRumResponse" });
   }
 }
-function __c44(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        S.String,
+        S.String,
+        __S(96, __c3, 0),
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.Number,
+        S.String,
+        S.String,
+        S.Number,
+        S.String,
+        S.String,
+        __S(64, __c2, 0),
+        S.String,
+        S.String,
+        S.String,
+        S.Number,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.Number,
+        S.String,
+        S.String,
+        __S(128, __c4, 0),
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.Number,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        __S(129, __c4, 1),
+        S.String,
+        __S(131, __c4, 3),
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+        S.String,
+      ]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          settingId: S.String.pipe(T.Label("setting_id")),
+          enabled: S.optional(S.Boolean),
+          value: S.optional(__S(1568, __c49, 0)),
+        })
+          .pipe(
+            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings/{setting_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsRequest" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(134, __c4, 6),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(135, __c4, 7),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(136, __c4, 8),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(137, __c4, 9),
+        __S(133, __c4, 5),
+        __S(138, __c4, 10),
+        __S(133, __c4, 5),
+        __S(136, __c4, 8),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(136, __c4, 8),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(139, __c4, 11),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(140, __c4, 12),
+        __S(141, __c4, 13),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(135, __c4, 7),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(142, __c4, 14),
+        __S(133, __c4, 5),
+        __S(143, __c4, 15),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(132, __c4, 4),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(144, __c4, 16),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(144, __c4, 16),
+        __S(144, __c4, 16),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+        __S(133, __c4, 5),
+      ]);
+    case 1:
+      return S.suspend(() =>
+        __S(1600, __c50, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsResponse" });
+  }
+}
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5668,7 +6643,20 @@ function __c44(j: number): any {
       ).annotate({ identifier: "EditSpeedBrainRequest" });
   }
 }
-function __c45(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          editable: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          value: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSpeedBrainResponse" });
+  }
+}
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5687,7 +6675,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "EditTransformationsAllowedOriginRequest" });
   }
 }
-function __c46(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5706,13 +6694,13 @@ function __c46(j: number): any {
       ).annotate({ identifier: "EditTransformationsC2paRequest" });
   }
 }
-function __c47(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          value: __S(1536, __c48, 0),
+          value: __S(1792, __c56, 0),
         })
           .pipe(
             T.Http({
@@ -5725,7 +6713,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "EditTransformationsConfigRequest" });
   }
 }
-function __c48(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5734,19 +6722,35 @@ function __c48(j: number): any {
           c2pa: S.optional(S.NullOr(S.String)),
           transformations: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "SpeedTransformationsConfigValue" });
+      ).annotate({ identifier: "TransformationsConfigValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          editable: S.optional(S.NullOr(S.Boolean)),
           id: S.optional(S.NullOr(S.String)),
+          editable: S.optional(S.NullOr(S.Boolean)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.optional(S.NullOr(__S(1536, __c48, 0))),
+          value: S.optional(S.NullOr(__S(1792, __c56, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditTransformationsConfigResponse" });
   }
 }
-function __c49(j: number): any {
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          paused: S.optional(S.Boolean),
+          plan: S.optional(__S(480, __c15, 0)),
+          type: S.optional(S.String),
+          vanityNameServers: S.optional(__S(64, __c2, 0).pipe(T.Body("vanity_name_servers"))),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditZoneRequest" });
+  }
+}
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5758,7 +6762,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetAegisRequest" });
   }
 }
-function __c50(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5776,7 +6780,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetAutomaticPlatformOptimizationRequest" });
   }
 }
-function __c51(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5788,80 +6792,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetBinaryAstRequest" });
   }
 }
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/ct/alerting", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCtAlertingRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          emails: S.optional(S.NullOr(__S(224, __c7, 0))),
-          enabled: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCtAlertingResponse" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/custom_ns", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCustomNameserverRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DnsCustomNameserversMessagesItemSource" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(1729, __c54, 1))),
-        }),
-      ).annotate({ identifier: "DnsCustomNameserversMessagesItem" });
-    case 3:
-      return S.Array(__S(1730, __c54, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.NullOr(S.Number)),
-          page: S.optional(S.NullOr(S.Number)),
-          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
-          totalPages: S.optional(S.NullOr(S.Number).pipe(T.Body("total_pages"))),
-        }),
-      ).annotate({ identifier: "GetCustomNameserverResponseResultInfo" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(1731, __c54, 3),
-          messages: __S(1731, __c54, 3),
-          success: S.Boolean,
-          resultInfo: S.optional(S.NullOr(__S(1732, __c54, 4)).pipe(T.Body("result_info"))),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCustomNameserverResponse" });
-  }
-}
-function __c55(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5873,7 +6804,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetFontRequest" });
   }
 }
-function __c56(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5891,7 +6822,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetH2PrioritizationRequest" });
   }
 }
-function __c57(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5903,7 +6834,69 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetHoldRequest" });
   }
 }
-function __c58(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          settingId: S.String.pipe(T.Label("setting_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/hostnames/settings/{setting_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHostnameSettingsTlsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          hostname: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          value: S.optional(S.NullOr(__S(736, __c23, 0))),
+        }),
+      ).annotate({ identifier: "HostnameTlsSetting" });
+    case 2:
+      return S.Array(__S(2049, __c64, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(2050, __c64, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHostnameSettingsTlsResponse" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          settingId: S.String.pipe(T.Label("setting_id")),
+          hostname: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHostnameSettingsTlsSingleRequest" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5917,7 +6910,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetImageResizingRequest" });
   }
 }
-function __c59(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5926,60 +6919,10 @@ function __c59(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/settings/nel", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetNelRequest" });
+      ).annotate({ identifier: "GetNelSettingRequest" });
   }
 }
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/observability/tracing/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetObservabilityTracingRuleRequest" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/observability/tracing/settings",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetObservabilityTracingSettingsRequest" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/settings/ohttp-gateway", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetOhttpGatewayRequest" });
-  }
-}
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5997,7 +6940,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetOriginH2MaxStreamRequest" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6015,7 +6958,25 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetOriginMaxHttpVersionRequest" });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/settings/origin_tls_compliance_modes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetOriginTlsComplianceModeRequest" });
+  }
+}
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6048,49 +7009,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetPlanResponse" });
   }
 }
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/available_rate_plans", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRatePlanRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          default: S.optional(S.NullOr(S.Number)),
-          name: S.optional(S.NullOr(S.String)),
-          unitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("unit_price"))),
-        }),
-      ).annotate({ identifier: "BillSubsPlanComponentValue" });
-    case 2:
-      return S.Array(__S(2113, __c66, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          components: S.optional(S.NullOr(__S(2114, __c66, 2))),
-          currency: S.optional(S.NullOr(S.String)),
-          duration: S.optional(S.NullOr(S.Number)),
-          frequency: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BillSubsPlanRatePlan" });
-    case 4:
-      return S.Array(__S(2115, __c66, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(2116, __c66, 4).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRatePlanResponse" });
-  }
-}
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6102,7 +7021,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetRumRequest" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6112,241 +7031,10 @@ function __c68(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/settings/{setting_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingRequest" });
+      ).annotate({ identifier: "GetSettingsRequest" });
   }
 }
-function __c69(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "Zones0rtt" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.optional(S.NullOr(__S(576, __c18, 0))),
-        }),
-      ).annotate({ identifier: "ZonesCacheRulesAegis" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.Number,
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "ZonesBrowserCacheTtl2" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.Number,
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "ZonesChallengeTtl" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(224, __c7, 0),
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "ZonesCiphers" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          timeRemaining: S.optional(S.NullOr(S.Number).pipe(T.Body("time_remaining"))),
-        }),
-      ).annotate({ identifier: "ZonesDevelopmentMode" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "ZonesNelValue" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(2214, __c69, 6),
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "ZonesNel" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ZonesCacheRulesOriginH2MaxStreams" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ZonesCacheRulesOriginMaxHttpVersion" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          cacheByDeviceType: S.Boolean.pipe(T.Body("cache_by_device_type")),
-          cf: S.Boolean,
-          enabled: S.Boolean,
-          hostnames: __S(224, __c7, 0),
-          wordpress: S.Boolean,
-          wpPlugin: S.Boolean.pipe(T.Body("wp_plugin")),
-        }),
-      ).annotate({ identifier: "ZonesAutomaticPlatformOptimization" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(2218, __c69, 10),
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "ZonesSchemasAutomaticPlatformOptimization" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          includeSubdomains: S.optional(S.NullOr(S.Boolean).pipe(T.Body("include_subdomains"))),
-          maxAge: S.optional(S.NullOr(S.Number).pipe(T.Body("max_age"))),
-          nosniff: S.optional(S.NullOr(S.Boolean)),
-          preload: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "ZonesSecurityHeaderValueStrictTransportSecurity" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          strictTransportSecurity: S.optional(
-            S.NullOr(__S(2220, __c69, 12)).pipe(T.Body("strict_transport_security")),
-          ),
-        }),
-      ).annotate({ identifier: "ZonesSecurityHeaderValue" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(2221, __c69, 13),
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "ZonesSecurityHeader" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ZonesSslRecommender" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-          editable: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-        }),
-      ).annotate({ identifier: "ZonesTransformationsAllowedOrigins" });
-  }
-}
-function __c70(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2209, __c69, 1),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2210, __c69, 2),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2211, __c69, 3),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2212, __c69, 4),
-        __S(2208, __c69, 0),
-        __S(2213, __c69, 5),
-        __S(2208, __c69, 0),
-        __S(2211, __c69, 3),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2211, __c69, 3),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2215, __c69, 7),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2216, __c69, 8),
-        __S(2217, __c69, 9),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2210, __c69, 2),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2219, __c69, 11),
-        __S(2208, __c69, 0),
-        __S(2222, __c69, 14),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2223, __c69, 15),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2224, __c69, 16),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2224, __c69, 16),
-        __S(2224, __c69, 16),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-      ]);
-    case 1:
-      return S.suspend(() =>
-        __S(2240, __c70, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingResponse" });
-  }
-}
-function __c71(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6358,7 +7046,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "GetSpeedBrainRequest" });
   }
 }
-function __c72(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6370,7 +7058,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "GetSubscriptionRequest" });
   }
 }
-function __c73(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6388,7 +7076,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetTransformationsAllowedOriginRequest" });
   }
 }
-function __c74(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6406,7 +7094,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetTransformationsC2paRequest" });
   }
 }
-function __c75(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6424,7 +7112,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "GetTransformationsConfigRequest" });
   }
 }
-function __c76(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6436,63 +7124,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "GetZoneRequest" });
   }
 }
-function __c77(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/entitlements", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListEntitlementsRequest" });
-    case 1:
-      return S.Array(S.Number);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          max: S.Number,
-          min: S.Number,
-        }),
-      ).annotate({ identifier: "EntitlementsAllocationValueCase4" });
-    case 3:
-      return S.Union([S.Boolean, S.Number, S.String, __S(2465, __c77, 1), __S(2466, __c77, 2)]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          value: __S(2467, __c77, 3),
-        }),
-      ).annotate({ identifier: "EntitlementsAllocation" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          featureSet: S.String.pipe(T.Body("feature_set")),
-          id: S.Number,
-          key: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "EntitlementsFeature" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          allocation: __S(2468, __c77, 4),
-          createdDate: S.String.pipe(T.Body("created_date")),
-          deletedDate: S.String.pipe(T.Body("deleted_date")),
-          editedDate: S.String.pipe(T.Body("edited_date")),
-          feature: __S(2469, __c77, 5),
-          id: S.String,
-        }),
-      ).annotate({ identifier: "EntitlementsEntitlement" });
-    case 7:
-      return S.Array(__S(2470, __c77, 6));
-    case 8:
-      return S.suspend(() =>
-        __S(2471, __c77, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListEntitlementsResponse" });
-  }
-}
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6504,7 +7136,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ListEnvironmentsRequest" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6527,19 +7159,61 @@ function __c79(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           price: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "BillSubsAvailableRatePlan" });
+      ).annotate({ identifier: "AvailableRatePlan" });
     case 2:
-      return S.Array(__S(2529, __c79, 1));
+      return S.Array(__S(2593, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2530, __c79, 2).pipe(T.EnvelopePayload()),
+          result: __S(2594, __c81, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPlansResponse" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/available_rate_plans", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRatePlansRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.NullOr(S.String)),
+          unitPrice: S.optional(S.NullOr(S.Number).pipe(T.Body("unit_price"))),
+        }),
+      ).annotate({ identifier: "PlanComponentValue" });
+    case 2:
+      return S.Array(__S(2625, __c82, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          components: S.optional(S.NullOr(__S(2626, __c82, 2))),
+          currency: S.optional(S.NullOr(S.String)),
+          duration: S.optional(S.NullOr(S.Number)),
+          frequency: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PlanRatePlan" });
+    case 4:
+      return S.Array(__S(2627, __c82, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(2628, __c82, 4).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRatePlansResponse" });
+  }
+}
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6551,87 +7225,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "ListSettingsRequest" });
   }
 }
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2209, __c69, 1),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2210, __c69, 2),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2211, __c69, 3),
-        __S(2212, __c69, 4),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2213, __c69, 5),
-        __S(2208, __c69, 0),
-        __S(2211, __c69, 3),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2211, __c69, 3),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2215, __c69, 7),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2216, __c69, 8),
-        __S(2217, __c69, 9),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2210, __c69, 2),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2219, __c69, 11),
-        __S(2208, __c69, 0),
-        __S(2222, __c69, 14),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2223, __c69, 15),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2224, __c69, 16),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2224, __c69, 16),
-        __S(2224, __c69, 16),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-        __S(2208, __c69, 0),
-      ]);
-    case 1:
-      return S.Array(__S(2592, __c81, 0));
-    case 2:
-      return S.suspend(() =>
-        __S(2593, __c81, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSettingsResponse" });
-  }
-}
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -6647,13 +7241,13 @@ function __c82(j: number): any {
         S.Struct({
           name: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(__S(2624, __c82, 0).pipe(T.Query())),
+          type: S.optional(__S(2688, __c84, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
           match: S.optional(S.String.pipe(T.Query())),
-          account: S.optional(__S(2625, __c82, 1).pipe(T.DeepQuery("account"))),
+          account: S.optional(__S(2689, __c84, 1).pipe(T.DeepQuery("account"))),
         })
           .pipe(T.Http({ method: "GET", uri: "/zones", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
@@ -6661,206 +7255,45 @@ function __c82(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          account: __S(256, __c8, 0),
+          account: __S(352, __c11, 0),
           activatedOn: S.NullOr(S.String).pipe(T.Body("activated_on")),
           cnameSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("cname_suffix"))),
           createdOn: S.String.pipe(T.Body("created_on")),
           developmentMode: S.Number.pipe(T.Body("development_mode")),
           id: S.String,
-          meta: __S(416, __c13, 0),
+          meta: __S(544, __c17, 0),
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           name: S.String,
-          nameServers: __S(224, __c7, 0).pipe(T.Body("name_servers")),
+          nameServers: __S(64, __c2, 0).pipe(T.Body("name_servers")),
           originalDnshost: S.NullOr(S.String).pipe(T.Body("original_dnshost")),
-          originalNameServers: S.NullOr(__S(224, __c7, 0)).pipe(T.Body("original_name_servers")),
+          originalNameServers: S.NullOr(__S(64, __c2, 0)).pipe(T.Body("original_name_servers")),
           originalRegistrar: S.NullOr(S.String).pipe(T.Body("original_registrar")),
-          owner: __S(417, __c13, 1),
+          owner: __S(545, __c17, 1),
           paused: S.optional(S.NullOr(S.Boolean)),
-          permissions: S.optional(S.NullOr(__S(224, __c7, 0))),
-          plan: __S(418, __c13, 2),
+          permissions: S.optional(S.NullOr(__S(64, __c2, 0))),
+          plan: __S(546, __c17, 2),
           status: S.optional(S.NullOr(S.String)),
-          tenant: S.optional(S.NullOr(__S(256, __c8, 0))),
-          tenantUnit: S.optional(S.NullOr(__S(419, __c13, 3)).pipe(T.Body("tenant_unit"))),
+          tenant: S.optional(S.NullOr(__S(352, __c11, 0))),
+          tenantUnit: S.optional(S.NullOr(__S(547, __c17, 3)).pipe(T.Body("tenant_unit"))),
           type: S.optional(S.NullOr(S.String)),
           vanityNameServers: S.optional(
-            S.NullOr(__S(224, __c7, 0)).pipe(T.Body("vanity_name_servers")),
+            S.NullOr(__S(64, __c2, 0)).pipe(T.Body("vanity_name_servers")),
           ),
           verificationKey: S.optional(S.NullOr(S.String).pipe(T.Body("verification_key"))),
         }),
-      ).annotate({ identifier: "ZonesZone" });
+      ).annotate({ identifier: "Zone" });
     case 4:
-      return S.Array(__S(2627, __c82, 3));
+      return S.Array(__S(2691, __c84, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2628, __c82, 4).pipe(T.EnvelopePayload()),
+          result: __S(2692, __c84, 4).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZonesResponse" });
   }
 }
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          emails: S.optional(__S(224, __c7, 0)),
-          enabled: S.Boolean,
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/ct/alerting", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchCtAlertingRequest" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          environments: __S(34, __c1, 2),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/environments", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchEnvironmentRequest" });
-  }
-}
 function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          holdAfter: S.optional(S.NullOr(S.String).pipe(T.Body("hold_after"))),
-          includeSubdomains: S.optional(S.Boolean.pipe(T.Body("include_subdomains"))),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/hold", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchHoldRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([
-        S.String,
-        S.String,
-        __S(576, __c18, 0),
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.Number,
-        S.String,
-        S.String,
-        S.Number,
-        S.String,
-        S.String,
-        __S(224, __c7, 0),
-        S.String,
-        S.String,
-        S.String,
-        S.Number,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.Number,
-        S.String,
-        S.String,
-        __S(2214, __c69, 6),
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.Number,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        __S(2218, __c69, 10),
-        S.String,
-        __S(2221, __c69, 13),
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-        S.String,
-      ]);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          settingId: S.String.pipe(T.Label("setting_id")),
-          enabled: S.optional(S.Boolean),
-          value: S.optional(__S(2752, __c86, 0)),
-        })
-          .pipe(
-            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings/{setting_id}", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSettingRequest" });
-  }
-}
-function __c87(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          paused: S.optional(S.Boolean),
-          plan: S.optional(__S(480, __c15, 0)),
-          type: S.optional(S.String),
-          vanityNameServers: S.optional(__S(224, __c7, 0).pipe(T.Body("vanity_name_servers"))),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchZoneRequest" });
-  }
-}
-function __c88(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.optional(S.Boolean),
-          nsSet: S.optional(S.Number.pipe(T.Body("ns_set"))),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/custom_ns", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutCustomNameserverRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(224, __c7, 0).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutCustomNameserverResponse" });
-  }
-}
-function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6879,170 +7312,95 @@ function __c89(j: number): any {
       ).annotate({ identifier: "RollbackEnvironmentRequest" });
   }
 }
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          enabled: S.optional(S.Boolean),
+          nsSet: S.optional(S.Number.pipe(T.Body("ns_set"))),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/custom_ns", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateCustomNameserverRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(64, __c2, 0).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateCustomNameserverResponse" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          environments: __S(226, __c7, 2),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/environments", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateEnvironmentRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          settingId: S.String.pipe(T.Label("setting_id")),
+          hostname: S.String.pipe(T.Label()),
+          value: __S(736, __c23, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateHostnameSettingsTlsRequest" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          value: __S(64, __c2, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/zones/{zone_id}/settings/origin_tls_compliance_modes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateOriginTlsComplianceModeRequest" });
+  }
+}
 function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          value: S.String,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "Zones0rttInput" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          value: S.optional(__S(576, __c18, 0)),
-        }),
-      ).annotate({ identifier: "ZonesCacheRulesAegisInput" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.Number,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesBrowserCacheTtl2Input" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.Number,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesChallengeTtlInput" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesChinaNetworkEnabledInput" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(224, __c7, 0),
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesCiphersInput" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(2214, __c69, 6),
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesNelInput" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          value: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ZonesCacheRulesOriginH2MaxStreamsInput" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          value: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ZonesCacheRulesOriginMaxHttpVersionInput" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(2218, __c69, 10),
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesSchemasAutomaticPlatformOptimizationInput" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          value: __S(2221, __c69, 13),
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesSecurityHeaderInput" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "ZonesWebmcpMcpUrlInput" });
-    case 12:
-      return S.Union([
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2881, __c90, 1),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2882, __c90, 2),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2883, __c90, 3),
-        __S(2884, __c90, 4),
-        __S(2880, __c90, 0),
-        __S(2885, __c90, 5),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2883, __c90, 3),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2883, __c90, 3),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2886, __c90, 6),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2887, __c90, 7),
-        __S(2888, __c90, 8),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2882, __c90, 2),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2889, __c90, 9),
-        __S(2880, __c90, 0),
-        __S(2890, __c90, 10),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2223, __c69, 15),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2891, __c90, 11),
-        __S(2891, __c90, 11),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-        __S(2880, __c90, 0),
-      ]);
-    case 13:
-      return S.Array(__S(2892, __c90, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          body: __S(2893, __c90, 13).pipe(T.HttpBody()),
+          app: S.optional(__S(416, __c13, 0)),
+          componentValues: S.optional(__S(385, __c12, 1).pipe(T.Body("component_values"))),
+          frequency: S.optional(S.String),
+          ratePlan: S.optional(__S(386, __c12, 2).pipe(T.Body("rate_plan"))),
+          zone: S.optional(__S(417, __c13, 1)),
         })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/settings", code: 200 }))
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/subscription", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SettingsBulkEditRequest" });
+      ).annotate({ identifier: "UpdateSubscriptionRequest" });
   }
 }
 function __c91(j: number): any {
@@ -7051,118 +7409,15 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}/subscriptions", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SubscriptionsDeleteBulkRequest" });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          app: S.optional(__S(320, __c10, 0)),
-          componentValues: S.optional(__S(289, __c9, 1).pipe(T.Body("component_values"))),
+          app: S.optional(__S(416, __c13, 0)),
+          componentValues: S.optional(__S(385, __c12, 1).pipe(T.Body("component_values"))),
           frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(290, __c9, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(321, __c10, 1)),
+          ratePlan: S.optional(__S(386, __c12, 2).pipe(T.Body("rate_plan"))),
+          zone: S.optional(__S(417, __c13, 1)),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/subscriptions", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SubscriptionsUpdateBulkRequest" });
-  }
-}
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/activation_check", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TriggerActivationCheckRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TriggerActivationCheckResponse" });
-  }
-}
-function __c94(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          environments: __S(34, __c1, 2),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/environments", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateEnvironmentRequest" });
-  }
-}
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          rules: __S(706, __c22, 2),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/zones/{zone_id}/observability/tracing/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateObservabilityTracingRuleRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          destinations: S.optional(__S(224, __c7, 0)),
-          enabled: S.optional(S.Boolean),
-          forwardContext: S.optional(S.Boolean.pipe(T.Body("forward_context"))),
-          persist: S.optional(S.Boolean),
-          propagationPolicy: S.optional(S.String.pipe(T.Body("propagation_policy"))),
-          samplingRatio: S.optional(S.Number.pipe(T.Body("sampling_ratio"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/observability/tracing/settings",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateObservabilityTracingSettingsRequest" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          app: S.optional(__S(320, __c10, 0)),
-          componentValues: S.optional(__S(289, __c9, 1).pipe(T.Body("component_values"))),
-          frequency: S.optional(S.String),
-          ratePlan: S.optional(__S(290, __c9, 2).pipe(T.Body("rate_plan"))),
-          zone: S.optional(__S(321, __c10, 1)),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/subscription", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateSubscriptionRequest" });
+      ).annotate({ identifier: "UpdateSubscriptionBulkRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -2,16 +2,6 @@
   "description": "Align workers#DomainsGet with distilled cloudflare/workers getDomain",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetDomain/input/target",
-      "value": "com.cloudflare.workers#GetDomainRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetDomain/output/target",
-      "value": "com.cloudflare.workers#GetDomainResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#GetDomain/errors",
       "value": [

@@ -278,7 +278,7 @@ export class WebhooksProviderUnavailable
 
 export interface AcceptInvitationRequest {
   /** The invitation token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The project permissions the member may grant. */
 export type OrganizationMemberAssignableProjectPermissionsList = Array<string>;
@@ -381,9 +381,9 @@ export interface CreateOrganizationWebhookPortalAccessRequest {
 /** A short-lived webhook portal session. */
 export interface WebhookPortalAccess {
   /** The portal session token, a short-lived bearer credential scoped to the organization's webhook application. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The portal URL to embed, carrying the token. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface CreateOrganizationWebhooksRequest {
   /** The organization ID */
@@ -420,7 +420,7 @@ export interface SsoSetupLink {
 }
 export interface DeclineInvitationRequest {
   /** The invitation token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeclineInvitationResponse {}
 export interface DeleteOrgRequest {
@@ -826,7 +826,7 @@ export interface SsoConnectionPage {
 }
 export interface LookupInvitationRequest {
   /** The invitation token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The display names of `roles`, in the same order. */
 export type InvitationLookupRoleNamesList = Array<string>;
@@ -958,6 +958,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"

@@ -14,7 +14,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.origin_post_quantum_encryption#PutOriginPostQuantumEncryptionResponse/members/editable",
+      "path": "/shapes/com.cloudflare.origin_post_quantum_encryption#UpdateOriginPostQuantumEncryptionResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {

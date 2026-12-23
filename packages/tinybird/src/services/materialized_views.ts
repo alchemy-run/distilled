@@ -29,7 +29,7 @@ export interface CreatePipeNodeMaterializationRequest {
   pipe: string;
   node: string;
   /** Auth token. Ensure it has the `PIPE:CREATE` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Required. Specifies the name of the destination Data Source where the Materialized View schema is defined. If the Data Source does not exist, it creates automatically with the default settings. */
   datasource: string;
   /** Optional. Default `false` When the target Data Source of the Materialized View exists in the Workspace it'll be overridden by the `datasource` specified in the request. */
@@ -57,7 +57,7 @@ export interface PopulatePipeNodeRequest {
   pipe: string;
   node: string;
   /** Auth token. Ensure it has the `PIPE:CREATE` scope on it */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Optional. Populate with a subset percent of the data (limited to a maximum of 2M rows), this is useful to quickly test a materialized node with some data. The subset must be greater than 0 and lower than 0.1. A subset of 0.1 means a 10 percent of the data in the source Data Source will be used to populate the Materialized View. It has precedence over `populate_condition` */
   populate_subset?: number | undefined;
   /** Optional. Populate with a SQL condition to be applied to the trigger Data Source of the Materialized View. For instance, `populate_condition='date == toYYYYMM(now())'` it'll populate taking all the rows from the trigger Data Source which `date` is the current month. `populate_condition` is not taken into account if the `populate_subset` param is present. Including in the `populate_condition` any column present in the Data Source `engine_sorting_key` will make the populate job process less data. */

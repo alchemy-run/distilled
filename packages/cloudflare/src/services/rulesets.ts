@@ -137,6 +137,48 @@ export class Forbidden
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class GlobalRateLimitNotEntitled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<GlobalRateLimitNotEntitled>()("GlobalRateLimitNotEntitled", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [
+      {
+        status: 400,
+        message: { includes: "not entitled to use global replication scope for ratelimiting" },
+      },
+    ],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class InvalidRateLimitCharacteristics
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidRateLimitCharacteristics>()(
+      "InvalidRateLimitCharacteristics",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ status: 400, message: { includes: "is not a valid value for characteristics" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class PhaseNotEntitled
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<PhaseNotEntitled>()("PhaseNotEntitled", {
@@ -189,43 +231,51 @@ export class RulesetRuleNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type CreateRuleForAccountRequestBodyBlockAction = "block";
+export interface ResponseHeader {
+  /** An expression that returns a string to use as the response header value. */
+  expression?: string | null | undefined;
+  /** The name of the response header. */
+  name: string;
+  /** The literal value of the response header. */
+  value?: string | null | undefined;
+}
 /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-export type CreateRuleForAccountRequestBodyCase0ActionParametersResponseHeadersList =
-  Array<unknown>;
+export type CreateRuleForAccountRequestActionParametersResponseHeaders = Array<ResponseHeader>;
 /** The response to show when the block is applied. */
-export interface CreateRuleForAccountRequestBodyCase0ActionParametersResponse {
+export interface CreateRuleForAccountRequestBodyBlockActionParametersResponse {
   /** The content to return. */
   content: string;
   /** The type of the content to return. */
   contentType: string;
   /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-  headers?: CreateRuleForAccountRequestBodyCase0ActionParametersResponseHeadersList | undefined;
+  headers?: CreateRuleForAccountRequestActionParametersResponseHeaders | undefined;
   /** The status code to return. */
   statusCode: number;
 }
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase0ActionParameters {
+export interface CreateRuleForAccountRequestBodyBlockActionParameters {
   /** The response to show when the block is applied. */
-  response?: CreateRuleForAccountRequestBodyCase0ActionParametersResponse | undefined;
+  response?: CreateRuleForAccountRequestBodyBlockActionParametersResponse | undefined;
 }
 /** Configuration for exposed credential checking. */
-export interface RulesetsRuleExposedCredentialCheck {
+export interface RuleExposedCredentialCheck {
   /** An expression that selects the password used in the credentials check. */
-  passwordExpression: string | Redacted.Redacted<string>;
+  passwordExpression: Redacted.Redacted<string>;
   /** An expression that selects the user ID used in the credentials check. */
   usernameExpression: string;
 }
 /** An object configuring the rule's logging behavior. */
-export interface RulesetsRuleLogging {
+export interface RuleLogging {
   /** Whether to generate a log when the rule matches. */
   enabled: boolean;
 }
 /** Characteristics of the request on which the rate limit counter will be incremented. */
-export type RulesetsRuleRatelimitCharacteristicsList = Array<string>;
+export type RuleRatelimitCharacteristics = Array<string>;
 /** An object configuring the rule's rate limit behavior. */
-export interface RulesetsRuleRatelimit {
+export interface RuleRatelimit {
   /** Characteristics of the request on which the rate limit counter will be incremented. */
-  characteristics: RulesetsRuleRatelimitCharacteristicsList;
+  characteristics: RuleRatelimitCharacteristics;
   /** An expression that defines when the rate limit counter should be incremented. It defaults to the same as the rule's expression. */
   countingExpression?: string | null | undefined;
   /** Period of time in seconds after which the action will be disabled following its first execution. */
@@ -241,70 +291,80 @@ export interface RulesetsRuleRatelimit {
   /** A response header name provided by the origin, which contains the score to increment rate limit counter with. */
   scoreResponseHeaderName?: string | null | undefined;
 }
-export interface CreateRuleForAccountRequestBodyCase0PositionCase0 {
+export interface CreateRuleForAccountRequestBodyBlockPositionBefore {
   /** The ID of another rule to place the rule before. An empty value causes the rule to be placed at the top. */
   before?: string | undefined;
 }
-export interface CreateRuleForAccountRequestBodyCase0PositionCase1 {
+export interface CreateRuleForAccountRequestBodyBlockPositionAfter {
   /** The ID of another rule to place the rule after. An empty value causes the rule to be placed at the bottom. */
   after?: string | undefined;
 }
-export interface CreateRuleForAccountRequestBodyCase0PositionCase2 {
+export interface CreateRuleForAccountRequestBodyBlockPositionIndex {
   /** An index at which to place the rule, where index 1 is the first rule. */
   index?: number | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase0Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase0 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyBlockPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyBlock {
+  action?: CreateRuleForAccountRequestBodyBlockAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase0ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyBlockActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase0Position | undefined;
+  position?: CreateRuleForAccountRequestBodyBlockPosition | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase1PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase1PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase1PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase1Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase1 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyChallengeAction = "challenge";
+export type CreateRuleForAccountRequestBodyChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyChallenge {
+  action?: CreateRuleForAccountRequestBodyChallengeAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase1Position | undefined;
+  position?: CreateRuleForAccountRequestBodyChallengePosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyCompressResponseAction = "compress_response";
 /** Name of the compression algorithm to enable. */
-export type CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItemName =
+export type CreateRuleForAccountRequestActionParametersAlgorithmName =
   | "none"
   | "auto"
   | "default"
@@ -312,90 +372,93 @@ export type CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItemNa
   | "brotli"
   | "zstd";
 /** Compression algorithm to enable. */
-export interface CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItem {
+export interface CreateRuleForAccountRequestActionParametersAlgorithm {
   /** Name of the compression algorithm to enable. */
-  name?:
-    | CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItemName
-    | (string & {})
-    | undefined;
+  name?: CreateRuleForAccountRequestActionParametersAlgorithmName | (string & {}) | undefined;
 }
 /** Custom order for compression algorithms. */
-export type CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsList =
-  Array<CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItem>;
+export type CreateRuleForAccountRequestActionParametersAlgorithms =
+  Array<CreateRuleForAccountRequestActionParametersAlgorithm>;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase2ActionParameters {
+export interface CreateRuleForAccountRequestCompressResponseActionParameters {
   /** Custom order for compression algorithms. */
-  algorithms: CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsList;
+  algorithms: CreateRuleForAccountRequestActionParametersAlgorithms;
 }
-export type CreateRuleForAccountRequestBodyCase2PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase2PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase2PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase2Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase2 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestCompressResponsePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyCompressResponsePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyCompressResponsePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyCompressResponsePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyCompressResponse {
+  action?: CreateRuleForAccountRequestBodyCompressResponseAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase2ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestCompressResponseActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase2Position | undefined;
+  position?: CreateRuleForAccountRequestBodyCompressResponsePosition | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase3PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase3PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase3PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase3Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase3 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyDdosDynamicAction = "ddos_dynamic";
+export type CreateRuleForAccountRequestBodyDdosDynamicPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyDdosDynamicPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyDdosDynamicPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyDdosDynamicPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyDdosDynamic {
+  action?: CreateRuleForAccountRequestBodyDdosDynamicAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase3Position | undefined;
+  position?: CreateRuleForAccountRequestBodyDdosDynamicPosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyExecuteAction = "execute";
 /** The configuration to use for matched data logging. */
-export interface RulesetsExecuteMatchedData {
+export interface ExecuteMatchedData {
   /** The public key to encrypt matched data logs with. */
   publicKey: string;
 }
 /** The sensitivity level to use for rules in the category. This option is only applicable for DDoS phases. */
-export type RulesetsExecuteCategoryOverridesItemSensitivityLevel =
-  | "default"
-  | "medium"
-  | "low"
-  | "eoff";
+export type ExecuteCategoryOverrideSensitivityLevel = "default" | "medium" | "low" | "eoff";
 /** A category-level override. */
-export interface RulesetsExecuteCategoryOverridesItem {
+export interface ExecuteCategoryOverride {
   /** The action to override rules in the category with. */
   action?: string | null | undefined;
   /** The name of the category to override. */
@@ -403,22 +466,14 @@ export interface RulesetsExecuteCategoryOverridesItem {
   /** Whether to enable execution of rules in the category. */
   enabled?: boolean | null | undefined;
   /** The sensitivity level to use for rules in the category. This option is only applicable for DDoS phases. */
-  sensitivityLevel?:
-    | RulesetsExecuteCategoryOverridesItemSensitivityLevel
-    | (string & {})
-    | null
-    | undefined;
+  sensitivityLevel?: ExecuteCategoryOverrideSensitivityLevel | (string & {}) | null | undefined;
 }
 /** A list of category-level overrides. This option has the second-highest precedence after rule-level overrides. */
-export type RulesetsExecuteCategoryOverrides = Array<RulesetsExecuteCategoryOverridesItem>;
+export type ExecuteCategoryOverrides = Array<ExecuteCategoryOverride>;
 /** The sensitivity level to use for the rule. This option is only applicable for DDoS phases. */
-export type RulesetsExecuteRuleOverridesItemSensitivityLevel =
-  | "default"
-  | "medium"
-  | "low"
-  | "eoff";
+export type ExecuteRuleOverrideSensitivityLevel = "default" | "medium" | "low" | "eoff";
 /** A rule-level override. */
-export interface RulesetsExecuteRuleOverridesItem {
+export interface ExecuteRuleOverride {
   /** The action to override the rule with. */
   action?: string | null | undefined;
   /** Whether to enable execution of the rule. */
@@ -428,705 +483,792 @@ export interface RulesetsExecuteRuleOverridesItem {
   /** The score threshold to use for the rule. */
   scoreThreshold?: number | null | undefined;
   /** The sensitivity level to use for the rule. This option is only applicable for DDoS phases. */
-  sensitivityLevel?:
-    | RulesetsExecuteRuleOverridesItemSensitivityLevel
-    | (string & {})
-    | null
-    | undefined;
+  sensitivityLevel?: ExecuteRuleOverrideSensitivityLevel | (string & {}) | null | undefined;
 }
 /** A list of rule-level overrides. This option has the highest precedence. */
-export type RulesetsExecuteRuleOverrides = Array<RulesetsExecuteRuleOverridesItem>;
+export type ExecuteRuleOverrides = Array<ExecuteRuleOverride>;
 /** A sensitivity level to set for all rules. This option has lower precedence than rule and category overrides and is only applicable for DDoS phases. */
-export type RulesetsExecuteOverridesSensitivityLevel = "default" | "medium" | "low" | "eoff";
+export type ExecuteOverridesSensitivityLevel = "default" | "medium" | "low" | "eoff";
 /** A set of overrides to apply to the target ruleset. */
-export interface RulesetsExecuteOverrides {
+export interface ExecuteOverrides {
   /** An action to override all rules with. This option has lower precedence than rule and category overrides. */
   action?: string | null | undefined;
-  categories?: RulesetsExecuteCategoryOverrides | null | undefined;
+  /** A list of category-level overrides. This option has the second-highest precedence after rule-level overrides. */
+  categories?: ExecuteCategoryOverrides | null | undefined;
   /** Whether to enable execution of all rules. This option has lower precedence than rule and category overrides. */
   enabled?: boolean | null | undefined;
-  rules?: RulesetsExecuteRuleOverrides | null | undefined;
+  /** A list of rule-level overrides. This option has the highest precedence. */
+  rules?: ExecuteRuleOverrides | null | undefined;
   /** A sensitivity level to set for all rules. This option has lower precedence than rule and category overrides and is only applicable for DDoS phases. */
-  sensitivityLevel?: RulesetsExecuteOverridesSensitivityLevel | (string & {}) | null | undefined;
+  sensitivityLevel?: ExecuteOverridesSensitivityLevel | (string & {}) | null | undefined;
 }
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase4ActionParameters {
+export interface CreateRuleForAccountRequestBodyExecuteActionParameters {
   /** The ID of the ruleset to execute. */
   id: string;
-  matchedData?: RulesetsExecuteMatchedData | undefined;
-  overrides?: RulesetsExecuteOverrides | undefined;
+  /** The configuration to use for matched data logging. */
+  matchedData?: ExecuteMatchedData | undefined;
+  /** A set of overrides to apply to the target ruleset. */
+  overrides?: ExecuteOverrides | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase4PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase4PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase4PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase4Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase4 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyExecutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyExecutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyExecutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyExecutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyExecute {
+  action?: CreateRuleForAccountRequestBodyExecuteAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase4ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyExecuteActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase4Position | undefined;
+  position?: CreateRuleForAccountRequestBodyExecutePosition | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase5PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase5PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase5PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase5Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase5 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase5Position | undefined;
-}
-export type CreateRuleForAccountRequestBodyCase6PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase6PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase6PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase6Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase6 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyForceConnectionCloseAction = "force_connection_close";
+export type CreateRuleForAccountRequestPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestForceConnectionClosePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestForceConnectionClosePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyForceConnectionClosePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyForceConnectionClose {
+  action?: CreateRuleForAccountRequestBodyForceConnectionCloseAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase6Position | undefined;
+  position?: CreateRuleForAccountRequestBodyForceConnectionClosePosition | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase7PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase7PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase7PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase7Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase7 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyJsChallengeAction = "js_challenge";
+export type CreateRuleForAccountRequestBodyJsChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyJsChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyJsChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyJsChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyJsChallenge {
+  action?: CreateRuleForAccountRequestBodyJsChallengeAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase7Position | undefined;
+  position?: CreateRuleForAccountRequestBodyJsChallengePosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyLogAction = "log";
+export type CreateRuleForAccountRequestBodyLogPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyLogPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyLogPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyLogPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyLog {
+  action?: CreateRuleForAccountRequestBodyLogAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: CreateRuleForAccountRequestBodyLogPosition | undefined;
+}
+export type CreateRuleForAccountRequestBodyLogCustomFieldAction = "log_custom_field";
 /** The cookie field to log. */
-export interface RulesetsLogCustomFieldCookieFieldsItem {
+export interface LogCustomFieldCookieField {
   /** The name of the cookie. */
   name: string;
 }
 /** The cookie fields to log. */
-export type RulesetsLogCustomFieldCookieFields = Array<RulesetsLogCustomFieldCookieFieldsItem>;
+export type LogCustomFieldCookieFields = Array<LogCustomFieldCookieField>;
 /** The raw response field to log. */
-export interface RulesetsLogCustomFieldRawResponseFieldsItem {
+export interface LogCustomFieldRawResponseField {
   /** The name of the response header. */
   name: string;
   /** Whether to log duplicate values of the same header. */
   preserveDuplicates?: boolean | null | undefined;
 }
 /** The raw response fields to log. */
-export type RulesetsLogCustomFieldRawResponseFields =
-  Array<RulesetsLogCustomFieldRawResponseFieldsItem>;
+export type LogCustomFieldRawResponseFields = Array<LogCustomFieldRawResponseField>;
 /** The raw request field to log. */
-export interface RulesetsLogCustomFieldRequestFieldsItem {
+export interface LogCustomFieldRequestField {
   /** The name of the header. */
   name: string;
 }
 /** The raw request fields to log. */
-export type RulesetsLogCustomFieldRequestFields = Array<RulesetsLogCustomFieldRequestFieldsItem>;
+export type LogCustomFieldRequestFields = Array<LogCustomFieldRequestField>;
 /** The transformed response field to log. */
-export type RulesetsLogCustomFieldResponseFieldsItem = RulesetsLogCustomFieldRawResponseFieldsItem;
+export type LogCustomFieldResponseField = LogCustomFieldRawResponseField;
 /** The transformed response fields to log. */
-export type RulesetsLogCustomFieldResponseFields =
-  Array<RulesetsLogCustomFieldRawResponseFieldsItem>;
+export type LogCustomFieldResponseFields = Array<LogCustomFieldRawResponseField>;
 /** The transformed request field to log. */
-export type RulesetsLogCustomFieldTransformedRequestFieldsItem =
-  RulesetsLogCustomFieldRequestFieldsItem;
+export type LogCustomFieldTransformedRequestField = LogCustomFieldRequestField;
 /** The transformed request fields to log. */
-export type RulesetsLogCustomFieldTransformedRequestFields =
-  Array<RulesetsLogCustomFieldRequestFieldsItem>;
+export type LogCustomFieldTransformedRequestFields = Array<LogCustomFieldRequestField>;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase8ActionParameters {
-  cookieFields?: RulesetsLogCustomFieldCookieFields | undefined;
-  rawResponseFields?: RulesetsLogCustomFieldRawResponseFields | undefined;
-  requestFields?: RulesetsLogCustomFieldRequestFields | undefined;
-  responseFields?: RulesetsLogCustomFieldResponseFields | undefined;
-  transformedRequestFields?: RulesetsLogCustomFieldTransformedRequestFields | undefined;
+export interface CreateRuleForAccountRequestLogCustomFieldActionParameters {
+  /** The cookie fields to log. */
+  cookieFields?: LogCustomFieldCookieFields | undefined;
+  /** The raw response fields to log. */
+  rawResponseFields?: LogCustomFieldRawResponseFields | undefined;
+  /** The raw request fields to log. */
+  requestFields?: LogCustomFieldRequestFields | undefined;
+  /** The transformed response fields to log. */
+  responseFields?: LogCustomFieldResponseFields | undefined;
+  /** The transformed request fields to log. */
+  transformedRequestFields?: LogCustomFieldTransformedRequestFields | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase8PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase8PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase8PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase8Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase8 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyLogCustomFieldPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyLogCustomFieldPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyLogCustomFieldPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyLogCustomFieldPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyLogCustomField {
+  action?: CreateRuleForAccountRequestBodyLogCustomFieldAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase8ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestLogCustomFieldActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase8Position | undefined;
+  position?: CreateRuleForAccountRequestBodyLogCustomFieldPosition | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase9PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase9PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase9PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase9Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase9 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyManagedChallengeAction = "managed_challenge";
+export type CreateRuleForAccountRequestManagedChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyManagedChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyManagedChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyManagedChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyManagedChallenge {
+  action?: CreateRuleForAccountRequestBodyManagedChallengeAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase9Position | undefined;
+  position?: CreateRuleForAccountRequestBodyManagedChallengePosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyRedirectAction = "redirect";
 /** A redirect based on a bulk list lookup. */
-export interface RulesetsRedirectFromList {
+export interface RedirectFromList {
   /** An expression that evaluates to the list lookup key. */
   key: string;
   /** The name of the list to match against. */
   name: string;
 }
 /** The status code to use for the redirect. */
-export type RulesetsRedirectFromValueStatusCode = 301 | 302 | 303 | 307 | 308;
+export type RedirectFromValueStatusCode = 301 | 302 | 303 | 307 | 308;
 /** A URL to redirect the request to. */
-export interface RulesetsRedirectFromValueTargetUrl {
+export interface RedirectFromValueTargetUrl {
   /** An expression that evaluates to a URL to redirect the request to. */
   expression?: string | null | undefined;
   /** A URL to redirect the request to. */
   value?: string | null | undefined;
 }
 /** A redirect based on the request properties. */
-export interface RulesetsRedirectFromValue {
+export interface RedirectFromValue {
   /** Whether to keep the query string of the original request. */
   preserveQueryString?: boolean | null | undefined;
   /** The status code to use for the redirect. */
-  statusCode?: RulesetsRedirectFromValueStatusCode | (number & {}) | null | undefined;
+  statusCode?: RedirectFromValueStatusCode | (number & {}) | null | undefined;
   /** A URL to redirect the request to. */
-  targetUrl: RulesetsRedirectFromValueTargetUrl;
+  targetUrl: RedirectFromValueTargetUrl;
 }
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase10ActionParameters {
-  fromList?: RulesetsRedirectFromList | undefined;
-  fromValue?: RulesetsRedirectFromValue | undefined;
+export interface CreateRuleForAccountRequestBodyRedirectActionParameters {
+  /** A redirect based on a bulk list lookup. */
+  fromList?: RedirectFromList | undefined;
+  /** A redirect based on the request properties. */
+  fromValue?: RedirectFromValue | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase10PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase10PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase10PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase10Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase10 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyRedirectPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyRedirectPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyRedirectPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyRedirectPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyRedirect {
+  action?: CreateRuleForAccountRequestBodyRedirectAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase10ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRedirectActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase10Position | undefined;
+  position?: CreateRuleForAccountRequestBodyRedirectPosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyRewriteAction = "rewrite";
 /** The operation to perform on the header. */
-export type RulesetsRewriteHeadersAddStaticHeaderOperation = "add";
+export type RewriteHeaderAddStaticHeaderOperation = "add";
 /** A header with a static value to add. */
-export interface RulesetsRewriteHeadersAddStaticHeader {
+export interface RewriteHeaderAddStaticHeader {
   /** The operation to perform on the header. */
-  operation: RulesetsRewriteHeadersAddStaticHeaderOperation;
+  operation: RewriteHeaderAddStaticHeaderOperation;
+  /** A static value for the header. */
   value: string;
 }
 /** The operation to perform on the header. */
-export type RulesetsRewriteHeadersAddDynamicHeaderOperation = "add";
+export type RewriteHeaderAddDynamicHeaderOperation = "add";
 /** A header with a dynamic value to add. */
-export interface RulesetsRewriteHeadersAddDynamicHeader {
+export interface RewriteHeaderAddDynamicHeader {
+  /** An expression that evaluates to a value for the header. */
   expression: string;
   /** The operation to perform on the header. */
-  operation: RulesetsRewriteHeadersAddDynamicHeaderOperation;
+  operation: RewriteHeaderAddDynamicHeaderOperation;
 }
 /** The operation to perform on the header. */
-export type RulesetsRewriteHeadersSetStaticHeaderOperation = "set";
+export type RewriteHeaderSetStaticHeaderOperation = "set";
 /** A header with a static value to set. */
-export interface RulesetsRewriteHeadersSetStaticHeader {
+export interface RewriteHeaderSetStaticHeader {
   /** The operation to perform on the header. */
-  operation: RulesetsRewriteHeadersSetStaticHeaderOperation;
+  operation: RewriteHeaderSetStaticHeaderOperation;
+  /** A static value for the header. */
   value: string;
 }
 /** The operation to perform on the header. */
-export type RulesetsRewriteHeadersSetDynamicHeaderOperation = "set";
+export type RewriteHeaderSetDynamicHeaderOperation = "set";
 /** A header with a dynamic value to set. */
-export interface RulesetsRewriteHeadersSetDynamicHeader {
+export interface RewriteHeaderSetDynamicHeader {
+  /** An expression that evaluates to a value for the header. */
   expression: string;
   /** The operation to perform on the header. */
-  operation: RulesetsRewriteHeadersSetDynamicHeaderOperation;
+  operation: RewriteHeaderSetDynamicHeaderOperation;
 }
 /** The operation to perform on the header. */
-export type RulesetsRewriteHeadersRemoveHeaderOperation = "remove";
+export type RewriteHeaderRemoveHeaderOperation = "remove";
 /** A header to remove. */
-export interface RulesetsRewriteHeadersRemoveHeader {
+export interface RewriteHeaderRemoveHeader {
   /** The operation to perform on the header. */
-  operation: RulesetsRewriteHeadersRemoveHeaderOperation;
+  operation: RewriteHeaderRemoveHeaderOperation;
 }
-export type RulesetsRewriteHeadersValue =
-  | RulesetsRewriteHeadersAddStaticHeader
-  | RulesetsRewriteHeadersAddDynamicHeader
-  | RulesetsRewriteHeadersSetStaticHeader
-  | RulesetsRewriteHeadersSetDynamicHeader
-  | RulesetsRewriteHeadersRemoveHeader;
+export type RewriteHeader =
+  | RewriteHeaderAddStaticHeader
+  | RewriteHeaderAddDynamicHeader
+  | RewriteHeaderSetStaticHeader
+  | RewriteHeaderSetDynamicHeader
+  | RewriteHeaderRemoveHeader;
 /** A map of headers to rewrite. */
-export type RulesetsRewriteHeaders = { [key: string]: RulesetsRewriteHeadersValue | undefined };
+export type RewriteHeaders = { [key: string]: RewriteHeader | undefined };
 /** A URI path rewrite. */
-export interface RulesetsRewriteUriPath {
+export interface RewriteUriPath {
   /** An expression that evaluates to a value to rewrite the URI path to. */
   expression?: string | null | undefined;
   /** A value to rewrite the URI path to. */
   value?: string | null | undefined;
 }
-export interface RulesetsRewriteUriRulesetsRewriteUriURIPathInput {
-  path: RulesetsRewriteUriPath;
+export interface RewriteUriInputURIPath {
+  /** A URI path rewrite. */
+  path: RewriteUriPath;
 }
 /** A URI query rewrite. */
-export interface RulesetsRewriteUriQuery {
+export interface RewriteUriQuery {
   /** An expression that evaluates to a value to rewrite the URI query to. */
   expression?: string | null | undefined;
   /** A value to rewrite the URI query to. */
   value?: string | null | undefined;
 }
-export interface RulesetsRewriteUriRulesetsRewriteUriURIQueryInput {
-  query: RulesetsRewriteUriQuery;
+export interface RewriteUriInputURIQuery {
+  /** A URI query rewrite. */
+  query: RewriteUriQuery;
 }
-export type RulesetsRewriteUriInput =
-  | RulesetsRewriteUriRulesetsRewriteUriURIPathInput
-  | RulesetsRewriteUriRulesetsRewriteUriURIQueryInput;
+export type RewriteUriInput = RewriteUriInputURIPath | RewriteUriInputURIQuery;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase11ActionParameters {
-  headers?: RulesetsRewriteHeaders | undefined;
-  uri?: RulesetsRewriteUriInput | undefined;
+export interface CreateRuleForAccountRequestBodyRewriteActionParameters {
+  /** A map of headers to rewrite. */
+  headers?: RewriteHeaders | undefined;
+  uri?: RewriteUriInput | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase11PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase11PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase11PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase11Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase11 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyRewritePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyRewritePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyRewritePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyRewritePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyRewrite {
+  action?: CreateRuleForAccountRequestBodyRewriteAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase11ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRewriteActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase11Position | undefined;
+  position?: CreateRuleForAccountRequestBodyRewritePosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyRouteAction = "route";
 /** An origin to route to. */
-export interface RulesetsRouteOrigin {
+export interface RouteOrigin {
   /** A resolved host to route to. */
   host?: string | null | undefined;
   /** A destination port to route to. */
   port?: number | null | undefined;
 }
 /** A Server Name Indication (SNI) override. */
-export interface RulesetsRouteSNI {
+export interface RouteSNI {
   /** A value to override the SNI to. */
   value: string;
 }
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase12ActionParameters {
+export interface CreateRuleForAccountRequestBodyRouteActionParameters {
+  /** A value to rewrite the HTTP host header to. */
   hostHeader?: string | undefined;
-  origin?: RulesetsRouteOrigin | undefined;
-  sni?: RulesetsRouteSNI | undefined;
+  /** An origin to route to. */
+  origin?: RouteOrigin | undefined;
+  /** A Server Name Indication (SNI) override. */
+  sni?: RouteSNI | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase12PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase12PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase12PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase12Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase12 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyRoutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyRoutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyRoutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyRoutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyRoute {
+  action?: CreateRuleForAccountRequestBodyRouteAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase12ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRouteActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase12Position | undefined;
+  position?: CreateRuleForAccountRequestBodyRoutePosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyScoreAction = "score";
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase13ActionParameters {
+export interface CreateRuleForAccountRequestBodyScoreActionParameters {
+  /** A delta to change the score by, which can be either positive or negative. */
   increment: number;
 }
-export type CreateRuleForAccountRequestBodyCase13PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase13PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase13PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase13Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase13 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyScorePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyScorePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyScorePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyScorePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyScore {
+  action?: CreateRuleForAccountRequestBodyScoreAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase13ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyScoreActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase13Position | undefined;
+  position?: CreateRuleForAccountRequestBodyScorePosition | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase14PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase14PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase14PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase14Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase14 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodyServeErrorAction = "serve_error";
+export type CreateRuleForAccountRequestBodyServeErrorPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodyServeErrorPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodyServeErrorPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyServeErrorPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyServeError {
+  action?: CreateRuleForAccountRequestBodyServeErrorAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase14Position | undefined;
+  position?: CreateRuleForAccountRequestBodyServeErrorPosition | undefined;
 }
+export type CreateRuleForAccountRequestBodySetCacheControlAction = "set_cache_control";
 /** The operation to perform on the cache-control directive. */
-export type RulesetsSetCacheControlDirectiveSetDirectiveOperation = "set";
+export type SetCacheControlDirectiveSetDirectiveOperation = "set";
 /** Set the directive. */
-export interface RulesetsSetCacheControlDirectiveSetDirective {
+export interface SetCacheControlDirectiveSetDirective {
+  /** Whether the directive should only be applied to the Cloudflare CDN cache. */
   cloudflareOnly?: boolean | null | undefined;
   /** The operation to perform on the cache-control directive. */
-  operation: RulesetsSetCacheControlDirectiveSetDirectiveOperation;
+  operation: SetCacheControlDirectiveSetDirectiveOperation;
 }
 /** The operation to perform on the cache-control directive. */
-export type RulesetsSetCacheControlDirectiveRemoveDirectiveOperation = "remove";
+export type SetCacheControlDirectiveRemoveDirectiveOperation = "remove";
 /** Remove the directive. */
-export interface RulesetsSetCacheControlDirectiveRemoveDirective {
+export interface SetCacheControlDirectiveRemoveDirective {
+  /** Whether the directive should only be applied to the Cloudflare CDN cache. */
   cloudflareOnly?: boolean | null | undefined;
   /** The operation to perform on the cache-control directive. */
-  operation: RulesetsSetCacheControlDirectiveRemoveDirectiveOperation;
+  operation: SetCacheControlDirectiveRemoveDirectiveOperation;
 }
 /** A cache-control directive configuration. */
-export type RulesetsSetCacheControlDirective =
-  | RulesetsSetCacheControlDirectiveSetDirective
-  | RulesetsSetCacheControlDirectiveRemoveDirective;
+export type SetCacheControlDirective =
+  | SetCacheControlDirectiveSetDirective
+  | SetCacheControlDirectiveRemoveDirective;
 /** The operation to perform on the cache-control directive. */
-export type RulesetsSetCacheControlDirectiveWithValueSetDirectiveOperation = "set";
+export type SetCacheControlDirectiveWithValueSetDirectiveOperation = "set";
 /** Set the directive with a duration value in seconds. */
-export interface RulesetsSetCacheControlDirectiveWithValueSetDirective {
+export interface SetCacheControlDirectiveWithValueSetDirective {
+  /** Whether the directive should only be applied to the Cloudflare CDN cache. */
   cloudflareOnly?: boolean | null | undefined;
   /** The operation to perform on the cache-control directive. */
-  operation: RulesetsSetCacheControlDirectiveWithValueSetDirectiveOperation;
+  operation: SetCacheControlDirectiveWithValueSetDirectiveOperation;
   /** The duration value in seconds for the directive. */
   value: number;
 }
 /** The operation to perform on the cache-control directive. */
-export type RulesetsSetCacheControlDirectiveWithValueRemoveDirectiveOperation = "remove";
+export type SetCacheControlDirectiveWithValueRemoveDirectiveOperation = "remove";
 /** Remove the directive. */
-export interface RulesetsSetCacheControlDirectiveWithValueRemoveDirective {
+export interface SetCacheControlDirectiveWithValueRemoveDirective {
+  /** Whether the directive should only be applied to the Cloudflare CDN cache. */
   cloudflareOnly?: boolean | null | undefined;
   /** The operation to perform on the cache-control directive. */
-  operation: RulesetsSetCacheControlDirectiveWithValueRemoveDirectiveOperation;
+  operation: SetCacheControlDirectiveWithValueRemoveDirectiveOperation;
 }
 /** A cache-control directive configuration that accepts a duration value in seconds. */
-export type RulesetsSetCacheControlDirectiveWithValue =
-  | RulesetsSetCacheControlDirectiveWithValueSetDirective
-  | RulesetsSetCacheControlDirectiveWithValueRemoveDirective;
+export type SetCacheControlDirectiveWithValue =
+  | SetCacheControlDirectiveWithValueSetDirective
+  | SetCacheControlDirectiveWithValueRemoveDirective;
 /** The operation to perform on the cache-control directive. */
-export type RulesetsSetCacheControlDirectiveWithQualifiersSetDirectiveOperation = "set";
+export type SetCacheControlDirectiveWithQualifiersSetDirectiveOperation = "set";
 /** Optional list of header names to qualify the directive (e.g., for "private" or "no-cache" directives). */
-export type RulesetsSetCacheControlDirectiveWithQualifiersSetDirectiveQualifiersList =
-  Array<string>;
+export type SetCacheControlDirectiveWithQualifiersSetDirectiveQualifiers = Array<string>;
 /** Set the directive with optional qualifiers. */
-export interface RulesetsSetCacheControlDirectiveWithQualifiersSetDirective {
+export interface SetCacheControlDirectiveWithQualifiersSetDirective {
+  /** Whether the directive should only be applied to the Cloudflare CDN cache. */
   cloudflareOnly?: boolean | null | undefined;
   /** The operation to perform on the cache-control directive. */
-  operation: RulesetsSetCacheControlDirectiveWithQualifiersSetDirectiveOperation;
+  operation: SetCacheControlDirectiveWithQualifiersSetDirectiveOperation;
   /** Optional list of header names to qualify the directive (e.g., for "private" or "no-cache" directives). */
-  qualifiers?:
-    | RulesetsSetCacheControlDirectiveWithQualifiersSetDirectiveQualifiersList
-    | null
-    | undefined;
+  qualifiers?: SetCacheControlDirectiveWithQualifiersSetDirectiveQualifiers | null | undefined;
 }
 /** The operation to perform on the cache-control directive. */
-export type RulesetsSetCacheControlDirectiveWithQualifiersRemoveDirectiveOperation = "remove";
+export type SetCacheControlDirectiveWithQualifiersOperation = "remove";
 /** Remove the directive. */
-export interface RulesetsSetCacheControlDirectiveWithQualifiersRemoveDirective {
+export interface SetCacheControlDirectiveWithQualifiersRemoveDirective {
+  /** Whether the directive should only be applied to the Cloudflare CDN cache. */
   cloudflareOnly?: boolean | null | undefined;
   /** The operation to perform on the cache-control directive. */
-  operation: RulesetsSetCacheControlDirectiveWithQualifiersRemoveDirectiveOperation;
+  operation: SetCacheControlDirectiveWithQualifiersOperation;
 }
 /** A cache-control directive configuration that accepts optional qualifiers (header names). */
-export type RulesetsSetCacheControlDirectiveWithQualifiers =
-  | RulesetsSetCacheControlDirectiveWithQualifiersSetDirective
-  | RulesetsSetCacheControlDirectiveWithQualifiersRemoveDirective;
+export type SetCacheControlDirectiveWithQualifiers =
+  | SetCacheControlDirectiveWithQualifiersSetDirective
+  | SetCacheControlDirectiveWithQualifiersRemoveDirective;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase15ActionParameters {
-  immutable?: RulesetsSetCacheControlDirective | undefined;
-  maxAge?: RulesetsSetCacheControlDirectiveWithValue | undefined;
-  mustRevalidate?: RulesetsSetCacheControlDirective | undefined;
-  mustUnderstand?: RulesetsSetCacheControlDirective | undefined;
-  noCache?: RulesetsSetCacheControlDirectiveWithQualifiers | undefined;
-  noStore?: RulesetsSetCacheControlDirective | undefined;
-  noTransform?: RulesetsSetCacheControlDirective | undefined;
-  private?: RulesetsSetCacheControlDirectiveWithQualifiers | undefined;
-  proxyRevalidate?: RulesetsSetCacheControlDirective | undefined;
-  public?: RulesetsSetCacheControlDirective | undefined;
-  sMaxage?: RulesetsSetCacheControlDirectiveWithValue | undefined;
-  staleIfError?: RulesetsSetCacheControlDirectiveWithValue | undefined;
-  staleWhileRevalidate?: RulesetsSetCacheControlDirectiveWithValue | undefined;
+export interface CreateRuleForAccountRequestSetCacheControlActionParameters {
+  /** A cache-control directive configuration. */
+  immutable?: SetCacheControlDirective | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  maxAge?: SetCacheControlDirectiveWithValue | undefined;
+  /** A cache-control directive configuration. */
+  mustRevalidate?: SetCacheControlDirective | undefined;
+  /** A cache-control directive configuration. */
+  mustUnderstand?: SetCacheControlDirective | undefined;
+  /** A cache-control directive configuration that accepts optional qualifiers (header names). */
+  noCache?: SetCacheControlDirectiveWithQualifiers | undefined;
+  /** A cache-control directive configuration. */
+  noStore?: SetCacheControlDirective | undefined;
+  /** A cache-control directive configuration. */
+  noTransform?: SetCacheControlDirective | undefined;
+  /** A cache-control directive configuration that accepts optional qualifiers (header names). */
+  private?: SetCacheControlDirectiveWithQualifiers | undefined;
+  /** A cache-control directive configuration. */
+  proxyRevalidate?: SetCacheControlDirective | undefined;
+  /** A cache-control directive configuration. */
+  public?: SetCacheControlDirective | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  sMaxage?: SetCacheControlDirectiveWithValue | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  staleIfError?: SetCacheControlDirectiveWithValue | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  staleWhileRevalidate?: SetCacheControlDirectiveWithValue | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase15PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase15PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase15PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase15Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase15 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodySetCacheControlPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodySetCacheControlPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodySetCacheControlPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodySetCacheControlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodySetCacheControl {
+  action?: CreateRuleForAccountRequestBodySetCacheControlAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase15ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestSetCacheControlActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase15Position | undefined;
+  position?: CreateRuleForAccountRequestBodySetCacheControlPosition | undefined;
 }
+export type CreateRuleForAccountRequestBodySetCacheSettingsAction = "set_cache_settings";
 /** A list of additional ports that caching should be enabled on. */
-export type RulesetsSetCacheSettingsAdditionalCacheablePorts = Array<number>;
+export type SetCacheSettingsAdditionalCacheablePorts = Array<number>;
 /** The browser TTL mode. */
-export type RulesetsSetCacheSettingsBrowserTTLMode =
+export type SetCacheSettingsBrowserTTLMode =
   | "respect_origin"
   | "bypass_by_default"
   | "override_origin"
   | "bypass";
 /** How long client browsers should cache the response. Cloudflare cache purge will not purge content cached on client browsers, so high browser TTLs may lead to stale content. */
-export interface RulesetsSetCacheSettingsBrowserTTL {
+export interface SetCacheSettingsBrowserTTL {
   /** The browser TTL (in seconds) if you choose the "override_origin" mode. */
   default?: number | null | undefined;
   /** The browser TTL mode. */
-  mode: RulesetsSetCacheSettingsBrowserTTLMode | (string & {});
+  mode: SetCacheSettingsBrowserTTLMode | (string & {});
 }
 /** A list of cookies to check for the presence of. The presence of these cookies is included in the cache key. */
-export type RulesetsSetCacheSettingsCustomCacheKeyCookieCheckPresenceList = Array<string>;
+export type SetCacheSettingsCustomCacheKeyCookieCheckPresence = Array<string>;
 /** A list of cookies to include in the cache key. */
-export type RulesetsSetCacheSettingsCustomCacheKeyCookieIncludeList = Array<string>;
+export type SetCacheSettingsCustomCacheKeyCookieInclude = Array<string>;
 /** Which cookies to include in the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKeyCookie {
+export interface SetCacheSettingsCustomCacheKeyCookie {
   /** A list of cookies to check for the presence of. The presence of these cookies is included in the cache key. */
-  checkPresence?: RulesetsSetCacheSettingsCustomCacheKeyCookieCheckPresenceList | null | undefined;
+  checkPresence?: SetCacheSettingsCustomCacheKeyCookieCheckPresence | null | undefined;
   /** A list of cookies to include in the cache key. */
-  include?: RulesetsSetCacheSettingsCustomCacheKeyCookieIncludeList | null | undefined;
+  include?: SetCacheSettingsCustomCacheKeyCookieInclude | null | undefined;
 }
 /** A list of headers to check for the presence of. The presence of these headers is included in the cache key. */
-export type RulesetsSetCacheSettingsCustomCacheKeyHeaderCheckPresenceList = Array<string>;
+export type SetCacheSettingsCustomCacheKeyHeaderCheckPresence = Array<string>;
 /** A list of values to match the header against. */
-export type RulesetsSetCacheSettingsCustomCacheKeyHeaderContainsValueList = Array<string>;
+export type SetCacheSettingsCustomCacheKeyHeaderContain = Array<string>;
 /** A mapping of header names to a list of values. If a header is present in the request and contains any of the values provided, its value is included in the cache key. */
-export type RulesetsSetCacheSettingsCustomCacheKeyHeaderContainsMap = {
-  [key: string]: RulesetsSetCacheSettingsCustomCacheKeyHeaderContainsValueList | undefined;
+export type SetCacheSettingsCustomCacheKeyHeaderContains = {
+  [key: string]: SetCacheSettingsCustomCacheKeyHeaderContain | undefined;
 };
 /** A list of headers to include in the cache key. */
-export type RulesetsSetCacheSettingsCustomCacheKeyHeaderIncludeList = Array<string>;
+export type SetCacheSettingsCustomCacheKeyHeaderInclude = Array<string>;
 /** Which headers to include in the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKeyHeader {
+export interface SetCacheSettingsCustomCacheKeyHeader {
   /** A list of headers to check for the presence of. The presence of these headers is included in the cache key. */
-  checkPresence?: RulesetsSetCacheSettingsCustomCacheKeyHeaderCheckPresenceList | null | undefined;
+  checkPresence?: SetCacheSettingsCustomCacheKeyHeaderCheckPresence | null | undefined;
   /** A mapping of header names to a list of values. If a header is present in the request and contains any of the values provided, its value is included in the cache key. */
-  contains?: RulesetsSetCacheSettingsCustomCacheKeyHeaderContainsMap | null | undefined;
+  contains?: SetCacheSettingsCustomCacheKeyHeaderContains | null | undefined;
   /** Whether to exclude the origin header in the cache key. */
   excludeOrigin?: boolean | null | undefined;
   /** A list of headers to include in the cache key. */
-  include?: RulesetsSetCacheSettingsCustomCacheKeyHeaderIncludeList | null | undefined;
+  include?: SetCacheSettingsCustomCacheKeyHeaderInclude | null | undefined;
 }
 /** How to use the host in the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKeyHost {
+export interface SetCacheSettingsCustomCacheKeyHost {
   /** Whether to use the resolved host in the cache key. */
   resolved?: boolean | null | undefined;
 }
 /** A list of query string parameters to exclude from the cache key. */
-export type RulesetsSetCacheSettingsCustomCacheKeyQueryStringExcludeListList = Array<string>;
+export type SetCacheSettingsCustomCacheKeyQueryStringExcludeList = Array<string>;
 /** Which query string parameters to exclude from the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKeyQueryStringExclude {
+export interface SetCacheSettingsCustomCacheKeyQueryStringExclude {
   /** Whether to exclude all query string parameters from the cache key. */
   all?: boolean | null | undefined;
   /** A list of query string parameters to exclude from the cache key. */
-  list?: RulesetsSetCacheSettingsCustomCacheKeyQueryStringExcludeListList | null | undefined;
+  list?: SetCacheSettingsCustomCacheKeyQueryStringExcludeList | null | undefined;
 }
 /** A list of query string parameters to include in the cache key. */
-export type RulesetsSetCacheSettingsCustomCacheKeyQueryStringIncludeListList = Array<string>;
+export type SetCacheSettingsCustomCacheKeyQueryStringIncludeList = Array<string>;
 /** Which query string parameters to include in the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKeyQueryStringInclude {
+export interface SetCacheSettingsCustomCacheKeyQueryStringInclude {
   /** Whether to include all query string parameters in the cache key. */
   all?: boolean | null | undefined;
   /** A list of query string parameters to include in the cache key. */
-  list?: RulesetsSetCacheSettingsCustomCacheKeyQueryStringIncludeListList | null | undefined;
+  list?: SetCacheSettingsCustomCacheKeyQueryStringIncludeList | null | undefined;
 }
 /** Which query string parameters to include in or exclude from the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKeyQueryString {
+export interface SetCacheSettingsCustomCacheKeyQueryString {
   /** Which query string parameters to exclude from the cache key. */
-  exclude?: RulesetsSetCacheSettingsCustomCacheKeyQueryStringExclude | null | undefined;
+  exclude?: SetCacheSettingsCustomCacheKeyQueryStringExclude | null | undefined;
   /** Which query string parameters to include in the cache key. */
-  include?: RulesetsSetCacheSettingsCustomCacheKeyQueryStringInclude | null | undefined;
+  include?: SetCacheSettingsCustomCacheKeyQueryStringInclude | null | undefined;
 }
 /** How to use characteristics of the request user agent in the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKeyUser {
+export interface SetCacheSettingsCustomCacheKeyUser {
   /** Whether to use the user agent's device type in the cache key. */
   deviceType?: boolean | null | undefined;
   /** Whether to use the user agents's country in the cache key. */
@@ -1135,188 +1277,220 @@ export interface RulesetsSetCacheSettingsCustomCacheKeyUser {
   lang?: boolean | null | undefined;
 }
 /** Which components of the request are included or excluded from the cache key. */
-export interface RulesetsSetCacheSettingsCustomCacheKey {
-  cookie?: RulesetsSetCacheSettingsCustomCacheKeyCookie | null | undefined;
-  header?: RulesetsSetCacheSettingsCustomCacheKeyHeader | null | undefined;
-  host?: RulesetsSetCacheSettingsCustomCacheKeyHost | null | undefined;
-  queryString?: RulesetsSetCacheSettingsCustomCacheKeyQueryString | null | undefined;
-  user?: RulesetsSetCacheSettingsCustomCacheKeyUser | null | undefined;
+export interface SetCacheSettingsCustomCacheKey {
+  /** Which cookies to include in the cache key. */
+  cookie?: SetCacheSettingsCustomCacheKeyCookie | null | undefined;
+  /** Which headers to include in the cache key. */
+  header?: SetCacheSettingsCustomCacheKeyHeader | null | undefined;
+  /** How to use the host in the cache key. */
+  host?: SetCacheSettingsCustomCacheKeyHost | null | undefined;
+  /** Which query string parameters to include in or exclude from the cache key. */
+  queryString?: SetCacheSettingsCustomCacheKeyQueryString | null | undefined;
+  /** How to use characteristics of the request user agent in the cache key. */
+  user?: SetCacheSettingsCustomCacheKeyUser | null | undefined;
 }
 /** Which components of the request are included in or excluded from the cache key Cloudflare uses to store the response in cache. */
-export interface RulesetsSetCacheSettingsCacheKey {
+export interface SetCacheSettingsCacheKey {
   /** Whether to separate cached content based on the visitor's device type. */
   cacheByDeviceType?: boolean | null | undefined;
   /** Whether to protect from web cache deception attacks, while allowing static assets to be cached. */
   cacheDeceptionArmor?: boolean | null | undefined;
-  customKey?: RulesetsSetCacheSettingsCustomCacheKey | null | undefined;
+  /** Which components of the request are included or excluded from the cache key. */
+  customKey?: SetCacheSettingsCustomCacheKey | null | undefined;
   /** Whether to treat requests with the same query parameters the same, regardless of the order those query parameters are in. */
   ignoreQueryStringsOrder?: boolean | null | undefined;
 }
 /** Settings to determine whether the request's response from origin is eligible for Cache Reserve (requires a Cache Reserve add-on plan). */
-export interface RulesetsSetCacheSettingsCacheReserve {
+export interface SetCacheSettingsCacheReserve {
   /** Whether Cache Reserve is enabled. If this is true and a request meets eligibility criteria, Cloudflare will write the resource to Cache Reserve. */
   eligible: boolean;
   /** The minimum file size eligible for storage in Cache Reserve. */
   minimumFileSize?: number | null | undefined;
 }
 /** The edge TTL mode. */
-export type RulesetsSetCacheSettingsEdgeTTLMode =
+export type SetCacheSettingsEdgeTTLMode =
   | "respect_origin"
   | "bypass_by_default"
   | "override_origin";
 /** A range of status codes to apply the TTL to. */
-export interface RulesetsSetCacheSettingsStatusCodeTTLItemStatusCodeRange {
+export interface SetCacheSettingsStatusCodeTTLItemStatusCodeRange {
   /** The lower bound of the range. */
   from?: number | null | undefined;
   /** The upper bound of the range. */
   to?: number | null | undefined;
 }
-export interface RulesetsSetCacheSettingsStatusCodeTTLItem {
+export interface SetCacheSettingsStatusCodeTTLItem {
   /** A single status code to apply the TTL to. */
   statusCode?: number | null | undefined;
   /** A range of status codes to apply the TTL to. */
-  statusCodeRange?: RulesetsSetCacheSettingsStatusCodeTTLItemStatusCodeRange | null | undefined;
+  statusCodeRange?: SetCacheSettingsStatusCodeTTLItemStatusCodeRange | null | undefined;
   /** The time to cache the response for (in seconds). A value of 0 is equivalent to setting the cache control header with the value "no-cache". A value of -1 is equivalent to setting the cache control header with the value of "no-store". */
   value: number;
 }
 /** A list of TTLs to apply to specific status codes or status code ranges. */
-export type RulesetsSetCacheSettingsStatusCodeTTL =
-  Array<RulesetsSetCacheSettingsStatusCodeTTLItem>;
+export type SetCacheSettingsStatusCodeTTL = Array<SetCacheSettingsStatusCodeTTLItem>;
 /** How long the Cloudflare edge network should cache the response. */
-export interface RulesetsSetCacheSettingsEdgeTTL {
+export interface SetCacheSettingsEdgeTTL {
   /** The edge TTL (in seconds) if you choose the "override_origin" mode. */
   default?: number | null | undefined;
   /** The edge TTL mode. */
-  mode: RulesetsSetCacheSettingsEdgeTTLMode | (string & {});
-  statusCodeTtl?: RulesetsSetCacheSettingsStatusCodeTTL | null | undefined;
+  mode: SetCacheSettingsEdgeTTLMode | (string & {});
+  /** A list of TTLs to apply to specific status codes or status code ranges. */
+  statusCodeTtl?: SetCacheSettingsStatusCodeTTL | null | undefined;
 }
 /** Whether to use range requests. `default` is the behaviour the zone gets without this rule. */
-export type RulesetsSetCacheSettingsOriginRangeRequestsMode = "on" | "off" | "default";
+export type SetCacheSettingsOriginRangeRequestsMode = "on" | "off" | "default";
 /** Controls whether Cloudflare fetches a large asset from the origin as a series of range requests instead of one whole-body request. */
-export interface RulesetsSetCacheSettingsOriginRangeRequests {
+export interface SetCacheSettingsOriginRangeRequests {
   /** Whether to use range requests. `default` is the behaviour the zone gets without this rule. */
-  mode: RulesetsSetCacheSettingsOriginRangeRequestsMode | (string & {});
+  mode: SetCacheSettingsOriginRangeRequestsMode | (string & {});
 }
 /** When to serve stale content from cache. */
-export interface RulesetsSetCacheSettingsServeStale {
+export interface SetCacheSettingsServeStale {
   /** Whether Cloudflare should disable serving stale content while getting the latest content from the origin. */
   disableStaleWhileUpdating?: boolean | null | undefined;
 }
 /** Configuration for shared dictionary compression. When set, Cloudflare injects Use-As-Dictionary headers on matching cacheable responses. */
-export interface RulesetsSetCacheSettingsSharedDictionary {
+export interface SetCacheSettingsSharedDictionary {
   /** URL pattern for the Use-As-Dictionary match field. This pattern specifies which URLs can use this response as a dictionary. */
   matchPattern: string;
 }
 /** How the header value is treated when building the cache key. */
-export type RulesetsSetCacheSettingsVaryDefaultAction = "bypass" | "passthrough" | "normalize";
+export type SetCacheSettingsVaryDefaultAction = "bypass" | "passthrough" | "normalize";
 /** Controls how response Vary headers without a per-header override contribute to the cache key. */
-export interface RulesetsSetCacheSettingsVaryDefault {
+export interface SetCacheSettingsVaryDefault {
   /** How the header value is treated when building the cache key. */
-  action: RulesetsSetCacheSettingsVaryDefaultAction | (string & {});
+  action: SetCacheSettingsVaryDefaultAction | (string & {});
 }
 /** How the header value is treated when building the cache key. */
-export type RulesetsSetCacheSettingsVaryHeaderAction = "bypass" | "passthrough" | "normalize";
+export type SetCacheSettingsVaryHeaderAction = "bypass" | "passthrough" | "normalize";
 /** The set of languages to normalize against. Only valid for the `accept-language` header. */
-export type RulesetsSetCacheSettingsVaryHeaderLanguagesList = Array<string>;
+export type SetCacheSettingsVaryHeaderLanguages = Array<string>;
 /** The set of media types to normalize against. Only valid for the `accept` header. */
-export type RulesetsSetCacheSettingsVaryHeaderMediaTypesList = Array<string>;
+export type SetCacheSettingsVaryHeaderMediaTypes = Array<string>;
 /** Controls how a single request header contributes to the cache key. */
-export interface RulesetsSetCacheSettingsVaryHeader {
+export interface SetCacheSettingsVaryHeader {
   /** How the header value is treated when building the cache key. */
-  action: RulesetsSetCacheSettingsVaryHeaderAction | (string & {});
+  action: SetCacheSettingsVaryHeaderAction | (string & {});
   /** The set of languages to normalize against. Only valid for the `accept-language` header. */
-  languages?: RulesetsSetCacheSettingsVaryHeaderLanguagesList | null | undefined;
+  languages?: SetCacheSettingsVaryHeaderLanguages | null | undefined;
   /** The set of media types to normalize against. Only valid for the `accept` header. */
-  mediaTypes?: RulesetsSetCacheSettingsVaryHeaderMediaTypesList | null | undefined;
+  mediaTypes?: SetCacheSettingsVaryHeaderMediaTypes | null | undefined;
 }
 /** A mapping of lowercase request header names to their vary configuration. */
-export type RulesetsSetCacheSettingsVaryHeadersMap = {
-  [key: string]: RulesetsSetCacheSettingsVaryHeader | undefined;
-};
+export type SetCacheSettingsVaryHeaders = { [key: string]: SetCacheSettingsVaryHeader | undefined };
 /** Controls how cached responses vary based on request headers. `default` is required by the API and applies to any Vary response header that does not have a per-header override. */
-export interface RulesetsSetCacheSettingsVary {
-  default?: RulesetsSetCacheSettingsVaryDefault | null | undefined;
+export interface SetCacheSettingsVary {
+  /** Controls how response Vary headers without a per-header override contribute to the cache key. */
+  default?: SetCacheSettingsVaryDefault | null | undefined;
   /** A mapping of lowercase request header names to their vary configuration. */
-  headers?: RulesetsSetCacheSettingsVaryHeadersMap | null | undefined;
+  headers?: SetCacheSettingsVaryHeaders | null | undefined;
 }
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase16ActionParameters {
-  additionalCacheablePorts?: RulesetsSetCacheSettingsAdditionalCacheablePorts | undefined;
-  browserTtl?: RulesetsSetCacheSettingsBrowserTTL | undefined;
+export interface CreateRuleForAccountRequestSetCacheSettingsActionParameters {
+  /** A list of additional ports that caching should be enabled on. */
+  additionalCacheablePorts?: SetCacheSettingsAdditionalCacheablePorts | undefined;
+  /** How long client browsers should cache the response. Cloudflare cache purge will not purge content cached on client browsers, so high browser TTLs may lead to stale content. */
+  browserTtl?: SetCacheSettingsBrowserTTL | undefined;
+  /** Whether the request's response from the origin is eligible for caching. Caching itself will still depend on the cache control header and your other caching configurations. */
   cache?: boolean | undefined;
-  cacheKey?: RulesetsSetCacheSettingsCacheKey | undefined;
-  cacheReserve?: RulesetsSetCacheSettingsCacheReserve | undefined;
-  edgeTtl?: RulesetsSetCacheSettingsEdgeTTL | undefined;
+  /** Which components of the request are included in or excluded from the cache key Cloudflare uses to store the response in cache. */
+  cacheKey?: SetCacheSettingsCacheKey | undefined;
+  /** Settings to determine whether the request's response from origin is eligible for Cache Reserve (requires a Cache Reserve add-on plan). */
+  cacheReserve?: SetCacheSettingsCacheReserve | undefined;
+  /** How long the Cloudflare edge network should cache the response. */
+  edgeTtl?: SetCacheSettingsEdgeTTL | undefined;
+  /** Whether Cloudflare will aim to strictly adhere to RFC 7234. */
   originCacheControl?: boolean | undefined;
+  /** Whether to generate Cloudflare error pages for issues from the origin server. */
   originErrorPagePassthru?: boolean | undefined;
-  originRangeRequests?: RulesetsSetCacheSettingsOriginRangeRequests | undefined;
+  /** Controls whether Cloudflare fetches a large asset from the origin as a series of range requests instead of one whole-body request. */
+  originRangeRequests?: SetCacheSettingsOriginRangeRequests | undefined;
+  /** A timeout value between two successive read operations to use for your origin server. Historically, the timeout value between two read options from Cloudflare to an origin server is 100 seconds. If you are attempting to reduce HTTP 524 errors because of timeouts from an origin server, try increasing this timeout value. */
   readTimeout?: number | undefined;
+  /** Whether Cloudflare should respect strong ETag (entity tag) headers. If false, Cloudflare converts strong ETag headers to weak ETag headers. */
   respectStrongEtags?: boolean | undefined;
-  serveStale?: RulesetsSetCacheSettingsServeStale | undefined;
-  sharedDictionary?: RulesetsSetCacheSettingsSharedDictionary | undefined;
+  /** When to serve stale content from cache. */
+  serveStale?: SetCacheSettingsServeStale | undefined;
+  /** Configuration for shared dictionary compression. When set, Cloudflare injects Use-As-Dictionary headers on matching cacheable responses. */
+  sharedDictionary?: SetCacheSettingsSharedDictionary | undefined;
+  /** Whether to strip ETag headers from the origin response before caching. */
   stripEtags?: boolean | undefined;
+  /** Whether to strip Last-Modified headers from the origin response before caching. */
   stripLastModified?: boolean | undefined;
+  /** Whether to strip Set-Cookie headers from the origin response before caching. */
   stripSetCookie?: boolean | undefined;
-  vary?: RulesetsSetCacheSettingsVary | undefined;
+  /** Controls how cached responses vary based on request headers. `default` is required by the API and applies to any Vary response header that does not have a per-header override. */
+  vary?: SetCacheSettingsVary | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase16PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase16PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase16PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase16Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase16 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestSetCacheSettingsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodySetCacheSettingsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodySetCacheSettingsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodySetCacheSettingsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodySetCacheSettings {
+  action?: CreateRuleForAccountRequestBodySetCacheSettingsAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase16ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestSetCacheSettingsActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase16Position | undefined;
+  position?: CreateRuleForAccountRequestBodySetCacheSettingsPosition | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase17PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase17PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase17PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase17Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase17 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodySetCacheTagsAction = "set_cache_tags";
+export type CreateRuleForAccountRequestBodySetCacheTagsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodySetCacheTagsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodySetCacheTagsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodySetCacheTagsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodySetCacheTags {
+  action?: CreateRuleForAccountRequestBodySetCacheTagsAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase17Position | undefined;
+  position?: CreateRuleForAccountRequestBodySetCacheTagsPosition | undefined;
 }
+export type CreateRuleForAccountRequestBodySetConfigAction = "set_config";
 /** Which file extensions to minify automatically. */
-export interface RulesetsSetConfigAutominify {
+export interface SetConfigAutominify {
   /** Whether to minify CSS files. */
   css?: boolean | null | undefined;
   /** Whether to minify HTML files. */
@@ -1325,22 +1499,17 @@ export interface RulesetsSetConfigAutominify {
   js?: boolean | null | undefined;
 }
 /** The Polish level to configure. */
-export type CreateRuleForAccountRequestBodyCase18ActionParametersPolish =
+export type CreateRuleForAccountRequestSetConfigActionParametersPolish =
   | "off"
   | "lossless"
   | "lossy"
   | "webp";
 /** The request body buffering mode. */
-export type CreateRuleForAccountRequestBodyCase18ActionParametersRequestBodyBuffering =
-  | "none"
-  | "standard"
-  | "full";
+export type CreateRuleForAccountRequestBodyBuffering = "none" | "standard" | "full";
 /** The response body buffering mode. */
-export type CreateRuleForAccountRequestBodyCase18ActionParametersResponseBodyBuffering =
-  | "none"
-  | "standard";
+export type CreateRuleForAccountRequestResponseBodyBuffering = "none" | "standard";
 /** The Security Level to configure. */
-export type CreateRuleForAccountRequestBodyCase18ActionParametersSecurityLevel =
+export type CreateRuleForAccountRequestActionParametersSecurityLevel =
   | "off"
   | "essentially_off"
   | "low"
@@ -1348,19 +1517,20 @@ export type CreateRuleForAccountRequestBodyCase18ActionParametersSecurityLevel =
   | "high"
   | "under_attack";
 /** The SSL level to configure. */
-export type CreateRuleForAccountRequestBodyCase18ActionParametersSsl =
+export type CreateRuleForAccountRequestBodySetConfigActionParametersSsl =
   | "off"
   | "flexible"
   | "full"
   | "strict"
   | "origin_pull";
 /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-export type CreateRuleForAccountRequestBodyCase18ActionParametersWebmcpPacksList = Array<string>;
+export type CreateRuleForAccountRequestActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase18ActionParameters {
+export interface CreateRuleForAccountRequestBodySetConfigActionParameters {
   /** Whether to enable Automatic HTTPS Rewrites. */
   automaticHttpsRewrites?: boolean | undefined;
-  autominify?: RulesetsSetConfigAutominify | undefined;
+  /** Which file extensions to minify automatically. */
+  autominify?: SetConfigAutominify | undefined;
   /** Whether to enable Browser Integrity Check (BIC). */
   bic?: boolean | undefined;
   /** Whether to enable content conversion (e.g., HTML to Markdown). */
@@ -1386,69 +1556,71 @@ export interface CreateRuleForAccountRequestBodyCase18ActionParameters {
   /** Whether to enable Opportunistic Encryption. */
   opportunisticEncryption?: boolean | undefined;
   /** The Polish level to configure. */
-  polish?: CreateRuleForAccountRequestBodyCase18ActionParametersPolish | (string & {}) | undefined;
+  polish?: CreateRuleForAccountRequestSetConfigActionParametersPolish | (string & {}) | undefined;
   /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
   redirectsForAiTraining?: boolean | undefined;
   /** The request body buffering mode. */
-  requestBodyBuffering?:
-    | CreateRuleForAccountRequestBodyCase18ActionParametersRequestBodyBuffering
-    | (string & {})
-    | undefined;
+  requestBodyBuffering?: CreateRuleForAccountRequestBodyBuffering | (string & {}) | undefined;
   /** The response body buffering mode. */
   responseBodyBuffering?:
-    | CreateRuleForAccountRequestBodyCase18ActionParametersResponseBodyBuffering
+    | CreateRuleForAccountRequestResponseBodyBuffering
     | (string & {})
     | undefined;
   /** Whether to enable Rocket Loader. */
   rocketLoader?: boolean | undefined;
   /** The Security Level to configure. */
   securityLevel?:
-    | CreateRuleForAccountRequestBodyCase18ActionParametersSecurityLevel
+    | CreateRuleForAccountRequestActionParametersSecurityLevel
     | (string & {})
     | undefined;
   /** Whether to enable Server-Side Excludes. */
   serverSideExcludes?: boolean | undefined;
   /** The SSL level to configure. */
-  ssl?: CreateRuleForAccountRequestBodyCase18ActionParametersSsl | (string & {}) | undefined;
+  ssl?: CreateRuleForAccountRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
   /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-  webmcpPacks?: CreateRuleForAccountRequestBodyCase18ActionParametersWebmcpPacksList | undefined;
+  webmcpPacks?: CreateRuleForAccountRequestActionParametersWebmcpPacks | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase18PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase18PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase18PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase18Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase18 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodySetConfigPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodySetConfigPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodySetConfigPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodySetConfigPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodySetConfig {
+  action?: CreateRuleForAccountRequestBodySetConfigAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase18ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodySetConfigActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase18Position | undefined;
+  position?: CreateRuleForAccountRequestBodySetConfigPosition | undefined;
 }
+export type CreateRuleForAccountRequestBodySkipAction = "skip";
 /** A phase to skip the execution of. This option is only compatible with the products option. */
-export type RulesetsSkipPhase = "current";
+export type SkipPhase = "current";
 /** The phase to skip the execution of. */
-export type RulesetsSkipPhasesItem =
+export type SkipPhase2 =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -1475,9 +1647,9 @@ export type RulesetsSkipPhasesItem =
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
 /** A list of phases to skip the execution of. This option is incompatible with the rulesets option. */
-export type RulesetsSkipPhases = Array<RulesetsSkipPhasesItem | (string & {})>;
+export type SkipPhases = Array<SkipPhase2 | (string & {})>;
 /** The name of a legacy security product to skip the execution of. */
-export type RulesetsSkipProductsItem =
+export type SkipProduct =
   | "bic"
   | "hot"
   | "rateLimit"
@@ -1486,107 +1658,121 @@ export type RulesetsSkipProductsItem =
   | "waf"
   | "zoneLockdown";
 /** A list of legacy security products to skip the execution of. */
-export type RulesetsSkipProducts = Array<RulesetsSkipProductsItem | (string & {})>;
+export type SkipProducts = Array<SkipProduct | (string & {})>;
 /** A list of rule IDs in the ruleset to skip the execution of. */
-export type RulesetsSkipRulesValueList = Array<string>;
+export type SkipRule = Array<string>;
 /** A mapping of ruleset IDs to a list of rule IDs in that ruleset to skip the execution of. This option is incompatible with the ruleset option. */
-export type RulesetsSkipRules = { [key: string]: RulesetsSkipRulesValueList | undefined };
+export type SkipRules = { [key: string]: SkipRule | undefined };
 /** A ruleset to skip the execution of. This option is incompatible with the rulesets option. */
-export type RulesetsSkipRuleset = "current";
+export type SkipRuleset = "current";
 /** A list of ruleset IDs to skip the execution of. This option is incompatible with the ruleset and phases options. */
-export type RulesetsSkipRulesets = Array<string>;
+export type SkipRulesets = Array<string>;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase19ActionParameters {
-  phase?: RulesetsSkipPhase | (string & {}) | undefined;
-  phases?: RulesetsSkipPhases | undefined;
-  products?: RulesetsSkipProducts | undefined;
-  rules?: RulesetsSkipRules | undefined;
-  ruleset?: RulesetsSkipRuleset | (string & {}) | undefined;
-  rulesets?: RulesetsSkipRulesets | undefined;
+export interface CreateRuleForAccountRequestBodySkipActionParameters {
+  /** A phase to skip the execution of. This option is only compatible with the products option. */
+  phase?: SkipPhase | (string & {}) | undefined;
+  /** A list of phases to skip the execution of. This option is incompatible with the rulesets option. */
+  phases?: SkipPhases | undefined;
+  /** A list of legacy security products to skip the execution of. */
+  products?: SkipProducts | undefined;
+  /** A mapping of ruleset IDs to a list of rule IDs in that ruleset to skip the execution of. This option is incompatible with the ruleset option. */
+  rules?: SkipRules | undefined;
+  /** A ruleset to skip the execution of. This option is incompatible with the rulesets option. */
+  ruleset?: SkipRuleset | (string & {}) | undefined;
+  /** A list of ruleset IDs to skip the execution of. This option is incompatible with the ruleset and phases options. */
+  rulesets?: SkipRulesets | undefined;
 }
-export type CreateRuleForAccountRequestBodyCase19PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase19PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase19PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase19Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase19 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBodySkipPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestBodySkipPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestBodySkipPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodySkipPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodySkip {
+  action?: CreateRuleForAccountRequestBodySkipAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase19ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodySkipActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase19Position | undefined;
+  position?: CreateRuleForAccountRequestBodySkipPosition | undefined;
 }
+export type CreateRuleForAccountRequestBodyTransformResponseHtmlAction = "transform_response_html";
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForAccountRequestBodyCase20ActionParameters {
+export interface CreateRuleForAccountRequestActionParameters {
   /** Enables the link maze transformation on the response. */
   linkMaze: unknown;
 }
-export type CreateRuleForAccountRequestBodyCase20PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForAccountRequestBodyCase20PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForAccountRequestBodyCase20PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForAccountRequestBodyCase20Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForAccountRequestBodyCase20 {
-  action?: string | undefined;
+export type CreateRuleForAccountRequestBefore = CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForAccountRequestPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForAccountRequestPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForAccountRequestBodyTransformResponseHtmlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForAccountRequestBodyTransformResponseHtml {
+  action?: CreateRuleForAccountRequestBodyTransformResponseHtmlAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase20ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForAccountRequestBodyCase20Position | undefined;
+  position?: CreateRuleForAccountRequestBodyTransformResponseHtmlPosition | undefined;
 }
 export type CreateRuleForAccountRequestBody =
-  | CreateRuleForAccountRequestBodyCase0
-  | CreateRuleForAccountRequestBodyCase1
-  | CreateRuleForAccountRequestBodyCase2
-  | CreateRuleForAccountRequestBodyCase3
-  | CreateRuleForAccountRequestBodyCase4
-  | CreateRuleForAccountRequestBodyCase5
-  | CreateRuleForAccountRequestBodyCase6
-  | CreateRuleForAccountRequestBodyCase7
-  | CreateRuleForAccountRequestBodyCase8
-  | CreateRuleForAccountRequestBodyCase9
-  | CreateRuleForAccountRequestBodyCase10
-  | CreateRuleForAccountRequestBodyCase11
-  | CreateRuleForAccountRequestBodyCase12
-  | CreateRuleForAccountRequestBodyCase13
-  | CreateRuleForAccountRequestBodyCase14
-  | CreateRuleForAccountRequestBodyCase15
-  | CreateRuleForAccountRequestBodyCase16
-  | CreateRuleForAccountRequestBodyCase17
-  | CreateRuleForAccountRequestBodyCase18
-  | CreateRuleForAccountRequestBodyCase19
-  | CreateRuleForAccountRequestBodyCase20;
+  | CreateRuleForAccountRequestBodyBlock
+  | CreateRuleForAccountRequestBodyChallenge
+  | CreateRuleForAccountRequestBodyCompressResponse
+  | CreateRuleForAccountRequestBodyDdosDynamic
+  | CreateRuleForAccountRequestBodyExecute
+  | CreateRuleForAccountRequestBodyForceConnectionClose
+  | CreateRuleForAccountRequestBodyJsChallenge
+  | CreateRuleForAccountRequestBodyLog
+  | CreateRuleForAccountRequestBodyLogCustomField
+  | CreateRuleForAccountRequestBodyManagedChallenge
+  | CreateRuleForAccountRequestBodyRedirect
+  | CreateRuleForAccountRequestBodyRewrite
+  | CreateRuleForAccountRequestBodyRoute
+  | CreateRuleForAccountRequestBodyScore
+  | CreateRuleForAccountRequestBodyServeError
+  | CreateRuleForAccountRequestBodySetCacheControl
+  | CreateRuleForAccountRequestBodySetCacheSettings
+  | CreateRuleForAccountRequestBodySetCacheTags
+  | CreateRuleForAccountRequestBodySetConfig
+  | CreateRuleForAccountRequestBodySkip
+  | CreateRuleForAccountRequestBodyTransformResponseHtml;
 export interface CreateRuleForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
@@ -1597,9 +1783,9 @@ export interface CreateRuleForAccountRequest {
   body: CreateRuleForAccountRequestBody;
 }
 /** The kind of the ruleset. */
-export type RulesetsRulesetKind = "managed" | "custom" | "root" | "zone";
+export type RulesetKind2 = "managed" | "custom" | "root" | "zone";
 /** The phase of the ruleset. */
-export type RulesetsRulesetPhase =
+export type RulesetPhase2 =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -1625,72 +1811,85 @@ export type RulesetsRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
+export type ResponseRuleBlockRuleAction = "block";
 /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-export type RulesetsResponseRuleCase0ActionParametersResponseHeadersList = Array<unknown>;
+export type ResponseRuleBlockRuleActionParametersResponseHeaders = Array<ResponseHeader>;
 /** The response to show when the block is applied. */
-export interface RulesetsResponseRuleCase0ActionParametersResponse {
+export interface ResponseRuleBlockRuleActionParametersResponse {
   /** The content to return. */
   content: string;
   /** The type of the content to return. */
   contentType: string;
   /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-  headers?: RulesetsResponseRuleCase0ActionParametersResponseHeadersList | null | undefined;
+  headers?: ResponseRuleBlockRuleActionParametersResponseHeaders | null | undefined;
   /** The status code to return. */
   statusCode: number;
 }
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase0ActionParameters {
+export interface ResponseRuleBlockRuleActionParameters {
   /** The response to show when the block is applied. */
-  response?: RulesetsResponseRuleCase0ActionParametersResponse | null | undefined;
+  response?: ResponseRuleBlockRuleActionParametersResponse | null | undefined;
 }
 /** The categories of the rule. */
-export type RulesetsRuleCategories = Array<string>;
-export interface RulesetsResponseRuleCase0 {
-  action: string;
+export type RuleCategories = Array<string>;
+export interface ResponseRuleBlockRule {
+  action: ResponseRuleBlockRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase0ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleBlockRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export interface RulesetsResponseRuleCase1 {
-  action: string;
+export type ResponseRuleChallengeRuleAction = "challenge";
+export interface ResponseRuleChallengeRule {
+  action: ResponseRuleChallengeRuleAction;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
+export type ResponseRuleCompressResponseRuleAction = "compress_response";
 /** Name of the compression algorithm to enable. */
-export type RulesetsResponseRuleCase2ActionParametersAlgorithmsItemName =
+export type ResponseRuleActionParametersAlgorithmName =
   | "none"
   | "auto"
   | "default"
@@ -1698,321 +1897,600 @@ export type RulesetsResponseRuleCase2ActionParametersAlgorithmsItemName =
   | "brotli"
   | "zstd";
 /** Compression algorithm to enable. */
-export interface RulesetsResponseRuleCase2ActionParametersAlgorithmsItem {
+export interface ResponseRuleCompressResponseRuleActionParametersAlgorithm {
   /** Name of the compression algorithm to enable. */
-  name?: RulesetsResponseRuleCase2ActionParametersAlgorithmsItemName | null | undefined;
+  name?: ResponseRuleActionParametersAlgorithmName | null | undefined;
 }
 /** Custom order for compression algorithms. */
-export type RulesetsResponseRuleCase2ActionParametersAlgorithmsList =
-  Array<RulesetsResponseRuleCase2ActionParametersAlgorithmsItem>;
+export type ResponseRuleCompressResponseRuleActionParametersAlgorithms =
+  Array<ResponseRuleCompressResponseRuleActionParametersAlgorithm>;
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase2ActionParameters {
+export interface ResponseRuleCompressResponseRuleActionParameters {
   /** Custom order for compression algorithms. */
-  algorithms: RulesetsResponseRuleCase2ActionParametersAlgorithmsList;
+  algorithms: ResponseRuleCompressResponseRuleActionParametersAlgorithms;
 }
-export interface RulesetsResponseRuleCase2 {
-  action: string;
+export interface ResponseRuleCompressResponseRule {
+  action: ResponseRuleCompressResponseRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase2ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleCompressResponseRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export type RulesetsResponseRuleCase3 = RulesetsResponseRuleCase1;
+export type ResponseRuleDDoSDynamicRuleAction = "ddos_dynamic";
+export interface ResponseRuleDDoSDynamicRule {
+  action: ResponseRuleDDoSDynamicRuleAction;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
+  /** An informative description of the rule. */
+  description?: string | null | undefined;
+  /** Whether the rule should be executed. */
+  enabled: boolean;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression: string;
+  /** The unique ID of the rule. */
+  id: string;
+  /** The timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref: string;
+  /** The version of the rule. */
+  version: string;
+}
+export type ResponseRuleExecuteRuleAction = "execute";
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase4ActionParameters {
+export interface ResponseRuleExecuteRuleActionParameters {
   /** The ID of the ruleset to execute. */
   id: string;
-  matchedData?: RulesetsExecuteMatchedData | null | undefined;
-  overrides?: RulesetsExecuteOverrides | null | undefined;
+  /** The configuration to use for matched data logging. */
+  matchedData?: ExecuteMatchedData | null | undefined;
+  /** A set of overrides to apply to the target ruleset. */
+  overrides?: ExecuteOverrides | null | undefined;
 }
-export interface RulesetsResponseRuleCase4 {
-  action: string;
+export interface ResponseRuleExecuteRule {
+  action: ResponseRuleExecuteRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase4ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleExecuteRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export type RulesetsResponseRuleCase5 = RulesetsResponseRuleCase1;
-export type RulesetsResponseRuleCase6 = RulesetsResponseRuleCase1;
-export type RulesetsResponseRuleCase7 = RulesetsResponseRuleCase1;
+export type ResponseRuleForceConnectionCloseRuleAction = "force_connection_close";
+export interface ResponseRuleForceConnectionCloseRule {
+  action: ResponseRuleForceConnectionCloseRuleAction;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
+  /** An informative description of the rule. */
+  description?: string | null | undefined;
+  /** Whether the rule should be executed. */
+  enabled: boolean;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression: string;
+  /** The unique ID of the rule. */
+  id: string;
+  /** The timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref: string;
+  /** The version of the rule. */
+  version: string;
+}
+export type ResponseRuleJsChallengeRuleAction = "js_challenge";
+export interface ResponseRuleJsChallengeRule {
+  action: ResponseRuleJsChallengeRuleAction;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
+  /** An informative description of the rule. */
+  description?: string | null | undefined;
+  /** Whether the rule should be executed. */
+  enabled: boolean;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression: string;
+  /** The unique ID of the rule. */
+  id: string;
+  /** The timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref: string;
+  /** The version of the rule. */
+  version: string;
+}
+export type ResponseRuleLogRuleAction = "log";
+export interface ResponseRuleLogRule {
+  action: ResponseRuleLogRuleAction;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
+  /** An informative description of the rule. */
+  description?: string | null | undefined;
+  /** Whether the rule should be executed. */
+  enabled: boolean;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression: string;
+  /** The unique ID of the rule. */
+  id: string;
+  /** The timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref: string;
+  /** The version of the rule. */
+  version: string;
+}
+export type ResponseRuleLogCustomFieldRuleAction = "log_custom_field";
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase8ActionParameters {
-  cookieFields?: RulesetsLogCustomFieldCookieFields | null | undefined;
-  rawResponseFields?: RulesetsLogCustomFieldRawResponseFields | null | undefined;
-  requestFields?: RulesetsLogCustomFieldRequestFields | null | undefined;
-  responseFields?: RulesetsLogCustomFieldResponseFields | null | undefined;
-  transformedRequestFields?: RulesetsLogCustomFieldTransformedRequestFields | null | undefined;
+export interface ResponseRuleLogCustomFieldRuleActionParameters {
+  /** The cookie fields to log. */
+  cookieFields?: LogCustomFieldCookieFields | null | undefined;
+  /** The raw response fields to log. */
+  rawResponseFields?: LogCustomFieldRawResponseFields | null | undefined;
+  /** The raw request fields to log. */
+  requestFields?: LogCustomFieldRequestFields | null | undefined;
+  /** The transformed response fields to log. */
+  responseFields?: LogCustomFieldResponseFields | null | undefined;
+  /** The transformed request fields to log. */
+  transformedRequestFields?: LogCustomFieldTransformedRequestFields | null | undefined;
 }
-export interface RulesetsResponseRuleCase8 {
-  action: string;
+export interface ResponseRuleLogCustomFieldRule {
+  action: ResponseRuleLogCustomFieldRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase8ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleLogCustomFieldRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export type RulesetsResponseRuleCase9 = RulesetsResponseRuleCase1;
+export type ResponseRuleManagedChallengeRuleAction = "managed_challenge";
+export interface ResponseRuleManagedChallengeRule {
+  action: ResponseRuleManagedChallengeRuleAction;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
+  /** An informative description of the rule. */
+  description?: string | null | undefined;
+  /** Whether the rule should be executed. */
+  enabled: boolean;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression: string;
+  /** The unique ID of the rule. */
+  id: string;
+  /** The timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref: string;
+  /** The version of the rule. */
+  version: string;
+}
+export type ResponseRuleRedirectRuleAction = "redirect";
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase10ActionParameters {
-  fromList?: RulesetsRedirectFromList | null | undefined;
-  fromValue?: RulesetsRedirectFromValue | null | undefined;
+export interface ResponseRuleRedirectRuleActionParameters {
+  /** A redirect based on a bulk list lookup. */
+  fromList?: RedirectFromList | null | undefined;
+  /** A redirect based on the request properties. */
+  fromValue?: RedirectFromValue | null | undefined;
 }
-export interface RulesetsResponseRuleCase10 {
-  action: string;
+export interface ResponseRuleRedirectRule {
+  action: ResponseRuleRedirectRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase10ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleRedirectRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export interface RulesetsRewriteUriRulesetsRewriteUriURIPath {
-  path: RulesetsRewriteUriPath;
+export type ResponseRuleRewriteRuleAction = "rewrite";
+export interface RewriteURIPath {
+  /** A URI path rewrite. */
+  path: RewriteUriPath;
   /** Whether to propagate the rewritten URI to origin. */
   origin?: boolean | null | undefined;
 }
-export interface RulesetsRewriteUriRulesetsRewriteUriURIQuery {
-  query: RulesetsRewriteUriQuery;
+export interface RewriteURIQuery {
+  /** A URI query rewrite. */
+  query: RewriteUriQuery;
   /** Whether to propagate the rewritten URI to origin. */
   origin?: boolean | null | undefined;
 }
-export type RulesetsRewriteUri =
-  | RulesetsRewriteUriRulesetsRewriteUriURIPath
-  | RulesetsRewriteUriRulesetsRewriteUriURIQuery;
+export type RewriteUri = RewriteURIPath | RewriteURIQuery;
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase11ActionParameters {
-  headers?: RulesetsRewriteHeaders | null | undefined;
-  uri?: RulesetsRewriteUri | null | undefined;
+export interface ResponseRuleRewriteRuleActionParameters {
+  /** A map of headers to rewrite. */
+  headers?: RewriteHeaders | null | undefined;
+  uri?: RewriteUri | null | undefined;
 }
-export interface RulesetsResponseRuleCase11 {
-  action: string;
+export interface ResponseRuleRewriteRule {
+  action: ResponseRuleRewriteRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase11ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleRewriteRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
+export type ResponseRuleRouteRuleAction = "route";
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase12ActionParameters {
+export interface ResponseRuleRouteRuleActionParameters {
+  /** A value to rewrite the HTTP host header to. */
   hostHeader?: string | null | undefined;
-  origin?: RulesetsRouteOrigin | null | undefined;
-  sni?: RulesetsRouteSNI | null | undefined;
+  /** An origin to route to. */
+  origin?: RouteOrigin | null | undefined;
+  /** A Server Name Indication (SNI) override. */
+  sni?: RouteSNI | null | undefined;
 }
-export interface RulesetsResponseRuleCase12 {
-  action: string;
+export interface ResponseRuleRouteRule {
+  action: ResponseRuleRouteRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase12ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleRouteRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
+export type ResponseRuleScoreRuleAction = "score";
 /** The parameters configuring the rule's action. */
-export type RulesetsResponseRuleCase13ActionParameters =
-  CreateRuleForAccountRequestBodyCase13ActionParameters;
-export interface RulesetsResponseRuleCase13 {
-  action: string;
+export type ResponseRuleScoreRuleActionParameters =
+  CreateRuleForAccountRequestBodyScoreActionParameters;
+export interface ResponseRuleScoreRule {
+  action: ResponseRuleScoreRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase13ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyScoreActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export type RulesetsResponseRuleCase14 = RulesetsResponseRuleCase1;
-/** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase15ActionParameters {
-  immutable?: RulesetsSetCacheControlDirective | null | undefined;
-  maxAge?: RulesetsSetCacheControlDirectiveWithValue | null | undefined;
-  mustRevalidate?: RulesetsSetCacheControlDirective | null | undefined;
-  mustUnderstand?: RulesetsSetCacheControlDirective | null | undefined;
-  noCache?: RulesetsSetCacheControlDirectiveWithQualifiers | null | undefined;
-  noStore?: RulesetsSetCacheControlDirective | null | undefined;
-  noTransform?: RulesetsSetCacheControlDirective | null | undefined;
-  private?: RulesetsSetCacheControlDirectiveWithQualifiers | null | undefined;
-  proxyRevalidate?: RulesetsSetCacheControlDirective | null | undefined;
-  public?: RulesetsSetCacheControlDirective | null | undefined;
-  sMaxage?: RulesetsSetCacheControlDirectiveWithValue | null | undefined;
-  staleIfError?: RulesetsSetCacheControlDirectiveWithValue | null | undefined;
-  staleWhileRevalidate?: RulesetsSetCacheControlDirectiveWithValue | null | undefined;
-}
-export interface RulesetsResponseRuleCase15 {
-  action: string;
+export type ResponseRuleServeErrorRuleAction = "serve_error";
+export interface ResponseRuleServeErrorRule {
+  action: ResponseRuleServeErrorRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase15ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: unknown | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
+export type ResponseRuleSetCacheControlRuleAction = "set_cache_control";
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase16ActionParameters {
-  additionalCacheablePorts?: RulesetsSetCacheSettingsAdditionalCacheablePorts | null | undefined;
-  browserTtl?: RulesetsSetCacheSettingsBrowserTTL | null | undefined;
+export interface ResponseRuleSetCacheControlRuleActionParameters {
+  /** A cache-control directive configuration. */
+  immutable?: SetCacheControlDirective | null | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  maxAge?: SetCacheControlDirectiveWithValue | null | undefined;
+  /** A cache-control directive configuration. */
+  mustRevalidate?: SetCacheControlDirective | null | undefined;
+  /** A cache-control directive configuration. */
+  mustUnderstand?: SetCacheControlDirective | null | undefined;
+  /** A cache-control directive configuration that accepts optional qualifiers (header names). */
+  noCache?: SetCacheControlDirectiveWithQualifiers | null | undefined;
+  /** A cache-control directive configuration. */
+  noStore?: SetCacheControlDirective | null | undefined;
+  /** A cache-control directive configuration. */
+  noTransform?: SetCacheControlDirective | null | undefined;
+  /** A cache-control directive configuration that accepts optional qualifiers (header names). */
+  private?: SetCacheControlDirectiveWithQualifiers | null | undefined;
+  /** A cache-control directive configuration. */
+  proxyRevalidate?: SetCacheControlDirective | null | undefined;
+  /** A cache-control directive configuration. */
+  public?: SetCacheControlDirective | null | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  sMaxage?: SetCacheControlDirectiveWithValue | null | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  staleIfError?: SetCacheControlDirectiveWithValue | null | undefined;
+  /** A cache-control directive configuration that accepts a duration value in seconds. */
+  staleWhileRevalidate?: SetCacheControlDirectiveWithValue | null | undefined;
+}
+export interface ResponseRuleSetCacheControlRule {
+  action: ResponseRuleSetCacheControlRuleAction;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: ResponseRuleSetCacheControlRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
+  /** An informative description of the rule. */
+  description?: string | null | undefined;
+  /** Whether the rule should be executed. */
+  enabled: boolean;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression: string;
+  /** The unique ID of the rule. */
+  id: string;
+  /** The timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref: string;
+  /** The version of the rule. */
+  version: string;
+}
+export type ResponseRuleSetCacheSettingsRuleAction = "set_cache_settings";
+/** The parameters configuring the rule's action. */
+export interface ResponseRuleSetCacheSettingsRuleActionParameters {
+  /** A list of additional ports that caching should be enabled on. */
+  additionalCacheablePorts?: SetCacheSettingsAdditionalCacheablePorts | null | undefined;
+  /** How long client browsers should cache the response. Cloudflare cache purge will not purge content cached on client browsers, so high browser TTLs may lead to stale content. */
+  browserTtl?: SetCacheSettingsBrowserTTL | null | undefined;
+  /** Whether the request's response from the origin is eligible for caching. Caching itself will still depend on the cache control header and your other caching configurations. */
   cache?: boolean | null | undefined;
-  cacheKey?: RulesetsSetCacheSettingsCacheKey | null | undefined;
-  cacheReserve?: RulesetsSetCacheSettingsCacheReserve | null | undefined;
-  edgeTtl?: RulesetsSetCacheSettingsEdgeTTL | null | undefined;
+  /** Which components of the request are included in or excluded from the cache key Cloudflare uses to store the response in cache. */
+  cacheKey?: SetCacheSettingsCacheKey | null | undefined;
+  /** Settings to determine whether the request's response from origin is eligible for Cache Reserve (requires a Cache Reserve add-on plan). */
+  cacheReserve?: SetCacheSettingsCacheReserve | null | undefined;
+  /** How long the Cloudflare edge network should cache the response. */
+  edgeTtl?: SetCacheSettingsEdgeTTL | null | undefined;
+  /** Whether Cloudflare will aim to strictly adhere to RFC 7234. */
   originCacheControl?: boolean | null | undefined;
+  /** Whether to generate Cloudflare error pages for issues from the origin server. */
   originErrorPagePassthru?: boolean | null | undefined;
-  originRangeRequests?: RulesetsSetCacheSettingsOriginRangeRequests | null | undefined;
+  /** Controls whether Cloudflare fetches a large asset from the origin as a series of range requests instead of one whole-body request. */
+  originRangeRequests?: SetCacheSettingsOriginRangeRequests | null | undefined;
+  /** A timeout value between two successive read operations to use for your origin server. Historically, the timeout value between two read options from Cloudflare to an origin server is 100 seconds. If you are attempting to reduce HTTP 524 errors because of timeouts from an origin server, try increasing this timeout value. */
   readTimeout?: number | null | undefined;
+  /** Whether Cloudflare should respect strong ETag (entity tag) headers. If false, Cloudflare converts strong ETag headers to weak ETag headers. */
   respectStrongEtags?: boolean | null | undefined;
-  serveStale?: RulesetsSetCacheSettingsServeStale | null | undefined;
-  sharedDictionary?: RulesetsSetCacheSettingsSharedDictionary | null | undefined;
+  /** When to serve stale content from cache. */
+  serveStale?: SetCacheSettingsServeStale | null | undefined;
+  /** Configuration for shared dictionary compression. When set, Cloudflare injects Use-As-Dictionary headers on matching cacheable responses. */
+  sharedDictionary?: SetCacheSettingsSharedDictionary | null | undefined;
+  /** Whether to strip ETag headers from the origin response before caching. */
   stripEtags?: boolean | null | undefined;
+  /** Whether to strip Last-Modified headers from the origin response before caching. */
   stripLastModified?: boolean | null | undefined;
+  /** Whether to strip Set-Cookie headers from the origin response before caching. */
   stripSetCookie?: boolean | null | undefined;
-  vary?: RulesetsSetCacheSettingsVary | null | undefined;
+  /** Controls how cached responses vary based on request headers. `default` is required by the API and applies to any Vary response header that does not have a per-header override. */
+  vary?: SetCacheSettingsVary | null | undefined;
 }
-export interface RulesetsResponseRuleCase16 {
-  action: string;
+export interface ResponseRuleSetCacheSettingsRule {
+  action: ResponseRuleSetCacheSettingsRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase16ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleSetCacheSettingsRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export type RulesetsResponseRuleCase17 = RulesetsResponseRuleCase1;
+export type ResponseRuleSetCacheTagsRuleAction = "set_cache_tags";
+export interface ResponseRuleSetCacheTagsRule {
+  action: ResponseRuleSetCacheTagsRuleAction;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
+  /** An informative description of the rule. */
+  description?: string | null | undefined;
+  /** Whether the rule should be executed. */
+  enabled: boolean;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression: string;
+  /** The unique ID of the rule. */
+  id: string;
+  /** The timestamp of when the rule was last modified. */
+  lastUpdated: string;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref: string;
+  /** The version of the rule. */
+  version: string;
+}
+export type ResponseRuleSetConfigRuleAction = "set_config";
 /** The Polish level to configure. */
-export type RulesetsResponseRuleCase18ActionParametersPolish =
-  | "off"
-  | "lossless"
-  | "lossy"
-  | "webp";
+export type ResponseRuleSetConfigRuleActionParametersPolish = "off" | "lossless" | "lossy" | "webp";
 /** The request body buffering mode. */
-export type RulesetsResponseRuleCase18ActionParametersRequestBodyBuffering =
-  | "none"
-  | "standard"
-  | "full";
+export type ResponseRuleActionParametersRequestBodyBuffering = "none" | "standard" | "full";
 /** The response body buffering mode. */
-export type RulesetsResponseRuleCase18ActionParametersResponseBodyBuffering = "none" | "standard";
+export type ResponseRuleActionParametersResponseBodyBuffering = "none" | "standard";
 /** The Security Level to configure. */
-export type RulesetsResponseRuleCase18ActionParametersSecurityLevel =
+export type ResponseRuleSetConfigRuleActionParametersSecurityLevel =
   | "off"
   | "essentially_off"
   | "low"
@@ -2020,19 +2498,20 @@ export type RulesetsResponseRuleCase18ActionParametersSecurityLevel =
   | "high"
   | "under_attack";
 /** The SSL level to configure. */
-export type RulesetsResponseRuleCase18ActionParametersSsl =
+export type ResponseRuleSetConfigRuleActionParametersSsl =
   | "off"
   | "flexible"
   | "full"
   | "strict"
   | "origin_pull";
 /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-export type RulesetsResponseRuleCase18ActionParametersWebmcpPacksList = Array<string>;
+export type ResponseRuleSetConfigRuleActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase18ActionParameters {
+export interface ResponseRuleSetConfigRuleActionParameters {
   /** Whether to enable Automatic HTTPS Rewrites. */
   automaticHttpsRewrites?: boolean | null | undefined;
-  autominify?: RulesetsSetConfigAutominify | null | undefined;
+  /** Which file extensions to minify automatically. */
+  autominify?: SetConfigAutominify | null | undefined;
   /** Whether to enable Browser Integrity Check (BIC). */
   bic?: boolean | null | undefined;
   /** Whether to enable content conversion (e.g., HTML to Markdown). */
@@ -2058,137 +2537,154 @@ export interface RulesetsResponseRuleCase18ActionParameters {
   /** Whether to enable Opportunistic Encryption. */
   opportunisticEncryption?: boolean | null | undefined;
   /** The Polish level to configure. */
-  polish?: RulesetsResponseRuleCase18ActionParametersPolish | null | undefined;
+  polish?: ResponseRuleSetConfigRuleActionParametersPolish | null | undefined;
   /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
   redirectsForAiTraining?: boolean | null | undefined;
   /** The request body buffering mode. */
-  requestBodyBuffering?:
-    | RulesetsResponseRuleCase18ActionParametersRequestBodyBuffering
-    | null
-    | undefined;
+  requestBodyBuffering?: ResponseRuleActionParametersRequestBodyBuffering | null | undefined;
   /** The response body buffering mode. */
-  responseBodyBuffering?:
-    | RulesetsResponseRuleCase18ActionParametersResponseBodyBuffering
-    | null
-    | undefined;
+  responseBodyBuffering?: ResponseRuleActionParametersResponseBodyBuffering | null | undefined;
   /** Whether to enable Rocket Loader. */
   rocketLoader?: boolean | null | undefined;
   /** The Security Level to configure. */
-  securityLevel?: RulesetsResponseRuleCase18ActionParametersSecurityLevel | null | undefined;
+  securityLevel?: ResponseRuleSetConfigRuleActionParametersSecurityLevel | null | undefined;
   /** Whether to enable Server-Side Excludes. */
   serverSideExcludes?: boolean | null | undefined;
   /** The SSL level to configure. */
-  ssl?: RulesetsResponseRuleCase18ActionParametersSsl | null | undefined;
+  ssl?: ResponseRuleSetConfigRuleActionParametersSsl | null | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | null | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | null | undefined;
   /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-  webmcpPacks?: RulesetsResponseRuleCase18ActionParametersWebmcpPacksList | null | undefined;
+  webmcpPacks?: ResponseRuleSetConfigRuleActionParametersWebmcpPacks | null | undefined;
 }
-export interface RulesetsResponseRuleCase18 {
-  action: string;
+export interface ResponseRuleSetConfigRule {
+  action: ResponseRuleSetConfigRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase18ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleSetConfigRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
+export type ResponseRuleSkipRuleAction = "skip";
 /** The parameters configuring the rule's action. */
-export interface RulesetsResponseRuleCase19ActionParameters {
-  phase?: RulesetsSkipPhase | null | undefined;
-  phases?: RulesetsSkipPhases | null | undefined;
-  products?: RulesetsSkipProducts | null | undefined;
-  rules?: RulesetsSkipRules | null | undefined;
-  ruleset?: RulesetsSkipRuleset | null | undefined;
-  rulesets?: RulesetsSkipRulesets | null | undefined;
+export interface ResponseRuleSkipRuleActionParameters {
+  /** A phase to skip the execution of. This option is only compatible with the products option. */
+  phase?: SkipPhase | null | undefined;
+  /** A list of phases to skip the execution of. This option is incompatible with the rulesets option. */
+  phases?: SkipPhases | null | undefined;
+  /** A list of legacy security products to skip the execution of. */
+  products?: SkipProducts | null | undefined;
+  /** A mapping of ruleset IDs to a list of rule IDs in that ruleset to skip the execution of. This option is incompatible with the ruleset option. */
+  rules?: SkipRules | null | undefined;
+  /** A ruleset to skip the execution of. This option is incompatible with the rulesets option. */
+  ruleset?: SkipRuleset | null | undefined;
+  /** A list of ruleset IDs to skip the execution of. This option is incompatible with the ruleset and phases options. */
+  rulesets?: SkipRulesets | null | undefined;
 }
-export interface RulesetsResponseRuleCase19 {
-  action: string;
+export interface ResponseRuleSkipRule {
+  action: ResponseRuleSkipRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsResponseRuleCase19ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: ResponseRuleSkipRuleActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
+export type ResponseRuleTransformResponseHTMLRuleAction = "transform_response_html";
 /** The parameters configuring the rule's action. */
-export type RulesetsResponseRuleCase20ActionParameters =
-  CreateRuleForAccountRequestBodyCase20ActionParameters;
-export interface RulesetsResponseRuleCase20 {
-  action: string;
+export type ResponseRuleTransformResponseHTMLRuleActionParameters =
+  CreateRuleForAccountRequestActionParameters;
+export interface ResponseRuleTransformResponseHTMLRule {
+  action: ResponseRuleTransformResponseHTMLRuleAction;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase20ActionParameters | null | undefined;
-  categories?: RulesetsRuleCategories | null | undefined;
+  actionParameters?: CreateRuleForAccountRequestActionParameters | null | undefined;
+  /** The categories of the rule. */
+  categories?: RuleCategories | null | undefined;
   /** An informative description of the rule. */
   description?: string | null | undefined;
   /** Whether the rule should be executed. */
   enabled: boolean;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | null | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | null | undefined;
   /** The expression defining which traffic will match the rule. */
   expression: string;
+  /** The unique ID of the rule. */
   id: string;
   /** The timestamp of when the rule was last modified. */
   lastUpdated: string;
-  logging?: RulesetsRuleLogging | null | undefined;
-  ratelimit?: RulesetsRuleRatelimit | null | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | null | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | null | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref: string;
   /** The version of the rule. */
   version: string;
 }
-export type RulesetsResponseRule =
-  | RulesetsResponseRuleCase0
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase2
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase4
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase8
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase10
-  | RulesetsResponseRuleCase11
-  | RulesetsResponseRuleCase12
-  | RulesetsResponseRuleCase13
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase15
-  | RulesetsResponseRuleCase16
-  | RulesetsResponseRuleCase1
-  | RulesetsResponseRuleCase18
-  | RulesetsResponseRuleCase19
-  | RulesetsResponseRuleCase20;
+export type ResponseRule =
+  | ResponseRuleBlockRule
+  | ResponseRuleChallengeRule
+  | ResponseRuleCompressResponseRule
+  | ResponseRuleDDoSDynamicRule
+  | ResponseRuleExecuteRule
+  | ResponseRuleForceConnectionCloseRule
+  | ResponseRuleJsChallengeRule
+  | ResponseRuleLogRule
+  | ResponseRuleLogCustomFieldRule
+  | ResponseRuleManagedChallengeRule
+  | ResponseRuleRedirectRule
+  | ResponseRuleRewriteRule
+  | ResponseRuleRouteRule
+  | ResponseRuleScoreRule
+  | ResponseRuleServeErrorRule
+  | ResponseRuleSetCacheControlRule
+  | ResponseRuleSetCacheSettingsRule
+  | ResponseRuleSetCacheTagsRule
+  | ResponseRuleSetConfigRule
+  | ResponseRuleSkipRule
+  | ResponseRuleTransformResponseHTMLRule;
 /** The list of rules in the ruleset. */
-export type RulesetsResponseRules = Array<RulesetsResponseRule>;
-export interface CreateRuleForAccountResponseBody {
+export type ResponseRules = Array<ResponseRule>;
+export interface CreateRuleForAccountResponseResult {
   /** An informative description of the ruleset. */
   description?: string | null | undefined;
   /** The unique ID of the ruleset. */
@@ -2199,87 +2695,101 @@ export interface CreateRuleForAccountResponseBody {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
-export type CreateRuleForAccountResponse = CreateRuleForAccountResponseBody | null;
+export type CreateRuleForAccountResponse = CreateRuleForAccountResponseResult | null;
+export type CreateRuleForZoneRequestBodyBlockAction = "block";
 /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-export type CreateRuleForZoneRequestBodyCase0ActionParametersResponseHeadersList = Array<unknown>;
+export type CreateRuleForZoneRequestBlockActionParametersResponseHeaders = Array<ResponseHeader>;
 /** The response to show when the block is applied. */
-export interface CreateRuleForZoneRequestBodyCase0ActionParametersResponse {
+export interface CreateRuleForZoneRequestBodyBlockActionParametersResponse {
   /** The content to return. */
   content: string;
   /** The type of the content to return. */
   contentType: string;
   /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-  headers?: CreateRuleForZoneRequestBodyCase0ActionParametersResponseHeadersList | undefined;
+  headers?: CreateRuleForZoneRequestBlockActionParametersResponseHeaders | undefined;
   /** The status code to return. */
   statusCode: number;
 }
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForZoneRequestBodyCase0ActionParameters {
+export interface CreateRuleForZoneRequestBodyBlockActionParameters {
   /** The response to show when the block is applied. */
-  response?: CreateRuleForZoneRequestBodyCase0ActionParametersResponse | undefined;
+  response?: CreateRuleForZoneRequestBodyBlockActionParametersResponse | undefined;
 }
-export type CreateRuleForZoneRequestBodyCase0PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase0PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase0PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase0Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase0 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyBlockPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyBlockPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyBlockPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyBlockPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyBlock {
+  action?: CreateRuleForZoneRequestBodyBlockAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForZoneRequestBodyCase0ActionParameters | undefined;
+  actionParameters?: CreateRuleForZoneRequestBodyBlockActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase0Position | undefined;
+  position?: CreateRuleForZoneRequestBodyBlockPosition | undefined;
 }
-export type CreateRuleForZoneRequestBodyCase1PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase1PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase1PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase1Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase1 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyChallengeAction = "challenge";
+export type CreateRuleForZoneRequestBodyChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyChallenge {
+  action?: CreateRuleForZoneRequestBodyChallengeAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase1Position | undefined;
+  position?: CreateRuleForZoneRequestBodyChallengePosition | undefined;
 }
+export type CreateRuleForZoneRequestBodyCompressResponseAction = "compress_response";
 /** Name of the compression algorithm to enable. */
-export type CreateRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItemName =
+export type CreateRuleForZoneRequestActionParametersAlgorithmName =
   | "none"
   | "auto"
   | "default"
@@ -2287,510 +2797,585 @@ export type CreateRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItemName 
   | "brotli"
   | "zstd";
 /** Compression algorithm to enable. */
-export interface CreateRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItem {
+export interface CreateRuleForZoneRequestActionParametersAlgorithm {
   /** Name of the compression algorithm to enable. */
-  name?:
-    | CreateRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItemName
-    | (string & {})
-    | undefined;
+  name?: CreateRuleForZoneRequestActionParametersAlgorithmName | (string & {}) | undefined;
 }
 /** Custom order for compression algorithms. */
-export type CreateRuleForZoneRequestBodyCase2ActionParametersAlgorithmsList =
-  Array<CreateRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItem>;
+export type CreateRuleForZoneRequestActionParametersAlgorithms =
+  Array<CreateRuleForZoneRequestActionParametersAlgorithm>;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForZoneRequestBodyCase2ActionParameters {
+export interface CreateRuleForZoneRequestBodyCompressResponseActionParameters {
   /** Custom order for compression algorithms. */
-  algorithms: CreateRuleForZoneRequestBodyCase2ActionParametersAlgorithmsList;
+  algorithms: CreateRuleForZoneRequestActionParametersAlgorithms;
 }
-export type CreateRuleForZoneRequestBodyCase2PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase2PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase2PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase2Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase2 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyCompressResponsePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyCompressResponsePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyCompressResponsePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyCompressResponsePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyCompressResponse {
+  action?: CreateRuleForZoneRequestBodyCompressResponseAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForZoneRequestBodyCase2ActionParameters | undefined;
+  actionParameters?: CreateRuleForZoneRequestBodyCompressResponseActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase2Position | undefined;
+  position?: CreateRuleForZoneRequestBodyCompressResponsePosition | undefined;
 }
-export type CreateRuleForZoneRequestBodyCase3PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase3PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase3PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase3Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase3 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase3Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase4ActionParameters =
-  CreateRuleForAccountRequestBodyCase4ActionParameters;
-export type CreateRuleForZoneRequestBodyCase4PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase4PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase4PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase4Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase4 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase4ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase4Position | undefined;
-}
-export type CreateRuleForZoneRequestBodyCase5PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase5PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase5PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase5Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase5 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyDdosDynamicAction = "ddos_dynamic";
+export type CreateRuleForZoneRequestBodyDdosDynamicPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyDdosDynamicPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyDdosDynamicPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyDdosDynamicPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyDdosDynamic {
+  action?: CreateRuleForZoneRequestBodyDdosDynamicAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase5Position | undefined;
+  position?: CreateRuleForZoneRequestBodyDdosDynamicPosition | undefined;
 }
-export type CreateRuleForZoneRequestBodyCase6PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase6PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase6PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase6Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase6 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyExecuteAction = "execute";
+/** The parameters configuring the rule's action. */
+export type CreateRuleForZoneRequestBodyExecuteActionParameters =
+  CreateRuleForAccountRequestBodyExecuteActionParameters;
+export type CreateRuleForZoneRequestBodyExecutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyExecutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyExecutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyExecutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyExecute {
+  action?: CreateRuleForZoneRequestBodyExecuteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyExecuteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: CreateRuleForZoneRequestBodyExecutePosition | undefined;
+}
+export type CreateRuleForZoneRequestBodyForceConnectionCloseAction = "force_connection_close";
+export type CreateRuleForZoneRequestForceConnectionClosePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestForceConnectionClosePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestForceConnectionClosePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyForceConnectionClosePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyForceConnectionClose {
+  action?: CreateRuleForZoneRequestBodyForceConnectionCloseAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase6Position | undefined;
+  position?: CreateRuleForZoneRequestBodyForceConnectionClosePosition | undefined;
 }
-export type CreateRuleForZoneRequestBodyCase7PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase7PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase7PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase7Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase7 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyJsChallengeAction = "js_challenge";
+export type CreateRuleForZoneRequestBodyJsChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyJsChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyJsChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyJsChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyJsChallenge {
+  action?: CreateRuleForZoneRequestBodyJsChallengeAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase7Position | undefined;
+  position?: CreateRuleForZoneRequestBodyJsChallengePosition | undefined;
 }
-/** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase8ActionParameters =
-  CreateRuleForAccountRequestBodyCase8ActionParameters;
-export type CreateRuleForZoneRequestBodyCase8PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase8PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase8PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase8Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase8 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase8ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase8Position | undefined;
-}
-export type CreateRuleForZoneRequestBodyCase9PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase9PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase9PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase9Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase9 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyLogAction = "log";
+export type CreateRuleForZoneRequestBodyLogPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyLogPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyLogPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyLogPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyLog {
+  action?: CreateRuleForZoneRequestBodyLogAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase9Position | undefined;
+  position?: CreateRuleForZoneRequestBodyLogPosition | undefined;
 }
+export type CreateRuleForZoneRequestBodyLogCustomFieldAction = "log_custom_field";
 /** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase10ActionParameters =
-  CreateRuleForAccountRequestBodyCase10ActionParameters;
-export type CreateRuleForZoneRequestBodyCase10PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase10PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase10PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase10Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase10 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyLogCustomFieldActionParameters =
+  CreateRuleForAccountRequestLogCustomFieldActionParameters;
+export type CreateRuleForZoneRequestBodyLogCustomFieldPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyLogCustomFieldPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyLogCustomFieldPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyLogCustomFieldPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyLogCustomField {
+  action?: CreateRuleForZoneRequestBodyLogCustomFieldAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase10ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestLogCustomFieldActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase10Position | undefined;
+  position?: CreateRuleForZoneRequestBodyLogCustomFieldPosition | undefined;
 }
-/** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase11ActionParameters =
-  CreateRuleForAccountRequestBodyCase11ActionParameters;
-export type CreateRuleForZoneRequestBodyCase11PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase11PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase11PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase11Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase11 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase11ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase11Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase12ActionParameters =
-  CreateRuleForAccountRequestBodyCase12ActionParameters;
-export type CreateRuleForZoneRequestBodyCase12PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase12PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase12PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase12Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase12 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase12ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase12Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase13ActionParameters =
-  CreateRuleForAccountRequestBodyCase13ActionParameters;
-export type CreateRuleForZoneRequestBodyCase13PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase13PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase13PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase13Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase13 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase13ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase13Position | undefined;
-}
-export type CreateRuleForZoneRequestBodyCase14PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase14PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase14PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase14Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase14 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyManagedChallengeAction = "managed_challenge";
+export type CreateRuleForZoneRequestBodyManagedChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyManagedChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyManagedChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyManagedChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyManagedChallenge {
+  action?: CreateRuleForZoneRequestBodyManagedChallengeAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase14Position | undefined;
+  position?: CreateRuleForZoneRequestBodyManagedChallengePosition | undefined;
 }
+export type CreateRuleForZoneRequestBodyRedirectAction = "redirect";
 /** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase15ActionParameters =
-  CreateRuleForAccountRequestBodyCase15ActionParameters;
-export type CreateRuleForZoneRequestBodyCase15PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase15PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase15PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase15Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase15 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyRedirectActionParameters =
+  CreateRuleForAccountRequestBodyRedirectActionParameters;
+export type CreateRuleForZoneRequestBodyRedirectPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyRedirectPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyRedirectPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyRedirectPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyRedirect {
+  action?: CreateRuleForZoneRequestBodyRedirectAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase15ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRedirectActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase15Position | undefined;
+  position?: CreateRuleForZoneRequestBodyRedirectPosition | undefined;
 }
+export type CreateRuleForZoneRequestBodyRewriteAction = "rewrite";
 /** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase16ActionParameters =
-  CreateRuleForAccountRequestBodyCase16ActionParameters;
-export type CreateRuleForZoneRequestBodyCase16PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase16PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase16PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase16Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase16 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyRewriteActionParameters =
+  CreateRuleForAccountRequestBodyRewriteActionParameters;
+export type CreateRuleForZoneRequestBodyRewritePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyRewritePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyRewritePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyRewritePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyRewrite {
+  action?: CreateRuleForZoneRequestBodyRewriteAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase16ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRewriteActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase16Position | undefined;
+  position?: CreateRuleForZoneRequestBodyRewritePosition | undefined;
 }
-export type CreateRuleForZoneRequestBodyCase17PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase17PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase17PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase17Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase17 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodyRouteAction = "route";
+/** The parameters configuring the rule's action. */
+export type CreateRuleForZoneRequestBodyRouteActionParameters =
+  CreateRuleForAccountRequestBodyRouteActionParameters;
+export type CreateRuleForZoneRequestBodyRoutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyRoutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyRoutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyRoutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyRoute {
+  action?: CreateRuleForZoneRequestBodyRouteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyRouteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: CreateRuleForZoneRequestBodyRoutePosition | undefined;
+}
+export type CreateRuleForZoneRequestBodyScoreAction = "score";
+/** The parameters configuring the rule's action. */
+export type CreateRuleForZoneRequestBodyScoreActionParameters =
+  CreateRuleForAccountRequestBodyScoreActionParameters;
+export type CreateRuleForZoneRequestBodyScorePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyScorePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyScorePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyScorePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyScore {
+  action?: CreateRuleForZoneRequestBodyScoreAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyScoreActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: CreateRuleForZoneRequestBodyScorePosition | undefined;
+}
+export type CreateRuleForZoneRequestBodyServeErrorAction = "serve_error";
+export type CreateRuleForZoneRequestBodyServeErrorPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodyServeErrorPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodyServeErrorPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyServeErrorPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyServeError {
+  action?: CreateRuleForZoneRequestBodyServeErrorAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase17Position | undefined;
+  position?: CreateRuleForZoneRequestBodyServeErrorPosition | undefined;
 }
+export type CreateRuleForZoneRequestBodySetCacheControlAction = "set_cache_control";
+/** The parameters configuring the rule's action. */
+export type CreateRuleForZoneRequestBodySetCacheControlActionParameters =
+  CreateRuleForAccountRequestSetCacheControlActionParameters;
+export type CreateRuleForZoneRequestBodySetCacheControlPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodySetCacheControlPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodySetCacheControlPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodySetCacheControlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodySetCacheControl {
+  action?: CreateRuleForZoneRequestBodySetCacheControlAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestSetCacheControlActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: CreateRuleForZoneRequestBodySetCacheControlPosition | undefined;
+}
+export type CreateRuleForZoneRequestBodySetCacheSettingsAction = "set_cache_settings";
+/** The parameters configuring the rule's action. */
+export type CreateRuleForZoneRequestBodySetCacheSettingsActionParameters =
+  CreateRuleForAccountRequestSetCacheSettingsActionParameters;
+export type CreateRuleForZoneRequestBodySetCacheSettingsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodySetCacheSettingsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodySetCacheSettingsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodySetCacheSettingsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodySetCacheSettings {
+  action?: CreateRuleForZoneRequestBodySetCacheSettingsAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestSetCacheSettingsActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: CreateRuleForZoneRequestBodySetCacheSettingsPosition | undefined;
+}
+export type CreateRuleForZoneRequestBodySetCacheTagsAction = "set_cache_tags";
+export type CreateRuleForZoneRequestBodySetCacheTagsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodySetCacheTagsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodySetCacheTagsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodySetCacheTagsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodySetCacheTags {
+  action?: CreateRuleForZoneRequestBodySetCacheTagsAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: CreateRuleForZoneRequestBodySetCacheTagsPosition | undefined;
+}
+export type CreateRuleForZoneRequestBodySetConfigAction = "set_config";
 /** The Polish level to configure. */
-export type CreateRuleForZoneRequestBodyCase18ActionParametersPolish =
+export type CreateRuleForZoneRequestBodySetConfigActionParametersPolish =
   | "off"
   | "lossless"
   | "lossy"
   | "webp";
 /** The request body buffering mode. */
-export type CreateRuleForZoneRequestBodyCase18ActionParametersRequestBodyBuffering =
+export type CreateRuleForZoneRequestActionParametersRequestBodyBuffering =
   | "none"
   | "standard"
   | "full";
 /** The response body buffering mode. */
-export type CreateRuleForZoneRequestBodyCase18ActionParametersResponseBodyBuffering =
-  | "none"
-  | "standard";
+export type CreateRuleForZoneRequestResponseBodyBuffering = "none" | "standard";
 /** The Security Level to configure. */
-export type CreateRuleForZoneRequestBodyCase18ActionParametersSecurityLevel =
+export type CreateRuleForZoneRequestActionParametersSecurityLevel =
   | "off"
   | "essentially_off"
   | "low"
@@ -2798,19 +3383,20 @@ export type CreateRuleForZoneRequestBodyCase18ActionParametersSecurityLevel =
   | "high"
   | "under_attack";
 /** The SSL level to configure. */
-export type CreateRuleForZoneRequestBodyCase18ActionParametersSsl =
+export type CreateRuleForZoneRequestBodySetConfigActionParametersSsl =
   | "off"
   | "flexible"
   | "full"
   | "strict"
   | "origin_pull";
 /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-export type CreateRuleForZoneRequestBodyCase18ActionParametersWebmcpPacksList = Array<string>;
+export type CreateRuleForZoneRequestSetConfigActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
-export interface CreateRuleForZoneRequestBodyCase18ActionParameters {
+export interface CreateRuleForZoneRequestBodySetConfigActionParameters {
   /** Whether to enable Automatic HTTPS Rewrites. */
   automaticHttpsRewrites?: boolean | undefined;
-  autominify?: RulesetsSetConfigAutominify | undefined;
+  /** Which file extensions to minify automatically. */
+  autominify?: SetConfigAutominify | undefined;
   /** Whether to enable Browser Integrity Check (BIC). */
   bic?: boolean | undefined;
   /** Whether to enable content conversion (e.g., HTML to Markdown). */
@@ -2836,149 +3422,156 @@ export interface CreateRuleForZoneRequestBodyCase18ActionParameters {
   /** Whether to enable Opportunistic Encryption. */
   opportunisticEncryption?: boolean | undefined;
   /** The Polish level to configure. */
-  polish?: CreateRuleForZoneRequestBodyCase18ActionParametersPolish | (string & {}) | undefined;
+  polish?: CreateRuleForZoneRequestBodySetConfigActionParametersPolish | (string & {}) | undefined;
   /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
   redirectsForAiTraining?: boolean | undefined;
   /** The request body buffering mode. */
   requestBodyBuffering?:
-    | CreateRuleForZoneRequestBodyCase18ActionParametersRequestBodyBuffering
+    | CreateRuleForZoneRequestActionParametersRequestBodyBuffering
     | (string & {})
     | undefined;
   /** The response body buffering mode. */
-  responseBodyBuffering?:
-    | CreateRuleForZoneRequestBodyCase18ActionParametersResponseBodyBuffering
-    | (string & {})
-    | undefined;
+  responseBodyBuffering?: CreateRuleForZoneRequestResponseBodyBuffering | (string & {}) | undefined;
   /** Whether to enable Rocket Loader. */
   rocketLoader?: boolean | undefined;
   /** The Security Level to configure. */
-  securityLevel?:
-    | CreateRuleForZoneRequestBodyCase18ActionParametersSecurityLevel
-    | (string & {})
-    | undefined;
+  securityLevel?: CreateRuleForZoneRequestActionParametersSecurityLevel | (string & {}) | undefined;
   /** Whether to enable Server-Side Excludes. */
   serverSideExcludes?: boolean | undefined;
   /** The SSL level to configure. */
-  ssl?: CreateRuleForZoneRequestBodyCase18ActionParametersSsl | (string & {}) | undefined;
+  ssl?: CreateRuleForZoneRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
   /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-  webmcpPacks?: CreateRuleForZoneRequestBodyCase18ActionParametersWebmcpPacksList | undefined;
+  webmcpPacks?: CreateRuleForZoneRequestSetConfigActionParametersWebmcpPacks | undefined;
 }
-export type CreateRuleForZoneRequestBodyCase18PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase18PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase18PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase18Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase18 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodySetConfigPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodySetConfigPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodySetConfigPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodySetConfigPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodySetConfig {
+  action?: CreateRuleForZoneRequestBodySetConfigAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForZoneRequestBodyCase18ActionParameters | undefined;
+  actionParameters?: CreateRuleForZoneRequestBodySetConfigActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase18Position | undefined;
+  position?: CreateRuleForZoneRequestBodySetConfigPosition | undefined;
 }
+export type CreateRuleForZoneRequestBodySkipAction = "skip";
 /** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase19ActionParameters =
-  CreateRuleForAccountRequestBodyCase19ActionParameters;
-export type CreateRuleForZoneRequestBodyCase19PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase19PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase19PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase19Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase19 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestBodySkipActionParameters =
+  CreateRuleForAccountRequestBodySkipActionParameters;
+export type CreateRuleForZoneRequestBodySkipPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestBodySkipPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestBodySkipPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodySkipPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodySkip {
+  action?: CreateRuleForZoneRequestBodySkipAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase19ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodySkipActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase19Position | undefined;
+  position?: CreateRuleForZoneRequestBodySkipPosition | undefined;
 }
+export type CreateRuleForZoneRequestBodyTransformResponseHtmlAction = "transform_response_html";
 /** The parameters configuring the rule's action. */
-export type CreateRuleForZoneRequestBodyCase20ActionParameters =
-  CreateRuleForAccountRequestBodyCase20ActionParameters;
-export type CreateRuleForZoneRequestBodyCase20PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type CreateRuleForZoneRequestBodyCase20PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type CreateRuleForZoneRequestBodyCase20PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type CreateRuleForZoneRequestBodyCase20Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface CreateRuleForZoneRequestBodyCase20 {
-  action?: string | undefined;
+export type CreateRuleForZoneRequestActionParameters = CreateRuleForAccountRequestActionParameters;
+export type CreateRuleForZoneRequestTransformResponseHtmlPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type CreateRuleForZoneRequestTransformResponseHtmlPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type CreateRuleForZoneRequestTransformResponseHtmlPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type CreateRuleForZoneRequestBodyTransformResponseHtmlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface CreateRuleForZoneRequestBodyTransformResponseHtml {
+  action?: CreateRuleForZoneRequestBodyTransformResponseHtmlAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase20ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
-  position?: CreateRuleForZoneRequestBodyCase20Position | undefined;
+  position?: CreateRuleForZoneRequestBodyTransformResponseHtmlPosition | undefined;
 }
 export type CreateRuleForZoneRequestBody =
-  | CreateRuleForZoneRequestBodyCase0
-  | CreateRuleForZoneRequestBodyCase1
-  | CreateRuleForZoneRequestBodyCase2
-  | CreateRuleForZoneRequestBodyCase3
-  | CreateRuleForZoneRequestBodyCase4
-  | CreateRuleForZoneRequestBodyCase5
-  | CreateRuleForZoneRequestBodyCase6
-  | CreateRuleForZoneRequestBodyCase7
-  | CreateRuleForZoneRequestBodyCase8
-  | CreateRuleForZoneRequestBodyCase9
-  | CreateRuleForZoneRequestBodyCase10
-  | CreateRuleForZoneRequestBodyCase11
-  | CreateRuleForZoneRequestBodyCase12
-  | CreateRuleForZoneRequestBodyCase13
-  | CreateRuleForZoneRequestBodyCase14
-  | CreateRuleForZoneRequestBodyCase15
-  | CreateRuleForZoneRequestBodyCase16
-  | CreateRuleForZoneRequestBodyCase17
-  | CreateRuleForZoneRequestBodyCase18
-  | CreateRuleForZoneRequestBodyCase19
-  | CreateRuleForZoneRequestBodyCase20;
+  | CreateRuleForZoneRequestBodyBlock
+  | CreateRuleForZoneRequestBodyChallenge
+  | CreateRuleForZoneRequestBodyCompressResponse
+  | CreateRuleForZoneRequestBodyDdosDynamic
+  | CreateRuleForZoneRequestBodyExecute
+  | CreateRuleForZoneRequestBodyForceConnectionClose
+  | CreateRuleForZoneRequestBodyJsChallenge
+  | CreateRuleForZoneRequestBodyLog
+  | CreateRuleForZoneRequestBodyLogCustomField
+  | CreateRuleForZoneRequestBodyManagedChallenge
+  | CreateRuleForZoneRequestBodyRedirect
+  | CreateRuleForZoneRequestBodyRewrite
+  | CreateRuleForZoneRequestBodyRoute
+  | CreateRuleForZoneRequestBodyScore
+  | CreateRuleForZoneRequestBodyServeError
+  | CreateRuleForZoneRequestBodySetCacheControl
+  | CreateRuleForZoneRequestBodySetCacheSettings
+  | CreateRuleForZoneRequestBodySetCacheTags
+  | CreateRuleForZoneRequestBodySetConfig
+  | CreateRuleForZoneRequestBodySkip
+  | CreateRuleForZoneRequestBodyTransformResponseHtml;
 export interface CreateRuleForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
@@ -2988,62 +3581,73 @@ export interface CreateRuleForZoneRequest {
   dryRun?: boolean | undefined;
   body: CreateRuleForZoneRequestBody;
 }
-export type CreateRuleForZoneResponseBody = CreateRuleForAccountResponseBody;
-export type CreateRuleForZoneResponse = CreateRuleForAccountResponseBody | null;
+export type CreateRuleForZoneResponseResult = CreateRuleForAccountResponseResult;
+export type CreateRuleForZoneResponse = CreateRuleForAccountResponseResult | null;
+export type BlockRuleInputAction = "block";
 /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-export type RulesetsBlockRuleInputActionParametersResponseHeadersList = Array<unknown>;
+export type BlockRuleInputActionParametersResponseHeaders = Array<ResponseHeader>;
 /** The response to show when the block is applied. */
-export interface RulesetsBlockRuleInputActionParametersResponse {
+export interface BlockRuleInputActionParametersResponse {
   /** The content to return. */
   content: string;
   /** The type of the content to return. */
   contentType: string;
   /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-  headers?: RulesetsBlockRuleInputActionParametersResponseHeadersList | undefined;
+  headers?: BlockRuleInputActionParametersResponseHeaders | undefined;
   /** The status code to return. */
   statusCode: number;
 }
 /** The parameters configuring the rule's action. */
-export interface RulesetsBlockRuleInputActionParameters {
+export interface BlockRuleInputActionParameters {
   /** The response to show when the block is applied. */
-  response?: RulesetsBlockRuleInputActionParametersResponse | undefined;
+  response?: BlockRuleInputActionParametersResponse | undefined;
 }
-export interface RulesetsBlockRuleInput {
-  action?: string | undefined;
+export interface BlockRuleInput {
+  action?: BlockRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsBlockRuleInputActionParameters | undefined;
+  actionParameters?: BlockRuleInputActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
-export interface RulesetsChallengeRuleInput {
-  action?: string | undefined;
+export type ChallengeRuleInputAction = "challenge";
+export interface ChallengeRuleInput {
+  action?: ChallengeRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
   actionParameters?: unknown | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
+export type CompressResponseRuleInputAction = "compress_response";
 /** Name of the compression algorithm to enable. */
-export type RulesetsCompressResponseRuleInputActionParametersAlgorithmsItemName =
+export type CompressResponseRuleInputActionParametersAlgorithmName =
   | "none"
   | "auto"
   | "default"
@@ -3051,220 +3655,400 @@ export type RulesetsCompressResponseRuleInputActionParametersAlgorithmsItemName 
   | "brotli"
   | "zstd";
 /** Compression algorithm to enable. */
-export interface RulesetsCompressResponseRuleInputActionParametersAlgorithmsItem {
+export interface CompressResponseRuleInputActionParametersAlgorithm {
   /** Name of the compression algorithm to enable. */
-  name?:
-    | RulesetsCompressResponseRuleInputActionParametersAlgorithmsItemName
-    | (string & {})
-    | undefined;
+  name?: CompressResponseRuleInputActionParametersAlgorithmName | (string & {}) | undefined;
 }
 /** Custom order for compression algorithms. */
-export type RulesetsCompressResponseRuleInputActionParametersAlgorithmsList =
-  Array<RulesetsCompressResponseRuleInputActionParametersAlgorithmsItem>;
+export type CompressResponseRuleInputActionParametersAlgorithms =
+  Array<CompressResponseRuleInputActionParametersAlgorithm>;
 /** The parameters configuring the rule's action. */
-export interface RulesetsCompressResponseRuleInputActionParameters {
+export interface CompressResponseRuleInputActionParameters {
   /** Custom order for compression algorithms. */
-  algorithms: RulesetsCompressResponseRuleInputActionParametersAlgorithmsList;
+  algorithms: CompressResponseRuleInputActionParametersAlgorithms;
 }
-export interface RulesetsCompressResponseRuleInput {
-  action?: string | undefined;
+export interface CompressResponseRuleInput {
+  action?: CompressResponseRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsCompressResponseRuleInputActionParameters | undefined;
+  actionParameters?: CompressResponseRuleInputActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
-export type RulesetsDDoSDynamicRuleInput = RulesetsChallengeRuleInput;
+export type DDoSDynamicRuleInputAction = "ddos_dynamic";
+export interface DDoSDynamicRuleInput {
+  action?: DDoSDynamicRuleInputAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+}
+export type ExecuteRuleInputAction = "execute";
 /** The parameters configuring the rule's action. */
-export type RulesetsExecuteRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase4ActionParameters;
-export interface RulesetsExecuteRuleInput {
-  action?: string | undefined;
+export type ExecuteRuleInputActionParameters =
+  CreateRuleForAccountRequestBodyExecuteActionParameters;
+export interface ExecuteRuleInput {
+  action?: ExecuteRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase4ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyExecuteActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
-export type RulesetsForceConnectionCloseRuleInput = RulesetsChallengeRuleInput;
-export type RulesetsJsChallengeRuleInput = RulesetsChallengeRuleInput;
-export type RulesetsLogRuleInput = RulesetsChallengeRuleInput;
+export type ForceConnectionCloseRuleInputAction = "force_connection_close";
+export interface ForceConnectionCloseRuleInput {
+  action?: ForceConnectionCloseRuleInputAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+}
+export type JsChallengeRuleInputAction = "js_challenge";
+export interface JsChallengeRuleInput {
+  action?: JsChallengeRuleInputAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+}
+export type LogRuleInputAction = "log";
+export interface LogRuleInput {
+  action?: LogRuleInputAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+}
+export type LogCustomFieldRuleInputAction = "log_custom_field";
 /** The parameters configuring the rule's action. */
-export type RulesetsLogCustomFieldRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase8ActionParameters;
-export interface RulesetsLogCustomFieldRuleInput {
-  action?: string | undefined;
+export type LogCustomFieldRuleInputActionParameters =
+  CreateRuleForAccountRequestLogCustomFieldActionParameters;
+export interface LogCustomFieldRuleInput {
+  action?: LogCustomFieldRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase8ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestLogCustomFieldActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
-export type RulesetsManagedChallengeRuleInput = RulesetsChallengeRuleInput;
+export type ManagedChallengeRuleInputAction = "managed_challenge";
+export interface ManagedChallengeRuleInput {
+  action?: ManagedChallengeRuleInputAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+}
+export type RedirectRuleInputAction = "redirect";
 /** The parameters configuring the rule's action. */
-export type RulesetsRedirectRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase10ActionParameters;
-export interface RulesetsRedirectRuleInput {
-  action?: string | undefined;
+export type RedirectRuleInputActionParameters =
+  CreateRuleForAccountRequestBodyRedirectActionParameters;
+export interface RedirectRuleInput {
+  action?: RedirectRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase10ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRedirectActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
+export type RewriteRuleInputAction = "rewrite";
 /** The parameters configuring the rule's action. */
-export type RulesetsRewriteRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase11ActionParameters;
-export interface RulesetsRewriteRuleInput {
-  action?: string | undefined;
+export type RewriteRuleInputActionParameters =
+  CreateRuleForAccountRequestBodyRewriteActionParameters;
+export interface RewriteRuleInput {
+  action?: RewriteRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase11ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRewriteActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
+export type RouteRuleInputAction = "route";
 /** The parameters configuring the rule's action. */
-export type RulesetsRouteRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase12ActionParameters;
-export interface RulesetsRouteRuleInput {
-  action?: string | undefined;
+export type RouteRuleInputActionParameters = CreateRuleForAccountRequestBodyRouteActionParameters;
+export interface RouteRuleInput {
+  action?: RouteRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase12ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyRouteActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
+export type ScoreRuleInputAction = "score";
 /** The parameters configuring the rule's action. */
-export type RulesetsScoreRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase13ActionParameters;
-export interface RulesetsScoreRuleInput {
-  action?: string | undefined;
+export type ScoreRuleInputActionParameters = CreateRuleForAccountRequestBodyScoreActionParameters;
+export interface ScoreRuleInput {
+  action?: ScoreRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase13ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodyScoreActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
-export type RulesetsServeErrorRuleInput = RulesetsChallengeRuleInput;
+export type ServeErrorRuleInputAction = "serve_error";
+export interface ServeErrorRuleInput {
+  action?: ServeErrorRuleInputAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+}
+export type SetCacheControlRuleInputAction = "set_cache_control";
 /** The parameters configuring the rule's action. */
-export type RulesetsSetCacheControlRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase15ActionParameters;
-export interface RulesetsSetCacheControlRuleInput {
-  action?: string | undefined;
+export type SetCacheControlRuleInputActionParameters =
+  CreateRuleForAccountRequestSetCacheControlActionParameters;
+export interface SetCacheControlRuleInput {
+  action?: SetCacheControlRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase15ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestSetCacheControlActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
+export type SetCacheSettingsRuleInputAction = "set_cache_settings";
 /** The parameters configuring the rule's action. */
-export type RulesetsSetCacheSettingsRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase16ActionParameters;
-export interface RulesetsSetCacheSettingsRuleInput {
-  action?: string | undefined;
+export type SetCacheSettingsRuleInputActionParameters =
+  CreateRuleForAccountRequestSetCacheSettingsActionParameters;
+export interface SetCacheSettingsRuleInput {
+  action?: SetCacheSettingsRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase16ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestSetCacheSettingsActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
-export type RulesetsSetCacheTagsRuleInput = RulesetsChallengeRuleInput;
+export type SetCacheTagsRuleInputAction = "set_cache_tags";
+export interface SetCacheTagsRuleInput {
+  action?: SetCacheTagsRuleInputAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+}
+export type SetConfigRuleInputAction = "set_config";
 /** The Polish level to configure. */
-export type RulesetsSetConfigRuleInputActionParametersPolish =
-  | "off"
-  | "lossless"
-  | "lossy"
-  | "webp";
+export type SetConfigRuleInputActionParametersPolish = "off" | "lossless" | "lossy" | "webp";
 /** The request body buffering mode. */
-export type RulesetsSetConfigRuleInputActionParametersRequestBodyBuffering =
-  | "none"
-  | "standard"
-  | "full";
+export type SetConfigRuleInputActionParametersRequestBodyBuffering = "none" | "standard" | "full";
 /** The response body buffering mode. */
-export type RulesetsSetConfigRuleInputActionParametersResponseBodyBuffering = "none" | "standard";
+export type SetConfigRuleInputActionParametersResponseBodyBuffering = "none" | "standard";
 /** The Security Level to configure. */
-export type RulesetsSetConfigRuleInputActionParametersSecurityLevel =
+export type SetConfigRuleInputActionParametersSecurityLevel =
   | "off"
   | "essentially_off"
   | "low"
@@ -3272,19 +4056,20 @@ export type RulesetsSetConfigRuleInputActionParametersSecurityLevel =
   | "high"
   | "under_attack";
 /** The SSL level to configure. */
-export type RulesetsSetConfigRuleInputActionParametersSsl =
+export type SetConfigRuleInputActionParametersSsl =
   | "off"
   | "flexible"
   | "full"
   | "strict"
   | "origin_pull";
 /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-export type RulesetsSetConfigRuleInputActionParametersWebmcpPacksList = Array<string>;
+export type SetConfigRuleInputActionParametersWebmcpPacks = Array<string>;
 /** The parameters configuring the rule's action. */
-export interface RulesetsSetConfigRuleInputActionParameters {
+export interface SetConfigRuleInputActionParameters {
   /** Whether to enable Automatic HTTPS Rewrites. */
   automaticHttpsRewrites?: boolean | undefined;
-  autominify?: RulesetsSetConfigAutominify | undefined;
+  /** Which file extensions to minify automatically. */
+  autominify?: SetConfigAutominify | undefined;
   /** Whether to enable Browser Integrity Check (BIC). */
   bic?: boolean | undefined;
   /** Whether to enable content conversion (e.g., HTML to Markdown). */
@@ -3310,118 +4095,128 @@ export interface RulesetsSetConfigRuleInputActionParameters {
   /** Whether to enable Opportunistic Encryption. */
   opportunisticEncryption?: boolean | undefined;
   /** The Polish level to configure. */
-  polish?: RulesetsSetConfigRuleInputActionParametersPolish | (string & {}) | undefined;
+  polish?: SetConfigRuleInputActionParametersPolish | (string & {}) | undefined;
   /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
   redirectsForAiTraining?: boolean | undefined;
   /** The request body buffering mode. */
   requestBodyBuffering?:
-    | RulesetsSetConfigRuleInputActionParametersRequestBodyBuffering
+    | SetConfigRuleInputActionParametersRequestBodyBuffering
     | (string & {})
     | undefined;
   /** The response body buffering mode. */
   responseBodyBuffering?:
-    | RulesetsSetConfigRuleInputActionParametersResponseBodyBuffering
+    | SetConfigRuleInputActionParametersResponseBodyBuffering
     | (string & {})
     | undefined;
   /** Whether to enable Rocket Loader. */
   rocketLoader?: boolean | undefined;
   /** The Security Level to configure. */
-  securityLevel?:
-    | RulesetsSetConfigRuleInputActionParametersSecurityLevel
-    | (string & {})
-    | undefined;
+  securityLevel?: SetConfigRuleInputActionParametersSecurityLevel | (string & {}) | undefined;
   /** Whether to enable Server-Side Excludes. */
   serverSideExcludes?: boolean | undefined;
   /** The SSL level to configure. */
-  ssl?: RulesetsSetConfigRuleInputActionParametersSsl | (string & {}) | undefined;
+  ssl?: SetConfigRuleInputActionParametersSsl | (string & {}) | undefined;
   /** Whether to enable Signed Exchanges (SXG). */
   sxg?: boolean | undefined;
   /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
   webmcpEnabled?: boolean | undefined;
   /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-  webmcpPacks?: RulesetsSetConfigRuleInputActionParametersWebmcpPacksList | undefined;
+  webmcpPacks?: SetConfigRuleInputActionParametersWebmcpPacks | undefined;
 }
-export interface RulesetsSetConfigRuleInput {
-  action?: string | undefined;
+export interface SetConfigRuleInput {
+  action?: SetConfigRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: RulesetsSetConfigRuleInputActionParameters | undefined;
+  actionParameters?: SetConfigRuleInputActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
+export type SkipRuleInputAction = "skip";
 /** The parameters configuring the rule's action. */
-export type RulesetsSkipRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase19ActionParameters;
-export interface RulesetsSkipRuleInput {
-  action?: string | undefined;
+export type SkipRuleInputActionParameters = CreateRuleForAccountRequestBodySkipActionParameters;
+export interface SkipRuleInput {
+  action?: SkipRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase19ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestBodySkipActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
+export type TransformResponseHTMLRuleInputAction = "transform_response_html";
 /** The parameters configuring the rule's action. */
-export type RulesetsTransformResponseHTMLRuleInputActionParameters =
-  CreateRuleForAccountRequestBodyCase20ActionParameters;
-export interface RulesetsTransformResponseHTMLRuleInput {
-  action?: string | undefined;
+export type TransformResponseHTMLRuleInputActionParameters =
+  CreateRuleForAccountRequestActionParameters;
+export interface TransformResponseHTMLRuleInput {
+  action?: TransformResponseHTMLRuleInputAction | (string & {}) | undefined;
   /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase20ActionParameters | undefined;
+  actionParameters?: CreateRuleForAccountRequestActionParameters | undefined;
   /** An informative description of the rule. */
   description?: string | undefined;
   /** Whether the rule should be executed. */
   enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
   /** The expression defining which traffic will match the rule. */
   expression?: string | undefined;
+  /** The unique ID of the rule. */
   id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
   /** The reference of the rule (the rule's ID by default). */
   ref?: string | undefined;
 }
-export type RulesetsRequestRuleInput =
-  | RulesetsBlockRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsCompressResponseRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsExecuteRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsLogCustomFieldRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsRedirectRuleInput
-  | RulesetsRewriteRuleInput
-  | RulesetsRouteRuleInput
-  | RulesetsScoreRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsSetCacheControlRuleInput
-  | RulesetsSetCacheSettingsRuleInput
-  | RulesetsChallengeRuleInput
-  | RulesetsSetConfigRuleInput
-  | RulesetsSkipRuleInput
-  | RulesetsTransformResponseHTMLRuleInput;
+export type RequestRuleInput =
+  | BlockRuleInput
+  | ChallengeRuleInput
+  | CompressResponseRuleInput
+  | DDoSDynamicRuleInput
+  | ExecuteRuleInput
+  | ForceConnectionCloseRuleInput
+  | JsChallengeRuleInput
+  | LogRuleInput
+  | LogCustomFieldRuleInput
+  | ManagedChallengeRuleInput
+  | RedirectRuleInput
+  | RewriteRuleInput
+  | RouteRuleInput
+  | ScoreRuleInput
+  | ServeErrorRuleInput
+  | SetCacheControlRuleInput
+  | SetCacheSettingsRuleInput
+  | SetCacheTagsRuleInput
+  | SetConfigRuleInput
+  | SkipRuleInput
+  | TransformResponseHTMLRuleInput;
 /** The list of rules in the ruleset. */
-export type RulesetsRequestRulesInput = Array<RulesetsRequestRuleInput>;
+export type RequestRulesInput = Array<RequestRuleInput>;
 export interface CreateRulesetForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
@@ -3431,12 +4226,15 @@ export interface CreateRulesetForAccountRequest {
   description?: string | undefined;
   /** The human-readable name of the ruleset. */
   name: string;
-  kind: RulesetsRulesetKind | (string & {});
-  phase: RulesetsRulesetPhase | (string & {});
-  rules?: RulesetsRequestRulesInput | undefined;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2 | (string & {});
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2 | (string & {});
+  /** The list of rules in the ruleset. */
+  rules?: RequestRulesInput | undefined;
 }
-export type CreateRulesetForAccountResponseBody = CreateRuleForAccountResponseBody;
-export type CreateRulesetForAccountResponse = CreateRuleForAccountResponseBody | null;
+export type CreateRulesetForAccountResponseResult = CreateRuleForAccountResponseResult;
+export type CreateRulesetForAccountResponse = CreateRuleForAccountResponseResult | null;
 export interface CreateRulesetForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
@@ -3446,12 +4244,15 @@ export interface CreateRulesetForZoneRequest {
   description?: string | undefined;
   /** The human-readable name of the ruleset. */
   name: string;
-  kind: RulesetsRulesetKind | (string & {});
-  phase: RulesetsRulesetPhase | (string & {});
-  rules?: RulesetsRequestRulesInput | undefined;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2 | (string & {});
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2 | (string & {});
+  /** The list of rules in the ruleset. */
+  rules?: RequestRulesInput | undefined;
 }
-export type CreateRulesetForZoneResponseBody = CreateRuleForAccountResponseBody;
-export type CreateRulesetForZoneResponse = CreateRuleForAccountResponseBody | null;
+export type CreateRulesetForZoneResponseResult = CreateRuleForAccountResponseResult;
+export type CreateRulesetForZoneResponse = CreateRuleForAccountResponseResult | null;
 export interface DeleteRuleForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
@@ -3462,8 +4263,8 @@ export interface DeleteRuleForAccountRequest {
   /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
   dryRun?: boolean | undefined;
 }
-export type DeleteRuleForAccountResponseBody = CreateRuleForAccountResponseBody;
-export type DeleteRuleForAccountResponse = CreateRuleForAccountResponseBody | null;
+export type DeleteRuleForAccountResponseResult = CreateRuleForAccountResponseResult;
+export type DeleteRuleForAccountResponse = CreateRuleForAccountResponseResult | null;
 export interface DeleteRuleForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
@@ -3474,8 +4275,8 @@ export interface DeleteRuleForZoneRequest {
   /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
   dryRun?: boolean | undefined;
 }
-export type DeleteRuleForZoneResponseBody = CreateRuleForAccountResponseBody;
-export type DeleteRuleForZoneResponse = CreateRuleForAccountResponseBody | null;
+export type DeleteRuleForZoneResponseResult = CreateRuleForAccountResponseResult;
+export type DeleteRuleForZoneResponse = CreateRuleForAccountResponseResult | null;
 export interface DeleteRulesetForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
@@ -3516,8 +4317,1779 @@ export interface DeleteVersionForZoneRequest {
   dryRun?: boolean | undefined;
 }
 export interface DeleteVersionForZoneResponse {}
+export type EditRuleForAccountRequestBodyBlockAction = "block";
+/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
+export type EditRuleForAccountRequestActionParametersResponseHeaders = Array<ResponseHeader>;
+/** The response to show when the block is applied. */
+export interface EditRuleForAccountRequestBodyBlockActionParametersResponse {
+  /** The content to return. */
+  content: string;
+  /** The type of the content to return. */
+  contentType: string;
+  /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
+  headers?: EditRuleForAccountRequestActionParametersResponseHeaders | undefined;
+  /** The status code to return. */
+  statusCode: number;
+}
+/** The parameters configuring the rule's action. */
+export interface EditRuleForAccountRequestBodyBlockActionParameters {
+  /** The response to show when the block is applied. */
+  response?: EditRuleForAccountRequestBodyBlockActionParametersResponse | undefined;
+}
+export type EditRuleForAccountRequestBodyBlockPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyBlockPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyBlockPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyBlockPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyBlock {
+  action?: EditRuleForAccountRequestBodyBlockAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: EditRuleForAccountRequestBodyBlockActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyBlockPosition | undefined;
+}
+export type EditRuleForAccountRequestBodyChallengeAction = "challenge";
+export type EditRuleForAccountRequestBodyChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyChallenge {
+  action?: EditRuleForAccountRequestBodyChallengeAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyChallengePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyCompressResponseAction = "compress_response";
+/** Name of the compression algorithm to enable. */
+export type EditRuleForAccountRequestActionParametersAlgorithmName =
+  | "none"
+  | "auto"
+  | "default"
+  | "gzip"
+  | "brotli"
+  | "zstd";
+/** Compression algorithm to enable. */
+export interface EditRuleForAccountRequestActionParametersAlgorithm {
+  /** Name of the compression algorithm to enable. */
+  name?: EditRuleForAccountRequestActionParametersAlgorithmName | (string & {}) | undefined;
+}
+/** Custom order for compression algorithms. */
+export type EditRuleForAccountRequestActionParametersAlgorithms =
+  Array<EditRuleForAccountRequestActionParametersAlgorithm>;
+/** The parameters configuring the rule's action. */
+export interface EditRuleForAccountRequestCompressResponseActionParameters {
+  /** Custom order for compression algorithms. */
+  algorithms: EditRuleForAccountRequestActionParametersAlgorithms;
+}
+export type EditRuleForAccountRequestBodyCompressResponsePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyCompressResponsePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyCompressResponsePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyCompressResponsePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyCompressResponse {
+  action?: EditRuleForAccountRequestBodyCompressResponseAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: EditRuleForAccountRequestCompressResponseActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyCompressResponsePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyDdosDynamicAction = "ddos_dynamic";
+export type EditRuleForAccountRequestBodyDdosDynamicPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyDdosDynamicPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyDdosDynamicPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyDdosDynamicPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyDdosDynamic {
+  action?: EditRuleForAccountRequestBodyDdosDynamicAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyDdosDynamicPosition | undefined;
+}
+export type EditRuleForAccountRequestBodyExecuteAction = "execute";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodyExecuteActionParameters =
+  CreateRuleForAccountRequestBodyExecuteActionParameters;
+export type EditRuleForAccountRequestBodyExecutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyExecutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyExecutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyExecutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyExecute {
+  action?: EditRuleForAccountRequestBodyExecuteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyExecuteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyExecutePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyForceConnectionCloseAction = "force_connection_close";
+export type EditRuleForAccountRequestForceConnectionClosePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestForceConnectionClosePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestForceConnectionClosePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyForceConnectionClosePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyForceConnectionClose {
+  action?: EditRuleForAccountRequestBodyForceConnectionCloseAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyForceConnectionClosePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyJsChallengeAction = "js_challenge";
+export type EditRuleForAccountRequestBodyJsChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyJsChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyJsChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyJsChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyJsChallenge {
+  action?: EditRuleForAccountRequestBodyJsChallengeAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyJsChallengePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyLogAction = "log";
+export type EditRuleForAccountRequestBodyLogPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyLogPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyLogPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyLogPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyLog {
+  action?: EditRuleForAccountRequestBodyLogAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyLogPosition | undefined;
+}
+export type EditRuleForAccountRequestBodyLogCustomFieldAction = "log_custom_field";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodyLogCustomFieldActionParameters =
+  CreateRuleForAccountRequestLogCustomFieldActionParameters;
+export type EditRuleForAccountRequestBodyLogCustomFieldPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyLogCustomFieldPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyLogCustomFieldPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyLogCustomFieldPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyLogCustomField {
+  action?: EditRuleForAccountRequestBodyLogCustomFieldAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestLogCustomFieldActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyLogCustomFieldPosition | undefined;
+}
+export type EditRuleForAccountRequestBodyManagedChallengeAction = "managed_challenge";
+export type EditRuleForAccountRequestBodyManagedChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyManagedChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyManagedChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyManagedChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyManagedChallenge {
+  action?: EditRuleForAccountRequestBodyManagedChallengeAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyManagedChallengePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyRedirectAction = "redirect";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodyRedirectActionParameters =
+  CreateRuleForAccountRequestBodyRedirectActionParameters;
+export type EditRuleForAccountRequestBodyRedirectPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyRedirectPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyRedirectPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyRedirectPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyRedirect {
+  action?: EditRuleForAccountRequestBodyRedirectAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyRedirectActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyRedirectPosition | undefined;
+}
+export type EditRuleForAccountRequestBodyRewriteAction = "rewrite";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodyRewriteActionParameters =
+  CreateRuleForAccountRequestBodyRewriteActionParameters;
+export type EditRuleForAccountRequestBodyRewritePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyRewritePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyRewritePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyRewritePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyRewrite {
+  action?: EditRuleForAccountRequestBodyRewriteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyRewriteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyRewritePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyRouteAction = "route";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodyRouteActionParameters =
+  CreateRuleForAccountRequestBodyRouteActionParameters;
+export type EditRuleForAccountRequestBodyRoutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyRoutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyRoutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyRoutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyRoute {
+  action?: EditRuleForAccountRequestBodyRouteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyRouteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyRoutePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyScoreAction = "score";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodyScoreActionParameters =
+  CreateRuleForAccountRequestBodyScoreActionParameters;
+export type EditRuleForAccountRequestBodyScorePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyScorePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyScorePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyScorePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyScore {
+  action?: EditRuleForAccountRequestBodyScoreAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyScoreActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyScorePosition | undefined;
+}
+export type EditRuleForAccountRequestBodyServeErrorAction = "serve_error";
+export type EditRuleForAccountRequestBodyServeErrorPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodyServeErrorPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodyServeErrorPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyServeErrorPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyServeError {
+  action?: EditRuleForAccountRequestBodyServeErrorAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyServeErrorPosition | undefined;
+}
+export type EditRuleForAccountRequestBodySetCacheControlAction = "set_cache_control";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodySetCacheControlActionParameters =
+  CreateRuleForAccountRequestSetCacheControlActionParameters;
+export type EditRuleForAccountRequestBodySetCacheControlPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodySetCacheControlPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodySetCacheControlPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodySetCacheControlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodySetCacheControl {
+  action?: EditRuleForAccountRequestBodySetCacheControlAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestSetCacheControlActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodySetCacheControlPosition | undefined;
+}
+export type EditRuleForAccountRequestBodySetCacheSettingsAction = "set_cache_settings";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestSetCacheSettingsActionParameters =
+  CreateRuleForAccountRequestSetCacheSettingsActionParameters;
+export type EditRuleForAccountRequestBodySetCacheSettingsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodySetCacheSettingsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodySetCacheSettingsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodySetCacheSettingsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodySetCacheSettings {
+  action?: EditRuleForAccountRequestBodySetCacheSettingsAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestSetCacheSettingsActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodySetCacheSettingsPosition | undefined;
+}
+export type EditRuleForAccountRequestBodySetCacheTagsAction = "set_cache_tags";
+export type EditRuleForAccountRequestBodySetCacheTagsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodySetCacheTagsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodySetCacheTagsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodySetCacheTagsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodySetCacheTags {
+  action?: EditRuleForAccountRequestBodySetCacheTagsAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodySetCacheTagsPosition | undefined;
+}
+export type EditRuleForAccountRequestBodySetConfigAction = "set_config";
+/** The Polish level to configure. */
+export type EditRuleForAccountRequestBodySetConfigActionParametersPolish =
+  | "off"
+  | "lossless"
+  | "lossy"
+  | "webp";
+/** The request body buffering mode. */
+export type EditRuleForAccountRequestBodyBuffering = "none" | "standard" | "full";
+/** The response body buffering mode. */
+export type EditRuleForAccountRequestResponseBodyBuffering = "none" | "standard";
+/** The Security Level to configure. */
+export type EditRuleForAccountRequestActionParametersSecurityLevel =
+  | "off"
+  | "essentially_off"
+  | "low"
+  | "medium"
+  | "high"
+  | "under_attack";
+/** The SSL level to configure. */
+export type EditRuleForAccountRequestBodySetConfigActionParametersSsl =
+  | "off"
+  | "flexible"
+  | "full"
+  | "strict"
+  | "origin_pull";
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+export type EditRuleForAccountRequestActionParametersWebmcpPacks = Array<string>;
+/** The parameters configuring the rule's action. */
+export interface EditRuleForAccountRequestBodySetConfigActionParameters {
+  /** Whether to enable Automatic HTTPS Rewrites. */
+  automaticHttpsRewrites?: boolean | undefined;
+  /** Which file extensions to minify automatically. */
+  autominify?: SetConfigAutominify | undefined;
+  /** Whether to enable Browser Integrity Check (BIC). */
+  bic?: boolean | undefined;
+  /** Whether to enable content conversion (e.g., HTML to Markdown). */
+  contentConverter?: boolean | undefined;
+  /** Whether to disable Cloudflare Apps. */
+  disableApps?: boolean | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | undefined;
+  /** Whether to disable Pay Per Crawl. */
+  disablePayPerCrawl?: boolean | undefined;
+  /** Whether to disable Real User Monitoring (RUM). */
+  disableRum?: boolean | undefined;
+  /** Whether to disable Zaraz. */
+  disableZaraz?: boolean | undefined;
+  /** Whether to enable Email Obfuscation. */
+  emailObfuscation?: boolean | undefined;
+  /** Whether to enable Cloudflare Fonts. */
+  fonts?: boolean | undefined;
+  /** Whether to enable Hotlink Protection. */
+  hotlinkProtection?: boolean | undefined;
+  /** Whether to enable Mirage. */
+  mirage?: boolean | undefined;
+  /** Whether to enable Opportunistic Encryption. */
+  opportunisticEncryption?: boolean | undefined;
+  /** The Polish level to configure. */
+  polish?: EditRuleForAccountRequestBodySetConfigActionParametersPolish | (string & {}) | undefined;
+  /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
+  redirectsForAiTraining?: boolean | undefined;
+  /** The request body buffering mode. */
+  requestBodyBuffering?: EditRuleForAccountRequestBodyBuffering | (string & {}) | undefined;
+  /** The response body buffering mode. */
+  responseBodyBuffering?:
+    | EditRuleForAccountRequestResponseBodyBuffering
+    | (string & {})
+    | undefined;
+  /** Whether to enable Rocket Loader. */
+  rocketLoader?: boolean | undefined;
+  /** The Security Level to configure. */
+  securityLevel?:
+    | EditRuleForAccountRequestActionParametersSecurityLevel
+    | (string & {})
+    | undefined;
+  /** Whether to enable Server-Side Excludes. */
+  serverSideExcludes?: boolean | undefined;
+  /** The SSL level to configure. */
+  ssl?: EditRuleForAccountRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
+  /** Whether to enable Signed Exchanges (SXG). */
+  sxg?: boolean | undefined;
+  /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
+  webmcpEnabled?: boolean | undefined;
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  webmcpPacks?: EditRuleForAccountRequestActionParametersWebmcpPacks | undefined;
+}
+export type EditRuleForAccountRequestBodySetConfigPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodySetConfigPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodySetConfigPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodySetConfigPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodySetConfig {
+  action?: EditRuleForAccountRequestBodySetConfigAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: EditRuleForAccountRequestBodySetConfigActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodySetConfigPosition | undefined;
+}
+export type EditRuleForAccountRequestBodySkipAction = "skip";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestBodySkipActionParameters =
+  CreateRuleForAccountRequestBodySkipActionParameters;
+export type EditRuleForAccountRequestBodySkipPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestBodySkipPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestBodySkipPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodySkipPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodySkip {
+  action?: EditRuleForAccountRequestBodySkipAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodySkipActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodySkipPosition | undefined;
+}
+export type EditRuleForAccountRequestBodyTransformResponseHtmlAction = "transform_response_html";
+/** The parameters configuring the rule's action. */
+export type EditRuleForAccountRequestActionParameters = CreateRuleForAccountRequestActionParameters;
+export type EditRuleForAccountRequestTransformResponseHtmlPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForAccountRequestTransformResponseHtmlPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForAccountRequestTransformResponseHtmlPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForAccountRequestBodyTransformResponseHtmlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForAccountRequestBodyTransformResponseHtml {
+  action?: EditRuleForAccountRequestBodyTransformResponseHtmlAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForAccountRequestBodyTransformResponseHtmlPosition | undefined;
+}
+export type EditRuleForAccountRequestBody =
+  | EditRuleForAccountRequestBodyBlock
+  | EditRuleForAccountRequestBodyChallenge
+  | EditRuleForAccountRequestBodyCompressResponse
+  | EditRuleForAccountRequestBodyDdosDynamic
+  | EditRuleForAccountRequestBodyExecute
+  | EditRuleForAccountRequestBodyForceConnectionClose
+  | EditRuleForAccountRequestBodyJsChallenge
+  | EditRuleForAccountRequestBodyLog
+  | EditRuleForAccountRequestBodyLogCustomField
+  | EditRuleForAccountRequestBodyManagedChallenge
+  | EditRuleForAccountRequestBodyRedirect
+  | EditRuleForAccountRequestBodyRewrite
+  | EditRuleForAccountRequestBodyRoute
+  | EditRuleForAccountRequestBodyScore
+  | EditRuleForAccountRequestBodyServeError
+  | EditRuleForAccountRequestBodySetCacheControl
+  | EditRuleForAccountRequestBodySetCacheSettings
+  | EditRuleForAccountRequestBodySetCacheTags
+  | EditRuleForAccountRequestBodySetConfig
+  | EditRuleForAccountRequestBodySkip
+  | EditRuleForAccountRequestBodyTransformResponseHtml;
+export interface EditRuleForAccountRequest {
+  /** The unique ID of the account. */
+  accountId: string;
+  /** The unique ID of the ruleset. */
+  rulesetId: string;
+  /** The unique ID of the rule. */
+  ruleId: string;
+  /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
+  dryRun?: boolean | undefined;
+  body: EditRuleForAccountRequestBody;
+}
+export type EditRuleForAccountResponseResult = CreateRuleForAccountResponseResult;
+export type EditRuleForAccountResponse = CreateRuleForAccountResponseResult | null;
+export type EditRuleForZoneRequestBodyBlockAction = "block";
+/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
+export type EditRuleForZoneRequestBlockActionParametersResponseHeaders = Array<ResponseHeader>;
+/** The response to show when the block is applied. */
+export interface EditRuleForZoneRequestBodyBlockActionParametersResponse {
+  /** The content to return. */
+  content: string;
+  /** The type of the content to return. */
+  contentType: string;
+  /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
+  headers?: EditRuleForZoneRequestBlockActionParametersResponseHeaders | undefined;
+  /** The status code to return. */
+  statusCode: number;
+}
+/** The parameters configuring the rule's action. */
+export interface EditRuleForZoneRequestBodyBlockActionParameters {
+  /** The response to show when the block is applied. */
+  response?: EditRuleForZoneRequestBodyBlockActionParametersResponse | undefined;
+}
+export type EditRuleForZoneRequestBodyBlockPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyBlockPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyBlockPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyBlockPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyBlock {
+  action?: EditRuleForZoneRequestBodyBlockAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: EditRuleForZoneRequestBodyBlockActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyBlockPosition | undefined;
+}
+export type EditRuleForZoneRequestBodyChallengeAction = "challenge";
+export type EditRuleForZoneRequestBodyChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyChallenge {
+  action?: EditRuleForZoneRequestBodyChallengeAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyChallengePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyCompressResponseAction = "compress_response";
+/** Name of the compression algorithm to enable. */
+export type EditRuleForZoneRequestActionParametersAlgorithmName =
+  | "none"
+  | "auto"
+  | "default"
+  | "gzip"
+  | "brotli"
+  | "zstd";
+/** Compression algorithm to enable. */
+export interface EditRuleForZoneRequestActionParametersAlgorithm {
+  /** Name of the compression algorithm to enable. */
+  name?: EditRuleForZoneRequestActionParametersAlgorithmName | (string & {}) | undefined;
+}
+/** Custom order for compression algorithms. */
+export type EditRuleForZoneRequestActionParametersAlgorithms =
+  Array<EditRuleForZoneRequestActionParametersAlgorithm>;
+/** The parameters configuring the rule's action. */
+export interface EditRuleForZoneRequestBodyCompressResponseActionParameters {
+  /** Custom order for compression algorithms. */
+  algorithms: EditRuleForZoneRequestActionParametersAlgorithms;
+}
+export type EditRuleForZoneRequestBodyCompressResponsePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyCompressResponsePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyCompressResponsePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyCompressResponsePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyCompressResponse {
+  action?: EditRuleForZoneRequestBodyCompressResponseAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: EditRuleForZoneRequestBodyCompressResponseActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyCompressResponsePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyDdosDynamicAction = "ddos_dynamic";
+export type EditRuleForZoneRequestBodyDdosDynamicPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyDdosDynamicPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyDdosDynamicPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyDdosDynamicPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyDdosDynamic {
+  action?: EditRuleForZoneRequestBodyDdosDynamicAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyDdosDynamicPosition | undefined;
+}
+export type EditRuleForZoneRequestBodyExecuteAction = "execute";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodyExecuteActionParameters =
+  CreateRuleForAccountRequestBodyExecuteActionParameters;
+export type EditRuleForZoneRequestBodyExecutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyExecutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyExecutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyExecutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyExecute {
+  action?: EditRuleForZoneRequestBodyExecuteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyExecuteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyExecutePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyForceConnectionCloseAction = "force_connection_close";
+export type EditRuleForZoneRequestBodyForceConnectionClosePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyForceConnectionClosePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyForceConnectionClosePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyForceConnectionClosePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyForceConnectionClose {
+  action?: EditRuleForZoneRequestBodyForceConnectionCloseAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyForceConnectionClosePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyJsChallengeAction = "js_challenge";
+export type EditRuleForZoneRequestBodyJsChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyJsChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyJsChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyJsChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyJsChallenge {
+  action?: EditRuleForZoneRequestBodyJsChallengeAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyJsChallengePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyLogAction = "log";
+export type EditRuleForZoneRequestBodyLogPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyLogPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyLogPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyLogPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyLog {
+  action?: EditRuleForZoneRequestBodyLogAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyLogPosition | undefined;
+}
+export type EditRuleForZoneRequestBodyLogCustomFieldAction = "log_custom_field";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodyLogCustomFieldActionParameters =
+  CreateRuleForAccountRequestLogCustomFieldActionParameters;
+export type EditRuleForZoneRequestBodyLogCustomFieldPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyLogCustomFieldPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyLogCustomFieldPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyLogCustomFieldPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyLogCustomField {
+  action?: EditRuleForZoneRequestBodyLogCustomFieldAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestLogCustomFieldActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyLogCustomFieldPosition | undefined;
+}
+export type EditRuleForZoneRequestBodyManagedChallengeAction = "managed_challenge";
+export type EditRuleForZoneRequestBodyManagedChallengePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyManagedChallengePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyManagedChallengePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyManagedChallengePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyManagedChallenge {
+  action?: EditRuleForZoneRequestBodyManagedChallengeAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyManagedChallengePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyRedirectAction = "redirect";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodyRedirectActionParameters =
+  CreateRuleForAccountRequestBodyRedirectActionParameters;
+export type EditRuleForZoneRequestBodyRedirectPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyRedirectPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyRedirectPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyRedirectPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyRedirect {
+  action?: EditRuleForZoneRequestBodyRedirectAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyRedirectActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyRedirectPosition | undefined;
+}
+export type EditRuleForZoneRequestBodyRewriteAction = "rewrite";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodyRewriteActionParameters =
+  CreateRuleForAccountRequestBodyRewriteActionParameters;
+export type EditRuleForZoneRequestBodyRewritePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyRewritePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyRewritePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyRewritePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyRewrite {
+  action?: EditRuleForZoneRequestBodyRewriteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyRewriteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyRewritePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyRouteAction = "route";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodyRouteActionParameters =
+  CreateRuleForAccountRequestBodyRouteActionParameters;
+export type EditRuleForZoneRequestBodyRoutePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyRoutePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyRoutePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyRoutePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyRoute {
+  action?: EditRuleForZoneRequestBodyRouteAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyRouteActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyRoutePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyScoreAction = "score";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodyScoreActionParameters =
+  CreateRuleForAccountRequestBodyScoreActionParameters;
+export type EditRuleForZoneRequestBodyScorePositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyScorePositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyScorePositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyScorePosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyScore {
+  action?: EditRuleForZoneRequestBodyScoreAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodyScoreActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyScorePosition | undefined;
+}
+export type EditRuleForZoneRequestBodyServeErrorAction = "serve_error";
+export type EditRuleForZoneRequestBodyServeErrorPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyServeErrorPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyServeErrorPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyServeErrorPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyServeError {
+  action?: EditRuleForZoneRequestBodyServeErrorAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyServeErrorPosition | undefined;
+}
+export type EditRuleForZoneRequestBodySetCacheControlAction = "set_cache_control";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodySetCacheControlActionParameters =
+  CreateRuleForAccountRequestSetCacheControlActionParameters;
+export type EditRuleForZoneRequestBodySetCacheControlPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodySetCacheControlPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodySetCacheControlPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodySetCacheControlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodySetCacheControl {
+  action?: EditRuleForZoneRequestBodySetCacheControlAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestSetCacheControlActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodySetCacheControlPosition | undefined;
+}
+export type EditRuleForZoneRequestBodySetCacheSettingsAction = "set_cache_settings";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodySetCacheSettingsActionParameters =
+  CreateRuleForAccountRequestSetCacheSettingsActionParameters;
+export type EditRuleForZoneRequestBodySetCacheSettingsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodySetCacheSettingsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodySetCacheSettingsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodySetCacheSettingsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodySetCacheSettings {
+  action?: EditRuleForZoneRequestBodySetCacheSettingsAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestSetCacheSettingsActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodySetCacheSettingsPosition | undefined;
+}
+export type EditRuleForZoneRequestBodySetCacheTagsAction = "set_cache_tags";
+export type EditRuleForZoneRequestBodySetCacheTagsPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodySetCacheTagsPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodySetCacheTagsPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodySetCacheTagsPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodySetCacheTags {
+  action?: EditRuleForZoneRequestBodySetCacheTagsAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: unknown | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodySetCacheTagsPosition | undefined;
+}
+export type EditRuleForZoneRequestBodySetConfigAction = "set_config";
+/** The Polish level to configure. */
+export type EditRuleForZoneRequestBodySetConfigActionParametersPolish =
+  | "off"
+  | "lossless"
+  | "lossy"
+  | "webp";
+/** The request body buffering mode. */
+export type EditRuleForZoneRequestActionParametersRequestBodyBuffering =
+  | "none"
+  | "standard"
+  | "full";
+/** The response body buffering mode. */
+export type EditRuleForZoneRequestActionParametersResponseBodyBuffering = "none" | "standard";
+/** The Security Level to configure. */
+export type EditRuleForZoneRequestSetConfigActionParametersSecurityLevel =
+  | "off"
+  | "essentially_off"
+  | "low"
+  | "medium"
+  | "high"
+  | "under_attack";
+/** The SSL level to configure. */
+export type EditRuleForZoneRequestBodySetConfigActionParametersSsl =
+  | "off"
+  | "flexible"
+  | "full"
+  | "strict"
+  | "origin_pull";
+/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+export type EditRuleForZoneRequestSetConfigActionParametersWebmcpPacks = Array<string>;
+/** The parameters configuring the rule's action. */
+export interface EditRuleForZoneRequestBodySetConfigActionParameters {
+  /** Whether to enable Automatic HTTPS Rewrites. */
+  automaticHttpsRewrites?: boolean | undefined;
+  /** Which file extensions to minify automatically. */
+  autominify?: SetConfigAutominify | undefined;
+  /** Whether to enable Browser Integrity Check (BIC). */
+  bic?: boolean | undefined;
+  /** Whether to enable content conversion (e.g., HTML to Markdown). */
+  contentConverter?: boolean | undefined;
+  /** Whether to disable Cloudflare Apps. */
+  disableApps?: boolean | undefined;
+  /** Whether to disable Google tag gateway for advertisers. */
+  disableGoogleTagGateway?: boolean | undefined;
+  /** Whether to disable Pay Per Crawl. */
+  disablePayPerCrawl?: boolean | undefined;
+  /** Whether to disable Real User Monitoring (RUM). */
+  disableRum?: boolean | undefined;
+  /** Whether to disable Zaraz. */
+  disableZaraz?: boolean | undefined;
+  /** Whether to enable Email Obfuscation. */
+  emailObfuscation?: boolean | undefined;
+  /** Whether to enable Cloudflare Fonts. */
+  fonts?: boolean | undefined;
+  /** Whether to enable Hotlink Protection. */
+  hotlinkProtection?: boolean | undefined;
+  /** Whether to enable Mirage. */
+  mirage?: boolean | undefined;
+  /** Whether to enable Opportunistic Encryption. */
+  opportunisticEncryption?: boolean | undefined;
+  /** The Polish level to configure. */
+  polish?: EditRuleForZoneRequestBodySetConfigActionParametersPolish | (string & {}) | undefined;
+  /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
+  redirectsForAiTraining?: boolean | undefined;
+  /** The request body buffering mode. */
+  requestBodyBuffering?:
+    | EditRuleForZoneRequestActionParametersRequestBodyBuffering
+    | (string & {})
+    | undefined;
+  /** The response body buffering mode. */
+  responseBodyBuffering?:
+    | EditRuleForZoneRequestActionParametersResponseBodyBuffering
+    | (string & {})
+    | undefined;
+  /** Whether to enable Rocket Loader. */
+  rocketLoader?: boolean | undefined;
+  /** The Security Level to configure. */
+  securityLevel?:
+    | EditRuleForZoneRequestSetConfigActionParametersSecurityLevel
+    | (string & {})
+    | undefined;
+  /** Whether to enable Server-Side Excludes. */
+  serverSideExcludes?: boolean | undefined;
+  /** The SSL level to configure. */
+  ssl?: EditRuleForZoneRequestBodySetConfigActionParametersSsl | (string & {}) | undefined;
+  /** Whether to enable Signed Exchanges (SXG). */
+  sxg?: boolean | undefined;
+  /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
+  webmcpEnabled?: boolean | undefined;
+  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
+  webmcpPacks?: EditRuleForZoneRequestSetConfigActionParametersWebmcpPacks | undefined;
+}
+export type EditRuleForZoneRequestBodySetConfigPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodySetConfigPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodySetConfigPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodySetConfigPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodySetConfig {
+  action?: EditRuleForZoneRequestBodySetConfigAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: EditRuleForZoneRequestBodySetConfigActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodySetConfigPosition | undefined;
+}
+export type EditRuleForZoneRequestBodySkipAction = "skip";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestBodySkipActionParameters =
+  CreateRuleForAccountRequestBodySkipActionParameters;
+export type EditRuleForZoneRequestBodySkipPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodySkipPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodySkipPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodySkipPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodySkip {
+  action?: EditRuleForZoneRequestBodySkipAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestBodySkipActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodySkipPosition | undefined;
+}
+export type EditRuleForZoneRequestBodyTransformResponseHtmlAction = "transform_response_html";
+/** The parameters configuring the rule's action. */
+export type EditRuleForZoneRequestTransformResponseHtmlActionParameters =
+  CreateRuleForAccountRequestActionParameters;
+export type EditRuleForZoneRequestTransformResponseHtmlPositionBefore =
+  CreateRuleForAccountRequestBodyBlockPositionBefore;
+export type EditRuleForZoneRequestBodyTransformResponseHtmlPositionAfter =
+  CreateRuleForAccountRequestBodyBlockPositionAfter;
+export type EditRuleForZoneRequestBodyTransformResponseHtmlPositionIndex =
+  CreateRuleForAccountRequestBodyBlockPositionIndex;
+export type EditRuleForZoneRequestBodyTransformResponseHtmlPosition =
+  | CreateRuleForAccountRequestBodyBlockPositionBefore
+  | CreateRuleForAccountRequestBodyBlockPositionAfter
+  | CreateRuleForAccountRequestBodyBlockPositionIndex;
+export interface EditRuleForZoneRequestBodyTransformResponseHtml {
+  action?: EditRuleForZoneRequestBodyTransformResponseHtmlAction | (string & {}) | undefined;
+  /** The parameters configuring the rule's action. */
+  actionParameters?: CreateRuleForAccountRequestActionParameters | undefined;
+  /** An informative description of the rule. */
+  description?: string | undefined;
+  /** Whether the rule should be executed. */
+  enabled?: boolean | undefined;
+  /** Configuration for exposed credential checking. */
+  exposedCredentialCheck?: RuleExposedCredentialCheck | undefined;
+  /** The expression defining which traffic will match the rule. */
+  expression?: string | undefined;
+  /** The unique ID of the rule. */
+  id?: string | undefined;
+  /** An object configuring the rule's logging behavior. */
+  logging?: RuleLogging | undefined;
+  /** An object configuring the rule's rate limit behavior. */
+  ratelimit?: RuleRatelimit | undefined;
+  /** The reference of the rule (the rule's ID by default). */
+  ref?: string | undefined;
+  position?: EditRuleForZoneRequestBodyTransformResponseHtmlPosition | undefined;
+}
+export type EditRuleForZoneRequestBody =
+  | EditRuleForZoneRequestBodyBlock
+  | EditRuleForZoneRequestBodyChallenge
+  | EditRuleForZoneRequestBodyCompressResponse
+  | EditRuleForZoneRequestBodyDdosDynamic
+  | EditRuleForZoneRequestBodyExecute
+  | EditRuleForZoneRequestBodyForceConnectionClose
+  | EditRuleForZoneRequestBodyJsChallenge
+  | EditRuleForZoneRequestBodyLog
+  | EditRuleForZoneRequestBodyLogCustomField
+  | EditRuleForZoneRequestBodyManagedChallenge
+  | EditRuleForZoneRequestBodyRedirect
+  | EditRuleForZoneRequestBodyRewrite
+  | EditRuleForZoneRequestBodyRoute
+  | EditRuleForZoneRequestBodyScore
+  | EditRuleForZoneRequestBodyServeError
+  | EditRuleForZoneRequestBodySetCacheControl
+  | EditRuleForZoneRequestBodySetCacheSettings
+  | EditRuleForZoneRequestBodySetCacheTags
+  | EditRuleForZoneRequestBodySetConfig
+  | EditRuleForZoneRequestBodySkip
+  | EditRuleForZoneRequestBodyTransformResponseHtml;
+export interface EditRuleForZoneRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+  /** The unique ID of the ruleset. */
+  rulesetId: string;
+  /** The unique ID of the rule. */
+  ruleId: string;
+  /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
+  dryRun?: boolean | undefined;
+  body: EditRuleForZoneRequestBody;
+}
+export type EditRuleForZoneResponseResult = CreateRuleForAccountResponseResult;
+export type EditRuleForZoneResponse = CreateRuleForAccountResponseResult | null;
 /** The phase of the ruleset. */
-export type GetPhasForAccountRequestRulesetPhase =
+export type GetEntrypointForAccountRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -3543,13 +6115,13 @@ export type GetPhasForAccountRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface GetPhasForAccountRequest {
+export interface GetEntrypointForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: GetPhasForAccountRequestRulesetPhase | (string & {});
+  rulesetPhase: GetEntrypointForAccountRequestRulesetPhase | (string & {});
 }
-export interface GetPhasForAccountResponse {
+export interface GetEntrypointForAccountResponse {
   /** An informative description of the ruleset. */
   description?: string | null | undefined;
   /** The unique ID of the ruleset. */
@@ -3560,12 +6132,15 @@ export interface GetPhasForAccountResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 /** The phase of the ruleset. */
-export type GetPhasForZoneRequestRulesetPhase =
+export type GetEntrypointForZoneRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -3591,13 +6166,13 @@ export type GetPhasForZoneRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface GetPhasForZoneRequest {
+export interface GetEntrypointForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: GetPhasForZoneRequestRulesetPhase | (string & {});
+  rulesetPhase: GetEntrypointForZoneRequestRulesetPhase | (string & {});
 }
-export interface GetPhasForZoneResponse {
+export interface GetEntrypointForZoneResponse {
   /** An informative description of the ruleset. */
   description?: string | null | undefined;
   /** The unique ID of the ruleset. */
@@ -3608,12 +6183,15 @@ export interface GetPhasForZoneResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 /** The phase of the ruleset. */
-export type GetPhasVersionForAccountRequestRulesetPhase =
+export type GetEntrypointVersionForAccountRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -3639,15 +6217,15 @@ export type GetPhasVersionForAccountRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface GetPhasVersionForAccountRequest {
+export interface GetEntrypointVersionForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: GetPhasVersionForAccountRequestRulesetPhase | (string & {});
+  rulesetPhase: GetEntrypointVersionForAccountRequestRulesetPhase | (string & {});
   /** The version of the ruleset. */
   rulesetVersion: string;
 }
-export interface GetPhasVersionForAccountResponse {
+export interface GetEntrypointVersionForAccountResponse {
   /** An informative description of the ruleset. */
   description?: string | null | undefined;
   /** The unique ID of the ruleset. */
@@ -3658,12 +6236,15 @@ export interface GetPhasVersionForAccountResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 /** The phase of the ruleset. */
-export type GetPhasVersionForZoneRequestRulesetPhase =
+export type GetEntrypointVersionForZoneRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -3689,15 +6270,15 @@ export type GetPhasVersionForZoneRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface GetPhasVersionForZoneRequest {
+export interface GetEntrypointVersionForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: GetPhasVersionForZoneRequestRulesetPhase | (string & {});
+  rulesetPhase: GetEntrypointVersionForZoneRequestRulesetPhase | (string & {});
   /** The version of the ruleset. */
   rulesetVersion: string;
 }
-export interface GetPhasVersionForZoneResponse {
+export interface GetEntrypointVersionForZoneResponse {
   /** An informative description of the ruleset. */
   description?: string | null | undefined;
   /** The unique ID of the ruleset. */
@@ -3708,9 +6289,12 @@ export interface GetPhasVersionForZoneResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 export interface GetRulesetForAccountRequest {
   /** The unique ID of the account. */
@@ -3729,9 +6313,12 @@ export interface GetRulesetForAccountResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 export interface GetRulesetForZoneRequest {
   /** The unique ID of the zone. */
@@ -3750,59 +6337,12 @@ export interface GetRulesetForZoneResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
-}
-export interface GetRulesetVersionByTagRequest {
-  /** The unique ID of the account. */
-  accountId: string;
-  /** The unique ID of the ruleset. */
-  rulesetId: string;
-  /** The version of the ruleset. */
-  rulesetVersion: string;
-  /** The category of a rule. */
-  ruleTag: string;
-}
-export interface GetRulesetVersionByTagResponse {
-  /** An informative description of the ruleset. */
-  description?: string | null | undefined;
-  /** The unique ID of the ruleset. */
-  id: string;
-  /** The timestamp of when the ruleset was last modified. */
-  lastUpdated: string;
-  /** The human-readable name of the ruleset. */
-  name: string;
-  /** The version of the ruleset. */
-  version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
-}
-export interface GetRulesetVersionByTagForZoneRequest {
-  /** The unique ID of the zone. */
-  zoneId: string;
-  /** The unique ID of the ruleset. */
-  rulesetId: string;
-  /** The version of the ruleset. */
-  rulesetVersion: string;
-  /** The category of a rule. */
-  ruleTag: string;
-}
-export interface GetRulesetVersionByTagForZoneResponse {
-  /** An informative description of the ruleset. */
-  description?: string | null | undefined;
-  /** The unique ID of the ruleset. */
-  id: string;
-  /** The timestamp of when the ruleset was last modified. */
-  lastUpdated: string;
-  /** The human-readable name of the ruleset. */
-  name: string;
-  /** The version of the ruleset. */
-  version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 export interface GetVersionForAccountRequest {
   /** The unique ID of the account. */
@@ -3823,9 +6363,12 @@ export interface GetVersionForAccountResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 export interface GetVersionForZoneRequest {
   /** The unique ID of the zone. */
@@ -3846,12 +6389,15 @@ export interface GetVersionForZoneResponse {
   name: string;
   /** The version of the ruleset. */
   version: string;
-  kind: RulesetsRulesetKind;
-  phase: RulesetsRulesetPhase;
-  rules: RulesetsResponseRules;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
 }
 /** The phase of the ruleset. */
-export type ListPhasVersionsForAccountRequestRulesetPhase =
+export type ListEntrypointVersionsForAccountRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -3877,11 +6423,11 @@ export type ListPhasVersionsForAccountRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface ListPhasVersionsForAccountRequest {
+export interface ListEntrypointVersionsForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: ListPhasVersionsForAccountRequestRulesetPhase | (string & {});
+  rulesetPhase: ListEntrypointVersionsForAccountRequestRulesetPhase | (string & {});
 }
 export type RulesetKind = "managed" | "custom" | "root" | "zone";
 export type RulesetPhase =
@@ -3927,13 +6473,13 @@ export interface RulesetSummary {
   description?: string | null | undefined;
 }
 export type RulesetSummaryList = Array<RulesetSummary>;
-export interface ListPhasVersionsForAccountResponse {
+export interface ListEntrypointVersionsForAccountResponse {
   result: RulesetSummaryList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** The phase of the ruleset. */
-export type ListPhasVersionsForZoneRequestRulesetPhase =
+export type ListEntrypointVersionsForZoneRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -3959,13 +6505,13 @@ export type ListPhasVersionsForZoneRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface ListPhasVersionsForZoneRequest {
+export interface ListEntrypointVersionsForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: ListPhasVersionsForZoneRequestRulesetPhase | (string & {});
+  rulesetPhase: ListEntrypointVersionsForZoneRequestRulesetPhase | (string & {});
 }
-export interface ListPhasVersionsForZoneResponse {
+export interface ListEntrypointVersionsForZoneResponse {
   result: RulesetSummaryList;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
@@ -3996,6 +6542,62 @@ export interface ListRulesetsForZoneResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export interface ListVersionRulesByTagForAccountRequest {
+  /** The unique ID of the account. */
+  accountId: string;
+  /** The unique ID of the ruleset. */
+  rulesetId: string;
+  /** The version of the ruleset. */
+  rulesetVersion: string;
+  /** The category of a rule. */
+  ruleTag: string;
+}
+export interface ListVersionRulesByTagForAccountResponse {
+  /** An informative description of the ruleset. */
+  description?: string | null | undefined;
+  /** The unique ID of the ruleset. */
+  id: string;
+  /** The timestamp of when the ruleset was last modified. */
+  lastUpdated: string;
+  /** The human-readable name of the ruleset. */
+  name: string;
+  /** The version of the ruleset. */
+  version: string;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
+}
+export interface ListVersionRulesByTagForZoneRequest {
+  /** The unique ID of the zone. */
+  zoneId: string;
+  /** The unique ID of the ruleset. */
+  rulesetId: string;
+  /** The version of the ruleset. */
+  rulesetVersion: string;
+  /** The category of a rule. */
+  ruleTag: string;
+}
+export interface ListVersionRulesByTagForZoneResponse {
+  /** An informative description of the ruleset. */
+  description?: string | null | undefined;
+  /** The unique ID of the ruleset. */
+  id: string;
+  /** The timestamp of when the ruleset was last modified. */
+  lastUpdated: string;
+  /** The human-readable name of the ruleset. */
+  name: string;
+  /** The version of the ruleset. */
+  version: string;
+  /** The kind of the ruleset. */
+  kind: RulesetKind2;
+  /** The phase of the ruleset. */
+  phase: RulesetPhase2;
+  /** The list of rules in the ruleset. */
+  rules: ResponseRules;
+}
 export interface ListVersionsForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
@@ -4018,1584 +6620,8 @@ export interface ListVersionsForZoneResponse {
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-export type PatchRuleForAccountRequestBodyCase0ActionParametersResponseHeadersList = Array<unknown>;
-/** The response to show when the block is applied. */
-export interface PatchRuleForAccountRequestBodyCase0ActionParametersResponse {
-  /** The content to return. */
-  content: string;
-  /** The type of the content to return. */
-  contentType: string;
-  /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-  headers?: PatchRuleForAccountRequestBodyCase0ActionParametersResponseHeadersList | undefined;
-  /** The status code to return. */
-  statusCode: number;
-}
-/** The parameters configuring the rule's action. */
-export interface PatchRuleForAccountRequestBodyCase0ActionParameters {
-  /** The response to show when the block is applied. */
-  response?: PatchRuleForAccountRequestBodyCase0ActionParametersResponse | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase0PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase0PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase0PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase0Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase0 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: PatchRuleForAccountRequestBodyCase0ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase0Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase1PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase1PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase1PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase1Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase1 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase1Position | undefined;
-}
-/** Name of the compression algorithm to enable. */
-export type PatchRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItemName =
-  | "none"
-  | "auto"
-  | "default"
-  | "gzip"
-  | "brotli"
-  | "zstd";
-/** Compression algorithm to enable. */
-export interface PatchRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItem {
-  /** Name of the compression algorithm to enable. */
-  name?:
-    | PatchRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItemName
-    | (string & {})
-    | undefined;
-}
-/** Custom order for compression algorithms. */
-export type PatchRuleForAccountRequestBodyCase2ActionParametersAlgorithmsList =
-  Array<PatchRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItem>;
-/** The parameters configuring the rule's action. */
-export interface PatchRuleForAccountRequestBodyCase2ActionParameters {
-  /** Custom order for compression algorithms. */
-  algorithms: PatchRuleForAccountRequestBodyCase2ActionParametersAlgorithmsList;
-}
-export type PatchRuleForAccountRequestBodyCase2PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase2PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase2PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase2Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase2 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: PatchRuleForAccountRequestBodyCase2ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase2Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase3PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase3PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase3PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase3Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase3 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase3Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase4ActionParameters =
-  CreateRuleForAccountRequestBodyCase4ActionParameters;
-export type PatchRuleForAccountRequestBodyCase4PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase4PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase4PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase4Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase4 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase4ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase4Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase5PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase5PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase5PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase5Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase5 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase5Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase6PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase6PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase6PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase6Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase6 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase6Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase7PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase7PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase7PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase7Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase7 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase7Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase8ActionParameters =
-  CreateRuleForAccountRequestBodyCase8ActionParameters;
-export type PatchRuleForAccountRequestBodyCase8PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase8PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase8PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase8Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase8 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase8ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase8Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase9PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase9PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase9PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase9Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase9 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase9Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase10ActionParameters =
-  CreateRuleForAccountRequestBodyCase10ActionParameters;
-export type PatchRuleForAccountRequestBodyCase10PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase10PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase10PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase10Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase10 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase10ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase10Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase11ActionParameters =
-  CreateRuleForAccountRequestBodyCase11ActionParameters;
-export type PatchRuleForAccountRequestBodyCase11PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase11PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase11PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase11Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase11 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase11ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase11Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase12ActionParameters =
-  CreateRuleForAccountRequestBodyCase12ActionParameters;
-export type PatchRuleForAccountRequestBodyCase12PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase12PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase12PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase12Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase12 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase12ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase12Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase13ActionParameters =
-  CreateRuleForAccountRequestBodyCase13ActionParameters;
-export type PatchRuleForAccountRequestBodyCase13PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase13PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase13PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase13Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase13 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase13ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase13Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase14PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase14PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase14PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase14Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase14 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase14Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase15ActionParameters =
-  CreateRuleForAccountRequestBodyCase15ActionParameters;
-export type PatchRuleForAccountRequestBodyCase15PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase15PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase15PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase15Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase15 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase15ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase15Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase16ActionParameters =
-  CreateRuleForAccountRequestBodyCase16ActionParameters;
-export type PatchRuleForAccountRequestBodyCase16PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase16PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase16PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase16Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase16 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase16ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase16Position | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase17PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase17PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase17PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase17Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase17 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase17Position | undefined;
-}
-/** The Polish level to configure. */
-export type PatchRuleForAccountRequestBodyCase18ActionParametersPolish =
-  | "off"
-  | "lossless"
-  | "lossy"
-  | "webp";
-/** The request body buffering mode. */
-export type PatchRuleForAccountRequestBodyCase18ActionParametersRequestBodyBuffering =
-  | "none"
-  | "standard"
-  | "full";
-/** The response body buffering mode. */
-export type PatchRuleForAccountRequestBodyCase18ActionParametersResponseBodyBuffering =
-  | "none"
-  | "standard";
-/** The Security Level to configure. */
-export type PatchRuleForAccountRequestBodyCase18ActionParametersSecurityLevel =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-/** The SSL level to configure. */
-export type PatchRuleForAccountRequestBodyCase18ActionParametersSsl =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-export type PatchRuleForAccountRequestBodyCase18ActionParametersWebmcpPacksList = Array<string>;
-/** The parameters configuring the rule's action. */
-export interface PatchRuleForAccountRequestBodyCase18ActionParameters {
-  /** Whether to enable Automatic HTTPS Rewrites. */
-  automaticHttpsRewrites?: boolean | undefined;
-  autominify?: RulesetsSetConfigAutominify | undefined;
-  /** Whether to enable Browser Integrity Check (BIC). */
-  bic?: boolean | undefined;
-  /** Whether to enable content conversion (e.g., HTML to Markdown). */
-  contentConverter?: boolean | undefined;
-  /** Whether to disable Cloudflare Apps. */
-  disableApps?: boolean | undefined;
-  /** Whether to disable Google tag gateway for advertisers. */
-  disableGoogleTagGateway?: boolean | undefined;
-  /** Whether to disable Pay Per Crawl. */
-  disablePayPerCrawl?: boolean | undefined;
-  /** Whether to disable Real User Monitoring (RUM). */
-  disableRum?: boolean | undefined;
-  /** Whether to disable Zaraz. */
-  disableZaraz?: boolean | undefined;
-  /** Whether to enable Email Obfuscation. */
-  emailObfuscation?: boolean | undefined;
-  /** Whether to enable Cloudflare Fonts. */
-  fonts?: boolean | undefined;
-  /** Whether to enable Hotlink Protection. */
-  hotlinkProtection?: boolean | undefined;
-  /** Whether to enable Mirage. */
-  mirage?: boolean | undefined;
-  /** Whether to enable Opportunistic Encryption. */
-  opportunisticEncryption?: boolean | undefined;
-  /** The Polish level to configure. */
-  polish?: PatchRuleForAccountRequestBodyCase18ActionParametersPolish | (string & {}) | undefined;
-  /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
-  redirectsForAiTraining?: boolean | undefined;
-  /** The request body buffering mode. */
-  requestBodyBuffering?:
-    | PatchRuleForAccountRequestBodyCase18ActionParametersRequestBodyBuffering
-    | (string & {})
-    | undefined;
-  /** The response body buffering mode. */
-  responseBodyBuffering?:
-    | PatchRuleForAccountRequestBodyCase18ActionParametersResponseBodyBuffering
-    | (string & {})
-    | undefined;
-  /** Whether to enable Rocket Loader. */
-  rocketLoader?: boolean | undefined;
-  /** The Security Level to configure. */
-  securityLevel?:
-    | PatchRuleForAccountRequestBodyCase18ActionParametersSecurityLevel
-    | (string & {})
-    | undefined;
-  /** Whether to enable Server-Side Excludes. */
-  serverSideExcludes?: boolean | undefined;
-  /** The SSL level to configure. */
-  ssl?: PatchRuleForAccountRequestBodyCase18ActionParametersSsl | (string & {}) | undefined;
-  /** Whether to enable Signed Exchanges (SXG). */
-  sxg?: boolean | undefined;
-  /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
-  webmcpEnabled?: boolean | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-  webmcpPacks?: PatchRuleForAccountRequestBodyCase18ActionParametersWebmcpPacksList | undefined;
-}
-export type PatchRuleForAccountRequestBodyCase18PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase18PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase18PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase18Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase18 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: PatchRuleForAccountRequestBodyCase18ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase18Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase19ActionParameters =
-  CreateRuleForAccountRequestBodyCase19ActionParameters;
-export type PatchRuleForAccountRequestBodyCase19PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase19PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase19PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase19Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase19 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase19ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase19Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForAccountRequestBodyCase20ActionParameters =
-  CreateRuleForAccountRequestBodyCase20ActionParameters;
-export type PatchRuleForAccountRequestBodyCase20PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForAccountRequestBodyCase20PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForAccountRequestBodyCase20PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForAccountRequestBodyCase20Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForAccountRequestBodyCase20 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase20ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForAccountRequestBodyCase20Position | undefined;
-}
-export type PatchRuleForAccountRequestBody =
-  | PatchRuleForAccountRequestBodyCase0
-  | PatchRuleForAccountRequestBodyCase1
-  | PatchRuleForAccountRequestBodyCase2
-  | PatchRuleForAccountRequestBodyCase3
-  | PatchRuleForAccountRequestBodyCase4
-  | PatchRuleForAccountRequestBodyCase5
-  | PatchRuleForAccountRequestBodyCase6
-  | PatchRuleForAccountRequestBodyCase7
-  | PatchRuleForAccountRequestBodyCase8
-  | PatchRuleForAccountRequestBodyCase9
-  | PatchRuleForAccountRequestBodyCase10
-  | PatchRuleForAccountRequestBodyCase11
-  | PatchRuleForAccountRequestBodyCase12
-  | PatchRuleForAccountRequestBodyCase13
-  | PatchRuleForAccountRequestBodyCase14
-  | PatchRuleForAccountRequestBodyCase15
-  | PatchRuleForAccountRequestBodyCase16
-  | PatchRuleForAccountRequestBodyCase17
-  | PatchRuleForAccountRequestBodyCase18
-  | PatchRuleForAccountRequestBodyCase19
-  | PatchRuleForAccountRequestBodyCase20;
-export interface PatchRuleForAccountRequest {
-  /** The unique ID of the account. */
-  accountId: string;
-  /** The unique ID of the ruleset. */
-  rulesetId: string;
-  /** The unique ID of the rule. */
-  ruleId: string;
-  /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
-  dryRun?: boolean | undefined;
-  body: PatchRuleForAccountRequestBody;
-}
-export type PatchRuleForAccountResponseBody = CreateRuleForAccountResponseBody;
-export type PatchRuleForAccountResponse = CreateRuleForAccountResponseBody | null;
-/** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-export type PatchRuleForZoneRequestBodyCase0ActionParametersResponseHeadersList = Array<unknown>;
-/** The response to show when the block is applied. */
-export interface PatchRuleForZoneRequestBodyCase0ActionParametersResponse {
-  /** The content to return. */
-  content: string;
-  /** The type of the content to return. */
-  contentType: string;
-  /** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. */
-  headers?: PatchRuleForZoneRequestBodyCase0ActionParametersResponseHeadersList | undefined;
-  /** The status code to return. */
-  statusCode: number;
-}
-/** The parameters configuring the rule's action. */
-export interface PatchRuleForZoneRequestBodyCase0ActionParameters {
-  /** The response to show when the block is applied. */
-  response?: PatchRuleForZoneRequestBodyCase0ActionParametersResponse | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase0PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase0PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase0PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase0Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase0 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: PatchRuleForZoneRequestBodyCase0ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase0Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase1PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase1PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase1PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase1Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase1 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase1Position | undefined;
-}
-/** Name of the compression algorithm to enable. */
-export type PatchRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItemName =
-  | "none"
-  | "auto"
-  | "default"
-  | "gzip"
-  | "brotli"
-  | "zstd";
-/** Compression algorithm to enable. */
-export interface PatchRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItem {
-  /** Name of the compression algorithm to enable. */
-  name?:
-    | PatchRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItemName
-    | (string & {})
-    | undefined;
-}
-/** Custom order for compression algorithms. */
-export type PatchRuleForZoneRequestBodyCase2ActionParametersAlgorithmsList =
-  Array<PatchRuleForZoneRequestBodyCase2ActionParametersAlgorithmsItem>;
-/** The parameters configuring the rule's action. */
-export interface PatchRuleForZoneRequestBodyCase2ActionParameters {
-  /** Custom order for compression algorithms. */
-  algorithms: PatchRuleForZoneRequestBodyCase2ActionParametersAlgorithmsList;
-}
-export type PatchRuleForZoneRequestBodyCase2PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase2PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase2PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase2Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase2 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: PatchRuleForZoneRequestBodyCase2ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase2Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase3PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase3PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase3PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase3Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase3 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase3Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase4ActionParameters =
-  CreateRuleForAccountRequestBodyCase4ActionParameters;
-export type PatchRuleForZoneRequestBodyCase4PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase4PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase4PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase4Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase4 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase4ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase4Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase5PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase5PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase5PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase5Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase5 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase5Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase6PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase6PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase6PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase6Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase6 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase6Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase7PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase7PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase7PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase7Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase7 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase7Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase8ActionParameters =
-  CreateRuleForAccountRequestBodyCase8ActionParameters;
-export type PatchRuleForZoneRequestBodyCase8PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase8PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase8PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase8Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase8 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase8ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase8Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase9PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase9PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase9PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase9Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase9 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase9Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase10ActionParameters =
-  CreateRuleForAccountRequestBodyCase10ActionParameters;
-export type PatchRuleForZoneRequestBodyCase10PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase10PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase10PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase10Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase10 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase10ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase10Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase11ActionParameters =
-  CreateRuleForAccountRequestBodyCase11ActionParameters;
-export type PatchRuleForZoneRequestBodyCase11PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase11PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase11PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase11Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase11 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase11ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase11Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase12ActionParameters =
-  CreateRuleForAccountRequestBodyCase12ActionParameters;
-export type PatchRuleForZoneRequestBodyCase12PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase12PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase12PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase12Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase12 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase12ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase12Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase13ActionParameters =
-  CreateRuleForAccountRequestBodyCase13ActionParameters;
-export type PatchRuleForZoneRequestBodyCase13PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase13PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase13PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase13Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase13 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase13ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase13Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase14PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase14PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase14PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase14Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase14 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase14Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase15ActionParameters =
-  CreateRuleForAccountRequestBodyCase15ActionParameters;
-export type PatchRuleForZoneRequestBodyCase15PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase15PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase15PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase15Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase15 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase15ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase15Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase16ActionParameters =
-  CreateRuleForAccountRequestBodyCase16ActionParameters;
-export type PatchRuleForZoneRequestBodyCase16PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase16PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase16PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase16Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase16 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase16ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase16Position | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase17PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase17PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase17PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase17Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase17 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: unknown | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase17Position | undefined;
-}
-/** The Polish level to configure. */
-export type PatchRuleForZoneRequestBodyCase18ActionParametersPolish =
-  | "off"
-  | "lossless"
-  | "lossy"
-  | "webp";
-/** The request body buffering mode. */
-export type PatchRuleForZoneRequestBodyCase18ActionParametersRequestBodyBuffering =
-  | "none"
-  | "standard"
-  | "full";
-/** The response body buffering mode. */
-export type PatchRuleForZoneRequestBodyCase18ActionParametersResponseBodyBuffering =
-  | "none"
-  | "standard";
-/** The Security Level to configure. */
-export type PatchRuleForZoneRequestBodyCase18ActionParametersSecurityLevel =
-  | "off"
-  | "essentially_off"
-  | "low"
-  | "medium"
-  | "high"
-  | "under_attack";
-/** The SSL level to configure. */
-export type PatchRuleForZoneRequestBodyCase18ActionParametersSsl =
-  | "off"
-  | "flexible"
-  | "full"
-  | "strict"
-  | "origin_pull";
-/** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-export type PatchRuleForZoneRequestBodyCase18ActionParametersWebmcpPacksList = Array<string>;
-/** The parameters configuring the rule's action. */
-export interface PatchRuleForZoneRequestBodyCase18ActionParameters {
-  /** Whether to enable Automatic HTTPS Rewrites. */
-  automaticHttpsRewrites?: boolean | undefined;
-  autominify?: RulesetsSetConfigAutominify | undefined;
-  /** Whether to enable Browser Integrity Check (BIC). */
-  bic?: boolean | undefined;
-  /** Whether to enable content conversion (e.g., HTML to Markdown). */
-  contentConverter?: boolean | undefined;
-  /** Whether to disable Cloudflare Apps. */
-  disableApps?: boolean | undefined;
-  /** Whether to disable Google tag gateway for advertisers. */
-  disableGoogleTagGateway?: boolean | undefined;
-  /** Whether to disable Pay Per Crawl. */
-  disablePayPerCrawl?: boolean | undefined;
-  /** Whether to disable Real User Monitoring (RUM). */
-  disableRum?: boolean | undefined;
-  /** Whether to disable Zaraz. */
-  disableZaraz?: boolean | undefined;
-  /** Whether to enable Email Obfuscation. */
-  emailObfuscation?: boolean | undefined;
-  /** Whether to enable Cloudflare Fonts. */
-  fonts?: boolean | undefined;
-  /** Whether to enable Hotlink Protection. */
-  hotlinkProtection?: boolean | undefined;
-  /** Whether to enable Mirage. */
-  mirage?: boolean | undefined;
-  /** Whether to enable Opportunistic Encryption. */
-  opportunisticEncryption?: boolean | undefined;
-  /** The Polish level to configure. */
-  polish?: PatchRuleForZoneRequestBodyCase18ActionParametersPolish | (string & {}) | undefined;
-  /** Whether to redirect verified AI training crawlers to canonical URLs found in the HTML response. */
-  redirectsForAiTraining?: boolean | undefined;
-  /** The request body buffering mode. */
-  requestBodyBuffering?:
-    | PatchRuleForZoneRequestBodyCase18ActionParametersRequestBodyBuffering
-    | (string & {})
-    | undefined;
-  /** The response body buffering mode. */
-  responseBodyBuffering?:
-    | PatchRuleForZoneRequestBodyCase18ActionParametersResponseBodyBuffering
-    | (string & {})
-    | undefined;
-  /** Whether to enable Rocket Loader. */
-  rocketLoader?: boolean | undefined;
-  /** The Security Level to configure. */
-  securityLevel?:
-    | PatchRuleForZoneRequestBodyCase18ActionParametersSecurityLevel
-    | (string & {})
-    | undefined;
-  /** Whether to enable Server-Side Excludes. */
-  serverSideExcludes?: boolean | undefined;
-  /** The SSL level to configure. */
-  ssl?: PatchRuleForZoneRequestBodyCase18ActionParametersSsl | (string & {}) | undefined;
-  /** Whether to enable Signed Exchanges (SXG). */
-  sxg?: boolean | undefined;
-  /** Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents. */
-  webmcpEnabled?: boolean | undefined;
-  /** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself. */
-  webmcpPacks?: PatchRuleForZoneRequestBodyCase18ActionParametersWebmcpPacksList | undefined;
-}
-export type PatchRuleForZoneRequestBodyCase18PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase18PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase18PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase18Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase18 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: PatchRuleForZoneRequestBodyCase18ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase18Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase19ActionParameters =
-  CreateRuleForAccountRequestBodyCase19ActionParameters;
-export type PatchRuleForZoneRequestBodyCase19PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase19PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase19PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase19Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase19 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase19ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase19Position | undefined;
-}
-/** The parameters configuring the rule's action. */
-export type PatchRuleForZoneRequestBodyCase20ActionParameters =
-  CreateRuleForAccountRequestBodyCase20ActionParameters;
-export type PatchRuleForZoneRequestBodyCase20PositionCase0 =
-  CreateRuleForAccountRequestBodyCase0PositionCase0;
-export type PatchRuleForZoneRequestBodyCase20PositionCase1 =
-  CreateRuleForAccountRequestBodyCase0PositionCase1;
-export type PatchRuleForZoneRequestBodyCase20PositionCase2 =
-  CreateRuleForAccountRequestBodyCase0PositionCase2;
-export type PatchRuleForZoneRequestBodyCase20Position =
-  | CreateRuleForAccountRequestBodyCase0PositionCase0
-  | CreateRuleForAccountRequestBodyCase0PositionCase1
-  | CreateRuleForAccountRequestBodyCase0PositionCase2;
-export interface PatchRuleForZoneRequestBodyCase20 {
-  action?: string | undefined;
-  /** The parameters configuring the rule's action. */
-  actionParameters?: CreateRuleForAccountRequestBodyCase20ActionParameters | undefined;
-  /** An informative description of the rule. */
-  description?: string | undefined;
-  /** Whether the rule should be executed. */
-  enabled?: boolean | undefined;
-  exposedCredentialCheck?: RulesetsRuleExposedCredentialCheck | undefined;
-  /** The expression defining which traffic will match the rule. */
-  expression?: string | undefined;
-  id?: string | undefined;
-  logging?: RulesetsRuleLogging | undefined;
-  ratelimit?: RulesetsRuleRatelimit | undefined;
-  /** The reference of the rule (the rule's ID by default). */
-  ref?: string | undefined;
-  position?: PatchRuleForZoneRequestBodyCase20Position | undefined;
-}
-export type PatchRuleForZoneRequestBody =
-  | PatchRuleForZoneRequestBodyCase0
-  | PatchRuleForZoneRequestBodyCase1
-  | PatchRuleForZoneRequestBodyCase2
-  | PatchRuleForZoneRequestBodyCase3
-  | PatchRuleForZoneRequestBodyCase4
-  | PatchRuleForZoneRequestBodyCase5
-  | PatchRuleForZoneRequestBodyCase6
-  | PatchRuleForZoneRequestBodyCase7
-  | PatchRuleForZoneRequestBodyCase8
-  | PatchRuleForZoneRequestBodyCase9
-  | PatchRuleForZoneRequestBodyCase10
-  | PatchRuleForZoneRequestBodyCase11
-  | PatchRuleForZoneRequestBodyCase12
-  | PatchRuleForZoneRequestBodyCase13
-  | PatchRuleForZoneRequestBodyCase14
-  | PatchRuleForZoneRequestBodyCase15
-  | PatchRuleForZoneRequestBodyCase16
-  | PatchRuleForZoneRequestBodyCase17
-  | PatchRuleForZoneRequestBodyCase18
-  | PatchRuleForZoneRequestBodyCase19
-  | PatchRuleForZoneRequestBodyCase20;
-export interface PatchRuleForZoneRequest {
-  /** The unique ID of the zone. */
-  zoneId: string;
-  /** The unique ID of the ruleset. */
-  rulesetId: string;
-  /** The unique ID of the rule. */
-  ruleId: string;
-  /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
-  dryRun?: boolean | undefined;
-  body: PatchRuleForZoneRequestBody;
-}
-export type PatchRuleForZoneResponseBody = CreateRuleForAccountResponseBody;
-export type PatchRuleForZoneResponse = CreateRuleForAccountResponseBody | null;
 /** The phase of the ruleset. */
-export type PutPhasForAccountRequestRulesetPhase =
+export type UpdateEntrypointForAccountRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -5621,23 +6647,24 @@ export type PutPhasForAccountRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface PutPhasForAccountRequest {
+export interface UpdateEntrypointForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: PutPhasForAccountRequestRulesetPhase | (string & {});
+  rulesetPhase: UpdateEntrypointForAccountRequestRulesetPhase | (string & {});
   /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
   dryRun?: boolean | undefined;
   /** An informative description of the ruleset. */
   description?: string | undefined;
   /** The human-readable name of the ruleset. */
   name?: string | undefined;
-  rules?: RulesetsRequestRulesInput | undefined;
+  /** The list of rules in the ruleset. */
+  rules?: RequestRulesInput | undefined;
 }
-export type PutPhasForAccountResponseBody = CreateRuleForAccountResponseBody;
-export type PutPhasForAccountResponse = CreateRuleForAccountResponseBody | null;
+export type UpdateEntrypointForAccountResponseResult = CreateRuleForAccountResponseResult;
+export type UpdateEntrypointForAccountResponse = CreateRuleForAccountResponseResult | null;
 /** The phase of the ruleset. */
-export type PutPhasForZoneRequestRulesetPhase =
+export type UpdateEntrypointForZoneRequestRulesetPhase =
   | "ddos_l4"
   | "ddos_l7"
   | "http_config_settings"
@@ -5663,21 +6690,22 @@ export type PutPhasForZoneRequestRulesetPhase =
   | "magic_transit_ids_managed"
   | "magic_transit_managed"
   | "magic_transit_ratelimit";
-export interface PutPhasForZoneRequest {
+export interface UpdateEntrypointForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
   /** The phase of the ruleset. */
-  rulesetPhase: PutPhasForZoneRequestRulesetPhase | (string & {});
+  rulesetPhase: UpdateEntrypointForZoneRequestRulesetPhase | (string & {});
   /** Validates the request without persisting changes when set to `true`. Responses that normally return 200 return `result: null`; endpoints that normally return 204 continue to return 204. */
   dryRun?: boolean | undefined;
   /** An informative description of the ruleset. */
   description?: string | undefined;
   /** The human-readable name of the ruleset. */
   name?: string | undefined;
-  rules?: RulesetsRequestRulesInput | undefined;
+  /** The list of rules in the ruleset. */
+  rules?: RequestRulesInput | undefined;
 }
-export type PutPhasForZoneResponseBody = CreateRuleForAccountResponseBody;
-export type PutPhasForZoneResponse = CreateRuleForAccountResponseBody | null;
+export type UpdateEntrypointForZoneResponseResult = CreateRuleForAccountResponseResult;
+export type UpdateEntrypointForZoneResponse = CreateRuleForAccountResponseResult | null;
 export interface UpdateRulesetForAccountRequest {
   /** The unique ID of the account. */
   accountId: string;
@@ -5689,12 +6717,15 @@ export interface UpdateRulesetForAccountRequest {
   description?: string | undefined;
   /** The human-readable name of the ruleset. */
   name?: string | undefined;
-  kind?: RulesetsRulesetKind | (string & {}) | undefined;
-  phase?: RulesetsRulesetPhase | (string & {}) | undefined;
-  rules?: RulesetsRequestRulesInput | undefined;
+  /** The kind of the ruleset. */
+  kind?: RulesetKind2 | (string & {}) | undefined;
+  /** The phase of the ruleset. */
+  phase?: RulesetPhase2 | (string & {}) | undefined;
+  /** The list of rules in the ruleset. */
+  rules?: RequestRulesInput | undefined;
 }
-export type UpdateRulesetForAccountResponseBody = CreateRuleForAccountResponseBody;
-export type UpdateRulesetForAccountResponse = CreateRuleForAccountResponseBody | null;
+export type UpdateRulesetForAccountResponseResult = CreateRuleForAccountResponseResult;
+export type UpdateRulesetForAccountResponse = CreateRuleForAccountResponseResult | null;
 export interface UpdateRulesetForZoneRequest {
   /** The unique ID of the zone. */
   zoneId: string;
@@ -5706,13 +6737,19 @@ export interface UpdateRulesetForZoneRequest {
   description?: string | undefined;
   /** The human-readable name of the ruleset. */
   name?: string | undefined;
-  kind?: RulesetsRulesetKind | (string & {}) | undefined;
-  phase?: RulesetsRulesetPhase | (string & {}) | undefined;
-  rules?: RulesetsRequestRulesInput | undefined;
+  /** The kind of the ruleset. */
+  kind?: RulesetKind2 | (string & {}) | undefined;
+  /** The phase of the ruleset. */
+  phase?: RulesetPhase2 | (string & {}) | undefined;
+  /** The list of rules in the ruleset. */
+  rules?: RequestRulesInput | undefined;
 }
-export type UpdateRulesetForZoneResponseBody = CreateRuleForAccountResponseBody;
-export type UpdateRulesetForZoneResponse = CreateRuleForAccountResponseBody | null;
-export type CreateRuleForAccountError = CloudflareOpError;
+export type UpdateRulesetForZoneResponseResult = CreateRuleForAccountResponseResult;
+export type UpdateRulesetForZoneResponse = CreateRuleForAccountResponseResult | null;
+export type CreateRuleForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
 /** Create an account ruleset rule Adds a new rule to an account ruleset. The rule will be added to the end of the existing list of rules in the ruleset by default. */
 export const createRuleForAccount: API.OperationMethod<
   CreateRuleForAccountRequest,
@@ -5720,9 +6757,9 @@ export const createRuleForAccount: API.OperationMethod<
   CreateRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<CreateRuleForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRuleForAccountResponse>,
-  errors: [],
+  input: __S(992, __c31, 0) as any as S.Schema<CreateRuleForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRuleForAccountResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -5730,7 +6767,10 @@ export const createRuleForAccount: API.OperationMethod<
   span: "CreateRuleForAccount",
 }));
 
-export type CreateRuleForZoneError = CloudflareOpError;
+export type CreateRuleForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
 /** Create a zone ruleset rule Adds a new rule to a zone ruleset. The rule will be added to the end of the existing list of rules in the ruleset by default. */
 export const createRuleForZone: API.OperationMethod<
   CreateRuleForZoneRequest,
@@ -5738,9 +6778,9 @@ export const createRuleForZone: API.OperationMethod<
   CreateRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<CreateRuleForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRuleForZoneResponse>,
-  errors: [],
+  input: __S(1216, __c38, 0) as any as S.Schema<CreateRuleForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRuleForZoneResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -5748,7 +6788,12 @@ export const createRuleForZone: API.OperationMethod<
   span: "CreateRuleForZone",
 }));
 
-export type CreateRulesetForAccountError = PhaseNotEntitled | Forbidden | CloudflareOpError;
+export type CreateRulesetForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | PhaseNotEntitled
+  | Forbidden
+  | CloudflareOpError;
 /** Create an account ruleset Creates a ruleset at the account level. */
 export const createRulesetForAccount: API.OperationMethod<
   CreateRulesetForAccountRequest,
@@ -5756,9 +6801,14 @@ export const createRulesetForAccount: API.OperationMethod<
   CreateRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<CreateRulesetForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRulesetForAccountResponse>,
-  errors: [PhaseNotEntitled, Forbidden],
+  input: __S(1248, __c39, 0) as any as S.Schema<CreateRulesetForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRulesetForAccountResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -5766,7 +6816,12 @@ export const createRulesetForAccount: API.OperationMethod<
   span: "CreateRulesetForAccount",
 }));
 
-export type CreateRulesetForZoneError = PhaseNotEntitled | Forbidden | CloudflareOpError;
+export type CreateRulesetForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | PhaseNotEntitled
+  | Forbidden
+  | CloudflareOpError;
 /** Create a zone ruleset Creates a ruleset at the zone level. */
 export const createRulesetForZone: API.OperationMethod<
   CreateRulesetForZoneRequest,
@@ -5774,9 +6829,14 @@ export const createRulesetForZone: API.OperationMethod<
   CreateRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<CreateRulesetForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<CreateRulesetForZoneResponse>,
-  errors: [PhaseNotEntitled, Forbidden],
+  input: __S(1312, __c41, 0) as any as S.Schema<CreateRulesetForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<CreateRulesetForZoneResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -5792,8 +6852,8 @@ export const deleteRuleForAccount: API.OperationMethod<
   DeleteRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DeleteRuleForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<DeleteRuleForAccountResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteRuleForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<DeleteRuleForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5810,8 +6870,8 @@ export const deleteRuleForZone: API.OperationMethod<
   DeleteRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DeleteRuleForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<DeleteRuleForZoneResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<DeleteRuleForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<DeleteRuleForZoneResponse>,
   errors: [RulesetRuleNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5828,8 +6888,8 @@ export const deleteRulesetForAccount: API.OperationMethod<
   DeleteRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteRulesetForAccountRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteRulesetForAccountResponse>,
+  input: __S(64, __c2, 0) as any as S.Schema<DeleteRulesetForAccountRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteRulesetForAccountResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5846,8 +6906,8 @@ export const deleteRulesetForZone: API.OperationMethod<
   DeleteRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<DeleteRulesetForZoneRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteRulesetForZoneResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteRulesetForZoneRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteRulesetForZoneResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5864,8 +6924,8 @@ export const deleteVersionForAccount: API.OperationMethod<
   DeleteVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<DeleteVersionForAccountRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteVersionForAccountResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<DeleteVersionForAccountRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteVersionForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5882,8 +6942,8 @@ export const deleteVersionForZone: API.OperationMethod<
   DeleteVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<DeleteVersionForZoneRequest>,
-  output: __S(32, __c1, 0) as any as S.Schema<DeleteVersionForZoneResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteVersionForZoneRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteVersionForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5892,76 +6952,118 @@ export const deleteVersionForZone: API.OperationMethod<
   span: "DeleteVersionForZone",
 }));
 
-export type GetPhasForAccountError = RulesetNotFound | Forbidden | CloudflareOpError;
+export type EditRuleForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
+/** Update an account ruleset rule Updates an existing rule in an account ruleset. */
+export const editRuleForAccount: API.OperationMethod<
+  EditRuleForAccountRequest,
+  EditRuleForAccountResponse,
+  EditRuleForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<EditRuleForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<EditRuleForAccountResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditRuleForAccount",
+}));
+
+export type EditRuleForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | CloudflareOpError;
+/** Update a zone ruleset rule Updates an existing rule in a zone ruleset. */
+export const editRuleForZone: API.OperationMethod<
+  EditRuleForZoneRequest,
+  EditRuleForZoneResponse,
+  EditRuleForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(256, __c8, 0) as any as S.Schema<EditRuleForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<EditRuleForZoneResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditRuleForZone",
+}));
+
+export type GetEntrypointForAccountError = RulesetNotFound | Forbidden | CloudflareOpError;
 /** Get an account entry point ruleset Fetches the latest version of the account entry point ruleset for a given phase. */
-export const getPhasForAccount: API.OperationMethod<
-  GetPhasForAccountRequest,
-  GetPhasForAccountResponse,
-  GetPhasForAccountError,
+export const getEntrypointForAccount: API.OperationMethod<
+  GetEntrypointForAccountRequest,
+  GetEntrypointForAccountResponse,
+  GetEntrypointForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetPhasForAccountRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetPhasForAccountResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetEntrypointForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointForAccountResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPhasForAccount",
+  span: "GetEntrypointForAccount",
 }));
 
-export type GetPhasForZoneError = RulesetNotFound | Forbidden | CloudflareOpError;
+export type GetEntrypointForZoneError = RulesetNotFound | Forbidden | CloudflareOpError;
 /** Get a zone entry point ruleset Fetches the latest version of the zone entry point ruleset for a given phase. */
-export const getPhasForZone: API.OperationMethod<
-  GetPhasForZoneRequest,
-  GetPhasForZoneResponse,
-  GetPhasForZoneError,
+export const getEntrypointForZone: API.OperationMethod<
+  GetEntrypointForZoneRequest,
+  GetEntrypointForZoneResponse,
+  GetEntrypointForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetPhasForZoneRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetPhasForZoneResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetEntrypointForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointForZoneResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPhasForZone",
+  span: "GetEntrypointForZone",
 }));
 
-export type GetPhasVersionForAccountError = CloudflareOpError;
+export type GetEntrypointVersionForAccountError = CloudflareOpError;
 /** Get an account entry point ruleset version Fetches a specific version of an account entry point ruleset. */
-export const getPhasVersionForAccount: API.OperationMethod<
-  GetPhasVersionForAccountRequest,
-  GetPhasVersionForAccountResponse,
-  GetPhasVersionForAccountError,
+export const getEntrypointVersionForAccount: API.OperationMethod<
+  GetEntrypointVersionForAccountRequest,
+  GetEntrypointVersionForAccountResponse,
+  GetEntrypointVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetPhasVersionForAccountRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetPhasVersionForAccountResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetEntrypointVersionForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointVersionForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPhasVersionForAccount",
+  span: "GetEntrypointVersionForAccount",
 }));
 
-export type GetPhasVersionForZoneError = CloudflareOpError;
+export type GetEntrypointVersionForZoneError = CloudflareOpError;
 /** Get a zone entry point ruleset version Fetches a specific version of a zone entry point ruleset. */
-export const getPhasVersionForZone: API.OperationMethod<
-  GetPhasVersionForZoneRequest,
-  GetPhasVersionForZoneResponse,
-  GetPhasVersionForZoneError,
+export const getEntrypointVersionForZone: API.OperationMethod<
+  GetEntrypointVersionForZoneRequest,
+  GetEntrypointVersionForZoneResponse,
+  GetEntrypointVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetPhasVersionForZoneRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetPhasVersionForZoneResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<GetEntrypointVersionForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetEntrypointVersionForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetPhasVersionForZone",
+  span: "GetEntrypointVersionForZone",
 }));
 
 export type GetRulesetForAccountError = RulesetNotFound | Forbidden | CloudflareOpError;
@@ -5972,8 +7074,8 @@ export const getRulesetForAccount: API.OperationMethod<
   GetRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<GetRulesetForAccountRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetRulesetForAccountResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<GetRulesetForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetRulesetForAccountResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5990,50 +7092,14 @@ export const getRulesetForZone: API.OperationMethod<
   GetRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<GetRulesetForZoneRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetRulesetForZoneResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetRulesetForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetRulesetForZoneResponse>,
   errors: [RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRulesetForZone",
-}));
-
-export type GetRulesetVersionByTagError = CloudflareOpError;
-/** List an account ruleset version's rules by tag Fetches the rules of a managed account ruleset version for a given tag. */
-export const getRulesetVersionByTag: API.OperationMethod<
-  GetRulesetVersionByTagRequest,
-  GetRulesetVersionByTagResponse,
-  GetRulesetVersionByTagError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<GetRulesetVersionByTagRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetRulesetVersionByTagResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetRulesetVersionByTag",
-}));
-
-export type GetRulesetVersionByTagForZoneError = CloudflareOpError;
-/** List a zone ruleset version's rules by tag Fetches the rules of a managed zone ruleset version for a given tag. */
-export const getRulesetVersionByTagForZone: API.OperationMethod<
-  GetRulesetVersionByTagForZoneRequest,
-  GetRulesetVersionByTagForZoneResponse,
-  GetRulesetVersionByTagForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<GetRulesetVersionByTagForZoneRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetRulesetVersionByTagForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetRulesetVersionByTagForZone",
 }));
 
 export type GetVersionForAccountError = CloudflareOpError;
@@ -6044,8 +7110,8 @@ export const getVersionForAccount: API.OperationMethod<
   GetVersionForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<GetVersionForAccountRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetVersionForAccountResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<GetVersionForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetVersionForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6062,8 +7128,8 @@ export const getVersionForZone: API.OperationMethod<
   GetVersionForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<GetVersionForZoneRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<GetVersionForZoneResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<GetVersionForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetVersionForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6072,47 +7138,47 @@ export const getVersionForZone: API.OperationMethod<
   span: "GetVersionForZone",
 }));
 
-export type ListPhasVersionsForAccountError = CloudflareOpError;
+export type ListEntrypointVersionsForAccountError = CloudflareOpError;
 /** List an account entry point ruleset's versions Fetches the versions of an account entry point ruleset. */
-export const listPhasVersionsForAccount: API.PaginatedOperationMethod<
-  ListPhasVersionsForAccountRequest,
-  ListPhasVersionsForAccountResponse,
-  ListPhasVersionsForAccountError,
+export const listEntrypointVersionsForAccount: API.PaginatedOperationMethod<
+  ListEntrypointVersionsForAccountRequest,
+  ListEntrypointVersionsForAccountResponse,
+  ListEntrypointVersionsForAccountError,
   CloudflareOpContext,
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<ListPhasVersionsForAccountRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListPhasVersionsForAccountResponse>,
+    input: __S(576, __c18, 0) as any as S.Schema<ListEntrypointVersionsForAccountRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListEntrypointVersionsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListPhasVersionsForAccount",
+    span: "ListEntrypointVersionsForAccount",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type ListPhasVersionsForZoneError = CloudflareOpError;
+export type ListEntrypointVersionsForZoneError = CloudflareOpError;
 /** List a zone entry point ruleset's versions Fetches the versions of a zone entry point ruleset. */
-export const listPhasVersionsForZone: API.PaginatedOperationMethod<
-  ListPhasVersionsForZoneRequest,
-  ListPhasVersionsForZoneResponse,
-  ListPhasVersionsForZoneError,
+export const listEntrypointVersionsForZone: API.PaginatedOperationMethod<
+  ListEntrypointVersionsForZoneRequest,
+  ListEntrypointVersionsForZoneResponse,
+  ListEntrypointVersionsForZoneError,
   CloudflareOpContext,
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c18, 0) as any as S.Schema<ListPhasVersionsForZoneRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListPhasVersionsForZoneResponse>,
+    input: __S(640, __c20, 0) as any as S.Schema<ListEntrypointVersionsForZoneRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListEntrypointVersionsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListPhasVersionsForZone",
+    span: "ListEntrypointVersionsForZone",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -6128,8 +7194,8 @@ export const listRulesetsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c19, 0) as any as S.Schema<ListRulesetsForAccountRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListRulesetsForAccountResponse>,
+    input: __S(672, __c21, 0) as any as S.Schema<ListRulesetsForAccountRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListRulesetsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6157,8 +7223,8 @@ export const listRulesetsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c20, 0) as any as S.Schema<ListRulesetsForZoneRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListRulesetsForZoneResponse>,
+    input: __S(704, __c22, 0) as any as S.Schema<ListRulesetsForZoneRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListRulesetsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6176,6 +7242,42 @@ export const listRulesetsForZone: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListVersionRulesByTagForAccountError = CloudflareOpError;
+/** List an account ruleset version's rules by tag Fetches the rules of a managed account ruleset version for a given tag. */
+export const listVersionRulesByTagForAccount: API.OperationMethod<
+  ListVersionRulesByTagForAccountRequest,
+  ListVersionRulesByTagForAccountResponse,
+  ListVersionRulesByTagForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c23, 0) as any as S.Schema<ListVersionRulesByTagForAccountRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<ListVersionRulesByTagForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListVersionRulesByTagForAccount",
+}));
+
+export type ListVersionRulesByTagForZoneError = CloudflareOpError;
+/** List a zone ruleset version's rules by tag Fetches the rules of a managed zone ruleset version for a given tag. */
+export const listVersionRulesByTagForZone: API.OperationMethod<
+  ListVersionRulesByTagForZoneRequest,
+  ListVersionRulesByTagForZoneResponse,
+  ListVersionRulesByTagForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(768, __c24, 0) as any as S.Schema<ListVersionRulesByTagForZoneRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<ListVersionRulesByTagForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListVersionRulesByTagForZone",
+}));
+
 export type ListVersionsForAccountError = CloudflareOpError;
 /** List an account ruleset's versions Fetches the versions of an account ruleset. */
 export const listVersionsForAccount: API.PaginatedOperationMethod<
@@ -6186,8 +7288,8 @@ export const listVersionsForAccount: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c21, 0) as any as S.Schema<ListVersionsForAccountRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListVersionsForAccountResponse>,
+    input: __S(800, __c25, 0) as any as S.Schema<ListVersionsForAccountRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListVersionsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6209,8 +7311,8 @@ export const listVersionsForZone: API.PaginatedOperationMethod<
   RulesetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c22, 0) as any as S.Schema<ListVersionsForZoneRequest>,
-    output: __S(546, __c17, 2) as any as S.Schema<ListVersionsForZoneResponse>,
+    input: __S(832, __c26, 0) as any as S.Schema<ListVersionsForZoneRequest>,
+    output: __S(610, __c19, 2) as any as S.Schema<ListVersionsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6222,87 +7324,72 @@ export const listVersionsForZone: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchRuleForAccountError = CloudflareOpError;
-/** Update an account ruleset rule Updates an existing rule in an account ruleset. */
-export const patchRuleForAccount: API.OperationMethod<
-  PatchRuleForAccountRequest,
-  PatchRuleForAccountResponse,
-  PatchRuleForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<PatchRuleForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<PatchRuleForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchRuleForAccount",
-}));
-
-export type PatchRuleForZoneError = CloudflareOpError;
-/** Update a zone ruleset rule Updates an existing rule in a zone ruleset. */
-export const patchRuleForZone: API.OperationMethod<
-  PatchRuleForZoneRequest,
-  PatchRuleForZoneResponse,
-  PatchRuleForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<PatchRuleForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<PatchRuleForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchRuleForZone",
-}));
-
-export type PutPhasForAccountError =
+export type UpdateEntrypointForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
   | RulesetNotFound
   | PhaseNotEntitled
   | Forbidden
   | CloudflareOpError;
 /** Update an account entry point ruleset Updates an account entry point ruleset, creating a new version. */
-export const putPhasForAccount: API.OperationMethod<
-  PutPhasForAccountRequest,
-  PutPhasForAccountResponse,
-  PutPhasForAccountError,
+export const updateEntrypointForAccount: API.OperationMethod<
+  UpdateEntrypointForAccountRequest,
+  UpdateEntrypointForAccountResponse,
+  UpdateEntrypointForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<PutPhasForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<PutPhasForAccountResponse>,
-  errors: [RulesetNotFound, PhaseNotEntitled, Forbidden],
+  input: __S(864, __c27, 0) as any as S.Schema<UpdateEntrypointForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateEntrypointForAccountResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    RulesetNotFound,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutPhasForAccount",
+  span: "UpdateEntrypointForAccount",
 }));
 
-export type PutPhasForZoneError =
+export type UpdateEntrypointForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
   | RulesetNotFound
   | PhaseNotEntitled
   | Forbidden
   | CloudflareOpError;
 /** Update a zone entry point ruleset Updates a zone entry point ruleset, creating a new version. */
-export const putPhasForZone: API.OperationMethod<
-  PutPhasForZoneRequest,
-  PutPhasForZoneResponse,
-  PutPhasForZoneError,
+export const updateEntrypointForZone: API.OperationMethod<
+  UpdateEntrypointForZoneRequest,
+  UpdateEntrypointForZoneResponse,
+  UpdateEntrypointForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<PutPhasForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<PutPhasForZoneResponse>,
-  errors: [RulesetNotFound, PhaseNotEntitled, Forbidden],
+  input: __S(896, __c28, 0) as any as S.Schema<UpdateEntrypointForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateEntrypointForZoneResponse>,
+  errors: [
+    GlobalRateLimitNotEntitled,
+    InvalidRateLimitCharacteristics,
+    RulesetNotFound,
+    PhaseNotEntitled,
+    Forbidden,
+  ],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutPhasForZone",
+  span: "UpdateEntrypointForZone",
 }));
 
-export type UpdateRulesetForAccountError = RulesetNotFound | Forbidden | CloudflareOpError;
+export type UpdateRulesetForAccountError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | RulesetNotFound
+  | Forbidden
+  | CloudflareOpError;
 /** Update an account ruleset Updates an account ruleset, creating a new version. */
 export const updateRulesetForAccount: API.OperationMethod<
   UpdateRulesetForAccountRequest,
@@ -6310,9 +7397,9 @@ export const updateRulesetForAccount: API.OperationMethod<
   UpdateRulesetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<UpdateRulesetForAccountRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<UpdateRulesetForAccountResponse>,
-  errors: [RulesetNotFound, Forbidden],
+  input: __S(928, __c29, 0) as any as S.Schema<UpdateRulesetForAccountRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateRulesetForAccountResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics, RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6320,7 +7407,12 @@ export const updateRulesetForAccount: API.OperationMethod<
   span: "UpdateRulesetForAccount",
 }));
 
-export type UpdateRulesetForZoneError = RulesetNotFound | Forbidden | CloudflareOpError;
+export type UpdateRulesetForZoneError =
+  | GlobalRateLimitNotEntitled
+  | InvalidRateLimitCharacteristics
+  | RulesetNotFound
+  | Forbidden
+  | CloudflareOpError;
 /** Update a zone ruleset Updates a zone ruleset, creating a new version. */
 export const updateRulesetForZone: API.OperationMethod<
   UpdateRulesetForZoneRequest,
@@ -6328,9 +7420,9 @@ export const updateRulesetForZone: API.OperationMethod<
   UpdateRulesetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<UpdateRulesetForZoneRequest>,
-  output: __S(1121, __c35, 1) as any as S.Schema<UpdateRulesetForZoneResponse>,
-  errors: [RulesetNotFound, Forbidden],
+  input: __S(960, __c30, 0) as any as S.Schema<UpdateRulesetForZoneRequest>,
+  output: __S(1153, __c36, 1) as any as S.Schema<UpdateRulesetForZoneResponse>,
+  errors: [GlobalRateLimitNotEntitled, InvalidRateLimitCharacteristics, RulesetNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -6340,6 +7432,48 @@ export const updateRulesetForZone: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteRuleForAccountRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteRuleForZoneRequest" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6359,7 +7493,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DeleteRulesetForAccountRequest" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -6367,7 +7501,7 @@ function __c1(j: number): any {
       });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6383,7 +7517,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "DeleteRulesetForZoneRequest" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6404,7 +7538,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DeleteVersionForAccountRequest" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6425,7 +7559,51 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteVersionForZoneRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditRuleForAccountRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditRuleForZoneRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6441,10 +7619,10 @@ function __c5(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPhasForAccountRequest" });
+      ).annotate({ identifier: "GetEntrypointForAccountRequest" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6456,12 +7634,12 @@ function __c6(j: number): any {
           version: S.String,
           kind: S.String,
           phase: S.String,
-          rules: __S(1114, __c34, 26),
+          rules: __S(1147, __c35, 27),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPhasForAccountResponse" });
+      ).annotate({ identifier: "GetEntrypointForAccountResponse" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6477,10 +7655,10 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPhasForZoneRequest" });
+      ).annotate({ identifier: "GetEntrypointForZoneRequest" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6497,10 +7675,10 @@ function __c8(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPhasVersionForAccountRequest" });
+      ).annotate({ identifier: "GetEntrypointVersionForAccountRequest" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6517,10 +7695,10 @@ function __c9(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPhasVersionForZoneRequest" });
+      ).annotate({ identifier: "GetEntrypointVersionForZoneRequest" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6539,7 +7717,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetRulesetForAccountRequest" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6552,49 +7730,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetRulesetForZoneRequest" });
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          rulesetVersion: S.String.pipe(T.Label("ruleset_version")),
-          ruleTag: S.String.pipe(T.Label("rule_tag")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/versions/{ruleset_version}/by_tag/{rule_tag}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRulesetVersionByTagRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          rulesetVersion: S.String.pipe(T.Label("ruleset_version")),
-          ruleTag: S.String.pipe(T.Label("rule_tag")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/versions/{ruleset_version}/by_tag/{rule_tag}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRulesetVersionByTagForZoneRequest" });
-  }
-}
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6614,7 +7750,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetVersionForAccountRequest" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6634,7 +7770,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetVersionForZoneRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6650,10 +7786,10 @@ function __c16(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPhasVersionsForAccountRequest" });
+      ).annotate({ identifier: "ListEntrypointVersionsForAccountRequest" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6668,17 +7804,17 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "RulesetSummary" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(608, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(545, __c17, 1).pipe(T.EnvelopePayload()),
+          result: __S(609, __c19, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPhasVersionsForAccountResponse" });
+      ).annotate({ identifier: "ListEntrypointVersionsForAccountResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6694,10 +7830,10 @@ function __c18(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPhasVersionsForZoneRequest" });
+      ).annotate({ identifier: "ListEntrypointVersionsForZoneRequest" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6711,7 +7847,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ListRulesetsForAccountRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6725,7 +7861,49 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ListRulesetsForZoneRequest" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          rulesetVersion: S.String.pipe(T.Label("ruleset_version")),
+          ruleTag: S.String.pipe(T.Label("rule_tag")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/versions/{ruleset_version}/by_tag/{rule_tag}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListVersionRulesByTagForAccountRequest" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          rulesetId: S.String.pipe(T.Label("ruleset_id")),
+          rulesetVersion: S.String.pipe(T.Label("ruleset_version")),
+          ruleTag: S.String.pipe(T.Label("rule_tag")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/versions/{ruleset_version}/by_tag/{rule_tag}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListVersionRulesByTagForZoneRequest" });
+  }
+}
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6744,7 +7922,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListVersionsForAccountRequest" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6763,51 +7941,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListVersionsForZoneRequest" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRuleForAccountRequest" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRuleForZoneRequest" });
-  }
-}
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6817,7 +7951,7 @@ function __c25(j: number): any {
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(
             T.Http({
@@ -6827,10 +7961,10 @@ function __c25(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutPhasForAccountRequest" });
+      ).annotate({ identifier: "UpdateEntrypointForAccountRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6840,7 +7974,7 @@ function __c26(j: number): any {
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
           description: S.optional(S.String),
           name: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(
             T.Http({
@@ -6850,10 +7984,10 @@ function __c26(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutPhasForZoneRequest" });
+      ).annotate({ identifier: "UpdateEntrypointForZoneRequest" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6865,7 +7999,7 @@ function __c27(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(
             T.Http({
@@ -6878,7 +8012,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateRulesetForAccountRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6890,14 +8024,14 @@ function __c28(j: number): any {
           name: S.optional(S.String),
           kind: S.optional(S.String),
           phase: S.optional(S.String),
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/rulesets/{ruleset_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRulesetForZoneRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6905,7 +8039,7 @@ function __c29(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -6918,46 +8052,46 @@ function __c29(j: number): any {
       ).annotate({ identifier: "CreateRuleForAccountRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           before: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase0PositionCase0" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockPositionBefore" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           after: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase0PositionCase1" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockPositionAfter" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           index: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase0PositionCase2" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockPositionIndex" });
     case 3:
-      return S.Union([__S(960, __c30, 0), __S(961, __c30, 1), __S(962, __c30, 2)]);
+      return S.Union([__S(1024, __c32, 0), __S(1025, __c32, 1), __S(1026, __c32, 2)]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(993, __c31, 1).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1185, __c37, 1).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase0" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlock" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6966,459 +8100,289 @@ function __c30(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase1" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyChallenge" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(996, __c31, 4).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1188, __c37, 4).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase2" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCompressResponse" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(997, __c31, 5).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1189, __c37, 5).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase4" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyExecute" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(998, __c31, 6).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1190, __c37, 6).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase8" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyLogCustomField" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(999, __c31, 7).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1191, __c37, 7).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase10" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRedirect" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1003, __c31, 11).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1195, __c37, 11).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase11" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRewrite" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1004, __c31, 12).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1196, __c37, 12).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase12" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRoute" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1049, __c32, 25).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1082, __c33, 26).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase13" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyScore" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1005, __c31, 13).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1197, __c37, 13).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase15" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetCacheControl" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1006, __c31, 14).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1198, __c37, 14).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase16" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetCacheSettings" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1007, __c31, 15).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1199, __c37, 15).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase18" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetConfig" });
     case 16:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1008, __c31, 16).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1200, __c37, 16).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase19" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySkip" });
     case 17:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1081, __c33, 25).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1114, __c34, 26).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
-          position: S.optional(__S(963, __c30, 3)),
+          position: S.optional(__S(1027, __c32, 3)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase20" });
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyTransformResponseHtml" });
     case 18:
       return S.Union([
-        __S(964, __c30, 4),
-        __S(965, __c30, 5),
-        __S(966, __c30, 6),
-        __S(965, __c30, 5),
-        __S(967, __c30, 7),
-        __S(965, __c30, 5),
-        __S(965, __c30, 5),
-        __S(965, __c30, 5),
-        __S(968, __c30, 8),
-        __S(965, __c30, 5),
-        __S(969, __c30, 9),
-        __S(970, __c30, 10),
-        __S(971, __c30, 11),
-        __S(972, __c30, 12),
-        __S(965, __c30, 5),
-        __S(973, __c30, 13),
-        __S(974, __c30, 14),
-        __S(965, __c30, 5),
-        __S(975, __c30, 15),
-        __S(976, __c30, 16),
-        __S(977, __c30, 17),
+        __S(1028, __c32, 4),
+        __S(1029, __c32, 5),
+        __S(1030, __c32, 6),
+        __S(1029, __c32, 5),
+        __S(1031, __c32, 7),
+        __S(1029, __c32, 5),
+        __S(1029, __c32, 5),
+        __S(1029, __c32, 5),
+        __S(1032, __c32, 8),
+        __S(1029, __c32, 5),
+        __S(1033, __c32, 9),
+        __S(1034, __c32, 10),
+        __S(1035, __c32, 11),
+        __S(1036, __c32, 12),
+        __S(1029, __c32, 5),
+        __S(1037, __c32, 13),
+        __S(1038, __c32, 14),
+        __S(1029, __c32, 5),
+        __S(1039, __c32, 15),
+        __S(1040, __c32, 16),
+        __S(1041, __c32, 17),
       ]);
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          content: S.String,
-          contentType: S.String.pipe(T.Body("content_type")),
-          headers: S.optional(__S(1024, __c32, 0)),
-          statusCode: S.Number.pipe(T.Body("status_code")),
+          expression: S.optional(S.NullOr(S.String)),
+          name: S.String,
+          value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase0ActionParametersResponse" });
+      ).annotate({ identifier: "ResponseHeader" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          response: S.optional(__S(992, __c31, 0)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase0ActionParameters" });
+      return S.Array(__S(1056, __c33, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateRuleForAccountRequestBodyCase2ActionParametersAlgorithmsItem",
-      });
-    case 3:
-      return S.Array(__S(994, __c31, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          algorithms: __S(995, __c31, 3),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase2ActionParameters" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          matchedData: S.optional(__S(1029, __c32, 5).pipe(T.Body("matched_data"))),
-          overrides: S.optional(__S(1034, __c32, 10)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase4ActionParameters" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          cookieFields: S.optional(__S(1036, __c32, 12).pipe(T.Body("cookie_fields"))),
-          rawResponseFields: S.optional(__S(1038, __c32, 14).pipe(T.Body("raw_response_fields"))),
-          requestFields: S.optional(__S(1036, __c32, 12).pipe(T.Body("request_fields"))),
-          responseFields: S.optional(__S(1038, __c32, 14).pipe(T.Body("response_fields"))),
-          transformedRequestFields: S.optional(
-            __S(1036, __c32, 12).pipe(T.Body("transformed_request_fields")),
-          ),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase8ActionParameters" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          fromList: S.optional(__S(1039, __c32, 15).pipe(T.Body("from_list"))),
-          fromValue: S.optional(__S(1041, __c32, 17).pipe(T.Body("from_value"))),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase10ActionParameters" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          path: __S(1040, __c32, 16),
-        }),
-      ).annotate({ identifier: "RulesetsRewriteUriRulesetsRewriteUriURIPathInput" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          query: __S(1040, __c32, 16),
-        }),
-      ).annotate({ identifier: "RulesetsRewriteUriRulesetsRewriteUriURIQueryInput" });
-    case 10:
-      return S.Union([__S(1000, __c31, 8), __S(1001, __c31, 9)]);
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          headers: S.optional(__S(1046, __c32, 22)),
-          uri: S.optional(__S(1002, __c31, 10)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase11ActionParameters" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          hostHeader: S.optional(S.String.pipe(T.Body("host_header"))),
-          origin: S.optional(__S(1047, __c32, 23)),
-          sni: S.optional(__S(1048, __c32, 24)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase12ActionParameters" });
-    case 13:
-      return S.suspend(() =>
-        S.Struct({
-          immutable: S.optional(__S(1051, __c32, 27)),
-          maxAge: S.optional(__S(1053, __c32, 29).pipe(T.Body("max-age"))),
-          mustRevalidate: S.optional(__S(1051, __c32, 27).pipe(T.Body("must-revalidate"))),
-          mustUnderstand: S.optional(__S(1051, __c32, 27).pipe(T.Body("must-understand"))),
-          noCache: S.optional(__S(1055, __c32, 31).pipe(T.Body("no-cache"))),
-          noStore: S.optional(__S(1051, __c32, 27).pipe(T.Body("no-store"))),
-          noTransform: S.optional(__S(1051, __c32, 27).pipe(T.Body("no-transform"))),
-          private: S.optional(__S(1055, __c32, 31)),
-          proxyRevalidate: S.optional(__S(1051, __c32, 27).pipe(T.Body("proxy-revalidate"))),
-          public: S.optional(__S(1051, __c32, 27)),
-          sMaxage: S.optional(__S(1053, __c32, 29).pipe(T.Body("s-maxage"))),
-          staleIfError: S.optional(__S(1053, __c32, 29).pipe(T.Body("stale-if-error"))),
-          staleWhileRevalidate: S.optional(
-            __S(1053, __c32, 29).pipe(T.Body("stale-while-revalidate")),
-          ),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase15ActionParameters" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          additionalCacheablePorts: S.optional(
-            __S(1056, __c33, 0).pipe(T.Body("additional_cacheable_ports")),
-          ),
-          browserTtl: S.optional(__S(1057, __c33, 1).pipe(T.Body("browser_ttl"))),
-          cache: S.optional(S.Boolean),
-          cacheKey: S.optional(__S(1066, __c33, 10).pipe(T.Body("cache_key"))),
-          cacheReserve: S.optional(__S(1067, __c33, 11).pipe(T.Body("cache_reserve"))),
-          edgeTtl: S.optional(__S(1071, __c33, 15).pipe(T.Body("edge_ttl"))),
-          originCacheControl: S.optional(S.Boolean.pipe(T.Body("origin_cache_control"))),
-          originErrorPagePassthru: S.optional(S.Boolean.pipe(T.Body("origin_error_page_passthru"))),
-          originRangeRequests: S.optional(
-            __S(1072, __c33, 16).pipe(T.Body("origin_range_requests")),
-          ),
-          readTimeout: S.optional(S.Number.pipe(T.Body("read_timeout"))),
-          respectStrongEtags: S.optional(S.Boolean.pipe(T.Body("respect_strong_etags"))),
-          serveStale: S.optional(__S(1073, __c33, 17).pipe(T.Body("serve_stale"))),
-          sharedDictionary: S.optional(__S(1074, __c33, 18).pipe(T.Body("shared_dictionary"))),
-          stripEtags: S.optional(S.Boolean.pipe(T.Body("strip_etags"))),
-          stripLastModified: S.optional(S.Boolean.pipe(T.Body("strip_last_modified"))),
-          stripSetCookie: S.optional(S.Boolean.pipe(T.Body("strip_set_cookie"))),
-          vary: S.optional(__S(1078, __c33, 22)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase16ActionParameters" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          automaticHttpsRewrites: S.optional(S.Boolean.pipe(T.Body("automatic_https_rewrites"))),
-          autominify: S.optional(__S(1079, __c33, 23)),
-          bic: S.optional(S.Boolean),
-          contentConverter: S.optional(S.Boolean.pipe(T.Body("content_converter"))),
-          disableApps: S.optional(S.Boolean.pipe(T.Body("disable_apps"))),
-          disableGoogleTagGateway: S.optional(S.Boolean.pipe(T.Body("disable_google_tag_gateway"))),
-          disablePayPerCrawl: S.optional(S.Boolean.pipe(T.Body("disable_pay_per_crawl"))),
-          disableRum: S.optional(S.Boolean.pipe(T.Body("disable_rum"))),
-          disableZaraz: S.optional(S.Boolean.pipe(T.Body("disable_zaraz"))),
-          emailObfuscation: S.optional(S.Boolean.pipe(T.Body("email_obfuscation"))),
-          fonts: S.optional(S.Boolean),
-          hotlinkProtection: S.optional(S.Boolean.pipe(T.Body("hotlink_protection"))),
-          mirage: S.optional(S.Boolean),
-          opportunisticEncryption: S.optional(S.Boolean.pipe(T.Body("opportunistic_encryption"))),
-          polish: S.optional(S.String),
-          redirectsForAiTraining: S.optional(S.Boolean.pipe(T.Body("redirects_for_ai_training"))),
-          requestBodyBuffering: S.optional(S.String.pipe(T.Body("request_body_buffering"))),
-          responseBodyBuffering: S.optional(S.String.pipe(T.Body("response_body_buffering"))),
-          rocketLoader: S.optional(S.Boolean.pipe(T.Body("rocket_loader"))),
-          securityLevel: S.optional(S.String.pipe(T.Body("security_level"))),
-          serverSideExcludes: S.optional(S.Boolean.pipe(T.Body("server_side_excludes"))),
-          ssl: S.optional(S.String),
-          sxg: S.optional(S.Boolean),
-          webmcpEnabled: S.optional(S.Boolean.pipe(T.Body("webmcp_enabled"))),
-          webmcpPacks: S.optional(__S(1027, __c32, 3).pipe(T.Body("webmcp_packs"))),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase18ActionParameters" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          phase: S.optional(S.String),
-          phases: S.optional(__S(1080, __c33, 24)),
-          products: S.optional(__S(1080, __c33, 24)),
-          rules: S.optional(__S(1059, __c33, 3)),
-          ruleset: S.optional(S.String),
-          rulesets: S.optional(__S(1027, __c32, 3)),
-        }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase19ActionParameters" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           passwordExpression: S.String.pipe(T.Body("password_expression"), T.SensitiveValue({})),
           usernameExpression: S.String.pipe(T.Body("username_expression")),
         }),
-      ).annotate({ identifier: "RulesetsRuleExposedCredentialCheck" });
-    case 2:
+      ).annotate({ identifier: "RuleExposedCredentialCheck" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
         }),
-      ).annotate({ identifier: "RulesetsRuleLogging" });
-    case 3:
-      return S.Array(S.String);
+      ).annotate({ identifier: "RuleLogging" });
     case 4:
+      return S.Array(S.String);
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          characteristics: __S(1027, __c32, 3),
+          characteristics: __S(1060, __c33, 4),
           countingExpression: S.optional(S.NullOr(S.String).pipe(T.Body("counting_expression"))),
           mitigationTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("mitigation_timeout"))),
           period: S.Number,
@@ -7429,14 +8393,14 @@ function __c32(j: number): any {
             S.NullOr(S.String).pipe(T.Body("score_response_header_name")),
           ),
         }),
-      ).annotate({ identifier: "RulesetsRuleRatelimit" });
-    case 5:
+      ).annotate({ identifier: "RuleRatelimit" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           publicKey: S.String.pipe(T.Body("public_key")),
         }),
-      ).annotate({ identifier: "RulesetsExecuteMatchedData" });
-    case 6:
+      ).annotate({ identifier: "ExecuteMatchedData" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
@@ -7444,10 +8408,10 @@ function __c32(j: number): any {
           enabled: S.optional(S.NullOr(S.Boolean)),
           sensitivityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("sensitivity_level"))),
         }),
-      ).annotate({ identifier: "RulesetsExecuteCategoryOverridesItem" });
-    case 7:
-      return S.Array(__S(1030, __c32, 6));
+      ).annotate({ identifier: "ExecuteCategoryOverride" });
     case 8:
+      return S.Array(__S(1063, __c33, 7));
+    case 9:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
@@ -7456,711 +8420,711 @@ function __c32(j: number): any {
           scoreThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("score_threshold"))),
           sensitivityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("sensitivity_level"))),
         }),
-      ).annotate({ identifier: "RulesetsExecuteRuleOverridesItem" });
-    case 9:
-      return S.Array(__S(1032, __c32, 8));
+      ).annotate({ identifier: "ExecuteRuleOverride" });
     case 10:
+      return S.Array(__S(1065, __c33, 9));
+    case 11:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
-          categories: S.optional(S.NullOr(__S(1031, __c32, 7))),
+          categories: S.optional(S.NullOr(__S(1064, __c33, 8))),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          rules: S.optional(S.NullOr(__S(1033, __c32, 9))),
+          rules: S.optional(S.NullOr(__S(1066, __c33, 10))),
           sensitivityLevel: S.optional(S.NullOr(S.String).pipe(T.Body("sensitivity_level"))),
         }),
-      ).annotate({ identifier: "RulesetsExecuteOverrides" });
-    case 11:
+      ).annotate({ identifier: "ExecuteOverrides" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
         }),
-      ).annotate({ identifier: "RulesetsLogCustomFieldCookieFieldsItem" });
-    case 12:
-      return S.Array(__S(1035, __c32, 11));
+      ).annotate({ identifier: "LogCustomFieldCookieField" });
     case 13:
+      return S.Array(__S(1068, __c33, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           preserveDuplicates: S.optional(S.NullOr(S.Boolean).pipe(T.Body("preserve_duplicates"))),
         }),
-      ).annotate({ identifier: "RulesetsLogCustomFieldRawResponseFieldsItem" });
-    case 14:
-      return S.Array(__S(1037, __c32, 13));
+      ).annotate({ identifier: "LogCustomFieldRawResponseField" });
     case 15:
+      return S.Array(__S(1070, __c33, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           key: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "RulesetsRedirectFromList" });
-    case 16:
+      ).annotate({ identifier: "RedirectFromList" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
           expression: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "RulesetsRedirectFromValueTargetUrl" });
-    case 17:
+      ).annotate({ identifier: "RedirectFromValueTargetUrl" });
+    case 18:
       return S.suspend(() =>
         S.Struct({
           preserveQueryString: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("preserve_query_string")),
           ),
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
-          targetUrl: __S(1040, __c32, 16).pipe(T.Body("target_url")),
+          targetUrl: __S(1073, __c33, 17).pipe(T.Body("target_url")),
         }),
-      ).annotate({ identifier: "RulesetsRedirectFromValue" });
-    case 18:
+      ).annotate({ identifier: "RedirectFromValue" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
           operation: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "RulesetsRewriteHeadersAddStaticHeader" });
-    case 19:
+      ).annotate({ identifier: "RewriteHeaderAddStaticHeader" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           expression: S.String,
           operation: S.String,
         }),
-      ).annotate({ identifier: "RulesetsRewriteHeadersAddDynamicHeader" });
-    case 20:
+      ).annotate({ identifier: "RewriteHeaderAddDynamicHeader" });
+    case 21:
       return S.suspend(() =>
         S.Struct({
           operation: S.String,
         }),
-      ).annotate({ identifier: "RulesetsRewriteHeadersRemoveHeader" });
-    case 21:
-      return S.Union([
-        __S(1042, __c32, 18),
-        __S(1043, __c32, 19),
-        __S(1042, __c32, 18),
-        __S(1043, __c32, 19),
-        __S(1044, __c32, 20),
-      ]);
+      ).annotate({ identifier: "RewriteHeaderRemoveHeader" });
     case 22:
-      return S.Record(S.String, __S(1045, __c32, 21));
+      return S.Union([
+        __S(1075, __c33, 19),
+        __S(1076, __c33, 20),
+        __S(1075, __c33, 19),
+        __S(1076, __c33, 20),
+        __S(1077, __c33, 21),
+      ]);
     case 23:
+      return S.Record(S.String, __S(1078, __c33, 22));
+    case 24:
       return S.suspend(() =>
         S.Struct({
           host: S.optional(S.NullOr(S.String)),
           port: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "RulesetsRouteOrigin" });
-    case 24:
+      ).annotate({ identifier: "RouteOrigin" });
+    case 25:
       return S.suspend(() =>
         S.Struct({
           value: S.String,
         }),
-      ).annotate({ identifier: "RulesetsRouteSNI" });
-    case 25:
+      ).annotate({ identifier: "RouteSNI" });
+    case 26:
       return S.suspend(() =>
         S.Struct({
           increment: S.Number,
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase13ActionParameters" });
-    case 26:
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyScoreActionParameters" });
+    case 27:
       return S.suspend(() =>
         S.Struct({
           cloudflareOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_only"))),
           operation: S.String,
         }),
-      ).annotate({ identifier: "RulesetsSetCacheControlDirectiveSetDirective" });
-    case 27:
-      return S.Union([__S(1050, __c32, 26), __S(1050, __c32, 26)]);
+      ).annotate({ identifier: "SetCacheControlDirectiveSetDirective" });
     case 28:
+      return S.Union([__S(1083, __c33, 27), __S(1083, __c33, 27)]);
+    case 29:
       return S.suspend(() =>
         S.Struct({
           cloudflareOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_only"))),
           operation: S.String,
           value: S.Number,
         }),
-      ).annotate({ identifier: "RulesetsSetCacheControlDirectiveWithValueSetDirective" });
-    case 29:
-      return S.Union([__S(1052, __c32, 28), __S(1050, __c32, 26)]);
+      ).annotate({ identifier: "SetCacheControlDirectiveWithValueSetDirective" });
     case 30:
+      return S.Union([__S(1085, __c33, 29), __S(1083, __c33, 27)]);
+    case 31:
       return S.suspend(() =>
         S.Struct({
           cloudflareOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cloudflare_only"))),
           operation: S.String,
-          qualifiers: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          qualifiers: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheControlDirectiveWithQualifiersSetDirective" });
-    case 31:
-      return S.Union([__S(1054, __c32, 30), __S(1050, __c32, 26)]);
+      ).annotate({ identifier: "SetCacheControlDirectiveWithQualifiersSetDirective" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.Union([__S(1087, __c33, 31), __S(1083, __c33, 27)]);
     case 1:
+      return S.Array(S.Number);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.Number)),
           mode: S.String,
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsBrowserTTL" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          checkPresence: S.optional(S.NullOr(__S(1027, __c32, 3)).pipe(T.Body("check_presence"))),
-          include: S.optional(S.NullOr(__S(1027, __c32, 3))),
-        }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCustomCacheKeyCookie" });
+      ).annotate({ identifier: "SetCacheSettingsBrowserTTL" });
     case 3:
-      return S.Record(S.String, __S(1027, __c32, 3));
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          checkPresence: S.optional(S.NullOr(__S(1027, __c32, 3)).pipe(T.Body("check_presence"))),
-          contains: S.optional(S.NullOr(__S(1059, __c33, 3))),
-          excludeOrigin: S.optional(S.NullOr(S.Boolean).pipe(T.Body("exclude_origin"))),
-          include: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          checkPresence: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("check_presence"))),
+          include: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCustomCacheKeyHeader" });
+      ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyCookie" });
+    case 4:
+      return S.Record(S.String, __S(1060, __c33, 4));
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          checkPresence: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("check_presence"))),
+          contains: S.optional(S.NullOr(__S(1092, __c34, 4))),
+          excludeOrigin: S.optional(S.NullOr(S.Boolean).pipe(T.Body("exclude_origin"))),
+          include: S.optional(S.NullOr(__S(1060, __c33, 4))),
+        }),
+      ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyHeader" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           resolved: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCustomCacheKeyHost" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          all: S.optional(S.NullOr(S.Boolean)),
-          list: S.optional(S.NullOr(__S(1027, __c32, 3))),
-        }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCustomCacheKeyQueryStringExclude" });
+      ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyHost" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          exclude: S.optional(S.NullOr(__S(1062, __c33, 6))),
-          include: S.optional(S.NullOr(__S(1062, __c33, 6))),
+          all: S.optional(S.NullOr(S.Boolean)),
+          list: S.optional(S.NullOr(__S(1060, __c33, 4))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCustomCacheKeyQueryString" });
+      ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyQueryStringExclude" });
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          exclude: S.optional(S.NullOr(__S(1095, __c34, 7))),
+          include: S.optional(S.NullOr(__S(1095, __c34, 7))),
+        }),
+      ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyQueryString" });
+    case 9:
       return S.suspend(() =>
         S.Struct({
           deviceType: S.optional(S.NullOr(S.Boolean).pipe(T.Body("device_type"))),
           geo: S.optional(S.NullOr(S.Boolean)),
           lang: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCustomCacheKeyUser" });
-    case 9:
+      ).annotate({ identifier: "SetCacheSettingsCustomCacheKeyUser" });
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          cookie: S.optional(S.NullOr(__S(1058, __c33, 2))),
-          header: S.optional(S.NullOr(__S(1060, __c33, 4))),
-          host: S.optional(S.NullOr(__S(1061, __c33, 5))),
-          queryString: S.optional(S.NullOr(__S(1063, __c33, 7)).pipe(T.Body("query_string"))),
-          user: S.optional(S.NullOr(__S(1064, __c33, 8))),
+          cookie: S.optional(S.NullOr(__S(1091, __c34, 3))),
+          header: S.optional(S.NullOr(__S(1093, __c34, 5))),
+          host: S.optional(S.NullOr(__S(1094, __c34, 6))),
+          queryString: S.optional(S.NullOr(__S(1096, __c34, 8)).pipe(T.Body("query_string"))),
+          user: S.optional(S.NullOr(__S(1097, __c34, 9))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCustomCacheKey" });
-    case 10:
+      ).annotate({ identifier: "SetCacheSettingsCustomCacheKey" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           cacheByDeviceType: S.optional(S.NullOr(S.Boolean).pipe(T.Body("cache_by_device_type"))),
           cacheDeceptionArmor: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("cache_deception_armor")),
           ),
-          customKey: S.optional(S.NullOr(__S(1065, __c33, 9)).pipe(T.Body("custom_key"))),
+          customKey: S.optional(S.NullOr(__S(1098, __c34, 10)).pipe(T.Body("custom_key"))),
           ignoreQueryStringsOrder: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("ignore_query_strings_order")),
           ),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCacheKey" });
-    case 11:
+      ).annotate({ identifier: "SetCacheSettingsCacheKey" });
+    case 12:
       return S.suspend(() =>
         S.Struct({
           eligible: S.Boolean,
           minimumFileSize: S.optional(S.NullOr(S.Number).pipe(T.Body("minimum_file_size"))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsCacheReserve" });
-    case 12:
+      ).annotate({ identifier: "SetCacheSettingsCacheReserve" });
+    case 13:
       return S.suspend(() =>
         S.Struct({
           from: S.optional(S.NullOr(S.Number)),
           to: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsStatusCodeTTLItemStatusCodeRange" });
-    case 13:
+      ).annotate({ identifier: "SetCacheSettingsStatusCodeTTLItemStatusCodeRange" });
+    case 14:
       return S.suspend(() =>
         S.Struct({
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
           statusCodeRange: S.optional(
-            S.NullOr(__S(1068, __c33, 12)).pipe(T.Body("status_code_range")),
+            S.NullOr(__S(1101, __c34, 13)).pipe(T.Body("status_code_range")),
           ),
           value: S.Number,
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsStatusCodeTTLItem" });
-    case 14:
-      return S.Array(__S(1069, __c33, 13));
+      ).annotate({ identifier: "SetCacheSettingsStatusCodeTTLItem" });
     case 15:
+      return S.Array(__S(1102, __c34, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           default: S.optional(S.NullOr(S.Number)),
           mode: S.String,
-          statusCodeTtl: S.optional(S.NullOr(__S(1070, __c33, 14)).pipe(T.Body("status_code_ttl"))),
+          statusCodeTtl: S.optional(S.NullOr(__S(1103, __c34, 15)).pipe(T.Body("status_code_ttl"))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsEdgeTTL" });
-    case 16:
+      ).annotate({ identifier: "SetCacheSettingsEdgeTTL" });
+    case 17:
       return S.suspend(() =>
         S.Struct({
           mode: S.String,
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsOriginRangeRequests" });
-    case 17:
+      ).annotate({ identifier: "SetCacheSettingsOriginRangeRequests" });
+    case 18:
       return S.suspend(() =>
         S.Struct({
           disableStaleWhileUpdating: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("disable_stale_while_updating")),
           ),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsServeStale" });
-    case 18:
+      ).annotate({ identifier: "SetCacheSettingsServeStale" });
+    case 19:
       return S.suspend(() =>
         S.Struct({
           matchPattern: S.String.pipe(T.Body("match_pattern")),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsSharedDictionary" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-        }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsVaryDefault" });
+      ).annotate({ identifier: "SetCacheSettingsSharedDictionary" });
     case 20:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          languages: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          mediaTypes: S.optional(S.NullOr(__S(1027, __c32, 3)).pipe(T.Body("media_types"))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsVaryHeader" });
+      ).annotate({ identifier: "SetCacheSettingsVaryDefault" });
     case 21:
-      return S.Record(S.String, __S(1076, __c33, 20));
-    case 22:
       return S.suspend(() =>
         S.Struct({
-          default: S.optional(S.NullOr(__S(1075, __c33, 19))),
-          headers: S.optional(S.NullOr(__S(1077, __c33, 21))),
+          action: S.String,
+          languages: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          mediaTypes: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("media_types"))),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsVary" });
+      ).annotate({ identifier: "SetCacheSettingsVaryHeader" });
+    case 22:
+      return S.Record(S.String, __S(1109, __c34, 21));
     case 23:
+      return S.suspend(() =>
+        S.Struct({
+          default: S.optional(S.NullOr(__S(1108, __c34, 20))),
+          headers: S.optional(S.NullOr(__S(1110, __c34, 22))),
+        }),
+      ).annotate({ identifier: "SetCacheSettingsVary" });
+    case 24:
       return S.suspend(() =>
         S.Struct({
           css: S.optional(S.NullOr(S.Boolean)),
           html: S.optional(S.NullOr(S.Boolean)),
           js: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "RulesetsSetConfigAutominify" });
-    case 24:
-      return S.Array(S.String);
+      ).annotate({ identifier: "SetConfigAutominify" });
     case 25:
+      return S.Array(S.String);
+    case 26:
       return S.suspend(() =>
         S.Struct({
           linkMaze: S.Unknown.pipe(T.Body("link_maze")),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountRequestBodyCase20ActionParameters" });
-    case 26:
+      ).annotate({ identifier: "CreateRuleForAccountRequestActionParameters" });
+    case 27:
       return S.suspend(() =>
         S.Struct({
           content: S.String,
           contentType: S.String.pipe(T.Body("content_type")),
-          headers: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          headers: S.optional(S.NullOr(__S(1057, __c33, 1))),
           statusCode: S.Number.pipe(T.Body("status_code")),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase0ActionParametersResponse" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          response: S.optional(S.NullOr(__S(1082, __c33, 26))),
-        }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase0ActionParameters" });
+      ).annotate({ identifier: "ResponseRuleBlockRuleActionParametersResponse" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          actionParameters: S.optional(
-            S.NullOr(__S(1083, __c33, 27)).pipe(T.Body("action_parameters")),
-          ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.String,
-          id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          ref: S.String,
-          version: S.String,
+          response: S.optional(S.NullOr(__S(1115, __c34, 27))),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase0" });
+      ).annotate({ identifier: "ResponseRuleBlockRuleActionParameters" });
     case 29:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
-          actionParameters: S.optional(S.NullOr(S.Unknown).pipe(T.Body("action_parameters"))),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          actionParameters: S.optional(
+            S.NullOr(__S(1116, __c34, 28)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase1" });
+      ).annotate({ identifier: "ResponseRuleBlockRule" });
     case 30:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          actionParameters: S.optional(S.NullOr(S.Unknown).pipe(T.Body("action_parameters"))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
+          ref: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "ResponseRuleChallengeRule" });
+    case 31:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase2ActionParametersAlgorithmsItem" });
-    case 31:
-      return S.Array(__S(1086, __c33, 30));
+      ).annotate({ identifier: "ResponseRuleCompressResponseRuleActionParametersAlgorithm" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          algorithms: __S(1087, __c33, 31),
-        }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase2ActionParameters" });
+      return S.Array(__S(1119, __c34, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          actionParameters: S.optional(
-            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("action_parameters")),
-          ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.String,
-          id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          ref: S.String,
-          version: S.String,
+          algorithms: __S(1120, __c35, 0),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase2" });
+      ).annotate({ identifier: "ResponseRuleCompressResponseRuleActionParameters" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          action: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(1121, __c35, 1)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.String,
           id: S.String,
-          matchedData: S.optional(S.NullOr(__S(1029, __c32, 5)).pipe(T.Body("matched_data"))),
-          overrides: S.optional(S.NullOr(__S(1034, __c32, 10))),
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
+          ref: S.String,
+          version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase4ActionParameters" });
+      ).annotate({ identifier: "ResponseRuleCompressResponseRule" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          actionParameters: S.optional(
-            S.NullOr(__S(1090, __c34, 2)).pipe(T.Body("action_parameters")),
-          ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.String,
           id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          ref: S.String,
-          version: S.String,
+          matchedData: S.optional(S.NullOr(__S(1062, __c33, 6)).pipe(T.Body("matched_data"))),
+          overrides: S.optional(S.NullOr(__S(1067, __c33, 11))),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase4" });
+      ).annotate({ identifier: "ResponseRuleExecuteRuleActionParameters" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cookieFields: S.optional(S.NullOr(__S(1036, __c32, 12)).pipe(T.Body("cookie_fields"))),
-          rawResponseFields: S.optional(
-            S.NullOr(__S(1038, __c32, 14)).pipe(T.Body("raw_response_fields")),
+          action: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(1123, __c35, 3)).pipe(T.Body("action_parameters")),
           ),
-          requestFields: S.optional(S.NullOr(__S(1036, __c32, 12)).pipe(T.Body("request_fields"))),
-          responseFields: S.optional(
-            S.NullOr(__S(1038, __c32, 14)).pipe(T.Body("response_fields")),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
-          transformedRequestFields: S.optional(
-            S.NullOr(__S(1036, __c32, 12)).pipe(T.Body("transformed_request_fields")),
-          ),
+          expression: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
+          ref: S.String,
+          version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase8ActionParameters" });
+      ).annotate({ identifier: "ResponseRuleExecuteRule" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          actionParameters: S.optional(
-            S.NullOr(__S(1092, __c34, 4)).pipe(T.Body("action_parameters")),
+          cookieFields: S.optional(S.NullOr(__S(1069, __c33, 13)).pipe(T.Body("cookie_fields"))),
+          rawResponseFields: S.optional(
+            S.NullOr(__S(1071, __c33, 15)).pipe(T.Body("raw_response_fields")),
           ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+          requestFields: S.optional(S.NullOr(__S(1069, __c33, 13)).pipe(T.Body("request_fields"))),
+          responseFields: S.optional(
+            S.NullOr(__S(1071, __c33, 15)).pipe(T.Body("response_fields")),
           ),
-          expression: S.String,
-          id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          ref: S.String,
-          version: S.String,
+          transformedRequestFields: S.optional(
+            S.NullOr(__S(1069, __c33, 13)).pipe(T.Body("transformed_request_fields")),
+          ),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase8" });
+      ).annotate({ identifier: "ResponseRuleLogCustomFieldRuleActionParameters" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          fromList: S.optional(S.NullOr(__S(1039, __c32, 15)).pipe(T.Body("from_list"))),
-          fromValue: S.optional(S.NullOr(__S(1041, __c32, 17)).pipe(T.Body("from_value"))),
+          action: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(1125, __c35, 5)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
+          ref: S.String,
+          version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase10ActionParameters" });
+      ).annotate({ identifier: "ResponseRuleLogCustomFieldRule" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          actionParameters: S.optional(
-            S.NullOr(__S(1094, __c34, 6)).pipe(T.Body("action_parameters")),
-          ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.String,
-          id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          ref: S.String,
-          version: S.String,
+          fromList: S.optional(S.NullOr(__S(1072, __c33, 16)).pipe(T.Body("from_list"))),
+          fromValue: S.optional(S.NullOr(__S(1074, __c33, 18)).pipe(T.Body("from_value"))),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase10" });
+      ).annotate({ identifier: "ResponseRuleRedirectRuleActionParameters" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          path: __S(1040, __c32, 16),
-          origin: S.optional(S.NullOr(S.Boolean)),
+          action: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(1127, __c35, 7)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
+          ref: S.String,
+          version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsRewriteUriRulesetsRewriteUriURIPath" });
+      ).annotate({ identifier: "ResponseRuleRedirectRule" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          query: __S(1040, __c32, 16),
+          path: __S(1073, __c33, 17),
           origin: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "RulesetsRewriteUriRulesetsRewriteUriURIQuery" });
+      ).annotate({ identifier: "RewriteURIPath" });
     case 10:
-      return S.Union([__S(1096, __c34, 8), __S(1097, __c34, 9)]);
-    case 11:
       return S.suspend(() =>
         S.Struct({
-          headers: S.optional(S.NullOr(__S(1046, __c32, 22))),
-          uri: S.optional(S.NullOr(__S(1098, __c34, 10))),
+          query: __S(1073, __c33, 17),
+          origin: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase11ActionParameters" });
+      ).annotate({ identifier: "RewriteURIQuery" });
+    case 11:
+      return S.Union([__S(1129, __c35, 9), __S(1130, __c35, 10)]);
     case 12:
       return S.suspend(() =>
         S.Struct({
-          action: S.String,
-          actionParameters: S.optional(
-            S.NullOr(__S(1099, __c34, 11)).pipe(T.Body("action_parameters")),
-          ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.String,
-          id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          ref: S.String,
-          version: S.String,
+          headers: S.optional(S.NullOr(__S(1079, __c33, 23))),
+          uri: S.optional(S.NullOr(__S(1131, __c35, 11))),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase11" });
+      ).annotate({ identifier: "ResponseRuleRewriteRuleActionParameters" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          hostHeader: S.optional(S.NullOr(S.String).pipe(T.Body("host_header"))),
-          origin: S.optional(S.NullOr(__S(1047, __c32, 23))),
-          sni: S.optional(S.NullOr(__S(1048, __c32, 24))),
-        }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase12ActionParameters" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1101, __c34, 13)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1132, __c35, 12)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase12" });
+      ).annotate({ identifier: "ResponseRuleRewriteRule" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          hostHeader: S.optional(S.NullOr(S.String).pipe(T.Body("host_header"))),
+          origin: S.optional(S.NullOr(__S(1080, __c33, 24))),
+          sni: S.optional(S.NullOr(__S(1081, __c33, 25))),
+        }),
+      ).annotate({ identifier: "ResponseRuleRouteRuleActionParameters" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1049, __c32, 25)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1134, __c35, 14)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase13" });
+      ).annotate({ identifier: "ResponseRuleRouteRule" });
     case 16:
-      return S.suspend(() =>
-        S.Struct({
-          immutable: S.optional(S.NullOr(__S(1051, __c32, 27))),
-          maxAge: S.optional(S.NullOr(__S(1053, __c32, 29)).pipe(T.Body("max-age"))),
-          mustRevalidate: S.optional(
-            S.NullOr(__S(1051, __c32, 27)).pipe(T.Body("must-revalidate")),
-          ),
-          mustUnderstand: S.optional(
-            S.NullOr(__S(1051, __c32, 27)).pipe(T.Body("must-understand")),
-          ),
-          noCache: S.optional(S.NullOr(__S(1055, __c32, 31)).pipe(T.Body("no-cache"))),
-          noStore: S.optional(S.NullOr(__S(1051, __c32, 27)).pipe(T.Body("no-store"))),
-          noTransform: S.optional(S.NullOr(__S(1051, __c32, 27)).pipe(T.Body("no-transform"))),
-          private: S.optional(S.NullOr(__S(1055, __c32, 31))),
-          proxyRevalidate: S.optional(
-            S.NullOr(__S(1051, __c32, 27)).pipe(T.Body("proxy-revalidate")),
-          ),
-          public: S.optional(S.NullOr(__S(1051, __c32, 27))),
-          sMaxage: S.optional(S.NullOr(__S(1053, __c32, 29)).pipe(T.Body("s-maxage"))),
-          staleIfError: S.optional(S.NullOr(__S(1053, __c32, 29)).pipe(T.Body("stale-if-error"))),
-          staleWhileRevalidate: S.optional(
-            S.NullOr(__S(1053, __c32, 29)).pipe(T.Body("stale-while-revalidate")),
-          ),
-        }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase15ActionParameters" });
-    case 17:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1104, __c34, 16)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1082, __c33, 26)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase15" });
+      ).annotate({ identifier: "ResponseRuleScoreRule" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          immutable: S.optional(S.NullOr(__S(1084, __c33, 28))),
+          maxAge: S.optional(S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("max-age"))),
+          mustRevalidate: S.optional(
+            S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("must-revalidate")),
+          ),
+          mustUnderstand: S.optional(
+            S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("must-understand")),
+          ),
+          noCache: S.optional(S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("no-cache"))),
+          noStore: S.optional(S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("no-store"))),
+          noTransform: S.optional(S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("no-transform"))),
+          private: S.optional(S.NullOr(__S(1088, __c34, 0))),
+          proxyRevalidate: S.optional(
+            S.NullOr(__S(1084, __c33, 28)).pipe(T.Body("proxy-revalidate")),
+          ),
+          public: S.optional(S.NullOr(__S(1084, __c33, 28))),
+          sMaxage: S.optional(S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("s-maxage"))),
+          staleIfError: S.optional(S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("stale-if-error"))),
+          staleWhileRevalidate: S.optional(
+            S.NullOr(__S(1086, __c33, 30)).pipe(T.Body("stale-while-revalidate")),
+          ),
+        }),
+      ).annotate({ identifier: "ResponseRuleSetCacheControlRuleActionParameters" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          additionalCacheablePorts: S.optional(
-            S.NullOr(__S(1056, __c33, 0)).pipe(T.Body("additional_cacheable_ports")),
+          action: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(1137, __c35, 17)).pipe(T.Body("action_parameters")),
           ),
-          browserTtl: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("browser_ttl"))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
+          ref: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "ResponseRuleSetCacheControlRule" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          additionalCacheablePorts: S.optional(
+            S.NullOr(__S(1089, __c34, 1)).pipe(T.Body("additional_cacheable_ports")),
+          ),
+          browserTtl: S.optional(S.NullOr(__S(1090, __c34, 2)).pipe(T.Body("browser_ttl"))),
           cache: S.optional(S.NullOr(S.Boolean)),
-          cacheKey: S.optional(S.NullOr(__S(1066, __c33, 10)).pipe(T.Body("cache_key"))),
-          cacheReserve: S.optional(S.NullOr(__S(1067, __c33, 11)).pipe(T.Body("cache_reserve"))),
-          edgeTtl: S.optional(S.NullOr(__S(1071, __c33, 15)).pipe(T.Body("edge_ttl"))),
+          cacheKey: S.optional(S.NullOr(__S(1099, __c34, 11)).pipe(T.Body("cache_key"))),
+          cacheReserve: S.optional(S.NullOr(__S(1100, __c34, 12)).pipe(T.Body("cache_reserve"))),
+          edgeTtl: S.optional(S.NullOr(__S(1104, __c34, 16)).pipe(T.Body("edge_ttl"))),
           originCacheControl: S.optional(S.NullOr(S.Boolean).pipe(T.Body("origin_cache_control"))),
           originErrorPagePassthru: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("origin_error_page_passthru")),
           ),
           originRangeRequests: S.optional(
-            S.NullOr(__S(1072, __c33, 16)).pipe(T.Body("origin_range_requests")),
+            S.NullOr(__S(1105, __c34, 17)).pipe(T.Body("origin_range_requests")),
           ),
           readTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("read_timeout"))),
           respectStrongEtags: S.optional(S.NullOr(S.Boolean).pipe(T.Body("respect_strong_etags"))),
-          serveStale: S.optional(S.NullOr(__S(1073, __c33, 17)).pipe(T.Body("serve_stale"))),
+          serveStale: S.optional(S.NullOr(__S(1106, __c34, 18)).pipe(T.Body("serve_stale"))),
           sharedDictionary: S.optional(
-            S.NullOr(__S(1074, __c33, 18)).pipe(T.Body("shared_dictionary")),
+            S.NullOr(__S(1107, __c34, 19)).pipe(T.Body("shared_dictionary")),
           ),
           stripEtags: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_etags"))),
           stripLastModified: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_last_modified"))),
           stripSetCookie: S.optional(S.NullOr(S.Boolean).pipe(T.Body("strip_set_cookie"))),
-          vary: S.optional(S.NullOr(__S(1078, __c33, 22))),
+          vary: S.optional(S.NullOr(__S(1111, __c34, 23))),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase16ActionParameters" });
-    case 19:
+      ).annotate({ identifier: "ResponseRuleSetCacheSettingsRuleActionParameters" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1106, __c34, 18)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1139, __c35, 19)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase16" });
-    case 20:
+      ).annotate({ identifier: "ResponseRuleSetCacheSettingsRule" });
+    case 21:
       return S.suspend(() =>
         S.Struct({
           automaticHttpsRewrites: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_https_rewrites")),
           ),
-          autominify: S.optional(S.NullOr(__S(1079, __c33, 23))),
+          autominify: S.optional(S.NullOr(__S(1112, __c34, 24))),
           bic: S.optional(S.NullOr(S.Boolean)),
           contentConverter: S.optional(S.NullOr(S.Boolean).pipe(T.Body("content_converter"))),
           disableApps: S.optional(S.NullOr(S.Boolean).pipe(T.Body("disable_apps"))),
@@ -8193,115 +9157,115 @@ function __c34(j: number): any {
           ssl: S.optional(S.NullOr(S.String)),
           sxg: S.optional(S.NullOr(S.Boolean)),
           webmcpEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("webmcp_enabled"))),
-          webmcpPacks: S.optional(S.NullOr(__S(1027, __c32, 3)).pipe(T.Body("webmcp_packs"))),
+          webmcpPacks: S.optional(S.NullOr(__S(1060, __c33, 4)).pipe(T.Body("webmcp_packs"))),
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase18ActionParameters" });
-    case 21:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.String,
-          actionParameters: S.optional(
-            S.NullOr(__S(1108, __c34, 20)).pipe(T.Body("action_parameters")),
-          ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.Boolean,
-          exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
-          ),
-          expression: S.String,
-          id: S.String,
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
-          ref: S.String,
-          version: S.String,
-        }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase18" });
+      ).annotate({ identifier: "ResponseRuleSetConfigRuleActionParameters" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          phase: S.optional(S.NullOr(S.String)),
-          phases: S.optional(S.NullOr(__S(1080, __c33, 24))),
-          products: S.optional(S.NullOr(__S(1080, __c33, 24))),
-          rules: S.optional(S.NullOr(__S(1059, __c33, 3))),
-          ruleset: S.optional(S.NullOr(S.String)),
-          rulesets: S.optional(S.NullOr(__S(1027, __c32, 3))),
-        }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase19ActionParameters" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1110, __c34, 22)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1141, __c35, 21)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase19" });
+      ).annotate({ identifier: "ResponseRuleSetConfigRule" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.optional(S.NullOr(S.String)),
+          phases: S.optional(S.NullOr(__S(1113, __c34, 25))),
+          products: S.optional(S.NullOr(__S(1113, __c34, 25))),
+          rules: S.optional(S.NullOr(__S(1092, __c34, 4))),
+          ruleset: S.optional(S.NullOr(S.String)),
+          rulesets: S.optional(S.NullOr(__S(1060, __c33, 4))),
+        }),
+      ).annotate({ identifier: "ResponseRuleSkipRuleActionParameters" });
     case 24:
       return S.suspend(() =>
         S.Struct({
           action: S.String,
           actionParameters: S.optional(
-            S.NullOr(__S(1081, __c33, 25)).pipe(T.Body("action_parameters")),
+            S.NullOr(__S(1143, __c35, 23)).pipe(T.Body("action_parameters")),
           ),
-          categories: S.optional(S.NullOr(__S(1027, __c32, 3))),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           exposedCredentialCheck: S.optional(
-            S.NullOr(__S(1025, __c32, 1)).pipe(T.Body("exposed_credential_check")),
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.String,
           id: S.String,
           lastUpdated: S.String.pipe(T.Body("last_updated")),
-          logging: S.optional(S.NullOr(__S(1026, __c32, 2))),
-          ratelimit: S.optional(S.NullOr(__S(1028, __c32, 4))),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
           ref: S.String,
           version: S.String,
         }),
-      ).annotate({ identifier: "RulesetsResponseRuleCase20" });
+      ).annotate({ identifier: "ResponseRuleSkipRule" });
     case 25:
-      return S.Union([
-        __S(1084, __c33, 28),
-        __S(1085, __c33, 29),
-        __S(1089, __c34, 1),
-        __S(1085, __c33, 29),
-        __S(1091, __c34, 3),
-        __S(1085, __c33, 29),
-        __S(1085, __c33, 29),
-        __S(1085, __c33, 29),
-        __S(1093, __c34, 5),
-        __S(1085, __c33, 29),
-        __S(1095, __c34, 7),
-        __S(1100, __c34, 12),
-        __S(1102, __c34, 14),
-        __S(1103, __c34, 15),
-        __S(1085, __c33, 29),
-        __S(1105, __c34, 17),
-        __S(1107, __c34, 19),
-        __S(1085, __c33, 29),
-        __S(1109, __c34, 21),
-        __S(1111, __c34, 23),
-        __S(1112, __c34, 24),
-      ]);
+      return S.suspend(() =>
+        S.Struct({
+          action: S.String,
+          actionParameters: S.optional(
+            S.NullOr(__S(1114, __c34, 26)).pipe(T.Body("action_parameters")),
+          ),
+          categories: S.optional(S.NullOr(__S(1060, __c33, 4))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          exposedCredentialCheck: S.optional(
+            S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("exposed_credential_check")),
+          ),
+          expression: S.String,
+          id: S.String,
+          lastUpdated: S.String.pipe(T.Body("last_updated")),
+          logging: S.optional(S.NullOr(__S(1059, __c33, 3))),
+          ratelimit: S.optional(S.NullOr(__S(1061, __c33, 5))),
+          ref: S.String,
+          version: S.String,
+        }),
+      ).annotate({ identifier: "ResponseRuleTransformResponseHTMLRule" });
     case 26:
-      return S.Array(__S(1113, __c34, 25));
+      return S.Union([
+        __S(1117, __c34, 29),
+        __S(1118, __c34, 30),
+        __S(1122, __c35, 2),
+        __S(1118, __c34, 30),
+        __S(1124, __c35, 4),
+        __S(1118, __c34, 30),
+        __S(1118, __c34, 30),
+        __S(1118, __c34, 30),
+        __S(1126, __c35, 6),
+        __S(1118, __c34, 30),
+        __S(1128, __c35, 8),
+        __S(1133, __c35, 13),
+        __S(1135, __c35, 15),
+        __S(1136, __c35, 16),
+        __S(1118, __c34, 30),
+        __S(1138, __c35, 18),
+        __S(1140, __c35, 20),
+        __S(1118, __c34, 30),
+        __S(1142, __c35, 22),
+        __S(1144, __c35, 24),
+        __S(1145, __c35, 25),
+      ]);
+    case 27:
+      return S.Array(__S(1146, __c35, 26));
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8313,19 +9277,195 @@ function __c35(j: number): any {
           version: S.String,
           kind: S.String,
           phase: S.String,
-          rules: __S(1114, __c34, 26),
+          rules: __S(1147, __c35, 27),
         }),
-      ).annotate({ identifier: "CreateRuleForAccountResponseBody" });
+      ).annotate({ identifier: "CreateRuleForAccountResponseResult" });
     case 1:
       return S.suspend(() =>
-        S.NullOr(__S(1120, __c35, 0)).pipe(
+        S.NullOr(__S(1152, __c36, 0)).pipe(
           T.EnvelopePayloadRoot(),
           T.KeyDictionary(KEY_DICTIONARY),
         ),
       ).annotate({ identifier: "CreateRuleForAccountResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.String,
+          contentType: S.String.pipe(T.Body("content_type")),
+          headers: S.optional(__S(1057, __c33, 1)),
+          statusCode: S.Number.pipe(T.Body("status_code")),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockActionParametersResponse" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          response: S.optional(__S(1184, __c37, 0)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyBlockActionParameters" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestActionParametersAlgorithm" });
+    case 3:
+      return S.Array(__S(1186, __c37, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          algorithms: __S(1187, __c37, 3),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestCompressResponseActionParameters" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          matchedData: S.optional(__S(1062, __c33, 6).pipe(T.Body("matched_data"))),
+          overrides: S.optional(__S(1067, __c33, 11)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyExecuteActionParameters" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          cookieFields: S.optional(__S(1069, __c33, 13).pipe(T.Body("cookie_fields"))),
+          rawResponseFields: S.optional(__S(1071, __c33, 15).pipe(T.Body("raw_response_fields"))),
+          requestFields: S.optional(__S(1069, __c33, 13).pipe(T.Body("request_fields"))),
+          responseFields: S.optional(__S(1071, __c33, 15).pipe(T.Body("response_fields"))),
+          transformedRequestFields: S.optional(
+            __S(1069, __c33, 13).pipe(T.Body("transformed_request_fields")),
+          ),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestLogCustomFieldActionParameters" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          fromList: S.optional(__S(1072, __c33, 16).pipe(T.Body("from_list"))),
+          fromValue: S.optional(__S(1074, __c33, 18).pipe(T.Body("from_value"))),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRedirectActionParameters" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          path: __S(1073, __c33, 17),
+        }),
+      ).annotate({ identifier: "RewriteUriInputURIPath" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          query: __S(1073, __c33, 17),
+        }),
+      ).annotate({ identifier: "RewriteUriInputURIQuery" });
+    case 10:
+      return S.Union([__S(1192, __c37, 8), __S(1193, __c37, 9)]);
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          headers: S.optional(__S(1079, __c33, 23)),
+          uri: S.optional(__S(1194, __c37, 10)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRewriteActionParameters" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          hostHeader: S.optional(S.String.pipe(T.Body("host_header"))),
+          origin: S.optional(__S(1080, __c33, 24)),
+          sni: S.optional(__S(1081, __c33, 25)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodyRouteActionParameters" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          immutable: S.optional(__S(1084, __c33, 28)),
+          maxAge: S.optional(__S(1086, __c33, 30).pipe(T.Body("max-age"))),
+          mustRevalidate: S.optional(__S(1084, __c33, 28).pipe(T.Body("must-revalidate"))),
+          mustUnderstand: S.optional(__S(1084, __c33, 28).pipe(T.Body("must-understand"))),
+          noCache: S.optional(__S(1088, __c34, 0).pipe(T.Body("no-cache"))),
+          noStore: S.optional(__S(1084, __c33, 28).pipe(T.Body("no-store"))),
+          noTransform: S.optional(__S(1084, __c33, 28).pipe(T.Body("no-transform"))),
+          private: S.optional(__S(1088, __c34, 0)),
+          proxyRevalidate: S.optional(__S(1084, __c33, 28).pipe(T.Body("proxy-revalidate"))),
+          public: S.optional(__S(1084, __c33, 28)),
+          sMaxage: S.optional(__S(1086, __c33, 30).pipe(T.Body("s-maxage"))),
+          staleIfError: S.optional(__S(1086, __c33, 30).pipe(T.Body("stale-if-error"))),
+          staleWhileRevalidate: S.optional(
+            __S(1086, __c33, 30).pipe(T.Body("stale-while-revalidate")),
+          ),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestSetCacheControlActionParameters" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          additionalCacheablePorts: S.optional(
+            __S(1089, __c34, 1).pipe(T.Body("additional_cacheable_ports")),
+          ),
+          browserTtl: S.optional(__S(1090, __c34, 2).pipe(T.Body("browser_ttl"))),
+          cache: S.optional(S.Boolean),
+          cacheKey: S.optional(__S(1099, __c34, 11).pipe(T.Body("cache_key"))),
+          cacheReserve: S.optional(__S(1100, __c34, 12).pipe(T.Body("cache_reserve"))),
+          edgeTtl: S.optional(__S(1104, __c34, 16).pipe(T.Body("edge_ttl"))),
+          originCacheControl: S.optional(S.Boolean.pipe(T.Body("origin_cache_control"))),
+          originErrorPagePassthru: S.optional(S.Boolean.pipe(T.Body("origin_error_page_passthru"))),
+          originRangeRequests: S.optional(
+            __S(1105, __c34, 17).pipe(T.Body("origin_range_requests")),
+          ),
+          readTimeout: S.optional(S.Number.pipe(T.Body("read_timeout"))),
+          respectStrongEtags: S.optional(S.Boolean.pipe(T.Body("respect_strong_etags"))),
+          serveStale: S.optional(__S(1106, __c34, 18).pipe(T.Body("serve_stale"))),
+          sharedDictionary: S.optional(__S(1107, __c34, 19).pipe(T.Body("shared_dictionary"))),
+          stripEtags: S.optional(S.Boolean.pipe(T.Body("strip_etags"))),
+          stripLastModified: S.optional(S.Boolean.pipe(T.Body("strip_last_modified"))),
+          stripSetCookie: S.optional(S.Boolean.pipe(T.Body("strip_set_cookie"))),
+          vary: S.optional(__S(1111, __c34, 23)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestSetCacheSettingsActionParameters" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          automaticHttpsRewrites: S.optional(S.Boolean.pipe(T.Body("automatic_https_rewrites"))),
+          autominify: S.optional(__S(1112, __c34, 24)),
+          bic: S.optional(S.Boolean),
+          contentConverter: S.optional(S.Boolean.pipe(T.Body("content_converter"))),
+          disableApps: S.optional(S.Boolean.pipe(T.Body("disable_apps"))),
+          disableGoogleTagGateway: S.optional(S.Boolean.pipe(T.Body("disable_google_tag_gateway"))),
+          disablePayPerCrawl: S.optional(S.Boolean.pipe(T.Body("disable_pay_per_crawl"))),
+          disableRum: S.optional(S.Boolean.pipe(T.Body("disable_rum"))),
+          disableZaraz: S.optional(S.Boolean.pipe(T.Body("disable_zaraz"))),
+          emailObfuscation: S.optional(S.Boolean.pipe(T.Body("email_obfuscation"))),
+          fonts: S.optional(S.Boolean),
+          hotlinkProtection: S.optional(S.Boolean.pipe(T.Body("hotlink_protection"))),
+          mirage: S.optional(S.Boolean),
+          opportunisticEncryption: S.optional(S.Boolean.pipe(T.Body("opportunistic_encryption"))),
+          polish: S.optional(S.String),
+          redirectsForAiTraining: S.optional(S.Boolean.pipe(T.Body("redirects_for_ai_training"))),
+          requestBodyBuffering: S.optional(S.String.pipe(T.Body("request_body_buffering"))),
+          responseBodyBuffering: S.optional(S.String.pipe(T.Body("response_body_buffering"))),
+          rocketLoader: S.optional(S.Boolean.pipe(T.Body("rocket_loader"))),
+          securityLevel: S.optional(S.String.pipe(T.Body("security_level"))),
+          serverSideExcludes: S.optional(S.Boolean.pipe(T.Body("server_side_excludes"))),
+          ssl: S.optional(S.String),
+          sxg: S.optional(S.Boolean),
+          webmcpEnabled: S.optional(S.Boolean.pipe(T.Body("webmcp_enabled"))),
+          webmcpPacks: S.optional(__S(1060, __c33, 4).pipe(T.Body("webmcp_packs"))),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySetConfigActionParameters" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          phase: S.optional(S.String),
+          phases: S.optional(__S(1113, __c34, 25)),
+          products: S.optional(__S(1113, __c34, 25)),
+          rules: S.optional(__S(1092, __c34, 4)),
+          ruleset: S.optional(S.String),
+          rulesets: S.optional(__S(1060, __c33, 4)),
+        }),
+      ).annotate({ identifier: "CreateRuleForAccountRequestBodySkipActionParameters" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8333,7 +9473,7 @@ function __c36(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           rulesetId: S.String.pipe(T.Label("ruleset_id")),
           dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-          body: __S(978, __c30, 18).pipe(T.HttpBody()),
+          body: __S(1042, __c32, 18).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -8346,7 +9486,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateRuleForZoneRequest" });
   }
 }
-function __c37(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8357,32 +9497,32 @@ function __c37(j: number): any {
           name: S.String,
           kind: S.String,
           phase: S.String,
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/rulesets", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRulesetForAccountRequest" });
   }
 }
-function __c38(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(993, __c31, 1).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1185, __c37, 1).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsBlockRuleInput" });
+      ).annotate({ identifier: "BlockRuleInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -8391,248 +9531,248 @@ function __c38(j: number): any {
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsChallengeRuleInput" });
+      ).annotate({ identifier: "ChallengeRuleInput" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(996, __c31, 4).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1188, __c37, 4).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsCompressResponseRuleInput" });
+      ).annotate({ identifier: "CompressResponseRuleInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(997, __c31, 5).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1189, __c37, 5).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsExecuteRuleInput" });
+      ).annotate({ identifier: "ExecuteRuleInput" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(998, __c31, 6).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1190, __c37, 6).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsLogCustomFieldRuleInput" });
+      ).annotate({ identifier: "LogCustomFieldRuleInput" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(999, __c31, 7).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1191, __c37, 7).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsRedirectRuleInput" });
+      ).annotate({ identifier: "RedirectRuleInput" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1003, __c31, 11).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1195, __c37, 11).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsRewriteRuleInput" });
+      ).annotate({ identifier: "RewriteRuleInput" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1004, __c31, 12).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1196, __c37, 12).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsRouteRuleInput" });
+      ).annotate({ identifier: "RouteRuleInput" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1049, __c32, 25).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1082, __c33, 26).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsScoreRuleInput" });
+      ).annotate({ identifier: "ScoreRuleInput" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1005, __c31, 13).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1197, __c37, 13).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheControlRuleInput" });
+      ).annotate({ identifier: "SetCacheControlRuleInput" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1006, __c31, 14).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1198, __c37, 14).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsSetCacheSettingsRuleInput" });
+      ).annotate({ identifier: "SetCacheSettingsRuleInput" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1007, __c31, 15).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1199, __c37, 15).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsSetConfigRuleInput" });
+      ).annotate({ identifier: "SetConfigRuleInput" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1008, __c31, 16).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1200, __c37, 16).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsSkipRuleInput" });
+      ).annotate({ identifier: "SkipRuleInput" });
     case 13:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.String),
-          actionParameters: S.optional(__S(1081, __c33, 25).pipe(T.Body("action_parameters"))),
+          actionParameters: S.optional(__S(1114, __c34, 26).pipe(T.Body("action_parameters"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
           exposedCredentialCheck: S.optional(
-            __S(1025, __c32, 1).pipe(T.Body("exposed_credential_check")),
+            __S(1058, __c33, 2).pipe(T.Body("exposed_credential_check")),
           ),
           expression: S.optional(S.String),
           id: S.optional(S.String),
-          logging: S.optional(__S(1026, __c32, 2)),
-          ratelimit: S.optional(__S(1028, __c32, 4)),
+          logging: S.optional(__S(1059, __c33, 3)),
+          ratelimit: S.optional(__S(1061, __c33, 5)),
           ref: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RulesetsTransformResponseHTMLRuleInput" });
+      ).annotate({ identifier: "TransformResponseHTMLRuleInput" });
     case 14:
       return S.Union([
-        __S(1216, __c38, 0),
-        __S(1217, __c38, 1),
-        __S(1218, __c38, 2),
-        __S(1217, __c38, 1),
-        __S(1219, __c38, 3),
-        __S(1217, __c38, 1),
-        __S(1217, __c38, 1),
-        __S(1217, __c38, 1),
-        __S(1220, __c38, 4),
-        __S(1217, __c38, 1),
-        __S(1221, __c38, 5),
-        __S(1222, __c38, 6),
-        __S(1223, __c38, 7),
-        __S(1224, __c38, 8),
-        __S(1217, __c38, 1),
-        __S(1225, __c38, 9),
-        __S(1226, __c38, 10),
-        __S(1217, __c38, 1),
-        __S(1227, __c38, 11),
-        __S(1228, __c38, 12),
-        __S(1229, __c38, 13),
+        __S(1280, __c40, 0),
+        __S(1281, __c40, 1),
+        __S(1282, __c40, 2),
+        __S(1281, __c40, 1),
+        __S(1283, __c40, 3),
+        __S(1281, __c40, 1),
+        __S(1281, __c40, 1),
+        __S(1281, __c40, 1),
+        __S(1284, __c40, 4),
+        __S(1281, __c40, 1),
+        __S(1285, __c40, 5),
+        __S(1286, __c40, 6),
+        __S(1287, __c40, 7),
+        __S(1288, __c40, 8),
+        __S(1281, __c40, 1),
+        __S(1289, __c40, 9),
+        __S(1290, __c40, 10),
+        __S(1281, __c40, 1),
+        __S(1291, __c40, 11),
+        __S(1292, __c40, 12),
+        __S(1293, __c40, 13),
       ]);
     case 15:
-      return S.Array(__S(1230, __c38, 14));
+      return S.Array(__S(1294, __c40, 14));
   }
 }
-function __c39(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8643,53 +9783,11 @@ function __c39(j: number): any {
           name: S.String,
           kind: S.String,
           phase: S.String,
-          rules: S.optional(__S(1231, __c38, 15)),
+          rules: S.optional(__S(1295, __c40, 15)),
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/rulesets", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRulesetForZoneRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteRuleForAccountRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          rulesetId: S.String.pipe(T.Label("ruleset_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          dryRun: S.optional(S.Boolean.pipe(T.Query("dry_run"))),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteRuleForZoneRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

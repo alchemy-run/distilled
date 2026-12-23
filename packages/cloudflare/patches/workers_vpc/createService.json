@@ -1,0 +1,20 @@
+{
+  "description": "Align connectivity#DirectoryServicesCreate with distilled cloudflare/connectivity createDirectoryService",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#CreateService/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers_vpc#VpcServiceNameAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.workers_vpc#VpcTunnelNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers_vpc#Forbidden"
+        }
+      ]
+    }
+  ]
+}

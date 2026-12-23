@@ -5,7 +5,6 @@ import * as TxXray from "@distilled.cloud/core/telemetry-xray";
 import type * as HttpClient from "effect/http/HttpClient";
 import type * as redacted from "effect/Redacted";
 import * as C from "../category.ts";
-import type { Credentials } from "../credentials.ts";
 import type { CommonErrors } from "../errors.ts";
 import { AwsServiceErrors } from "../errors.ts";
 import { AwsProtocol } from "../protocol.ts";
@@ -121,20 +120,20 @@ export class UnauthorizedException
   ).pipe(C.withAuthError) {}
 export type RoleNameType = string;
 export type AccountIdType = string;
-export type AccessTokenType = string | redacted.Redacted<string>;
+export type AccessTokenType = redacted.Redacted<string>;
 export interface GetRoleCredentialsRequest {
   roleName: string;
   accountId: string;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export type AccessKeyType = string;
-export type SecretAccessKeyType = string | redacted.Redacted<string>;
-export type SessionTokenType = string | redacted.Redacted<string>;
+export type SecretAccessKeyType = redacted.Redacted<string>;
+export type SessionTokenType = redacted.Redacted<string>;
 export type ExpirationTimestampType = number;
 export interface RoleCredentials {
   accessKeyId?: string | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
-  sessionToken?: string | redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
+  sessionToken?: redacted.Redacted<string> | undefined;
   expiration?: number | undefined;
 }
 export interface GetRoleCredentialsResponse {
@@ -145,7 +144,7 @@ export type MaxResultType = number;
 export interface ListAccountRolesRequest {
   nextToken?: string | undefined;
   maxResults?: number | undefined;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   accountId: string;
 }
 export interface RoleInfo {
@@ -160,7 +159,7 @@ export interface ListAccountRolesResponse {
 export interface ListAccountsRequest {
   nextToken?: string | undefined;
   maxResults?: number | undefined;
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export type AccountNameType = string;
 export type EmailAddressType = string;
@@ -175,7 +174,7 @@ export interface ListAccountsResponse {
   accountList?: AccountInfo[] | undefined;
 }
 export interface LogoutRequest {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
 }
 export interface LogoutResponse {}
 export type ErrorDescription = string;
@@ -193,7 +192,7 @@ export const getRoleCredentials: API.OperationMethod<
   GetRoleCredentialsRequest & RegionInput,
   GetRoleCredentialsResponse,
   GetRoleCredentialsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetRoleCredentialsRequest>,
   output: __S(2, __c0, 2) as any as S.Schema<GetRoleCredentialsResponse>,
@@ -224,7 +223,7 @@ export const listAccountRoles: API.PaginatedOperationMethod<
   ListAccountRolesRequest & RegionInput,
   ListAccountRolesResponse,
   ListAccountRolesError,
-  Credentials | HttpClient.HttpClient,
+  HttpClient.HttpClient,
   RoleInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(4, __c1, 0) as any as S.Schema<ListAccountRolesRequest>,
@@ -264,7 +263,7 @@ export const listAccounts: API.PaginatedOperationMethod<
   ListAccountsRequest & RegionInput,
   ListAccountsResponse,
   ListAccountsError,
-  Credentials | HttpClient.HttpClient,
+  HttpClient.HttpClient,
   AccountInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<ListAccountsRequest>,
@@ -314,7 +313,7 @@ export const logout: API.OperationMethod<
   LogoutRequest & RegionInput,
   LogoutResponse,
   LogoutError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12, __c3, 0) as any as S.Schema<LogoutRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<LogoutResponse>,

@@ -78,7 +78,7 @@ export interface CreateWorkspaceTokenRequest {
   region?: string | undefined;
 }
 export interface CreateWorkspaceTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: string | undefined;
   RequestId?: string | undefined;
 }

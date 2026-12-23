@@ -2,11 +2,6 @@
   "description": "Align queues#Delete with distilled cloudflare/queues deleteQueue",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#DeleteQueue/input/target",
-      "value": "com.cloudflare.queues#DeleteQueueRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#DeleteQueue/errors",
       "value": [

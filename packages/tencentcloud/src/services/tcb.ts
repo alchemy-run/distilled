@@ -40,14 +40,14 @@ export interface LocalizedMessage {
 }
 export interface ProviderRequestParametersMap {
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   RedirectUri?: string | undefined;
   RegisterUserRoleId?: string | undefined;
   RegisterUserAutoLicense?: string | undefined;
   AuthPosition?: string | undefined;
   GrantType?: string | undefined;
-  ClientCredentials?: string | Redacted.Redacted<string> | undefined;
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  ClientCredentials?: Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   ExpiresIn?: string | undefined;
   RegisterUserType?: string | undefined;
 }
@@ -64,7 +64,7 @@ export interface ProviderConfig {
   Issuer?: string | null | undefined;
   JwksUri?: string | null | undefined;
   ClientId?: string | null | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  ClientSecret?: Redacted.Redacted<string> | null | undefined;
   RedirectUri?: string | null | undefined;
   Scope?: string | null | undefined;
   AuthorizationEndpoint?: string | null | undefined;
@@ -117,8 +117,8 @@ export interface AssumeRoleForAllocatedEnvRequest {
 }
 export interface AssumeRoleForAllocatedEnvResponse {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
   ExpiredTime?: number | null | undefined;
   IsCache?: boolean | undefined;
   RequestId?: string | undefined;
@@ -167,8 +167,8 @@ export type AIModelList = Array<AIModel>;
 export interface AIModelSecret {
   SecretSource?: string | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateAIModelRequest {
   EnvId: string;
@@ -196,7 +196,7 @@ export interface CreateApiKeyRequest {
 export interface CreateApiKeyResponse {
   KeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  ApiKey?: Redacted.Redacted<string> | null | undefined;
   ExpireAt?: string | null | undefined;
   CreateAt?: string | null | undefined;
   RequestId?: string | undefined;
@@ -214,7 +214,7 @@ export interface CreateAuthUserRequest {
   EnvId: string;
   Email?: string | undefined;
   Phone?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EmailConfirm?: boolean | undefined;
   PhoneConfirm?: boolean | undefined;
   UserMetadata?: string | undefined;
@@ -243,10 +243,18 @@ export interface AuthUser {
   Phone?: string | undefined;
   PhoneConfirmedAt?: string | undefined;
   ConfirmedAt?: string | undefined;
+  ConfirmationSentAt?: string | undefined;
+  RecoverySentAt?: string | undefined;
+  EmailChangeSentAt?: string | undefined;
   AppMetadata?: string | undefined;
   UserMetadata?: string | undefined;
+  BannedUntil?: string | undefined;
+  IsAnonymous?: boolean | undefined;
+  IsSsoUser?: boolean | undefined;
   CreatedAt?: string | undefined;
   UpdatedAt?: string | undefined;
+  LastSignInAt?: string | undefined;
+  DeletedAt?: string | undefined;
   Identities?: AuthIdentityList | undefined;
 }
 export interface CreateAuthUserResponse {
@@ -339,7 +347,7 @@ export interface BuildStep {
 export type BuildStepList = Array<BuildStep>;
 export interface BuildSecret {
   Name?: string | undefined;
-  Value?: string | Redacted.Redacted<string> | undefined;
+  Value?: Redacted.Redacted<string> | undefined;
 }
 export type BuildSecretList = Array<BuildSecret>;
 export interface CloudAppWebHook {
@@ -409,7 +417,7 @@ export interface CreateCustomAuthProviderRequest {
   Identifier: string;
   Name?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   AcceptableClientIds?: StringList | undefined;
   Scopes?: StringList | undefined;
   AttributeMapping?: string | undefined;
@@ -472,7 +480,7 @@ export interface CreateCustomLoginKeyRequest {
   region?: string | undefined;
 }
 export interface CreateCustomLoginKeyResponse {
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   KeyID?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -795,7 +803,7 @@ export interface CreateUserRequest {
   Name: string;
   Uid?: string | undefined;
   Type?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   UserStatus?: string | undefined;
   NickName?: string | undefined;
   Phone?: string | undefined;
@@ -985,7 +993,7 @@ export interface DescribeApiKeyListRequest {
 export interface ApiKeyToken {
   KeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  ApiKey?: Redacted.Redacted<string> | null | undefined;
   ExpireAt?: string | null | undefined;
   CreateAt?: string | null | undefined;
 }
@@ -1007,26 +1015,81 @@ export interface AuthConfig {
   ExternalAppleAdditionalClientIds?: string | undefined;
   ExternalAppleClientId?: string | undefined;
   ExternalAppleEnabled?: boolean | undefined;
-  ExternalAppleSecret?: string | Redacted.Redacted<string> | undefined;
+  ExternalAppleSecret?: Redacted.Redacted<string> | undefined;
   ExternalEmailEnabled?: boolean | undefined;
   ExternalEmailMagicLinkEnabled?: boolean | undefined;
+  ExternalGithubClientId?: string | undefined;
+  ExternalGithubEnabled?: boolean | undefined;
+  ExternalGithubSecret?: Redacted.Redacted<string> | undefined;
   ExternalPhoneEnabled?: boolean | undefined;
+  ExternalRedirectUrl?: string | undefined;
+  JwtExp?: number | undefined;
   MailerAllowUnverifiedEmailSignIns?: boolean | undefined;
   MailerAUTOCONFIRM?: boolean | undefined;
   MailerOtpExp?: number | undefined;
   MailerOtpLength?: number | undefined;
   MailerSecureEmailChangeEnabled?: boolean | undefined;
+  MailerSubjectsConfirmation?: string | undefined;
+  MailerSubjectsEmailChange?: string | undefined;
+  MailerSubjectsInvite?: string | undefined;
+  MailerSubjectsMagicLink?: string | undefined;
+  MailerSubjectsREAUTHENTICATION?: string | undefined;
+  MailerSubjectsRecovery?: string | undefined;
+  MailerSubjectsPasswordChangedNotification?: Redacted.Redacted<string> | undefined;
+  MailerSubjectsEmailChangedNotification?: string | undefined;
+  MailerSubjectsPhoneChangedNotification?: string | undefined;
+  MailerSubjectsIdentityLinkedNotification?: string | undefined;
+  MailerSubjectsIdentityUnLinkedNotification?: string | undefined;
+  MailerSubjectsMfaFactorEnrolledNotification?: string | undefined;
+  MailerSubjectsMfaFactorUnEnrolledNotification?: string | undefined;
+  MailerTemplatesConfirmationContent?: string | undefined;
+  MailerTemplatesEmailChangeContent?: string | undefined;
+  MailerTemplatesInviteContent?: string | undefined;
+  MailerTemplatesMagicLinkContent?: string | undefined;
+  MailerTemplatesREAUTHENTICATIONContent?: string | undefined;
+  MailerTemplatesRecoveryContent?: string | undefined;
+  MailerTemplatesPasswordChangedNotificationContent?: Redacted.Redacted<string> | undefined;
+  MailerTemplatesEmailChangedNotificationContent?: string | undefined;
+  MailerTemplatesPhoneChangedNotificationContent?: string | undefined;
+  MailerTemplatesIdentityLinkedNotificationContent?: string | undefined;
+  MailerTemplatesIdentityUnLinkedNotificationContent?: string | undefined;
+  MailerTemplatesMfaFactorEnrolledNotificationContent?: string | undefined;
+  MailerTemplatesMfaFactorUnEnrolledNotificationContent?: string | undefined;
+  MailerNotificationsPasswordChangedEnabled?: boolean | undefined;
+  MailerNotificationsEmailChangedEnabled?: boolean | undefined;
+  MailerNotificationsPhoneChangedEnabled?: boolean | undefined;
+  MailerNotificationsIdentityLinkedEnabled?: boolean | undefined;
+  MailerNotificationsIdentityUnLinkedEnabled?: boolean | undefined;
+  MailerNotificationsMfaFactorEnrolledEnabled?: boolean | undefined;
+  MailerNotificationsMfaFactorUnEnrolledEnabled?: boolean | undefined;
+  MailerUrlPathsConfirmation?: string | undefined;
+  MailerUrlPathsEmailChange?: string | undefined;
+  MailerUrlPathsInvite?: string | undefined;
+  MailerUrlPathsRecovery?: string | undefined;
+  PasswordMinLength?: number | undefined;
+  PasswordRequiredCharacters?: Redacted.Redacted<string> | undefined;
   RateLimitAnonymousUsers?: number | undefined;
   RateLimitEmailSent?: number | undefined;
   RateLimitOtp?: number | undefined;
   RateLimitSmsSent?: number | undefined;
   RateLimitTokenRefresh?: number | undefined;
   RateLimitVerify?: number | undefined;
+  SamlAllowEncryptedAssertions?: boolean | undefined;
+  SamlEnabled?: boolean | undefined;
+  SamlExternalUrl?: string | undefined;
+  SecurityCaptchaEnabled?: boolean | undefined;
+  SecurityCaptchaProvider?: string | undefined;
+  SecurityCaptchaSecret?: Redacted.Redacted<string> | undefined;
+  SecurityManualLinkingEnabled?: boolean | undefined;
+  SecurityRefreshTokenReuseInterval?: number | undefined;
+  SecurityUpdatePwdReAuth?: boolean | undefined;
+  SiteUrl?: string | undefined;
   SmsAUTOCONFIRM?: boolean | undefined;
+  SmsMaxFrequency?: number | undefined;
   SmsOtpExp?: number | undefined;
   SmsOtpLength?: number | undefined;
   SmsProvider?: string | undefined;
-  SmsTestOtp?: string | Redacted.Redacted<string> | undefined;
+  SmsTestOtp?: Redacted.Redacted<string> | undefined;
   SmtpAdminEmail?: string | undefined;
   SmtpHeaders?: string | undefined;
   SmtpHost?: string | undefined;
@@ -1042,7 +1105,7 @@ export interface AuthConfig {
   SmsTestOtpValidUntil?: string | undefined;
   SmsBYOAuthType?: string | undefined;
   SmsBYOSecretId?: string | undefined;
-  SmsBYOSecretKey?: string | Redacted.Redacted<string> | undefined;
+  SmsBYOSecretKey?: Redacted.Redacted<string> | undefined;
   SmsBYOCredentialKeyId?: string | undefined;
   SmsBYOSdkAppId?: string | undefined;
   SmsBYOSignName?: string | undefined;
@@ -1053,7 +1116,7 @@ export interface AuthConfig {
   SmsBYOFunctionName?: string | undefined;
   ExternalGoogleEnabled?: boolean | undefined;
   ExternalGoogleClientId?: string | undefined;
-  ExternalGoogleSecret?: string | Redacted.Redacted<string> | undefined;
+  ExternalGoogleSecret?: Redacted.Redacted<string> | undefined;
   ExternalGoogleAdditionalClientIds?: string | undefined;
   ExternalGoogleSkipNonceCheck?: boolean | undefined;
 }
@@ -1153,6 +1216,10 @@ export interface OrderInfo {
   Flag?: string | undefined;
   ReqBody?: string | undefined;
 }
+export interface QpsConfig {
+  QpsQuota?: number | undefined;
+  QpsCustomLimit?: number | undefined;
+}
 export interface EnvBillingInfoItem {
   EnvId?: string | undefined;
   PackageId?: string | undefined;
@@ -1171,6 +1238,7 @@ export interface EnvBillingInfoItem {
   ExtPackageType?: string | undefined;
   EnvCharged?: string | undefined;
   EnvActivated?: string | undefined;
+  EnvQps?: QpsConfig | undefined;
 }
 export type EnvBillingInfoItemList = Array<EnvBillingInfoItem>;
 export interface DescribeBillingInfoResponse {
@@ -1237,6 +1305,7 @@ export interface DescribeCloudAppInfoResponse {
 }
 export interface CloudAppFilter {
   ServiceNameList?: StringList | undefined;
+  DeployTypes?: StringList | undefined;
 }
 export interface DescribeCloudAppListRequest {
   EnvId: string;
@@ -1513,6 +1582,11 @@ export interface DescribeCreditsUsageDetailResponse {
   Usages?: EnvPkgCreditsUsageList | undefined;
   RequestId?: string | undefined;
 }
+export interface CurveResource {
+  ResourceID?: string | undefined;
+  SubresourceID?: string | undefined;
+}
+export type CurveResourceList = Array<CurveResource>;
 export interface DescribeCurveDataRequest {
   EnvId: string;
   MetricName: string;
@@ -1523,11 +1597,19 @@ export interface DescribeCurveDataRequest {
   SubresourceID?: string | undefined;
   ThirdResource?: string | undefined;
   Period?: number | undefined;
+  Resources?: CurveResourceList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export type LongList = Array<number>;
 export type DoubleList = Array<number>;
+export interface CurveDataItem {
+  ResourceID?: string | undefined;
+  SubresourceID?: string | undefined;
+  Values?: DoubleList | undefined;
+  Time?: LongList | undefined;
+}
+export type CurveDataItemList = Array<CurveDataItem>;
 export interface DescribeCurveDataResponse {
   StartTime?: string | undefined;
   EndTime?: string | undefined;
@@ -1537,6 +1619,7 @@ export interface DescribeCurveDataResponse {
   Time?: LongList | undefined;
   NewValues?: DoubleList | undefined;
   Statistics?: string | undefined;
+  CurveDataList?: CurveDataItemList | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeCustomAuthProviderRequest {
@@ -1589,7 +1672,7 @@ export interface AccessSourceSetting {
   SourceType: string;
   Action?: string | undefined;
   WOAAuth?: string | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | undefined;
+  AuthToken?: Redacted.Redacted<string> | undefined;
   VPCWhiteList?: VPCWhiteListConfig | undefined;
 }
 export type AccessSourceSettingList = Array<AccessSourceSetting>;
@@ -1608,6 +1691,7 @@ export interface DescribeEnvAccountCircleResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeEnvInfoRequest {
+  EnvId: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1680,6 +1764,7 @@ export type StorageInfoList = Array<StorageInfo>;
 export interface FunctionInfo {
   Namespace?: string | undefined;
   Region?: string | undefined;
+  Backend?: string | undefined;
 }
 export type FunctionInfoList = Array<FunctionInfo>;
 export interface LogServiceInfo {
@@ -1722,20 +1807,20 @@ export interface EnvInfo {
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
   Status?: string | undefined;
-  Databases?: DatabasesInfoList | undefined;
-  Storages?: StorageInfoList | undefined;
-  Functions?: FunctionInfoList | undefined;
+  Databases?: DatabasesInfoList | null | undefined;
+  Storages?: StorageInfoList | null | undefined;
+  Functions?: FunctionInfoList | null | undefined;
   PackageId?: string | undefined;
   PackageName?: string | undefined;
-  LogServices?: LogServiceInfoList | undefined;
-  StaticStorages?: StaticStorageInfoList | undefined;
+  LogServices?: LogServiceInfoList | null | undefined;
+  StaticStorages?: StaticStorageInfoList | null | undefined;
   IsAutoDegrade?: boolean | undefined;
   EnvChannel?: string | undefined;
   PayMode?: string | undefined;
   IsDefault?: boolean | undefined;
   Region?: string | undefined;
-  Tags?: TagList | undefined;
-  CustomLogServices?: ClsInfoList | undefined;
+  Tags?: TagList | null | undefined;
+  CustomLogServices?: ClsInfoList | null | undefined;
   EnvType?: string | undefined;
   IsDauPackage?: boolean | undefined;
   PackageType?: string | undefined;
@@ -1743,6 +1828,7 @@ export interface EnvInfo {
   Recycle?: string | undefined;
   Meta?: KVPairList | undefined;
   PostgreSQL?: PostgreSQLInfoList | undefined;
+  PlatformId?: string | undefined;
 }
 export type EnvInfoList = Array<EnvInfo>;
 export interface DescribeEnvsResponse {
@@ -1906,7 +1992,7 @@ export interface SMSProviderTemplateConfig {
   SignName?: string | null | undefined;
   AuthType?: string | null | undefined;
   SecretId?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   SenderId?: string | null | undefined;
   TemplateExtendParam?: SMSTemplateParamsList | null | undefined;
   CredentialAuthKeyId?: string | null | undefined;
@@ -2541,7 +2627,7 @@ export interface EmailSmtpConfig {
   ServerHost?: string | undefined;
   ServerPort?: number | undefined;
   AccountUsername?: string | undefined;
-  AccountPassword?: string | Redacted.Redacted<string> | undefined;
+  AccountPassword?: Redacted.Redacted<string> | undefined;
   SecurityMode?: string | undefined;
 }
 export interface LocalizedTemplate {
@@ -2702,7 +2788,7 @@ export interface ModifyAuthUserRequest {
   Id: string;
   Email?: string | undefined;
   Phone?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EmailConfirm?: boolean | undefined;
   PhoneConfirm?: boolean | undefined;
   UserMetadata?: string | undefined;
@@ -2741,7 +2827,7 @@ export interface ModifyCustomAuthProviderRequest {
   Identifier: string;
   Name?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   AcceptableClientIds?: StringList | undefined;
   Scopes?: StringList | undefined;
   PKCEEnabled?: boolean | undefined;
@@ -2941,7 +3027,7 @@ export interface ModifyUserRequest {
   Uid: string;
   Name?: string | undefined;
   Type?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   UserStatus?: string | undefined;
   NickName?: string | undefined;
   Phone?: string | undefined;
@@ -3073,7 +3159,7 @@ export interface RepairPGUserMigrationHistoryResponse {
 }
 export interface ResetPGAccountPasswordRequest {
   EnvId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4075,7 +4161,7 @@ export const describeBillingInfo: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3584, __c112, 0) as any as S.Schema<DescribeBillingInfoRequest>,
-  output: __S(3588, __c112, 4) as any as S.Schema<DescribeBillingInfoResponse>,
+  output: __S(3589, __c112, 5) as any as S.Schema<DescribeBillingInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4295,8 +4381,8 @@ export const describeCurveData: API.OperationMethod<
   DescribeCurveDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4128, __c129, 0) as any as S.Schema<DescribeCurveDataRequest>,
-  output: __S(4130, __c129, 2) as any as S.Schema<DescribeCurveDataResponse>,
+  input: __S(4130, __c129, 2) as any as S.Schema<DescribeCurveDataRequest>,
+  output: __S(4134, __c129, 6) as any as S.Schema<DescribeCurveDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -8314,19 +8400,78 @@ function __c107(j: number): any {
           ExternalAppleSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ExternalEmailEnabled: S.optional(S.Boolean),
           ExternalEmailMagicLinkEnabled: S.optional(S.Boolean),
+          ExternalGithubClientId: S.optional(S.String),
+          ExternalGithubEnabled: S.optional(S.Boolean),
+          ExternalGithubSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           ExternalPhoneEnabled: S.optional(S.Boolean),
+          ExternalRedirectUrl: S.optional(S.String),
+          JwtExp: S.optional(S.Number),
           MailerAllowUnverifiedEmailSignIns: S.optional(S.Boolean),
           MailerAUTOCONFIRM: S.optional(S.Boolean),
           MailerOtpExp: S.optional(S.Number),
           MailerOtpLength: S.optional(S.Number),
           MailerSecureEmailChangeEnabled: S.optional(S.Boolean),
+          MailerSubjectsConfirmation: S.optional(S.String),
+          MailerSubjectsEmailChange: S.optional(S.String),
+          MailerSubjectsInvite: S.optional(S.String),
+          MailerSubjectsMagicLink: S.optional(S.String),
+          MailerSubjectsREAUTHENTICATION: S.optional(S.String),
+          MailerSubjectsRecovery: S.optional(S.String),
+          MailerSubjectsPasswordChangedNotification: S.optional(
+            S.String.pipe(T.SensitiveValue({})),
+          ),
+          MailerSubjectsEmailChangedNotification: S.optional(S.String),
+          MailerSubjectsPhoneChangedNotification: S.optional(S.String),
+          MailerSubjectsIdentityLinkedNotification: S.optional(S.String),
+          MailerSubjectsIdentityUnLinkedNotification: S.optional(S.String),
+          MailerSubjectsMfaFactorEnrolledNotification: S.optional(S.String),
+          MailerSubjectsMfaFactorUnEnrolledNotification: S.optional(S.String),
+          MailerTemplatesConfirmationContent: S.optional(S.String),
+          MailerTemplatesEmailChangeContent: S.optional(S.String),
+          MailerTemplatesInviteContent: S.optional(S.String),
+          MailerTemplatesMagicLinkContent: S.optional(S.String),
+          MailerTemplatesREAUTHENTICATIONContent: S.optional(S.String),
+          MailerTemplatesRecoveryContent: S.optional(S.String),
+          MailerTemplatesPasswordChangedNotificationContent: S.optional(
+            S.String.pipe(T.SensitiveValue({})),
+          ),
+          MailerTemplatesEmailChangedNotificationContent: S.optional(S.String),
+          MailerTemplatesPhoneChangedNotificationContent: S.optional(S.String),
+          MailerTemplatesIdentityLinkedNotificationContent: S.optional(S.String),
+          MailerTemplatesIdentityUnLinkedNotificationContent: S.optional(S.String),
+          MailerTemplatesMfaFactorEnrolledNotificationContent: S.optional(S.String),
+          MailerTemplatesMfaFactorUnEnrolledNotificationContent: S.optional(S.String),
+          MailerNotificationsPasswordChangedEnabled: S.optional(S.Boolean),
+          MailerNotificationsEmailChangedEnabled: S.optional(S.Boolean),
+          MailerNotificationsPhoneChangedEnabled: S.optional(S.Boolean),
+          MailerNotificationsIdentityLinkedEnabled: S.optional(S.Boolean),
+          MailerNotificationsIdentityUnLinkedEnabled: S.optional(S.Boolean),
+          MailerNotificationsMfaFactorEnrolledEnabled: S.optional(S.Boolean),
+          MailerNotificationsMfaFactorUnEnrolledEnabled: S.optional(S.Boolean),
+          MailerUrlPathsConfirmation: S.optional(S.String),
+          MailerUrlPathsEmailChange: S.optional(S.String),
+          MailerUrlPathsInvite: S.optional(S.String),
+          MailerUrlPathsRecovery: S.optional(S.String),
+          PasswordMinLength: S.optional(S.Number),
+          PasswordRequiredCharacters: S.optional(S.String.pipe(T.SensitiveValue({}))),
           RateLimitAnonymousUsers: S.optional(S.Number),
           RateLimitEmailSent: S.optional(S.Number),
           RateLimitOtp: S.optional(S.Number),
           RateLimitSmsSent: S.optional(S.Number),
           RateLimitTokenRefresh: S.optional(S.Number),
           RateLimitVerify: S.optional(S.Number),
+          SamlAllowEncryptedAssertions: S.optional(S.Boolean),
+          SamlEnabled: S.optional(S.Boolean),
+          SamlExternalUrl: S.optional(S.String),
+          SecurityCaptchaEnabled: S.optional(S.Boolean),
+          SecurityCaptchaProvider: S.optional(S.String),
+          SecurityCaptchaSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          SecurityManualLinkingEnabled: S.optional(S.Boolean),
+          SecurityRefreshTokenReuseInterval: S.optional(S.Number),
+          SecurityUpdatePwdReAuth: S.optional(S.Boolean),
+          SiteUrl: S.optional(S.String),
           SmsAUTOCONFIRM: S.optional(S.Boolean),
+          SmsMaxFrequency: S.optional(S.Number),
           SmsOtpExp: S.optional(S.Number),
           SmsOtpLength: S.optional(S.Number),
           SmsProvider: S.optional(S.String),
@@ -8505,6 +8650,13 @@ function __c112(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          QpsQuota: S.optional(S.Number),
+          QpsCustomLimit: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "QpsConfig" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           EnvId: S.optional(S.String),
           PackageId: S.optional(S.String),
           IsAutoRenew: S.optional(S.Boolean),
@@ -8522,14 +8674,15 @@ function __c112(j: number): any {
           ExtPackageType: S.optional(S.String),
           EnvCharged: S.optional(S.String),
           EnvActivated: S.optional(S.String),
+          EnvQps: S.optional(__S(3586, __c112, 2)),
         }),
       ).annotate({ identifier: "EnvBillingInfoItem" });
-    case 3:
-      return S.Array(__S(3586, __c112, 2));
     case 4:
+      return S.Array(__S(3587, __c112, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          EnvBillingInfoList: S.optional(__S(3587, __c112, 3)),
+          EnvBillingInfoList: S.optional(__S(3588, __c112, 4)),
           Total: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
@@ -8638,6 +8791,7 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ServiceNameList: S.optional(__S(4288, __c134, 0)),
+          DeployTypes: S.optional(__S(4288, __c134, 0)),
         }),
       ).annotate({ identifier: "CloudAppFilter" });
     case 1:
@@ -9103,6 +9257,15 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ResourceID: S.optional(S.String),
+          SubresourceID: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CurveResource" });
+    case 1:
+      return S.Array(__S(4128, __c129, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           EnvId: S.String,
           MetricName: S.String,
           StartTime: S.String,
@@ -9112,22 +9275,35 @@ function __c129(j: number): any {
           SubresourceID: S.optional(S.String),
           ThirdResource: S.optional(S.String),
           Period: S.optional(S.Number),
+          Resources: S.optional(__S(4129, __c129, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tcb", version: "2018-06-08", action: "DescribeCurveData" })),
       ).annotate({ identifier: "DescribeCurveDataRequest" });
-    case 1:
+    case 3:
       return S.Array(S.Number);
-    case 2:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          ResourceID: S.optional(S.String),
+          SubresourceID: S.optional(S.String),
+          Values: S.optional(__S(4131, __c129, 3)),
+          Time: S.optional(__S(4131, __c129, 3)),
+        }),
+      ).annotate({ identifier: "CurveDataItem" });
+    case 5:
+      return S.Array(__S(4132, __c129, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           StartTime: S.optional(S.String),
           EndTime: S.optional(S.String),
           MetricName: S.optional(S.String),
           Period: S.optional(S.Number),
-          Values: S.optional(__S(4129, __c129, 1)),
-          Time: S.optional(__S(4129, __c129, 1)),
-          NewValues: S.optional(__S(4129, __c129, 1)),
+          Values: S.optional(__S(4131, __c129, 3)),
+          Time: S.optional(__S(4131, __c129, 3)),
+          NewValues: S.optional(__S(4131, __c129, 3)),
           Statistics: S.optional(S.String),
+          CurveDataList: S.optional(__S(4133, __c129, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCurveDataResponse" });
@@ -9333,6 +9509,7 @@ function __c141(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          EnvId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tcb", version: "2018-06-08", action: "DescribeEnvInfo" })),
       ).annotate({ identifier: "DescribeEnvInfoRequest" });
@@ -9440,6 +9617,7 @@ function __c144(j: number): any {
         S.Struct({
           Namespace: S.optional(S.String),
           Region: S.optional(S.String),
+          Backend: S.optional(S.String),
         }),
       ).annotate({ identifier: "FunctionInfo" });
     case 6:
@@ -9502,20 +9680,20 @@ function __c144(j: number): any {
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           Status: S.optional(S.String),
-          Databases: S.optional(__S(4610, __c144, 2)),
-          Storages: S.optional(__S(4612, __c144, 4)),
-          Functions: S.optional(__S(4614, __c144, 6)),
+          Databases: S.optional(S.NullOr(__S(4610, __c144, 2))),
+          Storages: S.optional(S.NullOr(__S(4612, __c144, 4))),
+          Functions: S.optional(S.NullOr(__S(4614, __c144, 6))),
           PackageId: S.optional(S.String),
           PackageName: S.optional(S.String),
-          LogServices: S.optional(__S(4616, __c144, 8)),
-          StaticStorages: S.optional(__S(4618, __c144, 10)),
+          LogServices: S.optional(S.NullOr(__S(4616, __c144, 8))),
+          StaticStorages: S.optional(S.NullOr(__S(4618, __c144, 10))),
           IsAutoDegrade: S.optional(S.Boolean),
           EnvChannel: S.optional(S.String),
           PayMode: S.optional(S.String),
           IsDefault: S.optional(S.Boolean),
           Region: S.optional(S.String),
-          Tags: S.optional(__S(161, __c5, 1)),
-          CustomLogServices: S.optional(__S(4620, __c144, 12)),
+          Tags: S.optional(S.NullOr(__S(161, __c5, 1))),
+          CustomLogServices: S.optional(S.NullOr(__S(4620, __c144, 12))),
           EnvType: S.optional(S.String),
           IsDauPackage: S.optional(S.Boolean),
           PackageType: S.optional(S.String),
@@ -9523,6 +9701,7 @@ function __c144(j: number): any {
           Recycle: S.optional(S.String),
           Meta: S.optional(__S(3681, __c115, 1)),
           PostgreSQL: S.optional(__S(4622, __c144, 14)),
+          PlatformId: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvInfo" });
     case 16:
@@ -10597,10 +10776,18 @@ function __c177(j: number): any {
           Phone: S.optional(S.String),
           PhoneConfirmedAt: S.optional(S.String),
           ConfirmedAt: S.optional(S.String),
+          ConfirmationSentAt: S.optional(S.String),
+          RecoverySentAt: S.optional(S.String),
+          EmailChangeSentAt: S.optional(S.String),
           AppMetadata: S.optional(S.String),
           UserMetadata: S.optional(S.String),
+          BannedUntil: S.optional(S.String),
+          IsAnonymous: S.optional(S.Boolean),
+          IsSsoUser: S.optional(S.Boolean),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
+          LastSignInAt: S.optional(S.String),
+          DeletedAt: S.optional(S.String),
           Identities: S.optional(__S(5665, __c177, 1)),
         }),
       ).annotate({ identifier: "AuthUser" });

@@ -64,7 +64,7 @@ export interface CreateCosSecKeyInstanceResponse {
   CosId?: string | undefined;
   CosKey?: string | undefined;
   CosPrefix?: string | undefined;
-  CosToken?: string | Redacted.Redacted<string> | undefined;
+  CosToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface AndroidAppInfo {

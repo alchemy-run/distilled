@@ -5,12 +5,13 @@
  */
 
 import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Effect from "effect/Effect";
 import type * as S from "effect/Schema";
 import type * as AST from "effect/SchemaAST";
 import type { Operation } from "../client/operation.ts";
 import {
+  ErrorDocument,
+  serializeError,
   Unreadable,
   type ProtocolImpl,
   type ProtocolHandler,
@@ -61,7 +62,7 @@ import { errorBody, inputEncoderSync } from "../util/codec.ts";
 import { sanitizeErrorCode } from "../util/error.ts";
 import { headerReader, notBase64 } from "../util/headers.ts";
 import { extractStaticQueryParams } from "../util/query-params.ts";
-import { applyHttpTrait, bindInputToRequest } from "../util/serialize-input.ts";
+import { applyHttpTrait, bindInputToRequest, checkLabels } from "../util/serialize-input.ts";
 import {
   convertStreamingInput,
   readableToEffectStream,
@@ -145,6 +146,8 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
   const prefixHeaderProps: PrefixHeaderProp[] = [];
   let outputPayloadProp: PayloadProp | undefined;
   let responseCodePropName: string | undefined;
+  // Whether a member is read from the body's root element.
+  let hasBodyMembers = false;
 
   for (const prop of outputProps) {
     const name = String(prop.name);
@@ -180,59 +183,78 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         // (e.g., when using Schema.pipe to add HttpPayload annotation)
         xmlName: getXmlNameFromAST(prop.type) ?? getIdentifier(prop.type) ?? name,
       };
+    } else {
+      hasBodyMembers = true;
     }
   }
 
-  const serialize = (input: unknown): Request | InvalidInput => {
-    // Encode the input via schema - handles all transformations
-    const encoded = encodeInput(input);
+  const serialize = (input: unknown) =>
+    Effect.flatMap(
+      Effect.try({
+        // Encode the input via schema - handles all transformations
+        try: () => encodeInput(input) as Record<string, unknown>,
+        catch: serializeError,
+      }),
+      (encoded) => {
+        const built = Effect.try({
+          try: (): Request => {
+            const request: Request = {
+              method: "POST",
+              path: "/",
+              query: {},
+              headers: {},
+            };
 
-    const request: Request = {
-      method: "POST",
-      path: "/",
-      query: {},
-      headers: {},
-    };
+            applyHttpTrait(inputAst, request);
+            const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bindInputToRequest(
+              inputAst,
+              encoded,
+              request,
+            );
+            extractStaticQueryParams(request);
 
-    applyHttpTrait(inputAst, request);
-    const bound = bindInputToRequest(inputAst, encoded as Record<string, unknown>, request);
-    if (bound instanceof InvalidInput) return bound;
-    const { payloadValue, payloadAst, bodyMembers, hasBodyMembers } = bound;
-    extractStaticQueryParams(request);
+            // Serialize body
+            if (payloadValue !== undefined && payloadAst !== undefined) {
+              if (payloadIsStreaming) {
+                request.body = convertStreamingInput(payloadValue as StreamingInputBody);
+                // A blob payload's @mediaType is its Content-Type, unless a header member set one.
+                if (
+                  payloadMediaType !== undefined &&
+                  request.headers["Content-Type"] === undefined
+                ) {
+                  request.headers["Content-Type"] = payloadMediaType;
+                }
+              } else if (payloadIsBlob) {
+                // The encoder made the bytes base64; the body is the bytes.
+                request.body = fromBase64(payloadValue as string);
+                if (request.headers["Content-Type"] === undefined) {
+                  request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
+                }
+              } else if (typeof payloadValue === "string") {
+                request.body = payloadValue;
+              } else {
+                request.headers["Content-Type"] = "application/xml";
+                request.body = serializeValue(
+                  payloadAst,
+                  payloadValue,
+                  payloadXmlName,
+                  payloadXmlNamespace,
+                );
+              }
+            } else if (hasBodyMembers) {
+              request.headers["Content-Type"] = "application/xml";
+              const tagName = getXmlNameFromAST(inputAst) ?? getIdentifier(inputAst);
+              request.body = serializeObject(inputAst, bodyMembers, tagName, inputXmlNamespace);
+            }
 
-    // Serialize body
-    if (payloadValue !== undefined && payloadAst !== undefined) {
-      if (payloadIsStreaming) {
-        request.body = convertStreamingInput(payloadValue as StreamingInputBody);
-        // A blob payload's @mediaType is its Content-Type, unless a header member set one.
-        if (payloadMediaType !== undefined && request.headers["Content-Type"] === undefined) {
-          request.headers["Content-Type"] = payloadMediaType;
-        }
-      } else if (payloadIsBlob) {
-        // The encoder made the bytes base64; the body is the bytes.
-        request.body = fromBase64(payloadValue as string);
-        if (request.headers["Content-Type"] === undefined) {
-          request.headers["Content-Type"] = payloadMediaType ?? "application/octet-stream";
-        }
-      } else if (typeof payloadValue === "string") {
-        request.body = payloadValue;
-      } else {
-        request.headers["Content-Type"] = "application/xml";
-        request.body = serializeValue(
-          payloadAst,
-          payloadValue,
-          payloadXmlName,
-          payloadXmlNamespace,
-        );
-      }
-    } else if (hasBodyMembers) {
-      request.headers["Content-Type"] = "application/xml";
-      const tagName = getXmlNameFromAST(inputAst) ?? getIdentifier(inputAst);
-      request.body = serializeObject(inputAst, bodyMembers, tagName, inputXmlNamespace);
-    }
-
-    return request;
-  };
+            return request;
+          },
+          catch: serializeError,
+        });
+        const checked = checkLabels(inputAst, encoded);
+        return checked === undefined ? built : Effect.andThen(checked, built);
+      },
+    );
 
   /**
    * The members bound to the status code and headers, or {@link Unreadable}
@@ -433,6 +455,7 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
         const parsed = readXml(bodyText);
         // Lenient mode returns the body as read.
         if (parsed instanceof Unreadable) return parsed;
+        if (isErrorDocument(parsed, outputPayloadProp.xmlName)) return new ErrorDocument(bodyText);
         // The payload is the document's root element, whatever its name.
         const root = outputPayloadProp.xmlName ? parsed[outputPayloadProp.xmlName] : undefined;
         result[outputPayloadProp.name] = deserializeValue(
@@ -447,7 +470,18 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
       const parsed = readXml(bodyText);
       // Lenient mode returns the body as read.
       if (parsed instanceof Unreadable) return parsed;
+      if (isErrorDocument(parsed, outputXmlName)) return new ErrorDocument(bodyText);
       const rawContent = outputXmlName ? parsed[outputXmlName] : parsed;
+      if (rawContent === undefined && hasBodyMembers) {
+        // Another document, such as a proxy's HTML page: none of its members
+        // are this output's. The message names no content, which can be secret.
+        return new Unreadable(
+          new ParseError({
+            message: `Expected the response's root element <${outputXmlName}>, got <${Object.keys(parsed)[0] ?? ""}>`,
+          }),
+          bodyText,
+        );
+      }
 
       if (isUnwrappedOutput && unwrappedPropName) {
         const textContent = extractTextContent(rawContent);
@@ -462,6 +496,13 @@ export const restXmlProtocol: ProtocolImpl = (operation: Operation): ProtocolHan
     return result;
   }
 };
+
+/**
+ * Whether a 2xx document is S3's `<Error>` body, for an output whose own
+ * root element has another name.
+ */
+const isErrorDocument = (parsed: Record<string, unknown>, root: string | undefined): boolean =>
+  root !== "Error" && Object.hasOwn(parsed, "Error");
 
 // =============================================================================
 // XML Serialization

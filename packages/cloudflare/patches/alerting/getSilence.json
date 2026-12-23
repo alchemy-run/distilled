@@ -2,16 +2,6 @@
   "description": "Align alerting#SilencesGet with distilled cloudflare/alerting getSilence",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#GetSilence/input/target",
-      "value": "com.cloudflare.alerting#GetSilenceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#GetSilence/output/target",
-      "value": "com.cloudflare.alerting#GetSilenceResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#GetSilence/errors",
       "value": [

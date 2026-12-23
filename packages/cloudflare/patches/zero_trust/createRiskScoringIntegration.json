@@ -2,16 +2,6 @@
   "description": "Align zero_trust#RiskScoringIntegrationsCreate with distilled cloudflare/zero-trust createRiskScoringIntegration",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateRiskScoringIntegration/input/target",
-      "value": "com.cloudflare.zero_trust#CreateRiskScoringIntegrationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateRiskScoringIntegration/output/target",
-      "value": "com.cloudflare.zero_trust#CreateRiskScoringIntegrationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#CreateRiskScoringIntegration/errors",
       "value": [

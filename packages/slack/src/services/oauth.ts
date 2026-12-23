@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { SlackServiceErrors } from "../errors.ts";
-import { SlackProtocol, type SlackOpError, type SlackOpContext } from "../protocol.ts";
+import {
+  SlackProtocol,
+  SlackPublicProtocol,
+  type SlackPublicOpContext,
+  type SlackOpError,
+  type SlackOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -29,33 +35,33 @@ export interface BeginShortTokenRotationRequest {
   /** Issued when you created your application. Must be the app the token being rotated was issued to. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface BeginShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A new xoxp access token to replace the token with a shorter secret. Not yet active until completeShortTokenRotation is called. */
-  new_token: string | Redacted.Redacted<string>;
+  new_token: Redacted.Redacted<string>;
 }
 export interface CompleteShortTokenRotationRequest {
   /** Issued when you created your application. Must be the app the token being rotated was issued to. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The new xoxp token returned by oauth.v2.beginShortTokenRotation. */
-  new_token: string | Redacted.Redacted<string>;
+  new_token: Redacted.Redacted<string>;
 }
 export interface CompleteShortTokenRotationResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** The new xoxp access token, now active. The previous token is no longer valid. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface OauthAccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** This must match the originally submitted URI (if one was sent). */
@@ -84,7 +90,7 @@ export interface OauthAccessResponseScopes {
 }
 export interface OauthAccessResponseBot {
   bot_user_id?: string | undefined;
-  bot_access_token?: string | Redacted.Redacted<string> | undefined;
+  bot_access_token?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
 }
 export interface OauthAccessResponseUser {
@@ -98,7 +104,7 @@ export interface OauthAccessResponseUser {
   image_192?: string | undefined;
   image_512?: string | undefined;
   scope?: string | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
 }
 export interface OauthAccessResponseTeam {
@@ -129,14 +135,14 @@ export interface OauthAccessResponse {
   app_user_id?: string | undefined;
   team_name?: string | undefined;
   team_id: string;
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   authorizing_user?: OauthAccessResponseAuthorizingUser | undefined;
   installer_user?: OauthAccessResponseAuthorizingUser | undefined;
   scopes?: OauthAccessResponseScopes | undefined;
   scope?: string | undefined;
   user_id?: string | undefined;
   bot?: OauthAccessResponseBot | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   expires_in?: number | undefined;
   user?: OauthAccessResponseUser | undefined;
   team?: OauthAccessResponseTeam | undefined;
@@ -148,7 +154,7 @@ export interface V2AccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
@@ -158,7 +164,7 @@ export interface V2AccessRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: string | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Identity assertion JWT authorization grant */
   assertion?: string | undefined;
 }
@@ -185,7 +191,7 @@ export interface V2AccessResponseAuthedUser {
   /** ID of the installing user. If a user token was requested, this is also the ID of the user to which the user token authenticates. */
   id: string;
   /** A user token. Only presented if requested at the start of the auth flow. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of the access token. Only present if a user token was requested at the start of the auth flow. */
   token_type?: V2AccessResponseAuthedUserTokenType | undefined;
   /** Comma-separated list of scopes granted to the user token. Only present if a user token was requested at the start of the auth flow. */
@@ -193,7 +199,7 @@ export interface V2AccessResponseAuthedUser {
   /** Time until this credential expires, if it expires at all. */
   expires_in?: number | undefined;
   /** Refresh token for this credential. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** Details about a newly-created incoming webhook. Only present if an incoming webhook was requested at the start of the auth flow. */
 export interface V2AccessResponseIncomingWebhook {
@@ -210,7 +216,7 @@ export interface V2AccessResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A bot access token. Only present if requested at the start of the auth flow. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of access token. Only present if a bot token was requested at the start of the auth flow. */
   token_type?: V2AccessResponseTokenType | undefined;
   /** Comma-separated list of scopes granted to the token. Only present if a bot token was requested at the start of the auth flow. */
@@ -226,7 +232,7 @@ export interface V2AccessResponse {
   /** Time until this credential expires, if it expires at all. */
   expires_in?: number | undefined;
   /** Refresh token for this credential. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   team: V2AccessResponseTeam | null;
   enterprise: V2AccessResponseEnterprise | null;
   /** Details about the installing user, and the user token if one was requested at the start of the auth flow. */
@@ -238,7 +244,7 @@ export interface V2ExchangeRequest {
   /** Issued when you created your application. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** The type of access token. */
 export type V2ExchangeResponseTokenType = "bot" | "user";
@@ -255,11 +261,11 @@ export interface V2ExchangeResponse {
   /** The user ID of the user corresponding to the token. Only present if a legacy user access token is being exchanged. */
   user_id?: string | undefined;
   /** A new xoxe.xox(b|p) expiring access token to replace the legacy token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Duration (in seconds) until the new access token expires. */
   expires_in: number;
   /** The xoxe refresh token to obtain a new access token after the one returned expires. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   team?: unknown | null | undefined;
   enterprise?: unknown | null | undefined;
 }
@@ -267,7 +273,7 @@ export interface V2UserAccessRequest {
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
   client_id?: string | undefined;
   /** Issued when you created your application. If possible, avoid sending `client_id` and `client_secret` as parameters in your request and instead supply the Client ID and Client Secret using the HTTP Basic authentication scheme. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The `code` param returned via the OAuth callback. */
   code?: string | undefined;
   /** The code_verifier param used to generate the code_challenge originally. Used for PKCE. */
@@ -277,7 +283,7 @@ export interface V2UserAccessRequest {
   /** The `grant_type` param as described in the OAuth spec. */
   grant_type?: string | undefined;
   /** The `refresh_token` param as described in the OAuth spec. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Identity assertion JWT authorization grant. */
   assertion?: string | undefined;
 }
@@ -291,7 +297,7 @@ export interface V2UserAccessResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   /** A user access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The type of access token. */
   token_type: V2UserAccessResponseTokenType;
   /** Comma-separated list of scopes granted to the token. */
@@ -305,7 +311,7 @@ export interface V2UserAccessResponse {
   /** Time until this credential expires, if it expires at all */
   expires_in?: number | undefined;
   /** Refresh token for this credential */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   team: V2AccessResponseTeam | null;
   enterprise: V2AccessResponseEnterprise | null;
 }
@@ -351,31 +357,31 @@ export const oauthAccess: API.OperationMethod<
   OauthAccessRequest,
   OauthAccessResponse,
   OauthAccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c2, 0) as any as S.Schema<OauthAccessRequest>,
   output: __S(40, __c2, 8) as any as S.Schema<OauthAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "OauthAccess",
 }));
 
 export type V2AccessError = SlackOpError;
-/** Exchanges a temporary OAuth verifier code for an access token. Rate limit tier: 5 Method-specific errors (the `error` slug on the SlackError): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. - `invalid_client_id` -- Value passed for `client_id` was invalid. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `no_scopes` -- Missing `scope` in the request. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize. - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified. - `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. - `invalid_code_verifier` -- The code_verifier is invalid. See https://docs.slack.dev/reference/methods/oauth.v2.access */
+/** Exchanges a temporary OAuth verifier code for an access token. Rate limit tier: 5 Method-specific errors (the `error` slug on the SlackError): - `bad_client_secret` -- Value passed for `client_secret` was invalid. - `bad_redirect_uri` -- Value passed for `redirect_uri` did not match the `redirect_uri` in the original request. - `cannot_install_an_org_installed_app` -- Returned when the the org-installed app cannot be installed on a workspace. - `workspace_denied_app` -- Returned when the org-installed app is denied for a workspace the install would add it to, by that workspace or by the org, so it can't be added there. - `invalid_client_id` -- Value passed for `client_id` was invalid. - `invalid_code` -- Value passed for `code` was invalid. - `invalid_grant_type` -- Value passed for `grant_type` was invalid. - `invalid_refresh_token` -- The given refresh token is invalid. - `no_scopes` -- Missing `scope` in the request. - `oauth_authorization_url_mismatch` -- The OAuth flow was initiated on an incorrect version of the authorization url. The flow must be initiated via /oauth/v2/authorize. - `preview_feature_not_available` -- Returned when the API method is not yet available on the team in context. - `user_email_unverified` -- The users email is unverified. - `pkce_not_allowed` -- The app is not allowed to use the PKCE flow. - `invalid_code_verifier` -- The code_verifier is invalid. - `code_expired` -- Value passed for `code` has expired. Codes are valid for 10 minutes after the user approves the install; start the OAuth flow again to get a new one. See https://docs.slack.dev/reference/methods/oauth.v2.access */
 export const v2Access: API.OperationMethod<
   V2AccessRequest,
   V2AccessResponse,
   V2AccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<V2AccessRequest>,
   output: __S(51, __c3, 3) as any as S.Schema<V2AccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "V2Access",
@@ -405,13 +411,13 @@ export const v2UserAccess: API.OperationMethod<
   V2UserAccessRequest,
   V2UserAccessResponse,
   V2UserAccessError,
-  SlackOpContext
+  SlackPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<V2UserAccessRequest>,
   output: __S(97, __c6, 1) as any as S.Schema<V2UserAccessResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
-  protocol: SlackProtocol,
+  protocol: SlackPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "V2UserAccess",

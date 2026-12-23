@@ -475,10 +475,10 @@ export type TranscodePreset =
   | "CONSTRAINED_BANDWIDTH_DELIVERY"
   | (string & {});
 export type SrtEndpoint = string;
-export type SrtPassphrase = string | redacted.Redacted<string>;
+export type SrtPassphrase = redacted.Redacted<string>;
 export interface Srt {
   endpoint?: string | undefined;
-  passphrase?: string | redacted.Redacted<string> | undefined;
+  passphrase?: redacted.Redacted<string> | undefined;
 }
 export type ChannelPlaybackRestrictionPolicyArn = string;
 export type IsMultitrackInputEnabled = boolean;
@@ -537,10 +537,10 @@ export type StreamKeyArnList = string[];
 export interface BatchGetStreamKeyRequest {
   arns: string[];
 }
-export type StreamKeyValue = string | redacted.Redacted<string>;
+export type StreamKeyValue = redacted.Redacted<string>;
 export interface StreamKey {
   arn?: string | undefined;
-  value?: string | redacted.Redacted<string> | undefined;
+  value?: redacted.Redacted<string> | undefined;
   channelArn?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -1099,10 +1099,10 @@ export interface ListTagsForResourceRequest {
 export interface ListTagsForResourceResponse {
   tags: { [key: string]: string | undefined };
 }
-export type StreamMetadata = string | redacted.Redacted<string>;
+export type StreamMetadata = redacted.Redacted<string>;
 export interface PutMetadataRequest {
   channelArn: string;
-  metadata: string | redacted.Redacted<string>;
+  metadata: redacted.Redacted<string>;
 }
 export interface PutMetadataResponse {}
 export interface StartViewerSessionRevocationRequest {

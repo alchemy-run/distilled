@@ -317,36 +317,36 @@ export type ConnectionAuthorizationType =
   | "API_KEY"
   | (string & {});
 export type AuthHeaderParameters = string;
-export type AuthHeaderParametersSensitive = string | redacted.Redacted<string>;
+export type AuthHeaderParametersSensitive = redacted.Redacted<string>;
 export interface CreateConnectionBasicAuthRequestParameters {
   Username: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface CreateConnectionOAuthClientRequestParameters {
   ClientID: string;
-  ClientSecret: string | redacted.Redacted<string>;
+  ClientSecret: redacted.Redacted<string>;
 }
 export type ConnectionOAuthHttpMethod = "GET" | "POST" | "PUT" | (string & {});
 export type HeaderKey = string;
-export type HeaderValueSensitive = string | redacted.Redacted<string>;
+export type HeaderValueSensitive = redacted.Redacted<string>;
 export interface ConnectionHeaderParameter {
   Key?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   IsValueSecret?: boolean | undefined;
 }
 export type ConnectionHeaderParametersList = ConnectionHeaderParameter[];
 export type QueryStringKey = string;
-export type QueryStringValueSensitive = string | redacted.Redacted<string>;
+export type QueryStringValueSensitive = redacted.Redacted<string>;
 export interface ConnectionQueryStringParameter {
   Key?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   IsValueSecret?: boolean | undefined;
 }
 export type ConnectionQueryStringParametersList = ConnectionQueryStringParameter[];
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface ConnectionBodyParameter {
   Key?: string | undefined;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
   IsValueSecret?: boolean | undefined;
 }
 export type ConnectionBodyParametersList = ConnectionBodyParameter[];
@@ -363,7 +363,7 @@ export interface CreateConnectionOAuthRequestParameters {
 }
 export interface CreateConnectionApiKeyAuthRequestParameters {
   ApiKeyName: string;
-  ApiKeyValue: string | redacted.Redacted<string>;
+  ApiKeyValue: redacted.Redacted<string>;
 }
 export type ResourceConfigurationArn = string;
 export interface ConnectivityResourceConfigurationArn {
@@ -1094,17 +1094,17 @@ export interface HttpParameters {
 export type RedshiftSecretManagerArn = string;
 export type Database = string;
 export type DbUser = string;
-export type Sql = string | redacted.Redacted<string>;
+export type Sql = redacted.Redacted<string>;
 export type StatementName = string;
-export type Sqls = (string | redacted.Redacted<string>)[];
+export type Sqls = redacted.Redacted<string>[];
 export interface RedshiftDataParameters {
   SecretManagerArn?: string | undefined;
   Database: string;
   DbUser?: string | undefined;
-  Sql?: string | redacted.Redacted<string> | undefined;
+  Sql?: redacted.Redacted<string> | undefined;
   StatementName?: string | undefined;
   WithEvent?: boolean | undefined;
-  Sqls?: (string | redacted.Redacted<string>)[] | undefined;
+  Sqls?: redacted.Redacted<string>[] | undefined;
 }
 export type SageMakerPipelineParameterName = string;
 export type SageMakerPipelineParameterValue = string;
@@ -1122,9 +1122,9 @@ export interface RetryPolicy {
   MaximumRetryAttempts?: number | undefined;
   MaximumEventAgeInSeconds?: number | undefined;
 }
-export type GraphQLOperation = string | redacted.Redacted<string>;
+export type GraphQLOperation = redacted.Redacted<string>;
 export interface AppSyncParameters {
-  GraphQLOperation?: string | redacted.Redacted<string> | undefined;
+  GraphQLOperation?: redacted.Redacted<string> | undefined;
 }
 export interface Target {
   Id: string;
@@ -1333,11 +1333,11 @@ export interface UpdateArchiveResponse {
 }
 export interface UpdateConnectionBasicAuthRequestParameters {
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateConnectionOAuthClientRequestParameters {
   ClientID?: string | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateConnectionOAuthRequestParameters {
   ClientParameters?: UpdateConnectionOAuthClientRequestParameters | undefined;
@@ -1347,7 +1347,7 @@ export interface UpdateConnectionOAuthRequestParameters {
 }
 export interface UpdateConnectionApiKeyAuthRequestParameters {
   ApiKeyName?: string | undefined;
-  ApiKeyValue?: string | redacted.Redacted<string> | undefined;
+  ApiKeyValue?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateConnectionAuthRequestParameters {
   BasicAuthParameters?: UpdateConnectionBasicAuthRequestParameters | undefined;

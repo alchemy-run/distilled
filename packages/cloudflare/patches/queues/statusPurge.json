@@ -2,18 +2,8 @@
   "description": "Align queues#PurgeStatus with distilled cloudflare/queues statusPurge",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#PurgeStatus/input/target",
-      "value": "com.cloudflare.queues#PurgeStatusRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#PurgeStatus/output/target",
-      "value": "com.cloudflare.queues#PurgeStatusResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.queues#PurgeStatus/errors",
+      "path": "/shapes/com.cloudflare.queues#GetPurgeStatus/errors",
       "value": [
         {
           "target": "com.cloudflare.queues#InvalidQueueId"

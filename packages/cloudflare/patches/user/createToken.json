@@ -2,16 +2,6 @@
   "description": "Align user#TokensCreate with distilled cloudflare/user createToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#CreateToken/input/target",
-      "value": "com.cloudflare.user#CreateTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#CreateToken/output/target",
-      "value": "com.cloudflare.user#CreateTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.user#CreateToken/errors",
       "value": [

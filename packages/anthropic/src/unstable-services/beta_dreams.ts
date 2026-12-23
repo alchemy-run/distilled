@@ -25,7 +25,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -72,26 +73,17 @@ export type AnthropicBetaCase1 =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "thinking-display-titles-2026-12-01"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** This endpoint is in beta: requests must send `dreaming-2026-04-21` in this header. */
 export type ArchiveDreamRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveDreamRequest {
@@ -363,8 +355,8 @@ export const listDreams: API.PaginatedOperationMethod<
   BetaDream
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(41, __c5, 1) as any as S.Schema<ListDreamsRequest>,
-    output: __S(43, __c5, 3) as any as S.Schema<BetaListDreamsResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<ListDreamsRequest>,
+    output: __S(42, __c5, 2) as any as S.Schema<BetaListDreamsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -399,7 +391,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -500,14 +492,12 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           include_archived: S.optional(S.Boolean.pipe(T.Query())),
-          statuses__: S.optional(__S(40, __c5, 0).pipe(T.Query("statuses[]"))),
+          statuses__: S.optional(__S(8, __c1, 0).pipe(T.Query("statuses[]"))),
           created_at_gt_: S.optional(S.String.pipe(T.Query("created_at[gt]"))),
           created_at_lt_: S.optional(S.String.pipe(T.Query("created_at[lt]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
@@ -515,12 +505,12 @@ function __c5(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "GET", uri: "/v1/dreams", code: 200 })),
       ).annotate({ identifier: "ListDreamsRequest" });
-    case 2:
+    case 1:
       return S.Array(__S(15, __c1, 7));
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(42, __c5, 2),
+          data: __S(41, __c5, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaListDreamsResponse" });

@@ -55,14 +55,18 @@ export interface GetConnectionResponse {
   /** The timestamp at which connection was last accessed. */
   lastActiveAt?: string | undefined;
 }
-export type SendToConnectionRequestDataType = "DATA_TYPE_UNSPECIFIED" | "BINARY" | "TEXT";
+export type SendToConnectionRequestDataType =
+  | "DATA_TYPE_UNSPECIFIED"
+  | "BINARY"
+  | "TEXT"
+  | (string & {});
 export interface SendToConnectionRequest {
   /** ID of the connection to which send. */
   connectionId: string;
   /** Data to send. */
   data?: string | undefined;
   /** Type of the sending data. */
-  type?: SendToConnectionRequestDataType | (string & {}) | undefined;
+  type?: SendToConnectionRequestDataType | undefined;
 }
 export interface SendToConnectionResponse {}
 export type DisconnectConnectionError = YandexCloudOpError;
@@ -161,15 +165,15 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sourceIp: S.String,
-          userAgent: S.String,
+          sourceIp: S.String.pipe(S.withDecodingDefaultKey("")),
+          userAgent: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Identity" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          gatewayId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          gatewayId: S.String.pipe(S.withDecodingDefaultKey("")),
           identity: S.optional(__S(9, __c2, 1)),
           connectedAt: S.optional(S.String),
           lastActiveAt: S.optional(S.String),

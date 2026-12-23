@@ -42,7 +42,8 @@ export type AssertionConsumerServiceURLList = Array<AssertionConsumerServiceURL>
 export type SingleLogoutServiceURLProtocolBinding =
   | "PROTOCOL_BINDING_UNSPECIFIED"
   | "HTTP_POST"
-  | "HTTP_REDIRECT";
+  | "HTTP_REDIRECT"
+  | (string & {});
 /** Single Logout Service URL configuration. */
 export interface SingleLogoutServiceURL {
   /** The URL where logout requests are sent. */
@@ -50,7 +51,7 @@ export interface SingleLogoutServiceURL {
   /** Optional separate URL for logout responses. */
   responseUrl?: string | undefined;
   /** Protocol binding supported by the logout endpoint. */
-  protocolBinding?: SingleLogoutServiceURLProtocolBinding | (string & {}) | undefined;
+  protocolBinding?: SingleLogoutServiceURLProtocolBinding | undefined;
 }
 export type SingleLogoutServiceURLList = Array<SingleLogoutServiceURL>;
 /** Service provider configuration for SAML applications. */
@@ -67,18 +68,19 @@ export type SecuritySettingsSignatureMode =
   | "SIGNATURE_MODE_UNSPECIFIED"
   | "ASSERTIONS"
   | "RESPONSE"
-  | "RESPONSE_AND_ASSERTIONS";
+  | "RESPONSE_AND_ASSERTIONS"
+  | (string & {});
 /** Security settings specification for SAML application creation. */
 export interface SecuritySettingsSpec {
   /** Signature mode for SAML assertions and responses. */
-  signatureMode?: SecuritySettingsSignatureMode | (string & {}) | undefined;
+  signatureMode?: SecuritySettingsSignatureMode | undefined;
 }
 /** NameID formats supported by SAML. */
-export type NameIdFormat = "FORMAT_UNSPECIFIED" | "PERSISTENT" | "EMAIL";
+export type NameIdFormat = "FORMAT_UNSPECIFIED" | "PERSISTENT" | "EMAIL" | (string & {});
 /** NameID specification for SAML application. */
 export interface NameIdSpec {
   /** Format of the NameID. */
-  format?: NameIdFormat | (string & {}) | undefined;
+  format?: NameIdFormat | undefined;
   /** Value of the NameID. */
   value?: string | undefined;
 }
@@ -102,21 +104,23 @@ export type GroupDistributionType =
   | "GROUP_DISTRIBUTION_TYPE_UNSPECIFIED"
   | "NONE"
   | "ASSIGNED_GROUPS"
-  | "ALL_GROUPS";
+  | "ALL_GROUPS"
+  | (string & {});
 /** Source of the group value provided to the application. */
 export type GroupAttributeValue =
   | "GROUP_ATTRIBUTE_VALUE_UNSPECIFIED"
   | "NAME"
   | "ID"
-  | "EXTERNAL_ID";
+  | "EXTERNAL_ID"
+  | (string & {});
 /** Group claims settings for SAML applications. */
 export interface GroupClaimsSettings {
   /** Distribution type for group claims. */
-  groupDistributionType?: GroupDistributionType | (string & {}) | undefined;
+  groupDistributionType?: GroupDistributionType | undefined;
   /** Name of the SAML attribute that contains group information. */
   groupAttributeName?: string | undefined;
   /** Source of the group value provided to the application. */
-  groupAttributeValue?: GroupAttributeValue | (string & {}) | undefined;
+  groupAttributeValue?: GroupAttributeValue | undefined;
 }
 export interface CreateApplicationRequest {
   /** ID of the organization to create the application in. */
@@ -200,11 +204,12 @@ export type ApplicationStatus =
   | "CREATING"
   | "ACTIVE"
   | "SUSPENDED"
-  | "DELETING";
+  | "DELETING"
+  | (string & {});
 /** Security settings for SAML applications. */
 export interface SecuritySettings {
   /** Signature mode for SAML messages. */
-  signatureMode?: SecuritySettingsSignatureMode | (string & {}) | undefined;
+  signatureMode?: SecuritySettingsSignatureMode | undefined;
   /** ID of the signature certificate to use. */
   signatureCertificateId?: string | undefined;
 }
@@ -478,10 +483,14 @@ export interface SuspendApplicationResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -553,11 +562,11 @@ export interface UpdateApplicationResponse {
   response?: unknown | undefined;
 }
 /** Actions that can be performed on assignments. */
-export type AssignmentAction = "ASSIGNMENT_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AssignmentAction = "ASSIGNMENT_ACTION_UNSPECIFIED" | "ADD" | "REMOVE" | (string & {});
 /** A delta operation on assignments. */
 export interface AssignmentDelta {
   /** Action to perform on the assignment. */
-  action?: AssignmentAction | (string & {}) | undefined;
+  action?: AssignmentAction | undefined;
   /** Assignment to perform the action on. */
   assignment?: Assignment | undefined;
 }
@@ -918,20 +927,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -964,7 +973,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          url: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           index: S.optional(S.String),
         }),
       ).annotate({ identifier: "AssertionConsumerServiceURL" });
@@ -973,9 +982,11 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          responseUrl: S.optional(S.String),
-          protocolBinding: S.optional(S.String),
+          url: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          responseUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          protocolBinding: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PROTOCOL_BINDING_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "SingleLogoutServiceURL" });
     case 4:
@@ -983,16 +994,16 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          entityId: S.optional(S.String),
-          acsUrls: S.optional(__S(50, __c3, 2)),
-          sloUrls: S.optional(__S(52, __c3, 4)),
+          entityId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          acsUrls: S.optional(__S(50, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          sloUrls: S.optional(__S(52, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ServiceProvider" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Attribute" });
     case 7:
@@ -1000,9 +1011,13 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          groupDistributionType: S.optional(S.String),
-          groupAttributeName: S.optional(S.String),
-          groupAttributeValue: S.optional(S.String),
+          groupDistributionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GROUP_DISTRIBUTION_TYPE_UNSPECIFIED"),
+          ),
+          groupAttributeName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          groupAttributeValue: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GROUP_ATTRIBUTE_VALUE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "GroupClaimsSettings" });
   }
@@ -1142,35 +1157,35 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          format: S.String,
-          value: S.String,
+          format: S.String.pipe(S.withDecodingDefaultKey("FORMAT_UNSPECIFIED")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "NameId" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           nameId: S.optional(__S(160, __c10, 0)),
-          attributes: __S(55, __c3, 7),
+          attributes: __S(55, __c3, 7).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "AttributeMapping" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          issuer: S.String,
-          ssoUrl: S.String,
-          metadataUrl: S.String,
-          sloUrl: S.String,
+          issuer: S.String.pipe(S.withDecodingDefaultKey("")),
+          ssoUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          metadataUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          sloUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IdentityProviderMetadata" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          organizationId: S.String,
-          name: S.String,
-          description: S.String,
-          status: S.String,
-          labels: __S(48, __c3, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          organizationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          labels: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey({})),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           serviceProvider: S.optional(__S(53, __c3, 5)),
@@ -1187,8 +1202,10 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          signatureMode: S.optional(S.String),
-          signatureCertificateId: S.optional(S.String),
+          signatureMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SIGNATURE_MODE_UNSPECIFIED"),
+          ),
+          signatureCertificateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SecuritySettings" });
   }
@@ -1213,8 +1230,8 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(208, __c13, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(208, __c13, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1230,16 +1247,16 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(224, __c14, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1267,8 +1284,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          applications: __S(241, __c15, 1),
-          nextPageToken: S.String,
+          applications: __S(241, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListApplicationsResponse" });
   }
@@ -1295,8 +1312,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          assignments: __S(257, __c16, 1),
-          nextPageToken: S.String,
+          assignments: __S(257, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAssignmentsResponse" });
   }
@@ -1306,7 +1323,7 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subjectId: S.optional(S.String),
+          subjectId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Assignment" });
   }
@@ -1333,8 +1350,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(289, __c18, 1),
-          nextPageToken: S.String,
+          operations: __S(289, __c18, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1355,7 +1372,7 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.String,
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SupportedAttributeValue" });
     case 2:
@@ -1363,7 +1380,7 @@ function __c19(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          supportedAttributeValues: __S(306, __c19, 2),
+          supportedAttributeValues: __S(306, __c19, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListSupportedAttributeValuesResponse" });
   }

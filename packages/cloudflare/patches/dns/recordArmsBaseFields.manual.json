@@ -3,399 +3,399 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseARecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseARecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseARecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseAAAARecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseAAAARecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseAAAARecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCNAMERecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCNAMERecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCNAMERecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseMXRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseMXRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseMXRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseNSRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseNSRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseNSRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseOPENPGPKEYRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseOPENPGPKEYRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseOPENPGPKEYRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponsePTRRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponsePTRRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponsePTRRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseTXTRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseTXTRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseTXTRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCAARecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCAARecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCAARecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCERTRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCERTRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseCERTRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDNSKEYRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDNSKEYRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDNSKEYRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDSRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDSRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDSRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseHTTPSRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseHTTPSRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseHTTPSRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseLOCRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseLOCRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseLOCRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseNAPTRRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseNAPTRRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseNAPTRRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSMIMEARecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSMIMEARecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSMIMEARecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSRVRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSRVRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSRVRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSSHFPRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSSHFPRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSSHFPRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSVCBRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSVCBRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseSVCBRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseTLSARecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseTLSARecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseTLSARecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord/members/name/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseURIRecord/members/name/traits",
       "value": {
         "smithy.api#required": {}
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord/members/type/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseURIRecord/members/type/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord/members/ttl/traits",
+      "path": "/shapes/com.cloudflare.dns#DnsRecordsDnsRecordResponseURIRecord/members/ttl/traits",
       "value": {
         "smithy.api#required": {}
       }

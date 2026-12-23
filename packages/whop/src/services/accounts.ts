@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { WhopServiceErrors } from "../errors.ts";
 import { paginateRelay } from "../pagination.ts";
-import { WhopProtocol, type WhopOpError, type WhopOpContext } from "../protocol.ts";
+import {
+  WhopProtocol,
+  WhopPublicProtocol,
+  type WhopPublicOpContext,
+  type WhopOpError,
+  type WhopOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -105,6 +111,8 @@ export class NotFound
 
 /** Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`. */
 export type CreateAccountRequestMetadataMap = { [key: string]: unknown | undefined };
+/** Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`. */
+export type CreateAccountRequestNegativeBalanceLiability = "whop" | "platform";
 /** IDs of `approved` verifications to reuse on the new account, each prefixed `idpf_`. Send at most one `individual` verification and one `business` verification. Each one becomes the account's current verification for its kind, and its payout account carries across. A user token can reuse the verifications that user started. Requires the `identity:write` permission. It cannot be set when creating a subaccount. */
 export type CreateAccountRequestVerificationIdsList = Array<string>;
 export interface CreateAccountRequest {
@@ -122,6 +130,11 @@ export interface CreateAccountRequest {
   external_id?: string | null | undefined;
   /** Arbitrary key/value metadata to store on the account. When `external_id` is not sent, an `external_id` key here sets `external_id` and follows its rules. It must be unique among your subaccounts unless `reassign_external_id` is `true`. It stays in `metadata` as sent. Changing it later does not change `external_id`. */
   metadata?: CreateAccountRequestMetadataMap | undefined;
+  /** Who is liable when this subaccount can't pay back a negative balance: `platform` or `whop`. Defaults to your platform's `covers_subaccount_negative_balances`. */
+  negative_balance_liability?:
+    | CreateAccountRequestNegativeBalanceLiability
+    | (string & {})
+    | undefined;
   /** Whether payment orchestration is enabled for this account. Requires payout:account:update. Omit to preserve the existing setting or creation default. */
   orchestration_enabled?: boolean | undefined;
   /** Pass `true` to move `external_id` to the new subaccount when another of your subaccounts already has it. Without it, that request returns a 409. The subaccount that had it is not deleted. It stays active with `external_id` set to `null`, and its `metadata` is unchanged. Requires `external_id`. Also requires the `company:update` permission on your platform account, in addition to `company:create_child`. Ignored when the same `email` already has the `external_id`, which returns that account. */
@@ -420,6 +433,8 @@ export interface AccountLevel {
 }
 /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `required_actions` lists what the account must answer, or says that it was not approved. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. Switch with `merchant_of_record` on `PATCH /accounts/{id}/preferences`. Whop sends `account.updated` when this value changes. */
 export type AccountMerchantOfRecord = "whop" | "pending" | "rejected" | "account";
+/** Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount. */
+export type AccountNegativeBalanceLiability = "whop" | "platform";
 /** Type of onboarding the account has completed. */
 export type AccountOnboardingType = "platform" | "seller";
 /** Account Open Graph image variant. */
@@ -490,6 +505,16 @@ export interface AccountPartner {
   /** When the user became a verified Whop Partner, as an ISO 8601 timestamp. Null if not verified. */
   whop_partner_verified_at: string | null;
 }
+export interface Money {
+  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
+  amount: string;
+  /** Three-letter ISO 4217 currency code, lowercase. */
+  currency: string;
+  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
+  decimals: number;
+  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
+  display_decimals: number;
+}
 export interface AccountDisputeAlertAutoRefundControl {
   /** Whether the account owner is prevented from changing this threshold. */
   locked: boolean;
@@ -505,11 +530,17 @@ export interface AccountDisputeInsurance {
   status: AccountDisputeInsuranceStatus | null;
 }
 export type AccountPaymentControlsPaymentMethodWarningsList = Array<unknown>;
+/** Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve. */
+export type AccountReserveControlSetBy = "whop" | "platform";
 export interface AccountReserveControl {
+  /** The total the platform asked this subaccount to hold in reserve, in USD. `null` unless `set_by` is `platform` and the platform set an amount. The amount held now is on `GET /accounts/{id}/reserves`. */
+  amount: Money | null;
   /** Number of days reserved funds are held before release. */
   hold_period_days: number;
   /** Percentage of incoming payment volume held in reserve. `null` when no reserve is applied. */
   percentage: number | null;
+  /** Who sets this reserve. `whop` when Whop sets it. `platform` when the platform that covers this subaccount's negative balances set it with `PATCH /accounts/{id}`. Whop then leaves it alone. It goes back to Whop when the platform sends `whop`, Whop stops the cover, or Whop staff set another reserve. */
+  set_by: AccountReserveControlSetBy;
 }
 export interface AccountResolutionCenterAutoRefundControl {
   /** Whop automatically refunds Resolution Center cases on card payments up to this amount in USD. Card payments include Visa, Mastercard, American Express and Discover. `null` when Whop does not automatically refund card cases. You can change it with `PATCH /accounts/{id}` while `locked` is `false`. */
@@ -591,6 +622,8 @@ export interface AccountWithdrawalScheduleControl {
   next_payout_date: string | null;
 }
 export interface AccountPaymentControls {
+  /** Highest amount a buyer can pay in one purchase at this account. A purchase in another currency is converted to USD and checked against it. Bank wire and ACH push payments can go above it. The account cannot change it itself. `null` when unavailable. */
+  checkout_limit: Money | null;
   /** Automatic refund settings for pre-chargeback dispute alerts. */
   dispute_alert_auto_refund: AccountDisputeAlertAutoRefundControl;
   /** Fee charged for each dispute alert in USD. `null` when unavailable. */
@@ -625,16 +658,6 @@ export interface CheckoutSessionPaymentMethodConfiguration {
   enabled: CheckoutSessionPaymentMethodConfigurationEnabledList;
   /** Whether Whop's default set is the starting point. When `false`, only `enabled` is offered. */
   include_platform_defaults: boolean;
-}
-export interface Money {
-  /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
-  amount: string;
-  /** Three-letter ISO 4217 currency code, lowercase. */
-  currency: string;
-  /** How many decimal places the amount carries. This is the precision the charge itself runs at. */
-  decimals: number;
-  /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
-  display_decimals: number;
 }
 export type AccountPlatformCreditsList = Array<Money>;
 /** The recommendation; new values may be added, so handle unknown actions gracefully */
@@ -709,7 +732,10 @@ export type AccountRequiredActionAction =
   | "confirm_tax_details"
   | "accept_payout_terms"
   | "enable_two_factor_authentication"
-  | "respond_to_abuse_report";
+  | "respond_to_abuse_report"
+  | "update_external_account"
+  | "negative_balance_repayment"
+  | "review_sales_tax_thresholds";
 export type AccountRequiredActionBlockedCapabilitiesList = Array<string>;
 /** required (act now) or pending (under review) */
 export type AccountRequiredActionStatus = "required" | "pending";
@@ -823,8 +849,18 @@ export interface AccountStorePageConfig {
   whop_affiliate_link: boolean;
 }
 export type AccountTaxCollectionEnabledStatesList = Array<string>;
+/** Kind of product the tax code applies to. */
+export type AccountDefaultProductTaxCodeProductType = "physical" | "digital" | "services";
+export interface AccountDefaultProductTaxCode {
+  /** Product tax code ID, prefixed `ptc_`. */
+  id: string;
+  /** Name of the tax code. */
+  name: string;
+  /** Kind of product the tax code applies to. */
+  product_type: AccountDefaultProductTaxCodeProductType;
+}
 /** Tax ID type. */
-export type AccountTaxIdentifierTaxIdType =
+export type AccountTaxRegistrationType =
   | "ad_nrt"
   | "ao_tin"
   | "ar_cuit"
@@ -948,21 +984,41 @@ export interface AccountTaxValidation {
   reason: AccountTaxValidationReason | null;
   status: AccountTaxValidationStatus;
 }
-export interface AccountTaxIdentifier {
-  /** Tax identifier ID. */
+export interface AccountTaxRegistration {
+  /** Code of the country that issued the registration, in ISO 3166-1 alpha-2 format. `XI` for a Northern Ireland registration. `null` for an EU OSS registration, or an EU VAT number without a recognized country prefix. */
+  country: string | null;
+  /** Tax identifier ID, prefixed `txid_`. */
   id: string;
+  /** Last four letters or digits of the registration number. */
+  last4: string;
   /** Tax ID type. */
-  tax_id_type: AccountTaxIdentifierTaxIdType;
-  /** Tax ID value, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids). */
-  tax_id_value: string;
+  type: AccountTaxRegistrationType;
   validation: AccountTaxValidation;
+  /** Full registration number for public registration types only, for example `DE123456789`. See the [tax IDs guide](/developer/guides/tax-ids). `null` for other types, which show only `last4`. */
+  value: string | null;
 }
-export type AccountTaxIdentifiersList = Array<AccountTaxIdentifier>;
-/** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet. */
+export type AccountTaxIdentifiersList = Array<AccountTaxRegistration>;
+/** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting. */
+export type AccountTaxPriceBehavior = "inclusive" | "exclusive";
+/** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. Set it with `tax_remitted_by` on update. `null` means the account has no setting yet. */
 export type AccountTaxRemittedBy = "whop" | "self" | "none";
-/** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection. */
-export type AccountTaxType = "inclusive" | "exclusive";
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
+/** Whether the business confirmed it is registered for VAT, GST or a similar tax. `unanswered` until someone confirms, and again after a tax ID change contradicts the answer. `null` when the account has no payments setup. */
+export type AccountTaxVatRegistrationStatus = "registered" | "not_registered" | "unanswered";
+export interface AccountTax {
+  /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. Set it with `collect_vat_id` on update. */
+  collect_buyer_tax_id: boolean;
+  collection_enabled_states: AccountTaxCollectionEnabledStatesList;
+  /** Default tax code for the account's products. Set it with `product_tax_code_id` on update. `null` when the account has no default tax code. */
+  default_product_tax_code: AccountDefaultProductTaxCode | null;
+  identifiers: AccountTaxIdentifiersList;
+  /** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset. Set it with `tax_type` on update. `null` when the account has no payment connection that supports a tax setting. */
+  price_behavior: AccountTaxPriceBehavior | null;
+  /** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. Set it with `tax_remitted_by` on update. `null` means the account has no setting yet. */
+  remitted_by: AccountTaxRemittedBy | null;
+  /** Whether the business confirmed it is registered for VAT, GST or a similar tax. `unanswered` until someone confirms, and again after a tax ID change contradicts the answer. `null` when the account has no payments setup. */
+  vat_registration_status: AccountTaxVatRegistrationStatus | null;
+}
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
 export type AccountThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -1122,10 +1178,6 @@ export interface Account {
   card_present_readiness: AccountCardPresentReadinessList | null;
   /** Whop Cards application details for the account. Returned on `list`, `retrieve`, and `me` for callers with `company:balance:read` scope; `null` otherwise, or when the account has no card application or blocking application review. */
   cards: AccountCards | null;
-  /** The maximum total price, in USD, a buyer can pay in a single checkout for this account. A subaccount inherits its parent platform's limit when the platform has a higher one. Bank wire and ACH push payments can exceed this limit on a one-time USD purchase. */
-  checkout_limit_usd: number;
-  /** The account's saved preference for offering optional buyer VAT/tax ID entry. Checkouts where Whop collects and remits tax offer entry automatically, regardless of this preference. Does not require a VAT ID to purchase. */
-  collect_vat_id: boolean;
   /** Company formation state for the account, managed through [Form Company](/api-reference/accounts/form-company). A `draft` `status` until the formation checkout is paid, then filing progress with downloadable documents and signatures awaiting action. Empty when the formation state is temporarily unavailable. */
   company_formation: AccountCompanyFormation;
   /** Country where the account is located. */
@@ -1169,6 +1221,8 @@ export interface Account {
   merchant_of_record: AccountMerchantOfRecord | null;
   /** Arbitrary key/value metadata supplied at account creation. */
   metadata: unknown;
+  /** Who is responsible for payment-related negative balances on this subaccount. `platform`: the platform is liable when this subaccount can't pay back negative balances resulting from payments, and holds them as a reserve. `whop`: Whop is liable when this subaccount can't pay back negative balances resulting from payments. The platform sets it when it creates the subaccount, and after that only Whop can change it. Null for an account that isn't a subaccount. */
+  negative_balance_liability: AccountNegativeBalanceLiability | null;
   /** Type of onboarding the account has completed. */
   onboarding_type: AccountOnboardingType | null;
   /** Account Open Graph image URL. */
@@ -1191,11 +1245,11 @@ export interface Account {
   payment_controls: AccountPaymentControls | null;
   /** The account's default payment methods at checkout. A variant's or checkout configuration's own `payment_method_configuration` takes precedence. `null` when the account uses Whop's platform defaults. */
   payment_method_configuration: CheckoutSessionPaymentMethodConfiguration | null;
+  /** Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise. */
+  payouts_enabled: boolean | null;
   platform_credits: AccountPlatformCreditsList;
   /** The account's privacy policy document, or `null` if they have not published one. */
   privacy_policy: File | null;
-  /** Default tax code for the account's products. `null` when the account has no default tax code. */
-  product_tax_code: unknown | null;
   /** Published customer reviews across this account's products. */
   published_reviews_count: number;
   /** DEPRECATED: Use the `GET /economic_intelligence?account_id={account_id}` endpoint instead. */
@@ -1231,15 +1285,11 @@ export interface Account {
   store_page_config: AccountStorePageConfig;
   /** Target audience for this account. */
   target_audience: string | null;
-  tax_collection_enabled_states: AccountTaxCollectionEnabledStatesList;
-  tax_identifiers: AccountTaxIdentifiersList;
-  /** Who calculates and remits tax for the account. `whop` means Whop calculates and remits. `self` means Whop calculates, and the account collects and remits. `none` means neither, and the account is responsible. New businesses start on `whop`, and new connected accounts start on `none`. `null` means the account has no setting yet. */
-  tax_remitted_by: AccountTaxRemittedBy | null;
-  /** How tax is applied to the account's prices: `inclusive` (tax included in the listed price) or `exclusive` (tax added on top). Defaults to `exclusive` when unset; `null` only when the account has no payment connection. */
-  tax_type: AccountTaxType | null;
+  /** Tax settings and registrations for this account. */
+  tax: AccountTax;
   /** The account's terms of service document, or `null` if they have not published one. */
   terms_of_service: File | null;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
   three_ds_level: AccountThreeDsLevel | null;
   /** Account display name. */
   title: string;
@@ -1271,7 +1321,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmissionAccounts
 /** The account IDs and suspension timestamps displayed in the appeal context. */
 export type CreateSuspensionAppealRequestSuspensionAppealSubmissionAccountsList =
   Array<CreateSuspensionAppealRequestSuspensionAppealSubmissionAccountsItem>;
-/** Private file IDs uploaded by the caller, at most 10 MB each. */
+/** Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts. */
 export type CreateSuspensionAppealRequestSuspensionAppealSubmissionEvidenceFileIdsList =
   Array<string>;
 /** Supporting website links, with or without http or https. Bare domains use https. Stored for reviewers. Never fetched automatically. */
@@ -1290,7 +1340,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsIt
   /** A receipt ID from the context. */
   receipt_id: string;
 }
-/** Optional fulfillment proofs for receipts returned by the context. May be empty. */
+/** Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them. */
 export type CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsList =
   Array<CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsItem>;
 export interface CreateSuspensionAppealRequestSuspensionAppealSubmission {
@@ -1304,7 +1354,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmission {
   business_fulfillment?: string | undefined;
   /** Optional explanation of why the suspension should be reconsidered and what changed. Must contain at least 30 words if provided. */
   business_remediation?: string | undefined;
-  /** Private file IDs uploaded by the caller, at most 10 MB each. */
+  /** Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts. */
   evidence_file_ids?:
     | CreateSuspensionAppealRequestSuspensionAppealSubmissionEvidenceFileIdsList
     | undefined;
@@ -1312,7 +1362,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmission {
   evidence_links?:
     | CreateSuspensionAppealRequestSuspensionAppealSubmissionEvidenceLinksList
     | undefined;
-  /** Optional fulfillment proofs for receipts returned by the context. May be empty. */
+  /** Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them. */
   proofs?: CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsList | undefined;
   /** Optional private video file ID, prefixed file_. Upload a recording of at most 50 MB to replace the written answers. */
   video_file_id?: string | undefined;
@@ -1632,21 +1682,38 @@ export type AccountFeeRegion =
   | "ec"
   | "py"
   | "bo"
-  | "za";
+  | "za"
+  | "in"
+  | "id"
+  | "pk"
+  | "ae"
+  | "hk"
+  | "np"
+  | "tr"
+  | "bd"
+  | "vn"
+  | "gh"
+  | "ug"
+  | "rw"
+  | "th"
+  | "jp"
+  | "sg"
+  | "il"
+  | "lk";
 /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
 export type AccountFeeRegionalRateSource = "default" | "custom" | "inherited";
 export interface AccountFeeRegionalRate {
-  /** The platform rate for this region before custom or inherited pricing is applied. */
+  /** The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are `null`. */
   default: AccountFeeRate;
-  /** The amount charged per event in effect. `null` when the fee has no fixed component. */
+  /** The amount charged per event in effect. `null` when unavailable or when the payout destination sets the amount. */
   fixed: Money | null;
   /** The highest regional rate the caller may set. `null` when the fee is not adjustable or the caller is not capped. */
   maximum: AccountFeeRate | null;
   /** The lowest regional rate the caller may set, present only when the fee is adjustable. */
   minimum: AccountFeeRate | null;
-  /** The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component. */
+  /** The percentage of the transaction in effect, where `2` means 2%. `null` when unavailable or when the payout destination sets the rate. */
   percentage: number | null;
-  /** The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing. */
+  /** The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are `null`. */
   reset: AccountFeeRate;
   /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
   source: AccountFeeRegionalRateSource | null;
@@ -2119,6 +2186,10 @@ export interface GetAccountPreferencesResponse {
   apple_iap_fee_payer: GetAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
   cancellation_emails: boolean;
+  /** ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card. */
+  card_application_image_account_id: string | null;
+  /** URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card. */
+  card_application_image_url: string | null;
   /** Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform. */
   card_present_enabled: boolean;
   /** The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it. */
@@ -2155,10 +2226,12 @@ export interface GetAccountPreferencesResponse {
   economic_intelligence_offers: GetAccountPreferencesResponseEconomicIntelligenceOffersList;
   /** The account's last Economic Intelligence period, once it has ended. `null` while Economic Intelligence is on, or when it has never been on. */
   economic_intelligence_previous_period: GetAccountPreferencesResponseEconomicIntelligencePreviousPeriod | null;
-  /** Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`. */
+  /** Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`. */
   failed_payment_emails: boolean;
   /** The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons. */
   feedback_options: GetAccountPreferencesResponseFeedbackOptionsList;
+  /** Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. */
+  invoice_reminder_emails: boolean;
   /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */
   merchant_of_record: GetAccountPreferencesResponseMerchantOfRecord | null;
   /** Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change. */
@@ -2656,6 +2729,28 @@ export type UpdateAccountRequestOnboardingType = "platform" | "seller";
 export type UpdateAccountRequestOpengraphImage = UpdateAccountRequestBannerImage;
 /** The account Open Graph image variant. */
 export type UpdateAccountRequestOpengraphImageVariant = "white" | "black" | "orange";
+/** Only `usd`. */
+export type UpdateAccountRequestPaymentControlsReserveAmountCurrency = "usd";
+/** The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the `percentage`. Takes the money object `GET` returns, and Whop ignores `decimals` and `display_decimals`. */
+export interface UpdateAccountRequestPaymentControlsReserveAmount {
+  /** The amount as a decimal string, such as `300.00`. */
+  amount: string;
+  /** Only `usd`. */
+  currency: UpdateAccountRequestPaymentControlsReserveAmountCurrency | (string & {});
+}
+/** `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`. */
+export type UpdateAccountRequestPaymentControlsReserveSetBy = "whop" | "platform";
+/** Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve. */
+export interface UpdateAccountRequestPaymentControlsReserve {
+  /** The total to hold in reserve now, in USD. Whop reserves or releases funds to reach it when it differs from the amount you set before. It doesn't change later: new payments still add the `percentage`. Takes the money object `GET` returns, and Whop ignores `decimals` and `display_decimals`. */
+  amount?: UpdateAccountRequestPaymentControlsReserveAmount | null | undefined;
+  /** How many days each reserved amount is held before it is released, from `1` to `365`. Required when `percentage` is above `0`. Left out, the current hold period stays. */
+  hold_period_days?: number | null | undefined;
+  /** The percentage of each payment held in reserve, from `0` to `100`, with at most one decimal place. `0` or `null` holds no reserve. Left out, the current percentage stays. */
+  percentage?: number | null | undefined;
+  /** `platform` to set the reserve yourself. `whop` to let Whop set it again. With `whop`, Whop ignores `percentage` and `hold_period_days`. */
+  set_by: UpdateAccountRequestPaymentControlsReserveSetBy | (string & {});
+}
 /** Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged. */
 export interface UpdateAccountRequestPaymentControlsResolutionCenterAutoRefund {
   /** Whop automatically refunds Resolution Center cases on card payments up to this amount in USD. Card payments include Visa, Mastercard, American Express and Discover. Send `null` or `0` to turn it off. Otherwise it must be at least `1`. Whop rounds it to cents. */
@@ -2669,8 +2764,10 @@ export interface UpdateAccountRequestPaymentControlsResolutionCenterAutoRefund {
   /** Whop automatically refunds Resolution Center cases on PayPal and Venmo payments up to this amount in USD. Send `null` or `0` to turn it off. Otherwise it must be at least `1`. Whop rounds it to cents. */
   paypal_threshold_usd?: number | null | undefined;
 }
-/** Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes. */
+/** Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. */
 export interface UpdateAccountRequestPaymentControls {
+  /** Who sets the subaccount's reserve, and the reserve itself. Send `set_by` `platform` with `percentage` to take the reserve, or `set_by` `whop` to hand it back to Whop. Only the platform that covers this subaccount's negative balances can change it, with its API key. Sending back the object from `GET` unchanged, or without `set_by`, changes nothing. A reserve applies to payments from now on and doesn't release funds already in reserve. */
+  reserve?: UpdateAccountRequestPaymentControlsReserve | undefined;
   /** Settings for automatic refunds of Resolution Center cases. Fields you leave out keep their value. A threshold change while `locked` is `true` returns a `403`. You can send back the object from `GET` unchanged. */
   resolution_center_auto_refund?:
     | UpdateAccountRequestPaymentControlsResolutionCenterAutoRefund
@@ -2786,7 +2883,7 @@ export type UpdateAccountRequestTaxCollectionEnabledStatesItem =
   | "WV"
   | "WI"
   | "WY";
-/** US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. */
+/** US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. Send it with `tax_remitted_by` `self` to choose the states. */
 export type UpdateAccountRequestTaxCollectionEnabledStatesList = Array<
   UpdateAccountRequestTaxCollectionEnabledStatesItem | (string & {})
 >;
@@ -2917,7 +3014,7 @@ export type UpdateAccountRequestTaxRemittedBy = "whop" | "self" | "none";
 export type UpdateAccountRequestTaxType = "inclusive" | "exclusive";
 /** The account's terms of service document. Attached to new disputes as the cancellation policy evidence when no cancellation policy is set. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it. */
 export type UpdateAccountRequestTermsOfService = UpdateAccountRequestBannerImage;
-/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
+/** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
 export type UpdateAccountRequestThreeDsLevel =
   | "mandate_challenge"
   | "mandate_if_required"
@@ -2975,7 +3072,7 @@ export interface UpdateAccountRequest {
   other_business_description?: string | null | undefined;
   /** The description of the industry type when industry_type is other. */
   other_industry_description?: string | null | undefined;
-  /** Payment controls to change. Only `resolution_center_auto_refund` can change. Whop ignores the other fields, so you can send back the object from `GET`. Requires the `payment:resolution_center` and `company:balance:read` scopes. */
+  /** Payment controls to change. Only `resolution_center_auto_refund` and `reserve` can change. Whop ignores the other fields, so you can send back the object from `GET`. `resolution_center_auto_refund` requires the `payment:resolution_center` and `company:balance:read` scopes. `reserve` requires `company:balance:read`. */
   payment_controls?: UpdateAccountRequestPaymentControls | undefined;
   /** The account's privacy policy document. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it. */
   privacy_policy?: UpdateAccountRequestBannerImage | null | undefined;
@@ -3005,7 +3102,7 @@ export interface UpdateAccountRequest {
   store_page_config?: UpdateAccountRequestStorePageConfig | null | undefined;
   /** The target audience for this account. */
   target_audience?: string | null | undefined;
-  /** US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. */
+  /** US state codes (50 states plus `DC`) where the account collects tax. Replaces the full set on update. Only settable when `tax_remitted_by` is `self`. Send it with `tax_remitted_by` `self` to choose the states. */
   tax_collection_enabled_states?: UpdateAccountRequestTaxCollectionEnabledStatesList | undefined;
   /** Tax IDs to add to the account, or to replace when the account already has one of that type. When `tax_remitted_by` is `self`, tax outside the US is calculated and collected only in the countries where the account has a tax ID. US collection follows `tax_collection_enabled_states`. */
   tax_identifiers?: UpdateAccountRequestTaxIdentifiersList | undefined;
@@ -3015,7 +3112,7 @@ export interface UpdateAccountRequest {
   tax_type?: UpdateAccountRequestTaxType | (string & {}) | undefined;
   /** The account's terms of service document. Attached to new disputes as the cancellation policy evidence when no cancellation policy is set. PDF only. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file), or `null` to remove it. */
   terms_of_service?: UpdateAccountRequestBannerImage | null | undefined;
-  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing; `mandate_if_required` mandates a challenge only when the payment processor requires it; `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
+  /** 3D Secure behavior for supported on-session card payments. `mandate_challenge` requires a 3DS challenge before payment processing. `mandate_if_required` mandates a challenge only when the payment processor requires it. `frictionless_if_required` uses the regular frictionless 3DS flow. Payments of $1,000 or more use `mandate_if_required` unless `mandate_challenge` is selected. Risk and authentication recovery requirements can override the preference. `null` uses the standard checkout flow. */
   three_ds_level?: UpdateAccountRequestThreeDsLevel | (string & {}) | null | undefined;
   /** The display name of the account. */
   title?: string | null | undefined;
@@ -3747,7 +3844,7 @@ export interface UpdateAccountPreferencesRequestAdsPaymentMethods {
 /** Connects or disconnects the Triple Whale integration, or changes the shop it reports to. Requires the `ad_campaign:create` scope on your API key. Connecting requires a `shop_domain` to report spend against. */
 export interface UpdateAccountPreferencesRequestAdsTripleWhaleIntegration {
   /** A Triple Whale Data-In API key with the `Ads: Write` scope, validated against Triple Whale before it is stored. Pass `null` to disconnect. Required unless you are only changing `shop_domain` on an already connected integration, in which case the stored key is reused. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** The exact shop domain in Triple Whale's Settings -> Store. For Shopify, this is the `.myshopify.com` domain. For a custom sales platform, it is the domain Triple Whale assigned when the shop was set up. Whop strips a leading `https://` and a trailing `/`. What remains must be a bare hostname with no path or spaces. Whop validates it against Triple Whale before storing it, and the API key must have access to it. Omit to keep the stored domain. You can't clear a stored value, only overwrite it with a new domain. */
   shop_domain?: string | undefined;
 }
@@ -3788,6 +3885,11 @@ export interface UpdateAccountPreferencesRequestAffiliateProgram {
 }
 /** Who pays Apple's 30% fee on one-time purchases made in the Whop iOS app. Set it to `company` to sell at the product's own price and pay the fee from the sale. Set it to `buyer` to add about 43% to the iOS price, so the buyer pays the fee. Requires the `company:update` scope on your API key. */
 export type UpdateAccountPreferencesRequestAppleIapFeePayer = "buyer" | "company";
+/** The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key. */
+export interface UpdateAccountPreferencesRequestCardApplicationImage {
+  /** The ID of an uploaded file, prefixed `file_`. */
+  id: string;
+}
 /** The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key. */
 export interface UpdateAccountPreferencesRequestCardSurcharge {
   /** Whether credit card payments with `apply_surcharge` add the surcharge. */
@@ -3842,7 +3944,7 @@ export interface UpdateAccountPreferencesRequestFeedbackOptionsItem {
 /** Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key. */
 export type UpdateAccountPreferencesRequestFeedbackOptionsList =
   Array<UpdateAccountPreferencesRequestFeedbackOptionsItem>;
-/** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay and crypto payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
+/** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
 export type UpdateAccountPreferencesRequestMerchantOfRecord = "account";
 /** Size of the printed logo. */
 export type UpdateAccountPreferencesRequestPosReceiptLogoSize = "small" | "medium" | "large";
@@ -3931,6 +4033,8 @@ export interface UpdateAccountPreferencesRequest {
   apple_iap_fee_payer?: UpdateAccountPreferencesRequestAppleIapFeePayer | (string & {}) | undefined;
   /** Whether Whop emails members when their membership is canceled or terminated. Set it to `false` to stop these emails while keeping the account's other customer emails. Requires the `company:update` scope on your API key. */
   cancellation_emails?: boolean | undefined;
+  /** The card image on the hosted card application of this account and its subaccounts, in place of the Whop Card, replaced as a whole. Pass a JSON object containing an `id` from [Create File](/api-reference/files/create-file). Use a PNG, JPEG or WebP of at most 5 MB. It is cropped to the card's 330:208 shape, so 1320 × 832 pixels fits best. Pass `null` to remove it, so the account shows its parent's image or the Whop Card. The account needs custom cards turned on by Whop first. Until then, setting an image is refused. Requires the `payout:account:update` scope on your API key. */
+  card_application_image?: UpdateAccountPreferencesRequestCardApplicationImage | null | undefined;
   /** Set it to `true` to turn on Tap to Pay for the account. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. Sending `true` again refreshes a `pending` account. Setting it to `false` is not supported and returns a `400`. Requires the `payout:account:update` scope on your API key. */
   card_present_enabled?: boolean | undefined;
   /** The card surcharge a point of sale adds to credit card payments, replaced as a whole. You can always turn it off. You can turn it on only when `card_surcharge.maximum_percentage` is not null. Requires the `company:update` scope on your API key. */
@@ -3960,7 +4064,9 @@ export interface UpdateAccountPreferencesRequest {
   failed_payment_emails?: boolean | undefined;
   /** Replaces the account's own cancel reasons, shown to members in this order when they cancel. Pass an option's `id` to keep it, for example when renaming it. Options without an `id` are added, and options left out are removed. Pass an empty array to go back to Whop's default reasons. Members who already picked an option keep the label they saw. Requires the `company:manage_checkout` scope on your API key. */
   feedback_options?: UpdateAccountPreferencesRequestFeedbackOptionsList | undefined;
-  /** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay and crypto payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
+  /** Whether Whop emails customers past due reminders for unpaid invoices. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. Requires the `company:update` scope on your API key. */
+  invoice_reminder_emails?: boolean | undefined;
+  /** Set it to `account` to make the account the merchant of record. Only some business categories can switch. A subaccount can also switch when Whop has approved its platform. Its business category must not be prohibited. The business must be verified and registered in the United States. The switch cannot be undone. The response shows `pending` until approval. Checkout takes no payments until then. After the switch, the account accepts only card, Apple Pay, Google Pay, crypto and bank wire payments. The account is the merchant of record for card, Apple Pay and Google Pay payments. Whop stays the merchant of record for crypto and bank wire payments. PayPal, buy now pay later and local payment methods stop. Requires the `payout:account:update` scope on your API key. */
   merchant_of_record?: UpdateAccountPreferencesRequestMerchantOfRecord | (string & {}) | undefined;
   /** Whether this account's active payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope on your API key. */
   off_session_payment_rules?: boolean | undefined;
@@ -4189,6 +4295,10 @@ export interface UpdateAccountPreferencesResponse {
   apple_iap_fee_payer: UpdateAccountPreferencesResponseAppleIapFeePayer;
   /** Whether Whop emails members when their membership is canceled or terminated. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. They also stop while the account's `send_customer_emails` is `false`. */
   cancellation_emails: boolean;
+  /** ID of the account whose card image `card_application_image_url` shows: this account, or its parent when it has no image of its own. Show that account's name and logo beside the image. `null` when the application shows the Whop Card. */
+  card_application_image_account_id: string | null;
+  /** URL of the card image on this account's hosted card application, in place of the Whop Card. Set it with `card_application_image`. An account without its own image shows its parent's, so a platform's image reaches its subaccounts. `null` when the application shows the Whop Card. */
+  card_application_image_url: string | null;
   /** Whether Tap to Pay is on for the account. Set it to `true` to turn it on. Whop first checks the payment account that the account collects on, and returns an error when the account cannot take in-person payments. It can stay `false` when Whop does not offer Tap to Pay to the account. Setting it to `false` is not supported and returns a `400`. Read `card_present_readiness` on the account for the status on each platform. */
   card_present_enabled: boolean;
   /** The card surcharge a point of sale adds to credit card payments. Debit and prepaid cards never pay it. */
@@ -4225,10 +4335,12 @@ export interface UpdateAccountPreferencesResponse {
   economic_intelligence_offers: UpdateAccountPreferencesResponseEconomicIntelligenceOffersList;
   /** The account's last Economic Intelligence period, once it has ended. `null` while Economic Intelligence is on, or when it has never been on. */
   economic_intelligence_previous_period: GetAccountPreferencesResponseEconomicIntelligencePreviousPeriod | null;
-  /** Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice and its past-due reminders, since that is how the member pays. These emails also stop while the account's `send_customer_emails` is `false`. */
+  /** Whether Whop emails members when a renewal payment fails or needs them to verify it. `true` by default. Set it to `false` to stop these emails while keeping the account's other customer emails. Subscriptions billed by invoice still get the invoice, since that is how the member pays, and its past due reminders unless `invoice_reminder_emails` is `false`. These emails also stop while the account's `send_customer_emails` is `false`. */
   failed_payment_emails: boolean;
   /** The account's own cancel reasons, in the order members see them when they cancel. Each is filed under a standard category, saved as the membership's `cancel_option`, so reports keep grouping cancellations. Empty when the account uses Whop's default reasons. */
   feedback_options: UpdateAccountPreferencesResponseFeedbackOptionsList;
+  /** Whether Whop emails customers past due reminders for unpaid invoices, from the day after the due date up to 60 days after it. `true` by default. Set it to `false` to stop them, including ones already scheduled. The invoice itself is still sent. */
+  invoice_reminder_emails: boolean;
   /** The merchant of record for the account's payments. `whop` means Whop is the merchant of record and the account can switch. `null` means Whop is the merchant of record and the account cannot switch. `pending` means the account switched and waits for approval. Checkout takes no payments until then. `rejected` means the payment provider declined the account. Checkout takes no payments. Contact support. `account` means the account is the merchant of record. */
   merchant_of_record: UpdateAccountPreferencesResponseMerchantOfRecord | null;
   /** Whether all active account payment rules apply to future off-session charges, including renewals. Off by default. Requires the payment:manage scope to change. */
@@ -4270,7 +4382,7 @@ export const createAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4347,7 +4459,7 @@ export const getAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4362,13 +4474,13 @@ export const getAccountAffiliateProgram: API.OperationMethod<
   GetAccountAffiliateProgramRequest,
   AccountAffiliateProgram,
   GetAccountAffiliateProgramError,
-  WhopOpContext
+  WhopPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<GetAccountAffiliateProgramRequest>,
   output: __S(1058, __c33, 2) as any as S.Schema<AccountAffiliateProgram>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
+  protocol: WhopPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAccountAffiliateProgram",
@@ -4380,13 +4492,13 @@ export const getAccountCustomerTracking: API.OperationMethod<
   GetAccountCustomerTrackingRequest,
   AccountCustomerTracking,
   GetAccountCustomerTrackingError,
-  WhopOpContext
+  WhopPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c1, 0) as any as S.Schema<GetAccountCustomerTrackingRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<AccountCustomerTracking>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
-  protocol: WhopProtocol,
+  protocol: WhopPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAccountCustomerTracking",
@@ -4437,7 +4549,7 @@ export const getRequestingAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<GetRequestingAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4574,7 +4686,7 @@ export const suspendAccount: API.OperationMethod<
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<SuspendAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4609,8 +4721,8 @@ export const updateAccount: API.OperationMethod<
   UpdateAccountError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c15, 8) as any as S.Schema<UpdateAccountRequest>,
-  output: __S(832, __c26, 0) as any as S.Schema<Account>,
+  input: __S(490, __c15, 10) as any as S.Schema<UpdateAccountRequest>,
+  output: __S(834, __c26, 2) as any as S.Schema<Account>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -4643,14 +4755,14 @@ export type UpdateAccountPreferencesError =
   | NotFound
   | Conflict
   | WhopOpError;
-/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
+/** Update Account Preferences Updates the account's preferences. Keys left out keep their current values. In `affiliate_program` and `ads_triple_whale_integration`, only the fields you send change. `customer_tracking`, `card_surcharge` and `ads_payment_methods` replace their stored value as a whole. The required scope depends on which preferences you update. - `ad_campaign:create`: `ads_payment_methods`, `ads_reporting_currency`, `ads_scheduling_timezone`, `ads_triple_whale_integration`, `ads_certifications`. - `payout:account:update`: `cards_auto_top_up`, `cards_notifications`, `card_application_image`, `covers_subaccount_negative_balances`, `merchant_of_record`, `card_present_enabled`. - `payment:manage`: `off_session_payment_rules`. - `payment:dispute`: `dispute_fighter_enabled`, `dispute_insurance`, `dispute_alert_auto_refund_threshold_usd`. - `company:update`: `economic_intelligence_duration_key`, `economic_intelligence_auto_renew`, `review_request_emails`, `cancellation_emails`, `renewal_reminder_emails`, `failed_payment_emails`, `invoice_reminder_emails`, `subaccount_notifications`, `subaccount_team_view_only`, `card_surcharge`, `apple_iap_fee_payer`. - `company:manage_checkout`: `feedback_options`, `customer_tracking`, `pos_receipt`. - `affiliate:update`: `affiliate_program`. To update keys under more than one scope, the API key needs all of those scopes. */
 export const updateAccountPreferences: API.OperationMethod<
   UpdateAccountPreferencesRequest,
   UpdateAccountPreferencesResponse,
   UpdateAccountPreferencesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(561, __c17, 17) as any as S.Schema<UpdateAccountPreferencesRequest>,
+  input: __S(562, __c17, 18) as any as S.Schema<UpdateAccountPreferencesRequest>,
   output: __S(177, __c5, 17) as any as S.Schema<UpdateAccountPreferencesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
@@ -5004,6 +5116,8 @@ function __c5(j: number): any {
           affiliate_program: __S(1058, __c33, 2),
           apple_iap_fee_payer: S.String,
           cancellation_emails: S.Boolean,
+          card_application_image_account_id: S.NullOr(S.String),
+          card_application_image_url: S.NullOr(S.String),
           card_present_enabled: S.Boolean,
           card_surcharge: __S(166, __c5, 6),
           cards_auto_top_up: S.Boolean,
@@ -5024,6 +5138,7 @@ function __c5(j: number): any {
           economic_intelligence_previous_period: S.NullOr(__S(170, __c5, 10)),
           failed_payment_emails: S.Boolean,
           feedback_options: __S(172, __c5, 12),
+          invoice_reminder_emails: S.Boolean,
           merchant_of_record: S.NullOr(S.String),
           off_session_payment_rules: S.Boolean,
           pos_receipt: __S(176, __c5, 16),
@@ -5181,7 +5296,7 @@ function __c9(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/accounts", code: 200 })),
       ).annotate({ identifier: "ListAccountsRequest" });
     case 1:
-      return S.Array(__S(832, __c26, 0));
+      return S.Array(__S(834, __c26, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5341,6 +5456,22 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          amount: S.String,
+          currency: S.String,
+        }),
+      ).annotate({ identifier: "UpdateAccountRequestPaymentControlsReserveAmount" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          amount: S.optional(S.NullOr(__S(482, __c15, 2))),
+          hold_period_days: S.optional(S.NullOr(S.Number)),
+          percentage: S.optional(S.NullOr(S.Number)),
+          set_by: S.String,
+        }),
+      ).annotate({ identifier: "UpdateAccountRequestPaymentControlsReserve" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           card_threshold_usd: S.optional(S.NullOr(S.Number)),
           financing_threshold_usd: S.optional(S.NullOr(S.Number)),
           locked: S.optional(S.Boolean),
@@ -5348,15 +5479,16 @@ function __c15(j: number): any {
           paypal_threshold_usd: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "UpdateAccountRequestPaymentControlsResolutionCenterAutoRefund" });
-    case 3:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          resolution_center_auto_refund: S.optional(__S(482, __c15, 2)),
+          reserve: S.optional(__S(483, __c15, 3)),
+          resolution_center_auto_refund: S.optional(__S(484, __c15, 4)),
         }),
       ).annotate({ identifier: "UpdateAccountRequestPaymentControls" });
-    case 4:
+    case 6:
       return S.Array(__S(608, __c19, 0));
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           accent_color: S.optional(S.NullOr(S.String)),
@@ -5365,16 +5497,16 @@ function __c15(j: number): any {
           whop_affiliate_link: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateAccountRequestStorePageConfig" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           tax_id_type: S.String,
           tax_id_value: S.String,
         }),
       ).annotate({ identifier: "UpdateAccountRequestTaxIdentifiersItem" });
-    case 7:
-      return S.Array(__S(486, __c15, 6));
-    case 8:
+    case 9:
+      return S.Array(__S(488, __c15, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -5401,7 +5533,7 @@ function __c15(j: number): any {
           orchestration_enabled: S.optional(S.Boolean),
           other_business_description: S.optional(S.NullOr(S.String)),
           other_industry_description: S.optional(S.NullOr(S.String)),
-          payment_controls: S.optional(__S(483, __c15, 3)),
+          payment_controls: S.optional(__S(485, __c15, 5)),
           privacy_policy: S.optional(S.NullOr(__S(480, __c15, 0))),
           product_tax_code_id: S.optional(S.NullOr(S.String)),
           require_2fa: S.optional(S.Boolean),
@@ -5412,12 +5544,12 @@ function __c15(j: number): any {
           show_joined_whops: S.optional(S.Boolean),
           show_reviews_dtc: S.optional(S.Boolean),
           show_user_directory: S.optional(S.Boolean),
-          social_links: S.optional(__S(484, __c15, 4)),
+          social_links: S.optional(__S(486, __c15, 6)),
           statement_descriptor: S.optional(S.NullOr(S.String)),
-          store_page_config: S.optional(S.NullOr(__S(485, __c15, 5))),
+          store_page_config: S.optional(S.NullOr(__S(487, __c15, 7))),
           target_audience: S.optional(S.NullOr(S.String)),
           tax_collection_enabled_states: S.optional(__S(672, __c21, 0)),
-          tax_identifiers: S.optional(__S(487, __c15, 7)),
+          tax_identifiers: S.optional(__S(489, __c15, 9)),
           tax_remitted_by: S.optional(S.String),
           tax_type: S.optional(S.String),
           terms_of_service: S.optional(S.NullOr(__S(480, __c15, 0))),
@@ -5590,11 +5722,17 @@ function __c17(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "UpdateAccountPreferencesRequestCardApplicationImage" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
           enabled: S.Boolean,
           percentage: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestCardSurcharge" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           accent_color: S.optional(S.NullOr(S.String)),
@@ -5605,13 +5743,13 @@ function __c17(j: number): any {
           support_url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestCustomerTracking" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           enrolled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestDisputeInsurance" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           category: S.String,
@@ -5619,9 +5757,9 @@ function __c17(j: number): any {
           label: S.String,
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestFeedbackOptionsItem" });
-    case 12:
-      return S.Array(__S(555, __c17, 11));
     case 13:
+      return S.Array(__S(556, __c17, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           file_id: S.optional(S.NullOr(S.String)),
@@ -5629,7 +5767,7 @@ function __c17(j: number): any {
           style: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceiptLogo" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           label: S.optional(S.NullOr(S.String)),
@@ -5637,22 +5775,22 @@ function __c17(j: number): any {
           value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceiptQrCodesItem" });
-    case 15:
-      return S.Array(__S(558, __c17, 14));
     case 16:
+      return S.Array(__S(559, __c17, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           footer_message: S.optional(S.NullOr(S.String)),
           header_message: S.optional(S.NullOr(S.String)),
-          logo: S.optional(S.NullOr(__S(557, __c17, 13))),
+          logo: S.optional(S.NullOr(__S(558, __c17, 14))),
           paper_width: S.optional(S.NullOr(S.String)),
           print_after_sales: S.optional(S.Boolean),
-          qr_codes: S.optional(S.NullOr(__S(559, __c17, 15))),
+          qr_codes: S.optional(S.NullOr(__S(560, __c17, 16))),
           return_policy: S.optional(S.NullOr(S.String)),
           show_address: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "UpdateAccountPreferencesRequestPosReceipt" });
-    case 17:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           account_id: S.String.pipe(T.Label()),
@@ -5664,22 +5802,24 @@ function __c17(j: number): any {
           affiliate_program: S.optional(__S(551, __c17, 7)),
           apple_iap_fee_payer: S.optional(S.String),
           cancellation_emails: S.optional(S.Boolean),
+          card_application_image: S.optional(S.NullOr(__S(552, __c17, 8))),
           card_present_enabled: S.optional(S.Boolean),
-          card_surcharge: S.optional(__S(552, __c17, 8)),
+          card_surcharge: S.optional(__S(553, __c17, 9)),
           cards_auto_top_up: S.optional(S.Boolean),
           cards_notifications: S.optional(S.Boolean),
           covers_subaccount_negative_balances: S.optional(S.Boolean),
-          customer_tracking: S.optional(S.NullOr(__S(553, __c17, 9))),
+          customer_tracking: S.optional(S.NullOr(__S(554, __c17, 10))),
           dispute_alert_auto_refund_threshold_usd: S.optional(S.Number),
           dispute_fighter_enabled: S.optional(S.Boolean),
-          dispute_insurance: S.optional(__S(554, __c17, 10)),
+          dispute_insurance: S.optional(__S(555, __c17, 11)),
           economic_intelligence_auto_renew: S.optional(S.Boolean),
           economic_intelligence_duration_key: S.optional(S.String),
           failed_payment_emails: S.optional(S.Boolean),
-          feedback_options: S.optional(__S(556, __c17, 12)),
+          feedback_options: S.optional(__S(557, __c17, 13)),
+          invoice_reminder_emails: S.optional(S.Boolean),
           merchant_of_record: S.optional(S.String),
           off_session_payment_rules: S.optional(S.Boolean),
-          pos_receipt: S.optional(__S(560, __c17, 16)),
+          pos_receipt: S.optional(__S(561, __c17, 17)),
           preferred_settlement_currency: S.optional(S.NullOr(S.String)),
           renewal_reminder_emails: S.optional(S.Boolean),
           review_request_emails: S.optional(S.Boolean),
@@ -5702,6 +5842,7 @@ function __c18(j: number): any {
           email: S.optional(S.String),
           external_id: S.optional(S.NullOr(S.String)),
           metadata: S.optional(__S(608, __c19, 0)),
+          negative_balance_liability: S.optional(S.String),
           orchestration_enabled: S.optional(S.Boolean),
           reassign_external_id: S.optional(S.Boolean),
           send_customer_emails: S.optional(S.Boolean),
@@ -6010,8 +6151,10 @@ function __c24(j: number): any {
     case 31:
       return S.suspend(() =>
         S.Struct({
+          amount: S.NullOr(__S(704, __c22, 0)),
           hold_period_days: S.Number,
           percentage: S.NullOr(S.Number),
+          set_by: S.String,
         }),
       ).annotate({ identifier: "AccountReserveControl" });
   }
@@ -6039,6 +6182,7 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          checkout_limit: S.NullOr(__S(704, __c22, 0)),
           dispute_alert_auto_refund: __S(797, __c24, 29),
           dispute_alert_fee_usd: S.NullOr(S.Number),
           dispute_insurance: S.NullOr(__S(736, __c23, 0)),
@@ -6140,22 +6284,44 @@ function __c25(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          name: S.String,
+          product_type: S.String,
+        }),
+      ).annotate({ identifier: "AccountDefaultProductTaxCode" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
           reason: S.NullOr(S.String),
           status: S.String,
         }),
       ).annotate({ identifier: "AccountTaxValidation" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
+          country: S.NullOr(S.String),
           id: S.String,
-          tax_id_type: S.String,
-          tax_id_value: S.String,
-          validation: __S(815, __c25, 15),
+          last4: S.String,
+          type: S.String,
+          validation: __S(816, __c25, 16),
+          value: S.NullOr(S.String),
         }),
-      ).annotate({ identifier: "AccountTaxIdentifier" });
-    case 17:
-      return S.Array(__S(816, __c25, 16));
+      ).annotate({ identifier: "AccountTaxRegistration" });
     case 18:
+      return S.Array(__S(817, __c25, 17));
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          collect_buyer_tax_id: S.Boolean,
+          collection_enabled_states: __S(640, __c20, 0),
+          default_product_tax_code: S.NullOr(__S(815, __c25, 15)),
+          identifiers: __S(818, __c25, 18),
+          price_behavior: S.NullOr(S.String),
+          remitted_by: S.NullOr(S.String),
+          vat_registration_status: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "AccountTax" });
+    case 20:
       return S.suspend(() =>
         S.Struct({
           account_value: __S(704, __c22, 0),
@@ -6164,7 +6330,7 @@ function __c25(j: number): any {
           withdrawable: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "TradingMarginSummary" });
-    case 19:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           all_time: S.NullOr(__S(704, __c22, 0)),
@@ -6172,28 +6338,28 @@ function __c25(j: number): any {
           since_open: S.NullOr(__S(704, __c22, 0)),
         }),
       ).annotate({ identifier: "TradingCumulativeFunding" });
-    case 20:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           value: S.Number,
         }),
       ).annotate({ identifier: "TradingPositionLeverage" });
-    case 21:
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          cumulative_funding: __S(819, __c25, 19),
-          leverage: __S(820, __c25, 20),
+          cumulative_funding: __S(821, __c25, 21),
+          leverage: __S(822, __c25, 22),
           liquidation_price: S.NullOr(__S(704, __c22, 0)),
           margin_used: __S(704, __c22, 0),
           return_on_equity: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidPosition" });
-    case 22:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           entry_price: S.NullOr(__S(704, __c22, 0)),
-          hyperliquid: S.NullOr(__S(821, __c25, 21)),
+          hyperliquid: S.NullOr(__S(823, __c25, 23)),
           id: S.String,
           market: S.String,
           object: S.String,
@@ -6203,29 +6369,29 @@ function __c25(j: number): any {
           unrealized_pnl: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "TradingPosition" });
-    case 23:
-      return S.Array(__S(822, __c25, 22));
-    case 24:
+    case 25:
+      return S.Array(__S(824, __c25, 24));
+    case 26:
       return S.suspend(() =>
         S.Struct({
           channel: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "TradingWebsocketSubscription" });
-    case 25:
-      return S.Array(__S(824, __c25, 24));
-    case 26:
+    case 27:
+      return S.Array(__S(826, __c25, 26));
+    case 28:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
           depositable: S.NullOr(S.String),
-          margin_summary: S.NullOr(__S(818, __c25, 18)),
-          positions: S.NullOr(__S(823, __c25, 23)),
-          websocket_subscriptions: __S(825, __c25, 25),
+          margin_summary: S.NullOr(__S(820, __c25, 20)),
+          positions: S.NullOr(__S(825, __c25, 25)),
+          websocket_subscriptions: __S(827, __c25, 27),
           websocket_url: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidAccount" });
-    case 27:
+    case 29:
       return S.suspend(() =>
         S.Struct({
           average_entry_price: S.NullOr(__S(704, __c22, 0)),
@@ -6236,27 +6402,31 @@ function __c25(j: number): any {
           unrealized_pnl_percentage: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "TradingSpotHolding" });
-    case 28:
-      return S.Array(__S(827, __c25, 27));
-    case 29:
+    case 30:
+      return S.Array(__S(829, __c25, 29));
+    case 31:
       return S.suspend(() =>
         S.Struct({
-          holdings: __S(828, __c25, 28),
+          holdings: __S(830, __c25, 30),
         }),
       ).annotate({ identifier: "TradingSpotAccount" });
-    case 30:
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          hyperliquid: S.NullOr(__S(826, __c25, 26)),
+          hyperliquid: S.NullOr(__S(828, __c25, 28)),
           id: S.String,
           object: S.String,
           provider: S.String,
-          spot: S.NullOr(__S(829, __c25, 29)),
+          spot: S.NullOr(__S(831, __c25, 31)),
           user_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TradingAccount" });
-    case 31:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
@@ -6264,11 +6434,7 @@ function __c25(j: number): any {
           network: S.String,
         }),
       ).annotate({ identifier: "AccountWallet" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           ads_spend_usd: S.NullOr(S.Number),
@@ -6283,8 +6449,6 @@ function __c26(j: number): any {
           capabilities: S.NullOr(__S(776, __c24, 8)),
           card_present_readiness: S.NullOr(__S(778, __c24, 10)),
           cards: S.NullOr(__S(779, __c24, 11)),
-          checkout_limit_usd: S.Number,
-          collect_vat_id: S.Boolean,
           company_formation: __S(784, __c24, 16),
           country: S.NullOr(S.String),
           created_at: S.String,
@@ -6307,6 +6471,7 @@ function __c26(j: number): any {
           logo_url: S.NullOr(S.String),
           merchant_of_record: S.NullOr(S.String),
           metadata: S.Unknown,
+          negative_balance_liability: S.NullOr(S.String),
           onboarding_type: S.NullOr(S.String),
           opengraph_image_url: S.NullOr(S.String),
           opengraph_image_variant: S.NullOr(S.String),
@@ -6318,9 +6483,9 @@ function __c26(j: number): any {
           partner: S.optional(S.NullOr(__S(796, __c24, 28))),
           payment_controls: S.NullOr(__S(802, __c25, 2)),
           payment_method_configuration: S.NullOr(__S(803, __c25, 3)),
+          payouts_enabled: S.NullOr(S.Boolean),
           platform_credits: __S(804, __c25, 4),
           privacy_policy: S.NullOr(__S(775, __c24, 7)),
-          product_tax_code: S.NullOr(S.Unknown),
           published_reviews_count: S.Number,
           recommended_actions: S.NullOr(__S(806, __c25, 6)),
           reports: S.optional(__S(807, __c25, 7)),
@@ -6340,21 +6505,18 @@ function __c26(j: number): any {
           status_reason: S.NullOr(S.String),
           store_page_config: __S(814, __c25, 14),
           target_audience: S.NullOr(S.String),
-          tax_collection_enabled_states: __S(640, __c20, 0),
-          tax_identifiers: __S(817, __c25, 17),
-          tax_remitted_by: S.NullOr(S.String),
-          tax_type: S.NullOr(S.String),
+          tax: __S(819, __c25, 19),
           terms_of_service: S.NullOr(__S(775, __c24, 7)),
           three_ds_level: S.NullOr(S.String),
           title: S.String,
           total_earned_usd: S.NullOr(S.Number),
           total_usd: S.NullOr(S.String),
-          trading: S.NullOr(__S(830, __c25, 30)),
+          trading: S.NullOr(__S(832, __c26, 0)),
           use_logo_as_opengraph_image_fallback: S.Boolean,
           verification: S.Unknown,
           volume_l30d_usd: S.NullOr(S.Number),
           volume_usd: S.NullOr(S.Number),
-          wallet: S.NullOr(__S(831, __c25, 31)),
+          wallet: S.NullOr(__S(833, __c26, 1)),
           website: S.NullOr(S.String),
           whop_partner_enabled_at: S.optional(S.NullOr(S.String)),
         }),

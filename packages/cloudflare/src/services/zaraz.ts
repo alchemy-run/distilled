@@ -93,55 +93,55 @@ export interface GetConfigResponseAnalytics {
   sessionExpTime?: number | null | undefined;
 }
 /** Object where keys are language codes. */
-export type GetConfigResponseConsentButtonTextTranslationsAcceptAllMap = {
+export type GetConfigResponseConsentButtonTextTranslationsAcceptAll = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetConfigResponseConsentButtonTextTranslationsConfirmMyChoicesMap = {
+export type GetConfigResponseButtonTextTranslationsConfirmMyChoices = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetConfigResponseConsentButtonTextTranslationsRejectAllMap = {
+export type GetConfigResponseConsentButtonTextTranslationsRejectAll = {
   [key: string]: string | undefined;
 };
 export interface GetConfigResponseConsentButtonTextTranslations {
   /** Object where keys are language codes. */
-  acceptAll: GetConfigResponseConsentButtonTextTranslationsAcceptAllMap;
+  acceptAll: GetConfigResponseConsentButtonTextTranslationsAcceptAll;
   /** Object where keys are language codes. */
-  confirmMyChoices: GetConfigResponseConsentButtonTextTranslationsConfirmMyChoicesMap;
+  confirmMyChoices: GetConfigResponseButtonTextTranslationsConfirmMyChoices;
   /** Object where keys are language codes. */
-  rejectAll: GetConfigResponseConsentButtonTextTranslationsRejectAllMap;
+  rejectAll: GetConfigResponseConsentButtonTextTranslationsRejectAll;
 }
 /** Object where keys are language codes. */
-export type GetConfigResponseConsentConsentModalIntroHTMLWithTranslationsMap = {
+export type GetConfigResponseConsentModalIntroHTMLWithTranslations = {
   [key: string]: string | undefined;
 };
-export interface GetConfigResponseConsentPurposesValue {
+export interface GetConfigResponseConsentPurpose {
   description: string;
   name: string;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type GetConfigResponseConsentPurposesMap = {
-  [key: string]: GetConfigResponseConsentPurposesValue | undefined;
+export type GetConfigResponseConsentPurposes = {
+  [key: string]: GetConfigResponseConsentPurpose | undefined;
 };
 /** Object where keys are language codes. */
-export type GetConfigResponseConsentPurposesWithTranslationsValueDescriptionMap = {
+export type GetConfigResponseConsentPurposesWithTranslationDescription = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetConfigResponseConsentPurposesWithTranslationsValueNameMap = {
+export type GetConfigResponseConsentPurposesWithTranslationName = {
   [key: string]: string | undefined;
 };
-export interface GetConfigResponseConsentPurposesWithTranslationsValue {
+export interface GetConfigResponseConsentPurposesWithTranslation {
   /** Object where keys are language codes. */
-  description: GetConfigResponseConsentPurposesWithTranslationsValueDescriptionMap;
+  description: GetConfigResponseConsentPurposesWithTranslationDescription;
   /** Object where keys are language codes. */
-  name: GetConfigResponseConsentPurposesWithTranslationsValueNameMap;
+  name: GetConfigResponseConsentPurposesWithTranslationName;
   order: number;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type GetConfigResponseConsentPurposesWithTranslationsMap = {
-  [key: string]: GetConfigResponseConsentPurposesWithTranslationsValue | undefined;
+export type GetConfigResponseConsentPurposesWithTranslations = {
+  [key: string]: GetConfigResponseConsentPurposesWithTranslation | undefined;
 };
 /** Consent management configuration. */
 export interface GetConfigResponseConsent {
@@ -152,7 +152,7 @@ export interface GetConfigResponseConsent {
   consentModalIntroHTML?: string | null | undefined;
   /** Object where keys are language codes. */
   consentModalIntroHTMLWithTranslations?:
-    | GetConfigResponseConsentConsentModalIntroHTMLWithTranslationsMap
+    | GetConfigResponseConsentModalIntroHTMLWithTranslations
     | null
     | undefined;
   cookieName?: string | null | undefined;
@@ -162,9 +162,9 @@ export interface GetConfigResponseConsent {
   enabled: boolean;
   hideModal?: boolean | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposes?: GetConfigResponseConsentPurposesMap | null | undefined;
+  purposes?: GetConfigResponseConsentPurposes | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposesWithTranslations?: GetConfigResponseConsentPurposesWithTranslationsMap | null | undefined;
+  purposesWithTranslations?: GetConfigResponseConsentPurposesWithTranslations | null | undefined;
   tcfCompliant?: boolean | null | undefined;
 }
 /** Details of the worker that receives and edits Zaraz Context object. */
@@ -235,52 +235,52 @@ export interface GetDefaultRequest {
 /** Cloudflare Monitoring settings. */
 export type GetDefaultResponseAnalytics = GetConfigResponseAnalytics;
 /** Object where keys are language codes. */
-export type GetDefaultResponseConsentButtonTextTranslationsAcceptAllMap = {
+export type GetDefaultResponseConsentButtonTextTranslationsAcceptAll = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetDefaultResponseConsentButtonTextTranslationsConfirmMyChoicesMap = {
+export type GetDefaultResponseButtonTextTranslationsConfirmMyChoices = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetDefaultResponseConsentButtonTextTranslationsRejectAllMap = {
+export type GetDefaultResponseConsentButtonTextTranslationsRejectAll = {
   [key: string]: string | undefined;
 };
 export interface GetDefaultResponseConsentButtonTextTranslations {
   /** Object where keys are language codes. */
-  acceptAll: GetDefaultResponseConsentButtonTextTranslationsAcceptAllMap;
+  acceptAll: GetDefaultResponseConsentButtonTextTranslationsAcceptAll;
   /** Object where keys are language codes. */
-  confirmMyChoices: GetDefaultResponseConsentButtonTextTranslationsConfirmMyChoicesMap;
+  confirmMyChoices: GetDefaultResponseButtonTextTranslationsConfirmMyChoices;
   /** Object where keys are language codes. */
-  rejectAll: GetDefaultResponseConsentButtonTextTranslationsRejectAllMap;
+  rejectAll: GetDefaultResponseConsentButtonTextTranslationsRejectAll;
 }
 /** Object where keys are language codes. */
-export type GetDefaultResponseConsentConsentModalIntroHTMLWithTranslationsMap = {
+export type GetDefaultResponseConsentModalIntroHTMLWithTranslations = {
   [key: string]: string | undefined;
 };
-export type GetDefaultResponseConsentPurposesValue = GetConfigResponseConsentPurposesValue;
+export type GetDefaultResponseConsentPurpose = GetConfigResponseConsentPurpose;
 /** Object where keys are purpose alpha-numeric IDs. */
-export type GetDefaultResponseConsentPurposesMap = {
-  [key: string]: GetConfigResponseConsentPurposesValue | undefined;
+export type GetDefaultResponseConsentPurposes = {
+  [key: string]: GetConfigResponseConsentPurpose | undefined;
 };
 /** Object where keys are language codes. */
-export type GetDefaultResponseConsentPurposesWithTranslationsValueDescriptionMap = {
+export type GetDefaultResponseConsentPurposesWithTranslationDescription = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetDefaultResponseConsentPurposesWithTranslationsValueNameMap = {
+export type GetDefaultResponseConsentPurposesWithTranslationName = {
   [key: string]: string | undefined;
 };
-export interface GetDefaultResponseConsentPurposesWithTranslationsValue {
+export interface GetDefaultResponseConsentPurposesWithTranslation {
   /** Object where keys are language codes. */
-  description: GetDefaultResponseConsentPurposesWithTranslationsValueDescriptionMap;
+  description: GetDefaultResponseConsentPurposesWithTranslationDescription;
   /** Object where keys are language codes. */
-  name: GetDefaultResponseConsentPurposesWithTranslationsValueNameMap;
+  name: GetDefaultResponseConsentPurposesWithTranslationName;
   order: number;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type GetDefaultResponseConsentPurposesWithTranslationsMap = {
-  [key: string]: GetDefaultResponseConsentPurposesWithTranslationsValue | undefined;
+export type GetDefaultResponseConsentPurposesWithTranslations = {
+  [key: string]: GetDefaultResponseConsentPurposesWithTranslation | undefined;
 };
 /** Consent management configuration. */
 export interface GetDefaultResponseConsent {
@@ -291,7 +291,7 @@ export interface GetDefaultResponseConsent {
   consentModalIntroHTML?: string | null | undefined;
   /** Object where keys are language codes. */
   consentModalIntroHTMLWithTranslations?:
-    | GetDefaultResponseConsentConsentModalIntroHTMLWithTranslationsMap
+    | GetDefaultResponseConsentModalIntroHTMLWithTranslations
     | null
     | undefined;
   cookieName?: string | null | undefined;
@@ -301,12 +301,9 @@ export interface GetDefaultResponseConsent {
   enabled: boolean;
   hideModal?: boolean | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposes?: GetDefaultResponseConsentPurposesMap | null | undefined;
+  purposes?: GetDefaultResponseConsentPurposes | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposesWithTranslations?:
-    | GetDefaultResponseConsentPurposesWithTranslationsMap
-    | null
-    | undefined;
+  purposesWithTranslations?: GetDefaultResponseConsentPurposesWithTranslations | null | undefined;
   tcfCompliant?: boolean | null | undefined;
 }
 /** Details of the worker that receives and edits Zaraz Context object. */
@@ -342,52 +339,52 @@ export interface GetExportRequest {
 /** Cloudflare Monitoring settings. */
 export type GetExportResponseAnalytics = GetConfigResponseAnalytics;
 /** Object where keys are language codes. */
-export type GetExportResponseConsentButtonTextTranslationsAcceptAllMap = {
+export type GetExportResponseConsentButtonTextTranslationsAcceptAll = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetExportResponseConsentButtonTextTranslationsConfirmMyChoicesMap = {
+export type GetExportResponseButtonTextTranslationsConfirmMyChoices = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetExportResponseConsentButtonTextTranslationsRejectAllMap = {
+export type GetExportResponseConsentButtonTextTranslationsRejectAll = {
   [key: string]: string | undefined;
 };
 export interface GetExportResponseConsentButtonTextTranslations {
   /** Object where keys are language codes. */
-  acceptAll: GetExportResponseConsentButtonTextTranslationsAcceptAllMap;
+  acceptAll: GetExportResponseConsentButtonTextTranslationsAcceptAll;
   /** Object where keys are language codes. */
-  confirmMyChoices: GetExportResponseConsentButtonTextTranslationsConfirmMyChoicesMap;
+  confirmMyChoices: GetExportResponseButtonTextTranslationsConfirmMyChoices;
   /** Object where keys are language codes. */
-  rejectAll: GetExportResponseConsentButtonTextTranslationsRejectAllMap;
+  rejectAll: GetExportResponseConsentButtonTextTranslationsRejectAll;
 }
 /** Object where keys are language codes. */
-export type GetExportResponseConsentConsentModalIntroHTMLWithTranslationsMap = {
+export type GetExportResponseConsentModalIntroHTMLWithTranslations = {
   [key: string]: string | undefined;
 };
-export type GetExportResponseConsentPurposesValue = GetConfigResponseConsentPurposesValue;
+export type GetExportResponseConsentPurpose = GetConfigResponseConsentPurpose;
 /** Object where keys are purpose alpha-numeric IDs. */
-export type GetExportResponseConsentPurposesMap = {
-  [key: string]: GetConfigResponseConsentPurposesValue | undefined;
+export type GetExportResponseConsentPurposes = {
+  [key: string]: GetConfigResponseConsentPurpose | undefined;
 };
 /** Object where keys are language codes. */
-export type GetExportResponseConsentPurposesWithTranslationsValueDescriptionMap = {
+export type GetExportResponseConsentPurposesWithTranslationDescription = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type GetExportResponseConsentPurposesWithTranslationsValueNameMap = {
+export type GetExportResponseConsentPurposesWithTranslationName = {
   [key: string]: string | undefined;
 };
-export interface GetExportResponseConsentPurposesWithTranslationsValue {
+export interface GetExportResponseConsentPurposesWithTranslation {
   /** Object where keys are language codes. */
-  description: GetExportResponseConsentPurposesWithTranslationsValueDescriptionMap;
+  description: GetExportResponseConsentPurposesWithTranslationDescription;
   /** Object where keys are language codes. */
-  name: GetExportResponseConsentPurposesWithTranslationsValueNameMap;
+  name: GetExportResponseConsentPurposesWithTranslationName;
   order: number;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type GetExportResponseConsentPurposesWithTranslationsMap = {
-  [key: string]: GetExportResponseConsentPurposesWithTranslationsValue | undefined;
+export type GetExportResponseConsentPurposesWithTranslations = {
+  [key: string]: GetExportResponseConsentPurposesWithTranslation | undefined;
 };
 /** Consent management configuration. */
 export interface GetExportResponseConsent {
@@ -398,7 +395,7 @@ export interface GetExportResponseConsent {
   consentModalIntroHTML?: string | null | undefined;
   /** Object where keys are language codes. */
   consentModalIntroHTMLWithTranslations?:
-    | GetExportResponseConsentConsentModalIntroHTMLWithTranslationsMap
+    | GetExportResponseConsentModalIntroHTMLWithTranslations
     | null
     | undefined;
   cookieName?: string | null | undefined;
@@ -408,16 +405,16 @@ export interface GetExportResponseConsent {
   enabled: boolean;
   hideModal?: boolean | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposes?: GetExportResponseConsentPurposesMap | null | undefined;
+  purposes?: GetExportResponseConsentPurposes | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposesWithTranslations?: GetExportResponseConsentPurposesWithTranslationsMap | null | undefined;
+  purposesWithTranslations?: GetExportResponseConsentPurposesWithTranslations | null | undefined;
   tcfCompliant?: boolean | null | undefined;
 }
 /** Details of the worker that receives and edits Zaraz Context object. */
 export type GetExportResponseSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
 /** General Zaraz settings. */
 export type GetExportResponseSettings = GetConfigResponseSettings;
-export type ZarazLoadRuleOp =
+export type LoadRuleOp =
   | "CONTAINS"
   | "EQUALS"
   | "STARTS_WITH"
@@ -428,191 +425,178 @@ export type ZarazLoadRuleOp =
   | "GREATER_THAN_OR_EQUAL"
   | "LESS_THAN"
   | "LESS_THAN_OR_EQUAL";
-export interface ZarazLoadRule {
+export interface LoadRule {
   id: string;
   match: string;
-  op: ZarazLoadRuleOp;
+  op: LoadRuleOp;
   value: string;
 }
-export type ZarazClickListenerRuleAction = "clickListener";
-export type ZarazClickListenerRuleSettingsType = "xpath" | "css";
-export interface ZarazClickListenerRuleSettings {
+export type ClickListenerRuleAction = "clickListener";
+export type ClickListenerRuleSettingsType = "xpath" | "css";
+export interface ClickListenerRuleSettings {
   selector: string;
-  type: ZarazClickListenerRuleSettingsType;
+  type: ClickListenerRuleSettingsType;
   waitForTags: number;
 }
-export interface ZarazClickListenerRule {
-  action: ZarazClickListenerRuleAction;
+export interface ClickListenerRule {
+  action: ClickListenerRuleAction;
   id: string;
-  settings: ZarazClickListenerRuleSettings;
+  settings: ClickListenerRuleSettings;
 }
-export type ZarazTimerRuleAction = "timer";
-export interface ZarazTimerRuleSettings {
+export type TimerRuleAction = "timer";
+export interface TimerRuleSettings {
   interval: number;
   limit: number;
 }
-export interface ZarazTimerRule {
-  action: ZarazTimerRuleAction;
+export interface TimerRule {
+  action: TimerRuleAction;
   id: string;
-  settings: ZarazTimerRuleSettings;
+  settings: TimerRuleSettings;
 }
-export type ZarazFormSubmissionRuleAction = "formSubmission";
-export interface ZarazFormSubmissionRuleSettings {
+export type FormSubmissionRuleAction = "formSubmission";
+export interface FormSubmissionRuleSettings {
   selector: string;
   validate: boolean;
 }
-export interface ZarazFormSubmissionRule {
-  action: ZarazFormSubmissionRuleAction;
+export interface FormSubmissionRule {
+  action: FormSubmissionRuleAction;
   id: string;
-  settings: ZarazFormSubmissionRuleSettings;
+  settings: FormSubmissionRuleSettings;
 }
-export type ZarazVariableMatchRuleAction = "variableMatch";
-export interface ZarazVariableMatchRuleSettings {
+export type VariableMatchRuleAction = "variableMatch";
+export interface VariableMatchRuleSettings {
   match: string;
   variable: string;
 }
-export interface ZarazVariableMatchRule {
-  action: ZarazVariableMatchRuleAction;
+export interface VariableMatchRule {
+  action: VariableMatchRuleAction;
   id: string;
-  settings: ZarazVariableMatchRuleSettings;
+  settings: VariableMatchRuleSettings;
 }
-export type ZarazScrollDepthRuleAction = "scrollDepth";
-export interface ZarazScrollDepthRuleSettings {
+export type ScrollDepthRuleAction = "scrollDepth";
+export interface ScrollDepthRuleSettings {
   positions: string;
 }
-export interface ZarazScrollDepthRule {
-  action: ZarazScrollDepthRuleAction;
+export interface ScrollDepthRule {
+  action: ScrollDepthRuleAction;
   id: string;
-  settings: ZarazScrollDepthRuleSettings;
+  settings: ScrollDepthRuleSettings;
 }
-export type ZarazElementVisibilityRuleAction = "elementVisibility";
-export interface ZarazElementVisibilityRuleSettings {
+export type ElementVisibilityRuleAction = "elementVisibility";
+export interface ElementVisibilityRuleSettings {
   selector: string;
 }
-export interface ZarazElementVisibilityRule {
-  action: ZarazElementVisibilityRuleAction;
+export interface ElementVisibilityRule {
+  action: ElementVisibilityRuleAction;
   id: string;
-  settings: ZarazElementVisibilityRuleSettings;
+  settings: ElementVisibilityRuleSettings;
 }
-export type GetExportResponseTriggersValueExcludeRulesItem =
-  | ZarazLoadRule
-  | ZarazClickListenerRule
-  | ZarazTimerRule
-  | ZarazFormSubmissionRule
-  | ZarazVariableMatchRule
-  | ZarazScrollDepthRule
-  | ZarazElementVisibilityRule;
+export type GetExportResponseTriggerExcludeRule =
+  | LoadRule
+  | ClickListenerRule
+  | TimerRule
+  | FormSubmissionRule
+  | VariableMatchRule
+  | ScrollDepthRule
+  | ElementVisibilityRule;
 /** Rules defining when the trigger is not fired. */
-export type GetExportResponseTriggersValueExcludeRulesList =
-  Array<GetExportResponseTriggersValueExcludeRulesItem>;
-export type GetExportResponseTriggersValueLoadRulesItem =
-  | ZarazLoadRule
-  | ZarazClickListenerRule
-  | ZarazTimerRule
-  | ZarazFormSubmissionRule
-  | ZarazVariableMatchRule
-  | ZarazScrollDepthRule
-  | ZarazElementVisibilityRule;
+export type GetExportResponseTriggerExcludeRules = Array<GetExportResponseTriggerExcludeRule>;
+export type GetExportResponseTriggerLoadRule =
+  | LoadRule
+  | ClickListenerRule
+  | TimerRule
+  | FormSubmissionRule
+  | VariableMatchRule
+  | ScrollDepthRule
+  | ElementVisibilityRule;
 /** Rules defining when the trigger is fired. */
-export type GetExportResponseTriggersValueLoadRulesList =
-  Array<GetExportResponseTriggersValueLoadRulesItem>;
-export type GetExportResponseTriggersValueSystem = "pageload";
-export interface GetExportResponseTriggersValue {
+export type GetExportResponseTriggerLoadRules = Array<GetExportResponseTriggerLoadRule>;
+export type GetExportResponseTriggerSystem = "pageload";
+export interface GetExportResponseTrigger {
   /** Trigger description. */
   description?: string | null | undefined;
   /** Rules defining when the trigger is not fired. */
-  excludeRules: GetExportResponseTriggersValueExcludeRulesList;
+  excludeRules: GetExportResponseTriggerExcludeRules;
   /** Rules defining when the trigger is fired. */
-  loadRules: GetExportResponseTriggersValueLoadRulesList;
+  loadRules: GetExportResponseTriggerLoadRules;
   /** Trigger name. */
   name: string;
-  system?: GetExportResponseTriggersValueSystem | null | undefined;
+  system?: GetExportResponseTriggerSystem | null | undefined;
 }
 /** Triggers set up under Zaraz configuration, where key is the trigger alpha-numeric ID and value is the trigger configuration. */
-export type GetExportResponseTriggersMap = {
-  [key: string]: GetExportResponseTriggersValue | undefined;
-};
-export type ZarazStringVariableType = "string";
-export interface ZarazStringVariable {
+export type GetExportResponseTriggers = { [key: string]: GetExportResponseTrigger | undefined };
+export type StringVariableType = "string";
+export interface StringVariable {
   name: string;
-  type: ZarazStringVariableType;
+  type: StringVariableType;
   value: string;
 }
-export type ZarazSecretVariableType = "secret";
-export interface ZarazSecretVariable {
+export type SecretVariableType = "secret";
+export interface SecretVariable {
   name: string;
-  type: ZarazSecretVariableType;
-  value: string | Redacted.Redacted<string>;
+  type: SecretVariableType;
+  value: Redacted.Redacted<string>;
 }
-export type ZarazWorkerVariableType = "worker";
-export type ZarazWorkerVariableValue = GetConfigResponseSettingsContextEnricher;
-export interface ZarazWorkerVariable {
+export type WorkerVariableType = "worker";
+export type WorkerVariableValue = GetConfigResponseSettingsContextEnricher;
+export interface WorkerVariable {
   name: string;
-  type: ZarazWorkerVariableType;
+  type: WorkerVariableType;
   value: GetConfigResponseSettingsContextEnricher;
 }
-export type GetExportResponseVariablesValue =
-  | ZarazStringVariable
-  | ZarazSecretVariable
-  | ZarazWorkerVariable;
+export type GetExportResponseVariable = StringVariable | SecretVariable | WorkerVariable;
 /** Variables set up under Zaraz configuration, where key is the variable alpha-numeric ID and value is the variable configuration. Values of variables of type secret are not included. */
-export type GetExportResponseVariablesMap = {
-  [key: string]: GetExportResponseVariablesValue | undefined;
-};
+export type GetExportResponseVariables = { [key: string]: GetExportResponseVariable | undefined };
 /** List of blocking trigger IDs. */
-export type ZarazManagedComponentBlockingTriggersList = Array<string>;
-export type ZarazManagedComponentDefaultFieldsValue = string | boolean;
+export type ManagedComponentBlockingTriggers = Array<string>;
+export type ManagedComponentDefaultField = string | boolean;
 /** Default fields for tool's actions. */
-export type ZarazManagedComponentDefaultFieldsMap = {
-  [key: string]: ZarazManagedComponentDefaultFieldsValue | undefined;
+export type ManagedComponentDefaultFields = {
+  [key: string]: ManagedComponentDefaultField | undefined;
 };
 /** List of blocking triggers IDs. */
-export type ZarazManagedComponentActionsValueBlockingTriggersList = Array<string>;
+export type ManagedComponentActionBlockingTriggers = Array<string>;
 /** List of firing triggers IDs. */
-export type ZarazManagedComponentActionsValueFiringTriggersList = Array<string>;
-export interface ZarazManagedComponentActionsValue {
+export type ManagedComponentActionFiringTriggers = Array<string>;
+export interface ManagedComponentAction {
   /** Tool event type. */
   actionType: string;
   /** List of blocking triggers IDs. */
-  blockingTriggers: ZarazManagedComponentActionsValueBlockingTriggersList;
+  blockingTriggers: ManagedComponentActionBlockingTriggers;
   /** Event payload. */
   data: unknown;
   /** List of firing triggers IDs. */
-  firingTriggers: ZarazManagedComponentActionsValueFiringTriggersList;
+  firingTriggers: ManagedComponentActionFiringTriggers;
 }
 /** Actions configured on a tool. Either this or neoEvents field is required. */
-export type ZarazManagedComponentActionsMap = {
-  [key: string]: ZarazManagedComponentActionsValue | undefined;
-};
+export type ManagedComponentActions = { [key: string]: ManagedComponentAction | undefined };
 /** List of blocking triggers IDs. */
-export type ZarazManagedComponentNeoEventsItemBlockingTriggersList = Array<string>;
+export type ManagedComponentNeoEventBlockingTriggers = Array<string>;
 /** List of firing triggers IDs. */
-export type ZarazManagedComponentNeoEventsItemFiringTriggersList = Array<string>;
-export interface ZarazManagedComponentNeoEventsItem {
+export type ManagedComponentNeoEventFiringTriggers = Array<string>;
+export interface ManagedComponentNeoEvent {
   /** Tool event type. */
   actionType: string;
   /** List of blocking triggers IDs. */
-  blockingTriggers: ZarazManagedComponentNeoEventsItemBlockingTriggersList;
+  blockingTriggers: ManagedComponentNeoEventBlockingTriggers;
   /** Event payload. */
   data: unknown;
   /** List of firing triggers IDs. */
-  firingTriggers: ZarazManagedComponentNeoEventsItemFiringTriggersList;
+  firingTriggers: ManagedComponentNeoEventFiringTriggers;
 }
 /** DEPRECATED - List of actions configured on a tool. Either this or actions field is required. If both are present, actions field will take precedence. */
-export type ZarazManagedComponentNeoEventsList = Array<ZarazManagedComponentNeoEventsItem>;
+export type ManagedComponentNeoEvents = Array<ManagedComponentNeoEvent>;
 /** List of permissions granted to the component. */
-export type ZarazManagedComponentPermissionsList = Array<string>;
-export type ZarazManagedComponentSettingsValue = string | boolean;
+export type ManagedComponentPermissions = Array<string>;
+export type ManagedComponentSettingsValue = string | boolean;
 /** Tool's settings. */
-export type ZarazManagedComponentSettingsMap = {
-  [key: string]: ZarazManagedComponentSettingsValue | undefined;
-};
-export type ZarazManagedComponentType = "component";
-export interface ZarazManagedComponent {
+export type ManagedComponentSettings = { [key: string]: ManagedComponentSettingsValue | undefined };
+export type ManagedComponentType = "component";
+export interface ManagedComponent {
   /** List of blocking trigger IDs. */
-  blockingTriggers: ZarazManagedComponentBlockingTriggersList;
+  blockingTriggers: ManagedComponentBlockingTriggers;
   /** Default fields for tool's actions. */
-  defaultFields: ZarazManagedComponentDefaultFieldsMap;
+  defaultFields: ManagedComponentDefaultFields;
   /** Default consent purpose ID. */
   defaultPurpose?: string | null | undefined;
   /** Whether tool is enabled. */
@@ -624,69 +608,68 @@ export interface ZarazManagedComponent {
   /** Vendor's Privacy Policy URL for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. */
   vendorPolicyUrl?: string | null | undefined;
   /** Actions configured on a tool. Either this or neoEvents field is required. */
-  actions?: ZarazManagedComponentActionsMap | null | undefined;
+  actions?: ManagedComponentActions | null | undefined;
   /** Name of the Managed Component the tool runs, for example `google-analytics_v4`. */
   component: string;
   /** DEPRECATED - List of actions configured on a tool. Either this or actions field is required. If both are present, actions field will take precedence. */
-  neoEvents?: ZarazManagedComponentNeoEventsList | null | undefined;
+  neoEvents?: ManagedComponentNeoEvents | null | undefined;
   /** List of permissions granted to the component. */
-  permissions: ZarazManagedComponentPermissionsList;
+  permissions: ManagedComponentPermissions;
   /** Tool's settings. */
-  settings: ZarazManagedComponentSettingsMap;
-  type: ZarazManagedComponentType;
+  settings: ManagedComponentSettings;
+  type: ManagedComponentType;
 }
 /** List of blocking trigger IDs. */
-export type ZarazCustomManagedComponentBlockingTriggersList = Array<string>;
-export type ZarazCustomManagedComponentDefaultFieldsValue = string | boolean;
+export type CustomManagedComponentBlockingTriggers = Array<string>;
+export type CustomManagedComponentDefaultField = string | boolean;
 /** Default fields for tool's actions. */
-export type ZarazCustomManagedComponentDefaultFieldsMap = {
-  [key: string]: ZarazCustomManagedComponentDefaultFieldsValue | undefined;
+export type CustomManagedComponentDefaultFields = {
+  [key: string]: CustomManagedComponentDefaultField | undefined;
 };
 /** List of blocking triggers IDs. */
-export type ZarazCustomManagedComponentActionsValueBlockingTriggersList = Array<string>;
+export type CustomManagedComponentActionBlockingTriggers = Array<string>;
 /** List of firing triggers IDs. */
-export type ZarazCustomManagedComponentActionsValueFiringTriggersList = Array<string>;
-export interface ZarazCustomManagedComponentActionsValue {
+export type CustomManagedComponentActionFiringTriggers = Array<string>;
+export interface CustomManagedComponentAction {
   /** Tool event type. */
   actionType: string;
   /** List of blocking triggers IDs. */
-  blockingTriggers: ZarazCustomManagedComponentActionsValueBlockingTriggersList;
+  blockingTriggers: CustomManagedComponentActionBlockingTriggers;
   /** Event payload. */
   data: unknown;
   /** List of firing triggers IDs. */
-  firingTriggers: ZarazCustomManagedComponentActionsValueFiringTriggersList;
+  firingTriggers: CustomManagedComponentActionFiringTriggers;
 }
 /** Actions configured on a tool. Either this or neoEvents field is required. */
-export type ZarazCustomManagedComponentActionsMap = {
-  [key: string]: ZarazCustomManagedComponentActionsValue | undefined;
+export type CustomManagedComponentActions = {
+  [key: string]: CustomManagedComponentAction | undefined;
 };
 /** List of blocking triggers IDs. */
-export type ZarazCustomManagedComponentNeoEventsItemBlockingTriggersList = Array<string>;
+export type CustomManagedComponentNeoEventBlockingTriggers = Array<string>;
 /** List of firing triggers IDs. */
-export type ZarazCustomManagedComponentNeoEventsItemFiringTriggersList = Array<string>;
-export interface ZarazCustomManagedComponentNeoEventsItem {
+export type CustomManagedComponentNeoEventFiringTriggers = Array<string>;
+export interface CustomManagedComponentNeoEvent {
   /** Tool event type. */
   actionType: string;
   /** List of blocking triggers IDs. */
-  blockingTriggers: ZarazCustomManagedComponentNeoEventsItemBlockingTriggersList;
+  blockingTriggers: CustomManagedComponentNeoEventBlockingTriggers;
   /** Event payload. */
   data: unknown;
   /** List of firing triggers IDs. */
-  firingTriggers: ZarazCustomManagedComponentNeoEventsItemFiringTriggersList;
+  firingTriggers: CustomManagedComponentNeoEventFiringTriggers;
 }
 /** DEPRECATED - List of actions configured on a tool. Either this or actions field is required. If both are present, actions field will take precedence. */
-export type ZarazCustomManagedComponentNeoEventsList =
-  Array<ZarazCustomManagedComponentNeoEventsItem>;
+export type CustomManagedComponentNeoEvents = Array<CustomManagedComponentNeoEvent>;
 /** List of permissions granted to the component. */
-export type ZarazCustomManagedComponentPermissionsList = Array<string>;
-export type ZarazCustomManagedComponentSettingsValue = string | boolean;
+export type CustomManagedComponentPermissions = Array<string>;
+export type CustomManagedComponentSettingsValue = string | boolean;
 /** Tool's settings. */
-export type ZarazCustomManagedComponentSettingsMap = {
-  [key: string]: ZarazCustomManagedComponentSettingsValue | undefined;
+export type CustomManagedComponentSettings = {
+  [key: string]: CustomManagedComponentSettingsValue | undefined;
 };
-export type ZarazCustomManagedComponentType = "custom-mc";
+export type CustomManagedComponentType = "custom-mc";
 /** Cloudflare Worker that acts as a Managed Component. */
-export interface ZarazCustomManagedComponentWorker {
+export interface CustomManagedComponentWorker {
   /** Name of the Worker script. */
   escapedWorkerName: string;
   /** Set by Cloudflare when the config is saved. Do not set or change it. */
@@ -694,11 +677,11 @@ export interface ZarazCustomManagedComponentWorker {
   /** Tag of the Worker script. */
   workerTag: string;
 }
-export interface ZarazCustomManagedComponent {
+export interface CustomManagedComponent {
   /** List of blocking trigger IDs. */
-  blockingTriggers: ZarazCustomManagedComponentBlockingTriggersList;
+  blockingTriggers: CustomManagedComponentBlockingTriggers;
   /** Default fields for tool's actions. */
-  defaultFields: ZarazCustomManagedComponentDefaultFieldsMap;
+  defaultFields: CustomManagedComponentDefaultFields;
   /** Default consent purpose ID. */
   defaultPurpose?: string | null | undefined;
   /** Whether tool is enabled. */
@@ -710,22 +693,22 @@ export interface ZarazCustomManagedComponent {
   /** Vendor's Privacy Policy URL for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. */
   vendorPolicyUrl?: string | null | undefined;
   /** Actions configured on a tool. Either this or neoEvents field is required. */
-  actions?: ZarazCustomManagedComponentActionsMap | null | undefined;
+  actions?: CustomManagedComponentActions | null | undefined;
   /** Name of the Managed Component the tool runs, for example `google-analytics_v4`. */
   component: string;
   /** DEPRECATED - List of actions configured on a tool. Either this or actions field is required. If both are present, actions field will take precedence. */
-  neoEvents?: ZarazCustomManagedComponentNeoEventsList | null | undefined;
+  neoEvents?: CustomManagedComponentNeoEvents | null | undefined;
   /** List of permissions granted to the component. */
-  permissions: ZarazCustomManagedComponentPermissionsList;
+  permissions: CustomManagedComponentPermissions;
   /** Tool's settings. */
-  settings: ZarazCustomManagedComponentSettingsMap;
-  type: ZarazCustomManagedComponentType;
+  settings: CustomManagedComponentSettings;
+  type: CustomManagedComponentType;
   /** Cloudflare Worker that acts as a Managed Component. */
-  worker: ZarazCustomManagedComponentWorker;
+  worker: CustomManagedComponentWorker;
 }
-export type GetExportResponseToolsValue = ZarazManagedComponent | ZarazCustomManagedComponent;
+export type GetExportResponseTool = ManagedComponent | CustomManagedComponent;
 /** Tools set up under Zaraz configuration, where key is the alpha-numeric tool ID and value is the tool configuration object. */
-export type GetExportResponseToolsMap = { [key: string]: GetExportResponseToolsValue | undefined };
+export type GetExportResponseTools = { [key: string]: GetExportResponseTool | undefined };
 export interface GetExportResponse {
   /** Cloudflare Monitoring settings. */
   analytics?: GetConfigResponseAnalytics | null | undefined;
@@ -740,81 +723,81 @@ export interface GetExportResponse {
   /** General Zaraz settings. */
   settings: GetConfigResponseSettings;
   /** Triggers set up under Zaraz configuration, where key is the trigger alpha-numeric ID and value is the trigger configuration. */
-  triggers: GetExportResponseTriggersMap;
+  triggers: GetExportResponseTriggers;
   /** Variables set up under Zaraz configuration, where key is the variable alpha-numeric ID and value is the variable configuration. Values of variables of type secret are not included. */
-  variables: GetExportResponseVariablesMap;
+  variables: GetExportResponseVariables;
   /** Zaraz internal version of the config. */
   zarazVersion: number;
   /** Tools set up under Zaraz configuration, where key is the alpha-numeric tool ID and value is the tool configuration object. */
-  tools: GetExportResponseToolsMap;
+  tools: GetExportResponseTools;
 }
-export type GetHistoryConfigRequestIdsList = Array<number>;
+export type GetHistoryConfigRequestIds = Array<number>;
 export interface GetHistoryConfigRequest {
   /** Identifier. */
   zoneId: string;
   /** Comma separated list of Zaraz configuration IDs. */
-  ids: GetHistoryConfigRequestIdsList;
+  ids: GetHistoryConfigRequestIds;
 }
 /** Cloudflare Monitoring settings. */
-export type ZarazZarazConfigReturnAnalytics = GetConfigResponseAnalytics;
+export type ZarazConfigReturnAnalytics = GetConfigResponseAnalytics;
 /** Object where keys are language codes. */
-export type ZarazZarazConfigReturnConsentButtonTextTranslationsAcceptAllMap = {
+export type ZarazConfigReturnConsentButtonTextTranslationsAcceptAll = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type ZarazZarazConfigReturnConsentButtonTextTranslationsConfirmMyChoicesMap = {
+export type ZarazConfigReturnButtonTextTranslationsConfirmMyChoices = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type ZarazZarazConfigReturnConsentButtonTextTranslationsRejectAllMap = {
+export type ZarazConfigReturnConsentButtonTextTranslationsRejectAll = {
   [key: string]: string | undefined;
 };
-export interface ZarazZarazConfigReturnConsentButtonTextTranslations {
+export interface ZarazConfigReturnConsentButtonTextTranslations {
   /** Object where keys are language codes. */
-  acceptAll: ZarazZarazConfigReturnConsentButtonTextTranslationsAcceptAllMap;
+  acceptAll: ZarazConfigReturnConsentButtonTextTranslationsAcceptAll;
   /** Object where keys are language codes. */
-  confirmMyChoices: ZarazZarazConfigReturnConsentButtonTextTranslationsConfirmMyChoicesMap;
+  confirmMyChoices: ZarazConfigReturnButtonTextTranslationsConfirmMyChoices;
   /** Object where keys are language codes. */
-  rejectAll: ZarazZarazConfigReturnConsentButtonTextTranslationsRejectAllMap;
+  rejectAll: ZarazConfigReturnConsentButtonTextTranslationsRejectAll;
 }
 /** Object where keys are language codes. */
-export type ZarazZarazConfigReturnConsentConsentModalIntroHTMLWithTranslationsMap = {
+export type ZarazConfigReturnConsentModalIntroHTMLWithTranslations = {
   [key: string]: string | undefined;
 };
-export type ZarazZarazConfigReturnConsentPurposesValue = GetConfigResponseConsentPurposesValue;
+export type ZarazConfigReturnConsentPurpose = GetConfigResponseConsentPurpose;
 /** Object where keys are purpose alpha-numeric IDs. */
-export type ZarazZarazConfigReturnConsentPurposesMap = {
-  [key: string]: GetConfigResponseConsentPurposesValue | undefined;
+export type ZarazConfigReturnConsentPurposes = {
+  [key: string]: GetConfigResponseConsentPurpose | undefined;
 };
 /** Object where keys are language codes. */
-export type ZarazZarazConfigReturnConsentPurposesWithTranslationsValueDescriptionMap = {
+export type ZarazConfigReturnConsentPurposesWithTranslationDescription = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type ZarazZarazConfigReturnConsentPurposesWithTranslationsValueNameMap = {
+export type ZarazConfigReturnConsentPurposesWithTranslationName = {
   [key: string]: string | undefined;
 };
-export interface ZarazZarazConfigReturnConsentPurposesWithTranslationsValue {
+export interface ZarazConfigReturnConsentPurposesWithTranslation {
   /** Object where keys are language codes. */
-  description: ZarazZarazConfigReturnConsentPurposesWithTranslationsValueDescriptionMap;
+  description: ZarazConfigReturnConsentPurposesWithTranslationDescription;
   /** Object where keys are language codes. */
-  name: ZarazZarazConfigReturnConsentPurposesWithTranslationsValueNameMap;
+  name: ZarazConfigReturnConsentPurposesWithTranslationName;
   order: number;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type ZarazZarazConfigReturnConsentPurposesWithTranslationsMap = {
-  [key: string]: ZarazZarazConfigReturnConsentPurposesWithTranslationsValue | undefined;
+export type ZarazConfigReturnConsentPurposesWithTranslations = {
+  [key: string]: ZarazConfigReturnConsentPurposesWithTranslation | undefined;
 };
 /** Consent management configuration. */
-export interface ZarazZarazConfigReturnConsent {
-  buttonTextTranslations?: ZarazZarazConfigReturnConsentButtonTextTranslations | null | undefined;
+export interface ZarazConfigReturnConsent {
+  buttonTextTranslations?: ZarazConfigReturnConsentButtonTextTranslations | null | undefined;
   companyEmail?: string | null | undefined;
   companyName?: string | null | undefined;
   companyStreetAddress?: string | null | undefined;
   consentModalIntroHTML?: string | null | undefined;
   /** Object where keys are language codes. */
   consentModalIntroHTMLWithTranslations?:
-    | ZarazZarazConfigReturnConsentConsentModalIntroHTMLWithTranslationsMap
+    | ZarazConfigReturnConsentModalIntroHTMLWithTranslations
     | null
     | undefined;
   cookieName?: string | null | undefined;
@@ -824,24 +807,20 @@ export interface ZarazZarazConfigReturnConsent {
   enabled: boolean;
   hideModal?: boolean | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposes?: ZarazZarazConfigReturnConsentPurposesMap | null | undefined;
+  purposes?: ZarazConfigReturnConsentPurposes | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposesWithTranslations?:
-    | ZarazZarazConfigReturnConsentPurposesWithTranslationsMap
-    | null
-    | undefined;
+  purposesWithTranslations?: ZarazConfigReturnConsentPurposesWithTranslations | null | undefined;
   tcfCompliant?: boolean | null | undefined;
 }
 /** Details of the worker that receives and edits Zaraz Context object. */
-export type ZarazZarazConfigReturnSettingsContextEnricher =
-  GetConfigResponseSettingsContextEnricher;
+export type ZarazConfigReturnSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
 /** General Zaraz settings. */
-export type ZarazZarazConfigReturnSettings = GetConfigResponseSettings;
-export interface ZarazZarazConfigReturn {
+export type ZarazConfigReturnSettings = GetConfigResponseSettings;
+export interface ZarazConfigReturn {
   /** Cloudflare Monitoring settings. */
   analytics?: GetConfigResponseAnalytics | null | undefined;
   /** Consent management configuration. */
-  consent?: ZarazZarazConfigReturnConsent | null | undefined;
+  consent?: ZarazConfigReturnConsent | null | undefined;
   /** Data layer compatibility mode enabled. */
   dataLayer: boolean;
   /** The key for Zaraz debug mode. */
@@ -859,7 +838,7 @@ export interface ZarazZarazConfigReturn {
   /** Tools set up under Zaraz configuration, where key is the alpha-numeric tool ID and value is the tool configuration object. */
   tools: UntypedConfigMap;
 }
-export interface GetHistoryConfigResponseBodyValue {
+export interface GetHistoryConfigResponseResultValue {
   /** Date and time the configuration was created. */
   createdAt: string;
   /** ID of the configuration. */
@@ -868,28 +847,29 @@ export interface GetHistoryConfigResponseBodyValue {
   updatedAt: string;
   /** Alpha-numeric ID of the account user who published the configuration. */
   userId: string;
-  config: ZarazZarazConfigReturn;
+  /** Zaraz configuration. */
+  config: ZarazConfigReturn;
 }
 /** Object where keys are numeric configuration IDs. */
-export type GetHistoryConfigResponseBodyMap = {
-  [key: string]: GetHistoryConfigResponseBodyValue | undefined;
+export type GetHistoryConfigResponseResult = {
+  [key: string]: GetHistoryConfigResponseResultValue | undefined;
 };
-export type GetHistoryConfigResponse = GetHistoryConfigResponseBodyMap;
+export type GetHistoryConfigResponse = GetHistoryConfigResponseResult;
 export interface GetWorkflowRequest {
   /** Identifier. */
   zoneId: string;
 }
 /** Zaraz workflow. */
-export type ZarazZarazWorkflow = "realtime" | "preview";
-export type GetWorkflowResponse = ZarazZarazWorkflow;
-export type ListHistoriesRequestSortField =
+export type ZarazWorkflow = "realtime" | "preview";
+export type GetWorkflowResponse = ZarazWorkflow;
+export type ListHistoryRequestSortField =
   | "id"
   | "user_id"
   | "description"
   | "created_at"
   | "updated_at";
-export type ListHistoriesRequestSortOrder = "DESC" | "ASC";
-export interface ListHistoriesRequest {
+export type ListHistoryRequestSortOrder = "DESC" | "ASC";
+export interface ListHistoryRequest {
   /** Identifier. */
   zoneId: string;
   /** Ordinal number to start listing the results with. Default value is 0. */
@@ -897,11 +877,11 @@ export interface ListHistoriesRequest {
   /** Maximum amount of results to list. Default value is 10. */
   limit?: number | undefined;
   /** The field to sort by. Default is updated_at. */
-  sortField?: ListHistoriesRequestSortField | (string & {}) | undefined;
+  sortField?: ListHistoryRequestSortField | (string & {}) | undefined;
   /** Sorting order. Default is DESC. */
-  sortOrder?: ListHistoriesRequestSortOrder | (string & {}) | undefined;
+  sortOrder?: ListHistoryRequestSortOrder | (string & {}) | undefined;
 }
-export interface ListHistoriesResponseBodyItem {
+export interface ListHistoryResponseResultItem {
   /** Date and time the configuration was created. */
   createdAt: string;
   /** ID of the configuration. */
@@ -913,14 +893,14 @@ export interface ListHistoriesResponseBodyItem {
   /** Configuration description provided by the user who published this configuration. */
   description: string;
 }
-export type ListHistoriesResponseBodyList = Array<ListHistoriesResponseBodyItem>;
-export interface ListHistoriesResponse {
-  result: ListHistoriesResponseBodyList;
+export type ListHistoryResponseResult = Array<ListHistoryResponseResultItem>;
+export interface ListHistoryResponse {
+  result: ListHistoryResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** Cloudflare Monitoring settings. */
-export interface PutConfigRequestAnalytics {
+export interface UpdateConfigRequestAnalytics {
   /** Consent purpose assigned to Monitoring. */
   defaultPurpose?: string | undefined;
   /** Whether Advanced Monitoring reports are enabled. */
@@ -929,63 +909,63 @@ export interface PutConfigRequestAnalytics {
   sessionExpTime?: number | undefined;
 }
 /** Object where keys are language codes. */
-export type PutConfigRequestConsentButtonTextTranslationsAcceptAllMap = {
+export type UpdateConfigRequestConsentButtonTextTranslationsAcceptAll = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigRequestConsentButtonTextTranslationsConfirmMyChoicesMap = {
+export type UpdateConfigRequestButtonTextTranslationsConfirmMyChoices = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigRequestConsentButtonTextTranslationsRejectAllMap = {
+export type UpdateConfigRequestConsentButtonTextTranslationsRejectAll = {
   [key: string]: string | undefined;
 };
-export interface PutConfigRequestConsentButtonTextTranslations {
+export interface UpdateConfigRequestConsentButtonTextTranslations {
   /** Object where keys are language codes. */
-  acceptAll: PutConfigRequestConsentButtonTextTranslationsAcceptAllMap;
+  acceptAll: UpdateConfigRequestConsentButtonTextTranslationsAcceptAll;
   /** Object where keys are language codes. */
-  confirmMyChoices: PutConfigRequestConsentButtonTextTranslationsConfirmMyChoicesMap;
+  confirmMyChoices: UpdateConfigRequestButtonTextTranslationsConfirmMyChoices;
   /** Object where keys are language codes. */
-  rejectAll: PutConfigRequestConsentButtonTextTranslationsRejectAllMap;
+  rejectAll: UpdateConfigRequestConsentButtonTextTranslationsRejectAll;
 }
 /** Object where keys are language codes. */
-export type PutConfigRequestConsentConsentModalIntroHTMLWithTranslationsMap = {
+export type UpdateConfigRequestConsentModalIntroHTMLWithTranslations = {
   [key: string]: string | undefined;
 };
-export type PutConfigRequestConsentPurposesValue = GetConfigResponseConsentPurposesValue;
+export type UpdateConfigRequestConsentPurpose = GetConfigResponseConsentPurpose;
 /** Object where keys are purpose alpha-numeric IDs. */
-export type PutConfigRequestConsentPurposesMap = {
-  [key: string]: GetConfigResponseConsentPurposesValue | undefined;
+export type UpdateConfigRequestConsentPurposes = {
+  [key: string]: GetConfigResponseConsentPurpose | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigRequestConsentPurposesWithTranslationsValueDescriptionMap = {
+export type UpdateConfigRequestConsentPurposesWithTranslationDescription = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigRequestConsentPurposesWithTranslationsValueNameMap = {
+export type UpdateConfigRequestConsentPurposesWithTranslationName = {
   [key: string]: string | undefined;
 };
-export interface PutConfigRequestConsentPurposesWithTranslationsValue {
+export interface UpdateConfigRequestConsentPurposesWithTranslation {
   /** Object where keys are language codes. */
-  description: PutConfigRequestConsentPurposesWithTranslationsValueDescriptionMap;
+  description: UpdateConfigRequestConsentPurposesWithTranslationDescription;
   /** Object where keys are language codes. */
-  name: PutConfigRequestConsentPurposesWithTranslationsValueNameMap;
+  name: UpdateConfigRequestConsentPurposesWithTranslationName;
   order: number;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type PutConfigRequestConsentPurposesWithTranslationsMap = {
-  [key: string]: PutConfigRequestConsentPurposesWithTranslationsValue | undefined;
+export type UpdateConfigRequestConsentPurposesWithTranslations = {
+  [key: string]: UpdateConfigRequestConsentPurposesWithTranslation | undefined;
 };
 /** Consent management configuration. */
-export interface PutConfigRequestConsent {
-  buttonTextTranslations?: PutConfigRequestConsentButtonTextTranslations | undefined;
+export interface UpdateConfigRequestConsent {
+  buttonTextTranslations?: UpdateConfigRequestConsentButtonTextTranslations | undefined;
   companyEmail?: string | undefined;
   companyName?: string | undefined;
   companyStreetAddress?: string | undefined;
   consentModalIntroHTML?: string | undefined;
   /** Object where keys are language codes. */
   consentModalIntroHTMLWithTranslations?:
-    | PutConfigRequestConsentConsentModalIntroHTMLWithTranslationsMap
+    | UpdateConfigRequestConsentModalIntroHTMLWithTranslations
     | undefined;
   cookieName?: string | undefined;
   customCSS?: string | undefined;
@@ -994,15 +974,15 @@ export interface PutConfigRequestConsent {
   enabled: boolean;
   hideModal?: boolean | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposes?: PutConfigRequestConsentPurposesMap | undefined;
+  purposes?: UpdateConfigRequestConsentPurposes | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposesWithTranslations?: PutConfigRequestConsentPurposesWithTranslationsMap | undefined;
+  purposesWithTranslations?: UpdateConfigRequestConsentPurposesWithTranslations | undefined;
   tcfCompliant?: boolean | undefined;
 }
 /** Details of the worker that receives and edits Zaraz Context object. */
-export type PutConfigRequestSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
+export type UpdateConfigRequestSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
 /** General Zaraz settings. */
-export interface PutConfigRequestSettings {
+export interface UpdateConfigRequestSettings {
   /** Automatic injection of Zaraz scripts enabled. */
   autoInjectScript: boolean;
   /** Minimum bot score required to load Zaraz. */
@@ -1034,13 +1014,13 @@ export interface PutConfigRequestSettings {
   /** Custom endpoint for Zaraz tracking requests. */
   trackPath?: string | undefined;
 }
-export interface PutConfigRequest {
+export interface UpdateConfigRequest {
   /** Identifier. */
   zoneId: string;
   /** Cloudflare Monitoring settings. */
-  analytics?: PutConfigRequestAnalytics | undefined;
+  analytics?: UpdateConfigRequestAnalytics | undefined;
   /** Consent management configuration. */
-  consent?: PutConfigRequestConsent | undefined;
+  consent?: UpdateConfigRequestConsent | undefined;
   /** Data layer compatibility mode enabled. */
   dataLayer: boolean;
   /** The key for Zaraz debug mode. */
@@ -1048,7 +1028,7 @@ export interface PutConfigRequest {
   /** Single Page Application support enabled. */
   historyChange?: boolean | undefined;
   /** General Zaraz settings. */
-  settings: PutConfigRequestSettings;
+  settings: UpdateConfigRequestSettings;
   /** Triggers set up under Zaraz configuration, where key is the trigger alpha-numeric ID and value is the trigger configuration. */
   triggers: UntypedConfigMap;
   /** Variables set up under Zaraz configuration, where key is the variable alpha-numeric ID and value is the variable configuration. Values of variables of type secret are not included. */
@@ -1059,65 +1039,65 @@ export interface PutConfigRequest {
   tools: UntypedConfigMap;
 }
 /** Cloudflare Monitoring settings. */
-export type PutConfigResponseAnalytics = GetConfigResponseAnalytics;
+export type UpdateConfigResponseAnalytics = GetConfigResponseAnalytics;
 /** Object where keys are language codes. */
-export type PutConfigResponseConsentButtonTextTranslationsAcceptAllMap = {
+export type UpdateConfigResponseConsentButtonTextTranslationsAcceptAll = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigResponseConsentButtonTextTranslationsConfirmMyChoicesMap = {
+export type UpdateConfigResponseButtonTextTranslationsConfirmMyChoices = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigResponseConsentButtonTextTranslationsRejectAllMap = {
+export type UpdateConfigResponseConsentButtonTextTranslationsRejectAll = {
   [key: string]: string | undefined;
 };
-export interface PutConfigResponseConsentButtonTextTranslations {
+export interface UpdateConfigResponseConsentButtonTextTranslations {
   /** Object where keys are language codes. */
-  acceptAll: PutConfigResponseConsentButtonTextTranslationsAcceptAllMap;
+  acceptAll: UpdateConfigResponseConsentButtonTextTranslationsAcceptAll;
   /** Object where keys are language codes. */
-  confirmMyChoices: PutConfigResponseConsentButtonTextTranslationsConfirmMyChoicesMap;
+  confirmMyChoices: UpdateConfigResponseButtonTextTranslationsConfirmMyChoices;
   /** Object where keys are language codes. */
-  rejectAll: PutConfigResponseConsentButtonTextTranslationsRejectAllMap;
+  rejectAll: UpdateConfigResponseConsentButtonTextTranslationsRejectAll;
 }
 /** Object where keys are language codes. */
-export type PutConfigResponseConsentConsentModalIntroHTMLWithTranslationsMap = {
+export type UpdateConfigResponseConsentModalIntroHTMLWithTranslations = {
   [key: string]: string | undefined;
 };
-export type PutConfigResponseConsentPurposesValue = GetConfigResponseConsentPurposesValue;
+export type UpdateConfigResponseConsentPurpose = GetConfigResponseConsentPurpose;
 /** Object where keys are purpose alpha-numeric IDs. */
-export type PutConfigResponseConsentPurposesMap = {
-  [key: string]: GetConfigResponseConsentPurposesValue | undefined;
+export type UpdateConfigResponseConsentPurposes = {
+  [key: string]: GetConfigResponseConsentPurpose | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigResponseConsentPurposesWithTranslationsValueDescriptionMap = {
+export type UpdateConfigResponsePurposesWithTranslationDescription = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutConfigResponseConsentPurposesWithTranslationsValueNameMap = {
+export type UpdateConfigResponseConsentPurposesWithTranslationName = {
   [key: string]: string | undefined;
 };
-export interface PutConfigResponseConsentPurposesWithTranslationsValue {
+export interface UpdateConfigResponseConsentPurposesWithTranslation {
   /** Object where keys are language codes. */
-  description: PutConfigResponseConsentPurposesWithTranslationsValueDescriptionMap;
+  description: UpdateConfigResponsePurposesWithTranslationDescription;
   /** Object where keys are language codes. */
-  name: PutConfigResponseConsentPurposesWithTranslationsValueNameMap;
+  name: UpdateConfigResponseConsentPurposesWithTranslationName;
   order: number;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type PutConfigResponseConsentPurposesWithTranslationsMap = {
-  [key: string]: PutConfigResponseConsentPurposesWithTranslationsValue | undefined;
+export type UpdateConfigResponseConsentPurposesWithTranslations = {
+  [key: string]: UpdateConfigResponseConsentPurposesWithTranslation | undefined;
 };
 /** Consent management configuration. */
-export interface PutConfigResponseConsent {
-  buttonTextTranslations?: PutConfigResponseConsentButtonTextTranslations | null | undefined;
+export interface UpdateConfigResponseConsent {
+  buttonTextTranslations?: UpdateConfigResponseConsentButtonTextTranslations | null | undefined;
   companyEmail?: string | null | undefined;
   companyName?: string | null | undefined;
   companyStreetAddress?: string | null | undefined;
   consentModalIntroHTML?: string | null | undefined;
   /** Object where keys are language codes. */
   consentModalIntroHTMLWithTranslations?:
-    | PutConfigResponseConsentConsentModalIntroHTMLWithTranslationsMap
+    | UpdateConfigResponseConsentModalIntroHTMLWithTranslations
     | null
     | undefined;
   cookieName?: string | null | undefined;
@@ -1127,20 +1107,20 @@ export interface PutConfigResponseConsent {
   enabled: boolean;
   hideModal?: boolean | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposes?: PutConfigResponseConsentPurposesMap | null | undefined;
+  purposes?: UpdateConfigResponseConsentPurposes | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposesWithTranslations?: PutConfigResponseConsentPurposesWithTranslationsMap | null | undefined;
+  purposesWithTranslations?: UpdateConfigResponseConsentPurposesWithTranslations | null | undefined;
   tcfCompliant?: boolean | null | undefined;
 }
 /** Details of the worker that receives and edits Zaraz Context object. */
-export type PutConfigResponseSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
+export type UpdateConfigResponseSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
 /** General Zaraz settings. */
-export type PutConfigResponseSettings = GetConfigResponseSettings;
-export interface PutConfigResponse {
+export type UpdateConfigResponseSettings = GetConfigResponseSettings;
+export interface UpdateConfigResponse {
   /** Cloudflare Monitoring settings. */
   analytics?: GetConfigResponseAnalytics | null | undefined;
   /** Consent management configuration. */
-  consent?: PutConfigResponseConsent | null | undefined;
+  consent?: UpdateConfigResponseConsent | null | undefined;
   /** Data layer compatibility mode enabled. */
   dataLayer: boolean;
   /** The key for Zaraz debug mode. */
@@ -1158,71 +1138,71 @@ export interface PutConfigResponse {
   /** Tools set up under Zaraz configuration, where key is the alpha-numeric tool ID and value is the tool configuration object. */
   tools: UntypedConfigMap;
 }
-export interface PutHistoryRequest {
+export interface UpdateHistoryRequest {
   /** Identifier. */
   zoneId: string;
   body: number;
 }
 /** Cloudflare Monitoring settings. */
-export type PutHistoryResponseAnalytics = GetConfigResponseAnalytics;
+export type UpdateHistoryResponseAnalytics = GetConfigResponseAnalytics;
 /** Object where keys are language codes. */
-export type PutHistoryResponseConsentButtonTextTranslationsAcceptAllMap = {
+export type UpdateHistoryResponseConsentButtonTextTranslationsAcceptAll = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutHistoryResponseConsentButtonTextTranslationsConfirmMyChoicesMap = {
+export type UpdateHistoryResponseButtonTextTranslationsConfirmMyChoices = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutHistoryResponseConsentButtonTextTranslationsRejectAllMap = {
+export type UpdateHistoryResponseConsentButtonTextTranslationsRejectAll = {
   [key: string]: string | undefined;
 };
-export interface PutHistoryResponseConsentButtonTextTranslations {
+export interface UpdateHistoryResponseConsentButtonTextTranslations {
   /** Object where keys are language codes. */
-  acceptAll: PutHistoryResponseConsentButtonTextTranslationsAcceptAllMap;
+  acceptAll: UpdateHistoryResponseConsentButtonTextTranslationsAcceptAll;
   /** Object where keys are language codes. */
-  confirmMyChoices: PutHistoryResponseConsentButtonTextTranslationsConfirmMyChoicesMap;
+  confirmMyChoices: UpdateHistoryResponseButtonTextTranslationsConfirmMyChoices;
   /** Object where keys are language codes. */
-  rejectAll: PutHistoryResponseConsentButtonTextTranslationsRejectAllMap;
+  rejectAll: UpdateHistoryResponseConsentButtonTextTranslationsRejectAll;
 }
 /** Object where keys are language codes. */
-export type PutHistoryResponseConsentConsentModalIntroHTMLWithTranslationsMap = {
+export type UpdateHistoryResponseConsentModalIntroHTMLWithTranslations = {
   [key: string]: string | undefined;
 };
-export type PutHistoryResponseConsentPurposesValue = GetConfigResponseConsentPurposesValue;
+export type UpdateHistoryResponseConsentPurpose = GetConfigResponseConsentPurpose;
 /** Object where keys are purpose alpha-numeric IDs. */
-export type PutHistoryResponseConsentPurposesMap = {
-  [key: string]: GetConfigResponseConsentPurposesValue | undefined;
+export type UpdateHistoryResponseConsentPurposes = {
+  [key: string]: GetConfigResponseConsentPurpose | undefined;
 };
 /** Object where keys are language codes. */
-export type PutHistoryResponseConsentPurposesWithTranslationsValueDescriptionMap = {
+export type UpdateHistoryResponsePurposesWithTranslationDescription = {
   [key: string]: string | undefined;
 };
 /** Object where keys are language codes. */
-export type PutHistoryResponseConsentPurposesWithTranslationsValueNameMap = {
+export type UpdateHistoryResponseConsentPurposesWithTranslationName = {
   [key: string]: string | undefined;
 };
-export interface PutHistoryResponseConsentPurposesWithTranslationsValue {
+export interface UpdateHistoryResponseConsentPurposesWithTranslation {
   /** Object where keys are language codes. */
-  description: PutHistoryResponseConsentPurposesWithTranslationsValueDescriptionMap;
+  description: UpdateHistoryResponsePurposesWithTranslationDescription;
   /** Object where keys are language codes. */
-  name: PutHistoryResponseConsentPurposesWithTranslationsValueNameMap;
+  name: UpdateHistoryResponseConsentPurposesWithTranslationName;
   order: number;
 }
 /** Object where keys are purpose alpha-numeric IDs. */
-export type PutHistoryResponseConsentPurposesWithTranslationsMap = {
-  [key: string]: PutHistoryResponseConsentPurposesWithTranslationsValue | undefined;
+export type UpdateHistoryResponseConsentPurposesWithTranslations = {
+  [key: string]: UpdateHistoryResponseConsentPurposesWithTranslation | undefined;
 };
 /** Consent management configuration. */
-export interface PutHistoryResponseConsent {
-  buttonTextTranslations?: PutHistoryResponseConsentButtonTextTranslations | null | undefined;
+export interface UpdateHistoryResponseConsent {
+  buttonTextTranslations?: UpdateHistoryResponseConsentButtonTextTranslations | null | undefined;
   companyEmail?: string | null | undefined;
   companyName?: string | null | undefined;
   companyStreetAddress?: string | null | undefined;
   consentModalIntroHTML?: string | null | undefined;
   /** Object where keys are language codes. */
   consentModalIntroHTMLWithTranslations?:
-    | PutHistoryResponseConsentConsentModalIntroHTMLWithTranslationsMap
+    | UpdateHistoryResponseConsentModalIntroHTMLWithTranslations
     | null
     | undefined;
   cookieName?: string | null | undefined;
@@ -1232,23 +1212,23 @@ export interface PutHistoryResponseConsent {
   enabled: boolean;
   hideModal?: boolean | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
-  purposes?: PutHistoryResponseConsentPurposesMap | null | undefined;
+  purposes?: UpdateHistoryResponseConsentPurposes | null | undefined;
   /** Object where keys are purpose alpha-numeric IDs. */
   purposesWithTranslations?:
-    | PutHistoryResponseConsentPurposesWithTranslationsMap
+    | UpdateHistoryResponseConsentPurposesWithTranslations
     | null
     | undefined;
   tcfCompliant?: boolean | null | undefined;
 }
 /** Details of the worker that receives and edits Zaraz Context object. */
-export type PutHistoryResponseSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
+export type UpdateHistoryResponseSettingsContextEnricher = GetConfigResponseSettingsContextEnricher;
 /** General Zaraz settings. */
-export type PutHistoryResponseSettings = GetConfigResponseSettings;
-export interface PutHistoryResponse {
+export type UpdateHistoryResponseSettings = GetConfigResponseSettings;
+export interface UpdateHistoryResponse {
   /** Cloudflare Monitoring settings. */
   analytics?: GetConfigResponseAnalytics | null | undefined;
   /** Consent management configuration. */
-  consent?: PutHistoryResponseConsent | null | undefined;
+  consent?: UpdateHistoryResponseConsent | null | undefined;
   /** Data layer compatibility mode enabled. */
   dataLayer: boolean;
   /** The key for Zaraz debug mode. */
@@ -1266,13 +1246,13 @@ export interface PutHistoryResponse {
   /** Tools set up under Zaraz configuration, where key is the alpha-numeric tool ID and value is the tool configuration object. */
   tools: UntypedConfigMap;
 }
-export interface PutZarazRequest {
+export interface UpdateWorkflowRequest {
   /** Identifier. */
   zoneId: string;
   /** The workflow name, sent as plain text. */
-  workflow: ZarazZarazWorkflow | (string & {});
+  workflow: ZarazWorkflow | (string & {});
 }
-export type PutZarazResponse = ZarazZarazWorkflow;
+export type UpdateWorkflowResponse = ZarazWorkflow;
 export type CreatePublishError = CloudflareOpError;
 /** Publish Zaraz preview configuration Publish current Zaraz preview configuration for a zone. */
 export const createPublish: API.OperationMethod<
@@ -1381,81 +1361,81 @@ export const getWorkflow: API.OperationMethod<
   span: "GetWorkflow",
 }));
 
-export type ListHistoriesError = CloudflareOpError;
+export type ListHistoryError = CloudflareOpError;
 /** List Zaraz historical configuration records Lists a history of published Zaraz configuration records for a zone. */
-export const listHistories: API.PaginatedOperationMethod<
-  ListHistoriesRequest,
-  ListHistoriesResponse,
-  ListHistoriesError,
+export const listHistory: API.PaginatedOperationMethod<
+  ListHistoryRequest,
+  ListHistoryResponse,
+  ListHistoryError,
   CloudflareOpContext,
-  ListHistoriesResponseBodyItem
+  ListHistoryResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c13, 0) as any as S.Schema<ListHistoriesRequest>,
-    output: __S(419, __c13, 3) as any as S.Schema<ListHistoriesResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListHistoryRequest>,
+    output: __S(419, __c13, 3) as any as S.Schema<ListHistoryResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListHistories",
+    span: "ListHistory",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type PutConfigError = CloudflareOpError;
+export type UpdateConfigError = CloudflareOpError;
 /** Update Zaraz configuration Updates Zaraz configuration for a zone. */
-export const putConfig: API.OperationMethod<
-  PutConfigRequest,
-  PutConfigResponse,
-  PutConfigError,
+export const updateConfig: API.OperationMethod<
+  UpdateConfigRequest,
+  UpdateConfigResponse,
+  UpdateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(451, __c14, 3) as any as S.Schema<PutConfigRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<PutConfigResponse>,
+  input: __S(451, __c14, 3) as any as S.Schema<UpdateConfigRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<UpdateConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutConfig",
+  span: "UpdateConfig",
 }));
 
-export type PutHistoryError = CloudflareOpError;
+export type UpdateHistoryError = CloudflareOpError;
 /** Restore Zaraz historical configuration by ID Restores a historical published Zaraz configuration by ID for a zone. */
-export const putHistory: API.OperationMethod<
-  PutHistoryRequest,
-  PutHistoryResponse,
-  PutHistoryError,
+export const updateHistory: API.OperationMethod<
+  UpdateHistoryRequest,
+  UpdateHistoryResponse,
+  UpdateHistoryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<PutHistoryRequest>,
-  output: __S(192, __c6, 0) as any as S.Schema<PutHistoryResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<UpdateHistoryRequest>,
+  output: __S(192, __c6, 0) as any as S.Schema<UpdateHistoryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutHistory",
+  span: "UpdateHistory",
 }));
 
-export type PutZarazError = CloudflareOpError;
+export type UpdateWorkflowError = CloudflareOpError;
 /** Update Zaraz workflow Updates Zaraz workflow for a zone. */
-export const putZaraz: API.OperationMethod<
-  PutZarazRequest,
-  PutZarazResponse,
-  PutZarazError,
+export const updateWorkflow: API.OperationMethod<
+  UpdateWorkflowRequest,
+  UpdateWorkflowResponse,
+  UpdateWorkflowError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<PutZarazRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<PutZarazResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<UpdateWorkflowRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<UpdateWorkflowResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutZaraz",
+  span: "UpdateWorkflow",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1471,7 +1451,7 @@ function __c0(j: number): any {
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/settings/zaraz/history", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutHistoryRequest" });
+      ).annotate({ identifier: "UpdateHistoryRequest" });
   }
 }
 function __c1(j: number): any {
@@ -1491,7 +1471,7 @@ function __c1(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutZarazRequest" });
+      ).annotate({ identifier: "UpdateWorkflowRequest" });
   }
 }
 function __c2(j: number): any {
@@ -1551,7 +1531,7 @@ function __c4(j: number): any {
           description: S.String,
           name: S.String,
         }),
-      ).annotate({ identifier: "GetConfigResponseConsentPurposesValue" });
+      ).annotate({ identifier: "GetConfigResponseConsentPurpose" });
     case 4:
       return S.Record(S.String, __S(131, __c4, 3));
     case 5:
@@ -1561,7 +1541,7 @@ function __c4(j: number): any {
           name: __S(129, __c4, 1),
           order: S.Number,
         }),
-      ).annotate({ identifier: "GetConfigResponseConsentPurposesWithTranslationsValue" });
+      ).annotate({ identifier: "GetConfigResponseConsentPurposesWithTranslation" });
     case 6:
       return S.Record(S.String, __S(133, __c4, 5));
     case 7:
@@ -1670,7 +1650,7 @@ function __c8(j: number): any {
           op: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "ZarazLoadRule" });
+      ).annotate({ identifier: "LoadRule" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1678,7 +1658,7 @@ function __c8(j: number): any {
           type: S.String,
           waitForTags: S.Number,
         }),
-      ).annotate({ identifier: "ZarazClickListenerRuleSettings" });
+      ).annotate({ identifier: "ClickListenerRuleSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1686,14 +1666,14 @@ function __c8(j: number): any {
           id: S.String,
           settings: __S(258, __c8, 2),
         }),
-      ).annotate({ identifier: "ZarazClickListenerRule" });
+      ).annotate({ identifier: "ClickListenerRule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           interval: S.Number,
           limit: S.Number,
         }),
-      ).annotate({ identifier: "ZarazTimerRuleSettings" });
+      ).annotate({ identifier: "TimerRuleSettings" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1701,14 +1681,14 @@ function __c8(j: number): any {
           id: S.String,
           settings: __S(260, __c8, 4),
         }),
-      ).annotate({ identifier: "ZarazTimerRule" });
+      ).annotate({ identifier: "TimerRule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           selector: S.String,
           validate: S.Boolean,
         }),
-      ).annotate({ identifier: "ZarazFormSubmissionRuleSettings" });
+      ).annotate({ identifier: "FormSubmissionRuleSettings" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1716,14 +1696,14 @@ function __c8(j: number): any {
           id: S.String,
           settings: __S(262, __c8, 6),
         }),
-      ).annotate({ identifier: "ZarazFormSubmissionRule" });
+      ).annotate({ identifier: "FormSubmissionRule" });
     case 8:
       return S.suspend(() =>
         S.Struct({
           match: S.String,
           variable: S.String,
         }),
-      ).annotate({ identifier: "ZarazVariableMatchRuleSettings" });
+      ).annotate({ identifier: "VariableMatchRuleSettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -1731,13 +1711,13 @@ function __c8(j: number): any {
           id: S.String,
           settings: __S(264, __c8, 8),
         }),
-      ).annotate({ identifier: "ZarazVariableMatchRule" });
+      ).annotate({ identifier: "VariableMatchRule" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           positions: S.String,
         }),
-      ).annotate({ identifier: "ZarazScrollDepthRuleSettings" });
+      ).annotate({ identifier: "ScrollDepthRuleSettings" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -1745,13 +1725,13 @@ function __c8(j: number): any {
           id: S.String,
           settings: __S(266, __c8, 10),
         }),
-      ).annotate({ identifier: "ZarazScrollDepthRule" });
+      ).annotate({ identifier: "ScrollDepthRule" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           selector: S.String,
         }),
-      ).annotate({ identifier: "ZarazElementVisibilityRuleSettings" });
+      ).annotate({ identifier: "ElementVisibilityRuleSettings" });
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -1759,7 +1739,7 @@ function __c8(j: number): any {
           id: S.String,
           settings: __S(268, __c8, 12),
         }),
-      ).annotate({ identifier: "ZarazElementVisibilityRule" });
+      ).annotate({ identifier: "ElementVisibilityRule" });
     case 14:
       return S.Union([
         __S(257, __c8, 1),
@@ -1781,7 +1761,7 @@ function __c8(j: number): any {
           name: S.String,
           system: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "GetExportResponseTriggersValue" });
+      ).annotate({ identifier: "GetExportResponseTrigger" });
     case 17:
       return S.Record(S.String, __S(272, __c8, 16));
     case 18:
@@ -1791,7 +1771,7 @@ function __c8(j: number): any {
           type: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "ZarazStringVariable" });
+      ).annotate({ identifier: "StringVariable" });
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -1799,7 +1779,7 @@ function __c8(j: number): any {
           type: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
         }),
-      ).annotate({ identifier: "ZarazSecretVariable" });
+      ).annotate({ identifier: "SecretVariable" });
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -1807,7 +1787,7 @@ function __c8(j: number): any {
           type: S.String,
           value: __S(136, __c4, 8),
         }),
-      ).annotate({ identifier: "ZarazWorkerVariable" });
+      ).annotate({ identifier: "WorkerVariable" });
     case 21:
       return S.Union([__S(274, __c8, 18), __S(275, __c8, 19), __S(276, __c8, 20)]);
     case 22:
@@ -1826,7 +1806,7 @@ function __c8(j: number): any {
           data: S.Unknown,
           firingTriggers: __S(279, __c8, 23),
         }),
-      ).annotate({ identifier: "ZarazManagedComponentActionsValue" });
+      ).annotate({ identifier: "ManagedComponentAction" });
     case 27:
       return S.Record(S.String, __S(282, __c8, 26));
     case 28:
@@ -1848,7 +1828,7 @@ function __c8(j: number): any {
           settings: __S(281, __c8, 25),
           type: S.String,
         }),
-      ).annotate({ identifier: "ZarazManagedComponent" });
+      ).annotate({ identifier: "ManagedComponent" });
     case 30:
       return S.suspend(() =>
         S.Struct({
@@ -1856,7 +1836,7 @@ function __c8(j: number): any {
           mutableId: S.optional(S.NullOr(S.String)),
           workerTag: S.String,
         }),
-      ).annotate({ identifier: "ZarazCustomManagedComponentWorker" });
+      ).annotate({ identifier: "CustomManagedComponentWorker" });
     case 31:
       return S.suspend(() =>
         S.Struct({
@@ -1875,7 +1855,7 @@ function __c8(j: number): any {
           type: S.String,
           worker: __S(286, __c8, 30),
         }),
-      ).annotate({ identifier: "ZarazCustomManagedComponent" });
+      ).annotate({ identifier: "CustomManagedComponent" });
   }
 }
 function __c9(j: number): any {
@@ -1909,7 +1889,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          ids: __S(320, __c10, 0).pipe(T.Query()),
+          ids: __S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited()),
         })
           .pipe(
             T.Http({
@@ -1934,7 +1914,7 @@ function __c10(j: number): any {
           zarazVersion: S.Number,
           tools: __S(160, __c5, 0),
         }),
-      ).annotate({ identifier: "ZarazZarazConfigReturn" });
+      ).annotate({ identifier: "ZarazConfigReturn" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1944,7 +1924,7 @@ function __c10(j: number): any {
           userId: S.String,
           config: __S(322, __c10, 2),
         }),
-      ).annotate({ identifier: "GetHistoryConfigResponseBodyValue" });
+      ).annotate({ identifier: "GetHistoryConfigResponseResultValue" });
     case 4:
       return S.Record(S.String, __S(323, __c10, 3));
     case 5:
@@ -1990,7 +1970,7 @@ function __c13(j: number): any {
             T.Http({ method: "GET", uri: "/zones/{zone_id}/settings/zaraz/history", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListHistoriesRequest" });
+      ).annotate({ identifier: "ListHistoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2000,7 +1980,7 @@ function __c13(j: number): any {
           userId: S.String,
           description: S.String,
         }),
-      ).annotate({ identifier: "ListHistoriesResponseBodyItem" });
+      ).annotate({ identifier: "ListHistoryResponseResultItem" });
     case 2:
       return S.Array(__S(417, __c13, 1));
     case 3:
@@ -2009,7 +1989,7 @@ function __c13(j: number): any {
           result: __S(418, __c13, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListHistoriesResponse" });
+      ).annotate({ identifier: "ListHistoryResponse" });
   }
 }
 function __c14(j: number): any {
@@ -2021,7 +2001,7 @@ function __c14(j: number): any {
           enabled: S.optional(S.Boolean),
           sessionExpTime: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "PutConfigRequestAnalytics" });
+      ).annotate({ identifier: "UpdateConfigRequestAnalytics" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2041,7 +2021,7 @@ function __c14(j: number): any {
           purposesWithTranslations: S.optional(__S(134, __c4, 6)),
           tcfCompliant: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "PutConfigRequestConsent" });
+      ).annotate({ identifier: "UpdateConfigRequestConsent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2061,7 +2041,7 @@ function __c14(j: number): any {
           scriptPath: S.optional(S.String),
           trackPath: S.optional(S.String),
         }),
-      ).annotate({ identifier: "PutConfigRequestSettings" });
+      ).annotate({ identifier: "UpdateConfigRequestSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2079,7 +2059,7 @@ function __c14(j: number): any {
         })
           .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/settings/zaraz/config", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutConfigRequest" });
+      ).annotate({ identifier: "UpdateConfigRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

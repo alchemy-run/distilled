@@ -162,7 +162,7 @@ export interface ArchiveProjectRequest {
 }
 export type ProjectResourceId = string;
 export type ProjectArn = string;
-export type ProjectName = string | redacted.Redacted<string>;
+export type ProjectName = redacted.Redacted<string>;
 export type ProjectStatus = "active" | "archived" | (string & {});
 export type DataRetentionMode =
   | "default"
@@ -177,7 +177,7 @@ export interface ProjectDataRetention {
 export interface ArchiveProjectResponse {
   id: string;
   arn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -214,13 +214,13 @@ export interface BatchDeleteAdvancedPromptOptimizationJobResponse {
   errors: BatchDeleteAdvancedPromptOptimizationJobError_[];
   advancedPromptOptimizationJobs: BatchDeleteAdvancedPromptOptimizationJobItem[];
 }
-export type EvaluationJobIdentifier = string | redacted.Redacted<string>;
-export type EvaluationJobIdentifiers = (string | redacted.Redacted<string>)[];
+export type EvaluationJobIdentifier = redacted.Redacted<string>;
+export type EvaluationJobIdentifiers = redacted.Redacted<string>[];
 export interface BatchDeleteEvaluationJobRequest {
-  jobIdentifiers: (string | redacted.Redacted<string>)[];
+  jobIdentifiers: redacted.Redacted<string>[];
 }
 export interface BatchDeleteEvaluationJobError_ {
-  jobIdentifier: string | redacted.Redacted<string>;
+  jobIdentifier: redacted.Redacted<string>;
   code: string;
   message?: string | undefined;
 }
@@ -234,7 +234,7 @@ export type EvaluationJobStatus =
   | "Deleting"
   | (string & {});
 export interface BatchDeleteEvaluationJobItem {
-  jobIdentifier: string | redacted.Redacted<string>;
+  jobIdentifier: redacted.Redacted<string>;
   jobStatus: EvaluationJobStatus;
 }
 export type BatchDeleteEvaluationJobItems = BatchDeleteEvaluationJobItem[];
@@ -299,46 +299,40 @@ export type AdvancedPromptOptimizationJobArn = string;
 export interface CreateAdvancedPromptOptimizationJobResponse {
   jobArn: string;
 }
-export type AutomatedReasoningPolicyName = string | redacted.Redacted<string>;
-export type AutomatedReasoningPolicyDescription = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDescription = redacted.Redacted<string>;
 export type AutomatedReasoningPolicyFormatVersion = string;
-export type AutomatedReasoningPolicyDefinitionTypeName = string | redacted.Redacted<string>;
-export type AutomatedReasoningPolicyDefinitionTypeDescription = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionTypeName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionTypeDescription = redacted.Redacted<string>;
 export type AutomatedReasoningPolicyDefinitionTypeValueName = string;
-export type AutomatedReasoningPolicyDefinitionTypeValueDescription =
-  | string
-  | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionTypeValueDescription = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyDefinitionTypeValue {
   value: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyDefinitionTypeValueList =
   AutomatedReasoningPolicyDefinitionTypeValue[];
 export interface AutomatedReasoningPolicyDefinitionType {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   values: AutomatedReasoningPolicyDefinitionTypeValue[];
 }
 export type AutomatedReasoningPolicyDefinitionTypeList = AutomatedReasoningPolicyDefinitionType[];
 export type AutomatedReasoningPolicyDefinitionRuleId = string;
-export type AutomatedReasoningPolicyDefinitionRuleExpression = string | redacted.Redacted<string>;
-export type AutomatedReasoningPolicyDefinitionRuleAlternateExpression =
-  | string
-  | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionRuleExpression = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionRuleAlternateExpression = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyDefinitionRule {
   id: string;
-  expression: string | redacted.Redacted<string>;
-  alternateExpression?: string | redacted.Redacted<string> | undefined;
+  expression: redacted.Redacted<string>;
+  alternateExpression?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyDefinitionRuleList = AutomatedReasoningPolicyDefinitionRule[];
-export type AutomatedReasoningPolicyDefinitionVariableName = string | redacted.Redacted<string>;
-export type AutomatedReasoningPolicyDefinitionVariableDescription =
-  | string
-  | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionVariableName = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyDefinitionVariableDescription = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyDefinitionVariable {
-  name: string | redacted.Redacted<string>;
-  type: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  type: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
 }
 export type AutomatedReasoningPolicyDefinitionVariableList =
   AutomatedReasoningPolicyDefinitionVariable[];
@@ -350,8 +344,8 @@ export interface AutomatedReasoningPolicyDefinition {
 }
 export type KmsKeyId = string;
 export interface CreateAutomatedReasoningPolicyRequest {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   clientRequestToken?: string | undefined;
   policyDefinition?: AutomatedReasoningPolicyDefinition | undefined;
   kmsKeyId?: string | undefined;
@@ -362,14 +356,14 @@ export type AutomatedReasoningPolicyHash = string;
 export interface CreateAutomatedReasoningPolicyResponse {
   policyArn: string;
   version: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   definitionHash?: string | undefined;
   createdAt: Date;
   updatedAt: Date;
 }
-export type AutomatedReasoningPolicyTestGuardContent = string | redacted.Redacted<string>;
-export type AutomatedReasoningPolicyTestQueryContent = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyTestGuardContent = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyTestQueryContent = redacted.Redacted<string>;
 export type AutomatedReasoningCheckResult =
   | "VALID"
   | "INVALID"
@@ -382,8 +376,8 @@ export type AutomatedReasoningCheckResult =
 export type AutomatedReasoningCheckTranslationConfidence = number;
 export interface CreateAutomatedReasoningPolicyTestCaseRequest {
   policyArn: string;
-  guardContent: string | redacted.Redacted<string>;
-  queryContent?: string | redacted.Redacted<string> | undefined;
+  guardContent: redacted.Redacted<string>;
+  queryContent?: redacted.Redacted<string> | undefined;
   expectedAggregatedFindingsResult: AutomatedReasoningCheckResult;
   clientRequestToken?: string | undefined;
   confidenceThreshold?: number | undefined;
@@ -402,8 +396,8 @@ export interface CreateAutomatedReasoningPolicyVersionRequest {
 export interface CreateAutomatedReasoningPolicyVersionResponse {
   policyArn: string;
   version: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   definitionHash: string;
   createdAt: Date;
 }
@@ -446,7 +440,7 @@ export interface CreateCustomModelDeploymentResponse {
   customModelDeploymentArn: string;
 }
 export type EvaluationJobName = string;
-export type EvaluationJobDescription = string | redacted.Redacted<string>;
+export type EvaluationJobDescription = redacted.Redacted<string>;
 export type ApplicationType = "ModelEvaluation" | "RagEvaluation" | (string & {});
 export type EvaluationTaskType =
   | "Summarization"
@@ -455,18 +449,18 @@ export type EvaluationTaskType =
   | "Generation"
   | "Custom"
   | (string & {});
-export type EvaluationDatasetName = string | redacted.Redacted<string>;
+export type EvaluationDatasetName = redacted.Redacted<string>;
 export type EvaluationDatasetLocation = { s3Uri: string };
 export interface EvaluationDataset {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   datasetLocation?: EvaluationDatasetLocation | undefined;
 }
-export type EvaluationMetricName = string | redacted.Redacted<string>;
-export type EvaluationMetricNames = (string | redacted.Redacted<string>)[];
+export type EvaluationMetricName = redacted.Redacted<string>;
+export type EvaluationMetricNames = redacted.Redacted<string>[];
 export interface EvaluationDatasetMetricConfig {
   taskType: EvaluationTaskType;
   dataset: EvaluationDataset;
-  metricNames: (string | redacted.Redacted<string>)[];
+  metricNames: redacted.Redacted<string>[];
 }
 export type EvaluationDatasetMetricConfigs = EvaluationDatasetMetricConfig[];
 export type EvaluatorModelIdentifier = string;
@@ -475,7 +469,7 @@ export interface BedrockEvaluatorModel {
 }
 export type BedrockEvaluatorModels = BedrockEvaluatorModel[];
 export type EvaluatorModelConfig = { bedrockEvaluatorModels: BedrockEvaluatorModel[] };
-export type MetricName = string | redacted.Redacted<string>;
+export type MetricName = redacted.Redacted<string>;
 export type CustomMetricInstructions = string;
 export type RatingScaleItemDefinition = string;
 export type RatingScaleItemValue =
@@ -487,7 +481,7 @@ export interface RatingScaleItem {
 }
 export type RatingScale = RatingScaleItem[];
 export interface CustomMetricDefinition {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   instructions: string;
   ratingScale?: RatingScaleItem[] | undefined;
 }
@@ -512,16 +506,16 @@ export interface AutomatedEvaluationConfig {
   customMetricConfig?: AutomatedEvaluationCustomMetricConfig | undefined;
 }
 export type SageMakerFlowDefinitionArn = string;
-export type HumanTaskInstructions = string | redacted.Redacted<string>;
+export type HumanTaskInstructions = redacted.Redacted<string>;
 export interface HumanWorkflowConfig {
   flowDefinitionArn: string;
-  instructions?: string | redacted.Redacted<string> | undefined;
+  instructions?: redacted.Redacted<string> | undefined;
 }
-export type EvaluationMetricDescription = string | redacted.Redacted<string>;
+export type EvaluationMetricDescription = redacted.Redacted<string>;
 export type EvaluationRatingMethod = string;
 export interface HumanEvaluationCustomMetric {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   ratingMethod: string;
 }
 export type HumanEvaluationCustomMetrics = HumanEvaluationCustomMetric[];
@@ -534,14 +528,14 @@ export type EvaluationConfig =
   | { automated: AutomatedEvaluationConfig; human?: undefined }
   | { automated?: undefined; human: HumanEvaluationConfig };
 export type EvaluationBedrockModelIdentifier = string;
-export type EvaluationModelInferenceParams = string | redacted.Redacted<string>;
+export type EvaluationModelInferenceParams = redacted.Redacted<string>;
 export type PerformanceConfigLatency = "standard" | "optimized" | (string & {});
 export interface PerformanceConfiguration {
   latency?: PerformanceConfigLatency | undefined;
 }
 export interface EvaluationBedrockModel {
   modelIdentifier: string;
-  inferenceParams?: string | redacted.Redacted<string> | undefined;
+  inferenceParams?: redacted.Redacted<string> | undefined;
   performanceConfig?: PerformanceConfiguration | undefined;
 }
 export type EvaluationPrecomputedInferenceSourceIdentifier = string;
@@ -811,9 +805,9 @@ export interface RetrieveConfig {
   knowledgeBaseRetrievalConfiguration: KnowledgeBaseRetrievalConfiguration;
 }
 export type RetrieveAndGenerateType = "KNOWLEDGE_BASE" | "EXTERNAL_SOURCES" | (string & {});
-export type TextPromptTemplate = string | redacted.Redacted<string>;
+export type TextPromptTemplate = redacted.Redacted<string>;
 export interface PromptTemplate {
-  textPromptTemplate?: string | redacted.Redacted<string> | undefined;
+  textPromptTemplate?: redacted.Redacted<string> | undefined;
 }
 export interface GuardrailConfiguration {
   guardrailId: string;
@@ -857,13 +851,13 @@ export type KBS3Uri = string;
 export interface S3ObjectDoc {
   uri: string;
 }
-export type Identifier = string | redacted.Redacted<string>;
+export type Identifier = redacted.Redacted<string>;
 export type ContentType = string;
-export type ByteContentBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type ByteContentBlob = redacted.Redacted<Uint8Array>;
 export interface ByteContentDoc {
-  identifier: string | redacted.Redacted<string>;
+  identifier: redacted.Redacted<string>;
   contentType: string;
-  data: Uint8Array | redacted.Redacted<Uint8Array>;
+  data: redacted.Redacted<Uint8Array>;
 }
 export interface ExternalSource {
   sourceType: ExternalSourceType;
@@ -921,7 +915,7 @@ export interface EvaluationOutputDataConfig {
 }
 export interface CreateEvaluationJobRequest {
   jobName: string;
-  jobDescription?: string | redacted.Redacted<string> | undefined;
+  jobDescription?: redacted.Redacted<string> | undefined;
   clientRequestToken?: string | undefined;
   roleArn: string;
   customerEncryptionKeyId?: string | undefined;
@@ -944,18 +938,18 @@ export interface CreateFoundationModelAgreementRequest {
 export interface CreateFoundationModelAgreementResponse {
   modelId: string;
 }
-export type GuardrailName = string | redacted.Redacted<string>;
-export type GuardrailDescription = string | redacted.Redacted<string>;
-export type GuardrailTopicName = string | redacted.Redacted<string>;
-export type GuardrailTopicDefinition = string | redacted.Redacted<string>;
-export type GuardrailTopicExample = string | redacted.Redacted<string>;
-export type GuardrailTopicExamples = (string | redacted.Redacted<string>)[];
+export type GuardrailName = redacted.Redacted<string>;
+export type GuardrailDescription = redacted.Redacted<string>;
+export type GuardrailTopicName = redacted.Redacted<string>;
+export type GuardrailTopicDefinition = redacted.Redacted<string>;
+export type GuardrailTopicExample = redacted.Redacted<string>;
+export type GuardrailTopicExamples = redacted.Redacted<string>[];
 export type GuardrailTopicType = "DENY" | (string & {});
 export type GuardrailTopicAction = "BLOCK" | "NONE" | (string & {});
 export interface GuardrailTopicConfig {
-  name: string | redacted.Redacted<string>;
-  definition: string | redacted.Redacted<string>;
-  examples?: (string | redacted.Redacted<string>)[] | undefined;
+  name: redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
+  examples?: redacted.Redacted<string>[] | undefined;
   type: GuardrailTopicType;
   inputAction?: GuardrailTopicAction | undefined;
   outputAction?: GuardrailTopicAction | undefined;
@@ -1110,10 +1104,10 @@ export type GuardrailCrossRegionGuardrailProfileIdentifier = string;
 export interface GuardrailCrossRegionConfig {
   guardrailProfileIdentifier: string;
 }
-export type GuardrailBlockedMessaging = string | redacted.Redacted<string>;
+export type GuardrailBlockedMessaging = redacted.Redacted<string>;
 export interface CreateGuardrailRequest {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   topicPolicyConfig?: GuardrailTopicPolicyConfig | undefined;
   contentPolicyConfig?: GuardrailContentPolicyConfig | undefined;
   wordPolicyConfig?: GuardrailWordPolicyConfig | undefined;
@@ -1121,8 +1115,8 @@ export interface CreateGuardrailRequest {
   contextualGroundingPolicyConfig?: GuardrailContextualGroundingPolicyConfig | undefined;
   automatedReasoningPolicyConfig?: GuardrailAutomatedReasoningPolicyConfig | undefined;
   crossRegionConfig?: GuardrailCrossRegionConfig | undefined;
-  blockedInputMessaging: string | redacted.Redacted<string>;
-  blockedOutputsMessaging: string | redacted.Redacted<string>;
+  blockedInputMessaging: redacted.Redacted<string>;
+  blockedOutputsMessaging: redacted.Redacted<string>;
   kmsKeyId?: string | undefined;
   tags?: Tag[] | undefined;
   clientRequestToken?: string | undefined;
@@ -1139,7 +1133,7 @@ export interface CreateGuardrailResponse {
 export type GuardrailIdentifier = string;
 export interface CreateGuardrailVersionRequest {
   guardrailIdentifier: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientRequestToken?: string | undefined;
 }
 export type GuardrailNumericalVersion = string;
@@ -1148,12 +1142,12 @@ export interface CreateGuardrailVersionResponse {
   version: string;
 }
 export type InferenceProfileName = string;
-export type InferenceProfileDescription = string | redacted.Redacted<string>;
+export type InferenceProfileDescription = redacted.Redacted<string>;
 export type InferenceProfileModelSourceArn = string;
 export type InferenceProfileModelSource = { copyFrom: string };
 export interface CreateInferenceProfileRequest {
   inferenceProfileName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientRequestToken?: string | undefined;
   modelSource: InferenceProfileModelSource;
   tags?: Tag[] | undefined;
@@ -1397,14 +1391,14 @@ export interface CreateModelInvocationJobResponse {
   jobArn: string;
 }
 export interface CreateProjectRequest {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   tags?: Tag[] | undefined;
   dataRetention?: ProjectDataRetention | undefined;
 }
 export interface CreateProjectResponse {
   id: string;
   arn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -1416,7 +1410,7 @@ export interface PromptRouterTargetModel {
   modelArn?: string | undefined;
 }
 export type PromptRouterTargetModels = PromptRouterTargetModel[];
-export type PromptRouterDescription = string | redacted.Redacted<string>;
+export type PromptRouterDescription = redacted.Redacted<string>;
 export interface RoutingCriteria {
   responseQualityDifference: number;
 }
@@ -1424,7 +1418,7 @@ export interface CreatePromptRouterRequest {
   clientRequestToken?: string | undefined;
   promptRouterName: string;
   models: PromptRouterTargetModel[];
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   routingCriteria: RoutingCriteria;
   fallbackModel: PromptRouterTargetModel;
   tags?: Tag[] | undefined;
@@ -1596,10 +1590,10 @@ export interface GetAutomatedReasoningPolicyRequest {
 export type AutomatedReasoningPolicyId = string;
 export interface GetAutomatedReasoningPolicyResponse {
   policyArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   version: string;
   policyId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   definitionHash: string;
   kmsKeyArn?: string | undefined;
   createdAt?: Date | undefined;
@@ -1610,18 +1604,18 @@ export interface GetAutomatedReasoningPolicyAnnotationsRequest {
   buildWorkflowId: string;
 }
 export interface AutomatedReasoningPolicyAddTypeAnnotation {
-  name: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   values: AutomatedReasoningPolicyDefinitionTypeValue[];
 }
 export interface AutomatedReasoningPolicyAddTypeValue {
   value: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface AutomatedReasoningPolicyUpdateTypeValue {
   value: string;
   newValue?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface AutomatedReasoningPolicyDeleteTypeValue {
   value: string;
@@ -1645,60 +1639,56 @@ export type AutomatedReasoningPolicyTypeValueAnnotation =
 export type AutomatedReasoningPolicyTypeValueAnnotationList =
   AutomatedReasoningPolicyTypeValueAnnotation[];
 export interface AutomatedReasoningPolicyUpdateTypeAnnotation {
-  name: string | redacted.Redacted<string>;
-  newName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  newName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   values: AutomatedReasoningPolicyTypeValueAnnotation[];
 }
 export interface AutomatedReasoningPolicyDeleteTypeAnnotation {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyAddVariableAnnotation {
-  name: string | redacted.Redacted<string>;
-  type: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
+  type: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyUpdateVariableAnnotation {
-  name: string | redacted.Redacted<string>;
-  newName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  newName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface AutomatedReasoningPolicyDeleteVariableAnnotation {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyAddRuleAnnotation {
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyUpdateRuleAnnotation {
   ruleId: string;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyDeleteRuleAnnotation {
   ruleId: string;
 }
-export type AutomatedReasoningPolicyAnnotationRuleNaturalLanguage =
-  | string
-  | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyAnnotationRuleNaturalLanguage = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation {
-  naturalLanguage: string | redacted.Redacted<string>;
+  naturalLanguage: redacted.Redacted<string>;
 }
 export type AutomatedReasoningPolicyDefinitionRuleIdList = string[];
-export type AutomatedReasoningPolicyAnnotationFeedbackNaturalLanguage =
-  | string
-  | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyAnnotationFeedbackNaturalLanguage = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyUpdateFromRuleFeedbackAnnotation {
   ruleIds?: string[] | undefined;
-  feedback: string | redacted.Redacted<string>;
+  feedback: redacted.Redacted<string>;
 }
-export type AutomatedReasoningPolicyScenarioExpression = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyScenarioExpression = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation {
   ruleIds?: string[] | undefined;
-  scenarioExpression: string | redacted.Redacted<string>;
-  feedback?: string | redacted.Redacted<string> | undefined;
+  scenarioExpression: redacted.Redacted<string>;
+  feedback?: redacted.Redacted<string> | undefined;
 }
-export type AutomatedReasoningPolicyAnnotationIngestContent = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyAnnotationIngestContent = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyIngestContentAnnotation {
-  content: string | redacted.Redacted<string>;
+  content: redacted.Redacted<string>;
 }
 export type AutomatedReasoningPolicyAnnotation =
   | {
@@ -1899,7 +1889,7 @@ export type AutomatedReasoningPolicyAnnotation =
 export type AutomatedReasoningPolicyAnnotationList = AutomatedReasoningPolicyAnnotation[];
 export interface GetAutomatedReasoningPolicyAnnotationsResponse {
   policyArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   buildWorkflowId: string;
   annotations: AutomatedReasoningPolicyAnnotation[];
   annotationSetHash: string;
@@ -1928,17 +1918,17 @@ export type AutomatedReasoningPolicyBuildWorkflowType =
   | "RESOLVE_POLICY_AMBIGUITIES"
   | "ITERATIVELY_REFINE_POLICY"
   | (string & {});
-export type AutomatedReasoningPolicyBuildDocumentName = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyBuildDocumentName = redacted.Redacted<string>;
 export type AutomatedReasoningPolicyBuildDocumentContentType = "pdf" | "txt" | (string & {});
-export type AutomatedReasoningPolicyBuildDocumentDescription = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyBuildDocumentDescription = redacted.Redacted<string>;
 export interface GetAutomatedReasoningPolicyBuildWorkflowResponse {
   policyArn: string;
   buildWorkflowId: string;
   status: AutomatedReasoningPolicyBuildWorkflowStatus;
   buildWorkflowType: AutomatedReasoningPolicyBuildWorkflowType;
-  documentName?: string | redacted.Redacted<string> | undefined;
+  documentName?: redacted.Redacted<string> | undefined;
   documentContentType?: AutomatedReasoningPolicyBuildDocumentContentType | undefined;
-  documentDescription?: string | redacted.Redacted<string> | undefined;
+  documentDescription?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -1959,21 +1949,18 @@ export interface GetAutomatedReasoningPolicyBuildWorkflowResultAssetsRequest {
   assetType: AutomatedReasoningPolicyBuildResultAssetType;
   assetId?: string | undefined;
 }
-export type AutomatedReasoningPolicyDefinitionTypeNameList = (string | redacted.Redacted<string>)[];
+export type AutomatedReasoningPolicyDefinitionTypeNameList = redacted.Redacted<string>[];
 export interface AutomatedReasoningPolicyDefinitionTypeValuePair {
-  typeName: string | redacted.Redacted<string>;
+  typeName: redacted.Redacted<string>;
   valueName: string;
 }
 export type AutomatedReasoningPolicyDefinitionTypeValuePairList =
   AutomatedReasoningPolicyDefinitionTypeValuePair[];
-export type AutomatedReasoningPolicyDefinitionVariableNameList = (
-  | string
-  | redacted.Redacted<string>
-)[];
+export type AutomatedReasoningPolicyDefinitionVariableNameList = redacted.Redacted<string>[];
 export type AutomatedReasoningPolicyConflictedRuleIdList = string[];
 export type AutomatedReasoningPolicyDisjointedRuleIdList = string[];
 export interface AutomatedReasoningPolicyDisjointRuleSet {
-  variables: (string | redacted.Redacted<string>)[];
+  variables: redacted.Redacted<string>[];
   rules: string[];
 }
 export type AutomatedReasoningPolicyDisjointRuleSetList = AutomatedReasoningPolicyDisjointRuleSet[];
@@ -1981,9 +1968,9 @@ export interface AutomatedReasoningPolicyDefinitionQualityReport {
   typeCount: number;
   variableCount: number;
   ruleCount: number;
-  unusedTypes: (string | redacted.Redacted<string>)[];
+  unusedTypes: redacted.Redacted<string>[];
   unusedTypeValues: AutomatedReasoningPolicyDefinitionTypeValuePair[];
-  unusedVariables: (string | redacted.Redacted<string>)[];
+  unusedVariables: redacted.Redacted<string>[];
   conflictingRules: string[];
   disjointRuleSets: AutomatedReasoningPolicyDisjointRuleSet[];
 }
@@ -1996,7 +1983,7 @@ export interface AutomatedReasoningPolicyUpdateTypeMutation {
   type: AutomatedReasoningPolicyDefinitionType;
 }
 export interface AutomatedReasoningPolicyDeleteTypeMutation {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyAddVariableMutation {
   variable: AutomatedReasoningPolicyDefinitionVariable;
@@ -2005,7 +1992,7 @@ export interface AutomatedReasoningPolicyUpdateVariableMutation {
   variable: AutomatedReasoningPolicyDefinitionVariable;
 }
 export interface AutomatedReasoningPolicyDeleteVariableMutation {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
 }
 export interface AutomatedReasoningPolicyAddRuleMutation {
   rule: AutomatedReasoningPolicyDefinitionRule;
@@ -2158,8 +2145,8 @@ export interface AutomatedReasoningPolicyBuildLog {
   entries: AutomatedReasoningPolicyBuildLogEntry[];
 }
 export interface AutomatedReasoningPolicyGeneratedTestCase {
-  queryContent: string | redacted.Redacted<string>;
-  guardContent: string | redacted.Redacted<string>;
+  queryContent: redacted.Redacted<string>;
+  guardContent: redacted.Redacted<string>;
   expectedAggregatedFindingsResult: AutomatedReasoningCheckResult;
 }
 export type AutomatedReasoningPolicyGeneratedTestCaseList =
@@ -2167,12 +2154,10 @@ export type AutomatedReasoningPolicyGeneratedTestCaseList =
 export interface AutomatedReasoningPolicyGeneratedTestCases {
   generatedTestCases: AutomatedReasoningPolicyGeneratedTestCase[];
 }
-export type AutomatedReasoningPolicyScenarioAlternateExpression =
-  | string
-  | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyScenarioAlternateExpression = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyScenario {
-  expression: string | redacted.Redacted<string>;
-  alternateExpression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
+  alternateExpression: redacted.Redacted<string>;
   expectedResult: AutomatedReasoningCheckResult;
   ruleIds: string[];
 }
@@ -2180,10 +2165,10 @@ export type AutomatedReasoningPolicyScenarioList = AutomatedReasoningPolicyScena
 export interface AutomatedReasoningPolicyScenarios {
   policyScenarios: AutomatedReasoningPolicyScenario[];
 }
-export type AutomatedReasoningPolicyBuildResultAssetName = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyBuildResultAssetName = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyBuildResultAssetManifestEntry {
   assetType: AutomatedReasoningPolicyBuildResultAssetType;
-  assetName?: string | redacted.Redacted<string> | undefined;
+  assetName?: redacted.Redacted<string> | undefined;
   assetId?: string | undefined;
 }
 export type AutomatedReasoningPolicyBuildResultAssetManifestList =
@@ -2191,13 +2176,13 @@ export type AutomatedReasoningPolicyBuildResultAssetManifestList =
 export interface AutomatedReasoningPolicyBuildResultAssetManifest {
   entries: AutomatedReasoningPolicyBuildResultAssetManifestEntry[];
 }
-export type AutomatedReasoningPolicyBuildDocumentBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type AutomatedReasoningPolicyBuildDocumentBlob = redacted.Redacted<Uint8Array>;
 export type AutomatedReasoningPolicyDocumentSha256 = string;
 export interface AutomatedReasoningPolicySourceDocument {
-  document: Uint8Array | redacted.Redacted<Uint8Array>;
+  document: redacted.Redacted<Uint8Array>;
   documentContentType: AutomatedReasoningPolicyBuildDocumentContentType;
-  documentName: string | redacted.Redacted<string>;
-  documentDescription?: string | redacted.Redacted<string> | undefined;
+  documentName: redacted.Redacted<string>;
+  documentDescription?: redacted.Redacted<string> | undefined;
   documentHash: string;
 }
 export type AutomatedReasoningPolicyCoverageScore = number;
@@ -2210,43 +2195,43 @@ export interface AutomatedReasoningPolicyStatementReference {
 }
 export type AutomatedReasoningPolicyStatementReferenceList =
   AutomatedReasoningPolicyStatementReference[];
-export type AutomatedReasoningPolicyJustificationText = string | redacted.Redacted<string>;
-export type AutomatedReasoningPolicyJustificationList = (string | redacted.Redacted<string>)[];
+export type AutomatedReasoningPolicyJustificationText = redacted.Redacted<string>;
+export type AutomatedReasoningPolicyJustificationList = redacted.Redacted<string>[];
 export interface AutomatedReasoningPolicyRuleReport {
   rule: string;
   groundingStatements?: AutomatedReasoningPolicyStatementReference[] | undefined;
-  groundingJustifications?: (string | redacted.Redacted<string>)[] | undefined;
+  groundingJustifications?: redacted.Redacted<string>[] | undefined;
   accuracyScore?: number | undefined;
-  accuracyJustification?: string | redacted.Redacted<string> | undefined;
+  accuracyJustification?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyRuleReportMap = {
   [key: string]: AutomatedReasoningPolicyRuleReport | undefined;
 };
 export interface AutomatedReasoningPolicyVariableReport {
-  policyVariable: string | redacted.Redacted<string>;
+  policyVariable: redacted.Redacted<string>;
   groundingStatements?: AutomatedReasoningPolicyStatementReference[] | undefined;
-  groundingJustifications?: (string | redacted.Redacted<string>)[] | undefined;
+  groundingJustifications?: redacted.Redacted<string>[] | undefined;
   accuracyScore?: number | undefined;
-  accuracyJustification?: string | redacted.Redacted<string> | undefined;
+  accuracyJustification?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyVariableReportMap = {
   [key: string]: AutomatedReasoningPolicyVariableReport | undefined;
 };
-export type AutomatedReasoningPolicyStatementText = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyStatementText = redacted.Redacted<string>;
 export type AutomatedReasoningPolicyLineNumberList = number[];
 export interface AutomatedReasoningPolicyStatementLocation {
   lines: number[];
 }
 export interface AutomatedReasoningPolicyAtomicStatement {
   id: string;
-  text: string | redacted.Redacted<string>;
+  text: redacted.Redacted<string>;
   location: AutomatedReasoningPolicyStatementLocation;
 }
 export type AutomatedReasoningPolicyAtomicStatementList = AutomatedReasoningPolicyAtomicStatement[];
-export type AutomatedReasoningPolicyLineText = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyLineText = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyAnnotatedLine {
   lineNumber?: number | undefined;
-  lineText?: string | redacted.Redacted<string> | undefined;
+  lineText?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyAnnotatedContent = {
   line: AutomatedReasoningPolicyAnnotatedLine;
@@ -2259,7 +2244,7 @@ export interface AutomatedReasoningPolicyAnnotatedChunk {
 }
 export type AutomatedReasoningPolicyAnnotatedChunkList = AutomatedReasoningPolicyAnnotatedChunk[];
 export interface AutomatedReasoningPolicyReportSourceDocument {
-  documentName: string | redacted.Redacted<string>;
+  documentName: redacted.Redacted<string>;
   documentHash: string;
   documentId: string;
   atomicStatements: AutomatedReasoningPolicyAtomicStatement[];
@@ -2374,8 +2359,8 @@ export interface GetAutomatedReasoningPolicyTestCaseRequest {
 }
 export interface AutomatedReasoningPolicyTestCase {
   testCaseId: string;
-  guardContent: string | redacted.Redacted<string>;
-  queryContent?: string | redacted.Redacted<string> | undefined;
+  guardContent: redacted.Redacted<string>;
+  queryContent?: redacted.Redacted<string> | undefined;
   expectedAggregatedFindingsResult?: AutomatedReasoningCheckResult | undefined;
   createdAt: Date;
   updatedAt: Date;
@@ -2397,15 +2382,15 @@ export type AutomatedReasoningPolicyTestRunStatus =
   | "COMPLETED"
   | "FAILED"
   | (string & {});
-export type AutomatedReasoningLogicStatementContent = string | redacted.Redacted<string>;
-export type AutomatedReasoningNaturalLanguageStatementContent = string | redacted.Redacted<string>;
+export type AutomatedReasoningLogicStatementContent = redacted.Redacted<string>;
+export type AutomatedReasoningNaturalLanguageStatementContent = redacted.Redacted<string>;
 export interface AutomatedReasoningLogicStatement {
-  logic: string | redacted.Redacted<string>;
-  naturalLanguage?: string | redacted.Redacted<string> | undefined;
+  logic: redacted.Redacted<string>;
+  naturalLanguage?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningLogicStatementList = AutomatedReasoningLogicStatement[];
 export interface AutomatedReasoningCheckInputTextReference {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningCheckInputTextReferenceList =
   AutomatedReasoningCheckInputTextReference[];
@@ -2602,7 +2587,7 @@ export interface GetCustomModelDeploymentResponse {
   lastUpdatedAt?: Date | undefined;
 }
 export interface GetEvaluationJobRequest {
-  jobIdentifier: string | redacted.Redacted<string>;
+  jobIdentifier: redacted.Redacted<string>;
 }
 export type EvaluationJobType = "Human" | "Automated" | (string & {});
 export type ErrorMessages = string[];
@@ -2610,7 +2595,7 @@ export interface GetEvaluationJobResponse {
   jobName: string;
   status: EvaluationJobStatus;
   jobArn: string;
-  jobDescription?: string | redacted.Redacted<string> | undefined;
+  jobDescription?: redacted.Redacted<string> | undefined;
   roleArn: string;
   customerEncryptionKeyId?: string | undefined;
   jobType: EvaluationJobType;
@@ -2694,9 +2679,9 @@ export type GuardrailStatus =
   | "DELETING"
   | (string & {});
 export interface GuardrailTopic {
-  name: string | redacted.Redacted<string>;
-  definition: string | redacted.Redacted<string>;
-  examples?: (string | redacted.Redacted<string>)[] | undefined;
+  name: redacted.Redacted<string>;
+  definition: redacted.Redacted<string>;
+  examples?: redacted.Redacted<string>[] | undefined;
   type?: GuardrailTopicType | undefined;
   inputAction?: GuardrailTopicAction | undefined;
   outputAction?: GuardrailTopicAction | undefined;
@@ -2798,13 +2783,13 @@ export interface GuardrailCrossRegionDetails {
   guardrailProfileId?: string | undefined;
   guardrailProfileArn?: string | undefined;
 }
-export type GuardrailStatusReason = string | redacted.Redacted<string>;
-export type GuardrailStatusReasons = (string | redacted.Redacted<string>)[];
-export type GuardrailFailureRecommendation = string | redacted.Redacted<string>;
-export type GuardrailFailureRecommendations = (string | redacted.Redacted<string>)[];
+export type GuardrailStatusReason = redacted.Redacted<string>;
+export type GuardrailStatusReasons = redacted.Redacted<string>[];
+export type GuardrailFailureRecommendation = redacted.Redacted<string>;
+export type GuardrailFailureRecommendations = redacted.Redacted<string>[];
 export interface GetGuardrailResponse {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   guardrailId: string;
   guardrailArn: string;
   version: string;
@@ -2818,10 +2803,10 @@ export interface GetGuardrailResponse {
   crossRegionDetails?: GuardrailCrossRegionDetails | undefined;
   createdAt: Date;
   updatedAt: Date;
-  statusReasons?: (string | redacted.Redacted<string>)[] | undefined;
-  failureRecommendations?: (string | redacted.Redacted<string>)[] | undefined;
-  blockedInputMessaging: string | redacted.Redacted<string>;
-  blockedOutputsMessaging: string | redacted.Redacted<string>;
+  statusReasons?: redacted.Redacted<string>[] | undefined;
+  failureRecommendations?: redacted.Redacted<string>[] | undefined;
+  blockedInputMessaging: redacted.Redacted<string>;
+  blockedOutputsMessaging: redacted.Redacted<string>;
   kmsKeyArn?: string | undefined;
 }
 export interface GetImportedModelRequest {
@@ -2858,7 +2843,7 @@ export type InferenceProfileId = string;
 export type InferenceProfileType = "SYSTEM_DEFINED" | "APPLICATION" | (string & {});
 export interface GetInferenceProfileResponse {
   inferenceProfileName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
   inferenceProfileArn: string;
@@ -2990,7 +2975,7 @@ export type ModelInvocationJobStatus =
   | "Validating"
   | "Scheduled"
   | (string & {});
-export type Message = string | redacted.Redacted<string>;
+export type Message = redacted.Redacted<string>;
 export type NonNegativeLong = number;
 export interface GetModelInvocationJobResponse {
   jobArn: string;
@@ -2999,7 +2984,7 @@ export interface GetModelInvocationJobResponse {
   clientRequestToken?: string | undefined;
   roleArn: string;
   status?: ModelInvocationJobStatus | undefined;
-  message?: string | redacted.Redacted<string> | undefined;
+  message?: redacted.Redacted<string> | undefined;
   submitTime: Date;
   lastModifiedTime?: Date | undefined;
   endTime?: Date | undefined;
@@ -3057,7 +3042,7 @@ export interface GetProjectRequest {
 export interface GetProjectResponse {
   id: string;
   arn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -3085,7 +3070,7 @@ export type PromptRouterType = "custom" | "default" | (string & {});
 export interface GetPromptRouterResponse {
   promptRouterName: string;
   routingCriteria: RoutingCriteria;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
   promptRouterArn: string;
@@ -3222,8 +3207,8 @@ export interface ListAutomatedReasoningPoliciesRequest {
 }
 export interface AutomatedReasoningPolicySummary {
   policyArn: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   version: string;
   policyId: string;
   createdAt: Date;
@@ -3489,8 +3474,8 @@ export interface GuardrailSummary {
   id: string;
   arn: string;
   status: GuardrailStatus;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   version: string;
   createdAt: Date;
   updatedAt: Date;
@@ -3531,7 +3516,7 @@ export interface ListInferenceProfilesRequest {
 }
 export interface InferenceProfileSummary {
   inferenceProfileName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
   inferenceProfileArn: string;
@@ -3670,7 +3655,7 @@ export interface ModelInvocationJobSummary {
   clientRequestToken?: string | undefined;
   roleArn: string;
   status?: ModelInvocationJobStatus | undefined;
-  message?: string | redacted.Redacted<string> | undefined;
+  message?: redacted.Redacted<string> | undefined;
   submitTime: Date;
   lastModifiedTime?: Date | undefined;
   endTime?: Date | undefined;
@@ -3699,7 +3684,7 @@ export interface ListProjectsRequest {
 export interface ProjectSummary {
   id: string;
   arn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;
@@ -3718,7 +3703,7 @@ export interface ListPromptRoutersRequest {
 export interface PromptRouterSummary {
   promptRouterName: string;
   routingCriteria: RoutingCriteria;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
   promptRouterArn: string;
@@ -3914,10 +3899,10 @@ export interface RegisterMarketplaceModelEndpointResponse {
   marketplaceModelEndpoint: MarketplaceModelEndpoint;
 }
 export interface AutomatedReasoningPolicyBuildWorkflowDocument {
-  document: Uint8Array | redacted.Redacted<Uint8Array>;
+  document: redacted.Redacted<Uint8Array>;
   documentContentType: AutomatedReasoningPolicyBuildDocumentContentType;
-  documentName: string | redacted.Redacted<string>;
-  documentDescription?: string | redacted.Redacted<string> | undefined;
+  documentName: redacted.Redacted<string>;
+  documentDescription?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyBuildWorkflowDocumentList =
   AutomatedReasoningPolicyBuildWorkflowDocument[];
@@ -3931,10 +3916,10 @@ export type AutomatedReasoningPolicyGenerateFidelityReportContent = {
 };
 export type AutomatedReasoningPolicyIterativeRefinementDocumentList =
   AutomatedReasoningPolicyBuildWorkflowDocument[];
-export type AutomatedReasoningPolicyBuildFeedback = string | redacted.Redacted<string>;
+export type AutomatedReasoningPolicyBuildFeedback = redacted.Redacted<string>;
 export interface AutomatedReasoningPolicyIterativeRefinementContent {
   documents: AutomatedReasoningPolicyBuildWorkflowDocument[];
-  feedback?: string | redacted.Redacted<string> | undefined;
+  feedback?: redacted.Redacted<string> | undefined;
 }
 export type AutomatedReasoningPolicyWorkflowTypeContent =
   | {
@@ -3988,10 +3973,10 @@ export interface StartAutomatedReasoningPolicyTestWorkflowResponse {
 export interface StartTrustedAccessProgramAccountApplicationRequest {
   programIdentifier: string;
 }
-export type TrustedAccessProgramApplicationToken = string | redacted.Redacted<string>;
+export type TrustedAccessProgramApplicationToken = redacted.Redacted<string>;
 export interface TrustedAccessProgramProviderHandoff {
   enrollmentUrl?: string | undefined;
-  applicationToken: string | redacted.Redacted<string>;
+  applicationToken: redacted.Redacted<string>;
   applicationTokenExpiresAt: Date;
 }
 export type TrustedAccessProgramApplicationResult = {
@@ -4018,7 +4003,7 @@ export interface StopAdvancedPromptOptimizationJobRequest {
 }
 export interface StopAdvancedPromptOptimizationJobResponse {}
 export interface StopEvaluationJobRequest {
-  jobIdentifier: string | redacted.Redacted<string>;
+  jobIdentifier: redacted.Redacted<string>;
 }
 export interface StopEvaluationJobResponse {}
 export interface StopModelCustomizationJobRequest {
@@ -4043,12 +4028,12 @@ export interface UntagResourceResponse {}
 export interface UpdateAutomatedReasoningPolicyRequest {
   policyArn: string;
   policyDefinition: AutomatedReasoningPolicyDefinition;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateAutomatedReasoningPolicyResponse {
   policyArn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   definitionHash: string;
   updatedAt: Date;
 }
@@ -4067,8 +4052,8 @@ export interface UpdateAutomatedReasoningPolicyAnnotationsResponse {
 export interface UpdateAutomatedReasoningPolicyTestCaseRequest {
   policyArn: string;
   testCaseId: string;
-  guardContent: string | redacted.Redacted<string>;
-  queryContent?: string | redacted.Redacted<string> | undefined;
+  guardContent: redacted.Redacted<string>;
+  queryContent?: redacted.Redacted<string> | undefined;
   lastUpdatedAt: Date;
   expectedAggregatedFindingsResult: AutomatedReasoningCheckResult;
   confidenceThreshold?: number | undefined;
@@ -4087,8 +4072,8 @@ export interface UpdateCustomModelDeploymentResponse {
 }
 export interface UpdateGuardrailRequest {
   guardrailIdentifier: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   topicPolicyConfig?: GuardrailTopicPolicyConfig | undefined;
   contentPolicyConfig?: GuardrailContentPolicyConfig | undefined;
   wordPolicyConfig?: GuardrailWordPolicyConfig | undefined;
@@ -4096,8 +4081,8 @@ export interface UpdateGuardrailRequest {
   contextualGroundingPolicyConfig?: GuardrailContextualGroundingPolicyConfig | undefined;
   automatedReasoningPolicyConfig?: GuardrailAutomatedReasoningPolicyConfig | undefined;
   crossRegionConfig?: GuardrailCrossRegionConfig | undefined;
-  blockedInputMessaging: string | redacted.Redacted<string>;
-  blockedOutputsMessaging: string | redacted.Redacted<string>;
+  blockedInputMessaging: redacted.Redacted<string>;
+  blockedOutputsMessaging: redacted.Redacted<string>;
   kmsKeyId?: string | undefined;
 }
 export interface UpdateGuardrailResponse {
@@ -4116,13 +4101,13 @@ export interface UpdateMarketplaceModelEndpointResponse {
 }
 export interface UpdateProjectRequest {
   projectIdentifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   dataRetention?: ProjectDataRetention | undefined;
 }
 export interface UpdateProjectResponse {
   id: string;
   arn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: ProjectStatus;
   createdAt: Date;
   archivedAt?: Date | undefined;

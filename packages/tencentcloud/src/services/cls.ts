@@ -140,7 +140,7 @@ export interface KafkaProtocolInfo {
   Protocol?: string | undefined;
   Mechanism?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EnableClientCertificate?: number | undefined;
   EnableServerCertificate?: number | undefined;
   CACertificateId?: string | undefined;
@@ -388,7 +388,7 @@ export interface CreateApiKeyRequest {
   region?: string | undefined;
 }
 export interface CreateApiKeyResponse {
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CustomKmsInfo {
@@ -467,6 +467,14 @@ export interface TargetTopicConfig {
 }
 export interface DeliverRule {
   DataScope: number;
+  StartTime?: number | undefined;
+  EndTime?: number | undefined;
+}
+export type CustomField = MetadataItem;
+export type CustomFieldList = Array<MetadataItem>;
+export interface AppendFieldConfigInfo {
+  SourceFields?: StringList | undefined;
+  CustomFields?: CustomFieldList | undefined;
 }
 export interface CreateCLSDeliverTaskRequest {
   TaskName: string;
@@ -475,6 +483,7 @@ export interface CreateCLSDeliverTaskRequest {
   DeliverRule: DeliverRule;
   Compliance: number;
   HasServicesLog?: number | undefined;
+  AppendFieldConfig?: AppendFieldConfigInfo | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -628,22 +637,22 @@ export interface CreateConfigExtraResponse {
 }
 export interface ConsoleAccount {
   UserName: string | null;
-  Password: string | Redacted.Redacted<string> | null;
+  Password: Redacted.Redacted<string> | null;
   SecretId?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   Email?: string | null | undefined;
   RoleArn?: string | undefined;
 }
 export type ConsoleAccountList = Array<ConsoleAccount>;
 export interface AnonymousLoginInfo {
   SecretId?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   RoleArn?: string | undefined;
 }
 export interface AuthRoleInfo {
   RoleName: string;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   RoleArn?: string | undefined;
 }
 export type AuthRoleInfoList = Array<AuthRoleInfo>;
@@ -830,7 +839,7 @@ export interface DataTransformSqlDataSource {
   InstanceId: string;
   User: string;
   AliasName: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export type DataTransformSqlDataSourceList = Array<DataTransformSqlDataSource>;
 export interface EnvInfo {
@@ -943,7 +952,7 @@ export interface EsInfo {
   Port?: number | undefined;
   VpcId?: string | undefined;
   VirtualGatewayType?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export interface EsImportInfo {
   Type: number;
@@ -1310,8 +1319,8 @@ export interface CreateRecordingRuleYamlTaskResponse {
 }
 export interface RemoteWriteAuthInfo {
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateRemoteWriteTaskRequest {
   TopicId: string;
@@ -1391,8 +1400,8 @@ export interface CreateS3RechargeRequest {
   Name: string;
   Bucket: string;
   S3Region: string;
-  AccessKeyId: string | Redacted.Redacted<string>;
-  SecretAccessKey: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
+  SecretAccessKey: Redacted.Redacted<string>;
   LogType: string;
   Endpoint?: string | undefined;
   Prefix?: string | undefined;
@@ -1528,7 +1537,7 @@ export interface CreateShipperResponse {
 export interface NetInfo {
   Host: string;
   Port: number;
-  Token: string | Redacted.Redacted<string>;
+  Token: Redacted.Redacted<string>;
   NetType: number;
   VpcId?: string | undefined;
   VirtualGatewayType?: number | undefined;
@@ -2235,7 +2244,7 @@ export interface DescribeApiKeyResponse {
   ApplicationId?: string | undefined;
   ApiKeyName?: string | undefined;
   Status?: number | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   SubUin?: number | undefined;
   Region?: string | undefined;
   LastUsedTime?: number | undefined;
@@ -2255,7 +2264,7 @@ export interface ApiKeyListItem {
   ApplicationId?: string | undefined;
   ApiKeyName?: string | undefined;
   Status?: number | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   SubUin?: number | undefined;
   Region?: string | undefined;
   LastUsedTime?: number | undefined;
@@ -2316,6 +2325,7 @@ export interface CLSDeliverTaskInfo {
   HasServicesLog?: number | undefined;
   CreateTime?: number | undefined;
   UpdateTime?: number | undefined;
+  AppendFieldConfig?: AppendFieldConfigInfo | undefined;
 }
 export type CLSDeliverTaskInfoList = Array<CLSDeliverTaskInfo>;
 export interface DescribeCLSDeliverTasksResponse {
@@ -3202,7 +3212,7 @@ export interface NetworkApplicationDetail {
   Region?: string | undefined;
   TopicId?: string | undefined;
   LogsetId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Uin?: number | undefined;
   SubUin?: number | undefined;
   CreateTime?: number | undefined;
@@ -3636,7 +3646,7 @@ export interface S3RechargeInfo {
   Name?: string | undefined;
   Bucket?: string | undefined;
   S3Region?: string | undefined;
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
   Endpoint?: string | undefined;
   LogType?: string | undefined;
   Prefix?: string | undefined;
@@ -3900,6 +3910,7 @@ export interface TopicInfo {
   IsSourceFrom?: boolean | undefined;
   BillingMode?: number | undefined;
   NewBillingMode?: number | undefined;
+  EnableClsAuditLog?: boolean | undefined;
 }
 export type TopicInfoList = Array<TopicInfo>;
 export interface DescribeTopicsResponse {
@@ -4127,6 +4138,7 @@ export interface ModifyCLSDeliverTaskRequest {
   DeliverRule?: DeliverRule | undefined;
   Enable?: number | undefined;
   HasServicesLog?: number | undefined;
+  AppendFieldConfig?: AppendFieldConfigInfo | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4602,8 +4614,8 @@ export interface ModifyS3RechargeRequest {
   Enable?: number | undefined;
   Bucket?: string | undefined;
   S3Region?: string | undefined;
-  AccessKeyId?: string | Redacted.Redacted<string> | undefined;
-  SecretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  AccessKeyId?: Redacted.Redacted<string> | undefined;
+  SecretAccessKey?: Redacted.Redacted<string> | undefined;
   Endpoint?: string | undefined;
   LogType?: string | undefined;
   Prefix?: string | undefined;
@@ -4937,8 +4949,8 @@ export interface SearchS3RechargeInfoRequest {
   Name: string;
   Bucket: string;
   S3Region: string;
-  AccessKeyId: string | Redacted.Redacted<string>;
-  SecretAccessKey: string | Redacted.Redacted<string>;
+  AccessKeyId: Redacted.Redacted<string>;
+  SecretAccessKey: Redacted.Redacted<string>;
   Endpoint?: string | undefined;
   Prefix?: string | undefined;
   Compress?: string | undefined;
@@ -9373,6 +9385,7 @@ function __c11(j: number): any {
           HasServicesLog: S.optional(S.Number),
           CreateTime: S.optional(S.Number),
           UpdateTime: S.optional(S.Number),
+          AppendFieldConfig: S.optional(__S(965, __c60, 5)),
         }),
       ).annotate({ identifier: "CLSDeliverTaskInfo" });
     case 2:
@@ -10866,6 +10879,7 @@ function __c59(j: number): any {
           DeliverRule: __S(964, __c60, 4),
           Compliance: S.Number,
           HasServicesLog: S.optional(S.Number),
+          AppendFieldConfig: S.optional(__S(965, __c60, 5)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cls", version: "2020-10-16", action: "CreateCLSDeliverTask" }),
@@ -10906,8 +10920,17 @@ function __c60(j: number): any {
       return S.suspend(() =>
         S.Struct({
           DataScope: S.Number,
+          StartTime: S.optional(S.Number),
+          EndTime: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DeliverRule" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          SourceFields: S.optional(__S(48, __c3, 0)),
+          CustomFields: S.optional(__S(3185, __c199, 1)),
+        }),
+      ).annotate({ identifier: "AppendFieldConfigInfo" });
   }
 }
 function __c61(j: number): any {
@@ -12369,6 +12392,7 @@ function __c102(j: number): any {
           IsSourceFrom: S.optional(S.Boolean),
           BillingMode: S.optional(S.Number),
           NewBillingMode: S.optional(S.Number),
+          EnableClsAuditLog: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "TopicInfo" });
     case 2:
@@ -12841,6 +12865,7 @@ function __c122(j: number): any {
           DeliverRule: S.optional(__S(964, __c60, 4)),
           Enable: S.optional(S.Number),
           HasServicesLog: S.optional(S.Number),
+          AppendFieldConfig: S.optional(__S(965, __c60, 5)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "cls", version: "2020-10-16", action: "ModifyCLSDeliverTask" }),

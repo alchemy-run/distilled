@@ -747,10 +747,10 @@ export interface UpdateFHIRDatastoreRequest {
 export interface UpdateFHIRDatastoreResponse {
   DatastoreProperties: DatastoreProperties;
 }
-export type AgentMessageString = string | redacted.Redacted<string>;
+export type AgentMessageString = redacted.Redacted<string>;
 export type AgentInputMessageType = "normal" | "confirmation_response" | (string & {});
 export interface AgentInputMessage {
-  Body: string | redacted.Redacted<string>;
+  Body: redacted.Redacted<string>;
   Type: AgentInputMessageType;
 }
 export type ConversationIdString = string;
@@ -760,10 +760,10 @@ export interface UpdateProfileWithAgentRequest {
   ConversationId?: string | undefined;
 }
 export interface TextMessageEvent {
-  Message: string | redacted.Redacted<string>;
+  Message: redacted.Redacted<string>;
 }
 export interface ProgressEvent {
-  Message: string | redacted.Redacted<string>;
+  Message: redacted.Redacted<string>;
 }
 export interface HeartbeatEvent {}
 export type AgentErrorType =
@@ -775,13 +775,13 @@ export type AgentErrorType =
   | (string & {});
 export interface ErrorEvent {
   Error: AgentErrorType;
-  Message: string | redacted.Redacted<string>;
+  Message: redacted.Redacted<string>;
 }
-export type DataTransformationChatOptionString = string | redacted.Redacted<string>;
-export type DataTransformationChatOptionsList = (string | redacted.Redacted<string>)[];
+export type DataTransformationChatOptionString = redacted.Redacted<string>;
+export type DataTransformationChatOptionsList = redacted.Redacted<string>[];
 export interface EndOfOutputEvent {
-  FinalResponseMessage: string | redacted.Redacted<string>;
-  Options?: (string | redacted.Redacted<string>)[] | undefined;
+  FinalResponseMessage: redacted.Redacted<string>;
+  Options?: redacted.Redacted<string>[] | undefined;
   ConversationId?: string | undefined;
 }
 export type AgentOutputMessageStream =

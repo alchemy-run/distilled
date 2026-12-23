@@ -418,7 +418,7 @@ export interface CreateGrafanaInstanceRequest {
   VpcId: string;
   SubnetIds: StringList;
   EnableInternet: boolean;
-  GrafanaInitPassword?: string | Redacted.Redacted<string> | undefined;
+  GrafanaInitPassword?: Redacted.Redacted<string> | undefined;
   TagSpecification?: PrometheusTagList | undefined;
   DockerImage?: string | undefined;
   AutoVoucher?: boolean | undefined;
@@ -2699,7 +2699,7 @@ export interface PrometheusInstancesItem {
   SpecName?: string | null | undefined;
   AutoRenewFlag?: number | null | undefined;
   IsNearExpire?: number | null | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | null | undefined;
+  AuthToken?: Redacted.Redacted<string> | null | undefined;
   RemoteWrite?: string | null | undefined;
   ApiRootPath?: string | null | undefined;
   ProxyAddress?: string | null | undefined;
@@ -3001,7 +3001,7 @@ export interface DescribeRemoteURLsRequest {
 }
 export interface BasicAuth {
   UserName?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface RemoteWriteHeader {
   Key: string | null;

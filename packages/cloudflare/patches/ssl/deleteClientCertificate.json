@@ -1,0 +1,20 @@
+{
+  "description": "Align client_certificates#Delete with distilled cloudflare/client-certificates deleteClientCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#DeleteClientCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#ClientCertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#ClientCertificateAlreadyRevoked"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

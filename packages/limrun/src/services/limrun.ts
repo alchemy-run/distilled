@@ -339,7 +339,7 @@ export type AccessTokenPermissionsList = Array<string>;
 export type AccessTokenScopesList = Array<string>;
 export interface AccessToken {
   id: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   permissions?: AccessTokenPermissionsList | undefined;
   scopes?: AccessTokenScopesList | undefined;
   tokenType?: string | undefined;
@@ -469,11 +469,11 @@ export interface AndroidInstanceStatus {
   apiUrl?: string | undefined;
   adbWebSocketUrl?: string | undefined;
   endpointWebSocketUrl?: string | undefined;
-  signedStreamUrl?: string | Redacted.Redacted<string> | undefined;
+  signedStreamUrl?: Redacted.Redacted<string> | undefined;
   mcpUrl?: string | undefined;
   targetHttpPortUrlPrefix?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
-  streamToken?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+  streamToken?: Redacted.Redacted<string> | undefined;
   sandbox?: AndroidSandboxStatus | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
@@ -536,7 +536,7 @@ export type GradleInstanceState =
 export interface GradleInstanceStatus {
   state: GradleInstanceState;
   apiUrl?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -582,7 +582,7 @@ export interface CreateIosInstanceRequestSpecInitialAssetsItem {
   url?: string | undefined;
   assetName?: string | undefined;
   assetId?: string | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   launchMode?: CreateIosInstanceRequestSpecInitialAssetsItemLaunchMode | (string & {}) | undefined;
 }
 export type CreateIosInstanceRequestSpecInitialAssetsList =
@@ -630,7 +630,7 @@ export type IOSInstanceState =
   | "terminated";
 export type IOSDeviceStateRestoreStatusPhase = "pending" | "restored" | "empty" | "failed";
 export interface IOSDeviceStateRestoreStatus {
-  downloadUrl?: string | Redacted.Redacted<string> | undefined;
+  downloadUrl?: Redacted.Redacted<string> | undefined;
   key?: string | undefined;
   phase: IOSDeviceStateRestoreStatusPhase;
   reason?: string | undefined;
@@ -659,12 +659,12 @@ export interface IOSInstanceStatus {
   state: IOSInstanceState;
   apiUrl?: string | undefined;
   endpointWebSocketUrl?: string | undefined;
-  signedStreamUrl?: string | Redacted.Redacted<string> | undefined;
+  signedStreamUrl?: Redacted.Redacted<string> | undefined;
   targetHttpPortUrlPrefix?: string | undefined;
   mcpUrl?: string | undefined;
   deviceState?: IOSDeviceStateStatus | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
-  streamToken?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+  streamToken?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -761,8 +761,8 @@ export interface MacOSInstanceStatus {
   apiUrl?: string | undefined;
   endpointWebSocketUrl?: string | undefined;
   mcpUrl?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
-  streamToken?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
+  streamToken?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -804,7 +804,7 @@ export interface CreateSecretAccessTokenRequest {
 export type SecretAccessTokenAction = "read" | "write";
 export interface SecretAccessToken {
   /** A Google OAuth access token for the one secret. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   expiresAt: string;
   /** The Secret Manager resource, `projects/<project>/secrets/<secretId>`. */
   resource: string;
@@ -853,7 +853,7 @@ export interface Tunnel {
 }
 export interface TunnelToken {
   /** The connector token, run with `lim tunnel run --token`. Limrun does not store it. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expiresAt: string;
 }
 export interface CreatedTunnel {
@@ -919,7 +919,7 @@ export type XcodeInstanceState =
 export interface XcodeInstanceStatus {
   state: XcodeInstanceState;
   apiUrl?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   errorMessage?: string | undefined;
   terminationReason?: string | undefined;
 }
@@ -981,18 +981,16 @@ export interface DeleteXcodeSnapshotRequest {
   key: string;
 }
 export interface DeleteXcodeSnapshotResponse {}
+export interface AnalyticsTimeFilter {
+  gte?: string | undefined;
+  lte?: string | undefined;
+}
 export type GetAnalyticsRequestBucket = "hour" | "day" | "week" | "minute";
 export interface GetAnalyticsRequest {
   from?: string | undefined;
   to?: string | undefined;
-  /** Inclusive lower bound (RFC 3339) on when the instance started. */
-  startedAtGte?: string | undefined;
-  /** Inclusive upper bound (RFC 3339) on when the instance started. */
-  startedAtLte?: string | undefined;
-  /** Inclusive lower bound (RFC 3339) on when the instance stopped. */
-  stoppedAtGte?: string | undefined;
-  /** Inclusive upper bound (RFC 3339) on when the instance stopped. */
-  stoppedAtLte?: string | undefined;
+  startedAt?: AnalyticsTimeFilter | undefined;
+  stoppedAt?: AnalyticsTimeFilter | undefined;
   region?: string | undefined;
   bucket?: GetAnalyticsRequestBucket | (string & {}) | undefined;
   timezone?: string | undefined;
@@ -1128,9 +1126,9 @@ export interface Asset {
   targetSdk?: string | undefined;
   md5?: string | undefined;
   expiresAt?: string | undefined;
-  signedUploadUrl?: string | Redacted.Redacted<string> | undefined;
-  signedDownloadUrl?: string | Redacted.Redacted<string> | undefined;
-  signedIconUrl?: string | Redacted.Redacted<string> | undefined;
+  signedUploadUrl?: Redacted.Redacted<string> | undefined;
+  signedDownloadUrl?: Redacted.Redacted<string> | undefined;
+  signedIconUrl?: Redacted.Redacted<string> | undefined;
   metadata?: AssetSnapshotMetadata | undefined;
   sha256?: string | undefined;
   sizeBytes?: number | undefined;
@@ -1141,8 +1139,8 @@ export interface GetAssetUploadUrlsRequest {
 }
 export interface AssetUploadUrls {
   md5?: string | undefined;
-  signedUploadUrl: string | Redacted.Redacted<string>;
-  signedIconUploadUrl: string | Redacted.Redacted<string>;
+  signedUploadUrl: Redacted.Redacted<string>;
+  signedIconUploadUrl: Redacted.Redacted<string>;
   iconUrl?: string | undefined;
 }
 export interface GetGradleInstanceRequest {
@@ -1173,14 +1171,8 @@ export interface GradleSnapshot {
 export interface GetInstanceAnalyticsRequest {
   from?: string | undefined;
   to?: string | undefined;
-  /** Inclusive lower bound (RFC 3339) on when the instance started. */
-  startedAtGte?: string | undefined;
-  /** Inclusive upper bound (RFC 3339) on when the instance started. */
-  startedAtLte?: string | undefined;
-  /** Inclusive lower bound (RFC 3339) on when the instance stopped. */
-  stoppedAtGte?: string | undefined;
-  /** Inclusive upper bound (RFC 3339) on when the instance stopped. */
-  stoppedAtLte?: string | undefined;
+  startedAt?: AnalyticsTimeFilter | undefined;
+  stoppedAt?: AnalyticsTimeFilter | undefined;
   region?: string | undefined;
   timezone?: string | undefined;
   labels?: string | undefined;
@@ -1356,7 +1348,7 @@ export interface SessionArtifact {
   stoppedAt?: string | undefined;
   expiresAt?: string | undefined;
   sizeBytes?: number | undefined;
-  downloadUrl: string | Redacted.Redacted<string>;
+  downloadUrl: Redacted.Redacted<string>;
 }
 export type ListAndroidInstanceSessionArtifactsResponseBodyList = Array<SessionArtifact>;
 export type ListAndroidInstanceSessionArtifactsResponse =
@@ -1525,8 +1517,8 @@ export interface AssetPutResult {
   platform?: AssetPlatform | undefined;
   md5?: string | undefined;
   expiresAt?: string | undefined;
-  signedUploadUrl: string | Redacted.Redacted<string>;
-  signedDownloadUrl: string | Redacted.Redacted<string>;
+  signedUploadUrl: Redacted.Redacted<string>;
+  signedDownloadUrl: Redacted.Redacted<string>;
 }
 export interface PutXcodeInstanceCacheRequest {
   id: string;
@@ -3711,10 +3703,8 @@ function __c46(j: number): any {
         S.Struct({
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
-          startedAtGte: S.optional(S.String.pipe(T.Query("startedAt[gte]"))),
-          startedAtLte: S.optional(S.String.pipe(T.Query("startedAt[lte]"))),
-          stoppedAtGte: S.optional(S.String.pipe(T.Query("stoppedAt[gte]"))),
-          stoppedAtLte: S.optional(S.String.pipe(T.Query("stoppedAt[lte]"))),
+          startedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
+          stoppedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
           region: S.optional(S.String.pipe(T.Query())),
           bucket: S.optional(S.String.pipe(T.Query())),
           timezone: S.optional(S.String.pipe(T.Query())),
@@ -3734,11 +3724,11 @@ function __c46(j: number): any {
           creditsBilled: S.optional(S.String),
           creditsBilledMinutes: S.Number,
           subscriptionBilledCredits: S.optional(__S(40, __c5, 0)),
-          subscriptionBilledMinutes: S.optional(__S(376, __c47, 0)),
+          subscriptionBilledMinutes: S.optional(__S(377, __c47, 1)),
           onDemandBilledCredits: S.optional(S.String),
           onDemandBilledMinutes: S.Number,
           creditsCost: S.Number,
-          subscriptionCost: S.optional(__S(376, __c47, 0)),
+          subscriptionCost: S.optional(__S(377, __c47, 1)),
           onDemandCost: S.Number,
         }),
       ).annotate({ identifier: "AnalyticsRegionStats" });
@@ -3753,7 +3743,7 @@ function __c46(j: number): any {
           xcode: __S(370, __c46, 2),
           gradle: __S(370, __c46, 2),
           macos: S.optional(__S(370, __c46, 2)),
-          instances: S.optional(__S(380, __c47, 4)),
+          instances: S.optional(__S(381, __c47, 5)),
         }),
       ).annotate({ identifier: "AnalyticsEntry" });
     case 4:
@@ -3785,29 +3775,36 @@ function __c46(j: number): any {
 function __c47(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          gte: S.optional(S.String),
+          lte: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AnalyticsTimeFilter" });
     case 1:
+      return S.Record(S.String, S.Number);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           creditsBilled: S.optional(S.String),
           creditsBilledMinutes: S.Number,
           subscriptionBilledCredits: S.optional(__S(40, __c5, 0)),
-          subscriptionBilledMinutes: S.optional(__S(376, __c47, 0)),
-          planBilledMinutes: S.optional(__S(376, __c47, 0)),
+          subscriptionBilledMinutes: S.optional(__S(377, __c47, 1)),
+          planBilledMinutes: S.optional(__S(377, __c47, 1)),
           onDemandBilledCredits: S.optional(S.String),
           onDemandBilledMinutes: S.Number,
         }),
       ).annotate({ identifier: "BilledBreakdown" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           creditsCost: S.Number,
-          subscriptionCost: S.optional(__S(376, __c47, 0)),
-          planCost: S.optional(__S(376, __c47, 0)),
+          subscriptionCost: S.optional(__S(377, __c47, 1)),
+          planCost: S.optional(__S(377, __c47, 1)),
           onDemandCost: S.Number,
         }),
       ).annotate({ identifier: "CostBreakdown" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           instanceTid: S.String,
@@ -3819,12 +3816,12 @@ function __c47(j: number): any {
           wallclockMinutes: S.optional(S.Number),
           cost: S.Number,
           labels: S.optional(__S(40, __c5, 0)),
-          billedBreakdown: S.optional(__S(377, __c47, 1)),
-          costBreakdown: S.optional(__S(378, __c47, 2)),
+          billedBreakdown: S.optional(__S(378, __c47, 2)),
+          costBreakdown: S.optional(__S(379, __c47, 3)),
         }),
       ).annotate({ identifier: "AnalyticsInstance" });
-    case 4:
-      return S.Array(__S(379, __c47, 3));
+    case 5:
+      return S.Array(__S(380, __c47, 4));
   }
 }
 function __c48(j: number): any {
@@ -3976,10 +3973,8 @@ function __c55(j: number): any {
         S.Struct({
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
-          startedAtGte: S.optional(S.String.pipe(T.Query("startedAt[gte]"))),
-          startedAtLte: S.optional(S.String.pipe(T.Query("startedAt[lte]"))),
-          stoppedAtGte: S.optional(S.String.pipe(T.Query("stoppedAt[gte]"))),
-          stoppedAtLte: S.optional(S.String.pipe(T.Query("stoppedAt[lte]"))),
+          startedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
+          stoppedAt: S.optional(__S(376, __c47, 0).pipe(T.Query(), T.DeepObject())),
           region: S.optional(S.String.pipe(T.Query())),
           timezone: S.optional(S.String.pipe(T.Query())),
           labels: S.optional(S.String.pipe(T.Query())),
@@ -3989,7 +3984,7 @@ function __c55(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.String,
-          instances: __S(380, __c47, 4),
+          instances: __S(381, __c47, 5),
         }),
       ).annotate({ identifier: "AnalyticsInstanceEntry" });
     case 2:

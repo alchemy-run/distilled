@@ -2,16 +2,6 @@
   "description": "Align iam#ResourceGroupsDelete with distilled cloudflare/iam deleteResourceGroup",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#DeleteResourceGroup/input/target",
-      "value": "com.cloudflare.iam#DeleteResourceGroupRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#DeleteResourceGroup/output/target",
-      "value": "com.cloudflare.iam#DeleteResourceGroupResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.iam#DeleteResourceGroup/errors",
       "value": [

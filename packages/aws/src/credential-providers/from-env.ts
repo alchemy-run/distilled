@@ -3,6 +3,7 @@
  */
 
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { createLazyProvider } from "../credentials-service.ts";
 import { type CredentialSource, CredentialSourceError, env } from "./credential-source.ts";
@@ -15,28 +16,27 @@ const ENV_CREDENTIAL_SCOPE = "AWS_CREDENTIAL_SCOPE";
 const ENV_ACCOUNT_ID = "AWS_ACCOUNT_ID";
 
 /** `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` and friends. */
-export const envSource: CredentialSource = /*@__PURE__*/ Effect.suspend(() => {
-  const accessKeyId = env(ENV_KEY);
-  const secretAccessKey = env(ENV_SECRET);
-  const sessionToken = env(ENV_SESSION);
-  const expiry = env(ENV_EXPIRATION);
-  const credentialScope = env(ENV_CREDENTIAL_SCOPE);
-  const accountId = env(ENV_ACCOUNT_ID);
+export const envSource: CredentialSource = /*@__PURE__*/ Effect.gen(function* () {
+  const accessKeyId = yield* env(ENV_KEY);
+  const secretAccessKey = yield* env(ENV_SECRET);
+  const sessionToken = yield* env(ENV_SESSION);
+  const expiry = yield* env(ENV_EXPIRATION);
+  const credentialScope = yield* env(ENV_CREDENTIAL_SCOPE);
+  const accountId = yield* env(ENV_ACCOUNT_ID);
   if (accessKeyId && secretAccessKey) {
-    return Effect.succeed<AwsCredentialIdentity>({
+    const identity: AwsCredentialIdentity = {
       accessKeyId,
-      secretAccessKey,
-      ...(sessionToken && { sessionToken }),
+      secretAccessKey: Redacted.make(secretAccessKey),
+      ...(sessionToken && { sessionToken: Redacted.make(sessionToken) }),
       ...(expiry && { expiration: new Date(expiry) }),
       ...(credentialScope && { credentialScope }),
       ...(accountId && { accountId }),
-    });
+    };
+    return identity;
   }
-  return Effect.fail(
-    new CredentialSourceError({
-      message: "Unable to find environment variable credentials.",
-    }),
-  );
+  return yield* new CredentialSourceError({
+    message: "Unable to find environment variable credentials.",
+  });
 });
 
 const hints = [

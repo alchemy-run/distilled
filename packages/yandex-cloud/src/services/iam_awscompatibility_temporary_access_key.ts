@@ -40,11 +40,11 @@ export interface CreateEphemeralRequest {
 }
 export interface CreateEphemeralResponse {
   /** ID of the access key. The key is AWS compatible. */
-  accessKeyId: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
   /** Secret access key. The key is AWS compatible. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Session token. The token is AWS compatible. Should be attached to any call made by provided credentials. */
-  sessionToken: string | Redacted.Redacted<string>;
+  sessionToken: Redacted.Redacted<string>;
   /** Expiration time. The date on which the current credentials expire. */
   expiresAt?: string | undefined;
 }
@@ -88,9 +88,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String.pipe(T.SensitiveValue({})),
-          secret: S.String.pipe(T.SensitiveValue({})),
-          sessionToken: S.String.pipe(T.SensitiveValue({})),
+          accessKeyId: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
+          secret: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
+          sessionToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateEphemeralResponse" });

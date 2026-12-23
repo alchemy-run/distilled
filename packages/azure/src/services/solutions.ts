@@ -1149,7 +1149,7 @@ export interface ListApplicationTokensRequest {
 /** The managed identity token for the managed app resource. */
 export interface ManagedIdentityToken {
   /** The requested access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The number of seconds the access token will be valid. */
   expiresIn?: string | undefined;
   /** The timespan when the access token expires. This is represented as the number of seconds from epoch. */

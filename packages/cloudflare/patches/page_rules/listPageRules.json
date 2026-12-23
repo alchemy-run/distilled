@@ -2,16 +2,6 @@
   "description": "Align page_rules#List with distilled cloudflare/page-rules listPageRules",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.page_rules#ListPageRules/input/target",
-      "value": "com.cloudflare.page_rules#ListPageRulesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.page_rules#ListPageRules/output/target",
-      "value": "com.cloudflare.page_rules#ListPageRulesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.page_rules#ListPageRules/errors",
       "value": [

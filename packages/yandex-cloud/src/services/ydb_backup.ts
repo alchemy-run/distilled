@@ -67,7 +67,13 @@ export interface GetBackupRequest {
   backupId: string;
 }
 /** id of backup */
-export type BackupStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "CANCELLED";
+export type BackupStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "CANCELLED"
+  | (string & {});
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
 export interface TimeOfDay {
   /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
@@ -91,7 +97,8 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export type DayOfWeekList = Array<DayOfWeek>;
 export interface DaysOfWeekBackupSchedule {
   days: DayOfWeekList;
@@ -115,7 +122,7 @@ export interface BackupSchedule {
   nextExecuteTime?: string | undefined;
 }
 export type StringList = Array<string>;
-export type BackupSettingsType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER";
+export type BackupSettingsType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER" | (string & {});
 export type BackupSettingsStorageClass =
   | "STORAGE_CLASS_UNSPECIFIED"
   | "STANDARD"
@@ -125,7 +132,8 @@ export type BackupSettingsStorageClass =
   | "INTELLIGENT_TIERING"
   | "GLACIER"
   | "DEEP_ARCHIVE"
-  | "OUTPOSTS";
+  | "OUTPOSTS"
+  | (string & {});
 export interface BackupSettings {
   /** name of backup settings */
   name: string;
@@ -142,7 +150,7 @@ export interface BackupSettings {
   type: BackupSettingsType;
   storageClass: BackupSettingsStorageClass;
 }
-export type BackupType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER";
+export type BackupType = "TYPE_UNSPECIFIED" | "SYSTEM" | "USER" | (string & {});
 export interface GetBackupResponse {
   id: string;
   /** human readable backup name. */
@@ -320,20 +328,20 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(1, __c0, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(2, __c0, 2)),
           response: S.optional(S.Unknown),
@@ -363,10 +371,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hours: S.Number,
-          minutes: S.Number,
-          seconds: S.Number,
-          nanos: S.Number,
+          hours: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 1:
@@ -380,7 +388,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          days: __S(34, __c2, 2),
+          days: __S(34, __c2, 2).pipe(S.withDecodingDefaultKey([])),
           executeTime: S.optional(__S(32, __c2, 0)),
         }),
       ).annotate({ identifier: "DaysOfWeekBackupSchedule" });
@@ -389,14 +397,14 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          daysOfWeek: __S(36, __c2, 4),
+          daysOfWeek: __S(36, __c2, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyBackupSchedule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
           startTime: S.optional(S.String),
-          recurrence: S.String,
+          recurrence: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RecurringBackupSchedule" });
     case 7:
@@ -411,31 +419,31 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           backupSchedule: S.optional(__S(39, __c2, 7)),
           backupTimeToLive: S.optional(S.String),
-          sourcePaths: __S(48, __c3, 0),
-          sourcePathsToExclude: __S(48, __c3, 0),
-          type: S.String,
-          storageClass: S.String,
+          sourcePaths: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey([])),
+          sourcePathsToExclude: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey([])),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          storageClass: S.String.pipe(S.withDecodingDefaultKey("STORAGE_CLASS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "BackupSettings" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          folderId: S.String,
-          databaseId: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          databaseId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           backupSettings: S.optional(__S(40, __c2, 8)),
-          type: S.String,
-          size: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetBackupResponse" });
   }
@@ -468,8 +476,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(65, __c4, 1),
-          nextPageToken: S.String,
+          backups: __S(65, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -494,8 +502,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paths: __S(48, __c3, 0),
-          nextPageToken: S.String,
+          paths: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPathsResponse" });
   }

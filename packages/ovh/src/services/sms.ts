@@ -353,7 +353,7 @@ export interface CreateSmsUserRequest {
   /** The sms login */
   login: string;
   /** The sms password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateSmsUserResponse {}
 /** The receivers list */
@@ -1431,7 +1431,7 @@ export interface SmsUser {
   ipRestrictions?: SmsUserIpRestrictionsList | undefined;
   /** The sms user login */
   login?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   quotaInformations?: SmsQuota | undefined;
   /** URL called when a STOP is received after a receiver replied stop to a SMS */
   stopCallBack?: string | null | undefined;
@@ -2136,7 +2136,7 @@ export interface PutSmsUserRequest {
   /** URL called when state of a sent SMS changes */
   callBack?: string | null | undefined;
   ipRestrictions?: PutSmsUserRequestIpRestrictionsList | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   quotaInformations?: SmsQuota | undefined;
   /** URL called when a STOP is received after a receiver replied stop to a SMS */
   stopCallBack?: string | null | undefined;
@@ -4639,7 +4639,7 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(497, __c124, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(497, __c124, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/sms/virtualNumbers", code: 200 })),
       ).annotate({ identifier: "ListSmsVirtualNumbersRequest" });
   }
@@ -6517,7 +6517,7 @@ function __c123(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(497, __c124, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(497, __c124, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/sms", code: 200 })),
       ).annotate({ identifier: "ListSmsRequest" });
   }

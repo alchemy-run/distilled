@@ -2,18 +2,8 @@
   "description": "Align firewall#AccessRulesCreateForZone with distilled cloudflare/firewall createAccessRuleForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForZone/input/target",
-      "value": "com.cloudflare.firewall#CreateAccessRuleForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForZone/output/target",
-      "value": "com.cloudflare.firewall#CreateAccessRuleForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.firewall#CreateAccessRuleForZone/errors",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneCreateAnIpAccessRule/errors",
       "value": [
         {
           "target": "com.cloudflare.firewall#DuplicateAccessRule"

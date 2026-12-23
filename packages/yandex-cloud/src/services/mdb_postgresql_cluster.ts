@@ -34,12 +34,14 @@ export type PostgresqlHostConfig11ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig11ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig11LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -52,42 +54,50 @@ export type PostgresqlHostConfig11LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig11LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig11LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig11TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig11ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig11XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig11XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig11BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig11 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -107,7 +117,7 @@ export interface PostgresqlHostConfig11 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig11ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig11ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -115,13 +125,13 @@ export interface PostgresqlHostConfig11 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig11ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig11ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig11LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig11LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig11LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig11LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig11LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig11LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -133,11 +143,11 @@ export interface PostgresqlHostConfig11 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig11LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig11LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig11LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig11LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -145,10 +155,7 @@ export interface PostgresqlHostConfig11 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig11TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig11TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -156,11 +163,11 @@ export interface PostgresqlHostConfig11 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig11ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig11ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig11XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig11XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig11XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig11XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -172,7 +179,7 @@ export interface PostgresqlHostConfig11 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig11BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig11BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -232,12 +239,14 @@ export type PostgresqlHostConfig12ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig12ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig12LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -250,42 +259,50 @@ export type PostgresqlHostConfig12LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig12LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig12LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig12TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig12ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig12XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig12XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig12BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig12 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -305,7 +322,7 @@ export interface PostgresqlHostConfig12 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig12ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig12ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -313,13 +330,13 @@ export interface PostgresqlHostConfig12 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig12ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig12ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig12LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig12LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig12LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig12LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig12LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig12LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -331,11 +348,11 @@ export interface PostgresqlHostConfig12 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig12LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig12LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig12LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig12LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -343,10 +360,7 @@ export interface PostgresqlHostConfig12 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig12TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig12TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -354,11 +368,11 @@ export interface PostgresqlHostConfig12 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig12ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig12ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig12XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig12XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig12XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig12XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -370,7 +384,7 @@ export interface PostgresqlHostConfig12 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig12BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig12BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -430,12 +444,14 @@ export type PostgresqlHostConfig13ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig13ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig13LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -448,42 +464,50 @@ export type PostgresqlHostConfig13LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig13LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig13LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig13TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig13ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig13XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig13XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig13BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig13 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -503,7 +527,7 @@ export interface PostgresqlHostConfig13 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig13ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig13ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -511,13 +535,13 @@ export interface PostgresqlHostConfig13 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig13ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig13ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig13LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig13LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig13LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig13LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig13LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig13LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -529,11 +553,11 @@ export interface PostgresqlHostConfig13 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig13LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig13LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig13LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig13LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -541,10 +565,7 @@ export interface PostgresqlHostConfig13 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig13TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig13TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -552,11 +573,11 @@ export interface PostgresqlHostConfig13 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig13ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig13ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig13XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig13XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig13XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig13XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -568,7 +589,7 @@ export interface PostgresqlHostConfig13 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig13BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig13BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -628,12 +649,14 @@ export type PostgresqlHostConfig13_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig13_1CForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig13_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -646,42 +669,50 @@ export type PostgresqlHostConfig13_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig13_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig13_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig13_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig13_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig13_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig13_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig13_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig13_1C {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -701,7 +732,7 @@ export interface PostgresqlHostConfig13_1C {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig13_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig13_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -709,13 +740,13 @@ export interface PostgresqlHostConfig13_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig13_1CForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig13_1CForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig13_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig13_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig13_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig13_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig13_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig13_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -727,11 +758,11 @@ export interface PostgresqlHostConfig13_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig13_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig13_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig13_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig13_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -739,10 +770,7 @@ export interface PostgresqlHostConfig13_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig13_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig13_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -750,11 +778,11 @@ export interface PostgresqlHostConfig13_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig13_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig13_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig13_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig13_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig13_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig13_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -766,7 +794,7 @@ export interface PostgresqlHostConfig13_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig13_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig13_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -826,12 +854,14 @@ export type PostgresqlHostConfig14ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig14ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig14LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -844,42 +874,50 @@ export type PostgresqlHostConfig14LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig14LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig14LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig14TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig14ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig14XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig14XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig14BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig14 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -899,7 +937,7 @@ export interface PostgresqlHostConfig14 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig14ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig14ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -907,13 +945,13 @@ export interface PostgresqlHostConfig14 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig14ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig14ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig14LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig14LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig14LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig14LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig14LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig14LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -925,11 +963,11 @@ export interface PostgresqlHostConfig14 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig14LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig14LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig14LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig14LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -937,10 +975,7 @@ export interface PostgresqlHostConfig14 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig14TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig14TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -948,11 +983,11 @@ export interface PostgresqlHostConfig14 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig14ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig14ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig14XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig14XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig14XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig14XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -964,7 +999,7 @@ export interface PostgresqlHostConfig14 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig14BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig14BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -1024,12 +1059,14 @@ export type PostgresqlHostConfig14_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig14_1CForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig14_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -1042,42 +1079,50 @@ export type PostgresqlHostConfig14_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig14_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig14_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig14_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig14_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig14_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig14_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig14_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig14_1C {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -1097,7 +1142,7 @@ export interface PostgresqlHostConfig14_1C {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig14_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig14_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -1105,13 +1150,13 @@ export interface PostgresqlHostConfig14_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig14_1CForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig14_1CForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig14_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig14_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig14_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig14_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig14_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig14_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -1123,11 +1168,11 @@ export interface PostgresqlHostConfig14_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig14_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig14_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig14_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig14_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -1135,10 +1180,7 @@ export interface PostgresqlHostConfig14_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig14_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig14_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -1146,11 +1188,11 @@ export interface PostgresqlHostConfig14_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig14_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig14_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig14_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig14_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig14_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig14_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -1162,7 +1204,7 @@ export interface PostgresqlHostConfig14_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig14_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig14_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -1222,12 +1264,14 @@ export type PostgresqlHostConfig15ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig15ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig15LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -1240,42 +1284,50 @@ export type PostgresqlHostConfig15LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig15LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig15LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig15TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig15ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig15XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig15XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig15BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig15 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -1295,7 +1347,7 @@ export interface PostgresqlHostConfig15 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig15ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig15ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -1303,13 +1355,13 @@ export interface PostgresqlHostConfig15 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig15ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig15ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig15LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig15LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig15LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig15LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig15LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig15LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -1321,11 +1373,11 @@ export interface PostgresqlHostConfig15 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig15LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig15LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig15LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig15LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -1333,10 +1385,7 @@ export interface PostgresqlHostConfig15 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig15TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig15TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -1344,11 +1393,11 @@ export interface PostgresqlHostConfig15 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig15ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig15ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig15XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig15XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig15XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig15XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -1360,7 +1409,7 @@ export interface PostgresqlHostConfig15 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig15BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig15BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -1420,12 +1469,14 @@ export type PostgresqlHostConfig15_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig15_1CForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig15_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -1438,42 +1489,50 @@ export type PostgresqlHostConfig15_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig15_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig15_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig15_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig15_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig15_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig15_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig15_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig15_1C {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -1493,7 +1552,7 @@ export interface PostgresqlHostConfig15_1C {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig15_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig15_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -1501,13 +1560,13 @@ export interface PostgresqlHostConfig15_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlHostConfig15_1CForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlHostConfig15_1CForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig15_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig15_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig15_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig15_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig15_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig15_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -1519,11 +1578,11 @@ export interface PostgresqlHostConfig15_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig15_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig15_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig15_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig15_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -1531,10 +1590,7 @@ export interface PostgresqlHostConfig15_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig15_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig15_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -1542,11 +1598,11 @@ export interface PostgresqlHostConfig15_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig15_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig15_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig15_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig15_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig15_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig15_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -1558,7 +1614,7 @@ export interface PostgresqlHostConfig15_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig15_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig15_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -1618,12 +1674,14 @@ export type PostgresqlHostConfig16ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig16DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig16LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -1637,42 +1695,50 @@ export type PostgresqlHostConfig16LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig16LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig16LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig16TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig16ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig16XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig16XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig16BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig16 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -1692,7 +1758,7 @@ export interface PostgresqlHostConfig16 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig16ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig16ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -1700,13 +1766,13 @@ export interface PostgresqlHostConfig16 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner to use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig16DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig16DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig16LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig16LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig16LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig16LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig16LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig16LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -1718,11 +1784,11 @@ export interface PostgresqlHostConfig16 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig16LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig16LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig16LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig16LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -1730,10 +1796,7 @@ export interface PostgresqlHostConfig16 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig16TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig16TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -1741,11 +1804,11 @@ export interface PostgresqlHostConfig16 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig16ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig16ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig16XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig16XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig16XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig16XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -1757,7 +1820,7 @@ export interface PostgresqlHostConfig16 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig16BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig16BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -1817,12 +1880,14 @@ export type PostgresqlHostConfig16_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig16_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig16_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -1836,42 +1901,50 @@ export type PostgresqlHostConfig16_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig16_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig16_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig16_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig16_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig16_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig16_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig16_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlHostConfig16_1C {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -1891,7 +1964,7 @@ export interface PostgresqlHostConfig16_1C {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig16_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig16_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -1899,13 +1972,13 @@ export interface PostgresqlHostConfig16_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner to use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig16_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig16_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig16_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig16_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig16_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig16_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig16_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig16_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -1917,11 +1990,11 @@ export interface PostgresqlHostConfig16_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig16_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig16_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig16_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig16_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -1929,10 +2002,7 @@ export interface PostgresqlHostConfig16_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig16_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig16_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -1940,11 +2010,11 @@ export interface PostgresqlHostConfig16_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig16_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig16_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig16_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig16_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig16_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig16_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -1956,7 +2026,7 @@ export interface PostgresqlHostConfig16_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig16_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig16_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -2016,12 +2086,14 @@ export type PostgresqlHostConfig17ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig17DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig17LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -2035,42 +2107,50 @@ export type PostgresqlHostConfig17LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig17LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig17LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig17TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig17ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig17XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig17XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig17BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/17/runtime-config.html). */
 export interface PostgresqlHostConfig17 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -2088,7 +2168,7 @@ export interface PostgresqlHostConfig17 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig17ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig17ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -2096,13 +2176,13 @@ export interface PostgresqlHostConfig17 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig17DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig17DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig17LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig17LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig17LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig17LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig17LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig17LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -2114,11 +2194,11 @@ export interface PostgresqlHostConfig17 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig17LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig17LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig17LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig17LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -2126,10 +2206,7 @@ export interface PostgresqlHostConfig17 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig17TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig17TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -2137,11 +2214,11 @@ export interface PostgresqlHostConfig17 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig17ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig17ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig17XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig17XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig17XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig17XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -2153,7 +2230,7 @@ export interface PostgresqlHostConfig17 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig17BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig17BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -2213,12 +2290,14 @@ export type PostgresqlHostConfig17_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig17_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig17_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -2232,42 +2311,50 @@ export type PostgresqlHostConfig17_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig17_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig17_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig17_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig17_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig17_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig17_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig17_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/17/runtime-config.html). */
 export interface PostgresqlHostConfig17_1C {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -2285,7 +2372,7 @@ export interface PostgresqlHostConfig17_1C {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig17_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig17_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -2293,13 +2380,13 @@ export interface PostgresqlHostConfig17_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig17_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig17_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig17_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig17_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig17_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig17_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig17_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig17_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -2311,11 +2398,11 @@ export interface PostgresqlHostConfig17_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig17_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig17_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig17_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig17_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -2323,10 +2410,7 @@ export interface PostgresqlHostConfig17_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig17_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig17_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -2334,11 +2418,11 @@ export interface PostgresqlHostConfig17_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig17_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig17_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig17_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig17_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig17_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig17_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -2350,7 +2434,7 @@ export interface PostgresqlHostConfig17_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig17_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig17_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -2410,12 +2494,14 @@ export type PostgresqlHostConfig18ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig18DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig18LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -2429,42 +2515,50 @@ export type PostgresqlHostConfig18LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig18LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig18LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig18TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig18ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig18XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig18XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig18BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/18/runtime-config.html). */
 export interface PostgresqlHostConfig18 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -2482,7 +2576,7 @@ export interface PostgresqlHostConfig18 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig18ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig18ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -2490,13 +2584,13 @@ export interface PostgresqlHostConfig18 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig18DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig18DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig18LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig18LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig18LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig18LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig18LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig18LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -2508,11 +2602,11 @@ export interface PostgresqlHostConfig18 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig18LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig18LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig18LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig18LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -2520,10 +2614,7 @@ export interface PostgresqlHostConfig18 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig18TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig18TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -2531,11 +2622,11 @@ export interface PostgresqlHostConfig18 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig18ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig18ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig18XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig18XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig18XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig18XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -2547,7 +2638,7 @@ export interface PostgresqlHostConfig18 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig18BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig18BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -2607,12 +2698,14 @@ export type PostgresqlHostConfig18_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig18_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig18_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -2626,42 +2719,50 @@ export type PostgresqlHostConfig18_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig18_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig18_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig18_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig18_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig18_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig18_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig18_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/18/runtime-config.html). */
 export interface PostgresqlHostConfig18_1C {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -2679,7 +2780,7 @@ export interface PostgresqlHostConfig18_1C {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig18_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig18_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -2687,13 +2788,13 @@ export interface PostgresqlHostConfig18_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig18_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig18_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig18_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig18_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig18_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig18_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig18_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig18_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -2705,11 +2806,11 @@ export interface PostgresqlHostConfig18_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig18_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig18_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig18_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig18_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -2717,10 +2818,7 @@ export interface PostgresqlHostConfig18_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig18_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig18_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -2728,11 +2826,11 @@ export interface PostgresqlHostConfig18_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig18_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig18_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig18_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig18_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig18_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig18_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -2744,7 +2842,7 @@ export interface PostgresqlHostConfig18_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig18_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig18_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -2804,12 +2902,14 @@ export type PostgresqlHostConfig19ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig19DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig19LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -2823,42 +2923,50 @@ export type PostgresqlHostConfig19LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig19LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig19LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig19TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig19ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig19XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig19XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig19BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/19/runtime-config.html). */
 export interface PostgresqlHostConfig19 {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -2876,7 +2984,7 @@ export interface PostgresqlHostConfig19 {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig19ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig19ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -2884,13 +2992,13 @@ export interface PostgresqlHostConfig19 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig19DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig19DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig19LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig19LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig19LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig19LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig19LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig19LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -2902,11 +3010,11 @@ export interface PostgresqlHostConfig19 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig19LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig19LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig19LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig19LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -2914,10 +3022,7 @@ export interface PostgresqlHostConfig19 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig19TransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig19TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -2925,11 +3030,11 @@ export interface PostgresqlHostConfig19 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig19ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig19ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig19XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig19XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig19XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig19XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -2941,7 +3046,7 @@ export interface PostgresqlHostConfig19 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig19BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig19BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Enables backward compatibility mode for privilege checks on large objects. Skips privilege checks when reading or modifying large objects, for compatibility with PostgreSQL releases prior to 9.0. */
@@ -2997,12 +3102,14 @@ export type PostgresqlHostConfig19_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlHostConfig19_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlHostConfig19_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -3016,42 +3123,50 @@ export type PostgresqlHostConfig19_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlHostConfig19_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlHostConfig19_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlHostConfig19_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlHostConfig19_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlHostConfig19_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlHostConfig19_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlHostConfig19_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/19/runtime-config.html). */
 export interface PostgresqlHostConfig19_1C {
   /** Sets the minimum delay for applying changes during recovery. In milliseconds. */
@@ -3069,7 +3184,7 @@ export interface PostgresqlHostConfig19_1C {
   /** Sets the maximum delay before canceling queries when a hot standby server is processing streamed WAL data. In milliseconds. */
   maxStandbyStreamingDelay?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlHostConfig19_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlHostConfig19_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -3077,13 +3192,13 @@ export interface PostgresqlHostConfig19_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlHostConfig19_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlHostConfig19_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlHostConfig19_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlHostConfig19_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlHostConfig19_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlHostConfig19_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlHostConfig19_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlHostConfig19_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -3095,11 +3210,11 @@ export interface PostgresqlHostConfig19_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlHostConfig19_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlHostConfig19_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlHostConfig19_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlHostConfig19_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -3107,10 +3222,7 @@ export interface PostgresqlHostConfig19_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlHostConfig19_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlHostConfig19_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -3118,11 +3230,11 @@ export interface PostgresqlHostConfig19_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlHostConfig19_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlHostConfig19_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlHostConfig19_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlHostConfig19_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlHostConfig19_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlHostConfig19_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -3134,7 +3246,7 @@ export interface PostgresqlHostConfig19_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlHostConfig19_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlHostConfig19_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Enables backward compatibility mode for privilege checks on large objects. Skips privilege checks when reading or modifying large objects, for compatibility with PostgreSQL releases prior to 9.0. */
@@ -3298,28 +3410,36 @@ export interface BackupClusterResponse {
   response?: unknown | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export type PostgresqlConfig11WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig11SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig11ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig11ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig11LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -3332,42 +3452,50 @@ export type PostgresqlConfig11LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig11LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig11LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig11TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig11ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig11XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig11XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig11BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig11SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -3377,20 +3505,22 @@ export type PostgresqlConfig11SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PG_CRON"
   | "SHARED_PRELOAD_LIBRARIES_PGLOGICAL"
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
-  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT";
-export type PostgresqlConfig11SharedPreloadLibrariesList = Array<
-  PostgresqlConfig11SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
+  | (string & {});
+export type PostgresqlConfig11SharedPreloadLibrariesList =
+  Array<PostgresqlConfig11SharedPreloadLibraries>;
 export type PostgresqlConfig11PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig11PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig11 {
   /** Sets the maximum number of concurrent connections. */
@@ -3432,9 +3562,9 @@ export interface PostgresqlConfig11 {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig11WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig11WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig11SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig11SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -3450,7 +3580,7 @@ export interface PostgresqlConfig11 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig11ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig11ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -3458,13 +3588,13 @@ export interface PostgresqlConfig11 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig11ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig11ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig11LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig11LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig11LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig11LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig11LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig11LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -3476,11 +3606,11 @@ export interface PostgresqlConfig11 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig11LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig11LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig11LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig11LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -3488,7 +3618,7 @@ export interface PostgresqlConfig11 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig11TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig11TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -3496,11 +3626,11 @@ export interface PostgresqlConfig11 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig11ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig11ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig11XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig11XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig11XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig11XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -3512,7 +3642,7 @@ export interface PostgresqlConfig11 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig11BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig11BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -3628,9 +3758,9 @@ export interface PostgresqlConfig11 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig11PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig11PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig11LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig11LogLevel | undefined;
   /** Controls whether pg_qualstats collects execution statistics for query predicates, including filters and join conditions. */
   pgQualstatsEnabled?: boolean | undefined;
   /** Controls whether pg_qualstats keeps separate statistics for predicates containing different constant values */
@@ -3672,29 +3802,33 @@ export interface PostgresqlConfig11 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig11PasswordEncryption> | undefined;
 }
 export type PostgresqlConfig12WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig12SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig12ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig12ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig12LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -3707,47 +3841,56 @@ export type PostgresqlConfig12LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig12LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig12LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig12TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig12ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig12XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig12XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig12BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig12PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig12SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -3757,20 +3900,22 @@ export type PostgresqlConfig12SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PG_CRON"
   | "SHARED_PRELOAD_LIBRARIES_PGLOGICAL"
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
-  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT";
-export type PostgresqlConfig12SharedPreloadLibrariesList = Array<
-  PostgresqlConfig12SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
+  | (string & {});
+export type PostgresqlConfig12SharedPreloadLibrariesList =
+  Array<PostgresqlConfig12SharedPreloadLibraries>;
 export type PostgresqlConfig12PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig12PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig12 {
   /** Sets the maximum number of concurrent connections. */
@@ -3812,9 +3957,9 @@ export interface PostgresqlConfig12 {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig12WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig12WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig12SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig12SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -3830,7 +3975,7 @@ export interface PostgresqlConfig12 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig12ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig12ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -3838,13 +3983,13 @@ export interface PostgresqlConfig12 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig12ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig12ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig12LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig12LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig12LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig12LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig12LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig12LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -3856,11 +4001,11 @@ export interface PostgresqlConfig12 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig12LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig12LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig12LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig12LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -3868,7 +4013,7 @@ export interface PostgresqlConfig12 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig12TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig12TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -3876,11 +4021,11 @@ export interface PostgresqlConfig12 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig12ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig12ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig12XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig12XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig12XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig12XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -3892,7 +4037,7 @@ export interface PostgresqlConfig12 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig12BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig12BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -3984,7 +4129,7 @@ export interface PostgresqlConfig12 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig12PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig12PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -4012,9 +4157,9 @@ export interface PostgresqlConfig12 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig12PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig12PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig12LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig12LogLevel | undefined;
   /** Controls whether pg_qualstats collects execution statistics for query predicates, including filters and join conditions. */
   pgQualstatsEnabled?: boolean | undefined;
   /** Controls whether pg_qualstats keeps separate statistics for predicates containing different constant values */
@@ -4056,29 +4201,33 @@ export interface PostgresqlConfig12 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig12PasswordEncryption> | undefined;
 }
 export type PostgresqlConfig13WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig13SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig13ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig13ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig13LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -4091,47 +4240,56 @@ export type PostgresqlConfig13LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig13LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig13LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig13TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig13ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig13XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig13XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig13BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig13PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig13SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -4141,20 +4299,22 @@ export type PostgresqlConfig13SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PG_CRON"
   | "SHARED_PRELOAD_LIBRARIES_PGLOGICAL"
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
-  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT";
-export type PostgresqlConfig13SharedPreloadLibrariesList = Array<
-  PostgresqlConfig13SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
+  | (string & {});
+export type PostgresqlConfig13SharedPreloadLibrariesList =
+  Array<PostgresqlConfig13SharedPreloadLibraries>;
 export type PostgresqlConfig13PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig13PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig13 {
   /** Sets the maximum number of concurrent connections. */
@@ -4196,9 +4356,9 @@ export interface PostgresqlConfig13 {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig13WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig13WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig13SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig13SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -4214,7 +4374,7 @@ export interface PostgresqlConfig13 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig13ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig13ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -4222,13 +4382,13 @@ export interface PostgresqlConfig13 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig13ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig13ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig13LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig13LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig13LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig13LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig13LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig13LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -4240,11 +4400,11 @@ export interface PostgresqlConfig13 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig13LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig13LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig13LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig13LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -4252,7 +4412,7 @@ export interface PostgresqlConfig13 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig13TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig13TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -4260,11 +4420,11 @@ export interface PostgresqlConfig13 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig13ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig13ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig13XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig13XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig13XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig13XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -4276,7 +4436,7 @@ export interface PostgresqlConfig13 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig13BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig13BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -4368,7 +4528,7 @@ export interface PostgresqlConfig13 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig13PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig13PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -4396,9 +4556,9 @@ export interface PostgresqlConfig13 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig13PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig13PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig13LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig13LogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -4464,29 +4624,33 @@ export interface PostgresqlConfig13 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig13PasswordEncryption> | undefined;
 }
 export type PostgresqlConfig13_1CWalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig13_1CSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig13_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig13_1CForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig13_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -4499,47 +4663,56 @@ export type PostgresqlConfig13_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig13_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig13_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig13_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig13_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig13_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig13_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig13_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig13_1CPlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig13_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -4549,20 +4722,22 @@ export type PostgresqlConfig13_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PG_CRON"
   | "SHARED_PRELOAD_LIBRARIES_PGLOGICAL"
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
-  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT";
-export type PostgresqlConfig13_1CSharedPreloadLibrariesList = Array<
-  PostgresqlConfig13_1CSharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
+  | (string & {});
+export type PostgresqlConfig13_1CSharedPreloadLibrariesList =
+  Array<PostgresqlConfig13_1CSharedPreloadLibraries>;
 export type PostgresqlConfig13_1CPgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig13_1CPasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig13_1C {
   /** Sets the maximum number of concurrent connections. */
@@ -4604,9 +4779,9 @@ export interface PostgresqlConfig13_1C {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig13_1CWalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig13_1CWalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig13_1CSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig13_1CSynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -4622,7 +4797,7 @@ export interface PostgresqlConfig13_1C {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig13_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig13_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -4630,13 +4805,13 @@ export interface PostgresqlConfig13_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig13_1CForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig13_1CForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig13_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig13_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig13_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig13_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig13_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig13_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -4648,11 +4823,11 @@ export interface PostgresqlConfig13_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig13_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig13_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig13_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig13_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -4660,10 +4835,7 @@ export interface PostgresqlConfig13_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlConfig13_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig13_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -4671,11 +4843,11 @@ export interface PostgresqlConfig13_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig13_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig13_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig13_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig13_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig13_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig13_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -4687,7 +4859,7 @@ export interface PostgresqlConfig13_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig13_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig13_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -4781,7 +4953,7 @@ export interface PostgresqlConfig13_1C {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig13_1CPlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig13_1CPlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -4809,9 +4981,9 @@ export interface PostgresqlConfig13_1C {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig13_1CPgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig13_1CPgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig13_1CLogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig13_1CLogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -4877,29 +5049,33 @@ export interface PostgresqlConfig13_1C {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig13_1CPasswordEncryption> | undefined;
 }
 export type PostgresqlConfig14WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig14SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig14ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig14ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig14LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -4912,47 +5088,56 @@ export type PostgresqlConfig14LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig14LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig14LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig14TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig14ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig14XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig14XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig14BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig14PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig14SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -4963,26 +5148,29 @@ export type PostgresqlConfig14SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGLOGICAL"
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig14SharedPreloadLibrariesList = Array<
-  PostgresqlConfig14SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig14SharedPreloadLibrariesList =
+  Array<PostgresqlConfig14SharedPreloadLibraries>;
 export type PostgresqlConfig14PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig14PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig14AutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig14 {
   /** Sets the maximum number of concurrent connections. */
@@ -5024,9 +5212,9 @@ export interface PostgresqlConfig14 {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig14WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig14WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig14SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig14SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -5042,7 +5230,7 @@ export interface PostgresqlConfig14 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig14ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig14ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -5050,13 +5238,13 @@ export interface PostgresqlConfig14 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig14ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig14ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig14LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig14LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig14LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig14LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig14LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig14LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -5068,11 +5256,11 @@ export interface PostgresqlConfig14 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig14LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig14LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig14LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig14LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -5080,7 +5268,7 @@ export interface PostgresqlConfig14 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig14TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig14TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -5088,11 +5276,11 @@ export interface PostgresqlConfig14 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig14ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig14ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig14XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig14XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig14XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig14XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -5104,7 +5292,7 @@ export interface PostgresqlConfig14 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig14BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig14BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -5192,7 +5380,7 @@ export interface PostgresqlConfig14 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig14PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig14PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -5220,9 +5408,9 @@ export interface PostgresqlConfig14 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig14PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig14PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig14LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig14LogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -5302,9 +5490,9 @@ export interface PostgresqlConfig14 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig14PasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig14AutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig14AutoExplainLogFormat | undefined;
   /** Sets the maximum allowed idle time between queries, when not in a transaction. In milliseconds. */
   idleSessionTimeout?: string | undefined;
   /** Sets the interval below which checkpoints triggered by filling WAL segment files cause a warning to be written to the server log. A value of 0 disables the warning. In milliseconds. */
@@ -5317,24 +5505,28 @@ export interface PostgresqlConfig14 {
 export type PostgresqlConfig14_1CWalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig14_1CSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig14_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig14_1CForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig14_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -5347,47 +5539,56 @@ export type PostgresqlConfig14_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig14_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig14_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig14_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig14_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig14_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig14_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig14_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig14_1CPlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig14_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -5398,26 +5599,29 @@ export type PostgresqlConfig14_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGLOGICAL"
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig14_1CSharedPreloadLibrariesList = Array<
-  PostgresqlConfig14_1CSharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig14_1CSharedPreloadLibrariesList =
+  Array<PostgresqlConfig14_1CSharedPreloadLibraries>;
 export type PostgresqlConfig14_1CPgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig14_1CPasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig14_1CAutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig14_1C {
   /** Sets the maximum number of concurrent connections. */
@@ -5459,9 +5663,9 @@ export interface PostgresqlConfig14_1C {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig14_1CWalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig14_1CWalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig14_1CSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig14_1CSynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -5477,7 +5681,7 @@ export interface PostgresqlConfig14_1C {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig14_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig14_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -5485,13 +5689,13 @@ export interface PostgresqlConfig14_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig14_1CForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig14_1CForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig14_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig14_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig14_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig14_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig14_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig14_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -5503,11 +5707,11 @@ export interface PostgresqlConfig14_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig14_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig14_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig14_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig14_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -5515,10 +5719,7 @@ export interface PostgresqlConfig14_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlConfig14_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig14_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -5526,11 +5727,11 @@ export interface PostgresqlConfig14_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig14_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig14_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig14_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig14_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig14_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig14_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -5542,7 +5743,7 @@ export interface PostgresqlConfig14_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig14_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig14_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -5632,7 +5833,7 @@ export interface PostgresqlConfig14_1C {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig14_1CPlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig14_1CPlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -5660,9 +5861,9 @@ export interface PostgresqlConfig14_1C {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig14_1CPgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig14_1CPgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig14_1CLogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig14_1CLogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -5742,9 +5943,9 @@ export interface PostgresqlConfig14_1C {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig14_1CPasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig14_1CAutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig14_1CAutoExplainLogFormat | undefined;
   /** Sets the maximum allowed idle time between queries, when not in a transaction. In milliseconds. */
   idleSessionTimeout?: string | undefined;
   /** Sets the interval below which checkpoints triggered by filling WAL segment files cause a warning to be written to the server log. A value of 0 disables the warning. In milliseconds. */
@@ -5757,24 +5958,28 @@ export interface PostgresqlConfig14_1C {
 export type PostgresqlConfig15WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig15SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig15ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig15ForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig15LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -5787,47 +5992,56 @@ export type PostgresqlConfig15LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig15LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig15LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig15TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig15ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig15XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig15XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig15BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig15PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig15SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -5839,26 +6053,29 @@ export type PostgresqlConfig15SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig15SharedPreloadLibrariesList = Array<
-  PostgresqlConfig15SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig15SharedPreloadLibrariesList =
+  Array<PostgresqlConfig15SharedPreloadLibraries>;
 export type PostgresqlConfig15PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig15PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig15AutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig15 {
   /** Sets the maximum number of concurrent connections. */
@@ -5900,9 +6117,9 @@ export interface PostgresqlConfig15 {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig15WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig15WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig15SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig15SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -5918,7 +6135,7 @@ export interface PostgresqlConfig15 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig15ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig15ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -5926,13 +6143,13 @@ export interface PostgresqlConfig15 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig15ForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig15ForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig15LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig15LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig15LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig15LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig15LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig15LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -5944,11 +6161,11 @@ export interface PostgresqlConfig15 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig15LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig15LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig15LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig15LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -5956,7 +6173,7 @@ export interface PostgresqlConfig15 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig15TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig15TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -5964,11 +6181,11 @@ export interface PostgresqlConfig15 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig15ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig15ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig15XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig15XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig15XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig15XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -5980,7 +6197,7 @@ export interface PostgresqlConfig15 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig15BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig15BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -6068,7 +6285,7 @@ export interface PostgresqlConfig15 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig15PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig15PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -6096,9 +6313,9 @@ export interface PostgresqlConfig15 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig15PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig15PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig15LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig15LogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -6180,9 +6397,9 @@ export interface PostgresqlConfig15 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig15PasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig15AutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig15AutoExplainLogFormat | undefined;
   /** Sets the maximum allowed idle time between queries, when not in a transaction. In milliseconds. */
   idleSessionTimeout?: string | undefined;
   /** Sets the interval below which checkpoints triggered by filling WAL segment files cause a warning to be written to the server log. A value of 0 disables the warning. In milliseconds. */
@@ -6197,24 +6414,28 @@ export interface PostgresqlConfig15 {
 export type PostgresqlConfig15_1CWalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig15_1CSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig15_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig15_1CForceParallelMode =
   | "FORCE_PARALLEL_MODE_UNSPECIFIED"
   | "FORCE_PARALLEL_MODE_ON"
   | "FORCE_PARALLEL_MODE_OFF"
-  | "FORCE_PARALLEL_MODE_REGRESS";
+  | "FORCE_PARALLEL_MODE_REGRESS"
+  | (string & {});
 export type PostgresqlConfig15_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -6227,47 +6448,56 @@ export type PostgresqlConfig15_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig15_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig15_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig15_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig15_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig15_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig15_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig15_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig15_1CPlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig15_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -6279,26 +6509,29 @@ export type PostgresqlConfig15_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PG_PREWARM"
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig15_1CSharedPreloadLibrariesList = Array<
-  PostgresqlConfig15_1CSharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig15_1CSharedPreloadLibrariesList =
+  Array<PostgresqlConfig15_1CSharedPreloadLibraries>;
 export type PostgresqlConfig15_1CPgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig15_1CPasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig15_1CAutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig15_1C {
   /** Sets the maximum number of concurrent connections. */
@@ -6340,9 +6573,9 @@ export interface PostgresqlConfig15_1C {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig15_1CWalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig15_1CWalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig15_1CSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig15_1CSynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -6358,7 +6591,7 @@ export interface PostgresqlConfig15_1C {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig15_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig15_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -6366,13 +6599,13 @@ export interface PostgresqlConfig15_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces use of parallel query facilities. If possible, run query using a parallel worker and with parallel restrictions. */
-  forceParallelMode?: PostgresqlConfig15_1CForceParallelMode | (string & {}) | undefined;
+  forceParallelMode?: PostgresqlConfig15_1CForceParallelMode | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig15_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig15_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig15_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig15_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig15_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig15_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -6384,11 +6617,11 @@ export interface PostgresqlConfig15_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig15_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig15_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig15_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig15_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -6396,10 +6629,7 @@ export interface PostgresqlConfig15_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlConfig15_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig15_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -6407,11 +6637,11 @@ export interface PostgresqlConfig15_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig15_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig15_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig15_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig15_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig15_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig15_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -6423,7 +6653,7 @@ export interface PostgresqlConfig15_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig15_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig15_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -6513,7 +6743,7 @@ export interface PostgresqlConfig15_1C {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig15_1CPlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig15_1CPlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -6541,9 +6771,9 @@ export interface PostgresqlConfig15_1C {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig15_1CPgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig15_1CPgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig15_1CLogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig15_1CLogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -6627,9 +6857,9 @@ export interface PostgresqlConfig15_1C {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig15_1CPasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig15_1CAutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig15_1CAutoExplainLogFormat | undefined;
   /** Sets the maximum allowed idle time between queries, when not in a transaction. In milliseconds. */
   idleSessionTimeout?: string | undefined;
   /** Sets the interval below which checkpoints triggered by filling WAL segment files cause a warning to be written to the server log. A value of 0 disables the warning. In milliseconds. */
@@ -6644,24 +6874,28 @@ export interface PostgresqlConfig15_1C {
 export type PostgresqlConfig16WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig16SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig16ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig16DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig16LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -6675,47 +6909,56 @@ export type PostgresqlConfig16LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig16LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig16LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig16TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig16ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig16XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig16XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig16BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig16PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig16SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -6728,26 +6971,29 @@ export type PostgresqlConfig16SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig16SharedPreloadLibrariesList = Array<
-  PostgresqlConfig16SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig16SharedPreloadLibrariesList =
+  Array<PostgresqlConfig16SharedPreloadLibraries>;
 export type PostgresqlConfig16PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig16PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig16AutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig16 {
   /** Sets the maximum number of concurrent connections. */
@@ -6789,9 +7035,9 @@ export interface PostgresqlConfig16 {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig16WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig16WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig16SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig16SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -6807,7 +7053,7 @@ export interface PostgresqlConfig16 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig16ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig16ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -6815,13 +7061,13 @@ export interface PostgresqlConfig16 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner to use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig16DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig16DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig16LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig16LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig16LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig16LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig16LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig16LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -6833,11 +7079,11 @@ export interface PostgresqlConfig16 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig16LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig16LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig16LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig16LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -6845,7 +7091,7 @@ export interface PostgresqlConfig16 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig16TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig16TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -6853,11 +7099,11 @@ export interface PostgresqlConfig16 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig16ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig16ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig16XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig16XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig16XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig16XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -6869,7 +7115,7 @@ export interface PostgresqlConfig16 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig16BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig16BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -6957,7 +7203,7 @@ export interface PostgresqlConfig16 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig16PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig16PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -6985,9 +7231,9 @@ export interface PostgresqlConfig16 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig16PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig16PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig16LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig16LogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -7069,9 +7315,9 @@ export interface PostgresqlConfig16 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig16PasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig16AutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig16AutoExplainLogFormat | undefined;
   /** Sets the maximum allowed idle time between queries, when not in a transaction. In milliseconds. */
   idleSessionTimeout?: string | undefined;
   /** Sets the interval below which checkpoints triggered by filling WAL segment files cause a warning to be written to the server log. A value of 0 disables the warning. In milliseconds. */
@@ -7086,24 +7332,28 @@ export interface PostgresqlConfig16 {
 export type PostgresqlConfig16_1CWalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig16_1CSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig16_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig16_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig16_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -7117,47 +7367,56 @@ export type PostgresqlConfig16_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig16_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig16_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig16_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig16_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig16_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig16_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig16_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig16_1CPlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig16_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -7170,26 +7429,29 @@ export type PostgresqlConfig16_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig16_1CSharedPreloadLibrariesList = Array<
-  PostgresqlConfig16_1CSharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig16_1CSharedPreloadLibrariesList =
+  Array<PostgresqlConfig16_1CSharedPreloadLibraries>;
 export type PostgresqlConfig16_1CPgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig16_1CPasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig16_1CAutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/11/runtime-config.html). */
 export interface PostgresqlConfig16_1C {
   /** Sets the maximum number of concurrent connections. */
@@ -7231,9 +7493,9 @@ export interface PostgresqlConfig16_1C {
   /** Time before a snapshot is too old to read pages changed after the snapshot was taken. A value of -1 disables this feature. In milliseconds. */
   oldSnapshotThreshold?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig16_1CWalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig16_1CWalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig16_1CSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig16_1CSynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -7249,7 +7511,7 @@ export interface PostgresqlConfig16_1C {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig16_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig16_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -7257,13 +7519,13 @@ export interface PostgresqlConfig16_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner to use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig16_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig16_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig16_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig16_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig16_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig16_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig16_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig16_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -7275,11 +7537,11 @@ export interface PostgresqlConfig16_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig16_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig16_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig16_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig16_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -7287,10 +7549,7 @@ export interface PostgresqlConfig16_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlConfig16_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig16_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -7298,11 +7557,11 @@ export interface PostgresqlConfig16_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig16_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig16_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig16_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig16_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig16_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig16_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -7314,7 +7573,7 @@ export interface PostgresqlConfig16_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig16_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig16_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -7404,7 +7663,7 @@ export interface PostgresqlConfig16_1C {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig16_1CPlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig16_1CPlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -7432,9 +7691,9 @@ export interface PostgresqlConfig16_1C {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig16_1CPgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig16_1CPgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig16_1CLogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig16_1CLogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -7518,9 +7777,9 @@ export interface PostgresqlConfig16_1C {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig16_1CPasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig16_1CAutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig16_1CAutoExplainLogFormat | undefined;
   /** Sets the maximum allowed idle time between queries, when not in a transaction. In milliseconds. */
   idleSessionTimeout?: string | undefined;
   /** Sets the interval below which checkpoints triggered by filling WAL segment files cause a warning to be written to the server log. A value of 0 disables the warning. In milliseconds. */
@@ -7535,24 +7794,28 @@ export interface PostgresqlConfig16_1C {
 export type PostgresqlConfig17WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig17SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig17ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig17DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig17LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -7566,47 +7829,56 @@ export type PostgresqlConfig17LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig17LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig17LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig17TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig17ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig17XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig17XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig17BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig17PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig17SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -7619,26 +7891,29 @@ export type PostgresqlConfig17SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig17SharedPreloadLibrariesList = Array<
-  PostgresqlConfig17SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig17SharedPreloadLibrariesList =
+  Array<PostgresqlConfig17SharedPreloadLibraries>;
 export type PostgresqlConfig17PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig17PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig17AutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/17/runtime-config.html). */
 export interface PostgresqlConfig17 {
   /** Sets the maximum number of concurrent connections. */
@@ -7678,9 +7953,9 @@ export interface PostgresqlConfig17 {
   /** Specifies how much data a backend can write before forcing the operating system to issue the writes. In bytes. */
   backendFlushAfter?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig17WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig17WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig17SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig17SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -7696,7 +7971,7 @@ export interface PostgresqlConfig17 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig17ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig17ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -7704,13 +7979,13 @@ export interface PostgresqlConfig17 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig17DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig17DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig17LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig17LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig17LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig17LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig17LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig17LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -7722,11 +7997,11 @@ export interface PostgresqlConfig17 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig17LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig17LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig17LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig17LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -7734,7 +8009,7 @@ export interface PostgresqlConfig17 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig17TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig17TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -7742,11 +8017,11 @@ export interface PostgresqlConfig17 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig17ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig17ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig17XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig17XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig17XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig17XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -7758,7 +8033,7 @@ export interface PostgresqlConfig17 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig17BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig17BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -7846,7 +8121,7 @@ export interface PostgresqlConfig17 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig17PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig17PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -7874,9 +8149,9 @@ export interface PostgresqlConfig17 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig17PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig17PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig17LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig17LogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -7958,9 +8233,9 @@ export interface PostgresqlConfig17 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig17PasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig17AutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig17AutoExplainLogFormat | undefined;
   /** Collects transaction commit time. */
   trackCommitTimestamp?: boolean | undefined;
   /** Maximum number of logical replication worker processes. */
@@ -7983,24 +8258,28 @@ export interface PostgresqlConfig17 {
 export type PostgresqlConfig17_1CWalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig17_1CSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig17_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig17_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig17_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -8014,47 +8293,56 @@ export type PostgresqlConfig17_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig17_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig17_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig17_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig17_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig17_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig17_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig17_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig17_1CPlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig17_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -8067,26 +8355,29 @@ export type PostgresqlConfig17_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig17_1CSharedPreloadLibrariesList = Array<
-  PostgresqlConfig17_1CSharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig17_1CSharedPreloadLibrariesList =
+  Array<PostgresqlConfig17_1CSharedPreloadLibraries>;
 export type PostgresqlConfig17_1CPgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig17_1CPasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig17_1CAutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/17/runtime-config.html). */
 export interface PostgresqlConfig17_1C {
   /** Sets the maximum number of concurrent connections. */
@@ -8126,9 +8417,9 @@ export interface PostgresqlConfig17_1C {
   /** Specifies how much data a backend can write before forcing the operating system to issue the writes. In bytes. */
   backendFlushAfter?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig17_1CWalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig17_1CWalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig17_1CSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig17_1CSynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -8144,7 +8435,7 @@ export interface PostgresqlConfig17_1C {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig17_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig17_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -8152,13 +8443,13 @@ export interface PostgresqlConfig17_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig17_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig17_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig17_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig17_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig17_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig17_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig17_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig17_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -8170,11 +8461,11 @@ export interface PostgresqlConfig17_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig17_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig17_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig17_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig17_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -8182,10 +8473,7 @@ export interface PostgresqlConfig17_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlConfig17_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig17_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -8193,11 +8481,11 @@ export interface PostgresqlConfig17_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig17_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig17_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig17_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig17_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig17_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig17_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -8209,7 +8497,7 @@ export interface PostgresqlConfig17_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig17_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig17_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -8299,7 +8587,7 @@ export interface PostgresqlConfig17_1C {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig17_1CPlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig17_1CPlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -8327,9 +8615,9 @@ export interface PostgresqlConfig17_1C {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig17_1CPgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig17_1CPgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig17_1CLogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig17_1CLogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -8413,9 +8701,9 @@ export interface PostgresqlConfig17_1C {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig17_1CPasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig17_1CAutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig17_1CAutoExplainLogFormat | undefined;
   /** Collects transaction commit time. */
   trackCommitTimestamp?: boolean | undefined;
   /** Maximum number of logical replication worker processes. */
@@ -8438,24 +8726,28 @@ export interface PostgresqlConfig17_1C {
 export type PostgresqlConfig18WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig18SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig18ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig18DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig18LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -8469,47 +8761,56 @@ export type PostgresqlConfig18LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig18LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig18LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig18TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig18ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig18XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig18XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig18BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig18PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig18SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -8522,26 +8823,29 @@ export type PostgresqlConfig18SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig18SharedPreloadLibrariesList = Array<
-  PostgresqlConfig18SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig18SharedPreloadLibrariesList =
+  Array<PostgresqlConfig18SharedPreloadLibraries>;
 export type PostgresqlConfig18PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig18PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig18AutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/18/runtime-config.html). */
 export interface PostgresqlConfig18 {
   /** Sets the maximum number of concurrent connections. */
@@ -8581,9 +8885,9 @@ export interface PostgresqlConfig18 {
   /** Specifies how much data a backend can write before forcing the operating system to issue the writes. In bytes. */
   backendFlushAfter?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig18WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig18WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig18SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig18SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -8599,7 +8903,7 @@ export interface PostgresqlConfig18 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig18ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig18ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -8607,13 +8911,13 @@ export interface PostgresqlConfig18 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig18DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig18DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig18LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig18LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig18LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig18LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig18LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig18LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -8625,11 +8929,11 @@ export interface PostgresqlConfig18 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig18LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig18LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig18LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig18LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -8637,7 +8941,7 @@ export interface PostgresqlConfig18 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig18TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig18TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -8645,11 +8949,11 @@ export interface PostgresqlConfig18 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig18ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig18ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig18XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig18XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig18XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig18XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -8661,7 +8965,7 @@ export interface PostgresqlConfig18 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig18BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig18BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -8749,7 +9053,7 @@ export interface PostgresqlConfig18 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig18PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig18PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -8777,9 +9081,9 @@ export interface PostgresqlConfig18 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig18PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig18PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig18LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig18LogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -8861,9 +9165,9 @@ export interface PostgresqlConfig18 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig18PasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig18AutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig18AutoExplainLogFormat | undefined;
   /** Collects transaction commit time. */
   trackCommitTimestamp?: boolean | undefined;
   /** Maximum number of logical replication worker processes. */
@@ -8890,24 +9194,28 @@ export interface PostgresqlConfig18 {
 export type PostgresqlConfig18_1CWalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig18_1CSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig18_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig18_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig18_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -8921,47 +9229,56 @@ export type PostgresqlConfig18_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig18_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig18_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig18_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig18_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig18_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig18_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig18_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig18_1CPlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig18_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -8974,26 +9291,29 @@ export type PostgresqlConfig18_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig18_1CSharedPreloadLibrariesList = Array<
-  PostgresqlConfig18_1CSharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig18_1CSharedPreloadLibrariesList =
+  Array<PostgresqlConfig18_1CSharedPreloadLibraries>;
 export type PostgresqlConfig18_1CPgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig18_1CPasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig18_1CAutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/18/runtime-config.html). */
 export interface PostgresqlConfig18_1C {
   /** Sets the maximum number of concurrent connections. */
@@ -9033,9 +9353,9 @@ export interface PostgresqlConfig18_1C {
   /** Specifies how much data a backend can write before forcing the operating system to issue the writes. In bytes. */
   backendFlushAfter?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig18_1CWalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig18_1CWalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig18_1CSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig18_1CSynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -9051,7 +9371,7 @@ export interface PostgresqlConfig18_1C {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig18_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig18_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -9059,13 +9379,13 @@ export interface PostgresqlConfig18_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig18_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig18_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig18_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig18_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig18_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig18_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig18_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig18_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -9077,11 +9397,11 @@ export interface PostgresqlConfig18_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig18_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig18_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig18_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig18_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -9089,10 +9409,7 @@ export interface PostgresqlConfig18_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlConfig18_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig18_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -9100,11 +9417,11 @@ export interface PostgresqlConfig18_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig18_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig18_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig18_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig18_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig18_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig18_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -9116,7 +9433,7 @@ export interface PostgresqlConfig18_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig18_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig18_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Warn about backslash escapes in ordinary string literals. */
@@ -9206,7 +9523,7 @@ export interface PostgresqlConfig18_1C {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig18_1CPlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig18_1CPlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -9234,9 +9551,9 @@ export interface PostgresqlConfig18_1C {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig18_1CPgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig18_1CPgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig18_1CLogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig18_1CLogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -9320,9 +9637,9 @@ export interface PostgresqlConfig18_1C {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig18_1CPasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig18_1CAutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig18_1CAutoExplainLogFormat | undefined;
   /** Collects transaction commit time. */
   trackCommitTimestamp?: boolean | undefined;
   /** Maximum number of logical replication worker processes. */
@@ -9349,24 +9666,28 @@ export interface PostgresqlConfig18_1C {
 export type PostgresqlConfig19WalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig19SynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig19ConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig19DebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig19LogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -9380,47 +9701,56 @@ export type PostgresqlConfig19LogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig19LogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig19LogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig19TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig19ByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig19XmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig19XmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig19BackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig19PlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig19SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -9433,26 +9763,29 @@ export type PostgresqlConfig19SharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig19SharedPreloadLibrariesList = Array<
-  PostgresqlConfig19SharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig19SharedPreloadLibrariesList =
+  Array<PostgresqlConfig19SharedPreloadLibraries>;
 export type PostgresqlConfig19PgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig19PasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig19AutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/19/runtime-config.html). */
 export interface PostgresqlConfig19 {
   /** Sets the maximum number of concurrent connections. */
@@ -9492,9 +9825,9 @@ export interface PostgresqlConfig19 {
   /** Specifies how much data a backend can write before forcing the operating system to issue the writes. In bytes. */
   backendFlushAfter?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig19WalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig19WalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig19SynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig19SynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -9510,7 +9843,7 @@ export interface PostgresqlConfig19 {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig19ConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig19ConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -9518,13 +9851,13 @@ export interface PostgresqlConfig19 {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig19DebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig19DebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig19LogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig19LogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig19LogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig19LogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig19LogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig19LogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -9536,11 +9869,11 @@ export interface PostgresqlConfig19 {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig19LogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig19LogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig19LogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig19LogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -9548,7 +9881,7 @@ export interface PostgresqlConfig19 {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?: PostgresqlConfig19TransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig19TransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -9556,11 +9889,11 @@ export interface PostgresqlConfig19 {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig19ByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig19ByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig19XmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig19XmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig19XmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig19XmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -9572,7 +9905,7 @@ export interface PostgresqlConfig19 {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig19BackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig19BackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Enables backward compatibility mode for privilege checks on large objects. Skips privilege checks when reading or modifying large objects, for compatibility with PostgreSQL releases prior to 9.0. */
@@ -9656,7 +9989,7 @@ export interface PostgresqlConfig19 {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig19PlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig19PlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -9684,9 +10017,9 @@ export interface PostgresqlConfig19 {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig19PgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig19PgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig19LogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig19LogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -9768,9 +10101,9 @@ export interface PostgresqlConfig19 {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig19PasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig19AutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig19AutoExplainLogFormat | undefined;
   /** Collects transaction commit time. */
   trackCommitTimestamp?: boolean | undefined;
   /** Maximum number of logical replication worker processes. */
@@ -9805,24 +10138,28 @@ export interface PostgresqlConfig19 {
 export type PostgresqlConfig19_1CWalLevel =
   | "WAL_LEVEL_UNSPECIFIED"
   | "WAL_LEVEL_REPLICA"
-  | "WAL_LEVEL_LOGICAL";
+  | "WAL_LEVEL_LOGICAL"
+  | (string & {});
 export type PostgresqlConfig19_1CSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type PostgresqlConfig19_1CConstraintExclusion =
   | "CONSTRAINT_EXCLUSION_UNSPECIFIED"
   | "CONSTRAINT_EXCLUSION_ON"
   | "CONSTRAINT_EXCLUSION_OFF"
-  | "CONSTRAINT_EXCLUSION_PARTITION";
+  | "CONSTRAINT_EXCLUSION_PARTITION"
+  | (string & {});
 export type PostgresqlConfig19_1CDebugParallelQuery =
   | "DEBUG_PARALLEL_QUERY_UNSPECIFIED"
   | "DEBUG_PARALLEL_QUERY_ON"
   | "DEBUG_PARALLEL_QUERY_OFF"
-  | "DEBUG_PARALLEL_QUERY_REGRESS";
+  | "DEBUG_PARALLEL_QUERY_REGRESS"
+  | (string & {});
 export type PostgresqlConfig19_1CLogLevel =
   | "LOG_LEVEL_UNSPECIFIED"
   | "LOG_LEVEL_DEBUG5"
@@ -9836,47 +10173,56 @@ export type PostgresqlConfig19_1CLogLevel =
   | "LOG_LEVEL_WARNING"
   | "LOG_LEVEL_ERROR"
   | "LOG_LEVEL_FATAL"
-  | "LOG_LEVEL_PANIC";
+  | "LOG_LEVEL_PANIC"
+  | (string & {});
 export type PostgresqlConfig19_1CLogErrorVerbosity =
   | "LOG_ERROR_VERBOSITY_UNSPECIFIED"
   | "LOG_ERROR_VERBOSITY_TERSE"
   | "LOG_ERROR_VERBOSITY_DEFAULT"
-  | "LOG_ERROR_VERBOSITY_VERBOSE";
+  | "LOG_ERROR_VERBOSITY_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig19_1CLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type PostgresqlConfig19_1CTransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type PostgresqlConfig19_1CByteaOutput =
   | "BYTEA_OUTPUT_UNSPECIFIED"
   | "BYTEA_OUTPUT_HEX"
-  | "BYTEA_OUTPUT_ESCAPED";
+  | "BYTEA_OUTPUT_ESCAPED"
+  | (string & {});
 export type PostgresqlConfig19_1CXmlBinary =
   | "XML_BINARY_UNSPECIFIED"
   | "XML_BINARY_BASE64"
-  | "XML_BINARY_HEX";
+  | "XML_BINARY_HEX"
+  | (string & {});
 export type PostgresqlConfig19_1CXmlOption =
   | "XML_OPTION_UNSPECIFIED"
   | "XML_OPTION_DOCUMENT"
-  | "XML_OPTION_CONTENT";
+  | "XML_OPTION_CONTENT"
+  | (string & {});
 export type PostgresqlConfig19_1CBackslashQuote =
   | "BACKSLASH_QUOTE_UNSPECIFIED"
   | "BACKSLASH_QUOTE"
   | "BACKSLASH_QUOTE_ON"
   | "BACKSLASH_QUOTE_OFF"
-  | "BACKSLASH_QUOTE_SAFE_ENCODING";
+  | "BACKSLASH_QUOTE_SAFE_ENCODING"
+  | (string & {});
 export type PostgresqlConfig19_1CPlanCacheMode =
   | "PLAN_CACHE_MODE_UNSPECIFIED"
   | "PLAN_CACHE_MODE_AUTO"
   | "PLAN_CACHE_MODE_FORCE_CUSTOM_PLAN"
-  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN";
+  | "PLAN_CACHE_MODE_FORCE_GENERIC_PLAN"
+  | (string & {});
 export type PostgresqlConfig19_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_UNSPECIFIED"
   | "SHARED_PRELOAD_LIBRARIES_AUTO_EXPLAIN"
@@ -9889,26 +10235,29 @@ export type PostgresqlConfig19_1CSharedPreloadLibraries =
   | "SHARED_PRELOAD_LIBRARIES_PGAUDIT"
   | "SHARED_PRELOAD_LIBRARIES_ANON"
   | "SHARED_PRELOAD_LIBRARIES_AGE"
-  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD";
-export type PostgresqlConfig19_1CSharedPreloadLibrariesList = Array<
-  PostgresqlConfig19_1CSharedPreloadLibraries | (string & {})
->;
+  | "SHARED_PRELOAD_LIBRARIES_SPQRGUARD"
+  | (string & {});
+export type PostgresqlConfig19_1CSharedPreloadLibrariesList =
+  Array<PostgresqlConfig19_1CSharedPreloadLibraries>;
 export type PostgresqlConfig19_1CPgHintPlanDebugPrint =
   | "PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"
   | "PG_HINT_PLAN_DEBUG_PRINT_OFF"
   | "PG_HINT_PLAN_DEBUG_PRINT_ON"
   | "PG_HINT_PLAN_DEBUG_PRINT_DETAILED"
-  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE";
+  | "PG_HINT_PLAN_DEBUG_PRINT_VERBOSE"
+  | (string & {});
 export type PostgresqlConfig19_1CPasswordEncryption =
   | "PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "PASSWORD_ENCRYPTION_MD5"
-  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256";
+  | "PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
 export type PostgresqlConfig19_1CAutoExplainLogFormat =
   | "AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"
   | "AUTO_EXPLAIN_LOG_FORMAT_TEXT"
   | "AUTO_EXPLAIN_LOG_FORMAT_XML"
   | "AUTO_EXPLAIN_LOG_FORMAT_JSON"
-  | "AUTO_EXPLAIN_LOG_FORMAT_YAML";
+  | "AUTO_EXPLAIN_LOG_FORMAT_YAML"
+  | (string & {});
 /** Options and structure of `PostgresqlConfig` reflects PostgreSQL configuration file parameters which detailed description is available in [PostgreSQL documentation](https://www.postgresql.org/docs/19/runtime-config.html). */
 export interface PostgresqlConfig19_1C {
   /** Sets the maximum number of concurrent connections. */
@@ -9948,9 +10297,9 @@ export interface PostgresqlConfig19_1C {
   /** Specifies how much data a backend can write before forcing the operating system to issue the writes. In bytes. */
   backendFlushAfter?: string | undefined;
   /** Sets the level of information written to the WAL. */
-  walLevel?: PostgresqlConfig19_1CWalLevel | (string & {}) | undefined;
+  walLevel?: PostgresqlConfig19_1CWalLevel | undefined;
   /** Sets the current transaction's synchronization level. */
-  synchronousCommit?: PostgresqlConfig19_1CSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: PostgresqlConfig19_1CSynchronousCommit | undefined;
   /** Sets the maximum time between automatic WAL checkpoints. In milliseconds. */
   checkpointTimeout?: string | undefined;
   /** Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval. */
@@ -9966,7 +10315,7 @@ export interface PostgresqlConfig19_1C {
   /** Sets the default statistics target. This applies to table columns that have not had a column-specific target set via ALTER TABLE SET STATISTICS. */
   defaultStatisticsTarget?: string | undefined;
   /** Enables the planner to use constraints to optimize queries. */
-  constraintExclusion?: PostgresqlConfig19_1CConstraintExclusion | (string & {}) | undefined;
+  constraintExclusion?: PostgresqlConfig19_1CConstraintExclusion | undefined;
   /** Sets the planner's estimate of the fraction of a cursor's rows that will be retrieved. */
   cursorTupleFraction?: number | undefined;
   /** Sets the FROM-list size beyond which subqueries are not collapsed. */
@@ -9974,13 +10323,13 @@ export interface PostgresqlConfig19_1C {
   /** Sets the FROM-list size beyond which JOIN constructs are not flattened. */
   joinCollapseLimit?: string | undefined;
   /** Forces the planner's use parallel query nodes. */
-  debugParallelQuery?: PostgresqlConfig19_1CDebugParallelQuery | (string & {}) | undefined;
+  debugParallelQuery?: PostgresqlConfig19_1CDebugParallelQuery | undefined;
   /** Sets the message levels that are sent to the client. */
-  clientMinMessages?: PostgresqlConfig19_1CLogLevel | (string & {}) | undefined;
+  clientMinMessages?: PostgresqlConfig19_1CLogLevel | undefined;
   /** Sets the message levels that are logged. */
-  logMinMessages?: PostgresqlConfig19_1CLogLevel | (string & {}) | undefined;
+  logMinMessages?: PostgresqlConfig19_1CLogLevel | undefined;
   /** Causes all statements generating error at or above this level to be logged. */
-  logMinErrorStatement?: PostgresqlConfig19_1CLogLevel | (string & {}) | undefined;
+  logMinErrorStatement?: PostgresqlConfig19_1CLogLevel | undefined;
   /** Sets the minimum execution time above which all statements will be logged. In milliseconds. */
   logMinDurationStatement?: string | undefined;
   /** Logs each checkpoint. */
@@ -9992,11 +10341,11 @@ export interface PostgresqlConfig19_1C {
   /** Logs the duration of each completed SQL statement. (-- api-linter: yc::1701::duration-required=disabled --) */
   logDuration?: boolean | undefined;
   /** Sets the verbosity of logged messages. */
-  logErrorVerbosity?: PostgresqlConfig19_1CLogErrorVerbosity | (string & {}) | undefined;
+  logErrorVerbosity?: PostgresqlConfig19_1CLogErrorVerbosity | undefined;
   /** Logs long lock waits. */
   logLockWaits?: boolean | undefined;
   /** Sets the type of statements logged. */
-  logStatement?: PostgresqlConfig19_1CLogStatement | (string & {}) | undefined;
+  logStatement?: PostgresqlConfig19_1CLogStatement | undefined;
   /** Log the use of temporary files larger than this number of kilobytes. */
   logTempFiles?: string | undefined;
   /** Sets the schema search order for names that are not schema-qualified. */
@@ -10004,10 +10353,7 @@ export interface PostgresqlConfig19_1C {
   /** Enable row security. */
   rowSecurity?: boolean | undefined;
   /** Sets the transaction isolation level of each new transaction. */
-  defaultTransactionIsolation?:
-    | PostgresqlConfig19_1CTransactionIsolation
-    | (string & {})
-    | undefined;
+  defaultTransactionIsolation?: PostgresqlConfig19_1CTransactionIsolation | undefined;
   /** Sets the maximum allowed duration of any statement. In milliseconds. */
   statementTimeout?: string | undefined;
   /** Sets the maximum allowed duration of any wait for a lock. In milliseconds. */
@@ -10015,11 +10361,11 @@ export interface PostgresqlConfig19_1C {
   /** Sets the maximum allowed idle time between queries, when in a transaction. In milliseconds. */
   idleInTransactionSessionTimeout?: string | undefined;
   /** Sets the output format for bytea. */
-  byteaOutput?: PostgresqlConfig19_1CByteaOutput | (string & {}) | undefined;
+  byteaOutput?: PostgresqlConfig19_1CByteaOutput | undefined;
   /** Sets how binary values are to be encoded in XML. */
-  xmlbinary?: PostgresqlConfig19_1CXmlBinary | (string & {}) | undefined;
+  xmlbinary?: PostgresqlConfig19_1CXmlBinary | undefined;
   /** Sets whether XML data in implicit parsing and serialization operations is to be considered as documents or content fragments. */
-  xmloption?: PostgresqlConfig19_1CXmlOption | (string & {}) | undefined;
+  xmloption?: PostgresqlConfig19_1CXmlOption | undefined;
   /** Sets the maximum size of the pending list for GIN index. In bytes. */
   ginPendingListLimit?: string | undefined;
   /** Sets the time to wait on a lock before checking for deadlock. In milliseconds. */
@@ -10031,7 +10377,7 @@ export interface PostgresqlConfig19_1C {
   /** Enable input of NULL elements in arrays. When turned on, unquoted NULL in an array input value means a null value; otherwise it is taken literally. */
   arrayNulls?: boolean | undefined;
   /** Sets whether \"\\'\" is allowed in string literals. */
-  backslashQuote?: PostgresqlConfig19_1CBackslashQuote | (string & {}) | undefined;
+  backslashQuote?: PostgresqlConfig19_1CBackslashQuote | undefined;
   /** WITH OIDS is no longer supported; this can only be false. */
   defaultWithOids?: boolean | undefined;
   /** Enables backward compatibility mode for privilege checks on large objects. Skips privilege checks when reading or modifying large objects, for compatibility with PostgreSQL releases prior to 9.0. */
@@ -10117,7 +10463,7 @@ export interface PostgresqlConfig19_1C {
   /** Sets the fraction of transactions from which to log all statements. Use a value between 0.0 (never log) and 1.0 (log all statements for all transactions). */
   logTransactionSampleRate?: number | undefined;
   /** Controls the planner's selection of custom or generic plan. Prepared statements can have custom and generic plans, and the planner will attempt to choose which is better. This can be set to override the default behavior. */
-  planCacheMode?: PostgresqlConfig19_1CPlanCacheMode | (string & {}) | undefined;
+  planCacheMode?: PostgresqlConfig19_1CPlanCacheMode | undefined;
   /** Number of simultaneous requests that can be handled efficiently by the disk subsystem. */
   effectiveIoConcurrency?: string | undefined;
   /** Sets the planner's assumption about the effective size of the disk cache available to a single query. In bytes. */
@@ -10145,9 +10491,9 @@ export interface PostgresqlConfig19_1C {
   /** Enables lookup of hints in the hint table. */
   pgHintPlanEnableHintTable?: boolean | undefined;
   /** Controls whether and how verbosely hint parsing results are logged. */
-  pgHintPlanDebugPrint?: PostgresqlConfig19_1CPgHintPlanDebugPrint | (string & {}) | undefined;
+  pgHintPlanDebugPrint?: PostgresqlConfig19_1CPgHintPlanDebugPrint | undefined;
   /** Sets the log level for pg_hint_plan debug messages. */
-  pgHintPlanMessageLevel?: PostgresqlConfig19_1CLogLevel | (string & {}) | undefined;
+  pgHintPlanMessageLevel?: PostgresqlConfig19_1CLogLevel | undefined;
   /** Multiple of work_mem to use for hash tables. */
   hashMemMultiplier?: number | undefined;
   /** Sets the maximum memory to be used for logical decoding. This much memory can be used by each internal reorder buffer before spilling to disk. In bytes. */
@@ -10231,9 +10577,9 @@ export interface PostgresqlConfig19_1C {
   /** Sets the minimum execution time above which autovacuum actions will be logged. Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The default is 1000 (1 sec). (-- api-linter: yc::1701::duration-required=disabled --) */
   logAutovacuumMinDuration?: string | undefined;
   /** A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  passwordEncryption?: string | Redacted.Redacted<string> | undefined;
+  passwordEncryption?: Redacted.Redacted<PostgresqlConfig19_1CPasswordEncryption> | undefined;
   /** Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``, `` AUTO_EXPLAIN_LOG_FORMAT_XML ``, `` AUTO_EXPLAIN_LOG_FORMAT_JSON ``, and `` AUTO_EXPLAIN_LOG_FORMAT_YAML ``. The default is `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``. */
-  autoExplainLogFormat?: PostgresqlConfig19_1CAutoExplainLogFormat | (string & {}) | undefined;
+  autoExplainLogFormat?: PostgresqlConfig19_1CAutoExplainLogFormat | undefined;
   /** Collects transaction commit time. */
   trackCommitTimestamp?: boolean | undefined;
   /** Maximum number of logical replication worker processes. */
@@ -10269,10 +10615,11 @@ export type ConnectionPoolerConfigPoolingMode =
   | "POOLING_MODE_UNSPECIFIED"
   | "SESSION"
   | "TRANSACTION"
-  | "STATEMENT";
+  | "STATEMENT"
+  | (string & {});
 export interface ConnectionPoolerConfig {
   /** Mode that the connection pooler is working in. See descriptions of all modes in the [documentation for PgBouncer](https://pgbouncer.github.io/usage). */
-  poolingMode?: ConnectionPoolerConfigPoolingMode | (string & {}) | undefined;
+  poolingMode?: ConnectionPoolerConfigPoolingMode | undefined;
   /** Setting `server_reset_query_always` parameter in PgBouncer. */
   poolDiscard?: boolean | undefined;
 }
@@ -10343,7 +10690,8 @@ export interface ManagedRepack {
 export type ClientTLSMode =
   | "CLIENT_TLS_MODE_UNSPECIFIED"
   | "CLIENT_TLS_MODE_ALLOW"
-  | "CLIENT_TLS_MODE_REQUIRE";
+  | "CLIENT_TLS_MODE_REQUIRE"
+  | (string & {});
 export interface ConfigSpec {
   /** Version of PostgreSQL used in the cluster. Possible values: `11`, `12`, `13`, `13_1c`, `14`, `14_1c`, `15`, `15_1c`, `16`, `16_1c`, `17`, `17_1c`, `18`, `18_1c`, `19`, `19_1c` */
   version?: string | undefined;
@@ -10398,7 +10746,7 @@ export interface ConfigSpec {
   /** Configuration of managed pg_repack. */
   managedRepack?: ManagedRepack | undefined;
   /** TLS mode for client connections to Odyssey. */
-  clientTlsMode?: ClientTLSMode | (string & {}) | undefined;
+  clientTlsMode?: ClientTLSMode | undefined;
 }
 export interface Extension {
   /** Name of the extension, e.g. `pg_trgm` or `pg_btree`. Extensions supported by Managed Service for PostgreSQL are [listed in the Developer's Guide](/docs/managed-postgresql/operations/extensions/cluster-extensions). */
@@ -10434,25 +10782,29 @@ export type UserSettingsTransactionIsolation =
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type UserSettingsSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type UserSettingsLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type UserSettingsPoolingMode =
   | "POOLING_MODE_UNSPECIFIED"
   | "SESSION"
   | "TRANSACTION"
-  | "STATEMENT";
+  | "STATEMENT"
+  | (string & {});
 export type PGAuditSettingsPGAuditSettingsLog =
   | "PG_AUDIT_SETTINGS_LOG_UNSPECIFIED"
   | "PG_AUDIT_SETTINGS_LOG_READ"
@@ -10461,10 +10813,9 @@ export type PGAuditSettingsPGAuditSettingsLog =
   | "PG_AUDIT_SETTINGS_LOG_ROLE"
   | "PG_AUDIT_SETTINGS_LOG_DDL"
   | "PG_AUDIT_SETTINGS_LOG_MISC"
-  | "PG_AUDIT_SETTINGS_LOG_MISC_SET";
-export type PGAuditSettingsPGAuditSettingsLogList = Array<
-  PGAuditSettingsPGAuditSettingsLog | (string & {})
->;
+  | "PG_AUDIT_SETTINGS_LOG_MISC_SET"
+  | (string & {});
+export type PGAuditSettingsPGAuditSettingsLogList = Array<PGAuditSettingsPGAuditSettingsLog>;
 export interface PGAuditSettings {
   /** Defines which user queries will be written to the audit log. Corresponds to the [Pg audit log](https://yandex.cloud/en/docs/managed-postgresql/concepts/settings-list#setting-pg-audit-log) user setting. The possible values are the following: * PG_AUDIT_SETTINGS_LOG_READ: `SELECT` and `COPY` queries are logged if the data source is a relation or query. * PG_AUDIT_SETTINGS_LOG_WRITE: `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, and `COPY` queries are logged if the data target is a relation. * PG_AUDIT_SETTINGS_LOG_FUNCTION: Function invocations and `DO` sections are logged. * PG_AUDIT_SETTINGS_LOG_ROLE: Statements related to role and privilege management, such as `GRANT`, `REVOKE`, or `CREATE/ALTER/DROP ROLE`, are logged. * PG_AUDIT_SETTINGS_LOG_DDL: Any `DDL` statements that do not belong to the `ROLE` class are logged. * PG_AUDIT_SETTINGS_LOG_MISC: Miscellaneous commands, such as `DISCARD`, `FETCH`, `CHECKPOINT`, `VACUUM`, and `SET`, are logged. * PG_AUDIT_SETTINGS_LOG_MISC_SET: Miscellaneous `SET` commands, e.g., `SET ROLE`, are logged. The default value is PG_AUDIT_SETTINGS_LOG_UNSPECIFIED. In this case, the parameter is not configured. */
   log?: PGAuditSettingsPGAuditSettingsLogList | undefined;
@@ -10472,19 +10823,19 @@ export interface PGAuditSettings {
 /** PostgreSQL and connection pooler user settings. */
 export interface UserSettings {
   /** SQL sets an isolation level for each transaction. This setting defines the default isolation level to be set for all new SQL transactions. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/transaction-iso.html). */
-  defaultTransactionIsolation?: UserSettingsTransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: UserSettingsTransactionIsolation | undefined;
   /** The maximum time (in milliseconds) for any statement to wait for acquiring a lock on an table, index, row or other database object. If the wait time is longer than the specified amount, then this statement is aborted. Default value: `0` (no control is enforced, a statement waiting time is unlimited). */
   lockTimeout?: string | undefined;
   /** This setting controls logging of the duration of statements. The duration of each completed statement will be logged if the statement ran for at least the specified amount of time (in milliseconds). E.g., if this setting's value is set to `500`, a statement that took 300 milliseconds to complete will not be logged; on the other hand, the one that took 2000 milliseconds to complete, will be logged. Value of `0` forces PostgreSQL to log the duration of all statements. Value of `-1` (default) disables logging of the duration of statements. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-logging.html). */
   logMinDurationStatement?: string | undefined;
   /** This setting defines whether DBMS will commit transaction in a synchronous way. When synchronization is enabled, cluster waits for the synchronous operations to be completed prior to reporting `success` to the client. These operations guarantee different levels of the data safety and visibility in the cluster. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT). */
-  synchronousCommit?: UserSettingsSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: UserSettingsSynchronousCommit | undefined;
   /** The maximum storage space size (in kilobytes) that a single process can use to create temporary files. If a transaction exceeds this limit during execution, it will be aborted. A huge query may not fit into a server's RAM, therefore PostgreSQL will use some storage to store and execute such a query. Too big queries can make excessive use of the storage system, effectively making other quieries to run slow. This setting prevents execution of a big queries that can influence other queries by limiting size of temporary files. */
   tempFileLimit?: string | undefined;
   /** This setting specifies which SQL statements should be logged (on the user level). For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-logging.html). */
-  logStatement?: UserSettingsLogStatement | (string & {}) | undefined;
+  logStatement?: UserSettingsLogStatement | undefined;
   /** Mode that the connection pooler is working in with specified user. For more information, see the [Odyssey documentation](https://github.com/yandex/odyssey/blob/master/documentation/configuration.md#pool-string). */
-  poolMode?: UserSettingsPoolingMode | (string & {}) | undefined;
+  poolMode?: UserSettingsPoolingMode | undefined;
   /** User can use [prepared statements](https://www.postgresql.org/docs/current/sql-prepare.html) with transaction pooling. This requires `pool_mode` to be set to TRANSACTION. [Odyssey documentation](https://pg-odyssey.tech/configuration/rules.html#pool_reserve_prepared_statement). */
   preparedStatementsPooling?: boolean | undefined;
   /** The connection pooler setting. It determines the maximum allowed replication lag (in seconds). Pooler will reject connections to the replica with a lag above this threshold. It can be useful to prevent application from reading stale data. Default value: 0 Value of `0` disables this mechanism */
@@ -10504,8 +10855,13 @@ export type StringList = Array<string>;
 export type UserPasswordEncryption =
   | "USER_PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "USER_PASSWORD_ENCRYPTION_MD5"
-  | "USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256";
-export type AuthMethod = "AUTH_METHOD_UNSPECIFIED" | "AUTH_METHOD_PASSWORD" | "AUTH_METHOD_IAM";
+  | "USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
+export type AuthMethod =
+  | "AUTH_METHOD_UNSPECIFIED"
+  | "AUTH_METHOD_PASSWORD"
+  | "AUTH_METHOD_IAM"
+  | (string & {});
 /** A message representing Connection Manager integration details and settings for a user in a cluster. */
 export interface UserConnectionManager {
   /** ID of the Connection Manager connection corresponding to the user. Ignored if specified in update requests. */
@@ -10519,7 +10875,7 @@ export interface UserSpec {
   /** Name of the PostgreSQL user. */
   name?: string | undefined;
   /** Password of the PostgreSQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user to access specific databases. */
   permissions?: PermissionList | undefined;
   /** Maximum number of database connections that should be available to the user. When used in session pooling, this setting limits the number of connections to every single host in PostgreSQL cluster. In this case, the setting's value must be greater than the total number of connections that backend services can open to access the PostgreSQL cluster. The setting's value should not exceed the value of the [Cluster.config.postgresql_config_12.effective_config.max_connections] setting. When used in transaction pooling, this setting limits the number of user's active transactions; therefore, in this mode user can open thousands of connections, but only `N` concurrent connections will be opened, where `N` is the value of the setting. Minimum value: `10` (default: `50`), when used in session pooling. */
@@ -10533,11 +10889,11 @@ export interface UserSpec {
   /** Deletion Protection inhibits deletion of the user Default value: `unspecified` (inherits cluster's deletion_protection) */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption?: string | Redacted.Redacted<string> | undefined;
+  userPasswordEncryption?: Redacted.Redacted<UserPasswordEncryption> | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Auth method for user */
-  authMethod?: AuthMethod | (string & {}) | undefined;
+  authMethod?: AuthMethod | undefined;
   /** Connection Manager Connection and settings associated with user */
   userConnectionManager?: UserConnectionManager | undefined;
 }
@@ -10551,11 +10907,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weekly maintenance window settings. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
   hour?: string | undefined;
 }
@@ -10601,10 +10958,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -10634,7 +10992,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the PostgreSQL cluster as `` key:value `` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the PostgreSQL cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration and resources for hosts that should be created for the PostgreSQL cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Descriptions of databases to be created in the PostgreSQL cluster. */
@@ -10930,7 +11288,7 @@ export interface ClusterConfig {
   /** TLS mode for client connections to Odyssey. */
   clientTlsMode: ClientTLSMode;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -10939,7 +11297,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 /** A planned maintenance operation. */
 export interface MaintenanceOperation {
   /** Information about this maintenance operation. */
@@ -11027,9 +11386,17 @@ export interface ListBackupsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupCreationType = "BACKUP_CREATION_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
-export type BackupBackupMethod = "BACKUP_METHOD_UNSPECIFIED" | "BASE" | "INCREMENTAL";
-export type BackupBackupStatus = "BACKUP_STATUS_UNSPECIFIED" | "DONE" | "CREATING";
+export type BackupBackupCreationType =
+  | "BACKUP_CREATION_TYPE_UNSPECIFIED"
+  | "AUTOMATED"
+  | "MANUAL"
+  | (string & {});
+export type BackupBackupMethod =
+  | "BACKUP_METHOD_UNSPECIFIED"
+  | "BASE"
+  | "INCREMENTAL"
+  | (string & {});
+export type BackupBackupStatus = "BACKUP_STATUS_UNSPECIFIED" | "DONE" | "CREATING" | (string & {});
 /** A PostgreSQL Backup resource. For more information, see the [Developer's Guide](/docs/managed-postgresql/concepts/backup). */
 export interface Backup {
   /** Required. ID of the backup. */
@@ -11134,10 +11501,16 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA";
-export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | "READONLY";
-export type ServiceType = "TYPE_UNSPECIFIED" | "POSTGRESQL" | "POOLER";
-export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "READONLY";
+export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA" | (string & {});
+export type HostHealth =
+  | "HEALTH_UNKNOWN"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | "READONLY"
+  | (string & {});
+export type ServiceType = "TYPE_UNSPECIFIED" | "POSTGRESQL" | "POOLER" | (string & {});
+export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "READONLY" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. If the field has default value, it is not returned in the response. */
   type: ServiceType;
@@ -11146,7 +11519,7 @@ export interface Service {
 }
 export type ServiceList = Array<Service>;
 export type HostConfig = ConfigHostSpec;
-export type HostReplicaType = "REPLICA_TYPE_UNKNOWN" | "ASYNC" | "SYNC" | "QUORUM";
+export type HostReplicaType = "REPLICA_TYPE_UNKNOWN" | "ASYNC" | "SYNC" | "QUORUM" | (string & {});
 export interface Host {
   /** Name of the PostgreSQL host. The host name is assigned by MDB at creation time, and cannot be changed. 1-63 characters long. The name is unique across all MDB hosts that exist on the platform, as it defines the FQDN of the host. */
   name: string;
@@ -11188,14 +11561,15 @@ export type ListClusterLogsRequestServiceType =
   | "SERVICE_TYPE_UNSPECIFIED"
   | "POSTGRESQL"
   | "POOLER"
-  | "REPACK";
+  | "REPACK"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the PostgreSQL cluster to request logs for. To get the PostgreSQL cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from the logs table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
@@ -11290,12 +11664,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the PostgreSQL cluster to reschedule the maintenance operation for. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if [reschedule_type.IMMEDIATE] reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -11333,7 +11708,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the PostgreSQL cluster as `` key:value `` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new PostgreSQL cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the PostgreSQL cluster to be created. */
   configSpec?: ConfigSpec | undefined;
   /** Configurations for PostgreSQL hosts that should be created for the cluster that is being created from the backup. */
@@ -11475,10 +11850,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -12078,20 +12457,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -12130,38 +12509,58 @@ function __c3(j: number): any {
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -12186,7 +12585,7 @@ function __c3(j: number): any {
           enableTidscan: S.optional(S.Boolean),
           maxParallelWorkers: S.optional(S.String),
           maxParallelWorkersPerGather: S.optional(S.String),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
         }),
@@ -12202,38 +12601,58 @@ function __c3(j: number): any {
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -12257,7 +12676,7 @@ function __c3(j: number): any {
           enableTidscan: S.optional(S.Boolean),
           maxParallelWorkers: S.optional(S.String),
           maxParallelWorkersPerGather: S.optional(S.String),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
           idleSessionTimeout: S.optional(S.String),
@@ -12274,38 +12693,58 @@ function __c3(j: number): any {
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -12329,7 +12768,7 @@ function __c3(j: number): any {
           enableTidscan: S.optional(S.Boolean),
           maxParallelWorkers: S.optional(S.String),
           maxParallelWorkersPerGather: S.optional(S.String),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
           idleSessionTimeout: S.optional(S.String),
@@ -12345,38 +12784,58 @@ function __c3(j: number): any {
           tempFileLimit: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -12400,7 +12859,7 @@ function __c3(j: number): any {
           enableTidscan: S.optional(S.Boolean),
           maxParallelWorkers: S.optional(S.String),
           maxParallelWorkersPerGather: S.optional(S.String),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
           idleSessionTimeout: S.optional(S.String),
@@ -12416,38 +12875,58 @@ function __c3(j: number): any {
           tempFileLimit: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
           quoteAllIdentifiers: S.optional(S.Boolean),
@@ -12469,7 +12948,7 @@ function __c3(j: number): any {
           enableTidscan: S.optional(S.Boolean),
           maxParallelWorkers: S.optional(S.String),
           maxParallelWorkersPerGather: S.optional(S.String),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
           idleSessionTimeout: S.optional(S.String),
@@ -12557,7 +13036,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(576, __c18, 0),
+          message: __S(576, __c18, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -12565,8 +13044,8 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(162, __c5, 2),
-          nextPageToken: S.String,
+          logs: __S(162, __c5, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -12593,8 +13072,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(193, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(193, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -12991,8 +13470,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -13000,38 +13481,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -13066,7 +13567,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -13078,7 +13579,7 @@ function __c19(j: number): any {
           vacuumCleanupIndexScaleFactor: S.optional(S.Number),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -13089,8 +13590,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           pgQualstatsEnabled: S.optional(S.Boolean),
           pgQualstatsTrackConstants: S.optional(S.Boolean),
           pgQualstatsMax: S.optional(S.String),
@@ -13111,7 +13616,9 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "PostgresqlConfig11" });
     case 2:
@@ -13136,8 +13643,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -13145,38 +13654,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -13211,7 +13740,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -13222,10 +13751,12 @@ function __c19(j: number): any {
           parallelLeaderParticipation: S.optional(S.Boolean),
           vacuumCleanupIndexScaleFactor: S.optional(S.Number),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -13236,8 +13767,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           pgQualstatsEnabled: S.optional(S.Boolean),
           pgQualstatsTrackConstants: S.optional(S.Boolean),
           pgQualstatsMax: S.optional(S.String),
@@ -13258,7 +13793,9 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "PostgresqlConfig12" });
     case 3:
@@ -13283,8 +13820,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -13292,38 +13831,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -13358,7 +13917,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -13369,10 +13928,12 @@ function __c19(j: number): any {
           parallelLeaderParticipation: S.optional(S.Boolean),
           vacuumCleanupIndexScaleFactor: S.optional(S.Number),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -13383,8 +13944,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -13417,7 +13982,9 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "PostgresqlConfig13" });
     case 4:
@@ -13442,8 +14009,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -13451,38 +14020,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -13518,7 +14107,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -13529,10 +14118,12 @@ function __c19(j: number): any {
           parallelLeaderParticipation: S.optional(S.Boolean),
           vacuumCleanupIndexScaleFactor: S.optional(S.Number),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -13543,8 +14134,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -13577,7 +14172,9 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "PostgresqlConfig13_1C" });
     case 5:
@@ -13602,8 +14199,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -13611,38 +14210,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -13676,7 +14295,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -13686,10 +14305,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -13700,8 +14321,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -13741,8 +14366,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           idleSessionTimeout: S.optional(S.String),
           checkpointWarning: S.optional(S.String),
           autovacuumVacuumThreshold: S.optional(S.String),
@@ -13771,8 +14400,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -13780,38 +14411,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -13846,7 +14497,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -13856,10 +14507,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -13870,8 +14523,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -13911,8 +14568,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           idleSessionTimeout: S.optional(S.String),
           checkpointWarning: S.optional(S.String),
           autovacuumVacuumThreshold: S.optional(S.String),
@@ -13941,8 +14602,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -13950,38 +14613,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -14015,7 +14698,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -14025,10 +14708,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -14039,8 +14724,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -14081,8 +14770,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           idleSessionTimeout: S.optional(S.String),
           checkpointWarning: S.optional(S.String),
           pgHintPlanHintsAnywhere: S.optional(S.Boolean),
@@ -14112,8 +14805,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -14121,38 +14816,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          forceParallelMode: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          forceParallelMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORCE_PARALLEL_MODE_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -14187,7 +14902,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -14197,10 +14912,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -14211,8 +14928,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -14254,8 +14975,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           idleSessionTimeout: S.optional(S.String),
           checkpointWarning: S.optional(S.String),
           pgHintPlanHintsAnywhere: S.optional(S.Boolean),
@@ -14285,8 +15010,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -14294,38 +15021,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -14359,7 +15106,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -14369,10 +15116,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -14383,8 +15132,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -14425,8 +15178,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           idleSessionTimeout: S.optional(S.String),
           checkpointWarning: S.optional(S.String),
           pgHintPlanHintsAnywhere: S.optional(S.Boolean),
@@ -14456,8 +15213,10 @@ function __c19(j: number): any {
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
           oldSnapshotThreshold: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -14465,38 +15224,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -14531,7 +15310,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -14541,10 +15320,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -14555,8 +15336,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -14598,8 +15383,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           idleSessionTimeout: S.optional(S.String),
           checkpointWarning: S.optional(S.String),
           pgHintPlanHintsAnywhere: S.optional(S.Boolean),
@@ -14628,8 +15417,10 @@ function __c19(j: number): any {
           bgwriterLruMultiplier: S.optional(S.Number),
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -14637,38 +15428,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -14702,7 +15513,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -14712,10 +15523,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -14726,8 +15539,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -14768,8 +15585,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           trackCommitTimestamp: S.optional(S.Boolean),
           maxLogicalReplicationWorkers: S.optional(S.String),
           maxWalSenders: S.optional(S.String),
@@ -14802,8 +15623,10 @@ function __c19(j: number): any {
           bgwriterLruMultiplier: S.optional(S.Number),
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -14811,38 +15634,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -14877,7 +15720,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -14887,10 +15730,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -14901,8 +15746,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -14944,8 +15793,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           trackCommitTimestamp: S.optional(S.Boolean),
           maxLogicalReplicationWorkers: S.optional(S.String),
           maxWalSenders: S.optional(S.String),
@@ -14978,8 +15831,10 @@ function __c19(j: number): any {
           bgwriterLruMultiplier: S.optional(S.Number),
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -14987,38 +15842,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -15052,7 +15927,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -15062,10 +15937,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -15076,8 +15953,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -15118,8 +15999,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           trackCommitTimestamp: S.optional(S.Boolean),
           maxLogicalReplicationWorkers: S.optional(S.String),
           maxWalSenders: S.optional(S.String),
@@ -15154,8 +16039,10 @@ function __c19(j: number): any {
           bgwriterLruMultiplier: S.optional(S.Number),
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -15163,38 +16050,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           escapeStringWarning: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
@@ -15229,7 +16136,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -15239,10 +16146,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -15253,8 +16162,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -15296,8 +16209,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           trackCommitTimestamp: S.optional(S.Boolean),
           maxLogicalReplicationWorkers: S.optional(S.String),
           maxWalSenders: S.optional(S.String),
@@ -15332,8 +16249,10 @@ function __c19(j: number): any {
           bgwriterLruMultiplier: S.optional(S.Number),
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -15341,38 +16260,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
           quoteAllIdentifiers: S.optional(S.Boolean),
@@ -15404,7 +16343,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -15414,10 +16353,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -15428,8 +16369,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -15470,8 +16415,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           trackCommitTimestamp: S.optional(S.Boolean),
           maxLogicalReplicationWorkers: S.optional(S.String),
           maxWalSenders: S.optional(S.String),
@@ -15510,8 +16459,10 @@ function __c19(j: number): any {
           bgwriterLruMultiplier: S.optional(S.Number),
           bgwriterFlushAfter: S.optional(S.String),
           backendFlushAfter: S.optional(S.String),
-          walLevel: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          walLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("WAL_LEVEL_UNSPECIFIED")),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           checkpointTimeout: S.optional(S.String),
           checkpointCompletionTarget: S.optional(S.Number),
           checkpointFlushAfter: S.optional(S.String),
@@ -15519,38 +16470,58 @@ function __c19(j: number): any {
           minWalSize: S.optional(S.String),
           maxStandbyStreamingDelay: S.optional(S.String),
           defaultStatisticsTarget: S.optional(S.String),
-          constraintExclusion: S.optional(S.String),
+          constraintExclusion: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CONSTRAINT_EXCLUSION_UNSPECIFIED"),
+          ),
           cursorTupleFraction: S.optional(S.Number),
           fromCollapseLimit: S.optional(S.String),
           joinCollapseLimit: S.optional(S.String),
-          debugParallelQuery: S.optional(S.String),
-          clientMinMessages: S.optional(S.String),
-          logMinMessages: S.optional(S.String),
-          logMinErrorStatement: S.optional(S.String),
+          debugParallelQuery: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEBUG_PARALLEL_QUERY_UNSPECIFIED"),
+          ),
+          clientMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinMessages: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
+          logMinErrorStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           logMinDurationStatement: S.optional(S.String),
           logCheckpoints: S.optional(S.Boolean),
           logConnections: S.optional(S.Boolean),
           logDisconnections: S.optional(S.Boolean),
           logDuration: S.optional(S.Boolean),
-          logErrorVerbosity: S.optional(S.String),
+          logErrorVerbosity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_ERROR_VERBOSITY_UNSPECIFIED"),
+          ),
           logLockWaits: S.optional(S.Boolean),
-          logStatement: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
           logTempFiles: S.optional(S.String),
-          searchPath: S.optional(S.String),
+          searchPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           rowSecurity: S.optional(S.Boolean),
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           statementTimeout: S.optional(S.String),
           lockTimeout: S.optional(S.String),
           idleInTransactionSessionTimeout: S.optional(S.String),
-          byteaOutput: S.optional(S.String),
-          xmlbinary: S.optional(S.String),
-          xmloption: S.optional(S.String),
+          byteaOutput: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BYTEA_OUTPUT_UNSPECIFIED"),
+          ),
+          xmlbinary: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_BINARY_UNSPECIFIED")),
+          xmloption: S.optional(S.String).pipe(S.withDecodingDefaultKey("XML_OPTION_UNSPECIFIED")),
           ginPendingListLimit: S.optional(S.String),
           deadlockTimeout: S.optional(S.String),
           maxLocksPerTransaction: S.optional(S.String),
           maxPredLocksPerTransaction: S.optional(S.String),
           arrayNulls: S.optional(S.Boolean),
-          backslashQuote: S.optional(S.String),
+          backslashQuote: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BACKSLASH_QUOTE_UNSPECIFIED"),
+          ),
           defaultWithOids: S.optional(S.Boolean),
           loCompatPrivileges: S.optional(S.Boolean),
           quoteAllIdentifiers: S.optional(S.Boolean),
@@ -15583,7 +16554,7 @@ function __c19(j: number): any {
           autovacuumVacuumScaleFactor: S.optional(S.Number),
           autovacuumAnalyzeScaleFactor: S.optional(S.Number),
           defaultTransactionReadOnly: S.optional(S.Boolean),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           enableParallelAppend: S.optional(S.Boolean),
           enableParallelHash: S.optional(S.Boolean),
           enablePartitionPruning: S.optional(S.Boolean),
@@ -15593,10 +16564,12 @@ function __c19(j: number): any {
           maxParallelMaintenanceWorkers: S.optional(S.String),
           parallelLeaderParticipation: S.optional(S.Boolean),
           logTransactionSampleRate: S.optional(S.Number),
-          planCacheMode: S.optional(S.String),
+          planCacheMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PLAN_CACHE_MODE_UNSPECIFIED"),
+          ),
           effectiveIoConcurrency: S.optional(S.String),
           effectiveCacheSize: S.optional(S.String),
-          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)),
+          sharedPreloadLibraries: S.optional(__S(608, __c19, 0)).pipe(S.withDecodingDefaultKey([])),
           autoExplainLogMinDuration: S.optional(S.String),
           autoExplainLogAnalyze: S.optional(S.Boolean),
           autoExplainLogBuffers: S.optional(S.Boolean),
@@ -15607,8 +16580,12 @@ function __c19(j: number): any {
           autoExplainSampleRate: S.optional(S.Number),
           pgHintPlanEnableHint: S.optional(S.Boolean),
           pgHintPlanEnableHintTable: S.optional(S.Boolean),
-          pgHintPlanDebugPrint: S.optional(S.String),
-          pgHintPlanMessageLevel: S.optional(S.String),
+          pgHintPlanDebugPrint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PG_HINT_PLAN_DEBUG_PRINT_UNSPECIFIED"),
+          ),
+          pgHintPlanMessageLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           hashMemMultiplier: S.optional(S.Number),
           logicalDecodingWorkMem: S.optional(S.String),
           maintenanceIoConcurrency: S.optional(S.String),
@@ -15650,8 +16627,12 @@ function __c19(j: number): any {
           sessionDurationTimeout: S.optional(S.String),
           logReplicationCommands: S.optional(S.Boolean),
           logAutovacuumMinDuration: S.optional(S.String),
-          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          autoExplainLogFormat: S.optional(S.String),
+          passwordEncryption: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey("PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
+          autoExplainLogFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_EXPLAIN_LOG_FORMAT_UNSPECIFIED"),
+          ),
           trackCommitTimestamp: S.optional(S.Boolean),
           maxLogicalReplicationWorkers: S.optional(S.String),
           maxWalSenders: S.optional(S.String),
@@ -15672,52 +16653,54 @@ function __c19(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          poolingMode: S.optional(S.String),
+          poolingMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("POOLING_MODE_UNSPECIFIED"),
+          ),
           poolDiscard: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ConnectionPoolerConfig" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
-          serverless: S.optional(S.Boolean),
-          dataTransfer: S.optional(S.Boolean),
-          yandexQuery: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          serverless: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          yandexQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          sessionsSamplingInterval: S.optional(S.String),
-          statementsSamplingInterval: S.optional(S.String),
-          advancedMode: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          sessionsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          statementsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          advancedMode: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "PerformanceDiagnostics" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          emergencyUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 22:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          connectionsFolderId: S.optional(S.String),
-          secretsFolderId: S.optional(S.String),
+          connectionsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClusterConnectionManager" });
     case 23:
@@ -15731,8 +16714,8 @@ function __c19(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 26:
@@ -15745,10 +16728,10 @@ function __c19(j: number): any {
     case 27:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(626, __c19, 18)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 28:
@@ -15756,7 +16739,7 @@ function __c19(j: number): any {
     case 29:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(636, __c19, 28)),
+          slots: S.optional(__S(636, __c19, 28)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 30:
@@ -15773,9 +16756,9 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -15896,9 +16879,9 @@ function __c26(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -16034,7 +17017,7 @@ function __c26(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           postgresqlConfig11: S.optional(__S(834, __c26, 2).pipe(T.Body("postgresqlConfig_11"))),
           postgresqlConfig12: S.optional(__S(835, __c26, 3).pipe(T.Body("postgresqlConfig_12"))),
           postgresqlConfig13: S.optional(__S(836, __c26, 4).pipe(T.Body("postgresqlConfig_13"))),
@@ -16072,42 +17055,42 @@ function __c26(j: number): any {
           access: S.optional(__S(627, __c19, 19)),
           performanceDiagnostics: S.optional(__S(628, __c19, 20)),
           diskSizeAutoscaling: S.optional(__S(629, __c19, 21)),
-          fullVersion: S.String,
+          fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(630, __c19, 22)),
           managedRepack: S.optional(__S(631, __c19, 23)),
-          clientTlsMode: S.String,
+          clientTlsMode: S.String.pipe(S.withDecodingDefaultKey("CLIENT_TLS_MODE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "ClusterConfig" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(576, __c18, 0),
-          environment: S.String,
-          monitoring: __S(833, __c26, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(576, __c18, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(833, __c26, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(850, __c26, 18)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           maintenanceWindow: S.optional(__S(634, __c19, 26)),
           plannedOperation: S.optional(__S(851, __c26, 19)),
-          securityGroupIds: __S(544, __c17, 0),
-          deletionProtection: S.Boolean,
-          hostGroupIds: __S(544, __c17, 0),
+          securityGroupIds: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          hostGroupIds: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey([])),
           diskEncryptionKeyId: S.optional(S.String),
           maintenanceWindows: S.optional(__S(638, __c19, 30)),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -16132,8 +17115,8 @@ function __c27(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(896, __c28, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(896, __c28, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -16149,16 +17132,16 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(928, __c29, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -16183,18 +17166,18 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String,
-          type: S.String,
-          method: S.String,
-          journalSize: S.String,
-          status: S.String,
-          retentionPolicyId: S.String,
-          retentionPolicyName: S.String,
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
+          method: S.String.pipe(S.withDecodingDefaultKey("BACKUP_METHOD_UNSPECIFIED")),
+          journalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          status: S.String.pipe(S.withDecodingDefaultKey("BACKUP_STATUS_UNSPECIFIED")),
+          retentionPolicyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          retentionPolicyName: S.String.pipe(S.withDecodingDefaultKey("")),
           retainUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "Backup" });
@@ -16203,8 +17186,8 @@ function __c30(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(962, __c30, 2),
-          nextPageToken: S.String,
+          backups: __S(962, __c30, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -16232,8 +17215,8 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(993, __c31, 1),
-          nextPageToken: S.String,
+          clusters: __S(993, __c31, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -16258,8 +17241,8 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          health: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -16267,19 +17250,19 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(640, __c20, 0)),
-          role: S.String,
-          health: S.String,
-          services: __S(1026, __c32, 2),
-          subnetId: S.String,
-          replicationSource: S.String,
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNKNOWN")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          services: __S(1026, __c32, 2).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          replicationSource: S.String.pipe(S.withDecodingDefaultKey("")),
           priority: S.optional(S.String),
           config: S.optional(__S(101, __c3, 5)),
-          assignPublicIp: S.Boolean,
-          replicaType: S.String,
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          replicaType: S.String.pipe(S.withDecodingDefaultKey("REPLICA_TYPE_UNKNOWN")),
           backupPriority: S.optional(S.String),
         }),
       ).annotate({ identifier: "Host" });
@@ -16288,8 +17271,8 @@ function __c32(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(1028, __c32, 4),
-          nextPageToken: S.String,
+          hosts: __S(1028, __c32, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }

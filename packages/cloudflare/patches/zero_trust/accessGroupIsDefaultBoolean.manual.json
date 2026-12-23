@@ -13,7 +13,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessGroupForAccountResponse/members/is_default",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsCreateAnAccessGroupResponse/members/is_default",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -23,7 +23,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessGroupForAccountResponse/members/is_default",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsGetAnAccessGroupResponse/members/is_default",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -33,7 +33,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessGroupForAccountResponse/members/is_default",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessGroupsUpdateAnAccessGroupResponse/members/is_default",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {

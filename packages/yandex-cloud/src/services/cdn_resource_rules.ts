@@ -93,11 +93,16 @@ export interface ResourceOptionsRedirectOptions {
   redirectHttpsToHttp?: ResourceOptionsBoolOption | undefined;
 }
 /** A set of the string parameters. */
-export type ResourceOptionsStringOption = ResourceOptionsInt64Option;
+export interface ResourceOptionsStringOption {
+  /** True - the option is enabled and its [value] is applied to the resource. False - the option is disabled and its default value is used for the resource. */
+  enabled?: boolean | undefined;
+  /** Value of the option. */
+  value?: string | undefined;
+}
 /** A set of the host parameters. */
 export interface ResourceOptionsHostOptions {
   /** Custom value for the Host header. Your server must be able to process requests with the chosen header. Default value (if [StringOption.enabled] is `false`) is [Resource.cname]. */
-  host?: ResourceOptionsInt64Option | undefined;
+  host?: ResourceOptionsStringOption | undefined;
   /** Using [BoolOption]. Choose the Forward Host header option if is important to send in the request to the Origin the same Host header as was sent in the request to CDN server. */
   forwardHostHeader?: ResourceOptionsBoolOption | undefined;
 }
@@ -109,7 +114,13 @@ export interface ResourceOptionsStringsMapOption {
   value?: StringMap | undefined;
 }
 /** RewriteFlag defines flag for the Rewrite option. */
-export type RewriteFlag = "REWRITE_FLAG_UNSPECIFIED" | "LAST" | "BREAK" | "REDIRECT" | "PERMANENT";
+export type RewriteFlag =
+  | "REWRITE_FLAG_UNSPECIFIED"
+  | "LAST"
+  | "BREAK"
+  | "REDIRECT"
+  | "PERMANENT"
+  | (string & {});
 /** An option for changing or redirecting query paths. */
 export interface ResourceOptionsRewriteOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
@@ -117,28 +128,33 @@ export interface ResourceOptionsRewriteOption {
   /** Pattern for rewrite. The value must have the following format: `<source path> <destination path>`, where both paths are regular expressions which use at least one group. E.g., `/foo/(.*) /bar/$1`. */
   body?: string | undefined;
   /** Break flag is applied to the option by default. It is not shown in the field. */
-  flag?: RewriteFlag | (string & {}) | undefined;
+  flag?: RewriteFlag | undefined;
 }
 /** SecureKeyURLType defines type of the URL signing. */
 export type SecureKeyURLType =
   | "SECURE_KEY_URL_TYPE_UNSPECIFIED"
   | "ENABLE_IP_SIGNING"
-  | "DISABLE_IP_SIGNING";
+  | "DISABLE_IP_SIGNING"
+  | (string & {});
 export interface ResourceOptionsSecureKeyOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
   enabled?: boolean | undefined;
   /** The key for the URL signing. */
   key?: string | undefined;
   /** The type of the URL signing. The URL could be available for all IP addresses or for the only one IP. */
-  type?: SecureKeyURLType | (string & {}) | undefined;
+  type?: SecureKeyURLType | undefined;
 }
 /** PolicyType defines type of the policy in IP address acl rules. */
-export type PolicyType = "POLICY_TYPE_UNSPECIFIED" | "POLICY_TYPE_ALLOW" | "POLICY_TYPE_DENY";
+export type PolicyType =
+  | "POLICY_TYPE_UNSPECIFIED"
+  | "POLICY_TYPE_ALLOW"
+  | "POLICY_TYPE_DENY"
+  | (string & {});
 export interface ResourceOptionsIPAddressACLOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
   enabled?: boolean | undefined;
   /** The policy type. One of allow or deny value. */
-  policyType?: PolicyType | (string & {}) | undefined;
+  policyType?: PolicyType | undefined;
   /** The list of IP addresses to be allowed or denied. */
   exceptedValues?: StringList | undefined;
 }
@@ -160,21 +176,29 @@ export interface ResourceOptionsHeaderFilterOption {
   /** Whitelist of headers. */
   headers?: StringList | undefined;
 }
-export type ResourceOptionsGeoACLOptionMode = "MODE_UNSPECIFIED" | "MODE_ALLOW" | "MODE_DENY";
+export type ResourceOptionsGeoACLOptionMode =
+  | "MODE_UNSPECIFIED"
+  | "MODE_ALLOW"
+  | "MODE_DENY"
+  | (string & {});
 export interface ResourceOptionsGeoACLOption {
   /** Enables or disables the Geo ACL option. */
   enabled?: boolean | undefined;
   /** Mode of the Geo ACL. */
-  mode?: ResourceOptionsGeoACLOptionMode | (string & {}) | undefined;
+  mode?: ResourceOptionsGeoACLOptionMode | undefined;
   /** List of country codes (ISO 3166, uppercase). */
   countries?: StringList | undefined;
 }
-export type ResourceOptionsReferrerACLOptionMode = "MODE_UNSPECIFIED" | "MODE_ALLOW" | "MODE_DENY";
+export type ResourceOptionsReferrerACLOptionMode =
+  | "MODE_UNSPECIFIED"
+  | "MODE_ALLOW"
+  | "MODE_DENY"
+  | (string & {});
 export interface ResourceOptionsReferrerACLOption {
   /** Enables or disables feature. */
   enabled?: boolean | undefined;
   /** Access mode for the referrer list. */
-  mode?: ResourceOptionsReferrerACLOptionMode | (string & {}) | undefined;
+  mode?: ResourceOptionsReferrerACLOptionMode | undefined;
   /** List of referer patterns. Supports three types of values: 1. Domain without scheme with or without query, e.g. "google.com", "ya.ru/abc" 2. Wildcard pattern with dot separator, e.g. "*.hello.com", "staging.*" Note: dot must be present before or after `*` (so "*abc.com" is NOT valid) 3. Regular expression starting with `~`, e.g. "~^prod\..*\.company.org/abc" */
   referrers?: StringList | undefined;
 }
@@ -221,7 +245,7 @@ export interface ResourceOptions {
   /** Set up custom headers that CDN servers send in requests to origins. The Header name field can contain letters (A-Z, a-z), numbers (0-9), dashes (-) and underscores (_). The Value field can contain letters (A-Z, a-z), numbers (0-9), dashes (-), underscores (_), slashes (/), colons (:), equal (=), dots (.), and spaces. */
   staticRequestHeaders?: ResourceOptionsStringsMapOption | undefined;
   /** Wildcard additional CNAME. If a resource has a wildcard additional CNAME, you can use your own certificate for content delivery via HTTPS. Read-only. */
-  customServerName?: ResourceOptionsInt64Option | undefined;
+  customServerName?: ResourceOptionsStringOption | undefined;
   /** Using [BoolOption] for ignoring cookie. */
   ignoreCookie?: ResourceOptionsBoolOption | undefined;
   /** Changing or redirecting query paths. */
@@ -244,7 +268,12 @@ export interface ResourceOptions {
   staticResponse?: ResourceOptionsStaticResponseOption | undefined;
 }
 /** This option defines the protocol that will be used by CDN servers to request content from an origin source. If not specified, we will use HTTP to connect to an origin server. */
-export type OriginProtocol = "ORIGIN_PROTOCOL_UNSPECIFIED" | "HTTP" | "HTTPS" | "MATCH";
+export type OriginProtocol =
+  | "ORIGIN_PROTOCOL_UNSPECIFIED"
+  | "HTTP"
+  | "HTTPS"
+  | "MATCH"
+  | (string & {});
 export interface CreateResourceRuleRequest {
   /** ID of resource. */
   resourceId?: string | undefined;
@@ -259,7 +288,7 @@ export interface CreateResourceRuleRequest {
   /** ID of origins group. Specify non zero value to override parent origin group. */
   originsGroupId?: string | undefined;
   /** Protocol used for communication with origin. Required if origins_group_id is specified. */
-  originProtocol?: OriginProtocol | (string & {}) | undefined;
+  originProtocol?: OriginProtocol | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -381,7 +410,7 @@ export interface UpdateResourceRuleRequest {
   /** ID of origins group. Set non zero value to override parent origin group, `0` to use parent origin group and `null` to make no changes. */
   originsGroupId?: string | undefined;
   /** Protocol used for communication with origin. Required if enabling origins_group_id. */
-  originProtocol?: OriginProtocol | (string & {}) | undefined;
+  originProtocol?: OriginProtocol | undefined;
   /** Field mask for update resource rule. Works only for `options` field. Purpose is to allow partial updates of the resource options and setting them to null for inheritance. If field mask is not specified, all non-null options will be updated. If field mask is specified, only the fields in the mask will be updated (including null values). Allowed field names: `options.edge_cache_settings`, `options.browser_cache_settings`, ... Invalid fields will be ignored: `name`, `weight`, `options.edge_cache_settings.enabled`, `options.edge_cache_settings.default_value`, ... */
   updateMask?: string | undefined;
 }
@@ -504,7 +533,7 @@ function __c0(j: number): any {
           resourceId: S.optional(S.String),
           name: S.optional(S.String),
           rulePattern: S.optional(S.String),
-          options: S.optional(__S(85, __c2, 21)),
+          options: S.optional(__S(86, __c2, 22)),
           weight: S.optional(S.String),
           originsGroupId: S.optional(S.String),
           originProtocol: S.optional(S.String),
@@ -526,20 +555,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -552,8 +581,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          value: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          value: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ResourceOptionsBoolOption" });
     case 1:
@@ -561,8 +590,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          simpleValue: S.optional(S.String),
-          customValues: S.optional(__S(65, __c2, 1)),
+          simpleValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          customValues: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "ResourceOptionsCachingTimes" });
     case 3:
@@ -570,14 +599,14 @@ function __c2(j: number): any {
         S.Struct({
           value: S.optional(__S(66, __c2, 2)),
           defaultValue: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ResourceOptionsEdgeCacheSettings" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          value: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ResourceOptionsInt64Option" });
     case 5:
@@ -585,8 +614,8 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          value: S.optional(__S(69, __c2, 5)),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          value: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ResourceOptionsStringsListOption" });
     case 7:
@@ -615,87 +644,98 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(__S(68, __c2, 4)),
-          forwardHostHeader: S.optional(__S(64, __c2, 0)),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
-      ).annotate({ identifier: "ResourceOptionsHostOptions" });
+      ).annotate({ identifier: "ResourceOptionsStringOption" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          value: S.optional(__S(65, __c2, 1)),
+          host: S.optional(__S(74, __c2, 10)),
+          forwardHostHeader: S.optional(__S(64, __c2, 0)),
         }),
-      ).annotate({ identifier: "ResourceOptionsStringsMapOption" });
+      ).annotate({ identifier: "ResourceOptionsHostOptions" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          body: S.optional(S.String),
-          flag: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          value: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey({})),
         }),
-      ).annotate({ identifier: "ResourceOptionsRewriteOption" });
+      ).annotate({ identifier: "ResourceOptionsStringsMapOption" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          key: S.optional(S.String),
-          type: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          body: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          flag: S.optional(S.String).pipe(S.withDecodingDefaultKey("REWRITE_FLAG_UNSPECIFIED")),
         }),
-      ).annotate({ identifier: "ResourceOptionsSecureKeyOption" });
+      ).annotate({ identifier: "ResourceOptionsRewriteOption" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          policyType: S.optional(S.String),
-          exceptedValues: S.optional(__S(69, __c2, 5)),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SECURE_KEY_URL_TYPE_UNSPECIFIED"),
+          ),
         }),
-      ).annotate({ identifier: "ResourceOptionsIPAddressACLOption" });
+      ).annotate({ identifier: "ResourceOptionsSecureKeyOption" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          codes: S.optional(__S(69, __c2, 5)),
-          useCustomHost: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          policyType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("POLICY_TYPE_UNSPECIFIED"),
+          ),
+          exceptedValues: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "ResourceOptionsFollowRedirectsOption" });
+      ).annotate({ identifier: "ResourceOptionsIPAddressACLOption" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          codes: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
+          useCustomHost: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
-      ).annotate({ identifier: "ResourceOptionsWebsocketsOption" });
+      ).annotate({ identifier: "ResourceOptionsFollowRedirectsOption" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          headers: S.optional(__S(69, __c2, 5)),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
-      ).annotate({ identifier: "ResourceOptionsHeaderFilterOption" });
+      ).annotate({ identifier: "ResourceOptionsWebsocketsOption" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          mode: S.optional(S.String),
-          countries: S.optional(__S(69, __c2, 5)),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          headers: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "ResourceOptionsGeoACLOption" });
+      ).annotate({ identifier: "ResourceOptionsHeaderFilterOption" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          mode: S.optional(S.String),
-          referrers: S.optional(__S(69, __c2, 5)),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
+          countries: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
-      ).annotate({ identifier: "ResourceOptionsReferrerACLOption" });
+      ).annotate({ identifier: "ResourceOptionsGeoACLOption" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          code: S.optional(S.String),
-          content: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
+          referrers: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
+        }),
+      ).annotate({ identifier: "ResourceOptionsReferrerACLOption" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          code: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          content: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResourceOptionsStaticResponseOption" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
           disableCache: S.optional(__S(64, __c2, 0)),
@@ -706,25 +746,25 @@ function __c2(j: number): any {
           slice: S.optional(__S(64, __c2, 0)),
           compressionOptions: S.optional(__S(72, __c2, 8)),
           redirectOptions: S.optional(__S(73, __c2, 9)),
-          hostOptions: S.optional(__S(74, __c2, 10)),
-          staticHeaders: S.optional(__S(75, __c2, 11)),
+          hostOptions: S.optional(__S(75, __c2, 11)),
+          staticHeaders: S.optional(__S(76, __c2, 12)),
           cors: S.optional(__S(70, __c2, 6)),
           stale: S.optional(__S(70, __c2, 6)),
           allowedHttpMethods: S.optional(__S(70, __c2, 6)),
           proxyCacheMethodsSet: S.optional(__S(64, __c2, 0)),
           disableProxyForceRanges: S.optional(__S(64, __c2, 0)),
-          staticRequestHeaders: S.optional(__S(75, __c2, 11)),
-          customServerName: S.optional(__S(68, __c2, 4)),
+          staticRequestHeaders: S.optional(__S(76, __c2, 12)),
+          customServerName: S.optional(__S(74, __c2, 10)),
           ignoreCookie: S.optional(__S(64, __c2, 0)),
-          rewrite: S.optional(__S(76, __c2, 12)),
-          secureKey: S.optional(__S(77, __c2, 13)),
-          ipAddressAcl: S.optional(__S(78, __c2, 14)),
-          followRedirects: S.optional(__S(79, __c2, 15)),
-          websockets: S.optional(__S(80, __c2, 16)),
-          headerFilter: S.optional(__S(81, __c2, 17)),
-          geoAcl: S.optional(__S(82, __c2, 18)),
-          referrerAcl: S.optional(__S(83, __c2, 19)),
-          staticResponse: S.optional(__S(84, __c2, 20)),
+          rewrite: S.optional(__S(77, __c2, 13)),
+          secureKey: S.optional(__S(78, __c2, 14)),
+          ipAddressAcl: S.optional(__S(79, __c2, 15)),
+          followRedirects: S.optional(__S(80, __c2, 16)),
+          websockets: S.optional(__S(81, __c2, 17)),
+          headerFilter: S.optional(__S(82, __c2, 18)),
+          geoAcl: S.optional(__S(83, __c2, 19)),
+          referrerAcl: S.optional(__S(84, __c2, 20)),
+          staticResponse: S.optional(__S(85, __c2, 21)),
         }),
       ).annotate({ identifier: "ResourceOptions" });
   }
@@ -770,13 +810,13 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          rulePattern: S.String,
-          options: S.optional(__S(85, __c2, 21)),
-          weight: S.String,
-          originsGroupId: S.String,
-          originProtocol: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          rulePattern: S.String.pipe(S.withDecodingDefaultKey("")),
+          options: S.optional(__S(86, __c2, 22)),
+          weight: S.String.pipe(S.withDecodingDefaultKey("0")),
+          originsGroupId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          originProtocol: S.String.pipe(S.withDecodingDefaultKey("ORIGIN_PROTOCOL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetResourceRuleResponse" });
   }
@@ -801,7 +841,7 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          rules: __S(193, __c6, 1),
+          rules: __S(193, __c6, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListResourceRulesResponse" });
   }
@@ -815,7 +855,7 @@ function __c7(j: number): any {
           ruleId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           rulePattern: S.optional(S.String),
-          options: S.optional(__S(85, __c2, 21)),
+          options: S.optional(__S(86, __c2, 22)),
           weight: S.optional(S.String),
           originsGroupId: S.optional(S.String),
           originProtocol: S.optional(S.String),

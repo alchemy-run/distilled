@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessGroupsDeleteForZone with distilled cloudflare/zero-trust deleteAccessGroupForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGroupForZone/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessGroupForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGroupForZone/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessGroupForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGroupForZone/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessGroupsDeleteAnAccessGroup/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessGroupNotFound"

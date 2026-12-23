@@ -2,18 +2,8 @@
   "description": "Align rulesets#VersionsListForAccount with distilled cloudflare/rulesets listVersionsForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListVersionsForAccount/input/target",
-      "value": "com.cloudflare.rulesets#ListVersionsForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#ListVersionsForAccount/output/target",
-      "value": "com.cloudflare.rulesets#ListVersionsForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.rulesets#ListVersionsForAccount/traits/smithy.api#paginated",
+      "path": "/shapes/com.cloudflare.rulesets#ListAccountRulesetVersions/traits/smithy.api#paginated",
       "value": {
         "mode": "single",
         "items": "result"

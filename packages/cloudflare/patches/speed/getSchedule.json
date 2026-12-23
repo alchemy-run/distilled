@@ -2,16 +2,6 @@
   "description": "Align speed#ScheduleGet with distilled cloudflare/speed getSchedule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.speed#GetSchedule/input/target",
-      "value": "com.cloudflare.speed#GetScheduleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.speed#GetSchedule/output/target",
-      "value": "com.cloudflare.speed#GetScheduleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.speed#GetSchedule/errors",
       "value": [

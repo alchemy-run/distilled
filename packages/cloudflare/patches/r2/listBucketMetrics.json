@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsMetricsList with distilled cloudflare/r2 listBucketMetrics",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#ListBucketMetrics/input/target",
-      "value": "com.cloudflare.r2#ListBucketMetricsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#ListBucketMetrics/output/target",
-      "value": "com.cloudflare.r2#ListBucketMetricsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#ListBucketMetrics/errors",
       "value": [

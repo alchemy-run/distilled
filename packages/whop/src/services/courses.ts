@@ -142,7 +142,7 @@ export interface CourseChaptersItemLessonsItemVideoAsset {
   /** The signed playback ID of the Mux asset */
   signed_playback_id: string | null;
   /** The signed thumbnail playback token of the Mux asset */
-  signed_thumbnail_playback_token: string | Redacted.Redacted<string> | null;
+  signed_thumbnail_playback_token: Redacted.Redacted<string> | null;
 }
 /** An individual learning unit within a chapter, which can contain text, video, PDF, or assessment content. */
 export interface CourseChaptersItemLessonsItem {

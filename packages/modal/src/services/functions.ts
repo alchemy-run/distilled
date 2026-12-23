@@ -72,11 +72,13 @@ export type StringList = Array<string>;
 export type FunctionDefinitionType =
   | "DEFINITION_TYPE_UNSPECIFIED"
   | "DEFINITION_TYPE_SERIALIZED"
-  | "DEFINITION_TYPE_FILE";
+  | "DEFINITION_TYPE_FILE"
+  | (string & {});
 export type FunctionFunctionType =
   | "FUNCTION_TYPE_UNSPECIFIED"
   | "FUNCTION_TYPE_GENERATOR"
-  | "FUNCTION_TYPE_FUNCTION";
+  | "FUNCTION_TYPE_FUNCTION"
+  | (string & {});
 export type GPUType =
   | "GPU_TYPE_UNSPECIFIED"
   | "GPU_TYPE_T4"
@@ -87,10 +89,11 @@ export type GPUType =
   | "GPU_TYPE_L4"
   | "GPU_TYPE_H100"
   | "GPU_TYPE_L40S"
-  | "GPU_TYPE_H200";
+  | "GPU_TYPE_H200"
+  | (string & {});
 export interface GPUConfig {
   /** Deprecated, at some point */
-  type?: GPUType | (string & {}) | undefined;
+  type?: GPUType | undefined;
   count?: number | undefined;
   gpuType?: string | undefined;
 }
@@ -114,32 +117,35 @@ export interface Resources {
 export type RateLimitInterval =
   | "RATE_LIMIT_INTERVAL_UNSPECIFIED"
   | "RATE_LIMIT_INTERVAL_SECOND"
-  | "RATE_LIMIT_INTERVAL_MINUTE";
+  | "RATE_LIMIT_INTERVAL_MINUTE"
+  | (string & {});
 export interface RateLimit {
   limit?: number | undefined;
-  interval?: RateLimitInterval | (string & {}) | undefined;
+  interval?: RateLimitInterval | undefined;
 }
 export type WebhookType =
   | "WEBHOOK_TYPE_UNSPECIFIED"
   | "WEBHOOK_TYPE_ASGI_APP"
   | "WEBHOOK_TYPE_FUNCTION"
   | "WEBHOOK_TYPE_WSGI_APP"
-  | "WEBHOOK_TYPE_WEB_SERVER";
+  | "WEBHOOK_TYPE_WEB_SERVER"
+  | (string & {});
 export type WebhookAsyncMode =
   | "WEBHOOK_ASYNC_MODE_UNSPECIFIED"
   | "WEBHOOK_ASYNC_MODE_DISABLED"
   | "WEBHOOK_ASYNC_MODE_TRIGGER"
-  | "WEBHOOK_ASYNC_MODE_AUTO";
+  | "WEBHOOK_ASYNC_MODE_AUTO"
+  | (string & {});
 export interface CustomDomainConfig {
   name?: string | undefined;
 }
 export type CustomDomainConfigList = Array<CustomDomainConfig>;
 export interface WebhookConfig {
-  type?: WebhookType | (string & {}) | undefined;
+  type?: WebhookType | undefined;
   method?: string | undefined;
   /** User-supplied "label" component of URL */
   requestedSuffix?: string | undefined;
-  asyncMode?: WebhookAsyncMode | (string & {}) | undefined;
+  asyncMode?: WebhookAsyncMode | undefined;
   customDomains?: CustomDomainConfigList | undefined;
   webServerPort?: number | undefined;
   webServerStartupTimeout?: number | undefined;
@@ -153,11 +159,12 @@ export type CloudProvider =
   | "CLOUD_PROVIDER_AWS"
   | "CLOUD_PROVIDER_GCP"
   | "CLOUD_PROVIDER_AUTO"
-  | "CLOUD_PROVIDER_OCI";
+  | "CLOUD_PROVIDER_OCI"
+  | (string & {});
 export interface SharedVolumeMount {
   mountPath?: string | undefined;
   sharedVolumeId?: string | undefined;
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
 }
 export type SharedVolumeMountList = Array<SharedVolumeMount>;
 export interface FunctionRetryPolicy {
@@ -167,7 +174,11 @@ export interface FunctionRetryPolicy {
   /** NOTE: two-byte field number not used for special reason. copy-paste error. Ref: PR #2542 */
   retries?: number | undefined;
 }
-export type PTYInfoPTYType = "PTY_TYPE_UNSPECIFIED" | "PTY_TYPE_FUNCTION" | "PTY_TYPE_SHELL";
+export type PTYInfoPTYType =
+  | "PTY_TYPE_UNSPECIFIED"
+  | "PTY_TYPE_FUNCTION"
+  | "PTY_TYPE_SHELL"
+  | (string & {});
 export interface PTYInfo {
   /** Soon deprecated */
   enabled?: boolean | undefined;
@@ -176,7 +187,7 @@ export interface PTYInfo {
   envTerm?: string | undefined;
   envColorterm?: string | undefined;
   envTermProgram?: string | undefined;
-  ptyType?: PTYInfoPTYType | (string & {}) | undefined;
+  ptyType?: PTYInfoPTYType | undefined;
   noTerminateOnIdleStdin?: boolean | undefined;
 }
 export interface WebUrlInfo {
@@ -201,10 +212,11 @@ export type CheckpointStatus =
   | "CHECKPOINT_STATUS_PENDING"
   | "CHECKPOINT_STATUS_PROCESSING"
   | "CHECKPOINT_STATUS_READY"
-  | "CHECKPOINT_STATUS_FAILED";
+  | "CHECKPOINT_STATUS_FAILED"
+  | (string & {});
 export interface CheckpointInfo {
   checksum?: string | undefined;
-  status?: CheckpointStatus | (string & {}) | undefined;
+  status?: CheckpointStatus | undefined;
   checkpointId?: string | undefined;
   runtimeFingerprint?: string | undefined;
   size?: string | undefined;
@@ -225,23 +237,24 @@ export interface S3Mount {
   readOnly?: boolean | undefined;
 }
 export type S3MountList = Array<S3Mount>;
-export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP";
+export type CloudBucketMountBucketType = "UNSPECIFIED" | "S3" | "R2" | "GCP" | (string & {});
 export type CloudBucketMountMetadataTTLType =
   | "METADATA_TTL_TYPE_UNSPECIFIED"
   | "METADATA_TTL_TYPE_MINIMAL"
-  | "METADATA_TTL_TYPE_INDEFINITE";
+  | "METADATA_TTL_TYPE_INDEFINITE"
+  | (string & {});
 export interface CloudBucketMount {
   bucketName?: string | undefined;
   mountPath?: string | undefined;
   credentialsSecretId?: string | undefined;
   readOnly?: boolean | undefined;
-  bucketType?: CloudBucketMountBucketType | (string & {}) | undefined;
+  bucketType?: CloudBucketMountBucketType | undefined;
   requesterPays?: boolean | undefined;
   bucketEndpointUrl?: string | undefined;
   keyPrefix?: string | undefined;
   oidcAuthRoleArn?: string | undefined;
   forcePathStyle?: boolean | undefined;
-  metadataTtlType?: CloudBucketMountMetadataTTLType | (string & {}) | undefined;
+  metadataTtlType?: CloudBucketMountMetadataTTLType | undefined;
   metadataTtlSeconds?: string | undefined;
 }
 export type CloudBucketMountList = Array<CloudBucketMount>;
@@ -257,7 +270,8 @@ export interface SchedulerPlacement {
 export type ClassParameterInfoParameterSerializationFormat =
   | "PARAM_SERIALIZATION_FORMAT_UNSPECIFIED"
   | "PARAM_SERIALIZATION_FORMAT_PICKLE"
-  | "PARAM_SERIALIZATION_FORMAT_PROTO";
+  | "PARAM_SERIALIZATION_FORMAT_PROTO"
+  | (string & {});
 export type ParameterType =
   | "PARAM_TYPE_UNSPECIFIED"
   | "PARAM_TYPE_STRING"
@@ -268,10 +282,11 @@ export type ParameterType =
   | "PARAM_TYPE_LIST"
   | "PARAM_TYPE_DICT"
   | "PARAM_TYPE_NONE"
-  | "PARAM_TYPE_BOOL";
+  | "PARAM_TYPE_BOOL"
+  | (string & {});
 export type GenericPayloadTypeList = Array<GenericPayloadType>;
 export interface GenericPayloadType {
-  baseType?: ParameterType | (string & {}) | undefined;
+  baseType?: ParameterType | undefined;
   /** sub-type for generic types like lists */
   subTypes?: GenericPayloadTypeList | undefined;
 }
@@ -279,7 +294,7 @@ export interface GenericPayloadType {
 export interface ClassParameterSpec {
   name?: string | undefined;
   /** TODO: deprecate - use full_type instead */
-  type?: ParameterType | (string & {}) | undefined;
+  type?: ParameterType | undefined;
   hasDefault?: boolean | undefined;
   /** Default *values* are only registered for class parameters */
   stringDefault?: string | undefined;
@@ -292,7 +307,7 @@ export interface ClassParameterSpec {
 }
 export type ClassParameterSpecList = Array<ClassParameterSpec>;
 export interface ClassParameterInfo {
-  format?: ClassParameterInfoParameterSerializationFormat | (string & {}) | undefined;
+  format?: ClassParameterInfoParameterSerializationFormat | undefined;
   /** only set for PARAM_SERIALIZATION_FORMAT_PROTO */
   schema?: ClassParameterSpecList | undefined;
 }
@@ -322,10 +337,13 @@ export interface Schedule {
   cron?: ScheduleCron | undefined;
   period?: SchedulePeriod | undefined;
 }
-export type FunctionSchemaFunctionSchemaType = "FUNCTION_SCHEMA_UNSPECIFIED" | "FUNCTION_SCHEMA_V1";
+export type FunctionSchemaFunctionSchemaType =
+  | "FUNCTION_SCHEMA_UNSPECIFIED"
+  | "FUNCTION_SCHEMA_V1"
+  | (string & {});
 export interface FunctionSchema {
   /** allows easy disambiguation between empty schema and no schema collection etc. */
-  schemaType?: FunctionSchemaFunctionSchemaType | (string & {}) | undefined;
+  schemaType?: FunctionSchemaFunctionSchemaType | undefined;
   arguments?: ClassParameterSpecList | undefined;
   returnType?: GenericPayloadType | undefined;
 }
@@ -335,11 +353,12 @@ export type DataFormat =
   | "DATA_FORMAT_PICKLE"
   | "DATA_FORMAT_ASGI"
   | "DATA_FORMAT_GENERATOR_DONE"
-  | "DATA_FORMAT_CBOR";
-export type DataFormatList = Array<DataFormat | (string & {})>;
+  | "DATA_FORMAT_CBOR"
+  | (string & {});
+export type DataFormatList = Array<DataFormat>;
 export interface MethodDefinition {
   functionName?: string | undefined;
-  functionType?: FunctionFunctionType | (string & {}) | undefined;
+  functionType?: FunctionFunctionType | undefined;
   webhookConfig?: WebhookConfig | undefined;
   webUrl?: string | undefined;
   webUrlInfo?: WebUrlInfo | undefined;
@@ -379,9 +398,14 @@ export interface HTTPConfig {
   unauthenticated?: boolean | undefined;
   liftAndShiftConfig?: LiftAndShiftConfig | undefined;
 }
-export type NetworkAccessNetworkAccessType = "UNSPECIFIED" | "OPEN" | "BLOCKED" | "ALLOWLIST";
+export type NetworkAccessNetworkAccessType =
+  | "UNSPECIFIED"
+  | "OPEN"
+  | "BLOCKED"
+  | "ALLOWLIST"
+  | (string & {});
 export interface NetworkAccess {
-  networkAccessType?: NetworkAccessNetworkAccessType | (string & {}) | undefined;
+  networkAccessType?: NetworkAccessNetworkAccessType | undefined;
   allowedCidrs?: StringList | undefined;
   allowedDomains?: StringList | undefined;
 }
@@ -396,8 +420,8 @@ export interface Function {
   mountIds?: StringList | undefined;
   imageId?: string | undefined;
   functionSerialized?: string | undefined;
-  definitionType?: FunctionDefinitionType | (string & {}) | undefined;
-  functionType?: FunctionFunctionType | (string & {}) | undefined;
+  definitionType?: FunctionDefinitionType | undefined;
+  functionType?: FunctionFunctionType | undefined;
   resources?: Resources | undefined;
   secretIds?: StringList | undefined;
   rateLimit?: RateLimit | undefined;
@@ -413,7 +437,7 @@ export interface Function {
   /** To be replaced by autoscaler_settings.scaledown_period */
   taskIdleTimeoutSecs?: number | undefined;
   /** Deprecated at some point */
-  cloudProvider?: CloudProvider | (string & {}) | undefined;
+  cloudProvider?: CloudProvider | undefined;
   /** To be replaced by autoscaler_settings.min_containers */
   warmPoolSize?: number | undefined;
   webUrl?: string | undefined;
@@ -522,7 +546,7 @@ export interface FunctionData {
   /** Note: FunctionData pulls "up" a subset of fields from Function message that will get deprecated there and made authoritative here, at the top-level. All remaining fields will stay within the Function message itself and a single FunctionData will contain a list of such (ranked) Functions. The top-level fields capture data not specific to any particular underlying task (like warm-pool-size, applicable across all tasks), while fields specific to the task (like the resource request) will exist at the bottom level. */
   moduleName?: string | undefined;
   functionName?: string | undefined;
-  functionType?: FunctionFunctionType | (string & {}) | undefined;
+  functionType?: FunctionFunctionType | undefined;
   /** Scheduling related fields. */
   warmPoolSize?: number | undefined;
   concurrencyLimit?: number | undefined;
@@ -616,7 +640,8 @@ export type WarningWarningType =
   | "WARNING_TYPE_UNSPECIFIED"
   | "WARNING_TYPE_CLIENT_DEPRECATION"
   | "WARNING_TYPE_RESOURCE_LIMIT"
-  | "WARNING_TYPE_FUNCTION_CONFIGURATION";
+  | "WARNING_TYPE_FUNCTION_CONFIGURATION"
+  | (string & {});
 export interface Warning {
   type: WarningWarningType;
   message: string;
@@ -693,7 +718,8 @@ export type FunctionCallInputStatus =
   | "FUNCTION_CALL_INPUT_STATUS_IDLE_TIMEOUT"
   | "FUNCTION_CALL_INPUT_STATUS_MEMORY_MANAGER_EVICTION"
   | "FUNCTION_CALL_INPUT_STATUS_MEMORY_THRASHING_EVICTION"
-  | "FUNCTION_CALL_INPUT_STATUS_KERNEL_OOM_KILL";
+  | "FUNCTION_CALL_INPUT_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 export interface FunctionCallInputInfo {
   enqueuedAt?: string | undefined;
   startedAt?: string | undefined;
@@ -741,7 +767,7 @@ export interface FunctionBindParamsRequest {
   functionOptions?: FunctionOptions | undefined;
   environmentName?: string | undefined;
   /** Only used for the input plane. */
-  authSecret?: string | Redacted.Redacted<string> | undefined;
+  authSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface FunctionBindParamsResponse {
   boundFunctionId: string;
@@ -786,7 +812,7 @@ export interface FunctionCallGetDataInRequest {
 }
 /** Chunks of data that can be streamed in and out of tasks. */
 export interface DataChunk {
-  dataFormat?: DataFormat | (string & {}) | undefined;
+  dataFormat?: DataFormat | undefined;
   data?: string | undefined;
   dataBlobId?: string | undefined;
   /** Index of this data chunk in the stream. */
@@ -874,7 +900,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 export interface InputCallGraphInfo {
   inputId: string;
   status: GenericResultGenericStatus;
@@ -916,7 +943,7 @@ export interface FunctionGetFlashAuthTokenRequest {
   functionId?: string | undefined;
 }
 export interface FunctionGetFlashAuthTokenResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface FunctionGetMetricsRequest {
   functionId?: string | undefined;
@@ -1064,22 +1091,27 @@ export interface FunctionListVariantsResponse {
 export type FunctionCallType =
   | "FUNCTION_CALL_TYPE_UNSPECIFIED"
   | "FUNCTION_CALL_TYPE_UNARY"
-  | "FUNCTION_CALL_TYPE_MAP";
+  | "FUNCTION_CALL_TYPE_MAP"
+  | (string & {});
 export interface FunctionInput {
   /** serialized (args, kwargs). */
   args?: string | undefined;
   argsBlobId?: string | undefined;
   finalInput?: boolean | undefined;
   /** For args_oneof. */
-  dataFormat?: DataFormat | (string & {}) | undefined;
+  dataFormat?: DataFormat | undefined;
   /** specifies which method to call when calling a class/object function */
   methodName?: string | undefined;
 }
-export type BlobUploadResultOutcome = "OUTCOME_UNSPECIFIED" | "OUTCOME_SUCCESS" | "OUTCOME_FAILURE";
+export type BlobUploadResultOutcome =
+  | "OUTCOME_UNSPECIFIED"
+  | "OUTCOME_SUCCESS"
+  | "OUTCOME_FAILURE"
+  | (string & {});
 export interface BlobUploadResult {
   /** The blob id (from BlobCreateResponse) that this upload attempt targeted. */
   blobId?: string | undefined;
-  outcome?: BlobUploadResultOutcome | (string & {}) | undefined;
+  outcome?: BlobUploadResultOutcome | undefined;
   throughputBytesS?: string | undefined;
 }
 export type BlobUploadResultList = Array<BlobUploadResult>;
@@ -1096,14 +1128,15 @@ export type FunctionCallInvocationType =
   | "FUNCTION_CALL_INVOCATION_TYPE_SYNC_LEGACY"
   | "FUNCTION_CALL_INVOCATION_TYPE_ASYNC_LEGACY"
   | "FUNCTION_CALL_INVOCATION_TYPE_ASYNC"
-  | "FUNCTION_CALL_INVOCATION_TYPE_SYNC";
+  | "FUNCTION_CALL_INVOCATION_TYPE_SYNC"
+  | (string & {});
 export interface FunctionMapRequest {
   functionId?: string | undefined;
   parentInputId?: string | undefined;
   returnExceptions?: boolean | undefined;
-  functionCallType?: FunctionCallType | (string & {}) | undefined;
+  functionCallType?: FunctionCallType | undefined;
   pipelinedInputs?: FunctionPutInputsItemList | undefined;
-  functionCallInvocationType?: FunctionCallInvocationType | (string & {}) | undefined;
+  functionCallInvocationType?: FunctionCallInvocationType | undefined;
   fromSpawnMap?: boolean | undefined;
 }
 export interface FunctionPutInputsResponseItem {
@@ -1124,7 +1157,7 @@ export interface FunctionPrecreateRequest {
   appId?: string | undefined;
   functionName?: string | undefined;
   existingFunctionId?: string | undefined;
-  functionType?: FunctionFunctionType | (string & {}) | undefined;
+  functionType?: FunctionFunctionType | undefined;
   webhookConfig?: WebhookConfig | undefined;
   /** Mapping of method names to method definitions, only non-empty for class service functions */
   methodDefinitions?: MethodDefinitionMap | undefined;
@@ -1147,7 +1180,7 @@ export interface FunctionPutInputsResponse {
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
-  status?: GenericResultGenericStatus | (string & {}) | undefined;
+  status?: GenericResultGenericStatus | undefined;
   /** Exception message for failures, if available. */
   exception?: string | undefined;
   /** Status code of the container entrypoint or builder process if it terminates unexpectedly. */
@@ -1171,7 +1204,7 @@ export interface FunctionPutOutputsItem {
   inputStartedAt?: number | undefined;
   outputCreatedAt?: number | undefined;
   /** for result.data_oneof */
-  dataFormat?: DataFormat | (string & {}) | undefined;
+  dataFormat?: DataFormat | undefined;
   retryCount?: number | undefined;
   /** injected by the worker */
   functionCallId?: string | undefined;

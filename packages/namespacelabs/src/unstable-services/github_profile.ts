@@ -183,7 +183,8 @@ export type BuilderMode =
   | "BUILDER_MODE_UNSPECIFIED"
   | "USE_REMOTE_BUILDER"
   | "USE_LOCAL_CACHE"
-  | "NO_CACHING";
+  | "NO_CACHING"
+  | (string & {});
 /** UbuntuBaseImageSpec defines Ubuntu APT package customizations for runner images. */
 export interface UbuntuBaseImageSpec {
   /** List of Ubuntu APT packages to install. */
@@ -205,11 +206,12 @@ export type NetworkPolicyEgressPolicy =
   | "EGRESS_POLICY_UNKNOWN"
   | "EGRESS_POLICY_NONE"
   | "EGRESS_POLICY_DOMAIN_ALLOW_LIST"
-  | "EGRESS_POLICY_TAG";
+  | "EGRESS_POLICY_TAG"
+  | (string & {});
 /** NetworkPolicy configures network egress restrictions for runners. */
 export interface NetworkPolicy {
   /** Egress policy controlling outbound network access. */
-  egress?: NetworkPolicyEgressPolicy | (string & {}) | undefined;
+  egress?: NetworkPolicyEgressPolicy | undefined;
   /** List of domains allowed for egress when policy is DOMAIN_ALLOW_LIST. Must be empty unless egress is DOMAIN_ALLOW_LIST. */
   egressDomainAllowList?: StringList | undefined;
   /** When true, runs the egress domain allow list in advisory mode: traffic is not blocked, but egress decisions are still recorded. Must be false unless egress is DOMAIN_ALLOW_LIST. */
@@ -223,7 +225,8 @@ export type AccessLevel =
   | "ACCESS_LEVEL_PERMISSIVE"
   | "ACCESS_LEVEL_LIMITED"
   | "ACCESS_LEVEL_RESTRICTED"
-  | "ACCESS_LEVEL_CUSTOM";
+  | "ACCESS_LEVEL_CUSTOM"
+  | (string & {});
 /** Defines a permission grant on a resource. Permissions are used to restrict what a token is allowed to do. See https://namespace.so/docs/security/permissions for a list of available resource types and actions. */
 export interface Permission {
   /** The type of resource this permission applies to, e.g. "instance", "vault/object", "token/revokable". */
@@ -247,7 +250,7 @@ export interface RunnerProfileSpec {
   /** Cache volume configuration for persistent storage across runner instances. */
   cacheVolumeSettings?: CacheVolumeSettingsList | undefined;
   /** Builder mode controls how builds are executed. */
-  builderMode?: BuilderMode | (string & {}) | undefined;
+  builderMode?: BuilderMode | undefined;
   /** List of experimental features to enable for runners using this profile. */
   experimentalFeatures?: StringList | undefined;
   /** Optional emoji to visually identify the profile in UI. */
@@ -257,7 +260,7 @@ export interface RunnerProfileSpec {
   /** Network policy for egress restrictions. */
   networkPolicy?: NetworkPolicy | undefined;
   /** Controls which Namespace features the runner workload can access. */
-  accessLevel?: AccessLevel | (string & {}) | undefined;
+  accessLevel?: AccessLevel | undefined;
   /** Size of the swap file to provision on the runner, in megabytes. */
   swapSizeMb?: number | undefined;
   customPermissions?: PermissionList | undefined;
@@ -266,7 +269,12 @@ export interface CreateProfileRequest {
   /** Profile specification. */
   spec?: RunnerProfileSpec | undefined;
 }
-export type CustomRunnerImageStatusStatus = "STATUS_UNKNOWN" | "BUILDING" | "FAILED" | "READY";
+export type CustomRunnerImageStatusStatus =
+  | "STATUS_UNKNOWN"
+  | "BUILDING"
+  | "FAILED"
+  | "READY"
+  | (string & {});
 /** CustomRunnerImageStatus contains the build and deployment status of a custom image. */
 export interface CustomRunnerImageStatus {
   /** Full image reference (registry path and tag). */
@@ -589,13 +597,13 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          aptPackage: S.optional(__S(64, __c4, 0)),
+          aptPackage: S.optional(__S(64, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "UbuntuBaseImageSpec" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dockerfileContent: S.optional(S.String),
+          dockerfileContent: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DockerBaseImageSpec" });
     case 3:
@@ -608,13 +616,13 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          imageRef: S.String,
-          status: S.String,
-          lastBuildError: S.String,
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          lastBuildError: S.String.pipe(S.withDecodingDefaultKey("")),
           startedBuildAt: S.optional(S.String),
           builtAt: S.optional(S.String),
           lastErrorAt: S.optional(S.String),
-          buildRef: S.String,
+          buildRef: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CustomRunnerImageStatus" });
     case 5:
@@ -629,7 +637,7 @@ function __c4(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          customRunnerImage: __S(70, __c4, 6),
+          customRunnerImage: __S(70, __c4, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "RunnerProfileStatus" });
   }
@@ -639,8 +647,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 1:
@@ -648,24 +656,24 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          virtualCpu: S.optional(S.Number),
-          memoryMegabytes: S.optional(S.Number),
-          machineArch: S.optional(S.String),
-          os: S.optional(S.String),
-          selectors: S.optional(__S(81, __c5, 1)),
+          virtualCpu: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          memoryMegabytes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          machineArch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          os: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          selectors: S.optional(__S(81, __c5, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "InstanceShape" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          volumeSizeGb: S.optional(S.Number),
-          volumeReservedSizeGb: S.optional(S.Number),
-          bundledContainerCache: S.optional(S.Boolean),
-          bundledBuildkitCache: S.optional(S.Boolean),
-          bundledGitMirror: S.optional(S.Boolean),
-          bundledRunnerToolsCache: S.optional(S.Boolean),
-          bundledRunnerActionsCache: S.optional(S.Boolean),
-          allowCommitFromBranch: S.optional(__S(64, __c4, 0)),
+          volumeSizeGb: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          volumeReservedSizeGb: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          bundledContainerCache: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          bundledBuildkitCache: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          bundledGitMirror: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          bundledRunnerToolsCache: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          bundledRunnerActionsCache: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          allowCommitFromBranch: S.optional(__S(64, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CacheVolumeSettings" });
     case 4:
@@ -673,18 +681,18 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          egress: S.optional(S.String),
-          egressDomainAllowList: S.optional(__S(64, __c4, 0)),
-          advisory: S.optional(S.Boolean),
-          egressPolicyTag: S.optional(S.String),
+          egress: S.optional(S.String).pipe(S.withDecodingDefaultKey("EGRESS_POLICY_UNKNOWN")),
+          egressDomainAllowList: S.optional(__S(64, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
+          advisory: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          egressPolicyTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "NetworkPolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          resourceType: S.optional(S.String),
-          resourceId: S.optional(S.String),
-          actions: S.optional(__S(64, __c4, 0)),
+          resourceType: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          actions: S.optional(__S(64, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Permission" });
     case 7:
@@ -692,27 +700,31 @@ function __c5(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(S.String),
-          description: S.optional(S.String),
-          os: S.optional(S.String),
+          tag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          os: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           instanceShape: S.optional(__S(82, __c5, 2)),
-          cacheVolumeSettings: S.optional(__S(84, __c5, 4)),
-          builderMode: S.optional(S.String),
-          experimentalFeatures: S.optional(__S(64, __c4, 0)),
-          emoji: S.optional(S.String),
+          cacheVolumeSettings: S.optional(__S(84, __c5, 4)).pipe(S.withDecodingDefaultKey([])),
+          builderMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BUILDER_MODE_UNSPECIFIED"),
+          ),
+          experimentalFeatures: S.optional(__S(64, __c4, 0)).pipe(S.withDecodingDefaultKey([])),
+          emoji: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           customRunnerImageSpec: S.optional(__S(67, __c4, 3)),
           networkPolicy: S.optional(__S(85, __c5, 5)),
-          accessLevel: S.optional(S.String),
-          swapSizeMb: S.optional(S.Number),
-          customPermissions: S.optional(__S(87, __c5, 7)),
+          accessLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("ACCESS_LEVEL_UNSPECIFIED"),
+          ),
+          swapSizeMb: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          customPermissions: S.optional(__S(87, __c5, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "RunnerProfileSpec" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          profileId: S.String,
+          profileId: S.String.pipe(S.withDecodingDefaultKey("")),
           spec: S.optional(__S(88, __c5, 8)),
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("0")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           status: S.optional(__S(71, __c4, 7)),
@@ -755,7 +767,7 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          profiles: __S(113, __c7, 1),
+          profiles: __S(113, __c7, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListProfilesResponse" });
   }

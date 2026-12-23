@@ -4,7 +4,8 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
 import {
-  CloudflareProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -28,9 +29,9 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface ListRequest {}
+export interface ListApiVersioningRequest {}
 /** A single release in the API versioning calendar. */
-export interface ApiVersioningReleaseCalendarEntry {
+export interface ReleaseCalendarEntry {
   /** The train name for this release. New trains occur roughly every six months but may happen more frequently when a specific need arises. Unversioned requests fall back to the earliest release on the calendar. */
   train: string;
   /** The composite version tag (`YYYY-MM-DD.train`) used in the `api-version` request header. */
@@ -39,21 +40,25 @@ export interface ApiVersioningReleaseCalendarEntry {
   versionDate: string;
 }
 /** Released versions in ascending date order, followed by one `rolling` entry dated at the newest release. */
-export type ListResponseBodyList = Array<ApiVersioningReleaseCalendarEntry>;
-export type ListResponse = ListResponseBodyList;
-export type ListError = CloudflareOpError;
+export type ListApiVersioningResponseResult = Array<ReleaseCalendarEntry>;
+export type ListApiVersioningResponse = ListApiVersioningResponseResult;
+export type ListApiVersioningError = CloudflareOpError;
 /** List API release calendar Returns the release calendar for the Cloudflare API versioning system. Each entry contains a date, train name, and composite version tag that clients use in the `api-version` request header. Releases are grouped into named trains; new trains occur roughly every six months but may happen more frequently when a specific need arises. A release is listed from its release date (UTC); future releases are not advertised. Requests that omit the `api-version` header fall back to the earliest release on the calendar. The list grows by one entry with each release (roughly monthly), and the `rolling` entry moves to the newest release. */
-export const list: API.OperationMethod<ListRequest, ListResponse, ListError, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(0, __c0, 0) as any as S.Schema<ListRequest>,
-    output: __S(3, __c0, 3) as any as S.Schema<ListResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "List",
-  }));
+export const listApiVersioning: API.OperationMethod<
+  ListApiVersioningRequest,
+  ListApiVersioningResponse,
+  ListApiVersioningError,
+  CloudflarePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<ListApiVersioningRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<ListApiVersioningResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflarePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListApiVersioning",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -61,7 +66,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/versions/calendar", code: 200 })),
-      ).annotate({ identifier: "ListRequest" });
+      ).annotate({ identifier: "ListApiVersioningRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -69,12 +74,12 @@ function __c0(j: number): any {
           version: S.String,
           versionDate: S.String.pipe(T.Body("version_date")),
         }),
-      ).annotate({ identifier: "ApiVersioningReleaseCalendarEntry" });
+      ).annotate({ identifier: "ReleaseCalendarEntry" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
       return S.suspend(() => __S(2, __c0, 2).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "ListResponse",
+        identifier: "ListApiVersioningResponse",
       });
   }
 }

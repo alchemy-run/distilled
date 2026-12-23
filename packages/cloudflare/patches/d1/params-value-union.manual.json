@@ -5,21 +5,6 @@
       "op": "replace",
       "path": "/shapes/com.cloudflare.d1#D1Params/member/target",
       "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.d1#D1Params/member/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.d1#D1Params/member/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.d1#D1Params/member/target",
-      "value": "smithy.api#Document"
     }
   ]
 }

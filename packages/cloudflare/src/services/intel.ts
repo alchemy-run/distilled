@@ -221,84 +221,39 @@ export class IndicatorFeedsNotEntitled
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type SecurityCenterIssueClasses = Array<string>;
-export type SecurityCenterIssueType =
-  | "compliance_violation"
-  | "email_security"
-  | "exposed_infrastructure"
-  | "insecure_configuration"
-  | "weak_authentication"
-  | "configuration_suggestion";
-export type SecurityCenterIssueTypes = Array<SecurityCenterIssueType | (string & {})>;
-export type SecurityCenterProducts = Array<string>;
-/** Who generated the insight. `cloudflare` for Cloudflare-generated insights, otherwise the partner. */
-export type SecurityCenterSource = "cloudflare" | "riskrecon";
-export type SecurityCenterSources = Array<SecurityCenterSource | (string & {})>;
-export type SecurityCenterSeverityQueryParamItem = "low" | "moderate" | "critical";
-export type SecurityCenterSeverityQueryParam = Array<
-  SecurityCenterSeverityQueryParamItem | (string & {})
->;
-export type SecurityCenterSubjects = Array<string>;
-export interface ClassAttackSurfaceReportIssueRequest {
-  /** Identifier. */
-  accountId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: SecurityCenterIssueClasses | undefined;
-  issueType?: SecurityCenterIssueTypes | undefined;
-  product?: SecurityCenterProducts | undefined;
-  source?: SecurityCenterSources | undefined;
-  severity?: SecurityCenterSeverityQueryParam | undefined;
-  subject?: SecurityCenterSubjects | undefined;
-  issueClassNeq?: SecurityCenterIssueClasses | undefined;
-  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
-  productNeq?: SecurityCenterProducts | undefined;
-  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
-  subjectNeq?: SecurityCenterSubjects | undefined;
-}
-export interface ClassAttackSurfaceReportIssueResponseBodyItem {
-  count?: number | null | undefined;
-  value?: string | null | undefined;
-}
-export type ClassAttackSurfaceReportIssueResponseBodyList =
-  Array<ClassAttackSurfaceReportIssueResponseBodyItem>;
-export type ClassAttackSurfaceReportIssueResponse = ClassAttackSurfaceReportIssueResponseBodyList;
 export interface CreateIndicatorFeedRequest {
   /** Identifier */
   accountId: string;
+  /** The description of the example test */
   description?: string | undefined;
+  /** The name of the indicator feed */
   name?: string | undefined;
 }
 export interface CreateIndicatorFeedResponse {
   /** The date and time when the data entry was created */
   createdOn?: string | null | undefined;
+  /** The description of the example test */
   description?: string | null | undefined;
+  /** The unique identifier for the indicator feed */
   id?: number | null | undefined;
+  /** Whether the indicator feed can be attributed to a provider */
   isAttributable?: boolean | null | undefined;
+  /** Whether the indicator feed can be downloaded */
   isDownloadable?: boolean | null | undefined;
+  /** Whether the indicator feed is exposed to customers */
   isPublic?: boolean | null | undefined;
   /** The date and time when the data entry was last modified */
   modifiedOn?: string | null | undefined;
+  /** The name of the indicator feed */
   name?: string | null | undefined;
 }
-export interface CreateIndicatorFeedPermissionRequest {
-  /** Identifier */
-  accountId: string;
-  /** The Cloudflare account tag of the account to change permissions on */
-  accountTag?: string | undefined;
-  /** The ID of the feed to add/remove permissions on */
-  feedId?: number | undefined;
-}
-export interface CreateIndicatorFeedPermissionResponse {
-  /** Whether the update succeeded or not */
-  success?: boolean | null | undefined;
-}
-export interface CreateIndicatorFeedsProviderRequest {
+export interface CreateIndicatorFeedProviderRequest {
   /** Identifier */
   accountId: string;
   /** The name of the provider */
   name: string;
 }
-export interface CreateIndicatorFeedsProviderResponse {
+export interface CreateIndicatorFeedProviderResponse {
   /** The numeric account ID the provider was created for. Distinct from the path `account_id` parameter, which carries the account identifier string used for routing. */
   accountId: number;
   /** The name of the provider */
@@ -307,44 +262,44 @@ export interface CreateIndicatorFeedsProviderResponse {
   providerId: number;
 }
 /** Content category IDs to add. */
-export type CreateMiscategorizationRequestContentAddsList = Array<number>;
+export type CreateMiscategorizationRequestContentAdds = Array<number>;
 /** Content category IDs to remove. */
-export type CreateMiscategorizationRequestContentRemovesList = Array<number>;
+export type CreateMiscategorizationRequestContentRemoves = Array<number>;
 export type CreateMiscategorizationRequestIndicatorType = "domain" | "ipv4" | "ipv6" | "url";
 /** Security category IDs to add. */
-export type CreateMiscategorizationRequestSecurityAddsList = Array<number>;
+export type CreateMiscategorizationRequestSecurityAdds = Array<number>;
 /** Security category IDs to remove. */
-export type CreateMiscategorizationRequestSecurityRemovesList = Array<number>;
+export type CreateMiscategorizationRequestSecurityRemoves = Array<number>;
 export interface CreateMiscategorizationRequest {
   /** Identifier. */
   accountId: string;
   /** Content category IDs to add. */
-  contentAdds?: CreateMiscategorizationRequestContentAddsList | undefined;
+  contentAdds?: CreateMiscategorizationRequestContentAdds | undefined;
   /** Content category IDs to remove. */
-  contentRemoves?: CreateMiscategorizationRequestContentRemovesList | undefined;
+  contentRemoves?: CreateMiscategorizationRequestContentRemoves | undefined;
   indicatorType?: CreateMiscategorizationRequestIndicatorType | (string & {}) | undefined;
   /** Provide only if indicator_type is `ipv4` or `ipv6`. */
   ip?: string | null | undefined;
   /** Security category IDs to add. */
-  securityAdds?: CreateMiscategorizationRequestSecurityAddsList | undefined;
+  securityAdds?: CreateMiscategorizationRequestSecurityAdds | undefined;
   /** Security category IDs to remove. */
-  securityRemoves?: CreateMiscategorizationRequestSecurityRemovesList | undefined;
+  securityRemoves?: CreateMiscategorizationRequestSecurityRemoves | undefined;
   /** Provide only if indicator_type is `domain` or `url`. Example if indicator_type is `domain`: `example.com`. Example if indicator_type is `url`: `https://example.com/news/`. */
   url?: string | undefined;
 }
-export interface IntelSchemasMessagesItemSource {
+export interface SchemasMessageSource {
   pointer?: string | null | undefined;
 }
-export interface IntelSchemasMessagesItem {
+export interface SchemasMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: IntelSchemasMessagesItemSource | null | undefined;
+  source?: SchemasMessageSource | null | undefined;
 }
-export type IntelSchemasMessages = Array<IntelSchemasMessagesItem>;
+export type SchemasMessages = Array<SchemasMessage>;
 export interface CreateMiscategorizationResponse {
-  errors: IntelSchemasMessages;
-  messages: IntelSchemasMessages;
+  errors: SchemasMessages;
+  messages: SchemasMessages;
   /** Whether the API call was successful. */
   success: boolean;
 }
@@ -358,7 +313,7 @@ export interface CreateSinkholeRequest {
   /** The id of the R2 instance. Required if you want to store large request bodies in R2. */
   r2Id?: string | undefined;
   /** The secret key for the R2 API token. Required if you want to store large request bodies in R2. */
-  r2Secret?: string | Redacted.Redacted<string> | undefined;
+  r2Secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateSinkholeResponse {
   /** The account tag that owns this sinkhole. */
@@ -376,7 +331,7 @@ export interface CreateSinkholeResponse {
   /** The id of the R2 instance. */
   r2Id?: string | null | undefined;
 }
-export interface CreateSinkholesIngressRequest {
+export interface CreateSinkholeIngressRequest {
   /** The unique identifier for the Cloudflare zone. */
   zoneId: string;
   /** The unique identifier for the sinkhole. */
@@ -384,7 +339,7 @@ export interface CreateSinkholesIngressRequest {
   /** The CIDR block for the ingress rule in IPv4 or IPv6 notation (e.g., 192.0.2.0/24). Provide a Cloudflare BYOIP CIDR that your account owns. */
   cidr: string;
 }
-export interface CreateSinkholesIngressResponse {
+export interface CreateSinkholeIngressResponse {
   /** The CIDR block for the ingress rule. */
   cidr?: string | null | undefined;
   /** The date and time when the ingress rule was created. */
@@ -398,25 +353,6 @@ export interface CreateSinkholesIngressResponse {
   /** The zone tag associated with this ingress rule. */
   zoneTag?: string | null | undefined;
 }
-export interface DataIndicatorFeedRequest {
-  /** Identifier */
-  accountId: string;
-  /** Indicator feed ID */
-  feedId: number;
-}
-export interface DataIndicatorFeedResponse {}
-export interface DeleteIndicatorFeedPermissionRequest {
-  /** Identifier */
-  accountId: string;
-  /** The Cloudflare account tag of the account to change permissions on */
-  accountTag?: string | undefined;
-  /** The ID of the feed to add/remove permissions on */
-  feedId?: number | undefined;
-}
-export interface DeleteIndicatorFeedPermissionResponse {
-  /** Whether the update succeeded or not */
-  success?: boolean | null | undefined;
-}
 export interface DeleteSinkholeRequest {
   /** The unique identifier for the Cloudflare account. */
   accountId: string;
@@ -424,7 +360,7 @@ export interface DeleteSinkholeRequest {
   sinkholeId: string;
 }
 export type DeleteSinkholeResponse = unknown;
-export interface DeleteSinkholesIngressRequest {
+export interface DeleteSinkholeIngressRequest {
   /** The unique identifier for the Cloudflare zone. */
   zoneId: string;
   /** The unique identifier for the sinkhole. */
@@ -432,44 +368,118 @@ export interface DeleteSinkholesIngressRequest {
   /** The unique identifier for the ingress rule. */
   ingressId: string;
 }
-export type DeleteSinkholesIngressResponse = unknown;
+export type DeleteSinkholeIngressResponse = unknown;
 export interface DismissAttackSurfaceReportIssueRequest {
   /** Identifier. */
   accountId: string;
   issueId: string;
   dismiss?: boolean | undefined;
 }
-export interface DismissAttackSurfaceReportIssueResponse {}
+export type SecurityCenterMessageSource = SchemasMessageSource;
+export type SecurityCenterMessage = SchemasMessage;
+export type SecurityCenterMessages = Array<SchemasMessage>;
+export interface DismissAttackSurfaceReportIssueResponse {
+  errors: SecurityCenterMessages;
+  messages: SecurityCenterMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
+export interface DismissAttackSurfaceReportIssueLegacyRequest {
+  /** Identifier. */
+  accountId: string;
+  issueId: string;
+  dismiss?: boolean | undefined;
+}
+export interface DismissAttackSurfaceReportIssueLegacyResponse {}
 export interface GetAsnRequest {
   /** Identifier. */
   accountId: string;
   asn: number;
 }
 export type GetAsnResponse = number;
-export interface GetAsnSubnetRequest {
+export type IssueClasses = Array<string>;
+export type IssueType =
+  | "compliance_violation"
+  | "email_security"
+  | "exposed_infrastructure"
+  | "insecure_configuration"
+  | "weak_authentication"
+  | "configuration_suggestion";
+export type IssueTypes = Array<IssueType | (string & {})>;
+export type SecurityCenterProducts = Array<string>;
+/** Who generated the insight. `cloudflare` for Cloudflare-generated insights, otherwise the partner. */
+export type SecurityCenterSource = "cloudflare" | "riskrecon";
+export type SecurityCenterSources = Array<SecurityCenterSource | (string & {})>;
+export type SeverityQueryParamItem = "low" | "moderate" | "critical";
+export type SeverityQueryParam = Array<SeverityQueryParamItem | (string & {})>;
+export type SecurityCenterSubjects = Array<string>;
+export interface GetAttackSurfaceReportIssueClassRequest {
   /** Identifier. */
   accountId: string;
-  asn: number;
+  dismissed?: boolean | undefined;
+  issueClass?: IssueClasses | undefined;
+  issueType?: IssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: IssueClasses | undefined;
+  issueTypeNeq?: IssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
 }
-export type GetAsnSubnetResponseSubnetsList = Array<string>;
-export interface GetAsnSubnetResponse {
-  asn?: number | null | undefined;
+export interface GetAttackSurfaceReportIssueClassResponseResultItem {
   count?: number | null | undefined;
-  ipCountTotal?: number | null | undefined;
-  page?: number | null | undefined;
-  perPage?: number | null | undefined;
-  subnets?: GetAsnSubnetResponseSubnetsList | null | undefined;
+  value?: string | null | undefined;
 }
+export type GetAttackSurfaceReportIssueClassResponseResult =
+  Array<GetAttackSurfaceReportIssueClassResponseResultItem>;
+export type GetAttackSurfaceReportIssueClassResponse =
+  GetAttackSurfaceReportIssueClassResponseResult;
+export interface GetAttackSurfaceReportIssueSeverityRequest {
+  /** Identifier. */
+  accountId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: IssueClasses | undefined;
+  issueType?: IssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: IssueClasses | undefined;
+  issueTypeNeq?: IssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
+}
+export type GetAttackSurfaceReportIssueSeverityResponseResultItem =
+  GetAttackSurfaceReportIssueClassResponseResultItem;
+export type GetAttackSurfaceReportIssueSeverityResponseResult =
+  Array<GetAttackSurfaceReportIssueClassResponseResultItem>;
+export type GetAttackSurfaceReportIssueSeverityResponse =
+  GetAttackSurfaceReportIssueSeverityResponseResult;
 export interface GetAttackSurfaceReportIssueTypeRequest {
   /** Identifier. */
   accountId: string;
+  dismissed?: boolean | undefined;
+  issueClass?: IssueClasses | undefined;
+  issueType?: IssueTypes | undefined;
+  product?: SecurityCenterProducts | undefined;
+  source?: SecurityCenterSources | undefined;
+  severity?: SeverityQueryParam | undefined;
+  subject?: SecurityCenterSubjects | undefined;
+  issueClassNeq?: IssueClasses | undefined;
+  issueTypeNeq?: IssueTypes | undefined;
+  productNeq?: SecurityCenterProducts | undefined;
+  severityNeq?: SeverityQueryParam | undefined;
+  subjectNeq?: SecurityCenterSubjects | undefined;
 }
-export type GetAttackSurfaceReportIssueTypeResponseBodyList = Array<string>;
-export interface GetAttackSurfaceReportIssueTypeResponse {
-  result: GetAttackSurfaceReportIssueTypeResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
+export type GetAttackSurfaceReportIssueTypeResponseResultItem =
+  GetAttackSurfaceReportIssueClassResponseResultItem;
+export type GetAttackSurfaceReportIssueTypeResponseResult =
+  Array<GetAttackSurfaceReportIssueClassResponseResultItem>;
+export type GetAttackSurfaceReportIssueTypeResponse = GetAttackSurfaceReportIssueTypeResponseResult;
 export interface GetDomainRequest {
   /** Identifier. */
   accountId: string;
@@ -480,7 +490,7 @@ export interface GetDomainRequest {
   skipRanking?: boolean | undefined;
 }
 /** Additional information related to the host name. */
-export interface IntelAdditionalInformation {
+export interface AdditionalInformation {
   /** Suspected DGA malware family. */
   suspectedMalwareFamily?: string | null | undefined;
 }
@@ -490,40 +500,47 @@ export interface IntelApplication {
   name?: string | null | undefined;
 }
 /** Current content categories. */
-export interface IntelContentCategoriesItem {
+export interface ContentCategory {
   id?: number | null | undefined;
   name?: string | null | undefined;
   superCategoryId?: number | null | undefined;
 }
-export type IntelContentCategories = Array<IntelContentCategoriesItem>;
-export type IntelCategoryWithSuperCategoryId = IntelContentCategoriesItem;
-export type IntelCategoriesWithSuperCategoryIdsExampleEmpty = Array<IntelContentCategoriesItem>;
-export interface IntelResolvesToRef {
+export type ContentCategories = Array<ContentCategory>;
+export type CategoryWithSuperCategoryId = ContentCategory;
+export type CategoriesWithSuperCategoryIdsExampleEmpty = Array<ContentCategory>;
+export interface ResolvesToRef {
+  /** STIX 2.1 identifier: https://docs.oasis-open.org/cti/stix/v2.1/cs02/stix-v2.1-cs02.html#_64yvzeku5a5c. */
   id?: string | null | undefined;
   /** IP address or domain name. */
   value?: string | null | undefined;
 }
 /** Specifies a list of references to one or more IP addresses or domain names that the domain name currently resolves to. */
-export type IntelResolvesToRefs = Array<IntelResolvesToRef>;
+export type ResolvesToRefs = Array<ResolvesToRef>;
 export interface GetDomainResponse {
-  additionalInformation?: IntelAdditionalInformation | null | undefined;
+  /** Additional information related to the host name. */
+  additionalInformation?: AdditionalInformation | null | undefined;
+  /** Application that the hostname belongs to. */
   application?: IntelApplication | null | undefined;
-  contentCategories?: IntelContentCategories | null | undefined;
+  contentCategories?: ContentCategories | null | undefined;
   domain?: string | null | undefined;
-  inheritedContentCategories?: IntelCategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  inheritedContentCategories?: CategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  /** Domain from which `inherited_content_categories` and `inherited_risk_types` are inherited, if applicable. */
   inheritedFrom?: string | null | undefined;
-  inheritedRiskTypes?: IntelCategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  inheritedRiskTypes?: CategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  /** Global Cloudflare 100k ranking for the last 30 days, if available for the hostname. The top ranked domain is 1, the lowest ranked domain is 100,000. */
   popularityRank?: number | null | undefined;
-  resolvesToRefs?: IntelResolvesToRefs | null | undefined;
+  /** Specifies a list of references to one or more IP addresses or domain names that the domain name currently resolves to. */
+  resolvesToRefs?: ResolvesToRefs | null | undefined;
+  /** Hostname risk score, which is a value between 0 (lowest risk) to 1 (highest risk). */
   riskScore?: number | null | undefined;
-  riskTypes?: IntelCategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  riskTypes?: CategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
 }
-export type GetDomainBulkRequestDomainList = Array<string>;
+export type GetDomainBulkRequestDomain = Array<string>;
 export interface GetDomainBulkRequest {
   /** Identifier. */
   accountId: string;
   /** Accepts multiple values like `?domain=cloudflare.com&domain=example.com`. */
-  domain?: GetDomainBulkRequestDomainList | undefined;
+  domain?: GetDomainBulkRequestDomain | undefined;
   /** Whether to include domain ranking data in the response. Defaults to `false` -- ranking lookups are expensive at bulk scale and most callers do not need them. Set to `true` to opt in. This parameter replaces the deprecated `skip_ranking` (see below). */
   includeRanking?: boolean | undefined;
   /** Skip the DNS resolution-history lookup for faster responses. Defaults to `false`. Set to `true` if you only need categorization data; no DNS resolution history is returned for any domain. Matches the `skip_dns` parameter on `/intel/domain`. */
@@ -531,39 +548,44 @@ export interface GetDomainBulkRequest {
   /** **Deprecated.** Previously controlled whether the ranking lookup was skipped (defaulted to `false`, meaning ranking ran). The endpoint's default behavior is being flipped -- ranking is now opt-in via `include_ranking=true` -- and this parameter will be silently ignored. Remove it from your callers and use `include_ranking` instead. */
   skipRanking?: boolean | undefined;
 }
-export interface GetDomainBulkResponseBodyItem {
-  additionalInformation?: IntelAdditionalInformation | null | undefined;
+export interface GetDomainBulkResponseResultItem {
+  /** Additional information related to the host name. */
+  additionalInformation?: AdditionalInformation | null | undefined;
+  /** Application that the hostname belongs to. */
   application?: IntelApplication | null | undefined;
-  contentCategories?: IntelContentCategories | null | undefined;
+  contentCategories?: ContentCategories | null | undefined;
   domain?: string | null | undefined;
-  inheritedContentCategories?: IntelCategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  inheritedContentCategories?: CategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  /** Domain from which `inherited_content_categories` and `inherited_risk_types` are inherited, if applicable. */
   inheritedFrom?: string | null | undefined;
-  inheritedRiskTypes?: IntelCategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  inheritedRiskTypes?: CategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  /** Global Cloudflare 100k ranking for the last 30 days, if available for the hostname. The top ranked domain is 1, the lowest ranked domain is 100,000. */
   popularityRank?: number | null | undefined;
+  /** Hostname risk score, which is a value between 0 (lowest risk) to 1 (highest risk). */
   riskScore?: number | null | undefined;
-  riskTypes?: IntelCategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
+  riskTypes?: CategoriesWithSuperCategoryIdsExampleEmpty | null | undefined;
 }
-export type GetDomainBulkResponseBodyList = Array<GetDomainBulkResponseBodyItem>;
-export type GetDomainBulkResponse = GetDomainBulkResponseBodyList;
+export type GetDomainBulkResponseResult = Array<GetDomainBulkResponseResultItem>;
+export type GetDomainBulkResponse = GetDomainBulkResponseResult;
 export interface GetDomainHistoryRequest {
   /** Identifier. */
   accountId: string;
   domain?: string | undefined;
 }
-export type IntelDomainHistoryCategorizationsItemCategoriesItem = IntelApplication;
-export type IntelDomainHistoryCategorizationsItemCategoriesList = Array<IntelApplication>;
-export interface IntelDomainHistoryCategorizationsItem {
-  categories?: IntelDomainHistoryCategorizationsItemCategoriesList | null | undefined;
+export type DomainHistoryCategorizationCategory = IntelApplication;
+export type DomainHistoryCategorizationCategories = Array<IntelApplication>;
+export interface DomainHistoryCategorization {
+  categories?: DomainHistoryCategorizationCategories | null | undefined;
   end?: string | null | undefined;
   start?: string | null | undefined;
 }
-export type IntelDomainHistoryCategorizationsList = Array<IntelDomainHistoryCategorizationsItem>;
-export interface IntelDomainHistory {
-  categorizations?: IntelDomainHistoryCategorizationsList | null | undefined;
+export type DomainHistoryCategorizations = Array<DomainHistoryCategorization>;
+export interface DomainHistory {
+  categorizations?: DomainHistoryCategorizations | null | undefined;
   domain?: string | null | undefined;
 }
-export type GetDomainHistoryResponseBodyList = Array<IntelDomainHistory>;
-export type GetDomainHistoryResponse = GetDomainHistoryResponseBodyList;
+export type GetDomainHistoryResponseResult = Array<DomainHistory>;
+export type GetDomainHistoryResponse = GetDomainHistoryResponseResult;
 export interface GetIndicatorFeedRequest {
   /** Identifier */
   accountId: string;
@@ -571,7 +593,7 @@ export interface GetIndicatorFeedRequest {
   feedId: number;
 }
 /** Net delta applied to feed indicators by this upload. Snapshot uploads emit both *_added and *_removed; delta-add emits only *_added; delta-remove emits only *_removed. */
-export interface CustomIndicatorFeedsLastUploadSummaryPersisted {
+export interface LastUploadSummaryPersisted {
   domainsAdded?: number | null | undefined;
   domainsRemoved?: number | null | undefined;
   ipsAdded?: number | null | undefined;
@@ -580,7 +602,7 @@ export interface CustomIndicatorFeedsLastUploadSummaryPersisted {
   urlsRemoved?: number | null | undefined;
 }
 /** Counts of indicators that were uploaded but did not reach QuickSilver, broken down by reason. */
-export interface CustomIndicatorFeedsLastUploadSummarySkipped {
+export interface LastUploadSummarySkipped {
   /** Domains filtered by the global popularity allowlist at QS provisioning time. Popular domains (bing.com, naver.com, etc.) are protected from custom-threat-feed enforcement. */
   allowlistedDomains?: number | null | undefined;
   /** Indicators in the upload whose valid_until is already in the past. These are not added to QS; the expiration cron handles cleanup. */
@@ -589,7 +611,7 @@ export interface CustomIndicatorFeedsLastUploadSummarySkipped {
   invalidIndicators?: number | null | undefined;
 }
 /** Indicator counts from the unified file the loader received */
-export interface CustomIndicatorFeedsLastUploadSummaryUploaded {
+export interface LastUploadSummaryUploaded {
   /** Number of domain indicators in the upload */
   domains?: number | null | undefined;
   /** Number of IP indicators in the upload */
@@ -598,13 +620,13 @@ export interface CustomIndicatorFeedsLastUploadSummaryUploaded {
   urls?: number | null | undefined;
 }
 /** Summary of indicator counts from the last successful upload to this feed. Populated by the custom-threat-feeds loader at the end of each successful load. Absent (omitted) when no upload has completed successfully or the upload errored before the summary write. Surfaces silent-failure paths so operators can see when their indicators were dropped (popularity allowlist, expired valid_until, etc.) without reading loader logs. */
-export interface CustomIndicatorFeedsLastUploadSummary {
+export interface LastUploadSummary {
   /** Net delta applied to feed indicators by this upload. Snapshot uploads emit both *_added and *_removed; delta-add emits only *_added; delta-remove emits only *_removed. */
-  persisted?: CustomIndicatorFeedsLastUploadSummaryPersisted | null | undefined;
+  persisted?: LastUploadSummaryPersisted | null | undefined;
   /** Counts of indicators that were uploaded but did not reach QuickSilver, broken down by reason. */
-  skipped?: CustomIndicatorFeedsLastUploadSummarySkipped | null | undefined;
+  skipped?: LastUploadSummarySkipped | null | undefined;
   /** Indicator counts from the unified file the loader received */
-  uploaded?: CustomIndicatorFeedsLastUploadSummaryUploaded | null | undefined;
+  uploaded?: LastUploadSummaryUploaded | null | undefined;
 }
 /** Status of the latest snapshot uploaded */
 export type GetIndicatorFeedResponseLatestUploadStatus =
@@ -617,29 +639,45 @@ export type GetIndicatorFeedResponseLatestUploadStatus =
 export interface GetIndicatorFeedResponse {
   /** The date and time when the data entry was created */
   createdOn?: string | null | undefined;
+  /** The description of the example test */
   description?: string | null | undefined;
+  /** The unique identifier for the indicator feed */
   id?: number | null | undefined;
+  /** Whether the indicator feed can be attributed to a provider */
   isAttributable?: boolean | null | undefined;
+  /** Whether the indicator feed can be downloaded */
   isDownloadable?: boolean | null | undefined;
+  /** Whether the indicator feed is exposed to customers */
   isPublic?: boolean | null | undefined;
-  lastUploadSummary?: CustomIndicatorFeedsLastUploadSummary | null | undefined;
+  /** Summary of indicator counts from the last successful upload to this feed. Populated by the custom-threat-feeds loader at the end of each successful load. Absent (omitted) when no upload has completed successfully or the upload errored before the summary write. Surfaces silent-failure paths so operators can see when their indicators were dropped (popularity allowlist, expired valid_until, etc.) without reading loader logs. */
+  lastUploadSummary?: LastUploadSummary | null | undefined;
   /** Human-readable error message describing why the latest upload failed. Populated only when `latest_upload_status` is `Error`. Returns one of a small fixed set of category-level messages (invalid domain / IP / URL entries, malformed row or header, invalid valid_until timestamp, etc.) or the generic `Upload failed` for unknown or infrastructure-level errors. Never echoes raw error text from the underlying loader. Intel accounts receive the verbatim loader/API error text (including specific offending values) instead of these category-level messages. */
   latestUploadError?: string | null | undefined;
   /** Status of the latest snapshot uploaded */
   latestUploadStatus?: GetIndicatorFeedResponseLatestUploadStatus | null | undefined;
   /** The date and time when the data entry was last modified */
   modifiedOn?: string | null | undefined;
+  /** The name of the indicator feed */
   name?: string | null | undefined;
+  /** The unique identifier for the provider */
   providerId?: number | null | undefined;
+  /** The provider of the indicator feed */
   providerName?: string | null | undefined;
 }
-export interface GetIndicatorFeedsDownloadRequest {
+export interface GetIndicatorFeedDataRequest {
   /** Identifier */
   accountId: string;
   /** Indicator feed ID */
   feedId: number;
 }
-export interface GetIndicatorFeedsDownloadResponse {
+export interface GetIndicatorFeedDataResponse {}
+export interface GetIndicatorFeedDownloadRequest {
+  /** Identifier */
+  accountId: string;
+  /** Indicator feed ID */
+  feedId: number;
+}
+export interface GetIndicatorFeedDownloadResponse {
   /** Feed id */
   fileId?: number | null | undefined;
   /** Name of the file unified in our system */
@@ -651,7 +689,7 @@ export interface GetIndicatorFeedsDownloadResponse {
   /** Identifier of the upload row, for polling this upload to a terminal state via `poll_url`. */
   uploadId?: number | null | undefined;
 }
-export interface GetIndicatorFeedsUploadRequest {
+export interface GetIndicatorFeedUploadRequest {
   /** Identifier */
   accountId: string;
   /** Indicator feed ID */
@@ -659,56 +697,57 @@ export interface GetIndicatorFeedsUploadRequest {
   uploadId: number;
 }
 /** Sanitized durable loader stage, when available. */
-export type GetIndicatorFeedsUploadResponseStage =
+export type GetIndicatorFeedUploadResponseStage =
   | "queued"
   | "loading"
   | "provisioning"
   | "retrying"
   | "complete"
   | "error";
-export interface GetIndicatorFeedsUploadResponse {
+export interface GetIndicatorFeedUploadResponse {
   attempts: number;
   createdAt?: string | null | undefined;
   /** Sanitized terminal error; omitted for non-error states. */
   error?: string | null | undefined;
+  /** Indicator feed ID */
   feedId: number;
   filename: string;
   /** Recommended delay before the next poll; 0 means terminal. */
   pollAfterSeconds: number;
   /** Sanitized durable loader stage, when available. */
-  stage?: GetIndicatorFeedsUploadResponseStage | null | undefined;
+  stage?: GetIndicatorFeedUploadResponseStage | null | undefined;
   /** `Unifying` while work is queued or active, optionally with attempt progress; `Unified` or `Error` when terminal. */
   status: string;
   updatedAt?: string | null | undefined;
   uploadId: number;
 }
-export interface GetIpRequest {
+export interface GetIpsRequest {
   /** Identifier. */
   accountId: string;
   ipv4?: string | undefined;
   ipv6?: string | undefined;
 }
 /** Infrastructure type of this ASN. */
-export type IntelSchemasIpBelongsToRefType = "hosting_provider" | "isp" | "organization";
+export type SchemasIpBelongsToRefType = "hosting_provider" | "isp" | "organization";
 /** Specifies a reference to the autonomous systems (AS) that the IP address belongs to. */
-export interface IntelSchemasIpBelongsToRef {
+export interface SchemasIpBelongsToRef {
   country?: string | null | undefined;
   description?: string | null | undefined;
   id?: string | null | undefined;
   /** Infrastructure type of this ASN. */
-  type?: IntelSchemasIpBelongsToRefType | null | undefined;
+  type?: SchemasIpBelongsToRefType | null | undefined;
   value?: string | null | undefined;
 }
-export type IntelSchemasIpRiskTypesItem = IntelContentCategoriesItem;
-export type IntelSchemasIpRiskTypesList = Array<IntelContentCategoriesItem>;
-export interface IntelSchemasIp {
+export type SchemasIpRiskType = ContentCategory;
+export type SchemasIpRiskTypes = Array<ContentCategory>;
+export interface SchemasIp {
   /** Specifies a reference to the autonomous systems (AS) that the IP address belongs to. */
-  belongsToRef?: IntelSchemasIpBelongsToRef | null | undefined;
+  belongsToRef?: SchemasIpBelongsToRef | null | undefined;
   ip?: string | null | undefined;
-  riskTypes?: IntelSchemasIpRiskTypesList | null | undefined;
+  riskTypes?: SchemasIpRiskTypes | null | undefined;
 }
-export type GetIpResponseBodyList = Array<IntelSchemasIp>;
-export type GetIpResponse = GetIpResponseBodyList;
+export type GetIpsResponseResult = Array<SchemasIp>;
+export type GetIpsResponse = GetIpsResponseResult;
 export interface GetSinkholeRequest {
   /** The unique identifier for the Cloudflare account. */
   accountId: string;
@@ -731,7 +770,7 @@ export interface GetSinkholeResponse {
   /** The id of the R2 instance. */
   r2Id?: string | null | undefined;
 }
-export interface GetSinkholesIngressRequest {
+export interface GetSinkholeIngressRequest {
   /** The unique identifier for the Cloudflare zone. */
   zoneId: string;
   /** The unique identifier for the sinkhole. */
@@ -739,7 +778,7 @@ export interface GetSinkholesIngressRequest {
   /** The unique identifier for the ingress rule. */
   ingressId: string;
 }
-export interface GetSinkholesIngressResponse {
+export interface GetSinkholeIngressResponse {
   /** The CIDR block for the ingress rule. */
   cidr?: string | null | undefined;
   /** The date and time when the ingress rule was created. */
@@ -759,36 +798,36 @@ export interface GetUrlRequest {
   /** The URL to look up. */
   url: string;
 }
-export interface IntelUrlIntelligenceCategoryWithSource {
+export interface UrlIntelligenceCategoryWithSource {
   id?: number | null | undefined;
   name?: string | null | undefined;
   sourceId?: number | null | undefined;
   superCategoryId?: number | null | undefined;
 }
 /** Content categories associated with this URL. */
-export type GetUrlResponseContentCategoriesList = Array<IntelUrlIntelligenceCategoryWithSource>;
+export type GetUrlResponseContentCategories = Array<UrlIntelligenceCategoryWithSource>;
 /** Security risk types associated with this URL. */
-export type GetUrlResponseRiskTypeList = Array<IntelUrlIntelligenceCategoryWithSource>;
+export type GetUrlResponseRiskType = Array<UrlIntelligenceCategoryWithSource>;
 export interface GetUrlResponse {
   /** Content categories associated with this URL. */
-  contentCategories: GetUrlResponseContentCategoriesList;
+  contentCategories: GetUrlResponseContentCategories;
   /** The full URL that was looked up. */
   fullUrl: string;
   /** The hostname of the URL. */
   hostname: string;
   /** Security risk types associated with this URL. */
-  riskType: GetUrlResponseRiskTypeList;
+  riskType: GetUrlResponseRiskType;
   /** The path component of the URL. */
   urlPath: string;
 }
-export interface GetWhoiRequest {
+export interface GetWhoisRequest {
   /** Use to uniquely identify or reference the resource. */
   accountId: string;
   domain?: string | undefined;
 }
-export type GetWhoiResponseNameserversList = Array<string>;
-export type GetWhoiResponseStatusList = Array<string>;
-export interface GetWhoiResponse {
+export type GetWhoisResponseNameservers = Array<string>;
+export type GetWhoisResponseStatus = Array<string>;
+export interface GetWhoisResponse {
   administrativeCity?: string | null | undefined;
   administrativeCountry?: string | null | undefined;
   administrativeEmail?: string | null | undefined;
@@ -826,7 +865,7 @@ export interface GetWhoiResponse {
   extension: string;
   found: boolean;
   id?: string | null | undefined;
-  nameservers: GetWhoiResponseNameserversList;
+  nameservers: GetWhoisResponseNameservers;
   punycode: string;
   registrant: string;
   registrantCity?: string | null | undefined;
@@ -858,7 +897,7 @@ export interface GetWhoiResponse {
   registrarProvince?: string | null | undefined;
   registrarReferralUrl?: string | null | undefined;
   registrarStreet?: string | null | undefined;
-  status?: GetWhoiResponseStatusList | null | undefined;
+  status?: GetWhoisResponseStatus | null | undefined;
   technicalCity?: string | null | undefined;
   technicalCountry?: string | null | undefined;
   technicalEmail?: string | null | undefined;
@@ -877,20 +916,49 @@ export interface GetWhoiResponse {
   updatedDateRaw?: string | null | undefined;
   whoisServer?: string | null | undefined;
 }
+export interface GrantIndicatorFeedPermissionsRequest {
+  /** Identifier */
+  accountId: string;
+  /** The Cloudflare account tag of the account to change permissions on */
+  accountTag?: string | undefined;
+  /** The ID of the feed to add/remove permissions on */
+  feedId?: number | undefined;
+}
+export interface GrantIndicatorFeedPermissionsResponse {
+  /** Whether the update succeeded or not */
+  success?: boolean | null | undefined;
+}
+export interface ListAsnSubnetsRequest {
+  /** Identifier. */
+  accountId: string;
+  asn: number;
+}
+export type ListAsnSubnetsResponseSubnets = Array<string>;
+export interface ListAsnSubnetsResponse {
+  asn?: number | null | undefined;
+  /** Total results returned based on your search parameters. */
+  count?: number | null | undefined;
+  ipCountTotal?: number | null | undefined;
+  /** Current page within paginated list of results. */
+  page?: number | null | undefined;
+  /** Number of results per page of results. */
+  perPage?: number | null | undefined;
+  subnets?: ListAsnSubnetsResponseSubnets | null | undefined;
+}
 export interface ListAttackSurfaceReportIssuesRequest {
   /** Identifier. */
   accountId: string;
   dismissed?: boolean | undefined;
-  issueClass?: SecurityCenterIssueClasses | undefined;
-  issueType?: SecurityCenterIssueTypes | undefined;
+  issueClass?: IssueClasses | undefined;
+  issueType?: IssueTypes | undefined;
   product?: SecurityCenterProducts | undefined;
   source?: SecurityCenterSources | undefined;
-  severity?: SecurityCenterSeverityQueryParam | undefined;
+  severity?: SeverityQueryParam | undefined;
   subject?: SecurityCenterSubjects | undefined;
-  issueClassNeq?: SecurityCenterIssueClasses | undefined;
-  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
+  issueClassNeq?: IssueClasses | undefined;
+  issueTypeNeq?: IssueTypes | undefined;
   productNeq?: SecurityCenterProducts | undefined;
-  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
+  severityNeq?: SeverityQueryParam | undefined;
   subjectNeq?: SecurityCenterSubjects | undefined;
   /** Specifies the current page within paginated list of results. */
   page?: number | undefined;
@@ -906,34 +974,49 @@ export type SecurityCenterIssueSeverity = "Low" | "Moderate" | "Critical";
 /** The current status of the insight. */
 export type SecurityCenterIssueStatus = "active" | "resolved";
 /** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null. */
-export type SecurityCenterUserClassification = "false_positive" | "accept_risk" | "other";
+export type UserClassification = "false_positive" | "accept_risk" | "other";
 export interface SecurityCenterIssue {
   dismissed?: boolean | null | undefined;
   /** Indicates whether the insight has a large payload that requires fetching via the context endpoint. */
   hasExtendedContext?: boolean | null | undefined;
   id?: string | null | undefined;
   issueClass?: string | null | undefined;
-  issueType?: SecurityCenterIssueType | null | undefined;
+  issueType?: IssueType | null | undefined;
   payload?: SecurityCenterIssuePayload | null | undefined;
   resolveLink?: string | null | undefined;
   resolveText?: string | null | undefined;
   severity?: SecurityCenterIssueSeverity | null | undefined;
   since?: string | null | undefined;
+  /** Who generated the insight. `cloudflare` for Cloudflare-generated insights, otherwise the partner. */
   source?: SecurityCenterSource | null | undefined;
   /** The current status of the insight. */
   status?: SecurityCenterIssueStatus | null | undefined;
   subject?: string | null | undefined;
   timestamp?: string | null | undefined;
-  userClassification?: SecurityCenterUserClassification | null | undefined;
+  /** User-defined classification for the insight. Can be 'false_positive', 'accept_risk', 'other', or null. */
+  userClassification?: UserClassification | null | undefined;
 }
-export type ListAttackSurfaceReportIssuesResponseIssuesList = Array<SecurityCenterIssue>;
+export type ListAttackSurfaceReportIssuesResponseIssues = Array<SecurityCenterIssue>;
 export interface ListAttackSurfaceReportIssuesResponse {
+  /** Indicates the total number of results. */
   count?: number | null | undefined;
-  issues?: ListAttackSurfaceReportIssuesResponseIssuesList | null | undefined;
+  issues?: ListAttackSurfaceReportIssuesResponseIssues | null | undefined;
+  /** Specifies the current page within paginated list of results. */
   page?: number | null | undefined;
+  /** Sets the number of results per page of results. */
   perPage?: number | null | undefined;
 }
-export interface IntelStartEndParams {
+export interface ListAttackSurfaceReportIssueTypesRequest {
+  /** Identifier. */
+  accountId: string;
+}
+export type ListAttackSurfaceReportIssueTypesResponseResult = Array<string>;
+export interface ListAttackSurfaceReportIssueTypesResponse {
+  result: ListAttackSurfaceReportIssueTypesResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface StartEndParams {
   /** Defaults to the current date. */
   end?: string | undefined;
   /** Defaults to 30 days before the end parameter value. */
@@ -942,14 +1025,14 @@ export interface IntelStartEndParams {
 export interface ListDnsRequest {
   /** Identifier. */
   accountId: string;
-  startEndParams?: IntelStartEndParams | undefined;
+  startEndParams?: StartEndParams | undefined;
   ipv4?: string | undefined;
   /** Requested page within paginated list of results. */
   page?: number | undefined;
   /** Maximum number of results requested. */
   perPage?: number | undefined;
 }
-export interface ListDnsResponseReverseRecordsItem {
+export interface ListDnsResponseReverseRecord {
   /** First seen date of the DNS record during the time period. */
   firstSeen?: string | null | undefined;
   /** Hostname that the IP was observed resolving to. */
@@ -958,7 +1041,7 @@ export interface ListDnsResponseReverseRecordsItem {
   lastSeen?: string | null | undefined;
 }
 /** Reverse DNS look-ups observed during the time period. */
-export type ListDnsResponseReverseRecordsList = Array<ListDnsResponseReverseRecordsItem>;
+export type ListDnsResponseReverseRecords = Array<ListDnsResponseReverseRecord>;
 export interface ListDnsResponse {
   /** Total results returned based on your search parameters. */
   count?: number | null | undefined;
@@ -967,52 +1050,74 @@ export interface ListDnsResponse {
   /** Number of results per page of results. */
   perPage?: number | null | undefined;
   /** Reverse DNS look-ups observed during the time period. */
-  reverseRecords?: ListDnsResponseReverseRecordsList | null | undefined;
+  reverseRecords?: ListDnsResponseReverseRecords | null | undefined;
 }
 export interface ListIndicatorFeedPermissionsRequest {
   /** Identifier */
   accountId: string;
 }
-export interface CustomIndicatorFeedsPermissionListItem {
+export interface PermissionListItem {
+  /** The description of the example test */
   description?: string | null | undefined;
+  /** The unique identifier for the indicator feed */
   id?: number | null | undefined;
+  /** Whether the indicator feed can be attributed to a provider */
   isAttributable?: boolean | null | undefined;
+  /** Whether the indicator feed can be downloaded */
   isDownloadable?: boolean | null | undefined;
+  /** Whether the indicator feed is exposed to customers */
   isPublic?: boolean | null | undefined;
+  /** The name of the indicator feed */
   name?: string | null | undefined;
 }
-export type ListIndicatorFeedPermissionsResponseBodyList =
-  Array<CustomIndicatorFeedsPermissionListItem>;
-export type ListIndicatorFeedPermissionsResponse = ListIndicatorFeedPermissionsResponseBodyList;
+export type ListIndicatorFeedPermissionsResponseResult = Array<PermissionListItem>;
+export type ListIndicatorFeedPermissionsResponse = ListIndicatorFeedPermissionsResponseResult;
 export interface ListIndicatorFeedsRequest {
   /** Identifier */
   accountId: string;
 }
-export interface CustomIndicatorFeedsIndicatorFeedItem {
+export interface IndicatorFeedItem {
   /** The date and time when the data entry was created */
   createdOn?: string | null | undefined;
+  /** The description of the example test */
   description?: string | null | undefined;
+  /** The unique identifier for the indicator feed */
   id?: number | null | undefined;
+  /** Whether the indicator feed can be attributed to a provider */
   isAttributable?: boolean | null | undefined;
+  /** Whether the indicator feed can be downloaded */
   isDownloadable?: boolean | null | undefined;
+  /** Whether the indicator feed is exposed to customers */
   isPublic?: boolean | null | undefined;
   /** The date and time when the data entry was last modified */
   modifiedOn?: string | null | undefined;
+  /** The name of the indicator feed */
   name?: string | null | undefined;
 }
-export type ListIndicatorFeedsResponseBodyList = Array<CustomIndicatorFeedsIndicatorFeedItem>;
+export type ListIndicatorFeedsResponseResult = Array<IndicatorFeedItem>;
 export interface ListIndicatorFeedsResponse {
-  result: ListIndicatorFeedsResponseBodyList;
+  result: ListIndicatorFeedsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListIntelSinkholeIngressesRequest {
+export interface ListIpListsRequest {
+  /** Identifier. */
+  accountId: string;
+}
+export interface IpList {
+  description?: string | null | undefined;
+  id?: number | null | undefined;
+  name?: string | null | undefined;
+}
+export type ListIpListsResponseResult = Array<IpList>;
+export type ListIpListsResponse = ListIpListsResponseResult;
+export interface ListSinkholeIngressesRequest {
   /** The unique identifier for the Cloudflare account. */
   accountId: string;
   /** The unique identifier for the sinkhole. */
   sinkholeId: string;
 }
-export interface IntelSinkholesIngressItem {
+export interface IngressItem {
   /** The CIDR block for the ingress rule. */
   cidr?: string | null | undefined;
   /** The date and time when the ingress rule was created. */
@@ -1026,24 +1131,13 @@ export interface IntelSinkholesIngressItem {
   /** The zone tag associated with this ingress rule. */
   zoneTag?: string | null | undefined;
 }
-export type ListIntelSinkholeIngressesResponseBodyList = Array<IntelSinkholesIngressItem>;
-export type ListIntelSinkholeIngressesResponse = ListIntelSinkholeIngressesResponseBodyList;
-export interface ListIpListsRequest {
-  /** Identifier. */
-  accountId: string;
-}
-export interface IntelIpList {
-  description?: string | null | undefined;
-  id?: number | null | undefined;
-  name?: string | null | undefined;
-}
-export type ListIpListsResponseBodyList = Array<IntelIpList>;
-export type ListIpListsResponse = ListIpListsResponseBodyList;
+export type ListSinkholeIngressesResponseResult = Array<IngressItem>;
+export type ListSinkholeIngressesResponse = ListSinkholeIngressesResponseResult;
 export interface ListSinkholesRequest {
   /** The unique identifier for the Cloudflare account. */
   accountId: string;
 }
-export interface IntelSinkholesSinkholeItem {
+export interface SinkholeItem {
   /** The account tag that owns this sinkhole. */
   accountTag?: string | null | undefined;
   /** The date and time when the sinkhole was created. */
@@ -1059,78 +1153,24 @@ export interface IntelSinkholesSinkholeItem {
   /** The id of the R2 instance. */
   r2Id?: string | null | undefined;
 }
-export type ListSinkholesResponseBodyList = Array<IntelSinkholesSinkholeItem>;
+export type ListSinkholesResponseResult = Array<SinkholeItem>;
 export interface ListSinkholesResponse {
-  result: ListSinkholesResponseBodyList;
+  result: ListSinkholesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type PutIndicatorFeedSnapshotRequestCfAsyncUpload = "1";
-export interface PutIndicatorFeedSnapshotRequest {
+export interface RevokeIndicatorFeedPermissionsRequest {
   /** Identifier */
   accountId: string;
-  /** Indicator feed ID */
-  feedId: number;
-  /** Set to the literal value `1` to enqueue the upload and receive a `202` response with a polling URL. Any other value uses the legacy synchronous response. */
-  cfAsyncUpload?: PutIndicatorFeedSnapshotRequestCfAsyncUpload | (string & {}) | undefined;
-  /** The file to upload. Either a plain STIX2/CRDF body or a gzipped one (recognised by `0x1f 0x8b` magic bytes or a `.gz` filename suffix). */
-  source?: string | undefined;
+  /** The Cloudflare account tag of the account to change permissions on */
+  accountTag?: string | undefined;
+  /** The ID of the feed to add/remove permissions on */
+  feedId?: number | undefined;
 }
-export interface PutIndicatorFeedSnapshotResponse {
-  /** Feed id */
-  fileId?: number | null | undefined;
-  /** Name of the file unified in our system */
-  filename?: string | null | undefined;
-  /** Account-relative polling path. Prepend `/accounts/{account_id}` using the same account identifier and API host as the upload request. The path omits the account segment because the service does not have your account identifier in this context. */
-  pollUrl?: string | null | undefined;
-  /** Current status of the upload at the moment the request returned. This is NOT a terminal state: the file is unified inline, but the durable loader has only accepted it, so the upload is still `Unifying`. Poll `poll_url` until the status reaches a terminal value (`Unified` or `Error`). */
-  status?: string | null | undefined;
-  /** Identifier of the upload row, for polling this upload to a terminal state via `poll_url`. */
-  uploadId?: number | null | undefined;
+export interface RevokeIndicatorFeedPermissionsResponse {
+  /** Whether the update succeeded or not */
+  success?: boolean | null | undefined;
 }
-export interface SeverityAttackSurfaceReportIssueRequest {
-  /** Identifier. */
-  accountId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: SecurityCenterIssueClasses | undefined;
-  issueType?: SecurityCenterIssueTypes | undefined;
-  product?: SecurityCenterProducts | undefined;
-  source?: SecurityCenterSources | undefined;
-  severity?: SecurityCenterSeverityQueryParam | undefined;
-  subject?: SecurityCenterSubjects | undefined;
-  issueClassNeq?: SecurityCenterIssueClasses | undefined;
-  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
-  productNeq?: SecurityCenterProducts | undefined;
-  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
-  subjectNeq?: SecurityCenterSubjects | undefined;
-}
-export type SeverityAttackSurfaceReportIssueResponseBodyItem =
-  ClassAttackSurfaceReportIssueResponseBodyItem;
-export type SeverityAttackSurfaceReportIssueResponseBodyList =
-  Array<ClassAttackSurfaceReportIssueResponseBodyItem>;
-export type SeverityAttackSurfaceReportIssueResponse =
-  SeverityAttackSurfaceReportIssueResponseBodyList;
-export interface TypeAttackSurfaceReportIssueRequest {
-  /** Identifier. */
-  accountId: string;
-  dismissed?: boolean | undefined;
-  issueClass?: SecurityCenterIssueClasses | undefined;
-  issueType?: SecurityCenterIssueTypes | undefined;
-  product?: SecurityCenterProducts | undefined;
-  source?: SecurityCenterSources | undefined;
-  severity?: SecurityCenterSeverityQueryParam | undefined;
-  subject?: SecurityCenterSubjects | undefined;
-  issueClassNeq?: SecurityCenterIssueClasses | undefined;
-  issueTypeNeq?: SecurityCenterIssueTypes | undefined;
-  productNeq?: SecurityCenterProducts | undefined;
-  severityNeq?: SecurityCenterSeverityQueryParam | undefined;
-  subjectNeq?: SecurityCenterSubjects | undefined;
-}
-export type TypeAttackSurfaceReportIssueResponseBodyItem =
-  ClassAttackSurfaceReportIssueResponseBodyItem;
-export type TypeAttackSurfaceReportIssueResponseBodyList =
-  Array<ClassAttackSurfaceReportIssueResponseBodyItem>;
-export type TypeAttackSurfaceReportIssueResponse = TypeAttackSurfaceReportIssueResponseBodyList;
 export interface UpdateIndicatorFeedRequest {
   /** Identifier */
   accountId: string;
@@ -1150,14 +1190,43 @@ export interface UpdateIndicatorFeedRequest {
 export interface UpdateIndicatorFeedResponse {
   /** The date and time when the data entry was created */
   createdOn?: string | null | undefined;
+  /** The description of the example test */
   description?: string | null | undefined;
+  /** The unique identifier for the indicator feed */
   id?: number | null | undefined;
+  /** Whether the indicator feed can be attributed to a provider */
   isAttributable?: boolean | null | undefined;
+  /** Whether the indicator feed can be downloaded */
   isDownloadable?: boolean | null | undefined;
+  /** Whether the indicator feed is exposed to customers */
   isPublic?: boolean | null | undefined;
   /** The date and time when the data entry was last modified */
   modifiedOn?: string | null | undefined;
+  /** The name of the indicator feed */
   name?: string | null | undefined;
+}
+export type UpdateIndicatorFeedSnapshotRequestCfAsyncUpload = "1";
+export interface UpdateIndicatorFeedSnapshotRequest {
+  /** Identifier */
+  accountId: string;
+  /** Indicator feed ID */
+  feedId: number;
+  /** Set to the literal value `1` to enqueue the upload and receive a `202` response with a polling URL. Any other value uses the legacy synchronous response. */
+  cfAsyncUpload?: UpdateIndicatorFeedSnapshotRequestCfAsyncUpload | (string & {}) | undefined;
+  /** The file to upload. Either a plain STIX2/CRDF body or a gzipped one (recognised by `0x1f 0x8b` magic bytes or a `.gz` filename suffix). */
+  source?: string | undefined;
+}
+export interface UpdateIndicatorFeedSnapshotResponse {
+  /** Feed id */
+  fileId?: number | null | undefined;
+  /** Name of the file unified in our system */
+  filename?: string | null | undefined;
+  /** Account-relative polling path. Prepend `/accounts/{account_id}` using the same account identifier and API host as the upload request. The path omits the account segment because the service does not have your account identifier in this context. */
+  pollUrl?: string | null | undefined;
+  /** Current status of the upload at the moment the request returned. This is NOT a terminal state: the file is unified inline, but the durable loader has only accepted it, so the upload is still `Unifying`. Poll `poll_url` until the status reaches a terminal value (`Unified` or `Error`). */
+  status?: string | null | undefined;
+  /** Identifier of the upload row, for polling this upload to a terminal state via `poll_url`. */
+  uploadId?: number | null | undefined;
 }
 export interface UpdateSinkholeRequest {
   /** The unique identifier for the Cloudflare account. */
@@ -1171,10 +1240,10 @@ export interface UpdateSinkholeRequest {
   /** The id of the R2 instance. Required if you want to store large request bodies in R2. */
   r2Id?: string | undefined;
   /** The secret key for the R2 API token. Required if you want to store large request bodies in R2. */
-  r2Secret?: string | Redacted.Redacted<string> | undefined;
+  r2Secret?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateSinkholeResponse = unknown;
-export interface UpdateSinkholesIngressRequest {
+export interface UpdateSinkholeIngressRequest {
   /** The unique identifier for the Cloudflare zone. */
   zoneId: string;
   /** The unique identifier for the sinkhole. */
@@ -1184,25 +1253,7 @@ export interface UpdateSinkholesIngressRequest {
   /** The CIDR block for the ingress rule in IPv4 or IPv6 notation (e.g., 192.0.2.0/24). Provide a Cloudflare BYOIP CIDR that your account owns. */
   cidr: string;
 }
-export type UpdateSinkholesIngressResponse = unknown;
-export type ClassAttackSurfaceReportIssueError = CloudflareOpError;
-/** Retrieves Security Center Issue Counts by Class Retrieves Security Center issue counts aggregated by classification class. */
-export const classAttackSurfaceReportIssue: API.OperationMethod<
-  ClassAttackSurfaceReportIssueRequest,
-  ClassAttackSurfaceReportIssueResponse,
-  ClassAttackSurfaceReportIssueError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<ClassAttackSurfaceReportIssueRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<ClassAttackSurfaceReportIssueResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ClassAttackSurfaceReportIssue",
-}));
-
+export type UpdateSinkholeIngressResponse = unknown;
 export type CreateIndicatorFeedError = IndicatorFeedsNotEntitled | Forbidden | CloudflareOpError;
 /** Create new indicator feed Creates a new custom threat indicator feed for sharing threat intelligence data. */
 export const createIndicatorFeed: API.OperationMethod<
@@ -1211,8 +1262,8 @@ export const createIndicatorFeed: API.OperationMethod<
   CreateIndicatorFeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<CreateIndicatorFeedRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<CreateIndicatorFeedResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<CreateIndicatorFeedRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<CreateIndicatorFeedResponse>,
   errors: [IndicatorFeedsNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1221,43 +1272,22 @@ export const createIndicatorFeed: API.OperationMethod<
   span: "CreateIndicatorFeed",
 }));
 
-export type CreateIndicatorFeedPermissionError =
-  | IndicatorFeedNotFound
-  | Forbidden
-  | CloudflareOpError;
-/** Grant permission to indicator feed Grants access permissions for a custom threat indicator feed to other accounts. */
-export const createIndicatorFeedPermission: API.OperationMethod<
-  CreateIndicatorFeedPermissionRequest,
-  CreateIndicatorFeedPermissionResponse,
-  CreateIndicatorFeedPermissionError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<CreateIndicatorFeedPermissionRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<CreateIndicatorFeedPermissionResponse>,
-  errors: [IndicatorFeedNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateIndicatorFeedPermission",
-}));
-
-export type CreateIndicatorFeedsProviderError = CloudflareOpError;
+export type CreateIndicatorFeedProviderError = CloudflareOpError;
 /** Create indicator feed provider Creates a new indicator feed provider for an account. Only available to Intel accounts. */
-export const createIndicatorFeedsProvider: API.OperationMethod<
-  CreateIndicatorFeedsProviderRequest,
-  CreateIndicatorFeedsProviderResponse,
-  CreateIndicatorFeedsProviderError,
+export const createIndicatorFeedProvider: API.OperationMethod<
+  CreateIndicatorFeedProviderRequest,
+  CreateIndicatorFeedProviderResponse,
+  CreateIndicatorFeedProviderError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<CreateIndicatorFeedsProviderRequest>,
-  output: __S(369, __c46, 1) as any as S.Schema<CreateIndicatorFeedsProviderResponse>,
+  input: __S(328, __c41, 0) as any as S.Schema<CreateIndicatorFeedProviderRequest>,
+  output: __S(329, __c41, 1) as any as S.Schema<CreateIndicatorFeedProviderResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateIndicatorFeedsProvider",
+  span: "CreateIndicatorFeedProvider",
 }));
 
 export type CreateMiscategorizationError = CloudflareOpError;
@@ -1268,8 +1298,8 @@ export const createMiscategorization: API.OperationMethod<
   CreateMiscategorizationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(377, __c47, 1) as any as S.Schema<CreateMiscategorizationRequest>,
-  output: __S(381, __c47, 5) as any as S.Schema<CreateMiscategorizationResponse>,
+  input: __S(361, __c45, 1) as any as S.Schema<CreateMiscategorizationRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<CreateMiscategorizationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1286,8 +1316,8 @@ export const createSinkhole: API.OperationMethod<
   CreateSinkholeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<CreateSinkholeRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<CreateSinkholeResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<CreateSinkholeRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<CreateSinkholeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1296,61 +1326,22 @@ export const createSinkhole: API.OperationMethod<
   span: "CreateSinkhole",
 }));
 
-export type CreateSinkholesIngressError = CloudflareOpError;
+export type CreateSinkholeIngressError = CloudflareOpError;
 /** Create an ingress rule Create a new ingress rule for the specified sinkhole. The CIDR block must be a Cloudflare BYOIP associated with your account. The zone_id must be a zone with the ability to create Spectrum Apps. The sinkhole must belong to the same account as the zone. */
-export const createSinkholesIngress: API.OperationMethod<
-  CreateSinkholesIngressRequest,
-  CreateSinkholesIngressResponse,
-  CreateSinkholesIngressError,
+export const createSinkholeIngress: API.OperationMethod<
+  CreateSinkholeIngressRequest,
+  CreateSinkholeIngressResponse,
+  CreateSinkholeIngressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<CreateSinkholesIngressRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<CreateSinkholesIngressResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<CreateSinkholeIngressRequest>,
+  output: __S(400, __c50, 0) as any as S.Schema<CreateSinkholeIngressResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateSinkholesIngress",
-}));
-
-export type DataIndicatorFeedError = CloudflareOpError;
-/** Get indicator feed data Retrieves the raw data entries in a custom threat indicator feed. */
-export const dataIndicatorFeed: API.OperationMethod<
-  DataIndicatorFeedRequest,
-  DataIndicatorFeedResponse,
-  DataIndicatorFeedError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DataIndicatorFeedRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DataIndicatorFeedResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DataIndicatorFeed",
-}));
-
-export type DeleteIndicatorFeedPermissionError =
-  | IndicatorFeedNotFound
-  | Forbidden
-  | CloudflareOpError;
-/** Revoke permission to indicator feed Revokes access permissions for a custom threat indicator feed. */
-export const deleteIndicatorFeedPermission: API.OperationMethod<
-  DeleteIndicatorFeedPermissionRequest,
-  DeleteIndicatorFeedPermissionResponse,
-  DeleteIndicatorFeedPermissionError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<DeleteIndicatorFeedPermissionRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<DeleteIndicatorFeedPermissionResponse>,
-  errors: [IndicatorFeedNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteIndicatorFeedPermission",
+  span: "CreateSinkholeIngress",
 }));
 
 export type DeleteSinkholeError = CloudflareOpError;
@@ -1361,8 +1352,8 @@ export const deleteSinkhole: API.OperationMethod<
   DeleteSinkholeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteSinkholeRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DeleteSinkholeResponse>,
+  input: __S(408, __c51, 0) as any as S.Schema<DeleteSinkholeRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<DeleteSinkholeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1371,40 +1362,58 @@ export const deleteSinkhole: API.OperationMethod<
   span: "DeleteSinkhole",
 }));
 
-export type DeleteSinkholesIngressError = CloudflareOpError;
+export type DeleteSinkholeIngressError = CloudflareOpError;
 /** Delete an ingress rule Delete the specified ingress rule. The sinkhole must belong to the same account as the zone. */
-export const deleteSinkholesIngress: API.OperationMethod<
-  DeleteSinkholesIngressRequest,
-  DeleteSinkholesIngressResponse,
-  DeleteSinkholesIngressError,
+export const deleteSinkholeIngress: API.OperationMethod<
+  DeleteSinkholeIngressRequest,
+  DeleteSinkholeIngressResponse,
+  DeleteSinkholeIngressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteSinkholesIngressRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<DeleteSinkholesIngressResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<DeleteSinkholeIngressRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<DeleteSinkholeIngressResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteSinkholesIngress",
+  span: "DeleteSinkholeIngress",
 }));
 
 export type DismissAttackSurfaceReportIssueError = CloudflareOpError;
-/** Deprecated endpoint for archiving Security Center insights. Use the newer archive-security-center-insight endpoint instead. */
+/** Archives Security Center Insight Deprecated endpoint for archiving Security Center insights. Use the newer archive-security-center-insight endpoint instead. */
 export const dismissAttackSurfaceReportIssue: API.OperationMethod<
   DismissAttackSurfaceReportIssueRequest,
   DismissAttackSurfaceReportIssueResponse,
   DismissAttackSurfaceReportIssueError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DismissAttackSurfaceReportIssueRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<DismissAttackSurfaceReportIssueResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<DismissAttackSurfaceReportIssueRequest>,
+  output: __S(371, __c46, 3) as any as S.Schema<DismissAttackSurfaceReportIssueResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DismissAttackSurfaceReportIssue",
+}));
+
+export type DismissAttackSurfaceReportIssueLegacyError = CloudflareOpError;
+/** Deprecated endpoint for archiving Security Center insights. Use the newer archive-security-center-insight endpoint instead. */
+export const dismissAttackSurfaceReportIssueLegacy: API.OperationMethod<
+  DismissAttackSurfaceReportIssueLegacyRequest,
+  DismissAttackSurfaceReportIssueLegacyResponse,
+  DismissAttackSurfaceReportIssueLegacyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<DismissAttackSurfaceReportIssueLegacyRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<DismissAttackSurfaceReportIssueLegacyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DismissAttackSurfaceReportIssueLegacy",
 }));
 
 export type GetAsnError = CloudflareOpError;
@@ -1415,8 +1424,8 @@ export const getAsn: API.OperationMethod<
   GetAsnError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetAsnRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<GetAsnResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetAsnRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<GetAsnResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1425,46 +1434,59 @@ export const getAsn: API.OperationMethod<
   span: "GetAsn",
 }));
 
-export type GetAsnSubnetError = CloudflareOpError;
-/** Get ASN Subnets Get ASN Subnets. */
-export const getAsnSubnet: API.OperationMethod<
-  GetAsnSubnetRequest,
-  GetAsnSubnetResponse,
-  GetAsnSubnetError,
+export type GetAttackSurfaceReportIssueClassError = CloudflareOpError;
+/** Retrieves Security Center Issue Counts by Class Retrieves Security Center issue counts aggregated by classification class. */
+export const getAttackSurfaceReportIssueClass: API.OperationMethod<
+  GetAttackSurfaceReportIssueClassRequest,
+  GetAttackSurfaceReportIssueClassResponse,
+  GetAttackSurfaceReportIssueClassError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetAsnSubnetRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<GetAsnSubnetResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetAttackSurfaceReportIssueClassRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<GetAttackSurfaceReportIssueClassResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetAsnSubnet",
+  span: "GetAttackSurfaceReportIssueClass",
+}));
+
+export type GetAttackSurfaceReportIssueSeverityError = CloudflareOpError;
+/** Retrieves Security Center Issue Counts by Severity Retrieves Security Center issue counts aggregated by severity level. */
+export const getAttackSurfaceReportIssueSeverity: API.OperationMethod<
+  GetAttackSurfaceReportIssueSeverityRequest,
+  GetAttackSurfaceReportIssueSeverityResponse,
+  GetAttackSurfaceReportIssueSeverityError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<GetAttackSurfaceReportIssueSeverityRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<GetAttackSurfaceReportIssueSeverityResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAttackSurfaceReportIssueSeverity",
 }));
 
 export type GetAttackSurfaceReportIssueTypeError = CloudflareOpError;
-/** Retrieves Security Center Issues Types Lists all available issue types in Security Center, describing categories of security issues. */
-export const getAttackSurfaceReportIssueType: API.PaginatedOperationMethod<
+/** Retrieves Security Center Issue Counts by Type Retrieves Security Center issue counts aggregated by issue type. */
+export const getAttackSurfaceReportIssueType: API.OperationMethod<
   GetAttackSurfaceReportIssueTypeRequest,
   GetAttackSurfaceReportIssueTypeResponse,
   GetAttackSurfaceReportIssueTypeError,
-  CloudflareOpContext,
-  string
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<GetAttackSurfaceReportIssueTypeRequest>,
-    output: __S(73, __c9, 1) as any as S.Schema<GetAttackSurfaceReportIssueTypeResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetAttackSurfaceReportIssueType",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetAttackSurfaceReportIssueTypeRequest>,
+  output: __S(42, __c5, 2) as any as S.Schema<GetAttackSurfaceReportIssueTypeResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAttackSurfaceReportIssueType",
+}));
 
 export type GetDomainError = CloudflareOpError;
 /** Get Domain Details Gets security details and statistics about a domain. */
@@ -1538,58 +1560,76 @@ export const getIndicatorFeed: API.OperationMethod<
   span: "GetIndicatorFeed",
 }));
 
-export type GetIndicatorFeedsDownloadError = CloudflareOpError;
+export type GetIndicatorFeedDataError = CloudflareOpError;
+/** Get indicator feed data Retrieves the raw data entries in a custom threat indicator feed. */
+export const getIndicatorFeedData: API.OperationMethod<
+  GetIndicatorFeedDataRequest,
+  GetIndicatorFeedDataResponse,
+  GetIndicatorFeedDataError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(136, __c17, 0) as any as S.Schema<GetIndicatorFeedDataRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<GetIndicatorFeedDataResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetIndicatorFeedData",
+}));
+
+export type GetIndicatorFeedDownloadError = CloudflareOpError;
 /** Download indicator feed data Downloads the content of a custom threat indicator feed. */
-export const getIndicatorFeedsDownload: API.OperationMethod<
-  GetIndicatorFeedsDownloadRequest,
-  GetIndicatorFeedsDownloadResponse,
-  GetIndicatorFeedsDownloadError,
+export const getIndicatorFeedDownload: API.OperationMethod<
+  GetIndicatorFeedDownloadRequest,
+  GetIndicatorFeedDownloadResponse,
+  GetIndicatorFeedDownloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<GetIndicatorFeedsDownloadRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<GetIndicatorFeedsDownloadResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<GetIndicatorFeedDownloadRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<GetIndicatorFeedDownloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetIndicatorFeedsDownload",
+  span: "GetIndicatorFeedDownload",
 }));
 
-export type GetIndicatorFeedsUploadError = CloudflareOpError;
+export type GetIndicatorFeedUploadError = CloudflareOpError;
 /** Get indicator feed upload status Polls an asynchronously accepted upload. Continue polling after the recommended `poll_after_seconds` delay until status is `Unified` or `Error`. `Unified` is returned only after the durable loader finishes. */
-export const getIndicatorFeedsUpload: API.OperationMethod<
-  GetIndicatorFeedsUploadRequest,
-  GetIndicatorFeedsUploadResponse,
-  GetIndicatorFeedsUploadError,
+export const getIndicatorFeedUpload: API.OperationMethod<
+  GetIndicatorFeedUploadRequest,
+  GetIndicatorFeedUploadResponse,
+  GetIndicatorFeedUploadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetIndicatorFeedsUploadRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<GetIndicatorFeedsUploadResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<GetIndicatorFeedUploadRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<GetIndicatorFeedUploadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetIndicatorFeedsUpload",
+  span: "GetIndicatorFeedUpload",
 }));
 
-export type GetIpError = CloudflareOpError;
+export type GetIpsError = CloudflareOpError;
 /** Get IP Overview Gets the geolocation, ASN, infrastructure type of the ASN, and any security threat categories of an IP address. **Must provide ip query parameters.** For example, `/intel/ip?ipv4=1.1.1.1` or `/intel/ip?ipv6=2001:db8::1`. */
-export const getIp: API.OperationMethod<
-  GetIpRequest,
-  GetIpResponse,
-  GetIpError,
+export const getIps: API.OperationMethod<
+  GetIpsRequest,
+  GetIpsResponse,
+  GetIpsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<GetIpRequest>,
-  output: __S(164, __c20, 4) as any as S.Schema<GetIpResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetIpsRequest>,
+  output: __S(172, __c21, 4) as any as S.Schema<GetIpsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetIp",
+  span: "GetIps",
 }));
 
 export type GetSinkholeError = CloudflareOpError;
@@ -1600,8 +1640,8 @@ export const getSinkhole: API.OperationMethod<
   GetSinkholeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<GetSinkholeRequest>,
-  output: __S(392, __c49, 0) as any as S.Schema<GetSinkholeResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetSinkholeRequest>,
+  output: __S(384, __c48, 0) as any as S.Schema<GetSinkholeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1610,22 +1650,22 @@ export const getSinkhole: API.OperationMethod<
   span: "GetSinkhole",
 }));
 
-export type GetSinkholesIngressError = CloudflareOpError;
+export type GetSinkholeIngressError = CloudflareOpError;
 /** Get an ingress rule Get the specified ingress rule associated with a sinkhole. The sinkhole must belong to the same account as the zone. */
-export const getSinkholesIngress: API.OperationMethod<
-  GetSinkholesIngressRequest,
-  GetSinkholesIngressResponse,
-  GetSinkholesIngressError,
+export const getSinkholeIngress: API.OperationMethod<
+  GetSinkholeIngressRequest,
+  GetSinkholeIngressResponse,
+  GetSinkholeIngressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<GetSinkholesIngressRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<GetSinkholesIngressResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetSinkholeIngressRequest>,
+  output: __S(400, __c50, 0) as any as S.Schema<GetSinkholeIngressResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSinkholesIngress",
+  span: "GetSinkholeIngress",
 }));
 
 export type GetUrlError = CloudflareOpError;
@@ -1636,8 +1676,8 @@ export const getUrl: API.OperationMethod<
   GetUrlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<GetUrlRequest>,
-  output: __S(187, __c23, 3) as any as S.Schema<GetUrlResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<GetUrlRequest>,
+  output: __S(195, __c24, 3) as any as S.Schema<GetUrlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1646,22 +1686,61 @@ export const getUrl: API.OperationMethod<
   span: "GetUrl",
 }));
 
-export type GetWhoiError = CloudflareOpError;
+export type GetWhoisError = CloudflareOpError;
 /** Get WHOIS Record Retrieves WHOIS registration data for a domain, including registrant and nameserver information. */
-export const getWhoi: API.OperationMethod<
-  GetWhoiRequest,
-  GetWhoiResponse,
-  GetWhoiError,
+export const getWhois: API.OperationMethod<
+  GetWhoisRequest,
+  GetWhoisResponse,
+  GetWhoisError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetWhoiRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<GetWhoiResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<GetWhoisRequest>,
+  output: __S(201, __c25, 1) as any as S.Schema<GetWhoisResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetWhoi",
+  span: "GetWhois",
+}));
+
+export type GrantIndicatorFeedPermissionsError =
+  | IndicatorFeedNotFound
+  | Forbidden
+  | CloudflareOpError;
+/** Grant permission to indicator feed Grants access permissions for a custom threat indicator feed to other accounts. */
+export const grantIndicatorFeedPermissions: API.OperationMethod<
+  GrantIndicatorFeedPermissionsRequest,
+  GrantIndicatorFeedPermissionsResponse,
+  GrantIndicatorFeedPermissionsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c26, 0) as any as S.Schema<GrantIndicatorFeedPermissionsRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<GrantIndicatorFeedPermissionsResponse>,
+  errors: [IndicatorFeedNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GrantIndicatorFeedPermissions",
+}));
+
+export type ListAsnSubnetsError = CloudflareOpError;
+/** Get ASN Subnets Get ASN Subnets. */
+export const listAsnSubnets: API.OperationMethod<
+  ListAsnSubnetsRequest,
+  ListAsnSubnetsResponse,
+  ListAsnSubnetsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c28, 0) as any as S.Schema<ListAsnSubnetsRequest>,
+  output: __S(225, __c28, 1) as any as S.Schema<ListAsnSubnetsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAsnSubnets",
 }));
 
 export type ListAttackSurfaceReportIssuesError = CloudflareOpError;
@@ -1672,8 +1751,8 @@ export const listAttackSurfaceReportIssues: API.OperationMethod<
   ListAttackSurfaceReportIssuesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<ListAttackSurfaceReportIssuesRequest>,
-  output: __S(204, __c25, 4) as any as S.Schema<ListAttackSurfaceReportIssuesResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<ListAttackSurfaceReportIssuesRequest>,
+  output: __S(252, __c31, 4) as any as S.Schema<ListAttackSurfaceReportIssuesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1681,6 +1760,29 @@ export const listAttackSurfaceReportIssues: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "ListAttackSurfaceReportIssues",
 }));
+
+export type ListAttackSurfaceReportIssueTypesError = CloudflareOpError;
+/** Retrieves Security Center Issues Types Lists all available issue types in Security Center, describing categories of security issues. */
+export const listAttackSurfaceReportIssueTypes: API.PaginatedOperationMethod<
+  ListAttackSurfaceReportIssueTypesRequest,
+  ListAttackSurfaceReportIssueTypesResponse,
+  ListAttackSurfaceReportIssueTypesError,
+  CloudflareOpContext,
+  string
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(256, __c32, 0) as any as S.Schema<ListAttackSurfaceReportIssueTypesRequest>,
+    output: __S(257, __c32, 1) as any as S.Schema<ListAttackSurfaceReportIssueTypesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAttackSurfaceReportIssueTypes",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListDnsError = CloudflareOpError;
 /** Get Passive DNS by IP Gets a list of all the domains that have resolved to a specific IP address. */
@@ -1690,8 +1792,8 @@ export const listDns: API.OperationMethod<
   ListDnsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(241, __c30, 1) as any as S.Schema<ListDnsRequest>,
-  output: __S(244, __c30, 4) as any as S.Schema<ListDnsResponse>,
+  input: __S(265, __c33, 1) as any as S.Schema<ListDnsRequest>,
+  output: __S(268, __c33, 4) as any as S.Schema<ListDnsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1708,8 +1810,8 @@ export const listIndicatorFeedPermissions: API.OperationMethod<
   ListIndicatorFeedPermissionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<ListIndicatorFeedPermissionsRequest>,
-  output: __S(251, __c31, 3) as any as S.Schema<ListIndicatorFeedPermissionsResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<ListIndicatorFeedPermissionsRequest>,
+  output: __S(275, __c34, 3) as any as S.Schema<ListIndicatorFeedPermissionsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1725,11 +1827,11 @@ export const listIndicatorFeeds: API.PaginatedOperationMethod<
   ListIndicatorFeedsResponse,
   ListIndicatorFeedsError,
   CloudflareOpContext,
-  CustomIndicatorFeedsIndicatorFeedItem
+  IndicatorFeedItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c32, 0) as any as S.Schema<ListIndicatorFeedsRequest>,
-    output: __S(259, __c32, 3) as any as S.Schema<ListIndicatorFeedsResponse>,
+    input: __S(280, __c35, 0) as any as S.Schema<ListIndicatorFeedsRequest>,
+    output: __S(283, __c35, 3) as any as S.Schema<ListIndicatorFeedsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1741,24 +1843,6 @@ export const listIndicatorFeeds: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListIntelSinkholeIngressesError = CloudflareOpError;
-/** List ingresses for a sinkhole Returns all ingress rules associated with the specified sinkhole. */
-export const listIntelSinkholeIngresses: API.OperationMethod<
-  ListIntelSinkholeIngressesRequest,
-  ListIntelSinkholeIngressesResponse,
-  ListIntelSinkholeIngressesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<ListIntelSinkholeIngressesRequest>,
-  output: __S(267, __c33, 3) as any as S.Schema<ListIntelSinkholeIngressesResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListIntelSinkholeIngresses",
-}));
-
 export type ListIpListsError = CloudflareOpError;
 /** Get Available IP Lists Returns a list of available IP list categories (e.g., anonymizer, botnetcc, malware, tor, vpn, open_proxies). This endpoint provides metadata about which IP lists are available in the system. */
 export const listIpLists: API.OperationMethod<
@@ -1767,14 +1851,32 @@ export const listIpLists: API.OperationMethod<
   ListIpListsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<ListIpListsRequest>,
-  output: __S(275, __c34, 3) as any as S.Schema<ListIpListsResponse>,
+  input: __S(288, __c36, 0) as any as S.Schema<ListIpListsRequest>,
+  output: __S(291, __c36, 3) as any as S.Schema<ListIpListsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListIpLists",
+}));
+
+export type ListSinkholeIngressesError = CloudflareOpError;
+/** List ingresses for a sinkhole Returns all ingress rules associated with the specified sinkhole. */
+export const listSinkholeIngresses: API.OperationMethod<
+  ListSinkholeIngressesRequest,
+  ListSinkholeIngressesResponse,
+  ListSinkholeIngressesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(296, __c37, 0) as any as S.Schema<ListSinkholeIngressesRequest>,
+  output: __S(299, __c37, 3) as any as S.Schema<ListSinkholeIngressesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSinkholeIngresses",
 }));
 
 export type ListSinkholesError = CloudflareOpError;
@@ -1784,11 +1886,11 @@ export const listSinkholes: API.PaginatedOperationMethod<
   ListSinkholesResponse,
   ListSinkholesError,
   CloudflareOpContext,
-  IntelSinkholesSinkholeItem
+  SinkholeItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(280, __c35, 0) as any as S.Schema<ListSinkholesRequest>,
-    output: __S(283, __c35, 3) as any as S.Schema<ListSinkholesResponse>,
+    input: __S(304, __c38, 0) as any as S.Schema<ListSinkholesRequest>,
+    output: __S(307, __c38, 3) as any as S.Schema<ListSinkholesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1800,58 +1902,25 @@ export const listSinkholes: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PutIndicatorFeedSnapshotError = IndicatorFeedNotFound | Forbidden | CloudflareOpError;
-/** Update indicator feed data Revises the raw data entries in a custom threat indicator feed. Accepts both plain and gzipped STIX2/CRDF bodies. Gzip is detected by RFC 1952 magic bytes (`0x1f 0x8b`) and/or a `.gz` filename suffix (case-insensitive) -- either signal alone is sufficient to trigger the gzip path; if the body is not valid gzip, the upload fails fast. Customers are encouraged to gzip larger uploads -- the api-gateway 500 MB body cap applies to the on-the-wire (compressed) size, so gzip lets a single upload carry several GiB of decompressed STIX. */
-export const putIndicatorFeedSnapshot: API.OperationMethod<
-  PutIndicatorFeedSnapshotRequest,
-  PutIndicatorFeedSnapshotResponse,
-  PutIndicatorFeedSnapshotError,
+export type RevokeIndicatorFeedPermissionsError =
+  | IndicatorFeedNotFound
+  | Forbidden
+  | CloudflareOpError;
+/** Revoke permission to indicator feed Revokes access permissions for a custom threat indicator feed. */
+export const revokeIndicatorFeedPermissions: API.OperationMethod<
+  RevokeIndicatorFeedPermissionsRequest,
+  RevokeIndicatorFeedPermissionsResponse,
+  RevokeIndicatorFeedPermissionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<PutIndicatorFeedSnapshotRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<PutIndicatorFeedSnapshotResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<RevokeIndicatorFeedPermissionsRequest>,
+  output: __S(216, __c27, 0) as any as S.Schema<RevokeIndicatorFeedPermissionsResponse>,
   errors: [IndicatorFeedNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutIndicatorFeedSnapshot",
-}));
-
-export type SeverityAttackSurfaceReportIssueError = CloudflareOpError;
-/** Retrieves Security Center Issue Counts by Severity Retrieves Security Center issue counts aggregated by severity level. */
-export const severityAttackSurfaceReportIssue: API.OperationMethod<
-  SeverityAttackSurfaceReportIssueRequest,
-  SeverityAttackSurfaceReportIssueResponse,
-  SeverityAttackSurfaceReportIssueError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<SeverityAttackSurfaceReportIssueRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<SeverityAttackSurfaceReportIssueResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SeverityAttackSurfaceReportIssue",
-}));
-
-export type TypeAttackSurfaceReportIssueError = CloudflareOpError;
-/** Retrieves Security Center Issue Counts by Type Retrieves Security Center issue counts aggregated by issue type. */
-export const typeAttackSurfaceReportIssue: API.OperationMethod<
-  TypeAttackSurfaceReportIssueRequest,
-  TypeAttackSurfaceReportIssueResponse,
-  TypeAttackSurfaceReportIssueError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<TypeAttackSurfaceReportIssueRequest>,
-  output: __S(234, __c29, 2) as any as S.Schema<TypeAttackSurfaceReportIssueResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TypeAttackSurfaceReportIssue",
+  span: "RevokeIndicatorFeedPermissions",
 }));
 
 export type UpdateIndicatorFeedError = IndicatorFeedNotFound | Forbidden | CloudflareOpError;
@@ -1862,14 +1931,35 @@ export const updateIndicatorFeed: API.OperationMethod<
   UpdateIndicatorFeedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<UpdateIndicatorFeedRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<UpdateIndicatorFeedResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<UpdateIndicatorFeedRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<UpdateIndicatorFeedResponse>,
   errors: [IndicatorFeedNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateIndicatorFeed",
+}));
+
+export type UpdateIndicatorFeedSnapshotError =
+  | IndicatorFeedNotFound
+  | Forbidden
+  | CloudflareOpError;
+/** Update indicator feed data Revises the raw data entries in a custom threat indicator feed. Accepts both plain and gzipped STIX2/CRDF bodies. Gzip is detected by RFC 1952 magic bytes (`0x1f 0x8b`) and/or a `.gz` filename suffix (case-insensitive) -- either signal alone is sufficient to trigger the gzip path; if the body is not valid gzip, the upload fails fast. Customers are encouraged to gzip larger uploads -- the api-gateway 500 MB body cap applies to the on-the-wire (compressed) size, so gzip lets a single upload carry several GiB of decompressed STIX. */
+export const updateIndicatorFeedSnapshot: API.OperationMethod<
+  UpdateIndicatorFeedSnapshotRequest,
+  UpdateIndicatorFeedSnapshotResponse,
+  UpdateIndicatorFeedSnapshotError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(336, __c42, 0) as any as S.Schema<UpdateIndicatorFeedSnapshotRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<UpdateIndicatorFeedSnapshotResponse>,
+  errors: [IndicatorFeedNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateIndicatorFeedSnapshot",
 }));
 
 export type UpdateSinkholeError = CloudflareOpError;
@@ -1880,8 +1970,8 @@ export const updateSinkhole: API.OperationMethod<
   UpdateSinkholeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<UpdateSinkholeRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<UpdateSinkholeResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<UpdateSinkholeRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<UpdateSinkholeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1890,22 +1980,22 @@ export const updateSinkhole: API.OperationMethod<
   span: "UpdateSinkhole",
 }));
 
-export type UpdateSinkholesIngressError = CloudflareOpError;
+export type UpdateSinkholeIngressError = CloudflareOpError;
 /** Update an ingress rule Replaces the specified ingress rule. The sinkhole must belong to the same account as the zone. */
-export const updateSinkholesIngress: API.OperationMethod<
-  UpdateSinkholesIngressRequest,
-  UpdateSinkholesIngressResponse,
-  UpdateSinkholesIngressError,
+export const updateSinkholeIngress: API.OperationMethod<
+  UpdateSinkholeIngressRequest,
+  UpdateSinkholeIngressResponse,
+  UpdateSinkholeIngressError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<UpdateSinkholesIngressRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<UpdateSinkholesIngressResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<UpdateSinkholeIngressRequest>,
+  output: __S(416, __c52, 0) as any as S.Schema<UpdateSinkholeIngressResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateSinkholesIngress",
+  span: "UpdateSinkholeIngress",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1915,95 +2005,21 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          feedId: S.Number.pipe(T.Label("feed_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/intel/indicator-feeds/{feed_id}/data",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DataIndicatorFeedRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DataIndicatorFeedResponse",
-      });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          accountTag: S.optional(S.String.pipe(T.Body("account_tag"))),
-          feedId: S.optional(S.Number.pipe(T.Body("feed_id"))),
+          issueId: S.String.pipe(T.Label("issue_id")),
+          dismiss: S.optional(S.Boolean),
         })
           .pipe(
             T.Http({
               method: "PUT",
-              uri: "/accounts/{account_id}/intel/indicator-feeds/permissions/remove",
+              uri: "/accounts/{account_id}/intel/attack-surface-report/issues/{issue_id}/dismiss",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteIndicatorFeedPermissionRequest" });
+      ).annotate({ identifier: "DismissAttackSurfaceReportIssueRequest" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          sinkholeId: S.String.pipe(T.Label("sinkhole_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSinkholeRequest" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSinkholeResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          sinkholeId: S.String.pipe(T.Label("sinkhole_id")),
-          ingressId: S.String.pipe(T.Label("ingress_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSinkholesIngressRequest" });
-  }
-}
-function __c6(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2020,10 +2036,18 @@ function __c6(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DismissAttackSurfaceReportIssueRequest" });
+      ).annotate({ identifier: "DismissAttackSurfaceReportIssueLegacyRequest" });
   }
 }
-function __c7(j: number): any {
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "DismissAttackSurfaceReportIssueLegacyResponse",
+      });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2040,34 +2064,93 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetAsnResponse" });
   }
 }
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          dismissed: S.optional(S.Boolean.pipe(T.Query())),
+          issueClass: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          source: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          severity: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          subject: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("subject~neq"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/intel/attack-surface-report/issues/class",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAttackSurfaceReportIssueClassRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetAttackSurfaceReportIssueClassResponseResultItem" });
+    case 1:
+      return S.Array(__S(40, __c5, 0));
+    case 2:
+      return S.suspend(() =>
+        __S(41, __c5, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAttackSurfaceReportIssueClassResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
 function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          asn: S.Number.pipe(T.Label()),
+          dismissed: S.optional(S.Boolean.pipe(T.Query())),
+          issueClass: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          source: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          severity: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          subject: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/intel/asn/{asn}/subnets",
+              uri: "/accounts/{account_id}/intel/attack-surface-report/issues/severity",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAsnSubnetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(S.NullOr(S.Number)),
-          count: S.optional(S.NullOr(S.Number)),
-          ipCountTotal: S.optional(S.NullOr(S.Number).pipe(T.Body("ip_count_total"))),
-          page: S.optional(S.NullOr(S.Number)),
-          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          subnets: S.optional(S.NullOr(__S(216, __c27, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAsnSubnetResponse" });
+      ).annotate({ identifier: "GetAttackSurfaceReportIssueSeverityRequest" });
   }
 }
 function __c9(j: number): any {
@@ -2076,23 +2159,28 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          dismissed: S.optional(S.Boolean.pipe(T.Query())),
+          issueClass: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          source: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          severity: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          subject: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/intel/attack-surface-report/issue-types",
+              uri: "/accounts/{account_id}/intel/attack-surface-report/issues/type",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAttackSurfaceReportIssueTypeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(216, __c27, 0).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAttackSurfaceReportIssueTypeResponse" });
   }
 }
 function __c10(j: number): any {
@@ -2114,7 +2202,7 @@ function __c10(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IntelResolvesToRef" });
+      ).annotate({ identifier: "ResolvesToRef" });
     case 2:
       return S.Array(__S(81, __c10, 1));
     case 3:
@@ -2152,7 +2240,7 @@ function __c11(j: number): any {
             S.NullOr(S.String).pipe(T.Body("suspected_malware_family")),
           ),
         }),
-      ).annotate({ identifier: "IntelAdditionalInformation" });
+      ).annotate({ identifier: "AdditionalInformation" });
   }
 }
 function __c12(j: number): any {
@@ -2175,7 +2263,7 @@ function __c13(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           superCategoryId: S.optional(S.NullOr(S.Number).pipe(T.Body("super_category_id"))),
         }),
-      ).annotate({ identifier: "IntelContentCategoriesItem" });
+      ).annotate({ identifier: "ContentCategory" });
     case 1:
       return S.Array(__S(104, __c13, 0));
   }
@@ -2186,7 +2274,7 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          domain: S.optional(__S(216, __c27, 0).pipe(T.Query())),
+          domain: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           includeRanking: S.optional(S.Boolean.pipe(T.Query("include_ranking"))),
           skipDns: S.optional(S.Boolean.pipe(T.Query("skip_dns"))),
           skipRanking: S.optional(S.Boolean.pipe(T.Query("skip_ranking"))),
@@ -2218,7 +2306,7 @@ function __c14(j: number): any {
           riskScore: S.optional(S.NullOr(S.Number).pipe(T.Body("risk_score"))),
           riskTypes: S.optional(S.NullOr(__S(105, __c13, 1)).pipe(T.Body("risk_types"))),
         }),
-      ).annotate({ identifier: "GetDomainBulkResponseBodyItem" });
+      ).annotate({ identifier: "GetDomainBulkResponseResultItem" });
     case 2:
       return S.Array(__S(113, __c14, 1));
     case 3:
@@ -2253,7 +2341,7 @@ function __c15(j: number): any {
           end: S.optional(S.NullOr(S.String)),
           start: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IntelDomainHistoryCategorizationsItem" });
+      ).annotate({ identifier: "DomainHistoryCategorization" });
     case 3:
       return S.Array(__S(122, __c15, 2));
     case 4:
@@ -2262,7 +2350,7 @@ function __c15(j: number): any {
           categorizations: S.optional(S.NullOr(__S(123, __c15, 3))),
           domain: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IntelDomainHistory" });
+      ).annotate({ identifier: "DomainHistory" });
     case 5:
       return S.Array(__S(124, __c15, 4));
     case 6:
@@ -2298,7 +2386,7 @@ function __c16(j: number): any {
           urlsAdded: S.optional(S.NullOr(S.Number).pipe(T.Body("urls_added"))),
           urlsRemoved: S.optional(S.NullOr(S.Number).pipe(T.Body("urls_removed"))),
         }),
-      ).annotate({ identifier: "CustomIndicatorFeedsLastUploadSummaryPersisted" });
+      ).annotate({ identifier: "LastUploadSummaryPersisted" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2306,7 +2394,7 @@ function __c16(j: number): any {
           expiredIndicators: S.optional(S.NullOr(S.Number).pipe(T.Body("expired_indicators"))),
           invalidIndicators: S.optional(S.NullOr(S.Number).pipe(T.Body("invalid_indicators"))),
         }),
-      ).annotate({ identifier: "CustomIndicatorFeedsLastUploadSummarySkipped" });
+      ).annotate({ identifier: "LastUploadSummarySkipped" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2314,7 +2402,7 @@ function __c16(j: number): any {
           ips: S.optional(S.NullOr(S.Number)),
           urls: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "CustomIndicatorFeedsLastUploadSummaryUploaded" });
+      ).annotate({ identifier: "LastUploadSummaryUploaded" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2322,7 +2410,7 @@ function __c16(j: number): any {
           skipped: S.optional(S.NullOr(__S(130, __c16, 2))),
           uploaded: S.optional(S.NullOr(__S(131, __c16, 3))),
         }),
-      ).annotate({ identifier: "CustomIndicatorFeedsLastUploadSummary" });
+      ).annotate({ identifier: "LastUploadSummary" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2356,15 +2444,34 @@ function __c17(j: number): any {
           .pipe(
             T.Http({
               method: "GET",
+              uri: "/accounts/{account_id}/intel/indicator-feeds/{feed_id}/data",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIndicatorFeedDataRequest" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          feedId: S.Number.pipe(T.Label("feed_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
               uri: "/accounts/{account_id}/intel/indicator-feeds/{feed_id}/download",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIndicatorFeedsDownloadRequest" });
+      ).annotate({ identifier: "GetIndicatorFeedDownloadRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2375,10 +2482,10 @@ function __c18(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           uploadId: S.optional(S.NullOr(S.Number).pipe(T.Body("upload_id"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIndicatorFeedsDownloadResponse" });
+      ).annotate({ identifier: "GetIndicatorFeedDownloadResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2395,7 +2502,7 @@ function __c19(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIndicatorFeedsUploadRequest" });
+      ).annotate({ identifier: "GetIndicatorFeedUploadRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2410,10 +2517,10 @@ function __c19(j: number): any {
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           uploadId: S.Number.pipe(T.Body("upload_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIndicatorFeedsUploadResponse" });
+      ).annotate({ identifier: "GetIndicatorFeedUploadResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2424,7 +2531,7 @@ function __c20(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/intel/ip", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIpRequest" });
+      ).annotate({ identifier: "GetIpsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2434,24 +2541,24 @@ function __c20(j: number): any {
           type: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IntelSchemasIpBelongsToRef" });
+      ).annotate({ identifier: "SchemasIpBelongsToRef" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          belongsToRef: S.optional(S.NullOr(__S(161, __c20, 1)).pipe(T.Body("belongs_to_ref"))),
+          belongsToRef: S.optional(S.NullOr(__S(169, __c21, 1)).pipe(T.Body("belongs_to_ref"))),
           ip: S.optional(S.NullOr(S.String)),
           riskTypes: S.optional(S.NullOr(__S(105, __c13, 1)).pipe(T.Body("risk_types"))),
         }),
-      ).annotate({ identifier: "IntelSchemasIp" });
+      ).annotate({ identifier: "SchemasIp" });
     case 3:
-      return S.Array(__S(162, __c20, 2));
+      return S.Array(__S(170, __c21, 2));
     case 4:
       return S.suspend(() =>
-        __S(163, __c20, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetIpResponse" });
+        __S(171, __c21, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetIpsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2470,7 +2577,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetSinkholeRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2487,10 +2594,10 @@ function __c22(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSinkholesIngressRequest" });
+      ).annotate({ identifier: "GetSinkholeIngressRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2509,22 +2616,22 @@ function __c23(j: number): any {
           sourceId: S.optional(S.NullOr(S.Number).pipe(T.Body("source_id"))),
           superCategoryId: S.optional(S.NullOr(S.Number).pipe(T.Body("super_category_id"))),
         }),
-      ).annotate({ identifier: "IntelUrlIntelligenceCategoryWithSource" });
+      ).annotate({ identifier: "UrlIntelligenceCategoryWithSource" });
     case 2:
-      return S.Array(__S(185, __c23, 1));
+      return S.Array(__S(193, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          contentCategories: __S(186, __c23, 2).pipe(T.Body("content_categories")),
+          contentCategories: __S(194, __c24, 2).pipe(T.Body("content_categories")),
           fullUrl: S.String.pipe(T.Body("full_url")),
           hostname: S.String,
-          riskType: __S(186, __c23, 2).pipe(T.Body("risk_type")),
+          riskType: __S(194, __c24, 2).pipe(T.Body("risk_type")),
           urlPath: S.String.pipe(T.Body("url_path")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetUrlResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2534,7 +2641,7 @@ function __c24(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/intel/whois", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetWhoiRequest" });
+      ).annotate({ identifier: "GetWhoisRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2589,7 +2696,7 @@ function __c24(j: number): any {
           extension: S.String,
           found: S.Boolean,
           id: S.optional(S.NullOr(S.String)),
-          nameservers: __S(216, __c27, 0),
+          nameservers: __S(48, __c6, 0),
           punycode: S.String,
           registrant: S.String,
           registrantCity: S.optional(S.NullOr(S.String).pipe(T.Body("registrant_city"))),
@@ -2627,7 +2734,7 @@ function __c24(j: number): any {
             S.NullOr(S.String).pipe(T.Body("registrar_referral_url")),
           ),
           registrarStreet: S.optional(S.NullOr(S.String).pipe(T.Body("registrar_street"))),
-          status: S.optional(S.NullOr(__S(216, __c27, 0))),
+          status: S.optional(S.NullOr(__S(48, __c6, 0))),
           technicalCity: S.optional(S.NullOr(S.String).pipe(T.Body("technical_city"))),
           technicalCountry: S.optional(S.NullOr(S.String).pipe(T.Body("technical_country"))),
           technicalEmail: S.optional(S.NullOr(S.String).pipe(T.Body("technical_email"))),
@@ -2648,27 +2755,124 @@ function __c24(j: number): any {
           updatedDateRaw: S.optional(S.NullOr(S.String).pipe(T.Body("updated_date_raw"))),
           whoisServer: S.optional(S.NullOr(S.String).pipe(T.Body("whois_server"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetWhoiResponse" });
+      ).annotate({ identifier: "GetWhoisResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          accountTag: S.optional(S.String.pipe(T.Body("account_tag"))),
+          feedId: S.optional(S.Number.pipe(T.Body("feed_id"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/intel/indicator-feeds/permissions/add",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GrantIndicatorFeedPermissionsRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          success: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GrantIndicatorFeedPermissionsResponse" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          asn: S.Number.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/intel/asn/{asn}/subnets",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAsnSubnetsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(S.NullOr(S.Number)),
+          count: S.optional(S.NullOr(S.Number)),
+          ipCountTotal: S.optional(S.NullOr(S.Number).pipe(T.Body("ip_count_total"))),
+          page: S.optional(S.NullOr(S.Number)),
+          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
+          subnets: S.optional(S.NullOr(__S(48, __c6, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAsnSubnetsResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          description: S.optional(S.String),
+          name: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/intel/indicator-feeds",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateIndicatorFeedRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.Number)),
+          isAttributable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_attributable"))),
+          isDownloadable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_downloadable"))),
+          isPublic: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_public"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateIndicatorFeedResponse" });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class"))),
-          issueType: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type"))),
-          product: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          source: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          severity: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          subject: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          issueClassNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class~neq"))),
-          issueTypeNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type~neq"))),
-          productNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("product~neq"))),
-          severityNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("severity~neq"))),
-          subjectNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("subject~neq"))),
+          issueClass: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class"))),
+          issueType: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type"))),
+          product: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          source: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          severity: S.optional(__S(56, __c7, 0).pipe(T.Query())),
+          subject: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          issueClassNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("issue_class~neq"))),
+          issueTypeNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("issue_type~neq"))),
+          productNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("product~neq"))),
+          severityNeq: S.optional(__S(56, __c7, 0).pipe(T.Query("severity~neq"))),
+          subjectNeq: S.optional(__S(48, __c6, 0).pipe(T.Query("subject~neq"))),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
         })
@@ -2696,7 +2900,7 @@ function __c25(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           issueClass: S.optional(S.NullOr(S.String).pipe(T.Body("issue_class"))),
           issueType: S.optional(S.NullOr(S.String).pipe(T.Body("issue_type"))),
-          payload: S.optional(S.NullOr(__S(201, __c25, 1))),
+          payload: S.optional(S.NullOr(__S(249, __c31, 1))),
           resolveLink: S.optional(S.NullOr(S.String).pipe(T.Body("resolve_link"))),
           resolveText: S.optional(S.NullOr(S.String).pipe(T.Body("resolve_text"))),
           severity: S.optional(S.NullOr(S.String)),
@@ -2709,78 +2913,44 @@ function __c25(j: number): any {
         }),
       ).annotate({ identifier: "SecurityCenterIssue" });
     case 3:
-      return S.Array(__S(202, __c25, 2));
+      return S.Array(__S(250, __c31, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.NullOr(S.Number)),
-          issues: S.optional(S.NullOr(__S(203, __c25, 3))),
+          issues: S.optional(S.NullOr(__S(251, __c31, 3))),
           page: S.optional(S.NullOr(S.Number)),
           perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAttackSurfaceReportIssuesResponse" });
   }
 }
-function __c26(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class"))),
-          issueType: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type"))),
-          product: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          source: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          severity: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          subject: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          issueClassNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class~neq"))),
-          issueTypeNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type~neq"))),
-          productNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("product~neq"))),
-          severityNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("severity~neq"))),
-          subjectNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("subject~neq"))),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/intel/attack-surface-report/issues/class",
+              uri: "/accounts/{account_id}/intel/attack-surface-report/issue-types",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ClassAttackSurfaceReportIssueRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "ListAttackSurfaceReportIssueTypesRequest" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.NullOr(S.Number)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClassAttackSurfaceReportIssueResponseBodyItem" });
-    case 1:
-      return S.Array(__S(232, __c29, 0));
-    case 2:
-      return S.suspend(() =>
-        __S(233, __c29, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ClassAttackSurfaceReportIssueResponse" });
+          result: __S(48, __c6, 0).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAttackSurfaceReportIssueTypesResponse" });
   }
 }
-function __c30(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2788,12 +2958,14 @@ function __c30(j: number): any {
           end: S.optional(S.String),
           start: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IntelStartEndParams" });
+      ).annotate({ identifier: "StartEndParams" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          startEndParams: S.optional(__S(240, __c30, 0).pipe(T.Query("start_end_params"))),
+          startEndParams: S.optional(
+            __S(264, __c33, 0).pipe(T.Query("start_end_params"), T.QueryParams()),
+          ),
           ipv4: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
@@ -2808,21 +2980,21 @@ function __c30(j: number): any {
           hostname: S.optional(S.NullOr(S.String)),
           lastSeen: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen"))),
         }),
-      ).annotate({ identifier: "ListDnsResponseReverseRecordsItem" });
+      ).annotate({ identifier: "ListDnsResponseReverseRecord" });
     case 3:
-      return S.Array(__S(242, __c30, 2));
+      return S.Array(__S(266, __c33, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.NullOr(S.Number)),
           page: S.optional(S.NullOr(S.Number)),
           perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          reverseRecords: S.optional(S.NullOr(__S(243, __c30, 3)).pipe(T.Body("reverse_records"))),
+          reverseRecords: S.optional(S.NullOr(__S(267, __c33, 3)).pipe(T.Body("reverse_records"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDnsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2848,16 +3020,16 @@ function __c31(j: number): any {
           isPublic: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_public"))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CustomIndicatorFeedsPermissionListItem" });
+      ).annotate({ identifier: "PermissionListItem" });
     case 2:
-      return S.Array(__S(249, __c31, 1));
+      return S.Array(__S(273, __c34, 1));
     case 3:
       return S.suspend(() =>
-        __S(250, __c31, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(274, __c34, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIndicatorFeedPermissionsResponse" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2885,55 +3057,19 @@ function __c32(j: number): any {
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CustomIndicatorFeedsIndicatorFeedItem" });
+      ).annotate({ identifier: "IndicatorFeedItem" });
     case 2:
-      return S.Array(__S(257, __c32, 1));
+      return S.Array(__S(281, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(258, __c32, 2).pipe(T.EnvelopePayload()),
+          result: __S(282, __c35, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIndicatorFeedsResponse" });
   }
 }
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          sinkholeId: S.String.pipe(T.Label("sinkhole_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIntelSinkholeIngressesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cidr: S.optional(S.NullOr(S.String)),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          id: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          sinkholeId: S.optional(S.NullOr(S.String).pipe(T.Body("sinkhole_id"))),
-          zoneTag: S.optional(S.NullOr(S.String).pipe(T.Body("zone_tag"))),
-        }),
-      ).annotate({ identifier: "IntelSinkholesIngressItem" });
-    case 2:
-      return S.Array(__S(265, __c33, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(266, __c33, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIntelSinkholeIngressesResponse" });
-  }
-}
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2950,16 +3086,52 @@ function __c34(j: number): any {
           id: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IntelIpList" });
+      ).annotate({ identifier: "IpList" });
     case 2:
-      return S.Array(__S(273, __c34, 1));
+      return S.Array(__S(289, __c36, 1));
     case 3:
       return S.suspend(() =>
-        __S(274, __c34, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(290, __c36, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListIpListsResponse" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sinkholeId: S.String.pipe(T.Label("sinkhole_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSinkholeIngressesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cidr: S.optional(S.NullOr(S.String)),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          sinkholeId: S.optional(S.NullOr(S.String).pipe(T.Body("sinkhole_id"))),
+          zoneTag: S.optional(S.NullOr(S.String).pipe(T.Body("zone_tag"))),
+        }),
+      ).annotate({ identifier: "IngressItem" });
+    case 2:
+      return S.Array(__S(297, __c37, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(298, __c37, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSinkholeIngressesResponse" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2980,101 +3152,39 @@ function __c35(j: number): any {
           r2Bucket: S.optional(S.NullOr(S.String).pipe(T.Body("r2_bucket"))),
           r2Id: S.optional(S.NullOr(S.String).pipe(T.Body("r2_id"))),
         }),
-      ).annotate({ identifier: "IntelSinkholesSinkholeItem" });
+      ).annotate({ identifier: "SinkholeItem" });
     case 2:
-      return S.Array(__S(281, __c35, 1));
+      return S.Array(__S(305, __c38, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(282, __c35, 2).pipe(T.EnvelopePayload()),
+          result: __S(306, __c38, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSinkholesResponse" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          feedId: S.Number.pipe(T.Label("feed_id")),
-          cfAsyncUpload: S.optional(S.String.pipe(T.Header("Cf-Async-Upload"))),
-          source: S.optional(S.String),
+          accountTag: S.optional(S.String.pipe(T.Body("account_tag"))),
+          feedId: S.optional(S.Number.pipe(T.Body("feed_id"))),
         })
           .pipe(
             T.Http({
               method: "PUT",
-              uri: "/accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot",
-              code: 200,
-              contentType: "multipart",
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutIndicatorFeedSnapshotRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class"))),
-          issueType: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type"))),
-          product: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          source: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          severity: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          subject: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          issueClassNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class~neq"))),
-          issueTypeNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type~neq"))),
-          productNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("product~neq"))),
-          severityNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("severity~neq"))),
-          subjectNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("subject~neq"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/intel/attack-surface-report/issues/severity",
+              uri: "/accounts/{account_id}/intel/indicator-feeds/permissions/remove",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SeverityAttackSurfaceReportIssueRequest" });
+      ).annotate({ identifier: "RevokeIndicatorFeedPermissionsRequest" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          dismissed: S.optional(S.Boolean.pipe(T.Query())),
-          issueClass: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class"))),
-          issueType: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type"))),
-          product: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          source: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          severity: S.optional(__S(224, __c28, 0).pipe(T.Query())),
-          subject: S.optional(__S(216, __c27, 0).pipe(T.Query())),
-          issueClassNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("issue_class~neq"))),
-          issueTypeNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("issue_type~neq"))),
-          productNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("product~neq"))),
-          severityNeq: S.optional(__S(224, __c28, 0).pipe(T.Query("severity~neq"))),
-          subjectNeq: S.optional(__S(216, __c27, 0).pipe(T.Query("subject~neq"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/intel/attack-surface-report/issues/type",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TypeAttackSurfaceReportIssueRequest" });
-  }
-}
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3098,44 +3208,56 @@ function __c39(j: number): any {
       ).annotate({ identifier: "UpdateIndicatorFeedRequest" });
   }
 }
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/intel/indicator-feeds",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndicatorFeedRequest" });
-  }
-}
 function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.Number)),
-          isAttributable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_attributable"))),
-          isDownloadable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_downloadable"))),
-          isPublic: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_public"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          name: S.optional(S.NullOr(S.String)),
+          accountId: S.String.pipe(T.Label("account_id")),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/intel/indicator-feeds/permissions/createProvider",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateIndicatorFeedProviderRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.Number.pipe(T.Body("account_id")),
+          name: S.String,
+          providerId: S.Number.pipe(T.Body("provider_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndicatorFeedResponse" });
+      ).annotate({ identifier: "CreateIndicatorFeedProviderResponse" });
   }
 }
 function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          feedId: S.Number.pipe(T.Label("feed_id")),
+          cfAsyncUpload: S.optional(S.String.pipe(T.Header("Cf-Async-Upload"))),
+          source: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot",
+              code: 200,
+              contentType: "multipart",
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateIndicatorFeedSnapshotRequest" });
+  }
+}
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3158,7 +3280,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "UpdateSinkholeRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3176,67 +3298,10 @@ function __c43(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateSinkholesIngressRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          accountTag: S.optional(S.String.pipe(T.Body("account_tag"))),
-          feedId: S.optional(S.Number.pipe(T.Body("feed_id"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/intel/indicator-feeds/permissions/add",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndicatorFeedPermissionRequest" });
+      ).annotate({ identifier: "UpdateSinkholeIngressRequest" });
   }
 }
 function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          success: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndicatorFeedPermissionResponse" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          name: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/intel/indicator-feeds/permissions/createProvider",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndicatorFeedsProviderRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.Number.pipe(T.Body("account_id")),
-          name: S.String,
-          providerId: S.Number.pipe(T.Body("provider_id")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateIndicatorFeedsProviderResponse" });
-  }
-}
-function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -3244,12 +3309,12 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          contentAdds: S.optional(__S(376, __c47, 0).pipe(T.Body("content_adds"))),
-          contentRemoves: S.optional(__S(376, __c47, 0).pipe(T.Body("content_removes"))),
+          contentAdds: S.optional(__S(360, __c45, 0).pipe(T.Body("content_adds"))),
+          contentRemoves: S.optional(__S(360, __c45, 0).pipe(T.Body("content_removes"))),
           indicatorType: S.optional(S.String.pipe(T.Body("indicator_type"))),
           ip: S.optional(S.NullOr(S.String)),
-          securityAdds: S.optional(__S(376, __c47, 0).pipe(T.Body("security_adds"))),
-          securityRemoves: S.optional(__S(376, __c47, 0).pipe(T.Body("security_removes"))),
+          securityAdds: S.optional(__S(360, __c45, 0).pipe(T.Body("security_adds"))),
+          securityRemoves: S.optional(__S(360, __c45, 0).pipe(T.Body("security_removes"))),
           url: S.optional(S.String),
         })
           .pipe(
@@ -3261,34 +3326,38 @@ function __c47(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateMiscategorizationRequest" });
-    case 2:
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           pointer: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IntelSchemasMessagesItemSource" });
-    case 3:
+      ).annotate({ identifier: "SchemasMessageSource" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
           message: S.String,
-          source: S.optional(S.NullOr(__S(378, __c47, 2))),
+          source: S.optional(S.NullOr(__S(368, __c46, 0))),
         }),
-      ).annotate({ identifier: "IntelSchemasMessagesItem" });
-    case 4:
-      return S.Array(__S(379, __c47, 3));
-    case 5:
+      ).annotate({ identifier: "SchemasMessage" });
+    case 2:
+      return S.Array(__S(369, __c46, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(380, __c47, 4),
-          messages: __S(380, __c47, 4),
+          errors: __S(370, __c46, 2),
+          messages: __S(370, __c46, 2),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateMiscategorizationResponse" });
   }
 }
-function __c48(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3306,7 +3375,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "CreateSinkholeRequest" });
   }
 }
-function __c49(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3322,7 +3391,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "CreateSinkholeResponse" });
   }
 }
-function __c50(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3339,10 +3408,10 @@ function __c50(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSinkholesIngressRequest" });
+      ).annotate({ identifier: "CreateSinkholeIngressRequest" });
   }
 }
-function __c51(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3354,7 +3423,54 @@ function __c51(j: number): any {
           sinkholeId: S.optional(S.NullOr(S.String).pipe(T.Body("sinkhole_id"))),
           zoneTag: S.optional(S.NullOr(S.String).pipe(T.Body("zone_tag"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSinkholesIngressResponse" });
+      ).annotate({ identifier: "CreateSinkholeIngressResponse" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          sinkholeId: S.String.pipe(T.Label("sinkhole_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSinkholeRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSinkholeResponse" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          sinkholeId: S.String.pipe(T.Label("sinkhole_id")),
+          ingressId: S.String.pipe(T.Label("ingress_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSinkholeIngressRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

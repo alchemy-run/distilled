@@ -38,15 +38,11 @@ const clerkSpec: SdkSpec = {
   ],
 
   // Sensitive strings (secret keys, tokens): the schema member carries
-  // T.SensitiveValue; the REST protocol delivers Redacted values and accepts
-  // string | Redacted on input.
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -62,6 +58,7 @@ const clerkSpec: SdkSpec = {
     serviceErrors: "ClerkServiceErrors",
     protocol: "ClerkProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "ClerkPublicProtocol", contextType: "ClerkPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-clerk)",

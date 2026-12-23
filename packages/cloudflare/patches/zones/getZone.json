@@ -2,16 +2,6 @@
   "description": "Align zones#Get with distilled cloudflare/zones getZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#GetZone/input/target",
-      "value": "com.cloudflare.zones#GetZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#GetZone/output/target",
-      "value": "com.cloudflare.zones#GetZoneResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#GetZone/errors",
       "value": [

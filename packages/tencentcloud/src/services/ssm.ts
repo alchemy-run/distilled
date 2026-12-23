@@ -85,7 +85,7 @@ export interface CreateSecretRequest {
   KmsKeyId?: string | undefined;
   SecretType?: number | undefined;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   AdditionalConfig?: string | undefined;
   Tags?: TagList | undefined;
   KmsHsmClusterId?: string | undefined;
@@ -291,7 +291,7 @@ export interface GetSecretValueResponse {
   SecretName?: string | undefined;
   VersionId?: string | undefined;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetServiceStatusRequest {
@@ -322,7 +322,7 @@ export interface GetSSHKeyPairValueRequest {
 export interface GetSSHKeyPairValueResponse {
   SSHKeyID?: string | undefined;
   PublicKey?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   ProjectID?: number | undefined;
   SSHKeyDescription?: string | undefined;
   SSHKeyName?: string | undefined;
@@ -401,7 +401,7 @@ export interface PutSecretValueRequest {
   SecretName: string;
   VersionId?: string | undefined;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   VersionStage?: string | undefined;
   OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -459,7 +459,7 @@ export interface UpdateSecretRequest {
   SecretName: string;
   VersionId: string;
   SecretBinary?: string | undefined;
-  SecretString?: string | Redacted.Redacted<string> | undefined;
+  SecretString?: Redacted.Redacted<string> | undefined;
   VersionStage?: string | undefined;
   OwnerUin?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

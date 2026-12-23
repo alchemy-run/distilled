@@ -149,7 +149,7 @@ export interface CreateObjectRequest {
   /** A description of the object. */
   description?: string | undefined;
   /** The initial value to be stored, required. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If set to true, the secret value will be returned in future DescribeObject calls. This cannot be changed after creation. */
   revealable?: boolean | undefined;
   /** You can specify additional context to attach to an object. Labels are immutable and are shared across all versions. Objects can be listed based on label constraints. Label names are limited to 63 bytes and values to 255 bytes. The combined size of all label names and values cannot exceed 4 KiB. */
@@ -199,15 +199,20 @@ export interface DescribeObjectResponse {
   /** The metadata of the requested object. */
   metadata?: VaultObjectMetadata | undefined;
   /** The decrypted value of the secret. Only set if the object was created with `revealable` set to true. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** A few most recent previous versions of the object, for audit purposes. */
   previous: VaultObjectMetadataList;
 }
-export type LabelFilterEntryLabelFilterOp = "UNKNOWN" | "EQUAL" | "NOT_EQUAL" | "EXIST";
+export type LabelFilterEntryLabelFilterOp =
+  | "UNKNOWN"
+  | "EQUAL"
+  | "NOT_EQUAL"
+  | "EXIST"
+  | (string & {});
 export interface LabelFilterEntry {
   name?: string | undefined;
   value?: string | undefined;
-  op?: LabelFilterEntryLabelFilterOp | (string & {}) | undefined;
+  op?: LabelFilterEntryLabelFilterOp | undefined;
 }
 export type LabelFilterEntryList = Array<LabelFilterEntry>;
 export interface ListObjectsRequest {
@@ -222,7 +227,7 @@ export interface UpdateObjectRequest {
   /** The ID of the object being updated. */
   objectId?: string | undefined;
   /** The value to be added to a new version. */
-  newValue?: string | Redacted.Redacted<string> | undefined;
+  newValue?: Redacted.Redacted<string> | undefined;
   /** If set, fail the request if the object does not currently match the specified version (as included in VaultObjectMetadata). */
   ifVersionMatches?: string | undefined;
 }
@@ -438,7 +443,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(24, __c6, 0),
+          objects: __S(24, __c6, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListObjectsResponse" });
   }
@@ -485,8 +490,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 1:
@@ -494,12 +499,12 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objectId: S.String,
-          description: S.String,
-          version: S.String,
+          objectId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           deletedAt: S.optional(S.String),
-          labels: __S(13, __c3, 1),
+          labels: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CreateObjectResponse" });
   }
@@ -541,8 +546,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(14, __c3, 2)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          previous: __S(24, __c6, 0),
+          value: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
+          previous: __S(24, __c6, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "DescribeObjectResponse" });
   }

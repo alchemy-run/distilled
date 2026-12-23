@@ -308,14 +308,15 @@ export class PoolNotFound
 }
 
 /** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted. */
-export type LoadBalancingPatchPoolsNotificationEmail = "";
-export interface BulkPatchPoolsRequest {
+export type PatchPoolsNotificationEmail = "";
+export interface BulkEditPoolsRequest {
   /** Identifier. */
   accountId: string;
-  notificationEmail?: LoadBalancingPatchPoolsNotificationEmail | (string & {}) | undefined;
+  /** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string `""` is accepted. */
+  notificationEmail?: PatchPoolsNotificationEmail | (string & {}) | undefined;
 }
 /** WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, SAS: Southern Asia, SEAS: South East Asia, NEAS: North East Asia, CHINA: China (ENTERPRISE customers only), ALL_REGIONS: all regions (ENTERPRISE customers only). */
-export type LoadBalancingCheckRegionsItem =
+export type CheckRegion =
   | "WNAM"
   | "ENAM"
   | "WEU"
@@ -332,132 +333,159 @@ export type LoadBalancingCheckRegionsItem =
   | "CHINA"
   | "ALL_REGIONS";
 /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
-export type LoadBalancingCheckRegions = Array<LoadBalancingCheckRegionsItem | (string & {})>;
+export type CheckRegions = Array<CheckRegion | (string & {})>;
 /** The scope a health decision is aggregated over. local: the result from the single data center running the health check; only available when health checks run from every data center (check_regions is ALL_DATACENTERS). regional: a separate decision per region, each aggregated from the data centers within that region, so regions steer independently; requires at least one region configured in check_regions. global: one worldwide decision aggregated across all configured regions, used as the fallback. */
-export type LoadBalancingHealthSourcesItem = "local" | "regional" | "global";
+export type HealthSource = "local" | "regional" | "global";
 /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
-export type LoadBalancingHealthSources = Array<LoadBalancingHealthSourcesItem | (string & {})>;
+export type HealthSources = Array<HealthSource | (string & {})>;
 /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
-export type LoadBalancingLoadSheddingDefaultPolicy = "random" | "hash";
+export type LoadSheddingDefaultPolicy = "random" | "hash";
 /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in beta. */
-export type LoadBalancingLoadSheddingMode = "dynamic";
+export type LoadSheddingMode = "dynamic";
 /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
-export type LoadBalancingLoadSheddingSessionPolicy = "hash";
+export type LoadSheddingSessionPolicy = "hash";
 /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
-export interface LoadBalancingLoadShedding {
+export interface LoadShedding {
   /** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. */
   defaultPercent?: number | null | undefined;
   /** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. */
-  defaultPolicy?: LoadBalancingLoadSheddingDefaultPolicy | (string & {}) | null | undefined;
+  defaultPolicy?: LoadSheddingDefaultPolicy | (string & {}) | null | undefined;
   /** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in beta. */
-  mode?: LoadBalancingLoadSheddingMode | (string & {}) | null | undefined;
+  mode?: LoadSheddingMode | (string & {}) | null | undefined;
   /** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. */
   scalingFactor?: number | null | undefined;
   /** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. */
   sessionPercent?: number | null | undefined;
   /** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. */
-  sessionPolicy?: LoadBalancingLoadSheddingSessionPolicy | (string & {}) | null | undefined;
+  sessionPolicy?: LoadSheddingSessionPolicy | (string & {}) | null | undefined;
   /** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. */
   targetLoad?: number | null | undefined;
 }
 /** List of networks where Load Balancer or Pool is enabled. */
 export type LoadBalancingNetworks = Array<string>;
 /** Filter options for a particular resource type (pool or origin). Use null to reset. */
-export interface LoadBalancingFilterOptions {
+export interface FilterOptions {
   /** If set true, disable notifications for this type of resource (pool or origin). */
   disable?: boolean | null | undefined;
   /** If present, send notifications only for this health status (e.g. false for only DOWN events). Use null to reset (all events). */
   healthy?: boolean | null | undefined;
 }
 /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
-export interface LoadBalancingNotificationFilter {
-  origin?: LoadBalancingFilterOptions | null | undefined;
-  pool?: LoadBalancingFilterOptions | null | undefined;
+export interface NotificationFilter {
+  /** Filter options for a particular resource type (pool or origin). Use null to reset. */
+  origin?: FilterOptions | null | undefined;
+  /** Filter options for a particular resource type (pool or origin). Use null to reset. */
+  pool?: FilterOptions | null | undefined;
 }
 /** The type of origin steering policy to use. - `"random"`: Select an origin randomly. - `"hash"`: Select an origin by computing a hash over the CF-Connecting-IP address. - `"least_outstanding_requests"`: Select an origin by taking into consideration origin weights, as well as each origin's number of outstanding requests. Origins with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select an origin by taking into consideration origin weights, as well as each origin's number of open connections. Origins with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. */
-export type LoadBalancingOriginSteeringPolicy =
+export type OriginSteeringPolicy =
   | "random"
   | "hash"
   | "least_outstanding_requests"
   | "least_connections";
 /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
-export interface LoadBalancingOriginSteering {
+export interface OriginSteering {
   /** The type of origin steering policy to use. - `"random"`: Select an origin randomly. - `"hash"`: Select an origin by computing a hash over the CF-Connecting-IP address. - `"least_outstanding_requests"`: Select an origin by taking into consideration origin weights, as well as each origin's number of outstanding requests. Origins with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select an origin by taking into consideration origin weights, as well as each origin's number of open connections. Origins with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. */
-  policy?: LoadBalancingOriginSteeringPolicy | (string & {}) | null | undefined;
+  policy?: OriginSteeringPolicy | (string & {}) | null | undefined;
 }
 /** The 'Host' header allows to override the hostname set in the HTTP request. Current support is 1 'Host' header override per origin. */
 export type LoadBalancingHost = Array<string>;
 /** The request header is used to pass additional information with an HTTP request. Currently supported header is 'Host'. */
-export interface LoadBalancingSchemasHeader {
+export interface SchemasHeader {
+  /** The 'Host' header allows to override the hostname set in the HTTP request. Current support is 1 'Host' header override per origin. */
   host?: LoadBalancingHost | null | undefined;
 }
 export interface LoadBalancingOrigin {
+  /** The IP address (IPv4 or IPv6) of the origin, or its publicly addressable hostname. Hostnames entered here should resolve directly to the origin, and not be a hostname proxied by Cloudflare. To set an internal/reserved address, virtual_network_id must also be set. */
   address?: string | null | undefined;
+  /** This field shows up only if the origin is disabled. This field is set with the time the origin was disabled. */
   disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) this origin within the pool. Disabled origins will not receive traffic and are excluded from health checks. The origin will only be disabled for the current pool. */
   enabled?: boolean | null | undefined;
+  /** Whether to flatten CNAME records for this origin, resolving them to A/AAAA records before returning to the client. When true (the default), the director resolves CNAME addresses to their underlying A/AAAA records. When false, the origin address is returned as a raw CNAME record without resolution. This setting mirrors the DNS API record flatten_cname setting. */
   flattenCname?: boolean | null | undefined;
-  header?: LoadBalancingSchemasHeader | null | undefined;
+  /** The request header is used to pass additional information with an HTTP request. Currently supported header is 'Host'. */
+  header?: SchemasHeader | null | undefined;
+  /** A human-identifiable name for the origin. */
   name?: string | null | undefined;
+  /** The port for upstream connections. A value of 0 means the default port for the protocol will be used. */
   port?: number | null | undefined;
+  /** The virtual network subnet ID the origin belongs in. Virtual network must also belong to the account. */
   virtualNetworkId?: string | null | undefined;
+  /** The weight of this origin relative to other origins in the pool. Based on the configured weight the total traffic is distributed among origins within the pool. - `origin_steering.policy="least_outstanding_requests"`: Use weight to scale the origin's outstanding requests. - `origin_steering.policy="least_connections"`: Use weight to scale the origin's open connections. */
   weight?: number | null | undefined;
 }
 /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
 export type LoadBalancingOrigins = Array<LoadBalancingOrigin>;
 export interface LoadBalancingPool {
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
   description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
   disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
   enabled?: boolean | null | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
   id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
   minimumOrigins?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
   notificationEmail?: string | null | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
   origins?: LoadBalancingOrigins | null | undefined;
 }
-export type BulkPatchPoolsResponseBodyList = Array<LoadBalancingPool>;
-export interface BulkPatchPoolsResponse {
-  result: BulkPatchPoolsResponseBodyList;
+export type BulkEditPoolsResponseResult = Array<LoadBalancingPool>;
+export interface BulkEditPoolsResponse {
+  result: BulkEditPoolsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
-export interface LoadBalancingAdaptiveRouting {
+export interface AdaptiveRouting {
   /** Extends zero-downtime failover of requests to healthy origins from alternate pools, when no healthy alternate exists in the same pool, according to the failover order defined by traffic and origin steering. When set false (the default) zero-downtime failover will only occur between origins within the same pool. See `session_affinity_attributes` for control over when sessions are broken or reassigned. */
   failoverAcrossPools?: boolean | null | undefined;
 }
 /** A `string:[string]` object of key-values. Country code maps to list of pool IDs. */
-export type LoadBalancingCountryPoolsValueList = Array<string>;
+export type CountryPool = Array<string>;
 /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
-export type LoadBalancingCountryPools = {
-  [key: string]: LoadBalancingCountryPoolsValueList | undefined;
-};
+export type CountryPools = { [key: string]: CountryPool | undefined };
 /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
-export type LoadBalancingDefaultPools = Array<string>;
+export type DefaultPools = Array<string>;
 /** Determines the authoritative location when ECS is not preferred, does not exist in the request, or its GeoIP lookup is unsuccessful. - `"pop"`: Use the Cloudflare PoP location. - `"resolver_ip"`: Use the DNS resolver GeoIP location. If the GeoIP lookup is unsuccessful, use the Cloudflare PoP location. */
-export type LoadBalancingLocationStrategyMode = "pop" | "resolver_ip";
+export type LocationStrategyMode = "pop" | "resolver_ip";
 /** Whether the EDNS Client Subnet (ECS) GeoIP should be preferred as the authoritative location. - `"always"`: Always prefer ECS. - `"never"`: Never prefer ECS. - `"proximity"`: Prefer ECS only when `steering_policy="proximity"`. - `"geo"`: Prefer ECS only when `steering_policy="geo"`. */
-export type LoadBalancingLocationStrategyPreferEcs = "always" | "never" | "proximity" | "geo";
+export type LocationStrategyPreferEcs = "always" | "never" | "proximity" | "geo";
 /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
-export interface LoadBalancingLocationStrategy {
+export interface LocationStrategy {
   /** Determines the authoritative location when ECS is not preferred, does not exist in the request, or its GeoIP lookup is unsuccessful. - `"pop"`: Use the Cloudflare PoP location. - `"resolver_ip"`: Use the DNS resolver GeoIP location. If the GeoIP lookup is unsuccessful, use the Cloudflare PoP location. */
-  mode?: LoadBalancingLocationStrategyMode | (string & {}) | null | undefined;
+  mode?: LocationStrategyMode | (string & {}) | null | undefined;
   /** Whether the EDNS Client Subnet (ECS) GeoIP should be preferred as the authoritative location. - `"always"`: Always prefer ECS. - `"never"`: Never prefer ECS. - `"proximity"`: Prefer ECS only when `steering_policy="proximity"`. - `"geo"`: Prefer ECS only when `steering_policy="geo"`. */
-  preferEcs?: LoadBalancingLocationStrategyPreferEcs | (string & {}) | null | undefined;
+  preferEcs?: LocationStrategyPreferEcs | (string & {}) | null | undefined;
 }
 /** A collection of fields used to directly respond to the client instead of routing to a pool. When supplied on a rule, that rule stops further rule evaluation. */
-export interface LoadBalancingFixedResponse {
+export interface FixedResponse {
   /** The http 'Content-Type' header to include in the response. */
   contentType?: string | null | undefined;
   /** The http 'Location' header to include in the response. */
@@ -468,32 +496,33 @@ export interface LoadBalancingFixedResponse {
   statusCode?: number | null | undefined;
 }
 /** A list of ISO 3166-1 alpha-2 country codes. Matches when the request's country is in this list. */
-export type LoadBalancingTopologyMatchCountriesList = Array<string>;
+export type TopologyMatchCountries = Array<string>;
 /** A list of Cloudflare PoP codes. Matches when the request's PoP is in this list. */
-export type LoadBalancingTopologyMatchPopsList = Array<string>;
+export type TopologyMatchPops = Array<string>;
 /** A list of Cloudflare region codes (e.g. `WNAM`, `ENAM`, `WEU`). Matches when the request's region is in this list. */
-export type LoadBalancingTopologyMatchRegionsList = Array<string>;
+export type TopologyMatchRegions = Array<string>;
 /** Matches requests by location. Set any combination of `pops`, `countries`, and `regions` (at least one is required); a request matches when its value appears in any populated list (e.g. `regions: ["WNAM"]` with `countries: ["US"]` matches a request in either WNAM or the US). */
-export interface LoadBalancingTopologyMatch {
+export interface TopologyMatch {
   /** A list of ISO 3166-1 alpha-2 country codes. Matches when the request's country is in this list. */
-  countries?: LoadBalancingTopologyMatchCountriesList | null | undefined;
+  countries?: TopologyMatchCountries | null | undefined;
   /** A list of Cloudflare PoP codes. Matches when the request's PoP is in this list. */
-  pops?: LoadBalancingTopologyMatchPopsList | null | undefined;
+  pops?: TopologyMatchPops | null | undefined;
   /** A list of Cloudflare region codes (e.g. `WNAM`, `ENAM`, `WEU`). Matches when the request's region is in this list. */
-  regions?: LoadBalancingTopologyMatchRegionsList | null | undefined;
+  regions?: TopologyMatchRegions | null | undefined;
 }
 /** Determines which requests a pool set applies to. Set `topology` to match by location or `default: true` to match all requests; the two are mutually exclusive. A pool set with no `match` matches all requests. */
 export interface LoadBalancingMatch {
   /** When true, matches every request. Cannot be combined with `topology`. */
   default?: boolean | null | undefined;
-  topology?: LoadBalancingTopologyMatch | null | undefined;
+  /** Matches requests by location. Set any combination of `pops`, `countries`, and `regions` (at least one is required); a request matches when its value appears in any populated list (e.g. `regions: ["WNAM"]` with `countries: ["US"]` matches a request in either WNAM or the US). */
+  topology?: TopologyMatch | null | undefined;
 }
 /** A mapping of pool IDs to custom weights, relative to the other pools. The declarative alternative to `random_steering.pool_weights`; mutually exclusive with `random_steering`. */
-export type LoadBalancingPoolWeights = { [key: string]: number | undefined };
+export type PoolWeights = { [key: string]: number | undefined };
 /** A flat, ordered list of pool IDs to route the matched audience to. Replaces the resolved topology with exactly these pools. Mutually exclusive with `fixed_response`. */
 export type LoadBalancingPools = Array<string>;
 /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
-export type LoadBalancingSteeringPolicy =
+export type SteeringPolicy =
   | "off"
   | "geo"
   | "random"
@@ -503,272 +532,403 @@ export type LoadBalancingSteeringPolicy =
   | "least_connections"
   | "";
 /** The behavior a pool set applies when its `match` succeeds. A strict subset of a rule's `overrides`: a pool set replaces the topology wholesale with a flat pool list (`pools`), so only the declarative pool-routing fields plus `fallback_pool` and `steering_policy` are settable. All fields are optional. */
-export interface LoadBalancingPoolSetOverrides {
+export interface PoolSetOverrides {
+  /** The pool ID to use when all other pools are detected as unhealthy. */
   fallbackPool?: string | null | undefined;
+  /** The default weight for pools not listed in `pool_weights`. The declarative alternative to `random_steering.default_weight`; mutually exclusive with `random_steering`. */
   poolDefaultWeight?: number | null | undefined;
-  poolWeights?: LoadBalancingPoolWeights | null | undefined;
+  /** A mapping of pool IDs to custom weights, relative to the other pools. The declarative alternative to `random_steering.pool_weights`; mutually exclusive with `random_steering`. */
+  poolWeights?: PoolWeights | null | undefined;
+  /** A flat, ordered list of pool IDs to route the matched audience to. Replaces the resolved topology with exactly these pools. Mutually exclusive with `fixed_response`. */
   pools?: LoadBalancingPools | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | null | undefined;
 }
 /** One entry in a load balancer's `pool_sets`. Pool sets are evaluated in array order; the first whose `match` succeeds applies its `overrides` (or `fixed_response`), and evaluation stops there. */
-export interface LoadBalancingPoolSet {
+export interface PoolSet {
   /** Disable this specific pool set. It will no longer be evaluated. */
   disabled?: boolean | null | undefined;
-  fixedResponse?: LoadBalancingFixedResponse | null | undefined;
+  /** A collection of fields used to directly respond to the client instead of routing to a pool. When supplied on a rule, that rule stops further rule evaluation. */
+  fixedResponse?: FixedResponse | null | undefined;
+  /** Determines which requests a pool set applies to. Set `topology` to match by location or `default: true` to match all requests; the two are mutually exclusive. A pool set with no `match` matches all requests. */
   match?: LoadBalancingMatch | null | undefined;
   /** A human-readable name for this pool set. */
   name?: string | null | undefined;
-  overrides?: LoadBalancingPoolSetOverrides | null | undefined;
+  /** The behavior a pool set applies when its `match` succeeds. A strict subset of a rule's `overrides`: a pool set replaces the topology wholesale with a flat pool list (`pools`), so only the declarative pool-routing fields plus `fallback_pool` and `steering_policy` are settable. All fields are optional. */
+  overrides?: PoolSetOverrides | null | undefined;
 }
 /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
-export type LoadBalancingPoolSets = Array<LoadBalancingPoolSet>;
+export type PoolSets = Array<PoolSet>;
 /** A `string:[string]` object of key-values. PoP code maps to list of pool IDs. */
-export type LoadBalancingPopPoolsValueList = Array<string>;
+export type PopPool = Array<string>;
 /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
-export type LoadBalancingPopPools = { [key: string]: LoadBalancingPopPoolsValueList | undefined };
+export type PopPools = { [key: string]: PopPool | undefined };
 /** A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer. */
-export type LoadBalancingRandomSteeringPoolWeightsMap = { [key: string]: number | undefined };
+export type RandomSteeringPoolWeights = { [key: string]: number | undefined };
 /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
-export interface LoadBalancingRandomSteering {
+export interface RandomSteering {
   /** The default weight for pools in the load balancer that are not specified in the pool_weights map. */
   defaultWeight?: number | null | undefined;
   /** A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer. */
-  poolWeights?: LoadBalancingRandomSteeringPoolWeightsMap | null | undefined;
+  poolWeights?: RandomSteeringPoolWeights | null | undefined;
 }
 /** A `string:[string]` object of key-values. Region code maps to list of pool IDs. */
-export type LoadBalancingRegionPoolsValueList = Array<string>;
+export type RegionPool = Array<string>;
 /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
-export type LoadBalancingRegionPools = {
-  [key: string]: LoadBalancingRegionPoolsValueList | undefined;
-};
+export type RegionPools = { [key: string]: RegionPool | undefined };
 /** A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer. */
-export type LoadBalancingRuleOverridesRandomSteeringPoolWeightsMap = {
-  [key: string]: number | undefined;
-};
+export type RuleOverridesRandomSteeringPoolWeights = { [key: string]: number | undefined };
 /** Configures pool weights for a rule override. An omitted default_weight inherits the load balancer's default weight. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
-export interface LoadBalancingRuleOverridesRandomSteering {
+export interface RuleOverridesRandomSteering {
   /** The default weight for pools in the load balancer that are not specified in the pool_weights map. An omitted value inherits the load balancer's default weight. */
   defaultWeight?: number | null | undefined;
   /** A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer. */
-  poolWeights?: LoadBalancingRuleOverridesRandomSteeringPoolWeightsMap | null | undefined;
+  poolWeights?: RuleOverridesRandomSteeringPoolWeights | null | undefined;
 }
 /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
-export type LoadBalancingSessionAffinity = "none" | "cookie" | "ip_cookie" | "header";
+export type SessionAffinity = "none" | "cookie" | "ip_cookie" | "header";
 /** Configures the names of HTTP headers to base session affinity on when header `session_affinity` is enabled. At least one HTTP header name must be provided. To specify the exact cookies to be used, include an item in the following format: `"cookie:<cookie-name-1>,<cookie-name-2>"` (example) where everything after the colon is a comma-separated list of cookie names. Providing only `"cookie"` will result in all cookies being used. The default max number of HTTP header names that can be provided depends on your plan: 5 for Enterprise, 1 for all other plans. */
-export type LoadBalancingSessionAffinityAttributesHeadersList = Array<string>;
+export type SessionAffinityAttributesHeaders = Array<string>;
 /** Configures the SameSite attribute on session affinity cookie. Value "Auto" will be translated to "Lax" or "None" depending if Always Use HTTPS is enabled. Note: when using value "None", the secure attribute can not be set to "Never". */
-export type LoadBalancingSessionAffinityAttributesSamesite = "Auto" | "Lax" | "None" | "Strict";
+export type SessionAffinityAttributesSamesite = "Auto" | "Lax" | "None" | "Strict";
 /** Configures the Secure attribute on session affinity cookie. Value "Always" indicates the Secure attribute will be set in the Set-Cookie header, "Never" indicates the Secure attribute will not be set, and "Auto" will set the Secure attribute depending if Always Use HTTPS is enabled. */
-export type LoadBalancingSessionAffinityAttributesSecure = "Auto" | "Always" | "Never";
+export type SessionAffinityAttributesSecure = "Auto" | "Always" | "Never";
 /** Configures the zero-downtime failover between origins within a pool when session affinity is enabled. This feature is currently incompatible with Argo, Tiered Cache, and Bandwidth Alliance. The supported values are: - `"none"`: No failover takes place for sessions pinned to the origin (default). - `"temporary"`: Traffic will be sent to another other healthy origin until the originally pinned origin is available; note that this can potentially result in heavy origin flapping. - `"sticky"`: The session affinity cookie is updated and subsequent requests are sent to the new origin. Note: Zero-downtime failover with sticky sessions is currently not supported for session affinity by header. */
-export type LoadBalancingSessionAffinityAttributesZeroDowntimeFailover =
-  | "none"
-  | "temporary"
-  | "sticky";
+export type SessionAffinityAttributesZeroDowntimeFailover = "none" | "temporary" | "sticky";
 /** Configures attributes for session affinity. */
-export interface LoadBalancingSessionAffinityAttributes {
+export interface SessionAffinityAttributes {
   /** Configures the drain duration in seconds. This field is only used when session affinity is enabled on the load balancer. */
   drainDuration?: number | null | undefined;
   /** Configures the names of HTTP headers to base session affinity on when header `session_affinity` is enabled. At least one HTTP header name must be provided. To specify the exact cookies to be used, include an item in the following format: `"cookie:<cookie-name-1>,<cookie-name-2>"` (example) where everything after the colon is a comma-separated list of cookie names. Providing only `"cookie"` will result in all cookies being used. The default max number of HTTP header names that can be provided depends on your plan: 5 for Enterprise, 1 for all other plans. */
-  headers?: LoadBalancingSessionAffinityAttributesHeadersList | null | undefined;
+  headers?: SessionAffinityAttributesHeaders | null | undefined;
   /** When header `session_affinity` is enabled, this option can be used to specify how HTTP headers on load balancing requests will be used. The supported values are: - `"true"`: Load balancing requests must contain *all* of the HTTP headers specified by the `headers` session affinity attribute, otherwise sessions aren't created. - `"false"`: Load balancing requests must contain *at least one* of the HTTP headers specified by the `headers` session affinity attribute, otherwise sessions aren't created. */
   requireAllHeaders?: boolean | null | undefined;
   /** Configures the SameSite attribute on session affinity cookie. Value "Auto" will be translated to "Lax" or "None" depending if Always Use HTTPS is enabled. Note: when using value "None", the secure attribute can not be set to "Never". */
-  samesite?: LoadBalancingSessionAffinityAttributesSamesite | (string & {}) | null | undefined;
+  samesite?: SessionAffinityAttributesSamesite | (string & {}) | null | undefined;
   /** Configures the Secure attribute on session affinity cookie. Value "Always" indicates the Secure attribute will be set in the Set-Cookie header, "Never" indicates the Secure attribute will not be set, and "Auto" will set the Secure attribute depending if Always Use HTTPS is enabled. */
-  secure?: LoadBalancingSessionAffinityAttributesSecure | (string & {}) | null | undefined;
+  secure?: SessionAffinityAttributesSecure | (string & {}) | null | undefined;
   /** Configures the zero-downtime failover between origins within a pool when session affinity is enabled. This feature is currently incompatible with Argo, Tiered Cache, and Bandwidth Alliance. The supported values are: - `"none"`: No failover takes place for sessions pinned to the origin (default). - `"temporary"`: Traffic will be sent to another other healthy origin until the originally pinned origin is available; note that this can potentially result in heavy origin flapping. - `"sticky"`: The session affinity cookie is updated and subsequent requests are sent to the new origin. Note: Zero-downtime failover with sticky sessions is currently not supported for session affinity by header. */
   zeroDowntimeFailover?:
-    | LoadBalancingSessionAffinityAttributesZeroDowntimeFailover
+    | SessionAffinityAttributesZeroDowntimeFailover
     | (string & {})
     | null
     | undefined;
 }
 /** A collection of overrides to apply when this rule's condition (or a pool set's `match`) is true. All fields are optional. */
-export interface LoadBalancingRuleOverrides {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
+export interface RuleOverrides {
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
   fallbackPool?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
+  /** The default weight for pools not listed in `pool_weights`. The declarative alternative to `random_steering.default_weight`; mutually exclusive with `random_steering`. */
   poolDefaultWeight?: number | null | undefined;
-  poolWeights?: LoadBalancingPoolWeights | null | undefined;
+  /** A mapping of pool IDs to custom weights, relative to the other pools. The declarative alternative to `random_steering.pool_weights`; mutually exclusive with `random_steering`. */
+  poolWeights?: PoolWeights | null | undefined;
+  /** A flat, ordered list of pool IDs to route the matched audience to. Replaces the resolved topology with exactly these pools. Mutually exclusive with `fixed_response`. */
   pools?: LoadBalancingPools | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
   /** Configures pool weights for a rule override. An omitted default_weight inherits the load balancer's default weight. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
-  randomSteering?: LoadBalancingRuleOverridesRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | (string & {}) | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
+  randomSteering?: RuleOverridesRandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | (string & {}) | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
   sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
   ttl?: number | null | undefined;
 }
 /** A rule object containing conditions and overrides for this load balancer to evaluate. */
-export interface LoadBalancingRulesItem {
+export interface LoadBalancingRule {
   /** The condition expressions to evaluate. If the condition evaluates to true, the overrides or fixed_response in this rule will be applied. An empty condition is always true. For more details on condition expressions, please see https://developers.cloudflare.com/load-balancing/understand-basics/load-balancing-rules/expressions. */
   condition?: string | null | undefined;
   /** Disable this specific rule. It will no longer be evaluated by this load balancer. */
   disabled?: boolean | null | undefined;
-  fixedResponse?: LoadBalancingFixedResponse | null | undefined;
+  /** A collection of fields used to directly respond to the client instead of routing to a pool. When supplied on a rule, that rule stops further rule evaluation. */
+  fixedResponse?: FixedResponse | null | undefined;
   /** Name of this rule. Only used for human readability. */
   name?: string | null | undefined;
-  overrides?: LoadBalancingRuleOverrides | null | undefined;
+  /** A collection of overrides to apply when this rule's condition (or a pool set's `match`) is true. All fields are optional. */
+  overrides?: RuleOverrides | null | undefined;
   /** The order in which rules should be executed in relation to each other. Lower values are executed first. Values do not need to be sequential. If all priorities are omitted or zero, the API assigns priorities based on the array order of the rules field. */
   priority?: number | null | undefined;
   /** If this rule's condition is true, this causes rule evaluation to stop after processing this rule. */
   terminates?: boolean | null | undefined;
 }
 /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
-export type LoadBalancingRules = Array<LoadBalancingRulesItem>;
-export interface CreateLoadBalancerRequest {
-  zoneId: string;
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | undefined;
-  countryPools?: LoadBalancingCountryPools | undefined;
-  defaultPools: LoadBalancingDefaultPools;
-  description?: string | undefined;
-  enabled?: boolean | undefined;
-  fallbackPool: string;
-  locationStrategy?: LoadBalancingLocationStrategy | undefined;
-  name: string;
-  networks?: LoadBalancingNetworks | undefined;
-  poolSets?: LoadBalancingPoolSets | undefined;
-  popPools?: LoadBalancingPopPools | undefined;
-  proxied?: boolean | undefined;
-  randomSteering?: LoadBalancingRandomSteering | undefined;
-  regionPools?: LoadBalancingRegionPools | undefined;
-  rules?: LoadBalancingRules | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | (string & {}) | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | undefined;
-  sessionAffinityTtl?: number | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | undefined;
-  ttl?: number | undefined;
-}
-export interface CreateLoadBalancerResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
-  createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
-  description?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  fallbackPool?: string | null | undefined;
-  id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
-  proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
-  rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
-  sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
-  ttl?: number | null | undefined;
-  zoneName?: string | null | undefined;
-}
+export type LoadBalancingRules = Array<LoadBalancingRule>;
 export interface CreateLoadBalancerForAccountRequest {
   /** Identifier. */
   accountId: string;
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | undefined;
-  countryPools?: LoadBalancingCountryPools | undefined;
-  defaultPools: LoadBalancingDefaultPools;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools: DefaultPools;
+  /** Object description. */
   description?: string | undefined;
+  /** Whether to enable (the default) this load balancer. */
   enabled?: boolean | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
   fallbackPool: string;
-  locationStrategy?: LoadBalancingLocationStrategy | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
   name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | undefined;
-  poolSets?: LoadBalancingPoolSets | undefined;
-  popPools?: LoadBalancingPopPools | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
   proxied?: boolean | undefined;
-  randomSteering?: LoadBalancingRandomSteering | undefined;
-  regionPools?: LoadBalancingRegionPools | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
   rules?: LoadBalancingRules | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | (string & {}) | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | (string & {}) | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
   sessionAffinityTtl?: number | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
   ttl?: number | undefined;
 }
 export interface CreateLoadBalancerForAccountResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
   createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
   enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
   fallbackPool?: string | null | undefined;
   id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
   proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
   rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
   sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
   ttl?: number | null | undefined;
   zoneName?: string | null | undefined;
 }
-export type LoadBalancingHeaderValueList = Array<string>;
+export interface CreateLoadBalancerForZoneRequest {
+  zoneId: string;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools: DefaultPools;
+  /** Object description. */
+  description?: string | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool: string;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | (string & {}) | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | undefined;
+}
+export interface CreateLoadBalancerForZoneResponse {
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool?: string | null | undefined;
+  id?: string | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | null | undefined;
+  zoneName?: string | null | undefined;
+}
+export type LoadBalancingHeaderValue = Array<string>;
 /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
-export type LoadBalancingHeader = { [key: string]: LoadBalancingHeaderValueList | undefined };
+export type LoadBalancingHeader = { [key: string]: LoadBalancingHeaderValue | undefined };
 /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
 export type LoadBalancingType = "http" | "https" | "tcp" | "udp_icmp" | "icmp_ping" | "smtp";
 export interface CreateMonitorRequest {
   /** Identifier. */
   accountId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | undefined;
+  /** Object description. */
   description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | (string & {}) | undefined;
 }
 export interface CreateMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | null | undefined;
   createdOn?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
 }
-export interface LoadBalancingMonitorGroupMemberInput {
+export interface MonitorGroupMemberInput {
   /** Whether this monitor is enabled in the group */
   enabled: boolean;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitorId: string;
   /** Whether this monitor is used for monitoring only (does not affect pool health) */
   monitoringOnly: boolean;
@@ -776,20 +936,21 @@ export interface LoadBalancingMonitorGroupMemberInput {
   mustBeHealthy: boolean;
 }
 /** List of monitors in this group */
-export type CreateMonitorGroupRequestMembersList = Array<LoadBalancingMonitorGroupMemberInput>;
+export type CreateMonitorGroupRequestMembers = Array<MonitorGroupMemberInput>;
 export interface CreateMonitorGroupRequest {
   /** Identifier. */
   accountId: string;
   /** A short description of the monitor group */
   description: string;
   /** List of monitors in this group */
-  members: CreateMonitorGroupRequestMembersList;
+  members: CreateMonitorGroupRequestMembers;
 }
-export interface LoadBalancingMonitorGroupMember {
+export interface MonitorGroupMember {
   /** The timestamp of when the monitor was added to the group */
   createdAt?: string | null | undefined;
   /** Whether this monitor is enabled in the group */
   enabled: boolean;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitorId: string;
   /** Whether this monitor is used for monitoring only (does not affect pool health) */
   monitoringOnly: boolean;
@@ -799,7 +960,7 @@ export interface LoadBalancingMonitorGroupMember {
   updatedAt?: string | null | undefined;
 }
 /** List of monitors in this group */
-export type CreateMonitorGroupResponseMembersList = Array<LoadBalancingMonitorGroupMember>;
+export type CreateMonitorGroupResponseMembers = Array<MonitorGroupMember>;
 export interface CreateMonitorGroupResponse {
   /** The timestamp of when the monitor group was created */
   createdOn?: string | null | undefined;
@@ -808,7 +969,7 @@ export interface CreateMonitorGroupResponse {
   /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   id: string;
   /** List of monitors in this group */
-  members: CreateMonitorGroupResponseMembersList;
+  members: CreateMonitorGroupResponseMembers;
   /** The timestamp of when the monitor group was last updated */
   modifiedOn?: string | null | undefined;
 }
@@ -816,38 +977,62 @@ export interface CreateMonitorPreviewRequest {
   /** Identifier. */
   accountId: string;
   monitorId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | undefined;
+  /** Object description. */
   description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | (string & {}) | undefined;
 }
 /** Monitored pool IDs mapped to their respective names. */
-export type CreateMonitorPreviewResponsePoolsMap = { [key: string]: string | undefined };
+export type CreateMonitorPreviewResponsePools = { [key: string]: string | undefined };
 export interface CreateMonitorPreviewResponse {
   /** Monitored pool IDs mapped to their respective names. */
-  pools?: CreateMonitorPreviewResponsePoolsMap | null | undefined;
+  pools?: CreateMonitorPreviewResponsePools | null | undefined;
   previewId?: string | null | undefined;
 }
 export interface LoadBalancingOriginInput {
+  /** The IP address (IPv4 or IPv6) of the origin, or its publicly addressable hostname. Hostnames entered here should resolve directly to the origin, and not be a hostname proxied by Cloudflare. To set an internal/reserved address, virtual_network_id must also be set. */
   address?: string | undefined;
+  /** Whether to enable (the default) this origin within the pool. Disabled origins will not receive traffic and are excluded from health checks. The origin will only be disabled for the current pool. */
   enabled?: boolean | undefined;
+  /** Whether to flatten CNAME records for this origin, resolving them to A/AAAA records before returning to the client. When true (the default), the director resolves CNAME addresses to their underlying A/AAAA records. When false, the origin address is returned as a raw CNAME record without resolution. This setting mirrors the DNS API record flatten_cname setting. */
   flattenCname?: boolean | undefined;
-  header?: LoadBalancingSchemasHeader | undefined;
+  /** The request header is used to pass additional information with an HTTP request. Currently supported header is 'Host'. */
+  header?: SchemasHeader | undefined;
+  /** A human-identifiable name for the origin. */
   name?: string | undefined;
+  /** The port for upstream connections. A value of 0 means the default port for the protocol will be used. */
   port?: number | undefined;
+  /** The virtual network subnet ID the origin belongs in. Virtual network must also belong to the account. */
   virtualNetworkId?: string | undefined;
+  /** The weight of this origin relative to other origins in the pool. Based on the configured weight the total traffic is distributed among origins within the pool. - `origin_steering.policy="least_outstanding_requests"`: Use weight to scale the origin's outstanding requests. - `origin_steering.policy="least_connections"`: Use weight to scale the origin's open connections. */
   weight?: number | undefined;
 }
 /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
@@ -855,79 +1040,121 @@ export type LoadBalancingOriginsInput = Array<LoadBalancingOriginInput>;
 export interface CreatePoolRequest {
   /** Identifier. */
   accountId: string;
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  /** A human-readable description of the pool. */
   description?: string | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
   enabled?: boolean | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
   minimumOrigins?: number | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   monitorGroup?: string | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
   name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
   notificationEmail?: string | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
   origins: LoadBalancingOriginsInput;
 }
 export interface CreatePoolResponse {
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
   description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
   disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
   enabled?: boolean | null | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
   id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
   minimumOrigins?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
   notificationEmail?: string | null | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
   origins?: LoadBalancingOrigins | null | undefined;
 }
 export interface CreatePoolHealthRequest {
   /** Identifier. */
   accountId: string;
   poolId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | undefined;
+  /** Object description. */
   description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | (string & {}) | undefined;
 }
 /** Monitored pool IDs mapped to their respective names. */
-export type CreatePoolHealthResponsePoolsMap = { [key: string]: string | undefined };
+export type CreatePoolHealthResponsePools = { [key: string]: string | undefined };
 export interface CreatePoolHealthResponse {
   /** Monitored pool IDs mapped to their respective names. */
-  pools?: CreatePoolHealthResponsePoolsMap | null | undefined;
+  pools?: CreatePoolHealthResponsePools | null | undefined;
   previewId?: string | null | undefined;
-}
-export interface DeleteLoadBalancerRequest {
-  zoneId: string;
-  loadBalancerId: string;
-}
-export interface DeleteLoadBalancerResponse {
-  id?: string | null | undefined;
 }
 export interface DeleteLoadBalancerForAccountRequest {
   /** Identifier. */
@@ -935,6 +1162,13 @@ export interface DeleteLoadBalancerForAccountRequest {
   loadBalancerId: string;
 }
 export interface DeleteLoadBalancerForAccountResponse {
+  id?: string | null | undefined;
+}
+export interface DeleteLoadBalancerForZoneRequest {
+  zoneId: string;
+  loadBalancerId: string;
+}
+export interface DeleteLoadBalancerForZoneResponse {
   id?: string | null | undefined;
 }
 export interface DeleteMonitorRequest {
@@ -951,7 +1185,7 @@ export interface DeleteMonitorGroupRequest {
   monitorGroupId: string;
 }
 /** List of monitors in this group */
-export type DeleteMonitorGroupResponseMembersList = Array<LoadBalancingMonitorGroupMember>;
+export type DeleteMonitorGroupResponseMembers = Array<MonitorGroupMember>;
 export interface DeleteMonitorGroupResponse {
   /** The timestamp of when the monitor group was created */
   createdOn?: string | null | undefined;
@@ -960,7 +1194,7 @@ export interface DeleteMonitorGroupResponse {
   /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   id: string;
   /** List of monitors in this group */
-  members: DeleteMonitorGroupResponseMembersList;
+  members: DeleteMonitorGroupResponseMembers;
   /** The timestamp of when the monitor group was last updated */
   modifiedOn?: string | null | undefined;
 }
@@ -972,35 +1206,361 @@ export interface DeletePoolRequest {
 export interface DeletePoolResponse {
   id?: string | null | undefined;
 }
-export interface GetLoadBalancerRequest {
-  zoneId: string;
+export interface EditLoadBalancerForAccountRequest {
+  /** Identifier. */
+  accountId: string;
   loadBalancerId: string;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool?: string | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name?: string | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | (string & {}) | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | undefined;
 }
-export interface GetLoadBalancerResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
+export interface EditLoadBalancerForAccountResponse {
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
   createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
   enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
   fallbackPool?: string | null | undefined;
   id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
   proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
   rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
   sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
   ttl?: number | null | undefined;
   zoneName?: string | null | undefined;
+}
+export interface EditLoadBalancerForZoneRequest {
+  zoneId: string;
+  loadBalancerId: string;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool?: string | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name?: string | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | (string & {}) | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | undefined;
+}
+export interface EditLoadBalancerForZoneResponse {
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool?: string | null | undefined;
+  id?: string | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | null | undefined;
+  zoneName?: string | null | undefined;
+}
+export interface EditMonitorRequest {
+  /** Identifier. */
+  accountId: string;
+  monitorId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | undefined;
+  /** Object description. */
+  description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | (string & {}) | undefined;
+}
+export interface EditMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
+  allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
+  consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
+  consecutiveUp?: number | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
+  expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
+  followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
+  header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
+  interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
+  method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
+  path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
+  port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
+  probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
+  retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
+  timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
+  type?: LoadBalancingType | null | undefined;
+  createdOn?: string | null | undefined;
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+}
+/** List of monitors in this group */
+export type EditMonitorGroupRequestMembers = Array<MonitorGroupMemberInput>;
+export interface EditMonitorGroupRequest {
+  /** Identifier. */
+  accountId: string;
+  monitorGroupId: string;
+  /** A short description of the monitor group */
+  description: string;
+  /** List of monitors in this group */
+  members: EditMonitorGroupRequestMembers;
+}
+/** List of monitors in this group */
+export type EditMonitorGroupResponseMembers = Array<MonitorGroupMember>;
+export interface EditMonitorGroupResponse {
+  /** The timestamp of when the monitor group was created */
+  createdOn?: string | null | undefined;
+  /** A short description of the monitor group */
+  description: string;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  id: string;
+  /** List of monitors in this group */
+  members: EditMonitorGroupResponseMembers;
+  /** The timestamp of when the monitor group was last updated */
+  modifiedOn?: string | null | undefined;
+}
+export interface EditPoolRequest {
+  /** Identifier. */
+  accountId: string;
+  poolId: string;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOriginsInput | undefined;
+}
+export interface EditPoolResponse {
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
+  description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
+  disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
+  enabled?: boolean | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
+  latitude?: number | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
+  longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
+  minimumOrigins?: number | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
+  monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
+  monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
+  notificationEmail?: string | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
+  origins?: LoadBalancingOrigins | null | undefined;
 }
 export interface GetLoadBalancerForAccountRequest {
   /** Identifier. */
@@ -1008,28 +1568,98 @@ export interface GetLoadBalancerForAccountRequest {
   loadBalancerId: string;
 }
 export interface GetLoadBalancerForAccountResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
   createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
   enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
   fallbackPool?: string | null | undefined;
   id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
   proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
   rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
   sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | null | undefined;
+  zoneName?: string | null | undefined;
+}
+export interface GetLoadBalancerForZoneRequest {
+  zoneId: string;
+  loadBalancerId: string;
+}
+export interface GetLoadBalancerForZoneResponse {
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool?: string | null | undefined;
+  id?: string | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
   ttl?: number | null | undefined;
   zoneName?: string | null | undefined;
 }
@@ -1039,21 +1669,37 @@ export interface GetMonitorRequest {
   monitorId: string;
 }
 export interface GetMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | null | undefined;
   createdOn?: string | null | undefined;
   id?: string | null | undefined;
@@ -1065,7 +1711,7 @@ export interface GetMonitorGroupRequest {
   monitorGroupId: string;
 }
 /** List of monitors in this group */
-export type GetMonitorGroupResponseMembersList = Array<LoadBalancingMonitorGroupMember>;
+export type GetMonitorGroupResponseMembers = Array<MonitorGroupMember>;
 export interface GetMonitorGroupResponse {
   /** The timestamp of when the monitor group was created */
   createdOn?: string | null | undefined;
@@ -1074,48 +1720,9 @@ export interface GetMonitorGroupResponse {
   /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   id: string;
   /** List of monitors in this group */
-  members: GetMonitorGroupResponseMembersList;
+  members: GetMonitorGroupResponseMembers;
   /** The timestamp of when the monitor group was last updated */
   modifiedOn?: string | null | undefined;
-}
-export interface GetMonitorGroupReferenceRequest {
-  /** Identifier. */
-  accountId: string;
-  monitorGroupId: string;
-}
-export type GetMonitorGroupReferenceResponseBodyItemReferenceType = "*" | "referral" | "referrer";
-export interface GetMonitorGroupReferenceResponseBodyItem {
-  referenceType?: GetMonitorGroupReferenceResponseBodyItemReferenceType | null | undefined;
-  resourceId?: string | null | undefined;
-  resourceName?: string | null | undefined;
-  resourceType?: string | null | undefined;
-}
-/** List of resources that reference a given monitor group. */
-export type GetMonitorGroupReferenceResponseBodyList =
-  Array<GetMonitorGroupReferenceResponseBodyItem>;
-export interface GetMonitorGroupReferenceResponse {
-  result: GetMonitorGroupReferenceResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface GetMonitorReferenceRequest {
-  /** Identifier. */
-  accountId: string;
-  monitorId: string;
-}
-export type GetMonitorReferenceResponseBodyItemReferenceType = "*" | "referral" | "referrer";
-export interface GetMonitorReferenceResponseBodyItem {
-  referenceType?: GetMonitorReferenceResponseBodyItemReferenceType | null | undefined;
-  resourceId?: string | null | undefined;
-  resourceName?: string | null | undefined;
-  resourceType?: string | null | undefined;
-}
-/** List of resources that reference a given monitor. */
-export type GetMonitorReferenceResponseBodyList = Array<GetMonitorReferenceResponseBodyItem>;
-export interface GetMonitorReferenceResponse {
-  result: GetMonitorReferenceResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
 }
 export interface GetPoolRequest {
   /** Identifier. */
@@ -1123,25 +1730,42 @@ export interface GetPoolRequest {
   poolId: string;
 }
 export interface GetPoolResponse {
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
   description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
   disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
   enabled?: boolean | null | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
   id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
   minimumOrigins?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
   notificationEmail?: string | null | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
   origins?: LoadBalancingOrigins | null | undefined;
 }
 export interface GetPoolHealthRequest {
@@ -1149,7 +1773,7 @@ export interface GetPoolHealthRequest {
   accountId: string;
   poolId: string;
 }
-export interface LoadBalancingOriginHealthIp {
+export interface OriginHealthIp {
   /** Failure reason. */
   failureReason?: string | null | undefined;
   /** Origin health status. */
@@ -1159,15 +1783,15 @@ export interface LoadBalancingOriginHealthIp {
   /** Origin RTT (Round Trip Time) response. */
   rtt?: string | null | undefined;
 }
-export interface LoadBalancingOriginHealth {
-  ip?: LoadBalancingOriginHealthIp | null | undefined;
+export interface OriginHealth {
+  ip?: OriginHealthIp | null | undefined;
 }
-export type GetPoolHealthResponsePopHealthOriginsList = Array<LoadBalancingOriginHealth>;
+export type GetPoolHealthResponsePopHealthOrigins = Array<OriginHealth>;
 /** List of regions and associated health status. */
 export interface GetPoolHealthResponsePopHealth {
   /** Whether health check in region is healthy. */
   healthy?: boolean | null | undefined;
-  origins?: GetPoolHealthResponsePopHealthOriginsList | null | undefined;
+  origins?: GetPoolHealthResponsePopHealthOrigins | null | undefined;
 }
 export interface GetPoolHealthResponse {
   /** Pool ID. */
@@ -1175,51 +1799,27 @@ export interface GetPoolHealthResponse {
   /** List of regions and associated health status. */
   popHealth?: GetPoolHealthResponsePopHealth | null | undefined;
 }
-export interface GetPoolReferenceRequest {
-  /** Identifier. */
-  accountId: string;
-  poolId: string;
-}
-export type GetPoolReferenceResponseBodyItemReferenceType = "*" | "referral" | "referrer";
-export interface GetPoolReferenceResponseBodyItem {
-  referenceType?: GetPoolReferenceResponseBodyItemReferenceType | null | undefined;
-  resourceId?: string | null | undefined;
-  resourceName?: string | null | undefined;
-  resourceType?: string | null | undefined;
-}
-/** List of resources that reference a given pool. */
-export type GetPoolReferenceResponseBodyList = Array<GetPoolReferenceResponseBodyItem>;
-export interface GetPoolReferenceResponse {
-  result: GetPoolReferenceResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
 export interface GetPreviewRequest {
   /** Identifier. */
   accountId: string;
   previewId: string;
 }
 /** The origin ipv4/ipv6 address or domain name mapped to its health data. */
-export interface LoadBalancingOriginHealthData {
+export interface OriginHealthData {
   failureReason?: string | null | undefined;
   healthy?: boolean | null | undefined;
   responseCode?: number | null | undefined;
   rtt?: string | null | undefined;
 }
-export type LoadBalancingPreviewResultValueOriginsItemMap = {
-  [key: string]: LoadBalancingOriginHealthData | undefined;
-};
-export type LoadBalancingPreviewResultValueOriginsList =
-  Array<LoadBalancingPreviewResultValueOriginsItemMap>;
-export interface LoadBalancingPreviewResultValue {
+export type PreviewResultValueOrigin = { [key: string]: OriginHealthData | undefined };
+export type PreviewResultValueOrigins = Array<PreviewResultValueOrigin>;
+export interface PreviewResultValue {
   healthy?: boolean | null | undefined;
-  origins?: LoadBalancingPreviewResultValueOriginsList | null | undefined;
+  origins?: PreviewResultValueOrigins | null | undefined;
 }
 /** Resulting health data from a preview operation. */
-export type LoadBalancingPreviewResult = {
-  [key: string]: LoadBalancingPreviewResultValue | undefined;
-};
-export type GetPreviewResponse = LoadBalancingPreviewResult;
+export type PreviewResult = { [key: string]: PreviewResultValue | undefined };
+export type GetPreviewResponse = PreviewResult;
 /** A list of Cloudflare regions. WNAM: Western North America, ENAM: Eastern North America, WEU: Western Europe, EEU: Eastern Europe, NSAM: Northern South America, SSAM: Southern South America, OC: Oceania, ME: Middle East, NAF: North Africa, SAF: South Africa, SAS: Southern Asia, SEAS: South East Asia, NEAS: North East Asia). */
 export type GetRegionRequestRegionId =
   | "WNAM"
@@ -1260,54 +1860,97 @@ export interface ListAccountUsageResponse {
   /** The number of configured pools. */
   pools: number;
 }
-export interface ListLoadBalancersRequest {
-  zoneId: string;
-}
-export interface LoadBalancingLoadBalancer {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
-  createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
-  description?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  fallbackPool?: string | null | undefined;
-  id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
-  proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
-  rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
-  sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
-  ttl?: number | null | undefined;
-  zoneName?: string | null | undefined;
-}
-export type ListLoadBalancersResponseBodyList = Array<LoadBalancingLoadBalancer>;
-export interface ListLoadBalancersResponse {
-  result: ListLoadBalancersResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
 export interface ListLoadBalancersForAccountRequest {
   /** Identifier. */
   accountId: string;
 }
-export type ListLoadBalancersForAccountResponseBodyList = Array<LoadBalancingLoadBalancer>;
-export type ListLoadBalancersForAccountResponse = ListLoadBalancersForAccountResponseBodyList;
+export interface LoadBalancer {
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool?: string | null | undefined;
+  id?: string | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | null | undefined;
+  zoneName?: string | null | undefined;
+}
+export type ListLoadBalancersForAccountResponseResult = Array<LoadBalancer>;
+export type ListLoadBalancersForAccountResponse = ListLoadBalancersForAccountResponseResult;
+export interface ListLoadBalancersForZoneRequest {
+  zoneId: string;
+}
+export type ListLoadBalancersForZoneResponseResult = Array<LoadBalancer>;
+export interface ListLoadBalancersForZoneResponse {
+  result: ListLoadBalancersForZoneResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListMonitorGroupReferencesRequest {
+  /** Identifier. */
+  accountId: string;
+  monitorGroupId: string;
+}
+export type ListMonitorGroupReferencesResponseResultItemReferenceType =
+  | "*"
+  | "referral"
+  | "referrer";
+export interface ListMonitorGroupReferencesResponseResultItem {
+  referenceType?: ListMonitorGroupReferencesResponseResultItemReferenceType | null | undefined;
+  resourceId?: string | null | undefined;
+  resourceName?: string | null | undefined;
+  resourceType?: string | null | undefined;
+}
+/** List of resources that reference a given monitor group. */
+export type ListMonitorGroupReferencesResponseResult =
+  Array<ListMonitorGroupReferencesResponseResultItem>;
+export interface ListMonitorGroupReferencesResponse {
+  result: ListMonitorGroupReferencesResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 export interface ListMonitorGroupsRequest {
   /** Identifier. */
   accountId: string;
 }
 /** List of monitors in this group */
-export type LoadBalancingMonitorGroupMembersList = Array<LoadBalancingMonitorGroupMember>;
-export interface LoadBalancingMonitorGroup {
+export type MonitorGroupMembers = Array<MonitorGroupMember>;
+export interface MonitorGroup {
   /** The timestamp of when the monitor group was created */
   createdOn?: string | null | undefined;
   /** A short description of the monitor group */
@@ -1315,13 +1958,32 @@ export interface LoadBalancingMonitorGroup {
   /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   id: string;
   /** List of monitors in this group */
-  members: LoadBalancingMonitorGroupMembersList;
+  members: MonitorGroupMembers;
   /** The timestamp of when the monitor group was last updated */
   modifiedOn?: string | null | undefined;
 }
-export type ListMonitorGroupsResponseBodyList = Array<LoadBalancingMonitorGroup>;
+export type ListMonitorGroupsResponseResult = Array<MonitorGroup>;
 export interface ListMonitorGroupsResponse {
-  result: ListMonitorGroupsResponseBodyList;
+  result: ListMonitorGroupsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListMonitorReferencesRequest {
+  /** Identifier. */
+  accountId: string;
+  monitorId: string;
+}
+export type ListMonitorReferencesResponseResultItemReferenceType = "*" | "referral" | "referrer";
+export interface ListMonitorReferencesResponseResultItem {
+  referenceType?: ListMonitorReferencesResponseResultItemReferenceType | null | undefined;
+  resourceId?: string | null | undefined;
+  resourceName?: string | null | undefined;
+  resourceType?: string | null | undefined;
+}
+/** List of resources that reference a given monitor. */
+export type ListMonitorReferencesResponseResult = Array<ListMonitorReferencesResponseResultItem>;
+export interface ListMonitorReferencesResponse {
+  result: ListMonitorReferencesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1330,29 +1992,64 @@ export interface ListMonitorsRequest {
   accountId: string;
 }
 export interface LoadBalancingMonitor {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | null | undefined;
   createdOn?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
 }
-export type ListMonitorsResponseBodyList = Array<LoadBalancingMonitor>;
+export type ListMonitorsResponseResult = Array<LoadBalancingMonitor>;
 export interface ListMonitorsResponse {
-  result: ListMonitorsResponseBodyList;
+  result: ListMonitorsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListPoolReferencesRequest {
+  /** Identifier. */
+  accountId: string;
+  poolId: string;
+}
+export type ListPoolReferencesResponseResultItemReferenceType = "*" | "referral" | "referrer";
+export interface ListPoolReferencesResponseResultItem {
+  referenceType?: ListPoolReferencesResponseResultItemReferenceType | null | undefined;
+  resourceId?: string | null | undefined;
+  resourceName?: string | null | undefined;
+  resourceType?: string | null | undefined;
+}
+/** List of resources that reference a given pool. */
+export type ListPoolReferencesResponseResult = Array<ListPoolReferencesResponseResultItem>;
+export interface ListPoolReferencesResponse {
+  result: ListPoolReferencesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1362,9 +2059,9 @@ export interface ListPoolsRequest {
   /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | undefined;
 }
-export type ListPoolsResponseBodyList = Array<LoadBalancingPool>;
+export type ListPoolsResponseResult = Array<LoadBalancingPool>;
 export interface ListPoolsResponse {
-  result: ListPoolsResponseBodyList;
+  result: ListPoolsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1392,338 +2089,207 @@ export interface ListSearchesRequest {
   perPage?: number | undefined;
 }
 /** When listed as a reference, the type (direction) of the reference. */
-export type LoadBalancingResourceReferenceReferenceType = "referral" | "referrer";
+export type ResourceReferenceType = "referral" | "referrer";
 /** A list of references to (referrer) or from (referral) this resource. */
-export type LoadBalancingResourceReferenceReferencesList = Array<unknown>;
+export type ResourceReferences = Array<unknown>;
 /** The type of the resource. */
-export type LoadBalancingResourceReferenceResourceType = "load_balancer" | "monitor" | "pool";
+export type ResourceReferenceResourceType = "load_balancer" | "monitor" | "pool";
 /** A reference to a load balancer resource. */
-export interface LoadBalancingResourceReference {
+export interface ResourceReference {
   /** When listed as a reference, the type (direction) of the reference. */
-  referenceType?: LoadBalancingResourceReferenceReferenceType | null | undefined;
+  referenceType?: ResourceReferenceType | null | undefined;
   /** A list of references to (referrer) or from (referral) this resource. */
-  references?: LoadBalancingResourceReferenceReferencesList | null | undefined;
+  references?: ResourceReferences | null | undefined;
   resourceId?: string | null | undefined;
   /** The human-identifiable name of the resource. */
   resourceName?: string | null | undefined;
   /** The type of the resource. */
-  resourceType?: LoadBalancingResourceReferenceResourceType | null | undefined;
+  resourceType?: ResourceReferenceResourceType | null | undefined;
 }
 /** A list of resources matching the search query. */
-export type ListSearchesResponseResourcesList = Array<LoadBalancingResourceReference>;
+export type ListSearchesResponseResources = Array<ResourceReference>;
 export interface ListSearchesResponse {
   /** A list of resources matching the search query. */
-  resources?: ListSearchesResponseResourcesList | null | undefined;
-}
-export interface PatchLoadBalancerRequest {
-  zoneId: string;
-  loadBalancerId: string;
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | undefined;
-  countryPools?: LoadBalancingCountryPools | undefined;
-  defaultPools?: LoadBalancingDefaultPools | undefined;
-  description?: string | undefined;
-  enabled?: boolean | undefined;
-  fallbackPool?: string | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | undefined;
-  name?: string | undefined;
-  networks?: LoadBalancingNetworks | undefined;
-  poolSets?: LoadBalancingPoolSets | undefined;
-  popPools?: LoadBalancingPopPools | undefined;
-  proxied?: boolean | undefined;
-  randomSteering?: LoadBalancingRandomSteering | undefined;
-  regionPools?: LoadBalancingRegionPools | undefined;
-  rules?: LoadBalancingRules | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | (string & {}) | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | undefined;
-  sessionAffinityTtl?: number | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | undefined;
-  ttl?: number | undefined;
-}
-export interface PatchLoadBalancerResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
-  createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
-  description?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  fallbackPool?: string | null | undefined;
-  id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
-  proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
-  rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
-  sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
-  ttl?: number | null | undefined;
-  zoneName?: string | null | undefined;
-}
-export interface PatchMonitorRequest {
-  /** Identifier. */
-  accountId: string;
-  monitorId: string;
-  allowInsecure?: boolean | undefined;
-  consecutiveDown?: number | undefined;
-  consecutiveUp?: number | undefined;
-  description?: string | undefined;
-  expectedBody?: string | undefined;
-  expectedCodes?: string | undefined;
-  followRedirects?: boolean | undefined;
-  header?: LoadBalancingHeader | undefined;
-  interval?: number | undefined;
-  method?: string | undefined;
-  path?: string | undefined;
-  port?: number | null | undefined;
-  probeZone?: string | undefined;
-  retries?: number | undefined;
-  timeout?: number | undefined;
-  type?: LoadBalancingType | (string & {}) | undefined;
-}
-export interface PatchMonitorResponse {
-  allowInsecure?: boolean | null | undefined;
-  consecutiveDown?: number | null | undefined;
-  consecutiveUp?: number | null | undefined;
-  description?: string | null | undefined;
-  expectedBody?: string | null | undefined;
-  expectedCodes?: string | null | undefined;
-  followRedirects?: boolean | null | undefined;
-  header?: LoadBalancingHeader | null | undefined;
-  interval?: number | null | undefined;
-  method?: string | null | undefined;
-  path?: string | null | undefined;
-  port?: number | null | undefined;
-  probeZone?: string | null | undefined;
-  retries?: number | null | undefined;
-  timeout?: number | null | undefined;
-  type?: LoadBalancingType | null | undefined;
-  createdOn?: string | null | undefined;
-  id?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-}
-/** List of monitors in this group */
-export type PatchMonitorGroupRequestMembersList = Array<LoadBalancingMonitorGroupMemberInput>;
-export interface PatchMonitorGroupRequest {
-  /** Identifier. */
-  accountId: string;
-  monitorGroupId: string;
-  /** A short description of the monitor group */
-  description: string;
-  /** List of monitors in this group */
-  members: PatchMonitorGroupRequestMembersList;
-}
-/** List of monitors in this group */
-export type PatchMonitorGroupResponseMembersList = Array<LoadBalancingMonitorGroupMember>;
-export interface PatchMonitorGroupResponse {
-  /** The timestamp of when the monitor group was created */
-  createdOn?: string | null | undefined;
-  /** A short description of the monitor group */
-  description: string;
-  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
-  id: string;
-  /** List of monitors in this group */
-  members: PatchMonitorGroupResponseMembersList;
-  /** The timestamp of when the monitor group was last updated */
-  modifiedOn?: string | null | undefined;
-}
-export interface PatchPoolRequest {
-  /** Identifier. */
-  accountId: string;
-  poolId: string;
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
-  description?: string | undefined;
-  enabled?: boolean | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
-  latitude?: number | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
-  longitude?: number | undefined;
-  minimumOrigins?: number | undefined;
-  monitor?: string | undefined;
-  monitorGroup?: string | undefined;
-  name?: string | undefined;
-  networks?: LoadBalancingNetworks | undefined;
-  notificationEmail?: string | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
-  origins?: LoadBalancingOriginsInput | undefined;
-}
-export interface PatchPoolResponse {
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
-  createdOn?: string | null | undefined;
-  description?: string | null | undefined;
-  disabledAt?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
-  id?: string | null | undefined;
-  latitude?: number | null | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
-  longitude?: number | null | undefined;
-  minimumOrigins?: number | null | undefined;
-  modifiedOn?: string | null | undefined;
-  monitor?: string | null | undefined;
-  monitorGroup?: string | null | undefined;
-  name?: string | null | undefined;
-  networks?: LoadBalancingNetworks | null | undefined;
-  notificationEmail?: string | null | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
-  origins?: LoadBalancingOrigins | null | undefined;
-}
-export interface PutLoadBalancerRequest {
-  /** Identifier. */
-  accountId: string;
-  loadBalancerId: string;
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | undefined;
-  countryPools?: LoadBalancingCountryPools | undefined;
-  defaultPools: LoadBalancingDefaultPools;
-  description?: string | undefined;
-  enabled?: boolean | undefined;
-  fallbackPool: string;
-  locationStrategy?: LoadBalancingLocationStrategy | undefined;
-  name: string;
-  networks?: LoadBalancingNetworks | undefined;
-  poolSets?: LoadBalancingPoolSets | undefined;
-  popPools?: LoadBalancingPopPools | undefined;
-  proxied?: boolean | undefined;
-  randomSteering?: LoadBalancingRandomSteering | undefined;
-  regionPools?: LoadBalancingRegionPools | undefined;
-  rules?: LoadBalancingRules | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | (string & {}) | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | undefined;
-  sessionAffinityTtl?: number | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | undefined;
-  ttl?: number | undefined;
-}
-export interface PutLoadBalancerResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
-  createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
-  description?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  fallbackPool?: string | null | undefined;
-  id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
-  proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
-  rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
-  sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
-  ttl?: number | null | undefined;
-  zoneName?: string | null | undefined;
-}
-export interface UpdateLoadBalancerRequest {
-  zoneId: string;
-  loadBalancerId: string;
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | undefined;
-  countryPools?: LoadBalancingCountryPools | undefined;
-  defaultPools: LoadBalancingDefaultPools;
-  description?: string | undefined;
-  enabled?: boolean | undefined;
-  fallbackPool: string;
-  locationStrategy?: LoadBalancingLocationStrategy | undefined;
-  name: string;
-  networks?: LoadBalancingNetworks | undefined;
-  poolSets?: LoadBalancingPoolSets | undefined;
-  popPools?: LoadBalancingPopPools | undefined;
-  proxied?: boolean | undefined;
-  randomSteering?: LoadBalancingRandomSteering | undefined;
-  regionPools?: LoadBalancingRegionPools | undefined;
-  rules?: LoadBalancingRules | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | (string & {}) | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | undefined;
-  sessionAffinityTtl?: number | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | undefined;
-  ttl?: number | undefined;
-}
-export interface UpdateLoadBalancerResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
-  createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
-  description?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  fallbackPool?: string | null | undefined;
-  id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
-  proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
-  rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
-  sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
-  ttl?: number | null | undefined;
-  zoneName?: string | null | undefined;
+  resources?: ListSearchesResponseResources | null | undefined;
 }
 export interface UpdateLoadBalancerForAccountRequest {
   /** Identifier. */
   accountId: string;
   loadBalancerId: string;
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | undefined;
-  countryPools?: LoadBalancingCountryPools | undefined;
-  defaultPools?: LoadBalancingDefaultPools | undefined;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools: DefaultPools;
+  /** Object description. */
   description?: string | undefined;
+  /** Whether to enable (the default) this load balancer. */
   enabled?: boolean | undefined;
-  fallbackPool?: string | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | undefined;
-  name?: string | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool: string;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | undefined;
-  poolSets?: LoadBalancingPoolSets | undefined;
-  popPools?: LoadBalancingPopPools | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
   proxied?: boolean | undefined;
-  randomSteering?: LoadBalancingRandomSteering | undefined;
-  regionPools?: LoadBalancingRegionPools | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
   rules?: LoadBalancingRules | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | (string & {}) | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | (string & {}) | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
   sessionAffinityTtl?: number | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | (string & {}) | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
   ttl?: number | undefined;
 }
 export interface UpdateLoadBalancerForAccountResponse {
-  adaptiveRouting?: LoadBalancingAdaptiveRouting | null | undefined;
-  countryPools?: LoadBalancingCountryPools | null | undefined;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
   createdOn?: string | null | undefined;
-  defaultPools?: LoadBalancingDefaultPools | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
   enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
   fallbackPool?: string | null | undefined;
   id?: string | null | undefined;
-  locationStrategy?: LoadBalancingLocationStrategy | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
-  poolSets?: LoadBalancingPoolSets | null | undefined;
-  popPools?: LoadBalancingPopPools | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
   proxied?: boolean | null | undefined;
-  randomSteering?: LoadBalancingRandomSteering | null | undefined;
-  regionPools?: LoadBalancingRegionPools | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
   rules?: LoadBalancingRules | null | undefined;
-  sessionAffinity?: LoadBalancingSessionAffinity | null | undefined;
-  sessionAffinityAttributes?: LoadBalancingSessionAffinityAttributes | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
   sessionAffinityTtl?: number | null | undefined;
-  steeringPolicy?: LoadBalancingSteeringPolicy | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | null | undefined;
+  zoneName?: string | null | undefined;
+}
+export interface UpdateLoadBalancerForZoneRequest {
+  zoneId: string;
+  loadBalancerId: string;
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools: DefaultPools;
+  /** Object description. */
+  description?: string | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool: string;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | (string & {}) | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | (string & {}) | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
+  ttl?: number | undefined;
+}
+export interface UpdateLoadBalancerForZoneResponse {
+  /** Controls features that modify the routing of requests to pools and origins in response to dynamic conditions, such as during the interval between active health monitoring requests. For example, zero-downtime failover occurs immediately when an origin becomes unavailable due to HTTP 521, 522, or 523 response codes. If there is another healthy origin in the same pool, the request is retried once against this alternate origin. */
+  adaptiveRouting?: AdaptiveRouting | null | undefined;
+  /** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. */
+  countryPools?: CountryPools | null | undefined;
+  createdOn?: string | null | undefined;
+  /** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region. */
+  defaultPools?: DefaultPools | null | undefined;
+  /** Object description. */
+  description?: string | null | undefined;
+  /** Whether to enable (the default) this load balancer. */
+  enabled?: boolean | null | undefined;
+  /** The pool ID to use when all other pools are detected as unhealthy. */
+  fallbackPool?: string | null | undefined;
+  id?: string | null | undefined;
+  /** Controls location-based steering for non-proxied requests. See `steering_policy` to learn how steering is affected. */
+  locationStrategy?: LocationStrategy | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** The DNS hostname to associate with your Load Balancer. If this hostname already exists as a DNS record in Cloudflare's DNS, the Load Balancer will take precedence and the DNS record will not be used. */
+  name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
+  networks?: LoadBalancingNetworks | null | undefined;
+  /** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields (`region_pools` / `country_pools` / `pop_pools` / `default_pools` / `steering_policy` / `random_steering` / `fallback_pool` / `rules`). On a PATCH, an empty array (`pool_sets: []`) clears all pool sets, while omitting the field leaves existing pool sets unchanged. */
+  poolSets?: PoolSets | null | undefined;
+  /** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. */
+  popPools?: PopPools | null | undefined;
+  /** Whether the hostname should be gray clouded (false) or orange clouded (true). */
+  proxied?: boolean | null | undefined;
+  /** Configures pool weights. - `steering_policy="random"`: A random pool is selected with probability proportional to pool weights. - `steering_policy="least_outstanding_requests"`: Use pool weights to scale each pool's outstanding requests. - `steering_policy="least_connections"`: Use pool weights to scale each pool's open connections. */
+  randomSteering?: RandomSteering | null | undefined;
+  /** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. */
+  regionPools?: RegionPools | null | undefined;
+  /** BETA Field Not General Access: A list of rules for this load balancer to execute. */
+  rules?: LoadBalancingRules | null | undefined;
+  /** Specifies the type of session affinity the load balancer should use unless specified as `"none"`. The supported types are: - `"cookie"`: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - `"ip_cookie"`: Behaves the same as `"cookie"` except the initial origin selection is stable and based on the client's ip address. - `"header"`: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see `session_affinity_attributes.headers`) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of `session_affinity_ttl` seconds or the origin server is unhealthy, then a new origin server is calculated and used. See `headers` in `session_affinity_attributes` for additional required configuration. */
+  sessionAffinity?: SessionAffinity | null | undefined;
+  /** Configures attributes for session affinity. */
+  sessionAffinityAttributes?: SessionAffinityAttributes | null | undefined;
+  /** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per `session_affinity` policy are: - `"cookie"` / `"ip_cookie"`: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between [1800, 604800]. - `"header"`: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between [30, 3600]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified. */
+  sessionAffinityTtl?: number | null | undefined;
+  /** Steering Policy for this load balancer. - `"off"`: Use `default_pools`. - `"geo"`: Use `region_pools`/`country_pools`/`pop_pools`. For non-proxied requests, the country for `country_pools` is determined by `location_strategy`. - `"random"`: Select a pool randomly. - `"dynamic_latency"`: Use round trip time to select the closest pool in default_pools (requires pool health checks). - `"proximity"`: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by `location_strategy` for non-proxied requests. - `"least_outstanding_requests"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others. - `"least_connections"`: Select a pool by taking into consideration `random_steering` weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections. - `""`: Will map to `"geo"` if you use `region_pools`/`country_pools`/`pop_pools` otherwise `"off"`. */
+  steeringPolicy?: SteeringPolicy | null | undefined;
+  /** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers. */
   ttl?: number | null | undefined;
   zoneName?: string | null | undefined;
 }
@@ -1731,46 +2297,78 @@ export interface UpdateMonitorRequest {
   /** Identifier. */
   accountId: string;
   monitorId: string;
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | undefined;
+  /** Object description. */
   description?: string | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | (string & {}) | undefined;
 }
 export interface UpdateMonitorResponse {
+  /** Do not validate the certificate when monitor use HTTPS. This parameter is currently only valid for HTTP and HTTPS monitors. */
   allowInsecure?: boolean | null | undefined;
+  /** To be marked unhealthy the monitored origin must fail this healthcheck N consecutive times. */
   consecutiveDown?: number | null | undefined;
+  /** To be marked healthy the monitored origin must pass this healthcheck N consecutive times. */
   consecutiveUp?: number | null | undefined;
+  /** Object description. */
   description?: string | null | undefined;
+  /** A case-insensitive sub-string to look for in the response body. If this string is not found, the origin will be marked as unhealthy. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedBody?: string | null | undefined;
+  /** The expected HTTP response code or code range of the health check. This parameter is only valid for HTTP and HTTPS monitors. */
   expectedCodes?: string | null | undefined;
+  /** Follow redirects if returned by the origin. This parameter is only valid for HTTP and HTTPS monitors. */
   followRedirects?: boolean | null | undefined;
+  /** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors. */
   header?: LoadBalancingHeader | null | undefined;
+  /** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. */
   interval?: number | null | undefined;
+  /** The method to use for the health check. This defaults to 'GET' for HTTP/HTTPS based checks and 'connection_established' for TCP based health checks. */
   method?: string | null | undefined;
+  /** The endpoint path you want to conduct a health check against. This parameter is only valid for HTTP and HTTPS monitors. */
   path?: string | null | undefined;
+  /** The port number to connect to for the health check. Required for TCP, UDP, and SMTP checks. HTTP and HTTPS checks should only define the port when using a non-standard port (HTTP: default 80, HTTPS: default 443). */
   port?: number | null | undefined;
+  /** Assign this monitor to emulate the specified zone while probing. This parameter is only valid for HTTP and HTTPS monitors. */
   probeZone?: string | null | undefined;
+  /** The number of retries to attempt in case of a timeout before marking the origin as unhealthy. Retries are attempted immediately. */
   retries?: number | null | undefined;
+  /** The timeout (in seconds) before marking the health check as failed. */
   timeout?: number | null | undefined;
+  /** The protocol to use for the health check. Currently supported protocols are 'HTTP','HTTPS', 'TCP', 'ICMP-PING', 'UDP-ICMP', and 'SMTP'. */
   type?: LoadBalancingType | null | undefined;
   createdOn?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
 }
 /** List of monitors in this group */
-export type UpdateMonitorGroupRequestMembersList = Array<LoadBalancingMonitorGroupMemberInput>;
+export type UpdateMonitorGroupRequestMembers = Array<MonitorGroupMemberInput>;
 export interface UpdateMonitorGroupRequest {
   /** Identifier. */
   accountId: string;
@@ -1778,10 +2376,10 @@ export interface UpdateMonitorGroupRequest {
   /** A short description of the monitor group */
   description: string;
   /** List of monitors in this group */
-  members: UpdateMonitorGroupRequestMembersList;
+  members: UpdateMonitorGroupRequestMembers;
 }
 /** List of monitors in this group */
-export type UpdateMonitorGroupResponseMembersList = Array<LoadBalancingMonitorGroupMember>;
+export type UpdateMonitorGroupResponseMembers = Array<MonitorGroupMember>;
 export interface UpdateMonitorGroupResponse {
   /** The timestamp of when the monitor group was created */
   createdOn?: string | null | undefined;
@@ -1790,7 +2388,7 @@ export interface UpdateMonitorGroupResponse {
   /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   id: string;
   /** List of monitors in this group */
-  members: UpdateMonitorGroupResponseMembersList;
+  members: UpdateMonitorGroupResponseMembers;
   /** The timestamp of when the monitor group was last updated */
   modifiedOn?: string | null | undefined;
 }
@@ -1798,88 +2396,100 @@ export interface UpdatePoolRequest {
   /** Identifier. */
   accountId: string;
   poolId: string;
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
+  /** A human-readable description of the pool. */
   description?: string | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
   enabled?: boolean | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
   minimumOrigins?: number | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   monitorGroup?: string | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
   name: string;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
   notificationEmail?: string | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
   origins: LoadBalancingOriginsInput;
 }
 export interface UpdatePoolResponse {
-  checkRegions?: LoadBalancingCheckRegions | null | undefined;
+  /** A list of regions from which to run health checks. Null means every Cloudflare data center. */
+  checkRegions?: CheckRegions | null | undefined;
   createdOn?: string | null | undefined;
+  /** A human-readable description of the pool. */
   description?: string | null | undefined;
+  /** This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at. */
   disabledAt?: string | null | undefined;
+  /** Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any). */
   enabled?: boolean | null | undefined;
-  healthSources?: LoadBalancingHealthSources | null | undefined;
+  /** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions. */
+  healthSources?: HealthSources | null | undefined;
   id?: string | null | undefined;
+  /** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. */
   latitude?: number | null | undefined;
-  loadShedding?: LoadBalancingLoadShedding | null | undefined;
+  /** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. */
+  loadShedding?: LoadShedding | null | undefined;
+  /** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. */
   longitude?: number | null | undefined;
+  /** The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool. */
   minimumOrigins?: number | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** The ID of the Monitor to use for checking the health of origins within this pool. */
   monitor?: string | null | undefined;
+  /** The ID of the Monitor Group to use for checking the health of origins within this pool. */
   monitorGroup?: string | null | undefined;
+  /** A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed. */
   name?: string | null | undefined;
+  /** List of networks where Load Balancer or Pool is enabled. */
   networks?: LoadBalancingNetworks | null | undefined;
+  /** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list. */
   notificationEmail?: string | null | undefined;
-  notificationFilter?: LoadBalancingNotificationFilter | null | undefined;
-  originSteering?: LoadBalancingOriginSteering | null | undefined;
+  /** Filter pool and origin health notifications by resource type or health status. Use null to reset. */
+  notificationFilter?: NotificationFilter | null | undefined;
+  /** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. */
+  originSteering?: OriginSteering | null | undefined;
+  /** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. */
   origins?: LoadBalancingOrigins | null | undefined;
 }
-export type BulkPatchPoolsError = CloudflareOpError;
+export type BulkEditPoolsError = CloudflareOpError;
 /** Patch Pools Apply changes to a number of existing pools, overwriting the supplied properties. Pools are ordered by ascending `name`. Returns the list of affected pools. Supports the standard pagination query parameters, either `limit`/`offset` or `per_page`/`page`. */
-export const bulkPatchPools: API.PaginatedOperationMethod<
-  BulkPatchPoolsRequest,
-  BulkPatchPoolsResponse,
-  BulkPatchPoolsError,
+export const bulkEditPools: API.PaginatedOperationMethod<
+  BulkEditPoolsRequest,
+  BulkEditPoolsResponse,
+  BulkEditPoolsError,
   CloudflareOpContext,
   LoadBalancingPool
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(0, __c0, 0) as any as S.Schema<BulkPatchPoolsRequest>,
-    output: __S(50, __c3, 2) as any as S.Schema<BulkPatchPoolsResponse>,
+    input: __S(0, __c0, 0) as any as S.Schema<BulkEditPoolsRequest>,
+    output: __S(50, __c3, 2) as any as S.Schema<BulkEditPoolsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "BulkPatchPools",
+    span: "BulkEditPools",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
-
-export type CreateLoadBalancerError =
-  | LoadBalancingNotEnabledForZone
-  | Forbidden
-  | CloudflareOpError;
-/** Create Load Balancer Create a new load balancer. */
-export const createLoadBalancer: API.OperationMethod<
-  CreateLoadBalancerRequest,
-  CreateLoadBalancerResponse,
-  CreateLoadBalancerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreateLoadBalancerRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<CreateLoadBalancerResponse>,
-  errors: [LoadBalancingNotEnabledForZone, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateLoadBalancer",
-}));
 
 export type CreateLoadBalancerForAccountError = CloudflareOpError;
 /** Create Account Load Balancer Create a new account-scoped load balancer. */
@@ -1889,7 +2499,7 @@ export const createLoadBalancerForAccount: API.OperationMethod<
   CreateLoadBalancerForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<CreateLoadBalancerForAccountRequest>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateLoadBalancerForAccountRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<CreateLoadBalancerForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1897,6 +2507,27 @@ export const createLoadBalancerForAccount: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateLoadBalancerForAccount",
+}));
+
+export type CreateLoadBalancerForZoneError =
+  | LoadBalancingNotEnabledForZone
+  | Forbidden
+  | CloudflareOpError;
+/** Create Load Balancer Create a new load balancer. */
+export const createLoadBalancerForZone: API.OperationMethod<
+  CreateLoadBalancerForZoneRequest,
+  CreateLoadBalancerForZoneResponse,
+  CreateLoadBalancerForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<CreateLoadBalancerForZoneRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<CreateLoadBalancerForZoneResponse>,
+  errors: [LoadBalancingNotEnabledForZone, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLoadBalancerForZone",
 }));
 
 export type CreateMonitorError = MonitorIntervalOutOfRange | Forbidden | CloudflareOpError;
@@ -1989,24 +2620,6 @@ export const createPoolHealth: API.OperationMethod<
   span: "CreatePoolHealth",
 }));
 
-export type DeleteLoadBalancerError = LoadBalancerNotFound | Forbidden | CloudflareOpError;
-/** Delete Load Balancer Delete a configured load balancer. */
-export const deleteLoadBalancer: API.OperationMethod<
-  DeleteLoadBalancerRequest,
-  DeleteLoadBalancerResponse,
-  DeleteLoadBalancerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DeleteLoadBalancerRequest>,
-  output: __S(352, __c22, 0) as any as S.Schema<DeleteLoadBalancerResponse>,
-  errors: [LoadBalancerNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteLoadBalancer",
-}));
-
 export type DeleteLoadBalancerForAccountError = CloudflareOpError;
 /** Delete Account Load Balancer Delete a configured account-scoped load balancer. */
 export const deleteLoadBalancerForAccount: API.OperationMethod<
@@ -2015,7 +2628,7 @@ export const deleteLoadBalancerForAccount: API.OperationMethod<
   DeleteLoadBalancerForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteLoadBalancerForAccountRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<DeleteLoadBalancerForAccountRequest>,
   output: __S(352, __c22, 0) as any as S.Schema<DeleteLoadBalancerForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2023,6 +2636,24 @@ export const deleteLoadBalancerForAccount: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteLoadBalancerForAccount",
+}));
+
+export type DeleteLoadBalancerForZoneError = LoadBalancerNotFound | Forbidden | CloudflareOpError;
+/** Delete Load Balancer Delete a configured load balancer. */
+export const deleteLoadBalancerForZone: API.OperationMethod<
+  DeleteLoadBalancerForZoneRequest,
+  DeleteLoadBalancerForZoneResponse,
+  DeleteLoadBalancerForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<DeleteLoadBalancerForZoneRequest>,
+  output: __S(352, __c22, 0) as any as S.Schema<DeleteLoadBalancerForZoneResponse>,
+  errors: [LoadBalancerNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteLoadBalancerForZone",
 }));
 
 export type DeleteMonitorError = MonitorNotFound | MonitorInUse | Forbidden | CloudflareOpError;
@@ -2083,22 +2714,94 @@ export const deletePool: API.OperationMethod<
   span: "DeletePool",
 }));
 
-export type GetLoadBalancerError = LoadBalancerNotFound | Forbidden | CloudflareOpError;
-/** Load Balancer Details Fetch a single configured load balancer. */
-export const getLoadBalancer: API.OperationMethod<
-  GetLoadBalancerRequest,
-  GetLoadBalancerResponse,
-  GetLoadBalancerError,
+export type EditLoadBalancerForAccountError = CloudflareOpError;
+/** Patch Account Load Balancer Apply changes to an existing account-scoped load balancer, overwriting the supplied properties. */
+export const editLoadBalancerForAccount: API.OperationMethod<
+  EditLoadBalancerForAccountRequest,
+  EditLoadBalancerForAccountResponse,
+  EditLoadBalancerForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetLoadBalancerRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<GetLoadBalancerResponse>,
-  errors: [LoadBalancerNotFound, Forbidden],
+  input: __S(432, __c27, 0) as any as S.Schema<EditLoadBalancerForAccountRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<EditLoadBalancerForAccountResponse>,
+  errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetLoadBalancer",
+  span: "EditLoadBalancerForAccount",
+}));
+
+export type EditLoadBalancerForZoneError = CloudflareOpError;
+/** Patch Load Balancer Apply changes to an existing load balancer, overwriting the supplied properties. */
+export const editLoadBalancerForZone: API.OperationMethod<
+  EditLoadBalancerForZoneRequest,
+  EditLoadBalancerForZoneResponse,
+  EditLoadBalancerForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c28, 0) as any as S.Schema<EditLoadBalancerForZoneRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<EditLoadBalancerForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditLoadBalancerForZone",
+}));
+
+export type EditMonitorError = CloudflareOpError;
+/** Patch Monitor Apply changes to an existing monitor, overwriting the supplied properties. */
+export const editMonitor: API.OperationMethod<
+  EditMonitorRequest,
+  EditMonitorResponse,
+  EditMonitorError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(464, __c29, 0) as any as S.Schema<EditMonitorRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<EditMonitorResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditMonitor",
+}));
+
+export type EditMonitorGroupError = CloudflareOpError;
+/** Patch Monitor Group Apply changes to an existing monitor group, overwriting the supplied properties. */
+export const editMonitorGroup: API.OperationMethod<
+  EditMonitorGroupRequest,
+  EditMonitorGroupResponse,
+  EditMonitorGroupError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(480, __c30, 0) as any as S.Schema<EditMonitorGroupRequest>,
+  output: __S(208, __c13, 0) as any as S.Schema<EditMonitorGroupResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditMonitorGroup",
+}));
+
+export type EditPoolError = CloudflareOpError;
+/** Patch Pool Apply changes to an existing pool, overwriting the supplied properties. */
+export const editPool: API.OperationMethod<
+  EditPoolRequest,
+  EditPoolResponse,
+  EditPoolError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(496, __c31, 0) as any as S.Schema<EditPoolRequest>,
+  output: __S(288, __c18, 0) as any as S.Schema<EditPoolResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditPool",
 }));
 
 export type GetLoadBalancerForAccountError = CloudflareOpError;
@@ -2109,7 +2812,7 @@ export const getLoadBalancerForAccount: API.OperationMethod<
   GetLoadBalancerForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetLoadBalancerForAccountRequest>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetLoadBalancerForAccountRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<GetLoadBalancerForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2117,6 +2820,24 @@ export const getLoadBalancerForAccount: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLoadBalancerForAccount",
+}));
+
+export type GetLoadBalancerForZoneError = LoadBalancerNotFound | Forbidden | CloudflareOpError;
+/** Load Balancer Details Fetch a single configured load balancer. */
+export const getLoadBalancerForZone: API.OperationMethod<
+  GetLoadBalancerForZoneRequest,
+  GetLoadBalancerForZoneResponse,
+  GetLoadBalancerForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(528, __c33, 0) as any as S.Schema<GetLoadBalancerForZoneRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<GetLoadBalancerForZoneResponse>,
+  errors: [LoadBalancerNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetLoadBalancerForZone",
 }));
 
 export type GetMonitorError = MonitorNotFound | Forbidden | CloudflareOpError;
@@ -2127,7 +2848,7 @@ export const getMonitor: API.OperationMethod<
   GetMonitorError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetMonitorRequest>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetMonitorRequest>,
   output: __S(160, __c10, 0) as any as S.Schema<GetMonitorResponse>,
   errors: [MonitorNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2145,7 +2866,7 @@ export const getMonitorGroup: API.OperationMethod<
   GetMonitorGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetMonitorGroupRequest>,
+  input: __S(560, __c35, 0) as any as S.Schema<GetMonitorGroupRequest>,
   output: __S(208, __c13, 0) as any as S.Schema<GetMonitorGroupResponse>,
   errors: [MonitorGroupNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2155,52 +2876,6 @@ export const getMonitorGroup: API.OperationMethod<
   span: "GetMonitorGroup",
 }));
 
-export type GetMonitorGroupReferenceError = CloudflareOpError;
-/** List Monitor Group References Get the list of resources that reference the provided monitor group. */
-export const getMonitorGroupReference: API.PaginatedOperationMethod<
-  GetMonitorGroupReferenceRequest,
-  GetMonitorGroupReferenceResponse,
-  GetMonitorGroupReferenceError,
-  CloudflareOpContext,
-  GetMonitorGroupReferenceResponseBodyItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(496, __c31, 0) as any as S.Schema<GetMonitorGroupReferenceRequest>,
-    output: __S(514, __c32, 2) as any as S.Schema<GetMonitorGroupReferenceResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetMonitorGroupReference",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type GetMonitorReferenceError = CloudflareOpError;
-/** List Monitor References Get the list of resources that reference the provided monitor. */
-export const getMonitorReference: API.PaginatedOperationMethod<
-  GetMonitorReferenceRequest,
-  GetMonitorReferenceResponse,
-  GetMonitorReferenceError,
-  CloudflareOpContext,
-  GetMonitorReferenceResponseBodyItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(528, __c33, 0) as any as S.Schema<GetMonitorReferenceRequest>,
-    output: __S(514, __c32, 2) as any as S.Schema<GetMonitorReferenceResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetMonitorReference",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
 export type GetPoolError = PoolNotFound | Forbidden | CloudflareOpError;
 /** Pool Details Fetch a single configured pool. */
 export const getPool: API.OperationMethod<
@@ -2209,7 +2884,7 @@ export const getPool: API.OperationMethod<
   GetPoolError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetPoolRequest>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetPoolRequest>,
   output: __S(288, __c18, 0) as any as S.Schema<GetPoolResponse>,
   errors: [PoolNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -2227,8 +2902,8 @@ export const getPoolHealth: API.OperationMethod<
   GetPoolHealthError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetPoolHealthRequest>,
-  output: __S(564, __c35, 4) as any as S.Schema<GetPoolHealthResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetPoolHealthRequest>,
+  output: __S(596, __c37, 4) as any as S.Schema<GetPoolHealthResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2236,29 +2911,6 @@ export const getPoolHealth: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "GetPoolHealth",
 }));
-
-export type GetPoolReferenceError = CloudflareOpError;
-/** List Pool References Get the list of resources that reference the provided pool. */
-export const getPoolReference: API.PaginatedOperationMethod<
-  GetPoolReferenceRequest,
-  GetPoolReferenceResponse,
-  GetPoolReferenceError,
-  CloudflareOpContext,
-  GetPoolReferenceResponseBodyItem
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(592, __c37, 0) as any as S.Schema<GetPoolReferenceRequest>,
-    output: __S(514, __c32, 2) as any as S.Schema<GetPoolReferenceResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetPoolReference",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
 
 export type GetPreviewError = CloudflareOpError;
 /** Preview Result Get the result of a previous preview operation using the provided preview_id. */
@@ -2268,8 +2920,8 @@ export const getPreview: API.OperationMethod<
   GetPreviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetPreviewRequest>,
-  output: __S(613, __c38, 5) as any as S.Schema<GetPreviewResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetPreviewRequest>,
+  output: __S(629, __c39, 5) as any as S.Schema<GetPreviewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2286,8 +2938,8 @@ export const getRegion: API.OperationMethod<
   GetRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<GetRegionRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<GetRegionResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<GetRegionRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<GetRegionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2304,8 +2956,8 @@ export const listAccountUsage: API.OperationMethod<
   ListAccountUsageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<ListAccountUsageRequest>,
-  output: __S(657, __c41, 1) as any as S.Schema<ListAccountUsageResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<ListAccountUsageRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<ListAccountUsageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2313,29 +2965,6 @@ export const listAccountUsage: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "ListAccountUsage",
 }));
-
-export type ListLoadBalancersError = CloudflareOpError;
-/** List Load Balancers List configured load balancers. */
-export const listLoadBalancers: API.PaginatedOperationMethod<
-  ListLoadBalancersRequest,
-  ListLoadBalancersResponse,
-  ListLoadBalancersError,
-  CloudflareOpContext,
-  LoadBalancingLoadBalancer
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(672, __c42, 0) as any as S.Schema<ListLoadBalancersRequest>,
-    output: __S(673, __c42, 1) as any as S.Schema<ListLoadBalancersResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListLoadBalancers",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
 
 export type ListLoadBalancersForAccountError = CloudflareOpError;
 /** List Account Load Balancers List configured account-scoped load balancers. */
@@ -2345,8 +2974,8 @@ export const listLoadBalancersForAccount: API.OperationMethod<
   ListLoadBalancersForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<ListLoadBalancersForAccountRequest>,
-  output: __S(705, __c44, 1) as any as S.Schema<ListLoadBalancersForAccountResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<ListLoadBalancersForAccountRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<ListLoadBalancersForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2355,6 +2984,52 @@ export const listLoadBalancersForAccount: API.OperationMethod<
   span: "ListLoadBalancersForAccount",
 }));
 
+export type ListLoadBalancersForZoneError = CloudflareOpError;
+/** List Load Balancers List configured load balancers. */
+export const listLoadBalancersForZone: API.PaginatedOperationMethod<
+  ListLoadBalancersForZoneRequest,
+  ListLoadBalancersForZoneResponse,
+  ListLoadBalancersForZoneError,
+  CloudflareOpContext,
+  LoadBalancer
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(720, __c45, 0) as any as S.Schema<ListLoadBalancersForZoneRequest>,
+    output: __S(721, __c45, 1) as any as S.Schema<ListLoadBalancersForZoneResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListLoadBalancersForZone",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListMonitorGroupReferencesError = CloudflareOpError;
+/** List Monitor Group References Get the list of resources that reference the provided monitor group. */
+export const listMonitorGroupReferences: API.PaginatedOperationMethod<
+  ListMonitorGroupReferencesRequest,
+  ListMonitorGroupReferencesResponse,
+  ListMonitorGroupReferencesError,
+  CloudflareOpContext,
+  ListMonitorGroupReferencesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(736, __c46, 0) as any as S.Schema<ListMonitorGroupReferencesRequest>,
+    output: __S(754, __c47, 2) as any as S.Schema<ListMonitorGroupReferencesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListMonitorGroupReferences",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListMonitorGroupsError = CloudflareOpError;
 /** List Monitor Groups List configured monitor groups. */
 export const listMonitorGroups: API.PaginatedOperationMethod<
@@ -2362,17 +3037,40 @@ export const listMonitorGroups: API.PaginatedOperationMethod<
   ListMonitorGroupsResponse,
   ListMonitorGroupsError,
   CloudflareOpContext,
-  LoadBalancingMonitorGroup
+  MonitorGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(720, __c45, 0) as any as S.Schema<ListMonitorGroupsRequest>,
-    output: __S(723, __c45, 3) as any as S.Schema<ListMonitorGroupsResponse>,
+    input: __S(768, __c48, 0) as any as S.Schema<ListMonitorGroupsRequest>,
+    output: __S(771, __c48, 3) as any as S.Schema<ListMonitorGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListMonitorGroups",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListMonitorReferencesError = CloudflareOpError;
+/** List Monitor References Get the list of resources that reference the provided monitor. */
+export const listMonitorReferences: API.PaginatedOperationMethod<
+  ListMonitorReferencesRequest,
+  ListMonitorReferencesResponse,
+  ListMonitorReferencesError,
+  CloudflareOpContext,
+  ListMonitorReferencesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(784, __c49, 0) as any as S.Schema<ListMonitorReferencesRequest>,
+    output: __S(754, __c47, 2) as any as S.Schema<ListMonitorReferencesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListMonitorReferences",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -2388,14 +3086,37 @@ export const listMonitors: API.PaginatedOperationMethod<
   LoadBalancingMonitor
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c46, 0) as any as S.Schema<ListMonitorsRequest>,
-    output: __S(739, __c46, 3) as any as S.Schema<ListMonitorsResponse>,
+    input: __S(800, __c50, 0) as any as S.Schema<ListMonitorsRequest>,
+    output: __S(803, __c50, 3) as any as S.Schema<ListMonitorsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListMonitors",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListPoolReferencesError = CloudflareOpError;
+/** List Pool References Get the list of resources that reference the provided pool. */
+export const listPoolReferences: API.PaginatedOperationMethod<
+  ListPoolReferencesRequest,
+  ListPoolReferencesResponse,
+  ListPoolReferencesError,
+  CloudflareOpContext,
+  ListPoolReferencesResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(816, __c51, 0) as any as S.Schema<ListPoolReferencesRequest>,
+    output: __S(754, __c47, 2) as any as S.Schema<ListPoolReferencesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListPoolReferences",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -2411,7 +3132,7 @@ export const listPools: API.PaginatedOperationMethod<
   LoadBalancingPool
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(752, __c47, 0) as any as S.Schema<ListPoolsRequest>,
+    input: __S(832, __c52, 0) as any as S.Schema<ListPoolsRequest>,
     output: __S(50, __c3, 2) as any as S.Schema<ListPoolsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
@@ -2432,8 +3153,8 @@ export const listRegions: API.OperationMethod<
   ListRegionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ListRegionsRequest>,
-  output: __S(640, __c40, 0) as any as S.Schema<ListRegionsResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListRegionsRequest>,
+  output: __S(656, __c41, 0) as any as S.Schema<ListRegionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2450,8 +3171,8 @@ export const listSearches: API.OperationMethod<
   ListSearchesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<ListSearchesRequest>,
-  output: __S(788, __c49, 4) as any as S.Schema<ListSearchesResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ListSearchesRequest>,
+  output: __S(868, __c54, 4) as any as S.Schema<ListSearchesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2460,127 +3181,15 @@ export const listSearches: API.OperationMethod<
   span: "ListSearches",
 }));
 
-export type PatchLoadBalancerError = CloudflareOpError;
-/** Patch Load Balancer Apply changes to an existing load balancer, overwriting the supplied properties. */
-export const patchLoadBalancer: API.OperationMethod<
-  PatchLoadBalancerRequest,
-  PatchLoadBalancerResponse,
-  PatchLoadBalancerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<PatchLoadBalancerRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<PatchLoadBalancerResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchLoadBalancer",
-}));
-
-export type PatchMonitorError = CloudflareOpError;
-/** Patch Monitor Apply changes to an existing monitor, overwriting the supplied properties. */
-export const patchMonitor: API.OperationMethod<
-  PatchMonitorRequest,
-  PatchMonitorResponse,
-  PatchMonitorError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<PatchMonitorRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<PatchMonitorResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchMonitor",
-}));
-
-export type PatchMonitorGroupError = CloudflareOpError;
-/** Patch Monitor Group Apply changes to an existing monitor group, overwriting the supplied properties. */
-export const patchMonitorGroup: API.OperationMethod<
-  PatchMonitorGroupRequest,
-  PatchMonitorGroupResponse,
-  PatchMonitorGroupError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<PatchMonitorGroupRequest>,
-  output: __S(208, __c13, 0) as any as S.Schema<PatchMonitorGroupResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchMonitorGroup",
-}));
-
-export type PatchPoolError = CloudflareOpError;
-/** Patch Pool Apply changes to an existing pool, overwriting the supplied properties. */
-export const patchPool: API.OperationMethod<
-  PatchPoolRequest,
-  PatchPoolResponse,
-  PatchPoolError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<PatchPoolRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<PatchPoolResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchPool",
-}));
-
-export type PutLoadBalancerError = CloudflareOpError;
-/** Update Account Load Balancer Update a configured account-scoped load balancer. */
-export const putLoadBalancer: API.OperationMethod<
-  PutLoadBalancerRequest,
-  PutLoadBalancerResponse,
-  PutLoadBalancerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<PutLoadBalancerRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<PutLoadBalancerResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutLoadBalancer",
-}));
-
-export type UpdateLoadBalancerError =
-  | LoadBalancerNotFound
-  | LoadBalancingNotEnabledForZone
-  | Forbidden
-  | CloudflareOpError;
-/** Update Load Balancer Update a configured load balancer. */
-export const updateLoadBalancer: API.OperationMethod<
-  UpdateLoadBalancerRequest,
-  UpdateLoadBalancerResponse,
-  UpdateLoadBalancerError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<UpdateLoadBalancerRequest>,
-  output: __S(112, __c7, 0) as any as S.Schema<UpdateLoadBalancerResponse>,
-  errors: [LoadBalancerNotFound, LoadBalancingNotEnabledForZone, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateLoadBalancer",
-}));
-
 export type UpdateLoadBalancerForAccountError = CloudflareOpError;
-/** Patch Account Load Balancer Apply changes to an existing account-scoped load balancer, overwriting the supplied properties. */
+/** Update Account Load Balancer Update a configured account-scoped load balancer. */
 export const updateLoadBalancerForAccount: API.OperationMethod<
   UpdateLoadBalancerForAccountRequest,
   UpdateLoadBalancerForAccountResponse,
   UpdateLoadBalancerForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<UpdateLoadBalancerForAccountRequest>,
+  input: __S(880, __c55, 0) as any as S.Schema<UpdateLoadBalancerForAccountRequest>,
   output: __S(112, __c7, 0) as any as S.Schema<UpdateLoadBalancerForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -2588,6 +3197,28 @@ export const updateLoadBalancerForAccount: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateLoadBalancerForAccount",
+}));
+
+export type UpdateLoadBalancerForZoneError =
+  | LoadBalancerNotFound
+  | LoadBalancingNotEnabledForZone
+  | Forbidden
+  | CloudflareOpError;
+/** Update Load Balancer Update a configured load balancer. */
+export const updateLoadBalancerForZone: API.OperationMethod<
+  UpdateLoadBalancerForZoneRequest,
+  UpdateLoadBalancerForZoneResponse,
+  UpdateLoadBalancerForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c56, 0) as any as S.Schema<UpdateLoadBalancerForZoneRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<UpdateLoadBalancerForZoneResponse>,
+  errors: [LoadBalancerNotFound, LoadBalancingNotEnabledForZone, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateLoadBalancerForZone",
 }));
 
 export type UpdateMonitorError =
@@ -2669,7 +3300,7 @@ function __c0(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPatchPoolsRequest" });
+      ).annotate({ identifier: "BulkEditPoolsRequest" });
   }
 }
 function __c1(j: number): any {
@@ -2693,33 +3324,33 @@ function __c2(j: number): any {
           sessionPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("session_policy"))),
           targetLoad: S.optional(S.NullOr(S.Number).pipe(T.Body("target_load"))),
         }),
-      ).annotate({ identifier: "LoadBalancingLoadShedding" });
+      ).annotate({ identifier: "LoadShedding" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           disable: S.optional(S.NullOr(S.Boolean)),
           healthy: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "LoadBalancingFilterOptions" });
+      ).annotate({ identifier: "FilterOptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           origin: S.optional(S.NullOr(__S(34, __c2, 2))),
           pool: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
-      ).annotate({ identifier: "LoadBalancingNotificationFilter" });
+      ).annotate({ identifier: "NotificationFilter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           policy: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "LoadBalancingOriginSteering" });
+      ).annotate({ identifier: "OriginSteering" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           host: S.optional(S.NullOr(__S(16, __c1, 0)).pipe(T.Body("Host"))),
         }),
-      ).annotate({ identifier: "LoadBalancingSchemasHeader" });
+      ).annotate({ identifier: "SchemasHeader" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2775,7 +3406,7 @@ function __c3(j: number): any {
           result: __S(49, __c3, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPatchPoolsResponse" });
+      ).annotate({ identifier: "BulkEditPoolsResponse" });
   }
 }
 function __c4(j: number): any {
@@ -2783,7 +3414,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
+          accountId: S.String.pipe(T.Label("account_id")),
           adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
           countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
           defaultPools: __S(16, __c1, 0).pipe(T.Body("default_pools")),
@@ -2807,9 +3438,9 @@ function __c4(j: number): any {
           steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
           ttl: S.optional(S.Number),
         })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/load_balancers", code: 200 }))
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/load_balancers", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLoadBalancerRequest" });
+      ).annotate({ identifier: "CreateLoadBalancerForAccountRequest" });
   }
 }
 function __c5(j: number): any {
@@ -2827,14 +3458,14 @@ function __c6(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("failover_across_pools")),
           ),
         }),
-      ).annotate({ identifier: "LoadBalancingAdaptiveRouting" });
+      ).annotate({ identifier: "AdaptiveRouting" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.NullOr(S.String)),
           preferEcs: S.optional(S.NullOr(S.String).pipe(T.Body("prefer_ecs"))),
         }),
-      ).annotate({ identifier: "LoadBalancingLocationStrategy" });
+      ).annotate({ identifier: "LocationStrategy" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2843,7 +3474,7 @@ function __c6(j: number): any {
           messageBody: S.optional(S.NullOr(S.String).pipe(T.Body("message_body"))),
           statusCode: S.optional(S.NullOr(S.Number).pipe(T.Body("status_code"))),
         }),
-      ).annotate({ identifier: "LoadBalancingFixedResponse" });
+      ).annotate({ identifier: "FixedResponse" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2851,7 +3482,7 @@ function __c6(j: number): any {
           pops: S.optional(S.NullOr(__S(16, __c1, 0))),
           regions: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
-      ).annotate({ identifier: "LoadBalancingTopologyMatch" });
+      ).annotate({ identifier: "TopologyMatch" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2870,7 +3501,7 @@ function __c6(j: number): any {
           pools: S.optional(S.NullOr(__S(16, __c1, 0))),
           steeringPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("steering_policy"))),
         }),
-      ).annotate({ identifier: "LoadBalancingPoolSetOverrides" });
+      ).annotate({ identifier: "PoolSetOverrides" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2880,7 +3511,7 @@ function __c6(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           overrides: S.optional(S.NullOr(__S(102, __c6, 6))),
         }),
-      ).annotate({ identifier: "LoadBalancingPoolSet" });
+      ).annotate({ identifier: "PoolSet" });
     case 8:
       return S.Array(__S(103, __c6, 7));
     case 9:
@@ -2889,7 +3520,7 @@ function __c6(j: number): any {
           defaultWeight: S.optional(S.NullOr(S.Number).pipe(T.Body("default_weight"))),
           poolWeights: S.optional(S.NullOr(__S(101, __c6, 5)).pipe(T.Body("pool_weights"))),
         }),
-      ).annotate({ identifier: "LoadBalancingRandomSteering" });
+      ).annotate({ identifier: "RandomSteering" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -2902,7 +3533,7 @@ function __c6(j: number): any {
             S.NullOr(S.String).pipe(T.Body("zero_downtime_failover")),
           ),
         }),
-      ).annotate({ identifier: "LoadBalancingSessionAffinityAttributes" });
+      ).annotate({ identifier: "SessionAffinityAttributes" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -2927,7 +3558,7 @@ function __c6(j: number): any {
           steeringPolicy: S.optional(S.NullOr(S.String).pipe(T.Body("steering_policy"))),
           ttl: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "LoadBalancingRuleOverrides" });
+      ).annotate({ identifier: "RuleOverrides" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -2939,7 +3570,7 @@ function __c6(j: number): any {
           priority: S.optional(S.NullOr(S.Number)),
           terminates: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "LoadBalancingRulesItem" });
+      ).annotate({ identifier: "LoadBalancingRule" });
     case 13:
       return S.Array(__S(108, __c6, 12));
   }
@@ -2978,7 +3609,7 @@ function __c7(j: number): any {
           ttl: S.optional(S.NullOr(S.Number)),
           zoneName: S.optional(S.NullOr(S.String).pipe(T.Body("zone_name"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLoadBalancerResponse" });
+      ).annotate({ identifier: "CreateLoadBalancerForAccountResponse" });
   }
 }
 function __c8(j: number): any {
@@ -2986,7 +3617,7 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
+          zoneId: S.String.pipe(T.Label("zone_id")),
           adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
           countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
           defaultPools: __S(16, __c1, 0).pipe(T.Body("default_pools")),
@@ -3010,9 +3641,9 @@ function __c8(j: number): any {
           steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
           ttl: S.optional(S.Number),
         })
-          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/load_balancers", code: 200 }))
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/load_balancers", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLoadBalancerForAccountRequest" });
+      ).annotate({ identifier: "CreateLoadBalancerForZoneRequest" });
   }
 }
 function __c9(j: number): any {
@@ -3109,7 +3740,7 @@ function __c12(j: number): any {
           mustBeHealthy: S.Boolean.pipe(T.Body("must_be_healthy")),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
-      ).annotate({ identifier: "LoadBalancingMonitorGroupMember" });
+      ).annotate({ identifier: "MonitorGroupMember" });
     case 1:
       return S.Array(__S(192, __c12, 0));
   }
@@ -3138,7 +3769,7 @@ function __c14(j: number): any {
           monitoringOnly: S.Boolean.pipe(T.Body("monitoring_only")),
           mustBeHealthy: S.Boolean.pipe(T.Body("must_be_healthy")),
         }),
-      ).annotate({ identifier: "LoadBalancingMonitorGroupMemberInput" });
+      ).annotate({ identifier: "MonitorGroupMemberInput" });
     case 1:
       return S.Array(__S(224, __c14, 0));
   }
@@ -3317,35 +3948,6 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/load_balancers/{load_balancer_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteLoadBalancerRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteLoadBalancerResponse" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
         })
@@ -3358,6 +3960,35 @@ function __c23(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteLoadBalancerForAccountRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteLoadBalancerForAccountResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/zones/{zone_id}/load_balancers/{load_balancer_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteLoadBalancerForZoneRequest" });
   }
 }
 function __c24(j: number): any {
@@ -3422,21 +4053,177 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
+          accountId: S.String.pipe(T.Label("account_id")),
           loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
+          adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
+          countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
+          defaultPools: S.optional(__S(16, __c1, 0).pipe(T.Body("default_pools"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          fallbackPool: S.optional(S.String.pipe(T.Body("fallback_pool"))),
+          locationStrategy: S.optional(__S(97, __c6, 1).pipe(T.Body("location_strategy"))),
+          name: S.optional(S.String),
+          networks: S.optional(__S(16, __c1, 0)),
+          poolSets: S.optional(__S(104, __c6, 8).pipe(T.Body("pool_sets"))),
+          popPools: S.optional(__S(80, __c5, 0).pipe(T.Body("pop_pools"))),
+          proxied: S.optional(S.Boolean),
+          randomSteering: S.optional(__S(105, __c6, 9).pipe(T.Body("random_steering"))),
+          regionPools: S.optional(__S(80, __c5, 0).pipe(T.Body("region_pools"))),
+          rules: S.optional(__S(109, __c6, 13)),
+          sessionAffinity: S.optional(S.String.pipe(T.Body("session_affinity"))),
+          sessionAffinityAttributes: S.optional(
+            __S(106, __c6, 10).pipe(T.Body("session_affinity_attributes")),
+          ),
+          sessionAffinityTtl: S.optional(S.Number.pipe(T.Body("session_affinity_ttl"))),
+          steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
+          ttl: S.optional(S.Number),
         })
           .pipe(
             T.Http({
-              method: "GET",
+              method: "PATCH",
+              uri: "/accounts/{account_id}/load_balancers/{load_balancer_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditLoadBalancerForAccountRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
+          adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
+          countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
+          defaultPools: S.optional(__S(16, __c1, 0).pipe(T.Body("default_pools"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          fallbackPool: S.optional(S.String.pipe(T.Body("fallback_pool"))),
+          locationStrategy: S.optional(__S(97, __c6, 1).pipe(T.Body("location_strategy"))),
+          name: S.optional(S.String),
+          networks: S.optional(__S(16, __c1, 0)),
+          poolSets: S.optional(__S(104, __c6, 8).pipe(T.Body("pool_sets"))),
+          popPools: S.optional(__S(80, __c5, 0).pipe(T.Body("pop_pools"))),
+          proxied: S.optional(S.Boolean),
+          randomSteering: S.optional(__S(105, __c6, 9).pipe(T.Body("random_steering"))),
+          regionPools: S.optional(__S(80, __c5, 0).pipe(T.Body("region_pools"))),
+          rules: S.optional(__S(109, __c6, 13)),
+          sessionAffinity: S.optional(S.String.pipe(T.Body("session_affinity"))),
+          sessionAffinityAttributes: S.optional(
+            __S(106, __c6, 10).pipe(T.Body("session_affinity_attributes")),
+          ),
+          sessionAffinityTtl: S.optional(S.Number.pipe(T.Body("session_affinity_ttl"))),
+          steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
+          ttl: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
               uri: "/zones/{zone_id}/load_balancers/{load_balancer_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetLoadBalancerRequest" });
+      ).annotate({ identifier: "EditLoadBalancerForZoneRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
+          consecutiveDown: S.optional(S.Number.pipe(T.Body("consecutive_down"))),
+          consecutiveUp: S.optional(S.Number.pipe(T.Body("consecutive_up"))),
+          description: S.optional(S.String),
+          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
+          expectedCodes: S.optional(S.String.pipe(T.Body("expected_codes"))),
+          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
+          header: S.optional(__S(80, __c5, 0)),
+          interval: S.optional(S.Number),
+          method: S.optional(S.String),
+          path: S.optional(S.String),
+          port: S.optional(S.NullOr(S.Number)),
+          probeZone: S.optional(S.String.pipe(T.Body("probe_zone"))),
+          retries: S.optional(S.Number),
+          timeout: S.optional(S.Number),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/load_balancers/monitors/{monitor_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditMonitorRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          monitorGroupId: S.String.pipe(T.Label("monitor_group_id")),
+          description: S.String,
+          members: __S(225, __c14, 1),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditMonitorGroupRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          poolId: S.String.pipe(T.Label("pool_id")),
+          checkRegions: S.optional(S.NullOr(__S(32, __c2, 0)).pipe(T.Body("check_regions"))),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          healthSources: S.optional(S.NullOr(__S(32, __c2, 0)).pipe(T.Body("health_sources"))),
+          latitude: S.optional(S.Number),
+          loadShedding: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("load_shedding"))),
+          longitude: S.optional(S.Number),
+          minimumOrigins: S.optional(S.Number.pipe(T.Body("minimum_origins"))),
+          monitor: S.optional(S.String),
+          monitorGroup: S.optional(S.String.pipe(T.Body("monitor_group"))),
+          name: S.optional(S.String),
+          networks: S.optional(__S(16, __c1, 0)),
+          notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
+          notificationFilter: S.optional(
+            S.NullOr(__S(35, __c2, 3)).pipe(T.Body("notification_filter")),
+          ),
+          originSteering: S.optional(S.NullOr(__S(36, __c2, 4)).pipe(T.Body("origin_steering"))),
+          origins: S.optional(__S(305, __c19, 1)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/load_balancers/pools/{pool_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPoolRequest" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3455,7 +4242,26 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetLoadBalancerForAccountRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/load_balancers/{load_balancer_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLoadBalancerForZoneRequest" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3474,7 +4280,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetMonitorRequest" });
   }
 }
-function __c30(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3493,67 +4299,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetMonitorGroupRequest" });
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          monitorGroupId: S.String.pipe(T.Label("monitor_group_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}/references",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMonitorGroupReferenceRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          referenceType: S.optional(S.NullOr(S.String).pipe(T.Body("reference_type"))),
-          resourceId: S.optional(S.NullOr(S.String).pipe(T.Body("resource_id"))),
-          resourceName: S.optional(S.NullOr(S.String).pipe(T.Body("resource_name"))),
-          resourceType: S.optional(S.NullOr(S.String).pipe(T.Body("resource_type"))),
-        }),
-      ).annotate({ identifier: "GetMonitorGroupReferenceResponseBodyItem" });
-    case 1:
-      return S.Array(__S(512, __c32, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(513, __c32, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMonitorGroupReferenceResponse" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          monitorId: S.String.pipe(T.Label("monitor_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/load_balancers/monitors/{monitor_id}/references",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMonitorReferenceRequest" });
-  }
-}
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3572,7 +4318,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetPoolRequest" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3592,28 +4338,28 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ip: S.optional(S.NullOr(__S(576, __c36, 0))),
+          ip: S.optional(S.NullOr(__S(608, __c38, 0))),
         }),
-      ).annotate({ identifier: "LoadBalancingOriginHealth" });
+      ).annotate({ identifier: "OriginHealth" });
     case 2:
-      return S.Array(__S(561, __c35, 1));
+      return S.Array(__S(593, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           healthy: S.optional(S.NullOr(S.Boolean)),
-          origins: S.optional(S.NullOr(__S(562, __c35, 2))),
+          origins: S.optional(S.NullOr(__S(594, __c37, 2))),
         }),
       ).annotate({ identifier: "GetPoolHealthResponsePopHealth" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           poolId: S.optional(S.NullOr(S.String).pipe(T.Body("pool_id"))),
-          popHealth: S.optional(S.NullOr(__S(563, __c35, 3)).pipe(T.Body("pop_health"))),
+          popHealth: S.optional(S.NullOr(__S(595, __c37, 3)).pipe(T.Body("pop_health"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPoolHealthResponse" });
   }
 }
-function __c36(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3623,29 +4369,10 @@ function __c36(j: number): any {
           responseCode: S.optional(S.NullOr(S.Number).pipe(T.Body("response_code"))),
           rtt: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "LoadBalancingOriginHealthIp" });
+      ).annotate({ identifier: "OriginHealthIp" });
   }
 }
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          poolId: S.String.pipe(T.Label("pool_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/load_balancers/pools/{pool_id}/references",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPoolReferenceRequest" });
-  }
-}
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3663,25 +4390,25 @@ function __c38(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPreviewRequest" });
     case 1:
-      return S.Record(S.String, __S(576, __c36, 0));
+      return S.Record(S.String, __S(608, __c38, 0));
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(625, __c39, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           healthy: S.optional(S.NullOr(S.Boolean)),
-          origins: S.optional(S.NullOr(__S(610, __c38, 2))),
+          origins: S.optional(S.NullOr(__S(626, __c39, 2))),
         }),
-      ).annotate({ identifier: "LoadBalancingPreviewResultValue" });
+      ).annotate({ identifier: "PreviewResultValue" });
     case 4:
-      return S.Record(S.String, __S(611, __c38, 3));
+      return S.Record(S.String, __S(627, __c39, 3));
     case 5:
       return S.suspend(() =>
-        __S(612, __c38, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(628, __c39, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPreviewResponse" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3700,7 +4427,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetRegionRequest" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3708,7 +4435,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetRegionResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3737,26 +4464,23 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ListAccountUsageResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
+          accountId: S.String.pipe(T.Label("account_id")),
         })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/load_balancers", code: 200 }))
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/load_balancers", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLoadBalancersRequest" });
+      ).annotate({ identifier: "ListLoadBalancersForAccountRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({
-          result: __S(689, __c43, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLoadBalancersResponse" });
+        __S(705, __c44, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancersForAccountResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3790,28 +4514,72 @@ function __c43(j: number): any {
           ttl: S.optional(S.NullOr(S.Number)),
           zoneName: S.optional(S.NullOr(S.String).pipe(T.Body("zone_name"))),
         }),
-      ).annotate({ identifier: "LoadBalancingLoadBalancer" });
+      ).annotate({ identifier: "LoadBalancer" });
     case 1:
-      return S.Array(__S(688, __c43, 0));
+      return S.Array(__S(704, __c44, 0));
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/load_balancers", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancersForZoneRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(705, __c44, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLoadBalancersForZoneResponse" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          monitorGroupId: S.String.pipe(T.Label("monitor_group_id")),
         })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/load_balancers", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}/references",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLoadBalancersForAccountRequest" });
-    case 1:
-      return S.suspend(() =>
-        __S(689, __c43, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLoadBalancersForAccountResponse" });
+      ).annotate({ identifier: "ListMonitorGroupReferencesRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referenceType: S.optional(S.NullOr(S.String).pipe(T.Body("reference_type"))),
+          resourceId: S.optional(S.NullOr(S.String).pipe(T.Body("resource_id"))),
+          resourceName: S.optional(S.NullOr(S.String).pipe(T.Body("resource_name"))),
+          resourceType: S.optional(S.NullOr(S.String).pipe(T.Body("resource_type"))),
+        }),
+      ).annotate({ identifier: "ListMonitorGroupReferencesResponseResultItem" });
+    case 1:
+      return S.Array(__S(752, __c47, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(753, __c47, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMonitorGroupReferencesResponse" });
+  }
+}
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3836,19 +4604,38 @@ function __c45(j: number): any {
           members: __S(193, __c12, 1),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
         }),
-      ).annotate({ identifier: "LoadBalancingMonitorGroup" });
+      ).annotate({ identifier: "MonitorGroup" });
     case 2:
-      return S.Array(__S(721, __c45, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(722, __c45, 2).pipe(T.EnvelopePayload()),
+          result: __S(770, __c48, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListMonitorGroupsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          monitorId: S.String.pipe(T.Label("monitor_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/load_balancers/monitors/{monitor_id}/references",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMonitorReferencesRequest" });
+  }
+}
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3889,17 +4676,36 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "LoadBalancingMonitor" });
     case 2:
-      return S.Array(__S(737, __c46, 1));
+      return S.Array(__S(801, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(738, __c46, 2).pipe(T.EnvelopePayload()),
+          result: __S(802, __c50, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListMonitorsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          poolId: S.String.pipe(T.Label("pool_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/load_balancers/pools/{pool_id}/references",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPoolReferencesRequest" });
+  }
+}
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3918,7 +4724,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "ListPoolsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3939,7 +4745,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ListRegionsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3965,195 +4771,20 @@ function __c49(j: number): any {
       return S.suspend(() =>
         S.Struct({
           referenceType: S.optional(S.NullOr(S.String).pipe(T.Body("reference_type"))),
-          references: S.optional(S.NullOr(__S(785, __c49, 1))),
+          references: S.optional(S.NullOr(__S(865, __c54, 1))),
           resourceId: S.optional(S.NullOr(S.String).pipe(T.Body("resource_id"))),
           resourceName: S.optional(S.NullOr(S.String).pipe(T.Body("resource_name"))),
           resourceType: S.optional(S.NullOr(S.String).pipe(T.Body("resource_type"))),
         }),
-      ).annotate({ identifier: "LoadBalancingResourceReference" });
+      ).annotate({ identifier: "ResourceReference" });
     case 3:
-      return S.Array(__S(786, __c49, 2));
+      return S.Array(__S(866, __c54, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          resources: S.optional(S.NullOr(__S(787, __c49, 3))),
+          resources: S.optional(S.NullOr(__S(867, __c54, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSearchesResponse" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
-          adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
-          countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
-          defaultPools: S.optional(__S(16, __c1, 0).pipe(T.Body("default_pools"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          fallbackPool: S.optional(S.String.pipe(T.Body("fallback_pool"))),
-          locationStrategy: S.optional(__S(97, __c6, 1).pipe(T.Body("location_strategy"))),
-          name: S.optional(S.String),
-          networks: S.optional(__S(16, __c1, 0)),
-          poolSets: S.optional(__S(104, __c6, 8).pipe(T.Body("pool_sets"))),
-          popPools: S.optional(__S(80, __c5, 0).pipe(T.Body("pop_pools"))),
-          proxied: S.optional(S.Boolean),
-          randomSteering: S.optional(__S(105, __c6, 9).pipe(T.Body("random_steering"))),
-          regionPools: S.optional(__S(80, __c5, 0).pipe(T.Body("region_pools"))),
-          rules: S.optional(__S(109, __c6, 13)),
-          sessionAffinity: S.optional(S.String.pipe(T.Body("session_affinity"))),
-          sessionAffinityAttributes: S.optional(
-            __S(106, __c6, 10).pipe(T.Body("session_affinity_attributes")),
-          ),
-          sessionAffinityTtl: S.optional(S.Number.pipe(T.Body("session_affinity_ttl"))),
-          steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
-          ttl: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/load_balancers/{load_balancer_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchLoadBalancerRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          monitorId: S.String.pipe(T.Label("monitor_id")),
-          allowInsecure: S.optional(S.Boolean.pipe(T.Body("allow_insecure"))),
-          consecutiveDown: S.optional(S.Number.pipe(T.Body("consecutive_down"))),
-          consecutiveUp: S.optional(S.Number.pipe(T.Body("consecutive_up"))),
-          description: S.optional(S.String),
-          expectedBody: S.optional(S.String.pipe(T.Body("expected_body"))),
-          expectedCodes: S.optional(S.String.pipe(T.Body("expected_codes"))),
-          followRedirects: S.optional(S.Boolean.pipe(T.Body("follow_redirects"))),
-          header: S.optional(__S(80, __c5, 0)),
-          interval: S.optional(S.Number),
-          method: S.optional(S.String),
-          path: S.optional(S.String),
-          port: S.optional(S.NullOr(S.Number)),
-          probeZone: S.optional(S.String.pipe(T.Body("probe_zone"))),
-          retries: S.optional(S.Number),
-          timeout: S.optional(S.Number),
-          type: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/load_balancers/monitors/{monitor_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchMonitorRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          monitorGroupId: S.String.pipe(T.Label("monitor_group_id")),
-          description: S.String,
-          members: __S(225, __c14, 1),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchMonitorGroupRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          poolId: S.String.pipe(T.Label("pool_id")),
-          checkRegions: S.optional(S.NullOr(__S(32, __c2, 0)).pipe(T.Body("check_regions"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          healthSources: S.optional(S.NullOr(__S(32, __c2, 0)).pipe(T.Body("health_sources"))),
-          latitude: S.optional(S.Number),
-          loadShedding: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("load_shedding"))),
-          longitude: S.optional(S.Number),
-          minimumOrigins: S.optional(S.Number.pipe(T.Body("minimum_origins"))),
-          monitor: S.optional(S.String),
-          monitorGroup: S.optional(S.String.pipe(T.Body("monitor_group"))),
-          name: S.optional(S.String),
-          networks: S.optional(__S(16, __c1, 0)),
-          notificationEmail: S.optional(S.String.pipe(T.Body("notification_email"))),
-          notificationFilter: S.optional(
-            S.NullOr(__S(35, __c2, 3)).pipe(T.Body("notification_filter")),
-          ),
-          originSteering: S.optional(S.NullOr(__S(36, __c2, 4)).pipe(T.Body("origin_steering"))),
-          origins: S.optional(__S(305, __c19, 1)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/load_balancers/pools/{pool_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchPoolRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
-          adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
-          countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
-          defaultPools: __S(16, __c1, 0).pipe(T.Body("default_pools")),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          fallbackPool: S.String.pipe(T.Body("fallback_pool")),
-          locationStrategy: S.optional(__S(97, __c6, 1).pipe(T.Body("location_strategy"))),
-          name: S.String,
-          networks: S.optional(__S(16, __c1, 0)),
-          poolSets: S.optional(__S(104, __c6, 8).pipe(T.Body("pool_sets"))),
-          popPools: S.optional(__S(80, __c5, 0).pipe(T.Body("pop_pools"))),
-          proxied: S.optional(S.Boolean),
-          randomSteering: S.optional(__S(105, __c6, 9).pipe(T.Body("random_steering"))),
-          regionPools: S.optional(__S(80, __c5, 0).pipe(T.Body("region_pools"))),
-          rules: S.optional(__S(109, __c6, 13)),
-          sessionAffinity: S.optional(S.String.pipe(T.Body("session_affinity"))),
-          sessionAffinityAttributes: S.optional(
-            __S(106, __c6, 10).pipe(T.Body("session_affinity_attributes")),
-          ),
-          sessionAffinityTtl: S.optional(S.Number.pipe(T.Body("session_affinity_ttl"))),
-          steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
-          ttl: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/load_balancers/{load_balancer_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutLoadBalancerRequest" });
   }
 }
 function __c55(j: number): any {
@@ -4161,6 +4792,47 @@ function __c55(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
+          adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
+          countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
+          defaultPools: __S(16, __c1, 0).pipe(T.Body("default_pools")),
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          fallbackPool: S.String.pipe(T.Body("fallback_pool")),
+          locationStrategy: S.optional(__S(97, __c6, 1).pipe(T.Body("location_strategy"))),
+          name: S.String,
+          networks: S.optional(__S(16, __c1, 0)),
+          poolSets: S.optional(__S(104, __c6, 8).pipe(T.Body("pool_sets"))),
+          popPools: S.optional(__S(80, __c5, 0).pipe(T.Body("pop_pools"))),
+          proxied: S.optional(S.Boolean),
+          randomSteering: S.optional(__S(105, __c6, 9).pipe(T.Body("random_steering"))),
+          regionPools: S.optional(__S(80, __c5, 0).pipe(T.Body("region_pools"))),
+          rules: S.optional(__S(109, __c6, 13)),
+          sessionAffinity: S.optional(S.String.pipe(T.Body("session_affinity"))),
+          sessionAffinityAttributes: S.optional(
+            __S(106, __c6, 10).pipe(T.Body("session_affinity_attributes")),
+          ),
+          sessionAffinityTtl: S.optional(S.Number.pipe(T.Body("session_affinity_ttl"))),
+          steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
+          ttl: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/load_balancers/{load_balancer_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateLoadBalancerForAccountRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
           adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
@@ -4194,48 +4866,7 @@ function __c55(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateLoadBalancerRequest" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          loadBalancerId: S.String.pipe(T.Label("load_balancer_id")),
-          adaptiveRouting: S.optional(__S(96, __c6, 0).pipe(T.Body("adaptive_routing"))),
-          countryPools: S.optional(__S(80, __c5, 0).pipe(T.Body("country_pools"))),
-          defaultPools: S.optional(__S(16, __c1, 0).pipe(T.Body("default_pools"))),
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          fallbackPool: S.optional(S.String.pipe(T.Body("fallback_pool"))),
-          locationStrategy: S.optional(__S(97, __c6, 1).pipe(T.Body("location_strategy"))),
-          name: S.optional(S.String),
-          networks: S.optional(__S(16, __c1, 0)),
-          poolSets: S.optional(__S(104, __c6, 8).pipe(T.Body("pool_sets"))),
-          popPools: S.optional(__S(80, __c5, 0).pipe(T.Body("pop_pools"))),
-          proxied: S.optional(S.Boolean),
-          randomSteering: S.optional(__S(105, __c6, 9).pipe(T.Body("random_steering"))),
-          regionPools: S.optional(__S(80, __c5, 0).pipe(T.Body("region_pools"))),
-          rules: S.optional(__S(109, __c6, 13)),
-          sessionAffinity: S.optional(S.String.pipe(T.Body("session_affinity"))),
-          sessionAffinityAttributes: S.optional(
-            __S(106, __c6, 10).pipe(T.Body("session_affinity_attributes")),
-          ),
-          sessionAffinityTtl: S.optional(S.Number.pipe(T.Body("session_affinity_ttl"))),
-          steeringPolicy: S.optional(S.String.pipe(T.Body("steering_policy"))),
-          ttl: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/load_balancers/{load_balancer_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateLoadBalancerForAccountRequest" });
+      ).annotate({ identifier: "UpdateLoadBalancerForZoneRequest" });
   }
 }
 function __c57(j: number): any {

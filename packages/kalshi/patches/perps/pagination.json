@@ -1,0 +1,38 @@
+{
+  "description": "Page Kalshi perpetuals list operations, which the converter's detection does not recognise. Each takes a `cursor` query parameter and `limit` as the page size, and answers with a `cursor` beside the list (\"Use the cursor value from the previous response to get the next page\"); an empty cursor ends the pages. Every operation whose request takes `cursor` and whose response returns `cursor` is listed (3).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.perps#GetMarginFills/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "fills",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.perps#GetMarginOrders/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "orders",
+        "pageSize": "limit"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.kalshi.perps#GetMarginTrades/traits/smithy.api#paginated",
+      "value": {
+        "mode": "cursor",
+        "inputToken": "cursor",
+        "outputToken": "cursor",
+        "items": "trades",
+        "pageSize": "limit"
+      }
+    }
+  ]
+}

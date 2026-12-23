@@ -156,7 +156,8 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
+  | "FATAL"
+  | (string & {});
 export interface LogOptions {
   /** Is logging from container disabled. */
   disabled?: boolean | undefined;
@@ -165,7 +166,7 @@ export interface LogOptions {
   /** Entry should be written to default log group for specified folder. */
   folderId?: string | undefined;
   /** Minimum log entry level. See [LogLevel.Level] for details. */
-  minLevel?: LogLevelLevel | (string & {}) | undefined;
+  minLevel?: LogLevelLevel | undefined;
 }
 export interface ScalingPolicy {
   /** Upper limit for instance count in each zone. 0 means no limit. */
@@ -184,7 +185,7 @@ export interface StorageMount {
   mountPointPath?: string | undefined;
 }
 export type StorageMountList = Array<StorageMount>;
-export type MountMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE";
+export type MountMode = "MODE_UNSPECIFIED" | "READ_ONLY" | "READ_WRITE" | (string & {});
 /** ObjectStorage as a mount */
 export interface MountObjectStorage {
   /** ObjectStorage bucket name for mounting. */
@@ -204,7 +205,7 @@ export interface Mount {
   /** The absolute mount point path inside the container for mounting. */
   mountPointPath?: string | undefined;
   /** Mount's mode */
-  mode?: MountMode | (string & {}) | undefined;
+  mode?: MountMode | undefined;
   /** Object storage mounts */
   objectStorage?: MountObjectStorage | undefined;
   /** Working disk (worker-local non-shared read-write NBS disk templates) */
@@ -220,14 +221,14 @@ export interface Runtime {
   /** We run a process from ENTRYPOINT inside the container for each user request. */
   task?: RuntimeHttp | undefined;
 }
-export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED";
+export type MetadataOption = "METADATA_OPTION_UNSPECIFIED" | "ENABLED" | "DISABLED" | (string & {});
 export interface MetadataOptions {
   /** Enabled access to GCE flavored metadata */
-  gceHttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  gceHttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata (IMDSv1) */
-  awsV1HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV1HttpEndpoint?: MetadataOption | undefined;
   /** Enabled access to AWS flavored metadata with a session token (IMDSv2) */
-  awsV2HttpEndpoint?: MetadataOption | (string & {}) | undefined;
+  awsV2HttpEndpoint?: MetadataOption | undefined;
 }
 export interface AsyncInvocationConfig {
   /** Optional id of service account with permission to invoke container. */
@@ -293,7 +294,13 @@ export interface GetContainerRequest {
   /** ID of the container to return. To get a container ID make a [ContainerService.List] request. */
   containerId: string;
 }
-export type ContainerStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING" | "ERROR";
+export type ContainerStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | "ERROR"
+  | (string & {});
 export interface GetContainerResponse {
   /** ID of the container. Generated at creation time. */
   id: string;
@@ -331,7 +338,12 @@ export interface Image {
   /** Override for the image's WORKDIR. */
   workingDir: string;
 }
-export type RevisionStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "OBSOLETE";
+export type RevisionStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "OBSOLETE"
+  | (string & {});
 export interface GetRevisionResponse {
   /** ID of the revision. */
   id: string;
@@ -590,10 +602,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -958,20 +974,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1116,9 +1132,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          memory: S.optional(S.String),
-          cores: S.optional(S.String),
-          coreFraction: S.optional(S.String),
+          memory: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          cores: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          coreFraction: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Resources" });
     case 1:
@@ -1126,34 +1142,34 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          command: S.optional(__S(257, __c8, 1)),
+          command: S.optional(__S(257, __c8, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Command" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(257, __c8, 1)),
+          args: S.optional(__S(257, __c8, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Args" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          networkId: S.optional(S.String),
-          subnetIds: S.optional(__S(257, __c8, 1)),
+          networkId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetIds: S.optional(__S(257, __c8, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Connectivity" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          minInstances: S.optional(S.String),
+          minInstances: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ProvisionPolicy" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          versionId: S.optional(S.String),
-          key: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           environmentVariable: S.optional(S.String),
         }),
       ).annotate({ identifier: "Secret" });
@@ -1162,26 +1178,26 @@ function __c8(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
+          disabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          minLevel: S.optional(S.String),
+          minLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LogOptions" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          zoneInstancesLimit: S.optional(S.String),
-          zoneRequestsLimit: S.optional(S.String),
+          zoneInstancesLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          zoneRequestsLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ScalingPolicy" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
-          readOnly: S.optional(S.Boolean),
-          mountPointPath: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          readOnly: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          mountPointPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StorageMount" });
     case 11:
@@ -1189,22 +1205,22 @@ function __c8(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MountObjectStorage" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
-          blockSize: S.optional(S.String),
+          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          blockSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "MountDiskSpec" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          mountPointPath: S.optional(S.String),
-          mode: S.optional(S.String),
+          mountPointPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
           objectStorage: S.optional(__S(268, __c8, 12)),
           ephemeralDiskSpec: S.optional(__S(269, __c8, 13)),
         }),
@@ -1223,15 +1239,21 @@ function __c8(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          gceHttpEndpoint: S.optional(S.String),
-          awsV1HttpEndpoint: S.optional(S.String),
-          awsV2HttpEndpoint: S.optional(S.String),
+          gceHttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV1HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
+          awsV2HttpEndpoint: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("METADATA_OPTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "MetadataOptions" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.optional(S.String),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AsyncInvocationConfig" });
   }
@@ -1258,14 +1280,14 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(64, __c2, 0),
-          url: S.String,
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetContainerResponse" });
   }
@@ -1292,34 +1314,34 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imageUrl: S.String,
-          imageDigest: S.String,
+          imageUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          imageDigest: S.String.pipe(S.withDecodingDefaultKey("")),
           command: S.optional(__S(258, __c8, 2)),
           args: S.optional(__S(259, __c8, 3)),
-          environment: __S(64, __c2, 0),
-          workingDir: S.String,
+          environment: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          workingDir: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Image" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          containerId: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          containerId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           image: S.optional(__S(384, __c12, 0)),
           resources: S.optional(__S(256, __c8, 0)),
           executionTimeout: S.optional(S.String),
-          concurrency: S.String,
-          serviceAccountId: S.String,
-          status: S.String,
+          concurrency: S.String.pipe(S.withDecodingDefaultKey("0")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           connectivity: S.optional(__S(260, __c8, 4)),
           provisionPolicy: S.optional(__S(261, __c8, 5)),
-          secrets: __S(263, __c8, 7),
+          secrets: __S(263, __c8, 7).pipe(S.withDecodingDefaultKey([])),
           logOptions: S.optional(__S(264, __c8, 8)),
           scalingPolicy: S.optional(__S(265, __c8, 9)),
-          storageMounts: __S(267, __c8, 11),
-          mounts: __S(271, __c8, 15),
+          storageMounts: __S(267, __c8, 11).pipe(S.withDecodingDefaultKey([])),
+          mounts: __S(271, __c8, 15).pipe(S.withDecodingDefaultKey([])),
           runtime: S.optional(__S(273, __c8, 17)),
           metadataOptions: S.optional(__S(274, __c8, 18)),
           asyncInvocationConfig: S.optional(__S(275, __c8, 19)),
@@ -1347,8 +1369,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(448, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(448, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1364,16 +1386,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(480, __c15, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1401,8 +1423,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          containers: __S(513, __c16, 1),
-          nextPageToken: S.String,
+          containers: __S(513, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListContainersResponse" });
   }
@@ -1430,8 +1452,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(545, __c17, 1),
-          nextPageToken: S.String,
+          operations: __S(545, __c17, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1460,8 +1482,8 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          revisions: __S(577, __c18, 1),
-          nextPageToken: S.String,
+          revisions: __S(577, __c18, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRevisionsResponse" });
   }

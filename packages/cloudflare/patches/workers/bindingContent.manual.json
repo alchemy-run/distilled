@@ -19,12 +19,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptScriptAndVersionSettingResponse/members/bindings/target",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptAndVersionSettingsResponse/members/bindings/target",
       "value": "com.cloudflare.workers#WorkersBindingsOutput"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#PatchScriptScriptAndVersionSettingResponse/members/bindings/target",
+      "path": "/shapes/com.cloudflare.workers#EditLegacyScriptAndVersionSettingsResponse/members/bindings/target",
       "value": "com.cloudflare.workers#WorkersBindingsOutput"
     },
     {
@@ -34,12 +34,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#CreateScriptVersionResponseResources/members/bindings/target",
+      "path": "/shapes/com.cloudflare.workers#CreateLegacyScriptVersionResponseResources/members/bindings/target",
       "value": "com.cloudflare.workers#WorkersBindingsOutput"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptVersionResponseResources/members/bindings/target",
+      "path": "/shapes/com.cloudflare.workers#GetLegacyScriptVersionResponseResources/members/bindings/target",
       "value": "com.cloudflare.workers#WorkersBindingsOutput"
     }
   ]

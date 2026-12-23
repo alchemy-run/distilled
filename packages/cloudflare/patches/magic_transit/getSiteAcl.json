@@ -2,16 +2,6 @@
   "description": "Align magic_transit#SitesAclsGet with distilled cloudflare/magic-transit getSiteAcl",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#GetSiteAcl/input/target",
-      "value": "com.cloudflare.magic_transit#GetSiteAclRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#GetSiteAcl/output/target",
-      "value": "com.cloudflare.magic_transit#GetSiteAclResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#GetSiteAcl/errors",
       "value": [

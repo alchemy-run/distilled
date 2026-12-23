@@ -2,27 +2,6 @@
   "description": "Align workflows#InstancesList with distilled cloudflare/workflows listInstances",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#ListInstances/input/target",
-      "value": "com.cloudflare.workflows#ListInstancesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#ListInstances/output/target",
-      "value": "com.cloudflare.workflows#ListInstancesResponse"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.workflows#ListInstances/traits/smithy.api#paginated",
-      "value": {
-        "mode": "page",
-        "inputToken": "page",
-        "outputToken": "resultInfo.page",
-        "items": "result",
-        "pageSize": "perPage"
-      }
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#ListInstances/errors",
       "value": [

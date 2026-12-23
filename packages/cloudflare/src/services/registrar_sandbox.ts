@@ -32,14 +32,14 @@ const TELEMETRY = {
 } as const;
 
 /** List of fully qualified domain names (FQDNs) to check for availability. Each domain must include the extension. - Minimum: 1 domain. - Maximum: 20 domains per request. - The response returns domains on unsupported extensions with `registrable: false` and a `reason` field. - The response may omit malformed domain names (e.g., names missing an extension). */
-export type CheckRequestDomainsList = Array<string>;
-export interface CheckRequest {
+export type CheckRegistrationRequestDomains = Array<string>;
+export interface CheckRegistrationRequest {
   /** Cloudflare account ID. Required for all Registrar API operations. */
   accountId: string;
   /** List of fully qualified domain names (FQDNs) to check for availability. Each domain must include the extension. - Minimum: 1 domain. - Maximum: 20 domains per request. - The response returns domains on unsupported extensions with `registrable: false` and a `reason` field. - The response may omit malformed domain names (e.g., names missing an extension). */
-  domains: CheckRequestDomainsList;
+  domains: CheckRegistrationRequestDomains;
 }
-export interface RegistrarSandboxPricingRegistration {
+export interface PricingRegistration {
   /** ISO-4217 currency code for the prices (e.g., "USD", "EUR", "GBP"). */
   currency: string;
   /** Per-year renewal cost for this domain. Applied to each year beyond the first year of a multi-year registration, and to each annual auto-renewal thereafter. May differ from `registration_cost`, especially for premium domains where initial registration often costs more than renewals. */
@@ -48,38 +48,39 @@ export interface RegistrarSandboxPricingRegistration {
   registrationCost: string;
 }
 /** Appears only when `registrable` is `false` and explains the result. - `extension_not_supported_via_api`: Cloudflare Registrar supports this extension in the dashboard but currently excludes it from programmatic registration through this API. The user can register via `https://dash.cloudflare.com/{account_id}/domains/registrations`. - `extension_not_supported`: Cloudflare Registrar excludes this extension entirely. - `extension_disallows_registration`: The extension's registry temporarily or permanently freezes new registrations. Registrars currently cannot register domains on this extension. - `domain_premium`: The domain carries premium pricing. This API currently supports standard registrations only. - `domain_unavailable`: An existing registration, reservation, or other registry restriction makes the domain unavailable on a supported extension. */
-export type RegistrarSandboxDomainCheckResultReason =
+export type DomainCheckResultReason =
   | "extension_not_supported_via_api"
   | "extension_not_supported"
   | "extension_disallows_registration"
   | "domain_premium"
   | "domain_unavailable";
 /** The pricing tier for this domain. A `registrable` value of `true` always includes this field, which defaults to `standard` for most domains. A `registrable` value of `false` may omit it. - `standard`: Standard registry pricing. - `premium`: Premium domain with higher pricing from the registry. */
-export type RegistrarSandboxDomainCheckResultTier = "standard" | "premium";
+export type DomainCheckResultTier = "standard" | "premium";
 /** Describes a single authoritative domain availability result from the Check endpoint. Check results reflect current registry status; use them immediately before registration. */
-export interface RegistrarSandboxDomainCheckResult {
+export interface DomainCheckResult {
   /** The fully qualified domain name (FQDN) in punycode format for internationalized domain names (IDNs). */
   name: string;
-  pricing?: RegistrarSandboxPricingRegistration | null | undefined;
+  /** Provides annual pricing information for a given domain. The API returns all per-year prices as strings to preserve decimal precision. `renewal_cost` and `registration_cost` or `transfer_cost` are frequently the same value, but may differ due to premium rates for certain domains. For a multi-year operations, the operation's cost applies to the first year and `renewal_cost` applies to each subsequent year. The values reflect the current registry rate, which can change over time. */
+  pricing?: PricingRegistration | null | undefined;
   /** Appears only when `registrable` is `false` and explains the result. - `extension_not_supported_via_api`: Cloudflare Registrar supports this extension in the dashboard but currently excludes it from programmatic registration through this API. The user can register via `https://dash.cloudflare.com/{account_id}/domains/registrations`. - `extension_not_supported`: Cloudflare Registrar excludes this extension entirely. - `extension_disallows_registration`: The extension's registry temporarily or permanently freezes new registrations. Registrars currently cannot register domains on this extension. - `domain_premium`: The domain carries premium pricing. This API currently supports standard registrations only. - `domain_unavailable`: An existing registration, reservation, or other registry restriction makes the domain unavailable on a supported extension. */
-  reason?: RegistrarSandboxDomainCheckResultReason | null | undefined;
+  reason?: DomainCheckResultReason | null | undefined;
   /** Indicates programmatic registration eligibility according to a real-time registry check. - `true`: The domain is available for registration. The response includes the `pricing` object. - `false`: A restriction prevents registration. See the `reason` field for details. Some results, such as premium domains, may still include `tier`. */
   registrable: boolean;
   /** The pricing tier for this domain. A `registrable` value of `true` always includes this field, which defaults to `standard` for most domains. A `registrable` value of `false` may omit it. - `standard`: Standard registry pricing. - `premium`: Premium domain with higher pricing from the registry. */
-  tier?: RegistrarSandboxDomainCheckResultTier | null | undefined;
+  tier?: DomainCheckResultTier | null | undefined;
 }
 /** Array of domain availability results. Results for unsupported extensions contain `registrable: false` and a `reason` field. The response may omit malformed domain names. */
-export type CheckResponseDomainsList = Array<RegistrarSandboxDomainCheckResult>;
-export interface CheckResponse {
+export type CheckRegistrationResponseDomains = Array<DomainCheckResult>;
+export interface CheckRegistrationResponse {
   /** Array of domain availability results. Results for unsupported extensions contain `registrable: false` and a `reason` field. The response may omit malformed domain names. */
-  domains: CheckResponseDomainsList;
+  domains: CheckRegistrationResponseDomains;
 }
 /** Provides user acknowledgements for a specific extension or premium registration flow. The extension registration schema from the extension discovery endpoint identifies the required keys. */
-export type CreateRegistrationRequestAcknowledgementsMap = { [key: string]: unknown | undefined };
+export type CreateRegistrationRequestAcknowledgements = { [key: string]: unknown | undefined };
 /** Provides registry-specific contact extension values for the registrant. `GET /accounts/{account_id}/registrar/extensions/{extension}` identifies the required keys and allowed values for each extension in the `registration_schema.properties.contact_extensions` object. Examples include `.us` nexus fields, `.uk` registrant type fields, and `.ca` legal type fields. Omit this object when the extension's registration schema excludes `contact_extensions`. */
-export type CreateRegistrationRequestContactExtensionsMap = { [key: string]: unknown | undefined };
+export type CreateRegistrationRequestContactExtensions = { [key: string]: unknown | undefined };
 /** Physical mailing address for the registrant contact. */
-export interface RegistrarSandboxRegistrationContactAddress {
+export interface RegistrationContactAddress {
   /** City or locality name. */
   city: string;
   /** Two-letter country code per ISO 3166-1 alpha-2 (e.g., `US`, `GB`, `CA`, `DE`). */
@@ -92,33 +93,35 @@ export interface RegistrarSandboxRegistrationContactAddress {
   street: string;
 }
 /** Postal/mailing information for the contact. The `name` field is the complete contact name in one string. Some registries require a complete personal name, including a family or last name where applicable, but this API does not accept separate first-name and last-name fields for registration contacts. */
-export interface RegistrarSandboxRegistrationContactPostalInfo {
-  address: RegistrarSandboxRegistrationContactAddress;
+export interface RegistrationContactPostalInfo {
+  /** Physical mailing address for the registrant contact. */
+  address: RegistrationContactAddress;
   /** Full legal name of the contact, including all required name components for an individual or authorized representative. Some registries require a complete personal name that includes a family or last name where applicable. Provide the complete name in this single field, for example `Ada Lovelace`; do not send separate first-name or last-name fields. */
   name: string;
   /** Organization or company name. Optional for individual registrants. */
   organization?: string | undefined;
 }
 /** Contact data for the domain registration. This information is submitted to the domain registry and, depending on extension and privacy settings, may appear in public WHOIS records. */
-export interface RegistrarSandboxRegistrationContact {
+export interface RegistrationContact {
   /** Email address for the registrant. Used for domain-related communications from the registry, including ownership verification and renewal notices. */
   email: string;
   /** Fax number in E.164 format (e.g., `+1.5555555555`). Optional. Most registrations do not require a fax number. */
   fax?: string | undefined;
   /** Phone number in E.164 format: `+{country_code}.{number}` without spaces or dashes. Examples: `+1.5555555555` (US), `+44.2071234567` (UK), `+81.312345678` (Japan). */
   phone: string;
-  postalInfo: RegistrarSandboxRegistrationContactPostalInfo;
+  /** Postal/mailing information for the contact. The `name` field is the complete contact name in one string. Some registries require a complete personal name, including a family or last name where applicable, but this API does not accept separate first-name and last-name fields for registration contacts. */
+  postalInfo: RegistrationContactPostalInfo;
 }
 /** Provides contact data for the registration request. The per-extension schema from `GET /accounts/{account_id}/registrar/extensions/{extension}` defines the accepted contact roles. Every currently supported extension requires only `contacts.registrant` from API callers. Callers may provide additional roles such as `technical`, `administrator`, and `billing` when the extension schema includes them. When a registry requires an omitted role, Cloudflare may derive that contact from `contacts.registrant`. When the request omits either the entire `contacts` object or `contacts.registrant`, the system uses the account's default address book entry as the registrant contact. The account owner must configure this default at `https://dash.cloudflare.com/{account_id}/domains/registrations`, where they can create or update the address book entry and accept the required agreement. Dashboard settings currently provide the only way to manage address book entries. Without either a default address book entry or a registrant contact, the registration request fails validation. */
-export interface RegistrarSandboxRegistrationContacts {
+export interface RegistrationContacts {
   /** Optional administrator contact. Accepted only when the extension schema includes this role. When the registry requires an omitted contact, Cloudflare may derive it from `contacts.registrant`. */
-  administrator?: RegistrarSandboxRegistrationContact | undefined;
+  administrator?: RegistrationContact | undefined;
   /** Optional billing contact. Accepted only when the extension schema includes this role. When the registry requires an omitted contact, Cloudflare may derive it from `contacts.registrant`. */
-  billing?: RegistrarSandboxRegistrationContact | undefined;
+  billing?: RegistrationContact | undefined;
   /** Optional registrant contact. If omitted, the account's default address book entry is used instead. */
-  registrant?: RegistrarSandboxRegistrationContact | undefined;
+  registrant?: RegistrationContact | undefined;
   /** Optional technical contact. Accepted only when the extension schema includes this role. When the registry requires an omitted contact, Cloudflare may derive it from `contacts.registrant`. */
-  technical?: RegistrarSandboxRegistrationContact | undefined;
+  technical?: RegistrationContact | undefined;
 }
 /** Sets the WHOIS privacy mode for the registration. Defaults to `redaction`. - `off`: Disables WHOIS privacy. - `redaction`: Requests WHOIS redaction where the extension supports it. Some extensions exclude privacy and redaction. */
 export type CreateRegistrationRequestPrivacyMode = "off" | "redaction";
@@ -128,12 +131,14 @@ export interface CreateRegistrationRequest {
   /** Set to `respond-async` to receive an immediate `202 Accepted` without waiting for the operation to complete (RFC 7240). The header may be combined with other preferences using standard comma-separated syntax. */
   prefer?: string | undefined;
   /** Provides user acknowledgements for a specific extension or premium registration flow. The extension registration schema from the extension discovery endpoint identifies the required keys. */
-  acknowledgements?: CreateRegistrationRequestAcknowledgementsMap | undefined;
+  acknowledgements?: CreateRegistrationRequestAcknowledgements | undefined;
   /** Enable or disable automatic renewal. Defaults to `false` if omitted. Setting this field to `true` is an explicit opt-in authorizing Cloudflare to charge the account's default payment method up to 30 days before domain expiry to renew the domain automatically. Renewal pricing may change over time based on registry pricing. */
   autoRenew?: boolean | undefined;
   /** Provides registry-specific contact extension values for the registrant. `GET /accounts/{account_id}/registrar/extensions/{extension}` identifies the required keys and allowed values for each extension in the `registration_schema.properties.contact_extensions` object. Examples include `.us` nexus fields, `.uk` registrant type fields, and `.ca` legal type fields. Omit this object when the extension's registration schema excludes `contact_extensions`. */
-  contactExtensions?: CreateRegistrationRequestContactExtensionsMap | undefined;
-  contacts?: RegistrarSandboxRegistrationContacts | undefined;
+  contactExtensions?: CreateRegistrationRequestContactExtensions | undefined;
+  /** Provides contact data for the registration request. The per-extension schema from `GET /accounts/{account_id}/registrar/extensions/{extension}` defines the accepted contact roles. Every currently supported extension requires only `contacts.registrant` from API callers. Callers may provide additional roles such as `technical`, `administrator`, and `billing` when the extension schema includes them. When a registry requires an omitted role, Cloudflare may derive that contact from `contacts.registrant`. When the request omits either the entire `contacts` object or `contacts.registrant`, the system uses the account's default address book entry as the registrant contact. The account owner must configure this default at `https://dash.cloudflare.com/{account_id}/domains/registrations`, where they can create or update the address book entry and accept the required agreement. Dashboard settings currently provide the only way to manage address book entries. Without either a default address book entry or a registrant contact, the registration request fails validation. */
+  contacts?: RegistrationContacts | undefined;
+  /** Provides a fully qualified domain name (FQDN), including the extension (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests. */
   domainName: string;
   /** Sets the WHOIS privacy mode for the registration. Defaults to `redaction`. - `off`: Disables WHOIS privacy. - `redaction`: Requests WHOIS redaction where the extension supports it. Some extensions exclude privacy and redaction. */
   privacyMode?: CreateRegistrationRequestPrivacyMode | (string & {}) | undefined;
@@ -141,15 +146,15 @@ export interface CreateRegistrationRequest {
   years?: number | undefined;
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-export type CreateRegistrationResponseContextMap = { [key: string]: unknown | undefined };
+export type CreateRegistrationResponseContext = { [key: string]: unknown | undefined };
 /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
-export interface RegistrarSandboxWorkflowError {
+export interface WorkflowError {
   /** Machine-readable error code identifying the failure reason. */
   code: string;
   /** Human-readable explanation of the failure. May include registry-specific details. */
   message: string;
 }
-export interface RegistrarSandboxWorkflowLinks {
+export interface WorkflowLinks {
   /** URL to the domain resource. */
   resource?: string | null | undefined;
   /** URL to this status resource. */
@@ -167,45 +172,13 @@ export interface CreateRegistrationResponse {
   /** Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`. */
   completed: boolean;
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-  context?: CreateRegistrationResponseContextMap | null | undefined;
+  context?: CreateRegistrationResponseContext | null | undefined;
   createdAt: string;
-  error?: RegistrarSandboxWorkflowError | null | undefined;
-  links: RegistrarSandboxWorkflowLinks;
+  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  error?: WorkflowError | null | undefined;
+  links: WorkflowLinks;
   /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: CreateRegistrationResponseState;
-  updatedAt: string;
-}
-export type EditRegistrationRequestPrefer = "respond-async";
-export interface EditRegistrationRequest {
-  /** Cloudflare account ID. */
-  accountId: string;
-  /** Domain name to update. */
-  domainName: string;
-  /** Set to `respond-async` to receive an immediate `202 Accepted` without waiting for the operation to complete (RFC 7240). */
-  prefer?: EditRegistrationRequestPrefer | (string & {}) | undefined;
-  /** Enable or disable automatic renewal. Setting this field to `true` authorizes Cloudflare to charge the account's default payment method up to 30 days before domain expiry to renew the domain automatically. Renewal pricing may change over time based on registry pricing. */
-  autoRenew?: boolean | undefined;
-}
-/** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-export type EditRegistrationResponseContextMap = { [key: string]: unknown | undefined };
-/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
-export type EditRegistrationResponseState =
-  | "pending"
-  | "in_progress"
-  | "action_required"
-  | "blocked"
-  | "succeeded"
-  | "failed";
-export interface EditRegistrationResponse {
-  /** Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`. */
-  completed: boolean;
-  /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-  context?: EditRegistrationResponseContextMap | null | undefined;
-  createdAt: string;
-  error?: RegistrarSandboxWorkflowError | null | undefined;
-  links: RegistrarSandboxWorkflowLinks;
-  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
-  state: EditRegistrationResponseState;
   updatedAt: string;
 }
 export interface GetExtensionRequest {
@@ -251,6 +224,7 @@ export interface GetRegistrationResponse {
   autoRenew: boolean;
   /** When the domain was registered. Present when the registration resource exists. */
   createdAt: string;
+  /** Provides a fully qualified domain name (FQDN), including the extension (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests. */
   domainName: string;
   /** When the domain registration expires. Ready registrations include this value; only `registration_pending` and `transfer_pending` may return null. */
   expiresAt: string | null;
@@ -268,7 +242,7 @@ export interface GetRegistrationStatusRequest {
   domainName: string;
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-export type GetRegistrationStatusResponseContextMap = { [key: string]: unknown | undefined };
+export type GetRegistrationStatusResponseContext = { [key: string]: unknown | undefined };
 /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
 export type GetRegistrationStatusResponseState =
   | "pending"
@@ -281,12 +255,42 @@ export interface GetRegistrationStatusResponse {
   /** Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`. */
   completed: boolean;
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-  context?: GetRegistrationStatusResponseContextMap | null | undefined;
+  context?: GetRegistrationStatusResponseContext | null | undefined;
   createdAt: string;
-  error?: RegistrarSandboxWorkflowError | null | undefined;
-  links: RegistrarSandboxWorkflowLinks;
+  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  error?: WorkflowError | null | undefined;
+  links: WorkflowLinks;
   /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
   state: GetRegistrationStatusResponseState;
+  updatedAt: string;
+}
+export interface GetRegistrationUpdateStatusRequest {
+  /** Cloudflare account ID. */
+  accountId: string;
+  /** Provides a fully qualified domain name (FQDN), including the extension (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests. */
+  domainName: string;
+}
+/** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
+export type GetRegistrationUpdateStatusResponseContext = { [key: string]: unknown | undefined };
+/** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+export type GetRegistrationUpdateStatusResponseState =
+  | "pending"
+  | "in_progress"
+  | "action_required"
+  | "blocked"
+  | "succeeded"
+  | "failed";
+export interface GetRegistrationUpdateStatusResponse {
+  /** Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`. */
+  completed: boolean;
+  /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
+  context?: GetRegistrationUpdateStatusResponseContext | null | undefined;
+  createdAt: string;
+  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  error?: WorkflowError | null | undefined;
+  links: WorkflowLinks;
+  /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
+  state: GetRegistrationUpdateStatusResponseState;
   updatedAt: string;
 }
 export type ListExtensionsRequestDirection = "asc" | "desc";
@@ -306,9 +310,9 @@ export interface ListExtensionsRequest {
   sortBy?: ListExtensionsRequestSortBy | (string & {}) | undefined;
 }
 /** Extension metadata. */
-export type RegistrarSandboxExtensionItemMetadata = GetExtensionResponseMetadata;
+export type ExtensionItemMetadata = GetExtensionResponseMetadata;
 /** Extension entry with metadata and JSON Schema documents for registration and transfer operations. */
-export interface RegistrarSandboxExtensionItem {
+export interface ExtensionItem {
   /** Extension metadata. */
   metadata: GetExtensionResponseMetadata;
   /** JSON Schema describing the expected input structure for registration operations on this extension. */
@@ -316,9 +320,9 @@ export interface RegistrarSandboxExtensionItem {
   /** JSON Schema describing the expected input structure for transfer operations on this extension. */
   transferSchema: unknown;
 }
-export type ListExtensionsResponseBodyList = Array<RegistrarSandboxExtensionItem>;
+export type ListExtensionsResponseResult = Array<ExtensionItem>;
 export interface ListExtensionsResponse {
-  result: ListExtensionsResponseBodyList;
+  result: ListExtensionsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -353,6 +357,7 @@ export interface RegistrarSandboxRegistration {
   autoRenew: boolean;
   /** When the domain was registered. Present when the registration resource exists. */
   createdAt: string;
+  /** Provides a fully qualified domain name (FQDN), including the extension (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests. */
   domainName: string;
   /** When the domain registration expires. Ready registrations include this value; only `registration_pending` and `transfer_pending` may return null. */
   expiresAt: string | null;
@@ -363,94 +368,101 @@ export interface RegistrarSandboxRegistration {
   /** Current registration status. - `active`: The domain operates with an active registration. - `registration_pending`: Registration remains in progress. - `transfer_pending`: Domain transfer is in progress. - `expired`: The domain registration expired. - `suspended`: The registry suspended the domain. - `redemption_period`: The domain entered the redemption grace period. - `pending_delete`: The registry scheduled the domain for deletion. */
   status: RegistrarSandboxRegistrationStatus;
 }
-export type ListRegistrationsResponseBodyList = Array<RegistrarSandboxRegistration>;
+export type ListRegistrationsResponseResult = Array<RegistrarSandboxRegistration>;
 export interface ListRegistrationsResponse {
-  result: ListRegistrationsResponseBodyList;
+  result: ListRegistrationsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SearchRequestExtensionsList = Array<string>;
-export interface SearchRequest {
+export type SearchRegistrationRequestExtensions = Array<string>;
+export interface SearchRegistrationRequest {
   /** Cloudflare account ID. Required for all Registrar API operations. */
   accountId: string;
   /** The search term to find domain suggestions. Accepts keywords, phrases, or full domain names. - Phrases: "coffee shop" returns coffeeshop.com, mycoffeeshop.net, etc. - Domain names: "example.com" returns example.com and variations across extensions */
   q: string;
   /** Limits results to specific domain extensions from the supported set. If not specified, returns results across all supported extensions. Extensions not in the supported set are silently ignored. */
-  extensions?: SearchRequestExtensionsList | undefined;
+  extensions?: SearchRegistrationRequestExtensions | undefined;
   /** Maximum number of domain suggestions to return. Defaults to 20 if not specified. */
   limit?: number | undefined;
 }
 /** Appears only when `registrable` is `false` and explains the advisory search result. Use POST /domain-check for authoritative status. - `extension_not_supported_via_api`: Cloudflare Registrar supports this extension in the dashboard but currently excludes it from programmatic registration through this API. - `extension_not_supported`: Cloudflare Registrar excludes this extension entirely. - `extension_disallows_registration`: The extension's registry temporarily or permanently freezes new registrations. - `domain_premium`: The domain carries premium pricing. This API currently supports standard registrations only. - `domain_unavailable`: The domain appears unavailable. */
-export type RegistrarSandboxDomainSearchResultReason =
+export type DomainSearchResultReason =
   | "extension_not_supported_via_api"
   | "extension_not_supported"
   | "extension_disallows_registration"
   | "domain_premium"
   | "domain_unavailable";
 /** The pricing tier for this domain. A `registrable` value of `true` always includes this field, which defaults to `standard` for most domains. A `registrable` value of `false` may omit it. - `standard`: Standard registry pricing. - `premium`: Premium domain with higher pricing from the registry. */
-export type RegistrarSandboxDomainSearchResultTier = "standard" | "premium";
+export type DomainSearchResultTier = "standard" | "premium";
 /** Describes a single domain suggestion from the Search endpoint. Search results use non-authoritative data that may come from a cache. Use POST /domain-check to confirm real-time availability and pricing before registration. */
-export interface RegistrarSandboxDomainSearchResult {
+export interface DomainSearchResult {
   /** The fully qualified domain name (FQDN) in punycode format for internationalized domain names (IDNs). */
   name: string;
-  pricing?: RegistrarSandboxPricingRegistration | null | undefined;
+  /** Provides annual pricing information for a given domain. The API returns all per-year prices as strings to preserve decimal precision. `renewal_cost` and `registration_cost` or `transfer_cost` are frequently the same value, but may differ due to premium rates for certain domains. For a multi-year operations, the operation's cost applies to the first year and `renewal_cost` applies to each subsequent year. The values reflect the current registry rate, which can change over time. */
+  pricing?: PricingRegistration | null | undefined;
   /** Appears only when `registrable` is `false` and explains the advisory search result. Use POST /domain-check for authoritative status. - `extension_not_supported_via_api`: Cloudflare Registrar supports this extension in the dashboard but currently excludes it from programmatic registration through this API. - `extension_not_supported`: Cloudflare Registrar excludes this extension entirely. - `extension_disallows_registration`: The extension's registry temporarily or permanently freezes new registrations. - `domain_premium`: The domain carries premium pricing. This API currently supports standard registrations only. - `domain_unavailable`: The domain appears unavailable. */
-  reason?: RegistrarSandboxDomainSearchResultReason | null | undefined;
+  reason?: DomainSearchResultReason | null | undefined;
   /** Indicates domain availability according to potentially stale, non-authoritative search data. - `true`: The domain appears available. Use POST /domain-check to confirm before registration. - `false`: Search results mark the domain ineligible for registration through this API. See `reason` for details. */
   registrable: boolean;
   /** The pricing tier for this domain. A `registrable` value of `true` always includes this field, which defaults to `standard` for most domains. A `registrable` value of `false` may omit it. - `standard`: Standard registry pricing. - `premium`: Premium domain with higher pricing from the registry. */
-  tier?: RegistrarSandboxDomainSearchResultTier | null | undefined;
+  tier?: DomainSearchResultTier | null | undefined;
 }
 /** Lists domain suggestions in relevance order. An empty array indicates that the search criteria matched zero domains. */
-export type SearchResponseDomainsList = Array<RegistrarSandboxDomainSearchResult>;
-export interface SearchResponse {
+export type SearchRegistrationResponseDomains = Array<DomainSearchResult>;
+export interface SearchRegistrationResponse {
   /** Lists domain suggestions in relevance order. An empty array indicates that the search criteria matched zero domains. */
-  domains: SearchResponseDomainsList;
+  domains: SearchRegistrationResponseDomains;
 }
-export interface UpdateStatusGetRequest {
+export type UpdateRegistrationRequestPrefer = "respond-async";
+export interface UpdateRegistrationRequest {
   /** Cloudflare account ID. */
   accountId: string;
-  /** Provides a fully qualified domain name (FQDN), including the extension (e.g., `example.com`, `mybrand.app`). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests. */
+  /** Domain name to update. */
   domainName: string;
+  /** Set to `respond-async` to receive an immediate `202 Accepted` without waiting for the operation to complete (RFC 7240). */
+  prefer?: UpdateRegistrationRequestPrefer | (string & {}) | undefined;
+  /** Enable or disable automatic renewal. Setting this field to `true` authorizes Cloudflare to charge the account's default payment method up to 30 days before domain expiry to renew the domain automatically. Renewal pricing may change over time based on registry pricing. */
+  autoRenew?: boolean | undefined;
 }
 /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-export type UpdateStatusGetResponseContextMap = { [key: string]: unknown | undefined };
+export type UpdateRegistrationResponseContext = { [key: string]: unknown | undefined };
 /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
-export type UpdateStatusGetResponseState =
+export type UpdateRegistrationResponseState =
   | "pending"
   | "in_progress"
   | "action_required"
   | "blocked"
   | "succeeded"
   | "failed";
-export interface UpdateStatusGetResponse {
+export interface UpdateRegistrationResponse {
   /** Indicates whether the workflow reached a terminal state. A `succeeded` or `failed` state returns `true`; `pending`, `in_progress`, `action_required`, and `blocked` return `false`. */
   completed: boolean;
   /** Provides workflow-specific data. For domain-centric workflows, `context.domain_name` identifies the workflow subject. */
-  context?: UpdateStatusGetResponseContextMap | null | undefined;
+  context?: UpdateRegistrationResponseContext | null | undefined;
   createdAt: string;
-  error?: RegistrarSandboxWorkflowError | null | undefined;
-  links: RegistrarSandboxWorkflowLinks;
+  /** Provides error details when a workflow reaches the `failed` state. The workflow type (registration, update, etc.) and underlying registry response determine the specific codes and messages. Workflow error codes differ from immediate HTTP error `errors[].code` values in non-2xx responses. Surface `error.message` to the user for context. */
+  error?: WorkflowError | null | undefined;
+  links: WorkflowLinks;
   /** Describes the workflow lifecycle state. - `pending`: The workflow awaits processing. - `in_progress`: Processing started. Continue polling `links.self`. An internal deadline limits the duration of this state. - `action_required`: The workflow pauses for user action. See `context.action` for details. Stop automated polling until the user completes the required action. - `blocked`: A third party, such as the domain extension's registry or a losing registrar, prevents progress. Continue polling because the block may resolve when the third party responds. - `succeeded`: Terminal state. The operation completed successfully. `completed` equals `true`. For registrations, `context.registration` contains the resulting registration resource. - `failed`: Terminal state. The operation failed. `completed` equals `true`. See `error.code` and `error.message` for the reason. Require user review before retrying. */
-  state: UpdateStatusGetResponseState;
+  state: UpdateRegistrationResponseState;
   updatedAt: string;
 }
-export type CheckError = CloudflareOpError;
+export type CheckRegistrationError = CloudflareOpError;
 /** Check domain availability Performs real-time, authoritative availability checks directly against domain registries. Use this endpoint to verify a domain is available before attempting registration via `POST /registrations`. **Important:** Unlike the Search endpoint, these results are authoritative and reflect current registry status. Always check availability immediately before registration as domain status can change rapidly. **Note:** This endpoint uses POST to accept a list of domains in the request body. It is a read-only operation -- it does not create, modify, or reserve any domains. ### Extension support Only domains on extensions supported for programmatic registration by this API can be registered. If you check a domain on an unsupported extension, the response will include `registrable: false` with a `reason` field explaining why: - `extension_not_supported_via_api` -- Cloudflare Registrar supports this extension in the dashboard, but it is not yet available for programmatic registration via this API. Register via `https://dash.cloudflare.com/{account_id}/domains/registrations` instead. - `extension_not_supported` -- This extension is not supported by Cloudflare Registrar. - `extension_disallows_registration` -- The extension's registry has temporarily or permanently frozen new registrations. No registrar can register domains on this extension at this time. - `domain_premium` -- The domain is premium priced. Premium registration is not currently supported by this API. - `domain_unavailable` -- The domain is already registered, reserved, or otherwise not available for registration on a supported extension. The `reason` field is only present when `registrable` is `false`. ### Behavior - Maximum 20 domains per request - Pricing is only returned for domains where `registrable: true` - Results are not cached; each request queries the registry ### Workflow 1. Call this endpoint with domains the user wants to register. 2. For each domain where `registrable: true`, present pricing to the user. 3. If `tier: premium`, note that premium registration is not currently supported by this API and do not proceed to `POST /registrations`. 4. Proceed to `POST /registrations` only for supported non-premium domains. */
-export const check: API.OperationMethod<
-  CheckRequest,
-  CheckResponse,
-  CheckError,
+export const checkRegistration: API.OperationMethod<
+  CheckRegistrationRequest,
+  CheckRegistrationResponse,
+  CheckRegistrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CheckRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<CheckResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CheckRegistrationRequest>,
+  output: __S(12, __c1, 4) as any as S.Schema<CheckRegistrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Check",
+  span: "CheckRegistration",
 }));
 
 export type CreateRegistrationError = CloudflareOpError;
@@ -471,24 +483,6 @@ export const createRegistration: API.OperationMethod<
   span: "CreateRegistration",
 }));
 
-export type EditRegistrationError = CloudflareOpError;
-/** Update Registration Updates an existing domain registration. By default, the server holds the connection for a bounded, server-defined amount of time while the update completes. Most updates finish within this window and return `200 OK` with a completed workflow status. If the update is still processing after this synchronous wait window, the server returns `202 Accepted`. Poll the URL in `links.self` to track progress. To skip the wait and receive an immediate `202`, send `Prefer: respond-async`. This endpoint currently supports updating `auto_renew` only. */
-export const editRegistration: API.OperationMethod<
-  EditRegistrationRequest,
-  EditRegistrationResponse,
-  EditRegistrationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<EditRegistrationRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<EditRegistrationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "EditRegistration",
-}));
-
 export type GetExtensionError = CloudflareOpError;
 /** Get extension Returns metadata and JSON Schema documents describing the expected input structure for registration and transfer operations on a specific extension (TLD). Supports HTTP conditional GET via `ETag`. Include the `ETag` value from a previous response in an `If-None-Match` header to receive a `304 Not Modified` when the data has not changed. */
 export const getExtension: API.OperationMethod<
@@ -497,8 +491,8 @@ export const getExtension: API.OperationMethod<
   GetExtensionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetExtensionRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<GetExtensionResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetExtensionRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<GetExtensionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -515,8 +509,8 @@ export const getRegistration: API.OperationMethod<
   GetRegistrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetRegistrationRequest>,
-  output: __S(64, __c8, 0) as any as S.Schema<GetRegistrationResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetRegistrationRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<GetRegistrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -533,7 +527,7 @@ export const getRegistrationStatus: API.OperationMethod<
   GetRegistrationStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetRegistrationStatusRequest>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetRegistrationStatusRequest>,
   output: __S(27, __c3, 3) as any as S.Schema<GetRegistrationStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -543,6 +537,24 @@ export const getRegistrationStatus: API.OperationMethod<
   span: "GetRegistrationStatus",
 }));
 
+export type GetRegistrationUpdateStatusError = CloudflareOpError;
+/** Get Update Status Returns the current status of a domain update workflow. Use this endpoint to poll for completion when the PATCH response returned `202 Accepted`. The URL is provided in the `links.self` field of the workflow status response. Poll this endpoint until the workflow reaches a terminal state or a state that requires user attention. Use increasing backoff between polls. When the workflow remains blocked on a third party, use a longer polling interval and do not poll indefinitely. */
+export const getRegistrationUpdateStatus: API.OperationMethod<
+  GetRegistrationUpdateStatusRequest,
+  GetRegistrationUpdateStatusResponse,
+  GetRegistrationUpdateStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetRegistrationUpdateStatusRequest>,
+  output: __S(27, __c3, 3) as any as S.Schema<GetRegistrationUpdateStatusResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRegistrationUpdateStatus",
+}));
+
 export type ListExtensionsError = CloudflareOpError;
 /** List extensions Returns metadata and JSON Schema documents describing the expected input structure for registration and transfer operations on each supported extension (TLD). This endpoint uses cursor-based pagination. Results are ordered by extension name by default. To fetch the next page, pass the `cursor` value from the `result_info` object in the response as the `cursor` query parameter in your next request. An empty `cursor` string indicates there are no more pages. Supports HTTP conditional GET via `ETag`. Include the `ETag` value from a previous response in an `If-None-Match` header to receive a `304 Not Modified` when the data has not changed. */
 export const listExtensions: API.PaginatedOperationMethod<
@@ -550,7 +562,7 @@ export const listExtensions: API.PaginatedOperationMethod<
   ListExtensionsResponse,
   ListExtensionsError,
   CloudflareOpContext,
-  RegistrarSandboxExtensionItem
+  ExtensionItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(80, __c10, 0) as any as S.Schema<ListExtensionsRequest>,
@@ -601,40 +613,40 @@ export const listRegistrations: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type SearchError = CloudflareOpError;
+export type SearchRegistrationError = CloudflareOpError;
 /** Search for available domains Searches for domain name suggestions based on a keyword, phrase, or partial domain name. Returns a list of potentially available domains with pricing information. **Important:** Results are non-authoritative and based on cached data. Always use the `/domain-check` endpoint to verify real-time availability before attempting registration. Suggestions are scoped to extensions supported for programmatic registration via this API (`POST /registrations`). Domains on unsupported extensions will not appear in results, even if they are available at the registry level. ### Use cases - Brand name discovery (e.g., "acme corp" -> acmecorp.com, acmecorp.dev) - Keyword-based suggestions (e.g., "coffee shop" -> coffeeshop.com, mycoffeeshop.net) - Alternative extension discovery (e.g., "example.com" -> example.com, example.app, example.xyz) ### Workflow 1. Call this endpoint with a keyword or domain name. 2. Present suggestions to the user. 3. Call `/domain-check` with the user's chosen domains to confirm real-time availability and pricing. 4. Proceed to `POST /registrations` only for supported non-premium domains where the Check response returns `registrable: true`. **Note:** Searching with just a domain extension (e.g., "com" or ".app") is not supported. Provide a keyword or domain name. */
-export const search: API.OperationMethod<
-  SearchRequest,
-  SearchResponse,
-  SearchError,
+export const searchRegistration: API.OperationMethod<
+  SearchRegistrationRequest,
+  SearchRegistrationResponse,
+  SearchRegistrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<SearchRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<SearchResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<SearchRegistrationRequest>,
+  output: __S(12, __c1, 4) as any as S.Schema<SearchRegistrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Search",
+  span: "SearchRegistration",
 }));
 
-export type UpdateStatusGetError = CloudflareOpError;
-/** Get Update Status Returns the current status of a domain update workflow. Use this endpoint to poll for completion when the PATCH response returned `202 Accepted`. The URL is provided in the `links.self` field of the workflow status response. Poll this endpoint until the workflow reaches a terminal state or a state that requires user attention. Use increasing backoff between polls. When the workflow remains blocked on a third party, use a longer polling interval and do not poll indefinitely. */
-export const updateStatusGet: API.OperationMethod<
-  UpdateStatusGetRequest,
-  UpdateStatusGetResponse,
-  UpdateStatusGetError,
+export type UpdateRegistrationError = CloudflareOpError;
+/** Update Registration Updates an existing domain registration. By default, the server holds the connection for a bounded, server-defined amount of time while the update completes. Most updates finish within this window and return `200 OK` with a completed workflow status. If the update is still processing after this synchronous wait window, the server returns `202 Accepted`. Poll the URL in `links.self` to track progress. To skip the wait and receive an immediate `202`, send `Prefer: respond-async`. This endpoint currently supports updating `auto_renew` only. */
+export const updateRegistration: API.OperationMethod<
+  UpdateRegistrationRequest,
+  UpdateRegistrationResponse,
+  UpdateRegistrationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateStatusGetRequest>,
-  output: __S(27, __c3, 3) as any as S.Schema<UpdateStatusGetResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<UpdateRegistrationRequest>,
+  output: __S(27, __c3, 3) as any as S.Schema<UpdateRegistrationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateStatusGet",
+  span: "UpdateRegistration",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -652,7 +664,7 @@ function __c0(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CheckRequest" });
+      ).annotate({ identifier: "CheckRegistrationRequest" });
   }
 }
 function __c1(j: number): any {
@@ -666,7 +678,7 @@ function __c1(j: number): any {
           renewalCost: S.String.pipe(T.Body("renewal_cost")),
           registrationCost: S.String.pipe(T.Body("registration_cost")),
         }),
-      ).annotate({ identifier: "RegistrarSandboxPricingRegistration" });
+      ).annotate({ identifier: "PricingRegistration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -676,7 +688,7 @@ function __c1(j: number): any {
           registrable: S.Boolean,
           tier: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "RegistrarSandboxDomainCheckResult" });
+      ).annotate({ identifier: "DomainCheckResult" });
     case 3:
       return S.Array(__S(10, __c1, 2));
     case 4:
@@ -684,7 +696,7 @@ function __c1(j: number): any {
         S.Struct({
           domains: __S(11, __c1, 3),
         }),
-      ).annotate({ identifier: "CheckResponse" });
+      ).annotate({ identifier: "CheckRegistrationResponse" });
   }
 }
 function __c2(j: number): any {
@@ -698,7 +710,7 @@ function __c2(j: number): any {
           state: S.String,
           street: S.String,
         }),
-      ).annotate({ identifier: "RegistrarSandboxRegistrationContactAddress" });
+      ).annotate({ identifier: "RegistrationContactAddress" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -706,7 +718,7 @@ function __c2(j: number): any {
           name: S.String,
           organization: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RegistrarSandboxRegistrationContactPostalInfo" });
+      ).annotate({ identifier: "RegistrationContactPostalInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -715,7 +727,7 @@ function __c2(j: number): any {
           phone: S.String,
           postalInfo: __S(17, __c2, 1).pipe(T.Body("postal_info")),
         }),
-      ).annotate({ identifier: "RegistrarSandboxRegistrationContact" });
+      ).annotate({ identifier: "RegistrationContact" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -724,7 +736,7 @@ function __c2(j: number): any {
           registrant: S.optional(__S(18, __c2, 2)),
           technical: S.optional(__S(18, __c2, 2)),
         }),
-      ).annotate({ identifier: "RegistrarSandboxRegistrationContacts" });
+      ).annotate({ identifier: "RegistrationContacts" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -757,14 +769,14 @@ function __c3(j: number): any {
           code: S.String,
           message: S.String,
         }),
-      ).annotate({ identifier: "RegistrarSandboxWorkflowError" });
+      ).annotate({ identifier: "WorkflowError" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           resource: S.optional(S.NullOr(S.String)),
           self: S.String,
         }),
-      ).annotate({ identifier: "RegistrarSandboxWorkflowLinks" });
+      ).annotate({ identifier: "WorkflowLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -785,25 +797,6 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          domainName: S.String.pipe(T.Label("domain_name")),
-          prefer: S.optional(S.String.pipe(T.Header("Prefer"))),
-          autoRenew: S.optional(S.Boolean.pipe(T.Body("auto_renew"))),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EditRegistrationRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
           extension: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -815,7 +808,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetExtensionRequest" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -827,14 +820,14 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(48, __c6, 0),
+          metadata: __S(40, __c5, 0),
           registrationSchema: S.Unknown.pipe(T.Body("registration_schema")),
           transferSchema: S.Unknown.pipe(T.Body("transfer_schema")),
         }),
       ).annotate({ identifier: "GetExtensionResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -851,7 +844,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetRegistrationRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -867,7 +860,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetRegistrationResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -882,6 +875,23 @@ function __c9(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetRegistrationStatusRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          domainName: S.String.pipe(T.Label("domain_name")),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/update-status",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetRegistrationUpdateStatusRequest" });
   }
 }
 function __c10(j: number): any {
@@ -904,7 +914,7 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListExtensionsRequest" });
     case 1:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(41, __c5, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -933,7 +943,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListRegistrationsRequest" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(56, __c7, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -950,7 +960,7 @@ function __c12(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           q: S.String.pipe(T.Query()),
-          extensions: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          extensions: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -959,7 +969,7 @@ function __c12(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "SearchRequest" });
+      ).annotate({ identifier: "SearchRegistrationRequest" });
   }
 }
 function __c13(j: number): any {
@@ -969,14 +979,16 @@ function __c13(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           domainName: S.String.pipe(T.Label("domain_name")),
+          prefer: S.optional(S.String.pipe(T.Header("Prefer"))),
+          autoRenew: S.optional(S.Boolean.pipe(T.Body("auto_renew"))),
         }).pipe(
           T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/update-status",
+            method: "PATCH",
+            uri: "/accounts/{account_id}/registrar-sandbox/registrations/{domain_name}",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "UpdateStatusGetRequest" });
+      ).annotate({ identifier: "UpdateRegistrationRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

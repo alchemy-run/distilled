@@ -831,7 +831,7 @@ export interface ClaudeTaskRunCreateSchema {
   /** Enable fast mode for models that support it. */
   fast_mode?: boolean | null | undefined;
   /** Optional GitHub user token from PostHog Desktop for user-authored cloud pull requests. Prefer linking GitHub from Settings -> Linked accounts so the server can manage tokens; this field remains supported for callers that still manage their own tokens. */
-  github_user_token?: string | Redacted.Redacted<string> | undefined;
+  github_user_token?: Redacted.Redacted<string> | undefined;
   /** Initial permission mode for Claude runtimes. * `default` - default * `acceptEdits` - acceptEdits * `plan` - plan * `bypassPermissions` - bypassPermissions * `auto` - auto */
   initial_permission_mode?: InitialPermissionModeEnum | (string & {}) | undefined;
 }
@@ -898,7 +898,7 @@ export interface CodexTaskRunCreateSchema {
   /** Enable fast mode for models that support it. */
   fast_mode?: boolean | null | undefined;
   /** Optional GitHub user token from PostHog Desktop for user-authored cloud pull requests. Prefer linking GitHub from Settings -> Linked accounts so the server can manage tokens; this field remains supported for callers that still manage their own tokens. */
-  github_user_token?: string | Redacted.Redacted<string> | undefined;
+  github_user_token?: Redacted.Redacted<string> | undefined;
   /** Initial permission mode for Codex runtimes. * `plan` - plan * `auto` - auto * `read-only` - read-only * `full-access` - full-access */
   initial_permission_mode?:
     | CodexTaskRunCreateSchemaInitialPermissionModeEnum
@@ -929,7 +929,7 @@ export interface TaskRunResumeRequestSchema {
   /** Optional signal report identifier when this run was started from Inbox. */
   signal_report_id?: string | undefined;
   /** Optional GitHub user token from PostHog Desktop for user-authored cloud pull requests. Prefer linking GitHub from Settings -> Linked accounts so the server can manage tokens; this field remains supported for callers that still manage their own tokens. */
-  github_user_token?: string | Redacted.Redacted<string> | undefined;
+  github_user_token?: Redacted.Redacted<string> | undefined;
 }
 export type TaskRunCreateRequestSchema =
   | ClaudeTaskRunCreateSchema
@@ -1341,14 +1341,38 @@ export interface TaskCommentDetail {
   /** Opaque cursor for the next page, or null. */
   next: string | null;
 }
+export type GetTasksModelRequestProduct =
+  | "account_audit"
+  | "autoresearch"
+  | "background_agents"
+  | "conversations"
+  | "onboarding"
+  | "posthog_ai"
+  | "posthog_code"
+  | "review_hog"
+  | "signals"
+  | "signals_chat"
+  | "signals_custom_agent"
+  | "signals_implementation"
+  | "signals_inbox"
+  | "signals_repo_selection"
+  | "signals_research"
+  | "signals_scout"
+  | "signals_scout_suggestions"
+  | "slack_app"
+  | "workflows";
 export interface GetTasksModelRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Also list the models a run may still use that no picker offers, such as older versions of a model family. Each row's `offered` field tells the two apart. Defaults to false. */
+  /** Also list the models a run may still use that no picker offers, such as older versions of a model family and the models an agent calls on its own. Each row's `offered` field tells the two apart. Defaults to false. */
   include_unoffered?: boolean | undefined;
+  /** Gateway product the runs authenticate as, which decides the models listed. Pass the product of the surface that shows the picker, so it offers only models its runs can call. Defaults to 'posthog_code'. * `account_audit` - account_audit * `autoresearch` - autoresearch * `background_agents` - background_agents * `conversations` - conversations * `onboarding` - onboarding * `posthog_ai` - posthog_ai * `posthog_code` - posthog_code * `review_hog` - review_hog * `signals` - signals * `signals_chat` - signals_chat * `signals_custom_agent` - signals_custom_agent * `signals_implementation` - signals_implementation * `signals_inbox` - signals_inbox * `signals_repo_selection` - signals_repo_selection * `signals_research` - signals_research * `signals_scout` - signals_scout * `signals_scout_suggestions` - signals_scout_suggestions * `slack_app` - slack_app * `workflows` - workflows */
+  product?: GetTasksModelRequestProduct | (string & {}) | undefined;
 }
 /** Reasoning efforts this model accepts, in ascending order. Empty for a model with no effort control. */
 export type ModelChoiceSupportedEffortsList = Array<ReasoningEffortEnum>;
+/** Request formats the gateway accepts for this model, such as 'anthropic-messages', 'openai-responses' or 'openai-chat-completions'. */
+export type ModelChoiceApiShapesList = Array<string>;
 /** One model a run may use. Reads a `ModelChoice` straight off the catalogue facade. Both enums are declared with the same choices the run-detail response uses, so clients get the generated adapter/effort types here rather than bare strings. */
 export interface ModelChoice {
   /** Runtime that drives this model, such as 'claude' or 'codex'. * `claude` - claude * `codex` - codex */
@@ -1374,11 +1398,19 @@ export interface ModelChoice {
   output_per_mtok?: number | null | undefined;
   /** Whether the gateway describes this model's reasoning efforts. When false, supported_efforts is empty because the efforts are unknown, and a run may still set one. */
   efforts_known?: boolean | undefined;
+  /** Who serves the model, as the gateway names it, such as 'anthropic', 'openai' or 'posthog'. */
+  owned_by?: string | undefined;
+  /** Model family the versions of one model line share, such as 'claude-opus'. Null for a model the gateway lists under no family. */
+  family?: string | null | undefined;
+  /** Day the model was released, as an ISO 8601 date such as '2026-11-17'. Null when the gateway gives none. */
+  release_date?: string | null | undefined;
+  /** Request formats the gateway accepts for this model, such as 'anthropic-messages', 'openai-responses' or 'openai-chat-completions'. */
+  api_shapes?: ModelChoiceApiShapesList | undefined;
 }
-/** Every model a run may use, newest catalogue from the LLM gateway. Empty when the gateway is unreachable. */
+/** Every model a run of the product may use. The versions of one model family stay together, newest first, and the family with the newest release leads. Empty when the gateway is unreachable. */
 export type ModelCatalogueResponseModelsList = Array<ModelChoice>;
 export interface ModelCatalogueResponse {
-  /** Every model a run may use, newest catalogue from the LLM gateway. Empty when the gateway is unreachable. */
+  /** Every model a run of the product may use. The versions of one model family stay together, newest first, and the family with the newest release leads. Empty when the gateway is unreachable. */
   models: ModelCatalogueResponseModelsList;
   /** Display name of the model every cost_multiplier is measured against, such as 'Claude Sonnet 5'. */
   cost_baseline: string;
@@ -2410,7 +2442,7 @@ export interface TaskRunErrorResponse {
   /** Machine-readable error code */
   code?: string | undefined;
   /** After confirmed warm startup nondelivery, echo this token in X-PostHog-Warm-Retry to retry the same run and message within 60 seconds. */
-  retry_token?: string | Redacted.Redacted<string> | undefined;
+  retry_token?: Redacted.Redacted<string> | undefined;
   /** Why PostHog Desktop access was denied, when applicable. * `startup_plan` - startup_plan * `prepaid_credits` - prepaid_credits */
   reason?: DesktopAccessReasonEnum | undefined;
   /** Request field associated with the error */
@@ -2839,7 +2871,7 @@ export const getTasksComment: API.OperationMethod<
 }));
 
 export type GetTasksModelError = PosthogOpError;
-/** List available models Return the models a task run may use, with the reasoning efforts each one supports. Derived from the live LLM gateway catalogue, so a newly released model appears without a client change. An empty list means the gateway is unreachable -- clients should fall back to their own default rather than treating it as 'no models exist'. Each model is marked with whether the project's plan allows it. */
+/** List available models Return the models a task run of one product may use, grouped by model family with the newest release first, with the reasoning efforts each one supports. Derived from the live LLM gateway catalogue, so a newly released model appears without a client change. An empty list means the gateway is unreachable -- clients should fall back to their own default rather than treating it as 'no models exist'. Each model is marked with whether the project's plan allows it. */
 export const getTasksModel: API.OperationMethod<
   GetTasksModelRequest,
   ModelCatalogueResponse,
@@ -4045,6 +4077,7 @@ function __c27(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           include_unoffered: S.optional(S.Boolean.pipe(T.Query())),
+          product: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/tasks/models/", code: 200 }),
         ),
@@ -4064,6 +4097,10 @@ function __c27(j: number): any {
           input_per_mtok: S.optional(S.NullOr(S.Number)),
           output_per_mtok: S.optional(S.NullOr(S.Number)),
           efforts_known: S.optional(S.Boolean),
+          owned_by: S.optional(S.String),
+          family: S.optional(S.NullOr(S.String)),
+          release_date: S.optional(S.NullOr(S.String)),
+          api_shapes: S.optional(__S(0, __c0, 0)),
         }),
       ).annotate({ identifier: "ModelChoice" });
     case 2:

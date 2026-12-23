@@ -2,16 +2,6 @@
   "description": "Align flagship#AppsFlagsCreate with distilled cloudflare/flagship createAppFlag",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#CreateAppFlag/input/target",
-      "value": "com.cloudflare.flagship#CreateAppFlagRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#CreateAppFlag/output/target",
-      "value": "com.cloudflare.flagship#CreateAppFlagResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.flagship#CreateAppFlag/errors",
       "value": [

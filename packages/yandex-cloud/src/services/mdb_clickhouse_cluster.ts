@@ -30,12 +30,12 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type HostType = "TYPE_UNSPECIFIED" | "CLICKHOUSE" | "ZOOKEEPER" | "KEEPER";
+export type HostType = "TYPE_UNSPECIFIED" | "CLICKHOUSE" | "ZOOKEEPER" | "KEEPER" | (string & {});
 export interface HostSpec {
   /** ID of the availability zone where the host resides. To get a list of available zones, use the [yandex.cloud.compute.v1.ZoneService.List] request. */
   zoneId?: string | undefined;
   /** Type of the host to be deployed. */
-  type?: HostType | (string & {}) | undefined;
+  type?: HostType | undefined;
   /** ID of the subnet that the host should belong to. This subnet should be a part of the network that the cluster belongs to. The ID of the network is set in the [Cluster.network_id] field. */
   subnetId?: string | undefined;
   /** Whether the host should get a public IP address on creation. After a host has been created, this setting cannot be changed. To remove an assigned public IP, or to assign a public IP to a host without one, recreate the host with [assign_public_ip] set as needed. Possible values: * false - don't assign a public IP to the host. * true - the host should have a public IP address. */
@@ -89,7 +89,8 @@ export type ClickhouseConfigLogLevel =
   | "DEBUG"
   | "INFORMATION"
   | "WARNING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 /** Access control settings. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#access_control_improvements). */
 export interface ClickhouseConfigAccessControlImprovements {
   /** Sets whether **SELECT * FROM system.<table>** requires any grants and can be executed by any user. If set to true then this query requires **GRANT SELECT ON system.<table>** just as for non-system tables. Default value: **false**. */
@@ -103,13 +104,15 @@ export type ClickhouseConfigMergeTreeDeduplicateMergeProjectionMode =
   | "DEDUPLICATE_MERGE_PROJECTION_MODE_IGNORE"
   | "DEDUPLICATE_MERGE_PROJECTION_MODE_THROW"
   | "DEDUPLICATE_MERGE_PROJECTION_MODE_DROP"
-  | "DEDUPLICATE_MERGE_PROJECTION_MODE_REBUILD";
+  | "DEDUPLICATE_MERGE_PROJECTION_MODE_REBUILD"
+  | (string & {});
 /** Determines the behavior of lightweight deletes for MergeTree tables with projections. */
 export type ClickhouseConfigMergeTreeLightweightMutationProjectionMode =
   | "LIGHTWEIGHT_MUTATION_PROJECTION_MODE_UNSPECIFIED"
   | "LIGHTWEIGHT_MUTATION_PROJECTION_MODE_THROW"
   | "LIGHTWEIGHT_MUTATION_PROJECTION_MODE_DROP"
-  | "LIGHTWEIGHT_MUTATION_PROJECTION_MODE_REBUILD";
+  | "LIGHTWEIGHT_MUTATION_PROJECTION_MODE_REBUILD"
+  | (string & {});
 /** Settings for the MergeTree table engine family. */
 export interface ClickhouseConfigMergeTree {
   /** If the number of active parts in a single partition exceeds the **parts_to_delay_insert** value, an **INSERT** artificially slows down. Default value: **1000** for versions 25.1 and higher, **150** for versions 24.12 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#parts_to_delay_insert). */
@@ -157,12 +160,10 @@ export interface ClickhouseConfigMergeTree {
   /** Determines the behavior of background merges for MergeTree tables with projections. Default value: **DEDUPLICATE_MERGE_PROJECTION_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#deduplicate_merge_projection_mode). */
   deduplicateMergeProjectionMode?:
     | ClickhouseConfigMergeTreeDeduplicateMergeProjectionMode
-    | (string & {})
     | undefined;
   /** Determines the behavior of lightweight deletes for MergeTree tables with projections. Default value: **LIGHTWEIGHT_MUTATION_PROJECTION_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#lightweight_mutation_projection_mode). */
   lightweightMutationProjectionMode?:
     | ClickhouseConfigMergeTreeLightweightMutationProjectionMode
-    | (string & {})
     | undefined;
   /** The number of most recently inserted blocks for which ClickHouse Keeper stores hash sums to check for duplicates. Default value: **10000** for versions 25.9 and higher, **1000** for versions 25.8 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/merge-tree-settings#replicated_deduplication_window). */
   replicatedDeduplicationWindow?: string | undefined;
@@ -197,11 +198,16 @@ export interface ClickhouseConfigMergeTree {
   /** Setting is automatically enabled if cloud storage is enabled, disabled otherwise. Default value: **true**. */
   allowRemoteFsZeroCopyReplication?: boolean | undefined;
 }
-export type ClickhouseConfigCompressionMethod = "METHOD_UNSPECIFIED" | "LZ4" | "ZSTD" | "LZ4HC";
+export type ClickhouseConfigCompressionMethod =
+  | "METHOD_UNSPECIFIED"
+  | "LZ4"
+  | "ZSTD"
+  | "LZ4HC"
+  | (string & {});
 /** Compression settings. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#compression). */
 export interface ClickhouseConfigCompression {
   /** Compression method to use for the specified combination of **min_part_size** and **min_part_size_ratio**. */
-  method?: ClickhouseConfigCompressionMethod | (string & {}) | undefined;
+  method?: ClickhouseConfigCompressionMethod | undefined;
   /** The minimum size of a data part. */
   minPartSize?: string | undefined;
   /** The ratio of the data part size to the table size. */
@@ -265,10 +271,11 @@ export type ClickhouseConfigExternalDictionaryLayoutType =
   | "COMPLEX_KEY_DIRECT"
   | "IP_TRIE"
   | "SSD_CACHE"
-  | "COMPLEX_KEY_SSD_CACHE";
+  | "COMPLEX_KEY_SSD_CACHE"
+  | (string & {});
 export interface ClickhouseConfigExternalDictionaryLayout {
   /** Layout type. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#ways-to-store-dictionaries-in-memory). */
-  type?: ClickhouseConfigExternalDictionaryLayoutType | (string & {}) | undefined;
+  type?: ClickhouseConfigExternalDictionaryLayoutType | undefined;
   /** Number of cells in the cache. Rounded up to a power of two. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **1000000000**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
   sizeInCells?: string | undefined;
   /** Allows to read expired keys. Applicable only for **CACHE** and **COMPLEX_KEY_CACHE** layout types. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#cache). */
@@ -328,7 +335,7 @@ export interface ClickhouseConfigExternalDictionaryMysqlSourceReplica {
   /** Name of the MySQL database user. If a user is not specified for a replica, ClickHouse uses the user specified for the source. */
   user?: string | undefined;
   /** Password of the MySQL database user. If a password is not specified for a replica, ClickHouse uses the password specified for the source. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ClickhouseConfigExternalDictionaryMysqlSourceReplicaList =
   Array<ClickhouseConfigExternalDictionaryMysqlSourceReplica>;
@@ -342,7 +349,7 @@ export interface ClickhouseConfigExternalDictionaryMysqlSource {
   /** Name of the user for replicas of the dictionary source. */
   user?: string | undefined;
   /** Password of the user for replicas of the dictionary source. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** List of MySQL replicas of the database used as dictionary source. */
   replicas?: ClickhouseConfigExternalDictionaryMysqlSourceReplicaList | undefined;
   /** Selection criteria for the data in the specified MySQL table. */
@@ -366,7 +373,7 @@ export interface ClickhouseConfigExternalDictionaryClickhouseSource {
   /** Name of the ClickHouse database user. */
   user?: string | undefined;
   /** Password of the ClickHouse database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Selection criteria for the data in the specified ClickHouse table. */
   where?: string | undefined;
   /** Determines whether to use TLS for connection. */
@@ -384,7 +391,7 @@ export interface ClickhouseConfigExternalDictionaryMongodbSource {
   /** Name of the MongoDB database user. */
   user?: string | undefined;
   /** Password of the MongoDB database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Dictionary source options. */
   options?: string | undefined;
 }
@@ -396,7 +403,8 @@ export type ClickhouseConfigExternalDictionaryPostgresqlSourceSslMode =
   | "ALLOW"
   | "PREFER"
   | "VERIFY_CA"
-  | "VERIFY_FULL";
+  | "VERIFY_FULL"
+  | (string & {});
 export interface ClickhouseConfigExternalDictionaryPostgresqlSource {
   /** Database name. */
   db?: string | undefined;
@@ -409,11 +417,11 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSource {
   /** Name of the PostrgreSQL database user. */
   user?: string | undefined;
   /** Password of the PostrgreSQL database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Query for checking the dictionary status, to pull only updated data. */
   invalidateQuery?: string | undefined;
   /** Mode of SSL TCP/IP connection to the PostgreSQL host. */
-  sslMode?: ClickhouseConfigExternalDictionaryPostgresqlSourceSslMode | (string & {}) | undefined;
+  sslMode?: ClickhouseConfigExternalDictionaryPostgresqlSourceSslMode | undefined;
 }
 export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2Replica {
   /** PostgreSQL host of the replica. */
@@ -425,7 +433,7 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2Replica {
   /** PostgreSQL user for the replica. Inherits the source user when omitted. */
   user?: string | undefined;
   /** PostgreSQL password for the replica. Inherits the source password when omitted. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ClickhouseConfigExternalDictionaryPostgresqlSourceV2ReplicaList =
   Array<ClickhouseConfigExternalDictionaryPostgresqlSourceV2Replica>;
@@ -437,7 +445,8 @@ export type ClickhouseConfigExternalDictionaryPostgresqlSourceV2SslMode =
   | "PREFER"
   | "VERIFY_CA"
   | "VERIFY_FULL"
-  | "REQUIRE";
+  | "REQUIRE"
+  | (string & {});
 export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2 {
   /** Database name. */
   db?: string | undefined;
@@ -450,11 +459,11 @@ export interface ClickhouseConfigExternalDictionaryPostgresqlSourceV2 {
   /** Default PostgreSQL user for replicas. */
   user?: string | undefined;
   /** Password of the PostgreSQL database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Query for checking the dictionary status, to pull only updated data. */
   invalidateQuery?: string | undefined;
   /** Mode of SSL TCP/IP connection to the PostgreSQL host. */
-  sslMode?: ClickhouseConfigExternalDictionaryPostgresqlSourceV2SslMode | (string & {}) | undefined;
+  sslMode?: ClickhouseConfigExternalDictionaryPostgresqlSourceV2SslMode | undefined;
   /** Selection criteria for data in the specified table. */
   where?: string | undefined;
   /** Custom query. Either table or query must be specified. */
@@ -469,7 +478,7 @@ export interface ClickhouseConfigExternalDictionaryYtSourceV2 {
   /** Cypress path to the YTsaurus table used as the dictionary source. */
   cypressPath?: string | undefined;
   /** OAuth token for accessing YTsaurus. */
-  oauthToken?: string | Redacted.Redacted<string> | undefined;
+  oauthToken?: Redacted.Redacted<string> | undefined;
 }
 /** External dictionary configuration. */
 export interface ClickhouseConfigExternalDictionary {
@@ -539,14 +548,16 @@ export type ClickhouseConfigKafkaSecurityProtocol =
   | "SECURITY_PROTOCOL_PLAINTEXT"
   | "SECURITY_PROTOCOL_SSL"
   | "SECURITY_PROTOCOL_SASL_PLAINTEXT"
-  | "SECURITY_PROTOCOL_SASL_SSL";
+  | "SECURITY_PROTOCOL_SASL_SSL"
+  | (string & {});
 /** SASL mechanism used for Kafka authentication. */
 export type ClickhouseConfigKafkaSaslMechanism =
   | "SASL_MECHANISM_UNSPECIFIED"
   | "SASL_MECHANISM_GSSAPI"
   | "SASL_MECHANISM_PLAIN"
   | "SASL_MECHANISM_SCRAM_SHA_256"
-  | "SASL_MECHANISM_SCRAM_SHA_512";
+  | "SASL_MECHANISM_SCRAM_SHA_512"
+  | (string & {});
 /** Debug context to enable for the Kafka client. */
 export type ClickhouseConfigKafkaDebug =
   | "DEBUG_UNSPECIFIED"
@@ -570,7 +581,8 @@ export type ClickhouseConfigKafkaDebug =
   | "DEBUG_ASSIGNOR"
   | "DEBUG_CONF"
   | "DEBUG_TELEMETRY"
-  | "DEBUG_ALL";
+  | "DEBUG_ALL"
+  | (string & {});
 /** Action to take when there is no initial offset or the desired offset is out of range. */
 export type ClickhouseConfigKafkaAutoOffsetReset =
   | "AUTO_OFFSET_RESET_UNSPECIFIED"
@@ -580,17 +592,18 @@ export type ClickhouseConfigKafkaAutoOffsetReset =
   | "AUTO_OFFSET_RESET_LARGEST"
   | "AUTO_OFFSET_RESET_LATEST"
   | "AUTO_OFFSET_RESET_END"
-  | "AUTO_OFFSET_RESET_ERROR";
+  | "AUTO_OFFSET_RESET_ERROR"
+  | (string & {});
 /** Kafka configuration settings. For details, see [librdkafka documentation](https://github.com/confluentinc/librdkafka/blob/master/CONFIGURATION.md). */
 export interface ClickhouseConfigKafka {
   /** Protocol used to communicate with brokers. Default value: **SECURITY_PROTOCOL_PLAINTEXT**. */
-  securityProtocol?: ClickhouseConfigKafkaSecurityProtocol | (string & {}) | undefined;
+  securityProtocol?: ClickhouseConfigKafkaSecurityProtocol | undefined;
   /** SASL mechanism to use for authentication. Default value: **SASL_MECHANISM_GSSAPI**. */
-  saslMechanism?: ClickhouseConfigKafkaSaslMechanism | (string & {}) | undefined;
+  saslMechanism?: ClickhouseConfigKafkaSaslMechanism | undefined;
   /** SASL username for use with the PLAIN and SASL-SCRAM mechanisms. */
   saslUsername?: string | undefined;
   /** SASL password for use with the PLAIN and SASL-SCRAM mechanisms. */
-  saslPassword?: string | Redacted.Redacted<string> | undefined;
+  saslPassword?: Redacted.Redacted<string> | undefined;
   /** Enable OpenSSL's builtin broker (server) certificate verification. Default value: **true**. */
   enableSslCertificateVerification?: boolean | undefined;
   /** Maximum allowed time between calls to consume messages for high-level consumers. If this interval is exceeded the consumer is considered failed and the group will rebalance in order to reassign the partitions to another consumer group member. Default value: **300000** (5 minutes). */
@@ -598,9 +611,9 @@ export interface ClickhouseConfigKafka {
   /** Client group session and failure detection timeout. The consumer sends periodic heartbeats (heartbeat.interval.ms) to indicate its liveness to the broker. If no hearts are received by the broker for a group member within the session timeout, the broker will remove the consumer from the group and trigger a rebalance. Default value: **45000** (45 seconds). */
   sessionTimeoutMs?: string | undefined;
   /** Debug context to enable. */
-  debug?: ClickhouseConfigKafkaDebug | (string & {}) | undefined;
+  debug?: ClickhouseConfigKafkaDebug | undefined;
   /** Action to take when there is no initial offset in offset store or the desired offset is out of range. Default value: **AUTO_OFFSET_RESET_LARGEST**. */
-  autoOffsetReset?: ClickhouseConfigKafkaAutoOffsetReset | (string & {}) | undefined;
+  autoOffsetReset?: ClickhouseConfigKafkaAutoOffsetReset | undefined;
   /** Maximum Kafka protocol request message size. Default value: **1000000**. */
   messageMaxBytes?: string | undefined;
   /** Maximum size (in bytes) of all messages batched in one MessageSet, including protocol framing overhead. Default value: **1000000**. */
@@ -618,7 +631,7 @@ export interface ClickhouseConfigRabbitmq {
   /** RabbitMQ username. */
   username?: string | undefined;
   /** RabbitMQ password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** RabbitMQ virtual host. */
   vhost?: string | undefined;
 }
@@ -691,7 +704,7 @@ export interface ClickhouseConfig {
   /** Delay in seconds to wait for unfinished queries before shutdown. Default value: **60** (1 minute). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#shutdown_wait_unfinished). */
   shutdownWaitUnfinished?: string | undefined;
   /** Logging level. */
-  logLevel?: ClickhouseConfigLogLevel | (string & {}) | undefined;
+  logLevel?: ClickhouseConfigLogLevel | undefined;
   /** The maximum size that query_log can grow to before old data will be removed. If set to **0**, automatic removal of query_log data based on size is disabled. Default value: **1073741824** (1 GiB). */
   queryLogRetentionSize?: string | undefined;
   /** The maximum time that query_log records will be retained before removal. If set to **0**, automatic removal of query_log data based on time is disabled. Default value: **2592000000** (30 days). */
@@ -725,7 +738,7 @@ export interface ClickhouseConfig {
   /** The maximum time that text_log records will be retained before removal. If set to **0**, automatic removal of text_log data based on time is disabled. Default value: **2592000000** (30 days). */
   textLogRetentionTime?: string | undefined;
   /** Logging level for text_log system table. Default value: **TRACE**. Change of the setting is applied with restart. */
-  textLogLevel?: ClickhouseConfigLogLevel | (string & {}) | undefined;
+  textLogLevel?: ClickhouseConfigLogLevel | undefined;
   /** Enables or disables opentelemetry_span_log system table. Default value: **false**. Change of the setting is applied with restart. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/system-tables/opentelemetry_span_log). */
   opentelemetrySpanLogEnabled?: boolean | undefined;
   /** The maximum size that opentelemetry_span_log can grow to before old data will be removed. If set to **0**, automatic removal of opentelemetry_span_log data based on size is disabled. Default value: **0**. */
@@ -989,14 +1002,19 @@ export interface BackupClusterResponse {
   response?: unknown | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 /** Determines the behavior of distributed subqueries. */
 export type UserSettingsDistributedProductMode =
   | "DISTRIBUTED_PRODUCT_MODE_UNSPECIFIED"
   | "DISTRIBUTED_PRODUCT_MODE_DENY"
   | "DISTRIBUTED_PRODUCT_MODE_LOCAL"
   | "DISTRIBUTED_PRODUCT_MODE_GLOBAL"
-  | "DISTRIBUTED_PRODUCT_MODE_ALLOW";
+  | "DISTRIBUTED_PRODUCT_MODE_ALLOW"
+  | (string & {});
 /** Determines the format of distributed DDL query result. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_ddl_output_mode). */
 export type UserSettingsDistributedDdlOutputMode =
   | "DISTRIBUTED_DDL_OUTPUT_MODE_UNSPECIFIED"
@@ -1006,7 +1024,8 @@ export type UserSettingsDistributedDdlOutputMode =
   | "DISTRIBUTED_DDL_OUTPUT_MODE_NEVER_THROW"
   | "DISTRIBUTED_DDL_OUTPUT_MODE_NONE_ONLY_ACTIVE"
   | "DISTRIBUTED_DDL_OUTPUT_MODE_NULL_STATUS_ON_TIMEOUT_ONLY_ACTIVE"
-  | "DISTRIBUTED_DDL_OUTPUT_MODE_THROW_ONLY_ACTIVE";
+  | "DISTRIBUTED_DDL_OUTPUT_MODE_THROW_ONLY_ACTIVE"
+  | (string & {});
 /** Load balancing algorithm for selecting a replica for distributed queries. */
 export type UserSettingsLoadBalancing =
   | "LOAD_BALANCING_UNSPECIFIED"
@@ -1016,7 +1035,8 @@ export type UserSettingsLoadBalancing =
   | "LOAD_BALANCING_FIRST_OR_RANDOM"
   | "LOAD_BALANCING_ROUND_ROBIN"
   | "LOAD_BALANCING_HOSTNAME_LONGEST_COMMON_PREFIX"
-  | "LOAD_BALANCING_HOSTNAME_LONGEST_COMMON_SUFFIX";
+  | "LOAD_BALANCING_HOSTNAME_LONGEST_COMMON_SUFFIX"
+  | (string & {});
 /** Method used for reading data from the local filesystem. */
 export type UserSettingsLocalFilesystemReadMethod =
   | "LOCAL_FILESYSTEM_READ_METHOD_UNSPECIFIED"
@@ -1024,35 +1044,41 @@ export type UserSettingsLocalFilesystemReadMethod =
   | "LOCAL_FILESYSTEM_READ_METHOD_PREAD_THREADPOOL"
   | "LOCAL_FILESYSTEM_READ_METHOD_PREAD"
   | "LOCAL_FILESYSTEM_READ_METHOD_NMAP"
-  | "LOCAL_FILESYSTEM_READ_METHOD_IO_URING";
+  | "LOCAL_FILESYSTEM_READ_METHOD_IO_URING"
+  | (string & {});
 /** Method used for reading data from remote filesystems. */
 export type UserSettingsRemoteFilesystemReadMethod =
   | "REMOTE_FILESYSTEM_READ_METHOD_UNSPECIFIED"
   | "REMOTE_FILESYSTEM_READ_METHOD_READ"
-  | "REMOTE_FILESYSTEM_READ_METHOD_THREADPOOL";
+  | "REMOTE_FILESYSTEM_READ_METHOD_THREADPOOL"
+  | (string & {});
 /** Determines the behavior on exceeding of query complexity limits. */
 export type UserSettingsOverflowMode =
   | "OVERFLOW_MODE_UNSPECIFIED"
   | "OVERFLOW_MODE_THROW"
-  | "OVERFLOW_MODE_BREAK";
+  | "OVERFLOW_MODE_BREAK"
+  | (string & {});
 /** Determines behavior on exceeding the limit on the number of unique keys during aggregation. */
 export type UserSettingsGroupByOverflowMode =
   | "GROUP_BY_OVERFLOW_MODE_UNSPECIFIED"
   | "GROUP_BY_OVERFLOW_MODE_THROW"
   | "GROUP_BY_OVERFLOW_MODE_BREAK"
-  | "GROUP_BY_OVERFLOW_MODE_ANY";
+  | "GROUP_BY_OVERFLOW_MODE_ANY"
+  | (string & {});
 /** Format for parsing date and time values in text input. */
 export type UserSettingsDateTimeInputFormat =
   | "DATE_TIME_INPUT_FORMAT_UNSPECIFIED"
   | "DATE_TIME_INPUT_FORMAT_BEST_EFFORT"
   | "DATE_TIME_INPUT_FORMAT_BASIC"
-  | "DATE_TIME_INPUT_FORMAT_BEST_EFFORT_US";
+  | "DATE_TIME_INPUT_FORMAT_BEST_EFFORT_US"
+  | (string & {});
 /** Format for outputting date and time values in text output. */
 export type UserSettingsDateTimeOutputFormat =
   | "DATE_TIME_OUTPUT_FORMAT_UNSPECIFIED"
   | "DATE_TIME_OUTPUT_FORMAT_SIMPLE"
   | "DATE_TIME_OUTPUT_FORMAT_ISO"
-  | "DATE_TIME_OUTPUT_FORMAT_UNIX_TIMESTAMP";
+  | "DATE_TIME_OUTPUT_FORMAT_UNIX_TIMESTAMP"
+  | (string & {});
 /** Escaping rule applied to fields when using the Regexp format. */
 export type UserSettingsFormatRegexpEscapingRule =
   | "FORMAT_REGEXP_ESCAPING_RULE_UNSPECIFIED"
@@ -1061,25 +1087,29 @@ export type UserSettingsFormatRegexpEscapingRule =
   | "FORMAT_REGEXP_ESCAPING_RULE_CSV"
   | "FORMAT_REGEXP_ESCAPING_RULE_JSON"
   | "FORMAT_REGEXP_ESCAPING_RULE_XML"
-  | "FORMAT_REGEXP_ESCAPING_RULE_RAW";
+  | "FORMAT_REGEXP_ESCAPING_RULE_RAW"
+  | (string & {});
 /** Determines how queries are associated with quota limits. */
 export type UserSettingsQuotaMode =
   | "QUOTA_MODE_UNSPECIFIED"
   | "QUOTA_MODE_DEFAULT"
   | "QUOTA_MODE_KEYED"
-  | "QUOTA_MODE_KEYED_BY_IP";
+  | "QUOTA_MODE_KEYED_BY_IP"
+  | (string & {});
 /** Controls how the query cache handles SELECT queries with non-deterministic functions like rand() or now(). */
 export type UserSettingsQueryCacheNondeterministicFunctionHandling =
   | "QUERY_CACHE_NONDETERMINISTIC_FUNCTION_HANDLING_UNSPECIFIED"
   | "QUERY_CACHE_NONDETERMINISTIC_FUNCTION_HANDLING_THROW"
   | "QUERY_CACHE_NONDETERMINISTIC_FUNCTION_HANDLING_SAVE"
-  | "QUERY_CACHE_NONDETERMINISTIC_FUNCTION_HANDLING_IGNORE";
+  | "QUERY_CACHE_NONDETERMINISTIC_FUNCTION_HANDLING_IGNORE"
+  | (string & {});
 /** Controls how the query cache handles SELECT queries against system tables. */
 export type UserSettingsQueryCacheSystemTableHandling =
   | "QUERY_CACHE_SYSTEM_TABLE_HANDLING_UNSPECIFIED"
   | "QUERY_CACHE_SYSTEM_TABLE_HANDLING_THROW"
   | "QUERY_CACHE_SYSTEM_TABLE_HANDLING_SAVE"
-  | "QUERY_CACHE_SYSTEM_TABLE_HANDLING_IGNORE";
+  | "QUERY_CACHE_SYSTEM_TABLE_HANDLING_IGNORE"
+  | (string & {});
 /** Implementation used for the COUNT(DISTINCT ...) function. */
 export type UserSettingsCountDistinctImplementation =
   | "COUNT_DISTINCT_IMPLEMENTATION_UNSPECIFIED"
@@ -1087,7 +1117,8 @@ export type UserSettingsCountDistinctImplementation =
   | "COUNT_DISTINCT_IMPLEMENTATION_UNIQ_COMBINED"
   | "COUNT_DISTINCT_IMPLEMENTATION_UNIQ_COMBINED_64"
   | "COUNT_DISTINCT_IMPLEMENTATION_UNIQ_HLL_12"
-  | "COUNT_DISTINCT_IMPLEMENTATION_UNIQ_EXACT";
+  | "COUNT_DISTINCT_IMPLEMENTATION_UNIQ_EXACT"
+  | (string & {});
 /** Algorithm used for JOIN operations. */
 export type UserSettingsJoinAlgorithm =
   | "JOIN_ALGORITHM_UNSPECIFIED"
@@ -1097,8 +1128,9 @@ export type UserSettingsJoinAlgorithm =
   | "JOIN_ALGORITHM_DIRECT"
   | "JOIN_ALGORITHM_AUTO"
   | "JOIN_ALGORITHM_FULL_SORTING_MERGE"
-  | "JOIN_ALGORITHM_PREFER_PARTIAL_MERGE";
-export type UserSettingsJoinAlgorithmList = Array<UserSettingsJoinAlgorithm | (string & {})>;
+  | "JOIN_ALGORITHM_PREFER_PARTIAL_MERGE"
+  | (string & {});
+export type UserSettingsJoinAlgorithmList = Array<UserSettingsJoinAlgorithm>;
 /** ClickHouse user settings. Supported settings are a subset of settings described in [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/). */
 export interface UserSettings {
   /** Restricts permissions for non-DDL queries. To restrict permissions for DDL queries, use **allow_ddl** instead. * **0** - no restrictions. * **1** - only read data queries are allowed. * **2** - read data and change settings queries are allowed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/permissions-for-queries#readonly). */
@@ -1146,13 +1178,13 @@ export interface UserSettings {
   /** Enables or disables query forcing to a stale replica in case the actual data is unavailable. If enabled, ClickHouse will choose the most up-to-date replica and force the query to use the data in this replica. This setting can be used when doing **SELECT** query from a distributed table that points to replicated tables. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#fallback_to_stale_replicas_for_distributed_queries). */
   fallbackToStaleReplicasForDistributedQueries?: boolean | undefined;
   /** Determines the behavior of distributed subqueries. Default value: **DISTRIBUTED_PRODUCT_MODE_DENY**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_product_mode). */
-  distributedProductMode?: UserSettingsDistributedProductMode | (string & {}) | undefined;
+  distributedProductMode?: UserSettingsDistributedProductMode | undefined;
   /** Enables of disables memory saving mode when doing distributed aggregation. When ClickHouse works with a distributed query, external aggregation is done on remote servers. Enable this setting to achieve a smaller memory footprint on the server that sourced such a distributed query. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_aggregation_memory_efficient). */
   distributedAggregationMemoryEfficient?: boolean | undefined;
   /** Timeout for DDL queries, in milliseconds. Default value: **180000** (3 minutes). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_ddl_task_timeout). */
   distributedDdlTaskTimeout?: string | undefined;
   /** Determines the format of distributed DDL query result. Default value: **DISTRIBUTED_DDL_OUTPUT_MODE_THROW_ONLY_ACTIVE** for versions 26.3 and higher, **DISTRIBUTED_DDL_OUTPUT_MODE_THROW** for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distributed_ddl_output_mode). */
-  distributedDdlOutputMode?: UserSettingsDistributedDdlOutputMode | (string & {}) | undefined;
+  distributedDdlOutputMode?: UserSettingsDistributedDdlOutputMode | undefined;
   /** Enables or disables silent skipping of unavailable shards. A shard is considered unavailable if all its replicas are also unavailable. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#skip_unavailable_shards). */
   skipUnavailableShards?: boolean | undefined;
   /** Enables or disables hedged requests logic for remote queries. It allows to establish many connections with different replicas for query. New connection is enabled in case existent connection(s) with replica(s) were not established within **hedged_connection_timeout** or no data was received within **receive_data_timeout**. Query uses the first connection which send non empty progress packet, other connections are cancelled. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#use_hedged_requests). */
@@ -1160,7 +1192,7 @@ export interface UserSettings {
   /** Connection timeout for establishing connection with replica for Hedged requests. Default value: **50**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#hedged_connection_timeout_ms). */
   hedgedConnectionTimeoutMs?: string | undefined;
   /** Algorithm of replicas selection that is used for distributed query processing. Default value: **LOAD_BALANCING_HOSTNAME_LONGEST_COMMON_PREFIX** for versions 26.6 and higher, **LOAD_BALANCING_RANDOM** for versions 26.5 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#load_balancing). */
-  loadBalancing?: UserSettingsLoadBalancing | (string & {}) | undefined;
+  loadBalancing?: UserSettingsLoadBalancing | undefined;
   /** Enable or disable preferable using the localhost replica when processing distributed queries. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#prefer_localhost_replica). */
   preferLocalhostReplica?: boolean | undefined;
   /** Enable or disable expression compilation to native code. If you execute a lot of queries that contain identical expressions, then enable this setting. As a result, such queries may be executed faster due to use of compiled expressions. Use this setting in combination with **min_count_to_compile_expression** setting. Default value: **true** for versions 25.5 and higher, **false** for versions 25.4 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#compile_expressions). */
@@ -1204,9 +1236,9 @@ export interface UserSettings {
   /** Enables or disables the deduplication check for materialized views that receive data from replicated tables. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#deduplicate_blocks_in_dependent_materialized_views). */
   deduplicateBlocksInDependentMaterializedViews?: boolean | undefined;
   /** Method of reading data from local filesystem. The LOCAL_FILESYSTEM_READ_METHOD_IO_URING is experimental and does not work for Log, TinyLog, StripeLog, File, Set and Join, and other tables with append-able files in presence of concurrent reads and writes. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#local_filesystem_read_method). */
-  localFilesystemReadMethod?: UserSettingsLocalFilesystemReadMethod | (string & {}) | undefined;
+  localFilesystemReadMethod?: UserSettingsLocalFilesystemReadMethod | undefined;
   /** Method of reading data from remote filesystem. Default value: **REMOTE_FILESYSTEM_READ_METHOD_THREADPOOL**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#remote_filesystem_read_method). */
-  remoteFilesystemReadMethod?: UserSettingsRemoteFilesystemReadMethod | (string & {}) | undefined;
+  remoteFilesystemReadMethod?: UserSettingsRemoteFilesystemReadMethod | undefined;
   /** Sets the priority of a query. * **0** - priorities are not used. * **1** - the highest priority. * and so on. The higher the number, the lower a query's priority. If ClickHouse is working with the high-priority queries, and a low-priority query enters, then the low-priority query is paused until higher-priority queries are completed. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#priority). */
   priority?: string | undefined;
   /** Limits the maximum number of threads to process the request. If set to **0**, the number of threads is calculated automatically based on the number of available CPU cores. The setting applies to threads that perform the same stages of the query processing pipeline in parallel. It does not take threads that read data from remote servers into account. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_threads). */
@@ -1248,51 +1280,51 @@ export interface UserSettings {
   /** Limits the maximum number of bytes (uncompressed data) that can be read from a table when running a query. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/query-complexity#max-bytes-to-read). */
   maxBytesToRead?: string | undefined;
   /** Determines the behavior on exceeding limits while reading the data. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#read_overflow_mode). */
-  readOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  readOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of unique keys received from aggregation. **0** means unlimited. This setting lets you limit RAM consumption when aggregating. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_group_by). */
   maxRowsToGroupBy?: string | undefined;
   /** Determines the behavior on exceeding limits while doing aggregation. Default value: **GROUP_BY_OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#group_by_overflow_mode). */
-  groupByOverflowMode?: UserSettingsGroupByOverflowMode | (string & {}) | undefined;
+  groupByOverflowMode?: UserSettingsGroupByOverflowMode | undefined;
   /** Limits the maximum number of rows that can be read from a table for sorting. **0** means unlimited. This setting lets you to limit RAM consumption when sorting Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_sort). */
   maxRowsToSort?: string | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be read from a table for sorting. **0** means unlimited. This setting lets you to limit RAM consumption when sorting Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_to_sort). */
   maxBytesToSort?: string | undefined;
   /** Determines the behavior on exceeding limits while sorting. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#sort_overflow_mode). */
-  sortOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  sortOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the number of rows in the result. **0** means unlimited. This limitation is also checked for subqueries and parts of distributed queries that run on remote servers. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_result_rows). */
   maxResultRows?: string | undefined;
   /** Limits the result size in bytes (uncompressed data). **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_result_bytes). */
   maxResultBytes?: string | undefined;
   /** Determines the behavior on exceeding limits while forming result. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#result_overflow_mode). */
-  resultOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  resultOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of different rows in the state, which is used for performing **DISTINCT**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_distinct). */
   maxRowsInDistinct?: string | undefined;
   /** Limits the maximum number of bytes (uncompressed data) in the state, which is used for performing **DISTINCT**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_distinct). */
   maxBytesInDistinct?: string | undefined;
   /** Determines the behavior on exceeding limits while performing **DISTINCT**. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#distinct_overflow_mode). */
-  distinctOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  distinctOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of rows that can be passed to a remote server or saved in a temporary table when using **GLOBAL IN|JOIN**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_to_transfer). */
   maxRowsToTransfer?: string | undefined;
   /** Limits the maximum number of bytes (uncompressed data) that can be passed to a remote server or saved in a temporary table when using **GLOBAL IN|JOIN**. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_to_transfer). */
   maxBytesToTransfer?: string | undefined;
   /** Determines the behavior on exceeding limits while transfering data. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#transfer_overflow_mode). */
-  transferOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  transferOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum query execution time in milliseconds. **0** means unlimited. The timeout is checked and the query can stop only in designated places during data processing. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_execution_time). */
   maxExecutionTime?: string | undefined;
   /** Determines the behavior on exceeding limits of execution time. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#timeout_overflow_mode). */
-  timeoutOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  timeoutOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits on the maximum number of rows in the set resulting from the execution of the **IN** section. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_set). */
   maxRowsInSet?: string | undefined;
   /** Limits on the maximum number of bytes (uncompressed data) in the set resulting from the execution of the **IN** section. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_set). */
   maxBytesInSet?: string | undefined;
   /** Determines the behavior on exceeding max_rows_in_set or max_bytes_in_set limit. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#set_overflow_mode). */
-  setOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  setOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of rows in the hash table that is used when joining tables. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_rows_in_join). */
   maxRowsInJoin?: string | undefined;
   /** Limits the maximum number of bytes in the hash table that is used when joining tables. **0** means unlimited. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_bytes_in_join). */
   maxBytesInJoin?: string | undefined;
   /** Determines the behavior on exceeding max_rows_in_join or max_bytes_in_join limit. Default value: **OVERFLOW_MODE_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_overflow_mode). */
-  joinOverflowMode?: UserSettingsOverflowMode | (string & {}) | undefined;
+  joinOverflowMode?: UserSettingsOverflowMode | undefined;
   /** Limits the maximum number of columns that can be read from a table in a single query. **0** means unlimited. If the query requires to read more columns to complete, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_columns_to_read). */
   maxColumnsToRead?: string | undefined;
   /** Limits the maximum number of temporary columns that must be kept in RAM simultaneously when running a query, including constant columns. **0** means unlimited. If the query generates more than the specified number of temporary columns in memory as a result of intermediate calculation, then it will be aborted. Default value: **0**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#max_temporary_columns). */
@@ -1332,9 +1364,9 @@ export interface UserSettings {
   /** Enables special floating-point values (**+nan**, **-nan**, **+inf** and **-inf**) in JSON output format. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#output_format_json_quote_denormals). */
   outputFormatJsonQuoteDenormals?: boolean | undefined;
   /** Specifies which of date time parsers to use. Default value: **DATE_TIME_INPUT_FORMAT_BASIC**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#date_time_input_format). */
-  dateTimeInputFormat?: UserSettingsDateTimeInputFormat | (string & {}) | undefined;
+  dateTimeInputFormat?: UserSettingsDateTimeInputFormat | undefined;
   /** Specifies which of date time output formats to use. Default value: **DATE_TIME_OUTPUT_FORMAT_SIMPLE**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#date_time_output_format). */
-  dateTimeOutputFormat?: UserSettingsDateTimeOutputFormat | (string & {}) | undefined;
+  dateTimeOutputFormat?: UserSettingsDateTimeOutputFormat | undefined;
   /** Allows or restricts using the LowCardinality data type with the Native format. LowCardinality columns (aka sparse columns) store data in more effective way, compared to regular columns, by using hash tables. If data to insert suits this storage format, ClickHouse will place them into LowCardinality column. If you use a third-party ClickHouse client that can't work with LowCardinality columns, then this client will not be able to correctly interpret the result of the query that asks for data stored in LowCardinality column. Disable this setting to convert LowCardinality column to regular column when creating the result, so such clients will be able to process the result. Official ClickHouse client works with LowCardinality columns out-of-the-box. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#low_cardinality_allow_in_native_format). */
   lowCardinalityAllowInNativeFormat?: boolean | undefined;
   /** Enables or disables returning of empty result when aggregating without keys (with **GROUP BY** operation absent) on empty set (e.g., **SELECT count(*) FROM table WHERE 0**). * **true** - ClickHouse will return an empty result for such queries. * **false** - ClickHouse will return a single-line result consisting of **NULL** values for aggregation functions, in accordance with SQL standard. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#empty_result_for_aggregation_by_empty_set). */
@@ -1342,7 +1374,7 @@ export interface UserSettings {
   /** Regular expression (for Regexp format). For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#format_regexp). */
   formatRegexp?: string | undefined;
   /** Field escaping rule (for Regexp format). Default value: **FORMAT_REGEXP_ESCAPING_RULE_RAW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#format_regexp_escaping_rule). */
-  formatRegexpEscapingRule?: UserSettingsFormatRegexpEscapingRule | (string & {}) | undefined;
+  formatRegexpEscapingRule?: UserSettingsFormatRegexpEscapingRule | undefined;
   /** Skip lines unmatched by regular expression (for Regexp format) Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/formats#format_regexp_skip_unmatched). */
   formatRegexpSkipUnmatched?: boolean | undefined;
   /** Enables or disables order-preserving parallel parsing of data formats. Supported only for TSV, TSKV, CSV and JSONEachRow formats. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#input_format_parallel_parsing). */
@@ -1376,7 +1408,7 @@ export interface UserSettings {
   /** Maximum length of field value in HTTP header. Default value: **131072**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#http_max_field_value_size). */
   httpMaxFieldValueSize?: string | undefined;
   /** Quota accounting mode. Default value: **QUOTA_MODE_DEFAULT**. */
-  quotaMode?: UserSettingsQuotaMode | (string & {}) | undefined;
+  quotaMode?: UserSettingsQuotaMode | undefined;
   /** If enabled, data from **INSERT** query is stored in queue and later flushed to table in background. Default value: **true** for versions 26.3 and higher, **false** for versions 26.2 and lower. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#async_insert). */
   asyncInsert?: boolean | undefined;
   /** Enables or disables waiting for processing of asynchronous insertion. If enabled, server returns OK only after the data is inserted. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#wait_for_async_insert). */
@@ -1420,15 +1452,11 @@ export interface UserSettings {
   /** Controls how the query cache handles **SELECT** queries with non-deterministic functions like rand() or now(). Default value: **QUERY_CACHE_NONDETERMINISTIC_FUNCTION_HANDLING_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_nondeterministic_function_handling). */
   queryCacheNondeterministicFunctionHandling?:
     | UserSettingsQueryCacheNondeterministicFunctionHandling
-    | (string & {})
     | undefined;
   /** Controls how the query cache handles **SELECT** queries against system tables. Default value: **QUERY_CACHE_SYSTEM_TABLE_HANDLING_THROW**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#query_cache_system_table_handling). */
-  queryCacheSystemTableHandling?:
-    | UserSettingsQueryCacheSystemTableHandling
-    | (string & {})
-    | undefined;
+  queryCacheSystemTableHandling?: UserSettingsQueryCacheSystemTableHandling | undefined;
   /** Specifies which of the uniq* functions should be used to perform the **COUNT(DISTINCT ...)** construction. Default value: **COUNT_DISTINCT_IMPLEMENTATION_UNIQ_EXACT**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#count_distinct_implementation). */
-  countDistinctImplementation?: UserSettingsCountDistinctImplementation | (string & {}) | undefined;
+  countDistinctImplementation?: UserSettingsCountDistinctImplementation | undefined;
   /** Force joined subqueries and table functions to have aliases for correct name qualification. Default value: **true**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#joined_subquery_requires_alias). */
   joinedSubqueryRequiresAlias?: boolean | undefined;
   /** Determines **JOIN** behavior on filling empty cells when merging tables. If enabled, the empty cells are filled with **NULL**. Otherwise, the empty cells are filled with the default value of the corresponding field type. Default value: **false**. For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_use_nulls). */
@@ -1572,7 +1600,7 @@ export interface ConfigSpec {
   /** Whether user management through SQL commands is enabled. */
   sqlUserManagement?: boolean | undefined;
   /** Password for user 'admin' that has SQL user management access. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Whether cluster should use embedded Keeper instead of Zookeeper */
   embeddedKeeper?: boolean | undefined;
   /** Retain period of automatically created backup in days */
@@ -1585,19 +1613,21 @@ export interface ConfigSpec {
 export type DatabaseEngine =
   | "DATABASE_ENGINE_UNSPECIFIED"
   | "DATABASE_ENGINE_ATOMIC"
-  | "DATABASE_ENGINE_REPLICATED";
+  | "DATABASE_ENGINE_REPLICATED"
+  | (string & {});
 export type DeletionProtectionMode =
   | "DELETION_PROTECTION_MODE_UNSPECIFIED"
   | "DELETION_PROTECTION_MODE_DISABLED"
   | "DELETION_PROTECTION_MODE_ENABLED"
-  | "DELETION_PROTECTION_MODE_INHERITED";
+  | "DELETION_PROTECTION_MODE_INHERITED"
+  | (string & {});
 export interface DatabaseSpec {
   /** Name of the ClickHouse database. 1-63 characters long. */
   name?: string | undefined;
   /** Database engine. For details, see [ClickHouse documentation](https://clickhouse.com/docs/engines/database-engines). */
-  engine?: DatabaseEngine | (string & {}) | undefined;
+  engine?: DatabaseEngine | undefined;
   /** Deletion protection mode. Default value: `DELETION_PROTECTION_MODE_DISABLED`. */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export type DatabaseSpecList = Array<DatabaseSpec>;
 export interface Permission {
@@ -1622,7 +1652,11 @@ export interface UserQuota {
 }
 export type UserQuotaList = Array<UserQuota>;
 /** User authentication method. */
-export type AuthMethod = "AUTH_METHOD_UNSPECIFIED" | "AUTH_METHOD_PASSWORD" | "AUTH_METHOD_IAM";
+export type AuthMethod =
+  | "AUTH_METHOD_UNSPECIFIED"
+  | "AUTH_METHOD_PASSWORD"
+  | "AUTH_METHOD_IAM"
+  | (string & {});
 /** A message representing Connection Manager integration details and settings for a user in a cluster. */
 export interface UserConnectionManager {
   /** ID of the Connection Manager connection corresponding to the user. Ignored if specified in update requests. */
@@ -1636,9 +1670,9 @@ export interface UserSpec {
   /** User name. */
   name?: string | undefined;
   /** User password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Enable or disable password generation using Connection Manager. Default value: **false**. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Set of permissions to grant to the user. If not set, it's granted permissions to access all databases. */
   permissions?: PermissionList | undefined;
   /** User settings */
@@ -1646,11 +1680,11 @@ export interface UserSpec {
   /** Quotas assigned to the user. */
   quotas?: UserQuotaList | undefined;
   /** User authentication method. */
-  authMethod?: AuthMethod | (string & {}) | undefined;
+  authMethod?: AuthMethod | undefined;
   /** Connection Manager connection and settings associated with the user. */
   userConnectionManager?: UserConnectionManager | undefined;
   /** Deletion protection mode. Default value is `DELETION_PROTECTION_MODE_DISABLED`. */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export type UserSpecList = Array<UserSpec>;
 export interface AnytimeMaintenanceWindow {}
@@ -1662,11 +1696,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weelky maintenance window settings. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
   hour?: string | undefined;
 }
@@ -1687,10 +1722,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -1720,7 +1756,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the ClickHouse cluster as `key:value` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the ClickHouse cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration and resources for hosts that should be created for the ClickHouse cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Descriptions of databases to be created in the ClickHouse cluster. */
@@ -1804,7 +1840,7 @@ export interface ExternalShardReplica {
   /** Name of the user to authenticate with on the external replica. */
   user?: string | undefined;
   /** Password of the user to authenticate with on the external replica. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Priority of the external replica for load balancing. The replica with the lowest priority value is preferred when establishing a connection. */
   priority?: string | undefined;
 }
@@ -2044,7 +2080,7 @@ export interface ClusterConfig {
   /** Cluster-wide Connection Manager integration configuration */
   connectionManager?: ClusterConnectionManager | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -2053,7 +2089,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 /** A planned maintenance operation. */
 export interface MaintenanceOperation {
   /** Information about this maintenance operation. */
@@ -2189,7 +2226,7 @@ export interface ListBackupsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
+export type BackupBackupType = "BACKUP_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL" | (string & {});
 /** A ClickHouse Backup resource. See the [Developer's Guide](/docs/managed-clickhouse/concepts) for more information. */
 export interface Backup {
   /** ID of the backup. */
@@ -2298,9 +2335,21 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | "READONLY" | "RESTORING";
-export type ServiceType = "TYPE_UNSPECIFIED" | "CLICKHOUSE" | "ZOOKEEPER" | "KEEPER";
-export type ServiceHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "READONLY" | "RESTORING";
+export type HostHealth =
+  | "UNKNOWN"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | "READONLY"
+  | "RESTORING"
+  | (string & {});
+export type ServiceType =
+  | "TYPE_UNSPECIFIED"
+  | "CLICKHOUSE"
+  | "ZOOKEEPER"
+  | "KEEPER"
+  | (string & {});
+export type ServiceHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "READONLY" | "RESTORING" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. If the field has default value, it is not returned in the response. */
   type: ServiceType;
@@ -2340,14 +2389,15 @@ export interface ListHostsResponse {
 export type ListClusterLogsRequestServiceType =
   | "SERVICE_TYPE_UNSPECIFIED"
   | "CLICKHOUSE"
-  | "CLICKHOUSE_KEEPER";
+  | "CLICKHOUSE_KEEPER"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the ClickHouse cluster to request logs for. To get the ClickHouse cluster ID, use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from logs table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
@@ -2518,12 +2568,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the ClickHouse cluster to reschedule the maintenance operation for. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if [reschedule_type.IMMEDIATE] reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -2591,7 +2642,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the ClickHouse cluster as `key:value` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new ClickHouse cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the ClickHouse cluster to be created. */
   configSpec?: ConfigSpec | undefined;
   /** Configurations for ClickHouse hosts that should be created for the cluster that is being created from the backup. */
@@ -2713,10 +2764,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -2936,7 +2991,7 @@ export interface UpdateShardGroupSpecExternalShardReplica {
   /** Name of the user to authenticate with on the external replica. */
   user?: string | undefined;
   /** Password of the user to authenticate with on the external replica. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Priority of the external replica for load balancing. */
   priority?: string | undefined;
 }
@@ -3811,20 +3866,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -3873,9 +3928,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -3919,8 +3974,12 @@ function __c6(j: number): any {
           minAgeToForceMergeSeconds: S.optional(S.String),
           minAgeToForceMergeOnPartitionOnly: S.optional(S.Boolean),
           mergeMaxBlockSize: S.optional(S.String),
-          deduplicateMergeProjectionMode: S.optional(S.String),
-          lightweightMutationProjectionMode: S.optional(S.String),
+          deduplicateMergeProjectionMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEDUPLICATE_MERGE_PROJECTION_MODE_UNSPECIFIED"),
+          ),
+          lightweightMutationProjectionMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LIGHTWEIGHT_MUTATION_PROJECTION_MODE_UNSPECIFIED"),
+          ),
           replicatedDeduplicationWindow: S.optional(S.String),
           replicatedDeduplicationWindowSeconds: S.optional(S.String),
           replicatedDeduplicationWindowForAsyncInserts: S.optional(S.String),
@@ -3942,9 +4001,9 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          minPartSize: S.optional(S.String),
-          minPartSizeRatio: S.optional(S.Number),
+          method: S.optional(S.String).pipe(S.withDecodingDefaultKey("METHOD_UNSPECIFIED")),
+          minPartSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          minPartSizeRatio: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
           level: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickhouseConfigCompression" });
@@ -3953,8 +4012,8 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          age: S.optional(S.String),
-          precision: S.optional(S.String),
+          age: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          precision: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ClickhouseConfigGraphiteRollupPatternRetention" });
     case 5:
@@ -3962,9 +4021,9 @@ function __c6(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          regexp: S.optional(S.String),
-          function: S.optional(S.String),
-          retention: S.optional(__S(197, __c6, 5)),
+          regexp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          function: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          retention: S.optional(__S(197, __c6, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseConfigGraphiteRollupPattern" });
     case 7:
@@ -3972,12 +4031,12 @@ function __c6(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          patterns: S.optional(__S(199, __c6, 7)),
-          pathColumnName: S.optional(S.String),
-          timeColumnName: S.optional(S.String),
-          valueColumnName: S.optional(S.String),
-          versionColumnName: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          patterns: S.optional(__S(199, __c6, 7)).pipe(S.withDecodingDefaultKey([])),
+          pathColumnName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          timeColumnName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          valueColumnName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionColumnName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseConfigGraphiteRollup" });
     case 9:
@@ -3985,15 +4044,23 @@ function __c6(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          securityProtocol: S.optional(S.String),
-          saslMechanism: S.optional(S.String),
-          saslUsername: S.optional(S.String),
-          saslPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          securityProtocol: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SECURITY_PROTOCOL_UNSPECIFIED"),
+          ),
+          saslMechanism: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SASL_MECHANISM_UNSPECIFIED"),
+          ),
+          saslUsername: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          saslPassword: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           enableSslCertificateVerification: S.optional(S.Boolean),
           maxPollIntervalMs: S.optional(S.String),
           sessionTimeoutMs: S.optional(S.String),
-          debug: S.optional(S.String),
-          autoOffsetReset: S.optional(S.String),
+          debug: S.optional(S.String).pipe(S.withDecodingDefaultKey("DEBUG_UNSPECIFIED")),
+          autoOffsetReset: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTO_OFFSET_RESET_UNSPECIFIED"),
+          ),
           messageMaxBytes: S.optional(S.String),
           batchSize: S.optional(S.String),
         }),
@@ -4001,7 +4068,7 @@ function __c6(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           settings: S.optional(__S(202, __c6, 10)),
         }),
       ).annotate({ identifier: "ClickhouseConfigKafkaTopic" });
@@ -4010,17 +4077,19 @@ function __c6(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          username: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          vhost: S.optional(S.String),
+          username: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          vhost: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseConfigRabbitmq" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          regexp: S.optional(S.String),
-          replace: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          regexp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          replace: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseConfigQueryMaskingRule" });
     case 15:
@@ -4037,14 +4106,14 @@ function __c6(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           port: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickhouseConfigJdbcBridge" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          trustedCertificates: S.optional(__S(320, __c10, 0)),
+          trustedCertificates: S.optional(__S(320, __c10, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseConfigTls" });
     case 19:
@@ -4063,7 +4132,7 @@ function __c6(j: number): any {
           dictionariesLazyLoad: S.optional(S.Boolean),
           shutdownWaitUnfinishedQueries: S.optional(S.Boolean),
           shutdownWaitUnfinished: S.optional(S.String),
-          logLevel: S.optional(S.String),
+          logLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED")),
           queryLogRetentionSize: S.optional(S.String),
           queryLogRetentionTime: S.optional(S.String),
           queryThreadLogEnabled: S.optional(S.Boolean),
@@ -4080,7 +4149,9 @@ function __c6(j: number): any {
           textLogEnabled: S.optional(S.Boolean),
           textLogRetentionSize: S.optional(S.String),
           textLogRetentionTime: S.optional(S.String),
-          textLogLevel: S.optional(S.String),
+          textLogLevel: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED"),
+          ),
           opentelemetrySpanLogEnabled: S.optional(S.Boolean),
           opentelemetrySpanLogRetentionSize: S.optional(S.String),
           opentelemetrySpanLogRetentionTime: S.optional(S.String),
@@ -4121,9 +4192,9 @@ function __c6(j: number): any {
           keepAliveTimeout: S.optional(S.String),
           uncompressedCacheSize: S.optional(S.String),
           markCacheSize: S.optional(S.String),
-          timezone: S.optional(S.String),
+          timezone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           geobaseEnabled: S.optional(S.Boolean),
-          geobaseUri: S.optional(S.String),
+          geobaseUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           defaultDatabase: S.optional(S.String),
           defaultReplicaPath: S.optional(S.String),
           totalMemoryProfilerStep: S.optional(S.String),
@@ -4135,19 +4206,19 @@ function __c6(j: number): any {
           vectorSimilarityIndexCacheMaxEntries: S.optional(S.String),
           maxBuildVectorSimilarityIndexThreadPoolSize: S.optional(S.String),
           mergeTree: S.optional(__S(193, __c6, 1)),
-          compression: S.optional(__S(195, __c6, 3)),
-          dictionaries: S.optional(__S(160, __c5, 0)),
-          graphiteRollup: S.optional(__S(201, __c6, 9)),
+          compression: S.optional(__S(195, __c6, 3)).pipe(S.withDecodingDefaultKey([])),
+          dictionaries: S.optional(__S(160, __c5, 0)).pipe(S.withDecodingDefaultKey([])),
+          graphiteRollup: S.optional(__S(201, __c6, 9)).pipe(S.withDecodingDefaultKey([])),
           kafka: S.optional(__S(202, __c6, 10)),
-          kafkaTopics: S.optional(__S(204, __c6, 12)),
+          kafkaTopics: S.optional(__S(204, __c6, 12)).pipe(S.withDecodingDefaultKey([])),
           rabbitmq: S.optional(__S(205, __c6, 13)),
-          queryMaskingRules: S.optional(__S(207, __c6, 15)),
+          queryMaskingRules: S.optional(__S(207, __c6, 15)).pipe(S.withDecodingDefaultKey([])),
           queryCache: S.optional(__S(208, __c6, 16)),
           jdbcBridge: S.optional(__S(209, __c6, 17)),
           mysqlProtocol: S.optional(S.Boolean),
           grpcProtocol: S.optional(S.Boolean),
           arrowflightProtocol: S.optional(S.Boolean),
-          customMacros: S.optional(__S(296, __c9, 8)),
+          customMacros: S.optional(__S(296, __c9, 8)).pipe(S.withDecodingDefaultKey([])),
           tls: S.optional(__S(210, __c6, 18)),
           builtinDictionariesReloadInterval: S.optional(S.String),
         }),
@@ -4200,18 +4271,18 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryStructureId" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          nullValue: S.optional(S.String),
-          expression: S.optional(S.String),
-          hierarchical: S.optional(S.Boolean),
-          injective: S.optional(S.Boolean),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nullValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          expression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          hierarchical: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          injective: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryStructureAttribute" });
     case 2:
@@ -4219,7 +4290,7 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(290, __c9, 2)),
+          attributes: S.optional(__S(290, __c9, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryStructureKey" });
     case 4:
@@ -4229,40 +4300,42 @@ function __c9(j: number): any {
           key: S.optional(__S(291, __c9, 3)),
           rangeMin: S.optional(__S(289, __c9, 1)),
           rangeMax: S.optional(__S(289, __c9, 1)),
-          attributes: S.optional(__S(290, __c9, 2)),
+          attributes: S.optional(__S(290, __c9, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryStructure" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          sizeInCells: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          sizeInCells: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           allowReadExpiredKeys: S.optional(S.Boolean),
-          maxUpdateQueueSize: S.optional(S.String),
-          updateQueuePushTimeoutMilliseconds: S.optional(S.String),
-          queryWaitTimeoutMilliseconds: S.optional(S.String),
-          maxThreadsForUpdates: S.optional(S.String),
-          initialArraySize: S.optional(S.String),
-          maxArraySize: S.optional(S.String),
+          maxUpdateQueueSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          updateQueuePushTimeoutMilliseconds: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("0"),
+          ),
+          queryWaitTimeoutMilliseconds: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxThreadsForUpdates: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          initialArraySize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxArraySize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           accessToKeyFromAttributes: S.optional(S.Boolean),
-          blockSize: S.optional(S.String),
-          fileSize: S.optional(S.String),
-          readBufferSize: S.optional(S.String),
-          writeBufferSize: S.optional(S.String),
+          blockSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          fileSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          readBufferSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          writeBufferSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryLayout" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          min: S.optional(S.String),
-          max: S.optional(S.String),
+          min: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          max: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryRange" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryHttpSourceHeader" });
     case 8:
@@ -4270,19 +4343,21 @@ function __c9(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          format: S.optional(S.String),
-          headers: S.optional(__S(296, __c9, 8)),
+          url: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          format: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          headers: S.optional(__S(296, __c9, 8)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryHttpSource" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
-          priority: S.optional(S.String),
-          port: S.optional(S.String),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryMysqlSourceReplica" });
     case 11:
@@ -4290,14 +4365,16 @@ function __c9(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          db: S.optional(S.String),
-          table: S.optional(S.String),
-          port: S.optional(S.String),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          replicas: S.optional(__S(299, __c9, 11)),
-          where: S.optional(S.String),
-          invalidateQuery: S.optional(S.String),
+          db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          replicas: S.optional(__S(299, __c9, 11)).pipe(S.withDecodingDefaultKey([])),
+          where: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          invalidateQuery: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           closeConnection: S.optional(S.Boolean),
           shareConnection: S.optional(S.Boolean),
         }),
@@ -4305,69 +4382,79 @@ function __c9(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          db: S.optional(S.String),
-          table: S.optional(S.String),
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          where: S.optional(S.String),
+          db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          where: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           secure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryClickhouseSource" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          db: S.optional(S.String),
-          collection: S.optional(S.String),
-          host: S.optional(S.String),
-          port: S.optional(S.String),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          options: S.optional(S.String),
+          db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collection: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          options: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryMongodbSource" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          db: S.optional(S.String),
-          table: S.optional(S.String),
-          hosts: S.optional(__S(320, __c10, 0)),
-          port: S.optional(S.String),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          invalidateQuery: S.optional(S.String),
-          sslMode: S.optional(S.String),
+          db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          hosts: S.optional(__S(320, __c10, 0)).pipe(S.withDecodingDefaultKey([])),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          invalidateQuery: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          sslMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("SSL_MODE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryPostgresqlSource" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          db: S.optional(S.String),
-          table: S.optional(S.String),
-          replicas: S.optional(__S(299, __c9, 11)),
-          port: S.optional(S.String),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          invalidateQuery: S.optional(S.String),
-          sslMode: S.optional(S.String),
-          where: S.optional(S.String),
-          query: S.optional(S.String),
+          db: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          table: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          replicas: S.optional(__S(299, __c9, 11)).pipe(S.withDecodingDefaultKey([])),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          invalidateQuery: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          sslMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("SSL_MODE_UNSPECIFIED")),
+          where: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           backgroundReconnect: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryPostgresqlSourceV2" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          httpProxyUrls: S.optional(__S(320, __c10, 0)),
-          cypressPath: S.optional(S.String),
-          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          httpProxyUrls: S.optional(__S(320, __c10, 0)).pipe(S.withDecodingDefaultKey([])),
+          cypressPath: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
         }),
       ).annotate({ identifier: "ClickhouseConfigExternalDictionaryYtSourceV2" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           structure: S.optional(__S(292, __c9, 4)),
           layout: S.optional(__S(293, __c9, 5)),
           fixedLifetime: S.optional(S.String),
@@ -4459,9 +4546,9 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -4478,7 +4565,7 @@ function __c15(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           clickhouse: S.optional(__S(482, __c15, 2)),
           zookeeper: S.optional(__S(1602, __c50, 2)),
           backupWindowStart: S.optional(__S(1603, __c50, 3)),
@@ -4489,39 +4576,39 @@ function __c15(j: number): any {
           embeddedKeeper: S.optional(S.Boolean),
           backupRetainPeriodDays: S.optional(S.String),
           performanceDiagnostics: S.optional(__S(1606, __c50, 6)),
-          fullVersion: S.String,
+          fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(1607, __c50, 7)),
         }),
       ).annotate({ identifier: "ClusterConfig" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(1568, __c49, 0),
-          environment: S.String,
-          monitoring: __S(481, __c15, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(1568, __c49, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(481, __c15, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(483, __c15, 3)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
-          serviceAccountId: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
           maintenanceWindow: S.optional(__S(1610, __c50, 10)),
           plannedOperation: S.optional(__S(484, __c15, 4)),
-          securityGroupIds: __S(320, __c10, 0),
-          deletionProtection: S.Boolean,
+          securityGroupIds: __S(320, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           diskEncryptionKeyId: S.optional(S.String),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindows: S.optional(__S(1614, __c50, 14)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
@@ -4565,10 +4652,10 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           config: S.optional(__S(545, __c17, 1)),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetShardResponse" });
   }
@@ -4596,11 +4683,11 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          description: S.String,
-          shardNames: __S(320, __c10, 0),
-          externalShards: __S(1731, __c54, 3),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          shardNames: __S(320, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          externalShards: __S(1731, __c54, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetShardGroupResponse" });
   }
@@ -4625,8 +4712,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(672, __c21, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(672, __c21, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -4642,16 +4729,16 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(704, __c22, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -4676,14 +4763,14 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
-          sourceShardNames: __S(320, __c10, 0),
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          sourceShardNames: __S(320, __c10, 0).pipe(S.withDecodingDefaultKey([])),
           startedAt: S.optional(S.String),
-          size: S.String,
-          type: S.String,
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -4691,8 +4778,8 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(738, __c23, 2),
-          nextPageToken: S.String,
+          backups: __S(738, __c23, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -4720,8 +4807,8 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(769, __c24, 1),
-          nextPageToken: S.String,
+          clusters: __S(769, __c24, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -4746,8 +4833,8 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          externalDictionaries: __S(160, __c5, 0),
-          nextPageToken: S.String,
+          externalDictionaries: __S(160, __c5, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListExternalDictionariesResponse" });
   }
@@ -4772,8 +4859,8 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          health: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -4781,16 +4868,16 @@ function __c26(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
-          type: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           resources: S.optional(__S(128, __c4, 0)),
-          health: S.String,
-          services: __S(834, __c26, 2),
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
-          shardName: S.String,
+          health: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
+          services: __S(834, __c26, 2).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          shardName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Host" });
     case 4:
@@ -4798,8 +4885,8 @@ function __c26(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(836, __c26, 4),
-          nextPageToken: S.String,
+          hosts: __S(836, __c26, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -4849,7 +4936,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(1568, __c49, 0),
+          message: __S(1568, __c49, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -4857,8 +4944,8 @@ function __c28(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(898, __c28, 2),
-          nextPageToken: S.String,
+          logs: __S(898, __c28, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -4885,8 +4972,8 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(929, __c29, 1),
-          nextPageToken: S.String,
+          operations: __S(929, __c29, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -4913,8 +5000,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shardGroups: __S(961, __c30, 1),
-          nextPageToken: S.String,
+          shardGroups: __S(961, __c30, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListShardGroupsResponse" });
   }
@@ -4941,8 +5028,8 @@ function __c31(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shards: __S(993, __c31, 1),
-          nextPageToken: S.String,
+          shards: __S(993, __c31, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListShardsResponse" });
   }
@@ -5458,14 +5545,20 @@ function __c50(j: number): any {
           lightweightDeletesSync: S.optional(S.String),
           maxReplicaDelayForDistributedQueries: S.optional(S.String),
           fallbackToStaleReplicasForDistributedQueries: S.optional(S.Boolean),
-          distributedProductMode: S.optional(S.String),
+          distributedProductMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DISTRIBUTED_PRODUCT_MODE_UNSPECIFIED"),
+          ),
           distributedAggregationMemoryEfficient: S.optional(S.Boolean),
           distributedDdlTaskTimeout: S.optional(S.String),
-          distributedDdlOutputMode: S.optional(S.String),
+          distributedDdlOutputMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DISTRIBUTED_DDL_OUTPUT_MODE_UNSPECIFIED"),
+          ),
           skipUnavailableShards: S.optional(S.Boolean),
           useHedgedRequests: S.optional(S.Boolean),
           hedgedConnectionTimeoutMs: S.optional(S.String),
-          loadBalancing: S.optional(S.String),
+          loadBalancing: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOAD_BALANCING_UNSPECIFIED"),
+          ),
           preferLocalhostReplica: S.optional(S.Boolean),
           compileExpressions: S.optional(S.Boolean),
           minCountToCompileExpression: S.optional(S.String),
@@ -5487,8 +5580,12 @@ function __c50(j: number): any {
           groupByTwoLevelThreshold: S.optional(S.String),
           groupByTwoLevelThresholdBytes: S.optional(S.String),
           deduplicateBlocksInDependentMaterializedViews: S.optional(S.Boolean),
-          localFilesystemReadMethod: S.optional(S.String),
-          remoteFilesystemReadMethod: S.optional(S.String),
+          localFilesystemReadMethod: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOCAL_FILESYSTEM_READ_METHOD_UNSPECIFIED"),
+          ),
+          remoteFilesystemReadMethod: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("REMOTE_FILESYSTEM_READ_METHOD_UNSPECIFIED"),
+          ),
           priority: S.optional(S.String),
           maxThreads: S.optional(S.String),
           maxInsertThreads: S.optional(S.String),
@@ -5509,29 +5606,47 @@ function __c50(j: number): any {
           forcePrimaryKey: S.optional(S.Boolean),
           maxRowsToRead: S.optional(S.String),
           maxBytesToRead: S.optional(S.String),
-          readOverflowMode: S.optional(S.String),
+          readOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxRowsToGroupBy: S.optional(S.String),
-          groupByOverflowMode: S.optional(S.String),
+          groupByOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GROUP_BY_OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxRowsToSort: S.optional(S.String),
           maxBytesToSort: S.optional(S.String),
-          sortOverflowMode: S.optional(S.String),
+          sortOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxResultRows: S.optional(S.String),
           maxResultBytes: S.optional(S.String),
-          resultOverflowMode: S.optional(S.String),
+          resultOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxRowsInDistinct: S.optional(S.String),
           maxBytesInDistinct: S.optional(S.String),
-          distinctOverflowMode: S.optional(S.String),
+          distinctOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxRowsToTransfer: S.optional(S.String),
           maxBytesToTransfer: S.optional(S.String),
-          transferOverflowMode: S.optional(S.String),
+          transferOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxExecutionTime: S.optional(S.String),
-          timeoutOverflowMode: S.optional(S.String),
+          timeoutOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxRowsInSet: S.optional(S.String),
           maxBytesInSet: S.optional(S.String),
-          setOverflowMode: S.optional(S.String),
+          setOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxRowsInJoin: S.optional(S.String),
           maxBytesInJoin: S.optional(S.String),
-          joinOverflowMode: S.optional(S.String),
+          joinOverflowMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OVERFLOW_MODE_UNSPECIFIED"),
+          ),
           maxColumnsToRead: S.optional(S.String),
           maxTemporaryColumns: S.optional(S.String),
           maxTemporaryNonConstColumns: S.optional(S.String),
@@ -5553,16 +5668,22 @@ function __c50(j: number): any {
             S.Boolean.pipe(T.Body("outputFormatJsonQuote_64bitIntegers")),
           ),
           outputFormatJsonQuoteDenormals: S.optional(S.Boolean),
-          dateTimeInputFormat: S.optional(S.String),
-          dateTimeOutputFormat: S.optional(S.String),
+          dateTimeInputFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DATE_TIME_INPUT_FORMAT_UNSPECIFIED"),
+          ),
+          dateTimeOutputFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DATE_TIME_OUTPUT_FORMAT_UNSPECIFIED"),
+          ),
           lowCardinalityAllowInNativeFormat: S.optional(S.Boolean),
           emptyResultForAggregationByEmptySet: S.optional(S.Boolean),
-          formatRegexp: S.optional(S.String),
-          formatRegexpEscapingRule: S.optional(S.String),
+          formatRegexp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          formatRegexpEscapingRule: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FORMAT_REGEXP_ESCAPING_RULE_UNSPECIFIED"),
+          ),
           formatRegexpSkipUnmatched: S.optional(S.Boolean),
           inputFormatParallelParsing: S.optional(S.Boolean),
           inputFormatImportNestedJson: S.optional(S.Boolean),
-          formatAvroSchemaRegistryUrl: S.optional(S.String),
+          formatAvroSchemaRegistryUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dataTypeDefaultNullable: S.optional(S.Boolean),
           httpConnectionTimeout: S.optional(S.String),
           httpReceiveTimeout: S.optional(S.String),
@@ -5575,7 +5696,7 @@ function __c50(j: number): any {
           maxHttpGetRedirects: S.optional(S.String),
           httpMaxFieldNameSize: S.optional(S.String),
           httpMaxFieldValueSize: S.optional(S.String),
-          quotaMode: S.optional(S.String),
+          quotaMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("QUOTA_MODE_UNSPECIFIED")),
           asyncInsert: S.optional(S.Boolean),
           waitForAsyncInsert: S.optional(S.Boolean),
           waitForAsyncInsertTimeout: S.optional(S.String),
@@ -5594,16 +5715,22 @@ function __c50(j: number): any {
           queryCacheTtl: S.optional(S.String),
           queryCacheMaxEntries: S.optional(S.String),
           queryCacheMaxSizeInBytes: S.optional(S.String),
-          queryCacheTag: S.optional(S.String),
+          queryCacheTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           queryCacheShareBetweenUsers: S.optional(S.Boolean),
-          queryCacheNondeterministicFunctionHandling: S.optional(S.String),
-          queryCacheSystemTableHandling: S.optional(S.String),
-          countDistinctImplementation: S.optional(S.String),
+          queryCacheNondeterministicFunctionHandling: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("QUERY_CACHE_NONDETERMINISTIC_FUNCTION_HANDLING_UNSPECIFIED"),
+          ),
+          queryCacheSystemTableHandling: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("QUERY_CACHE_SYSTEM_TABLE_HANDLING_UNSPECIFIED"),
+          ),
+          countDistinctImplementation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COUNT_DISTINCT_IMPLEMENTATION_UNSPECIFIED"),
+          ),
           joinedSubqueryRequiresAlias: S.optional(S.Boolean),
           joinUseNulls: S.optional(S.Boolean),
           transformNullIn: S.optional(S.Boolean),
           insertNullAsDefault: S.optional(S.Boolean),
-          joinAlgorithm: S.optional(__S(1600, __c50, 0)),
+          joinAlgorithm: S.optional(__S(1600, __c50, 0)).pipe(S.withDecodingDefaultKey([])),
           anyJoinDistinctRightTableKeys: S.optional(S.Boolean),
           allowSuspiciousLowCardinalityTypes: S.optional(S.Boolean),
           flattenNested: S.optional(S.Boolean),
@@ -5638,27 +5765,27 @@ function __c50(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
-          metrika: S.optional(S.Boolean),
-          serverless: S.optional(S.Boolean),
-          dataTransfer: S.optional(S.Boolean),
-          yandexQuery: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          metrika: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          serverless: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          yandexQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           moveFactor: S.optional(S.Number),
           dataCacheEnabled: S.optional(S.Boolean),
           dataCacheMaxSize: S.optional(S.String),
@@ -5677,8 +5804,8 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          connectionsFolderId: S.optional(S.String),
-          secretsFolderId: S.optional(S.String),
+          connectionsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClusterConnectionManager" });
     case 8:
@@ -5686,8 +5813,8 @@ function __c50(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 10:
@@ -5700,10 +5827,10 @@ function __c50(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(1603, __c50, 3)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 12:
@@ -5711,7 +5838,7 @@ function __c50(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(1612, __c50, 12)),
+          slots: S.optional(__S(1612, __c50, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 14:
@@ -5798,11 +5925,13 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(S.String),
+          host: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           port: S.optional(S.String),
           secure: S.optional(S.Boolean),
-          user: S.optional(S.String),
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           priority: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalShardReplica" });
@@ -5811,9 +5940,9 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           weight: S.optional(S.String),
-          replicas: S.optional(__S(1729, __c54, 1)),
+          replicas: S.optional(__S(1729, __c54, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ExternalShard" });
     case 3:

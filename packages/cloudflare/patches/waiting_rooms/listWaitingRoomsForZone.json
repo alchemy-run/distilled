@@ -2,29 +2,8 @@
   "description": "Align waiting_rooms#ListForZone with distilled cloudflare/waiting-rooms listWaitingRoomsForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZone/input/target",
-      "value": "com.cloudflare.waiting_rooms#ListWaitingRoomsForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZone/output/target",
-      "value": "com.cloudflare.waiting_rooms#ListWaitingRoomsForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZone/traits/smithy.api#paginated",
-      "value": {
-        "mode": "page",
-        "inputToken": "page",
-        "outputToken": "resultInfo.page",
-        "items": "result",
-        "pageSize": "perPage"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.waiting_rooms#ListWaitingRoomsForZone/errors",
+      "path": "/shapes/com.cloudflare.waiting_rooms#WaitingRoomListWaitingRooms/errors",
       "value": [
         {
           "target": "com.cloudflare.waiting_rooms#Forbidden"

@@ -135,6 +135,26 @@ export class DnsRecordAlreadyExists
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class DnsRecordHostConflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DnsRecordHostConflict>()("DnsRecordHostConflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [
+      { code: 81053 },
+      { status: 400, message: { includes: "record with that host already exists" } },
+    ],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class DnsSettingNotAvailable
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<DnsSettingNotAvailable>()("DnsSettingNotAvailable", {
@@ -308,12 +328,13 @@ export class ViewNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface DnsRecordsDnsRecordBatchDelete {
+export interface DnsRecordBatchDelete {
+  /** Identifier. */
   id?: string | undefined;
 }
-export type BatchRecordRequestDeletesList = Array<DnsRecordsDnsRecordBatchDelete>;
+export type BulkApplyRecordsRequestDeletes = Array<DnsRecordBatchDelete>;
 /** Settings for the DNS record. */
-export interface DnsRecordsDnsRecordBatchPatchInputSettings {
+export interface DnsRecordBatchPatchInputSettings {
   /** When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
   ipv4Only?: boolean | undefined;
   /** When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
@@ -323,17 +344,17 @@ export interface DnsRecordsDnsRecordBatchPatchInputSettings {
 }
 /** Custom tags for the DNS record. This field has no effect on DNS responses. */
 export type DnsRecordsTags = Array<string>;
-export type DnsRecordsTtlCase1 = 1;
+export type DnsRecordsTtl1 = 1;
 /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
-export type DnsRecordsTtl = number | DnsRecordsTtlCase1 | (number & {});
+export type DnsRecordsTtl = number | DnsRecordsTtl1 | (number & {});
 /** Record type. */
-export type DnsRecordsDnsRecordBatchPatchInputType = "A";
+export type DnsRecordBatchPatchInputType = "A";
 /** Latitude direction. */
-export type DnsRecordsDnsRecordBatchPatchInputDataLatDirection = "N" | "S";
+export type DnsRecordBatchPatchInputDataLatDirection = "N" | "S";
 /** Longitude direction. */
-export type DnsRecordsDnsRecordBatchPatchInputDataLongDirection = "E" | "W";
+export type DnsRecordBatchPatchInputDataLongDirection = "E" | "W";
 /** Components of a CAA record. */
-export interface DnsRecordsDnsRecordBatchPatchInputData {
+export interface DnsRecordBatchPatchInputData {
   /** Flags for the CAA record. */
   flags?: number | undefined;
   /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
@@ -365,7 +386,7 @@ export interface DnsRecordsDnsRecordBatchPatchInputData {
   /** Degrees of latitude. */
   latDegrees?: number | undefined;
   /** Latitude direction. */
-  latDirection?: DnsRecordsDnsRecordBatchPatchInputDataLatDirection | (string & {}) | undefined;
+  latDirection?: DnsRecordBatchPatchInputDataLatDirection | (string & {}) | undefined;
   /** Minutes of latitude. */
   latMinutes?: number | undefined;
   /** Seconds of latitude. */
@@ -373,7 +394,7 @@ export interface DnsRecordsDnsRecordBatchPatchInputData {
   /** Degrees of longitude. */
   longDegrees?: number | undefined;
   /** Longitude direction. */
-  longDirection?: DnsRecordsDnsRecordBatchPatchInputDataLongDirection | (string & {}) | undefined;
+  longDirection?: DnsRecordBatchPatchInputDataLongDirection | (string & {}) | undefined;
   /** Minutes of longitude. */
   longMinutes?: number | undefined;
   /** Seconds of longitude. */
@@ -407,27 +428,33 @@ export interface DnsRecordsDnsRecordBatchPatchInputData {
   /** Fingerprint. */
   fingerprint?: string | undefined;
 }
-export interface DnsRecordsDnsRecordBatchPatchInput {
+export interface DnsRecordBatchPatchInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
   /** Settings for the DNS record. */
-  settings?: DnsRecordsDnsRecordBatchPatchInputSettings | undefined;
+  settings?: DnsRecordBatchPatchInputSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
   /** Record type. */
-  type?: DnsRecordsDnsRecordBatchPatchInputType | (string & {}) | undefined;
+  type?: DnsRecordBatchPatchInputType | (string & {}) | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
   /** Components of a CAA record. */
-  data?: DnsRecordsDnsRecordBatchPatchInputData | undefined;
+  data?: DnsRecordBatchPatchInputData | undefined;
+  /** Identifier. */
   id: string;
 }
-export type BatchRecordRequestPatchesList = Array<DnsRecordsDnsRecordBatchPatchInput>;
+export type BulkApplyRecordsRequestPatches = Array<DnsRecordBatchPatchInput>;
 /** Settings for the DNS record. */
 export interface DnsRecordsSettings {
   /** When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
@@ -436,128 +463,175 @@ export interface DnsRecordsSettings {
   ipv6Only?: boolean | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsARecordType = "A";
-export interface DnsRecordsARecord {
+export type ARecordType = "A";
+export interface ARecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
   /** Record type. */
-  type?: DnsRecordsARecordType | (string & {}) | undefined;
+  type?: ARecordType | (string & {}) | undefined;
 }
 /** Record type. */
-export type DnsRecordsAAAARecordType = "AAAA";
-export interface DnsRecordsAAAARecord {
+export type AAAARecordType = "AAAA";
+export interface AAAARecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv6 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
   /** Record type. */
-  type?: DnsRecordsAAAARecordType | (string & {}) | undefined;
+  type?: AAAARecordType | (string & {}) | undefined;
 }
 /** Settings for the DNS record. */
-export type DnsRecordsCNAMERecordSettings = DnsRecordsDnsRecordBatchPatchInputSettings;
+export type CNAMERecordSettings = DnsRecordBatchPatchInputSettings;
 /** Record type. */
-export type DnsRecordsCNAMERecordType = "CNAME";
-export interface DnsRecordsCNAMERecord {
+export type CNAMERecordType = "CNAME";
+export interface CNAMERecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
   /** Settings for the DNS record. */
-  settings?: DnsRecordsDnsRecordBatchPatchInputSettings | undefined;
+  settings?: DnsRecordBatchPatchInputSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid hostname. Must not match the record's name. */
   content?: string | undefined;
   /** Record type. */
-  type?: DnsRecordsCNAMERecordType | (string & {}) | undefined;
+  type?: CNAMERecordType | (string & {}) | undefined;
 }
 /** Record type. */
-export type DnsRecordsMXRecordType = "MX";
-export interface DnsRecordsMXRecord {
+export type MXRecordType = "MX";
+export interface MXRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid mail server hostname. */
   content?: string | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
   /** Record type. */
-  type?: DnsRecordsMXRecordType | (string & {}) | undefined;
+  type?: MXRecordType | (string & {}) | undefined;
 }
 /** Record type. */
-export type DnsRecordsNSRecordType = "NS";
-export interface DnsRecordsNSRecord {
+export type NSRecordType = "NS";
+export interface NSRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid name server host name. */
   content?: string | undefined;
   /** Record type. */
-  type?: DnsRecordsNSRecordType | (string & {}) | undefined;
+  type?: NSRecordType | (string & {}) | undefined;
 }
 /** Record type. */
-export type DnsRecordsOPENPGPKEYRecordType = "OPENPGPKEY";
-export interface DnsRecordsOPENPGPKEYRecord {
+export type OPENPGPKEYRecordType = "OPENPGPKEY";
+export interface OPENPGPKEYRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
   content?: string | undefined;
   /** Record type. */
-  type?: DnsRecordsOPENPGPKEYRecordType | (string & {}) | undefined;
+  type?: OPENPGPKEYRecordType | (string & {}) | undefined;
 }
 /** Record type. */
-export type DnsRecordsPTRRecordType = "PTR";
-export interface DnsRecordsPTRRecord {
+export type PTRRecordType = "PTR";
+export interface PTRRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Domain name pointing to the address. */
   content?: string | undefined;
   /** Record type. */
-  type?: DnsRecordsPTRRecordType | (string & {}) | undefined;
+  type?: PTRRecordType | (string & {}) | undefined;
 }
 /** Record type. */
-export type DnsRecordsTXTRecordType = "TXT";
-export interface DnsRecordsTXTRecord {
+export type TXTRecordType = "TXT";
+export interface TXTRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split. Learn more at <https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/>. */
   content?: string | undefined;
   /** Record type. */
-  type?: DnsRecordsTXTRecordType | (string & {}) | undefined;
+  type?: TXTRecordType | (string & {}) | undefined;
 }
 /** Components of a CAA record. */
-export interface DnsRecordsCAARecordInputData {
+export interface CAARecordInputData {
   /** Flags for the CAA record. */
   flags?: number | undefined;
   /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
@@ -566,21 +640,27 @@ export interface DnsRecordsCAARecordInputData {
   value?: string | undefined;
 }
 /** Record type. */
-export type DnsRecordsCAARecordInputType = "CAA";
-export interface DnsRecordsCAARecordInput {
+export type CAARecordInputType = "CAA";
+export interface CAARecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a CAA record. */
-  data?: DnsRecordsCAARecordInputData | undefined;
+  data?: CAARecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsCAARecordInputType | (string & {}) | undefined;
+  type?: CAARecordInputType | (string & {}) | undefined;
 }
 /** Components of a CERT record. */
-export interface DnsRecordsCERTRecordInputData {
+export interface CERTRecordInputData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Certificate. */
@@ -591,21 +671,27 @@ export interface DnsRecordsCERTRecordInputData {
   type?: number | undefined;
 }
 /** Record type. */
-export type DnsRecordsCERTRecordInputType = "CERT";
-export interface DnsRecordsCERTRecordInput {
+export type CERTRecordInputType = "CERT";
+export interface CERTRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a CERT record. */
-  data?: DnsRecordsCERTRecordInputData | undefined;
+  data?: CERTRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsCERTRecordInputType | (string & {}) | undefined;
+  type?: CERTRecordInputType | (string & {}) | undefined;
 }
 /** Components of a DNSKEY record. */
-export interface DnsRecordsDNSKEYRecordInputData {
+export interface DNSKEYRecordInputData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Flags. */
@@ -616,21 +702,27 @@ export interface DnsRecordsDNSKEYRecordInputData {
   publicKey?: string | undefined;
 }
 /** Record type. */
-export type DnsRecordsDNSKEYRecordInputType = "DNSKEY";
-export interface DnsRecordsDNSKEYRecordInput {
+export type DNSKEYRecordInputType = "DNSKEY";
+export interface DNSKEYRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a DNSKEY record. */
-  data?: DnsRecordsDNSKEYRecordInputData | undefined;
+  data?: DNSKEYRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsDNSKEYRecordInputType | (string & {}) | undefined;
+  type?: DNSKEYRecordInputType | (string & {}) | undefined;
 }
 /** Components of a DS record. */
-export interface DnsRecordsDSRecordInputData {
+export interface DSRecordInputData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Digest. */
@@ -641,21 +733,27 @@ export interface DnsRecordsDSRecordInputData {
   keyTag?: number | undefined;
 }
 /** Record type. */
-export type DnsRecordsDSRecordInputType = "DS";
-export interface DnsRecordsDSRecordInput {
+export type DSRecordInputType = "DS";
+export interface DSRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a DS record. */
-  data?: DnsRecordsDSRecordInputData | undefined;
+  data?: DSRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsDSRecordInputType | (string & {}) | undefined;
+  type?: DSRecordInputType | (string & {}) | undefined;
 }
 /** Components of a HTTPS record. */
-export interface DnsRecordsHTTPSRecordInputData {
+export interface HTTPSRecordInputData {
   /** Priority. */
   priority?: number | undefined;
   /** Target. */
@@ -664,31 +762,37 @@ export interface DnsRecordsHTTPSRecordInputData {
   value?: string | undefined;
 }
 /** Record type. */
-export type DnsRecordsHTTPSRecordInputType = "HTTPS";
-export interface DnsRecordsHTTPSRecordInput {
+export type HTTPSRecordInputType = "HTTPS";
+export interface HTTPSRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a HTTPS record. */
-  data?: DnsRecordsHTTPSRecordInputData | undefined;
+  data?: HTTPSRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsHTTPSRecordInputType | (string & {}) | undefined;
+  type?: HTTPSRecordInputType | (string & {}) | undefined;
 }
 /** Latitude direction. */
-export type DnsRecordsLOCRecordInputDataLatDirection = "N" | "S";
+export type LOCRecordInputDataLatDirection = "N" | "S";
 /** Longitude direction. */
-export type DnsRecordsLOCRecordInputDataLongDirection = "E" | "W";
+export type LOCRecordInputDataLongDirection = "E" | "W";
 /** Components of a LOC record. */
-export interface DnsRecordsLOCRecordInputData {
+export interface LOCRecordInputData {
   /** Altitude of location in meters. */
   altitude?: number | undefined;
   /** Degrees of latitude. */
   latDegrees?: number | undefined;
   /** Latitude direction. */
-  latDirection?: DnsRecordsLOCRecordInputDataLatDirection | (string & {}) | undefined;
+  latDirection?: LOCRecordInputDataLatDirection | (string & {}) | undefined;
   /** Minutes of latitude. */
   latMinutes?: number | undefined;
   /** Seconds of latitude. */
@@ -696,7 +800,7 @@ export interface DnsRecordsLOCRecordInputData {
   /** Degrees of longitude. */
   longDegrees?: number | undefined;
   /** Longitude direction. */
-  longDirection?: DnsRecordsLOCRecordInputDataLongDirection | (string & {}) | undefined;
+  longDirection?: LOCRecordInputDataLongDirection | (string & {}) | undefined;
   /** Minutes of longitude. */
   longMinutes?: number | undefined;
   /** Seconds of longitude. */
@@ -709,21 +813,27 @@ export interface DnsRecordsLOCRecordInputData {
   size?: number | undefined;
 }
 /** Record type. */
-export type DnsRecordsLOCRecordInputType = "LOC";
-export interface DnsRecordsLOCRecordInput {
+export type LOCRecordInputType = "LOC";
+export interface LOCRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a LOC record. */
-  data?: DnsRecordsLOCRecordInputData | undefined;
+  data?: LOCRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsLOCRecordInputType | (string & {}) | undefined;
+  type?: LOCRecordInputType | (string & {}) | undefined;
 }
 /** Components of a NAPTR record. */
-export interface DnsRecordsNAPTRRecordInputData {
+export interface NAPTRRecordInputData {
   /** Flags. */
   flags?: string | undefined;
   /** Order. */
@@ -738,21 +848,27 @@ export interface DnsRecordsNAPTRRecordInputData {
   service?: string | undefined;
 }
 /** Record type. */
-export type DnsRecordsNAPTRRecordInputType = "NAPTR";
-export interface DnsRecordsNAPTRRecordInput {
+export type NAPTRRecordInputType = "NAPTR";
+export interface NAPTRRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a NAPTR record. */
-  data?: DnsRecordsNAPTRRecordInputData | undefined;
+  data?: NAPTRRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsNAPTRRecordInputType | (string & {}) | undefined;
+  type?: NAPTRRecordInputType | (string & {}) | undefined;
 }
 /** Components of a SMIMEA record. */
-export interface DnsRecordsSMIMEARecordInputData {
+export interface SMIMEARecordInputData {
   /** Certificate. */
   certificate?: string | undefined;
   /** Matching Type. */
@@ -763,21 +879,27 @@ export interface DnsRecordsSMIMEARecordInputData {
   usage?: number | undefined;
 }
 /** Record type. */
-export type DnsRecordsSMIMEARecordInputType = "SMIMEA";
-export interface DnsRecordsSMIMEARecordInput {
+export type SMIMEARecordInputType = "SMIMEA";
+export interface SMIMEARecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a SMIMEA record. */
-  data?: DnsRecordsSMIMEARecordInputData | undefined;
+  data?: SMIMEARecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsSMIMEARecordInputType | (string & {}) | undefined;
+  type?: SMIMEARecordInputType | (string & {}) | undefined;
 }
 /** Components of a SRV record. */
-export interface DnsRecordsSRVRecordInputData {
+export interface SRVRecordInputData {
   /** The port of the service. */
   port?: number | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
@@ -788,21 +910,27 @@ export interface DnsRecordsSRVRecordInputData {
   weight?: number | undefined;
 }
 /** Record type. */
-export type DnsRecordsSRVRecordInputType = "SRV";
-export interface DnsRecordsSRVRecordInput {
+export type SRVRecordInputType = "SRV";
+export interface SRVRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a SRV record. */
-  data?: DnsRecordsSRVRecordInputData | undefined;
+  data?: SRVRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsSRVRecordInputType | (string & {}) | undefined;
+  type?: SRVRecordInputType | (string & {}) | undefined;
 }
 /** Components of a SSHFP record. */
-export interface DnsRecordsSSHFPRecordInputData {
+export interface SSHFPRecordInputData {
   /** Algorithm. */
   algorithm?: number | undefined;
   /** Fingerprint. */
@@ -811,107 +939,131 @@ export interface DnsRecordsSSHFPRecordInputData {
   type?: number | undefined;
 }
 /** Record type. */
-export type DnsRecordsSSHFPRecordInputType = "SSHFP";
-export interface DnsRecordsSSHFPRecordInput {
+export type SSHFPRecordInputType = "SSHFP";
+export interface SSHFPRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a SSHFP record. */
-  data?: DnsRecordsSSHFPRecordInputData | undefined;
+  data?: SSHFPRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsSSHFPRecordInputType | (string & {}) | undefined;
+  type?: SSHFPRecordInputType | (string & {}) | undefined;
 }
 /** Components of a SVCB record. */
-export type DnsRecordsSVCBRecordInputData = DnsRecordsHTTPSRecordInputData;
+export type SVCBRecordInputData = HTTPSRecordInputData;
 /** Record type. */
-export type DnsRecordsSVCBRecordInputType = "SVCB";
-export interface DnsRecordsSVCBRecordInput {
+export type SVCBRecordInputType = "SVCB";
+export interface SVCBRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a SVCB record. */
-  data?: DnsRecordsHTTPSRecordInputData | undefined;
+  data?: HTTPSRecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsSVCBRecordInputType | (string & {}) | undefined;
+  type?: SVCBRecordInputType | (string & {}) | undefined;
 }
 /** Components of a TLSA record. */
-export type DnsRecordsTLSARecordInputData = DnsRecordsSMIMEARecordInputData;
+export type TLSARecordInputData = SMIMEARecordInputData;
 /** Record type. */
-export type DnsRecordsTLSARecordInputType = "TLSA";
-export interface DnsRecordsTLSARecordInput {
+export type TLSARecordInputType = "TLSA";
+export interface TLSARecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a TLSA record. */
-  data?: DnsRecordsSMIMEARecordInputData | undefined;
+  data?: SMIMEARecordInputData | undefined;
   /** Record type. */
-  type?: DnsRecordsTLSARecordInputType | (string & {}) | undefined;
+  type?: TLSARecordInputType | (string & {}) | undefined;
 }
 /** Components of a URI record. */
-export interface DnsRecordsURIRecordInputData {
+export interface URIRecordInputData {
   /** The record content. */
   target?: string | undefined;
   /** The record weight. */
   weight?: number | undefined;
 }
 /** Record type. */
-export type DnsRecordsURIRecordInputType = "URI";
-export interface DnsRecordsURIRecordInput {
+export type URIRecordInputType = "URI";
+export interface URIRecordInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** Components of a URI record. */
-  data?: DnsRecordsURIRecordInputData | undefined;
+  data?: URIRecordInputData | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
   /** Record type. */
-  type?: DnsRecordsURIRecordInputType | (string & {}) | undefined;
+  type?: URIRecordInputType | (string & {}) | undefined;
 }
-export type DnsRecordsDnsRecordBatchPostInput =
-  | DnsRecordsARecord
-  | DnsRecordsAAAARecord
-  | DnsRecordsCNAMERecord
-  | DnsRecordsMXRecord
-  | DnsRecordsNSRecord
-  | DnsRecordsOPENPGPKEYRecord
-  | DnsRecordsPTRRecord
-  | DnsRecordsTXTRecord
-  | DnsRecordsCAARecordInput
-  | DnsRecordsCERTRecordInput
-  | DnsRecordsDNSKEYRecordInput
-  | DnsRecordsDSRecordInput
-  | DnsRecordsHTTPSRecordInput
-  | DnsRecordsLOCRecordInput
-  | DnsRecordsNAPTRRecordInput
-  | DnsRecordsSMIMEARecordInput
-  | DnsRecordsSRVRecordInput
-  | DnsRecordsSSHFPRecordInput
-  | DnsRecordsSVCBRecordInput
-  | DnsRecordsTLSARecordInput
-  | DnsRecordsURIRecordInput;
-export type BatchRecordRequestPostsList = Array<DnsRecordsDnsRecordBatchPostInput>;
+export type DnsRecordBatchPostInput =
+  | ARecord
+  | AAAARecord
+  | CNAMERecord
+  | MXRecord
+  | NSRecord
+  | OPENPGPKEYRecord
+  | PTRRecord
+  | TXTRecord
+  | CAARecordInput
+  | CERTRecordInput
+  | DNSKEYRecordInput
+  | DSRecordInput
+  | HTTPSRecordInput
+  | LOCRecordInput
+  | NAPTRRecordInput
+  | SMIMEARecordInput
+  | SRVRecordInput
+  | SSHFPRecordInput
+  | SVCBRecordInput
+  | TLSARecordInput
+  | URIRecordInput;
+export type BulkApplyRecordsRequestPosts = Array<DnsRecordBatchPostInput>;
 /** Settings for the DNS record. */
-export type DnsRecordsDnsRecordBatchPutInputSettings = DnsRecordsDnsRecordBatchPatchInputSettings;
+export type DnsRecordBatchPutInputSettings = DnsRecordBatchPatchInputSettings;
 /** Record type. */
-export type DnsRecordsDnsRecordBatchPutInputType = "A";
+export type DnsRecordBatchPutInputType = "A";
 /** Latitude direction. */
-export type DnsRecordsDnsRecordBatchPutInputDataLatDirection = "N" | "S";
+export type DnsRecordBatchPutInputDataLatDirection = "N" | "S";
 /** Longitude direction. */
-export type DnsRecordsDnsRecordBatchPutInputDataLongDirection = "E" | "W";
+export type DnsRecordBatchPutInputDataLongDirection = "E" | "W";
 /** Components of a CAA record. */
-export interface DnsRecordsDnsRecordBatchPutInputData {
+export interface DnsRecordBatchPutInputData {
   /** Flags for the CAA record. */
   flags?: number | undefined;
   /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
@@ -943,7 +1095,7 @@ export interface DnsRecordsDnsRecordBatchPutInputData {
   /** Degrees of latitude. */
   latDegrees?: number | undefined;
   /** Latitude direction. */
-  latDirection?: DnsRecordsDnsRecordBatchPutInputDataLatDirection | (string & {}) | undefined;
+  latDirection?: DnsRecordBatchPutInputDataLatDirection | (string & {}) | undefined;
   /** Minutes of latitude. */
   latMinutes?: number | undefined;
   /** Seconds of latitude. */
@@ -951,7 +1103,7 @@ export interface DnsRecordsDnsRecordBatchPutInputData {
   /** Degrees of longitude. */
   longDegrees?: number | undefined;
   /** Longitude direction. */
-  longDirection?: DnsRecordsDnsRecordBatchPutInputDataLongDirection | (string & {}) | undefined;
+  longDirection?: DnsRecordBatchPutInputDataLongDirection | (string & {}) | undefined;
   /** Minutes of longitude. */
   longMinutes?: number | undefined;
   /** Seconds of longitude. */
@@ -985,61 +1137,67 @@ export interface DnsRecordsDnsRecordBatchPutInputData {
   /** Fingerprint. */
   fingerprint?: string | undefined;
 }
-export interface DnsRecordsDnsRecordBatchPutInput {
+export interface DnsRecordBatchPutInput {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
   /** Settings for the DNS record. */
-  settings?: DnsRecordsDnsRecordBatchPatchInputSettings | undefined;
+  settings?: DnsRecordBatchPatchInputSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | undefined;
   /** Record type. */
-  type?: DnsRecordsDnsRecordBatchPutInputType | (string & {}) | undefined;
+  type?: DnsRecordBatchPutInputType | (string & {}) | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | undefined;
   /** Components of a CAA record. */
-  data?: DnsRecordsDnsRecordBatchPutInputData | undefined;
+  data?: DnsRecordBatchPutInputData | undefined;
+  /** Identifier. */
   id: string;
 }
-export type BatchRecordRequestPutsList = Array<DnsRecordsDnsRecordBatchPutInput>;
-export interface BatchRecordRequest {
+export type BulkApplyRecordsRequestPuts = Array<DnsRecordBatchPutInput>;
+export interface BulkApplyRecordsRequest {
   /** Identifier. */
   zoneId: string;
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
-  deletes?: BatchRecordRequestDeletesList | undefined;
-  patches?: BatchRecordRequestPatchesList | undefined;
-  posts?: BatchRecordRequestPostsList | undefined;
-  puts?: BatchRecordRequestPutsList | undefined;
+  deletes?: BulkApplyRecordsRequestDeletes | undefined;
+  patches?: BulkApplyRecordsRequestPatches | undefined;
+  posts?: BulkApplyRecordsRequestPosts | undefined;
+  puts?: BulkApplyRecordsRequestPuts | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordType = "A";
+export type DnsRecordResponseARecordType = "A";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseARecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMeta {
+export interface DnsRecordResponseARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseARecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord {
+export interface DnsRecordResponseARecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** A valid IPv4 address. */
@@ -1047,14 +1205,15 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord {
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordType;
+  type: DnsRecordResponseARecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMeta;
+  meta: DnsRecordResponseARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1063,29 +1222,29 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord {
   tagsModifiedOn?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordType = "AAAA";
+export type DnsRecordResponseAAAARecordType = "AAAA";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseAAAARecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMeta {
+export interface DnsRecordResponseAAAARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseAAAARecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecord {
+export interface DnsRecordResponseAAAARecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** A valid IPv6 address. */
@@ -1093,14 +1252,15 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecor
   /** Enables private network routing to the origin. */
   privateRouting?: boolean | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordType;
+  type: DnsRecordResponseAAAARecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecordMeta;
+  meta: DnsRecordResponseAAAARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1109,7 +1269,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecor
   tagsModifiedOn?: string | null | undefined;
 }
 /** Settings for the DNS record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordSettings {
+export interface DnsRecordResponseCNAMERecordSettings {
   /** When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
   ipv4Only?: boolean | null | undefined;
   /** When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6. */
@@ -1118,46 +1278,43 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMEReco
   flattenCname?: boolean | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordType = "CNAME";
+export type DnsRecordResponseCNAMERecordType = "CNAME";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseCNAMERecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMeta {
+export interface DnsRecordResponseCNAMERecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseCNAMERecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord {
+export interface DnsRecordResponseCNAMERecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
   /** Settings for the DNS record. */
-  settings?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordSettings
-    | null
-    | undefined;
+  settings?: DnsRecordResponseCNAMERecordSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** A valid hostname. Must not match the record's name. */
   content?: string | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordType;
+  type: DnsRecordResponseCNAMERecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordMeta;
+  meta: DnsRecordResponseCNAMERecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1166,29 +1323,29 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMEReco
   tagsModifiedOn?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordType = "MX";
+export type DnsRecordResponseMXRecordType = "MX";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseMXRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMeta {
+export interface DnsRecordResponseMXRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseMXRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord {
+export interface DnsRecordResponseMXRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** A valid mail server hostname. */
@@ -1196,14 +1353,15 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord 
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordType;
+  type: DnsRecordResponseMXRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecordMeta;
+  meta: DnsRecordResponseMXRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1212,42 +1370,43 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord 
   tagsModifiedOn?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordType = "NS";
+export type DnsRecordResponseNSRecordType = "NS";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseNSRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMeta {
+export interface DnsRecordResponseNSRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseNSRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord {
+export interface DnsRecordResponseNSRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** A valid name server host name. */
   content?: string | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordType;
+  type: DnsRecordResponseNSRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecordMeta;
+  meta: DnsRecordResponseNSRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1256,43 +1415,43 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord 
   tagsModifiedOn?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordType =
-  "OPENPGPKEY";
+export type DnsRecordResponseOPENPGPKEYRecordType = "OPENPGPKEY";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseOPENPGPKEYRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMeta {
+export interface DnsRecordResponseOPENPGPKEYRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseOPENPGPKEYRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecord {
+export interface DnsRecordResponseOPENPGPKEYRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** A single Base64-encoded OpenPGP Transferable Public Key (RFC 4880 Section 11.1) */
   content?: string | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordType;
+  type: DnsRecordResponseOPENPGPKEYRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecordMeta;
+  meta: DnsRecordResponseOPENPGPKEYRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1301,42 +1460,43 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKE
   tagsModifiedOn?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordType = "PTR";
+export type DnsRecordResponsePTRRecordType = "PTR";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponsePTRRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMeta {
+export interface DnsRecordResponsePTRRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponsePTRRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord {
+export interface DnsRecordResponsePTRRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Domain name pointing to the address. */
   content?: string | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordType;
+  type: DnsRecordResponsePTRRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecordMeta;
+  meta: DnsRecordResponsePTRRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1345,42 +1505,43 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord
   tagsModifiedOn?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordType = "TXT";
+export type DnsRecordResponseTXTRecordType = "TXT";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseTXTRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMeta {
+export interface DnsRecordResponseTXTRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseTXTRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord {
+export interface DnsRecordResponseTXTRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split. Learn more at <https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/>. */
   content?: string | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordType;
+  type: DnsRecordResponseTXTRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecordMeta;
+  meta: DnsRecordResponseTXTRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1389,7 +1550,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a CAA record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordData {
+export interface DnsRecordResponseCAARecordData {
   /** Flags for the CAA record. */
   flags?: number | null | undefined;
   /** Name of the property controlled by this record (e.g.: issue, issuewild, iodef). */
@@ -1398,44 +1559,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord
   value?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordType = "CAA";
+export type DnsRecordResponseCAARecordType = "CAA";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseCAARecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMeta {
+export interface DnsRecordResponseCAARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseCAARecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord {
+export interface DnsRecordResponseCAARecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted CAA content. See 'data' to set CAA properties. */
   content?: string | null | undefined;
   /** Components of a CAA record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordData | null | undefined;
+  data?: DnsRecordResponseCAARecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordType;
+  type: DnsRecordResponseCAARecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordMeta;
+  meta: DnsRecordResponseCAARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1444,7 +1606,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a CERT record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordData {
+export interface DnsRecordResponseCERTRecordData {
   /** Algorithm. */
   algorithm?: number | null | undefined;
   /** Certificate. */
@@ -1455,44 +1617,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecor
   type?: number | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordType = "CERT";
+export type DnsRecordResponseCERTRecordType = "CERT";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseCERTRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMeta {
+export interface DnsRecordResponseCERTRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseCERTRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord {
+export interface DnsRecordResponseCERTRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted CERT content. See 'data' to set CERT properties. */
   content?: string | null | undefined;
   /** Components of a CERT record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordData | null | undefined;
+  data?: DnsRecordResponseCERTRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordType;
+  type: DnsRecordResponseCERTRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordMeta;
+  meta: DnsRecordResponseCERTRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1501,7 +1664,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecor
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a DNSKEY record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordData {
+export interface DnsRecordResponseDNSKEYRecordData {
   /** Algorithm. */
   algorithm?: number | null | undefined;
   /** Flags. */
@@ -1512,44 +1675,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRec
   publicKey?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordType = "DNSKEY";
+export type DnsRecordResponseDNSKEYRecordType = "DNSKEY";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseDNSKEYRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMeta {
+export interface DnsRecordResponseDNSKEYRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseDNSKEYRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord {
+export interface DnsRecordResponseDNSKEYRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted DNSKEY content. See 'data' to set DNSKEY properties. */
   content?: string | null | undefined;
   /** Components of a DNSKEY record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordData | null | undefined;
+  data?: DnsRecordResponseDNSKEYRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordType;
+  type: DnsRecordResponseDNSKEYRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordMeta;
+  meta: DnsRecordResponseDNSKEYRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1558,7 +1722,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRec
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a DS record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordData {
+export interface DnsRecordResponseDSRecordData {
   /** Algorithm. */
   algorithm?: number | null | undefined;
   /** Digest. */
@@ -1569,44 +1733,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordD
   keyTag?: number | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordType = "DS";
+export type DnsRecordResponseDSRecordType = "DS";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseDSRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMeta {
+export interface DnsRecordResponseDSRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseDSRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord {
+export interface DnsRecordResponseDSRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted DS content. See 'data' to set DS properties. */
   content?: string | null | undefined;
   /** Components of a DS record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordData | null | undefined;
+  data?: DnsRecordResponseDSRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordType;
+  type: DnsRecordResponseDSRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordMeta;
+  meta: DnsRecordResponseDSRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1615,7 +1780,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord 
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a HTTPS record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData {
+export interface DnsRecordResponseHTTPSRecordData {
   /** Priority. */
   priority?: number | null | undefined;
   /** Target. */
@@ -1624,44 +1789,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSReco
   value?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordType = "HTTPS";
+export type DnsRecordResponseHTTPSRecordType = "HTTPS";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseHTTPSRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMeta {
+export interface DnsRecordResponseHTTPSRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseHTTPSRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord {
+export interface DnsRecordResponseHTTPSRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted HTTPS content. See 'data' to set HTTPS properties. */
   content?: string | null | undefined;
   /** Components of a HTTPS record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData | null | undefined;
+  data?: DnsRecordResponseHTTPSRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordType;
+  type: DnsRecordResponseHTTPSRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordMeta;
+  meta: DnsRecordResponseHTTPSRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1670,24 +1836,17 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSReco
   tagsModifiedOn?: string | null | undefined;
 }
 /** Latitude direction. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLatDirection =
-  | "N"
-  | "S";
+export type DnsRecordResponseLOCRecordDataLatDirection = "N" | "S";
 /** Longitude direction. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLongDirection =
-  | "E"
-  | "W";
+export type DnsRecordResponseLOCRecordDataLongDirection = "E" | "W";
 /** Components of a LOC record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordData {
+export interface DnsRecordResponseLOCRecordData {
   /** Altitude of location in meters. */
   altitude?: number | null | undefined;
   /** Degrees of latitude. */
   latDegrees?: number | null | undefined;
   /** Latitude direction. */
-  latDirection?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLatDirection
-    | null
-    | undefined;
+  latDirection?: DnsRecordResponseLOCRecordDataLatDirection | null | undefined;
   /** Minutes of latitude. */
   latMinutes?: number | null | undefined;
   /** Seconds of latitude. */
@@ -1695,10 +1854,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord
   /** Degrees of longitude. */
   longDegrees?: number | null | undefined;
   /** Longitude direction. */
-  longDirection?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordDataLongDirection
-    | null
-    | undefined;
+  longDirection?: DnsRecordResponseLOCRecordDataLongDirection | null | undefined;
   /** Minutes of longitude. */
   longMinutes?: number | null | undefined;
   /** Seconds of longitude. */
@@ -1711,44 +1867,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord
   size?: number | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordType = "LOC";
+export type DnsRecordResponseLOCRecordType = "LOC";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseLOCRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMeta {
+export interface DnsRecordResponseLOCRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseLOCRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord {
+export interface DnsRecordResponseLOCRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted LOC content. See 'data' to set LOC properties. */
   content?: string | null | undefined;
   /** Components of a LOC record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordData | null | undefined;
+  data?: DnsRecordResponseLOCRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordType;
+  type: DnsRecordResponseLOCRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordMeta;
+  meta: DnsRecordResponseLOCRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1757,7 +1914,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a NAPTR record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordData {
+export interface DnsRecordResponseNAPTRRecordData {
   /** Flags. */
   flags?: string | null | undefined;
   /** Order. */
@@ -1772,44 +1929,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRReco
   service?: string | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordType = "NAPTR";
+export type DnsRecordResponseNAPTRRecordType = "NAPTR";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseNAPTRRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMeta {
+export interface DnsRecordResponseNAPTRRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseNAPTRRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord {
+export interface DnsRecordResponseNAPTRRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted NAPTR content. See 'data' to set NAPTR properties. */
   content?: string | null | undefined;
   /** Components of a NAPTR record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordData | null | undefined;
+  data?: DnsRecordResponseNAPTRRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordType;
+  type: DnsRecordResponseNAPTRRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordMeta;
+  meta: DnsRecordResponseNAPTRRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1818,7 +1976,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRReco
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a SMIMEA record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData {
+export interface DnsRecordResponseSMIMEARecordData {
   /** Certificate. */
   certificate?: string | null | undefined;
   /** Matching Type. */
@@ -1829,44 +1987,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARec
   usage?: number | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordType = "SMIMEA";
+export type DnsRecordResponseSMIMEARecordType = "SMIMEA";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseSMIMEARecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMeta {
+export interface DnsRecordResponseSMIMEARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseSMIMEARecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord {
+export interface DnsRecordResponseSMIMEARecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted SMIMEA content. See 'data' to set SMIMEA properties. */
   content?: string | null | undefined;
   /** Components of a SMIMEA record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData | null | undefined;
+  data?: DnsRecordResponseSMIMEARecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordType;
+  type: DnsRecordResponseSMIMEARecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordMeta;
+  meta: DnsRecordResponseSMIMEARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1875,7 +2034,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARec
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a SRV record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordData {
+export interface DnsRecordResponseSRVRecordData {
   /** The port of the service. */
   port?: number | null | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
@@ -1886,44 +2045,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord
   weight?: number | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordType = "SRV";
+export type DnsRecordResponseSRVRecordType = "SRV";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseSRVRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMeta {
+export interface DnsRecordResponseSRVRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseSRVRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord {
+export interface DnsRecordResponseSRVRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Priority, weight, port, and SRV target. See 'data' for setting the individual component values. */
   content?: string | null | undefined;
   /** Components of a SRV record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordData | null | undefined;
+  data?: DnsRecordResponseSRVRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordType;
+  type: DnsRecordResponseSRVRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordMeta;
+  meta: DnsRecordResponseSRVRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1932,7 +2092,7 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a SSHFP record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordData {
+export interface DnsRecordResponseSSHFPRecordData {
   /** Algorithm. */
   algorithm?: number | null | undefined;
   /** Fingerprint. */
@@ -1941,44 +2101,45 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPReco
   type?: number | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordType = "SSHFP";
+export type DnsRecordResponseSSHFPRecordType = "SSHFP";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseSSHFPRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMeta {
+export interface DnsRecordResponseSSHFPRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseSSHFPRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord {
+export interface DnsRecordResponseSSHFPRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted SSHFP content. See 'data' to set SSHFP properties. */
   content?: string | null | undefined;
   /** Components of a SSHFP record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordData | null | undefined;
+  data?: DnsRecordResponseSSHFPRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordType;
+  type: DnsRecordResponseSSHFPRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordMeta;
+  meta: DnsRecordResponseSSHFPRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -1987,47 +2148,47 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPReco
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a SVCB record. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordData =
-  DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData;
+export type DnsRecordResponseSVCBRecordData = DnsRecordResponseHTTPSRecordData;
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordType = "SVCB";
+export type DnsRecordResponseSVCBRecordType = "SVCB";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseSVCBRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMeta {
+export interface DnsRecordResponseSVCBRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseSVCBRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecord {
+export interface DnsRecordResponseSVCBRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted SVCB content. See 'data' to set SVCB properties. */
   content?: string | null | undefined;
   /** Components of a SVCB record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData | null | undefined;
+  data?: DnsRecordResponseHTTPSRecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordType;
+  type: DnsRecordResponseSVCBRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecordMeta;
+  meta: DnsRecordResponseSVCBRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -2036,47 +2197,47 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecor
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a TLSA record. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordData =
-  DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData;
+export type DnsRecordResponseTLSARecordData = DnsRecordResponseSMIMEARecordData;
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordType = "TLSA";
+export type DnsRecordResponseTLSARecordType = "TLSA";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseTLSARecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMeta {
+export interface DnsRecordResponseTLSARecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseTLSARecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecord {
+export interface DnsRecordResponseTLSARecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted TLSA content. See 'data' to set TLSA properties. */
   content?: string | null | undefined;
   /** Components of a TLSA record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData | null | undefined;
+  data?: DnsRecordResponseSMIMEARecordData | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordType;
+  type: DnsRecordResponseTLSARecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecordMeta;
+  meta: DnsRecordResponseTLSARecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -2085,53 +2246,54 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecor
   tagsModifiedOn?: string | null | undefined;
 }
 /** Components of a URI record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordData {
+export interface DnsRecordResponseURIRecordData {
   /** The record content. */
   target?: string | null | undefined;
   /** The record weight. */
   weight?: number | null | undefined;
 }
 /** Record type. */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordType = "URI";
+export type DnsRecordResponseURIRecordType = "URI";
 /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-export type DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMetaShadowedByList =
-  Array<string>;
+export type DnsRecordResponseURIRecordMetaShadowedBy = Array<string>;
 /** Extra Cloudflare-specific metadata about the record. */
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMeta {
+export interface DnsRecordResponseURIRecordMeta {
   /** Whether this glue record is not served because a shallower NS delegation takes precedence over the deeper delegation that needs it. Present only when true; reachable glue carries only `is_glue`. See [Unreachable glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#unreachable-glue-records). */
   deadGlue?: boolean | null | undefined;
   /** Whether this A or AAAA record is glue for a subdomain NS delegation. See [Glue records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records#glue-records). */
   isGlue?: boolean | null | undefined;
   /** IDs of the NS records that shadow this record. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  shadowedBy?:
-    | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMetaShadowedByList
-    | null
-    | undefined;
+  shadowedBy?: DnsRecordResponseURIRecordMetaShadowedBy | null | undefined;
   /** Number of records shadowed by this NS delegation. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   shadowedRecordsCount?: number | null | undefined;
 }
-export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord {
+export interface DnsRecordResponseURIRecord {
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | null | undefined;
   name: string;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | null | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | null | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | null | undefined;
   ttl: DnsRecordsTtl;
   /** Formatted URI content. See 'data' to set URI properties. */
   content?: string | null | undefined;
   /** Components of a URI record. */
-  data?: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordData | null | undefined;
+  data?: DnsRecordResponseURIRecordData | null | undefined;
   /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
   priority?: number | null | undefined;
   /** Record type. */
-  type: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordType;
+  type: DnsRecordResponseURIRecordType;
   /** When the record comment was last modified. Omitted if there is no comment. */
   commentModifiedOn?: string | null | undefined;
   /** When the record was created. */
   createdOn: string;
+  /** Identifier. */
   id: string;
   /** Extra Cloudflare-specific metadata about the record. */
-  meta: DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordMeta;
+  meta: DnsRecordResponseURIRecordMeta;
   /** When the record was last modified. */
   modifiedOn: string;
   /** Whether the record can be proxied by Cloudflare or not. */
@@ -2139,37 +2301,37 @@ export interface DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord
   /** When the record tags were last modified. Omitted if there are no tags. */
   tagsModifiedOn?: string | null | undefined;
 }
-export type DnsRecordsDnsRecordResponse =
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseAAAARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseOPENPGPKEYRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponsePTRRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTXTRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSVCBRecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseTLSARecord
-  | DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord;
-export type BatchRecordResponseDeletesList = Array<DnsRecordsDnsRecordResponse>;
-export type BatchRecordResponsePatchesList = Array<DnsRecordsDnsRecordResponse>;
-export type BatchRecordResponsePostsList = Array<DnsRecordsDnsRecordResponse>;
-export type BatchRecordResponsePutsList = Array<DnsRecordsDnsRecordResponse>;
-export interface BatchRecordResponse {
-  deletes?: BatchRecordResponseDeletesList | null | undefined;
-  patches?: BatchRecordResponsePatchesList | null | undefined;
-  posts?: BatchRecordResponsePostsList | null | undefined;
-  puts?: BatchRecordResponsePutsList | null | undefined;
+export type DnsRecordResponse =
+  | DnsRecordResponseARecord
+  | DnsRecordResponseAAAARecord
+  | DnsRecordResponseCNAMERecord
+  | DnsRecordResponseMXRecord
+  | DnsRecordResponseNSRecord
+  | DnsRecordResponseOPENPGPKEYRecord
+  | DnsRecordResponsePTRRecord
+  | DnsRecordResponseTXTRecord
+  | DnsRecordResponseCAARecord
+  | DnsRecordResponseCERTRecord
+  | DnsRecordResponseDNSKEYRecord
+  | DnsRecordResponseDSRecord
+  | DnsRecordResponseHTTPSRecord
+  | DnsRecordResponseLOCRecord
+  | DnsRecordResponseNAPTRRecord
+  | DnsRecordResponseSMIMEARecord
+  | DnsRecordResponseSRVRecord
+  | DnsRecordResponseSSHFPRecord
+  | DnsRecordResponseSVCBRecord
+  | DnsRecordResponseTLSARecord
+  | DnsRecordResponseURIRecord;
+export type BulkApplyRecordsResponseDeletes = Array<DnsRecordResponse>;
+export type BulkApplyRecordsResponsePatches = Array<DnsRecordResponse>;
+export type BulkApplyRecordsResponsePosts = Array<DnsRecordResponse>;
+export type BulkApplyRecordsResponsePuts = Array<DnsRecordResponse>;
+export interface BulkApplyRecordsResponse {
+  deletes?: BulkApplyRecordsResponseDeletes | null | undefined;
+  patches?: BulkApplyRecordsResponsePatches | null | undefined;
+  posts?: BulkApplyRecordsResponsePosts | null | undefined;
+  puts?: BulkApplyRecordsResponsePuts | null | undefined;
 }
 /** Record type. */
 export type CreateRecordRequestType =
@@ -2196,29 +2358,35 @@ export type CreateRecordRequestType =
   | "URI";
 /** Components of a record whose content is structured: one arm per record type. */
 export type DnsRecordsRecordInputData =
-  | DnsRecordsCAARecordInputData
-  | DnsRecordsCERTRecordInputData
-  | DnsRecordsDNSKEYRecordInputData
-  | DnsRecordsDSRecordInputData
-  | DnsRecordsHTTPSRecordInputData
-  | DnsRecordsLOCRecordInputData
-  | DnsRecordsNAPTRRecordInputData
-  | DnsRecordsSMIMEARecordInputData
-  | DnsRecordsSRVRecordInputData
-  | DnsRecordsSSHFPRecordInputData
-  | DnsRecordsHTTPSRecordInputData
-  | DnsRecordsSMIMEARecordInputData
-  | DnsRecordsURIRecordInputData;
+  | CAARecordInputData
+  | CERTRecordInputData
+  | DNSKEYRecordInputData
+  | DSRecordInputData
+  | HTTPSRecordInputData
+  | LOCRecordInputData
+  | NAPTRRecordInputData
+  | SMIMEARecordInputData
+  | SRVRecordInputData
+  | SSHFPRecordInputData
+  | HTTPSRecordInputData
+  | SMIMEARecordInputData
+  | URIRecordInputData;
 export interface CreateRecordRequest {
   /** Identifier. */
   zoneId: string;
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
@@ -2231,158 +2399,130 @@ export interface CreateRecordRequest {
   /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
   data?: DnsRecordsRecordInputData | undefined;
 }
-export type CreateRecordResponse = DnsRecordsDnsRecordResponse;
+export type CreateRecordResponse = DnsRecordResponse;
 /** The list of zones linked to this view. */
 export type DnsSettingsZones = Array<string>;
-export interface CreateSettingAccountViewRequest {
+export interface CreateViewRequest {
   /** Identifier. */
   accountId: string;
+  /** The name of the view. */
   name: string;
+  /** The list of zones linked to this view. */
   zones: DnsSettingsZones;
 }
-export interface CreateSettingAccountViewResponse {
+export interface CreateViewResponse {
+  /** When the view was created. */
   createdTime: string;
+  /** When the view was last modified. */
   modifiedTime: string;
+  /** The name of the view. */
   name: string;
+  /** The list of zones linked to this view. */
   zones: DnsSettingsZones;
-  id: string;
-}
-export interface DnsSettingsNameserverSetCreateMember {
-  ipCount?: number | undefined;
-  name: string;
-}
-/** Lists each nameserver and the number of addresses to allocate to it. Requires a unique name for each entry in the set. */
-export type CreateSettingsAccountNameserverSetRequestNameserversList =
-  Array<DnsSettingsNameserverSetCreateMember>;
-export interface CreateSettingsAccountNameserverSetRequest {
   /** Identifier. */
-  accountId: string;
-  /** Whether to allocate the nameservers from distinct Advanced anycast groups. */
-  advanced?: boolean | undefined;
-  ipSet?: number | undefined;
-  name: string;
-  /** Lists each nameserver and the number of addresses to allocate to it. Requires a unique name for each entry in the set. */
-  nameservers: CreateSettingsAccountNameserverSetRequestNameserversList;
-}
-/** IPv4 addresses assigned to the nameserver. */
-export type DnsSettingsNameserverSetIpv4Addresses = Array<string>;
-/** IPv6 addresses assigned to the nameserver. */
-export type DnsSettingsNameserverSetIpv6Addresses = Array<string>;
-export interface DnsSettingsNameserverSetResponseMember {
-  ipv4: DnsSettingsNameserverSetIpv4Addresses;
-  ipv6: DnsSettingsNameserverSetIpv6Addresses;
-  name: string;
-}
-export type DnsSettingsNameserverSetStandardResponseNameserversList =
-  Array<DnsSettingsNameserverSetResponseMember>;
-export interface DnsSettingsNameserverSetStandardResponse {
-  /** When the nameserver set was created. */
-  createdOn: string;
   id: string;
-  ipSet: number;
-  name: string;
-  /** Whether the nameserver set uses Advanced anycast groups. */
-  advanced: boolean;
-  nameservers: DnsSettingsNameserverSetStandardResponseNameserversList;
 }
-export type DnsSettingsNameserverSetAddressGroupsItem = "a" | "b" | "c";
-/** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
-export type DnsSettingsNameserverSetAddressGroups =
-  Array<DnsSettingsNameserverSetAddressGroupsItem>;
-export interface DnsSettingsNameserverSetAdvancedResponseMember {
-  ipv4: DnsSettingsNameserverSetIpv4Addresses;
-  ipv4Groups: DnsSettingsNameserverSetAddressGroups;
-  ipv6: DnsSettingsNameserverSetIpv6Addresses;
-  ipv6Groups: DnsSettingsNameserverSetAddressGroups;
-  name: string;
-}
-export type DnsSettingsNameserverSetAdvancedResponseNameserversList =
-  Array<DnsSettingsNameserverSetAdvancedResponseMember>;
-export interface DnsSettingsNameserverSetAdvancedResponse {
-  /** When the nameserver set was created. */
-  createdOn: string;
-  id: string;
-  ipSet: number;
-  name: string;
-  /** Whether the nameserver set uses Advanced anycast groups. */
-  advanced: boolean;
-  nameservers: DnsSettingsNameserverSetAdvancedResponseNameserversList;
-}
-export type DnsSettingsNameserverSetResponse =
-  | DnsSettingsNameserverSetStandardResponse
-  | DnsSettingsNameserverSetAdvancedResponse;
-export type CreateSettingsAccountNameserverSetResponse = DnsSettingsNameserverSetResponse;
 export interface CreateZoneTransferAclRequest {
   accountId: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
 export interface CreateZoneTransferAclResponse {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
-export interface CreateZoneTransferForceAxfrRequest {
-  zoneId: string;
-}
-export type CreateZoneTransferForceAxfrResponse = string;
 /** A list of peer tags. */
 export type SecondaryDnsPeersInput = Array<string>;
 export interface CreateZoneTransferIncomingRequest {
   zoneId: string;
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
   autoRefreshSeconds: number;
+  /** Zone name. */
   name: string;
+  /** A list of peer tags. */
   peers: SecondaryDnsPeersInput;
 }
 /** A list of peer tags. */
 export type SecondaryDnsPeers = Array<string>;
 export interface CreateZoneTransferIncomingResponse {
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
   autoRefreshSeconds?: number | null | undefined;
+  /** The time for a specific event. */
   checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
   createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
   modifiedTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
+  /** A list of peer tags. */
   peers?: SecondaryDnsPeers | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface CreateZoneTransferOutgoingRequest {
   zoneId: string;
+  /** Zone name. */
   name: string;
+  /** A list of peer tags. */
   peers: SecondaryDnsPeersInput;
 }
 export interface CreateZoneTransferOutgoingResponse {
+  /** The time for a specific event. */
   checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
   createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
   lastTransferredTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
+  /** A list of peer tags. */
   peers?: SecondaryDnsPeers | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface CreateZoneTransferPeerRequest {
   accountId: string;
+  /** The name of the peer. */
   name: string;
 }
 export interface CreateZoneTransferPeerResponse {
   id: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
   ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
   ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
 export interface CreateZoneTransferTsigRequest {
   accountId: string;
+  /** TSIG algorithm. */
   algo: string;
+  /** TSIG key name. */
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  /** TSIG secret. */
+  secret: Redacted.Redacted<string>;
 }
 export interface CreateZoneTransferTsigResponse {
+  /** TSIG algorithm. */
   algo: string;
   id: string;
+  /** TSIG key name. */
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  /** TSIG secret. */
+  secret: Redacted.Redacted<string>;
 }
 export interface DeleteDnssecRequest {
   /** Identifier. */
@@ -2396,25 +2536,18 @@ export interface DeleteRecordRequest {
   dnsRecordId: string;
 }
 export interface DeleteRecordResponse {
+  /** Identifier. */
   id?: string | null | undefined;
 }
-export interface DeleteSettingAccountViewRequest {
+export interface DeleteViewRequest {
   /** Identifier. */
   accountId: string;
   /** Identifier. */
   viewId: string;
 }
-export interface DeleteSettingAccountViewResponse {
-  id?: string | null | undefined;
-}
-export interface DeleteSettingsAccountNameserverSetRequest {
+export interface DeleteViewResponse {
   /** Identifier. */
-  accountId: string;
-  /** Identifier for a nameserver set. */
-  nameserverSetId: string;
-}
-export interface DeleteSettingsAccountNameserverSetResponse {
-  id: string;
+  id?: string | null | undefined;
 }
 export interface DeleteZoneTransferAclRequest {
   accountId: string;
@@ -2453,51 +2586,315 @@ export interface DisableZoneTransferOutgoingRequest {
   zoneId: string;
 }
 export type DisableZoneTransferOutgoingResponse = string;
-export interface DomainconnectGetDomainSettingsRequest {
-  /** Domain name. */
-  domain: string;
+/** Status of DNSSEC, based on user-desired state and presence of necessary records. */
+export type EditDnssecRequestStatus = "active" | "disabled";
+export interface EditDnssecRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** If true, multi-signer DNSSEC is enabled on the zone, allowing multiple providers to serve a DNSSEC-signed zone at the same time. This is required for DNSKEY records (except those automatically generated by Cloudflare) to be added to the zone. See [Multi-signer DNSSEC](https://developers.cloudflare.com/dns/dnssec/multi-signer-dnssec/) for details. */
+  dnssecMultiSigner?: boolean | undefined;
+  /** If true, allows Cloudflare to transfer in a DNSSEC-signed zone including signatures from an external provider, without requiring Cloudflare to sign any records on the fly. Note that this feature has some limitations. See [Cloudflare as Secondary](https://developers.cloudflare.com/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup/#dnssec) for details. */
+  dnssecPresigned?: boolean | undefined;
+  /** If true, enables the use of NSEC3 together with DNSSEC on the zone. Combined with setting dnssec_presigned to true, this enables the use of NSEC3 records when transferring in from an external provider. If dnssec_presigned is instead set to false (default), NSEC3 records will be generated and signed at request time. See [DNSSEC with NSEC3](https://developers.cloudflare.com/dns/dnssec/enable-nsec3/) for details. */
+  dnssecUseNsec3?: boolean | undefined;
+  /** Status of DNSSEC, based on user-desired state and presence of necessary records. */
+  status?: EditDnssecRequestStatus | (string & {}) | undefined;
 }
-export type DomainconnectGetDomainSettingsResponseBodyMap = { [key: string]: unknown | undefined };
-export type DomainconnectGetDomainSettingsResponse = DomainconnectGetDomainSettingsResponseBodyMap;
-export interface DomainconnectGetProviderConfigurationRequest {
-  /** Provider ID. */
-  provider: string;
-  /** Service ID. */
-  service: string;
-  /** Account ID. */
-  account: string;
+/** Status of DNSSEC, based on user-desired state and presence of necessary records. */
+export type DnssecStatus = "active" | "pending" | "disabled" | "pending-disabled" | "error";
+export interface EditDnssecResponse {
+  /** Algorithm key code. */
+  algorithm?: string | null | undefined;
+  /** Digest hash. */
+  digest?: string | null | undefined;
+  /** Type of digest algorithm. */
+  digestAlgorithm?: string | null | undefined;
+  /** Coded type for digest algorithm. */
+  digestType?: string | null | undefined;
+  /** If true, multi-signer DNSSEC is enabled on the zone, allowing multiple providers to serve a DNSSEC-signed zone at the same time. This is required for DNSKEY records (except those automatically generated by Cloudflare) to be added to the zone. See [Multi-signer DNSSEC](https://developers.cloudflare.com/dns/dnssec/multi-signer-dnssec/) for details. */
+  dnssecMultiSigner?: boolean | null | undefined;
+  /** If true, allows Cloudflare to transfer in a DNSSEC-signed zone including signatures from an external provider, without requiring Cloudflare to sign any records on the fly. Note that this feature has some limitations. See [Cloudflare as Secondary](https://developers.cloudflare.com/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup/#dnssec) for details. */
+  dnssecPresigned?: boolean | null | undefined;
+  /** If true, enables the use of NSEC3 together with DNSSEC on the zone. Combined with setting dnssec_presigned to true, this enables the use of NSEC3 records when transferring in from an external provider. If dnssec_presigned is instead set to false (default), NSEC3 records will be generated and signed at request time. See [DNSSEC with NSEC3](https://developers.cloudflare.com/dns/dnssec/enable-nsec3/) for details. */
+  dnssecUseNsec3?: boolean | null | undefined;
+  /** Full DS record. */
+  ds?: string | null | undefined;
+  /** Flag for DNSSEC record. */
+  flags?: number | null | undefined;
+  /** Code for key tag. */
+  keyTag?: number | null | undefined;
+  /** Algorithm key type. */
+  keyType?: string | null | undefined;
+  /** When DNSSEC was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** Public key for DS record. */
+  publicKey?: string | null | undefined;
+  /** Status of DNSSEC, based on user-desired state and presence of necessary records. */
+  status?: DnssecStatus | null | undefined;
 }
-export type DomainConnectTemplateSpecAccountTagsList = Array<string>;
-export interface DomainConnectTemplateSpec {
-  accountTags?: DomainConnectTemplateSpecAccountTagsList | null | undefined;
-  proxied?: boolean | null | undefined;
-  status?: number | null | undefined;
+/** Record type. */
+export type EditRecordRequestType =
+  | "A"
+  | "AAAA"
+  | "CNAME"
+  | "MX"
+  | "NS"
+  | "OPENPGPKEY"
+  | "PTR"
+  | "TXT"
+  | "CAA"
+  | "CERT"
+  | "DNSKEY"
+  | "DS"
+  | "HTTPS"
+  | "LOC"
+  | "NAPTR"
+  | "SMIMEA"
+  | "SRV"
+  | "SSHFP"
+  | "SVCB"
+  | "TLSA"
+  | "URI";
+export interface EditRecordRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Identifier. */
+  dnsRecordId: string;
+  /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
+  includeShadowMetadata?: boolean | undefined;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
+  comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
+  name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
+  proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
+  settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
+  tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
+  ttl?: DnsRecordsTtl | undefined;
+  /** A valid IPv4 address. */
+  content?: string | undefined;
+  /** Enables private network routing to the origin. */
+  privateRouting?: boolean | undefined;
+  /** Record type. */
+  type?: EditRecordRequestType | (string & {}) | undefined;
+  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
+  priority?: number | undefined;
+  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
+  data?: DnsRecordsRecordInputData | undefined;
 }
-export interface DomainConnectNeededByStratus {
-  logo?: string | null | undefined;
-  template?: unknown | null | undefined;
-  templateSpec?: DomainConnectTemplateSpec | null | undefined;
+export type EditRecordResponse = DnsRecordResponse;
+/** Settings for this internal zone. */
+export interface InternalDnsBase {
+  /** The ID of the zone to fallback to. */
+  referenceZoneId?: string | undefined;
 }
-export interface DomainconnectGetProviderTemplateRequest {
-  /** Provider name. */
-  provider: string;
-  /** Service name. */
-  service: string;
-  /** Dump raw template. */
-  dump?: string | undefined;
+/** Components of the zone's SOA record. */
+export interface SoaBase {
+  /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
+  expire?: number | undefined;
+  /** The time to live (TTL) for negative caching of records within the zone. */
+  minTtl?: number | undefined;
+  /** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used. */
+  mname?: string | null | undefined;
+  /** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated. */
+  refresh?: number | undefined;
+  /** Time in seconds after which secondary servers should retry queries after the primary server was unresponsive. */
+  retry?: number | undefined;
+  /** The email address of the zone administrator, with the first label representing the local part of the email address. */
+  rname?: string | undefined;
+  /** The time to live (TTL) of the SOA record itself. */
+  ttl?: number | undefined;
 }
-export type DomainconnectGetProviderTemplateResponseBodyMap = {
-  [key: string]: unknown | undefined;
-};
-export type DomainconnectGetProviderTemplateResponse =
-  DomainconnectGetProviderTemplateResponseBodyMap;
-export interface DomainconnectPostVerifyRequest {
-  domain?: string | undefined;
-  hash?: string | undefined;
-  sig?: string | undefined;
+/** Whether the zone mode is a regular or CDN/DNS only zone. */
+export type ZoneMode = "standard" | "cdn_only" | "dns_only";
+/** Nameserver type */
+export type DnsSettingsAccountPatchNameserversType =
+  | "cloudflare.standard"
+  | "cloudflare.advanced"
+  | "cloudflare.standard.random"
+  | "custom.account"
+  | "custom.tenant";
+/** Settings determining the nameservers through which the zone should be available. */
+export interface DnsSettingsAccountPatchNameservers {
+  /** Nameserver type */
+  type?: DnsSettingsAccountPatchNameserversType | (string & {}) | undefined;
 }
-export interface DomainConnectHttpStatus {
-  status?: string | null | undefined;
+/** Default settings for new zones created in this account. */
+export interface DnsSettingsAccountPatch {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
+  flattenAllCnames?: boolean | undefined;
+  /** Settings for this internal zone. */
+  internalDns?: InternalDnsBase | undefined;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
+  multiProvider?: boolean | undefined;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
+  nsTtl?: number | undefined;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
+  secondaryOverrides?: boolean | undefined;
+  /** Components of the zone's SOA record. */
+  soa?: SoaBase | undefined;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode?: ZoneMode | (string & {}) | undefined;
+  /** Settings determining the nameservers through which the zone should be available. */
+  nameservers?: DnsSettingsAccountPatchNameservers | undefined;
+}
+export interface EditSettingsForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://developers.cloudflare.com/dns/proxy-status/enforce-dns-only). */
+  enforceDnsOnly?: boolean | undefined;
+  /** Default settings for new zones created in this account. */
+  zoneDefaults?: DnsSettingsAccountPatch | undefined;
+}
+export interface InternalDnsResponse {
+  /** The ID of the zone to fallback to. */
+  referenceZoneId: string | null;
+}
+export interface SoaResponse {
+  /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
+  expire: number;
+  /** The time to live (TTL) for negative caching of records within the zone. */
+  minTtl: number;
+  /** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used. */
+  mname: string | null;
+  /** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated. */
+  refresh: number;
+  /** Time in seconds after which secondary servers should retry queries after the primary server was unresponsive. */
+  retry: number;
+  /** The email address of the zone administrator, with the first label representing the local part of the email address. */
+  rname: string;
+  /** The time to live (TTL) of the SOA record itself. */
+  ttl: number;
+}
+/** Nameserver type */
+export type DnsSettingsAccountResponseNameserversType =
+  | "cloudflare.standard"
+  | "cloudflare.advanced"
+  | "cloudflare.standard.random"
+  | "custom.account"
+  | "custom.tenant";
+/** Settings determining the nameservers through which the zone should be available. */
+export interface DnsSettingsAccountResponseNameservers {
+  /** Nameserver type */
+  type: DnsSettingsAccountResponseNameserversType;
+}
+/** Default settings for new zones created in this account. */
+export interface DnsSettingsAccountResponse {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
+  flattenAllCnames: boolean;
+  /** Settings for this internal zone. */
+  internalDns: InternalDnsResponse;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
+  multiProvider: boolean;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
+  nsTtl: number;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
+  secondaryOverrides: boolean;
+  /** Components of the zone's SOA record. */
+  soa: SoaResponse;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode: ZoneMode;
+  /** Settings determining the nameservers through which the zone should be available. */
+  nameservers: DnsSettingsAccountResponseNameservers;
+}
+export interface EditSettingsForAccountResponse {
+  /** When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://developers.cloudflare.com/dns/proxy-status/enforce-dns-only). */
+  enforceDnsOnly?: boolean | null | undefined;
+  /** Default settings for new zones created in this account. */
+  zoneDefaults: DnsSettingsAccountResponse;
+}
+/** Nameserver type. */
+export type ZoneNameserversCloudflareType = "cloudflare.standard" | "cloudflare.advanced";
+export interface ZoneNameserversCloudflare {
+  /** Nameserver type. */
+  type: ZoneNameserversCloudflareType | (string & {});
+}
+/** Nameserver type. */
+export type ZoneNameserversCustomExistingType = "custom.account" | "custom.tenant" | "custom.zone";
+export interface ZoneNameserversCustomExisting {
+  /** Configured nameserver set number to use for this zone. */
+  nsSet?: number | null | undefined;
+  /** Nameserver type. */
+  type: ZoneNameserversCustomExistingType | (string & {});
+}
+/** Nameserver type. */
+export type ZoneNameserversCustomSetType = "custom";
+export interface ZoneNameserversCustomSet {
+  /** Identifier of the account-owned Custom Nameserver Set to use for this zone. */
+  nameserverSetId: string;
+  /** Nameserver type. */
+  type: ZoneNameserversCustomSetType;
+}
+export type EditSettingsForZoneRequestNameservers =
+  | ZoneNameserversCloudflare
+  | ZoneNameserversCustomExisting
+  | ZoneNameserversCustomSet;
+export interface EditSettingsForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
+  flattenAllCnames?: boolean | undefined;
+  /** Settings for this internal zone. */
+  internalDns?: InternalDnsBase | undefined;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
+  multiProvider?: boolean | undefined;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
+  nsTtl?: number | undefined;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
+  secondaryOverrides?: boolean | undefined;
+  /** Components of the zone's SOA record. */
+  soa?: SoaBase | undefined;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode?: ZoneMode | (string & {}) | undefined;
+  nameservers?: EditSettingsForZoneRequestNameservers | undefined;
+}
+/** Controls the nameservers through which the zone is available. */
+export type ZoneNameservers =
+  | ZoneNameserversCloudflare
+  | ZoneNameserversCustomExisting
+  | ZoneNameserversCustomSet;
+export interface EditSettingsForZoneResponse {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
+  flattenAllCnames: boolean;
+  /** Settings for this internal zone. */
+  internalDns: InternalDnsResponse;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
+  multiProvider: boolean;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
+  nsTtl: number;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
+  secondaryOverrides: boolean;
+  /** Components of the zone's SOA record. */
+  soa: SoaResponse;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode: ZoneMode;
+  /** Controls the nameservers through which the zone is available. */
+  nameservers: ZoneNameservers;
+}
+export interface EditViewRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier. */
+  viewId: string;
+  /** The name of the view. */
+  name?: string | undefined;
+  /** The list of zones linked to this view. */
+  zones?: DnsSettingsZones | undefined;
+}
+export interface EditViewResponse {
+  /** When the view was created. */
+  createdTime: string;
+  /** When the view was last modified. */
+  modifiedTime: string;
+  /** The name of the view. */
+  name: string;
+  /** The list of zones linked to this view. */
+  zones: DnsSettingsZones;
+  /** Identifier. */
+  id: string;
 }
 export interface EnableZoneTransferOutgoingRequest {
   zoneId: string;
@@ -2529,7 +2926,7 @@ export type DnsRecordsType =
 /** Whether to match all search requirements or at least one (any). If set to `all`, acts like a logical AND between filters. If set to `any`, acts like a logical OR instead. Note that the interaction between tag filters is controlled by the `tag-match` parameter instead. */
 export type DnsRecordsMatch = "any" | "all";
 /** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
-export type DnsRecordsTagMatch = "any" | "all";
+export type TagMatch = "any" | "all";
 export interface ExportRecordRequestName {
   /** Exact value of the DNS record name. Name filters are case-insensitive. */
   exact?: string | undefined;
@@ -2592,7 +2989,7 @@ export interface ExportRecordRequest {
   /** Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters. */
   search?: string | undefined;
   /** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
-  tagMatch?: DnsRecordsTagMatch | (string & {}) | undefined;
+  tagMatch?: TagMatch | (string & {}) | undefined;
   /** Set to `true` to enable the `shadowed_by_name` filter. This does not add shadow metadata to the BIND output. */
   includeShadowMetadata?: boolean | undefined;
   /** Filters the response to records at or below the specified NS delegation name. NS, DS, and NSEC records at the delegation name are excluded because they are not shadowed by that delegation. Those record types are included only when they exist below the delegation. The value must be a non-apex subdomain of the zone. Requires `include_shadow_metadata=true`. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
@@ -2605,11 +3002,15 @@ export interface ExportRecordRequest {
   tag?: ExportRecordRequestTag | undefined;
 }
 export interface ExportRecordResponse {}
-export interface ForceNotifyZoneTransferOutgoingRequest {
+export interface ForceZoneTransferAxfrRequest {
   zoneId: string;
 }
-export type ForceNotifyZoneTransferOutgoingResponse = string;
-export interface GetAnalyticReportRequest {
+export type ForceZoneTransferAxfrResponse = string;
+export interface ForceZoneTransferOutgoingNotifyRequest {
+  zoneId: string;
+}
+export type ForceZoneTransferOutgoingNotifyResponse = string;
+export interface GetAnalyticsReportRequest {
   /** Identifier. */
   zoneId: string;
   /** A comma-separated list of metrics to query. */
@@ -2628,38 +3029,42 @@ export interface GetAnalyticReportRequest {
   filters?: string | undefined;
 }
 /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-export type GetAnalyticReportResponseDataItemDimensionsList = Array<string>;
+export type GetAnalyticsReportResponseDataItemDimensions = Array<string>;
 /** Array with one item per requested metric. Each item is a single value. */
-export type GetAnalyticReportResponseDataItemMetricsList = Array<number>;
-export interface GetAnalyticReportResponseDataItem {
+export type GetAnalyticsReportResponseDataItemMetrics = Array<number>;
+export interface GetAnalyticsReportResponseDataItem {
   /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-  dimensions: GetAnalyticReportResponseDataItemDimensionsList;
+  dimensions: GetAnalyticsReportResponseDataItemDimensions;
   /** Array with one item per requested metric. Each item is a single value. */
-  metrics: GetAnalyticReportResponseDataItemMetricsList;
+  metrics: GetAnalyticsReportResponseDataItemMetrics;
 }
 /** Array with one row per combination of dimension values. */
-export type GetAnalyticReportResponseDataList = Array<GetAnalyticReportResponseDataItem>;
+export type GetAnalyticsReportResponseData = Array<GetAnalyticsReportResponseDataItem>;
 /** Array of dimension names. */
-export type DnsAnalyticsQueryDimensionsList = Array<string>;
+export type DnsAnalyticsQueryDimensions = Array<string>;
 /** Array of metric names. */
-export type DnsAnalyticsQueryMetricsList = Array<string>;
+export type DnsAnalyticsQueryMetrics = Array<string>;
 /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-export type DnsAnalyticsQuerySortList = Array<string>;
+export type DnsAnalyticsQuerySort = Array<string>;
 export interface DnsAnalyticsQuery {
   /** Array of dimension names. */
-  dimensions: DnsAnalyticsQueryDimensionsList;
+  dimensions: DnsAnalyticsQueryDimensions;
+  /** Segmentation filter in 'attribute operator value' format. */
   filters?: string | null | undefined;
+  /** Limit number of returned metrics. */
   limit: number;
   /** Array of metric names. */
-  metrics: DnsAnalyticsQueryMetricsList;
+  metrics: DnsAnalyticsQueryMetrics;
+  /** Start date and time of requesting data period in ISO 8601 format. */
   since: string;
   /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: DnsAnalyticsQuerySortList | null | undefined;
+  sort?: DnsAnalyticsQuerySort | null | undefined;
+  /** End date and time of requesting data period in ISO 8601 format. */
   until: string;
 }
-export interface GetAnalyticReportResponse {
+export interface GetAnalyticsReportResponse {
   /** Array with one row per combination of dimension values. */
-  data: GetAnalyticReportResponseDataList;
+  data: GetAnalyticsReportResponseData;
   /** Number of seconds between current time and last processed event, in another words how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum results for each metric (object mapping metric names to values). Currently always an empty object. */
@@ -2673,7 +3078,7 @@ export interface GetAnalyticReportResponse {
   totals: unknown;
 }
 /** Unit of time to group data by. */
-export type DnsAnalyticsTimeDelta =
+export type TimeDelta =
   | "all"
   | "auto"
   | "year"
@@ -2684,7 +3089,7 @@ export type DnsAnalyticsTimeDelta =
   | "hour"
   | "dekaminute"
   | "minute";
-export interface GetAnalyticReportBytimeRequest {
+export interface GetAnalyticsReportBytimeRequest {
   /** Identifier. */
   zoneId: string;
   /** A comma-separated list of metrics to query. */
@@ -2702,87 +3107,139 @@ export interface GetAnalyticReportBytimeRequest {
   /** Segmentation filter in 'attribute operator value' format. */
   filters?: string | undefined;
   /** Unit of time to group data by. */
-  timeDelta?: DnsAnalyticsTimeDelta | (string & {}) | undefined;
+  timeDelta?: TimeDelta | (string & {}) | undefined;
 }
 /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-export type GetAnalyticReportBytimeResponseDataItemDimensionsList = Array<string>;
+export type GetAnalyticsReportBytimeResponseDataItemDimensions = Array<string>;
 /** Nominal metric values, broken down by time interval. */
-export type GetAnalyticReportBytimeResponseDataItemMetricsItemList = Array<number>;
+export type GetAnalyticsReportBytimeResponseDataItemMetricsItem = Array<number>;
 /** Array with one item per requested metric. Each item is an array of values, broken down by time interval. */
-export type GetAnalyticReportBytimeResponseDataItemMetricsList =
-  Array<GetAnalyticReportBytimeResponseDataItemMetricsItemList>;
-export interface GetAnalyticReportBytimeResponseDataItem {
+export type GetAnalyticsReportBytimeResponseDataItemMetrics =
+  Array<GetAnalyticsReportBytimeResponseDataItemMetricsItem>;
+export interface GetAnalyticsReportBytimeResponseDataItem {
   /** Array of dimension values, representing the combination of dimension values corresponding to this row. */
-  dimensions: GetAnalyticReportBytimeResponseDataItemDimensionsList;
+  dimensions: GetAnalyticsReportBytimeResponseDataItemDimensions;
   /** Array with one item per requested metric. Each item is an array of values, broken down by time interval. */
-  metrics: GetAnalyticReportBytimeResponseDataItemMetricsList;
+  metrics: GetAnalyticsReportBytimeResponseDataItemMetrics;
 }
 /** Array with one row per combination of dimension values. */
-export type GetAnalyticReportBytimeResponseDataList =
-  Array<GetAnalyticReportBytimeResponseDataItem>;
+export type GetAnalyticsReportBytimeResponseData = Array<GetAnalyticsReportBytimeResponseDataItem>;
 /** Array of dimension names. */
-export type GetAnalyticReportBytimeResponseQueryDimensionsList = Array<string>;
+export type GetAnalyticsReportBytimeResponseQueryDimensions = Array<string>;
 /** Array of metric names. */
-export type GetAnalyticReportBytimeResponseQueryMetricsList = Array<string>;
+export type GetAnalyticsReportBytimeResponseQueryMetrics = Array<string>;
 /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-export type GetAnalyticReportBytimeResponseQuerySortList = Array<string>;
-export interface GetAnalyticReportBytimeResponseQuery {
+export type GetAnalyticsReportBytimeResponseQuerySort = Array<string>;
+export interface GetAnalyticsReportBytimeResponseQuery {
   /** Array of dimension names. */
-  dimensions: GetAnalyticReportBytimeResponseQueryDimensionsList;
+  dimensions: GetAnalyticsReportBytimeResponseQueryDimensions;
+  /** Segmentation filter in 'attribute operator value' format. */
   filters?: string | null | undefined;
+  /** Limit number of returned metrics. */
   limit: number;
   /** Array of metric names. */
-  metrics: GetAnalyticReportBytimeResponseQueryMetricsList;
+  metrics: GetAnalyticsReportBytimeResponseQueryMetrics;
+  /** Start date and time of requesting data period in ISO 8601 format. */
   since: string;
   /** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending). */
-  sort?: GetAnalyticReportBytimeResponseQuerySortList | null | undefined;
+  sort?: GetAnalyticsReportBytimeResponseQuerySort | null | undefined;
+  /** End date and time of requesting data period in ISO 8601 format. */
   until: string;
-  timeDelta: DnsAnalyticsTimeDelta;
+  /** Unit of time to group data by. */
+  timeDelta: TimeDelta;
 }
 /** Array with exactly two items, representing the start and end time (respectively) of this time interval. */
-export type GetAnalyticReportBytimeResponseTimeIntervalsItemList = Array<string>;
+export type GetAnalyticsReportBytimeResponseTimeInterval = Array<string>;
 /** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
-export type GetAnalyticReportBytimeResponseTimeIntervalsList =
-  Array<GetAnalyticReportBytimeResponseTimeIntervalsItemList>;
-export interface GetAnalyticReportBytimeResponse {
+export type GetAnalyticsReportBytimeResponseTimeIntervals =
+  Array<GetAnalyticsReportBytimeResponseTimeInterval>;
+export interface GetAnalyticsReportBytimeResponse {
   /** Array with one row per combination of dimension values. */
-  data: GetAnalyticReportBytimeResponseDataList;
+  data: GetAnalyticsReportBytimeResponseData;
   /** Number of seconds between current time and last processed event, in another words how many seconds of data could be missing. */
   dataLag: number;
   /** Maximum results for each metric (object mapping metric names to values). Currently always an empty object. */
   max: unknown;
   /** Minimum results for each metric (object mapping metric names to values). Currently always an empty object. */
   min: unknown;
-  query: GetAnalyticReportBytimeResponseQuery;
+  query: GetAnalyticsReportBytimeResponseQuery;
   /** Total number of rows in the result. */
   rows: number;
   /** Total results for metrics across all data (object mapping metric names to values). */
   totals: unknown;
   /** Array of time intervals in the response data. Each interval is represented as an array containing two values: the start time, and the end time. */
-  timeIntervals: GetAnalyticReportBytimeResponseTimeIntervalsList;
+  timeIntervals: GetAnalyticsReportBytimeResponseTimeIntervals;
 }
 export interface GetDnssecRequest {
   /** Identifier. */
   zoneId: string;
 }
-/** Status of DNSSEC, based on user-desired state and presence of necessary records. */
-export type DnssecStatus = "active" | "pending" | "disabled" | "pending-disabled" | "error";
 export interface GetDnssecResponse {
+  /** Algorithm key code. */
   algorithm?: string | null | undefined;
+  /** Digest hash. */
   digest?: string | null | undefined;
+  /** Type of digest algorithm. */
   digestAlgorithm?: string | null | undefined;
+  /** Coded type for digest algorithm. */
   digestType?: string | null | undefined;
+  /** If true, multi-signer DNSSEC is enabled on the zone, allowing multiple providers to serve a DNSSEC-signed zone at the same time. This is required for DNSKEY records (except those automatically generated by Cloudflare) to be added to the zone. See [Multi-signer DNSSEC](https://developers.cloudflare.com/dns/dnssec/multi-signer-dnssec/) for details. */
   dnssecMultiSigner?: boolean | null | undefined;
+  /** If true, allows Cloudflare to transfer in a DNSSEC-signed zone including signatures from an external provider, without requiring Cloudflare to sign any records on the fly. Note that this feature has some limitations. See [Cloudflare as Secondary](https://developers.cloudflare.com/dns/zone-setups/zone-transfers/cloudflare-as-secondary/setup/#dnssec) for details. */
   dnssecPresigned?: boolean | null | undefined;
+  /** If true, enables the use of NSEC3 together with DNSSEC on the zone. Combined with setting dnssec_presigned to true, this enables the use of NSEC3 records when transferring in from an external provider. If dnssec_presigned is instead set to false (default), NSEC3 records will be generated and signed at request time. See [DNSSEC with NSEC3](https://developers.cloudflare.com/dns/dnssec/enable-nsec3/) for details. */
   dnssecUseNsec3?: boolean | null | undefined;
+  /** Full DS record. */
   ds?: string | null | undefined;
+  /** Flag for DNSSEC record. */
   flags?: number | null | undefined;
+  /** Code for key tag. */
   keyTag?: number | null | undefined;
+  /** Algorithm key type. */
   keyType?: string | null | undefined;
+  /** When DNSSEC was last modified. */
   modifiedOn?: string | null | undefined;
+  /** Public key for DS record. */
   publicKey?: string | null | undefined;
+  /** Status of DNSSEC, based on user-desired state and presence of necessary records. */
   status?: DnssecStatus | null | undefined;
 }
+export interface GetDomainconnectDomainSettingsRequest {
+  /** Domain name. */
+  domain: string;
+}
+export type GetDomainconnectDomainSettingsResponseResult = { [key: string]: unknown | undefined };
+export type GetDomainconnectDomainSettingsResponse = GetDomainconnectDomainSettingsResponseResult;
+export interface GetDomainconnectProviderConfigurationRequest {
+  /** Provider ID. */
+  provider: string;
+  /** Service ID. */
+  service: string;
+  /** Account ID. */
+  account: string;
+}
+export type TemplateSpecAccountTags = Array<string>;
+export interface TemplateSpec {
+  accountTags?: TemplateSpecAccountTags | null | undefined;
+  proxied?: boolean | null | undefined;
+  status?: number | null | undefined;
+}
+export interface GetDomainconnectProviderConfigurationResponse {
+  logo?: string | null | undefined;
+  template?: unknown | null | undefined;
+  templateSpec?: TemplateSpec | null | undefined;
+}
+export interface GetDomainconnectProviderTemplateRequest {
+  /** Provider name. */
+  provider: string;
+  /** Service name. */
+  service: string;
+  /** Dump raw template. */
+  dump?: string | undefined;
+}
+export type GetDomainconnectProviderTemplateResponseResult = { [key: string]: unknown | undefined };
+export type GetDomainconnectProviderTemplateResponse =
+  GetDomainconnectProviderTemplateResponseResult;
 export interface GetRecordRequest {
   /** Identifier. */
   zoneId: string;
@@ -2791,136 +3248,12 @@ export interface GetRecordRequest {
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
 }
-export type GetRecordResponse = DnsRecordsDnsRecordResponse;
-export interface GetSettingAccountRequest {
+export type GetRecordResponse = DnsRecordResponse;
+export interface GetRecordUsageForAccountRequest {
   /** Identifier. */
   accountId: string;
 }
-export interface DnsSettingsInternalDnsResponse {
-  /** The ID of the zone to fallback to. */
-  referenceZoneId: string | null;
-}
-export interface DnsSettingsSoaResponse {
-  /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
-  expire: number;
-  /** The time to live (TTL) for negative caching of records within the zone. */
-  minTtl: number;
-  /** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used. */
-  mname: string | null;
-  /** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated. */
-  refresh: number;
-  /** Time in seconds after which secondary servers should retry queries after the primary server was unresponsive. */
-  retry: number;
-  /** The email address of the zone administrator, with the first label representing the local part of the email address. */
-  rname: string;
-  /** The time to live (TTL) of the SOA record itself. */
-  ttl: number;
-}
-/** Whether the zone mode is a regular or CDN/DNS only zone. */
-export type DnsSettingsZoneMode = "standard" | "cdn_only" | "dns_only";
-/** Nameserver type */
-export type DnsSettingsDnsSettingsAccountResponseNameserversType =
-  | "cloudflare.standard"
-  | "cloudflare.advanced"
-  | "cloudflare.standard.random"
-  | "custom.account"
-  | "custom.tenant";
-/** Settings determining the nameservers through which the zone should be available. */
-export interface DnsSettingsDnsSettingsAccountResponseNameservers {
-  /** Nameserver type */
-  type: DnsSettingsDnsSettingsAccountResponseNameserversType;
-}
-/** Default settings for new zones created in this account. */
-export interface DnsSettingsDnsSettingsAccountResponse {
-  flattenAllCnames: boolean;
-  /** Settings for this internal zone. */
-  internalDns: DnsSettingsInternalDnsResponse;
-  multiProvider: boolean;
-  nsTtl: number;
-  secondaryOverrides: boolean;
-  /** Components of the zone's SOA record. */
-  soa: DnsSettingsSoaResponse;
-  zoneMode: DnsSettingsZoneMode;
-  /** Settings determining the nameservers through which the zone should be available. */
-  nameservers: DnsSettingsDnsSettingsAccountResponseNameservers;
-}
-export interface GetSettingAccountResponse {
-  enforceDnsOnly?: boolean | null | undefined;
-  zoneDefaults: DnsSettingsDnsSettingsAccountResponse;
-}
-export interface GetSettingAccountViewRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier. */
-  viewId: string;
-}
-export interface GetSettingAccountViewResponse {
-  createdTime: string;
-  modifiedTime: string;
-  name: string;
-  zones: DnsSettingsZones;
-  id: string;
-}
-export interface GetSettingsAccountNameserverSetRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier for a nameserver set. */
-  nameserverSetId: string;
-}
-export type GetSettingsAccountNameserverSetResponse = DnsSettingsNameserverSetResponse;
-export interface GetSettingZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-/** Nameserver type. */
-export type DnsSettingsZoneNameserversCloudflareType =
-  | "cloudflare.standard"
-  | "cloudflare.advanced";
-export interface DnsSettingsZoneNameserversCloudflare {
-  /** Nameserver type. */
-  type: DnsSettingsZoneNameserversCloudflareType | (string & {});
-}
-/** Nameserver type. */
-export type DnsSettingsZoneNameserversCustomExistingType =
-  | "custom.account"
-  | "custom.tenant"
-  | "custom.zone";
-export interface DnsSettingsZoneNameserversCustomExisting {
-  /** Configured nameserver set number to use for this zone. */
-  nsSet?: number | null | undefined;
-  /** Nameserver type. */
-  type: DnsSettingsZoneNameserversCustomExistingType | (string & {});
-}
-/** Nameserver type. */
-export type DnsSettingsZoneNameserversCustomSetType = "custom";
-export interface DnsSettingsZoneNameserversCustomSet {
-  /** Identifier of the account-owned Custom Nameserver Set to use for this zone. */
-  nameserverSetId: string;
-  /** Nameserver type. */
-  type: DnsSettingsZoneNameserversCustomSetType;
-}
-/** Controls the nameservers through which the zone is available. */
-export type DnsSettingsZoneNameservers =
-  | DnsSettingsZoneNameserversCloudflare
-  | DnsSettingsZoneNameserversCustomExisting
-  | DnsSettingsZoneNameserversCustomSet;
-export interface GetSettingZoneResponse {
-  flattenAllCnames: boolean;
-  /** Settings for this internal zone. */
-  internalDns: DnsSettingsInternalDnsResponse;
-  multiProvider: boolean;
-  nsTtl: number;
-  secondaryOverrides: boolean;
-  /** Components of the zone's SOA record. */
-  soa: DnsSettingsSoaResponse;
-  zoneMode: DnsSettingsZoneMode;
-  nameservers: DnsSettingsZoneNameservers;
-}
-export interface GetUsageAccountRequest {
-  /** Identifier. */
-  accountId: string;
-}
-export interface GetUsageAccountResponse {
+export interface GetRecordUsageForAccountResponse {
   /** Maximum number of DNS records allowed across all internal zones in the account. Only present if internal DNS is enabled. */
   internalRecordQuota?: number | null | undefined;
   /** Current number of DNS records across all internal zones in the account. Only present if internal DNS is enabled. */
@@ -2930,15 +3263,65 @@ export interface GetUsageAccountResponse {
   /** Current number of DNS records across all public zones in the account. */
   recordUsage: number;
 }
-export interface GetUsageZoneRequest {
+export interface GetRecordUsageForZoneRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface GetUsageZoneResponse {
+export interface GetRecordUsageForZoneResponse {
   /** Maximum number of DNS records allowed for the zone. Null if using account-level quota. */
   recordQuota: number | null;
   /** Current number of DNS records in the zone. */
   recordUsage: number;
+}
+export interface GetSettingsForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+}
+export interface GetSettingsForAccountResponse {
+  /** When enabled, forces all proxied DNS records in the account to behave as DNS-only at the edge, regardless of each record's individual proxy setting. Note that this account-level override does not modify the records themselves; it only affects how they are served at the edge. See more on [Enforce DNS-only](https://developers.cloudflare.com/dns/proxy-status/enforce-dns-only). */
+  enforceDnsOnly?: boolean | null | undefined;
+  /** Default settings for new zones created in this account. */
+  zoneDefaults: DnsSettingsAccountResponse;
+}
+export interface GetSettingsForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+export interface GetSettingsForZoneResponse {
+  /** Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened. */
+  flattenAllCnames: boolean;
+  /** Settings for this internal zone. */
+  internalDns: InternalDnsResponse;
+  /** Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers. */
+  multiProvider: boolean;
+  /** The time to live (TTL) of the zone's nameserver (NS) records. */
+  nsTtl: number;
+  /** Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex. */
+  secondaryOverrides: boolean;
+  /** Components of the zone's SOA record. */
+  soa: SoaResponse;
+  /** Whether the zone mode is a regular or CDN/DNS only zone. */
+  zoneMode: ZoneMode;
+  /** Controls the nameservers through which the zone is available. */
+  nameservers: ZoneNameservers;
+}
+export interface GetViewRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier. */
+  viewId: string;
+}
+export interface GetViewResponse {
+  /** When the view was created. */
+  createdTime: string;
+  /** When the view was last modified. */
+  modifiedTime: string;
+  /** The name of the view. */
+  name: string;
+  /** The list of zones linked to this view. */
+  zones: DnsSettingsZones;
+  /** Identifier. */
+  id: string;
 }
 export interface GetZoneTransferAclRequest {
   accountId: string;
@@ -2946,32 +3329,47 @@ export interface GetZoneTransferAclRequest {
 }
 export interface GetZoneTransferAclResponse {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
 export interface GetZoneTransferIncomingRequest {
   zoneId: string;
 }
 export interface GetZoneTransferIncomingResponse {
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
   autoRefreshSeconds?: number | null | undefined;
+  /** The time for a specific event. */
   checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
   createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
   modifiedTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
+  /** A list of peer tags. */
   peers?: SecondaryDnsPeers | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface GetZoneTransferOutgoingRequest {
   zoneId: string;
 }
 export interface GetZoneTransferOutgoingResponse {
+  /** The time for a specific event. */
   checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
   createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
   lastTransferredTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
+  /** A list of peer tags. */
   peers?: SecondaryDnsPeers | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface GetZoneTransferOutgoingStatusRequest {
@@ -2984,10 +3382,15 @@ export interface GetZoneTransferPeerRequest {
 }
 export interface GetZoneTransferPeerResponse {
   id: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
   ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
   ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
 export interface GetZoneTransferTsigRequest {
@@ -2995,10 +3398,13 @@ export interface GetZoneTransferTsigRequest {
   tsigId: string;
 }
 export interface GetZoneTransferTsigResponse {
+  /** TSIG algorithm. */
   algo: string;
   id: string;
+  /** TSIG key name. */
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  /** TSIG secret. */
+  secret: Redacted.Redacted<string>;
 }
 export interface ImportRecordRequest {
   /** Identifier. */
@@ -3014,27 +3420,27 @@ export interface ImportRecordResponse {
   /** Total number of DNS records parsed. */
   totalRecordsParsed?: number | null | undefined;
 }
-export interface ListDnssecZskRequest {
+export interface ListDnssecZsksRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface DnssecDnskeyRecordHeader {
+export interface DnskeyRecordHeader {
   Class?: number | null | undefined;
   name?: string | null | undefined;
   rdlength?: number | null | undefined;
   rrtype?: number | null | undefined;
   ttl?: number | null | undefined;
 }
-export interface DnssecDnskeyRecord {
+export interface DnskeyRecord {
   algorithm?: number | null | undefined;
   flags?: number | null | undefined;
-  hdr?: DnssecDnskeyRecordHeader | null | undefined;
+  hdr?: DnskeyRecordHeader | null | undefined;
   protocol?: number | null | undefined;
   publicKey?: string | null | undefined;
 }
 /** Storage backend where the DNSSEC key material is stored. */
-export type DnssecKeyStorageLocation = "database" | "vault";
-export interface DnssecDnskeySigningKey {
+export type KeyStorageLocation = "database" | "vault";
+export interface DnskeySigningKey {
   /** Key encryption key name used to encrypt the private key. */
   kek?: string | null | undefined;
   /** Encrypted private key material for the signing key. */
@@ -3043,23 +3449,19 @@ export interface DnssecDnskeySigningKey {
   pubkey?: string | null | undefined;
 }
 /** Lifecycle state tag attached to the DNSSEC key. */
-export type DnssecDnssecKeyState =
-  | "active"
-  | "publish"
-  | "external"
-  | "retired"
-  | "revoked"
-  | "removed";
-export interface DnssecDnssecZsk {
-  dNSKEY?: DnssecDnskeyRecord | null | undefined;
-  location?: DnssecKeyStorageLocation | null | undefined;
+export type DnssecKeyState = "active" | "publish" | "external" | "retired" | "revoked" | "removed";
+export interface DnssecZsk {
+  dNSKEY?: DnskeyRecord | null | undefined;
+  /** Storage backend where the DNSSEC key material is stored. */
+  location?: KeyStorageLocation | null | undefined;
   /** Internal key name for the ZSK. */
   name?: string | null | undefined;
-  signingKey?: DnssecDnskeySigningKey | null | undefined;
-  tag?: DnssecDnssecKeyState | null | undefined;
+  signingKey?: DnskeySigningKey | null | undefined;
+  /** Lifecycle state tag attached to the DNSSEC key. */
+  tag?: DnssecKeyState | null | undefined;
 }
-export type ListDnssecZskResponseBodyList = Array<DnssecDnssecZsk>;
-export type ListDnssecZskResponse = ListDnssecZskResponseBodyList;
+export type ListDnssecZsksResponseResult = Array<DnssecZsk>;
+export type ListDnssecZsksResponse = ListDnssecZsksResponseResult;
 /** Field to order DNS records by. */
 export type DnsRecordsOrder =
   | "type"
@@ -3087,7 +3489,7 @@ export interface ListRecordsRequest {
   /** Allows searching in multiple properties of a DNS record simultaneously. This parameter is intended for human users, not automation. Its exact behavior is intentionally left unspecified and is subject to change in the future. This parameter works independently of the `match` setting. For automated searches, please use the other available parameters. */
   search?: string | undefined;
   /** Whether to match all tag search requirements or at least one (any). If set to `all`, acts like a logical AND between tag filters. If set to `any`, acts like a logical OR instead. Note that the regular `match` parameter is still used to combine the resulting condition with other filters that aren't related to tags. The legacy `tag-match` parameter is an alias for this parameter. */
-  tagMatch?: DnsRecordsTagMatch | (string & {}) | undefined;
+  tagMatch?: TagMatch | (string & {}) | undefined;
   /** Opaque token for cursor pagination, obtained from `result_info.cursor` of the previous response. An empty value starts cursor pagination. Mutually exclusive with `page` and `prev_cursor`. */
   cursor?: string | undefined;
   /** Opaque token for requesting the previous page in cursor pagination, obtained from `result_info.prev_cursor` of the previous response. Mutually exclusive with `page` and `cursor`. */
@@ -3111,9 +3513,9 @@ export interface ListRecordsRequest {
   comment?: ExportRecordRequestComment | undefined;
   tag?: ExportRecordRequestTag | undefined;
 }
-export type ListRecordsResponseBodyList = Array<DnsRecordsDnsRecordResponse>;
+export type ListRecordsResponseResult = Array<DnsRecordResponse>;
 export interface ListRecordsResponse {
-  result: ListRecordsResponseBodyList;
+  result: ListRecordsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3123,7 +3525,7 @@ export type DnsSettingsMatch = "any" | "all";
 export type DnsSettingsOrder = "name" | "created_on" | "modified_on";
 /** Direction to order DNS views in. */
 export type DnsSettingsDirection = "asc" | "desc";
-export interface ListSettingAccountViewsRequestName {
+export interface ListViewsRequestName {
   /** Exact value of the DNS view name. */
   exact?: string | undefined;
   /** Substring of the DNS view name. */
@@ -3133,7 +3535,7 @@ export interface ListSettingAccountViewsRequestName {
   /** Suffix of the DNS view name. */
   endswith?: string | undefined;
 }
-export interface ListSettingAccountViewsRequest {
+export interface ListViewsRequest {
   /** Identifier. */
   accountId: string;
   /** A zone ID that exists in the zones list for the view. */
@@ -3150,33 +3552,23 @@ export interface ListSettingAccountViewsRequest {
   order?: DnsSettingsOrder | (string & {}) | undefined;
   /** Direction to order DNS views in. */
   direction?: DnsSettingsDirection | (string & {}) | undefined;
-  name?: ListSettingAccountViewsRequestName | undefined;
+  name?: ListViewsRequestName | undefined;
 }
-export interface DnsSettingsDnsViewResponse {
+export interface DnsViewResponse {
+  /** When the view was created. */
   createdTime: string;
+  /** When the view was last modified. */
   modifiedTime: string;
+  /** The name of the view. */
   name: string;
+  /** The list of zones linked to this view. */
   zones: DnsSettingsZones;
+  /** Identifier. */
   id: string;
 }
-export type ListSettingAccountViewsResponseBodyList = Array<DnsSettingsDnsViewResponse>;
-export interface ListSettingAccountViewsResponse {
-  result: ListSettingAccountViewsResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListSettingsAccountNameserverSetsRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Page number of paginated results. */
-  page?: number | undefined;
-  /** Number of results per page. */
-  perPage?: number | undefined;
-}
-export type ListSettingsAccountNameserverSetsResponseBodyList =
-  Array<DnsSettingsNameserverSetResponse>;
-export interface ListSettingsAccountNameserverSetsResponse {
-  result: ListSettingsAccountNameserverSetsResponseBodyList;
+export type ListViewsResponseResult = Array<DnsViewResponse>;
+export interface ListViewsResponse {
+  result: ListViewsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3185,12 +3577,14 @@ export interface ListZoneTransferAclsRequest {
 }
 export interface SecondaryDnsAcl {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
-export type ListZoneTransferAclsResponseBodyList = Array<SecondaryDnsAcl>;
+export type ListZoneTransferAclsResponseResult = Array<SecondaryDnsAcl>;
 export interface ListZoneTransferAclsResponse {
-  result: ListZoneTransferAclsResponseBodyList;
+  result: ListZoneTransferAclsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3199,15 +3593,20 @@ export interface ListZoneTransferPeersRequest {
 }
 export interface SecondaryDnsPeer {
   id: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
   ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
   ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
-export type ListZoneTransferPeersResponseBodyList = Array<SecondaryDnsPeer>;
+export type ListZoneTransferPeersResponseResult = Array<SecondaryDnsPeer>;
 export interface ListZoneTransferPeersResponse {
-  result: ListZoneTransferPeersResponseBodyList;
+  result: ListZoneTransferPeersResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3215,200 +3614,27 @@ export interface ListZoneTransferTsigsRequest {
   accountId: string;
 }
 export interface SecondaryDnsTsig {
+  /** TSIG algorithm. */
   algo: string;
   id: string;
+  /** TSIG key name. */
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  /** TSIG secret. */
+  secret: Redacted.Redacted<string>;
 }
-export type ListZoneTransferTsigsResponseBodyList = Array<SecondaryDnsTsig>;
+export type ListZoneTransferTsigsResponseResult = Array<SecondaryDnsTsig>;
 export interface ListZoneTransferTsigsResponse {
-  result: ListZoneTransferTsigsResponseBodyList;
+  result: ListZoneTransferTsigsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Status of DNSSEC, based on user-desired state and presence of necessary records. */
-export type PatchDnssecRequestStatus = "active" | "disabled";
-export interface PatchDnssecRequest {
-  /** Identifier. */
-  zoneId: string;
-  dnssecMultiSigner?: boolean | undefined;
-  dnssecPresigned?: boolean | undefined;
-  dnssecUseNsec3?: boolean | undefined;
-  /** Status of DNSSEC, based on user-desired state and presence of necessary records. */
-  status?: PatchDnssecRequestStatus | (string & {}) | undefined;
+export interface PostDomainconnectVerifyRequest {
+  domain?: string | undefined;
+  hash?: string | undefined;
+  sig?: string | undefined;
 }
-export interface PatchDnssecResponse {
-  algorithm?: string | null | undefined;
-  digest?: string | null | undefined;
-  digestAlgorithm?: string | null | undefined;
-  digestType?: string | null | undefined;
-  dnssecMultiSigner?: boolean | null | undefined;
-  dnssecPresigned?: boolean | null | undefined;
-  dnssecUseNsec3?: boolean | null | undefined;
-  ds?: string | null | undefined;
-  flags?: number | null | undefined;
-  keyTag?: number | null | undefined;
-  keyType?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-  publicKey?: string | null | undefined;
-  status?: DnssecStatus | null | undefined;
-}
-/** Record type. */
-export type PatchRecordRequestType =
-  | "A"
-  | "AAAA"
-  | "CNAME"
-  | "MX"
-  | "NS"
-  | "OPENPGPKEY"
-  | "PTR"
-  | "TXT"
-  | "CAA"
-  | "CERT"
-  | "DNSKEY"
-  | "DS"
-  | "HTTPS"
-  | "LOC"
-  | "NAPTR"
-  | "SMIMEA"
-  | "SRV"
-  | "SSHFP"
-  | "SVCB"
-  | "TLSA"
-  | "URI";
-export interface PatchRecordRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Identifier. */
-  dnsRecordId: string;
-  /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
-  includeShadowMetadata?: boolean | undefined;
-  comment?: string | undefined;
-  name?: string | undefined;
-  proxied?: boolean | undefined;
-  settings?: DnsRecordsSettings | undefined;
-  tags?: DnsRecordsTags | undefined;
-  ttl?: DnsRecordsTtl | undefined;
-  /** A valid IPv4 address. */
-  content?: string | undefined;
-  /** Enables private network routing to the origin. */
-  privateRouting?: boolean | undefined;
-  /** Record type. */
-  type?: PatchRecordRequestType | (string & {}) | undefined;
-  /** Required for MX and URI records; ignored for other record types (but may still be returned by the API). Records with lower priorities are preferred. This field is to be deprecated in favor of the priority field within the data map. */
-  priority?: number | undefined;
-  /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
-  data?: DnsRecordsRecordInputData | undefined;
-}
-export type PatchRecordResponse = DnsRecordsDnsRecordResponse;
-/** Settings for this internal zone. */
-export interface DnsSettingsInternalDnsBase {
-  /** The ID of the zone to fallback to. */
-  referenceZoneId?: string | undefined;
-}
-/** Components of the zone's SOA record. */
-export interface DnsSettingsSoaBase {
-  /** Time in seconds of being unable to query the primary server after which secondary servers should stop serving the zone. */
-  expire?: number | undefined;
-  /** The time to live (TTL) for negative caching of records within the zone. */
-  minTtl?: number | undefined;
-  /** The primary nameserver, which may be used for outbound zone transfers. If null, a Cloudflare-assigned value will be used. */
-  mname?: string | null | undefined;
-  /** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated. */
-  refresh?: number | undefined;
-  /** Time in seconds after which secondary servers should retry queries after the primary server was unresponsive. */
-  retry?: number | undefined;
-  /** The email address of the zone administrator, with the first label representing the local part of the email address. */
-  rname?: string | undefined;
-  /** The time to live (TTL) of the SOA record itself. */
-  ttl?: number | undefined;
-}
-/** Nameserver type */
-export type DnsSettingsDnsSettingsAccountPatchNameserversType =
-  | "cloudflare.standard"
-  | "cloudflare.advanced"
-  | "cloudflare.standard.random"
-  | "custom.account"
-  | "custom.tenant";
-/** Settings determining the nameservers through which the zone should be available. */
-export interface DnsSettingsDnsSettingsAccountPatchNameservers {
-  /** Nameserver type */
-  type?: DnsSettingsDnsSettingsAccountPatchNameserversType | (string & {}) | undefined;
-}
-/** Default settings for new zones created in this account. */
-export interface DnsSettingsDnsSettingsAccountPatch {
-  flattenAllCnames?: boolean | undefined;
-  internalDns?: DnsSettingsInternalDnsBase | undefined;
-  multiProvider?: boolean | undefined;
-  nsTtl?: number | undefined;
-  secondaryOverrides?: boolean | undefined;
-  soa?: DnsSettingsSoaBase | undefined;
-  zoneMode?: DnsSettingsZoneMode | (string & {}) | undefined;
-  /** Settings determining the nameservers through which the zone should be available. */
-  nameservers?: DnsSettingsDnsSettingsAccountPatchNameservers | undefined;
-}
-export interface PatchSettingAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  enforceDnsOnly?: boolean | undefined;
-  zoneDefaults?: DnsSettingsDnsSettingsAccountPatch | undefined;
-}
-export interface PatchSettingAccountResponse {
-  enforceDnsOnly?: boolean | null | undefined;
-  zoneDefaults: DnsSettingsDnsSettingsAccountResponse;
-}
-export interface PatchSettingAccountViewRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Identifier. */
-  viewId: string;
-  name?: string | undefined;
-  zones?: DnsSettingsZones | undefined;
-}
-export interface PatchSettingAccountViewResponse {
-  createdTime: string;
-  modifiedTime: string;
-  name: string;
-  zones: DnsSettingsZones;
-  id: string;
-}
-export type PatchSettingZoneRequestNameservers =
-  | DnsSettingsZoneNameserversCloudflare
-  | DnsSettingsZoneNameserversCustomExisting
-  | DnsSettingsZoneNameserversCustomSet;
-export interface PatchSettingZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-  flattenAllCnames?: boolean | undefined;
-  internalDns?: DnsSettingsInternalDnsBase | undefined;
-  multiProvider?: boolean | undefined;
-  nsTtl?: number | undefined;
-  secondaryOverrides?: boolean | undefined;
-  soa?: DnsSettingsSoaBase | undefined;
-  zoneMode?: DnsSettingsZoneMode | (string & {}) | undefined;
-  nameservers?: PatchSettingZoneRequestNameservers | undefined;
-}
-export interface PatchSettingZoneResponse {
-  flattenAllCnames: boolean;
-  /** Settings for this internal zone. */
-  internalDns: DnsSettingsInternalDnsResponse;
-  multiProvider: boolean;
-  nsTtl: number;
-  secondaryOverrides: boolean;
-  /** Components of the zone's SOA record. */
-  soa: DnsSettingsSoaResponse;
-  zoneMode: DnsSettingsZoneMode;
-  nameservers: DnsSettingsZoneNameservers;
-}
-export interface ScanListRecordRequest {
-  /** Identifier. */
-  zoneId: string;
-}
-export type ScanListRecordResponseBodyList = Array<DnsRecordsDnsRecordResponse>;
-export interface ScanListRecordResponse {
-  result: ScanListRecordResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
+export interface PostDomainconnectVerifyResponse {
+  status?: string | null | undefined;
 }
 export interface ScanRecordRequest {
   /** Identifier. */
@@ -3420,58 +3646,68 @@ export interface ScanRecordResponse {
   /** Total number of DNS records parsed. */
   totalRecordsParsed?: number | null | undefined;
 }
-export type DnsRecordsDnsRecordScanBatchAcceptInput =
-  | DnsRecordsARecord
-  | DnsRecordsAAAARecord
-  | DnsRecordsCNAMERecord
-  | DnsRecordsMXRecord
-  | DnsRecordsNSRecord
-  | DnsRecordsOPENPGPKEYRecord
-  | DnsRecordsPTRRecord
-  | DnsRecordsTXTRecord
-  | DnsRecordsCAARecordInput
-  | DnsRecordsCERTRecordInput
-  | DnsRecordsDNSKEYRecordInput
-  | DnsRecordsDSRecordInput
-  | DnsRecordsHTTPSRecordInput
-  | DnsRecordsLOCRecordInput
-  | DnsRecordsNAPTRRecordInput
-  | DnsRecordsSMIMEARecordInput
-  | DnsRecordsSRVRecordInput
-  | DnsRecordsSSHFPRecordInput
-  | DnsRecordsSVCBRecordInput
-  | DnsRecordsTLSARecordInput
-  | DnsRecordsURIRecordInput;
-export type ScanReviewRecordRequestAcceptsList = Array<DnsRecordsDnsRecordScanBatchAcceptInput>;
-export type DnsRecordsDnsRecordScanBatchReject = DnsRecordsDnsRecordBatchDelete;
-export type ScanReviewRecordRequestRejectsList = Array<DnsRecordsDnsRecordBatchDelete>;
-export interface ScanReviewRecordRequest {
-  /** Identifier. */
-  zoneId: string;
-  accepts?: ScanReviewRecordRequestAcceptsList | undefined;
-  rejects?: ScanReviewRecordRequestRejectsList | undefined;
-}
-export type ScanReviewRecordResponseAcceptsList = Array<DnsRecordsDnsRecordResponse>;
-export type ScanReviewRecordResponseRejectsList = Array<string>;
-export interface ScanReviewRecordResponse {
-  accepts?: ScanReviewRecordResponseAcceptsList | null | undefined;
-  rejects?: ScanReviewRecordResponseRejectsList | null | undefined;
-}
-export interface ScanTriggerRecordRequest {
+export interface ScanRecordListRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface DnsRecordsMessagesItemSource {
+export type ScanRecordListResponseResult = Array<DnsRecordResponse>;
+export interface ScanRecordListResponse {
+  result: ScanRecordListResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type DnsRecordScanBatchAcceptInput =
+  | ARecord
+  | AAAARecord
+  | CNAMERecord
+  | MXRecord
+  | NSRecord
+  | OPENPGPKEYRecord
+  | PTRRecord
+  | TXTRecord
+  | CAARecordInput
+  | CERTRecordInput
+  | DNSKEYRecordInput
+  | DSRecordInput
+  | HTTPSRecordInput
+  | LOCRecordInput
+  | NAPTRRecordInput
+  | SMIMEARecordInput
+  | SRVRecordInput
+  | SSHFPRecordInput
+  | SVCBRecordInput
+  | TLSARecordInput
+  | URIRecordInput;
+export type ScanRecordReviewRequestAccepts = Array<DnsRecordScanBatchAcceptInput>;
+export type DnsRecordScanBatchReject = DnsRecordBatchDelete;
+export type ScanRecordReviewRequestRejects = Array<DnsRecordBatchDelete>;
+export interface ScanRecordReviewRequest {
+  /** Identifier. */
+  zoneId: string;
+  accepts?: ScanRecordReviewRequestAccepts | undefined;
+  rejects?: ScanRecordReviewRequestRejects | undefined;
+}
+export type ScanRecordReviewResponseAccepts = Array<DnsRecordResponse>;
+export type ScanRecordReviewResponseRejects = Array<string>;
+export interface ScanRecordReviewResponse {
+  accepts?: ScanRecordReviewResponseAccepts | null | undefined;
+  rejects?: ScanRecordReviewResponseRejects | null | undefined;
+}
+export interface ScanRecordTriggerRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+export interface DnsRecordsMessageSource {
   pointer?: string | null | undefined;
 }
-export interface DnsRecordsMessagesItem {
+export interface DnsRecordsMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: DnsRecordsMessagesItemSource | null | undefined;
+  source?: DnsRecordsMessageSource | null | undefined;
 }
-export type DnsRecordsMessages = Array<DnsRecordsMessagesItem>;
-export interface ScanTriggerRecordResponse {
+export type DnsRecordsMessages = Array<DnsRecordsMessage>;
+export interface ScanRecordTriggerResponse {
   errors: DnsRecordsMessages;
   messages: DnsRecordsMessages;
   /** Whether the API call was successful. */
@@ -3507,11 +3743,17 @@ export interface UpdateRecordRequest {
   dnsRecordId: string;
   /** Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records). */
   includeShadowMetadata?: boolean | undefined;
+  /** Comments or notes about the DNS record. This field has no effect on DNS responses. */
   comment?: string | undefined;
+  /** Complete DNS record name, including the zone name, in Punycode. */
   name?: string | undefined;
+  /** Whether the record is receiving the performance and security benefits of Cloudflare. */
   proxied?: boolean | undefined;
+  /** Settings for the DNS record. */
   settings?: DnsRecordsSettings | undefined;
+  /** Custom tags for the DNS record. This field has no effect on DNS responses. */
   tags?: DnsRecordsTags | undefined;
+  /** Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones. */
   ttl?: DnsRecordsTtl | undefined;
   /** A valid IPv4 address. */
   content?: string | undefined;
@@ -3524,97 +3766,139 @@ export interface UpdateRecordRequest {
   /** Components of a record whose content is structured (CAA, CERT, DNSKEY, DS, HTTPS, LOC, NAPTR, SMIMEA, SRV, SSHFP, SVCB, TLSA, URI). */
   data?: DnsRecordsRecordInputData | undefined;
 }
-export type UpdateRecordResponse = DnsRecordsDnsRecordResponse;
+export type UpdateRecordResponse = DnsRecordResponse;
 export interface UpdateZoneTransferAclRequest {
   accountId: string;
   aclId: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
 export interface UpdateZoneTransferAclResponse {
   id: string;
+  /** Allowed IPv4/IPv6 address range of primary or secondary nameservers. This will be applied for the entire account. The IP range is used to allow additional NOTIFY IPs for secondary zones and IPs Cloudflare allows AXFR/IXFR requests from for primary zones. CIDRs are limited to a maximum of /24 for IPv4 and /64 for IPv6 respectively. */
   ipRange: string;
+  /** The name of the acl. */
   name: string;
 }
 export interface UpdateZoneTransferIncomingRequest {
   zoneId: string;
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
   autoRefreshSeconds: number;
+  /** Zone name. */
   name: string;
+  /** A list of peer tags. */
   peers: SecondaryDnsPeersInput;
 }
 export interface UpdateZoneTransferIncomingResponse {
+  /** How often should a secondary zone auto refresh regardless of DNS NOTIFY. Not applicable for primary zones. */
   autoRefreshSeconds?: number | null | undefined;
+  /** The time for a specific event. */
   checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
   createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
   modifiedTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
+  /** A list of peer tags. */
   peers?: SecondaryDnsPeers | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface UpdateZoneTransferOutgoingRequest {
   zoneId: string;
+  /** Zone name. */
   name: string;
+  /** A list of peer tags. */
   peers: SecondaryDnsPeersInput;
 }
 export interface UpdateZoneTransferOutgoingResponse {
+  /** The time for a specific event. */
   checkedTime?: string | null | undefined;
+  /** The time for a specific event. */
   createdTime?: string | null | undefined;
   id?: string | null | undefined;
+  /** The time for a specific event. */
   lastTransferredTime?: string | null | undefined;
+  /** Zone name. */
   name?: string | null | undefined;
+  /** A list of peer tags. */
   peers?: SecondaryDnsPeers | null | undefined;
+  /** The serial number of the SOA for the given zone. */
   soaSerial?: number | null | undefined;
 }
 export interface UpdateZoneTransferPeerRequest {
   accountId: string;
   peerId: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
   ip?: string | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
   ixfrEnable?: boolean | undefined;
+  /** The name of the peer. */
   name: string;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | undefined;
 }
 export interface UpdateZoneTransferPeerResponse {
   id: string;
+  /** IPv4/IPv6 address of primary or secondary nameserver, depending on what zone this peer is linked to. For primary zones this IP defines the IP of the secondary nameserver Cloudflare will NOTIFY upon zone changes. For secondary zones this IP defines the IP of the primary nameserver Cloudflare will send AXFR/IXFR requests to. */
   ip?: string | null | undefined;
+  /** Enable IXFR transfer protocol, default is AXFR. Only applicable to secondary zones. */
   ixfrEnable?: boolean | null | undefined;
+  /** The name of the peer. */
   name: string;
+  /** DNS port of primary or secondary nameserver, depending on what zone this peer is linked to. */
   port?: number | null | undefined;
+  /** TSIG authentication will be used for zone transfer if configured. */
   tsigId?: string | null | undefined;
 }
 export interface UpdateZoneTransferTsigRequest {
   accountId: string;
   tsigId: string;
+  /** TSIG algorithm. */
   algo: string;
+  /** TSIG key name. */
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  /** TSIG secret. */
+  secret: Redacted.Redacted<string>;
 }
 export interface UpdateZoneTransferTsigResponse {
+  /** TSIG algorithm. */
   algo: string;
   id: string;
+  /** TSIG key name. */
   name: string;
-  secret: string | Redacted.Redacted<string>;
+  /** TSIG secret. */
+  secret: Redacted.Redacted<string>;
 }
-export type BatchRecordError = CloudflareOpError;
+export type BulkApplyRecordsError = CloudflareOpError;
 /** Batch DNS Records Send a Batch of DNS Record API calls to be executed together. Notes: - Although Cloudflare will execute the batched operations in a single database transaction, Cloudflare's distributed KV store must treat each record change as a single key-value pair. This means that the propagation of changes is not atomic. See [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/batch-record-changes/ "Batch DNS records") for more information. - The operations you specify within the /batch request body are always executed in the following order: - Deletes - Patches - Puts - Posts */
-export const batchRecord: API.OperationMethod<
-  BatchRecordRequest,
-  BatchRecordResponse,
-  BatchRecordError,
+export const bulkApplyRecords: API.OperationMethod<
+  BulkApplyRecordsRequest,
+  BulkApplyRecordsResponse,
+  BulkApplyRecordsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3, __c0, 3) as any as S.Schema<BatchRecordRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<BatchRecordResponse>,
+  input: __S(3, __c0, 3) as any as S.Schema<BulkApplyRecordsRequest>,
+  output: __S(4, __c0, 4) as any as S.Schema<BulkApplyRecordsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BatchRecord",
+  span: "BulkApplyRecords",
 }));
 
-export type CreateRecordError = DnsRecordAlreadyExists | Forbidden | CloudflareOpError;
+export type CreateRecordError =
+  | DnsRecordAlreadyExists
+  | Forbidden
+  | DnsRecordHostConflict
+  | CloudflareOpError;
 /** Create DNS Record Create a new DNS record for a zone. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
 export const createRecord: API.OperationMethod<
   CreateRecordRequest,
@@ -3624,7 +3908,7 @@ export const createRecord: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<CreateRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<CreateRecordResponse>,
-  errors: [DnsRecordAlreadyExists, Forbidden],
+  errors: [DnsRecordAlreadyExists, Forbidden, DnsRecordHostConflict],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -3632,40 +3916,22 @@ export const createRecord: API.OperationMethod<
   span: "CreateRecord",
 }));
 
-export type CreateSettingAccountViewError = InternalDnsNotAvailable | CloudflareOpError;
+export type CreateViewError = InternalDnsNotAvailable | CloudflareOpError;
 /** Create Internal DNS View Create Internal DNS View for an account */
-export const createSettingAccountView: API.OperationMethod<
-  CreateSettingAccountViewRequest,
-  CreateSettingAccountViewResponse,
-  CreateSettingAccountViewError,
+export const createView: API.OperationMethod<
+  CreateViewRequest,
+  CreateViewResponse,
+  CreateViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<CreateSettingAccountViewRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<CreateSettingAccountViewResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<CreateViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<CreateViewResponse>,
   errors: [InternalDnsNotAvailable],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateSettingAccountView",
-}));
-
-export type CreateSettingsAccountNameserverSetError = CloudflareOpError;
-/** Create Custom Nameserver Set Creates a named Custom Nameserver Set. Only the customer-defined name can be changed later. To change nameservers or addresses, create a new set, move any zone assignments, and delete the old set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
-export const createSettingsAccountNameserverSet: API.OperationMethod<
-  CreateSettingsAccountNameserverSetRequest,
-  CreateSettingsAccountNameserverSetResponse,
-  CreateSettingsAccountNameserverSetError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(354, __c11, 2) as any as S.Schema<CreateSettingsAccountNameserverSetRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<CreateSettingsAccountNameserverSetResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateSettingsAccountNameserverSet",
+  span: "CreateView",
 }));
 
 export type CreateZoneTransferAclError = CloudflareOpError;
@@ -3676,32 +3942,14 @@ export const createZoneTransferAcl: API.OperationMethod<
   CreateZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<CreateZoneTransferAclRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<CreateZoneTransferAclResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<CreateZoneTransferAclRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<CreateZoneTransferAclResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateZoneTransferAcl",
-}));
-
-export type CreateZoneTransferForceAxfrError = CloudflareOpError;
-/** Force AXFR Sends AXFR zone transfer request to primary nameserver(s). */
-export const createZoneTransferForceAxfr: API.OperationMethod<
-  CreateZoneTransferForceAxfrRequest,
-  CreateZoneTransferForceAxfrResponse,
-  CreateZoneTransferForceAxfrError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateZoneTransferForceAxfrRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<CreateZoneTransferForceAxfrResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateZoneTransferForceAxfr",
 }));
 
 export type CreateZoneTransferIncomingError = CloudflareOpError;
@@ -3712,8 +3960,8 @@ export const createZoneTransferIncoming: API.OperationMethod<
   CreateZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CreateZoneTransferIncomingRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<CreateZoneTransferIncomingResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<CreateZoneTransferIncomingRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<CreateZoneTransferIncomingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3730,8 +3978,8 @@ export const createZoneTransferOutgoing: API.OperationMethod<
   CreateZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<CreateZoneTransferOutgoingRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<CreateZoneTransferOutgoingResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateZoneTransferOutgoingRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CreateZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3748,8 +3996,8 @@ export const createZoneTransferPeer: API.OperationMethod<
   CreateZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<CreateZoneTransferPeerRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<CreateZoneTransferPeerResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<CreateZoneTransferPeerRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<CreateZoneTransferPeerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3766,8 +4014,8 @@ export const createZoneTransferTsig: API.OperationMethod<
   CreateZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CreateZoneTransferTsigRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<CreateZoneTransferTsigResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<CreateZoneTransferTsigRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CreateZoneTransferTsigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3784,8 +4032,8 @@ export const deleteDnssec: API.OperationMethod<
   DeleteDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteDnssecRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<DeleteDnssecResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteDnssecRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<DeleteDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3802,8 +4050,8 @@ export const deleteRecord: API.OperationMethod<
   DeleteRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<DeleteRecordRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteRecordResponse>,
+  input: __S(736, __c23, 0) as any as S.Schema<DeleteRecordRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteRecordResponse>,
   errors: [RecordNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3812,40 +4060,22 @@ export const deleteRecord: API.OperationMethod<
   span: "DeleteRecord",
 }));
 
-export type DeleteSettingAccountViewError = ViewNotFound | CloudflareOpError;
+export type DeleteViewError = ViewNotFound | CloudflareOpError;
 /** Delete Internal DNS View Delete an existing Internal DNS View */
-export const deleteSettingAccountView: API.OperationMethod<
-  DeleteSettingAccountViewRequest,
-  DeleteSettingAccountViewResponse,
-  DeleteSettingAccountViewError,
+export const deleteView: API.OperationMethod<
+  DeleteViewRequest,
+  DeleteViewResponse,
+  DeleteViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteSettingAccountViewRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteSettingAccountViewResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<DeleteViewRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteViewResponse>,
   errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteSettingAccountView",
-}));
-
-export type DeleteSettingsAccountNameserverSetError = CloudflareOpError;
-/** Delete Custom Nameserver Set Deletes an unassigned Custom Nameserver Set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
-export const deleteSettingsAccountNameserverSet: API.OperationMethod<
-  DeleteSettingsAccountNameserverSetRequest,
-  DeleteSettingsAccountNameserverSetResponse,
-  DeleteSettingsAccountNameserverSetError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<DeleteSettingsAccountNameserverSetRequest>,
-  output: __S(961, __c30, 1) as any as S.Schema<DeleteSettingsAccountNameserverSetResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteSettingsAccountNameserverSet",
+  span: "DeleteView",
 }));
 
 export type DeleteZoneTransferAclError = AclNotFound | CloudflareOpError;
@@ -3856,8 +4086,8 @@ export const deleteZoneTransferAcl: API.OperationMethod<
   DeleteZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<DeleteZoneTransferAclRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferAclResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeleteZoneTransferAclRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3874,8 +4104,8 @@ export const deleteZoneTransferIncoming: API.OperationMethod<
   DeleteZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<DeleteZoneTransferIncomingRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferIncomingResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<DeleteZoneTransferIncomingRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3895,8 +4125,8 @@ export const deleteZoneTransferOutgoing: API.OperationMethod<
   DeleteZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<DeleteZoneTransferOutgoingRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferOutgoingResponse>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferOutgoingRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3913,8 +4143,8 @@ export const deleteZoneTransferPeer: API.OperationMethod<
   DeleteZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<DeleteZoneTransferPeerRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferPeerResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteZoneTransferPeerRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3931,8 +4161,8 @@ export const deleteZoneTransferTsig: API.OperationMethod<
   DeleteZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c35, 0) as any as S.Schema<DeleteZoneTransferTsigRequest>,
-  output: __S(896, __c28, 0) as any as S.Schema<DeleteZoneTransferTsigResponse>,
+  input: __S(960, __c30, 0) as any as S.Schema<DeleteZoneTransferTsigRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<DeleteZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3949,8 +4179,8 @@ export const disableZoneTransferOutgoing: API.OperationMethod<
   DisableZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<DisableZoneTransferOutgoingRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<DisableZoneTransferOutgoingResponse>,
+  input: __S(992, __c31, 0) as any as S.Schema<DisableZoneTransferOutgoingRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<DisableZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -3959,76 +4189,94 @@ export const disableZoneTransferOutgoing: API.OperationMethod<
   span: "DisableZoneTransferOutgoing",
 }));
 
-export type DomainconnectGetDomainSettingsError = CloudflareOpError;
-/** Provide settings if domain is served by Cloudflare Checks whether a domain is in Quicksilver and returns its settings. */
-export const domainconnectGetDomainSettings: API.OperationMethod<
-  DomainconnectGetDomainSettingsRequest,
-  DomainconnectGetDomainSettingsResponse,
-  DomainconnectGetDomainSettingsError,
+export type EditDnssecError = Forbidden | CloudflareOpError;
+/** Edit DNSSEC Status Enable or disable DNSSEC. */
+export const editDnssec: API.OperationMethod<
+  EditDnssecRequest,
+  EditDnssecResponse,
+  EditDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<DomainconnectGetDomainSettingsRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<DomainconnectGetDomainSettingsResponse>,
-  errors: [],
+  input: __S(1024, __c32, 0) as any as S.Schema<EditDnssecRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<EditDnssecResponse>,
+  errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DomainconnectGetDomainSettings",
+  span: "EditDnssec",
 }));
 
-export type DomainconnectGetProviderConfigurationError = CloudflareOpError;
-/** Serve a provider configuration Provides Stratus with extra information about domain connect provider(s). */
-export const domainconnectGetProviderConfiguration: API.OperationMethod<
-  DomainconnectGetProviderConfigurationRequest,
-  DomainConnectNeededByStratus,
-  DomainconnectGetProviderConfigurationError,
+export type EditRecordError = CloudflareOpError;
+/** Update DNS Record Update an existing DNS record. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
+export const editRecord: API.OperationMethod<
+  EditRecordRequest,
+  EditRecordResponse,
+  EditRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<DomainconnectGetProviderConfigurationRequest>,
-  output: __S(1250, __c39, 2) as any as S.Schema<DomainConnectNeededByStratus>,
+  input: __S(1088, __c34, 0) as any as S.Schema<EditRecordRequest>,
+  output: __S(224, __c7, 0) as any as S.Schema<EditRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DomainconnectGetProviderConfiguration",
+  span: "EditRecord",
 }));
 
-export type DomainconnectGetProviderTemplateError = CloudflareOpError;
-/** Serve a provider template Providers are the external parties that are configured to interact with Cloudflare. */
-export const domainconnectGetProviderTemplate: API.OperationMethod<
-  DomainconnectGetProviderTemplateRequest,
-  DomainconnectGetProviderTemplateResponse,
-  DomainconnectGetProviderTemplateError,
+export type EditSettingsForAccountError = DnsSettingNotAvailable | CloudflareOpError;
+/** Update DNS Settings Update DNS settings for an account */
+export const editSettingsForAccount: API.OperationMethod<
+  EditSettingsForAccountRequest,
+  EditSettingsForAccountResponse,
+  EditSettingsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<DomainconnectGetProviderTemplateRequest>,
-  output: __S(1217, __c38, 1) as any as S.Schema<DomainconnectGetProviderTemplateResponse>,
-  errors: [],
+  input: __S(1122, __c35, 2) as any as S.Schema<EditSettingsForAccountRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<EditSettingsForAccountResponse>,
+  errors: [DnsSettingNotAvailable],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DomainconnectGetProviderTemplate",
+  span: "EditSettingsForAccount",
 }));
 
-export type DomainconnectPostVerifyError = CloudflareOpError;
-/** Request domain connect validation Validates a Domain Connect signed request using DNS TXT public keys. */
-export const domainconnectPostVerify: API.OperationMethod<
-  DomainconnectPostVerifyRequest,
-  DomainConnectHttpStatus,
-  DomainconnectPostVerifyError,
+export type EditSettingsForZoneError = Forbidden | CloudflareOpError;
+/** Update DNS Settings Update DNS settings for a zone */
+export const editSettingsForZone: API.OperationMethod<
+  EditSettingsForZoneRequest,
+  EditSettingsForZoneResponse,
+  EditSettingsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c41, 0) as any as S.Schema<DomainconnectPostVerifyRequest>,
-  output: __S(1313, __c41, 1) as any as S.Schema<DomainConnectHttpStatus>,
-  errors: [],
+  input: __S(1248, __c39, 0) as any as S.Schema<EditSettingsForZoneRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<EditSettingsForZoneResponse>,
+  errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DomainconnectPostVerify",
+  span: "EditSettingsForZone",
+}));
+
+export type EditViewError = ViewNotFound | CloudflareOpError;
+/** Update Internal DNS View Update an existing Internal DNS View */
+export const editView: API.OperationMethod<
+  EditViewRequest,
+  EditViewResponse,
+  EditViewError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1312, __c41, 0) as any as S.Schema<EditViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<EditViewResponse>,
+  errors: [ViewNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditView",
 }));
 
 export type EnableZoneTransferOutgoingError = OutgoingZoneTransfersNotAllowed | CloudflareOpError;
@@ -4040,7 +4288,7 @@ export const enableZoneTransferOutgoing: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<EnableZoneTransferOutgoingRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<EnableZoneTransferOutgoingResponse>,
+  output: __S(704, __c22, 0) as any as S.Schema<EnableZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4067,58 +4315,76 @@ export const exportRecord: API.OperationMethod<
   span: "ExportRecord",
 }));
 
-export type ForceNotifyZoneTransferOutgoingError = CloudflareOpError;
+export type ForceZoneTransferAxfrError = CloudflareOpError;
+/** Force AXFR Sends AXFR zone transfer request to primary nameserver(s). */
+export const forceZoneTransferAxfr: API.OperationMethod<
+  ForceZoneTransferAxfrRequest,
+  ForceZoneTransferAxfrResponse,
+  ForceZoneTransferAxfrError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1472, __c46, 0) as any as S.Schema<ForceZoneTransferAxfrRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<ForceZoneTransferAxfrResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ForceZoneTransferAxfr",
+}));
+
+export type ForceZoneTransferOutgoingNotifyError = CloudflareOpError;
 /** Force DNS NOTIFY Notifies the secondary nameserver(s) and clears IXFR backlog of primary zone. */
-export const forceNotifyZoneTransferOutgoing: API.OperationMethod<
-  ForceNotifyZoneTransferOutgoingRequest,
-  ForceNotifyZoneTransferOutgoingResponse,
-  ForceNotifyZoneTransferOutgoingError,
+export const forceZoneTransferOutgoingNotify: API.OperationMethod<
+  ForceZoneTransferOutgoingNotifyRequest,
+  ForceZoneTransferOutgoingNotifyResponse,
+  ForceZoneTransferOutgoingNotifyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<ForceNotifyZoneTransferOutgoingResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<ForceZoneTransferOutgoingNotifyRequest>,
+  output: __S(704, __c22, 0) as any as S.Schema<ForceZoneTransferOutgoingNotifyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ForceNotifyZoneTransferOutgoing",
+  span: "ForceZoneTransferOutgoingNotify",
 }));
 
-export type GetAnalyticReportError = CloudflareOpError;
+export type GetAnalyticsReportError = CloudflareOpError;
 /** Table Retrieves a list of summarised aggregate metrics over a given time period. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
-export const getAnalyticReport: API.OperationMethod<
-  GetAnalyticReportRequest,
-  GetAnalyticReportResponse,
-  GetAnalyticReportError,
+export const getAnalyticsReport: API.OperationMethod<
+  GetAnalyticsReportRequest,
+  GetAnalyticsReportResponse,
+  GetAnalyticsReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetAnalyticReportRequest>,
-  output: __S(1508, __c47, 4) as any as S.Schema<GetAnalyticReportResponse>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetAnalyticsReportRequest>,
+  output: __S(1540, __c48, 4) as any as S.Schema<GetAnalyticsReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetAnalyticReport",
+  span: "GetAnalyticsReport",
 }));
 
-export type GetAnalyticReportBytimeError = CloudflareOpError;
+export type GetAnalyticsReportBytimeError = CloudflareOpError;
 /** By Time Retrieves a list of aggregate metrics grouped by time interval. See [Analytics API properties](https://developers.cloudflare.com/dns/reference/analytics-api-properties/) for detailed information about the available query parameters. */
-export const getAnalyticReportBytime: API.OperationMethod<
-  GetAnalyticReportBytimeRequest,
-  GetAnalyticReportBytimeResponse,
-  GetAnalyticReportBytimeError,
+export const getAnalyticsReportBytime: API.OperationMethod<
+  GetAnalyticsReportBytimeRequest,
+  GetAnalyticsReportBytimeResponse,
+  GetAnalyticsReportBytimeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetAnalyticReportBytimeRequest>,
-  output: __S(1574, __c49, 6) as any as S.Schema<GetAnalyticReportBytimeResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetAnalyticsReportBytimeRequest>,
+  output: __S(1606, __c50, 6) as any as S.Schema<GetAnalyticsReportBytimeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetAnalyticReportBytime",
+  span: "GetAnalyticsReportBytime",
 }));
 
 export type GetDnssecError = Forbidden | CloudflareOpError;
@@ -4129,14 +4395,68 @@ export const getDnssec: API.OperationMethod<
   GetDnssecError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetDnssecRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetDnssecResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetDnssecRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<GetDnssecResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDnssec",
+}));
+
+export type GetDomainconnectDomainSettingsError = CloudflareOpError;
+/** Provide settings if domain is served by Cloudflare Checks whether a domain is in Quicksilver and returns its settings. */
+export const getDomainconnectDomainSettings: API.OperationMethod<
+  GetDomainconnectDomainSettingsRequest,
+  GetDomainconnectDomainSettingsResponse,
+  GetDomainconnectDomainSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1664, __c52, 0) as any as S.Schema<GetDomainconnectDomainSettingsRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<GetDomainconnectDomainSettingsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDomainconnectDomainSettings",
+}));
+
+export type GetDomainconnectProviderConfigurationError = CloudflareOpError;
+/** Serve a provider configuration Provides Stratus with extra information about domain connect provider(s). */
+export const getDomainconnectProviderConfiguration: API.OperationMethod<
+  GetDomainconnectProviderConfigurationRequest,
+  GetDomainconnectProviderConfigurationResponse,
+  GetDomainconnectProviderConfigurationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1728, __c54, 0) as any as S.Schema<GetDomainconnectProviderConfigurationRequest>,
+  output: __S(1730, __c54, 2) as any as S.Schema<GetDomainconnectProviderConfigurationResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDomainconnectProviderConfiguration",
+}));
+
+export type GetDomainconnectProviderTemplateError = CloudflareOpError;
+/** Serve a provider template Providers are the external parties that are configured to interact with Cloudflare. */
+export const getDomainconnectProviderTemplate: API.OperationMethod<
+  GetDomainconnectProviderTemplateRequest,
+  GetDomainconnectProviderTemplateResponse,
+  GetDomainconnectProviderTemplateError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1760, __c55, 0) as any as S.Schema<GetDomainconnectProviderTemplateRequest>,
+  output: __S(1697, __c53, 1) as any as S.Schema<GetDomainconnectProviderTemplateResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDomainconnectProviderTemplate",
 }));
 
 export type GetRecordError = Forbidden | RecordNotFound | CloudflareOpError;
@@ -4147,7 +4467,7 @@ export const getRecord: API.OperationMethod<
   GetRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetRecordRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<GetRecordResponse>,
   errors: [Forbidden, RecordNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -4157,112 +4477,94 @@ export const getRecord: API.OperationMethod<
   span: "GetRecord",
 }));
 
-export type GetSettingAccountError = CloudflareOpError;
+export type GetRecordUsageForAccountError = CloudflareOpError;
+/** Get DNS Record Usage for Account Get the current DNS record usage and quota for an account. May include internal DNS usage and quota. */
+export const getRecordUsageForAccount: API.OperationMethod<
+  GetRecordUsageForAccountRequest,
+  GetRecordUsageForAccountResponse,
+  GetRecordUsageForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1824, __c57, 0) as any as S.Schema<GetRecordUsageForAccountRequest>,
+  output: __S(1825, __c57, 1) as any as S.Schema<GetRecordUsageForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRecordUsageForAccount",
+}));
+
+export type GetRecordUsageForZoneError = CloudflareOpError;
+/** Get DNS Record Usage Get the current DNS record usage for a zone, including the number of records and the quota limit. */
+export const getRecordUsageForZone: API.OperationMethod<
+  GetRecordUsageForZoneRequest,
+  GetRecordUsageForZoneResponse,
+  GetRecordUsageForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1856, __c58, 0) as any as S.Schema<GetRecordUsageForZoneRequest>,
+  output: __S(1857, __c58, 1) as any as S.Schema<GetRecordUsageForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRecordUsageForZone",
+}));
+
+export type GetSettingsForAccountError = CloudflareOpError;
 /** Show DNS Settings Show DNS settings for an account */
-export const getSettingAccount: API.OperationMethod<
-  GetSettingAccountRequest,
-  GetSettingAccountResponse,
-  GetSettingAccountError,
+export const getSettingsForAccount: API.OperationMethod<
+  GetSettingsForAccountRequest,
+  GetSettingsForAccountResponse,
+  GetSettingsForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<GetSettingAccountRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<GetSettingAccountResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<GetSettingsForAccountRequest>,
+  output: __S(1217, __c38, 1) as any as S.Schema<GetSettingsForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSettingAccount",
+  span: "GetSettingsForAccount",
 }));
 
-export type GetSettingAccountViewError = ViewNotFound | CloudflareOpError;
-/** DNS Internal View Details Get DNS Internal View */
-export const getSettingAccountView: API.OperationMethod<
-  GetSettingAccountViewRequest,
-  GetSettingAccountViewResponse,
-  GetSettingAccountViewError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetSettingAccountViewRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<GetSettingAccountViewResponse>,
-  errors: [ViewNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSettingAccountView",
-}));
-
-export type GetSettingsAccountNameserverSetError = CloudflareOpError;
-/** Get Custom Nameserver Set Gets a Custom Nameserver Set owned by an account. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
-export const getSettingsAccountNameserverSet: API.OperationMethod<
-  GetSettingsAccountNameserverSetRequest,
-  GetSettingsAccountNameserverSetResponse,
-  GetSettingsAccountNameserverSetError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
-  output: __S(384, __c12, 0) as any as S.Schema<GetSettingsAccountNameserverSetResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSettingsAccountNameserverSet",
-}));
-
-export type GetSettingZoneError = Forbidden | CloudflareOpError;
+export type GetSettingsForZoneError = Forbidden | CloudflareOpError;
 /** Show DNS Settings Show DNS settings for a zone */
-export const getSettingZone: API.OperationMethod<
-  GetSettingZoneRequest,
-  GetSettingZoneResponse,
-  GetSettingZoneError,
+export const getSettingsForZone: API.OperationMethod<
+  GetSettingsForZoneRequest,
+  GetSettingsForZoneResponse,
+  GetSettingsForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<GetSettingZoneRequest>,
-  output: __S(1891, __c59, 3) as any as S.Schema<GetSettingZoneResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetSettingsForZoneRequest>,
+  output: __S(1283, __c40, 3) as any as S.Schema<GetSettingsForZoneResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSettingZone",
+  span: "GetSettingsForZone",
 }));
 
-export type GetUsageAccountError = CloudflareOpError;
-/** Get DNS Record Usage for Account Get the current DNS record usage and quota for an account. May include internal DNS usage and quota. */
-export const getUsageAccount: API.OperationMethod<
-  GetUsageAccountRequest,
-  GetUsageAccountResponse,
-  GetUsageAccountError,
+export type GetViewError = ViewNotFound | CloudflareOpError;
+/** DNS Internal View Details Get DNS Internal View */
+export const getView: API.OperationMethod<
+  GetViewRequest,
+  GetViewResponse,
+  GetViewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<GetUsageAccountRequest>,
-  output: __S(1921, __c60, 1) as any as S.Schema<GetUsageAccountResponse>,
-  errors: [],
+  input: __S(1952, __c61, 0) as any as S.Schema<GetViewRequest>,
+  output: __S(320, __c10, 0) as any as S.Schema<GetViewResponse>,
+  errors: [ViewNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetUsageAccount",
-}));
-
-export type GetUsageZoneError = CloudflareOpError;
-/** Get DNS Record Usage Get the current DNS record usage for a zone, including the number of records and the quota limit. */
-export const getUsageZone: API.OperationMethod<
-  GetUsageZoneRequest,
-  GetUsageZoneResponse,
-  GetUsageZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<GetUsageZoneRequest>,
-  output: __S(1953, __c61, 1) as any as S.Schema<GetUsageZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetUsageZone",
+  span: "GetView",
 }));
 
 export type GetZoneTransferAclError = AclNotFound | CloudflareOpError;
@@ -4274,7 +4576,7 @@ export const getZoneTransferAcl: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<GetZoneTransferAclRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<GetZoneTransferAclResponse>,
+  output: __S(384, __c12, 0) as any as S.Schema<GetZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4292,7 +4594,7 @@ export const getZoneTransferIncoming: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<GetZoneTransferIncomingRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<GetZoneTransferIncomingResponse>,
+  output: __S(448, __c14, 0) as any as S.Schema<GetZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4313,7 +4615,7 @@ export const getZoneTransferOutgoing: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<GetZoneTransferOutgoingRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<GetZoneTransferOutgoingResponse>,
+  output: __S(512, __c16, 0) as any as S.Schema<GetZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4331,7 +4633,7 @@ export const getZoneTransferOutgoingStatus: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<GetZoneTransferOutgoingStatusRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<GetZoneTransferOutgoingStatusResponse>,
+  output: __S(704, __c22, 0) as any as S.Schema<GetZoneTransferOutgoingStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4349,7 +4651,7 @@ export const getZoneTransferPeer: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<GetZoneTransferPeerRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<GetZoneTransferPeerResponse>,
+  output: __S(576, __c18, 0) as any as S.Schema<GetZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4367,7 +4669,7 @@ export const getZoneTransferTsig: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<GetZoneTransferTsigRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<GetZoneTransferTsigResponse>,
+  output: __S(640, __c20, 0) as any as S.Schema<GetZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4394,22 +4696,22 @@ export const importRecord: API.OperationMethod<
   span: "ImportRecord",
 }));
 
-export type ListDnssecZskError = CloudflareOpError;
+export type ListDnssecZsksError = CloudflareOpError;
 /** List DNSSEC ZSKs List the Zone Signing Keys (ZSKs) that DNSSEC uses for the zone. */
-export const listDnssecZsk: API.OperationMethod<
-  ListDnssecZskRequest,
-  ListDnssecZskResponse,
-  ListDnssecZskError,
+export const listDnssecZsks: API.OperationMethod<
+  ListDnssecZsksRequest,
+  ListDnssecZsksResponse,
+  ListDnssecZsksError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListDnssecZskRequest>,
-  output: __S(2246, __c70, 6) as any as S.Schema<ListDnssecZskResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListDnssecZsksRequest>,
+  output: __S(2246, __c70, 6) as any as S.Schema<ListDnssecZsksResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListDnssecZsk",
+  span: "ListDnssecZsks",
 }));
 
 export type ListRecordsError = Forbidden | CloudflareOpError;
@@ -4419,7 +4721,7 @@ export const listRecords: API.PaginatedOperationMethod<
   ListRecordsResponse,
   ListRecordsError,
   CloudflareOpContext,
-  DnsRecordsDnsRecordResponse
+  DnsRecordResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2272, __c71, 0) as any as S.Schema<ListRecordsRequest>,
@@ -4441,53 +4743,24 @@ export const listRecords: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListSettingAccountViewsError = CloudflareOpError;
+export type ListViewsError = CloudflareOpError;
 /** List Internal DNS Views List DNS Internal Views for an Account */
-export const listSettingAccountViews: API.PaginatedOperationMethod<
-  ListSettingAccountViewsRequest,
-  ListSettingAccountViewsResponse,
-  ListSettingAccountViewsError,
+export const listViews: API.PaginatedOperationMethod<
+  ListViewsRequest,
+  ListViewsResponse,
+  ListViewsError,
   CloudflareOpContext,
-  DnsSettingsDnsViewResponse
+  DnsViewResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2336, __c73, 0) as any as S.Schema<ListSettingAccountViewsRequest>,
-    output: __S(2339, __c73, 3) as any as S.Schema<ListSettingAccountViewsResponse>,
+    input: __S(2336, __c73, 0) as any as S.Schema<ListViewsRequest>,
+    output: __S(2339, __c73, 3) as any as S.Schema<ListViewsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListSettingAccountViews",
-    pagination: {
-      mode: "page",
-      inputToken: "page",
-      outputToken: "resultInfo.page",
-      items: "result",
-      pageSize: "perPage",
-    } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListSettingsAccountNameserverSetsError = CloudflareOpError;
-/** List Custom Nameserver Sets Lists an account's Custom Nameserver Sets. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
-export const listSettingsAccountNameserverSets: API.PaginatedOperationMethod<
-  ListSettingsAccountNameserverSetsRequest,
-  ListSettingsAccountNameserverSetsResponse,
-  ListSettingsAccountNameserverSetsError,
-  CloudflareOpContext,
-  DnsSettingsNameserverSetResponse
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(2368, __c74, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
-    output: __S(2370, __c74, 2) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListSettingsAccountNameserverSets",
+    span: "ListViews",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -4509,8 +4782,8 @@ export const listZoneTransferAcls: API.PaginatedOperationMethod<
   SecondaryDnsAcl
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2400, __c75, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
-    output: __S(2403, __c75, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
+    input: __S(2368, __c74, 0) as any as S.Schema<ListZoneTransferAclsRequest>,
+    output: __S(2371, __c74, 3) as any as S.Schema<ListZoneTransferAclsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4532,8 +4805,8 @@ export const listZoneTransferPeers: API.PaginatedOperationMethod<
   SecondaryDnsPeer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2432, __c76, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
-    output: __S(2435, __c76, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
+    input: __S(2400, __c75, 0) as any as S.Schema<ListZoneTransferPeersRequest>,
+    output: __S(2403, __c75, 3) as any as S.Schema<ListZoneTransferPeersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4555,8 +4828,8 @@ export const listZoneTransferTsigs: API.PaginatedOperationMethod<
   SecondaryDnsTsig
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2464, __c77, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
-    output: __S(2467, __c77, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
+    input: __S(2432, __c76, 0) as any as S.Schema<ListZoneTransferTsigsRequest>,
+    output: __S(2435, __c76, 3) as any as S.Schema<ListZoneTransferTsigsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4568,118 +4841,23 @@ export const listZoneTransferTsigs: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchDnssecError = Forbidden | CloudflareOpError;
-/** Edit DNSSEC Status Enable or disable DNSSEC. */
-export const patchDnssec: API.OperationMethod<
-  PatchDnssecRequest,
-  PatchDnssecResponse,
-  PatchDnssecError,
+export type PostDomainconnectVerifyError = CloudflareOpError;
+/** Request domain connect validation Validates a Domain Connect signed request using DNS TXT public keys. */
+export const postDomainconnectVerify: API.OperationMethod<
+  PostDomainconnectVerifyRequest,
+  PostDomainconnectVerifyResponse,
+  PostDomainconnectVerifyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<PatchDnssecRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<PatchDnssecResponse>,
-  errors: [Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchDnssec",
-}));
-
-export type PatchRecordError = CloudflareOpError;
-/** Update DNS Record Update an existing DNS record. Notes: - A/AAAA records cannot exist on the same name as CNAME records. - NS records cannot exist on the same name as any other record type. - Domain names are always represented in Punycode, even if Unicode characters were used when creating the record. */
-export const patchRecord: API.OperationMethod<
-  PatchRecordRequest,
-  PatchRecordResponse,
-  PatchRecordError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<PatchRecordRequest>,
-  output: __S(224, __c7, 0) as any as S.Schema<PatchRecordResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<PostDomainconnectVerifyRequest>,
+  output: __S(2465, __c77, 1) as any as S.Schema<PostDomainconnectVerifyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchRecord",
+  span: "PostDomainconnectVerify",
 }));
-
-export type PatchSettingAccountError = DnsSettingNotAvailable | CloudflareOpError;
-/** Update DNS Settings Update DNS settings for an account */
-export const patchSettingAccount: API.OperationMethod<
-  PatchSettingAccountRequest,
-  PatchSettingAccountResponse,
-  PatchSettingAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2562, __c80, 2) as any as S.Schema<PatchSettingAccountRequest>,
-  output: __S(1761, __c55, 1) as any as S.Schema<PatchSettingAccountResponse>,
-  errors: [DnsSettingNotAvailable],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSettingAccount",
-}));
-
-export type PatchSettingAccountViewError = ViewNotFound | CloudflareOpError;
-/** Update Internal DNS View Update an existing Internal DNS View */
-export const patchSettingAccountView: API.OperationMethod<
-  PatchSettingAccountViewRequest,
-  PatchSettingAccountViewResponse,
-  PatchSettingAccountViewError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<PatchSettingAccountViewRequest>,
-  output: __S(320, __c10, 0) as any as S.Schema<PatchSettingAccountViewResponse>,
-  errors: [ViewNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSettingAccountView",
-}));
-
-export type PatchSettingZoneError = Forbidden | CloudflareOpError;
-/** Update DNS Settings Update DNS settings for a zone */
-export const patchSettingZone: API.OperationMethod<
-  PatchSettingZoneRequest,
-  PatchSettingZoneResponse,
-  PatchSettingZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<PatchSettingZoneRequest>,
-  output: __S(1891, __c59, 3) as any as S.Schema<PatchSettingZoneResponse>,
-  errors: [Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSettingZone",
-}));
-
-export type ScanListRecordError = CloudflareOpError;
-/** List Scanned DNS Records Retrieves the list of DNS records discovered up to this point by the asynchronous scan. These records are temporary until explicitly accepted or rejected via `POST /scan/review`. Additional records may be discovered by the scan later. */
-export const scanListRecord: API.PaginatedOperationMethod<
-  ScanListRecordRequest,
-  ScanListRecordResponse,
-  ScanListRecordError,
-  CloudflareOpContext,
-  DnsRecordsDnsRecordResponse
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(2688, __c84, 0) as any as S.Schema<ScanListRecordRequest>,
-    output: __S(2304, __c72, 0) as any as S.Schema<ScanListRecordResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ScanListRecord",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
 
 export type ScanRecordError = CloudflareOpError;
 /** Scan DNS Records Scan for common DNS records on your domain and automatically add them to your zone. Useful if you haven't updated your nameservers yet. */
@@ -4689,7 +4867,7 @@ export const scanRecord: API.OperationMethod<
   ScanRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<ScanRecordRequest>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ScanRecordRequest>,
   output: __S(2208, __c69, 0) as any as S.Schema<ScanRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4699,40 +4877,63 @@ export const scanRecord: API.OperationMethod<
   span: "ScanRecord",
 }));
 
-export type ScanReviewRecordError = CloudflareOpError;
+export type ScanRecordListError = CloudflareOpError;
+/** List Scanned DNS Records Retrieves the list of DNS records discovered up to this point by the asynchronous scan. These records are temporary until explicitly accepted or rejected via `POST /scan/review`. Additional records may be discovered by the scan later. */
+export const scanRecordList: API.PaginatedOperationMethod<
+  ScanRecordListRequest,
+  ScanRecordListResponse,
+  ScanRecordListError,
+  CloudflareOpContext,
+  DnsRecordResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(2528, __c79, 0) as any as S.Schema<ScanRecordListRequest>,
+    output: __S(2304, __c72, 0) as any as S.Schema<ScanRecordListResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ScanRecordList",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ScanRecordReviewError = CloudflareOpError;
 /** Review Scanned DNS Records Accept or reject DNS records found by the DNS records scan. Accepted records will be permanently added to the zone, while rejected records will be permanently deleted. */
-export const scanReviewRecord: API.OperationMethod<
-  ScanReviewRecordRequest,
-  ScanReviewRecordResponse,
-  ScanReviewRecordError,
+export const scanRecordReview: API.OperationMethod<
+  ScanRecordReviewRequest,
+  ScanRecordReviewResponse,
+  ScanRecordReviewError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ScanReviewRecordRequest>,
-  output: __S(2753, __c86, 1) as any as S.Schema<ScanReviewRecordResponse>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ScanRecordReviewRequest>,
+  output: __S(2561, __c80, 1) as any as S.Schema<ScanRecordReviewResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ScanReviewRecord",
+  span: "ScanRecordReview",
 }));
 
-export type ScanTriggerRecordError = CloudflareOpError;
+export type ScanRecordTriggerError = CloudflareOpError;
 /** Trigger DNS Record Scan Initiates an asynchronous scan for common DNS records on your domain. Note that this **does not** automatically add records to your zone. The scan runs in the background, and results can be reviewed later using the `/scan/review` endpoints. Useful if you haven't updated your nameservers yet. */
-export const scanTriggerRecord: API.OperationMethod<
-  ScanTriggerRecordRequest,
-  ScanTriggerRecordResponse,
-  ScanTriggerRecordError,
+export const scanRecordTrigger: API.OperationMethod<
+  ScanRecordTriggerRequest,
+  ScanRecordTriggerResponse,
+  ScanRecordTriggerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<ScanTriggerRecordRequest>,
-  output: __S(2788, __c87, 4) as any as S.Schema<ScanTriggerRecordResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ScanRecordTriggerRequest>,
+  output: __S(2596, __c81, 4) as any as S.Schema<ScanRecordTriggerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ScanTriggerRecord",
+  span: "ScanRecordTrigger",
 }));
 
 export type UpdateRecordError = CloudflareOpError;
@@ -4743,7 +4944,7 @@ export const updateRecord: API.OperationMethod<
   UpdateRecordError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UpdateRecordRequest>,
+  input: __S(2624, __c82, 0) as any as S.Schema<UpdateRecordRequest>,
   output: __S(224, __c7, 0) as any as S.Schema<UpdateRecordResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -4761,8 +4962,8 @@ export const updateZoneTransferAcl: API.OperationMethod<
   UpdateZoneTransferAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
-  output: __S(480, __c15, 0) as any as S.Schema<UpdateZoneTransferAclResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<UpdateZoneTransferAclRequest>,
+  output: __S(384, __c12, 0) as any as S.Schema<UpdateZoneTransferAclResponse>,
   errors: [AclNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4779,8 +4980,8 @@ export const updateZoneTransferIncoming: API.OperationMethod<
   UpdateZoneTransferIncomingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<UpdateZoneTransferIncomingResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<UpdateZoneTransferIncomingRequest>,
+  output: __S(448, __c14, 0) as any as S.Schema<UpdateZoneTransferIncomingResponse>,
   errors: [IncomingZoneTransferNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4800,8 +5001,8 @@ export const updateZoneTransferOutgoing: API.OperationMethod<
   UpdateZoneTransferOutgoingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
-  output: __S(672, __c21, 0) as any as S.Schema<UpdateZoneTransferOutgoingResponse>,
+  input: __S(2720, __c85, 0) as any as S.Schema<UpdateZoneTransferOutgoingRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<UpdateZoneTransferOutgoingResponse>,
   errors: [OutgoingZoneTransferNotFound, OutgoingZoneTransfersNotAllowed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4818,8 +5019,8 @@ export const updateZoneTransferPeer: API.OperationMethod<
   UpdateZoneTransferPeerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<UpdateZoneTransferPeerResponse>,
+  input: __S(2752, __c86, 0) as any as S.Schema<UpdateZoneTransferPeerRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<UpdateZoneTransferPeerResponse>,
   errors: [PeerNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4836,8 +5037,8 @@ export const updateZoneTransferTsig: API.OperationMethod<
   UpdateZoneTransferTsigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
-  output: __S(800, __c25, 0) as any as S.Schema<UpdateZoneTransferTsigResponse>,
+  input: __S(2784, __c87, 0) as any as S.Schema<UpdateZoneTransferTsigRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<UpdateZoneTransferTsigResponse>,
   errors: [TsigNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4889,7 +5090,7 @@ function __c0(j: number): any {
           weight: S.optional(S.Number),
           fingerprint: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchPatchInputData" });
+      ).annotate({ identifier: "DnsRecordBatchPatchInputData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -4906,7 +5107,7 @@ function __c0(j: number): any {
           data: S.optional(__S(0, __c0, 0)),
           id: S.String,
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchPatchInput" });
+      ).annotate({ identifier: "DnsRecordBatchPatchInput" });
     case 2:
       return S.Array(__S(1, __c0, 1));
     case 3:
@@ -4921,7 +5122,7 @@ function __c0(j: number): any {
         })
           .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/batch", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BatchRecordRequest" });
+      ).annotate({ identifier: "BulkApplyRecordsRequest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4930,7 +5131,7 @@ function __c0(j: number): any {
           posts: S.optional(S.NullOr(__S(128, __c4, 0))),
           puts: S.optional(S.NullOr(__S(128, __c4, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BatchRecordResponse" });
+      ).annotate({ identifier: "BulkApplyRecordsResponse" });
   }
 }
 function __c1(j: number): any {
@@ -4960,9 +5161,7 @@ function __c2(j: number): any {
             S.NullOr(S.Number).pipe(T.Body("shadowed_records_count")),
           ),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecordMeta",
-      });
+      ).annotate({ identifier: "DnsRecordResponseARecordMeta" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4983,7 +5182,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseARecord" });
+      ).annotate({ identifier: "DnsRecordResponseARecord" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4991,9 +5190,7 @@ function __c2(j: number): any {
           ipv6Only: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ipv6_only"))),
           flattenCname: S.optional(S.NullOr(S.Boolean).pipe(T.Body("flatten_cname"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecordSettings",
-      });
+      ).annotate({ identifier: "DnsRecordResponseCNAMERecordSettings" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5013,9 +5210,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCNAMERecord",
-      });
+      ).annotate({ identifier: "DnsRecordResponseCNAMERecord" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5036,7 +5231,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseMXRecord" });
+      ).annotate({ identifier: "DnsRecordResponseMXRecord" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5056,7 +5251,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNSRecord" });
+      ).annotate({ identifier: "DnsRecordResponseNSRecord" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -5064,9 +5259,7 @@ function __c2(j: number): any {
           tag: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseCAARecordData" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5087,7 +5280,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCAARecord" });
+      ).annotate({ identifier: "DnsRecordResponseCAARecord" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -5096,9 +5289,7 @@ function __c2(j: number): any {
           keyTag: S.optional(S.NullOr(S.Number).pipe(T.Body("key_tag"))),
           type: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseCERTRecordData" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -5119,9 +5310,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseCERTRecord",
-      });
+      ).annotate({ identifier: "DnsRecordResponseCERTRecord" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -5130,9 +5319,7 @@ function __c2(j: number): any {
           protocol: S.optional(S.NullOr(S.Number)),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseDNSKEYRecordData" });
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -5153,9 +5340,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDNSKEYRecord",
-      });
+      ).annotate({ identifier: "DnsRecordResponseDNSKEYRecord" });
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -5164,9 +5349,7 @@ function __c2(j: number): any {
           digestType: S.optional(S.NullOr(S.Number).pipe(T.Body("digest_type"))),
           keyTag: S.optional(S.NullOr(S.Number).pipe(T.Body("key_tag"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseDSRecordData" });
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -5187,7 +5370,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseDSRecord" });
+      ).annotate({ identifier: "DnsRecordResponseDSRecord" });
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -5195,9 +5378,7 @@ function __c2(j: number): any {
           target: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseHTTPSRecordData" });
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -5218,9 +5399,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseHTTPSRecord",
-      });
+      ).annotate({ identifier: "DnsRecordResponseHTTPSRecord" });
     case 18:
       return S.suspend(() =>
         S.Struct({
@@ -5237,9 +5416,7 @@ function __c2(j: number): any {
           precisionVert: S.optional(S.NullOr(S.Number).pipe(T.Body("precision_vert"))),
           size: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseLOCRecordData" });
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -5260,7 +5437,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseLOCRecord" });
+      ).annotate({ identifier: "DnsRecordResponseLOCRecord" });
     case 20:
       return S.suspend(() =>
         S.Struct({
@@ -5271,9 +5448,7 @@ function __c2(j: number): any {
           replacement: S.optional(S.NullOr(S.String)),
           service: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseNAPTRRecordData" });
     case 21:
       return S.suspend(() =>
         S.Struct({
@@ -5294,9 +5469,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseNAPTRRecord",
-      });
+      ).annotate({ identifier: "DnsRecordResponseNAPTRRecord" });
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -5305,9 +5478,7 @@ function __c2(j: number): any {
           selector: S.optional(S.NullOr(S.Number)),
           usage: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseSMIMEARecordData" });
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -5328,9 +5499,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSMIMEARecord",
-      });
+      ).annotate({ identifier: "DnsRecordResponseSMIMEARecord" });
     case 24:
       return S.suspend(() =>
         S.Struct({
@@ -5339,9 +5508,7 @@ function __c2(j: number): any {
           target: S.optional(S.NullOr(S.String)),
           weight: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseSRVRecordData" });
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -5362,7 +5529,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSRVRecord" });
+      ).annotate({ identifier: "DnsRecordResponseSRVRecord" });
     case 26:
       return S.suspend(() =>
         S.Struct({
@@ -5370,9 +5537,7 @@ function __c2(j: number): any {
           fingerprint: S.optional(S.NullOr(S.String)),
           type: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseSSHFPRecordData" });
     case 27:
       return S.suspend(() =>
         S.Struct({
@@ -5393,18 +5558,14 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseSSHFPRecord",
-      });
+      ).annotate({ identifier: "DnsRecordResponseSSHFPRecord" });
     case 28:
       return S.suspend(() =>
         S.Struct({
           target: S.optional(S.NullOr(S.String)),
           weight: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({
-        identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecordData",
-      });
+      ).annotate({ identifier: "DnsRecordResponseURIRecordData" });
     case 29:
       return S.suspend(() =>
         S.Struct({
@@ -5426,7 +5587,7 @@ function __c2(j: number): any {
           proxiable: S.Boolean,
           tagsModifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("tags_modified_on"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordResponseDnsRecordsDnsRecordResponseURIRecord" });
+      ).annotate({ identifier: "DnsRecordResponseURIRecord" });
     case 30:
       return S.Union([
         __S(67, __c2, 3),
@@ -5462,7 +5623,7 @@ function __c3(j: number): any {
           tag: S.optional(S.String),
           value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsCAARecordInputData" });
+      ).annotate({ identifier: "CAARecordInputData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -5471,7 +5632,7 @@ function __c3(j: number): any {
           keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
           type: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsCERTRecordInputData" });
+      ).annotate({ identifier: "CERTRecordInputData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5480,7 +5641,7 @@ function __c3(j: number): any {
           protocol: S.optional(S.Number),
           publicKey: S.optional(S.String.pipe(T.Body("public_key"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInputData" });
+      ).annotate({ identifier: "DNSKEYRecordInputData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5489,7 +5650,7 @@ function __c3(j: number): any {
           digestType: S.optional(S.Number.pipe(T.Body("digest_type"))),
           keyTag: S.optional(S.Number.pipe(T.Body("key_tag"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDSRecordInputData" });
+      ).annotate({ identifier: "DSRecordInputData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5497,7 +5658,7 @@ function __c3(j: number): any {
           target: S.optional(S.String),
           value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsHTTPSRecordInputData" });
+      ).annotate({ identifier: "HTTPSRecordInputData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5514,7 +5675,7 @@ function __c3(j: number): any {
           precisionVert: S.optional(S.Number.pipe(T.Body("precision_vert"))),
           size: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsLOCRecordInputData" });
+      ).annotate({ identifier: "LOCRecordInputData" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5525,7 +5686,7 @@ function __c3(j: number): any {
           replacement: S.optional(S.String),
           service: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsNAPTRRecordInputData" });
+      ).annotate({ identifier: "NAPTRRecordInputData" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5534,7 +5695,7 @@ function __c3(j: number): any {
           selector: S.optional(S.Number),
           usage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsSMIMEARecordInputData" });
+      ).annotate({ identifier: "SMIMEARecordInputData" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -5543,7 +5704,7 @@ function __c3(j: number): any {
           target: S.optional(S.String),
           weight: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsSRVRecordInputData" });
+      ).annotate({ identifier: "SRVRecordInputData" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5551,14 +5712,14 @@ function __c3(j: number): any {
           fingerprint: S.optional(S.String),
           type: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsSSHFPRecordInputData" });
+      ).annotate({ identifier: "SSHFPRecordInputData" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           target: S.optional(S.String),
           weight: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DnsRecordsURIRecordInputData" });
+      ).annotate({ identifier: "URIRecordInputData" });
   }
 }
 function __c4(j: number): any {
@@ -5574,7 +5735,7 @@ function __c5(j: number): any {
         S.Struct({
           id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchDelete" });
+      ).annotate({ identifier: "DnsRecordBatchDelete" });
     case 1:
       return S.Array(__S(160, __c5, 0));
     case 2:
@@ -5584,7 +5745,7 @@ function __c5(j: number): any {
           ipv6Only: S.optional(S.Boolean.pipe(T.Body("ipv6_only"))),
           flattenCname: S.optional(S.Boolean.pipe(T.Body("flatten_cname"))),
         }),
-      ).annotate({ identifier: "DnsRecordsDnsRecordBatchPatchInputSettings" });
+      ).annotate({ identifier: "DnsRecordBatchPatchInputSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5598,7 +5759,7 @@ function __c5(j: number): any {
           privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsARecord" });
+      ).annotate({ identifier: "ARecord" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5611,7 +5772,7 @@ function __c5(j: number): any {
           content: S.optional(S.String),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsCNAMERecord" });
+      ).annotate({ identifier: "CNAMERecord" });
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -5625,7 +5786,7 @@ function __c5(j: number): any {
           priority: S.optional(S.Number),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsMXRecord" });
+      ).annotate({ identifier: "MXRecord" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -5638,7 +5799,7 @@ function __c5(j: number): any {
           content: S.optional(S.String),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsNSRecord" });
+      ).annotate({ identifier: "NSRecord" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5651,7 +5812,7 @@ function __c5(j: number): any {
           data: S.optional(__S(96, __c3, 0)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsCAARecordInput" });
+      ).annotate({ identifier: "CAARecordInput" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -5664,7 +5825,7 @@ function __c5(j: number): any {
           data: S.optional(__S(97, __c3, 1)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsCERTRecordInput" });
+      ).annotate({ identifier: "CERTRecordInput" });
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5677,7 +5838,7 @@ function __c5(j: number): any {
           data: S.optional(__S(98, __c3, 2)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDNSKEYRecordInput" });
+      ).annotate({ identifier: "DNSKEYRecordInput" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -5690,7 +5851,7 @@ function __c5(j: number): any {
           data: S.optional(__S(99, __c3, 3)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsDSRecordInput" });
+      ).annotate({ identifier: "DSRecordInput" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -5703,7 +5864,7 @@ function __c5(j: number): any {
           data: S.optional(__S(100, __c3, 4)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsHTTPSRecordInput" });
+      ).annotate({ identifier: "HTTPSRecordInput" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -5716,7 +5877,7 @@ function __c5(j: number): any {
           data: S.optional(__S(101, __c3, 5)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsLOCRecordInput" });
+      ).annotate({ identifier: "LOCRecordInput" });
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -5729,7 +5890,7 @@ function __c5(j: number): any {
           data: S.optional(__S(102, __c3, 6)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsNAPTRRecordInput" });
+      ).annotate({ identifier: "NAPTRRecordInput" });
     case 14:
       return S.suspend(() =>
         S.Struct({
@@ -5742,7 +5903,7 @@ function __c5(j: number): any {
           data: S.optional(__S(103, __c3, 7)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsSMIMEARecordInput" });
+      ).annotate({ identifier: "SMIMEARecordInput" });
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -5755,7 +5916,7 @@ function __c5(j: number): any {
           data: S.optional(__S(104, __c3, 8)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsSRVRecordInput" });
+      ).annotate({ identifier: "SRVRecordInput" });
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -5768,7 +5929,7 @@ function __c5(j: number): any {
           data: S.optional(__S(105, __c3, 9)),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsSSHFPRecordInput" });
+      ).annotate({ identifier: "SSHFPRecordInput" });
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -5782,7 +5943,7 @@ function __c5(j: number): any {
           priority: S.optional(S.Number),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DnsRecordsURIRecordInput" });
+      ).annotate({ identifier: "URIRecordInput" });
     case 18:
       return S.Union([
         __S(163, __c5, 3),
@@ -5876,7 +6037,7 @@ function __c9(j: number): any {
             T.Http({ method: "POST", uri: "/accounts/{account_id}/dns_settings/views", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSettingAccountViewRequest" });
+      ).annotate({ identifier: "CreateViewRequest" });
   }
 }
 function __c10(j: number): any {
@@ -5890,101 +6051,10 @@ function __c10(j: number): any {
           zones: __S(32, __c1, 0),
           id: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSettingAccountViewResponse" });
+      ).annotate({ identifier: "CreateViewResponse" });
   }
 }
 function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ipCount: S.optional(S.Number.pipe(T.Body("ip_count"))),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetCreateMember" });
-    case 1:
-      return S.Array(__S(352, __c11, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          advanced: S.optional(S.Boolean),
-          ipSet: S.optional(S.Number.pipe(T.Body("ip_set"))),
-          name: S.String,
-          nameservers: __S(353, __c11, 1),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/dns_settings/nameserver_sets",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSettingsAccountNameserverSetRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        __S(423, __c13, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSettingsAccountNameserverSetResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ipv4: __S(32, __c1, 0),
-          ipv6: __S(32, __c1, 0),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetResponseMember" });
-    case 1:
-      return S.Array(__S(416, __c13, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          ipSet: S.Number.pipe(T.Body("ip_set")),
-          name: S.String,
-          advanced: S.Boolean,
-          nameservers: __S(417, __c13, 1),
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetStandardResponse" });
-    case 3:
-      return S.Array(S.String);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          ipv4: __S(32, __c1, 0),
-          ipv4Groups: __S(419, __c13, 3).pipe(T.Body("ipv4_groups")),
-          ipv6: __S(32, __c1, 0),
-          ipv6Groups: __S(419, __c13, 3).pipe(T.Body("ipv6_groups")),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponseMember" });
-    case 5:
-      return S.Array(__S(420, __c13, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          ipSet: S.Number.pipe(T.Body("ip_set")),
-          name: S.String,
-          advanced: S.Boolean,
-          nameservers: __S(421, __c13, 5),
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponse" });
-    case 7:
-      return S.Union([__S(418, __c13, 2), __S(422, __c13, 6)]);
-  }
-}
-function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6000,7 +6070,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferAclRequest" });
   }
 }
-function __c15(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6012,29 +6082,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferAclResponse" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/zones/{zone_id}/secondary_dns/force_axfr", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateZoneTransferForceAxfrRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateZoneTransferForceAxfrResponse" });
-  }
-}
-function __c18(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6051,7 +6099,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferIncomingRequest" });
   }
 }
-function __c19(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6068,7 +6116,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferIncomingResponse" });
   }
 }
-function __c20(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6084,7 +6132,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferOutgoingRequest" });
   }
 }
-function __c21(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6100,7 +6148,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferOutgoingResponse" });
   }
 }
-function __c22(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6119,7 +6167,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferPeerRequest" });
   }
 }
-function __c23(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6134,7 +6182,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferPeerResponse" });
   }
 }
-function __c24(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6155,7 +6203,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferTsigRequest" });
   }
 }
-function __c25(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6168,7 +6216,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CreateZoneTransferTsigResponse" });
   }
 }
-function __c26(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6180,7 +6228,15 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteDnssecRequest" });
   }
 }
-function __c27(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.String.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDnssecResponse" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6199,7 +6255,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteRecordRequest" });
   }
 }
-function __c28(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6209,7 +6265,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteRecordResponse" });
   }
 }
-function __c29(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6225,35 +6281,10 @@ function __c29(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSettingAccountViewRequest" });
+      ).annotate({ identifier: "DeleteViewRequest" });
   }
 }
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          nameserverSetId: S.String.pipe(T.Label("nameserver_set_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSettingsAccountNameserverSetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSettingsAccountNameserverSetResponse" });
-  }
-}
-function __c31(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6272,7 +6303,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferAclRequest" });
   }
 }
-function __c32(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6286,7 +6317,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferIncomingRequest" });
   }
 }
-function __c33(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6300,7 +6331,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferOutgoingRequest" });
   }
 }
-function __c34(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6319,7 +6350,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferPeerRequest" });
   }
 }
-function __c35(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6338,7 +6369,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DeleteZoneTransferTsigRequest" });
   }
 }
-function __c36(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6356,26 +6387,181 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DisableZoneTransferOutgoingRequest" });
   }
 }
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          dnssecMultiSigner: S.optional(S.Boolean.pipe(T.Body("dnssec_multi_signer"))),
+          dnssecPresigned: S.optional(S.Boolean.pipe(T.Body("dnssec_presigned"))),
+          dnssecUseNsec3: S.optional(S.Boolean.pipe(T.Body("dnssec_use_nsec3"))),
+          status: S.optional(S.String),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/dnssec", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditDnssecRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          algorithm: S.optional(S.NullOr(S.String)),
+          digest: S.optional(S.NullOr(S.String)),
+          digestAlgorithm: S.optional(S.NullOr(S.String).pipe(T.Body("digest_algorithm"))),
+          digestType: S.optional(S.NullOr(S.String).pipe(T.Body("digest_type"))),
+          dnssecMultiSigner: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dnssec_multi_signer"))),
+          dnssecPresigned: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dnssec_presigned"))),
+          dnssecUseNsec3: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dnssec_use_nsec3"))),
+          ds: S.optional(S.NullOr(S.String)),
+          flags: S.optional(S.NullOr(S.Number)),
+          keyTag: S.optional(S.NullOr(S.Number).pipe(T.Body("key_tag"))),
+          keyType: S.optional(S.NullOr(S.String).pipe(T.Body("key_type"))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
+          status: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditDnssecResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          dnsRecordId: S.String.pipe(T.Label("dns_record_id")),
+          includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
+          comment: S.optional(S.String),
+          name: S.optional(S.String),
+          proxied: S.optional(S.Boolean),
+          settings: S.optional(__S(65, __c2, 1)),
+          tags: S.optional(__S(32, __c1, 0)),
+          ttl: S.optional(__S(64, __c2, 0)),
+          content: S.optional(S.String),
+          privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
+          type: S.optional(S.String),
+          priority: S.optional(S.Number),
+          data: S.optional(__S(256, __c8, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/dns_records/{dns_record_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditRecordRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DnsSettingsAccountPatchNameservers" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
+          internalDns: S.optional(__S(1152, __c36, 0).pipe(T.Body("internal_dns"))),
+          multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
+          nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
+          secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
+          soa: S.optional(__S(1153, __c36, 1)),
+          zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
+          nameservers: S.optional(__S(1120, __c35, 0)),
+        }),
+      ).annotate({ identifier: "DnsSettingsAccountPatch" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          enforceDnsOnly: S.optional(S.Boolean.pipe(T.Body("enforce_dns_only"))),
+          zoneDefaults: S.optional(__S(1121, __c35, 1).pipe(T.Body("zone_defaults"))),
+        })
+          .pipe(T.Http({ method: "PATCH", uri: "/accounts/{account_id}/dns_settings", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsForAccountRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referenceZoneId: S.optional(S.String.pipe(T.Body("reference_zone_id"))),
+        }),
+      ).annotate({ identifier: "InternalDnsBase" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expire: S.optional(S.Number),
+          minTtl: S.optional(S.Number.pipe(T.Body("min_ttl"))),
+          mname: S.optional(S.NullOr(S.String)),
+          refresh: S.optional(S.Number),
+          retry: S.optional(S.Number),
+          rname: S.optional(S.String),
+          ttl: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SoaBase" });
+  }
+}
 function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.String.pipe(T.Label()),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/v2/{domain}/settings", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetDomainSettingsRequest" });
+          referenceZoneId: S.NullOr(S.String).pipe(T.Body("reference_zone_id")),
+        }),
+      ).annotate({ identifier: "InternalDnsResponse" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expire: S.Number,
+          minTtl: S.Number.pipe(T.Body("min_ttl")),
+          mname: S.NullOr(S.String),
+          refresh: S.Number,
+          retry: S.Number,
+          rname: S.String,
+          ttl: S.Number,
+        }),
+      ).annotate({ identifier: "SoaResponse" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DnsSettingsAccountResponseNameservers" });
   }
 }
 function __c38(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
+          internalDns: __S(1184, __c37, 0).pipe(T.Body("internal_dns")),
+          multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
+          nsTtl: S.Number.pipe(T.Body("ns_ttl")),
+          secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
+          soa: __S(1185, __c37, 1),
+          zoneMode: S.String.pipe(T.Body("zone_mode")),
+          nameservers: __S(1186, __c37, 2),
+        }),
+      ).annotate({ identifier: "DnsSettingsAccountResponse" });
     case 1:
       return S.suspend(() =>
-        __S(1216, __c38, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetDomainSettingsResponse" });
+        S.Struct({
+          enforceDnsOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_dns_only"))),
+          zoneDefaults: __S(1216, __c38, 0).pipe(T.Body("zone_defaults")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsForAccountResponse" });
   }
 }
 function __c39(j: number): any {
@@ -6383,35 +6569,19 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider: S.String.pipe(T.Label()),
-          service: S.String.pipe(T.Label()),
-          account: S.String.pipe(T.Label()),
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
+          internalDns: S.optional(__S(1152, __c36, 0).pipe(T.Body("internal_dns"))),
+          multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
+          nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
+          secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
+          soa: S.optional(__S(1153, __c36, 1)),
+          zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
+          nameservers: S.optional(__S(1282, __c40, 2)),
         })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/v2/provconf/{provider}/{service}/{account}",
-              code: 200,
-            }),
-          )
+          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetProviderConfigurationRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountTags: S.optional(S.NullOr(__S(32, __c1, 0))),
-          proxied: S.optional(S.NullOr(S.Boolean)),
-          status: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "DomainConnectTemplateSpec" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          logo: S.optional(S.NullOr(S.String)),
-          template: S.optional(S.NullOr(S.Unknown)),
-          templateSpec: S.optional(S.NullOr(__S(1249, __c39, 1)).pipe(T.Body("template_spec"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainConnectNeededByStratus" });
+      ).annotate({ identifier: "EditSettingsForZoneRequest" });
   }
 }
 function __c40(j: number): any {
@@ -6419,19 +6589,32 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider: S.String.pipe(T.Label()),
-          service: S.String.pipe(T.Label()),
-          dump: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/v2/domainTemplates/providers/{provider}/services/{service}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectGetProviderTemplateRequest" });
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ZoneNameserversCustomExisting" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nameserverSetId: S.String.pipe(T.Body("nameserver_set_id")),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ZoneNameserversCustomSet" });
+    case 2:
+      return S.Union([__S(1186, __c37, 2), __S(1280, __c40, 0), __S(1281, __c40, 1)]);
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
+          internalDns: __S(1184, __c37, 0).pipe(T.Body("internal_dns")),
+          multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
+          nsTtl: S.Number.pipe(T.Body("ns_ttl")),
+          secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
+          soa: __S(1185, __c37, 1),
+          zoneMode: S.String.pipe(T.Body("zone_mode")),
+          nameservers: __S(1282, __c40, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsForZoneResponse" });
   }
 }
 function __c41(j: number): any {
@@ -6439,19 +6622,20 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(S.String),
-          hash: S.optional(S.String),
-          sig: S.optional(S.String),
+          accountId: S.String.pipe(T.Label("account_id")),
+          viewId: S.String.pipe(T.Label("view_id")),
+          name: S.optional(S.String),
+          zones: S.optional(__S(32, __c1, 0)),
         })
-          .pipe(T.Http({ method: "POST", uri: "/v1/verify", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/dns_settings/views/{view_id}",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainconnectPostVerifyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DomainConnectHttpStatus" });
+      ).annotate({ identifier: "EditViewRequest" });
   }
 }
 function __c42(j: number): any {
@@ -6537,6 +6721,20 @@ function __c46(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
         })
           .pipe(
+            T.Http({ method: "POST", uri: "/zones/{zone_id}/secondary_dns/force_axfr", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ForceZoneTransferAxfrRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
             T.Http({
               method: "POST",
               uri: "/zones/{zone_id}/secondary_dns/outgoing/force_notify",
@@ -6544,10 +6742,10 @@ function __c46(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ForceNotifyZoneTransferOutgoingRequest" });
+      ).annotate({ identifier: "ForceZoneTransferOutgoingNotifyRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6563,16 +6761,16 @@ function __c47(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_analytics/report", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAnalyticReportRequest" });
+      ).annotate({ identifier: "GetAnalyticsReportRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          metrics: __S(1536, __c48, 0),
+          metrics: __S(1568, __c49, 0),
         }),
-      ).annotate({ identifier: "GetAnalyticReportResponseDataItem" });
+      ).annotate({ identifier: "GetAnalyticsReportResponseDataItem" });
     case 2:
-      return S.Array(__S(1505, __c47, 1));
+      return S.Array(__S(1537, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6588,24 +6786,24 @@ function __c47(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1506, __c47, 2),
+          data: __S(1538, __c48, 2),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(1507, __c47, 3),
+          query: __S(1539, __c48, 3),
           rows: S.Number,
           totals: S.Unknown,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAnalyticReportResponse" });
+      ).annotate({ identifier: "GetAnalyticsReportResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6628,18 +6826,18 @@ function __c49(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAnalyticReportBytimeRequest" });
+      ).annotate({ identifier: "GetAnalyticsReportBytimeRequest" });
     case 1:
-      return S.Array(__S(1536, __c48, 0));
+      return S.Array(__S(1568, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           dimensions: __S(32, __c1, 0),
-          metrics: __S(1569, __c49, 1),
+          metrics: __S(1601, __c50, 1),
         }),
-      ).annotate({ identifier: "GetAnalyticReportBytimeResponseDataItem" });
+      ).annotate({ identifier: "GetAnalyticsReportBytimeResponseDataItem" });
     case 3:
-      return S.Array(__S(1570, __c49, 2));
+      return S.Array(__S(1602, __c50, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6652,25 +6850,25 @@ function __c49(j: number): any {
           until: S.String,
           timeDelta: S.String.pipe(T.Body("time_delta")),
         }),
-      ).annotate({ identifier: "GetAnalyticReportBytimeResponseQuery" });
+      ).annotate({ identifier: "GetAnalyticsReportBytimeResponseQuery" });
     case 5:
       return S.Array(__S(32, __c1, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1571, __c49, 3),
+          data: __S(1603, __c50, 3),
           dataLag: S.Number.pipe(T.Body("data_lag")),
           max: S.Unknown,
           min: S.Unknown,
-          query: __S(1572, __c49, 4),
+          query: __S(1604, __c50, 4),
           rows: S.Number,
           totals: S.Unknown,
-          timeIntervals: __S(1573, __c49, 5).pipe(T.Body("time_intervals")),
+          timeIntervals: __S(1605, __c50, 5).pipe(T.Body("time_intervals")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAnalyticReportBytimeResponse" });
+      ).annotate({ identifier: "GetAnalyticsReportBytimeResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6682,30 +6880,85 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetDnssecRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          algorithm: S.optional(S.NullOr(S.String)),
-          digest: S.optional(S.NullOr(S.String)),
-          digestAlgorithm: S.optional(S.NullOr(S.String).pipe(T.Body("digest_algorithm"))),
-          digestType: S.optional(S.NullOr(S.String).pipe(T.Body("digest_type"))),
-          dnssecMultiSigner: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dnssec_multi_signer"))),
-          dnssecPresigned: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dnssec_presigned"))),
-          dnssecUseNsec3: S.optional(S.NullOr(S.Boolean).pipe(T.Body("dnssec_use_nsec3"))),
-          ds: S.optional(S.NullOr(S.String)),
-          flags: S.optional(S.NullOr(S.Number)),
-          keyTag: S.optional(S.NullOr(S.Number).pipe(T.Body("key_tag"))),
-          keyType: S.optional(S.NullOr(S.String).pipe(T.Body("key_type"))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("public_key"))),
-          status: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDnssecResponse" });
+          domain: S.String.pipe(T.Label()),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/v2/{domain}/settings", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDomainconnectDomainSettingsRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        __S(1696, __c53, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDomainconnectDomainSettingsResponse" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String.pipe(T.Label()),
+          service: S.String.pipe(T.Label()),
+          account: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/v2/provconf/{provider}/{service}/{account}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDomainconnectProviderConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountTags: S.optional(S.NullOr(__S(32, __c1, 0))),
+          proxied: S.optional(S.NullOr(S.Boolean)),
+          status: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "TemplateSpec" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          logo: S.optional(S.NullOr(S.String)),
+          template: S.optional(S.NullOr(S.Unknown)),
+          templateSpec: S.optional(S.NullOr(__S(1729, __c54, 1)).pipe(T.Body("template_spec"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDomainconnectProviderConfigurationResponse" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String.pipe(T.Label()),
+          service: S.String.pipe(T.Label()),
+          dump: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/v2/domainTemplates/providers/{provider}/services/{service}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDomainconnectProviderTemplateRequest" });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6725,7 +6978,49 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetRecordRequest" });
   }
 }
-function __c53(j: number): any {
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/dns_records/usage", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordUsageForAccountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          internalRecordQuota: S.optional(S.NullOr(S.Number).pipe(T.Body("internal_record_quota"))),
+          internalRecordUsage: S.optional(S.NullOr(S.Number).pipe(T.Body("internal_record_usage"))),
+          recordQuota: S.NullOr(S.Number).pipe(T.Body("record_quota")),
+          recordUsage: S.Number.pipe(T.Body("record_usage")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordUsageForAccountResponse" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records/usage", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordUsageForZoneRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          recordQuota: S.NullOr(S.Number).pipe(T.Body("record_quota")),
+          recordUsage: S.Number.pipe(T.Body("record_usage")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecordUsageForZoneResponse" });
+  }
+}
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6734,62 +7029,22 @@ function __c53(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/dns_settings", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingAccountRequest" });
+      ).annotate({ identifier: "GetSettingsForAccountRequest" });
   }
 }
-function __c54(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceZoneId: S.NullOr(S.String).pipe(T.Body("reference_zone_id")),
-        }),
-      ).annotate({ identifier: "DnsSettingsInternalDnsResponse" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          expire: S.Number,
-          minTtl: S.Number.pipe(T.Body("min_ttl")),
-          mname: S.NullOr(S.String),
-          refresh: S.Number,
-          retry: S.Number,
-          rname: S.String,
-          ttl: S.Number,
-        }),
-      ).annotate({ identifier: "DnsSettingsSoaResponse" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountResponseNameservers" });
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSettingsForZoneRequest" });
   }
 }
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(1728, __c54, 0).pipe(T.Body("internal_dns")),
-          multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
-          nsTtl: S.Number.pipe(T.Body("ns_ttl")),
-          secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(1729, __c54, 1),
-          zoneMode: S.String.pipe(T.Body("zone_mode")),
-          nameservers: __S(1730, __c54, 2),
-        }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountResponse" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enforceDnsOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("enforce_dns_only"))),
-          zoneDefaults: __S(1760, __c55, 0).pipe(T.Body("zone_defaults")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingAccountResponse" });
-  }
-}
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6805,113 +7060,7 @@ function __c56(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingAccountViewRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          nameserverSetId: S.String.pipe(T.Label("nameserver_set_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingsAccountNameserverSetRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingZoneRequest" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsZoneNameserversCustomExisting" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          nameserverSetId: S.String.pipe(T.Body("nameserver_set_id")),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsZoneNameserversCustomSet" });
-    case 2:
-      return S.Union([__S(1730, __c54, 2), __S(1888, __c59, 0), __S(1889, __c59, 1)]);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          flattenAllCnames: S.Boolean.pipe(T.Body("flatten_all_cnames")),
-          internalDns: __S(1728, __c54, 0).pipe(T.Body("internal_dns")),
-          multiProvider: S.Boolean.pipe(T.Body("multi_provider")),
-          nsTtl: S.Number.pipe(T.Body("ns_ttl")),
-          secondaryOverrides: S.Boolean.pipe(T.Body("secondary_overrides")),
-          soa: __S(1729, __c54, 1),
-          zoneMode: S.String.pipe(T.Body("zone_mode")),
-          nameservers: __S(1890, __c59, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingZoneResponse" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/dns_records/usage", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageAccountRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          internalRecordQuota: S.optional(S.NullOr(S.Number).pipe(T.Body("internal_record_quota"))),
-          internalRecordUsage: S.optional(S.NullOr(S.Number).pipe(T.Body("internal_record_usage"))),
-          recordQuota: S.NullOr(S.Number).pipe(T.Body("record_quota")),
-          recordUsage: S.Number.pipe(T.Body("record_usage")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageAccountResponse" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records/usage", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageZoneRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          recordQuota: S.NullOr(S.Number).pipe(T.Body("record_quota")),
-          recordUsage: S.Number.pipe(T.Body("record_usage")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetUsageZoneResponse" });
+      ).annotate({ identifier: "GetViewRequest" });
   }
 }
 function __c62(j: number): any {
@@ -7058,7 +7207,7 @@ function __c70(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/dnssec/zsk", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListDnssecZskRequest" });
+      ).annotate({ identifier: "ListDnssecZsksRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7068,7 +7217,7 @@ function __c70(j: number): any {
           rrtype: S.optional(S.NullOr(S.Number).pipe(T.Body("Rrtype"))),
           ttl: S.optional(S.NullOr(S.Number).pipe(T.Body("Ttl"))),
         }),
-      ).annotate({ identifier: "DnssecDnskeyRecordHeader" });
+      ).annotate({ identifier: "DnskeyRecordHeader" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7078,7 +7227,7 @@ function __c70(j: number): any {
           protocol: S.optional(S.NullOr(S.Number).pipe(T.Body("Protocol"))),
           publicKey: S.optional(S.NullOr(S.String).pipe(T.Body("PublicKey"))),
         }),
-      ).annotate({ identifier: "DnssecDnskeyRecord" });
+      ).annotate({ identifier: "DnskeyRecord" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7086,7 +7235,7 @@ function __c70(j: number): any {
           privkey: S.optional(S.NullOr(S.String)),
           pubkey: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DnssecDnskeySigningKey" });
+      ).annotate({ identifier: "DnskeySigningKey" });
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -7096,13 +7245,13 @@ function __c70(j: number): any {
           signingKey: S.optional(S.NullOr(__S(2243, __c70, 3)).pipe(T.Body("SigningKey"))),
           tag: S.optional(S.NullOr(S.String).pipe(T.Body("Tag"))),
         }),
-      ).annotate({ identifier: "DnssecDnssecZsk" });
+      ).annotate({ identifier: "DnssecZsk" });
     case 5:
       return S.Array(__S(2244, __c70, 4));
     case 6:
       return S.suspend(() =>
         __S(2245, __c70, 5).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListDnssecZskResponse" });
+      ).annotate({ identifier: "ListDnssecZsksResponse" });
   }
 }
 function __c71(j: number): any {
@@ -7165,7 +7314,7 @@ function __c73(j: number): any {
             T.Http({ method: "GET", uri: "/accounts/{account_id}/dns_settings/views", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSettingAccountViewsRequest" });
+      ).annotate({ identifier: "ListViewsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7175,7 +7324,7 @@ function __c73(j: number): any {
           zones: __S(32, __c1, 0),
           id: S.String,
         }),
-      ).annotate({ identifier: "DnsSettingsDnsViewResponse" });
+      ).annotate({ identifier: "DnsViewResponse" });
     case 2:
       return S.Array(__S(2337, __c73, 1));
     case 3:
@@ -7184,39 +7333,10 @@ function __c73(j: number): any {
           result: __S(2338, __c73, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSettingAccountViewsResponse" });
+      ).annotate({ identifier: "ListViewsResponse" });
   }
 }
 function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/dns_settings/nameserver_sets",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSettingsAccountNameserverSetsRequest" });
-    case 1:
-      return S.Array(__S(423, __c13, 7));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(2369, __c74, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSettingsAccountNameserverSetsResponse" });
-  }
-}
-function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7237,17 +7357,17 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "SecondaryDnsAcl" });
     case 2:
-      return S.Array(__S(2401, __c75, 1));
+      return S.Array(__S(2369, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2402, __c75, 2).pipe(T.EnvelopePayload()),
+          result: __S(2370, __c74, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferAclsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7271,17 +7391,17 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "SecondaryDnsPeer" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2401, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2434, __c76, 2).pipe(T.EnvelopePayload()),
+          result: __S(2402, __c75, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferPeersResponse" });
   }
 }
-function __c77(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7303,174 +7423,37 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "SecondaryDnsTsig" });
     case 2:
-      return S.Array(__S(2465, __c77, 1));
+      return S.Array(__S(2433, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2466, __c77, 2).pipe(T.EnvelopePayload()),
+          result: __S(2434, __c76, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListZoneTransferTsigsResponse" });
   }
 }
+function __c77(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain: S.optional(S.String),
+          hash: S.optional(S.String),
+          sig: S.optional(S.String),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/v1/verify", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PostDomainconnectVerifyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PostDomainconnectVerifyResponse" });
+  }
+}
 function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          dnssecMultiSigner: S.optional(S.Boolean.pipe(T.Body("dnssec_multi_signer"))),
-          dnssecPresigned: S.optional(S.Boolean.pipe(T.Body("dnssec_presigned"))),
-          dnssecUseNsec3: S.optional(S.Boolean.pipe(T.Body("dnssec_use_nsec3"))),
-          status: S.optional(S.String),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/dnssec", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchDnssecRequest" });
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          dnsRecordId: S.String.pipe(T.Label("dns_record_id")),
-          includeShadowMetadata: S.optional(S.Boolean.pipe(T.Query("include_shadow_metadata"))),
-          comment: S.optional(S.String),
-          name: S.optional(S.String),
-          proxied: S.optional(S.Boolean),
-          settings: S.optional(__S(65, __c2, 1)),
-          tags: S.optional(__S(32, __c1, 0)),
-          ttl: S.optional(__S(64, __c2, 0)),
-          content: S.optional(S.String),
-          privateRouting: S.optional(S.Boolean.pipe(T.Body("private_routing"))),
-          type: S.optional(S.String),
-          priority: S.optional(S.Number),
-          data: S.optional(__S(256, __c8, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/dns_records/{dns_record_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRecordRequest" });
-  }
-}
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountPatchNameservers" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(2592, __c81, 0).pipe(T.Body("internal_dns"))),
-          multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
-          nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
-          secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(2593, __c81, 1)),
-          zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
-          nameservers: S.optional(__S(2560, __c80, 0)),
-        }),
-      ).annotate({ identifier: "DnsSettingsDnsSettingsAccountPatch" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          enforceDnsOnly: S.optional(S.Boolean.pipe(T.Body("enforce_dns_only"))),
-          zoneDefaults: S.optional(__S(2561, __c80, 1).pipe(T.Body("zone_defaults"))),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/accounts/{account_id}/dns_settings", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSettingAccountRequest" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          referenceZoneId: S.optional(S.String.pipe(T.Body("reference_zone_id"))),
-        }),
-      ).annotate({ identifier: "DnsSettingsInternalDnsBase" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          expire: S.optional(S.Number),
-          minTtl: S.optional(S.Number.pipe(T.Body("min_ttl"))),
-          mname: S.optional(S.NullOr(S.String)),
-          refresh: S.optional(S.Number),
-          retry: S.optional(S.Number),
-          rname: S.optional(S.String),
-          ttl: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DnsSettingsSoaBase" });
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          viewId: S.String.pipe(T.Label("view_id")),
-          name: S.optional(S.String),
-          zones: S.optional(__S(32, __c1, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/dns_settings/views/{view_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSettingAccountViewRequest" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          flattenAllCnames: S.optional(S.Boolean.pipe(T.Body("flatten_all_cnames"))),
-          internalDns: S.optional(__S(2592, __c81, 0).pipe(T.Body("internal_dns"))),
-          multiProvider: S.optional(S.Boolean.pipe(T.Body("multi_provider"))),
-          nsTtl: S.optional(S.Number.pipe(T.Body("ns_ttl"))),
-          secondaryOverrides: S.optional(S.Boolean.pipe(T.Body("secondary_overrides"))),
-          soa: S.optional(__S(2593, __c81, 1)),
-          zoneMode: S.optional(S.String.pipe(T.Body("zone_mode"))),
-          nameservers: S.optional(__S(1890, __c59, 2)),
-        })
-          .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/dns_settings", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSettingZoneRequest" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records/scan/review", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScanListRecordRequest" });
-  }
-}
-function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7482,7 +7465,21 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ScanRecordRequest" });
   }
 }
-function __c86(j: number): any {
+function __c79(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/dns_records/scan/review", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ScanRecordListRequest" });
+  }
+}
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7495,17 +7492,17 @@ function __c86(j: number): any {
             T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/scan/review", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScanReviewRecordRequest" });
+      ).annotate({ identifier: "ScanRecordReviewRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accepts: S.optional(S.NullOr(__S(128, __c4, 0))),
           rejects: S.optional(S.NullOr(__S(32, __c1, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScanReviewRecordResponse" });
+      ).annotate({ identifier: "ScanRecordReviewResponse" });
   }
 }
-function __c87(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7516,35 +7513,35 @@ function __c87(j: number): any {
             T.Http({ method: "POST", uri: "/zones/{zone_id}/dns_records/scan/trigger", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScanTriggerRecordRequest" });
+      ).annotate({ identifier: "ScanRecordTriggerRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           pointer: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DnsRecordsMessagesItemSource" });
+      ).annotate({ identifier: "DnsRecordsMessageSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           code: S.Number,
           documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
           message: S.String,
-          source: S.optional(S.NullOr(__S(2785, __c87, 1))),
+          source: S.optional(S.NullOr(__S(2593, __c81, 1))),
         }),
-      ).annotate({ identifier: "DnsRecordsMessagesItem" });
+      ).annotate({ identifier: "DnsRecordsMessage" });
     case 3:
-      return S.Array(__S(2786, __c87, 2));
+      return S.Array(__S(2594, __c81, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(2787, __c87, 3),
-          messages: __S(2787, __c87, 3),
+          errors: __S(2595, __c81, 3),
+          messages: __S(2595, __c81, 3),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ScanTriggerRecordResponse" });
+      ).annotate({ identifier: "ScanRecordTriggerResponse" });
   }
 }
-function __c88(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7575,7 +7572,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateRecordRequest" });
   }
 }
-function __c89(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7596,7 +7593,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferAclRequest" });
   }
 }
-function __c90(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7613,7 +7610,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferIncomingRequest" });
   }
 }
-function __c91(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7629,7 +7626,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferOutgoingRequest" });
   }
 }
-function __c92(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7653,7 +7650,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateZoneTransferPeerRequest" });
   }
 }
-function __c93(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

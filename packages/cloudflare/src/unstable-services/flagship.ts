@@ -3,8 +3,10 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
+import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
+  CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -41,139 +43,81 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type FlagshipJsonValueCase3Map = { [key: string]: FlagshipJsonValue | undefined };
-export type FlagshipJsonValueCase4List = Array<FlagshipJsonValue>;
-export type FlagshipJsonValue =
-  | string
-  | number
-  | boolean
-  | FlagshipJsonValueCase3Map
-  | FlagshipJsonValueCase4List;
-/** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. */
-export type AppsFlagsEvaluateRequestContextMap = { [key: string]: FlagshipJsonValue | undefined };
-export interface AppsFlagsEvaluateRequest {
+export class FlagshipAppNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<FlagshipAppNotFound>()("FlagshipAppNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404, message: { includes: "App not found" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class FlagshipFlagAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<FlagshipFlagAlreadyExists>()("FlagshipFlagAlreadyExists", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 409, message: { includes: "Flag already exists" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class FlagshipFlagNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<FlagshipFlagNotFound>()("FlagshipFlagNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404, message: { includes: "Flag not found" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export interface CreateAppRequest {
   /** Cloudflare account ID that owns the Flagship app. */
   accountId: string;
-  /** Flagship app ID returned when the app was created. */
-  appId: string;
-  /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. */
-  context?: AppsFlagsEvaluateRequestContextMap | undefined;
-  /** Key of the flag to evaluate within the app. */
-  flagKey: string;
+  /** Name of the Flagship app (1-64 letters, numbers, hyphens, or underscores). */
+  name: string;
 }
-export type FlagshipEvaluationResultMetadataValue = boolean | string | number;
-/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-export type FlagshipEvaluationResultMetadataMap = {
-  [key: string]: FlagshipEvaluationResultMetadataValue | undefined;
+export interface CreateAppResponse {
+  createdAt: string;
+  id: string;
+  name: string;
+  updatedAt: string;
+  /** Email of the actor who last modified the app, or `unknown` when unavailable. */
+  updatedBy: string;
+}
+export type CreateAppFlagRequestMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+export type CreateAppFlagRequestMetadata = {
+  [key: string]: CreateAppFlagRequestMetadataValue | undefined;
 };
-/** Reason the evaluator selected this variation. */
-export type FlagshipEvaluationResultReason =
-  | "STATIC"
-  | "TARGETING_MATCH"
-  | "DEFAULT"
-  | "DISABLED"
-  | "SPLIT";
-export interface FlagshipEvaluationResult {
-  /** Key of the evaluated flag. */
-  flagKey: string;
-  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: FlagshipEvaluationResultMetadataMap | null | undefined;
-  /** Reason the evaluator selected this variation. */
-  reason: FlagshipEvaluationResultReason;
-  value?: FlagshipJsonValue | null | undefined;
-  /** Name of the variation that supplied the resolved value. */
-  variant: string;
-}
-/** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
-export type AppsOfrepEvaluateRequestContextMap = { [key: string]: FlagshipJsonValue | undefined };
-export interface AppsOfrepEvaluateRequest {
-  /** Cloudflare account ID that owns the Flagship app. */
-  accountId: string;
-  /** Flagship app ID returned when the app was created. */
-  appId: string;
-  /** Case-sensitive key identifying the flag within the app. */
-  flagKey: string;
-  /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
-  context?: AppsOfrepEvaluateRequestContextMap | undefined;
-}
-export type FlagshipOfrepEvaluationSuccessMetadataValue = boolean | string | number;
-/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-export type FlagshipOfrepEvaluationSuccessMetadataMap = {
-  [key: string]: FlagshipOfrepEvaluationSuccessMetadataValue | undefined;
-};
-/** Reason the evaluator selected this variation. */
-export type FlagshipOfrepEvaluationSuccessReason =
-  | "STATIC"
-  | "TARGETING_MATCH"
-  | "DEFAULT"
-  | "DISABLED"
-  | "SPLIT";
-export interface FlagshipOfrepEvaluationSuccess {
-  /** Key of the evaluated flag. */
-  key: string;
-  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: FlagshipOfrepEvaluationSuccessMetadataMap | null | undefined;
-  /** Reason the evaluator selected this variation. */
-  reason: FlagshipOfrepEvaluationSuccessReason;
-  value?: FlagshipJsonValue | null | undefined;
-  /** Name of the variation that supplied the resolved value. Omitted when the flag is disabled. */
-  variant?: string | null | undefined;
-}
-/** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
-export type AppsOfrepEvaluateAllRequestContextMap = {
-  [key: string]: FlagshipJsonValue | undefined;
-};
-export interface AppsOfrepEvaluateAllRequest {
-  /** Cloudflare account ID that owns the Flagship app. */
-  accountId: string;
-  /** Flagship app ID returned when the app was created. */
-  appId: string;
-  /** Previously returned ETag, or `*`. */
-  ifNoneMatch?: string | undefined;
-  /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
-  context?: AppsOfrepEvaluateAllRequestContextMap | undefined;
-}
-/** OpenFeature error code for the failed evaluation. */
-export type FlagshipOfrepEvaluationFailureErrorCode =
-  | "PROVIDER_NOT_READY"
-  | "FLAG_NOT_FOUND"
-  | "PARSE_ERROR"
-  | "TYPE_MISMATCH"
-  | "TARGETING_KEY_MISSING"
-  | "INVALID_CONTEXT"
-  | "GENERAL";
-export interface FlagshipOfrepEvaluationFailure {
-  /** OpenFeature error code for the failed evaluation. */
-  errorCode: FlagshipOfrepEvaluationFailureErrorCode;
-  /** Human-readable description of the failure. */
-  errorDetails?: string | null | undefined;
-  /** Key of the flag that failed. Omitted on request-level errors. */
-  key?: string | null | undefined;
-}
-export type FlagshipOfrepBulkEvaluationResponseFlagsItem =
-  | FlagshipOfrepEvaluationSuccess
-  | FlagshipOfrepEvaluationFailure;
-/** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. */
-export type FlagshipOfrepBulkEvaluationResponseFlagsList =
-  Array<FlagshipOfrepBulkEvaluationResponseFlagsItem>;
-export interface FlagshipOfrepBulkEvaluationResponse {
-  /** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. */
-  flags: FlagshipOfrepBulkEvaluationResponseFlagsList;
-}
-export interface GetAppsDefinitionRequest {
-  /** Cloudflare account ID that owns the Flagship app. */
-  accountId: string;
-  /** Flagship app ID returned when the app was created. */
-  appId: string;
-  /** Previously returned ETag, or `*`. */
-  ifNoneMatch?: string | undefined;
-}
-export type FlagshipFlagDefinitionsFlagsValueMetadataValue = boolean | string | number;
-/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-export type FlagshipFlagDefinitionsFlagsValueMetadataMap = {
-  [key: string]: FlagshipFlagDefinitionsFlagsValueMetadataValue | undefined;
-};
-export type FlagshipBaseConditionOperator =
+export type BaseConditionOperator =
   | "equals"
   | "not_equals"
   | "greater_than"
@@ -187,67 +131,291 @@ export type FlagshipBaseConditionOperator =
   | "not_in"
   | "has"
   | "not_has";
-export interface FlagshipBaseCondition {
+export type JsonValueMap = { [key: string]: JsonValue | undefined };
+export type JsonValueList = Array<JsonValue>;
+export type JsonValue = string | number | boolean | JsonValueMap | JsonValueList;
+export interface BaseCondition {
   attribute: string;
-  operator: FlagshipBaseConditionOperator;
-  value: FlagshipJsonValue;
+  operator: BaseConditionOperator | (string & {});
+  value: JsonValue;
 }
-export type FlagshipLogicalCondition4ClausesList = Array<FlagshipBaseCondition>;
-export type FlagshipLogicalCondition4LogicalOperator = "AND" | "OR";
-export interface FlagshipLogicalCondition4 {
-  clauses: FlagshipLogicalCondition4ClausesList;
-  logicalOperator: FlagshipLogicalCondition4LogicalOperator;
+export type LogicalCondition4Clauses = Array<BaseCondition>;
+export type LogicalCondition4LogicalOperator = "AND" | "OR";
+export interface LogicalCondition4 {
+  clauses: LogicalCondition4Clauses;
+  logicalOperator: LogicalCondition4LogicalOperator | (string & {});
 }
-export type FlagshipCondition4 = FlagshipBaseCondition | FlagshipLogicalCondition4;
-export type FlagshipLogicalCondition3ClausesList = Array<FlagshipCondition4>;
-export type FlagshipLogicalCondition3LogicalOperator = "AND" | "OR";
-export interface FlagshipLogicalCondition3 {
-  clauses: FlagshipLogicalCondition3ClausesList;
-  logicalOperator: FlagshipLogicalCondition3LogicalOperator;
+export type FlagshipCondition4 = BaseCondition | LogicalCondition4;
+export type LogicalCondition3Clauses = Array<FlagshipCondition4>;
+export type LogicalCondition3LogicalOperator = "AND" | "OR";
+export interface LogicalCondition3 {
+  clauses: LogicalCondition3Clauses;
+  logicalOperator: LogicalCondition3LogicalOperator | (string & {});
 }
-export type FlagshipCondition3 = FlagshipBaseCondition | FlagshipLogicalCondition3;
-export type FlagshipLogicalCondition2ClausesList = Array<FlagshipCondition3>;
-export type FlagshipLogicalCondition2LogicalOperator = "AND" | "OR";
-export interface FlagshipLogicalCondition2 {
-  clauses: FlagshipLogicalCondition2ClausesList;
-  logicalOperator: FlagshipLogicalCondition2LogicalOperator;
+export type FlagshipCondition3 = BaseCondition | LogicalCondition3;
+export type LogicalCondition2Clauses = Array<FlagshipCondition3>;
+export type LogicalCondition2LogicalOperator = "AND" | "OR";
+export interface LogicalCondition2 {
+  clauses: LogicalCondition2Clauses;
+  logicalOperator: LogicalCondition2LogicalOperator | (string & {});
 }
-export type FlagshipCondition2 = FlagshipBaseCondition | FlagshipLogicalCondition2;
-export type FlagshipLogicalCondition1ClausesList = Array<FlagshipCondition2>;
-export type FlagshipLogicalCondition1LogicalOperator = "AND" | "OR";
-export interface FlagshipLogicalCondition1 {
-  clauses: FlagshipLogicalCondition1ClausesList;
-  logicalOperator: FlagshipLogicalCondition1LogicalOperator;
+export type FlagshipCondition2 = BaseCondition | LogicalCondition2;
+export type LogicalCondition1Clauses = Array<FlagshipCondition2>;
+export type LogicalCondition1LogicalOperator = "AND" | "OR";
+export interface LogicalCondition1 {
+  clauses: LogicalCondition1Clauses;
+  logicalOperator: LogicalCondition1LogicalOperator | (string & {});
 }
-export type FlagshipCondition1 = FlagshipBaseCondition | FlagshipLogicalCondition1;
-export type FlagshipLogicalConditionClausesList = Array<FlagshipCondition1>;
-export type FlagshipLogicalConditionLogicalOperator = "AND" | "OR";
-export interface FlagshipLogicalCondition {
-  clauses: FlagshipLogicalConditionClausesList;
-  logicalOperator: FlagshipLogicalConditionLogicalOperator;
+export type FlagshipCondition1 = BaseCondition | LogicalCondition1;
+export type LogicalConditionClauses = Array<FlagshipCondition1>;
+export type LogicalConditionLogicalOperator = "AND" | "OR";
+export interface LogicalCondition {
+  clauses: LogicalConditionClauses;
+  logicalOperator: LogicalConditionLogicalOperator | (string & {});
 }
-export type FlagshipCondition = FlagshipBaseCondition | FlagshipLogicalCondition;
+export type FlagshipCondition = BaseCondition | LogicalCondition;
 /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-export type FlagshipEvaluationRuleConditionsList = Array<FlagshipCondition>;
-export interface FlagshipEvaluationRuleRollout {
+export type FlagshipRuleConditions = Array<FlagshipCondition>;
+export interface FlagshipRuleRollout {
   /** Context attribute used for sticky bucketing. Defaults to `targetingKey`. If absent at evaluation time, bucketing is random per request. */
   attribute?: string | null | undefined;
   /** Percentage of matching traffic (0-100, up to 2 decimal places) served this variation. For multi-way splits, use cumulative upper bounds across rules (e.g. 30, 70, 100). */
   percentage: number;
 }
-export interface FlagshipEvaluationRule {
+export interface FlagshipRule {
   /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: FlagshipEvaluationRuleConditionsList;
-  rollout?: FlagshipEvaluationRuleRollout | null | undefined;
+  conditions: FlagshipRuleConditions;
+  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
+  priority: number;
+  rollout?: FlagshipRuleRollout | null | undefined;
   /** Variation the API serves when this rule matches. Must be a key in `variations`. */
   serveVariation: string;
 }
-export type FlagshipFlagDefinitionsFlagsValueRulesList = Array<FlagshipEvaluationRule>;
-/** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-export type FlagshipFlagDefinitionsFlagsValueVariationsMap = {
-  [key: string]: FlagshipJsonValue | undefined;
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type CreateAppFlagRequestRules = Array<FlagshipRule>;
+/** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+export type CreateAppFlagRequestType = "boolean" | "string" | "number" | "json";
+export type UntypedVariationsMap = { [key: string]: unknown | undefined };
+export interface CreateAppFlagRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
+  defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
+  /** When false, the flag bypasses all rules and always serves `default_variation`. */
+  enabled: boolean;
+  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
+  key: string;
+  /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+  metadata?: CreateAppFlagRequestMetadata | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: CreateAppFlagRequestRules;
+  /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+  type?: CreateAppFlagRequestType | (string & {}) | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
+}
+export type CreateAppFlagResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type CreateAppFlagResponseMetadata = {
+  [key: string]: CreateAppFlagResponseMetadataValue | undefined;
 };
-export interface FlagshipFlagDefinitionsFlagsValue {
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type CreateAppFlagResponseRules = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type CreateAppFlagResponseType = "boolean" | "string" | "number" | "json";
+export interface CreateAppFlagResponse {
+  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
+  defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
+  /** When false, the flag bypasses all rules and always serves `default_variation`. */
+  enabled: boolean;
+  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
+  key: string;
+  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+  metadata?: CreateAppFlagResponseMetadata | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: CreateAppFlagResponseRules;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: CreateAppFlagResponseType;
+  updatedAt?: string | null | undefined;
+  updatedBy?: string | null | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
+}
+export interface DeleteAppRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+}
+export interface DeleteAppResponse {
+  id: string;
+}
+export interface DeleteAppFlagRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Case-sensitive key identifying the flag within the app. */
+  flagKey: string;
+}
+export interface DeleteAppFlagResponse {
+  key: string;
+}
+/** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. */
+export type EvaluateAppFlagRequestContext = { [key: string]: JsonValue | undefined };
+export interface EvaluateAppFlagRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. */
+  context?: EvaluateAppFlagRequestContext | undefined;
+  /** Key of the flag to evaluate within the app. */
+  flagKey: string;
+}
+export type GetAppEvaluateResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type GetAppEvaluateResponseMetadata = {
+  [key: string]: GetAppEvaluateResponseMetadataValue | undefined;
+};
+/** Reason the evaluator selected this variation. */
+export type GetAppEvaluateResponseReason =
+  | "STATIC"
+  | "TARGETING_MATCH"
+  | "DEFAULT"
+  | "DISABLED"
+  | "SPLIT";
+export interface GetAppEvaluateResponse {
+  /** Key of the evaluated flag. */
+  flagKey: string;
+  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+  metadata?: GetAppEvaluateResponseMetadata | null | undefined;
+  /** Reason the evaluator selected this variation. */
+  reason: GetAppEvaluateResponseReason;
+  value?: JsonValue | null | undefined;
+  /** Name of the variation that supplied the resolved value. */
+  variant: string;
+}
+/** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
+export type EvaluateAppOfrepRequestContext = { [key: string]: JsonValue | undefined };
+export interface EvaluateAppOfrepRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Case-sensitive key identifying the flag within the app. */
+  flagKey: string;
+  /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
+  context?: EvaluateAppOfrepRequestContext | undefined;
+}
+export type EvaluateAppOfrepResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type EvaluateAppOfrepResponseMetadata = {
+  [key: string]: EvaluateAppOfrepResponseMetadataValue | undefined;
+};
+/** Reason the evaluator selected this variation. */
+export type EvaluateAppOfrepResponseReason =
+  | "STATIC"
+  | "TARGETING_MATCH"
+  | "DEFAULT"
+  | "DISABLED"
+  | "SPLIT";
+export interface EvaluateAppOfrepResponse {
+  /** Key of the evaluated flag. */
+  key: string;
+  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+  metadata?: EvaluateAppOfrepResponseMetadata | null | undefined;
+  /** Reason the evaluator selected this variation. */
+  reason: EvaluateAppOfrepResponseReason;
+  value?: JsonValue | null | undefined;
+  /** Name of the variation that supplied the resolved value. Omitted when the flag is disabled. */
+  variant?: string | null | undefined;
+}
+/** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
+export type EvaluateAppOfrepAllRequestContext = { [key: string]: JsonValue | undefined };
+export interface EvaluateAppOfrepAllRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Previously returned ETag, or `*`. */
+  ifNoneMatch?: string | undefined;
+  /** Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Omit for an empty context. */
+  context?: EvaluateAppOfrepAllRequestContext | undefined;
+}
+/** OpenFeature error code for the failed evaluation. */
+export type Error400BodyErrorCode2 =
+  | "PROVIDER_NOT_READY"
+  | "FLAG_NOT_FOUND"
+  | "PARSE_ERROR"
+  | "TYPE_MISMATCH"
+  | "TARGETING_KEY_MISSING"
+  | "INVALID_CONTEXT"
+  | "GENERAL";
+export interface FlagshipOfrepEvaluationFailure {
+  /** OpenFeature error code for the failed evaluation. */
+  errorCode: Error400BodyErrorCode2;
+  /** Human-readable description of the failure. */
+  errorDetails?: string | null | undefined;
+  /** Key of the flag that failed. Omitted on request-level errors. */
+  key?: string | null | undefined;
+}
+export type EvaluateAppOfrepAllResponseFlag =
+  | EvaluateAppOfrepResponse
+  | FlagshipOfrepEvaluationFailure;
+/** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. */
+export type EvaluateAppOfrepAllResponseFlags = Array<EvaluateAppOfrepAllResponseFlag>;
+export interface EvaluateAppOfrepAllResponse {
+  /** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. */
+  flags: EvaluateAppOfrepAllResponseFlags;
+}
+export interface GetAppRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+}
+export interface GetAppResponse {
+  createdAt: string;
+  id: string;
+  name: string;
+  updatedAt: string;
+  /** Email of the actor who last modified the app, or `unknown` when unavailable. */
+  updatedBy: string;
+}
+export interface GetAppDefinitionRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Previously returned ETag, or `*`. */
+  ifNoneMatch?: string | undefined;
+}
+export type GetAppDefinitionResponseFlagMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type GetAppDefinitionResponseFlagMetadata = {
+  [key: string]: GetAppDefinitionResponseFlagMetadataValue | undefined;
+};
+/** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
+export type EvaluationRuleConditions = Array<FlagshipCondition>;
+export type EvaluationRuleRollout = FlagshipRuleRollout;
+export interface EvaluationRule {
+  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
+  conditions: EvaluationRuleConditions;
+  rollout?: FlagshipRuleRollout | null | undefined;
+  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
+  serveVariation: string;
+}
+export type GetAppDefinitionResponseFlagRules = Array<EvaluationRule>;
+/** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+export type GetAppDefinitionResponseFlagVariations = { [key: string]: JsonValue | undefined };
+export interface GetAppDefinitionResponseFlag {
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
@@ -255,23 +423,174 @@ export interface FlagshipFlagDefinitionsFlagsValue {
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: FlagshipFlagDefinitionsFlagsValueMetadataMap | null | undefined;
-  rules: FlagshipFlagDefinitionsFlagsValueRulesList;
+  metadata?: GetAppDefinitionResponseFlagMetadata | null | undefined;
+  rules: GetAppDefinitionResponseFlagRules;
   /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: FlagshipFlagDefinitionsFlagsValueVariationsMap;
+  variations: GetAppDefinitionResponseFlagVariations;
 }
-export type FlagshipFlagDefinitionsFlagsMap = {
-  [key: string]: FlagshipFlagDefinitionsFlagsValue | undefined;
+export type GetAppDefinitionResponseFlags = {
+  [key: string]: GetAppDefinitionResponseFlag | undefined;
 };
-export interface FlagshipFlagDefinitions {
-  flags: FlagshipFlagDefinitionsFlagsMap;
+export interface GetAppDefinitionResponse {
+  flags: GetAppDefinitionResponseFlags;
 }
-export type PatchAppsFlagRequestMetadataValue = boolean | string | number;
+export interface GetAppEvaluateRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** The flag key to evaluate. */
+  flagKey: string;
+  /** Context targeting key (per OpenFeature spec); used for percentage rollout bucketing. */
+  targetingKey?: string | undefined;
+}
+export interface GetAppFlagRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Case-sensitive key identifying the flag within the app. */
+  flagKey: string;
+}
+export type GetAppFlagResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type GetAppFlagResponseMetadata = {
+  [key: string]: GetAppFlagResponseMetadataValue | undefined;
+};
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type GetAppFlagResponseRules = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type GetAppFlagResponseType = "boolean" | "string" | "number" | "json";
+export interface GetAppFlagResponse {
+  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
+  defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
+  /** When false, the flag bypasses all rules and always serves `default_variation`. */
+  enabled: boolean;
+  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
+  key: string;
+  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+  metadata?: GetAppFlagResponseMetadata | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: GetAppFlagResponseRules;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: GetAppFlagResponseType;
+  updatedAt?: string | null | undefined;
+  updatedBy?: string | null | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
+}
+export interface ListAppFlagChangelogRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Case-sensitive key identifying the flag within the app. */
+  flagKey: string;
+  /** Max items to return (1-200). */
+  limit?: number | undefined;
+  /** Pagination cursor from a previous response. */
+  cursor?: string | undefined;
+}
+export type FlagshipFlagMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type FlagshipFlagMetadata = { [key: string]: FlagshipFlagMetadataValue | undefined };
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type FlagshipFlagRules = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type FlagshipFlagType = "boolean" | "string" | "number" | "json";
+export interface FlagshipFlag {
+  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
+  defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
+  /** When false, the flag bypasses all rules and always serves `default_variation`. */
+  enabled: boolean;
+  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
+  key: string;
+  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+  metadata?: FlagshipFlagMetadata | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: FlagshipFlagRules;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: FlagshipFlagType;
+  updatedAt?: string | null | undefined;
+  updatedBy?: string | null | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
+}
+export type ChangelogEntryCreateEvent = "create";
+export interface ChangelogEntryCreate {
+  after: FlagshipFlag;
+  event: ChangelogEntryCreateEvent;
+  flagKey: string;
+}
+export type ChangelogEntryDeleteEvent = "delete";
+export interface ChangelogEntryDelete {
+  after: FlagshipFlag;
+  event: ChangelogEntryDeleteEvent;
+  flagKey: string;
+}
+export interface ChangelogEntryUpdateDiffValue {
+  from?: JsonValue | null | undefined;
+  to?: JsonValue | null | undefined;
+}
+export type ChangelogEntryUpdateDiff = { [key: string]: ChangelogEntryUpdateDiffValue | undefined };
+export type ChangelogEntryUpdateEvent = "update";
+export interface ChangelogEntryUpdate {
+  after: FlagshipFlag;
+  diff: ChangelogEntryUpdateDiff;
+  event: ChangelogEntryUpdateEvent;
+  flagKey: string;
+}
+export type ChangelogEntry = ChangelogEntryCreate | ChangelogEntryDelete | ChangelogEntryUpdate;
+export type ChangelogPage = Array<ChangelogEntry>;
+export interface ListAppFlagChangelogResponse {
+  result: ChangelogPage;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAppFlagsRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Max items to return (1-200). */
+  limit?: number | undefined;
+  /** Pagination cursor from a previous response. */
+  cursor?: string | undefined;
+}
+export type FlagsPage = Array<FlagshipFlag>;
+export interface ListAppFlagsResponse {
+  result: FlagsPage;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAppsRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+}
+export interface FlagshipApp {
+  createdAt: string;
+  id: string;
+  name: string;
+  updatedAt: string;
+  /** Email of the actor who last modified the app, or `unknown` when unavailable. */
+  updatedBy: string;
+}
+export type ListAppsResponseResult = Array<FlagshipApp>;
+export interface ListAppsResponse {
+  result: ListAppsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export type PatchAppFlagRequestMetadataValue = boolean | string | number;
 /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
-export type PatchAppsFlagRequestMetadataMap = {
-  [key: string]: PatchAppsFlagRequestMetadataValue | undefined;
+export type PatchAppFlagRequestMetadata = {
+  [key: string]: PatchAppFlagRequestMetadataValue | undefined;
 };
-export interface PatchAppsFlagRequest {
+export interface PatchAppFlagRequest {
   /** Cloudflare account ID that owns the Flagship app. */
   accountId: string;
   /** Flagship app ID returned when the app was created. */
@@ -285,32 +604,20 @@ export interface PatchAppsFlagRequest {
   /** When false, the flag bypasses all rules and always serves `default_variation`. */
   enabled?: boolean | undefined;
   /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
-  metadata?: PatchAppsFlagRequestMetadataMap | null | undefined;
+  metadata?: PatchAppFlagRequestMetadata | null | undefined;
 }
-export type PatchAppsFlagResponseMetadataValue = boolean | string | number;
+export type PatchAppFlagResponseMetadataValue = boolean | string | number;
 /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-export type PatchAppsFlagResponseMetadataMap = {
-  [key: string]: PatchAppsFlagResponseMetadataValue | undefined;
+export type PatchAppFlagResponseMetadata = {
+  [key: string]: PatchAppFlagResponseMetadataValue | undefined;
 };
-/** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-export type FlagshipRuleConditionsList = Array<FlagshipCondition>;
-export type FlagshipRuleRollout = FlagshipEvaluationRuleRollout;
-export interface FlagshipRule {
-  /** Conditions the context must satisfy for this rule to match. An empty array matches all contexts. */
-  conditions: FlagshipRuleConditionsList;
-  /** Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules. */
-  priority: number;
-  rollout?: FlagshipEvaluationRuleRollout | null | undefined;
-  /** Variation the API serves when this rule matches. Must be a key in `variations`. */
-  serveVariation: string;
-}
 /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-export type PatchAppsFlagResponseRulesList = Array<FlagshipRule>;
+export type PatchAppFlagResponseRules = Array<FlagshipRule>;
 /** Server-inferred value type shared by all of the flag's variations. */
-export type PatchAppsFlagResponseType = "boolean" | "string" | "number" | "json";
+export type PatchAppFlagResponseType = "boolean" | "string" | "number" | "json";
 /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-export type PatchAppsFlagResponseVariationsMap = { [key: string]: FlagshipJsonValue | undefined };
-export interface PatchAppsFlagResponse {
+export type PatchAppFlagResponseVariations = { [key: string]: JsonValue | undefined };
+export interface PatchAppFlagResponse {
   /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
   defaultVariation: string;
   /** Optional operator-facing description. It does not affect flag evaluation. */
@@ -320,104 +627,437 @@ export interface PatchAppsFlagResponse {
   /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
   key: string;
   /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
-  metadata?: PatchAppsFlagResponseMetadataMap | null | undefined;
+  metadata?: PatchAppFlagResponseMetadata | null | undefined;
   /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
-  rules: PatchAppsFlagResponseRulesList;
+  rules: PatchAppFlagResponseRules;
   /** Server-inferred value type shared by all of the flag's variations. */
-  type: PatchAppsFlagResponseType;
+  type: PatchAppFlagResponseType;
   updatedAt?: string | null | undefined;
   updatedBy?: string | null | undefined;
   /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
-  variations: PatchAppsFlagResponseVariationsMap;
+  variations: PatchAppFlagResponseVariations;
 }
-export type AppsFlagsEvaluateError = CloudflareOpError;
+export interface UpdateAppRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Name of the Flagship app (1-64 letters, numbers, hyphens, or underscores). */
+  name?: string | undefined;
+}
+export interface UpdateAppResponse {
+  createdAt: string;
+  id: string;
+  name: string;
+  updatedAt: string;
+  /** Email of the actor who last modified the app, or `unknown` when unavailable. */
+  updatedBy: string;
+}
+export type UpdateAppFlagRequestMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+export type UpdateAppFlagRequestMetadata = {
+  [key: string]: UpdateAppFlagRequestMetadataValue | undefined;
+};
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type UpdateAppFlagRequestRules = Array<FlagshipRule>;
+/** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+export type UpdateAppFlagRequestType = "boolean" | "string" | "number" | "json";
+export interface UpdateAppFlagRequest {
+  /** Cloudflare account ID that owns the Flagship app. */
+  accountId: string;
+  /** Flagship app ID returned when the app was created. */
+  appId: string;
+  /** Case-sensitive key identifying the flag within the app. */
+  flagKey: string;
+  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
+  defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
+  /** When false, the flag bypasses all rules and always serves `default_variation`. */
+  enabled: boolean;
+  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
+  key: string;
+  /** Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). */
+  metadata?: UpdateAppFlagRequestMetadata | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: UpdateAppFlagRequestRules;
+  /** Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations. */
+  type?: UpdateAppFlagRequestType | (string & {}) | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
+}
+export type UpdateAppFlagResponseMetadataValue = boolean | string | number;
+/** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+export type UpdateAppFlagResponseMetadata = {
+  [key: string]: UpdateAppFlagResponseMetadataValue | undefined;
+};
+/** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+export type UpdateAppFlagResponseRules = Array<FlagshipRule>;
+/** Server-inferred value type shared by all of the flag's variations. */
+export type UpdateAppFlagResponseType = "boolean" | "string" | "number" | "json";
+export interface UpdateAppFlagResponse {
+  /** Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`. */
+  defaultVariation: string;
+  /** Optional operator-facing description. It does not affect flag evaluation. */
+  description?: string | null | undefined;
+  /** When false, the flag bypasses all rules and always serves `default_variation`. */
+  enabled: boolean;
+  /** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. */
+  key: string;
+  /** Key-value metadata associated with the flag. Returned only when the flag has metadata. */
+  metadata?: UpdateAppFlagResponseMetadata | null | undefined;
+  /** Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. */
+  rules: UpdateAppFlagResponseRules;
+  /** Server-inferred value type shared by all of the flag's variations. */
+  type: UpdateAppFlagResponseType;
+  updatedAt?: string | null | undefined;
+  updatedBy?: string | null | undefined;
+  /** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. */
+  variations: UntypedVariationsMap;
+}
+export interface ApiMessage {
+  message: string;
+}
+export type Error400BodyErrors = Array<ApiMessage>;
+export type Error400BodyMessages = Array<ApiMessage>;
+export interface Error400Body {
+  errors: Error400BodyErrors;
+  messages: Error400BodyMessages;
+  result: unknown | null;
+  success: boolean;
+}
+export type CreateAppError = CloudflareOpError;
+/** Create app Creates an app. The returned `id` is used in all subsequent flag, changelog, and evaluation requests. */
+export const createApp: API.OperationMethod<
+  CreateAppRequest,
+  CreateAppResponse,
+  CreateAppError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c12, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<CreateAppResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateApp",
+}));
+
+export type CreateAppFlagError =
+  | FlagshipFlagAlreadyExists
+  | FlagshipAppNotFound
+  | CloudflareOpError;
+/** Create flag Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation. */
+export const createAppFlag: API.OperationMethod<
+  CreateAppFlagRequest,
+  CreateAppFlagResponse,
+  CreateAppFlagError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c14, 0) as any as S.Schema<CreateAppFlagRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<CreateAppFlagResponse>,
+  errors: [FlagshipFlagAlreadyExists, FlagshipAppNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAppFlag",
+}));
+
+export type DeleteAppError = FlagshipAppNotFound | CloudflareOpError;
+/** Delete app Deletes an app and all its flags and changelog history. Returns 409 if any Worker still references this app via a Flagship binding. */
+export const deleteApp: API.OperationMethod<
+  DeleteAppRequest,
+  DeleteAppResponse,
+  DeleteAppError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c20, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(641, __c20, 1) as any as S.Schema<DeleteAppResponse>,
+  errors: [FlagshipAppNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteApp",
+}));
+
+export type DeleteAppFlagError = FlagshipFlagNotFound | FlagshipAppNotFound | CloudflareOpError;
+/** Delete flag Deletes a flag permanently. After deletion propagates, direct evaluations return not found; typed binding accessors may return the caller-supplied default. Cannot be undone. */
+export const deleteAppFlag: API.OperationMethod<
+  DeleteAppFlagRequest,
+  DeleteAppFlagResponse,
+  DeleteAppFlagError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteAppFlagRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<DeleteAppFlagResponse>,
+  errors: [FlagshipFlagNotFound, FlagshipAppNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAppFlag",
+}));
+
+export type EvaluateAppFlagError = CloudflareOpError;
 /** Evaluate flag with JSON context Evaluates a flag against the provided context, passed as a JSON request body (OFREP-shaped) rather than query parameters. Returns the same response shape as the GET variant. */
-export const appsFlagsEvaluate: API.OperationMethod<
-  AppsFlagsEvaluateRequest,
-  FlagshipEvaluationResult,
-  AppsFlagsEvaluateError,
+export const evaluateAppFlag: API.OperationMethod<
+  EvaluateAppFlagRequest,
+  GetAppEvaluateResponse,
+  EvaluateAppFlagError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<AppsFlagsEvaluateRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<FlagshipEvaluationResult>,
+  input: __S(704, __c22, 0) as any as S.Schema<EvaluateAppFlagRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetAppEvaluateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AppsFlagsEvaluate",
+  span: "EvaluateAppFlag",
 }));
 
-export type AppsOfrepEvaluateError = CloudflareOpError;
+export type EvaluateAppOfrepError = CloudflareOpError;
 /** Evaluate flag (OFREP) Evaluates a single flag following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP). Send the evaluation context as `{ "context": { ... } }`; it may be omitted. A disabled flag returns `reason: DISABLED` without `value` or `variant` so the client uses its own default. Failures use the OFREP error shape `{ key, errorCode, errorDetails }`. */
-export const appsOfrepEvaluate: API.OperationMethod<
-  AppsOfrepEvaluateRequest,
-  FlagshipOfrepEvaluationSuccess,
-  AppsOfrepEvaluateError,
+export const evaluateAppOfrep: API.OperationMethod<
+  EvaluateAppOfrepRequest,
+  EvaluateAppOfrepResponse,
+  EvaluateAppOfrepError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<AppsOfrepEvaluateRequest>,
-  output: __S(96, __c3, 0) as any as S.Schema<FlagshipOfrepEvaluationSuccess>,
+  input: __S(800, __c25, 0) as any as S.Schema<EvaluateAppOfrepRequest>,
+  output: __S(832, __c26, 0) as any as S.Schema<EvaluateAppOfrepResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AppsOfrepEvaluate",
+  span: "EvaluateAppOfrep",
 }));
 
-export type AppsOfrepEvaluateAllError = CloudflareOpError;
+export type EvaluateAppOfrepAllError = CloudflareOpError;
 /** Evaluate all flags (OFREP) Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body. */
-export const appsOfrepEvaluateAll: API.OperationMethod<
-  AppsOfrepEvaluateAllRequest,
-  FlagshipOfrepBulkEvaluationResponse,
-  AppsOfrepEvaluateAllError,
+export const evaluateAppOfrepAll: API.OperationMethod<
+  EvaluateAppOfrepAllRequest,
+  EvaluateAppOfrepAllResponse,
+  EvaluateAppOfrepAllError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<AppsOfrepEvaluateAllRequest>,
-  output: __S(132, __c4, 4) as any as S.Schema<FlagshipOfrepBulkEvaluationResponse>,
+  input: __S(864, __c27, 0) as any as S.Schema<EvaluateAppOfrepAllRequest>,
+  output: __S(868, __c27, 4) as any as S.Schema<EvaluateAppOfrepAllResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AppsOfrepEvaluateAll",
+  span: "EvaluateAppOfrepAll",
 }));
 
-export type GetAppsDefinitionError = CloudflareOpError;
+export type GetAppError = FlagshipAppNotFound | CloudflareOpError;
+/** Get app Returns an app's name and audit fields. Flag definitions are not included. */
+export const getApp: API.OperationMethod<
+  GetAppRequest,
+  GetAppResponse,
+  GetAppError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c1, 0) as any as S.Schema<GetAppRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<GetAppResponse>,
+  errors: [FlagshipAppNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetApp",
+}));
+
+export type GetAppDefinitionError = CloudflareOpError;
 /** Get flag definitions Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. */
-export const getAppsDefinition: API.OperationMethod<
-  GetAppsDefinitionRequest,
-  FlagshipFlagDefinitions,
-  GetAppsDefinitionError,
+export const getAppDefinition: API.OperationMethod<
+  GetAppDefinitionRequest,
+  GetAppDefinitionResponse,
+  GetAppDefinitionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetAppsDefinitionRequest>,
-  output: __S(165, __c5, 5) as any as S.Schema<FlagshipFlagDefinitions>,
+  input: __S(64, __c2, 0) as any as S.Schema<GetAppDefinitionRequest>,
+  output: __S(69, __c2, 5) as any as S.Schema<GetAppDefinitionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetAppsDefinition",
+  span: "GetAppDefinition",
 }));
 
-export type PatchAppsFlagError = CloudflareOpError;
-/** Partially update flag Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes. */
-export const patchAppsFlag: API.OperationMethod<
-  PatchAppsFlagRequest,
-  PatchAppsFlagResponse,
-  PatchAppsFlagError,
+export type GetAppEvaluateError = CloudflareOpError;
+/** Evaluate flag from query context Evaluates a flag against the provided context. Pass context attributes as query parameters; values are coerced to numbers or booleans where unambiguous. For low-latency in-Worker evaluation, prefer the Flagship binding over this endpoint. */
+export const getAppEvaluate: API.OperationMethod<
+  GetAppEvaluateRequest,
+  GetAppEvaluateResponse,
+  GetAppEvaluateError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<PatchAppsFlagRequest>,
-  output: __S(227, __c7, 3) as any as S.Schema<PatchAppsFlagResponse>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetAppEvaluateRequest>,
+  output: __S(736, __c23, 0) as any as S.Schema<GetAppEvaluateResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchAppsFlag",
+  span: "GetAppEvaluate",
+}));
+
+export type GetAppFlagError = FlagshipFlagNotFound | FlagshipAppNotFound | CloudflareOpError;
+/** Get flag Returns the full flag definition including rules, variations, metadata, and audit fields. */
+export const getAppFlag: API.OperationMethod<
+  GetAppFlagRequest,
+  GetAppFlagResponse,
+  GetAppFlagError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c4, 0) as any as S.Schema<GetAppFlagRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<GetAppFlagResponse>,
+  errors: [FlagshipFlagNotFound, FlagshipAppNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAppFlag",
+}));
+
+export type ListAppFlagChangelogError = CloudflareOpError;
+/** List flag changelog entries Returns the audit history for a flag, newest first. Each entry includes the event type and full flag state after the change; `update` entries include a field-level diff. Capped at 200 entries per flag. */
+export const listAppFlagChangelog: API.PaginatedOperationMethod<
+  ListAppFlagChangelogRequest,
+  ListAppFlagChangelogResponse,
+  ListAppFlagChangelogError,
+  CloudflareOpContext,
+  ChangelogEntry
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(160, __c5, 0) as any as S.Schema<ListAppFlagChangelogRequest>,
+    output: __S(167, __c5, 7) as any as S.Schema<ListAppFlagChangelogResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAppFlagChangelog",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursors.after",
+      items: "result",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAppFlagsError = FlagshipAppNotFound | CloudflareOpError;
+/** List flags Lists an app's flags ordered by key. Pass `cursor` from `result_info` to page forward; a null cursor indicates the last page. */
+export const listAppFlags: API.PaginatedOperationMethod<
+  ListAppFlagsRequest,
+  ListAppFlagsResponse,
+  ListAppFlagsError,
+  CloudflareOpContext,
+  FlagshipFlag
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(224, __c7, 0) as any as S.Schema<ListAppFlagsRequest>,
+    output: __S(226, __c7, 2) as any as S.Schema<ListAppFlagsResponse>,
+    errors: [FlagshipAppNotFound],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAppFlags",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "resultInfo.cursors.after",
+      items: "result",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAppsError = CloudflareOpError;
+/** List apps Lists all Flagship apps in the account. Returns identity and audit fields only; flag definitions are not included. */
+export const listApps: API.PaginatedOperationMethod<
+  ListAppsRequest,
+  ListAppsResponse,
+  ListAppsError,
+  CloudflareOpContext,
+  FlagshipApp
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(256, __c8, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(259, __c8, 3) as any as S.Schema<ListAppsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListApps",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type PatchAppFlagError = CloudflareOpError;
+/** Partially update flag Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes. */
+export const patchAppFlag: API.OperationMethod<
+  PatchAppFlagRequest,
+  PatchAppFlagResponse,
+  PatchAppFlagError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c9, 0) as any as S.Schema<PatchAppFlagRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<PatchAppFlagResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchAppFlag",
+}));
+
+export type UpdateAppError = FlagshipAppNotFound | CloudflareOpError;
+/** Update app Updates an app. Only `name` is mutable. */
+export const updateApp: API.OperationMethod<
+  UpdateAppRequest,
+  UpdateAppResponse,
+  UpdateAppError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c10, 0) as any as S.Schema<UpdateAppRequest>,
+  output: __S(416, __c13, 0) as any as S.Schema<UpdateAppResponse>,
+  errors: [FlagshipAppNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateApp",
+}));
+
+export type UpdateAppFlagError = FlagshipFlagNotFound | FlagshipAppNotFound | CloudflareOpError;
+/** Update flag Replaces the entire flag definition. Omitted fields are cleared, not preserved -- read before writing. The path key identifies the flag and cannot be renamed by changing the body `key`. A changelog entry is appended when the flag content actually changes; identical updates are no-ops. */
+export const updateAppFlag: API.OperationMethod<
+  UpdateAppFlagRequest,
+  UpdateAppFlagResponse,
+  UpdateAppFlagError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c11, 0) as any as S.Schema<UpdateAppFlagRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<UpdateAppFlagResponse>,
+  errors: [FlagshipFlagNotFound, FlagshipAppNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAppFlag",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -426,126 +1066,42 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          appId: S.String.pipe(T.Label("app_id")),
-          context: S.optional(__S(35, __c1, 3)),
-          flagKey: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/flagship/apps/{app_id}/evaluate",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AppsFlagsEvaluateRequest" });
+          message: S.String,
+        }),
+      ).annotate({ identifier: "ApiMessage" });
     case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          flagKey: S.String,
-          metadata: S.optional(S.NullOr(__S(37, __c1, 5))),
-          reason: S.String,
-          value: S.optional(S.NullOr(__S(34, __c1, 2))),
-          variant: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "FlagshipEvaluationResult" });
+          errors: __S(1, __c0, 1),
+          messages: __S(1, __c0, 1),
+          result: S.NullOr(S.Unknown),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "Error400Body" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(
-        S.String,
-        /*@__PURE__*/ S.suspend(() => __S(34, __c1, 2)),
-      );
-    case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(34, __c1, 2)));
-    case 2:
-      return S.Union([S.String, S.Number, S.Boolean, __S(32, __c1, 0), __S(33, __c1, 1)]);
-    case 3:
-      return S.Record(S.String, __S(34, __c1, 2));
-    case 4:
-      return S.Union([S.Boolean, S.String, S.Number]);
-    case 5:
-      return S.Record(S.String, __S(36, __c1, 4));
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAppRequest" });
   }
 }
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          appId: S.String.pipe(T.Label("app_id")),
-          flagKey: S.String.pipe(T.Label("flag_key")),
-          context: S.optional(__S(35, __c1, 3)),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags/{flag_key}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AppsOfrepEvaluateRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          metadata: S.optional(S.NullOr(__S(37, __c1, 5))),
-          reason: S.String,
-          value: S.optional(S.NullOr(__S(34, __c1, 2))),
-          variant: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "FlagshipOfrepEvaluationSuccess" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          appId: S.String.pipe(T.Label("app_id")),
-          ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
-          context: S.optional(__S(35, __c1, 3)),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AppsOfrepEvaluateAllRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          errorCode: S.String,
-          errorDetails: S.optional(S.NullOr(S.String)),
-          key: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "FlagshipOfrepEvaluationFailure" });
-    case 2:
-      return S.Union([__S(96, __c3, 0), __S(129, __c4, 1)]);
-    case 3:
-      return S.Array(__S(130, __c4, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          flags: __S(131, __c4, 3),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "FlagshipOfrepBulkEvaluationResponse" });
-  }
-}
-function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -562,36 +1118,136 @@ function __c5(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAppsDefinitionRequest" });
+      ).annotate({ identifier: "GetAppDefinitionRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          conditions: __S(208, __c6, 16),
-          rollout: S.optional(S.NullOr(__S(209, __c6, 17))),
+          conditions: __S(496, __c15, 16),
+          rollout: S.optional(S.NullOr(__S(497, __c15, 17))),
           serveVariation: S.String.pipe(T.Body("serve_variation")),
         }),
-      ).annotate({ identifier: "FlagshipEvaluationRule" });
+      ).annotate({ identifier: "EvaluationRule" });
     case 2:
-      return S.Array(__S(161, __c5, 1));
+      return S.Array(__S(65, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           defaultVariation: S.String.pipe(T.Body("default_variation")),
           enabled: S.Boolean,
           key: S.String,
-          metadata: S.optional(S.NullOr(__S(37, __c1, 5))),
-          rules: __S(162, __c5, 2),
-          variations: __S(35, __c1, 3),
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          rules: __S(66, __c2, 2),
+          variations: __S(768, __c24, 0),
         }),
-      ).annotate({ identifier: "FlagshipFlagDefinitionsFlagsValue" });
+      ).annotate({ identifier: "GetAppDefinitionResponseFlag" });
     case 4:
-      return S.Record(S.String, __S(163, __c5, 3));
+      return S.Record(S.String, __S(67, __c2, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          flags: __S(164, __c5, 4),
+          flags: __S(68, __c2, 4),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "FlagshipFlagDefinitions" });
+      ).annotate({ identifier: "GetAppDefinitionResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          flagKey: S.String.pipe(T.Query()),
+          targetingKey: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/evaluate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAppEvaluateRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          flagKey: S.String.pipe(T.Label("flag_key")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAppFlagRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          flagKey: S.String.pipe(T.Label("flag_key")),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}/changelog",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppFlagChangelogRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          after: __S(192, __c6, 0),
+          event: S.String,
+          flagKey: S.String.pipe(T.Body("flag_key")),
+        }),
+      ).annotate({ identifier: "ChangelogEntryCreate" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.NullOr(__S(612, __c19, 4))),
+          to: S.optional(S.NullOr(__S(612, __c19, 4))),
+        }),
+      ).annotate({ identifier: "ChangelogEntryUpdateDiffValue" });
+    case 3:
+      return S.Record(S.String, __S(162, __c5, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          after: __S(192, __c6, 0),
+          diff: __S(163, __c5, 3),
+          event: S.String,
+          flagKey: S.String.pipe(T.Body("flag_key")),
+        }),
+      ).annotate({ identifier: "ChangelogEntryUpdate" });
+    case 5:
+      return S.Union([__S(161, __c5, 1), __S(161, __c5, 1), __S(164, __c5, 4)]);
+    case 6:
+      return S.Array(__S(165, __c5, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(166, __c5, 6).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppFlagChangelogResponse" });
   }
 }
 function __c6(j: number): any {
@@ -599,78 +1255,82 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attribute: S.String,
-          operator: S.String,
-          value: __S(34, __c1, 2),
+          defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          rules: __S(513, __c16, 1),
+          type: S.String,
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
+          variations: __S(544, __c17, 0),
         }),
-      ).annotate({ identifier: "FlagshipBaseCondition" });
+      ).annotate({ identifier: "FlagshipFlag" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/flags",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppFlagsRequest" });
     case 1:
       return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clauses: __S(193, __c6, 1),
-          logicalOperator: S.String.pipe(T.Body("logical_operator")),
-        }),
-      ).annotate({ identifier: "FlagshipLogicalCondition4" });
-    case 3:
-      return S.Union([__S(192, __c6, 0), __S(194, __c6, 2)]);
-    case 4:
-      return S.Array(__S(195, __c6, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          clauses: __S(196, __c6, 4),
-          logicalOperator: S.String.pipe(T.Body("logical_operator")),
-        }),
-      ).annotate({ identifier: "FlagshipLogicalCondition3" });
-    case 6:
-      return S.Union([__S(192, __c6, 0), __S(197, __c6, 5)]);
-    case 7:
-      return S.Array(__S(198, __c6, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          clauses: __S(199, __c6, 7),
-          logicalOperator: S.String.pipe(T.Body("logical_operator")),
-        }),
-      ).annotate({ identifier: "FlagshipLogicalCondition2" });
-    case 9:
-      return S.Union([__S(192, __c6, 0), __S(200, __c6, 8)]);
-    case 10:
-      return S.Array(__S(201, __c6, 9));
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          clauses: __S(202, __c6, 10),
-          logicalOperator: S.String.pipe(T.Body("logical_operator")),
-        }),
-      ).annotate({ identifier: "FlagshipLogicalCondition1" });
-    case 12:
-      return S.Union([__S(192, __c6, 0), __S(203, __c6, 11)]);
-    case 13:
-      return S.Array(__S(204, __c6, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          clauses: __S(205, __c6, 13),
-          logicalOperator: S.String.pipe(T.Body("logical_operator")),
-        }),
-      ).annotate({ identifier: "FlagshipLogicalCondition" });
-    case 15:
-      return S.Union([__S(192, __c6, 0), __S(206, __c6, 14)]);
-    case 16:
-      return S.Array(__S(207, __c6, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          attribute: S.optional(S.NullOr(S.String)),
-          percentage: S.Number,
-        }),
-      ).annotate({ identifier: "FlagshipEvaluationRuleRollout" });
+          result: __S(225, __c7, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppFlagsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/flagship/apps", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
+          name: S.String,
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+          updatedBy: S.String.pipe(T.Body("updated_by")),
+        }),
+      ).annotate({ identifier: "FlagshipApp" });
+    case 2:
+      return S.Array(__S(257, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(258, __c8, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppsResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -681,7 +1341,7 @@ function __c7(j: number): any {
           defaultVariation: S.optional(S.String.pipe(T.Body("default_variation"))),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
-          metadata: S.optional(S.NullOr(__S(37, __c1, 5))),
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
         })
           .pipe(
             T.Http({
@@ -691,33 +1351,423 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAppsFlagRequest" });
+      ).annotate({ identifier: "PatchAppFlagRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          conditions: __S(208, __c6, 16),
-          priority: S.Number,
-          rollout: S.optional(S.NullOr(__S(209, __c6, 17))),
-          serveVariation: S.String.pipe(T.Body("serve_variation")),
-        }),
-      ).annotate({ identifier: "FlagshipRule" });
-    case 2:
-      return S.Array(__S(225, __c7, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           defaultVariation: S.String.pipe(T.Body("default_variation")),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.Boolean,
           key: S.String,
-          metadata: S.optional(S.NullOr(__S(37, __c1, 5))),
-          rules: __S(226, __c7, 2),
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          rules: __S(513, __c16, 1),
           type: S.String,
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
-          variations: __S(35, __c1, 3),
+          variations: __S(768, __c24, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAppsFlagResponse" });
+      ).annotate({ identifier: "PatchAppFlagResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          name: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAppRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          flagKey: S.String.pipe(T.Label("flag_key")),
+          defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          rules: __S(513, __c16, 1),
+          type: S.optional(S.String),
+          variations: __S(544, __c17, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAppFlagRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          name: S.String,
+        })
+          .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/flagship/apps", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAppRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          id: S.String,
+          name: S.String,
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+          updatedBy: S.String.pipe(T.Body("updated_by")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAppResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          rules: __S(513, __c16, 1),
+          type: S.optional(S.String),
+          variations: __S(544, __c17, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/flags",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAppFlagRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          attribute: S.String,
+          operator: S.String,
+          value: __S(612, __c19, 4),
+        }),
+      ).annotate({ identifier: "BaseCondition" });
+    case 1:
+      return S.Array(__S(480, __c15, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(481, __c15, 1),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({ identifier: "LogicalCondition4" });
+    case 3:
+      return S.Union([__S(480, __c15, 0), __S(482, __c15, 2)]);
+    case 4:
+      return S.Array(__S(483, __c15, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(484, __c15, 4),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({ identifier: "LogicalCondition3" });
+    case 6:
+      return S.Union([__S(480, __c15, 0), __S(485, __c15, 5)]);
+    case 7:
+      return S.Array(__S(486, __c15, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(487, __c15, 7),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({ identifier: "LogicalCondition2" });
+    case 9:
+      return S.Union([__S(480, __c15, 0), __S(488, __c15, 8)]);
+    case 10:
+      return S.Array(__S(489, __c15, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(490, __c15, 10),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({ identifier: "LogicalCondition1" });
+    case 12:
+      return S.Union([__S(480, __c15, 0), __S(491, __c15, 11)]);
+    case 13:
+      return S.Array(__S(492, __c15, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          clauses: __S(493, __c15, 13),
+          logicalOperator: S.String.pipe(T.Body("logical_operator")),
+        }),
+      ).annotate({ identifier: "LogicalCondition" });
+    case 15:
+      return S.Union([__S(480, __c15, 0), __S(494, __c15, 14)]);
+    case 16:
+      return S.Array(__S(495, __c15, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          attribute: S.optional(S.NullOr(S.String)),
+          percentage: S.Number,
+        }),
+      ).annotate({ identifier: "FlagshipRuleRollout" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(496, __c15, 16),
+          priority: S.Number,
+          rollout: S.optional(S.NullOr(__S(497, __c15, 17))),
+          serveVariation: S.String.pipe(T.Body("serve_variation")),
+        }),
+      ).annotate({ identifier: "FlagshipRule" });
+    case 1:
+      return S.Array(__S(512, __c16, 0));
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          defaultVariation: S.String.pipe(T.Body("default_variation")),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.Boolean,
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          rules: __S(513, __c16, 1),
+          type: S.String,
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+          updatedBy: S.optional(S.NullOr(S.String).pipe(T.Body("updated_by"))),
+          variations: __S(544, __c17, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAppFlagResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.Boolean, S.String, S.Number]);
+    case 1:
+      return S.Record(S.String, __S(608, __c19, 0));
+    case 2:
+      return S.Record(
+        S.String,
+        /*@__PURE__*/ S.suspend(() => __S(612, __c19, 4)),
+      );
+    case 3:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(612, __c19, 4)));
+    case 4:
+      return S.Union([S.String, S.Number, S.Boolean, __S(610, __c19, 2), __S(611, __c19, 3)]);
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAppResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          flagKey: S.String.pipe(T.Label("flag_key")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAppFlagRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAppFlagResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          context: S.optional(__S(768, __c24, 0)),
+          flagKey: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/evaluate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EvaluateAppFlagRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          flagKey: S.String,
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          reason: S.String,
+          value: S.optional(S.NullOr(__S(612, __c19, 4))),
+          variant: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAppEvaluateResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, __S(612, __c19, 4));
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          flagKey: S.String.pipe(T.Label("flag_key")),
+          context: S.optional(__S(768, __c24, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags/{flag_key}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EvaluateAppOfrepRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          metadata: S.optional(S.NullOr(__S(609, __c19, 1))),
+          reason: S.String,
+          value: S.optional(S.NullOr(__S(612, __c19, 4))),
+          variant: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EvaluateAppOfrepResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          appId: S.String.pipe(T.Label("app_id")),
+          ifNoneMatch: S.optional(S.String.pipe(T.Header("If-None-Match"))),
+          context: S.optional(__S(768, __c24, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EvaluateAppOfrepAllRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          errorCode: S.String,
+          errorDetails: S.optional(S.NullOr(S.String)),
+          key: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "FlagshipOfrepEvaluationFailure" });
+    case 2:
+      return S.Union([__S(832, __c26, 0), __S(865, __c27, 1)]);
+    case 3:
+      return S.Array(__S(866, __c27, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          flags: __S(867, __c27, 3),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EvaluateAppOfrepAllResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

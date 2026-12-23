@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsList with distilled cloudflare/r2 listBuckets",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#ListBuckets/input/target",
-      "value": "com.cloudflare.r2#ListBucketsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#ListBuckets/output/target",
-      "value": "com.cloudflare.r2#ListBucketsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#ListBuckets/traits/smithy.api#paginated",
       "value": {

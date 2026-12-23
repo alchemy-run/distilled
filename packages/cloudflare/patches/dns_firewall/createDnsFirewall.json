@@ -2,16 +2,6 @@
   "description": "Align dns_firewall#Create with distilled cloudflare/dns-firewall createDnsFirewall",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns_firewall#CreateDnsFirewall/input/target",
-      "value": "com.cloudflare.dns_firewall#CreateDnsFirewallRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns_firewall#CreateDnsFirewall/output/target",
-      "value": "com.cloudflare.dns_firewall#CreateDnsFirewallResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns_firewall#CreateDnsFirewall/errors",
       "value": [

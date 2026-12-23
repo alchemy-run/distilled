@@ -2,16 +2,6 @@
   "description": "Align workers#DomainsList with distilled cloudflare/workers listDomains",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#ListDomains/input/target",
-      "value": "com.cloudflare.workers#ListDomainsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#ListDomains/output/target",
-      "value": "com.cloudflare.workers#ListDomainsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#ListDomains/traits/smithy.api#paginated",
       "value": {

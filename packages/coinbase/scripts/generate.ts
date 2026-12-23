@@ -38,16 +38,12 @@ const coinbaseSpec: SdkSpec = {
   ],
 
   // Sensitive strings (webhook secrets, private keys, access tokens): the
-  // schema member carries T.SensitiveValue; the protocol delivers Redacted
-  // values and accepts string | Redacted on input (mirrors v0's
+  // schema member carries T.SensitiveValue; the protocol wraps decoded values
+  // in Redacted and unwraps the Redacted values a caller sends (mirrors v0's
   // SensitiveString/SensitiveOutputString fields).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the protocol
   // passes union content through verbatim (wire names ARE the TS names for
@@ -67,6 +63,7 @@ const coinbaseSpec: SdkSpec = {
     serviceErrors: "CoinbaseServiceErrors",
     protocol: "CoinbaseProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "CoinbasePublicProtocol", contextType: "CoinbasePublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-coinbase/specs/openapi.yaml)",

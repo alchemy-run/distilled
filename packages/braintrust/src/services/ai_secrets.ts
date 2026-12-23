@@ -72,7 +72,7 @@ export interface CreateAiSecretRequest {
   type?: string | null | undefined;
   metadata?: CreateAiSecretRequestMetadataMap | null | undefined;
   /** Secret value. If omitted in a PUT request, the existing secret value will be left intact, not replaced with null. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** For nearly all users, this parameter should be unnecessary. But in the rare case that your API key belongs to multiple organizations, you may specify the name of the organization the AI Secret belongs in. */
   org_name?: string | null | undefined;
 }
@@ -94,7 +94,7 @@ export interface AISecret {
   metadata?: AISecretMetadataMap | null | undefined;
   /** User id of the last update to the encrypted secret value */
   secret_updated_by_user_id?: string | null | undefined;
-  preview_secret?: string | Redacted.Redacted<string> | null | undefined;
+  preview_secret?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DeleteAiSecretRequest {
   /** Name of the AI secret */
@@ -143,7 +143,7 @@ export interface PutAiSecretRequest {
   type?: string | null | undefined;
   metadata?: PutAiSecretRequestMetadataMap | null | undefined;
   /** Secret value. If omitted in a PUT request, the existing secret value will be left intact, not replaced with null. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
   /** For nearly all users, this parameter should be unnecessary. But in the rare case that your API key belongs to multiple organizations, you may specify the name of the organization the AI Secret belongs in. */
   org_name?: string | null | undefined;
 }
@@ -155,7 +155,7 @@ export interface UpdateAiSecretRequest {
   name?: string | null | undefined;
   type?: string | null | undefined;
   metadata?: UpdateAiSecretRequestMetadataMap | null | undefined;
-  secret?: string | Redacted.Redacted<string> | null | undefined;
+  secret?: Redacted.Redacted<string> | null | undefined;
 }
 export type CreateAiSecretError = BadRequest | Forbidden | BraintrustOpError;
 /** Create AI secret Create a new AI secret. If there is an existing AI secret with the same name as the one specified in the request, will return the existing AI secret unmodified */

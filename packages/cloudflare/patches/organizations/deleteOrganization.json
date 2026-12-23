@@ -2,16 +2,6 @@
   "description": "Align organizations#Delete with distilled cloudflare/organizations deleteOrganization",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#DeleteOrganization/input/target",
-      "value": "com.cloudflare.organizations#DeleteOrganizationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#DeleteOrganization/output/target",
-      "value": "com.cloudflare.organizations#DeleteOrganizationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.organizations#DeleteOrganization/errors",
       "value": [

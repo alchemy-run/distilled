@@ -106,9 +106,9 @@ export interface WorkersObject {
   /** ID of the Durable Object. */
   id?: string | null | undefined;
 }
-export type ListNamespaceObjectsResponseBodyList = Array<WorkersObject>;
+export type ListNamespaceObjectsResponseResult = Array<WorkersObject>;
 export interface ListNamespaceObjectsResponse {
-  result: ListNamespaceObjectsResponseBodyList;
+  result: ListNamespaceObjectsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -139,57 +139,56 @@ export interface WorkersNamespace {
   /** The Worker Preview this namespace belongs to; absent for the script's own namespaces. `script` names the Preview's parent Worker. */
   preview?: NamespacesListResultItemPreview | null | undefined;
 }
-export type ListNamespacesResponseBodyList = Array<WorkersNamespace>;
+export type ListNamespacesResponseResult = Array<WorkersNamespace>;
 export interface ListNamespacesResponse {
-  result: ListNamespacesResponseBodyList;
+  result: ListNamespacesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type WorkersQueryParam = string | number;
+export type QueryParam = string | number;
 /** Values bound to the `?` placeholders in `sql`, in order. */
-export type WorkersQueryParamsList = Array<WorkersQueryParam>;
+export type WorkersQueryParams = Array<QueryParam>;
 export interface WorkersQuery {
   /** Values bound to the `?` placeholders in `sql`, in order. */
-  params?: WorkersQueryParamsList | undefined;
+  params?: WorkersQueryParams | undefined;
   sql: string;
 }
-export type NamespacesQueryRequestQueriesList = Array<WorkersQuery>;
-export type NamespacesQueryRequestJurisdiction = "fedramp" | "eu" | "none";
-export interface NamespacesQueryRequest {
+export type QueryNamespaceRequestQueries = Array<WorkersQuery>;
+export type QueryNamespaceRequestJurisdiction = "fedramp" | "eu" | "none";
+export interface QueryNamespaceRequest {
   /** Identifier. */
   accountId: string;
   /** ID of the namespace. */
   id: string;
   durableObjectId?: string | undefined;
-  queries?: NamespacesQueryRequestQueriesList | undefined;
+  queries?: QueryNamespaceRequestQueries | undefined;
   durableObjectName?: string | undefined;
-  jurisdiction?: NamespacesQueryRequestJurisdiction | (string & {}) | undefined;
+  jurisdiction?: QueryNamespaceRequestJurisdiction | (string & {}) | undefined;
 }
-export type NamespacesQueryResponseResultsItemColumnsList = Array<string>;
-export interface NamespacesQueryResponseResultsItemMeta {
+export type QueryNamespaceResponseResultColumns = Array<string>;
+export interface QueryNamespaceResponseResultMeta {
   rowsRead?: number | null | undefined;
   rowsWritten?: number | null | undefined;
 }
-export type WorkersQueryValueCase2List = Array<number>;
+export type QueryValueList = Array<number>;
 /** A SQLite value. Blobs are returned as arrays of byte values. */
-export type WorkersQueryValue = string | number | WorkersQueryValueCase2List;
-export type NamespacesQueryResponseResultsItemRowsItemList = Array<WorkersQueryValue>;
+export type QueryValue = string | number | QueryValueList;
+export type QueryNamespaceResponseResultRow = Array<QueryValue>;
 /** Each row lists its values in column order. */
-export type NamespacesQueryResponseResultsItemRowsList =
-  Array<NamespacesQueryResponseResultsItemRowsItemList>;
-export interface NamespacesQueryResponseResultsItem {
-  columns: NamespacesQueryResponseResultsItemColumnsList;
-  meta: NamespacesQueryResponseResultsItemMeta;
+export type QueryNamespaceResponseResultRows = Array<QueryNamespaceResponseResultRow>;
+export interface QueryNamespaceResponseResult {
+  columns: QueryNamespaceResponseResultColumns;
+  meta: QueryNamespaceResponseResultMeta;
   /** Each row lists its values in column order. */
-  rows: NamespacesQueryResponseResultsItemRowsList;
+  rows: QueryNamespaceResponseResultRows;
 }
 /** One entry per query, in request order. */
-export type NamespacesQueryResponseResultsList = Array<NamespacesQueryResponseResultsItem>;
-export interface NamespacesQueryResponse {
+export type QueryNamespaceResponseResults = Array<QueryNamespaceResponseResult>;
+export interface QueryNamespaceResponse {
   /** The error that stopped the queries. Omitted when every query succeeds. */
   error?: string | null | undefined;
   /** One entry per query, in request order. */
-  results: NamespacesQueryResponseResultsList;
+  results: QueryNamespaceResponseResults;
 }
 export type ListNamespaceObjectsError =
   | NamespaceNotFound
@@ -252,22 +251,22 @@ export const listNamespaces: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type NamespacesQueryError = CloudflareOpError;
+export type QueryNamespaceError = CloudflareOpError;
 /** Query a Durable Object Executes one or more SQL queries against a Durable Object. */
-export const namespacesQuery: API.OperationMethod<
-  NamespacesQueryRequest,
-  NamespacesQueryResponse,
-  NamespacesQueryError,
+export const queryNamespace: API.OperationMethod<
+  QueryNamespaceRequest,
+  QueryNamespaceResponse,
+  QueryNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c2, 4) as any as S.Schema<NamespacesQueryRequest>,
-  output: __S(45, __c2, 13) as any as S.Schema<NamespacesQueryResponse>,
+  input: __S(36, __c2, 4) as any as S.Schema<QueryNamespaceRequest>,
+  output: __S(45, __c2, 13) as any as S.Schema<QueryNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "NamespacesQuery",
+  span: "QueryNamespace",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -390,7 +389,7 @@ function __c2(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NamespacesQueryRequest" });
+      ).annotate({ identifier: "QueryNamespaceRequest" });
     case 5:
       return S.Array(S.String);
     case 6:
@@ -399,7 +398,7 @@ function __c2(j: number): any {
           rowsRead: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_read"))),
           rowsWritten: S.optional(S.NullOr(S.Number).pipe(T.Body("rows_written"))),
         }),
-      ).annotate({ identifier: "NamespacesQueryResponseResultsItemMeta" });
+      ).annotate({ identifier: "QueryNamespaceResponseResultMeta" });
     case 7:
       return S.Array(S.Number);
     case 8:
@@ -415,7 +414,7 @@ function __c2(j: number): any {
           meta: __S(38, __c2, 6),
           rows: __S(42, __c2, 10),
         }),
-      ).annotate({ identifier: "NamespacesQueryResponseResultsItem" });
+      ).annotate({ identifier: "QueryNamespaceResponseResult" });
     case 12:
       return S.Array(__S(43, __c2, 11));
     case 13:
@@ -424,7 +423,7 @@ function __c2(j: number): any {
           error: S.optional(S.NullOr(S.String)),
           results: __S(44, __c2, 12),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NamespacesQueryResponse" });
+      ).annotate({ identifier: "QueryNamespaceResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

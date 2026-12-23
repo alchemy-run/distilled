@@ -2,16 +2,6 @@
   "description": "Align ai_gateway#CustomProvidersList with distilled cloudflare/ai-gateway listCustomProviders",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#ListCustomProviders/input/target",
-      "value": "com.cloudflare.ai_gateway#ListCustomProvidersRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#ListCustomProviders/output/target",
-      "value": "com.cloudflare.ai_gateway#ListCustomProvidersResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_gateway#ListCustomProviders/traits/smithy.api#paginated",
       "value": {

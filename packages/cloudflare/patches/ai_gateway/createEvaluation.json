@@ -2,16 +2,6 @@
   "description": "Align ai_gateway#EvaluationsCreate with distilled cloudflare/ai-gateway createEvaluation",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#CreateEvaluation/input/target",
-      "value": "com.cloudflare.ai_gateway#CreateEvaluationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#CreateEvaluation/output/target",
-      "value": "com.cloudflare.ai_gateway#CreateEvaluationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_gateway#CreateEvaluation/errors",
       "value": [

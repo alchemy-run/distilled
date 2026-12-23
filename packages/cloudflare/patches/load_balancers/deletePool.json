@@ -2,16 +2,6 @@
   "description": "Align load_balancers#PoolsDelete with distilled cloudflare/load-balancers deletePool",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.load_balancers#DeletePool/input/target",
-      "value": "com.cloudflare.load_balancers#DeletePoolRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.load_balancers#DeletePool/output/target",
-      "value": "com.cloudflare.load_balancers#DeletePoolResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.load_balancers#DeletePool/errors",
       "value": [

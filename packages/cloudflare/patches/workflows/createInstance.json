@@ -2,16 +2,6 @@
   "description": "Align workflows#InstancesCreate with distilled cloudflare/workflows createInstance",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#CreateInstance/input/target",
-      "value": "com.cloudflare.workflows#CreateInstanceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#CreateInstance/output/target",
-      "value": "com.cloudflare.workflows#CreateInstanceResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#CreateInstance/errors",
       "value": [

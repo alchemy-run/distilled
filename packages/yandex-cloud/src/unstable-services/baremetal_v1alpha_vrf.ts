@@ -32,14 +32,15 @@ const TELEMETRY = {
 export type StaticRouteRedistributionType =
   | "REDISTRIBUTION_TYPE_UNSPECIFIED"
   | "DISABLED"
-  | "ENABLED";
+  | "ENABLED"
+  | (string & {});
 export interface StaticRoute {
   /** Destination network CIDR block. */
   destinationCidr?: string | undefined;
   /** Next hop host IP address. */
   nextHopIpAddress?: string | undefined;
   /** Redistribution type. */
-  redistributionType?: StaticRouteRedistributionType | (string & {}) | undefined;
+  redistributionType?: StaticRouteRedistributionType | undefined;
 }
 export type StaticRouteList = Array<StaticRoute>;
 export type StringMap = { [key: string]: string | undefined };
@@ -113,7 +114,7 @@ export interface GetVrfRequest {
   /** ID of the VRF to return. To get the VRF ID, use a [VrfService.List] request. */
   vrfId: string;
 }
-export type VrfStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "UPDATING";
+export type VrfStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "UPDATING" | (string & {});
 export interface GetVrfResponse {
   /** ID of the VRF. */
   id: string;
@@ -400,20 +401,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -426,9 +427,11 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          destinationCidr: S.optional(S.String),
-          nextHopIpAddress: S.optional(S.String),
-          redistributionType: S.optional(S.String),
+          destinationCidr: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nextHopIpAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          redistributionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("REDISTRIBUTION_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "StaticRoute" });
     case 1:
@@ -476,15 +479,15 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          status: S.String,
-          staticRoutes: __S(9, __c2, 1),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          staticRoutes: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
-          labels: __S(10, __c2, 2),
+          labels: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetVrfResponse" });
   }
@@ -511,8 +514,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(25, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -541,8 +544,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vrfs: __S(29, __c7, 1),
-          nextPageToken: S.String,
+          vrfs: __S(29, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVrfResponse" });
   }

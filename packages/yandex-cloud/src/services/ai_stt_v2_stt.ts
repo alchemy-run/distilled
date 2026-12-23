@@ -31,9 +31,10 @@ export type RecognitionSpecAudioEncoding =
   | "AUDIO_ENCODING_UNSPECIFIED"
   | "LINEAR16_PCM"
   | "OGG_OPUS"
-  | "MP3";
+  | "MP3"
+  | (string & {});
 export interface RecognitionSpec {
-  audioEncoding?: RecognitionSpecAudioEncoding | (string & {}) | undefined;
+  audioEncoding?: RecognitionSpecAudioEncoding | undefined;
   /** 8000, 16000, 48000 only for pcm */
   sampleRateHertz?: string | undefined;
   /** code in BCP-47 */
@@ -160,20 +161,20 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c0, 4),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c0, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c0, 5)),
           response: S.optional(S.Unknown),

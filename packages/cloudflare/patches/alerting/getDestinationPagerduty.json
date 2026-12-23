@@ -2,16 +2,6 @@
   "description": "Align alerting#DestinationsPagerdutyGet with distilled cloudflare/alerting getDestinationPagerduty",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#GetDestinationPagerduty/input/target",
-      "value": "com.cloudflare.alerting#GetDestinationPagerdutyRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#GetDestinationPagerduty/output/target",
-      "value": "com.cloudflare.alerting#GetDestinationPagerdutyResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#GetDestinationPagerduty/traits/smithy.api#paginated",
       "value": {

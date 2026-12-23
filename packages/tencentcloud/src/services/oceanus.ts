@@ -300,7 +300,7 @@ export interface CreateOceanusClusterRequest {
   ClusterName: string;
   RegionId: number;
   ZoneId: number;
-  LoginPassword: string | Redacted.Redacted<string>;
+  LoginPassword: Redacted.Redacted<string>;
   VpcDescriptions: VPCDescriptionList;
   DefaultCOSBucket: string;
   CU?: number | undefined;
@@ -1026,6 +1026,7 @@ export interface DescribeJobSavepointRequest {
   Offset: number;
   WorkSpaceId?: string | undefined;
   RecordTypes?: LongList | undefined;
+  JobInstanceSerialId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3660,6 +3661,7 @@ function __c29(j: number): any {
           Offset: S.Number,
           WorkSpaceId: S.optional(S.String),
           RecordTypes: S.optional(__S(320, __c10, 0)),
+          JobInstanceSerialId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "oceanus", version: "2019-04-22", action: "DescribeJobSavepoint" }),

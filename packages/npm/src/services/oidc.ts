@@ -71,7 +71,7 @@ export interface ExchangeOidcTokenRequest {
 export type ExchangeOidcTokenResponseTokenType = "oidc";
 export interface ExchangeOidcTokenResponse {
   token_type: ExchangeOidcTokenResponseTokenType;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   created: string;
   expires: string;
 }

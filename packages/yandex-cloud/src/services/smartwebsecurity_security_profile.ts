@@ -30,9 +30,18 @@ const TELEMETRY = {
 
 export type StringMap = { [key: string]: string | undefined };
 /** Action to perform if none of rules matched. */
-export type SecurityProfileDefaultAction = "DEFAULT_ACTION_UNSPECIFIED" | "ALLOW" | "DENY";
+export type SecurityProfileDefaultAction =
+  | "DEFAULT_ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY"
+  | (string & {});
 /** Type of action to perform if this rule matched. */
-export type SecurityRuleRuleConditionAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY" | "CAPTCHA";
+export type SecurityRuleRuleConditionAction =
+  | "ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY"
+  | "CAPTCHA"
+  | (string & {});
 export type StringList = Array<string>;
 /** ListsMatcher object. */
 export interface ConditionListsMatcher {
@@ -260,25 +269,25 @@ export interface Condition {
 /** RuleCondition object. */
 export interface SecurityRuleRuleCondition {
   /** Action to perform if this rule matched. */
-  action?: SecurityRuleRuleConditionAction | (string & {}) | undefined;
+  action?: SecurityRuleRuleConditionAction | undefined;
   /** The condition for matching the rule. */
   condition?: Condition | undefined;
 }
 /** Mode of protection. */
-export type SecurityRuleSmartProtectionMode = "MODE_UNSPECIFIED" | "FULL" | "API";
+export type SecurityRuleSmartProtectionMode = "MODE_UNSPECIFIED" | "FULL" | "API" | (string & {});
 /** SmartProtection object. */
 export interface SecurityRuleSmartProtection {
   /** Mode of protection. */
-  mode?: SecurityRuleSmartProtectionMode | (string & {}) | undefined;
+  mode?: SecurityRuleSmartProtectionMode | undefined;
   /** The condition for matching the rule. */
   condition?: Condition | undefined;
 }
 /** Mode of protection. */
-export type SecurityRuleWafMode = "MODE_UNSPECIFIED" | "FULL" | "API";
+export type SecurityRuleWafMode = "MODE_UNSPECIFIED" | "FULL" | "API" | (string & {});
 /** Waf object. */
 export interface SecurityRuleWaf {
   /** Mode of protection. */
-  mode?: SecurityRuleWafMode | (string & {}) | undefined;
+  mode?: SecurityRuleWafMode | undefined;
   /** The condition for matching the rule. */
   condition?: Condition | undefined;
   /** ID of WAF profile to use in this rule. */
@@ -305,12 +314,16 @@ export interface SecurityRule {
 }
 export type SecurityRuleList = Array<SecurityRule>;
 /** Action to perform if maximum size of body exceeded. */
-export type SecurityProfileAnalyzeRequestBodyAction = "ACTION_UNSPECIFIED" | "IGNORE" | "DENY";
+export type SecurityProfileAnalyzeRequestBodyAction =
+  | "ACTION_UNSPECIFIED"
+  | "IGNORE"
+  | "DENY"
+  | (string & {});
 export interface SecurityProfileAnalyzeRequestBody {
   /** Maximum size of body to pass to analyzer. In kilobytes. */
   sizeLimit?: string | undefined;
   /** Action to perform if maximum size of body exceeded. */
-  sizeLimitAction?: SecurityProfileAnalyzeRequestBodyAction | (string & {}) | undefined;
+  sizeLimitAction?: SecurityProfileAnalyzeRequestBodyAction | undefined;
 }
 /** SWS module that processed the request. */
 export type SecurityProfileLogOptionsModule =
@@ -318,24 +331,25 @@ export type SecurityProfileLogOptionsModule =
   | "RULE_CONDITION"
   | "SMART_PROTECTION"
   | "WAF"
-  | "ARL";
-export type SecurityProfileLogOptionsModuleList = Array<
-  SecurityProfileLogOptionsModule | (string & {})
->;
+  | "ARL"
+  | (string & {});
+export type SecurityProfileLogOptionsModuleList = Array<SecurityProfileLogOptionsModule>;
 /** Verdict assigned to the request by SWS. */
-export type SecurityProfileLogOptionsAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY" | "CAPTCHA";
-export type SecurityProfileLogOptionsActionList = Array<
-  SecurityProfileLogOptionsAction | (string & {})
->;
+export type SecurityProfileLogOptionsAction =
+  | "ACTION_UNSPECIFIED"
+  | "ALLOW"
+  | "DENY"
+  | "CAPTCHA"
+  | (string & {});
+export type SecurityProfileLogOptionsActionList = Array<SecurityProfileLogOptionsAction>;
 /** Log destination. */
 export type SecurityProfileLogOptionsOutput =
   | "OUTPUT_UNSPECIFIED"
   | "CLOUD_LOGGING"
   | "AUDIT_TRAILS"
-  | "MONIUM";
-export type SecurityProfileLogOptionsOutputList = Array<
-  SecurityProfileLogOptionsOutput | (string & {})
->;
+  | "MONIUM"
+  | (string & {});
+export type SecurityProfileLogOptionsOutputList = Array<SecurityProfileLogOptionsOutput>;
 export interface SecurityProfileLogOptions {
   /** ID of the Cloud Logging log group to write SWS logs to. */
   logGroupId?: string | undefined;
@@ -360,7 +374,7 @@ export interface CreateSecurityProfileRequest {
   /** Optional description of the security profile. */
   description?: string | undefined;
   /** Action to perform if none of rules matched. */
-  defaultAction?: SecurityProfileDefaultAction | (string & {}) | undefined;
+  defaultAction?: SecurityProfileDefaultAction | undefined;
   /** List of security rules. */
   securityRules?: SecurityRuleList | undefined;
   /** Captcha ID to use with this security profile. Set empty to use default. */
@@ -528,7 +542,7 @@ export interface UpdateSecurityProfileRequest {
   /** Optional description of the security profile. */
   description?: string | undefined;
   /** Action to perform if none of rules matched. */
-  defaultAction?: SecurityProfileDefaultAction | (string & {}) | undefined;
+  defaultAction?: SecurityProfileDefaultAction | undefined;
   /** List of security rules. */
   securityRules?: SecurityRuleList | undefined;
   /** Captcha ID to use with this security profile. Set empty to use default. */
@@ -690,20 +704,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -720,7 +734,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          listIds: S.optional(__S(65, __c2, 1)),
+          listIds: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionListsMatcher" });
     case 3:
@@ -750,21 +764,21 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          authorities: S.optional(__S(69, __c2, 5)),
+          authorities: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           authorityMatcher: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionAuthorityMatcher" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          httpMethods: S.optional(__S(69, __c2, 5)),
+          httpMethods: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           httpMethodMatcher: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionHttpMethodMatcher" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionQueryMatcher" });
@@ -774,13 +788,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(__S(68, __c2, 4)),
-          queries: S.optional(__S(73, __c2, 9)),
+          queries: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionRequestUriMatcher" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "ConditionHeaderMatcher" });
@@ -789,19 +803,19 @@ function __c2(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          ipRanges: S.optional(__S(65, __c2, 1)),
+          ipRanges: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionIpRangesMatcher" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(65, __c2, 1)),
+          locations: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionGeoIpMatcher" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          asnRanges: S.optional(__S(65, __c2, 1)),
+          asnRanges: S.optional(__S(65, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionAsnRangesMatcher" });
     case 16:
@@ -842,7 +856,7 @@ function __c2(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ConditionIntLEMatcher" });
     case 21:
@@ -859,13 +873,13 @@ function __c2(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(86, __c2, 22)),
+          value: S.optional(__S(86, __c2, 22)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionBotScoreMatcher" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(S.Boolean),
+          match: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConditionBoolMatcher" });
     case 25:
@@ -877,8 +891,8 @@ function __c2(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          ja3Ranges: S.optional(__S(69, __c2, 5)),
-          ja4Ranges: S.optional(__S(69, __c2, 5)),
+          ja3Ranges: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
+          ja4Ranges: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           ja3Matcher: S.optional(__S(68, __c2, 4)),
           ja4Matcher: S.optional(__S(68, __c2, 4)),
         }),
@@ -889,10 +903,10 @@ function __c2(j: number): any {
           authority: S.optional(__S(70, __c2, 6)),
           httpMethod: S.optional(__S(71, __c2, 7)),
           requestUri: S.optional(__S(74, __c2, 10)),
-          headers: S.optional(__S(76, __c2, 12)),
+          headers: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
           sourceIp: S.optional(__S(80, __c2, 16)),
           body: S.optional(__S(81, __c2, 17)),
-          cookies: S.optional(__S(76, __c2, 12)),
+          cookies: S.optional(__S(76, __c2, 12)).pipe(S.withDecodingDefaultKey([])),
           botCategory: S.optional(__S(82, __c2, 18)),
           botName: S.optional(__S(83, __c2, 19)),
           botScore: S.optional(__S(87, __c2, 23)),
@@ -903,23 +917,23 @@ function __c2(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
+          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
           condition: S.optional(__S(91, __c2, 27)),
         }),
       ).annotate({ identifier: "SecurityRuleRuleCondition" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
           condition: S.optional(__S(91, __c2, 27)),
         }),
       ).annotate({ identifier: "SecurityRuleSmartProtection" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNSPECIFIED")),
           condition: S.optional(__S(91, __c2, 27)),
-          wafProfileId: S.optional(S.String),
+          wafProfileId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SecurityRuleWaf" });
     case 31:
@@ -928,11 +942,11 @@ function __c2(j: number): any {
           ruleCondition: S.optional(__S(92, __c2, 28)),
           smartProtection: S.optional(__S(93, __c2, 29)),
           waf: S.optional(__S(94, __c2, 30)),
-          name: S.optional(S.String),
-          priority: S.optional(S.String),
-          dryRun: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          customPageId: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          dryRun: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          customPageId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SecurityRule" });
   }
@@ -944,8 +958,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          sizeLimit: S.optional(S.String),
-          sizeLimitAction: S.optional(S.String),
+          sizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          sizeLimitAction: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("ACTION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "SecurityProfileAnalyzeRequestBody" });
     case 2:
@@ -953,12 +969,12 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logGroupId: S.optional(S.String),
-          enable: S.optional(S.Boolean),
-          enabledModules: S.optional(__S(98, __c3, 2)),
-          enabledActions: S.optional(__S(98, __c3, 2)),
-          discardAllowPercentage: S.optional(S.String),
-          outputs: S.optional(__S(98, __c3, 2)),
+          logGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          enable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          enabledModules: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          enabledActions: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          discardAllowPercentage: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          outputs: S.optional(__S(98, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SecurityProfileLogOptions" });
   }
@@ -1002,23 +1018,23 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          labels: __S(64, __c2, 0),
-          name: S.String,
-          description: S.String,
-          defaultAction: S.String,
-          securityRules: __S(96, __c3, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          defaultAction: S.String.pipe(S.withDecodingDefaultKey("DEFAULT_ACTION_UNSPECIFIED")),
+          securityRules: __S(96, __c3, 0).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          cloudId: S.String,
-          captchaId: S.String,
-          advancedRateLimiterProfileId: S.String,
-          disallowDataProcessing: S.Boolean,
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          captchaId: S.String.pipe(S.withDecodingDefaultKey("")),
+          advancedRateLimiterProfileId: S.String.pipe(S.withDecodingDefaultKey("")),
+          disallowDataProcessing: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           analyzeRequestBody: S.optional(__S(97, __c3, 1)),
           logOptions: S.optional(__S(99, __c3, 3)),
-          logGroupId: S.String,
-          customPageId: S.String,
+          logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          customPageId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetSecurityProfileResponse" });
   }
@@ -1043,7 +1059,7 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          securityProfiles: __S(225, __c7, 1),
+          securityProfiles: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListSecurityProfilesResponse" });
   }

@@ -403,7 +403,7 @@ export interface AddWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: AddWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -888,7 +888,7 @@ export interface DeleteWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: DeleteWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -1944,7 +1944,7 @@ export interface GetWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: GetWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -2402,7 +2402,7 @@ export interface ListWebhooksResponseBodyItem {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: ListWebhooksResponseBodyItemEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */
@@ -3718,7 +3718,7 @@ export interface UpdateWebhookResponse {
   /** a description of the webhook */
   description?: string | null | undefined;
   /** the key used to requests for this webhook */
-  auth_key?: string | Redacted.Redacted<string> | null | undefined;
+  auth_key?: Redacted.Redacted<string> | null | undefined;
   /** The message events that will be posted to the hook */
   events?: UpdateWebhookResponseEventsList | null | undefined;
   /** the date and time that the webhook was created as a UTC string in YYYY-MM-DD HH:MM:SS format */

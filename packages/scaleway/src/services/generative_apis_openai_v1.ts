@@ -328,7 +328,7 @@ export type ChatCompletionTokenLogprobBytesList = Array<number>;
 export type ChatCompletionTokenLogprobTopLogprobsItemBytesList = Array<number>;
 export interface ChatCompletionTokenLogprobTopLogprobsItem {
   /** A token among the most next likely ones. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Log probability of generating this token, if it is among the top 20 most likely tokens. Otherwise, the value `-9999.0` will be used to mean that the token is very unlikely. */
   logprob?: number | undefined;
   /** List of integers representing the UTF-8 bytes (in decimal format) representation of a token. Since some characters may be represented by multiple tokens, this representation can be combined to represent the corresponding character in UTF-8. */
@@ -339,7 +339,7 @@ export type ChatCompletionTokenLogprobTopLogprobsList =
   Array<ChatCompletionTokenLogprobTopLogprobsItem>;
 export interface ChatCompletionTokenLogprob {
   /** Token generated. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Log probability of generating this token, if it is among the top 20 most likely tokens. Otherwise, the value `-9999.0` is used to mean that the token is very unlikely. */
   logprob?: number | undefined;
   /** List of integers representing the UTF-8 bytes (in decimal format) representation of a token. Since some characters may be represented by multiple tokens, this representation can be combined to represent the corresponding character in UTF-8. */

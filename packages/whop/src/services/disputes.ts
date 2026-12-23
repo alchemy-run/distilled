@@ -318,7 +318,7 @@ export interface PaymentInstrumentCrypto {
   /** Address of the wallet that sent the payment. A payment from an exchange can come from a shared wallet that is not the buyer's own. Null when the payment provider has not reported it. */
   sender_address: string | null;
   /** Symbol of the token that the buyer paid with, for example `USDC`. Null when the payment provider has not reported it. */
-  token: string | Redacted.Redacted<string> | null;
+  token: Redacted.Redacted<string> | null;
   /** Amount of `token` that the payment asked the buyer to send, as a decimal string in whole token units, for example `25.5`. Null when the payment provider has not reported it. */
   token_amount: string | null;
   /** The hash of the on-chain transaction that the buyer sent to pay. Use it to find the payment from a hash that the buyer gives you. Null until the payment provider reports the transaction. */

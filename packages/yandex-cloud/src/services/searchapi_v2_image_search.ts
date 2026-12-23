@@ -31,7 +31,8 @@ export type SearchQueryFamilyMode =
   | "FAMILY_MODE_UNSPECIFIED"
   | "FAMILY_MODE_NONE"
   | "FAMILY_MODE_MODERATE"
-  | "FAMILY_MODE_STRICT";
+  | "FAMILY_MODE_STRICT"
+  | (string & {});
 export interface SearchByImageRequest {
   /** Restricts the search to the specific website. */
   site?: string | undefined;
@@ -46,13 +47,14 @@ export interface SearchByImageRequest {
   /** The number of a requested page with search results. */
   page?: string | undefined;
   /** Rule for filtering search results and determines whether any documents should be excluded. */
-  familyMode?: SearchQueryFamilyMode | (string & {}) | undefined;
+  familyMode?: SearchQueryFamilyMode | undefined;
 }
 export type ImageSpecImageFormat =
   | "IMAGE_FORMAT_UNSPECIFIED"
   | "IMAGE_FORMAT_JPEG"
   | "IMAGE_FORMAT_GIF"
-  | "IMAGE_FORMAT_PNG";
+  | "IMAGE_FORMAT_PNG"
+  | (string & {});
 export interface ImageSearchByImageResponseImageInfo {
   /** Image URL. */
   url: string;
@@ -88,22 +90,24 @@ export type SearchQuerySearchType =
   | "SEARCH_TYPE_COM"
   | "SEARCH_TYPE_KK"
   | "SEARCH_TYPE_BE"
-  | "SEARCH_TYPE_UZ";
+  | "SEARCH_TYPE_UZ"
+  | (string & {});
 export type SearchQueryFixTypoMode =
   | "FIX_TYPO_MODE_UNSPECIFIED"
   | "FIX_TYPO_MODE_ON"
-  | "FIX_TYPO_MODE_OFF";
+  | "FIX_TYPO_MODE_OFF"
+  | (string & {});
 export interface SearchQuery {
   /** Search type that determines the domain name that will be used for the search queries. */
-  searchType?: SearchQuerySearchType | (string & {}) | undefined;
+  searchType?: SearchQuerySearchType | undefined;
   /** Search query text */
   queryText?: string | undefined;
   /** Rule for filtering search results and determines whether any documents should be excluded. */
-  familyMode?: SearchQueryFamilyMode | (string & {}) | undefined;
+  familyMode?: SearchQueryFamilyMode | undefined;
   /** The number of a requested page with search results */
   page?: string | undefined;
   /** Typos autocorrections mode */
-  fixTypoMode?: SearchQueryFixTypoMode | (string & {}) | undefined;
+  fixTypoMode?: SearchQueryFixTypoMode | undefined;
 }
 export type ImageSpecImageSize =
   | "IMAGE_SIZE_UNSPECIFIED"
@@ -112,12 +116,14 @@ export type ImageSpecImageSize =
   | "IMAGE_SIZE_MEDIUM"
   | "IMAGE_SIZE_SMALL"
   | "IMAGE_SIZE_TINY"
-  | "IMAGE_SIZE_WALLPAPER";
+  | "IMAGE_SIZE_WALLPAPER"
+  | (string & {});
 export type ImageSpecImageOrientation =
   | "IMAGE_ORIENTATION_UNSPECIFIED"
   | "IMAGE_ORIENTATION_VERTICAL"
   | "IMAGE_ORIENTATION_HORIZONTAL"
-  | "IMAGE_ORIENTATION_SQUARE";
+  | "IMAGE_ORIENTATION_SQUARE"
+  | (string & {});
 export type ImageSpecImageColor =
   | "IMAGE_COLOR_UNSPECIFIED"
   | "IMAGE_COLOR_COLOR"
@@ -130,16 +136,17 @@ export type ImageSpecImageColor =
   | "IMAGE_COLOR_BLUE"
   | "IMAGE_COLOR_VIOLET"
   | "IMAGE_COLOR_WHITE"
-  | "IMAGE_COLOR_BLACK";
+  | "IMAGE_COLOR_BLACK"
+  | (string & {});
 export interface ImageSpec {
   /** Searching for images in a particular format. */
-  format?: ImageSpecImageFormat | (string & {}) | undefined;
+  format?: ImageSpecImageFormat | undefined;
   /** Searching for images of a particular size. */
-  size?: ImageSpecImageSize | (string & {}) | undefined;
+  size?: ImageSpecImageSize | undefined;
   /** Searching for images with a particular orientation. */
-  orientation?: ImageSpecImageOrientation | (string & {}) | undefined;
+  orientation?: ImageSpecImageOrientation | undefined;
   /** Searching for images containing a particular color. */
-  color?: ImageSpecImageColor | (string & {}) | undefined;
+  color?: ImageSpecImageColor | undefined;
 }
 export interface SearchImageSearchRequest {
   /** Search query. */
@@ -218,14 +225,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          format: S.String,
-          width: S.String,
-          height: S.String,
-          passage: S.String,
-          host: S.String,
-          pageTitle: S.String,
-          pageUrl: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          format: S.String.pipe(S.withDecodingDefaultKey("IMAGE_FORMAT_UNSPECIFIED")),
+          width: S.String.pipe(S.withDecodingDefaultKey("0")),
+          height: S.String.pipe(S.withDecodingDefaultKey("0")),
+          passage: S.String.pipe(S.withDecodingDefaultKey("")),
+          host: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageTitle: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ImageSearchByImageResponseImageInfo" });
     case 2:
@@ -233,10 +240,10 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          images: __S(2, __c0, 2),
-          page: S.String,
-          maxPage: S.String,
-          id: S.String,
+          images: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          page: S.String.pipe(S.withDecodingDefaultKey("0")),
+          maxPage: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchByImageResponse" });
   }
@@ -283,7 +290,7 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rawData: S.String,
+          rawData: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchImageSearchResponse" });
   }

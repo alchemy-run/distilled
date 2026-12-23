@@ -192,10 +192,9 @@ export type TriggerObjectStorageEventType =
   | "OBJECT_STORAGE_EVENT_TYPE_UNSPECIFIED"
   | "OBJECT_STORAGE_EVENT_TYPE_CREATE_OBJECT"
   | "OBJECT_STORAGE_EVENT_TYPE_UPDATE_OBJECT"
-  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT";
-export type TriggerObjectStorageEventTypeList = Array<
-  TriggerObjectStorageEventType | (string & {})
->;
+  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT"
+  | (string & {});
+export type TriggerObjectStorageEventTypeList = Array<TriggerObjectStorageEventType>;
 export interface TriggerObjectStorage {
   /** Type (name) of events, at least one value is required. */
   eventType?: TriggerObjectStorageEventTypeList | undefined;
@@ -221,10 +220,9 @@ export type TriggerContainerRegistryEventType =
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE_TAG"
-  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG";
-export type TriggerContainerRegistryEventTypeList = Array<
-  TriggerContainerRegistryEventType | (string & {})
->;
+  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG"
+  | (string & {});
+export type TriggerContainerRegistryEventTypeList = Array<TriggerContainerRegistryEventType>;
 export interface TriggerContainerRegistry {
   /** Type (name) of events, at least one value is required. */
   eventType?: TriggerContainerRegistryEventTypeList | undefined;
@@ -271,8 +269,9 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
-export type LogLevelLevelList = Array<LogLevelLevel | (string & {})>;
+  | "FATAL"
+  | (string & {});
+export type LogLevelLevelList = Array<LogLevelLevel>;
 export interface LoggingBatchSettings {
   /** Batch size. Trigger will send the batch of messages to the associated function when the number of log events reaches this value, or the [cutoff] time has passed. */
   size?: string | undefined;
@@ -458,7 +457,7 @@ export interface GetTriggerRequest {
   /** ID of the trigger to return. To get a trigger ID make a [TriggerService.List] request. */
   triggerId: string;
 }
-export type TriggerStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "PAUSED";
+export type TriggerStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "PAUSED" | (string & {});
 export interface GetTriggerResponse {
   /** ID of the trigger. Generated at creation time. */
   id: string;
@@ -826,20 +825,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -854,31 +853,31 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          functionId: S.optional(S.String),
-          functionTag: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          functionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          functionTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "InvokeFunctionOnce" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          retryAttempts: S.optional(S.String),
+          retryAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           interval: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetrySettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          queueId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          queueId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PutQueueMessage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          functionId: S.optional(S.String),
-          functionTag: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          functionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          functionTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           retrySettings: S.optional(__S(66, __c2, 2)),
           deadLetterQueue: S.optional(__S(67, __c2, 3)),
         }),
@@ -886,9 +885,9 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          containerId: S.optional(S.String),
-          path: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          containerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           retrySettings: S.optional(__S(66, __c2, 2)),
           deadLetterQueue: S.optional(__S(67, __c2, 3)),
         }),
@@ -896,16 +895,16 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          gatewayId: S.optional(S.String),
-          path: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          gatewayId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GatewayWebsocketBroadcast" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          workflowId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          workflowId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           retrySettings: S.optional(__S(66, __c2, 2)),
           deadLetterQueue: S.optional(__S(67, __c2, 3)),
         }),
@@ -913,8 +912,8 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cronExpression: S.optional(S.String),
-          payload: S.optional(S.String),
+          cronExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          payload: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           invokeFunction: S.optional(__S(65, __c2, 1)),
           invokeFunctionWithRetry: S.optional(__S(68, __c2, 4)),
           invokeContainerWithRetry: S.optional(__S(69, __c2, 5)),
@@ -925,30 +924,30 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          size: S.optional(S.String),
+          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           cutoff: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchSettings" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          containerId: S.optional(S.String),
-          path: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          containerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "InvokeContainerOnce" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          workflowId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          workflowId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StartWorkflowOnce" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          queueId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          queueId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
           visibilityTimeout: S.optional(S.String),
           invokeFunction: S.optional(__S(65, __c2, 1)),
@@ -960,9 +959,9 @@ function __c2(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          registryId: S.optional(S.String),
-          deviceId: S.optional(S.String),
-          mqttTopic: S.optional(S.String),
+          registryId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          deviceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mqttTopic: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -972,8 +971,8 @@ function __c2(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          brokerId: S.optional(S.String),
-          mqttTopic: S.optional(S.String),
+          brokerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mqttTopic: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -985,10 +984,10 @@ function __c2(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(__S(79, __c2, 15)),
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
-          suffix: S.optional(S.String),
+          eventType: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          suffix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -999,10 +998,10 @@ function __c2(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(__S(79, __c2, 15)),
-          registryId: S.optional(S.String),
-          imageName: S.optional(S.String),
-          tag: S.optional(S.String),
+          eventType: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
+          registryId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          imageName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          tag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -1015,7 +1014,7 @@ function __c2(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          logGroupId: S.optional(__S(82, __c2, 18)),
+          logGroupId: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -1024,11 +1023,11 @@ function __c2(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          logGroupId: S.optional(S.String),
-          resourceType: S.optional(__S(82, __c2, 18)),
-          resourceId: S.optional(__S(82, __c2, 18)),
-          streamName: S.optional(__S(82, __c2, 18)),
-          levels: S.optional(__S(79, __c2, 15)),
+          logGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourceType: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
+          resourceId: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
+          streamName: S.optional(__S(82, __c2, 18)).pipe(S.withDecodingDefaultKey([])),
+          levels: S.optional(__S(79, __c2, 15)).pipe(S.withDecodingDefaultKey([])),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -1039,8 +1038,8 @@ function __c2(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          billingAccountId: S.optional(S.String),
-          budgetId: S.optional(S.String),
+          billingAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          budgetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
           gatewayWebsocketBroadcast: S.optional(__S(70, __c2, 6)),
@@ -1050,10 +1049,10 @@ function __c2(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          endpoint: S.optional(S.String),
-          database: S.optional(S.String),
-          stream: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          endpoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          database: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          stream: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
           invokeContainer: S.optional(__S(69, __c2, 5)),
@@ -1064,14 +1063,14 @@ function __c2(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ObjectStorageBucketSettings" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
+          email: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(73, __c2, 9)),
           attachmentsBucket: S.optional(__S(87, __c2, 23)),
           invokeFunction: S.optional(__S(68, __c2, 4)),
@@ -1137,14 +1136,14 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(64, __c2, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           rule: S.optional(__S(89, __c2, 25)),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetTriggerResponse" });
   }
@@ -1172,8 +1171,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(193, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(193, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1201,8 +1200,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          triggers: __S(225, __c7, 1),
-          nextPageToken: S.String,
+          triggers: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTriggersResponse" });
   }

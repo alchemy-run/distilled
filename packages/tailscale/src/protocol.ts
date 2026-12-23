@@ -9,6 +9,8 @@ import {
 } from "@distilled.cloud/core/protocol-http";
 import {
   restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
   rawResponseRootSymbol,
   rawResponseSymbol,
   validateSuccess,
@@ -18,9 +20,10 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { Credentials } from "./credentials.ts";
+import { Credentials, DEFAULT_API_BASE_URL, TokenApiBaseUrl } from "./credentials.ts";
 import {
   TailscaleParseError,
   UnknownTailscaleError,
@@ -32,9 +35,14 @@ import {
  * errors: the service's errors, the protocol's, and what resolving the
  * credentials fails with.
  */
-export type TailscaleOpError = TailscaleServiceError | ErrorOf<typeof TailscaleProtocol>;
+export type TailscaleOpError =
+  | TailscaleServiceError
+  | ErrorOf<typeof TailscaleProtocol | typeof TailscalePublicProtocol>;
 
 export type TailscaleOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the OAuth token operations, which send no credentials. */
+export type TailscalePublicOpContext = HttpClient.HttpClient;
 
 const isStringAst = (ast: AST.AST): boolean => resolveNode(ast)._tag === "String";
 
@@ -73,21 +81,42 @@ const decodeRawString = (
     ),
   );
 
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownTailscaleError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new TailscaleParseError({ body, cause }),
+};
+
 const TailscaleProtocolRest = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.token)}`,
   }),
-  unknownError: (info) => new UnknownTailscaleError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new TailscaleParseError({ body, cause }),
+  ...failures,
 });
 
-const tailscaleProtocolMethods = {
-  encode: TailscaleProtocolRest.encode,
+const publicBaseUrl = /*@__PURE__*/ Effect.flatMap(TokenApiBaseUrl, (fromLayer) =>
+  fromLayer !== undefined
+    ? Effect.succeed(fromLayer)
+    : Effect.flatMap(Effect.serviceOption(Credentials), (creds) =>
+        Option.isSome(creds)
+          ? Effect.map(creds.value, (config) => config.apiBaseUrl)
+          : Effect.succeed(DEFAULT_API_BASE_URL),
+      ),
+);
+
+const TailscalePublicProtocolRest = /*@__PURE__*/ restProtocol({
+  credentials: publicBaseUrl,
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
+});
+
+const withTailscaleDecode = <E, R>(rest: Protocol<E, R>) => ({
+  encode: rest.encode,
   decode: (args: DecodeArgs) => {
     if (args.response.status < 200 || args.response.status >= 300) {
-      return TailscaleProtocolRest.decode(args);
+      return rest.decode(args);
     }
     const { outputAst } = args;
     if (isRawRoot(outputAst) && isStringAst(outputAst)) {
@@ -97,12 +126,15 @@ const tailscaleProtocolMethods = {
     if (member !== undefined) return decodeRawString(args.response, outputAst, member);
     if (isRawRoot(outputAst) && resolveNode(outputAst)._tag === "Arrays") {
       return Effect.flatMap(args.response.text, (text) =>
-        text.trim() === "null" ? Effect.succeed([]) : TailscaleProtocolRest.decode(args),
+        text.trim() === "null" ? Effect.succeed([]) : rest.decode(args),
       );
     }
-    return TailscaleProtocolRest.decode(args);
+    return rest.decode(args);
   },
-} satisfies Protocol<unknown, unknown>;
+});
+
+const tailscaleProtocolMethods = withTailscaleDecode(TailscaleProtocolRest);
+const tailscalePublicProtocolMethods = withTailscaleDecode(TailscalePublicProtocolRest);
 
 /**
  * Core's REST protocol, plus two things the Tailscale API does differently on
@@ -111,3 +143,6 @@ const tailscaleProtocolMethods = {
  */
 export const TailscaleProtocol: ProtocolOf<typeof tailscaleProtocolMethods> =
   tailscaleProtocolMethods;
+
+export const TailscalePublicProtocol: ProtocolOf<typeof tailscalePublicProtocolMethods> =
+  tailscalePublicProtocolMethods;

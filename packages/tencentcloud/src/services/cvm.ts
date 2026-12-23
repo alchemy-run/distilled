@@ -225,7 +225,7 @@ export interface KeyPair {
   ProjectId?: number | undefined;
   Description?: string | undefined;
   PublicKey?: string | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
   AssociatedInstanceIds?: StringList | undefined;
   CreatedTime?: string | undefined;
   Tags?: TagList | undefined;
@@ -268,7 +268,7 @@ export interface InternetAccessible {
   AntiDDoSPackageId?: string | undefined;
 }
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | null | undefined;
   KeepImageLogin?: string | undefined;
 }
@@ -1355,7 +1355,7 @@ export interface DisassociateSecurityGroupsResponse {
 }
 export interface EnterRescueModeRequest {
   InstanceId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Username?: string | undefined;
   StopType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1398,7 +1398,7 @@ export interface ImportChcHost {
   BootMode: string;
   DeviceType: string;
   BmcUser: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
 }
 export type ImportChcHostList = Array<ImportChcHost>;
 export interface ImportChcHostsRequest {
@@ -1615,7 +1615,7 @@ export interface ModifyChcAttributeRequest {
   InstanceName?: string | undefined;
   DeviceType?: string | undefined;
   BmcUser?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   BmcSecurityGroupIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -1895,7 +1895,7 @@ export interface ResetInstancesInternetMaxBandwidthResponse {
 }
 export interface ResetInstancesPasswordRequest {
   InstanceIds: StringList;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   UserName?: string | undefined;
   ForceStop?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */

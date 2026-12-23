@@ -391,6 +391,57 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5 {
   output: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5Output;
   type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase5Type;
 }
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0Type =
+  "subscription";
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0 {
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0Type;
+}
+/** Product aliases identifying items on the selected Plan */
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1ProductAliasesList =
+  Array<string>;
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1Type =
+  "items";
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1 {
+  /** Product aliases identifying items on the selected Plan */
+  productAliases: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1ProductAliasesList;
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1Type;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesTo =
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase0
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesToCase1;
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscountType =
+  "percentage";
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscount {
+  /** The percentage reduction, from 0 to 100 */
+  percentage: string;
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscountType;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0Type =
+  "cycles";
+/** Starts at subscription activation. Finite targets must share a supported billing cadence. */
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0 {
+  /** The number of billing cycles, including the initial cycle */
+  count: number;
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0Type;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1Type =
+  "forever";
+/** Starts at subscription activation. Finite targets must share a supported billing cadence. */
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1 {
+  type: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1Type;
+}
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDuration =
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase0
+  | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDurationCase1;
+/** Discounts for the initial purchase and recurring billing. Requires subscription_price_write. */
+export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItem {
+  appliesTo: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemAppliesTo;
+  discount: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDiscount;
+  duration: BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItemDuration;
+}
+/** Discounts for the initial purchase and recurring billing. Requires subscription_price_write. */
+export type BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsList =
+  Array<BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsItem>;
 /** Additional source subscriptions replaced by this purchase */
 export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlanAdditionalSubscriptionsItem {
   /** The end of the additional source subscription billing cycle */
@@ -504,6 +555,10 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6Opti
 }
 /** Restart-cycle purchase options */
 export interface BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0 {
+  /** Discounts for the initial purchase and recurring billing. Requires subscription_price_write. */
+  discounts?:
+    | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0DiscountsList
+    | undefined;
   /** The current plan being replaced by this purchase */
   fromPlan?:
     | BuyCreditsResponseBodyCase1PurchaseIntentConfigurationCase6OptionsCase0FromPlan
@@ -650,7 +705,6 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntentProvider {
 }
 /** The status of the Purchase Intent. */
 export type BuyCreditsResponseBodyCase1PurchaseIntentStatus = "failed" | "pending" | "succeeded";
-/** The created purchase intent */
 export interface BuyCreditsResponseBodyCase1PurchaseIntent {
   configuration: BuyCreditsResponseBodyCase1PurchaseIntentConfiguration;
   /** The datetime when the Purchase Intent was created. */
@@ -684,7 +738,6 @@ export interface BuyCreditsResponseBodyCase1PurchaseIntent {
   updatedAt: string;
 }
 export interface BuyCreditsResponseBodyCase1 {
-  /** The created purchase intent */
   purchaseIntent: BuyCreditsResponseBodyCase1PurchaseIntent;
 }
 export interface BuyCreditsResponseBodyCase2OrbSubscriptionIntentConfigurationCase0Options {
@@ -1280,7 +1333,7 @@ export const buyCredits: API.OperationMethod<
 }));
 
 export type ListBillingChargesError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** List FOCUS billing charges Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay. */
+/** List FOCUS billing charges Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. Returns 200 with an empty body if a paid team or organization has no recorded charges in the requested range. If you expected charges, check the team (`teamId` or `slug`) or organization (`orgId`) you selected. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay. */
 export const listBillingCharges: API.OperationMethod<
   ListBillingChargesRequest,
   ListBillingChargesResponse,

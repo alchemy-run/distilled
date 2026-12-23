@@ -1,0 +1,25 @@
+{
+  "description": "Align zero_trust#AccessAiControlsMcpServersList with distilled cloudflare/zero-trust listAccessAiControlMcpServers",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#ListServers/traits/smithy.api#paginated",
+      "value": {
+        "mode": "page",
+        "inputToken": "page",
+        "outputToken": "resultInfo.page",
+        "items": "result",
+        "pageSize": "perPage"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#ListServers/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        }
+      ]
+    }
+  ]
+}

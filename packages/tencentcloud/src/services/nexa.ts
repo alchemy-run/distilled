@@ -32,7 +32,7 @@ const TELEMETRY = {
 export interface CreateInstanceAccountRequest {
   InstanceId: string;
   Name: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Host?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -89,7 +89,7 @@ export interface CreateInstancesRequest {
   Zone?: string | undefined;
   Zones?: StringList | undefined;
   NodeCount?: number | undefined;
-  AdminPassword?: string | Redacted.Redacted<string> | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   GoodsNum?: number | undefined;
   Port?: number | undefined;
   KernelVersion?: string | undefined;
@@ -378,7 +378,7 @@ export interface IsolateInstancesResponse {
 export interface ModifyInstanceAccountPasswordRequest {
   InstanceId: string;
   Name: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Host?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

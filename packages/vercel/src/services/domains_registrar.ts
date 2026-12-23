@@ -4,7 +4,13 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { VercelServiceErrors } from "../errors.ts";
-import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
+import {
+  VercelProtocol,
+  VercelPublicProtocol,
+  type VercelPublicOpContext,
+  type VercelOpError,
+  type VercelOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -147,7 +153,14 @@ export interface BuyDomainsRequestDomainsItem {
   languageCode?: string | undefined;
 }
 export type BuyDomainsRequestDomainsList = Array<BuyDomainsRequestDomainsItem>;
-/** The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
+export type BuyDomainsRequestContactInformationAdditionalValueMap = {
+  [key: string]: string | undefined;
+};
+/** TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain. */
+export type BuyDomainsRequestContactInformationAdditionalMap = {
+  [key: string]: BuyDomainsRequestContactInformationAdditionalValueMap | undefined;
+};
+/** The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
 export interface BuyDomainsRequestContactInformation {
   firstName: string;
   lastName: string;
@@ -161,12 +174,13 @@ export interface BuyDomainsRequestContactInformation {
   country: string;
   companyName?: string | undefined;
   fax?: string | undefined;
-  additional?: unknown | undefined;
+  /** TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain. */
+  additional?: BuyDomainsRequestContactInformationAdditionalMap | undefined;
 }
 export interface BuyDomainsRequest {
   teamId?: string | undefined;
   domains: BuyDomainsRequestDomainsList;
-  /** The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
+  /** The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
   contactInformation: BuyDomainsRequestContactInformation;
 }
 export type BuyDomainsResponseLinksValueMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
@@ -181,8 +195,30 @@ export interface BuyDomainsResponse {
   orderId: string;
   _links: BuyDomainsResponseLinksMap;
 }
-/** The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
-export type BuySingleDomainRequestContactInformation = BuyDomainsRequestContactInformation;
+export type BuySingleDomainRequestContactInformationAdditionalValueMap = {
+  [key: string]: string | undefined;
+};
+/** TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain. */
+export type BuySingleDomainRequestContactInformationAdditionalMap = {
+  [key: string]: BuySingleDomainRequestContactInformationAdditionalValueMap | undefined;
+};
+/** The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
+export interface BuySingleDomainRequestContactInformation {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address1: string;
+  address2?: string | undefined;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
+  companyName?: string | undefined;
+  fax?: string | undefined;
+  /** TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain. */
+  additional?: BuySingleDomainRequestContactInformationAdditionalMap | undefined;
+}
 export interface BuySingleDomainRequest {
   domain: string;
   teamId?: string | undefined;
@@ -191,8 +227,8 @@ export interface BuySingleDomainRequest {
   /** The number of years to purchase the domain for. */
   years: number;
   expectedPrice: number;
-  /** The contact information for the domain. Some TLDs require additional contact information. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
-  contactInformation: BuyDomainsRequestContactInformation;
+  /** The contact information for the domain. Some TLDs require additional contact information, which is sent in `additional`. Use the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint to retrieve the required fields. */
+  contactInformation: BuySingleDomainRequestContactInformation;
   /** The language code for the domain. For punycode domains, this must be provided. The list of supported language codes for a TLD can be retrieved from the [Get TLD](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-tld) endpoint. */
   languageCode?: string | undefined;
 }
@@ -634,46 +670,51 @@ export interface GetOrderResponseErrorCase0Case0 {
   code: GetOrderResponseErrorCase0Case0Code;
   details?: GetOrderResponseErrorCase0Case0Details | undefined;
 }
-export type GetOrderResponseErrorCase0Case1Code = "tld-outage";
-export interface GetOrderResponseErrorCase0Case1DetailsTldsItem {
+export type GetOrderResponseErrorCase0Case1Code = "retry-later";
+/** The order could not be processed right now. Wait a few seconds, then place the order again. */
+export interface GetOrderResponseErrorCase0Case1 {
+  code: GetOrderResponseErrorCase0Case1Code;
+}
+export type GetOrderResponseErrorCase0Case2Code = "tld-outage";
+export interface GetOrderResponseErrorCase0Case2DetailsTldsItem {
   tldName: string;
   endsAt: string;
 }
-export type GetOrderResponseErrorCase0Case1DetailsTldsList =
-  Array<GetOrderResponseErrorCase0Case1DetailsTldsItem>;
-export interface GetOrderResponseErrorCase0Case1Details {
-  tlds: GetOrderResponseErrorCase0Case1DetailsTldsList;
-}
-export interface GetOrderResponseErrorCase0Case1 {
-  code: GetOrderResponseErrorCase0Case1Code;
-  details: GetOrderResponseErrorCase0Case1Details;
-}
-export type GetOrderResponseErrorCase0Case2Code = "price-mismatch";
+export type GetOrderResponseErrorCase0Case2DetailsTldsList =
+  Array<GetOrderResponseErrorCase0Case2DetailsTldsItem>;
 export interface GetOrderResponseErrorCase0Case2Details {
-  expectedPrice: number;
-  actualPrice?: number | undefined;
+  tlds: GetOrderResponseErrorCase0Case2DetailsTldsList;
 }
 export interface GetOrderResponseErrorCase0Case2 {
   code: GetOrderResponseErrorCase0Case2Code;
   details: GetOrderResponseErrorCase0Case2Details;
 }
-export type GetOrderResponseErrorCase0Case3Code = "unexpected-error";
+export type GetOrderResponseErrorCase0Case3Code = "price-mismatch";
+export interface GetOrderResponseErrorCase0Case3Details {
+  expectedPrice: number;
+  actualPrice?: number | undefined;
+}
 export interface GetOrderResponseErrorCase0Case3 {
   code: GetOrderResponseErrorCase0Case3Code;
+  details: GetOrderResponseErrorCase0Case3Details;
 }
-export type GetOrderResponseErrorCase0Case4Code = "claims-required";
-export type GetOrderResponseErrorCase0Case4DetailsDomainNamesList = Array<string>;
-export interface GetOrderResponseErrorCase0Case4Details {
-  message: string;
-  domainNames: GetOrderResponseErrorCase0Case4DetailsDomainNamesList;
-}
+export type GetOrderResponseErrorCase0Case4Code = "unexpected-error";
 export interface GetOrderResponseErrorCase0Case4 {
   code: GetOrderResponseErrorCase0Case4Code;
-  details: GetOrderResponseErrorCase0Case4Details;
 }
-export type GetOrderResponseErrorCase0Case5Code = "domain-mismatch";
+export type GetOrderResponseErrorCase0Case5Code = "claims-required";
+export type GetOrderResponseErrorCase0Case5DetailsDomainNamesList = Array<string>;
+export interface GetOrderResponseErrorCase0Case5Details {
+  message: string;
+  domainNames: GetOrderResponseErrorCase0Case5DetailsDomainNamesList;
+}
 export interface GetOrderResponseErrorCase0Case5 {
   code: GetOrderResponseErrorCase0Case5Code;
+  details: GetOrderResponseErrorCase0Case5Details;
+}
+export type GetOrderResponseErrorCase0Case6Code = "domain-mismatch";
+export interface GetOrderResponseErrorCase0Case6 {
+  code: GetOrderResponseErrorCase0Case6Code;
 }
 export type GetOrderResponseErrorCase0 =
   | GetOrderResponseErrorCase0Case0
@@ -681,7 +722,8 @@ export type GetOrderResponseErrorCase0 =
   | GetOrderResponseErrorCase0Case2
   | GetOrderResponseErrorCase0Case3
   | GetOrderResponseErrorCase0Case4
-  | GetOrderResponseErrorCase0Case5;
+  | GetOrderResponseErrorCase0Case5
+  | GetOrderResponseErrorCase0Case6;
 export type GetOrderResponseErrorCase1 = GetOrderResponseDomainsItemCase0ErrorCase1;
 export type GetOrderResponseError =
   | GetOrderResponseErrorCase0
@@ -1087,7 +1129,7 @@ export const buyDomains: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(70, __c17, 2) as any as S.Schema<BuyDomainsRequest>,
-  output: __S(78, __c19, 2) as any as S.Schema<BuyDomainsResponse>,
+  output: __S(82, __c20, 2) as any as S.Schema<BuyDomainsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1104,8 +1146,8 @@ export const buySingleDomain: API.OperationMethod<
   BuySingleDomainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<BuySingleDomainRequest>,
-  output: __S(78, __c19, 2) as any as S.Schema<BuySingleDomainResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<BuySingleDomainRequest>,
+  output: __S(82, __c20, 2) as any as S.Schema<BuySingleDomainResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1120,13 +1162,13 @@ export const getBulkAvailability: API.OperationMethod<
   GetBulkAvailabilityRequest,
   GetBulkAvailabilityResponse,
   GetBulkAvailabilityError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<GetBulkAvailabilityRequest>,
-  output: __S(87, __c21, 3) as any as S.Schema<GetBulkAvailabilityResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<GetBulkAvailabilityRequest>,
+  output: __S(91, __c22, 3) as any as S.Schema<GetBulkAvailabilityResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBulkAvailability",
@@ -1138,31 +1180,31 @@ export const getBulkPrice: API.OperationMethod<
   GetBulkPriceRequest,
   GetBulkPriceResponse,
   GetBulkPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<GetBulkPriceRequest>,
-  output: __S(95, __c23, 3) as any as S.Schema<GetBulkPriceResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<GetBulkPriceRequest>,
+  output: __S(99, __c24, 3) as any as S.Schema<GetBulkPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBulkPrice",
 }));
 
 export type GetContactInfoSchemaError = BadRequest | Forbidden | VercelOpError;
-/** Get contact info schema Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. */
+/** Get contact info schema Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot. */
 export const getContactInfoSchema: API.OperationMethod<
   GetContactInfoSchemaRequest,
   GetContactInfoSchemaResponse,
   GetContactInfoSchemaError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<GetContactInfoSchemaRequest>,
-  output: __S(97, __c24, 1) as any as S.Schema<GetContactInfoSchemaResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<GetContactInfoSchemaRequest>,
+  output: __S(101, __c25, 1) as any as S.Schema<GetContactInfoSchemaResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetContactInfoSchema",
@@ -1176,8 +1218,8 @@ export const getDomainAuthCode: API.OperationMethod<
   GetDomainAuthCodeError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<GetDomainAuthCodeRequest>,
-  output: __S(101, __c25, 1) as any as S.Schema<GetDomainAuthCodeResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<GetDomainAuthCodeRequest>,
+  output: __S(105, __c26, 1) as any as S.Schema<GetDomainAuthCodeResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1192,13 +1234,13 @@ export const getDomainAvailability: API.OperationMethod<
   GetDomainAvailabilityRequest,
   GetDomainAvailabilityResponse,
   GetDomainAvailabilityError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<GetDomainAvailabilityRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<GetDomainAvailabilityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDomainAvailability",
@@ -1228,13 +1270,13 @@ export const getDomainPrice: API.OperationMethod<
   GetDomainPriceRequest,
   GetDomainPriceResponse,
   GetDomainPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetDomainPriceRequest>,
   output: __S(17, __c4, 1) as any as S.Schema<GetDomainPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDomainPrice",
@@ -1282,13 +1324,13 @@ export const getSupportedTlds: API.OperationMethod<
   GetSupportedTldsRequest,
   GetSupportedTldsResponse,
   GetSupportedTldsError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<GetSupportedTldsRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<GetSupportedTldsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSupportedTlds",
@@ -1300,13 +1342,13 @@ export const getTld: API.OperationMethod<
   GetTldRequest,
   GetTldResponse,
   GetTldError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<GetTldRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<GetTldResponse>,
+  output: __S(33, __c8, 1) as any as S.Schema<GetTldResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTld",
@@ -1318,13 +1360,13 @@ export const getTldPrice: API.OperationMethod<
   GetTldPriceRequest,
   GetTldPriceResponse,
   GetTldPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<GetTldPriceRequest>,
   output: __S(37, __c9, 1) as any as S.Schema<GetTldPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTldPrice",
@@ -1339,7 +1381,7 @@ export const renewDomain: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c10, 0) as any as S.Schema<RenewDomainRequest>,
-  output: __S(78, __c19, 2) as any as S.Schema<RenewDomainResponse>,
+  output: __S(82, __c20, 2) as any as S.Schema<RenewDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1354,13 +1396,13 @@ export const searchDomains: API.OperationMethod<
   SearchDomainsRequest,
   SearchDomainsResponse,
   SearchDomainsError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c12, 0) as any as S.Schema<SearchDomainsRequest>,
   output: __S(50, __c12, 2) as any as S.Schema<SearchDomainsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchDomains",
@@ -1375,7 +1417,7 @@ export const transferInDomain: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(52, __c13, 0) as any as S.Schema<TransferInDomainRequest>,
-  output: __S(78, __c19, 2) as any as S.Schema<TransferInDomainResponse>,
+  output: __S(82, __c20, 2) as any as S.Schema<TransferInDomainResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1566,7 +1608,7 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/registrar/tlds/supported", code: 200 })),
       ).annotate({ identifier: "GetSupportedTldsRequest" });
     case 1:
-      return S.suspend(() => __S(88, __c22, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(92, __c23, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSupportedTldsResponse",
       });
   }
@@ -1581,11 +1623,9 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/registrar/tlds/{tld}", code: 200 })),
       ).annotate({ identifier: "GetTldRequest" });
     case 1:
-      return S.Record(S.String, S.String);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          supportedLanguageCodes: __S(33, __c8, 1),
+          supportedLanguageCodes: __S(76, __c19, 0),
         }),
       ).annotate({ identifier: "GetTldResponse" });
   }
@@ -1652,7 +1692,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
-          domains: __S(88, __c22, 0),
+          domains: __S(92, __c23, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/search", code: 200 })),
       ).annotate({ identifier: "SearchDomainsRequest" });
     case 1:
@@ -1712,7 +1752,7 @@ function __c16(j: number): any {
         S.Struct({
           domain: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
-          nameservers: __S(88, __c22, 0),
+          nameservers: __S(92, __c23, 0),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/registrar/domains/{domain}/nameservers", code: 200 }),
         ),
@@ -1738,7 +1778,7 @@ function __c17(j: number): any {
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           domains: __S(69, __c17, 1),
-          contactInformation: __S(72, __c18, 0),
+          contactInformation: __S(73, __c18, 1),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/buy", code: 200 })),
       ).annotate({ identifier: "BuyDomainsRequest" });
   }
@@ -1746,6 +1786,8 @@ function __c17(j: number): any {
 function __c18(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, __S(76, __c19, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           firstName: S.String,
@@ -1760,12 +1802,18 @@ function __c18(j: number): any {
           country: S.String,
           companyName: S.optional(S.String),
           fax: S.optional(S.String),
-          additional: S.optional(S.Unknown),
+          additional: S.optional(__S(72, __c18, 0)),
         }),
       ).annotate({ identifier: "BuyDomainsRequestContactInformation" });
   }
 }
 function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1775,17 +1823,17 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "BuyDomainsResponseLinksValue" });
     case 1:
-      return S.Record(S.String, __S(76, __c19, 0));
+      return S.Record(S.String, __S(80, __c20, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           orderId: S.String,
-          _links: __S(77, __c19, 1),
+          _links: __S(81, __c20, 1),
         }),
       ).annotate({ identifier: "BuyDomainsResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1795,19 +1843,19 @@ function __c20(j: number): any {
           autoRenew: S.Boolean,
           years: S.Number,
           expectedPrice: S.Number,
-          contactInformation: __S(72, __c18, 0),
+          contactInformation: __S(73, __c18, 1),
           languageCode: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/{domain}/buy", code: 200 })),
       ).annotate({ identifier: "BuySingleDomainRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
-          domains: __S(88, __c22, 0),
+          domains: __S(92, __c23, 0),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/availability", code: 200 })),
       ).annotate({ identifier: "GetBulkAvailabilityRequest" });
     case 1:
@@ -1818,28 +1866,28 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "GetBulkAvailabilityResponseResultsItem" });
     case 2:
-      return S.Array(__S(85, __c21, 1));
+      return S.Array(__S(89, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(86, __c21, 2),
+          results: __S(90, __c22, 2),
         }),
       ).annotate({ identifier: "GetBulkAvailabilityResponse" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c23(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
-          domains: __S(88, __c22, 0),
+          domains: __S(92, __c23, 0),
           years: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/registrar/domains/price", code: 200 })),
       ).annotate({ identifier: "GetBulkPriceRequest" });
@@ -1854,16 +1902,16 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "GetBulkPriceResponseResultsItem" });
     case 2:
-      return S.Array(__S(93, __c23, 1));
+      return S.Array(__S(97, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(94, __c23, 2),
+          results: __S(98, __c24, 2),
         }),
       ).annotate({ identifier: "GetBulkPriceResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1884,7 +1932,7 @@ function __c24(j: number): any {
       });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

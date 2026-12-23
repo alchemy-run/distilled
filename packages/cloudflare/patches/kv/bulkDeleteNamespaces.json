@@ -2,18 +2,8 @@
   "description": "Align kv#NamespacesBulkDelete with distilled cloudflare/kv bulkDeleteNamespaces",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkDelete/input/target",
-      "value": "com.cloudflare.kv#NamespacesKeysBulkDeleteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkDelete/output/target",
-      "value": "com.cloudflare.kv#NamespacesKeysBulkDeleteResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.kv#NamespacesKeysBulkDelete/errors",
+      "path": "/shapes/com.cloudflare.kv#BulkDeleteKeys/errors",
       "value": [
         {
           "target": "com.cloudflare.kv#NamespaceNotFound"

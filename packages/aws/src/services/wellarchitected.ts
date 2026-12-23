@@ -252,7 +252,7 @@ export interface CreateAgentBasicProfileResponse {
   lastModifiedAt?: Date | undefined;
   arn: string;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type ContextType = "APPLICATION" | (string & {});
 export type ContextAccountIdList = string[];
 export type ContextRegionList = string[];
@@ -278,17 +278,17 @@ export interface ContextContent {
   resourceTypes?: string[] | undefined;
   resourceTags?: ContextResourceTag[] | undefined;
   organizationalUnitIds?: string[] | undefined;
-  applicationOverview?: string | redacted.Redacted<string> | undefined;
-  industry?: string | redacted.Redacted<string> | undefined;
+  applicationOverview?: redacted.Redacted<string> | undefined;
+  industry?: redacted.Redacted<string> | undefined;
   applicationType?: ApplicationType | undefined;
   criticality?: Criticality | undefined;
-  architectureOverview?: string | redacted.Redacted<string> | undefined;
-  additionalContext?: string | redacted.Redacted<string> | undefined;
+  architectureOverview?: redacted.Redacted<string> | undefined;
+  additionalContext?: redacted.Redacted<string> | undefined;
 }
 export interface CreateAgentContextRequest {
   clientToken?: string | undefined;
   profileArn: string;
-  title: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
   contextType: ContextType;
   content: ContextContent;
 }
@@ -296,7 +296,7 @@ export type UUID = string;
 export interface ContextSummary {
   id: string;
   profileArn: string;
-  title: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
   contextType: ContextType;
   content: ContextContent;
   applicationType?: ApplicationType | undefined;
@@ -321,15 +321,15 @@ export interface CreateAgentGoalRequest {
   clientToken?: string | undefined;
   profileArn: string;
   pillars: Pillar[];
-  title: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  title: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface GoalSummary {
   id: string;
   profileArn: string;
   pillars: Pillar[];
-  title: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  title: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   createdBy: string;
   createdAt: Date;
   lastModifiedBy?: string | undefined;
@@ -358,9 +358,9 @@ export interface OrganizationalAggregationConfiguration {
 }
 export interface CreateAgentOrganizationalProfileRequest {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars: Pillar[];
   deletionProtection?: boolean | undefined;
   clientToken?: string | undefined;
@@ -372,9 +372,9 @@ export type FieldErrorMessage = string;
 export type FieldErrors = { [key: string]: string | undefined };
 export interface CreateAgentOrganizationalProfileResponse {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars: Pillar[];
   deletionProtection?: boolean | undefined;
   organizationId: string;
@@ -441,9 +441,9 @@ export interface AggregationConfiguration {
 export type AggregationConfigurations = AggregationConfiguration[];
 export interface CreateAgentProfileRequest {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars: Pillar[];
   deletionProtection?: boolean | undefined;
   executionRoleArn: string;
@@ -453,9 +453,9 @@ export interface CreateAgentProfileRequest {
 }
 export interface CreateAgentProfileResponse {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars: Pillar[];
   deletionProtection?: boolean | undefined;
   executionRoleArn: string;
@@ -814,9 +814,9 @@ export interface GetAgentProfileRequest {
 export type ProfileType = "STANDARD" | "BASIC" | "ORGANIZATIONAL" | (string & {});
 export interface GetAgentProfileResponse {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars?: Pillar[] | undefined;
   deletionProtection?: boolean | undefined;
   profileType?: ProfileType | undefined;
@@ -908,8 +908,8 @@ export interface RecommendationGoal {
 }
 export type RecommendationGoals = RecommendationGoal[];
 export interface RemediationStep {
-  title?: string | redacted.Redacted<string> | undefined;
-  content: string | redacted.Redacted<string>;
+  title?: redacted.Redacted<string> | undefined;
+  content: redacted.Redacted<string>;
 }
 export type RemediationSteps = RemediationStep[];
 export interface ResourceLink {
@@ -932,15 +932,15 @@ export interface GetAgentRecommendationResponse {
   recommendationArn: string;
   profileArn: string;
   generationId?: string | undefined;
-  title: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   type: RecommendationType;
   pillar: Pillar;
   priority: Priority;
   effort: Effort;
   status: RecommendationStatus;
   state: RecommendationState;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
   impact: ImpactCategory;
   roi: Roi;
   numberOfResources?: number | undefined;
@@ -1561,9 +1561,9 @@ export interface ListAgentProfilesRequest {
 }
 export interface AgentProfileSummary {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars?: Pillar[] | undefined;
   deletionProtection?: boolean | undefined;
   profileType?: ProfileType | undefined;
@@ -1649,15 +1649,15 @@ export interface AgentRecommendationSummary {
   recommendationArn: string;
   profileArn: string;
   generationId?: string | undefined;
-  title: string | redacted.Redacted<string>;
-  description: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   type: RecommendationType;
   pillar: Pillar;
   priority: Priority;
   effort: Effort;
   status: RecommendationStatus;
   state: RecommendationState;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
   impact: ImpactCategory;
   roi: Roi;
   numberOfResources?: number | undefined;
@@ -2175,7 +2175,7 @@ export interface PutAgentRecommendationFeedbackRequest {
   recommendationArn: string;
   type: RecommendationFeedbackType;
   feedbackCategory?: FeedbackCategory | undefined;
-  comments?: string | redacted.Redacted<string> | undefined;
+  comments?: redacted.Redacted<string> | undefined;
 }
 export interface PutAgentRecommendationFeedbackResponse {}
 export interface PutAgentRecommendationPolicyRequest {
@@ -2228,7 +2228,7 @@ export interface UpdateAgentContextRequest {
   clientToken?: string | undefined;
   profileArn: string;
   id: string;
-  title?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
   content?: ContextContent | undefined;
 }
 export interface UpdateAgentContextResponse {
@@ -2239,8 +2239,8 @@ export interface UpdateAgentGoalRequest {
   profileArn: string;
   id: string;
   pillars?: Pillar[] | undefined;
-  title?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  title?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateAgentGoalResponse {
   goal: GoalSummary;
@@ -2248,18 +2248,18 @@ export interface UpdateAgentGoalResponse {
 export interface UpdateAgentOrganizationalProfileRequest {
   clientToken?: string | undefined;
   profileArn: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars?: Pillar[] | undefined;
   deletionProtection?: boolean | undefined;
   organizationalAggregationConfiguration?: OrganizationalAggregationConfiguration | undefined;
 }
 export interface UpdateAgentOrganizationalProfileResponse {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars: Pillar[];
   deletionProtection?: boolean | undefined;
   organizationId: string;
@@ -2276,19 +2276,19 @@ export interface UpdateAgentOrganizationalProfileResponse {
 export interface UpdateAgentProfileRequest {
   clientToken?: string | undefined;
   profileArn: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   executionRoleArn?: string | undefined;
   aggregationConfiguration?: AggregationConfiguration[] | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars?: Pillar[] | undefined;
   deletionProtection?: boolean | undefined;
 }
 export interface UpdateAgentProfileResponse {
   name: string;
-  displayName?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  businessOverview?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  businessOverview?: redacted.Redacted<string> | undefined;
   pillars: Pillar[];
   deletionProtection?: boolean | undefined;
   executionRoleArn: string;
@@ -2305,7 +2305,7 @@ export interface UpdateAgentProfileResponse {
 export interface UpdateAgentRecommendationStatusRequest {
   recommendationArn: string;
   status: RecommendationStatus;
-  updateReason?: string | redacted.Redacted<string> | undefined;
+  updateReason?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateAgentRecommendationStatusResponse {}
 export interface ChoiceUpdate {

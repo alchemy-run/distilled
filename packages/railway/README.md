@@ -30,9 +30,13 @@ await Effect.runPromise(
 );
 ```
 
-Credentials accept `RAILWAY_API_TOKEN`, `RAILWAY_TOKEN`, or
-`RAILWAY_PROJECT_TOKEN`. Account tokens and project tokens use their
-respective Railway headers.
+`CredentialsFromEnv` reads the environment the way the Railway CLI does:
+`RAILWAY_TOKEN` holds a project token, sent as `Project-Access-Token`, and
+`RAILWAY_API_TOKEN` holds an account or workspace token, sent as
+`Authorization: Bearer`. `RAILWAY_TOKEN` wins when both are set.
+
+For a token in code, use `CredentialsFromProjectToken({ token })` or
+`CredentialsFromApiToken({ token })`.
 
 ## How selection works
 
@@ -132,10 +136,9 @@ live in [`patches/graphql/`](patches/graphql/README.md).
 ## Generate
 
 ```sh
-node --conditions=bun scripts/convert.ts
-node --conditions=bun scripts/generate.ts
-pnpm exec oxfmt src/graphql.ts
+pnpm generate railway
 ```
 
-Conversion reads the mirrored introspection schema. Generation reads
-`.generated-graphql/railway.json`. Never edit `src/graphql.ts` by hand.
+Generation converts the mirrored introspection schema in memory, writes
+`src/graphql.ts`, and formats the generated file. Never edit `src/graphql.ts`
+by hand.

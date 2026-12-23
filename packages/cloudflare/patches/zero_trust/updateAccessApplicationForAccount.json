@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessApplicationsUpdateForAccount with distilled cloudflare/zero-trust updateAccessApplicationForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForAccount/input/target",
-      "value": "com.cloudflare.zero_trust#UpdateAccessApplicationForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForAccount/output/target",
-      "value": "com.cloudflare.zero_trust#UpdateAccessApplicationForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#UpdateAccessApplicationForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsUpdateAnAccessApplication/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessReferenceNotFound"

@@ -2,16 +2,6 @@
   "description": "Align pipelines#StreamsDelete with distilled cloudflare/pipelines deleteStream",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#DeleteStream/input/target",
-      "value": "com.cloudflare.pipelines#DeleteStreamRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#DeleteStream/output/target",
-      "value": "com.cloudflare.pipelines#DeleteStreamResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.pipelines#DeleteStream/errors",
       "value": [

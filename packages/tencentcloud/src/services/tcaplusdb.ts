@@ -145,7 +145,7 @@ export interface CreateClusterRequest {
   ClusterName: string;
   VpcId: string;
   SubnetId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   ResourceTags?: TagInfoUnitList | undefined;
   Ipv6Enable?: number | undefined;
   ServerList?: MachineInfoList | undefined;
@@ -419,7 +419,7 @@ export interface KafkaInfo {
   Address?: string | undefined;
   Topic?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Instance?: string | undefined;
   IsVpc?: number | undefined;
 }
@@ -432,12 +432,12 @@ export interface ClusterInfo {
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
   CreatedTime?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  PasswordStatus?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  PasswordStatus?: Redacted.Redacted<string> | undefined;
   ApiAccessId?: string | undefined;
   ApiAccessIp?: string | undefined;
   ApiAccessPort?: number | undefined;
-  OldPasswordExpireTime?: string | Redacted.Redacted<string> | undefined;
+  OldPasswordExpireTime?: Redacted.Redacted<string> | undefined;
   ApiAccessIpv6?: string | undefined;
   ClusterType?: number | undefined;
   ClusterStatus?: number | undefined;
@@ -842,9 +842,9 @@ export interface ModifyClusterNameResponse {
 }
 export interface ModifyClusterPasswordRequest {
   ClusterId: string;
-  OldPassword: string | Redacted.Redacted<string>;
-  OldPasswordExpireTime: string | Redacted.Redacted<string>;
-  NewPassword: string | Redacted.Redacted<string>;
+  OldPassword: Redacted.Redacted<string>;
+  OldPasswordExpireTime: Redacted.Redacted<string>;
+  NewPassword: Redacted.Redacted<string>;
   Mode?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

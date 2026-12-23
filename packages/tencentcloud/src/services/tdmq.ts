@@ -199,10 +199,39 @@ export interface CreateRabbitMQBindingResponse {
   BindingId?: number | undefined;
   RequestId?: string | undefined;
 }
+export interface CreateRabbitMQPrometheusEndpointRequest {
+  InstanceId: string;
+  VpcId: string;
+  SubnetId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface VpcEndpointInfo {
+  VpcId?: string | undefined;
+  SubnetId?: string | undefined;
+  VpcEndpoint?: string | undefined;
+  VpcDataStreamEndpointStatus?: string | undefined;
+  VpcTlsEndpoint?: string | undefined;
+  VpcErrorMessage?: string | undefined;
+  Id?: string | undefined;
+  VpcStreamEndpoint?: string | undefined;
+}
+export interface PrometheusEndpointInfo {
+  PrometheusEndpointStatus?: string | null | undefined;
+  VpcPrometheusEndpoint?: StringList | null | undefined;
+  NodePrometheusAddress?: StringList | null | undefined;
+  VpcEndpointInfo?: VpcEndpointInfo | null | undefined;
+}
+export interface CreateRabbitMQPrometheusEndpointResponse {
+  Status?: string | undefined;
+  ErrorMessage?: string | null | undefined;
+  PrometheusEndpointInfo?: PrometheusEndpointInfo | null | undefined;
+  RequestId?: string | undefined;
+}
 export interface CreateRabbitMQUserRequest {
   InstanceId: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   MaxConnections?: number | undefined;
@@ -324,6 +353,7 @@ export interface RocketMQTopicConfig {
   Type: string;
   Partitions: number;
   Remark?: string | undefined;
+  TagList?: TagList | undefined;
 }
 export type RocketMQTopicConfigList = Array<RocketMQTopicConfig>;
 export interface RocketMQGroupConfig {
@@ -333,11 +363,12 @@ export interface RocketMQGroupConfig {
   ConsumeEnable: boolean;
   Remark?: string | undefined;
   ConsumerGroupType?: string | undefined;
+  TagList?: TagList | undefined;
 }
 export type RocketMQGroupConfigList = Array<RocketMQGroupConfig>;
 export interface RocketMQRoleConfig {
   RoleName?: string | undefined;
-  RoleToken?: string | Redacted.Redacted<string> | undefined;
+  RoleToken?: Redacted.Redacted<string> | undefined;
   EnvironmentId?: string | undefined;
   Permissions?: StringList | undefined;
   Remark?: string | undefined;
@@ -377,13 +408,13 @@ export interface CreateRocketMQRoleRequest {
   PermType?: string | undefined;
   RoleGenerateMode?: string | undefined;
   AccessKey?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface CreateRocketMQRoleResponse {
   RoleName?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Remark?: string | null | undefined;
   RequestId?: string | undefined;
 }
@@ -394,24 +425,27 @@ export interface RouterRocketMQSource {
   FilterType: string | null;
   Group: string | null;
   NameServerAddressList: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   Topic: string | null;
   Namespace?: string | null | undefined;
   SourceConsumeConcurrentThreadCount?: number | null | undefined;
+  AliYunServerlessPublicEndpoint?: boolean | null | undefined;
+  PayloadSql?: string | null | undefined;
 }
 export interface RouterRocketMQTarget {
   AccessKey: string | null;
   NameServerAddressList: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   Topic: string | null;
   Namespace?: string | null | undefined;
   TargetProduceConcurrentThreadCount?: number | null | undefined;
+  AliYunServerlessPublicEndpoint?: boolean | null | undefined;
 }
 export interface RouterMessageServiceSource {
   AccessKey: string | null;
   Endpoint: string | null;
   Queue: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   EnableDecodeBody?: string | null | undefined;
   SourceConsumeConcurrentThreadCount?: number | null | undefined;
   FilterFromTimestampMs?: number | undefined;
@@ -419,7 +453,7 @@ export interface RouterMessageServiceSource {
 export interface RouterMessageServiceTarget {
   AccessKey: string | null;
   Endpoint: string | null;
-  SecretKey: string | Redacted.Redacted<string> | null;
+  SecretKey: Redacted.Redacted<string> | null;
   Queue?: string | null | undefined;
   SendWithBase64?: string | null | undefined;
   TargetProduceConcurrentThreadCount?: number | null | undefined;
@@ -436,7 +470,8 @@ export interface RouterTencentRocketMQSource {
   SourceRegion?: string | null | undefined;
   RoleName?: string | null | undefined;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
+  PayloadSql?: string | null | undefined;
 }
 export interface RouterTencentRocketMQTarget {
   Topic: string | null;
@@ -446,27 +481,35 @@ export interface RouterTencentRocketMQTarget {
   TargetRegion?: string | null | undefined;
   RoleName?: string | null | undefined;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface RouterTencentMQTTSource {
   ClusterId: string | null;
   Topic: string | null;
   SourceRegion: string | null;
   UserName: string | null;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   SourceConsumeConcurrentThreadCount?: number | null | undefined;
   FilterFromTimestampMs?: number | null | undefined;
   Endpoint?: string | null | undefined;
+  PayloadSql?: string | null | undefined;
 }
 export interface RouterTencentMQTTTarget {
   ClusterId: string | null;
   Topic: string | null;
   SourceRegion: string | null;
   UserName: string | null;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   TargetProduceConcurrentThreadCount?: number | null | undefined;
   FilterFromTimestampMs?: number | null | undefined;
   Endpoint?: string | null | undefined;
+}
+export interface RouterNetworkConnectConfig {
+  NetworkConnectType?: string | null | undefined;
+  VpcId?: string | null | undefined;
+  SubnetId?: string | null | undefined;
+  VgwType?: string | null | undefined;
+  ExtraNetworkId?: string | null | undefined;
 }
 export interface RocketMQRouterRuleInfo {
   SourceType: string;
@@ -481,6 +524,8 @@ export interface RocketMQRouterRuleInfo {
   AliasName?: string | undefined;
   TenMQTTSource?: RouterTencentMQTTSource | undefined;
   TenMQTTTarget?: RouterTencentMQTTTarget | undefined;
+  SourceNetworkConnectConfig?: RouterNetworkConnectConfig | undefined;
+  TargetNetworkConnectConfig?: RouterNetworkConnectConfig | undefined;
 }
 export interface CreateRocketMQRouterRuleRequest {
   StartNow: boolean;
@@ -519,6 +564,11 @@ export interface CreateRocketMQTopicV2Request {
 export interface CreateRocketMQTopicV2Response {
   RequestId?: string | undefined;
 }
+export interface RocketMQVpcInfo {
+  VpcId: string;
+  SubnetId: string;
+  VpcName?: string | undefined;
+}
 export interface PublicAccessRule {
   IpRule: string;
   Allow: boolean;
@@ -527,17 +577,20 @@ export interface PublicAccessRule {
 export type PublicAccessRuleList = Array<PublicAccessRule>;
 export interface CreateRocketMQVipInstanceRequest {
   Name: string;
+  VpcInfo: RocketMQVpcInfo;
   Spec: string;
   StorageSize: number;
-  ZoneIds: StringList;
-  VpcInfo: VpcInfo;
-  TimeSpan: number;
-  NodeCount?: number | undefined;
+  ZoneIds?: StringList | undefined;
   GeneralSkuCode?: string | undefined;
-  SupportsMigrateToCloud?: boolean | undefined;
+  NodeCount?: number | undefined;
   EnablePublic?: boolean | undefined;
   Bandwidth?: number | undefined;
   IpRules?: PublicAccessRuleList | undefined;
+  BillingFlow?: boolean | undefined;
+  MaxTopicNum?: number | undefined;
+  PayMode?: string | undefined;
+  TimeSpan?: number | undefined;
+  RenewFlag?: number | undefined;
   Tags?: TagList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -560,7 +613,7 @@ export interface EnvironmentRoleSet {
 export type EnvironmentRoleSetList = Array<EnvironmentRoleSet>;
 export interface CreateRoleResponse {
   RoleName?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Remark?: string | null | undefined;
   EnvironmentRoleSets?: EnvironmentRoleSetList | null | undefined;
   RequestId?: string | undefined;
@@ -691,6 +744,18 @@ export interface DeleteRabbitMQPermissionRequest {
   region?: string | undefined;
 }
 export interface DeleteRabbitMQPermissionResponse {
+  RequestId?: string | undefined;
+}
+export interface DeleteRabbitMQPrometheusEndpointRequest {
+  InstanceId: string;
+  VpcId: string;
+  SubnetId: string;
+  VpcEndpoint: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DeleteRabbitMQPrometheusEndpointResponse {
+  Message?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface DeleteRabbitMQUserRequest {
@@ -1430,6 +1495,7 @@ export interface PulsarProClusterInfo {
   ElasticTpsEnabled?: number | undefined;
   EncryptionStatus?: number | undefined;
   AutoExpansionEnabled?: number | undefined;
+  PayMode?: number | undefined;
 }
 export interface SecurityPolicy {
   Route?: string | null | undefined;
@@ -1468,6 +1534,9 @@ export interface PulsarProClusterSpecInfo {
   BrokerMaxConnectionsPerIp?: number | undefined;
   MaximumElasticStorage?: number | undefined;
   TotalTps?: number | undefined;
+  TopicsPartitionsUsed?: number | undefined;
+  TopicsUsed?: number | undefined;
+  MaxTopicsUpperBound?: number | undefined;
 }
 export interface CertificateInfo {
   CertificateId?: string | undefined;
@@ -1645,6 +1714,17 @@ export interface DescribeRabbitMQPermissionResponse {
   RabbitMQPermissionList?: RabbitMQPermissionList | undefined;
   RequestId?: string | undefined;
 }
+export interface DescribeRabbitMQPrometheusEndpointRequest {
+  InstanceId: string;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface DescribeRabbitMQPrometheusEndpointResponse {
+  Status?: string | undefined;
+  ErrorMessage?: string | null | undefined;
+  PrometheusEndpointInfo?: PrometheusEndpointInfo | null | undefined;
+  RequestId?: string | undefined;
+}
 export interface DescribeRabbitMQQueueDetailRequest {
   InstanceId: string;
   VirtualHost: string;
@@ -1742,7 +1822,7 @@ export interface DescribeRabbitMQUserRequest {
 export interface RabbitMQUser {
   InstanceId?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   CreateTime?: string | undefined;
@@ -1765,16 +1845,6 @@ export interface DescribeRabbitMQVipInstanceRequest {
   ClusterId: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
-}
-export interface VpcEndpointInfo {
-  VpcId?: string | undefined;
-  SubnetId?: string | undefined;
-  VpcEndpoint?: string | undefined;
-  VpcDataStreamEndpointStatus?: string | undefined;
-  VpcTlsEndpoint?: string | undefined;
-  VpcErrorMessage?: string | undefined;
-  Id?: string | undefined;
-  VpcStreamEndpoint?: string | undefined;
 }
 export type VpcEndpointInfoList = Array<VpcEndpointInfo>;
 export interface RabbitMQClusterInfo {
@@ -1821,17 +1891,11 @@ export interface RabbitMQClusterSpecInfo {
   MaxStorage?: number | undefined;
   PublicNetworkTps?: number | undefined;
 }
-export interface PrometheusEndpointInfo {
-  PrometheusEndpointStatus?: string | null | undefined;
-  VpcPrometheusEndpoint?: StringList | null | undefined;
-  NodePrometheusAddress?: StringList | null | undefined;
-  VpcEndpointInfo?: VpcEndpointInfo | null | undefined;
-}
 export interface RabbitMQClusterAccessInfo {
   PublicAccessEndpoint?: string | null | undefined;
   WebConsoleEndpoint?: string | undefined;
   WebConsoleUsername?: string | undefined;
-  WebConsolePassword?: string | Redacted.Redacted<string> | undefined;
+  WebConsolePassword?: Redacted.Redacted<string> | undefined;
   PublicAccessEndpointStatus?: boolean | undefined;
   PublicControlConsoleSwitchStatus?: boolean | undefined;
   VpcControlConsoleSwitchStatus?: boolean | undefined;
@@ -1979,11 +2043,7 @@ export interface DescribeRocketMQClusterRequest {
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
-export interface VpcConfig {
-  VpcId?: string | undefined;
-  SubnetId?: string | undefined;
-}
-export type VpcConfigList = Array<VpcConfig>;
+export type RocketMQVpcInfoList = Array<RocketMQVpcInfo>;
 export interface RocketMQClusterInfo {
   ClusterId?: string | undefined;
   ClusterName?: string | undefined;
@@ -1993,7 +2053,7 @@ export interface RocketMQClusterInfo {
   PublicEndPoint?: string | undefined;
   VpcEndPoint?: string | undefined;
   SupportNamespaceEndpoint?: boolean | null | undefined;
-  Vpcs?: VpcConfigList | null | undefined;
+  Vpcs?: RocketMQVpcInfoList | null | undefined;
   IsVip?: boolean | null | undefined;
   RocketMQFlag?: boolean | null | undefined;
   Status?: number | null | undefined;
@@ -2014,9 +2074,10 @@ export interface RocketMQClusterInfo {
   AutoCreateTopicEnabled?: boolean | undefined;
   AdminFeatureEnabled?: boolean | undefined;
   AdminAccessKey?: string | null | undefined;
-  AdminSecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  AdminSecretKey?: Redacted.Redacted<string> | null | undefined;
   EnableDeletionProtection?: boolean | undefined;
   AutoCreateConsumeGroupEnabled?: boolean | null | undefined;
+  PayMode?: number | undefined;
 }
 export interface RocketMQTopicDistribution {
   TopicType?: string | undefined;
@@ -2271,6 +2332,14 @@ export interface RocketMQMessageTrack {
   ConsumeStatusSource?: string | undefined;
 }
 export type RocketMQMessageTrackList = Array<RocketMQMessageTrack>;
+export interface DuplicateMsgItem {
+  Body?: string | null | undefined;
+  Properties?: string | null | undefined;
+  ProduceTime?: string | null | undefined;
+  MsgId?: string | null | undefined;
+  ProducerAddr?: string | null | undefined;
+}
+export type DuplicateMsgItemList = Array<DuplicateMsgItem>;
 export interface DescribeRocketMQMsgResponse {
   Body?: string | undefined;
   Properties?: string | undefined;
@@ -2280,6 +2349,8 @@ export interface DescribeRocketMQMsgResponse {
   MessageTracks?: RocketMQMessageTrackList | null | undefined;
   ShowTopicName?: string | null | undefined;
   MessageTracksCount?: number | undefined;
+  DuplicateMessages?: DuplicateMsgItemList | null | undefined;
+  DuplicateMessagesCount?: number | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeRocketMQMsgTraceRequest {
@@ -2289,6 +2360,8 @@ export interface DescribeRocketMQMsgTraceRequest {
   MsgId: string;
   GroupName?: string | undefined;
   QueryDeadLetterMessage?: string | undefined;
+  QueryDelayMessage?: boolean | undefined;
+  QueryRetryMessage?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2393,7 +2466,7 @@ export interface DescribeRocketMQRolesRequest {
 }
 export interface Role {
   RoleName?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
@@ -2428,7 +2501,7 @@ export interface DescribeRocketMQSmoothMigrationTaskResponse {
   SubnetId?: string | null | undefined;
   EnableACL?: boolean | undefined;
   AccessKey?: string | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   TaskError?: string | null | undefined;
   TaskStatus?: string | undefined;
   TaskId?: string | undefined;
@@ -2532,6 +2605,7 @@ export interface RocketMQMsgLog {
   PulsarMsgId?: string | undefined;
   DeadLetterResendTimes?: number | null | undefined;
   ResendSuccessCount?: number | null | undefined;
+  EnterDeadLetterTime?: string | null | undefined;
 }
 export type RocketMQMsgLogList = Array<RocketMQMsgLog>;
 export interface DescribeRocketMQTopicMsgsResponse {
@@ -2860,6 +2934,8 @@ export interface ExportRocketMQMessageDetailRequest {
   MsgId: string;
   IncludeMsgBody: boolean;
   DeadLetterMsg?: boolean | undefined;
+  QueryRetryMessage?: boolean | undefined;
+  GroupId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3031,7 +3107,7 @@ export interface ModifyRabbitMQPermissionResponse {
 export interface ModifyRabbitMQUserRequest {
   InstanceId: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Description?: string | undefined;
   Tags?: StringList | undefined;
   MaxConnections?: number | undefined;
@@ -3287,7 +3363,7 @@ export interface RewindCmqQueueResponse {
 export interface SendBatchMessagesRequest {
   Topic: string;
   Payload: string;
-  StringToken?: string | Redacted.Redacted<string> | undefined;
+  StringToken?: Redacted.Redacted<string> | undefined;
   ProducerName?: string | undefined;
   SendTimeout?: number | undefined;
   MaxPendingMessages?: number | undefined;
@@ -3317,7 +3393,7 @@ export interface SendCmqMsgResponse {
 export interface SendMessagesRequest {
   Topic: string;
   Payload: string;
-  StringToken?: string | Redacted.Redacted<string> | undefined;
+  StringToken?: Redacted.Redacted<string> | undefined;
   ProducerName?: string | undefined;
   SendTimeout?: number | undefined;
   MaxPendingMessages?: number | undefined;
@@ -3430,7 +3506,7 @@ export const clearCmqSubscriptionFilterTags: API.OperationMethod<
   ClearCmqSubscriptionFilterTagsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ClearCmqSubscriptionFilterTagsRequest>,
+  input: __S(1296, __c81, 0) as any as S.Schema<ClearCmqSubscriptionFilterTagsRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ClearCmqSubscriptionFilterTagsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3447,8 +3523,8 @@ export const createCmqQueue: API.OperationMethod<
   CreateCmqQueueError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<CreateCmqQueueRequest>,
-  output: __S(1377, __c86, 1) as any as S.Schema<CreateCmqQueueResponse>,
+  input: __S(1520, __c95, 0) as any as S.Schema<CreateCmqQueueRequest>,
+  output: __S(1521, __c95, 1) as any as S.Schema<CreateCmqQueueResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3464,8 +3540,8 @@ export const createCmqSubscribe: API.OperationMethod<
   CreateCmqSubscribeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<CreateCmqSubscribeRequest>,
-  output: __S(1569, __c98, 1) as any as S.Schema<CreateCmqSubscribeResponse>,
+  input: __S(1712, __c107, 0) as any as S.Schema<CreateCmqSubscribeRequest>,
+  output: __S(1713, __c107, 1) as any as S.Schema<CreateCmqSubscribeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3481,8 +3557,8 @@ export const createCmqTopic: API.OperationMethod<
   CreateCmqTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1776, __c111, 0) as any as S.Schema<CreateCmqTopicRequest>,
-  output: __S(1777, __c111, 1) as any as S.Schema<CreateCmqTopicResponse>,
+  input: __S(1920, __c120, 0) as any as S.Schema<CreateCmqTopicRequest>,
+  output: __S(1921, __c120, 1) as any as S.Schema<CreateCmqTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3498,8 +3574,8 @@ export const createEnvironment: API.OperationMethod<
   CreateEnvironmentError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2032, __c127, 0) as any as S.Schema<CreateEnvironmentRequest>,
-  output: __S(2033, __c127, 1) as any as S.Schema<CreateEnvironmentResponse>,
+  input: __S(2160, __c135, 0) as any as S.Schema<CreateEnvironmentRequest>,
+  output: __S(2161, __c135, 1) as any as S.Schema<CreateEnvironmentResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3515,7 +3591,7 @@ export const createEnvironmentRole: API.OperationMethod<
   CreateEnvironmentRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2256, __c141, 0) as any as S.Schema<CreateEnvironmentRoleRequest>,
+  input: __S(2400, __c150, 0) as any as S.Schema<CreateEnvironmentRoleRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateEnvironmentRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3532,8 +3608,8 @@ export const createProCluster: API.OperationMethod<
   CreateProClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c156, 0) as any as S.Schema<CreateProClusterRequest>,
-  output: __S(2497, __c156, 1) as any as S.Schema<CreateProClusterResponse>,
+  input: __S(2625, __c164, 1) as any as S.Schema<CreateProClusterRequest>,
+  output: __S(2626, __c164, 2) as any as S.Schema<CreateProClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3549,14 +3625,31 @@ export const createRabbitMQBinding: API.OperationMethod<
   CreateRabbitMQBindingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c174, 0) as any as S.Schema<CreateRabbitMQBindingRequest>,
-  output: __S(2800, __c175, 0) as any as S.Schema<CreateRabbitMQBindingResponse>,
+  input: __S(2896, __c181, 0) as any as S.Schema<CreateRabbitMQBindingRequest>,
+  output: __S(2912, __c182, 0) as any as S.Schema<CreateRabbitMQBindingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateRabbitMQBinding",
+}));
+
+export type CreateRabbitMQPrometheusEndpointError = TencentCloudOpError;
+export const createRabbitMQPrometheusEndpoint: API.OperationMethod<
+  CreateRabbitMQPrometheusEndpointRequest,
+  CreateRabbitMQPrometheusEndpointResponse,
+  CreateRabbitMQPrometheusEndpointError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<CreateRabbitMQPrometheusEndpointRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<CreateRabbitMQPrometheusEndpointResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateRabbitMQPrometheusEndpoint",
 }));
 
 export type CreateRabbitMQUserError = TencentCloudOpError;
@@ -3566,8 +3659,8 @@ export const createRabbitMQUser: API.OperationMethod<
   CreateRabbitMQUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateRabbitMQUserRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<CreateRabbitMQUserResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<CreateRabbitMQUserRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<CreateRabbitMQUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3583,8 +3676,8 @@ export const createRabbitMQVipInstance: API.OperationMethod<
   CreateRabbitMQVipInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<CreateRabbitMQVipInstanceRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<CreateRabbitMQVipInstanceResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<CreateRabbitMQVipInstanceRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<CreateRabbitMQVipInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3600,8 +3693,8 @@ export const createRabbitMQVirtualHost: API.OperationMethod<
   CreateRabbitMQVirtualHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateRabbitMQVirtualHostRequest>,
-  output: __S(433, __c27, 1) as any as S.Schema<CreateRabbitMQVirtualHostResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<CreateRabbitMQVirtualHostRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<CreateRabbitMQVirtualHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3617,8 +3710,8 @@ export const createRocketMQCluster: API.OperationMethod<
   CreateRocketMQClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<CreateRocketMQClusterRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<CreateRocketMQClusterResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<CreateRocketMQClusterRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<CreateRocketMQClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3634,7 +3727,7 @@ export const createRocketMQEnvironmentRole: API.OperationMethod<
   CreateRocketMQEnvironmentRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<CreateRocketMQEnvironmentRoleRequest>,
+  input: __S(1088, __c68, 0) as any as S.Schema<CreateRocketMQEnvironmentRoleRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQEnvironmentRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3651,7 +3744,7 @@ export const createRocketMQGroup: API.OperationMethod<
   CreateRocketMQGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<CreateRocketMQGroupRequest>,
+  input: __S(1200, __c75, 0) as any as S.Schema<CreateRocketMQGroupRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3668,7 +3761,7 @@ export const createRocketMQGroupV2: API.OperationMethod<
   CreateRocketMQGroupV2Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<CreateRocketMQGroupV2Request>,
+  input: __S(1216, __c76, 0) as any as S.Schema<CreateRocketMQGroupV2Request>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQGroupV2Response>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3685,7 +3778,7 @@ export const createRocketMQMigrationTask: API.OperationMethod<
   CreateRocketMQMigrationTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1090, __c68, 2) as any as S.Schema<CreateRocketMQMigrationTaskRequest>,
+  input: __S(1234, __c77, 2) as any as S.Schema<CreateRocketMQMigrationTaskRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQMigrationTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3702,7 +3795,7 @@ export const createRocketMQNamespace: API.OperationMethod<
   CreateRocketMQNamespaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<CreateRocketMQNamespaceRequest>,
+  input: __S(1280, __c80, 0) as any as S.Schema<CreateRocketMQNamespaceRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQNamespaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3719,8 +3812,8 @@ export const createRocketMQRole: API.OperationMethod<
   CreateRocketMQRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<CreateRocketMQRoleRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<CreateRocketMQRoleResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<CreateRocketMQRoleRequest>,
+  output: __S(1313, __c82, 1) as any as S.Schema<CreateRocketMQRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3736,7 +3829,7 @@ export const createRocketMQRouterRule: API.OperationMethod<
   CreateRocketMQRouterRuleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1193, __c74, 9) as any as S.Schema<CreateRocketMQRouterRuleRequest>,
+  input: __S(1338, __c83, 10) as any as S.Schema<CreateRocketMQRouterRuleRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQRouterRuleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3753,7 +3846,7 @@ export const createRocketMQTopic: API.OperationMethod<
   CreateRocketMQTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Schema<CreateRocketMQTopicRequest>,
+  input: __S(1344, __c84, 0) as any as S.Schema<CreateRocketMQTopicRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3770,7 +3863,7 @@ export const createRocketMQTopicV2: API.OperationMethod<
   CreateRocketMQTopicV2Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Schema<CreateRocketMQTopicV2Request>,
+  input: __S(1360, __c85, 0) as any as S.Schema<CreateRocketMQTopicV2Request>,
   output: __S(32, __c2, 0) as any as S.Schema<CreateRocketMQTopicV2Response>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3787,8 +3880,8 @@ export const createRocketMQVipInstance: API.OperationMethod<
   CreateRocketMQVipInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<CreateRocketMQVipInstanceRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<CreateRocketMQVipInstanceResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateRocketMQVipInstanceRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<CreateRocketMQVipInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3804,8 +3897,8 @@ export const createRole: API.OperationMethod<
   CreateRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<CreateRoleRequest>,
-  output: __S(1265, __c79, 1) as any as S.Schema<CreateRoleResponse>,
+  input: __S(1424, __c89, 0) as any as S.Schema<CreateRoleRequest>,
+  output: __S(1425, __c89, 1) as any as S.Schema<CreateRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3821,8 +3914,8 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1296, __c81, 0) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(1297, __c81, 1) as any as S.Schema<CreateSubscriptionResponse>,
+  input: __S(1456, __c91, 0) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(1457, __c91, 1) as any as S.Schema<CreateSubscriptionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3838,8 +3931,8 @@ export const createTopic: API.OperationMethod<
   CreateTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<CreateTopicRequest>,
-  output: __S(1313, __c82, 1) as any as S.Schema<CreateTopicResponse>,
+  input: __S(1472, __c92, 0) as any as S.Schema<CreateTopicRequest>,
+  output: __S(1473, __c92, 1) as any as S.Schema<CreateTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3855,8 +3948,8 @@ export const deleteCluster: API.OperationMethod<
   DeleteClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<DeleteClusterRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<DeleteClusterResponse>,
+  input: __S(1488, __c93, 0) as any as S.Schema<DeleteClusterRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<DeleteClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3872,7 +3965,7 @@ export const deleteCmqQueue: API.OperationMethod<
   DeleteCmqQueueError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<DeleteCmqQueueRequest>,
+  input: __S(1504, __c94, 0) as any as S.Schema<DeleteCmqQueueRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteCmqQueueResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3889,7 +3982,7 @@ export const deleteCmqSubscribe: API.OperationMethod<
   DeleteCmqSubscribeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<DeleteCmqSubscribeRequest>,
+  input: __S(1552, __c97, 0) as any as S.Schema<DeleteCmqSubscribeRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteCmqSubscribeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3906,7 +3999,7 @@ export const deleteCmqTopic: API.OperationMethod<
   DeleteCmqTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c88, 0) as any as S.Schema<DeleteCmqTopicRequest>,
+  input: __S(1568, __c98, 0) as any as S.Schema<DeleteCmqTopicRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteCmqTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3923,7 +4016,7 @@ export const deleteEnvironmentRoles: API.OperationMethod<
   DeleteEnvironmentRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1424, __c89, 0) as any as S.Schema<DeleteEnvironmentRolesRequest>,
+  input: __S(1584, __c99, 0) as any as S.Schema<DeleteEnvironmentRolesRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteEnvironmentRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3940,8 +4033,8 @@ export const deleteEnvironments: API.OperationMethod<
   DeleteEnvironmentsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c90, 0) as any as S.Schema<DeleteEnvironmentsRequest>,
-  output: __S(1441, __c90, 1) as any as S.Schema<DeleteEnvironmentsResponse>,
+  input: __S(1600, __c100, 0) as any as S.Schema<DeleteEnvironmentsRequest>,
+  output: __S(1601, __c100, 1) as any as S.Schema<DeleteEnvironmentsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3957,8 +4050,8 @@ export const deleteProCluster: API.OperationMethod<
   DeleteProClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1456, __c91, 0) as any as S.Schema<DeleteProClusterRequest>,
-  output: __S(1457, __c91, 1) as any as S.Schema<DeleteProClusterResponse>,
+  input: __S(1616, __c101, 0) as any as S.Schema<DeleteProClusterRequest>,
+  output: __S(1617, __c101, 1) as any as S.Schema<DeleteProClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3974,8 +4067,8 @@ export const deleteRabbitMQBinding: API.OperationMethod<
   DeleteRabbitMQBindingError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c92, 0) as any as S.Schema<DeleteRabbitMQBindingRequest>,
-  output: __S(2800, __c175, 0) as any as S.Schema<DeleteRabbitMQBindingResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<DeleteRabbitMQBindingRequest>,
+  output: __S(2912, __c182, 0) as any as S.Schema<DeleteRabbitMQBindingResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3991,7 +4084,7 @@ export const deleteRabbitMQPermission: API.OperationMethod<
   DeleteRabbitMQPermissionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1488, __c93, 0) as any as S.Schema<DeleteRabbitMQPermissionRequest>,
+  input: __S(1648, __c103, 0) as any as S.Schema<DeleteRabbitMQPermissionRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRabbitMQPermissionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4001,6 +4094,23 @@ export const deleteRabbitMQPermission: API.OperationMethod<
   span: "DeleteRabbitMQPermission",
 }));
 
+export type DeleteRabbitMQPrometheusEndpointError = TencentCloudOpError;
+export const deleteRabbitMQPrometheusEndpoint: API.OperationMethod<
+  DeleteRabbitMQPrometheusEndpointRequest,
+  DeleteRabbitMQPrometheusEndpointResponse,
+  DeleteRabbitMQPrometheusEndpointError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1664, __c104, 0) as any as S.Schema<DeleteRabbitMQPrometheusEndpointRequest>,
+  output: __S(1665, __c104, 1) as any as S.Schema<DeleteRabbitMQPrometheusEndpointResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteRabbitMQPrometheusEndpoint",
+}));
+
 export type DeleteRabbitMQUserError = TencentCloudOpError;
 export const deleteRabbitMQUser: API.OperationMethod<
   DeleteRabbitMQUserRequest,
@@ -4008,7 +4118,7 @@ export const deleteRabbitMQUser: API.OperationMethod<
   DeleteRabbitMQUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<DeleteRabbitMQUserRequest>,
+  input: __S(1680, __c105, 0) as any as S.Schema<DeleteRabbitMQUserRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRabbitMQUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4025,8 +4135,8 @@ export const deleteRabbitMQVipInstance: API.OperationMethod<
   DeleteRabbitMQVipInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<DeleteRabbitMQVipInstanceRequest>,
-  output: __S(256, __c16, 0) as any as S.Schema<DeleteRabbitMQVipInstanceResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<DeleteRabbitMQVipInstanceRequest>,
+  output: __S(512, __c32, 0) as any as S.Schema<DeleteRabbitMQVipInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4042,7 +4152,7 @@ export const deleteRabbitMQVirtualHost: API.OperationMethod<
   DeleteRabbitMQVirtualHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c96, 0) as any as S.Schema<DeleteRabbitMQVirtualHostRequest>,
+  input: __S(1744, __c109, 0) as any as S.Schema<DeleteRabbitMQVirtualHostRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRabbitMQVirtualHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4059,7 +4169,7 @@ export const deleteRocketMQCluster: API.OperationMethod<
   DeleteRocketMQClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<DeleteRocketMQClusterRequest>,
+  input: __S(1760, __c110, 0) as any as S.Schema<DeleteRocketMQClusterRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRocketMQClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4076,7 +4186,7 @@ export const deleteRocketMQEnvironmentRoles: API.OperationMethod<
   DeleteRocketMQEnvironmentRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<DeleteRocketMQEnvironmentRolesRequest>,
+  input: __S(1776, __c111, 0) as any as S.Schema<DeleteRocketMQEnvironmentRolesRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRocketMQEnvironmentRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4093,7 +4203,7 @@ export const deleteRocketMQGroup: API.OperationMethod<
   DeleteRocketMQGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<DeleteRocketMQGroupRequest>,
+  input: __S(1792, __c112, 0) as any as S.Schema<DeleteRocketMQGroupRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRocketMQGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4110,7 +4220,7 @@ export const deleteRocketMQNamespace: API.OperationMethod<
   DeleteRocketMQNamespaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<DeleteRocketMQNamespaceRequest>,
+  input: __S(1808, __c113, 0) as any as S.Schema<DeleteRocketMQNamespaceRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRocketMQNamespaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4127,8 +4237,8 @@ export const deleteRocketMQRoles: API.OperationMethod<
   DeleteRocketMQRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1648, __c103, 0) as any as S.Schema<DeleteRocketMQRolesRequest>,
-  output: __S(1664, __c104, 0) as any as S.Schema<DeleteRocketMQRolesResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<DeleteRocketMQRolesRequest>,
+  output: __S(1840, __c115, 0) as any as S.Schema<DeleteRocketMQRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4144,7 +4254,7 @@ export const deleteRocketMQTopic: API.OperationMethod<
   DeleteRocketMQTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1680, __c105, 0) as any as S.Schema<DeleteRocketMQTopicRequest>,
+  input: __S(1856, __c116, 0) as any as S.Schema<DeleteRocketMQTopicRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRocketMQTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4161,7 +4271,7 @@ export const deleteRocketMQVipInstance: API.OperationMethod<
   DeleteRocketMQVipInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<DeleteRocketMQVipInstanceRequest>,
+  input: __S(1872, __c117, 0) as any as S.Schema<DeleteRocketMQVipInstanceRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<DeleteRocketMQVipInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4178,8 +4288,8 @@ export const deleteRoles: API.OperationMethod<
   DeleteRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1712, __c107, 0) as any as S.Schema<DeleteRolesRequest>,
-  output: __S(1664, __c104, 0) as any as S.Schema<DeleteRolesResponse>,
+  input: __S(1888, __c118, 0) as any as S.Schema<DeleteRolesRequest>,
+  output: __S(1840, __c115, 0) as any as S.Schema<DeleteRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4195,8 +4305,8 @@ export const deleteSubscriptions: API.OperationMethod<
   DeleteSubscriptionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1730, __c108, 2) as any as S.Schema<DeleteSubscriptionsRequest>,
-  output: __S(1731, __c108, 3) as any as S.Schema<DeleteSubscriptionsResponse>,
+  input: __S(1906, __c119, 2) as any as S.Schema<DeleteSubscriptionsRequest>,
+  output: __S(1907, __c119, 3) as any as S.Schema<DeleteSubscriptionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4212,8 +4322,8 @@ export const deleteTopics: API.OperationMethod<
   DeleteTopicsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1746, __c109, 2) as any as S.Schema<DeleteTopicsRequest>,
-  output: __S(1747, __c109, 3) as any as S.Schema<DeleteTopicsResponse>,
+  input: __S(1938, __c121, 2) as any as S.Schema<DeleteTopicsRequest>,
+  output: __S(1939, __c121, 3) as any as S.Schema<DeleteTopicsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4229,8 +4339,8 @@ export const describeAllTenants: API.OperationMethod<
   DescribeAllTenantsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<DescribeAllTenantsRequest>,
-  output: __S(1763, __c110, 3) as any as S.Schema<DescribeAllTenantsResponse>,
+  input: __S(1952, __c122, 0) as any as S.Schema<DescribeAllTenantsRequest>,
+  output: __S(1955, __c122, 3) as any as S.Schema<DescribeAllTenantsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4246,8 +4356,8 @@ export const describeAMQPClusters: API.OperationMethod<
   DescribeAMQPClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<DescribeAMQPClustersRequest>,
-  output: __S(1797, __c112, 5) as any as S.Schema<DescribeAMQPClustersResponse>,
+  input: __S(1968, __c123, 0) as any as S.Schema<DescribeAMQPClustersRequest>,
+  output: __S(1973, __c123, 5) as any as S.Schema<DescribeAMQPClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4263,8 +4373,8 @@ export const describeBindClusters: API.OperationMethod<
   DescribeBindClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1840, __c115, 0) as any as S.Schema<DescribeBindClustersRequest>,
-  output: __S(1843, __c115, 3) as any as S.Schema<DescribeBindClustersResponse>,
+  input: __S(2016, __c126, 0) as any as S.Schema<DescribeBindClustersRequest>,
+  output: __S(2019, __c126, 3) as any as S.Schema<DescribeBindClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4280,8 +4390,8 @@ export const describeBindVpcs: API.OperationMethod<
   DescribeBindVpcsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<DescribeBindVpcsRequest>,
-  output: __S(1859, __c116, 3) as any as S.Schema<DescribeBindVpcsResponse>,
+  input: __S(2032, __c127, 0) as any as S.Schema<DescribeBindVpcsRequest>,
+  output: __S(2035, __c127, 3) as any as S.Schema<DescribeBindVpcsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4297,8 +4407,8 @@ export const describeClusterDetail: API.OperationMethod<
   DescribeClusterDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<DescribeClusterDetailRequest>,
-  output: __S(1873, __c117, 1) as any as S.Schema<DescribeClusterDetailResponse>,
+  input: __S(2048, __c128, 0) as any as S.Schema<DescribeClusterDetailRequest>,
+  output: __S(2049, __c128, 1) as any as S.Schema<DescribeClusterDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4314,8 +4424,8 @@ export const describeClusters: API.OperationMethod<
   DescribeClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<DescribeClustersRequest>,
-  output: __S(1906, __c119, 2) as any as S.Schema<DescribeClustersResponse>,
+  input: __S(2080, __c130, 0) as any as S.Schema<DescribeClustersRequest>,
+  output: __S(2082, __c130, 2) as any as S.Schema<DescribeClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4331,8 +4441,8 @@ export const describeCmqQueueDetail: API.OperationMethod<
   DescribeCmqQueueDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c120, 0) as any as S.Schema<DescribeCmqQueueDetailRequest>,
-  output: __S(1921, __c120, 1) as any as S.Schema<DescribeCmqQueueDetailResponse>,
+  input: __S(2096, __c131, 0) as any as S.Schema<DescribeCmqQueueDetailRequest>,
+  output: __S(2097, __c131, 1) as any as S.Schema<DescribeCmqQueueDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4348,8 +4458,8 @@ export const describeCmqQueues: API.OperationMethod<
   DescribeCmqQueuesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c122, 0) as any as S.Schema<DescribeCmqQueuesRequest>,
-  output: __S(1954, __c122, 2) as any as S.Schema<DescribeCmqQueuesResponse>,
+  input: __S(2128, __c133, 0) as any as S.Schema<DescribeCmqQueuesRequest>,
+  output: __S(2130, __c133, 2) as any as S.Schema<DescribeCmqQueuesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4365,8 +4475,8 @@ export const describeCmqSubscriptionDetail: API.OperationMethod<
   DescribeCmqSubscriptionDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1968, __c123, 0) as any as S.Schema<DescribeCmqSubscriptionDetailRequest>,
-  output: __S(1971, __c123, 3) as any as S.Schema<DescribeCmqSubscriptionDetailResponse>,
+  input: __S(2144, __c134, 0) as any as S.Schema<DescribeCmqSubscriptionDetailRequest>,
+  output: __S(2147, __c134, 3) as any as S.Schema<DescribeCmqSubscriptionDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4382,8 +4492,8 @@ export const describeCmqTopicDetail: API.OperationMethod<
   DescribeCmqTopicDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c124, 0) as any as S.Schema<DescribeCmqTopicDetailRequest>,
-  output: __S(1985, __c124, 1) as any as S.Schema<DescribeCmqTopicDetailResponse>,
+  input: __S(2192, __c137, 0) as any as S.Schema<DescribeCmqTopicDetailRequest>,
+  output: __S(2193, __c137, 1) as any as S.Schema<DescribeCmqTopicDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4399,8 +4509,8 @@ export const describeCmqTopics: API.OperationMethod<
   DescribeCmqTopicsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c126, 0) as any as S.Schema<DescribeCmqTopicsRequest>,
-  output: __S(2018, __c126, 2) as any as S.Schema<DescribeCmqTopicsResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<DescribeCmqTopicsRequest>,
+  output: __S(2226, __c139, 2) as any as S.Schema<DescribeCmqTopicsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4416,8 +4526,8 @@ export const describeEnvironmentAttributes: API.OperationMethod<
   DescribeEnvironmentAttributesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2064, __c129, 0) as any as S.Schema<DescribeEnvironmentAttributesRequest>,
-  output: __S(2065, __c129, 1) as any as S.Schema<DescribeEnvironmentAttributesResponse>,
+  input: __S(2240, __c140, 0) as any as S.Schema<DescribeEnvironmentAttributesRequest>,
+  output: __S(2241, __c140, 1) as any as S.Schema<DescribeEnvironmentAttributesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4433,8 +4543,8 @@ export const describeEnvironmentRoles: API.OperationMethod<
   DescribeEnvironmentRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c130, 0) as any as S.Schema<DescribeEnvironmentRolesRequest>,
-  output: __S(2098, __c131, 2) as any as S.Schema<DescribeEnvironmentRolesResponse>,
+  input: __S(2256, __c141, 0) as any as S.Schema<DescribeEnvironmentRolesRequest>,
+  output: __S(2274, __c142, 2) as any as S.Schema<DescribeEnvironmentRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4450,8 +4560,8 @@ export const describeEnvironments: API.OperationMethod<
   DescribeEnvironmentsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c132, 0) as any as S.Schema<DescribeEnvironmentsRequest>,
-  output: __S(2115, __c132, 3) as any as S.Schema<DescribeEnvironmentsResponse>,
+  input: __S(2288, __c143, 0) as any as S.Schema<DescribeEnvironmentsRequest>,
+  output: __S(2291, __c143, 3) as any as S.Schema<DescribeEnvironmentsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4467,8 +4577,8 @@ export const describeMqMsgTrace: API.OperationMethod<
   DescribeMqMsgTraceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2128, __c133, 0) as any as S.Schema<DescribeMqMsgTraceRequest>,
-  output: __S(2146, __c134, 2) as any as S.Schema<DescribeMqMsgTraceResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<DescribeMqMsgTraceRequest>,
+  output: __S(2322, __c145, 2) as any as S.Schema<DescribeMqMsgTraceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4484,8 +4594,8 @@ export const describeMsg: API.OperationMethod<
   DescribeMsgError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2160, __c135, 0) as any as S.Schema<DescribeMsgRequest>,
-  output: __S(2161, __c135, 1) as any as S.Schema<DescribeMsgResponse>,
+  input: __S(2336, __c146, 0) as any as S.Schema<DescribeMsgRequest>,
+  output: __S(2337, __c146, 1) as any as S.Schema<DescribeMsgResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4501,8 +4611,8 @@ export const describeMsgTrace: API.OperationMethod<
   DescribeMsgTraceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c136, 0) as any as S.Schema<DescribeMsgTraceRequest>,
-  output: __S(2182, __c136, 6) as any as S.Schema<DescribeMsgTraceResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<DescribeMsgTraceRequest>,
+  output: __S(2358, __c147, 6) as any as S.Schema<DescribeMsgTraceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4518,8 +4628,8 @@ export const describeNamespaceBundlesOpt: API.OperationMethod<
   DescribeNamespaceBundlesOptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2192, __c137, 0) as any as S.Schema<DescribeNamespaceBundlesOptRequest>,
-  output: __S(2193, __c137, 1) as any as S.Schema<DescribeNamespaceBundlesOptResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<DescribeNamespaceBundlesOptRequest>,
+  output: __S(2369, __c148, 1) as any as S.Schema<DescribeNamespaceBundlesOptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4535,8 +4645,8 @@ export const describeNodeHealthOpt: API.OperationMethod<
   DescribeNodeHealthOptError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c138, 0) as any as S.Schema<DescribeNodeHealthOptRequest>,
-  output: __S(2209, __c138, 1) as any as S.Schema<DescribeNodeHealthOptResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<DescribeNodeHealthOptRequest>,
+  output: __S(2385, __c149, 1) as any as S.Schema<DescribeNodeHealthOptResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4552,8 +4662,8 @@ export const describePublishers: API.OperationMethod<
   DescribePublishersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2225, __c139, 1) as any as S.Schema<DescribePublishersRequest>,
-  output: __S(2228, __c139, 4) as any as S.Schema<DescribePublishersResponse>,
+  input: __S(2417, __c151, 1) as any as S.Schema<DescribePublishersRequest>,
+  output: __S(2420, __c151, 4) as any as S.Schema<DescribePublishersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4569,8 +4679,8 @@ export const describePublisherSummary: API.OperationMethod<
   DescribePublisherSummaryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c140, 0) as any as S.Schema<DescribePublisherSummaryRequest>,
-  output: __S(2241, __c140, 1) as any as S.Schema<DescribePublisherSummaryResponse>,
+  input: __S(2432, __c152, 0) as any as S.Schema<DescribePublisherSummaryRequest>,
+  output: __S(2433, __c152, 1) as any as S.Schema<DescribePublisherSummaryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4586,8 +4696,8 @@ export const describePulsarProInstanceDetail: API.OperationMethod<
   DescribePulsarProInstanceDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c142, 0) as any as S.Schema<DescribePulsarProInstanceDetailRequest>,
-  output: __S(2277, __c142, 5) as any as S.Schema<DescribePulsarProInstanceDetailResponse>,
+  input: __S(2448, __c153, 0) as any as S.Schema<DescribePulsarProInstanceDetailRequest>,
+  output: __S(2453, __c153, 5) as any as S.Schema<DescribePulsarProInstanceDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4603,8 +4713,8 @@ export const describePulsarProInstances: API.OperationMethod<
   DescribePulsarProInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c146, 0) as any as S.Schema<DescribePulsarProInstancesRequest>,
-  output: __S(2339, __c146, 3) as any as S.Schema<DescribePulsarProInstancesResponse>,
+  input: __S(2512, __c157, 0) as any as S.Schema<DescribePulsarProInstancesRequest>,
+  output: __S(2515, __c157, 3) as any as S.Schema<DescribePulsarProInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4620,8 +4730,8 @@ export const describeRabbitMQBindings: API.OperationMethod<
   DescribeRabbitMQBindingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2352, __c147, 0) as any as S.Schema<DescribeRabbitMQBindingsRequest>,
-  output: __S(2355, __c147, 3) as any as S.Schema<DescribeRabbitMQBindingsResponse>,
+  input: __S(2528, __c158, 0) as any as S.Schema<DescribeRabbitMQBindingsRequest>,
+  output: __S(2531, __c158, 3) as any as S.Schema<DescribeRabbitMQBindingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4637,8 +4747,8 @@ export const describeRabbitMQExchanges: API.OperationMethod<
   DescribeRabbitMQExchangesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c148, 0) as any as S.Schema<DescribeRabbitMQExchangesRequest>,
-  output: __S(2371, __c148, 3) as any as S.Schema<DescribeRabbitMQExchangesResponse>,
+  input: __S(2544, __c159, 0) as any as S.Schema<DescribeRabbitMQExchangesRequest>,
+  output: __S(2547, __c159, 3) as any as S.Schema<DescribeRabbitMQExchangesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4654,8 +4764,8 @@ export const describeRabbitMQNodeList: API.OperationMethod<
   DescribeRabbitMQNodeListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2384, __c149, 0) as any as S.Schema<DescribeRabbitMQNodeListRequest>,
-  output: __S(2387, __c149, 3) as any as S.Schema<DescribeRabbitMQNodeListResponse>,
+  input: __S(2560, __c160, 0) as any as S.Schema<DescribeRabbitMQNodeListRequest>,
+  output: __S(2563, __c160, 3) as any as S.Schema<DescribeRabbitMQNodeListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4671,14 +4781,31 @@ export const describeRabbitMQPermission: API.OperationMethod<
   DescribeRabbitMQPermissionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c150, 0) as any as S.Schema<DescribeRabbitMQPermissionRequest>,
-  output: __S(2403, __c150, 3) as any as S.Schema<DescribeRabbitMQPermissionResponse>,
+  input: __S(2576, __c161, 0) as any as S.Schema<DescribeRabbitMQPermissionRequest>,
+  output: __S(2579, __c161, 3) as any as S.Schema<DescribeRabbitMQPermissionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DescribeRabbitMQPermission",
+}));
+
+export type DescribeRabbitMQPrometheusEndpointError = TencentCloudOpError;
+export const describeRabbitMQPrometheusEndpoint: API.OperationMethod<
+  DescribeRabbitMQPrometheusEndpointRequest,
+  DescribeRabbitMQPrometheusEndpointResponse,
+  DescribeRabbitMQPrometheusEndpointError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2592, __c162, 0) as any as S.Schema<DescribeRabbitMQPrometheusEndpointRequest>,
+  output: __S(64, __c4, 0) as any as S.Schema<DescribeRabbitMQPrometheusEndpointResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DescribeRabbitMQPrometheusEndpoint",
 }));
 
 export type DescribeRabbitMQQueueDetailError = TencentCloudOpError;
@@ -4688,8 +4815,8 @@ export const describeRabbitMQQueueDetail: API.OperationMethod<
   DescribeRabbitMQQueueDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2416, __c151, 0) as any as S.Schema<DescribeRabbitMQQueueDetailRequest>,
-  output: __S(2417, __c151, 1) as any as S.Schema<DescribeRabbitMQQueueDetailResponse>,
+  input: __S(2608, __c163, 0) as any as S.Schema<DescribeRabbitMQQueueDetailRequest>,
+  output: __S(2609, __c163, 1) as any as S.Schema<DescribeRabbitMQQueueDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4705,8 +4832,8 @@ export const describeRabbitMQQueues: API.OperationMethod<
   DescribeRabbitMQQueuesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c152, 0) as any as S.Schema<DescribeRabbitMQQueuesRequest>,
-  output: __S(2436, __c152, 4) as any as S.Schema<DescribeRabbitMQQueuesResponse>,
+  input: __S(2656, __c166, 0) as any as S.Schema<DescribeRabbitMQQueuesRequest>,
+  output: __S(2660, __c166, 4) as any as S.Schema<DescribeRabbitMQQueuesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4722,8 +4849,8 @@ export const describeRabbitMQUser: API.OperationMethod<
   DescribeRabbitMQUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2448, __c153, 0) as any as S.Schema<DescribeRabbitMQUserRequest>,
-  output: __S(2451, __c153, 3) as any as S.Schema<DescribeRabbitMQUserResponse>,
+  input: __S(2672, __c167, 0) as any as S.Schema<DescribeRabbitMQUserRequest>,
+  output: __S(2675, __c167, 3) as any as S.Schema<DescribeRabbitMQUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4739,8 +4866,8 @@ export const describeRabbitMQVipInstance: API.OperationMethod<
   DescribeRabbitMQVipInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c154, 0) as any as S.Schema<DescribeRabbitMQVipInstanceRequest>,
-  output: __S(2474, __c154, 10) as any as S.Schema<DescribeRabbitMQVipInstanceResponse>,
+  input: __S(2688, __c168, 0) as any as S.Schema<DescribeRabbitMQVipInstanceRequest>,
+  output: __S(2697, __c168, 9) as any as S.Schema<DescribeRabbitMQVipInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4756,8 +4883,8 @@ export const describeRabbitMQVipInstances: API.OperationMethod<
   DescribeRabbitMQVipInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2544, __c159, 0) as any as S.Schema<DescribeRabbitMQVipInstancesRequest>,
-  output: __S(2547, __c159, 3) as any as S.Schema<DescribeRabbitMQVipInstancesResponse>,
+  input: __S(2720, __c170, 0) as any as S.Schema<DescribeRabbitMQVipInstancesRequest>,
+  output: __S(2723, __c170, 3) as any as S.Schema<DescribeRabbitMQVipInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4773,8 +4900,8 @@ export const describeRabbitMQVirtualHost: API.OperationMethod<
   DescribeRabbitMQVirtualHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c160, 0) as any as S.Schema<DescribeRabbitMQVirtualHostRequest>,
-  output: __S(2565, __c160, 5) as any as S.Schema<DescribeRabbitMQVirtualHostResponse>,
+  input: __S(2736, __c171, 0) as any as S.Schema<DescribeRabbitMQVirtualHostRequest>,
+  output: __S(2741, __c171, 5) as any as S.Schema<DescribeRabbitMQVirtualHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4790,8 +4917,8 @@ export const describeRocketMQCluster: API.OperationMethod<
   DescribeRocketMQClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2576, __c161, 0) as any as S.Schema<DescribeRocketMQClusterRequest>,
-  output: __S(2578, __c161, 2) as any as S.Schema<DescribeRocketMQClusterResponse>,
+  input: __S(2752, __c172, 0) as any as S.Schema<DescribeRocketMQClusterRequest>,
+  output: __S(2754, __c172, 2) as any as S.Schema<DescribeRocketMQClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4807,8 +4934,8 @@ export const describeRocketMQClusters: API.OperationMethod<
   DescribeRocketMQClustersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2640, __c165, 0) as any as S.Schema<DescribeRocketMQClustersRequest>,
-  output: __S(2643, __c165, 3) as any as S.Schema<DescribeRocketMQClustersResponse>,
+  input: __S(2816, __c176, 0) as any as S.Schema<DescribeRocketMQClustersRequest>,
+  output: __S(2819, __c176, 3) as any as S.Schema<DescribeRocketMQClustersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4824,8 +4951,8 @@ export const describeRocketMQConsumerConnectionDetail: API.OperationMethod<
   DescribeRocketMQConsumerConnectionDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c166, 0) as any as S.Schema<DescribeRocketMQConsumerConnectionDetailRequest>,
-  output: __S(2659, __c166, 3) as any as S.Schema<DescribeRocketMQConsumerConnectionDetailResponse>,
+  input: __S(2832, __c177, 0) as any as S.Schema<DescribeRocketMQConsumerConnectionDetailRequest>,
+  output: __S(2835, __c177, 3) as any as S.Schema<DescribeRocketMQConsumerConnectionDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4841,8 +4968,8 @@ export const describeRocketMQConsumerConnections: API.OperationMethod<
   DescribeRocketMQConsumerConnectionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2672, __c167, 0) as any as S.Schema<DescribeRocketMQConsumerConnectionsRequest>,
-  output: __S(2675, __c167, 3) as any as S.Schema<DescribeRocketMQConsumerConnectionsResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<DescribeRocketMQConsumerConnectionsRequest>,
+  output: __S(2851, __c178, 3) as any as S.Schema<DescribeRocketMQConsumerConnectionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4858,8 +4985,8 @@ export const describeRocketMQConsumeStats: API.OperationMethod<
   DescribeRocketMQConsumeStatsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2704, __c169, 0) as any as S.Schema<DescribeRocketMQConsumeStatsRequest>,
-  output: __S(2707, __c169, 3) as any as S.Schema<DescribeRocketMQConsumeStatsResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<DescribeRocketMQConsumeStatsRequest>,
+  output: __S(2883, __c180, 3) as any as S.Schema<DescribeRocketMQConsumeStatsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4875,8 +5002,8 @@ export const describeRocketMQEnvironmentRoles: API.OperationMethod<
   DescribeRocketMQEnvironmentRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c170, 0) as any as S.Schema<DescribeRocketMQEnvironmentRolesRequest>,
-  output: __S(2098, __c131, 2) as any as S.Schema<DescribeRocketMQEnvironmentRolesResponse>,
+  input: __S(2928, __c183, 0) as any as S.Schema<DescribeRocketMQEnvironmentRolesRequest>,
+  output: __S(2274, __c142, 2) as any as S.Schema<DescribeRocketMQEnvironmentRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4892,8 +5019,8 @@ export const describeRocketMQGeneralSKUs: API.OperationMethod<
   DescribeRocketMQGeneralSKUsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2736, __c171, 0) as any as S.Schema<DescribeRocketMQGeneralSKUsRequest>,
-  output: __S(2741, __c171, 5) as any as S.Schema<DescribeRocketMQGeneralSKUsResponse>,
+  input: __S(2944, __c184, 0) as any as S.Schema<DescribeRocketMQGeneralSKUsRequest>,
+  output: __S(2949, __c184, 5) as any as S.Schema<DescribeRocketMQGeneralSKUsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4909,8 +5036,8 @@ export const describeRocketMQGroups: API.OperationMethod<
   DescribeRocketMQGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c172, 0) as any as S.Schema<DescribeRocketMQGroupsRequest>,
-  output: __S(2754, __c172, 2) as any as S.Schema<DescribeRocketMQGroupsResponse>,
+  input: __S(2960, __c185, 0) as any as S.Schema<DescribeRocketMQGroupsRequest>,
+  output: __S(2962, __c185, 2) as any as S.Schema<DescribeRocketMQGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4926,8 +5053,8 @@ export const describeRocketMQMigratingTopicList: API.OperationMethod<
   DescribeRocketMQMigratingTopicListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c176, 0) as any as S.Schema<DescribeRocketMQMigratingTopicListRequest>,
-  output: __S(2819, __c176, 3) as any as S.Schema<DescribeRocketMQMigratingTopicListResponse>,
+  input: __S(2992, __c187, 0) as any as S.Schema<DescribeRocketMQMigratingTopicListRequest>,
+  output: __S(2995, __c187, 3) as any as S.Schema<DescribeRocketMQMigratingTopicListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4943,8 +5070,8 @@ export const describeRocketMQMsg: API.OperationMethod<
   DescribeRocketMQMsgError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2832, __c177, 0) as any as S.Schema<DescribeRocketMQMsgRequest>,
-  output: __S(2835, __c177, 3) as any as S.Schema<DescribeRocketMQMsgResponse>,
+  input: __S(3008, __c188, 0) as any as S.Schema<DescribeRocketMQMsgRequest>,
+  output: __S(3013, __c188, 5) as any as S.Schema<DescribeRocketMQMsgResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4960,8 +5087,8 @@ export const describeRocketMQMsgTrace: API.OperationMethod<
   DescribeRocketMQMsgTraceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c178, 0) as any as S.Schema<DescribeRocketMQMsgTraceRequest>,
-  output: __S(2146, __c134, 2) as any as S.Schema<DescribeRocketMQMsgTraceResponse>,
+  input: __S(3024, __c189, 0) as any as S.Schema<DescribeRocketMQMsgTraceRequest>,
+  output: __S(2322, __c145, 2) as any as S.Schema<DescribeRocketMQMsgTraceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4977,8 +5104,8 @@ export const describeRocketMQNamespaces: API.OperationMethod<
   DescribeRocketMQNamespacesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2864, __c179, 0) as any as S.Schema<DescribeRocketMQNamespacesRequest>,
-  output: __S(2867, __c179, 3) as any as S.Schema<DescribeRocketMQNamespacesResponse>,
+  input: __S(3040, __c190, 0) as any as S.Schema<DescribeRocketMQNamespacesRequest>,
+  output: __S(3043, __c190, 3) as any as S.Schema<DescribeRocketMQNamespacesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4994,8 +5121,8 @@ export const describeRocketMQProducers: API.OperationMethod<
   DescribeRocketMQProducersError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c180, 0) as any as S.Schema<DescribeRocketMQProducersRequest>,
-  output: __S(2883, __c180, 3) as any as S.Schema<DescribeRocketMQProducersResponse>,
+  input: __S(3056, __c191, 0) as any as S.Schema<DescribeRocketMQProducersRequest>,
+  output: __S(3059, __c191, 3) as any as S.Schema<DescribeRocketMQProducersResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5011,8 +5138,8 @@ export const describeRocketMQPublicAccessMonitorData: API.OperationMethod<
   DescribeRocketMQPublicAccessMonitorDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2896, __c181, 0) as any as S.Schema<DescribeRocketMQPublicAccessMonitorDataRequest>,
-  output: __S(2899, __c181, 3) as any as S.Schema<DescribeRocketMQPublicAccessMonitorDataResponse>,
+  input: __S(3072, __c192, 0) as any as S.Schema<DescribeRocketMQPublicAccessMonitorDataRequest>,
+  output: __S(3075, __c192, 3) as any as S.Schema<DescribeRocketMQPublicAccessMonitorDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5028,8 +5155,8 @@ export const describeRocketMQPublicAccessPoint: API.OperationMethod<
   DescribeRocketMQPublicAccessPointError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c182, 0) as any as S.Schema<DescribeRocketMQPublicAccessPointRequest>,
-  output: __S(2913, __c182, 1) as any as S.Schema<DescribeRocketMQPublicAccessPointResponse>,
+  input: __S(3088, __c193, 0) as any as S.Schema<DescribeRocketMQPublicAccessPointRequest>,
+  output: __S(3089, __c193, 1) as any as S.Schema<DescribeRocketMQPublicAccessPointResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5045,8 +5172,8 @@ export const describeRocketMQRoles: API.OperationMethod<
   DescribeRocketMQRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2928, __c183, 0) as any as S.Schema<DescribeRocketMQRolesRequest>,
-  output: __S(2946, __c184, 2) as any as S.Schema<DescribeRocketMQRolesResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DescribeRocketMQRolesRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<DescribeRocketMQRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5062,8 +5189,8 @@ export const describeRocketMQSmoothMigrationTask: API.OperationMethod<
   DescribeRocketMQSmoothMigrationTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2960, __c185, 0) as any as S.Schema<DescribeRocketMQSmoothMigrationTaskRequest>,
-  output: __S(2963, __c185, 3) as any as S.Schema<DescribeRocketMQSmoothMigrationTaskResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DescribeRocketMQSmoothMigrationTaskRequest>,
+  output: __S(147, __c9, 3) as any as S.Schema<DescribeRocketMQSmoothMigrationTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5079,8 +5206,8 @@ export const describeRocketMQSubscriptions: API.OperationMethod<
   DescribeRocketMQSubscriptionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c186, 0) as any as S.Schema<DescribeRocketMQSubscriptionsRequest>,
-  output: __S(2977, __c186, 1) as any as S.Schema<DescribeRocketMQSubscriptionsResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DescribeRocketMQSubscriptionsRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<DescribeRocketMQSubscriptionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5096,8 +5223,8 @@ export const describeRocketMQTopic: API.OperationMethod<
   DescribeRocketMQTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DescribeRocketMQTopicRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<DescribeRocketMQTopicResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<DescribeRocketMQTopicRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<DescribeRocketMQTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5113,8 +5240,8 @@ export const describeRocketMQTopicMsgs: API.OperationMethod<
   DescribeRocketMQTopicMsgsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DescribeRocketMQTopicMsgsRequest>,
-  output: __S(99, __c6, 3) as any as S.Schema<DescribeRocketMQTopicMsgsResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DescribeRocketMQTopicMsgsRequest>,
+  output: __S(227, __c14, 3) as any as S.Schema<DescribeRocketMQTopicMsgsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5130,8 +5257,8 @@ export const describeRocketMQTopics: API.OperationMethod<
   DescribeRocketMQTopicsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DescribeRocketMQTopicsRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<DescribeRocketMQTopicsResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<DescribeRocketMQTopicsRequest>,
+  output: __S(242, __c15, 2) as any as S.Schema<DescribeRocketMQTopicsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5147,8 +5274,8 @@ export const describeRocketMQTopicsByGroup: API.OperationMethod<
   DescribeRocketMQTopicsByGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DescribeRocketMQTopicsByGroupRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<DescribeRocketMQTopicsByGroupResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DescribeRocketMQTopicsByGroupRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<DescribeRocketMQTopicsByGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5164,8 +5291,8 @@ export const describeRocketMQTopicStats: API.OperationMethod<
   DescribeRocketMQTopicStatsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DescribeRocketMQTopicStatsRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<DescribeRocketMQTopicStatsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<DescribeRocketMQTopicStatsRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<DescribeRocketMQTopicStatsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5181,8 +5308,8 @@ export const describeRocketMQTopUsages: API.OperationMethod<
   DescribeRocketMQTopUsagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DescribeRocketMQTopUsagesRequest>,
-  output: __S(165, __c10, 5) as any as S.Schema<DescribeRocketMQTopUsagesResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<DescribeRocketMQTopUsagesRequest>,
+  output: __S(293, __c18, 5) as any as S.Schema<DescribeRocketMQTopUsagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5198,8 +5325,8 @@ export const describeRocketMQVipInstanceDetail: API.OperationMethod<
   DescribeRocketMQVipInstanceDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DescribeRocketMQVipInstanceDetailRequest>,
-  output: __S(178, __c11, 2) as any as S.Schema<DescribeRocketMQVipInstanceDetailResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DescribeRocketMQVipInstanceDetailRequest>,
+  output: __S(306, __c19, 2) as any as S.Schema<DescribeRocketMQVipInstanceDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5215,8 +5342,8 @@ export const describeRocketMQVipInstances: API.OperationMethod<
   DescribeRocketMQVipInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DescribeRocketMQVipInstancesRequest>,
-  output: __S(195, __c12, 3) as any as S.Schema<DescribeRocketMQVipInstancesResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<DescribeRocketMQVipInstancesRequest>,
+  output: __S(339, __c21, 3) as any as S.Schema<DescribeRocketMQVipInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5232,8 +5359,8 @@ export const describeRoles: API.OperationMethod<
   DescribeRolesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DescribeRolesRequest>,
-  output: __S(2946, __c184, 2) as any as S.Schema<DescribeRolesResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<DescribeRolesRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<DescribeRolesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5249,8 +5376,8 @@ export const describeSubscriptions: API.OperationMethod<
   DescribeSubscriptionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c14, 2) as any as S.Schema<DescribeSubscriptionsRequest>,
-  output: __S(233, __c14, 9) as any as S.Schema<DescribeSubscriptionsResponse>,
+  input: __S(370, __c23, 2) as any as S.Schema<DescribeSubscriptionsRequest>,
+  output: __S(377, __c23, 9) as any as S.Schema<DescribeSubscriptionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5266,8 +5393,8 @@ export const describeTopicMsgs: API.OperationMethod<
   DescribeTopicMsgsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DescribeTopicMsgsRequest>,
-  output: __S(275, __c17, 3) as any as S.Schema<DescribeTopicMsgsResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DescribeTopicMsgsRequest>,
+  output: __S(387, __c24, 3) as any as S.Schema<DescribeTopicMsgsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5283,8 +5410,8 @@ export const describeTopics: API.OperationMethod<
   DescribeTopicsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DescribeTopicsRequest>,
-  output: __S(293, __c18, 5) as any as S.Schema<DescribeTopicsResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<DescribeTopicsRequest>,
+  output: __S(405, __c25, 5) as any as S.Schema<DescribeTopicsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5300,7 +5427,7 @@ export const executeDisasterRecovery: API.OperationMethod<
   ExecuteDisasterRecoveryError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<ExecuteDisasterRecoveryRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<ExecuteDisasterRecoveryRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ExecuteDisasterRecoveryResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5317,8 +5444,8 @@ export const exportRocketMQMessageDetail: API.OperationMethod<
   ExportRocketMQMessageDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<ExportRocketMQMessageDetailRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<ExportRocketMQMessageDetailResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<ExportRocketMQMessageDetailRequest>,
+  output: __S(433, __c27, 1) as any as S.Schema<ExportRocketMQMessageDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5334,8 +5461,8 @@ export const getTopicList: API.OperationMethod<
   GetTopicListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetTopicListRequest>,
-  output: __S(339, __c21, 3) as any as S.Schema<GetTopicListResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetTopicListRequest>,
+  output: __S(451, __c28, 3) as any as S.Schema<GetTopicListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5351,7 +5478,7 @@ export const importRocketMQConsumerGroups: API.OperationMethod<
   ImportRocketMQConsumerGroupsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<ImportRocketMQConsumerGroupsRequest>,
+  input: __S(464, __c29, 0) as any as S.Schema<ImportRocketMQConsumerGroupsRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ImportRocketMQConsumerGroupsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5368,7 +5495,7 @@ export const importRocketMQTopics: API.OperationMethod<
   ImportRocketMQTopicsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<ImportRocketMQTopicsRequest>,
+  input: __S(480, __c30, 0) as any as S.Schema<ImportRocketMQTopicsRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ImportRocketMQTopicsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5385,8 +5512,8 @@ export const modifyCluster: API.OperationMethod<
   ModifyClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<ModifyClusterRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<ModifyClusterResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<ModifyClusterRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<ModifyClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5402,7 +5529,7 @@ export const modifyCmqQueueAttribute: API.OperationMethod<
   ModifyCmqQueueAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<ModifyCmqQueueAttributeRequest>,
+  input: __S(544, __c34, 0) as any as S.Schema<ModifyCmqQueueAttributeRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyCmqQueueAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5419,7 +5546,7 @@ export const modifyCmqSubscriptionAttribute: API.OperationMethod<
   ModifyCmqSubscriptionAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<ModifyCmqSubscriptionAttributeRequest>,
+  input: __S(560, __c35, 0) as any as S.Schema<ModifyCmqSubscriptionAttributeRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyCmqSubscriptionAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5436,7 +5563,7 @@ export const modifyCmqTopicAttribute: API.OperationMethod<
   ModifyCmqTopicAttributeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ModifyCmqTopicAttributeRequest>,
+  input: __S(576, __c36, 0) as any as S.Schema<ModifyCmqTopicAttributeRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyCmqTopicAttributeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5453,8 +5580,8 @@ export const modifyEnvironmentAttributes: API.OperationMethod<
   ModifyEnvironmentAttributesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<ModifyEnvironmentAttributesRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<ModifyEnvironmentAttributesResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<ModifyEnvironmentAttributesRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<ModifyEnvironmentAttributesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5470,7 +5597,7 @@ export const modifyEnvironmentRole: API.OperationMethod<
   ModifyEnvironmentRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ModifyEnvironmentRoleRequest>,
+  input: __S(608, __c38, 0) as any as S.Schema<ModifyEnvironmentRoleRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyEnvironmentRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5487,8 +5614,8 @@ export const modifyPublicNetworkSecurityPolicy: API.OperationMethod<
   ModifyPublicNetworkSecurityPolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<ModifyPublicNetworkSecurityPolicyRequest>,
-  output: __S(497, __c31, 1) as any as S.Schema<ModifyPublicNetworkSecurityPolicyResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<ModifyPublicNetworkSecurityPolicyRequest>,
+  output: __S(625, __c39, 1) as any as S.Schema<ModifyPublicNetworkSecurityPolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5504,7 +5631,7 @@ export const modifyRabbitMQPermission: API.OperationMethod<
   ModifyRabbitMQPermissionError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<ModifyRabbitMQPermissionRequest>,
+  input: __S(640, __c40, 0) as any as S.Schema<ModifyRabbitMQPermissionRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRabbitMQPermissionResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5521,7 +5648,7 @@ export const modifyRabbitMQUser: API.OperationMethod<
   ModifyRabbitMQUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<ModifyRabbitMQUserRequest>,
+  input: __S(656, __c41, 0) as any as S.Schema<ModifyRabbitMQUserRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRabbitMQUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5538,8 +5665,8 @@ export const modifyRabbitMQVipInstance: API.OperationMethod<
   ModifyRabbitMQVipInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<ModifyRabbitMQVipInstanceRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<ModifyRabbitMQVipInstanceResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<ModifyRabbitMQVipInstanceRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<ModifyRabbitMQVipInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5555,7 +5682,7 @@ export const modifyRabbitMQVirtualHost: API.OperationMethod<
   ModifyRabbitMQVirtualHostError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<ModifyRabbitMQVirtualHostRequest>,
+  input: __S(704, __c44, 0) as any as S.Schema<ModifyRabbitMQVirtualHostRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRabbitMQVirtualHostResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5572,7 +5699,7 @@ export const modifyRocketMQCluster: API.OperationMethod<
   ModifyRocketMQClusterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<ModifyRocketMQClusterRequest>,
+  input: __S(720, __c45, 0) as any as S.Schema<ModifyRocketMQClusterRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRocketMQClusterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5589,7 +5716,7 @@ export const modifyRocketMQEnvironmentRole: API.OperationMethod<
   ModifyRocketMQEnvironmentRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<ModifyRocketMQEnvironmentRoleRequest>,
+  input: __S(736, __c46, 0) as any as S.Schema<ModifyRocketMQEnvironmentRoleRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRocketMQEnvironmentRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5606,7 +5733,7 @@ export const modifyRocketMQGroup: API.OperationMethod<
   ModifyRocketMQGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<ModifyRocketMQGroupRequest>,
+  input: __S(752, __c47, 0) as any as S.Schema<ModifyRocketMQGroupRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRocketMQGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5623,7 +5750,7 @@ export const modifyRocketMQInstance: API.OperationMethod<
   ModifyRocketMQInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<ModifyRocketMQInstanceRequest>,
+  input: __S(768, __c48, 0) as any as S.Schema<ModifyRocketMQInstanceRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRocketMQInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5640,8 +5767,8 @@ export const modifyRocketMQInstanceSpec: API.OperationMethod<
   ModifyRocketMQInstanceSpecError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ModifyRocketMQInstanceSpecRequest>,
-  output: __S(673, __c42, 1) as any as S.Schema<ModifyRocketMQInstanceSpecResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ModifyRocketMQInstanceSpecRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<ModifyRocketMQInstanceSpecResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5657,7 +5784,7 @@ export const modifyRocketMQNamespace: API.OperationMethod<
   ModifyRocketMQNamespaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ModifyRocketMQNamespaceRequest>,
+  input: __S(800, __c50, 0) as any as S.Schema<ModifyRocketMQNamespaceRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRocketMQNamespaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5674,8 +5801,8 @@ export const modifyRocketMQRole: API.OperationMethod<
   ModifyRocketMQRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<ModifyRocketMQRoleRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ModifyRocketMQRoleResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ModifyRocketMQRoleRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<ModifyRocketMQRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5691,7 +5818,7 @@ export const modifyRocketMQTopic: API.OperationMethod<
   ModifyRocketMQTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ModifyRocketMQTopicRequest>,
+  input: __S(848, __c53, 0) as any as S.Schema<ModifyRocketMQTopicRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ModifyRocketMQTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5708,8 +5835,8 @@ export const modifyRole: API.OperationMethod<
   ModifyRoleError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<ModifyRoleRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<ModifyRoleResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<ModifyRoleRequest>,
+  output: __S(832, __c52, 0) as any as S.Schema<ModifyRoleResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5725,8 +5852,8 @@ export const modifyTopic: API.OperationMethod<
   ModifyTopicError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<ModifyTopicRequest>,
-  output: __S(769, __c48, 1) as any as S.Schema<ModifyTopicResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<ModifyTopicRequest>,
+  output: __S(913, __c57, 1) as any as S.Schema<ModifyTopicResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5742,8 +5869,8 @@ export const publishCmqMsg: API.OperationMethod<
   PublishCmqMsgError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<PublishCmqMsgRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<PublishCmqMsgResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<PublishCmqMsgRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<PublishCmqMsgResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5759,8 +5886,8 @@ export const receiveMessage: API.OperationMethod<
   ReceiveMessageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<ReceiveMessageRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<ReceiveMessageResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ReceiveMessageRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<ReceiveMessageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5776,8 +5903,8 @@ export const resetMsgSubOffsetByTimestamp: API.OperationMethod<
   ResetMsgSubOffsetByTimestampError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<ResetMsgSubOffsetByTimestampRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<ResetMsgSubOffsetByTimestampResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ResetMsgSubOffsetByTimestampRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<ResetMsgSubOffsetByTimestampResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5793,7 +5920,7 @@ export const resetRocketMQConsumerOffSet: API.OperationMethod<
   ResetRocketMQConsumerOffSetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<ResetRocketMQConsumerOffSetRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<ResetRocketMQConsumerOffSetRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<ResetRocketMQConsumerOffSetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5810,7 +5937,7 @@ export const retryRocketMQDlqMessage: API.OperationMethod<
   RetryRocketMQDlqMessageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<RetryRocketMQDlqMessageRequest>,
+  input: __S(1008, __c63, 0) as any as S.Schema<RetryRocketMQDlqMessageRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<RetryRocketMQDlqMessageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5827,7 +5954,7 @@ export const rewindCmqQueue: API.OperationMethod<
   RewindCmqQueueError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<RewindCmqQueueRequest>,
+  input: __S(1024, __c64, 0) as any as S.Schema<RewindCmqQueueRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<RewindCmqQueueResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5844,8 +5971,8 @@ export const sendBatchMessages: API.OperationMethod<
   SendBatchMessagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<SendBatchMessagesRequest>,
-  output: __S(929, __c58, 1) as any as S.Schema<SendBatchMessagesResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<SendBatchMessagesRequest>,
+  output: __S(1041, __c65, 1) as any as S.Schema<SendBatchMessagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5861,8 +5988,8 @@ export const sendCmqMsg: API.OperationMethod<
   SendCmqMsgError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<SendCmqMsgRequest>,
-  output: __S(800, __c50, 0) as any as S.Schema<SendCmqMsgResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<SendCmqMsgRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<SendCmqMsgResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5878,8 +6005,8 @@ export const sendMessages: API.OperationMethod<
   SendMessagesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<SendMessagesRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<SendMessagesResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<SendMessagesRequest>,
+  output: __S(1073, __c67, 1) as any as S.Schema<SendMessagesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5895,7 +6022,7 @@ export const sendMsg: API.OperationMethod<
   SendMsgError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<SendMsgRequest>,
+  input: __S(1120, __c70, 0) as any as S.Schema<SendMsgRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<SendMsgResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5912,8 +6039,8 @@ export const sendRocketMQMessage: API.OperationMethod<
   SendRocketMQMessageError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<SendRocketMQMessageRequest>,
-  output: __S(993, __c62, 1) as any as S.Schema<SendRocketMQMessageResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<SendRocketMQMessageRequest>,
+  output: __S(1137, __c71, 1) as any as S.Schema<SendRocketMQMessageResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -5929,7 +6056,7 @@ export const setRocketMQPublicAccessPoint: API.OperationMethod<
   SetRocketMQPublicAccessPointError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<SetRocketMQPublicAccessPointRequest>,
+  input: __S(1152, __c72, 0) as any as S.Schema<SetRocketMQPublicAccessPointRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<SetRocketMQPublicAccessPointResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5946,7 +6073,7 @@ export const unbindCmqDeadLetter: API.OperationMethod<
   UnbindCmqDeadLetterError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<UnbindCmqDeadLetterRequest>,
+  input: __S(1168, __c73, 0) as any as S.Schema<UnbindCmqDeadLetterRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<UnbindCmqDeadLetterResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -5963,7 +6090,7 @@ export const verifyRocketMQConsume: API.OperationMethod<
   VerifyRocketMQConsumeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<VerifyRocketMQConsumeRequest>,
+  input: __S(1184, __c74, 0) as any as S.Schema<VerifyRocketMQConsumeRequest>,
   output: __S(32, __c2, 0) as any as S.Schema<VerifyRocketMQConsumeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6021,26 +6148,223 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          User: S.String,
-          Password: S.String.pipe(T.SensitiveValue({})),
-          Description: S.optional(S.String),
-          Tags: S.optional(__S(1584, __c99, 0)),
-          MaxConnections: S.optional(S.Number),
-          MaxChannels: S.optional(S.Number),
-          EnableCamAuth: S.optional(S.Boolean),
+          VpcId: S.String,
+          SubnetId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQUser" })),
-      ).annotate({ identifier: "CreateRabbitMQUserRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          User: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRabbitMQUserResponse" });
+        }).pipe(
+          T.Action({
+            service: "tdmq",
+            version: "2020-02-17",
+            action: "CreateRabbitMQPrometheusEndpoint",
+          }),
+        ),
+      ).annotate({ identifier: "CreateRabbitMQPrometheusEndpointRequest" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          ErrorMessage: S.optional(S.NullOr(S.String)),
+          PrometheusEndpointInfo: S.optional(S.NullOr(__S(80, __c5, 0))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRabbitMQPrometheusEndpointResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          PrometheusEndpointStatus: S.optional(S.NullOr(S.String)),
+          VpcPrometheusEndpoint: S.optional(S.NullOr(__S(1728, __c108, 0))),
+          NodePrometheusAddress: S.optional(S.NullOr(__S(1728, __c108, 0))),
+          VpcEndpointInfo: S.optional(S.NullOr(__S(96, __c6, 0))),
+        }),
+      ).annotate({ identifier: "PrometheusEndpointInfo" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          VpcId: S.optional(S.String),
+          SubnetId: S.optional(S.String),
+          VpcEndpoint: S.optional(S.String),
+          VpcDataStreamEndpointStatus: S.optional(S.String),
+          VpcTlsEndpoint: S.optional(S.String),
+          VpcErrorMessage: S.optional(S.String),
+          Id: S.optional(S.String),
+          VpcStreamEndpoint: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VpcEndpointInfo" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Offset: S.Number,
+          Limit: S.Number,
+          ClusterId: S.String,
+          RoleName: S.optional(S.String),
+          Filters: S.optional(__S(2000, __c125, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRocketMQRoles" }),
+        ),
+      ).annotate({ identifier: "DescribeRocketMQRolesRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          RoleName: S.optional(S.String),
+          Token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          Remark: S.optional(S.String),
+          CreateTime: S.optional(S.String),
+          UpdateTime: S.optional(S.String),
+          PermType: S.optional(S.String),
+          TokenType: S.optional(S.String),
+          SecretName: S.optional(S.String),
+          RotateFreq: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Role" });
+    case 1:
+      return S.Array(__S(128, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.Number),
+          RoleSets: S.optional(__S(129, __c8, 1)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeRocketMQRolesResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TaskId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tdmq",
+            version: "2020-02-17",
+            action: "DescribeRocketMQSmoothMigrationTask",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeRocketMQSmoothMigrationTaskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Stage: S.optional(S.NullOr(S.String)),
+          Count: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "RocketMQMigrationTopicDistribution" });
+    case 2:
+      return S.Array(__S(145, __c9, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          TaskName: S.optional(S.String),
+          ClusterId: S.optional(S.String),
+          SourceClusterName: S.optional(S.String),
+          ConnectionType: S.optional(S.String),
+          SourceClusterNameServer: S.optional(S.NullOr(S.String)),
+          VpcId: S.optional(S.NullOr(S.String)),
+          SubnetId: S.optional(S.NullOr(S.String)),
+          EnableACL: S.optional(S.Boolean),
+          AccessKey: S.optional(S.NullOr(S.String)),
+          SecretKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          TaskError: S.optional(S.NullOr(S.String)),
+          TaskStatus: S.optional(S.String),
+          TaskId: S.optional(S.String),
+          TopicTypeDistribution: S.optional(S.NullOr(__S(2785, __c174, 1))),
+          TopicStageDistribution: S.optional(S.NullOr(__S(146, __c9, 2))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeRocketMQSmoothMigrationTaskResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          Namespace: S.String,
+          Group: S.String,
+          Offset: S.Number,
+          Limit: S.Number,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tdmq",
+            version: "2020-02-17",
+            action: "DescribeRocketMQSubscriptions",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeRocketMQSubscriptionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TotalCount: S.optional(S.Number),
+          Subscriptions: S.optional(S.NullOr(__S(179, __c11, 3))),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeRocketMQSubscriptionsResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClientId: S.optional(S.String),
+          ClientAddr: S.optional(S.NullOr(S.String)),
+          Topic: S.optional(S.NullOr(S.String)),
+          SubString: S.optional(S.NullOr(S.String)),
+          ExpressionType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ClientSubscriptionInfo" });
+    case 1:
+      return S.Array(__S(176, __c11, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          Topic: S.optional(S.String),
+          Type: S.optional(S.NullOr(S.String)),
+          PartitionNum: S.optional(S.NullOr(S.Number)),
+          ExpressionType: S.optional(S.NullOr(S.String)),
+          SubString: S.optional(S.NullOr(S.String)),
+          Status: S.optional(S.NullOr(S.Number)),
+          ConsumerLag: S.optional(S.NullOr(S.Number)),
+          ClusterId: S.optional(S.NullOr(S.String)),
+          ConsumerGroup: S.optional(S.NullOr(S.String)),
+          IsOnline: S.optional(S.NullOr(S.Boolean)),
+          ConsumeType: S.optional(S.NullOr(S.Number)),
+          Consistency: S.optional(S.NullOr(S.Number)),
+          LastUpdateTime: S.optional(S.NullOr(S.Number)),
+          MaxRetryTimes: S.optional(S.NullOr(S.Number)),
+          ClientProtocol: S.optional(S.NullOr(S.String)),
+          ClientSubscriptionInfos: S.optional(S.NullOr(__S(177, __c11, 1))),
+        }),
+      ).annotate({ identifier: "RocketMQSubscription" });
+    case 3:
+      return S.Array(__S(178, __c11, 2));
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6059,13 +6383,13 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Topic: S.optional(__S(80, __c5, 0)),
+          Topic: S.optional(__S(208, __c13, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQTopicResponse" });
   }
 }
-function __c5(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6081,13 +6405,13 @@ function __c5(j: number): any {
           Namespace: S.optional(S.NullOr(S.String)),
           LastUpdateTime: S.optional(S.NullOr(S.Number)),
           SubscriptionCount: S.optional(S.NullOr(S.Number)),
-          SubscriptionData: S.optional(S.NullOr(__S(2995, __c187, 3))),
-          TagList: S.optional(__S(1393, __c87, 1)),
+          SubscriptionData: S.optional(S.NullOr(__S(179, __c11, 3))),
+          TagList: S.optional(__S(1537, __c96, 1)),
         }),
       ).annotate({ identifier: "RocketMQTopic" });
   }
 }
-function __c6(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6121,22 +6445,23 @@ function __c6(j: number): any {
           PulsarMsgId: S.optional(S.String),
           DeadLetterResendTimes: S.optional(S.NullOr(S.Number)),
           ResendSuccessCount: S.optional(S.NullOr(S.Number)),
+          EnterDeadLetterTime: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RocketMQMsgLog" });
     case 2:
-      return S.Array(__S(97, __c6, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          TopicMsgLogSets: S.optional(__S(98, __c6, 2)),
+          TopicMsgLogSets: S.optional(__S(226, __c14, 2)),
           TaskRequestId: S.optional(S.NullOr(S.String)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQTopicMsgsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6145,28 +6470,28 @@ function __c7(j: number): any {
           Limit: S.Number,
           ClusterId: S.String,
           NamespaceId: S.String,
-          FilterType: S.optional(__S(1584, __c99, 0)),
+          FilterType: S.optional(__S(1728, __c108, 0)),
           FilterName: S.optional(S.String),
           FilterGroup: S.optional(S.String),
-          TagFilters: S.optional(__S(2769, __c173, 1)),
+          TagFilters: S.optional(__S(2977, __c186, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRocketMQTopics" }),
         ),
       ).annotate({ identifier: "DescribeRocketMQTopicsRequest" });
     case 1:
-      return S.Array(__S(80, __c5, 0));
+      return S.Array(__S(208, __c13, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Topics: S.optional(__S(113, __c7, 1)),
+          Topics: S.optional(__S(241, __c15, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQTopicsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6189,13 +6514,13 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Topics: S.optional(__S(1584, __c99, 0)),
+          Topics: S.optional(__S(1728, __c108, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQTopicsByGroupResponse" });
   }
 }
-function __c9(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6224,17 +6549,17 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "TopicStats" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TopicStatsList: S.optional(__S(146, __c9, 2)),
+          TopicStatsList: S.optional(__S(274, __c17, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQTopicStatsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6255,26 +6580,26 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "DimensionOpt" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(289, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Dimensions: S.optional(S.NullOr(__S(162, __c10, 2))),
+          Dimensions: S.optional(S.NullOr(__S(290, __c18, 2))),
         }),
       ).annotate({ identifier: "DimensionInstance" });
     case 4:
-      return S.Array(__S(163, __c10, 3));
+      return S.Array(__S(291, __c18, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Values: S.optional(__S(2512, __c157, 0)),
-          Dimensions: S.optional(__S(164, __c10, 4)),
+          Values: S.optional(__S(2640, __c165, 0)),
+          Dimensions: S.optional(__S(292, __c18, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQTopUsagesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6301,8 +6626,8 @@ function __c11(j: number): any {
           UsedGroupNum: S.optional(S.Number),
           ConfigDisplay: S.optional(S.String),
           NodeCount: S.optional(S.Number),
-          NodeDistribution: S.optional(__S(2289, __c143, 1)),
-          TopicDistribution: S.optional(__S(2625, __c164, 1)),
+          NodeDistribution: S.optional(__S(2465, __c154, 1)),
+          TopicDistribution: S.optional(__S(2785, __c174, 1)),
           MaxQueuesPerTopic: S.optional(S.NullOr(S.Number)),
           MaxRetention: S.optional(S.NullOr(S.Number)),
           MinRetention: S.optional(S.NullOr(S.Number)),
@@ -6317,19 +6642,44 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ClusterInfo: S.optional(__S(2610, __c163, 2)),
-          InstanceConfig: S.optional(__S(177, __c11, 1)),
+          ClusterInfo: S.optional(__S(2801, __c175, 1)),
+          InstanceConfig: S.optional(__S(305, __c19, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQVipInstanceDetailResponse" });
   }
 }
-function __c12(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(1824, __c114, 0)),
+          InstanceId: S.String,
+          User: S.String,
+          Password: S.String.pipe(T.SensitiveValue({})),
+          Description: S.optional(S.String),
+          Tags: S.optional(__S(1728, __c108, 0)),
+          MaxConnections: S.optional(S.Number),
+          MaxChannels: S.optional(S.Number),
+          EnableCamAuth: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQUser" })),
+      ).annotate({ identifier: "CreateRabbitMQUserRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          User: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRabbitMQUserResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Filters: S.optional(__S(2000, __c125, 0)),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -6366,18 +6716,18 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "RocketMQVipInstance" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(337, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Instances: S.optional(__S(194, __c12, 2)),
+          Instances: S.optional(__S(338, __c21, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQVipInstancesResponse" });
   }
 }
-function __c13(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6386,13 +6736,13 @@ function __c13(j: number): any {
           RoleName: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRoles" })),
       ).annotate({ identifier: "DescribeRolesRequest" });
   }
 }
-function __c14(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6400,11 +6750,11 @@ function __c14(j: number): any {
           ConsumerHasCount: S.optional(S.Boolean),
           ConsumerHasBacklog: S.optional(S.Boolean),
           ConsumerHasExpired: S.optional(S.Boolean),
-          SubscriptionNames: S.optional(__S(1584, __c99, 0)),
+          SubscriptionNames: S.optional(__S(1728, __c108, 0)),
         }),
       ).annotate({ identifier: "FilterSubscription" });
     case 1:
-      return S.Array(__S(224, __c14, 0));
+      return S.Array(__S(368, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6414,7 +6764,7 @@ function __c14(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           SubscriptionName: S.optional(S.String),
-          Filters: S.optional(__S(225, __c14, 1)),
+          Filters: S.optional(__S(369, __c23, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeSubscriptions" }),
@@ -6431,7 +6781,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "Consumer" });
     case 4:
-      return S.Array(__S(227, __c14, 3));
+      return S.Array(__S(371, __c23, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -6444,7 +6794,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "ConsumersSchedule" });
     case 6:
-      return S.Array(__S(229, __c14, 5));
+      return S.Array(__S(373, __c23, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -6459,9 +6809,9 @@ function __c14(j: number): any {
           MsgRateOut: S.optional(S.NullOr(S.String)),
           MsgThroughputOut: S.optional(S.NullOr(S.String)),
           SubscriptionName: S.optional(S.NullOr(S.String)),
-          ConsumerSets: S.optional(S.NullOr(__S(228, __c14, 4))),
+          ConsumerSets: S.optional(S.NullOr(__S(372, __c23, 4))),
           IsOnline: S.optional(S.NullOr(S.Boolean)),
-          ConsumersScheduleSets: S.optional(S.NullOr(__S(230, __c14, 6))),
+          ConsumersScheduleSets: S.optional(S.NullOr(__S(374, __c23, 6))),
           Remark: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.NullOr(S.String)),
           UpdateTime: S.optional(S.NullOr(S.String)),
@@ -6471,61 +6821,18 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "Subscription" });
     case 8:
-      return S.Array(__S(231, __c14, 7));
+      return S.Array(__S(375, __c23, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          SubscriptionSets: S.optional(__S(232, __c14, 8)),
+          SubscriptionSets: S.optional(__S(376, __c23, 8)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSubscriptionsResponse" });
   }
 }
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ZoneIds: __S(2512, __c157, 0),
-          VpcId: S.String,
-          SubnetId: S.String,
-          ClusterName: S.String,
-          NodeSpec: S.optional(S.String),
-          NodeNum: S.optional(S.Number),
-          StorageSize: S.optional(S.Number),
-          EnableCreateDefaultHaMirrorQueue: S.optional(S.Boolean),
-          AutoRenewFlag: S.optional(S.Boolean),
-          TimeSpan: S.optional(S.Number),
-          PayMode: S.optional(S.Number),
-          ClusterVersion: S.optional(S.String),
-          IsIntl: S.optional(S.Boolean),
-          ResourceTags: S.optional(__S(1393, __c87, 1)),
-          Bandwidth: S.optional(S.Number),
-          EnablePublicAccess: S.optional(S.Boolean),
-          EnableDeletionProtection: S.optional(S.Boolean),
-          ClusterType: S.optional(S.String),
-          CdcClusterId: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQVipInstance" }),
-        ),
-      ).annotate({ identifier: "CreateRabbitMQVipInstanceRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TranId: S.optional(S.String),
-          InstanceId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRabbitMQVipInstanceResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6551,18 +6858,18 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "MsgLog" });
     case 2:
-      return S.Array(__S(273, __c17, 1));
+      return S.Array(__S(385, __c24, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          TopicMsgLogSets: S.optional(__S(274, __c17, 2)),
+          TopicMsgLogSets: S.optional(__S(386, __c24, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTopicMsgsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6573,7 +6880,7 @@ function __c18(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           TopicType: S.optional(S.Number),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           TopicCreator: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeTopics" })),
@@ -6597,7 +6904,7 @@ function __c18(j: number): any {
         }),
       ).annotate({ identifier: "PartitionsTopic" });
     case 2:
-      return S.Array(__S(289, __c18, 1));
+      return S.Array(__S(401, __c25, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6613,7 +6920,7 @@ function __c18(j: number): any {
           Partitions: S.optional(S.NullOr(S.Number)),
           ProducerCount: S.optional(S.NullOr(S.String)),
           TotalSize: S.optional(S.NullOr(S.String)),
-          SubTopicSets: S.optional(S.NullOr(__S(290, __c18, 2))),
+          SubTopicSets: S.optional(S.NullOr(__S(402, __c25, 2))),
           TopicType: S.optional(S.NullOr(S.Number)),
           EnvironmentId: S.optional(S.NullOr(S.String)),
           TopicName: S.optional(S.NullOr(S.String)),
@@ -6629,23 +6936,23 @@ function __c18(j: number): any {
           IsolateConsumerEnable: S.optional(S.Boolean),
           AckTimeOut: S.optional(S.Number),
           PulsarTopicMessageType: S.optional(S.Number),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           DelayMessagePolicy: S.optional(S.String),
         }),
       ).annotate({ identifier: "Topic" });
     case 4:
-      return S.Array(__S(291, __c18, 3));
+      return S.Array(__S(403, __c25, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          TopicSets: S.optional(__S(292, __c18, 4)),
+          TopicSets: S.optional(__S(404, __c25, 4)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeTopicsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6657,7 +6964,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ExecuteDisasterRecoveryRequest" });
   }
 }
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6668,6 +6975,8 @@ function __c20(j: number): any {
           MsgId: S.String,
           IncludeMsgBody: S.Boolean,
           DeadLetterMsg: S.optional(S.Boolean),
+          QueryRetryMessage: S.optional(S.Boolean),
+          GroupId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -6696,7 +7005,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ExportRocketMQMessageDetailResponse" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6716,23 +7025,23 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "Topic_Simplification" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(449, __c28, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          TopicList: S.optional(__S(338, __c21, 2)),
+          TopicList: S.optional(__S(450, __c28, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetTopicListResponse" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Groups: __S(1105, __c69, 1),
+          Groups: __S(1249, __c78, 1),
           TaskId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -6745,12 +7054,12 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ImportRocketMQConsumerGroupsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Topics: __S(1121, __c70, 1),
+          Topics: __S(1265, __c79, 1),
           TaskId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -6759,7 +7068,50 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ImportRocketMQTopicsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneIds: __S(2640, __c165, 0),
+          VpcId: S.String,
+          SubnetId: S.String,
+          ClusterName: S.String,
+          NodeSpec: S.optional(S.String),
+          NodeNum: S.optional(S.Number),
+          StorageSize: S.optional(S.Number),
+          EnableCreateDefaultHaMirrorQueue: S.optional(S.Boolean),
+          AutoRenewFlag: S.optional(S.Boolean),
+          TimeSpan: S.optional(S.Number),
+          PayMode: S.optional(S.Number),
+          ClusterVersion: S.optional(S.String),
+          IsIntl: S.optional(S.Boolean),
+          ResourceTags: S.optional(__S(1537, __c96, 1)),
+          Bandwidth: S.optional(S.Number),
+          EnablePublicAccess: S.optional(S.Boolean),
+          EnableDeletionProtection: S.optional(S.Boolean),
+          ClusterType: S.optional(S.String),
+          CdcClusterId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQVipInstance" }),
+        ),
+      ).annotate({ identifier: "CreateRabbitMQVipInstanceRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TranId: S.optional(S.String),
+          InstanceId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRabbitMQVipInstanceResponse" });
+  }
+}
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6773,7 +7125,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "ModifyClusterRequest" });
   }
 }
-function __c25(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6801,7 +7153,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ModifyCmqQueueAttributeRequest" });
   }
 }
-function __c26(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6810,8 +7162,8 @@ function __c26(j: number): any {
           SubscriptionName: S.String,
           NotifyStrategy: S.optional(S.String),
           NotifyContentFormat: S.optional(S.String),
-          FilterTags: S.optional(__S(1584, __c99, 0)),
-          BindingKey: S.optional(__S(1584, __c99, 0)),
+          FilterTags: S.optional(__S(1728, __c108, 0)),
+          BindingKey: S.optional(__S(1728, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -6823,31 +7175,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ModifyCmqSubscriptionAttributeRequest" });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          VirtualHost: S.String,
-          Description: S.optional(S.String),
-          TraceFlag: S.optional(S.Boolean),
-          MirrorQueuePolicyFlag: S.optional(S.Boolean),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQVirtualHost" }),
-        ),
-      ).annotate({ identifier: "CreateRabbitMQVirtualHostRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          VirtualHost: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRabbitMQVirtualHostResponse" });
-  }
-}
-function __c28(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6863,7 +7191,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ModifyCmqTopicAttributeRequest" });
   }
 }
-function __c29(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6872,7 +7200,7 @@ function __c29(j: number): any {
           MsgTTL: S.Number,
           ClusterId: S.String,
           Remark: S.optional(S.String),
-          RetentionPolicy: S.optional(__S(2048, __c128, 0)),
+          RetentionPolicy: S.optional(__S(2176, __c136, 0)),
           AutoSubscriptionCreation: S.optional(S.Boolean),
           SubscriptionExpirationTime: S.optional(S.Number),
           SubscriptionExpirationTimeEnable: S.optional(S.Boolean),
@@ -6899,14 +7227,14 @@ function __c29(j: number): any {
       ).annotate({ identifier: "ModifyEnvironmentAttributesResponse" });
   }
 }
-function __c30(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EnvironmentId: S.String,
           RoleName: S.String,
-          Permissions: __S(1584, __c99, 0),
+          Permissions: __S(1728, __c108, 0),
           ClusterId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -6915,13 +7243,13 @@ function __c30(j: number): any {
       ).annotate({ identifier: "ModifyEnvironmentRoleRequest" });
   }
 }
-function __c31(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          PolicyList: __S(2305, __c144, 1),
+          PolicyList: __S(2481, __c155, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -6941,7 +7269,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ModifyPublicNetworkSecurityPolicyResponse" });
   }
 }
-function __c32(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6959,7 +7287,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ModifyRabbitMQPermissionRequest" });
   }
 }
-function __c33(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6968,7 +7296,7 @@ function __c33(j: number): any {
           User: S.String,
           Password: S.String.pipe(T.SensitiveValue({})),
           Description: S.optional(S.String),
-          Tags: S.optional(__S(1584, __c99, 0)),
+          Tags: S.optional(__S(1728, __c108, 0)),
           MaxConnections: S.optional(S.Number),
           MaxChannels: S.optional(S.Number),
           EnableCamAuth: S.optional(S.Boolean),
@@ -6977,7 +7305,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "ModifyRabbitMQUserRequest" });
   }
 }
-function __c34(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6987,7 +7315,7 @@ function __c34(j: number): any {
           Remark: S.optional(S.String),
           EnableDeletionProtection: S.optional(S.Boolean),
           RemoveAllTags: S.optional(S.Boolean),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           EnableRiskWarning: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -7003,7 +7331,31 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ModifyRabbitMQVipInstanceResponse" });
   }
 }
-function __c35(j: number): any {
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          VirtualHost: S.String,
+          Description: S.optional(S.String),
+          TraceFlag: S.optional(S.Boolean),
+          MirrorQueuePolicyFlag: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQVirtualHost" }),
+        ),
+      ).annotate({ identifier: "CreateRabbitMQVirtualHostRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          VirtualHost: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRabbitMQVirtualHostResponse" });
+  }
+}
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7019,7 +7371,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "ModifyRabbitMQVirtualHostRequest" });
   }
 }
-function __c36(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7035,16 +7387,16 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQClusterRequest" });
   }
 }
-function __c37(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EnvironmentId: S.String,
           RoleName: S.String,
-          Permissions: __S(1584, __c99, 0),
+          Permissions: __S(1728, __c108, 0),
           ClusterId: S.String,
-          DetailedPerms: S.optional(__S(849, __c53, 1)),
+          DetailedPerms: S.optional(__S(1105, __c69, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -7056,33 +7408,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQEnvironmentRoleRequest" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Name: S.String,
-          Remark: S.optional(S.String),
-          TagList: S.optional(__S(1393, __c87, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRocketMQCluster" }),
-        ),
-      ).annotate({ identifier: "CreateRocketMQClusterRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRocketMQClusterResponse" });
-  }
-}
-function __c40(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7101,7 +7427,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQGroupRequest" });
   }
 }
-function __c41(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7120,7 +7446,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQInstanceRequest" });
   }
 }
-function __c42(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7129,7 +7455,7 @@ function __c42(j: number): any {
           Specification: S.optional(S.String),
           NodeCount: S.optional(S.Number),
           StorageSize: S.optional(S.Number),
-          ZoneIds: S.optional(__S(1584, __c99, 0)),
+          ZoneIds: S.optional(__S(1728, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -7148,7 +7474,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQInstanceSpecResponse" });
   }
 }
-function __c43(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7166,7 +7492,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQNamespaceRequest" });
   }
 }
-function __c44(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7180,7 +7506,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQRoleRequest" });
   }
 }
-function __c45(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7192,7 +7518,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQRoleResponse" });
   }
 }
-function __c46(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7209,7 +7535,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "ModifyRocketMQTopicRequest" });
   }
 }
-function __c47(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7217,14 +7543,40 @@ function __c47(j: number): any {
           RoleName: S.String,
           ClusterId: S.String,
           Remark: S.optional(S.String),
-          EnvironmentRoleSets: S.optional(__S(1281, __c80, 1)),
+          EnvironmentRoleSets: S.optional(__S(1441, __c90, 1)),
           UnbindAllEnvironment: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "ModifyRole" })),
       ).annotate({ identifier: "ModifyRoleRequest" });
   }
 }
-function __c48(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Name: S.String,
+          Remark: S.optional(S.String),
+          TagList: S.optional(__S(1537, __c96, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRocketMQCluster" }),
+        ),
+      ).annotate({ identifier: "CreateRocketMQClusterRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRocketMQClusterResponse" });
+  }
+}
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7252,20 +7604,20 @@ function __c48(j: number): any {
       ).annotate({ identifier: "ModifyTopicResponse" });
   }
 }
-function __c49(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TopicName: S.String,
           MsgContent: S.String,
-          MsgTag: S.optional(__S(1584, __c99, 0)),
+          MsgTag: S.optional(__S(1728, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "PublishCmqMsg" })),
       ).annotate({ identifier: "PublishCmqMsgRequest" });
   }
 }
-function __c50(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7277,7 +7629,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "PublishCmqMsgResponse" });
   }
 }
-function __c51(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7307,44 +7659,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "ReceiveMessageResponse" });
   }
 }
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          EnvironmentId: S.String,
-          RoleName: S.String,
-          Permissions: __S(1584, __c99, 0),
-          ClusterId: S.String,
-          DetailedPerms: S.optional(__S(849, __c53, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tdmq",
-            version: "2020-02-17",
-            action: "CreateRocketMQEnvironmentRole",
-          }),
-        ),
-      ).annotate({ identifier: "CreateRocketMQEnvironmentRoleRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Resource: S.String,
-          PermWrite: S.Boolean,
-          PermRead: S.Boolean,
-          ResourceType: S.String,
-          Remark: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DetailedRolePerm" });
-    case 1:
-      return S.Array(__S(848, __c53, 0));
-  }
-}
-function __c54(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7372,7 +7687,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "ResetMsgSubOffsetByTimestampResponse" });
   }
 }
-function __c55(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7395,7 +7710,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ResetRocketMQConsumerOffSetRequest" });
   }
 }
-function __c56(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7403,7 +7718,7 @@ function __c56(j: number): any {
           ClusterId: S.String,
           NamespaceId: S.String,
           GroupName: S.String,
-          MessageIds: __S(1584, __c99, 0),
+          MessageIds: __S(1728, __c108, 0),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "RetryRocketMQDlqMessage" }),
@@ -7411,7 +7726,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "RetryRocketMQDlqMessageRequest" });
   }
 }
-function __c57(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7423,7 +7738,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "RewindCmqQueueRequest" });
   }
 }
-function __c58(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7450,7 +7765,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "SendBatchMessagesResponse" });
   }
 }
-function __c59(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7463,7 +7778,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "SendCmqMsgRequest" });
   }
 }
-function __c60(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7487,7 +7802,44 @@ function __c60(j: number): any {
       ).annotate({ identifier: "SendMessagesResponse" });
   }
 }
-function __c61(j: number): any {
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EnvironmentId: S.String,
+          RoleName: S.String,
+          Permissions: __S(1728, __c108, 0),
+          ClusterId: S.String,
+          DetailedPerms: S.optional(__S(1105, __c69, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tdmq",
+            version: "2020-02-17",
+            action: "CreateRocketMQEnvironmentRole",
+          }),
+        ),
+      ).annotate({ identifier: "CreateRocketMQEnvironmentRoleRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Resource: S.String,
+          PermWrite: S.Boolean,
+          PermRead: S.Boolean,
+          ResourceType: S.String,
+          Remark: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DetailedRolePerm" });
+    case 1:
+      return S.Array(__S(1104, __c69, 0));
+  }
+}
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7501,7 +7853,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "SendMsgRequest" });
   }
 }
-function __c62(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7527,7 +7879,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "SendRocketMQMessageResponse" });
   }
 }
-function __c63(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7536,7 +7888,7 @@ function __c63(j: number): any {
           Enabled: S.Boolean,
           Bandwidth: S.optional(S.Number),
           PayMode: S.optional(S.Number),
-          Rules: S.optional(__S(1249, __c78, 1)),
+          Rules: S.optional(__S(1409, __c88, 1)),
           BillingFlow: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -7549,27 +7901,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "SetRocketMQPublicAccessPointRequest" });
   }
 }
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          GroupId: S.String,
-          Namespaces: __S(1584, __c99, 0),
-          ReadEnable: S.Boolean,
-          BroadcastEnable: S.Boolean,
-          ClusterId: S.String,
-          Remark: S.optional(S.String),
-          GroupType: S.optional(S.String),
-          RetryMaxTimes: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRocketMQGroup" }),
-        ),
-      ).annotate({ identifier: "CreateRocketMQGroupRequest" });
-  }
-}
-function __c65(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7582,7 +7914,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "UnbindCmqDeadLetterRequest" });
   }
 }
-function __c66(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7600,7 +7932,27 @@ function __c66(j: number): any {
       ).annotate({ identifier: "VerifyRocketMQConsumeRequest" });
   }
 }
-function __c67(j: number): any {
+function __c75(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          GroupId: S.String,
+          Namespaces: __S(1728, __c108, 0),
+          ReadEnable: S.Boolean,
+          BroadcastEnable: S.Boolean,
+          ClusterId: S.String,
+          Remark: S.optional(S.String),
+          GroupType: S.optional(S.String),
+          RetryMaxTimes: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRocketMQGroup" }),
+        ),
+      ).annotate({ identifier: "CreateRocketMQGroupRequest" });
+  }
+}
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7613,7 +7965,7 @@ function __c67(j: number): any {
           Remark: S.optional(S.String),
           GroupType: S.optional(S.String),
           RetryMaxTimes: S.optional(S.Number),
-          TagList: S.optional(__S(1393, __c87, 1)),
+          TagList: S.optional(__S(1537, __c96, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRocketMQGroupV2" }),
@@ -7621,7 +7973,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "CreateRocketMQGroupV2Request" });
   }
 }
-function __c68(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7629,22 +7981,22 @@ function __c68(j: number): any {
           RoleName: S.optional(S.String),
           RoleToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
           EnvironmentId: S.optional(S.String),
-          Permissions: S.optional(__S(1584, __c99, 0)),
+          Permissions: S.optional(__S(1728, __c108, 0)),
           Remark: S.optional(S.String),
           PermType: S.optional(S.String),
-          DetailedRolePerms: S.optional(__S(849, __c53, 1)),
+          DetailedRolePerms: S.optional(__S(1105, __c69, 1)),
         }),
       ).annotate({ identifier: "RocketMQRoleConfig" });
     case 1:
-      return S.Array(__S(1088, __c68, 0));
+      return S.Array(__S(1232, __c77, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.String,
           Type: S.Number,
-          Topics: S.optional(__S(1121, __c70, 1)),
-          Groups: S.optional(__S(1105, __c69, 1)),
-          Roles: S.optional(__S(1089, __c68, 1)),
+          Topics: S.optional(__S(1265, __c79, 1)),
+          Groups: S.optional(__S(1249, __c78, 1)),
+          Roles: S.optional(__S(1233, __c77, 1)),
           Namespace: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -7657,7 +8009,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CreateRocketMQMigrationTaskRequest" });
   }
 }
-function __c69(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7668,13 +8020,14 @@ function __c69(j: number): any {
           ConsumeEnable: S.Boolean,
           Remark: S.optional(S.String),
           ConsumerGroupType: S.optional(S.String),
+          TagList: S.optional(__S(1537, __c96, 1)),
         }),
       ).annotate({ identifier: "RocketMQGroupConfig" });
     case 1:
-      return S.Array(__S(1104, __c69, 0));
+      return S.Array(__S(1248, __c78, 0));
   }
 }
-function __c70(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7684,13 +8037,14 @@ function __c70(j: number): any {
           Type: S.String,
           Partitions: S.Number,
           Remark: S.optional(S.String),
+          TagList: S.optional(__S(1537, __c96, 1)),
         }),
       ).annotate({ identifier: "RocketMQTopicConfig" });
     case 1:
-      return S.Array(__S(1120, __c70, 0));
+      return S.Array(__S(1264, __c79, 0));
   }
 }
-function __c71(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7707,7 +8061,25 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateRocketMQNamespaceRequest" });
   }
 }
-function __c72(j: number): any {
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TopicName: S.String,
+          SubscriptionName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tdmq",
+            version: "2020-02-17",
+            action: "ClearCmqSubscriptionFilterTags",
+          }),
+        ),
+      ).annotate({ identifier: "ClearCmqSubscriptionFilterTagsRequest" });
+  }
+}
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7733,25 +8105,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateRocketMQRoleResponse" });
   }
 }
-function __c73(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TopicName: S.String,
-          SubscriptionName: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tdmq",
-            version: "2020-02-17",
-            action: "ClearCmqSubscriptionFilterTags",
-          }),
-        ),
-      ).annotate({ identifier: "ClearCmqSubscriptionFilterTagsRequest" });
-  }
-}
-function __c74(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7766,6 +8120,8 @@ function __c74(j: number): any {
           Topic: S.NullOr(S.String),
           Namespace: S.optional(S.NullOr(S.String)),
           SourceConsumeConcurrentThreadCount: S.optional(S.NullOr(S.Number)),
+          AliYunServerlessPublicEndpoint: S.optional(S.NullOr(S.Boolean)),
+          PayloadSql: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RouterRocketMQSource" });
     case 1:
@@ -7777,6 +8133,7 @@ function __c74(j: number): any {
           Topic: S.NullOr(S.String),
           Namespace: S.optional(S.NullOr(S.String)),
           TargetProduceConcurrentThreadCount: S.optional(S.NullOr(S.Number)),
+          AliYunServerlessPublicEndpoint: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "RouterRocketMQTarget" });
     case 2:
@@ -7817,6 +8174,7 @@ function __c74(j: number): any {
           RoleName: S.optional(S.NullOr(S.String)),
           AccessKey: S.optional(S.NullOr(S.String)),
           SecretKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          PayloadSql: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RouterTencentRocketMQSource" });
     case 5:
@@ -7843,6 +8201,7 @@ function __c74(j: number): any {
           SourceConsumeConcurrentThreadCount: S.optional(S.NullOr(S.Number)),
           FilterFromTimestampMs: S.optional(S.NullOr(S.Number)),
           Endpoint: S.optional(S.NullOr(S.String)),
+          PayloadSql: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RouterTencentMQTTSource" });
     case 7:
@@ -7861,25 +8220,37 @@ function __c74(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          SourceType: S.String,
-          TargetType: S.String,
-          RemarkName: S.optional(S.String),
-          AliRocketMQSource: S.optional(__S(1184, __c74, 0)),
-          AliRocketMQTarget: S.optional(__S(1185, __c74, 1)),
-          AliMessageServiceSource: S.optional(__S(1186, __c74, 2)),
-          AliMessageServiceTarget: S.optional(__S(1187, __c74, 3)),
-          TenRocketMQSource: S.optional(__S(1188, __c74, 4)),
-          TenRocketMQTarget: S.optional(__S(1189, __c74, 5)),
-          AliasName: S.optional(S.String),
-          TenMQTTSource: S.optional(__S(1190, __c74, 6)),
-          TenMQTTTarget: S.optional(__S(1191, __c74, 7)),
+          NetworkConnectType: S.optional(S.NullOr(S.String)),
+          VpcId: S.optional(S.NullOr(S.String)),
+          SubnetId: S.optional(S.NullOr(S.String)),
+          VgwType: S.optional(S.NullOr(S.String)),
+          ExtraNetworkId: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "RocketMQRouterRuleInfo" });
+      ).annotate({ identifier: "RouterNetworkConnectConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
+          SourceType: S.String,
+          TargetType: S.String,
+          RemarkName: S.optional(S.String),
+          AliRocketMQSource: S.optional(__S(1328, __c83, 0)),
+          AliRocketMQTarget: S.optional(__S(1329, __c83, 1)),
+          AliMessageServiceSource: S.optional(__S(1330, __c83, 2)),
+          AliMessageServiceTarget: S.optional(__S(1331, __c83, 3)),
+          TenRocketMQSource: S.optional(__S(1332, __c83, 4)),
+          TenRocketMQTarget: S.optional(__S(1333, __c83, 5)),
+          AliasName: S.optional(S.String),
+          TenMQTTSource: S.optional(__S(1334, __c83, 6)),
+          TenMQTTTarget: S.optional(__S(1335, __c83, 7)),
+          SourceNetworkConnectConfig: S.optional(__S(1336, __c83, 8)),
+          TargetNetworkConnectConfig: S.optional(__S(1336, __c83, 8)),
+        }),
+      ).annotate({ identifier: "RocketMQRouterRuleInfo" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           StartNow: S.Boolean,
-          Rule: __S(1192, __c74, 8),
+          Rule: __S(1337, __c83, 9),
           SyncType: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -7888,13 +8259,13 @@ function __c74(j: number): any {
       ).annotate({ identifier: "CreateRocketMQRouterRuleRequest" });
   }
 }
-function __c75(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Topic: S.String,
-          Namespaces: __S(1584, __c99, 0),
+          Namespaces: __S(1728, __c108, 0),
           Type: S.String,
           ClusterId: S.String,
           Remark: S.optional(S.String),
@@ -7906,7 +8277,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreateRocketMQTopicRequest" });
   }
 }
-function __c76(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7917,7 +8288,7 @@ function __c76(j: number): any {
           Namespace: S.String,
           Remark: S.optional(S.String),
           PartitionNum: S.optional(S.Number),
-          TagList: S.optional(__S(1393, __c87, 1)),
+          TagList: S.optional(__S(1537, __c96, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRocketMQTopicV2" }),
@@ -7925,24 +8296,27 @@ function __c76(j: number): any {
       ).annotate({ identifier: "CreateRocketMQTopicV2Request" });
   }
 }
-function __c77(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.String,
+          VpcInfo: __S(1392, __c87, 0),
           Spec: S.String,
           StorageSize: S.Number,
-          ZoneIds: __S(1584, __c99, 0),
-          VpcInfo: __S(2528, __c158, 0),
-          TimeSpan: S.Number,
-          NodeCount: S.optional(S.Number),
+          ZoneIds: S.optional(__S(1728, __c108, 0)),
           GeneralSkuCode: S.optional(S.String),
-          SupportsMigrateToCloud: S.optional(S.Boolean),
+          NodeCount: S.optional(S.Number),
           EnablePublic: S.optional(S.Boolean),
           Bandwidth: S.optional(S.Number),
-          IpRules: S.optional(__S(1249, __c78, 1)),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          IpRules: S.optional(__S(1409, __c88, 1)),
+          BillingFlow: S.optional(S.Boolean),
+          MaxTopicNum: S.optional(S.Number),
+          PayMode: S.optional(S.String),
+          TimeSpan: S.optional(S.Number),
+          RenewFlag: S.optional(S.Number),
+          Tags: S.optional(__S(1537, __c96, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRocketMQVipInstance" }),
@@ -7950,7 +8324,19 @@ function __c77(j: number): any {
       ).annotate({ identifier: "CreateRocketMQVipInstanceRequest" });
   }
 }
-function __c78(j: number): any {
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          VpcId: S.String,
+          SubnetId: S.String,
+          VpcName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RocketMQVpcInfo" });
+  }
+}
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7961,10 +8347,10 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "PublicAccessRule" });
     case 1:
-      return S.Array(__S(1248, __c78, 0));
+      return S.Array(__S(1408, __c88, 0));
   }
 }
-function __c79(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7981,26 +8367,26 @@ function __c79(j: number): any {
           RoleName: S.optional(S.String),
           Token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           Remark: S.optional(S.NullOr(S.String)),
-          EnvironmentRoleSets: S.optional(S.NullOr(__S(1281, __c80, 1))),
+          EnvironmentRoleSets: S.optional(S.NullOr(__S(1441, __c90, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateRoleResponse" });
   }
 }
-function __c80(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EnvironmentId: S.NullOr(S.String),
-          Permissions: S.NullOr(__S(1584, __c99, 0)),
+          Permissions: S.NullOr(__S(1728, __c108, 0)),
         }),
       ).annotate({ identifier: "EnvironmentRoleSet" });
     case 1:
-      return S.Array(__S(1280, __c80, 0));
+      return S.Array(__S(1440, __c90, 0));
   }
 }
-function __c81(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8025,7 +8411,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "CreateSubscriptionResponse" });
   }
 }
-function __c82(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8042,7 +8428,7 @@ function __c82(j: number): any {
           IsolateConsumerEnable: S.optional(S.Boolean),
           AckTimeOut: S.optional(S.Number),
           PulsarTopicMessageType: S.optional(S.Number),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           DelayMessagePolicy: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateTopic" })),
@@ -8060,7 +8446,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "CreateTopicResponse" });
   }
 }
-function __c83(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8071,7 +8457,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "DeleteClusterRequest" });
   }
 }
-function __c84(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8082,19 +8468,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "DeleteCmqQueueRequest" });
   }
 }
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TopicName: S.String,
-          SubscriptionName: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteCmqSubscribe" })),
-      ).annotate({ identifier: "DeleteCmqSubscribeRequest" });
-  }
-}
-function __c86(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8114,7 +8488,7 @@ function __c86(j: number): any {
           MaxReceiveCount: S.optional(S.Number),
           MaxTimeToLive: S.optional(S.Number),
           Trace: S.optional(S.Boolean),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           RetentionSizeInMB: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateCmqQueue" })),
@@ -8128,7 +8502,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "CreateCmqQueueResponse" });
   }
 }
-function __c87(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8138,10 +8512,22 @@ function __c87(j: number): any {
         }),
       ).annotate({ identifier: "Tag" });
     case 1:
-      return S.Array(__S(1392, __c87, 0));
+      return S.Array(__S(1536, __c96, 0));
   }
 }
-function __c88(j: number): any {
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TopicName: S.String,
+          SubscriptionName: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteCmqSubscribe" })),
+      ).annotate({ identifier: "DeleteCmqSubscribeRequest" });
+  }
+}
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8152,13 +8538,13 @@ function __c88(j: number): any {
       ).annotate({ identifier: "DeleteCmqTopicRequest" });
   }
 }
-function __c89(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EnvironmentId: S.String,
-          RoleNames: __S(1584, __c99, 0),
+          RoleNames: __S(1728, __c108, 0),
           ClusterId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -8167,12 +8553,12 @@ function __c89(j: number): any {
       ).annotate({ identifier: "DeleteEnvironmentRolesRequest" });
   }
 }
-function __c90(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          EnvironmentIds: __S(1584, __c99, 0),
+          EnvironmentIds: __S(1728, __c108, 0),
           ClusterId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteEnvironments" })),
@@ -8180,13 +8566,13 @@ function __c90(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          EnvironmentIds: S.optional(__S(1584, __c99, 0)),
+          EnvironmentIds: S.optional(__S(1728, __c108, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteEnvironmentsResponse" });
   }
 }
-function __c91(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8204,7 +8590,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "DeleteProClusterResponse" });
   }
 }
-function __c92(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8219,7 +8605,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DeleteRabbitMQBindingRequest" });
   }
 }
-function __c93(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8234,7 +8620,34 @@ function __c93(j: number): any {
       ).annotate({ identifier: "DeleteRabbitMQPermissionRequest" });
   }
 }
-function __c94(j: number): any {
+function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          VpcId: S.String,
+          SubnetId: S.String,
+          VpcEndpoint: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tdmq",
+            version: "2020-02-17",
+            action: "DeleteRabbitMQPrometheusEndpoint",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteRabbitMQPrometheusEndpointRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          Message: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DeleteRabbitMQPrometheusEndpointResponse" });
+  }
+}
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8246,7 +8659,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "DeleteRabbitMQUserRequest" });
   }
 }
-function __c95(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8260,34 +8673,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "DeleteRabbitMQVipInstanceRequest" });
   }
 }
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          VirtualHost: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteRabbitMQVirtualHost" }),
-        ),
-      ).annotate({ identifier: "DeleteRabbitMQVirtualHostRequest" });
-  }
-}
-function __c97(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteRocketMQCluster" }),
-        ),
-      ).annotate({ identifier: "DeleteRocketMQClusterRequest" });
-  }
-}
-function __c98(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8297,8 +8683,8 @@ function __c98(j: number): any {
           Protocol: S.String,
           Endpoint: S.String,
           NotifyStrategy: S.optional(S.String),
-          FilterTag: S.optional(__S(1584, __c99, 0)),
-          BindingKey: S.optional(__S(1584, __c99, 0)),
+          FilterTag: S.optional(__S(1728, __c108, 0)),
+          BindingKey: S.optional(__S(1728, __c108, 0)),
           NotifyContentFormat: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateCmqSubscribe" })),
@@ -8312,19 +8698,46 @@ function __c98(j: number): any {
       ).annotate({ identifier: "CreateCmqSubscribeResponse" });
   }
 }
-function __c99(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c100(j: number): any {
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          VirtualHost: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteRabbitMQVirtualHost" }),
+        ),
+      ).annotate({ identifier: "DeleteRabbitMQVirtualHostRequest" });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ClusterId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteRocketMQCluster" }),
+        ),
+      ).annotate({ identifier: "DeleteRocketMQClusterRequest" });
+  }
+}
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EnvironmentId: S.String,
-          RoleNames: __S(1584, __c99, 0),
+          RoleNames: __S(1728, __c108, 0),
           ClusterId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -8337,7 +8750,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DeleteRocketMQEnvironmentRolesRequest" });
   }
 }
-function __c101(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8352,7 +8765,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "DeleteRocketMQGroupRequest" });
   }
 }
-function __c102(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8366,12 +8779,12 @@ function __c102(j: number): any {
       ).annotate({ identifier: "DeleteRocketMQNamespaceRequest" });
   }
 }
-function __c103(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RoleNames: __S(1584, __c99, 0),
+          RoleNames: __S(1728, __c108, 0),
           ClusterId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -8380,18 +8793,18 @@ function __c103(j: number): any {
       ).annotate({ identifier: "DeleteRocketMQRolesRequest" });
   }
 }
-function __c104(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RoleNames: S.optional(__S(1584, __c99, 0)),
+          RoleNames: S.optional(__S(1728, __c108, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteRocketMQRolesResponse" });
   }
 }
-function __c105(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8406,7 +8819,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DeleteRocketMQTopicRequest" });
   }
 }
-function __c106(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8419,19 +8832,19 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeleteRocketMQVipInstanceRequest" });
   }
 }
-function __c107(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          RoleNames: __S(1584, __c99, 0),
+          RoleNames: __S(1728, __c108, 0),
           ClusterId: S.String,
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DeleteRoles" })),
       ).annotate({ identifier: "DeleteRolesRequest" });
   }
 }
-function __c108(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8442,11 +8855,11 @@ function __c108(j: number): any {
         }),
       ).annotate({ identifier: "SubscriptionTopic" });
     case 1:
-      return S.Array(__S(1728, __c108, 0));
+      return S.Array(__S(1904, __c119, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          SubscriptionTopicSets: __S(1729, __c108, 1),
+          SubscriptionTopicSets: __S(1905, __c119, 1),
           ClusterId: S.optional(S.String),
           EnvironmentId: S.optional(S.String),
           Force: S.optional(S.Boolean),
@@ -8458,13 +8871,36 @@ function __c108(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          SubscriptionTopicSets: S.optional(__S(1729, __c108, 1)),
+          SubscriptionTopicSets: S.optional(__S(1905, __c119, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteSubscriptionsResponse" });
   }
 }
-function __c109(j: number): any {
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TopicName: S.String,
+          MaxMsgSize: S.optional(S.Number),
+          FilterType: S.optional(S.Number),
+          MsgRetentionSeconds: S.optional(S.Number),
+          Trace: S.optional(S.Boolean),
+          Tags: S.optional(__S(1537, __c96, 1)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateCmqTopic" })),
+      ).annotate({ identifier: "CreateCmqTopicRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TopicId: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateCmqTopicResponse" });
+  }
+}
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8474,11 +8910,11 @@ function __c109(j: number): any {
         }),
       ).annotate({ identifier: "TopicRecord" });
     case 1:
-      return S.Array(__S(1744, __c109, 0));
+      return S.Array(__S(1936, __c121, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          TopicSets: __S(1745, __c109, 1),
+          TopicSets: __S(1937, __c121, 1),
           ClusterId: S.String,
           EnvironmentId: S.optional(S.String),
           Force: S.optional(S.Boolean),
@@ -8488,13 +8924,13 @@ function __c109(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          TopicSets: S.optional(__S(1745, __c109, 1)),
+          TopicSets: S.optional(__S(1937, __c121, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteTopicsResponse" });
   }
 }
-function __c110(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8504,7 +8940,7 @@ function __c110(j: number): any {
           ClusterName: S.optional(S.String),
           TenantId: S.optional(S.String),
           TenantName: S.optional(S.String),
-          Types: S.optional(__S(1584, __c99, 0)),
+          Types: S.optional(__S(1728, __c108, 0)),
           SortBy: S.optional(S.String),
           SortOrder: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -8535,46 +8971,23 @@ function __c110(j: number): any {
           MaxPublishRateInBytes: S.optional(S.NullOr(S.Number)),
           MaxRetentionSizeInMB: S.optional(S.NullOr(S.Number)),
           PublicAccessEnabled: S.optional(S.NullOr(S.Boolean)),
-          TagList: S.optional(__S(1584, __c99, 0)),
+          TagList: S.optional(__S(1728, __c108, 0)),
           TenantSpec: S.optional(S.String),
         }),
       ).annotate({ identifier: "InternalTenant" });
     case 2:
-      return S.Array(__S(1761, __c110, 1));
+      return S.Array(__S(1953, __c122, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Tenants: S.optional(__S(1762, __c110, 2)),
+          Tenants: S.optional(__S(1954, __c122, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAllTenantsResponse" });
   }
 }
-function __c111(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TopicName: S.String,
-          MaxMsgSize: S.optional(S.Number),
-          FilterType: S.optional(S.Number),
-          MsgRetentionSeconds: S.optional(S.Number),
-          Trace: S.optional(S.Boolean),
-          Tags: S.optional(__S(1393, __c87, 1)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateCmqTopic" })),
-      ).annotate({ identifier: "CreateCmqTopicRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TopicId: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateCmqTopicResponse" });
-  }
-}
-function __c112(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8583,9 +8996,9 @@ function __c112(j: number): any {
           Limit: S.Number,
           IdKeyword: S.optional(S.String),
           NameKeyword: S.optional(S.String),
-          ClusterIdList: S.optional(__S(1584, __c99, 0)),
+          ClusterIdList: S.optional(__S(1728, __c108, 0)),
           IsTagFilter: S.optional(S.Boolean),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeAMQPClusters" }),
@@ -8620,42 +9033,42 @@ function __c112(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Info: S.optional(__S(1793, __c112, 1)),
-          Config: S.optional(__S(1794, __c112, 2)),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Info: S.optional(__S(1969, __c123, 1)),
+          Config: S.optional(__S(1970, __c123, 2)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           Status: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AMQPClusterDetail" });
     case 4:
-      return S.Array(__S(1795, __c112, 3));
+      return S.Array(__S(1971, __c123, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ClusterList: S.optional(S.NullOr(__S(1796, __c112, 4))),
+          ClusterList: S.optional(S.NullOr(__S(1972, __c123, 4))),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeAMQPClustersResponse" });
   }
 }
-function __c113(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Name: S.optional(S.String),
-          Values: S.optional(__S(1584, __c99, 0)),
+          Values: S.optional(__S(1728, __c108, 0)),
         }),
       ).annotate({ identifier: "Filter" });
   }
 }
-function __c114(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1808, __c113, 0));
+      return S.Array(__S(1984, __c124, 0));
   }
 }
-function __c115(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8672,18 +9085,18 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "BindCluster" });
     case 2:
-      return S.Array(__S(1841, __c115, 1));
+      return S.Array(__S(2017, __c126, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ClusterSet: S.optional(__S(1842, __c115, 2)),
+          ClusterSet: S.optional(__S(2018, __c126, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBindClustersResponse" });
   }
 }
-function __c116(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8706,18 +9119,18 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "VpcBindRecord" });
     case 2:
-      return S.Array(__S(1857, __c116, 1));
+      return S.Array(__S(2033, __c127, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          VpcSets: S.optional(__S(1858, __c116, 2)),
+          VpcSets: S.optional(__S(2034, __c127, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeBindVpcsResponse" });
   }
 }
-function __c117(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8731,13 +9144,13 @@ function __c117(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ClusterSet: S.optional(__S(1888, __c118, 0)),
+          ClusterSet: S.optional(__S(2064, __c129, 0)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterDetailResponse" });
   }
 }
-function __c118(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8769,7 +9182,7 @@ function __c118(j: number): any {
           TopicNum: S.optional(S.NullOr(S.Number)),
           MaxMessageDelayInSeconds: S.optional(S.NullOr(S.Number)),
           PublicAccessEnabled: S.optional(S.NullOr(S.Boolean)),
-          Tags: S.optional(S.NullOr(__S(1393, __c87, 1))),
+          Tags: S.optional(S.NullOr(__S(1537, __c96, 1))),
           OldInternalPulsarEndPoint: S.optional(S.String),
           OldInternalHttpEndPoint: S.optional(S.String),
           PayMode: S.optional(S.NullOr(S.Number)),
@@ -8780,32 +9193,32 @@ function __c118(j: number): any {
       ).annotate({ identifier: "Cluster" });
   }
 }
-function __c119(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          ClusterIdList: S.optional(__S(1584, __c99, 0)),
+          ClusterIdList: S.optional(__S(1728, __c108, 0)),
           IsTagFilter: S.optional(S.Boolean),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeClusters" })),
       ).annotate({ identifier: "DescribeClustersRequest" });
     case 1:
-      return S.Array(__S(1888, __c118, 0));
+      return S.Array(__S(2064, __c129, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          ClusterSet: S.optional(__S(1905, __c119, 1)),
+          ClusterSet: S.optional(__S(2081, __c130, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClustersResponse" });
   }
 }
-function __c120(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8819,13 +9232,13 @@ function __c120(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          QueueDescribe: S.optional(__S(1940, __c121, 4)),
+          QueueDescribe: S.optional(__S(2116, __c132, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCmqQueueDetailResponse" });
   }
 }
-function __c121(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8835,7 +9248,7 @@ function __c121(j: number): any {
         }),
       ).annotate({ identifier: "CmqDeadLetterSource" });
     case 1:
-      return S.Array(__S(1936, __c121, 0));
+      return S.Array(__S(2112, __c132, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8874,11 +9287,11 @@ function __c121(j: number): any {
           RewindMsgNum: S.optional(S.NullOr(S.Number)),
           MinMsgTime: S.optional(S.NullOr(S.Number)),
           Transaction: S.optional(S.NullOr(S.Boolean)),
-          DeadLetterSource: S.optional(S.NullOr(__S(1937, __c121, 1))),
-          DeadLetterPolicy: S.optional(S.NullOr(__S(1938, __c121, 2))),
-          TransactionPolicy: S.optional(S.NullOr(__S(1939, __c121, 3))),
+          DeadLetterSource: S.optional(S.NullOr(__S(2113, __c132, 1))),
+          DeadLetterPolicy: S.optional(S.NullOr(__S(2114, __c132, 2))),
+          TransactionPolicy: S.optional(S.NullOr(__S(2115, __c132, 3))),
           CreateUin: S.optional(S.NullOr(S.Number)),
-          Tags: S.optional(S.NullOr(__S(1393, __c87, 1))),
+          Tags: S.optional(S.NullOr(__S(1537, __c96, 1))),
           Trace: S.optional(S.NullOr(S.Boolean)),
           TenantId: S.optional(S.String),
           NamespaceName: S.optional(S.String),
@@ -8890,7 +9303,7 @@ function __c121(j: number): any {
       ).annotate({ identifier: "CmqQueue" });
   }
 }
-function __c122(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8898,25 +9311,25 @@ function __c122(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           QueueName: S.optional(S.String),
-          QueueNameList: S.optional(__S(1584, __c99, 0)),
+          QueueNameList: S.optional(__S(1728, __c108, 0)),
           IsTagFilter: S.optional(S.Boolean),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeCmqQueues" })),
       ).annotate({ identifier: "DescribeCmqQueuesRequest" });
     case 1:
-      return S.Array(__S(1940, __c121, 4));
+      return S.Array(__S(2116, __c132, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          QueueList: S.optional(__S(1953, __c122, 1)),
+          QueueList: S.optional(__S(2129, __c133, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCmqQueuesResponse" });
   }
 }
-function __c123(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8945,9 +9358,9 @@ function __c123(j: number): any {
           MsgCount: S.optional(S.Number),
           LastModifyTime: S.optional(S.Number),
           CreateTime: S.optional(S.Number),
-          BindingKey: S.optional(S.NullOr(__S(1584, __c99, 0))),
+          BindingKey: S.optional(S.NullOr(__S(1728, __c108, 0))),
           Endpoint: S.optional(S.String),
-          FilterTags: S.optional(__S(1584, __c99, 0)),
+          FilterTags: S.optional(__S(1728, __c108, 0)),
           Protocol: S.optional(S.String),
           NotifyStrategy: S.optional(S.String),
           NotifyContentFormat: S.optional(S.String),
@@ -8955,90 +9368,18 @@ function __c123(j: number): any {
         }),
       ).annotate({ identifier: "CmqSubscription" });
     case 2:
-      return S.Array(__S(1969, __c123, 1));
+      return S.Array(__S(2145, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          SubscriptionSet: S.optional(__S(1970, __c123, 2)),
+          SubscriptionSet: S.optional(__S(2146, __c134, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeCmqSubscriptionDetailResponse" });
   }
 }
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TopicName: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeCmqTopicDetail" }),
-        ),
-      ).annotate({ identifier: "DescribeCmqTopicDetailRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TopicDescribe: S.optional(__S(2000, __c125, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeCmqTopicDetailResponse" });
-  }
-}
-function __c125(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TopicId: S.optional(S.String),
-          TopicName: S.optional(S.String),
-          MsgRetentionSeconds: S.optional(S.Number),
-          MaxMsgSize: S.optional(S.Number),
-          Qps: S.optional(S.Number),
-          FilterType: S.optional(S.Number),
-          CreateTime: S.optional(S.Number),
-          LastModifyTime: S.optional(S.Number),
-          MsgCount: S.optional(S.Number),
-          CreateUin: S.optional(S.NullOr(S.Number)),
-          Tags: S.optional(S.NullOr(__S(1393, __c87, 1))),
-          Trace: S.optional(S.NullOr(S.Boolean)),
-          TenantId: S.optional(S.String),
-          NamespaceName: S.optional(S.String),
-          Status: S.optional(S.Number),
-          BrokerType: S.optional(S.Number),
-          SubscriptionCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "CmqTopic" });
-  }
-}
-function __c126(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Offset: S.optional(S.Number),
-          Limit: S.optional(S.Number),
-          TopicName: S.optional(S.String),
-          TopicNameList: S.optional(__S(1584, __c99, 0)),
-          IsTagFilter: S.optional(S.Boolean),
-          Filters: S.optional(__S(1824, __c114, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeCmqTopics" })),
-      ).annotate({ identifier: "DescribeCmqTopicsRequest" });
-    case 1:
-      return S.Array(__S(2000, __c125, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          TopicList: S.optional(__S(2017, __c126, 1)),
-          TotalCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeCmqTopicsResponse" });
-  }
-}
-function __c127(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9047,11 +9388,11 @@ function __c127(j: number): any {
           MsgTTL: S.Number,
           ClusterId: S.String,
           Remark: S.optional(S.String),
-          RetentionPolicy: S.optional(__S(2048, __c128, 0)),
+          RetentionPolicy: S.optional(__S(2176, __c136, 0)),
           AutoSubscriptionCreation: S.optional(S.Boolean),
           SubscriptionExpirationTime: S.optional(S.Number),
           SubscriptionExpirationTimeEnable: S.optional(S.Boolean),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateEnvironment" })),
       ).annotate({ identifier: "CreateEnvironmentRequest" });
@@ -9069,7 +9410,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "CreateEnvironmentResponse" });
   }
 }
-function __c128(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9080,7 +9421,79 @@ function __c128(j: number): any {
       ).annotate({ identifier: "RetentionPolicy" });
   }
 }
-function __c129(j: number): any {
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TopicName: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeCmqTopicDetail" }),
+        ),
+      ).annotate({ identifier: "DescribeCmqTopicDetailRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          TopicDescribe: S.optional(__S(2208, __c138, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCmqTopicDetailResponse" });
+  }
+}
+function __c138(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          TopicId: S.optional(S.String),
+          TopicName: S.optional(S.String),
+          MsgRetentionSeconds: S.optional(S.Number),
+          MaxMsgSize: S.optional(S.Number),
+          Qps: S.optional(S.Number),
+          FilterType: S.optional(S.Number),
+          CreateTime: S.optional(S.Number),
+          LastModifyTime: S.optional(S.Number),
+          MsgCount: S.optional(S.Number),
+          CreateUin: S.optional(S.NullOr(S.Number)),
+          Tags: S.optional(S.NullOr(__S(1537, __c96, 1))),
+          Trace: S.optional(S.NullOr(S.Boolean)),
+          TenantId: S.optional(S.String),
+          NamespaceName: S.optional(S.String),
+          Status: S.optional(S.Number),
+          BrokerType: S.optional(S.Number),
+          SubscriptionCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CmqTopic" });
+  }
+}
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Offset: S.optional(S.Number),
+          Limit: S.optional(S.Number),
+          TopicName: S.optional(S.String),
+          TopicNameList: S.optional(__S(1728, __c108, 0)),
+          IsTagFilter: S.optional(S.Boolean),
+          Filters: S.optional(__S(2000, __c125, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeCmqTopics" })),
+      ).annotate({ identifier: "DescribeCmqTopicsRequest" });
+    case 1:
+      return S.Array(__S(2208, __c138, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          TopicList: S.optional(__S(2225, __c139, 1)),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeCmqTopicsResponse" });
+  }
+}
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9114,7 +9527,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "DescribeEnvironmentAttributesResponse" });
   }
 }
-function __c130(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9124,7 +9537,7 @@ function __c130(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           RoleName: S.optional(S.String),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeEnvironmentRoles" }),
@@ -9132,32 +9545,32 @@ function __c130(j: number): any {
       ).annotate({ identifier: "DescribeEnvironmentRolesRequest" });
   }
 }
-function __c131(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           EnvironmentId: S.optional(S.String),
           RoleName: S.optional(S.String),
-          Permissions: S.optional(__S(1584, __c99, 0)),
+          Permissions: S.optional(__S(1728, __c108, 0)),
           RoleDescribe: S.optional(S.String),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentRole" });
     case 1:
-      return S.Array(__S(2096, __c131, 0));
+      return S.Array(__S(2272, __c142, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          EnvironmentRoleSets: S.optional(__S(2097, __c131, 1)),
+          EnvironmentRoleSets: S.optional(__S(2273, __c142, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEnvironmentRolesResponse" });
   }
 }
-function __c132(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9166,7 +9579,7 @@ function __c132(j: number): any {
           EnvironmentId: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeEnvironments" }),
@@ -9183,26 +9596,26 @@ function __c132(j: number): any {
           NamespaceId: S.optional(S.String),
           NamespaceName: S.optional(S.String),
           TopicNum: S.optional(S.NullOr(S.Number)),
-          RetentionPolicy: S.optional(S.NullOr(__S(2048, __c128, 0))),
+          RetentionPolicy: S.optional(S.NullOr(__S(2176, __c136, 0))),
           AutoSubscriptionCreation: S.optional(S.NullOr(S.Boolean)),
           SubscriptionExpirationTime: S.optional(S.Number),
           SubscriptionExpirationTimeEnable: S.optional(S.Boolean),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
         }),
       ).annotate({ identifier: "Environment" });
     case 2:
-      return S.Array(__S(2113, __c132, 1));
+      return S.Array(__S(2289, __c143, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          EnvironmentSet: S.optional(__S(2114, __c132, 2)),
+          EnvironmentSet: S.optional(__S(2290, __c143, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEnvironmentsResponse" });
   }
 }
-function __c133(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9221,7 +9634,7 @@ function __c133(j: number): any {
       ).annotate({ identifier: "DescribeMqMsgTraceRequest" });
   }
 }
-function __c134(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9231,18 +9644,18 @@ function __c134(j: number): any {
         }),
       ).annotate({ identifier: "TraceResult" });
     case 1:
-      return S.Array(__S(2144, __c134, 0));
+      return S.Array(__S(2320, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Result: S.optional(__S(2145, __c134, 1)),
+          Result: S.optional(__S(2321, __c145, 1)),
           ShowTopicName: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMqMsgTraceResponse" });
   }
 }
-function __c135(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9270,7 +9683,7 @@ function __c135(j: number): any {
       ).annotate({ identifier: "DescribeMsgResponse" });
   }
 }
-function __c136(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9317,26 +9730,26 @@ function __c136(j: number): any {
         }),
       ).annotate({ identifier: "ConsumerLog" });
     case 4:
-      return S.Array(__S(2179, __c136, 3));
+      return S.Array(__S(2355, __c147, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          ConsumerLogSets: S.optional(S.NullOr(__S(2180, __c136, 4))),
+          ConsumerLogSets: S.optional(S.NullOr(__S(2356, __c147, 4))),
         }),
       ).annotate({ identifier: "ConsumerLogs" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ProducerLog: S.optional(S.NullOr(__S(2177, __c136, 1))),
-          ServerLog: S.optional(S.NullOr(__S(2178, __c136, 2))),
-          ConsumerLogs: S.optional(S.NullOr(__S(2181, __c136, 5))),
+          ProducerLog: S.optional(S.NullOr(__S(2353, __c147, 1))),
+          ServerLog: S.optional(S.NullOr(__S(2354, __c147, 2))),
+          ConsumerLogs: S.optional(S.NullOr(__S(2357, __c147, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeMsgTraceResponse" });
   }
 }
-function __c137(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9368,7 +9781,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "DescribeNamespaceBundlesOptResponse" });
   }
 }
-function __c138(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9389,7 +9802,23 @@ function __c138(j: number): any {
       ).annotate({ identifier: "DescribeNodeHealthOptResponse" });
   }
 }
-function __c139(j: number): any {
+function __c150(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EnvironmentId: S.String,
+          RoleName: S.String,
+          Permissions: __S(1728, __c108, 0),
+          ClusterId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateEnvironmentRole" }),
+        ),
+      ).annotate({ identifier: "CreateEnvironmentRoleRequest" });
+  }
+}
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9404,10 +9833,10 @@ function __c139(j: number): any {
           ClusterId: S.String,
           Namespace: S.String,
           Topic: S.String,
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Sort: S.optional(__S(2224, __c139, 0)),
+          Sort: S.optional(__S(2416, __c151, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribePublishers" })),
       ).annotate({ identifier: "DescribePublishersRequest" });
@@ -9426,18 +9855,18 @@ function __c139(j: number): any {
         }),
       ).annotate({ identifier: "Publisher" });
     case 3:
-      return S.Array(__S(2226, __c139, 2));
+      return S.Array(__S(2418, __c151, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Publishers: S.optional(S.NullOr(__S(2227, __c139, 3))),
+          Publishers: S.optional(S.NullOr(__S(2419, __c151, 3))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePublishersResponse" });
   }
 }
-function __c140(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9462,23 +9891,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "DescribePublisherSummaryResponse" });
   }
 }
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          EnvironmentId: S.String,
-          RoleName: S.String,
-          Permissions: __S(1584, __c99, 0),
-          ClusterId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateEnvironmentRole" }),
-        ),
-      ).annotate({ identifier: "CreateEnvironmentRoleRequest" });
-  }
-}
-function __c142(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9502,7 +9915,7 @@ function __c142(j: number): any {
           CreateTime: S.optional(S.String),
           Status: S.optional(S.Number),
           Version: S.optional(S.String),
-          NodeDistribution: S.optional(S.NullOr(__S(2289, __c143, 1))),
+          NodeDistribution: S.optional(S.NullOr(__S(2465, __c154, 1))),
           MaxStorage: S.optional(S.Number),
           CanEditRoute: S.optional(S.NullOr(S.Boolean)),
           BillingLabelVersion: S.optional(S.NullOr(S.String)),
@@ -9514,6 +9927,7 @@ function __c142(j: number): any {
           ElasticTpsEnabled: S.optional(S.Number),
           EncryptionStatus: S.optional(S.Number),
           AutoExpansionEnabled: S.optional(S.Number),
+          PayMode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PulsarProClusterInfo" });
     case 2:
@@ -9527,16 +9941,16 @@ function __c142(j: number): any {
           OperationType: S.optional(S.NullOr(S.Number)),
           AccessPointsType: S.optional(S.NullOr(S.String)),
           Bandwidth: S.optional(S.NullOr(S.Number)),
-          SecurityPolicy: S.optional(S.NullOr(__S(2305, __c144, 1))),
+          SecurityPolicy: S.optional(S.NullOr(__S(2481, __c155, 1))),
           StandardAccessPoint: S.optional(S.NullOr(S.Boolean)),
           ZoneName: S.optional(S.NullOr(S.String)),
           Tls: S.optional(S.Boolean),
           CustomUrl: S.optional(S.String),
-          SecurityGroupIds: S.optional(__S(1584, __c99, 0)),
+          SecurityGroupIds: S.optional(__S(1728, __c108, 0)),
         }),
       ).annotate({ identifier: "PulsarNetworkAccessPointInfo" });
     case 3:
-      return S.Array(__S(2274, __c142, 2));
+      return S.Array(__S(2450, __c153, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -9553,21 +9967,24 @@ function __c142(j: number): any {
           BrokerMaxConnectionsPerIp: S.optional(S.Number),
           MaximumElasticStorage: S.optional(S.Number),
           TotalTps: S.optional(S.Number),
+          TopicsPartitionsUsed: S.optional(S.Number),
+          TopicsUsed: S.optional(S.Number),
+          MaxTopicsUpperBound: S.optional(S.Number),
         }),
       ).annotate({ identifier: "PulsarProClusterSpecInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ClusterInfo: S.optional(__S(2273, __c142, 1)),
-          NetworkAccessPointInfos: S.optional(S.NullOr(__S(2275, __c142, 3))),
-          ClusterSpecInfo: S.optional(S.NullOr(__S(2276, __c142, 4))),
-          CertificateList: S.optional(__S(2321, __c145, 1)),
+          ClusterInfo: S.optional(__S(2449, __c153, 1)),
+          NetworkAccessPointInfos: S.optional(S.NullOr(__S(2451, __c153, 3))),
+          ClusterSpecInfo: S.optional(S.NullOr(__S(2452, __c153, 4))),
+          CertificateList: S.optional(__S(2497, __c156, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePulsarProInstanceDetailResponse" });
   }
 }
-function __c143(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9580,10 +9997,10 @@ function __c143(j: number): any {
         }),
       ).annotate({ identifier: "InstanceNodeDistribution" });
     case 1:
-      return S.Array(__S(2288, __c143, 0));
+      return S.Array(__S(2464, __c154, 0));
   }
 }
-function __c144(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9594,10 +10011,10 @@ function __c144(j: number): any {
         }),
       ).annotate({ identifier: "SecurityPolicy" });
     case 1:
-      return S.Array(__S(2304, __c144, 0));
+      return S.Array(__S(2480, __c155, 0));
   }
 }
-function __c145(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9612,15 +10029,15 @@ function __c145(j: number): any {
         }),
       ).annotate({ identifier: "CertificateInfo" });
     case 1:
-      return S.Array(__S(2320, __c145, 0));
+      return S.Array(__S(2496, __c156, 0));
   }
 }
-function __c146(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -9651,26 +10068,26 @@ function __c146(j: number): any {
           VpcId: S.optional(S.NullOr(S.String)),
           SubnetId: S.optional(S.NullOr(S.String)),
           MaxBandWidth: S.optional(S.Number),
-          Tags: S.optional(S.NullOr(__S(1393, __c87, 1))),
+          Tags: S.optional(S.NullOr(__S(1537, __c96, 1))),
           CreateTime: S.optional(S.NullOr(S.String)),
           BillingLabelVersion: S.optional(S.NullOr(S.String)),
           Tenant: S.optional(S.String),
-          CertificateList: S.optional(__S(2321, __c145, 1)),
+          CertificateList: S.optional(__S(2497, __c156, 1)),
         }),
       ).annotate({ identifier: "PulsarProInstance" });
     case 2:
-      return S.Array(__S(2337, __c146, 1));
+      return S.Array(__S(2513, __c157, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Instances: S.optional(__S(2338, __c146, 2)),
+          Instances: S.optional(__S(2514, __c157, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePulsarProInstancesResponse" });
   }
 }
-function __c147(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9705,18 +10122,18 @@ function __c147(j: number): any {
         }),
       ).annotate({ identifier: "RabbitMQBindingListInfo" });
     case 2:
-      return S.Array(__S(2353, __c147, 1));
+      return S.Array(__S(2529, __c158, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          BindingInfoList: S.optional(__S(2354, __c147, 2)),
+          BindingInfoList: S.optional(__S(2530, __c158, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQBindingsResponse" });
   }
 }
-function __c148(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9726,8 +10143,8 @@ function __c148(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           SearchWord: S.optional(S.String),
-          ExchangeTypeFilters: S.optional(__S(1584, __c99, 0)),
-          ExchangeCreatorFilters: S.optional(__S(1584, __c99, 0)),
+          ExchangeTypeFilters: S.optional(__S(1728, __c108, 0)),
+          ExchangeCreatorFilters: S.optional(__S(1728, __c108, 0)),
           ExchangeName: S.optional(S.String),
           SortElement: S.optional(S.String),
           SortOrder: S.optional(S.String),
@@ -9760,18 +10177,18 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "RabbitMQExchangeListInfo" });
     case 2:
-      return S.Array(__S(2369, __c148, 1));
+      return S.Array(__S(2545, __c159, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ExchangeInfoList: S.optional(__S(2370, __c148, 2)),
+          ExchangeInfoList: S.optional(__S(2546, __c159, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQExchangesResponse" });
   }
 }
-function __c149(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9780,7 +10197,7 @@ function __c149(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           NodeName: S.optional(S.String),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           SortElement: S.optional(S.String),
           SortOrder: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -9800,18 +10217,18 @@ function __c149(j: number): any {
         }),
       ).annotate({ identifier: "RabbitMQPrivateNode" });
     case 2:
-      return S.Array(__S(2385, __c149, 1));
+      return S.Array(__S(2561, __c160, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          NodeList: S.optional(S.NullOr(__S(2386, __c149, 2))),
+          NodeList: S.optional(S.NullOr(__S(2562, __c160, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQNodeListResponse" });
   }
 }
-function __c150(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9846,18 +10263,35 @@ function __c150(j: number): any {
         }),
       ).annotate({ identifier: "RabbitMQPermission" });
     case 2:
-      return S.Array(__S(2401, __c150, 1));
+      return S.Array(__S(2577, __c161, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RabbitMQPermissionList: S.optional(__S(2402, __c150, 2)),
+          RabbitMQPermissionList: S.optional(__S(2578, __c161, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQPermissionResponse" });
   }
 }
-function __c151(j: number): any {
+function __c162(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "tdmq",
+            version: "2020-02-17",
+            action: "DescribeRabbitMQPrometheusEndpoint",
+          }),
+        ),
+      ).annotate({ identifier: "DescribeRabbitMQPrometheusEndpointRequest" });
+  }
+}
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9914,7 +10348,52 @@ function __c151(j: number): any {
       ).annotate({ identifier: "DescribeRabbitMQQueueDetailResponse" });
   }
 }
-function __c152(j: number): any {
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          VpcId: S.String,
+          SubnetId: S.String,
+        }),
+      ).annotate({ identifier: "VpcInfo" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ZoneIds: __S(2640, __c165, 0),
+          ProductName: S.String,
+          AutoRenewFlag: S.Number,
+          TimeSpan: S.Number,
+          ClusterName: S.String,
+          AutoVoucher: S.Number,
+          StorageSize: S.optional(S.Number),
+          Vpc: S.optional(__S(2624, __c164, 0)),
+          Tags: S.optional(__S(1537, __c96, 1)),
+          InstanceVersion: S.optional(S.String),
+          UserTenant: S.optional(S.String),
+          ElasticTpsEnabled: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateProCluster" })),
+      ).annotate({ identifier: "CreateProClusterRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          DealName: S.optional(S.String),
+          BigDealId: S.optional(S.String),
+          ClusterId: S.optional(S.String),
+          ClusterName: S.optional(S.String),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateProClusterResponse" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9943,7 +10422,7 @@ function __c152(j: number): any {
         S.Struct({
           QueueName: S.optional(S.String),
           Remark: S.optional(S.NullOr(S.String)),
-          ConsumerDetail: S.optional(__S(2433, __c152, 1)),
+          ConsumerDetail: S.optional(__S(2657, __c166, 1)),
           QueueType: S.optional(S.String),
           MessageHeapCount: S.optional(S.NullOr(S.Number)),
           MessageRateIn: S.optional(S.NullOr(S.Number)),
@@ -9963,18 +10442,18 @@ function __c152(j: number): any {
         }),
       ).annotate({ identifier: "RabbitMQQueueListInfo" });
     case 3:
-      return S.Array(__S(2434, __c152, 2));
+      return S.Array(__S(2658, __c166, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          QueueInfoList: S.optional(__S(2435, __c152, 3)),
+          QueueInfoList: S.optional(__S(2659, __c166, 3)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQQueuesResponse" });
   }
 }
-function __c153(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9984,7 +10463,7 @@ function __c153(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           User: S.optional(S.String),
-          Tags: S.optional(__S(1584, __c99, 0)),
+          Tags: S.optional(__S(1728, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRabbitMQUser" }),
@@ -9997,7 +10476,7 @@ function __c153(j: number): any {
           User: S.optional(S.String),
           Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           Description: S.optional(S.String),
-          Tags: S.optional(__S(1584, __c99, 0)),
+          Tags: S.optional(__S(1728, __c108, 0)),
           CreateTime: S.optional(S.String),
           ModifyTime: S.optional(S.String),
           Type: S.optional(S.String),
@@ -10010,18 +10489,18 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "RabbitMQUser" });
     case 2:
-      return S.Array(__S(2449, __c153, 1));
+      return S.Array(__S(2673, __c167, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RabbitMQUserList: S.optional(__S(2450, __c153, 2)),
+          RabbitMQUserList: S.optional(__S(2674, __c167, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQUserResponse" });
   }
 }
-function __c154(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10044,8 +10523,8 @@ function __c154(j: number): any {
           Region: S.optional(S.String),
           CreateTime: S.optional(S.Number),
           Remark: S.optional(S.String),
-          Vpcs: S.optional(__S(2481, __c155, 1)),
-          ZoneIds: S.optional(__S(2512, __c157, 0)),
+          Vpcs: S.optional(__S(2704, __c169, 0)),
+          ZoneIds: S.optional(__S(2640, __c165, 0)),
           VirtualHostNumber: S.optional(S.Number),
           QueueNumber: S.optional(S.Number),
           MessagePublishRate: S.optional(S.Number),
@@ -10065,7 +10544,7 @@ function __c154(j: number): any {
           InstanceType: S.optional(S.Number),
           IsolatedTime: S.optional(S.Number),
           Container: S.optional(S.Boolean),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           EnableDeletionProtection: S.optional(S.Boolean),
           MirroredQueueRisk: S.optional(S.Boolean),
           EnableRiskWarning: S.optional(S.Boolean),
@@ -10089,15 +10568,6 @@ function __c154(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          PrometheusEndpointStatus: S.optional(S.NullOr(S.String)),
-          VpcPrometheusEndpoint: S.optional(S.NullOr(__S(1584, __c99, 0))),
-          NodePrometheusAddress: S.optional(S.NullOr(__S(1584, __c99, 0))),
-          VpcEndpointInfo: S.optional(S.NullOr(__S(2480, __c155, 0))),
-        }),
-      ).annotate({ identifier: "PrometheusEndpointInfo" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           PublicAccessEndpoint: S.optional(S.NullOr(S.String)),
           WebConsoleEndpoint: S.optional(S.String),
           WebConsoleUsername: S.optional(S.String),
@@ -10109,9 +10579,9 @@ function __c154(j: number): any {
           PublicWebConsoleSwitchStatus: S.optional(S.String),
           VpcWebConsoleSwitchStatus: S.optional(S.String),
           PublicDataStreamStatus: S.optional(S.String),
-          PrometheusEndpointInfo: S.optional(__S(2467, __c154, 3)),
+          PrometheusEndpointInfo: S.optional(__S(80, __c5, 0)),
           WebConsoleDomainEndpoint: S.optional(S.String),
-          ControlPlaneEndpointInfo: S.optional(__S(2480, __c155, 0)),
+          ControlPlaneEndpointInfo: S.optional(__S(96, __c6, 0)),
           PublicTlsAccessEndpoint: S.optional(S.String),
           PublicIpReused: S.optional(S.Boolean),
           PublicWebConsoleErrorMessage: S.optional(S.String),
@@ -10120,7 +10590,7 @@ function __c154(j: number): any {
           PublicStreamAccessEndpoint: S.optional(S.String),
         }),
       ).annotate({ identifier: "RabbitMQClusterAccessInfo" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           WhiteList: S.optional(S.String),
@@ -10130,7 +10600,7 @@ function __c154(j: number): any {
           PublicDataStreamWhiteListStatus: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RabbitMQClusterWhiteListInfo" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           MaxVirtualHost: S.optional(S.Number),
@@ -10140,117 +10610,55 @@ function __c154(j: number): any {
           MaxQueuePerVhost: S.optional(S.Number),
         }),
       ).annotate({ identifier: "VirtualHostQuota" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           MaxExchange: S.optional(S.Number),
           UsedExchange: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ExchangeQuota" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           MaxQueue: S.optional(S.Number),
           UsedQueue: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueueQuota" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           MaxUser: S.optional(S.Number),
           UsedUser: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RabbitMQUserQuota" });
-    case 10:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          ClusterInfo: S.optional(__S(2465, __c154, 1)),
-          ClusterSpecInfo: S.optional(__S(2466, __c154, 2)),
-          ClusterNetInfo: S.optional(__S(2468, __c154, 4)),
-          ClusterWhiteListInfo: S.optional(__S(2469, __c154, 5)),
-          VirtualHostQuota: S.optional(__S(2470, __c154, 6)),
-          ExchangeQuota: S.optional(__S(2471, __c154, 7)),
-          QueueQuota: S.optional(__S(2472, __c154, 8)),
-          UserQuota: S.optional(__S(2473, __c154, 9)),
+          ClusterInfo: S.optional(__S(2689, __c168, 1)),
+          ClusterSpecInfo: S.optional(__S(2690, __c168, 2)),
+          ClusterNetInfo: S.optional(__S(2691, __c168, 3)),
+          ClusterWhiteListInfo: S.optional(__S(2692, __c168, 4)),
+          VirtualHostQuota: S.optional(__S(2693, __c168, 5)),
+          ExchangeQuota: S.optional(__S(2694, __c168, 6)),
+          QueueQuota: S.optional(__S(2695, __c168, 7)),
+          UserQuota: S.optional(__S(2696, __c168, 8)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQVipInstanceResponse" });
   }
 }
-function __c155(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          VpcId: S.optional(S.String),
-          SubnetId: S.optional(S.String),
-          VpcEndpoint: S.optional(S.String),
-          VpcDataStreamEndpointStatus: S.optional(S.String),
-          VpcTlsEndpoint: S.optional(S.String),
-          VpcErrorMessage: S.optional(S.String),
-          Id: S.optional(S.String),
-          VpcStreamEndpoint: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VpcEndpointInfo" });
-    case 1:
-      return S.Array(__S(2480, __c155, 0));
+      return S.Array(__S(96, __c6, 0));
   }
 }
-function __c156(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ZoneIds: __S(2512, __c157, 0),
-          ProductName: S.String,
-          AutoRenewFlag: S.Number,
-          TimeSpan: S.Number,
-          ClusterName: S.String,
-          AutoVoucher: S.Number,
-          StorageSize: S.optional(S.Number),
-          Vpc: S.optional(__S(2528, __c158, 0)),
-          Tags: S.optional(__S(1393, __c87, 1)),
-          InstanceVersion: S.optional(S.String),
-          UserTenant: S.optional(S.String),
-          ElasticTpsEnabled: S.optional(S.Number),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateProCluster" })),
-      ).annotate({ identifier: "CreateProClusterRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          DealName: S.optional(S.String),
-          BigDealId: S.optional(S.String),
-          ClusterId: S.optional(S.String),
-          ClusterName: S.optional(S.String),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateProClusterResponse" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          VpcId: S.String,
-          SubnetId: S.String,
-        }),
-      ).annotate({ identifier: "VpcInfo" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -10282,30 +10690,30 @@ function __c159(j: number): any {
           ExceptionInformation: S.optional(S.NullOr(S.String)),
           ClusterStatus: S.optional(S.Number),
           PublicAccessEndpoint: S.optional(S.NullOr(S.String)),
-          Vpcs: S.optional(__S(2481, __c155, 1)),
+          Vpcs: S.optional(__S(2704, __c169, 0)),
           CreateTime: S.optional(S.Number),
           InstanceType: S.optional(S.Number),
           IsolatedTime: S.optional(S.Number),
           EnableDeletionProtection: S.optional(S.Boolean),
-          Tags: S.optional(__S(1393, __c87, 1)),
+          Tags: S.optional(__S(1537, __c96, 1)),
           PublicStreamAccessEndpoint: S.optional(S.String),
           ClusterType: S.optional(S.String),
           CdcClusterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "RabbitMQVipInstance" });
     case 2:
-      return S.Array(__S(2545, __c159, 1));
+      return S.Array(__S(2721, __c170, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Instances: S.optional(__S(2546, __c159, 2)),
+          Instances: S.optional(__S(2722, __c170, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQVipInstancesResponse" });
   }
 }
-function __c160(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10314,7 +10722,7 @@ function __c160(j: number): any {
           VirtualHost: S.optional(S.String),
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
-          Filters: S.optional(__S(1808, __c113, 0)),
+          Filters: S.optional(__S(1984, __c124, 0)),
           SortElement: S.optional(S.String),
           SortOrder: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -10350,10 +10758,10 @@ function __c160(j: number): any {
           InstanceId: S.optional(S.String),
           VirtualHost: S.optional(S.String),
           Description: S.optional(S.String),
-          Tags: S.optional(__S(1584, __c99, 0)),
+          Tags: S.optional(__S(1728, __c108, 0)),
           CreateTime: S.optional(S.String),
           ModifyTime: S.optional(S.String),
-          VirtualHostStatistics: S.optional(__S(2561, __c160, 1)),
+          VirtualHostStatistics: S.optional(__S(2737, __c171, 1)),
           TraceFlag: S.optional(S.Boolean),
           Status: S.optional(S.String),
           MessageHeapCount: S.optional(S.Number),
@@ -10362,22 +10770,22 @@ function __c160(j: number): any {
           MirrorQueuePolicyFlag: S.optional(S.Boolean),
           CreateTs: S.optional(S.Number),
           ModifyTs: S.optional(S.Number),
-          Quota: S.optional(__S(2562, __c160, 2)),
+          Quota: S.optional(__S(2738, __c171, 2)),
         }),
       ).annotate({ identifier: "RabbitMQVirtualHostInfo" });
     case 4:
-      return S.Array(__S(2563, __c160, 3));
+      return S.Array(__S(2739, __c171, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          VirtualHostList: S.optional(__S(2564, __c160, 4)),
+          VirtualHostList: S.optional(__S(2740, __c171, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRabbitMQVirtualHostResponse" });
   }
 }
-function __c161(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10400,15 +10808,15 @@ function __c161(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ClusterInfo: S.optional(__S(2610, __c163, 2)),
-          ClusterConfig: S.optional(__S(2592, __c162, 0)),
-          ClusterStats: S.optional(S.NullOr(__S(2577, __c161, 1))),
+          ClusterInfo: S.optional(__S(2801, __c175, 1)),
+          ClusterConfig: S.optional(__S(2768, __c173, 0)),
+          ClusterStats: S.optional(S.NullOr(__S(2753, __c172, 1))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQClusterResponse" });
   }
 }
-function __c162(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10422,25 +10830,31 @@ function __c162(j: number): any {
           MaxRetentionTime: S.optional(S.Number),
           MaxLatencyTime: S.optional(S.Number),
           MaxQueuesPerTopic: S.optional(S.NullOr(S.Number)),
-          TopicDistribution: S.optional(S.NullOr(__S(2625, __c164, 1))),
+          TopicDistribution: S.optional(S.NullOr(__S(2785, __c174, 1))),
           MaxRoleNum: S.optional(S.Number),
           MaxTpsLimit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RocketMQClusterConfig" });
   }
 }
-function __c163(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          VpcId: S.optional(S.String),
-          SubnetId: S.optional(S.String),
+          TopicType: S.optional(S.String),
+          Count: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "VpcConfig" });
+      ).annotate({ identifier: "RocketMQTopicDistribution" });
     case 1:
-      return S.Array(__S(2608, __c163, 0));
-    case 2:
+      return S.Array(__S(2784, __c174, 0));
+  }
+}
+function __c175(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1392, __c87, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           ClusterId: S.optional(S.String),
@@ -10451,7 +10865,7 @@ function __c163(j: number): any {
           PublicEndPoint: S.optional(S.String),
           VpcEndPoint: S.optional(S.String),
           SupportNamespaceEndpoint: S.optional(S.NullOr(S.Boolean)),
-          Vpcs: S.optional(S.NullOr(__S(2609, __c163, 1))),
+          Vpcs: S.optional(S.NullOr(__S(2800, __c175, 0))),
           IsVip: S.optional(S.NullOr(S.Boolean)),
           RocketMQFlag: S.optional(S.NullOr(S.Boolean)),
           Status: S.optional(S.NullOr(S.Number)),
@@ -10467,7 +10881,7 @@ function __c163(j: number): any {
           SupportMigration: S.optional(S.NullOr(S.Boolean)),
           InstanceStatus: S.optional(S.NullOr(S.Number)),
           ZoneId: S.optional(S.NullOr(S.Number)),
-          ZoneIds: S.optional(S.NullOr(__S(2512, __c157, 0))),
+          ZoneIds: S.optional(S.NullOr(__S(2640, __c165, 0))),
           IsFrozen: S.optional(S.Boolean),
           AutoCreateTopicEnabled: S.optional(S.Boolean),
           AdminFeatureEnabled: S.optional(S.Boolean),
@@ -10475,24 +10889,12 @@ function __c163(j: number): any {
           AdminSecretKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           EnableDeletionProtection: S.optional(S.Boolean),
           AutoCreateConsumeGroupEnabled: S.optional(S.NullOr(S.Boolean)),
+          PayMode: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RocketMQClusterInfo" });
   }
 }
-function __c164(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TopicType: S.optional(S.String),
-          Count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RocketMQTopicDistribution" });
-    case 1:
-      return S.Array(__S(2624, __c164, 0));
-  }
-}
-function __c165(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10501,9 +10903,9 @@ function __c165(j: number): any {
           Limit: S.Number,
           IdKeyword: S.optional(S.String),
           NameKeyword: S.optional(S.String),
-          ClusterIdList: S.optional(__S(1584, __c99, 0)),
+          ClusterIdList: S.optional(__S(1728, __c108, 0)),
           IsTagFilter: S.optional(S.Boolean),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRocketMQClusters" }),
@@ -10512,24 +10914,24 @@ function __c165(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Info: S.optional(__S(2610, __c163, 2)),
-          Config: S.optional(__S(2592, __c162, 0)),
+          Info: S.optional(__S(2801, __c175, 1)),
+          Config: S.optional(__S(2768, __c173, 0)),
           Status: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "RocketMQClusterDetail" });
     case 2:
-      return S.Array(__S(2641, __c165, 1));
+      return S.Array(__S(2817, __c176, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ClusterList: S.optional(S.NullOr(__S(2642, __c165, 2))),
+          ClusterList: S.optional(S.NullOr(__S(2818, __c176, 2))),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQClustersResponse" });
   }
 }
-function __c166(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10540,7 +10942,7 @@ function __c166(j: number): any {
           ClientId: S.String,
           Offset: S.Number,
           Limit: S.Number,
-          FilterType: S.optional(__S(1584, __c99, 0)),
+          FilterType: S.optional(__S(1728, __c108, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -10562,18 +10964,18 @@ function __c166(j: number): any {
         }),
       ).annotate({ identifier: "RocketMQConsumerTopic" });
     case 2:
-      return S.Array(__S(2657, __c166, 1));
+      return S.Array(__S(2833, __c177, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Details: S.optional(__S(2658, __c166, 2)),
+          Details: S.optional(__S(2834, __c177, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQConsumerConnectionDetailResponse" });
   }
 }
-function __c167(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10605,19 +11007,19 @@ function __c167(j: number): any {
         }),
       ).annotate({ identifier: "RocketMQConsumerConnection" });
     case 2:
-      return S.Array(__S(2673, __c167, 1));
+      return S.Array(__S(2849, __c178, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Connections: S.optional(__S(2674, __c167, 2)),
-          GroupDetail: S.optional(S.NullOr(__S(2688, __c168, 0))),
+          Connections: S.optional(__S(2850, __c178, 2)),
+          GroupDetail: S.optional(S.NullOr(__S(2864, __c179, 0))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQConsumerConnectionsResponse" });
   }
 }
-function __c168(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10638,12 +11040,12 @@ function __c168(j: number): any {
           InstanceId: S.optional(S.NullOr(S.String)),
           Namespace: S.optional(S.NullOr(S.String)),
           SubscribeTopicNum: S.optional(S.Number),
-          TagList: S.optional(__S(1393, __c87, 1)),
+          TagList: S.optional(__S(1537, __c96, 1)),
         }),
       ).annotate({ identifier: "RocketMQGroup" });
   }
 }
-function __c169(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10674,17 +11076,48 @@ function __c169(j: number): any {
         }),
       ).annotate({ identifier: "ConsumerStats" });
     case 2:
-      return S.Array(__S(2705, __c169, 1));
+      return S.Array(__S(2881, __c180, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ConsumerStatsList: S.optional(__S(2706, __c169, 2)),
+          ConsumerStatsList: S.optional(__S(2882, __c180, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQConsumeStatsResponse" });
   }
 }
-function __c170(j: number): any {
+function __c181(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          VirtualHost: S.String,
+          Source: S.String,
+          DestinationType: S.String,
+          Destination: S.String,
+          RoutingKey: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQBinding" }),
+        ),
+      ).annotate({ identifier: "CreateRabbitMQBindingRequest" });
+  }
+}
+function __c182(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.optional(S.String),
+          VirtualHost: S.optional(S.String),
+          BindingId: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateRabbitMQBindingResponse" });
+  }
+}
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10694,7 +11127,7 @@ function __c170(j: number): any {
           Offset: S.optional(S.Number),
           Limit: S.optional(S.Number),
           RoleName: S.optional(S.String),
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -10706,7 +11139,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "DescribeRocketMQEnvironmentRolesRequest" });
   }
 }
-function __c171(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10730,7 +11163,7 @@ function __c171(j: number): any {
         }),
       ).annotate({ identifier: "PriceTag" });
     case 2:
-      return S.Array(__S(2737, __c171, 1));
+      return S.Array(__S(2945, __c184, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -10739,22 +11172,22 @@ function __c171(j: number): any {
           TpsLimit: S.optional(S.Number),
           TopicNumLimit: S.optional(S.Number),
           TopicNumUpperLimit: S.optional(S.Number),
-          PriceTags: S.optional(__S(2738, __c171, 2)),
+          PriceTags: S.optional(__S(2946, __c184, 2)),
           NodeCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "GeneralSKU" });
     case 4:
-      return S.Array(__S(2739, __c171, 3));
+      return S.Array(__S(2947, __c184, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          Skus: S.optional(__S(2740, __c171, 4)),
+          Skus: S.optional(__S(2948, __c184, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQGeneralSKUsResponse" });
   }
 }
-function __c172(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10768,70 +11201,39 @@ function __c172(j: number): any {
           SortedBy: S.optional(S.String),
           SortOrder: S.optional(S.String),
           FilterOneGroup: S.optional(S.String),
-          Types: S.optional(__S(1584, __c99, 0)),
-          TagFilters: S.optional(__S(2769, __c173, 1)),
+          Types: S.optional(__S(1728, __c108, 0)),
+          TagFilters: S.optional(__S(2977, __c186, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRocketMQGroups" }),
         ),
       ).annotate({ identifier: "DescribeRocketMQGroupsRequest" });
     case 1:
-      return S.Array(__S(2688, __c168, 0));
+      return S.Array(__S(2864, __c179, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Groups: S.optional(__S(2753, __c172, 1)),
+          Groups: S.optional(__S(2961, __c185, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQGroupsResponse" });
   }
 }
-function __c173(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           TagKey: S.String,
-          TagValues: __S(1584, __c99, 0),
+          TagValues: __S(1728, __c108, 0),
         }),
       ).annotate({ identifier: "TagFilter" });
     case 1:
-      return S.Array(__S(2768, __c173, 0));
+      return S.Array(__S(2976, __c186, 0));
   }
 }
-function __c174(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          VirtualHost: S.String,
-          Source: S.String,
-          DestinationType: S.String,
-          Destination: S.String,
-          RoutingKey: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "CreateRabbitMQBinding" }),
-        ),
-      ).annotate({ identifier: "CreateRabbitMQBindingRequest" });
-  }
-}
-function __c175(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.optional(S.String),
-          VirtualHost: S.optional(S.String),
-          BindingId: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateRabbitMQBindingResponse" });
-  }
-}
-function __c176(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10839,7 +11241,7 @@ function __c176(j: number): any {
           TaskId: S.String,
           Limit: S.Number,
           Offset: S.Number,
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -10860,18 +11262,18 @@ function __c176(j: number): any {
         }),
       ).annotate({ identifier: "MigrateTopic" });
     case 2:
-      return S.Array(__S(2817, __c176, 1));
+      return S.Array(__S(2993, __c187, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          MigrateTopics: S.optional(__S(2818, __c176, 2)),
+          MigrateTopics: S.optional(__S(2994, __c187, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQMigratingTopicListResponse" });
   }
 }
-function __c177(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10902,8 +11304,20 @@ function __c177(j: number): any {
         }),
       ).annotate({ identifier: "RocketMQMessageTrack" });
     case 2:
-      return S.Array(__S(2833, __c177, 1));
+      return S.Array(__S(3009, __c188, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Body: S.optional(S.NullOr(S.String)),
+          Properties: S.optional(S.NullOr(S.String)),
+          ProduceTime: S.optional(S.NullOr(S.String)),
+          MsgId: S.optional(S.NullOr(S.String)),
+          ProducerAddr: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DuplicateMsgItem" });
+    case 4:
+      return S.Array(__S(3011, __c188, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           Body: S.optional(S.String),
@@ -10911,15 +11325,17 @@ function __c177(j: number): any {
           ProduceTime: S.optional(S.String),
           MsgId: S.optional(S.String),
           ProducerAddr: S.optional(S.String),
-          MessageTracks: S.optional(S.NullOr(__S(2834, __c177, 2))),
+          MessageTracks: S.optional(S.NullOr(__S(3010, __c188, 2))),
           ShowTopicName: S.optional(S.NullOr(S.String)),
           MessageTracksCount: S.optional(S.Number),
+          DuplicateMessages: S.optional(S.NullOr(__S(3012, __c188, 4))),
+          DuplicateMessagesCount: S.optional(S.NullOr(S.Number)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQMsgResponse" });
   }
 }
-function __c178(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10930,6 +11346,8 @@ function __c178(j: number): any {
           MsgId: S.String,
           GroupName: S.optional(S.String),
           QueryDeadLetterMessage: S.optional(S.String),
+          QueryDelayMessage: S.optional(S.Boolean),
+          QueryRetryMessage: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRocketMQMsgTrace" }),
@@ -10937,7 +11355,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "DescribeRocketMQMsgTraceRequest" });
   }
 }
-function __c179(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10968,18 +11386,18 @@ function __c179(j: number): any {
         }),
       ).annotate({ identifier: "RocketMQNamespace" });
     case 2:
-      return S.Array(__S(2865, __c179, 1));
+      return S.Array(__S(3041, __c190, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Namespaces: S.optional(__S(2866, __c179, 2)),
+          Namespaces: S.optional(__S(3042, __c190, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQNamespacesResponse" });
   }
 }
-function __c180(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10989,7 +11407,7 @@ function __c180(j: number): any {
           Topic: S.String,
           Offset: S.Number,
           Limit: S.Number,
-          Filters: S.optional(__S(1824, __c114, 0)),
+          Filters: S.optional(__S(2000, __c125, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRocketMQProducers" }),
@@ -11006,18 +11424,18 @@ function __c180(j: number): any {
         }),
       ).annotate({ identifier: "ProducerInfo" });
     case 2:
-      return S.Array(__S(2881, __c180, 1));
+      return S.Array(__S(3057, __c191, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          Producers: S.optional(__S(2882, __c180, 2)),
+          Producers: S.optional(__S(3058, __c191, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQProducersResponse" });
   }
 }
-function __c181(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11039,12 +11457,12 @@ function __c181(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Timestamps: S.optional(S.NullOr(__S(2512, __c157, 0))),
-          Values: S.optional(S.NullOr(__S(2512, __c157, 0))),
+          Timestamps: S.optional(S.NullOr(__S(2640, __c165, 0))),
+          Values: S.optional(S.NullOr(__S(2640, __c165, 0))),
         }),
       ).annotate({ identifier: "RocketMQDataPoint" });
     case 2:
-      return S.Array(__S(2897, __c181, 1));
+      return S.Array(__S(3073, __c192, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -11052,14 +11470,14 @@ function __c181(j: number): any {
           Period: S.optional(S.NullOr(S.Number)),
           StartTime: S.optional(S.NullOr(S.String)),
           EndTime: S.optional(S.NullOr(S.String)),
-          DataPoints: S.optional(S.NullOr(__S(2898, __c181, 2))),
+          DataPoints: S.optional(S.NullOr(__S(3074, __c192, 2))),
           Msg: S.optional(S.NullOr(S.String)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQPublicAccessMonitorDataResponse" });
   }
 }
-function __c182(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -11080,173 +11498,13 @@ function __c182(j: number): any {
           Status: S.optional(S.Number),
           PayStatus: S.optional(S.Number),
           AccessUrl: S.optional(S.NullOr(S.String)),
-          Rules: S.optional(S.NullOr(__S(1249, __c78, 1))),
+          Rules: S.optional(S.NullOr(__S(1409, __c88, 1))),
           Bandwidth: S.optional(S.NullOr(S.Number)),
           PayMode: S.optional(S.NullOr(S.Number)),
           BillingFlow: S.optional(S.NullOr(S.Boolean)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRocketMQPublicAccessPointResponse" });
-  }
-}
-function __c183(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Offset: S.Number,
-          Limit: S.Number,
-          ClusterId: S.String,
-          RoleName: S.optional(S.String),
-          Filters: S.optional(__S(1824, __c114, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "tdmq", version: "2020-02-17", action: "DescribeRocketMQRoles" }),
-        ),
-      ).annotate({ identifier: "DescribeRocketMQRolesRequest" });
-  }
-}
-function __c184(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          RoleName: S.optional(S.String),
-          Token: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          Remark: S.optional(S.String),
-          CreateTime: S.optional(S.String),
-          UpdateTime: S.optional(S.String),
-          PermType: S.optional(S.String),
-          TokenType: S.optional(S.String),
-          SecretName: S.optional(S.String),
-          RotateFreq: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "Role" });
-    case 1:
-      return S.Array(__S(2944, __c184, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.Number),
-          RoleSets: S.optional(__S(2945, __c184, 1)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeRocketMQRolesResponse" });
-  }
-}
-function __c185(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          TaskId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tdmq",
-            version: "2020-02-17",
-            action: "DescribeRocketMQSmoothMigrationTask",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeRocketMQSmoothMigrationTaskRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          Stage: S.optional(S.NullOr(S.String)),
-          Count: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "RocketMQMigrationTopicDistribution" });
-    case 2:
-      return S.Array(__S(2961, __c185, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TaskName: S.optional(S.String),
-          ClusterId: S.optional(S.String),
-          SourceClusterName: S.optional(S.String),
-          ConnectionType: S.optional(S.String),
-          SourceClusterNameServer: S.optional(S.NullOr(S.String)),
-          VpcId: S.optional(S.NullOr(S.String)),
-          SubnetId: S.optional(S.NullOr(S.String)),
-          EnableACL: S.optional(S.Boolean),
-          AccessKey: S.optional(S.NullOr(S.String)),
-          SecretKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          TaskError: S.optional(S.NullOr(S.String)),
-          TaskStatus: S.optional(S.String),
-          TaskId: S.optional(S.String),
-          TopicTypeDistribution: S.optional(S.NullOr(__S(2625, __c164, 1))),
-          TopicStageDistribution: S.optional(S.NullOr(__S(2962, __c185, 2))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeRocketMQSmoothMigrationTaskResponse" });
-  }
-}
-function __c186(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClusterId: S.String,
-          Namespace: S.String,
-          Group: S.String,
-          Offset: S.Number,
-          Limit: S.Number,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({
-            service: "tdmq",
-            version: "2020-02-17",
-            action: "DescribeRocketMQSubscriptions",
-          }),
-        ),
-      ).annotate({ identifier: "DescribeRocketMQSubscriptionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.Number),
-          Subscriptions: S.optional(S.NullOr(__S(2995, __c187, 3))),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeRocketMQSubscriptionsResponse" });
-  }
-}
-function __c187(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ClientId: S.optional(S.String),
-          ClientAddr: S.optional(S.NullOr(S.String)),
-          Topic: S.optional(S.NullOr(S.String)),
-          SubString: S.optional(S.NullOr(S.String)),
-          ExpressionType: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ClientSubscriptionInfo" });
-    case 1:
-      return S.Array(__S(2992, __c187, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          Topic: S.optional(S.String),
-          Type: S.optional(S.NullOr(S.String)),
-          PartitionNum: S.optional(S.NullOr(S.Number)),
-          ExpressionType: S.optional(S.NullOr(S.String)),
-          SubString: S.optional(S.NullOr(S.String)),
-          Status: S.optional(S.NullOr(S.Number)),
-          ConsumerLag: S.optional(S.NullOr(S.Number)),
-          ClusterId: S.optional(S.NullOr(S.String)),
-          ConsumerGroup: S.optional(S.NullOr(S.String)),
-          IsOnline: S.optional(S.NullOr(S.Boolean)),
-          ConsumeType: S.optional(S.NullOr(S.Number)),
-          Consistency: S.optional(S.NullOr(S.Number)),
-          LastUpdateTime: S.optional(S.NullOr(S.Number)),
-          MaxRetryTimes: S.optional(S.NullOr(S.Number)),
-          ClientProtocol: S.optional(S.NullOr(S.String)),
-          ClientSubscriptionInfos: S.optional(S.NullOr(__S(2993, __c187, 1))),
-        }),
-      ).annotate({ identifier: "RocketMQSubscription" });
-    case 3:
-      return S.Array(__S(2994, __c187, 2));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

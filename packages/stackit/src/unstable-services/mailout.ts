@@ -105,7 +105,7 @@ export interface CreateAuthorizedSenderResponse {
   state: AuthorizedSenderState;
   /** Auto-generated username for SMTP authentication */
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateSendingDomainRequestRegionId = "eu01" | "eu02";
 export interface CreateSendingDomainRequest {
@@ -250,21 +250,27 @@ export interface GetMetricsRequest {
   timespan?: MetricsTimespan | (string & {}) | undefined;
   /** The start time for a metrics timespan (RFC 3339). Must not be after endTime (returns HTTP 400 if startTime > endTime). When specified with a timespan (e.g. day, week), the query interval spans forward by that duration starting from startTime. If timespan is 'all' or omitted, queries from startTime until the current time. */
   startTime?: string | undefined;
-  /** The end time for a metrics timespan (RFC 3339). Must not be before startTime (returns HTTP 400 if startTime > endTime). When specified with a timespan (e.g. day, week), the query interval spans backward by that duration ending at endTime. If timespan is 'all' or omitted, queries all history up to endTime. */
+  /** The end time for a metrics timespan (RFC 3339, exclusive). Must not be before startTime (returns HTTP 400 if startTime > endTime). When specified with a timespan (e.g. day, week), the query interval spans backward by that duration ending at endTime. If timespan is 'all' or omitted, queries all history up to endTime. */
   endTime?: string | undefined;
 }
-export interface MetricsResponse {
+export interface GetMetricsResponse {
   /** Number of accepted e-mails */
   acceptedEmails: number;
   /** Bounce rate as a percentage, or "-" if deliveredEmails is 0 */
   bounceRatePercent: string;
+  /** Number of spam complaints reported via feedback loops */
+  complaints: number;
   /** Number of delivered e-mails */
   deliveredEmails: number;
   /** Delivery rate as a percentage, or "-" if acceptedEmails is 0 */
   deliveryRatePercent: string;
+  /** Number of e-mails that expired without being delivered */
+  expiredEmails: number;
   /** Number of hard bounces */
   hardBounces: number;
-  /** Number of soft bounces */
+  /** Number of e-mails rejected on reception */
+  rejectedEmails: number;
+  /** Deprecated. Always 0 for sending domain metrics. Will be removed in a future version. */
   softBounces: number;
 }
 export type GetSendingDomainRequestRegionId = "eu01" | "eu02";
@@ -298,7 +304,7 @@ export interface DNSRecords {
   spf?: DNSRecord | undefined;
 }
 /** The current validation status of the sending domain */
-export type DomainValidationState =
+export type DomainValidationStatus =
   | "ValidationSucceeded"
   | "ValidationFailed"
   | "ValidationPending"
@@ -326,16 +332,16 @@ export interface DomainValidationReport {
   returnPath?: ValidationReport | undefined;
   spf?: ValidationReport | undefined;
 }
-export interface DomainValidationStatus {
+export interface DomainValidation {
   /** The timestamp of the last validation */
   lastValidationTime?: string | undefined;
-  status?: DomainValidationState | undefined;
+  status?: DomainValidationStatus | undefined;
   validationReport?: DomainValidationReport | undefined;
 }
 /** Configuration returned for a single sending domain */
 export interface SendingDomainConfig {
   dnsRecords?: DNSRecords | undefined;
-  domainValidationStatus?: DomainValidationStatus | undefined;
+  domainValidationStatus?: DomainValidation | undefined;
   /** Region of this sending domain config (e.g. eu01) */
   region?: string | undefined;
 }
@@ -541,12 +547,12 @@ export type GetMetricsError = BadRequest | NotFound | StackitOpError;
 /** Retrieves aggregated email metrics for a sending domain */
 export const getMetrics: API.OperationMethod<
   GetMetricsRequest,
-  MetricsResponse,
+  GetMetricsResponse,
   GetMetricsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c1, 0) as any as S.Schema<GetMetricsRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<MetricsResponse>,
+  output: __S(17, __c1, 1) as any as S.Schema<GetMetricsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -664,12 +670,15 @@ function __c1(j: number): any {
         S.Struct({
           acceptedEmails: S.Number,
           bounceRatePercent: S.String,
+          complaints: S.Number,
           deliveredEmails: S.Number,
           deliveryRatePercent: S.String,
+          expiredEmails: S.Number,
           hardBounces: S.Number,
+          rejectedEmails: S.Number,
           softBounces: S.Number,
         }),
-      ).annotate({ identifier: "MetricsResponse" });
+      ).annotate({ identifier: "GetMetricsResponse" });
   }
 }
 function __c2(j: number): any {
@@ -741,7 +750,7 @@ function __c2(j: number): any {
           status: S.optional(S.String),
           validationReport: S.optional(__S(39, __c2, 7)),
         }),
-      ).annotate({ identifier: "DomainValidationStatus" });
+      ).annotate({ identifier: "DomainValidation" });
     case 9:
       return S.suspend(() =>
         S.Struct({

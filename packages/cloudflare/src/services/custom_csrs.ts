@@ -46,7 +46,7 @@ const TELEMETRY = {
 /** Key algorithm to use for the CSR. Defaults to rsa2048 if not specified. */
 export type CreateCustomCsrForAccountRequestKeyType = "rsa2048" | "p256v1";
 /** Subject Alternative Names for the CSR. At least one SAN is required. */
-export type CreateCustomCsrForAccountRequestSansList = Array<string>;
+export type CreateCustomCsrForAccountRequestSans = Array<string>;
 export interface CreateCustomCsrForAccountRequest {
   /** Identifier. */
   accountId: string;
@@ -67,14 +67,14 @@ export interface CreateCustomCsrForAccountRequest {
   /** Organizational unit name. */
   organizationalUnit?: string | undefined;
   /** Subject Alternative Names for the CSR. At least one SAN is required. */
-  sans: CreateCustomCsrForAccountRequestSansList;
+  sans: CreateCustomCsrForAccountRequestSans;
   /** State or province name. */
   state: string;
 }
 /** The key algorithm used to generate the CSR. */
 export type CreateCustomCsrForAccountResponseKeyType = "rsa2048" | "p256v1";
 /** Subject Alternative Names included in the CSR. */
-export type CreateCustomCsrForAccountResponseSansList = Array<string>;
+export type CreateCustomCsrForAccountResponseSans = Array<string>;
 export interface CreateCustomCsrForAccountResponse {
   /** Account identifier associated with this CSR. */
   accountTag?: string | null | undefined;
@@ -88,6 +88,7 @@ export interface CreateCustomCsrForAccountResponse {
   csr?: string | null | undefined;
   /** Optional description for the CSR. */
   description?: string | null | undefined;
+  /** Custom CSR identifier tag. */
   id: string;
   /** The key algorithm used to generate the CSR. */
   keyType: CreateCustomCsrForAccountResponseKeyType;
@@ -100,14 +101,14 @@ export interface CreateCustomCsrForAccountResponse {
   /** Organizational unit name. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: CreateCustomCsrForAccountResponseSansList | null | undefined;
+  sans?: CreateCustomCsrForAccountResponseSans | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
 /** Key algorithm to use for the CSR. Defaults to rsa2048 if not specified. */
 export type CreateCustomCsrForZoneRequestKeyType = "rsa2048" | "p256v1";
 /** Subject Alternative Names for the CSR. At least one SAN is required. The list should include the common name. */
-export type CreateCustomCsrForZoneRequestSansList = Array<string>;
+export type CreateCustomCsrForZoneRequestSans = Array<string>;
 export interface CreateCustomCsrForZoneRequest {
   /** Identifier. */
   zoneId: string;
@@ -124,14 +125,14 @@ export interface CreateCustomCsrForZoneRequest {
   /** Organizational unit name. */
   organizationalUnit?: string | undefined;
   /** Subject Alternative Names for the CSR. At least one SAN is required. The list should include the common name. */
-  sans: CreateCustomCsrForZoneRequestSansList;
+  sans: CreateCustomCsrForZoneRequestSans;
   /** State or province name. */
   state: string;
 }
 /** The key algorithm used to generate the CSR. */
 export type CreateCustomCsrForZoneResponseKeyType = "rsa2048" | "p256v1";
 /** Subject Alternative Names included in the CSR. */
-export type CreateCustomCsrForZoneResponseSansList = Array<string>;
+export type CreateCustomCsrForZoneResponseSans = Array<string>;
 export interface CreateCustomCsrForZoneResponse {
   /** The common name (domain) for the CSR. */
   commonName?: string | null | undefined;
@@ -141,6 +142,7 @@ export interface CreateCustomCsrForZoneResponse {
   createdAt: string;
   /** The PEM-encoded Certificate Signing Request. */
   csr?: string | null | undefined;
+  /** Custom CSR identifier tag. */
   id: string;
   /** The key algorithm used to generate the CSR. */
   keyType: CreateCustomCsrForZoneResponseKeyType;
@@ -151,7 +153,7 @@ export interface CreateCustomCsrForZoneResponse {
   /** Organizational unit for the CSR subject. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: CreateCustomCsrForZoneResponseSansList | null | undefined;
+  sans?: CreateCustomCsrForZoneResponseSans | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
@@ -162,6 +164,7 @@ export interface DeleteCustomCsrForAccountRequest {
   customCsrId: string;
 }
 export interface DeleteCustomCsrForAccountResponse {
+  /** Custom CSR identifier tag. */
   id?: string | null | undefined;
 }
 export interface DeleteCustomCsrForZoneRequest {
@@ -171,6 +174,7 @@ export interface DeleteCustomCsrForZoneRequest {
   customCsrId: string;
 }
 export interface DeleteCustomCsrForZoneResponse {
+  /** Custom CSR identifier tag. */
   id?: string | null | undefined;
 }
 export interface GetCustomCsrForAccountRequest {
@@ -182,7 +186,7 @@ export interface GetCustomCsrForAccountRequest {
 /** The key algorithm used to generate the CSR. */
 export type GetCustomCsrForAccountResponseKeyType = "rsa2048" | "p256v1";
 /** Subject Alternative Names included in the CSR. */
-export type GetCustomCsrForAccountResponseSansList = Array<string>;
+export type GetCustomCsrForAccountResponseSans = Array<string>;
 export interface GetCustomCsrForAccountResponse {
   /** Account identifier associated with this CSR. */
   accountTag?: string | null | undefined;
@@ -196,6 +200,7 @@ export interface GetCustomCsrForAccountResponse {
   csr?: string | null | undefined;
   /** Optional description for the CSR. */
   description?: string | null | undefined;
+  /** Custom CSR identifier tag. */
   id: string;
   /** The key algorithm used to generate the CSR. */
   keyType: GetCustomCsrForAccountResponseKeyType;
@@ -208,7 +213,7 @@ export interface GetCustomCsrForAccountResponse {
   /** Organizational unit name. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: GetCustomCsrForAccountResponseSansList | null | undefined;
+  sans?: GetCustomCsrForAccountResponseSans | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
@@ -221,7 +226,7 @@ export interface GetCustomCsrForZoneRequest {
 /** The key algorithm used to generate the CSR. */
 export type GetCustomCsrForZoneResponseKeyType = "rsa2048" | "p256v1";
 /** Subject Alternative Names included in the CSR. */
-export type GetCustomCsrForZoneResponseSansList = Array<string>;
+export type GetCustomCsrForZoneResponseSans = Array<string>;
 export interface GetCustomCsrForZoneResponse {
   /** The common name (domain) for the CSR. */
   commonName?: string | null | undefined;
@@ -231,6 +236,7 @@ export interface GetCustomCsrForZoneResponse {
   createdAt: string;
   /** The PEM-encoded Certificate Signing Request. */
   csr?: string | null | undefined;
+  /** Custom CSR identifier tag. */
   id: string;
   /** The key algorithm used to generate the CSR. */
   keyType: GetCustomCsrForZoneResponseKeyType;
@@ -241,7 +247,7 @@ export interface GetCustomCsrForZoneResponse {
   /** Organizational unit for the CSR subject. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: GetCustomCsrForZoneResponseSansList | null | undefined;
+  sans?: GetCustomCsrForZoneResponseSans | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
@@ -262,11 +268,11 @@ export interface ListCustomCsrsForAccountRequest {
   direction?: ListCustomCsrsForAccountRequestDirection | (string & {}) | undefined;
 }
 /** The key algorithm used to generate the CSR. */
-export type TlsCertificatesAndHostnamesCustomCsr2KeyType = "rsa2048" | "p256v1";
+export type CustomCsrKeyType = "rsa2048" | "p256v1";
 /** Subject Alternative Names included in the CSR. */
-export type TlsCertificatesAndHostnamesCustomCsr2SansList = Array<string>;
+export type CustomCsrSans = Array<string>;
 /** A custom Certificate Signing Request (CSR). */
-export interface TlsCertificatesAndHostnamesCustomCsr2 {
+export interface CustomCsr {
   /** Account identifier associated with this CSR. */
   accountTag?: string | null | undefined;
   /** The common name (domain) for the CSR. */
@@ -279,9 +285,10 @@ export interface TlsCertificatesAndHostnamesCustomCsr2 {
   csr?: string | null | undefined;
   /** Optional description for the CSR. */
   description?: string | null | undefined;
+  /** Custom CSR identifier tag. */
   id: string;
   /** The key algorithm used to generate the CSR. */
-  keyType: TlsCertificatesAndHostnamesCustomCsr2KeyType;
+  keyType: CustomCsrKeyType;
   /** City or locality name. */
   locality?: string | null | undefined;
   /** Human-readable name for the CSR. */
@@ -291,13 +298,13 @@ export interface TlsCertificatesAndHostnamesCustomCsr2 {
   /** Organizational unit name. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: TlsCertificatesAndHostnamesCustomCsr2SansList | null | undefined;
+  sans?: CustomCsrSans | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
-export type ListCustomCsrsForAccountResponseBodyList = Array<TlsCertificatesAndHostnamesCustomCsr2>;
+export type ListCustomCsrsForAccountResponseResult = Array<CustomCsr>;
 export interface ListCustomCsrsForAccountResponse {
-  result: ListCustomCsrsForAccountResponseBodyList;
+  result: ListCustomCsrsForAccountResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -310,9 +317,9 @@ export interface ListCustomCsrsForZoneRequest {
   perPage?: number | undefined;
 }
 /** The key algorithm used to generate the CSR. */
-export type TlsCertificatesAndHostnamesCustomCsrKeyType = "rsa2048" | "p256v1";
+export type CustomCsrKeyType2 = "rsa2048" | "p256v1";
 /** Subject Alternative Names included in the CSR. */
-export type TlsCertificatesAndHostnamesCustomCsrSansList = Array<string>;
+export type CustomCsrSans2 = Array<string>;
 /** A custom Certificate Signing Request (CSR). */
 export interface TlsCertificatesAndHostnamesCustomCsr {
   /** The common name (domain) for the CSR. */
@@ -323,9 +330,10 @@ export interface TlsCertificatesAndHostnamesCustomCsr {
   createdAt: string;
   /** The PEM-encoded Certificate Signing Request. */
   csr?: string | null | undefined;
+  /** Custom CSR identifier tag. */
   id: string;
   /** The key algorithm used to generate the CSR. */
-  keyType: TlsCertificatesAndHostnamesCustomCsrKeyType;
+  keyType: CustomCsrKeyType2;
   /** City or locality name. */
   locality?: string | null | undefined;
   /** Organization name. */
@@ -333,13 +341,13 @@ export interface TlsCertificatesAndHostnamesCustomCsr {
   /** Organizational unit for the CSR subject. */
   organizationalUnit?: string | null | undefined;
   /** Subject Alternative Names included in the CSR. */
-  sans?: TlsCertificatesAndHostnamesCustomCsrSansList | null | undefined;
+  sans?: CustomCsrSans2 | null | undefined;
   /** State or province name. */
   state?: string | null | undefined;
 }
-export type ListCustomCsrsForZoneResponseBodyList = Array<TlsCertificatesAndHostnamesCustomCsr>;
+export type ListCustomCsrsForZoneResponseResult = Array<TlsCertificatesAndHostnamesCustomCsr>;
 export interface ListCustomCsrsForZoneResponse {
-  result: ListCustomCsrsForZoneResponseBodyList;
+  result: ListCustomCsrsForZoneResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -458,7 +466,7 @@ export const listCustomCsrsForAccount: API.PaginatedOperationMethod<
   ListCustomCsrsForAccountResponse,
   ListCustomCsrsForAccountError,
   CloudflareOpContext,
-  TlsCertificatesAndHostnamesCustomCsr2
+  CustomCsr
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(40, __c10, 0) as any as S.Schema<ListCustomCsrsForAccountRequest>,
@@ -719,7 +727,7 @@ function __c10(j: number): any {
           sans: S.optional(S.NullOr(__S(4, __c1, 0))),
           state: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TlsCertificatesAndHostnamesCustomCsr2" });
+      ).annotate({ identifier: "CustomCsr" });
     case 2:
       return S.Array(__S(41, __c10, 1));
     case 3:

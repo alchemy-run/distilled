@@ -2,16 +2,6 @@
   "description": "Align speed#ScheduleCreate with distilled cloudflare/speed createSchedule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.speed#CreateSchedule/input/target",
-      "value": "com.cloudflare.speed#CreateScheduleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.speed#CreateSchedule/output/target",
-      "value": "com.cloudflare.speed#CreateScheduleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.speed#CreateSchedule/errors",
       "value": [

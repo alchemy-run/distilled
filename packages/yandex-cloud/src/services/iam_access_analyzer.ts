@@ -110,16 +110,16 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.String,
+          roleId: S.String.pipe(S.withDecodingDefaultKey("")),
           resource: S.optional(__S(1, __c0, 1)),
-          subjectId: S.String,
+          subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SubjectAccessBinding" });
     case 3:
@@ -127,8 +127,8 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subjectAccessBindings: __S(3, __c0, 3),
-          nextPageToken: S.String,
+          subjectAccessBindings: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSubjectAccessBindingsResponse" });
   }

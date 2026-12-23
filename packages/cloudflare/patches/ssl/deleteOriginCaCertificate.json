@@ -1,0 +1,23 @@
+{
+  "description": "Align origin_ca_certificates#Delete with distilled cloudflare/origin-ca-certificates deleteOriginCaCertificate",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#DeleteOriginCaCertificate/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#CertificateNotFound"
+        },
+        {
+          "target": "com.cloudflare.ssl#CertificateAlreadyRevoked"
+        },
+        {
+          "target": "com.cloudflare.ssl#CertificateRevocationFailed"
+        },
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

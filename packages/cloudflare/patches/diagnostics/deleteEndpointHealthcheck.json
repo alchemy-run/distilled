@@ -2,11 +2,6 @@
   "description": "Align diagnostics#EndpointHealthchecksDelete with distilled cloudflare/diagnostics deleteEndpointHealthcheck",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.diagnostics#DeleteEndpointHealthcheck/input/target",
-      "value": "com.cloudflare.diagnostics#DeleteEndpointHealthcheckRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.diagnostics#DeleteEndpointHealthcheck/errors",
       "value": [

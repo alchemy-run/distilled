@@ -34,13 +34,22 @@ export interface VolumeMount {
   subPath?: string | undefined;
 }
 export type VolumeMountList = Array<VolumeMount>;
-export type NetworkAccessNetworkAccessType = "UNSPECIFIED" | "OPEN" | "BLOCKED" | "ALLOWLIST";
+export type NetworkAccessNetworkAccessType =
+  | "UNSPECIFIED"
+  | "OPEN"
+  | "BLOCKED"
+  | "ALLOWLIST"
+  | (string & {});
 export interface NetworkAccess {
-  networkAccessType?: NetworkAccessNetworkAccessType | (string & {}) | undefined;
+  networkAccessType?: NetworkAccessNetworkAccessType | undefined;
   allowedCidrs?: StringList | undefined;
   allowedDomains?: StringList | undefined;
 }
-export type PTYInfoPTYType = "PTY_TYPE_UNSPECIFIED" | "PTY_TYPE_FUNCTION" | "PTY_TYPE_SHELL";
+export type PTYInfoPTYType =
+  | "PTY_TYPE_UNSPECIFIED"
+  | "PTY_TYPE_FUNCTION"
+  | "PTY_TYPE_SHELL"
+  | (string & {});
 export interface PTYInfo {
   /** Soon deprecated */
   enabled?: boolean | undefined;
@@ -49,7 +58,7 @@ export interface PTYInfo {
   envTerm?: string | undefined;
   envColorterm?: string | undefined;
   envTermProgram?: string | undefined;
-  ptyType?: PTYInfoPTYType | (string & {}) | undefined;
+  ptyType?: PTYInfoPTYType | undefined;
   noTerminateOnIdleStdin?: boolean | undefined;
 }
 export interface StringMap2 {
@@ -107,7 +116,8 @@ export type GenericResultGenericStatus =
   | "GENERIC_STATUS_IDLE_TIMEOUT"
   | "GENERIC_STATUS_MEMORY_MANAGER_EVICTION"
   | "GENERIC_STATUS_MEMORY_THRASHING_EVICTION"
-  | "GENERIC_STATUS_KERNEL_OOM_KILL";
+  | "GENERIC_STATUS_KERNEL_OOM_KILL"
+  | (string & {});
 /** Used for both tasks and function outputs */
 export interface GenericResult {
   /** Status of the task or function output. */
@@ -156,11 +166,12 @@ export interface SandboxStdinWriteV2Request {
 export interface SandboxStdinWriteV2Response {}
 export type SandboxStdioFileDescriptor =
   | "SANDBOX_STDIO_FILE_DESCRIPTOR_STDOUT"
-  | "SANDBOX_STDIO_FILE_DESCRIPTOR_STDERR";
+  | "SANDBOX_STDIO_FILE_DESCRIPTOR_STDERR"
+  | (string & {});
 export interface SandboxStdioReadV2Request {
   taskId?: string | undefined;
   offset?: string | undefined;
-  fileDescriptor?: SandboxStdioFileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: SandboxStdioFileDescriptor | undefined;
 }
 export interface SandboxStdioReadV2Response {
   data: string;
@@ -187,7 +198,8 @@ export interface TaskExecPollRequest {
 /** Why Modal ended a command. A reason a client doesn't know counts as UNSPECIFIED. */
 export type TaskExecStopReason =
   | "TASK_EXEC_STOP_REASON_UNSPECIFIED"
-  | "TASK_EXEC_STOP_REASON_TASK_SHUTDOWN";
+  | "TASK_EXEC_STOP_REASON_TASK_SHUTDOWN"
+  | (string & {});
 export interface TaskExecPollResponse {
   /** The exit code of the command. */
   code?: number | undefined;
@@ -198,11 +210,13 @@ export interface TaskExecPollResponse {
 }
 export type TaskExecStdoutConfig =
   | "TASK_EXEC_STDOUT_CONFIG_DEVNULL"
-  | "TASK_EXEC_STDOUT_CONFIG_PIPE";
+  | "TASK_EXEC_STDOUT_CONFIG_PIPE"
+  | (string & {});
 export type TaskExecStderrConfig =
   | "TASK_EXEC_STDERR_CONFIG_DEVNULL"
   | "TASK_EXEC_STDERR_CONFIG_PIPE"
-  | "TASK_EXEC_STDERR_CONFIG_STDOUT";
+  | "TASK_EXEC_STDERR_CONFIG_STDOUT"
+  | (string & {});
 export interface TaskExecStartRequest {
   /** The ID of the task to execute the command in. */
   taskId?: string | undefined;
@@ -211,9 +225,9 @@ export interface TaskExecStartRequest {
   /** Command arguments to execute. */
   commandArgs?: StringList | undefined;
   /** Configures how the stdout of the command will be handled. */
-  stdoutConfig?: TaskExecStdoutConfig | (string & {}) | undefined;
+  stdoutConfig?: TaskExecStdoutConfig | undefined;
   /** Configures how the stderr of the command will be handled. */
-  stderrConfig?: TaskExecStderrConfig | (string & {}) | undefined;
+  stderrConfig?: TaskExecStderrConfig | undefined;
   /** Timeout in seconds for the exec'd command to exit. If the command does not exit within this duration, the command will be killed. This is NOT the timeout for the ExecStartRequest RPC to complete. */
   timeoutSecs?: number | undefined;
   /** Working directory for the command. */
@@ -258,7 +272,8 @@ export interface TaskExecStdinWriteRequest {
 export interface TaskExecStdinWriteResponse {}
 export type TaskExecStdioFileDescriptor =
   | "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDOUT"
-  | "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDERR";
+  | "TASK_EXEC_STDIO_FILE_DESCRIPTOR_STDERR"
+  | (string & {});
 export interface TaskExecStdioReadRequest {
   /** The ID of the task running the exec'd command. */
   taskId?: string | undefined;
@@ -267,7 +282,7 @@ export interface TaskExecStdioReadRequest {
   /** The offset to start reading from. This is used to resume reading from the last read position if the connection is closed and reopened. */
   offset?: string | undefined;
   /** Which file descriptor to read from. */
-  fileDescriptor?: TaskExecStdioFileDescriptor | (string & {}) | undefined;
+  fileDescriptor?: TaskExecStdioFileDescriptor | undefined;
 }
 export interface TaskExecStdioReadResponse {
   /** The data read from the file descriptor. */
@@ -278,6 +293,11 @@ export interface TaskExecStdioReadStream {
   /** Every message of the server stream, in order. The stream ends when the server ends it (bound it with the request's timeout). */
   items: TaskExecStdioReadResponseList;
 }
+export interface TaskExecTerminateRequest {
+  taskId?: string | undefined;
+  execId?: string | undefined;
+}
+export interface TaskExecTerminateResponse {}
 export interface TaskExecWaitRequest {
   /** The ID of the task running the exec'd command. */
   taskId?: string | undefined;
@@ -470,8 +490,8 @@ export const sandboxStdinWriteV2: API.OperationMethod<
   SandboxStdinWriteV2Error,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<SandboxStdinWriteV2Request>,
-  output: __S(100, __c25, 0) as any as S.Schema<SandboxStdinWriteV2Response>,
+  input: __S(100, __c25, 0) as any as S.Schema<SandboxStdinWriteV2Request>,
+  output: __S(104, __c26, 0) as any as S.Schema<SandboxStdinWriteV2Response>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -487,8 +507,8 @@ export const sandboxStdioReadV2: API.StreamingOperationMethod<
   SandboxStdioReadV2Error,
   ModalOpContext
 > = /*@__PURE__*/ API.makeStreaming(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<SandboxStdioReadV2Request>,
-  output: __S(107, __c26, 3) as any as S.Schema<SandboxStdioReadV2Stream>,
+  input: __S(108, __c27, 0) as any as S.Schema<SandboxStdioReadV2Request>,
+  output: __S(111, __c27, 3) as any as S.Schema<SandboxStdioReadV2Stream>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -504,8 +524,8 @@ export const sandboxWaitUntilReady: API.OperationMethod<
   SandboxWaitUntilReadyError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<SandboxWaitUntilReadyRequest>,
-  output: __S(109, __c27, 1) as any as S.Schema<SandboxWaitUntilReadyResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<SandboxWaitUntilReadyRequest>,
+  output: __S(113, __c28, 1) as any as S.Schema<SandboxWaitUntilReadyResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -522,8 +542,8 @@ export const taskExecPoll: API.OperationMethod<
   TaskExecPollError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<TaskExecPollRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<TaskExecPollResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<TaskExecPollRequest>,
+  output: __S(120, __c30, 0) as any as S.Schema<TaskExecPollResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -540,8 +560,8 @@ export const taskExecStart: API.OperationMethod<
   TaskExecStartError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<TaskExecStartRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TaskExecStartResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<TaskExecStartRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskExecStartResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -558,8 +578,8 @@ export const taskExecStdinStatus: API.OperationMethod<
   TaskExecStdinStatusError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<TaskExecStdinStatusRequest>,
-  output: __S(125, __c31, 1) as any as S.Schema<TaskExecStdinStatusResponse>,
+  input: __S(128, __c32, 0) as any as S.Schema<TaskExecStdinStatusRequest>,
+  output: __S(129, __c32, 1) as any as S.Schema<TaskExecStdinStatusResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -576,8 +596,8 @@ export const taskExecStdinWrite: API.OperationMethod<
   TaskExecStdinWriteError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<TaskExecStdinWriteRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TaskExecStdinWriteResponse>,
+  input: __S(132, __c33, 0) as any as S.Schema<TaskExecStdinWriteRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskExecStdinWriteResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -604,6 +624,24 @@ export const taskExecStdioRead: API.StreamingOperationMethod<
   span: "TaskExecStdioRead",
 }));
 
+export type TaskExecTerminateError = ModalOpError;
+/** Stop an exec: send SIGTERM, then SIGKILL after 30s if it is still running. Returns once the stop is accepted, without waiting for the exec to exit. */
+export const taskExecTerminate: API.OperationMethod<
+  TaskExecTerminateRequest & MaxMessageBytesInput,
+  TaskExecTerminateResponse,
+  TaskExecTerminateError,
+  ModalOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(36, __c9, 0) as any as S.Schema<TaskExecTerminateRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskExecTerminateResponse>,
+  errors: [],
+  serviceErrors: ModalServiceErrors,
+  protocol: ModalProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TaskExecTerminate",
+}));
+
 export type TaskExecWaitError = ModalOpError;
 /** Wait for an exec'd command to exit and return the exit code. */
 export const taskExecWait: API.OperationMethod<
@@ -612,8 +650,8 @@ export const taskExecWait: API.OperationMethod<
   TaskExecWaitError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<TaskExecWaitRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<TaskExecWaitResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<TaskExecWaitRequest>,
+  output: __S(120, __c30, 0) as any as S.Schema<TaskExecWaitResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -630,8 +668,8 @@ export const taskMountDirectory: API.OperationMethod<
   TaskMountDirectoryError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<TaskMountDirectoryRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TaskMountDirectoryResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<TaskMountDirectoryRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskMountDirectoryResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -648,8 +686,8 @@ export const taskReloadVolumes: API.OperationMethod<
   TaskReloadVolumesError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<TaskReloadVolumesRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TaskReloadVolumesResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<TaskReloadVolumesRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskReloadVolumesResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -666,8 +704,8 @@ export const taskSetNetworkAccess: API.OperationMethod<
   TaskSetNetworkAccessError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<TaskSetNetworkAccessRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TaskSetNetworkAccessResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<TaskSetNetworkAccessRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskSetNetworkAccessResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -684,8 +722,8 @@ export const taskSetOutboundPolicy: API.OperationMethod<
   TaskSetOutboundPolicyError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(55, __c13, 3) as any as S.Schema<TaskSetOutboundPolicyRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TaskSetOutboundPolicyResponse>,
+  input: __S(59, __c14, 3) as any as S.Schema<TaskSetOutboundPolicyRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskSetOutboundPolicyResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -702,8 +740,8 @@ export const taskSnapshot: API.OperationMethod<
   TaskSnapshotError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(57, __c14, 1) as any as S.Schema<TaskSnapshotRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<TaskSnapshotResponse>,
+  input: __S(61, __c15, 1) as any as S.Schema<TaskSnapshotRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<TaskSnapshotResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -720,8 +758,8 @@ export const taskSnapshotDirectory: API.OperationMethod<
   TaskSnapshotDirectoryError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<TaskSnapshotDirectoryRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<TaskSnapshotDirectoryResponse>,
+  input: __S(68, __c17, 0) as any as S.Schema<TaskSnapshotDirectoryRequest>,
+  output: __S(72, __c18, 0) as any as S.Schema<TaskSnapshotDirectoryResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -738,8 +776,8 @@ export const taskSnapshotFilesystem: API.OperationMethod<
   TaskSnapshotFilesystemError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<TaskSnapshotFilesystemRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<TaskSnapshotFilesystemResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<TaskSnapshotFilesystemRequest>,
+  output: __S(72, __c18, 0) as any as S.Schema<TaskSnapshotFilesystemResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -756,8 +794,8 @@ export const taskSnapshotMemory: API.OperationMethod<
   TaskSnapshotMemoryError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<TaskSnapshotMemoryRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<TaskSnapshotMemoryResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<TaskSnapshotMemoryRequest>,
+  output: __S(64, __c16, 0) as any as S.Schema<TaskSnapshotMemoryResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -774,8 +812,8 @@ export const taskUnmountDirectory: API.OperationMethod<
   TaskUnmountDirectoryError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<TaskUnmountDirectoryRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TaskUnmountDirectoryResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<TaskUnmountDirectoryRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TaskUnmountDirectoryResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -792,8 +830,8 @@ export const terminateTaskContainer: API.OperationMethod<
   TerminateTaskContainerError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<TerminateTaskContainerRequest>,
-  output: __S(100, __c25, 0) as any as S.Schema<TerminateTaskContainerResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<TerminateTaskContainerRequest>,
+  output: __S(104, __c26, 0) as any as S.Schema<TerminateTaskContainerResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -810,8 +848,8 @@ export const waitTaskContainer: API.OperationMethod<
   WaitTaskContainerError,
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<WaitTaskContainerRequest>,
-  output: __S(93, __c23, 1) as any as S.Schema<WaitTaskContainerResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<WaitTaskContainerRequest>,
+  output: __S(97, __c24, 1) as any as S.Schema<WaitTaskContainerResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -1021,6 +1059,23 @@ function __c9(j: number): any {
         }).pipe(
           T.Http({
             method: "POST",
+            uri: "/modal.task_command_router.TaskCommandRouter/TaskExecTerminate",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TaskExecTerminateRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          taskId: S.optional(S.String),
+          execId: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
             uri: "/modal.task_command_router.TaskCommandRouter/TaskExecWait",
             code: 200,
           }),
@@ -1028,7 +1083,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "TaskExecWaitRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1048,7 +1103,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "TaskMountDirectoryRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1065,7 +1120,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "TaskReloadVolumesRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1082,7 +1137,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "TaskSetNetworkAccessRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1093,18 +1148,18 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "ExperimentalOutboundPolicyHeaderReplacement" });
     case 1:
-      return S.Array(__S(52, __c13, 0));
+      return S.Array(__S(56, __c14, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          headerReplacements: S.optional(__S(53, __c13, 1)),
+          headerReplacements: S.optional(__S(57, __c14, 1)),
         }),
       ).annotate({ identifier: "ExperimentalOutboundPolicy" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           taskId: S.optional(S.String),
-          experimentalOutboundPolicy: S.optional(__S(54, __c13, 2)),
+          experimentalOutboundPolicy: S.optional(__S(58, __c14, 2)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1115,7 +1170,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "TaskSetOutboundPolicyRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1130,7 +1185,7 @@ function __c14(j: number): any {
         S.Struct({
           taskId: S.optional(S.String),
           idempotencyKey: S.optional(S.String),
-          spec: S.optional(__S(56, __c14, 0)),
+          spec: S.optional(__S(60, __c15, 0)),
           ttlSeconds: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1142,7 +1197,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "TaskSnapshotRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1152,7 +1207,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "TaskSnapshotResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1173,7 +1228,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "TaskSnapshotDirectoryRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1183,7 +1238,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "TaskSnapshotDirectoryResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1201,23 +1256,6 @@ function __c18(j: number): any {
           }),
         ),
       ).annotate({ identifier: "TaskSnapshotFilesystemRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          taskId: S.optional(S.String),
-          idempotencyKey: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/modal.task_command_router.TaskCommandRouter/TaskSnapshotMemory",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "TaskSnapshotMemoryRequest" });
   }
 }
 function __c20(j: number): any {
@@ -1251,6 +1289,23 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           taskId: S.optional(S.String),
+          idempotencyKey: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/modal.task_command_router.TaskCommandRouter/TaskSnapshotMemory",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TaskSnapshotMemoryRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          taskId: S.optional(S.String),
           path: S.optional(S.String),
           containerId: S.optional(S.String),
         }).pipe(
@@ -1263,7 +1318,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "TaskUnmountDirectoryRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1280,7 +1335,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "TerminateTaskContainerRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1304,7 +1359,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "WaitTaskContainerResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1323,13 +1378,13 @@ function __c24(j: number): any {
       ).annotate({ identifier: "SandboxStdinWriteV2Request" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "SandboxStdinWriteV2Response" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1353,16 +1408,16 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "SandboxStdioReadV2Response" });
     case 2:
-      return S.Array(__S(105, __c26, 1));
+      return S.Array(__S(109, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(106, __c26, 2),
+          items: __S(110, __c27, 2),
         }),
       ).annotate({ identifier: "SandboxStdioReadV2Stream" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1385,7 +1440,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "SandboxWaitUntilReadyResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1402,7 +1457,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "TaskExecPollRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1414,7 +1469,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "TaskExecPollResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1442,7 +1497,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "TaskExecStartRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1466,7 +1521,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "TaskExecStdinStatusResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

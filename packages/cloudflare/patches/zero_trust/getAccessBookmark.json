@@ -2,16 +2,6 @@
   "description": "Align zero_trust#AccessBookmarksGet with distilled cloudflare/zero-trust getAccessBookmark",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessBookmark/input/target",
-      "value": "com.cloudflare.zero_trust#GetAccessBookmarkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessBookmark/output/target",
-      "value": "com.cloudflare.zero_trust#GetAccessBookmarkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#GetAccessBookmark/errors",
       "value": [

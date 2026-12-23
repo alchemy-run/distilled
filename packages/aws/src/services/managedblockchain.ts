@@ -189,10 +189,10 @@ export interface CreateAccessorOutput {
 export type NetworkMemberNameString = string;
 export type DescriptionString = string;
 export type UsernameString = string;
-export type PasswordString = string | redacted.Redacted<string>;
+export type PasswordString = redacted.Redacted<string>;
 export interface MemberFabricConfiguration {
   AdminUsername: string;
-  AdminPassword: string | redacted.Redacted<string>;
+  AdminPassword: redacted.Redacted<string>;
 }
 export interface MemberFrameworkConfiguration {
   Fabric?: MemberFabricConfiguration | undefined;

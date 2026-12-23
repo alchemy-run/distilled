@@ -70,19 +70,37 @@ export interface DeleteRegionalServicePrefixBindingRequest {
   bindingId: string;
 }
 /** Optional upstream error context for APIv4 errors that wrap downstream service failures. */
-export type DlsCodedMessageErrorChainList = Array<DlsCodedMessage>;
-export interface DlsCodedMessage {
+export type CodedMessageErrorChain = Array<CodedMessage>;
+export interface CodedMessage {
   code: number;
   /** Optional upstream error context for APIv4 errors that wrap downstream service failures. */
-  errorChain?: DlsCodedMessageErrorChainList | null | undefined;
+  errorChain?: CodedMessageErrorChain | null | undefined;
   message: string;
 }
-export type DeleteRegionalServicePrefixBindingResponseMessagesList = Array<DlsCodedMessage>;
-export type DeleteRegionalServicePrefixBindingResponseErrorsList = Array<DlsCodedMessage>;
+export type DeleteRegionalServicePrefixBindingResponseMessages = Array<CodedMessage>;
+export type DeleteRegionalServicePrefixBindingResponseErrors = Array<CodedMessage>;
 export interface DeleteRegionalServicePrefixBindingResponse {
-  messages: DeleteRegionalServicePrefixBindingResponseMessagesList;
+  messages: DeleteRegionalServicePrefixBindingResponseMessages;
   success: boolean;
-  errors?: DeleteRegionalServicePrefixBindingResponseErrorsList | null | undefined;
+  errors?: DeleteRegionalServicePrefixBindingResponseErrors | null | undefined;
+}
+export interface EditRegionalServicePrefixBindingRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Unique identifier for the prefix binding. */
+  bindingId: string;
+  /** New region key to assign (e.g., "us", "eu", "cfcanary"). */
+  regionKey: string;
+}
+export interface EditRegionalServicePrefixBindingResponse {
+  /** The CIDR that is bound. */
+  cidr: string;
+  /** The ID of the binding. */
+  id: string;
+  /** The ID of the parent prefix. */
+  prefixId: string;
+  /** The region key used for the binding. */
+  regionKey: string;
 }
 export interface GetRegionRequest {
   /** Identifier of a Cloudflare account. */
@@ -122,7 +140,7 @@ export interface ListRegionalServicePrefixBindingsRequest {
   cursor?: string | undefined;
   perPage?: number | undefined;
 }
-export interface DlsPrefixBinding {
+export interface PrefixBinding {
   /** The CIDR that is bound. */
   cidr: string;
   /** The ID of the binding. */
@@ -132,9 +150,9 @@ export interface DlsPrefixBinding {
   /** The region key used for the binding. */
   regionKey: string;
 }
-export type ListRegionalServicePrefixBindingsResponseBodyList = Array<DlsPrefixBinding>;
+export type ListRegionalServicePrefixBindingsResponseResult = Array<PrefixBinding>;
 export interface ListRegionalServicePrefixBindingsResponse {
-  result: ListRegionalServicePrefixBindingsResponseBodyList;
+  result: ListRegionalServicePrefixBindingsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -148,7 +166,7 @@ export interface ListRegionsRequest {
   /** Filter regions by type. Omit to return all regions. */
   type?: ListRegionsRequestType | (string & {}) | undefined;
 }
-export interface DlsRegionPublic {
+export interface RegionPublic {
   createdOn: string;
   id: string;
   modifiedOn: string;
@@ -157,29 +175,11 @@ export interface DlsRegionPublic {
   version: number;
   versionCreatedOn: string;
 }
-export type ListRegionsResponseBodyList = Array<DlsRegionPublic>;
+export type ListRegionsResponseResult = Array<RegionPublic>;
 export interface ListRegionsResponse {
-  result: ListRegionsResponseBodyList;
+  result: ListRegionsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export interface PatchRegionalServicePrefixBindingRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Unique identifier for the prefix binding. */
-  bindingId: string;
-  /** New region key to assign (e.g., "us", "eu", "cfcanary"). */
-  regionKey: string;
-}
-export interface PatchRegionalServicePrefixBindingResponse {
-  /** The CIDR that is bound. */
-  cidr: string;
-  /** The ID of the binding. */
-  id: string;
-  /** The ID of the parent prefix. */
-  prefixId: string;
-  /** The region key used for the binding. */
-  regionKey: string;
 }
 export type CreateRegionalServicePrefixBindingError = CloudflareOpError;
 /** Create a DLS prefix binding Bind a CIDR from a BYOIP prefix to a region. This requires the **IP Prefixes Write** permission in addition to **DLS Write**, because the binding is created against a BYOIP prefix in Addressing. */
@@ -217,6 +217,24 @@ export const deleteRegionalServicePrefixBinding: API.OperationMethod<
   span: "DeleteRegionalServicePrefixBinding",
 }));
 
+export type EditRegionalServicePrefixBindingError = CloudflareOpError;
+/** Update a DLS prefix binding Update the region of an existing BYOIP prefix binding. Like creating a binding, this requires **IP Prefixes Write** in addition to **DLS Write**. */
+export const editRegionalServicePrefixBinding: API.OperationMethod<
+  EditRegionalServicePrefixBindingRequest,
+  EditRegionalServicePrefixBindingResponse,
+  EditRegionalServicePrefixBindingError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<EditRegionalServicePrefixBindingRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<EditRegionalServicePrefixBindingResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditRegionalServicePrefixBinding",
+}));
+
 export type GetRegionError = CloudflareOpError;
 /** Get a DLS region Retrieve a single DLS region (managed or custom) by ID or region key. */
 export const getRegion: API.OperationMethod<
@@ -225,8 +243,8 @@ export const getRegion: API.OperationMethod<
   GetRegionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetRegionRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<GetRegionResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetRegionRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<GetRegionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -243,7 +261,7 @@ export const getRegionalServicePrefixBinding: API.OperationMethod<
   GetRegionalServicePrefixBindingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetRegionalServicePrefixBindingRequest>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetRegionalServicePrefixBindingRequest>,
   output: __S(8, __c1, 0) as any as S.Schema<GetRegionalServicePrefixBindingResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -260,11 +278,11 @@ export const listRegionalServicePrefixBindings: API.PaginatedOperationMethod<
   ListRegionalServicePrefixBindingsResponse,
   ListRegionalServicePrefixBindingsError,
   CloudflareOpContext,
-  DlsPrefixBinding
+  PrefixBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c5, 0) as any as S.Schema<ListRegionalServicePrefixBindingsRequest>,
-    output: __S(43, __c5, 3) as any as S.Schema<ListRegionalServicePrefixBindingsResponse>,
+    input: __S(48, __c6, 0) as any as S.Schema<ListRegionalServicePrefixBindingsRequest>,
+    output: __S(51, __c6, 3) as any as S.Schema<ListRegionalServicePrefixBindingsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -289,11 +307,11 @@ export const listRegions: API.PaginatedOperationMethod<
   ListRegionsResponse,
   ListRegionsError,
   CloudflareOpContext,
-  DlsRegionPublic
+  RegionPublic
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListRegionsRequest>,
-    output: __S(51, __c6, 3) as any as S.Schema<ListRegionsResponse>,
+    input: __S(56, __c7, 0) as any as S.Schema<ListRegionsRequest>,
+    output: __S(59, __c7, 3) as any as S.Schema<ListRegionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -310,24 +328,6 @@ export const listRegions: API.PaginatedOperationMethod<
   }),
   cloudflarePaginate,
 ) as any;
-
-export type PatchRegionalServicePrefixBindingError = CloudflareOpError;
-/** Update a DLS prefix binding Update the region of an existing BYOIP prefix binding. Like creating a binding, this requires **IP Prefixes Write** in addition to **DLS Write**. */
-export const patchRegionalServicePrefixBinding: API.OperationMethod<
-  PatchRegionalServicePrefixBindingRequest,
-  PatchRegionalServicePrefixBindingResponse,
-  PatchRegionalServicePrefixBindingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<PatchRegionalServicePrefixBindingRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<PatchRegionalServicePrefixBindingResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchRegionalServicePrefixBinding",
-}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -390,7 +390,7 @@ function __c2(j: number): any {
           errorChain: S.optional(S.NullOr(__S(17, __c2, 1)).pipe(T.Body("error_chain"))),
           message: S.String,
         }),
-      ).annotate({ identifier: "DlsCodedMessage" });
+      ).annotate({ identifier: "CodedMessage" });
     case 3:
       return S.Array(__S(18, __c2, 2));
     case 4:
@@ -404,6 +404,26 @@ function __c2(j: number): any {
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          bindingId: S.String.pipe(T.Label("binding_id")),
+          regionKey: S.String.pipe(T.Body("region_key")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditRegionalServicePrefixBindingRequest" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -434,7 +454,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetRegionResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -453,7 +473,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetRegionalServicePrefixBindingRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -479,19 +499,19 @@ function __c5(j: number): any {
           prefixId: S.String.pipe(T.Body("prefix_id")),
           regionKey: S.String.pipe(T.Body("region_key")),
         }),
-      ).annotate({ identifier: "DlsPrefixBinding" });
+      ).annotate({ identifier: "PrefixBinding" });
     case 2:
-      return S.Array(__S(41, __c5, 1));
+      return S.Array(__S(49, __c6, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(42, __c5, 2).pipe(T.EnvelopePayload()),
+          result: __S(50, __c6, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRegionalServicePrefixBindingsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -515,36 +535,16 @@ function __c6(j: number): any {
           version: S.Number,
           versionCreatedOn: S.String.pipe(T.Body("version_created_on")),
         }),
-      ).annotate({ identifier: "DlsRegionPublic" });
+      ).annotate({ identifier: "RegionPublic" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(57, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(50, __c6, 2).pipe(T.EnvelopePayload()),
+          result: __S(58, __c7, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRegionsResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          bindingId: S.String.pipe(T.Label("binding_id")),
-          regionKey: S.String.pipe(T.Body("region_key")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/dls/regional_services/prefix_bindings/{binding_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRegionalServicePrefixBindingRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

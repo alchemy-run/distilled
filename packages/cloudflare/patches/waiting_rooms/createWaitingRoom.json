@@ -2,16 +2,6 @@
   "description": "Align waiting_rooms#Create with distilled cloudflare/waiting-rooms createWaitingRoom",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#CreateWaitingRoom/input/target",
-      "value": "com.cloudflare.waiting_rooms#CreateWaitingRoomRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#CreateWaitingRoom/output/target",
-      "value": "com.cloudflare.waiting_rooms#CreateWaitingRoomResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.waiting_rooms#CreateWaitingRoom/errors",
       "value": [

@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessCertificatesCreateForZone with distilled cloudflare/zero-trust createAccessCertificateForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessCertificateForZone/input/target",
-      "value": "com.cloudflare.zero_trust#CreateAccessCertificateForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessCertificateForZone/output/target",
-      "value": "com.cloudflare.zero_trust#CreateAccessCertificateForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateAccessCertificateForZone/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessMtlsAuthenticationAddAnMtlsCertificate/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessCertificateQuotaExceeded"

@@ -2,16 +2,6 @@
   "description": "Align ssl#CertificatePacksDelete with distilled cloudflare/ssl deleteCertificatePack",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ssl#DeleteCertificatePack/input/target",
-      "value": "com.cloudflare.ssl#DeleteCertificatePackRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ssl#DeleteCertificatePack/output/target",
-      "value": "com.cloudflare.ssl#DeleteCertificatePackResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ssl#DeleteCertificatePack/errors",
       "value": [

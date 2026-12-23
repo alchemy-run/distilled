@@ -1,0 +1,14 @@
+{
+  "description": "Align api_gateway#OperationsSchemaValidationEdit with distilled cloudflare/api-gateway patchOperationSchemaValidation",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#BulkEditSchemaValidationLegacySettingsOperations/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#InvalidObjectIdentifier"
+        }
+      ]
+    }
+  ]
+}

@@ -486,7 +486,7 @@ export interface CreateProjectResponse {
 export type CreateWebHookRequestCustomPropertiesMap = { [key: string]: string | undefined };
 export interface WebHookPropertiesInput {
   /** A secret that will be used to create a SHA256 hash of the payload with the secret as HMAC key. This hash will be set as X-MicrosoftSpeechServices-Signature header when calling back into the registered URL. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface WebHookEvents {
   datasetCreation?: boolean | undefined;
@@ -532,7 +532,7 @@ export interface WebHookProperties {
   /** The API version the web hook was created in. This defines the shape of the payload in the callbacks. If the payload type is not supported anymore, because the shape changed and the API version using it is removed (after deprecation), the web hook will be disabled. */
   apiVersion?: string | undefined;
   /** A secret that will be used to create a SHA256 hash of the payload with the secret as HMAC key. This hash will be set as X-MicrosoftSpeechServices-Signature header when calling back into the registered URL. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   error?: EntityError | undefined;
 }
 export interface WebHookLinks {

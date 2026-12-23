@@ -34,9 +34,9 @@ export interface AccessDevicesRequest {
   Account: string;
   DeviceId?: number | undefined;
   InstanceId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | undefined;
-  PrivateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
+  PrivateKey?: Redacted.Redacted<string> | undefined;
+  PrivateKeyPassword?: Redacted.Redacted<string> | undefined;
   Exe?: string | undefined;
   Drivers?: StringList | undefined;
   Width?: number | undefined;
@@ -50,7 +50,7 @@ export interface AccessInfo {
   Ip?: string | undefined;
   Port?: number | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   AccessURL?: string | undefined;
 }
 export interface AccessDevicesResponse {
@@ -110,7 +110,7 @@ export interface ApproveTicketResponse {
 }
 export interface BindDeviceAccountKubeconfigRequest {
   Id: number;
-  Kubeconfig: string | Redacted.Redacted<string>;
+  Kubeconfig: Redacted.Redacted<string>;
   ManageDimension?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -120,7 +120,7 @@ export interface BindDeviceAccountKubeconfigResponse {
 }
 export interface BindDeviceAccountPasswordRequest {
   Id: number;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -129,8 +129,8 @@ export interface BindDeviceAccountPasswordResponse {
 }
 export interface BindDeviceAccountPrivateKeyRequest {
   Id: number;
-  PrivateKey: string | Redacted.Redacted<string>;
-  PrivateKeyPassword?: string | Redacted.Redacted<string> | undefined;
+  PrivateKey: Redacted.Redacted<string>;
+  PrivateKeyPassword?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -144,7 +144,7 @@ export interface BindDeviceResourceRequest {
   ManageDimension?: number | undefined;
   ManageAccountId?: number | undefined;
   ManageAccount?: string | undefined;
-  ManageKubeconfig?: string | Redacted.Redacted<string> | undefined;
+  ManageKubeconfig?: Redacted.Redacted<string> | undefined;
   Namespace?: string | undefined;
   Workload?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -160,7 +160,7 @@ export interface CheckLDAPConnectionRequest {
   EnableSSL: boolean;
   BaseDN: string;
   AdminAccount: string;
-  AdminPassword: string | Redacted.Redacted<string>;
+  AdminPassword: Redacted.Redacted<string>;
   IpBackup?: string | undefined;
   DomainId?: string | undefined;
   AttributeUserName?: string | undefined;
@@ -234,7 +234,7 @@ export interface CreateChangePwdTaskRequest {
   ChangeMethod: number;
   AuthGenerationStrategy: number;
   RunAccount?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   PasswordLength?: number | undefined;
   SmallLetter?: number | undefined;
   BigLetter?: number | undefined;
@@ -242,7 +242,7 @@ export interface CreateChangePwdTaskRequest {
   Symbol?: string | undefined;
   CompleteNotify?: number | undefined;
   NotifyEmails?: StringList | undefined;
-  FilePassword?: string | Redacted.Redacted<string> | undefined;
+  FilePassword?: Redacted.Redacted<string> | undefined;
   DepartmentId?: string | undefined;
   Type?: number | undefined;
   Period?: number | undefined;
@@ -812,8 +812,8 @@ export interface AppAsset {
   AgentInputSubmit?: number | undefined;
   UserNameType?: string | undefined;
   UserNameValue?: string | undefined;
-  PasswordType?: string | Redacted.Redacted<string> | undefined;
-  PasswordValue?: string | Redacted.Redacted<string> | undefined;
+  PasswordType?: Redacted.Redacted<string> | undefined;
+  PasswordValue?: Redacted.Redacted<string> | undefined;
   SubmitType?: string | undefined;
   SubmitValue?: string | undefined;
 }
@@ -913,7 +913,7 @@ export interface ChangePwdTaskInfo {
   Symbol?: string | undefined;
   CompleteNotify?: number | undefined;
   NotifyEmails?: StringList | undefined;
-  FilePassword?: string | Redacted.Redacted<string> | undefined;
+  FilePassword?: Redacted.Redacted<string> | undefined;
   AccountSet?: StringList | undefined;
   DeviceSet?: DeviceList | undefined;
   Type?: number | undefined;
@@ -1131,7 +1131,7 @@ export interface DescribeLDAPUnitSetRequest {
   EnableSSL: boolean;
   BaseDN: string;
   AdminAccount: string;
-  AdminPassword: string | Redacted.Redacted<string>;
+  AdminPassword: Redacted.Redacted<string>;
   AttributeUserName: string;
   AttributeUnit: string;
   IpBackup?: string | undefined;
@@ -1652,7 +1652,7 @@ export interface ModifyChangePwdTaskRequest {
   TaskName?: string | undefined;
   DepartmentId?: string | undefined;
   RunAccount?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   PasswordLength?: number | undefined;
   SmallLetter?: number | undefined;
   BigLetter?: number | undefined;
@@ -1660,7 +1660,7 @@ export interface ModifyChangePwdTaskRequest {
   Symbol?: string | undefined;
   CompleteNotify?: number | undefined;
   NotifyEmails?: StringList | undefined;
-  FilePassword?: string | Redacted.Redacted<string> | undefined;
+  FilePassword?: Redacted.Redacted<string> | undefined;
   Type?: number | undefined;
   Period?: number | undefined;
   FirstTime?: string | undefined;
@@ -1715,7 +1715,7 @@ export interface ModifyLDAPSettingRequest {
   EnableSSL?: boolean | undefined;
   BaseDN?: string | undefined;
   AdminAccount?: string | undefined;
-  AdminPassword?: string | Redacted.Redacted<string> | undefined;
+  AdminPassword?: Redacted.Redacted<string> | undefined;
   AttributeUser?: string | undefined;
   AttributeUserName?: string | undefined;
   AutoSync?: boolean | undefined;
@@ -1739,7 +1739,7 @@ export interface ModifyOAuthSettingRequest {
   Enable: boolean;
   AuthMethod?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
   CodeUrl?: string | undefined;
   TokenUrl?: string | undefined;
   UserInfoUrl?: string | undefined;
@@ -1837,7 +1837,7 @@ export interface ReplaySessionRequest {
   region?: string | undefined;
 }
 export interface ReplayInformation {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   StartTime?: string | undefined;
   Address?: string | undefined;
   ReplayType?: number | undefined;

@@ -134,7 +134,7 @@ export interface SignPlcOperationRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   /** A token received through com.atproto.identity.requestPlcOperationSignature */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   rotationKeys?: SignPlcOperationRequestRotationKeysList | undefined;
   alsoKnownAs?: SignPlcOperationRequestAlsoKnownAsList | undefined;
   verificationMethods?: unknown | undefined;

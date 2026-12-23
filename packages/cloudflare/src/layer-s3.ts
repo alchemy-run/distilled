@@ -95,8 +95,8 @@ export const layerS3 = (): Layer.Layer<
   S3CredentialsError,
   Credentials | HttpClient.HttpClient
 > =>
-  // The S3 runtime and the account APIs load when the layer is built, so
-  // importing `r2` costs neither.
+  // The S3 runtime and the three account operations load when the layer is
+  // built, so importing `r2` costs neither.
   Layer.unwrap(
     Effect.gen(function* () {
       const [{ Credentials: S3Keys }, { Endpoint }] = yield* loadModule(() =>
@@ -112,13 +112,13 @@ export const layerS3 = (): Layer.Layer<
           return yield* new S3CredentialsError({
             message: `R2's S3 API signs with an API token; the Cloudflare credentials are ${credentials.type === "apiKey" ? "a global API key" : "an OAuth token"}.`,
           });
-        const [Accounts, User] = yield* loadModule(() =>
-          Promise.all([import("./services/accounts.ts"), import("./services/user.ts")]),
+        const { listAccounts, verifyAccountToken, verifyUserToken } = yield* loadModule(
+          () => import("./layer-s3-operations.ts"),
         ).pipe(Effect.mapError(loadFailure));
-        const accountId = credentials.accountId ?? (yield* onlyAccount(Accounts.listAccounts({})));
+        const accountId = credentials.accountId ?? (yield* onlyAccount(listAccounts({})));
         const token = yield* verifyApiToken(Redacted.value(credentials.apiToken), {
-          user: User.verifyToken({}),
-          account: Accounts.verifyToken({ accountId }),
+          user: verifyUserToken({}),
+          account: verifyAccountToken({ accountId }),
         });
         const crypto = yield* CoreCrypto.Crypto;
         const secret = yield* crypto.sha256(Redacted.value(credentials.apiToken));

@@ -82,16 +82,17 @@ const CONSOLE_MEMBER = "console";
 const ownConsole = (
   input: unknown,
 ):
-  | { readonly location: Checked<ConsoleLocation>; readonly input: unknown }
-  | InvalidInput
+  | Effect.Effect<
+      { readonly location: Checked<ConsoleLocation>; readonly input: unknown },
+      InvalidInput
+    >
   | undefined => {
   if (input === null || typeof input !== "object") return undefined;
   // Read before copying: most calls name no console and skip the copy.
   const value = (input as Record<string, unknown>)[CONSOLE_MEMBER];
   if (value === undefined) return undefined;
   const { [CONSOLE_MEMBER]: _, ...rest } = input as Record<string, unknown>;
-  const location = checkConsoleLocation(value);
-  return location instanceof InvalidInput ? location : { location, input: rest };
+  return Effect.map(checkConsoleLocation(value), (location) => ({ location, input: rest }));
 };
 
 const consoleProtocol = (app: ConsoleApp) => {
@@ -132,13 +133,13 @@ const consoleProtocol = (app: ConsoleApp) => {
       const own = ownConsole(args.input);
       return own === undefined
         ? rest.encode(args)
-        : own instanceof InvalidInput
-          ? Effect.fail(own)
-          : Effect.provideService(
-              rest.encode({ ...args, input: own.input }),
+        : Effect.flatMap(own, ({ location, input }) =>
+            Effect.provideService(
+              rest.encode({ ...args, input }),
               Console,
-              Effect.succeed(own.location),
-            );
+              Effect.succeed(location),
+            ),
+          );
     },
     decode: rest.decode,
     ...(call === undefined
@@ -148,13 +149,13 @@ const consoleProtocol = (app: ConsoleApp) => {
             const own = ownConsole(input);
             return own === undefined
               ? call(operation, input)
-              : own instanceof InvalidInput
-                ? Effect.fail(own)
-                : Effect.provideService(
+              : Effect.flatMap(own, (own) =>
+                  Effect.provideService(
                     call(operation, own.input),
                     Console,
                     Effect.succeed(own.location),
-                  );
+                  ),
+                );
           },
         }),
     ...(stream === undefined
@@ -164,13 +165,15 @@ const consoleProtocol = (app: ConsoleApp) => {
             const own = ownConsole(input);
             return own === undefined
               ? stream(operation, input)
-              : own instanceof InvalidInput
-                ? Stream.fail(own)
-                : Stream.provideService(
-                    stream(operation, own.input),
-                    Console,
-                    Effect.succeed(own.location),
-                  );
+              : Stream.unwrap(
+                  Effect.map(own, (own) =>
+                    Stream.provideService(
+                      stream(operation, own.input),
+                      Console,
+                      Effect.succeed(own.location),
+                    ),
+                  ),
+                );
           },
         }),
   };
@@ -190,7 +193,7 @@ const cloudCredentials = /*@__PURE__*/ Effect.flatten(ApiKey);
 export const UniFiCloudProtocol = /*@__PURE__*/ restProtocol({
   credentials: cloudCredentials,
   baseUrl: (creds) => creds.apiBaseUrl,
-  headers: (creds) => ({ "X-API-KEY": Redacted.value(creds.apiKey), Accept: "application/json" }),
+  headers: (creds) => ({ "X-API-KEY": Redacted.value(creds.apiKey) }),
   unknownError: (info) => new UnknownUniFiError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new UniFiParseError({ body, cause }),
 });

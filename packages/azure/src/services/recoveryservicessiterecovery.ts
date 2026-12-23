@@ -2224,9 +2224,9 @@ export interface HyperVReplicaAzureApplyRecoveryPointInput {
   /** The class type. */
   instanceType: HyperVReplicaAzureApplyRecoveryPointInputInstanceType;
   /** The primary kek certificate pfx. */
-  primaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  primaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** The secondary kek certificate pfx. */
-  secondaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  secondaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
 }
 /** The class type. */
 export type InMageAzureV2ApplyRecoveryPointInputInstanceType = "InMageAzureV2";
@@ -2925,7 +2925,7 @@ export interface ExportJobDetails {
   /** BlobUri of the exported jobs. */
   blobUri?: string | undefined;
   /** The sas token to access blob. */
-  sasToken?: string | Redacted.Redacted<string> | undefined;
+  sasToken?: Redacted.Redacted<string> | undefined;
 }
 /** Gets the type of job details (see JobDetailsTypes enum for possible values). */
 export type FailoverJobDetailsInstanceType = "FailoverJobDetails";
@@ -10257,9 +10257,9 @@ export interface HyperVReplicaAzurePlannedFailoverProviderInput {
   /** The class type. */
   instanceType: HyperVReplicaAzurePlannedFailoverProviderInputInstanceType;
   /** Primary kek certificate pfx. */
-  primaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  primaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** Secondary kek certificate pfx. */
-  secondaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  secondaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** The recovery point id to be passed to failover to a particular recovery point. In case of latest recovery point, null should be passed. */
   recoveryPointId?: string | undefined;
   /** A value indicating the inplace OS Upgrade version. */
@@ -10678,9 +10678,9 @@ export interface HyperVReplicaAzureUnplannedFailoverInput {
   /** The class type. */
   instanceType: HyperVReplicaAzureUnplannedFailoverInputInstanceType;
   /** Primary kek certificate pfx. */
-  primaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  primaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** Secondary kek certificate pfx. */
-  secondaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  secondaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** The recovery point id to be passed to failover to a particular recovery point. In case of latest recovery point, null should be passed. */
   recoveryPointId?: string | undefined;
 }
@@ -11136,9 +11136,9 @@ export interface RecoveryPlanHyperVReplicaAzureFailoverInput {
   /** The class type. */
   instanceType: RecoveryPlanHyperVReplicaAzureFailoverInputInstanceType;
   /** The primary KEK certificate PFX. */
-  primaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  primaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** The secondary KEK certificate PFX. */
-  secondaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  secondaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** The recovery point type. */
   recoveryPointType?: HyperVReplicaAzureRpRecoveryPointType | (string & {}) | undefined;
 }
@@ -11452,9 +11452,9 @@ export interface HyperVReplicaAzureTestFailoverInput {
   /** The class type. */
   instanceType: HyperVReplicaAzureTestFailoverInputInstanceType;
   /** Primary kek certificate pfx. */
-  primaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  primaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** Secondary kek certificate pfx. */
-  secondaryKekCertificatePfx?: string | Redacted.Redacted<string> | undefined;
+  secondaryKekCertificatePfx?: Redacted.Redacted<string> | undefined;
   /** The recovery point id to be passed to test failover to a particular recovery point. In case of latest recovery point, null should be passed. */
   recoveryPointId?: string | undefined;
   /** A value indicating the inplace OS Upgrade version. */

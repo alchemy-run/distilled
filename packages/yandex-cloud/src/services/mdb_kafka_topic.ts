@@ -33,7 +33,8 @@ export type TopicConfig2_8CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 export type CompressionType =
   | "COMPRESSION_TYPE_UNSPECIFIED"
   | "COMPRESSION_TYPE_UNCOMPRESSED"
@@ -41,17 +42,19 @@ export type CompressionType =
   | "COMPRESSION_TYPE_LZ4"
   | "COMPRESSION_TYPE_SNAPPY"
   | "COMPRESSION_TYPE_GZIP"
-  | "COMPRESSION_TYPE_PRODUCER";
+  | "COMPRESSION_TYPE_PRODUCER"
+  | (string & {});
 export type MessageTimestampType =
   | "MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"
   | "MESSAGE_TIMESTAMP_TYPE_CREATE_TIME"
-  | "MESSAGE_TIMESTAMP_TYPE_LOG_APPEND_TIME";
+  | "MESSAGE_TIMESTAMP_TYPE_LOG_APPEND_TIME"
+  | (string & {});
 /** Topic settings for 2.8 */
 export interface TopicConfig2_8 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig2_8CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig2_8CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -75,19 +78,20 @@ export interface TopicConfig2_8 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig2_8.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export type TopicConfig3CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 /** Topic settings for 3.x */
 export interface TopicConfig3 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig3CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig3CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -111,19 +115,20 @@ export interface TopicConfig3 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig3.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export type TopicConfig4CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 /** Topic settings for 4.x */
 export interface TopicConfig4 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig4CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig4CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -147,7 +152,7 @@ export interface TopicConfig4 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig4.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export interface TopicSpec {
   /** Name of the topic. */
@@ -434,20 +439,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -460,8 +465,12 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cleanupPolicy: S.optional(S.String),
-          compressionType: S.optional(S.String),
+          cleanupPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CLEANUP_POLICY_UNSPECIFIED"),
+          ),
+          compressionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COMPRESSION_TYPE_UNSPECIFIED"),
+          ),
           deleteRetentionMs: S.optional(S.String),
           fileDeleteDelayMs: S.optional(S.String),
           flushMessages: S.optional(S.String),
@@ -473,7 +482,9 @@ function __c2(j: number): any {
           minInsyncReplicas: S.optional(S.String),
           segmentBytes: S.optional(S.String),
           preallocate: S.optional(S.Boolean),
-          messageTimestampType: S.optional(S.String),
+          messageTimestampType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "TopicConfig2_8" });
   }
@@ -534,8 +545,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           partitions: S.optional(S.String),
           replicationFactor: S.optional(S.String),
           topicConfig28: S.optional(__S(8, __c2, 0).pipe(T.Body("topicConfig_2_8"))),
@@ -567,8 +578,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          topics: __S(29, __c7, 1),
-          nextPageToken: S.String,
+          topics: __S(29, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTopicsResponse" });
   }

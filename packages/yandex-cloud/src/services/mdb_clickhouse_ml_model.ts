@@ -29,14 +29,14 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type MlModelType = "ML_MODEL_TYPE_UNSPECIFIED" | "ML_MODEL_TYPE_CATBOOST";
+export type MlModelType = "ML_MODEL_TYPE_UNSPECIFIED" | "ML_MODEL_TYPE_CATBOOST" | (string & {});
 export interface CreateMlModelRequest {
   /** ID of the cluster to create a model in. To get a cluster ID make a [ClusterService.List] request. */
   clusterId: string;
   /** Model name. The model name is one of the arguments of the modelEvaluate() function, which is used to call the model in ClickHouse. */
   mlModelName?: string | undefined;
   /** Type of the model. */
-  type?: MlModelType | (string & {}) | undefined;
+  type?: MlModelType | undefined;
   /** Model file URL. You can only use models stored in Object Storage. */
   uri?: string | undefined;
 }
@@ -295,20 +295,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -357,10 +357,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          type: S.String,
-          uri: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("ML_MODEL_TYPE_UNSPECIFIED")),
+          uri: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetMlModelResponse" });
   }
@@ -387,8 +387,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          mlModels: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          mlModels: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListMlModelsResponse" });
   }

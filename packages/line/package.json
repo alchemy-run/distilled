@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/line",
-  "version": "1.0.0-rc.23",
+  "version": "1.0.0-rc.24",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -86,7 +86,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-09",
+    "generatedAt": "2026-12-16",
     "specUpdatedAt": "2026-12-02"
   }
 }

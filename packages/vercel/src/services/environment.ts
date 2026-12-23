@@ -207,7 +207,7 @@ export interface CreateSharedEnvVariableRequestEvsItem {
   /** The name of the Shared Environment Variable */
   key: string;
   /** The value of the Shared Environment Variable */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** A comment to add context on what this Shared Environment Variable is for */
   comment?: string | undefined;
 }
@@ -315,22 +315,18 @@ export interface CreateSharedEnvVariableResponseCreatedItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type CreateSharedEnvVariableResponseCreatedList =
   Array<CreateSharedEnvVariableResponseCreatedItem>;
 export type CreateSharedEnvVariableResponseFailedItemErrorTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type CreateSharedEnvVariableResponseFailedItemErrorTargetCase0List =
   Array<CreateSharedEnvVariableResponseFailedItemErrorTargetCase0Item>;
 export type CreateSharedEnvVariableResponseFailedItemErrorTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type CreateSharedEnvVariableResponseFailedItemErrorTarget =
@@ -338,8 +334,6 @@ export type CreateSharedEnvVariableResponseFailedItemErrorTarget =
   | CreateSharedEnvVariableResponseFailedItemErrorTargetCase1;
 export type CreateSharedEnvVariableResponseFailedItemErrorValueCase1Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type CreateSharedEnvVariableResponseFailedItemErrorValueCase1List =
@@ -382,16 +376,12 @@ export interface DeleteSharedEnvVariableRequest {
 export type DeleteSharedEnvVariableResponseDeletedList = Array<string>;
 export type DeleteSharedEnvVariableResponseFailedItemErrorTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteSharedEnvVariableResponseFailedItemErrorTargetCase0List =
   Array<DeleteSharedEnvVariableResponseFailedItemErrorTargetCase0Item>;
 export type DeleteSharedEnvVariableResponseFailedItemErrorTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteSharedEnvVariableResponseFailedItemErrorTarget =
@@ -399,8 +389,6 @@ export type DeleteSharedEnvVariableResponseFailedItemErrorTarget =
   | DeleteSharedEnvVariableResponseFailedItemErrorTargetCase1;
 export type DeleteSharedEnvVariableResponseFailedItemErrorValueCase1Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type DeleteSharedEnvVariableResponseFailedItemErrorValueCase1List =
@@ -674,7 +662,7 @@ export interface GetSharedEnvVarResponse {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface ListSharedEnvVariableRequest {
   search?: string | undefined;
@@ -774,7 +762,7 @@ export interface ListSharedEnvVariableResponseDataItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type ListSharedEnvVariableResponseDataList = Array<ListSharedEnvVariableResponseDataItem>;
 /** This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data. */
@@ -992,7 +980,7 @@ export interface UpdateSharedEnvVariableRequestUpdatesValue {
   /** The name of the Shared Environment Variable */
   key?: string | undefined;
   /** The value of the Shared Environment Variable */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The target environment of the Shared Environment Variable */
   target?: UpdateSharedEnvVariableRequestUpdatesValueTargetList | undefined;
   /** Associate a Shared Environment Variable to projects. */
@@ -1018,16 +1006,12 @@ export interface UpdateSharedEnvVariableRequest {
 }
 export type UpdateSharedEnvVariableResponseFailedItemErrorTargetCase0Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateSharedEnvVariableResponseFailedItemErrorTargetCase0List =
   Array<UpdateSharedEnvVariableResponseFailedItemErrorTargetCase0Item>;
 export type UpdateSharedEnvVariableResponseFailedItemErrorTargetCase1 =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateSharedEnvVariableResponseFailedItemErrorTarget =
@@ -1035,8 +1019,6 @@ export type UpdateSharedEnvVariableResponseFailedItemErrorTarget =
   | UpdateSharedEnvVariableResponseFailedItemErrorTargetCase1;
 export type UpdateSharedEnvVariableResponseFailedItemErrorValueCase1Item =
   | "development"
-  | "development"
-  | "preview"
   | "preview"
   | "production";
 export type UpdateSharedEnvVariableResponseFailedItemErrorValueCase1List =
@@ -1143,7 +1125,7 @@ export interface UpdateSharedEnvVariableResponseUpdatedItem {
   /** The unique identifier of the user who last updated the Shared Env Var. */
   updatedBy?: string | null | undefined;
   /** The value of the Shared Env Var. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateSharedEnvVariableResponseUpdatedList =
   Array<UpdateSharedEnvVariableResponseUpdatedItem>;

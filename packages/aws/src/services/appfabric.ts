@@ -185,8 +185,8 @@ export type String255 = string;
 export type TenantIdentifier = string;
 export type String2048 = string;
 export type ResultStatus = "IN_PROGRESS" | "COMPLETED" | "FAILED" | "EXPIRED" | (string & {});
-export type Email = string | redacted.Redacted<string>;
-export type SensitiveString2048 = string | redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
+export type SensitiveString2048 = redacted.Redacted<string>;
 export interface TaskError {
   errorCode?: string | undefined;
   errorMessage?: string | undefined;
@@ -197,11 +197,11 @@ export interface UserAccessResultItem {
   tenantDisplayName?: string | undefined;
   taskId?: string | undefined;
   resultStatus?: ResultStatus | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
-  userId?: string | redacted.Redacted<string> | undefined;
-  userFullName?: string | redacted.Redacted<string> | undefined;
-  userFirstName?: string | redacted.Redacted<string> | undefined;
-  userLastName?: string | redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
+  userId?: redacted.Redacted<string> | undefined;
+  userFullName?: redacted.Redacted<string> | undefined;
+  userFirstName?: redacted.Redacted<string> | undefined;
+  userLastName?: redacted.Redacted<string> | undefined;
   userStatus?: string | undefined;
   taskError?: TaskError | undefined;
 }
@@ -212,7 +212,7 @@ export interface BatchGetUserAccessTasksResponse {
 export type RedirectUri = string;
 export interface AuthRequest {
   redirectUri: string;
-  code: string | redacted.Redacted<string>;
+  code: redacted.Redacted<string>;
 }
 export interface ConnectAppAuthorizationRequest {
   appBundleIdentifier: string;
@@ -243,10 +243,10 @@ export interface ConnectAppAuthorizationResponse {
 }
 export interface Oauth2Credential {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
+  clientSecret: redacted.Redacted<string>;
 }
 export interface ApiKeyCredential {
-  apiKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
 }
 export type Credential =
   | { oauth2Credential: Oauth2Credential; apiKeyCredential?: undefined }
@@ -479,7 +479,7 @@ export interface StartIngestionRequest {
 export interface StartIngestionResponse {}
 export interface StartUserAccessTasksRequest {
   appBundleIdentifier: string;
-  email: string | redacted.Redacted<string>;
+  email: redacted.Redacted<string>;
 }
 export interface UserAccessTaskItem {
   app: string;

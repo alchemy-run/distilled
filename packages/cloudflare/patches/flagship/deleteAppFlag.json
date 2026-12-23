@@ -2,16 +2,6 @@
   "description": "Align flagship#AppsFlagsDelete with distilled cloudflare/flagship deleteAppFlag",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#DeleteAppFlag/input/target",
-      "value": "com.cloudflare.flagship#DeleteAppFlagRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#DeleteAppFlag/output/target",
-      "value": "com.cloudflare.flagship#DeleteAppFlagResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.flagship#DeleteAppFlag/errors",
       "value": [

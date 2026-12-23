@@ -31,7 +31,11 @@ const TELEMETRY = {
 } as const;
 
 export type StringMap = { [key: string]: string | undefined };
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export interface Resources {
   /** ID of the preset for computational resources available to a host (CPU, memory, etc.). All available presets are listed in the [documentation](/docs/managed-kafka/concepts/instance-types). */
   resourcePresetId?: string | undefined;
@@ -47,21 +51,24 @@ export type CompressionType =
   | "COMPRESSION_TYPE_LZ4"
   | "COMPRESSION_TYPE_SNAPPY"
   | "COMPRESSION_TYPE_GZIP"
-  | "COMPRESSION_TYPE_PRODUCER";
+  | "COMPRESSION_TYPE_PRODUCER"
+  | (string & {});
 export type StringList = Array<string>;
 export type SaslMechanism =
   | "SASL_MECHANISM_UNSPECIFIED"
   | "SASL_MECHANISM_SCRAM_SHA_256"
-  | "SASL_MECHANISM_SCRAM_SHA_512";
-export type SaslMechanismList = Array<SaslMechanism | (string & {})>;
+  | "SASL_MECHANISM_SCRAM_SHA_512"
+  | (string & {});
+export type SaslMechanismList = Array<SaslMechanism>;
 export type MessageTimestampType =
   | "MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"
   | "MESSAGE_TIMESTAMP_TYPE_CREATE_TIME"
-  | "MESSAGE_TIMESTAMP_TYPE_LOG_APPEND_TIME";
+  | "MESSAGE_TIMESTAMP_TYPE_LOG_APPEND_TIME"
+  | (string & {});
 /** Kafka version 2.8 broker configuration. */
 export interface KafkaConfig2_8 {
   /** Cluster topics compression type. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.flush_messages] setting. */
   logFlushIntervalMessages?: string | undefined;
   /** The maximum time (in milliseconds) that a message in any topic is kept in memory before flushed to disk. If not set, the value of [log_flush_scheduler_interval_ms] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig2_8.flush_ms] setting. */
@@ -103,12 +110,12 @@ export interface KafkaConfig2_8 {
   /** Timeout for transactional ids to expire in ms. Default: 604800000 (7 days). */
   transactionalIdExpirationMs?: string | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  logMessageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  logMessageTimestampType?: MessageTimestampType | undefined;
 }
 /** Kafka version 3.x broker configuration. */
 export interface KafkaConfig3 {
   /** Cluster topics compression type. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.flush_messages] setting. */
   logFlushIntervalMessages?: string | undefined;
   /** The maximum time (in milliseconds) that a message in any topic is kept in memory before flushed to disk. If not set, the value of [log_flush_scheduler_interval_ms] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.flush_ms] setting. */
@@ -150,12 +157,12 @@ export interface KafkaConfig3 {
   /** Timeout for transactional ids to expire in ms. Default: 604800000 (7 days). */
   transactionalIdExpirationMs?: string | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  logMessageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  logMessageTimestampType?: MessageTimestampType | undefined;
 }
 /** Kafka version 4.x broker configuration. */
 export interface KafkaConfig4 {
   /** Cluster topics compression type. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The number of messages accumulated on a log partition before messages are flushed to disk. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig3.flush_messages] setting. */
   logFlushIntervalMessages?: string | undefined;
   /** The maximum time (in milliseconds) that a message in any topic is kept in memory before flushed to disk. If not set, the value of [log_flush_scheduler_interval_ms] is used. This is the global cluster-level setting that can be overridden on a topic level by using the [TopicConfig4.flush_ms] setting. */
@@ -195,7 +202,7 @@ export interface KafkaConfig4 {
   /** Timeout for transactional ids to expire in ms. Default: 604800000 (7 days). */
   transactionalIdExpirationMs?: string | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  logMessageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  logMessageTimestampType?: MessageTimestampType | undefined;
 }
 export interface ConfigSpecKafka {
   /** Resources allocated to Kafka brokers. */
@@ -273,13 +280,14 @@ export type TopicConfig2_8CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 /** Topic settings for 2.8 */
 export interface TopicConfig2_8 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig2_8CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig2_8CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -303,19 +311,20 @@ export interface TopicConfig2_8 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig2_8.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export type TopicConfig3CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 /** Topic settings for 3.x */
 export interface TopicConfig3 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig3CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig3CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -339,19 +348,20 @@ export interface TopicConfig3 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig3.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export type TopicConfig4CleanupPolicy =
   | "CLEANUP_POLICY_UNSPECIFIED"
   | "CLEANUP_POLICY_DELETE"
   | "CLEANUP_POLICY_COMPACT"
-  | "CLEANUP_POLICY_COMPACT_AND_DELETE";
+  | "CLEANUP_POLICY_COMPACT_AND_DELETE"
+  | (string & {});
 /** Topic settings for 4.x */
 export interface TopicConfig4 {
   /** Retention policy to use on old log messages. */
-  cleanupPolicy?: TopicConfig4CleanupPolicy | (string & {}) | undefined;
+  cleanupPolicy?: TopicConfig4CleanupPolicy | undefined;
   /** The compression type for a given topic. */
-  compressionType?: CompressionType | (string & {}) | undefined;
+  compressionType?: CompressionType | undefined;
   /** The amount of time in milliseconds to retain delete tombstone markers for log compacted topics. */
   deleteRetentionMs?: string | undefined;
   /** The time to wait before deleting a file from the filesystem. */
@@ -375,7 +385,7 @@ export interface TopicConfig4 {
   /** True if we should preallocate the file on disk when creating a new log segment. This setting overrides the cluster-level [KafkaConfig4.log_preallocate] setting on the topic level. */
   preallocate?: boolean | undefined;
   /** Define whether the timestamp in the message is message create time or log append time. */
-  messageTimestampType?: MessageTimestampType | (string & {}) | undefined;
+  messageTimestampType?: MessageTimestampType | undefined;
 }
 export interface TopicSpec {
   /** Name of the topic. */
@@ -401,12 +411,13 @@ export type PermissionAccessRole =
   | "ACCESS_ROLE_TOPIC_PRODUCER"
   | "ACCESS_ROLE_TOPIC_CONSUMER"
   | "ACCESS_ROLE_SCHEMA_READER"
-  | "ACCESS_ROLE_SCHEMA_WRITER";
+  | "ACCESS_ROLE_SCHEMA_WRITER"
+  | (string & {});
 export interface Permission {
   /** Name or prefix-pattern with wildcard for the topic that the permission grants access to. With roles SCHEMA_READER and SCHEMA_WRITER: string that contains set of schema registry subjects, separated by ';'. To get the topic name, make a [TopicService.List] request. */
   topicName?: string | undefined;
   /** Access role type to grant to the user. */
-  role?: PermissionAccessRole | (string & {}) | undefined;
+  role?: PermissionAccessRole | undefined;
   /** Lists hosts allowed for this permission. Only ip-addresses allowed as value of single host. When not defined, access from any host is allowed. Bare in mind that the same host might appear in multiple permissions at the same time, hence removing individual permission doesn't automatically restricts access from the [allow_hosts] of the permission. If the same host(s) is listed for another permission of the same principal/topic, the host(s) remains allowed. */
   allowHosts?: StringList | undefined;
 }
@@ -415,7 +426,7 @@ export interface UserSpec {
   /** Name of the Kafka user. */
   name?: string | undefined;
   /** Password of the Kafka user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user. */
   permissions?: PermissionList | undefined;
 }
@@ -429,9 +440,10 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 export interface WeeklyMaintenanceWindow {
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC. */
   hour?: string | undefined;
 }
@@ -449,7 +461,8 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are [google.type.Date](https://github.com/googleapis/googleapis/blob/master/google/type/date.proto) and [google.protobuf.Timestamp](https://github.com/protocolbuffers/protobuf/blob/master/src/google/protobuf/timestamp.proto). */
 export interface TimeOfDay {
   /** Hours of day in 24 hour format. Should be from 0 to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
@@ -463,7 +476,7 @@ export interface TimeOfDay {
 }
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -493,7 +506,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the Apache Kafka® cluster as `key:value` pairs. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the Apache Kafka® cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Kafka and hosts configuration the Apache Kafka® cluster. */
   configSpec?: ConfigSpec | undefined;
   /** One or more configurations of topics to be created in the Apache Kafka® cluster. */
@@ -585,7 +598,7 @@ export interface Monitoring {
   link: string;
 }
 export type MonitoringList = Array<Monitoring>;
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -594,7 +607,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 export interface MaintenanceOperation {
   info: string;
   delayedUntil?: string | undefined;
@@ -747,8 +761,8 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNSPECIFIED" | "KAFKA" | "ZOOKEEPER" | "KRAFT";
-export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type HostRole = "ROLE_UNSPECIFIED" | "KAFKA" | "ZOOKEEPER" | "KRAFT" | (string & {});
+export type HostHealth = "UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 /** Cluster host metadata. */
 export interface Host {
   /** Name of the host. */
@@ -875,12 +889,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the Kafka cluster to reschedule the maintenance operation for. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if [reschedule_type.IMMEDIATE] reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -978,10 +993,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -1470,20 +1489,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1498,7 +1517,9 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compressionType: S.optional(S.String),
+          compressionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COMPRESSION_TYPE_UNSPECIFIED"),
+          ),
           logFlushIntervalMessages: S.optional(S.String),
           logFlushIntervalMs: S.optional(S.String),
           logFlushSchedulerIntervalMs: S.optional(S.String),
@@ -1515,17 +1536,21 @@ function __c2(j: number): any {
           defaultReplicationFactor: S.optional(S.String),
           messageMaxBytes: S.optional(S.String),
           replicaFetchMaxBytes: S.optional(S.String),
-          sslCipherSuites: S.optional(__S(129, __c4, 1)),
+          sslCipherSuites: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
           offsetsRetentionMinutes: S.optional(S.String),
-          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)),
+          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
           transactionalIdExpirationMs: S.optional(S.String),
-          logMessageTimestampType: S.optional(S.String),
+          logMessageTimestampType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "KafkaConfig2_8" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          compressionType: S.optional(S.String),
+          compressionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COMPRESSION_TYPE_UNSPECIFIED"),
+          ),
           logFlushIntervalMessages: S.optional(S.String),
           logFlushIntervalMs: S.optional(S.String),
           logFlushSchedulerIntervalMs: S.optional(S.String),
@@ -1541,11 +1566,13 @@ function __c2(j: number): any {
           defaultReplicationFactor: S.optional(S.String),
           messageMaxBytes: S.optional(S.String),
           replicaFetchMaxBytes: S.optional(S.String),
-          sslCipherSuites: S.optional(__S(129, __c4, 1)),
+          sslCipherSuites: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
           offsetsRetentionMinutes: S.optional(S.String),
-          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)),
+          saslEnabledMechanisms: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
           transactionalIdExpirationMs: S.optional(S.String),
-          logMessageTimestampType: S.optional(S.String),
+          logMessageTimestampType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MESSAGE_TIMESTAMP_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "KafkaConfig4" });
     case 3:
@@ -1561,46 +1588,46 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           resources: S.optional(__S(96, __c3, 0)),
-          zoneIds: S.optional(__S(129, __c4, 1)),
+          zoneIds: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConfigSpecZookeeper" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dataTransfer: S.optional(S.Boolean),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConfigSpecRestAPIConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          emergencyUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           kafka: S.optional(__S(67, __c2, 3)),
           zookeeper: S.optional(__S(68, __c2, 4)),
-          zoneId: S.optional(__S(129, __c4, 1)),
+          zoneId: S.optional(__S(129, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
           brokersCount: S.optional(S.String),
-          assignPublicIp: S.optional(S.Boolean),
-          unmanagedTopics: S.optional(S.Boolean),
-          schemaRegistry: S.optional(S.Boolean),
+          assignPublicIp: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          unmanagedTopics: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          schemaRegistry: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           access: S.optional(__S(69, __c2, 5)),
           restApiConfig: S.optional(__S(70, __c2, 6)),
           kraft: S.optional(__S(68, __c2, 4)),
           diskSizeAutoscaling: S.optional(__S(71, __c2, 7)),
           kafkaUiConfig: S.optional(__S(70, __c2, 6)),
-          patchVersion: S.optional(S.String),
+          patchVersion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ConfigSpec" });
     case 9:
@@ -1608,8 +1635,8 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 11:
@@ -1622,19 +1649,19 @@ function __c2(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(76, __c2, 12)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 14:
@@ -1642,7 +1669,7 @@ function __c2(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(78, __c2, 14)),
+          slots: S.optional(__S(78, __c2, 14)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 16:
@@ -1659,9 +1686,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -1820,9 +1847,9 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -1830,37 +1857,37 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClusterKafkaUI" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(128, __c4, 0),
-          environment: S.String,
-          monitoring: __S(385, __c12, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(128, __c4, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(385, __c12, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(72, __c2, 8)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
-          securityGroupIds: __S(129, __c4, 1),
-          hostGroupIds: __S(129, __c4, 1),
-          deletionProtection: S.Boolean,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          securityGroupIds: __S(129, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          hostGroupIds: __S(129, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindow: S.optional(__S(75, __c2, 11)),
           plannedOperation: S.optional(__S(386, __c12, 2)),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           kafkaUi: S.optional(__S(387, __c12, 3)),
           diskEncryptionKeyId: S.optional(S.String),
           maintenanceWindows: S.optional(__S(80, __c2, 16)),
@@ -1888,8 +1915,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(448, __c14, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(448, __c14, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1905,16 +1932,16 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(480, __c15, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1942,8 +1969,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(513, __c16, 1),
-          nextPageToken: S.String,
+          clusters: __S(513, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -1968,14 +1995,14 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
-          role: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
           resources: S.optional(__S(96, __c3, 0)),
-          health: S.String,
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
+          health: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Host" });
     case 2:
@@ -1983,8 +2010,8 @@ function __c17(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(546, __c17, 2),
-          nextPageToken: S.String,
+          hosts: __S(546, __c17, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -2016,7 +2043,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(128, __c4, 0),
+          message: __S(128, __c4, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2024,8 +2051,8 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(578, __c18, 2),
-          nextPageToken: S.String,
+          logs: __S(578, __c18, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2052,8 +2079,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(609, __c19, 1),
-          nextPageToken: S.String,
+          operations: __S(609, __c19, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

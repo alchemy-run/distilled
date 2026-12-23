@@ -2,16 +2,6 @@
   "description": "Align dns#RecordsCreate with distilled cloudflare/dns createRecord",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#CreateRecord/input/target",
-      "value": "com.cloudflare.dns#CreateRecordRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#CreateRecord/output/target",
-      "value": "com.cloudflare.dns#CreateRecordResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#CreateRecord/errors",
       "value": [
@@ -20,6 +10,9 @@
         },
         {
           "target": "com.cloudflare.dns#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.dns#DnsRecordHostConflict"
         }
       ]
     }

@@ -2,16 +2,6 @@
   "description": "Align zones#Delete with distilled cloudflare/zones deleteZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#DeleteZone/input/target",
-      "value": "com.cloudflare.zones#DeleteZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#DeleteZone/output/target",
-      "value": "com.cloudflare.zones#DeleteZoneResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#DeleteZone/errors",
       "value": [

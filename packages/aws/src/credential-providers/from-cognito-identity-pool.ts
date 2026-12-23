@@ -14,10 +14,9 @@ import {
   type Logins,
   regionFromId,
   resolveLogins,
-  unsigned,
 } from "./cognito-identity.ts";
 import { type CredentialSource, CredentialSourceError } from "./credential-source.ts";
-import { withHttpClient } from "./http-client.ts";
+import { withDefaultRegion, withHttpClient } from "./http-client.ts";
 
 /**
  * Where the identity id minted for a pool is kept between resolutions.
@@ -127,7 +126,7 @@ export const cognitoIdentityPoolSource = (
         IdentityPoolId: options.identityPoolId,
         ...(options.accountId && { AccountId: options.accountId }),
         ...(logins && { Logins: logins }),
-      }).pipe(unsigned(region), withHttpClient, Effect.mapError(cognitoFailure));
+      }).pipe(withDefaultRegion(region), withHttpClient, Effect.mapError(cognitoFailure));
       if (!response.IdentityId) {
         return yield* new CredentialSourceError({
           message: `Cognito Identity returned no identity id for pool ${options.identityPoolId}.`,

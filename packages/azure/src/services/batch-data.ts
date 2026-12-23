@@ -140,7 +140,7 @@ export interface ContainerRegistryReference {
   /** The user name to log into the registry server. */
   username?: string | undefined;
   /** The password to log into the registry server. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The registry URL. If omitted, the default is "docker.io". */
   registryServer?: string | undefined;
   /** The reference to the user assigned identity to use to access an Azure Container Registry instead of username and password. */
@@ -771,7 +771,7 @@ export interface LinuxUserConfiguration {
   /** The group ID for the user Account. The uid and gid properties must be specified together or not at all. If not specified the underlying operating system picks the gid. */
   gid?: number | undefined;
   /** The SSH private key for the user Account. The private key must not be password protected. The private key is used to automatically configure asymmetric-key based authentication for SSH between Compute Nodes in a Linux Pool when the Pool's enableInterNodeCommunication property is true (it is ignored if enableInterNodeCommunication is false). It does this by placing the key pair into the user's .ssh directory. If not specified, password-less SSH is not configured between Compute Nodes (no modification of the user's .ssh directory is done). */
-  sshPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  sshPrivateKey?: Redacted.Redacted<string> | undefined;
 }
 /** LoginMode enums */
 export type LoginMode = "batch" | "interactive";
@@ -785,7 +785,7 @@ export interface UserAccount {
   /** The name of the user Account. Names can contain any Unicode characters up to a maximum length of 20. */
   name: string;
   /** The password for the user Account. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The elevation level of the user Account. The default value is nonAdmin. */
   elevationLevel?: ElevationLevel | (string & {}) | undefined;
   /** The Linux-specific user configuration for the user Account. This property is ignored if specified on a Windows Pool. If not specified, the user is created with the default options. */
@@ -811,9 +811,9 @@ export interface AzureBlobFileSystemConfiguration {
   /** The Azure Blob Storage Container name. */
   containerName: string;
   /** The Azure Storage Account key. This property is mutually exclusive with both sasKey and identity; exactly one must be specified. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** The Azure Storage SAS token. This property is mutually exclusive with both accountKey and identity; exactly one must be specified. */
-  sasKey?: string | Redacted.Redacted<string> | undefined;
+  sasKey?: Redacted.Redacted<string> | undefined;
   /** Additional command line options to pass to the mount command. These are 'net use' options in Windows and 'mount' options in Linux. */
   blobfuseOptions?: string | undefined;
   /** The relative path on the compute node where the file system will be mounted. All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. */
@@ -841,14 +841,14 @@ export interface CifsMountConfiguration {
   /** Additional command line options to pass to the mount command. These are 'net use' options in Windows and 'mount' options in Linux. */
   mountOptions?: string | undefined;
   /** The password to use for authentication against the CIFS file system. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Information used to connect to an Azure Fileshare. */
 export interface AzureFileShareConfiguration {
   /** The Azure Storage account name. */
   accountName: string;
   /** The Azure Storage account key. */
-  accountKey: string | Redacted.Redacted<string>;
+  accountKey: Redacted.Redacted<string>;
   /** The Azure Files URL. This is of the form 'https://{account}.file.core.windows.net/'. */
   azureFileUrl: string;
   /** The relative path on the compute node where the file system will be mounted. All file systems are mounted relative to the Batch mounts directory, accessible via the AZ_BATCH_NODE_MOUNTS_DIR environment variable. */
@@ -1128,7 +1128,7 @@ export interface CreateNodeNodeUserRequest {
   /** The time at which the Account should expire. If omitted, the default is 1 day from the current time. For Linux Compute Nodes, the expiryTime has a precision up to a day. */
   expiryTime?: string | undefined;
   /** The password of the Account. The password is required for Windows Compute Nodes. For Linux Compute Nodes, the password can optionally be specified along with the sshPublicKey property. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The SSH public key that can be used for remote login to the Compute Node. The public key should be compatible with OpenSSH encoding and should be base 64 encoded. This property can be specified only for Linux Compute Nodes. If this is specified for a Windows Compute Node, then the Batch service rejects the request; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request). */
   sshPublicKey?: string | undefined;
 }
@@ -4300,7 +4300,7 @@ export interface ReplaceNodeNodeUserRequest {
   /** The time the request was issued. Client libraries typically set this to the current system clock time; set it explicitly if you are calling the REST API directly. */
   ocpDate?: string | undefined;
   /** The password of the Account. The password is required for Windows Compute Nodes. For Linux Compute Nodes, the password can optionally be specified along with the sshPublicKey property. If omitted, any existing password is removed. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The time at which the Account should expire. If omitted, the default is 1 day from the current time. For Linux Compute Nodes, the expiryTime has a precision up to a day. */
   expiryTime?: string | undefined;
   /** The SSH public key that can be used for remote login to the Compute Node. The public key should be compatible with OpenSSH encoding and should be base 64 encoded. This property can be specified only for Linux Compute Nodes. If this is specified for a Windows Compute Node, then the Batch service rejects the request; if you are calling the REST API directly, the HTTP status code is 400 (Bad Request). If omitted, any existing SSH public key is removed. */
@@ -7127,8 +7127,8 @@ function __c18(j: number): any {
           endpoint: S.String.pipe(T.HostLabel()),
           jobId: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -7377,8 +7377,8 @@ function __c26(j: number): any {
           endpoint: S.String.pipe(T.HostLabel()),
           jobScheduleId: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -7469,7 +7469,7 @@ function __c28(j: number): any {
           poolId: S.String.pipe(T.Label()),
           nodeId: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -7633,7 +7633,7 @@ function __c32(j: number): any {
           nodeId: S.String.pipe(T.Label()),
           extensionName: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -7795,8 +7795,8 @@ function __c38(j: number): any {
           endpoint: S.String.pipe(T.HostLabel()),
           poolId: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -7938,8 +7938,8 @@ function __c41(j: number): any {
           jobId: S.String.pipe(T.Label()),
           taskId: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -8126,7 +8126,7 @@ function __c47(j: number): any {
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           _filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -8250,8 +8250,8 @@ function __c49(j: number): any {
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           _filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -8326,8 +8326,8 @@ function __c51(j: number): any {
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           _filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -8356,8 +8356,8 @@ function __c52(j: number): any {
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           _filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -8417,7 +8417,7 @@ function __c53(j: number): any {
           nodeId: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -8529,7 +8529,7 @@ function __c56(j: number): any {
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           _filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -8666,8 +8666,8 @@ function __c58(j: number): any {
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           _filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -9543,7 +9543,7 @@ function __c80(j: number): any {
           jobId: S.String.pipe(T.Label()),
           taskId: S.String.pipe(T.Label()),
           timeOut: S.optional(S.Number.pipe(T.Query())),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),
@@ -9631,8 +9631,8 @@ function __c82(j: number): any {
           timeOut: S.optional(S.Number.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           _filter: S.optional(S.String.pipe(T.Query("$filter"))),
-          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited({}))),
-          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited({}))),
+          _select: S.optional(__S(2304, __c72, 0).pipe(T.Query("$select"), T.CommaDelimited())),
+          _expand: S.optional(__S(2304, __c72, 0).pipe(T.Query("$expand"), T.CommaDelimited())),
           clientRequestId: S.optional(S.String.pipe(T.Header("client-request-id"))),
           returnClientRequestId: S.optional(S.Boolean.pipe(T.Header("return-client-request-id"))),
           ocpDate: S.optional(S.String.pipe(T.Header("ocp-date"))),

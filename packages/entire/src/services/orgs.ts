@@ -63,7 +63,7 @@ export class OrgNameInvalid
 }
 
 export interface AcceptInvitationRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type MembershipRole = "owner" | "admin" | "member";
 /** Membership lifecycle status. */
@@ -144,6 +144,8 @@ export interface OrgCapabilities {
   canView: boolean;
   [key: string]: unknown;
 }
+/** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+export type CreatedOrgDirectorySync = "linked" | "not_linked" | "unknown";
 /** Set when the org is linked to an external source, e.g. a GitHub organization. */
 export type CreatedOrgProvider = "github";
 export interface CreatedOrg {
@@ -155,6 +157,8 @@ export interface CreatedOrg {
   /** Deprecated: read the X-Entire-Commit-Token response header instead. */
   commitToken?: string | undefined;
   createdAt: string;
+  /** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+  directory_sync?: CreatedOrgDirectorySync | undefined;
   id: string;
   name: string;
   /** Set when the org is linked to an external source, e.g. a GitHub organization. */
@@ -233,7 +237,7 @@ export interface Team {
   [key: string]: unknown;
 }
 export interface DeclineInvitationRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeclineInvitationResponse {}
 export interface DeleteOrgRequest {
@@ -248,6 +252,8 @@ export interface DeleteTeamResponse {}
 export interface GetOrgRequest {
   orgId: string;
 }
+/** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+export type OrgDirectorySync = "linked" | "not_linked" | "unknown";
 /** Set when the org is linked to an external source, e.g. a GitHub organization. */
 export type OrgProvider = "github";
 export interface Org {
@@ -257,6 +263,8 @@ export interface Org {
   allow_external_invitations: boolean;
   capabilities: OrgCapabilities;
   createdAt: string;
+  /** Whether the organization has a linked directory for directory sync. linked: at least one directory is linked now. not_linked: no directory is linked, including an organization without single sign-on; a directory can still be configured but unable to sync. unknown: the status is not currently known. Returned only by GET /orgs/{orgId}, and only to a caller who can view the organization; absent otherwise, which is not the same as unknown. The status can lag a change in the identity provider by about a day. Clients must tolerate statuses added later. */
+  directory_sync?: OrgDirectorySync | undefined;
   id: string;
   name: string;
   /** Set when the org is linked to an external source, e.g. a GitHub organization. */
@@ -403,10 +411,16 @@ export type ListOrgInvitationsRequestStatus =
   | "all";
 export interface ListOrgInvitationsRequest {
   orgId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
+  /** Comma-separated sort keys, each key or key:asc or key:desc, a bare key meaning asc. Keys: recipient, sent, expires. recipient orders by email address; invitations to an account without an address come last. sent orders by creation time and expires by expiry time. The invitation ID breaks ties. sent:desc when omitted. A continuation may omit it, and a value that differs from the cursor's is rejected. */
+  sort?: string | undefined;
   /** Lifecycle state to return; all returns every state. */
   status?: ListOrgInvitationsRequestStatus | (string & {}) | undefined;
 }
@@ -415,8 +429,10 @@ export interface ListOrgInvitationsOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   invitations: ListOrgInvitationsOutputBodyInvitationsList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
   [key: string]: unknown;
 }
 /** Sort column, name when omitted. name orders by public display name, else GitHub handle; people without either come last. role orders by membership role, owner first, then by name; collaborators come last. status orders active, pending, inactive, then people without a membership. joined orders by membership creation, oldest first; people without a membership come last. */
@@ -425,9 +441,13 @@ export type ListOrgMembersRequestSort = "name" | "role" | "status" | "joined";
 export type ListOrgMembersRequestOrder = "asc" | "desc";
 export interface ListOrgMembersRequest {
   orgId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
   /** Sort column, name when omitted. name orders by public display name, else GitHub handle; people without either come last. role orders by membership role, owner first, then by name; collaborators come last. status orders active, pending, inactive, then people without a membership. joined orders by membership creation, oldest first; people without a membership come last. */
   sort?: ListOrgMembersRequestSort | (string & {}) | undefined;
@@ -461,8 +481,10 @@ export interface ListOrgMembersOutputBody {
   /** A URL to the JSON Schema for this object. */
   _schema?: string | undefined;
   members: ListOrgMembersOutputBodyMembersList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
   [key: string]: unknown;
 }
 /** Sort column, name when omitted. name orders by public display name, else GitHub handle; people without either come last. role orders by membership role, owner first, then by name; collaborators come last. status orders active, pending, inactive, then people without a membership. joined orders by membership creation, oldest first; people without a membership come last. */
@@ -487,9 +509,13 @@ export type ListOrgPeopleRequestRole =
 export type ListOrgPeopleRequestMembershipRole = "owner" | "admin" | "member";
 export interface ListOrgPeopleRequest {
   orgId: string;
-  /** Maximum entries to return; server may cap further. */
+  /** Entries per page. */
+  per_page?: number | undefined;
+  /** Opaque cursor from a previous response's next_cursor. It continues only the filters and sort that issued it. */
+  cursor?: string | undefined;
+  /** Deprecated: use per_page. Sunset 14 June 2027. Maximum entries to return. The server returns at most 200. */
   pageSize?: number | undefined;
-  /** Opaque cursor from a previous response's nextPageToken. */
+  /** Deprecated: use cursor. Sunset 14 June 2027. Opaque cursor from a previous response's nextPageToken. */
   pageToken?: string | undefined;
   /** Sort column, name when omitted. name orders by public display name, else GitHub handle; people without either come last. role orders by membership role, owner first, then by name; collaborators come last. status orders active, pending, inactive, then people without a membership. joined orders by membership creation, oldest first; people without a membership come last. */
   sort?: ListOrgPeopleRequestSort | (string & {}) | undefined;
@@ -535,9 +561,14 @@ export interface ListOrgPeopleOutputBody {
   /** Outstanding (open and expired) invitations, only on the first page of an unfiltered request. They are never joined to an account. */
   invitations?: ListOrgPeopleOutputBodyInvitationsList | undefined;
   items: ListOrgPeopleOutputBodyItemsList;
-  /** Pass back to fetch the next page; empty when no more entries. */
+  /** Deprecated: use next_cursor. Sunset 14 June 2027. Same value. */
   nextPageToken?: string | undefined;
+  /** Present only when more entries remain. */
+  next_cursor?: string | undefined;
+  /** Deprecated: use total_count. Sunset 14 June 2027. Same value. */
   totalCount: number;
+  /** Number of entries matching the filters, independent of the cursor. */
+  total_count: number;
   [key: string]: unknown;
 }
 export interface ListOrgsRequest {
@@ -665,7 +696,7 @@ export interface ListTeamsOutputBody {
 }
 export interface PreviewInvitationRequest {
   include_expired?: boolean | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type PreviewInvitationResponseRole = "owner" | "admin" | "member" | "reader" | "writer";
 export type PreviewInvitationResponseScope = "org" | "project" | "repo";
@@ -1050,7 +1081,7 @@ export const listOrgMembers: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListOrgPeopleError = EntireOpError;
-/** List organization people with scope summaries and outstanding invitations Requires organization management permission, not repository pull permission. Returns one row per account with membership metadata and recorded accessScopes, without grant details or editing capabilities. Grants retain each distinct role and origin (membership, direct, team, or github), without inherited expansion or strongest-role collapsing. Repository IDs identify published logical repo groups, not placements. Membership grants include pending and inactive memberships; membership.status describes their lifecycle. GitHub grants use the collaborator read model and can differ from live SpiceDB permissions during reconciliation. This is a roster read model, not an authorization check or complete SpiceDB audit. Snapshot readiness uses the shared GitHub discovery eligibility and 15-minute grace policy. Detached, suspended, sync-blocked, sync-banned, and wholly suspended mirror targets do not block readiness; recorded edges still serve. Overdue eligible snapshots or missing mirror mappings return 503. Filters select people by recorded grants, not inherited roles. Load /people/{accountId}/access when opening an editor; it returns that person's grants and fresh editing capabilities. The list has no full mode. Filters and totalCount apply before cursor pagination; sort and order select the order, name by default. Outstanding invitations are keyed by email and never joined to an account. They appear only on an unfiltered first page. Only the organization's home core serves this list; other cores answer 421. */
+/** List organization people with scope summaries and outstanding invitations Requires organization management permission, not repository pull permission. Returns one row per account with membership metadata and recorded accessScopes, without grant details or editing capabilities. Grants retain each distinct role and origin (membership, direct, team, or github), without inherited expansion or strongest-role collapsing. Repository IDs identify published logical repo groups, not placements. Membership grants include pending and inactive memberships; membership.status describes their lifecycle. GitHub grants use the collaborator read model and can differ from live SpiceDB permissions during reconciliation. This is a roster read model, not an authorization check or complete SpiceDB audit. Snapshot readiness uses the shared GitHub discovery eligibility and 15-minute grace policy. Detached, suspended, sync-blocked, sync-banned, and wholly suspended mirror targets do not block readiness; recorded edges still serve. Overdue eligible snapshots or missing mirror mappings return 503. Filters select people by recorded grants, not inherited roles. Load /people/{accountId}/access when opening an editor; it returns that person's grants and fresh editing capabilities. The list has no full mode. Filters and total_count apply before cursor pagination; sort and order select the order, name by default. Outstanding invitations are keyed by email and never joined to an account. They appear only on an unfiltered first page. Only the organization's home core serves this list; other cores answer 421. */
 export const listOrgPeople: API.PaginatedOperationMethod<
   ListOrgPeopleRequest,
   ListOrgPeopleOutputBody,
@@ -1399,6 +1430,7 @@ function __c3(j: number): any {
             allow_external_invitations: S.Boolean,
             capabilities: __S(248, __c31, 0),
             createdAt: S.String,
+            directory_sync: S.optional(S.String),
             id: S.String,
             name: S.String,
             provider: S.optional(S.String),
@@ -1585,8 +1617,11 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           orgId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/orgs/{orgId}/invitations", code: 200 })),
       ).annotate({ identifier: "ListOrgInvitationsRequest" });
@@ -1597,6 +1632,7 @@ function __c9(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             invitations: __S(80, __c10, 0),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1615,6 +1651,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           orgId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
@@ -1650,6 +1688,7 @@ function __c11(j: number): any {
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             members: __S(90, __c11, 2),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -1662,6 +1701,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           orgId: S.String.pipe(T.Label()),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           sort: S.optional(S.String.pipe(T.Query())),
@@ -1701,7 +1742,9 @@ function __c12(j: number): any {
             invitations: S.optional(__S(80, __c10, 0)),
             items: __S(98, __c12, 2),
             nextPageToken: S.optional(S.String),
+            next_cursor: S.optional(S.String),
             totalCount: S.Number,
+            total_count: S.Number,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -2104,6 +2147,7 @@ function __c30(j: number): any {
             capabilities: __S(248, __c31, 0),
             commitToken: S.optional(S.String),
             createdAt: S.String,
+            directory_sync: S.optional(S.String),
             id: S.String,
             name: S.String,
             provider: S.optional(S.String),

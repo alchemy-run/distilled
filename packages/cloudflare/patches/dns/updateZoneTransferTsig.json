@@ -2,16 +2,6 @@
   "description": "Align dns#ZoneTransfersTsigsUpdate with distilled cloudflare/dns updateZoneTransferTsig",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#UpdateZoneTransferTsig/input/target",
-      "value": "com.cloudflare.dns#UpdateZoneTransferTsigRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#UpdateZoneTransferTsig/output/target",
-      "value": "com.cloudflare.dns#UpdateZoneTransferTsigResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#UpdateZoneTransferTsig/errors",
       "value": [

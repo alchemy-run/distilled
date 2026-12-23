@@ -97,46 +97,52 @@ export class LogsControlNotAuthorized
 export interface CreateControlCmbConfigRequest {
   /** Identifier. */
   accountId: string;
+  /** Allow out of region access */
   allowOutOfRegionAccess?: boolean | undefined;
+  /** Name of the region. */
   regions?: string | undefined;
 }
 export interface CreateControlCmbConfigResponse {
+  /** Allow out of region access */
   allowOutOfRegionAccess?: boolean | null | undefined;
+  /** Name of the region. */
   regions?: string | null | undefined;
 }
 export interface CreateControlRetentionRequest {
   /** Identifier. */
   zoneId: string;
+  /** The log retention flag for Logpull API. */
   flag?: boolean | undefined;
 }
 export interface CreateControlRetentionResponse {
+  /** The log retention flag for Logpull API. */
   flag?: boolean | null | undefined;
 }
-export interface LexLogField {
+export interface LogField {
   /** Whether the API includes this field in log ingest. */
   enabled: boolean;
   /** Field name in lowercase. */
   name: string;
 }
 /** Controls which fields the API ingests. Defaults to all available fields when absent. */
-export type CreateLogExplorerDatasetForAccountRequestFieldsList = Array<LexLogField>;
-export interface CreateLogExplorerDatasetForAccountRequest {
+export type CreateExplorerDatasetForAccountRequestFields = Array<LogField>;
+export interface CreateExplorerDatasetForAccountRequest {
   /** Cloudflare account ID. */
   accountId: string;
   /** Dataset type name to create (e.g. `http_requests`). */
   dataset: string;
   /** Controls which fields the API ingests. Defaults to all available fields when absent. */
-  fields?: CreateLogExplorerDatasetForAccountRequestFieldsList | undefined;
+  fields?: CreateExplorerDatasetForAccountRequestFields | undefined;
   /** Optional Logpush filter predicate to restrict which events are ingested. See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/) for syntax and examples. */
   filter?: string | undefined;
   /** Whether to filter attack traffic from the Logpush job. Defaults to `true` for supported datasets when omitted. Supported datasets are `http_requests`, `firewall_events`, and `network_analytics_logs`. */
   filterAttackTraffic?: boolean | undefined;
 }
 /** Whether this dataset belongs to an account or a zone. */
-export type CreateLogExplorerDatasetForAccountResponseObjectType = "account" | "zone";
+export type CreateExplorerDatasetForAccountResponseObjectType = "account" | "zone";
 /** The field configuration for this dataset. */
-export type CreateLogExplorerDatasetForAccountResponseFieldsList = Array<LexLogField>;
-export interface CreateLogExplorerDatasetForAccountResponse {
+export type CreateExplorerDatasetForAccountResponseFields = Array<LogField>;
+export interface CreateExplorerDatasetForAccountResponse {
   /** RFC3339 timestamp recording when the API created this dataset. */
   createdAt: string;
   /** Dataset type name (e.g. `http_requests`). */
@@ -150,35 +156,35 @@ export interface CreateLogExplorerDatasetForAccountResponse {
   /** Public ID of the account or zone that owns this dataset. */
   objectId: string;
   /** Whether this dataset belongs to an account or a zone. */
-  objectType: CreateLogExplorerDatasetForAccountResponseObjectType;
+  objectType: CreateExplorerDatasetForAccountResponseObjectType;
   /** RFC3339 timestamp recording when the API last updated this dataset. */
   updatedAt: string;
   /** The field configuration for this dataset. */
-  fields: CreateLogExplorerDatasetForAccountResponseFieldsList;
+  fields: CreateExplorerDatasetForAccountResponseFields;
   /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
   filter?: string | null | undefined;
   /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
   filterAttackTraffic?: boolean | null | undefined;
 }
 /** Controls which fields the API ingests. Defaults to all available fields when absent. */
-export type CreateLogExplorerDatasetForZoneRequestFieldsList = Array<LexLogField>;
-export interface CreateLogExplorerDatasetForZoneRequest {
+export type CreateExplorerDatasetForZoneRequestFields = Array<LogField>;
+export interface CreateExplorerDatasetForZoneRequest {
   /** Cloudflare zone ID. */
   zoneId: string;
   /** Dataset type name to create (e.g. `http_requests`). */
   dataset: string;
   /** Controls which fields the API ingests. Defaults to all available fields when absent. */
-  fields?: CreateLogExplorerDatasetForZoneRequestFieldsList | undefined;
+  fields?: CreateExplorerDatasetForZoneRequestFields | undefined;
   /** Optional Logpush filter predicate to restrict which events are ingested. See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/) for syntax and examples. */
   filter?: string | undefined;
   /** Whether to filter attack traffic from the Logpush job. Defaults to `true` for supported datasets when omitted. Supported datasets are `http_requests`, `firewall_events`, and `network_analytics_logs`. */
   filterAttackTraffic?: boolean | undefined;
 }
 /** Whether this dataset belongs to an account or a zone. */
-export type CreateLogExplorerDatasetForZoneResponseObjectType = "account" | "zone";
+export type CreateExplorerDatasetForZoneResponseObjectType = "account" | "zone";
 /** The field configuration for this dataset. */
-export type CreateLogExplorerDatasetForZoneResponseFieldsList = Array<LexLogField>;
-export interface CreateLogExplorerDatasetForZoneResponse {
+export type CreateExplorerDatasetForZoneResponseFields = Array<LogField>;
+export interface CreateExplorerDatasetForZoneResponse {
   /** RFC3339 timestamp recording when the API created this dataset. */
   createdAt: string;
   /** Dataset type name (e.g. `http_requests`). */
@@ -192,11 +198,11 @@ export interface CreateLogExplorerDatasetForZoneResponse {
   /** Public ID of the account or zone that owns this dataset. */
   objectId: string;
   /** Whether this dataset belongs to an account or a zone. */
-  objectType: CreateLogExplorerDatasetForZoneResponseObjectType;
+  objectType: CreateExplorerDatasetForZoneResponseObjectType;
   /** RFC3339 timestamp recording when the API last updated this dataset. */
   updatedAt: string;
   /** The field configuration for this dataset. */
-  fields: CreateLogExplorerDatasetForZoneResponseFieldsList;
+  fields: CreateExplorerDatasetForZoneResponseFields;
   /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
   filter?: string | null | undefined;
   /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
@@ -207,12 +213,82 @@ export interface DeleteControlCmbConfigRequest {
   accountId: string;
 }
 export type DeleteControlCmbConfigResponse = unknown | null;
+export interface DeleteExplorerDatasetForAccountRequest {
+  /** Cloudflare account ID. */
+  accountId: string;
+  /** Log Explorer dataset ID. */
+  datasetId: string;
+}
+/** Whether this dataset belongs to an account or a zone. */
+export type DeleteExplorerDatasetForAccountResponseObjectType = "account" | "zone";
+/** The field configuration for this dataset. */
+export type DeleteExplorerDatasetForAccountResponseFields = Array<LogField>;
+export interface DeleteExplorerDatasetForAccountResponse {
+  /** RFC3339 timestamp recording when the API created this dataset. */
+  createdAt: string;
+  /** Dataset type name (e.g. `http_requests`). */
+  dataset: string;
+  /** Unique dataset ID. */
+  datasetId: string;
+  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
+  deletionProtection: boolean;
+  /** Whether log ingest is currently active for this dataset. */
+  enabled: boolean;
+  /** Public ID of the account or zone that owns this dataset. */
+  objectId: string;
+  /** Whether this dataset belongs to an account or a zone. */
+  objectType: DeleteExplorerDatasetForAccountResponseObjectType;
+  /** RFC3339 timestamp recording when the API last updated this dataset. */
+  updatedAt: string;
+  /** The field configuration for this dataset. */
+  fields: DeleteExplorerDatasetForAccountResponseFields;
+  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
+  filter?: string | null | undefined;
+  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
+  filterAttackTraffic?: boolean | null | undefined;
+}
+export interface DeleteExplorerDatasetForZoneRequest {
+  /** Cloudflare zone ID. */
+  zoneId: string;
+  /** Log Explorer dataset ID. */
+  datasetId: string;
+}
+/** Whether this dataset belongs to an account or a zone. */
+export type DeleteExplorerDatasetForZoneResponseObjectType = "account" | "zone";
+/** The field configuration for this dataset. */
+export type DeleteExplorerDatasetForZoneResponseFields = Array<LogField>;
+export interface DeleteExplorerDatasetForZoneResponse {
+  /** RFC3339 timestamp recording when the API created this dataset. */
+  createdAt: string;
+  /** Dataset type name (e.g. `http_requests`). */
+  dataset: string;
+  /** Unique dataset ID. */
+  datasetId: string;
+  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
+  deletionProtection: boolean;
+  /** Whether log ingest is currently active for this dataset. */
+  enabled: boolean;
+  /** Public ID of the account or zone that owns this dataset. */
+  objectId: string;
+  /** Whether this dataset belongs to an account or a zone. */
+  objectType: DeleteExplorerDatasetForZoneResponseObjectType;
+  /** RFC3339 timestamp recording when the API last updated this dataset. */
+  updatedAt: string;
+  /** The field configuration for this dataset. */
+  fields: DeleteExplorerDatasetForZoneResponseFields;
+  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
+  filter?: string | null | undefined;
+  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
+  filterAttackTraffic?: boolean | null | undefined;
+}
 export interface GetControlCmbConfigRequest {
   /** Identifier. */
   accountId: string;
 }
 export interface GetControlCmbConfigResponse {
+  /** Allow out of region access */
   allowOutOfRegionAccess?: boolean | null | undefined;
+  /** Name of the region. */
   regions?: string | null | undefined;
 }
 export interface GetControlRetentionRequest {
@@ -220,9 +296,95 @@ export interface GetControlRetentionRequest {
   zoneId: string;
 }
 export interface GetControlRetentionResponse {
+  /** The log retention flag for Logpull API. */
   flag?: boolean | null | undefined;
 }
-export interface GetGetRequest {
+export interface GetExplorerDatasetForAccountRequest {
+  /** Cloudflare account ID. */
+  accountId: string;
+  /** Log Explorer dataset ID. */
+  datasetId: string;
+}
+/** Whether this dataset belongs to an account or a zone. */
+export type GetExplorerDatasetForAccountResponseObjectType = "account" | "zone";
+/** The field configuration for this dataset. */
+export type GetExplorerDatasetForAccountResponseFields = Array<LogField>;
+export interface GetExplorerDatasetForAccountResponse {
+  /** RFC3339 timestamp recording when the API created this dataset. */
+  createdAt: string;
+  /** Dataset type name (e.g. `http_requests`). */
+  dataset: string;
+  /** Unique dataset ID. */
+  datasetId: string;
+  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
+  deletionProtection: boolean;
+  /** Whether log ingest is currently active for this dataset. */
+  enabled: boolean;
+  /** Public ID of the account or zone that owns this dataset. */
+  objectId: string;
+  /** Whether this dataset belongs to an account or a zone. */
+  objectType: GetExplorerDatasetForAccountResponseObjectType;
+  /** RFC3339 timestamp recording when the API last updated this dataset. */
+  updatedAt: string;
+  /** The field configuration for this dataset. */
+  fields: GetExplorerDatasetForAccountResponseFields;
+  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
+  filter?: string | null | undefined;
+  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
+  filterAttackTraffic?: boolean | null | undefined;
+}
+export interface GetExplorerDatasetForZoneRequest {
+  /** Cloudflare zone ID. */
+  zoneId: string;
+  /** Log Explorer dataset ID. */
+  datasetId: string;
+}
+/** Whether this dataset belongs to an account or a zone. */
+export type GetExplorerDatasetForZoneResponseObjectType = "account" | "zone";
+/** The field configuration for this dataset. */
+export type GetExplorerDatasetForZoneResponseFields = Array<LogField>;
+export interface GetExplorerDatasetForZoneResponse {
+  /** RFC3339 timestamp recording when the API created this dataset. */
+  createdAt: string;
+  /** Dataset type name (e.g. `http_requests`). */
+  dataset: string;
+  /** Unique dataset ID. */
+  datasetId: string;
+  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
+  deletionProtection: boolean;
+  /** Whether log ingest is currently active for this dataset. */
+  enabled: boolean;
+  /** Public ID of the account or zone that owns this dataset. */
+  objectId: string;
+  /** Whether this dataset belongs to an account or a zone. */
+  objectType: GetExplorerDatasetForZoneResponseObjectType;
+  /** RFC3339 timestamp recording when the API last updated this dataset. */
+  updatedAt: string;
+  /** The field configuration for this dataset. */
+  fields: GetExplorerDatasetForZoneResponseFields;
+  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
+  filter?: string | null | undefined;
+  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
+  filterAttackTraffic?: boolean | null | undefined;
+}
+export interface GetExplorerQueryForAccountRequest {
+  /** Cloudflare account ID. */
+  accountId: string;
+  /** SQL query to execute. */
+  query: string;
+}
+export type QueryRow = { [key: string]: unknown | undefined };
+export type GetExplorerQueryForAccountResponseResult = Array<QueryRow>;
+export type GetExplorerQueryForAccountResponse = GetExplorerQueryForAccountResponseResult | null;
+export interface GetExplorerQueryForZoneRequest {
+  /** Cloudflare zone ID. */
+  zoneId: string;
+  /** SQL query to execute. */
+  query: string;
+}
+export type GetExplorerQueryForZoneResponseResult = Array<QueryRow>;
+export type GetExplorerQueryForZoneResponse = GetExplorerQueryForZoneResponseResult | null;
+export interface GetListRequest {
   /** Cloudflare account ID (32-character hex string). */
   accountId: string;
   /** Start time in RFC3339 format. */
@@ -233,77 +395,16 @@ export interface GetGetRequest {
   bucket: string;
   /** R2 bucket prefix logs are stored under. */
   prefix?: string | undefined;
+  /** Maximum number of results to return. */
+  limit?: number | undefined;
   r2AccessKeyId: string;
-  r2SecretAccessKey: string | Redacted.Redacted<string>;
+  r2SecretAccessKey: Redacted.Redacted<string>;
 }
-export interface GetGetResponse {}
-export interface GetLogExplorerDatasetForAccountRequest {
-  /** Cloudflare account ID. */
-  accountId: string;
-  /** Log Explorer dataset ID. */
-  datasetId: string;
-}
-/** Whether this dataset belongs to an account or a zone. */
-export type GetLogExplorerDatasetForAccountResponseObjectType = "account" | "zone";
-/** The field configuration for this dataset. */
-export type GetLogExplorerDatasetForAccountResponseFieldsList = Array<LexLogField>;
-export interface GetLogExplorerDatasetForAccountResponse {
-  /** RFC3339 timestamp recording when the API created this dataset. */
-  createdAt: string;
-  /** Dataset type name (e.g. `http_requests`). */
-  dataset: string;
-  /** Unique dataset ID. */
-  datasetId: string;
-  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
-  deletionProtection: boolean;
-  /** Whether log ingest is currently active for this dataset. */
-  enabled: boolean;
-  /** Public ID of the account or zone that owns this dataset. */
-  objectId: string;
-  /** Whether this dataset belongs to an account or a zone. */
-  objectType: GetLogExplorerDatasetForAccountResponseObjectType;
-  /** RFC3339 timestamp recording when the API last updated this dataset. */
-  updatedAt: string;
-  /** The field configuration for this dataset. */
-  fields: GetLogExplorerDatasetForAccountResponseFieldsList;
-  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
-  filter?: string | null | undefined;
-  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
-  filterAttackTraffic?: boolean | null | undefined;
-}
-export interface GetLogExplorerDatasetForZoneRequest {
-  /** Cloudflare zone ID. */
-  zoneId: string;
-  /** Log Explorer dataset ID. */
-  datasetId: string;
-}
-/** Whether this dataset belongs to an account or a zone. */
-export type GetLogExplorerDatasetForZoneResponseObjectType = "account" | "zone";
-/** The field configuration for this dataset. */
-export type GetLogExplorerDatasetForZoneResponseFieldsList = Array<LexLogField>;
-export interface GetLogExplorerDatasetForZoneResponse {
-  /** RFC3339 timestamp recording when the API created this dataset. */
-  createdAt: string;
-  /** Dataset type name (e.g. `http_requests`). */
-  dataset: string;
-  /** Unique dataset ID. */
-  datasetId: string;
-  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
-  deletionProtection: boolean;
-  /** Whether log ingest is currently active for this dataset. */
-  enabled: boolean;
-  /** Public ID of the account or zone that owns this dataset. */
-  objectId: string;
-  /** Whether this dataset belongs to an account or a zone. */
-  objectType: GetLogExplorerDatasetForZoneResponseObjectType;
-  /** RFC3339 timestamp recording when the API last updated this dataset. */
-  updatedAt: string;
-  /** The field configuration for this dataset. */
-  fields: GetLogExplorerDatasetForZoneResponseFieldsList;
-  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
-  filter?: string | null | undefined;
-  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
-  filterAttackTraffic?: boolean | null | undefined;
+/** Array of object keys containing logs that match the query. */
+export type GetListResponseKeys = Array<string>;
+export interface GetListResponse {
+  /** Array of object keys containing logs that match the query. */
+  keys?: GetListResponseKeys | null | undefined;
 }
 /** By default, timestamps in responses are returned as Unix nanosecond integers. The `?timestamps=` argument can be set to change the format in which response timestamps are returned. Possible values are: `unix`, `unixnano`, `rfc3339`. Note that `unix` and `unixnano` return timestamps as integers; `rfc3339` returns timestamps as strings. */
 export type LogshareTimestamps = "unix" | "unixnano" | "rfc3339";
@@ -317,8 +418,8 @@ export interface GetRayidRequest {
   /** By default, timestamps in responses are returned as Unix nanosecond integers. The `?timestamps=` argument can be set to change the format in which response timestamps are returned. Possible values are: `unix`, `unixnano`, `rfc3339`. Note that `unix` and `unixnano` return timestamps as integers; `rfc3339` returns timestamps as strings. */
   timestamps?: LogshareTimestamps | (string & {}) | undefined;
 }
-export type LogshareLogsResponseJsonLines = string | unknown;
-export type GetRayidResponse = LogshareLogsResponseJsonLines;
+export type LogsResponseJsonLines = string | unknown;
+export type GetRayidResponse = LogsResponseJsonLines;
 /** Sets the (inclusive) beginning of the requested time frame. This can be a unix timestamp (in seconds or nanoseconds), or an absolute timestamp that conforms to RFC 3339. At this point in time, it cannot exceed a time in the past greater than seven days. */
 export type LogshareStart = string | number;
 /** Sets the (exclusive) end of the requested time frame. This can be a unix timestamp (in seconds or nanoseconds), or an absolute timestamp that conforms to RFC 3339. `end` must be at least five minutes earlier than now and must be later than `start`. Difference between `start` and `end` must be not greater than one hour. */
@@ -339,15 +440,15 @@ export interface GetReceivedRequest {
   /** By default, timestamps in responses are returned as Unix nanosecond integers. The `?timestamps=` argument can be set to change the format in which response timestamps are returned. Possible values are: `unix`, `unixnano`, `rfc3339`. Note that `unix` and `unixnano` return timestamps as integers; `rfc3339` returns timestamps as strings. */
   timestamps?: LogshareTimestamps | (string & {}) | undefined;
 }
-export type GetReceivedResponse = LogshareLogsResponseJsonLines;
+export type GetReceivedResponse = LogsResponseJsonLines;
 export interface GetReceivedFieldRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface LogshareFieldsResponse {
+export interface GetReceivedFieldResponse {
   key?: string | null | undefined;
 }
-export interface ListGetRequest {
+export interface GetRetrieveRequest {
   /** Cloudflare account ID (32-character hex string). */
   accountId: string;
   /** Start time in RFC3339 format. */
@@ -358,71 +459,62 @@ export interface ListGetRequest {
   bucket: string;
   /** R2 bucket prefix logs are stored under. */
   prefix?: string | undefined;
-  /** Maximum number of results to return. */
-  limit?: number | undefined;
   r2AccessKeyId: string;
-  r2SecretAccessKey: string | Redacted.Redacted<string>;
+  r2SecretAccessKey: Redacted.Redacted<string>;
 }
-/** Array of object keys containing logs that match the query. */
-export type ListGetResponseKeysList = Array<string>;
-export interface ListGetResponse {
-  /** Array of object keys containing logs that match the query. */
-  keys?: ListGetResponseKeysList | null | undefined;
-}
-export interface ListLogExplorerDatasetAvailablesForAccountRequest {
+export interface GetRetrieveResponse {}
+export interface ListAvailableExplorerDatasetsForAccountRequest {
   /** Cloudflare account ID. */
   accountId: string;
 }
 /** Whether this dataset type is account-scoped or zone-scoped. */
-export type LexAvailableDestinationObjectType = "account" | "zone";
-export type LexAvailableDestinationSchemaPropertiesMap = { [key: string]: unknown | undefined };
-export type LexAvailableDestinationSchemaRequiredList = Array<string>;
-export type LexAvailableDestinationSchemaType = "object";
+export type AvailableDestinationObjectType = "account" | "zone";
+export type AvailableDestinationSchemaProperties = { [key: string]: unknown | undefined };
+export type AvailableDestinationSchemaRequired = Array<string>;
+export type AvailableDestinationSchemaType = "object";
 /** JSON Schema that describes the fields this dataset exposes. */
-export interface LexAvailableDestinationSchema {
-  properties?: LexAvailableDestinationSchemaPropertiesMap | null | undefined;
-  required?: LexAvailableDestinationSchemaRequiredList | null | undefined;
-  type?: LexAvailableDestinationSchemaType | null | undefined;
+export interface AvailableDestinationSchema {
+  properties?: AvailableDestinationSchemaProperties | null | undefined;
+  required?: AvailableDestinationSchemaRequired | null | undefined;
+  type?: AvailableDestinationSchemaType | null | undefined;
 }
 /** A dataset type that the account or zone can create. */
-export interface LexAvailableDestination {
+export interface AvailableDestination {
   /** Dataset type name (e.g. `http_requests`). */
   dataset: string;
   /** Whether this dataset type is account-scoped or zone-scoped. */
-  objectType: LexAvailableDestinationObjectType;
+  objectType: AvailableDestinationObjectType;
   /** JSON Schema that describes the fields this dataset exposes. */
-  schema: LexAvailableDestinationSchema;
+  schema: AvailableDestinationSchema;
   /** The primary timestamp field name for this dataset. */
   timestampField: string;
 }
-export type ListLogExplorerDatasetAvailablesForAccountResponseBodyList =
-  Array<LexAvailableDestination>;
-export interface ListLogExplorerDatasetAvailablesForAccountResponse {
-  result: ListLogExplorerDatasetAvailablesForAccountResponseBodyList | null;
+export type ListAvailableExplorerDatasetsForAccountResponseResult = Array<AvailableDestination>;
+export interface ListAvailableExplorerDatasetsForAccountResponse {
+  result: ListAvailableExplorerDatasetsForAccountResponseResult | null;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListLogExplorerDatasetAvailablesForZoneRequest {
+export interface ListAvailableExplorerDatasetsForZoneRequest {
   /** Cloudflare zone ID. */
   zoneId: string;
 }
-export type ListLogExplorerDatasetAvailablesForZoneResponseBodyList =
-  Array<LexAvailableDestination>;
-export interface ListLogExplorerDatasetAvailablesForZoneResponse {
-  result: ListLogExplorerDatasetAvailablesForZoneResponseBodyList | null;
+export type ListAvailableExplorerDatasetsForZoneResponseResult = Array<AvailableDestination>;
+export interface ListAvailableExplorerDatasetsForZoneResponse {
+  result: ListAvailableExplorerDatasetsForZoneResponseResult | null;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListLogExplorerDatasetsForAccountRequest {
+export interface ListExplorerDatasetsForAccountRequest {
   /** Cloudflare account ID. */
   accountId: string;
   /** Set to true to include zone-scoped datasets belonging to this account. */
   includeZones?: boolean | undefined;
 }
 /** Whether this dataset belongs to an account or a zone. */
-export type LexDatasetSummaryObjectType = "account" | "zone";
+export type DatasetSummaryObjectType = "account" | "zone";
 /** A Log Explorer dataset summary. List endpoints return this type and omit field configuration; use the single-dataset endpoint to retrieve it. */
-export interface LexDatasetSummary {
+export interface DatasetSummary {
   /** RFC3339 timestamp recording when the API created this dataset. */
   createdAt: string;
   /** Dataset type name (e.g. `http_requests`). */
@@ -436,118 +528,29 @@ export interface LexDatasetSummary {
   /** Public ID of the account or zone that owns this dataset. */
   objectId: string;
   /** Whether this dataset belongs to an account or a zone. */
-  objectType: LexDatasetSummaryObjectType;
+  objectType: DatasetSummaryObjectType;
   /** RFC3339 timestamp recording when the API last updated this dataset. */
   updatedAt: string;
 }
-export type ListLogExplorerDatasetsForAccountResponseBodyList = Array<LexDatasetSummary>;
-export interface ListLogExplorerDatasetsForAccountResponse {
-  result: ListLogExplorerDatasetsForAccountResponseBodyList | null;
+export type ListExplorerDatasetsForAccountResponseResult = Array<DatasetSummary>;
+export interface ListExplorerDatasetsForAccountResponse {
+  result: ListExplorerDatasetsForAccountResponseResult | null;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListLogExplorerDatasetsForZoneRequest {
+export interface ListExplorerDatasetsForZoneRequest {
   /** Cloudflare zone ID. */
   zoneId: string;
 }
-export type ListLogExplorerDatasetsForZoneResponseBodyList = Array<LexDatasetSummary>;
-export interface ListLogExplorerDatasetsForZoneResponse {
-  result: ListLogExplorerDatasetsForZoneResponseBodyList | null;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface LogExplorerDatasetsDeleteForAccountRequest {
-  /** Cloudflare account ID. */
-  accountId: string;
-  /** Log Explorer dataset ID. */
-  datasetId: string;
-}
-/** Whether this dataset belongs to an account or a zone. */
-export type LogExplorerDatasetsDeleteForAccountResponseObjectType = "account" | "zone";
-/** The field configuration for this dataset. */
-export type LogExplorerDatasetsDeleteForAccountResponseFieldsList = Array<LexLogField>;
-export interface LogExplorerDatasetsDeleteForAccountResponse {
-  /** RFC3339 timestamp recording when the API created this dataset. */
-  createdAt: string;
-  /** Dataset type name (e.g. `http_requests`). */
-  dataset: string;
-  /** Unique dataset ID. */
-  datasetId: string;
-  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
-  deletionProtection: boolean;
-  /** Whether log ingest is currently active for this dataset. */
-  enabled: boolean;
-  /** Public ID of the account or zone that owns this dataset. */
-  objectId: string;
-  /** Whether this dataset belongs to an account or a zone. */
-  objectType: LogExplorerDatasetsDeleteForAccountResponseObjectType;
-  /** RFC3339 timestamp recording when the API last updated this dataset. */
-  updatedAt: string;
-  /** The field configuration for this dataset. */
-  fields: LogExplorerDatasetsDeleteForAccountResponseFieldsList;
-  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
-  filter?: string | null | undefined;
-  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
-  filterAttackTraffic?: boolean | null | undefined;
-}
-export interface LogExplorerDatasetsDeleteForZoneRequest {
-  /** Cloudflare zone ID. */
-  zoneId: string;
-  /** Log Explorer dataset ID. */
-  datasetId: string;
-}
-/** Whether this dataset belongs to an account or a zone. */
-export type LogExplorerDatasetsDeleteForZoneResponseObjectType = "account" | "zone";
-/** The field configuration for this dataset. */
-export type LogExplorerDatasetsDeleteForZoneResponseFieldsList = Array<LexLogField>;
-export interface LogExplorerDatasetsDeleteForZoneResponse {
-  /** RFC3339 timestamp recording when the API created this dataset. */
-  createdAt: string;
-  /** Dataset type name (e.g. `http_requests`). */
-  dataset: string;
-  /** Unique dataset ID. */
-  datasetId: string;
-  /** Whether deletion is blocked. Set to `false` before deleting the dataset. */
-  deletionProtection: boolean;
-  /** Whether log ingest is currently active for this dataset. */
-  enabled: boolean;
-  /** Public ID of the account or zone that owns this dataset. */
-  objectId: string;
-  /** Whether this dataset belongs to an account or a zone. */
-  objectType: LogExplorerDatasetsDeleteForZoneResponseObjectType;
-  /** RFC3339 timestamp recording when the API last updated this dataset. */
-  updatedAt: string;
-  /** The field configuration for this dataset. */
-  fields: LogExplorerDatasetsDeleteForZoneResponseFieldsList;
-  /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
-  filter?: string | null | undefined;
-  /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
-  filterAttackTraffic?: boolean | null | undefined;
-}
-export interface SqlLogExplorerQueryForAccountRequest {
-  /** Cloudflare account ID. */
-  accountId: string;
-}
-export type LexQueryRow = { [key: string]: unknown | undefined };
-export type SqlLogExplorerQueryForAccountResponseBodyList = Array<LexQueryRow>;
-export interface SqlLogExplorerQueryForAccountResponse {
-  result: SqlLogExplorerQueryForAccountResponseBodyList | null;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface SqlLogExplorerQueryForZoneRequest {
-  /** Cloudflare zone ID. */
-  zoneId: string;
-}
-export type SqlLogExplorerQueryForZoneResponseBodyList = Array<LexQueryRow>;
-export interface SqlLogExplorerQueryForZoneResponse {
-  result: SqlLogExplorerQueryForZoneResponseBodyList | null;
+export type ListExplorerDatasetsForZoneResponseResult = Array<DatasetSummary>;
+export interface ListExplorerDatasetsForZoneResponse {
+  result: ListExplorerDatasetsForZoneResponseResult | null;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** Controls which fields the API ingests after the update. Defaults to all available fields when absent. */
-export type UpdateLogExplorerDatasetForAccountRequestFieldsList = Array<LexLogField>;
-export interface UpdateLogExplorerDatasetForAccountRequest {
+export type UpdateExplorerDatasetForAccountRequestFields = Array<LogField>;
+export interface UpdateExplorerDatasetForAccountRequest {
   /** Cloudflare account ID. */
   accountId: string;
   /** Log Explorer dataset ID. */
@@ -557,17 +560,17 @@ export interface UpdateLogExplorerDatasetForAccountRequest {
   /** Whether to enable or disable log ingest for this dataset. */
   enabled: boolean;
   /** Controls which fields the API ingests after the update. Defaults to all available fields when absent. */
-  fields?: UpdateLogExplorerDatasetForAccountRequestFieldsList | undefined;
+  fields?: UpdateExplorerDatasetForAccountRequestFields | undefined;
   /** Optional Logpush filter predicate to restrict which events are ingested. If omitted, the existing filter is left unchanged. Set to an empty string (`""`) to clear the filter. Otherwise, replaces the dataset's filter entirely. See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/) for syntax and examples. */
   filter?: string | null | undefined;
   /** Whether to filter attack traffic from the Logpush job. If omitted, the existing setting is left unchanged. Supported datasets are `http_requests`, `firewall_events`, and `network_analytics_logs`. */
   filterAttackTraffic?: boolean | undefined;
 }
 /** Whether this dataset belongs to an account or a zone. */
-export type UpdateLogExplorerDatasetForAccountResponseObjectType = "account" | "zone";
+export type UpdateExplorerDatasetForAccountResponseObjectType = "account" | "zone";
 /** The field configuration for this dataset. */
-export type UpdateLogExplorerDatasetForAccountResponseFieldsList = Array<LexLogField>;
-export interface UpdateLogExplorerDatasetForAccountResponse {
+export type UpdateExplorerDatasetForAccountResponseFields = Array<LogField>;
+export interface UpdateExplorerDatasetForAccountResponse {
   /** RFC3339 timestamp recording when the API created this dataset. */
   createdAt: string;
   /** Dataset type name (e.g. `http_requests`). */
@@ -581,19 +584,19 @@ export interface UpdateLogExplorerDatasetForAccountResponse {
   /** Public ID of the account or zone that owns this dataset. */
   objectId: string;
   /** Whether this dataset belongs to an account or a zone. */
-  objectType: UpdateLogExplorerDatasetForAccountResponseObjectType;
+  objectType: UpdateExplorerDatasetForAccountResponseObjectType;
   /** RFC3339 timestamp recording when the API last updated this dataset. */
   updatedAt: string;
   /** The field configuration for this dataset. */
-  fields: UpdateLogExplorerDatasetForAccountResponseFieldsList;
+  fields: UpdateExplorerDatasetForAccountResponseFields;
   /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
   filter?: string | null | undefined;
   /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
   filterAttackTraffic?: boolean | null | undefined;
 }
 /** Controls which fields the API ingests after the update. Defaults to all available fields when absent. */
-export type UpdateLogExplorerDatasetForZoneRequestFieldsList = Array<LexLogField>;
-export interface UpdateLogExplorerDatasetForZoneRequest {
+export type UpdateExplorerDatasetForZoneRequestFields = Array<LogField>;
+export interface UpdateExplorerDatasetForZoneRequest {
   /** Cloudflare zone ID. */
   zoneId: string;
   /** Log Explorer dataset ID. */
@@ -603,17 +606,17 @@ export interface UpdateLogExplorerDatasetForZoneRequest {
   /** Whether to enable or disable log ingest for this dataset. */
   enabled: boolean;
   /** Controls which fields the API ingests after the update. Defaults to all available fields when absent. */
-  fields?: UpdateLogExplorerDatasetForZoneRequestFieldsList | undefined;
+  fields?: UpdateExplorerDatasetForZoneRequestFields | undefined;
   /** Optional Logpush filter predicate to restrict which events are ingested. If omitted, the existing filter is left unchanged. Set to an empty string (`""`) to clear the filter. Otherwise, replaces the dataset's filter entirely. See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/) for syntax and examples. */
   filter?: string | null | undefined;
   /** Whether to filter attack traffic from the Logpush job. If omitted, the existing setting is left unchanged. Supported datasets are `http_requests`, `firewall_events`, and `network_analytics_logs`. */
   filterAttackTraffic?: boolean | undefined;
 }
 /** Whether this dataset belongs to an account or a zone. */
-export type UpdateLogExplorerDatasetForZoneResponseObjectType = "account" | "zone";
+export type UpdateExplorerDatasetForZoneResponseObjectType = "account" | "zone";
 /** The field configuration for this dataset. */
-export type UpdateLogExplorerDatasetForZoneResponseFieldsList = Array<LexLogField>;
-export interface UpdateLogExplorerDatasetForZoneResponse {
+export type UpdateExplorerDatasetForZoneResponseFields = Array<LogField>;
+export interface UpdateExplorerDatasetForZoneResponse {
   /** RFC3339 timestamp recording when the API created this dataset. */
   createdAt: string;
   /** Dataset type name (e.g. `http_requests`). */
@@ -627,11 +630,11 @@ export interface UpdateLogExplorerDatasetForZoneResponse {
   /** Public ID of the account or zone that owns this dataset. */
   objectId: string;
   /** Whether this dataset belongs to an account or a zone. */
-  objectType: UpdateLogExplorerDatasetForZoneResponseObjectType;
+  objectType: UpdateExplorerDatasetForZoneResponseObjectType;
   /** RFC3339 timestamp recording when the API last updated this dataset. */
   updatedAt: string;
   /** The field configuration for this dataset. */
-  fields: UpdateLogExplorerDatasetForZoneResponseFieldsList;
+  fields: UpdateExplorerDatasetForZoneResponseFields;
   /** The Logpush filter predicate applied to this dataset. Omitted when no filter is set. */
   filter?: string | null | undefined;
   /** Whether the Logpush job filters attack traffic. Omitted for datasets that do not support this option. */
@@ -673,40 +676,40 @@ export const createControlRetention: API.OperationMethod<
   span: "CreateControlRetention",
 }));
 
-export type CreateLogExplorerDatasetForAccountError = CloudflareOpError;
+export type CreateExplorerDatasetForAccountError = CloudflareOpError;
 /** Create an account dataset Create a new Log Explorer dataset for the account. List available account datasets to see the dataset types and fields you can use. The `fields` property is optional. If not specified, all available fields will be enabled. For dataset field definitions, see: https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/ */
-export const createLogExplorerDatasetForAccount: API.OperationMethod<
-  CreateLogExplorerDatasetForAccountRequest,
-  CreateLogExplorerDatasetForAccountResponse,
-  CreateLogExplorerDatasetForAccountError,
+export const createExplorerDatasetForAccount: API.OperationMethod<
+  CreateExplorerDatasetForAccountRequest,
+  CreateExplorerDatasetForAccountResponse,
+  CreateExplorerDatasetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<CreateLogExplorerDatasetForAccountRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<CreateLogExplorerDatasetForAccountResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<CreateExplorerDatasetForAccountRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<CreateExplorerDatasetForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateLogExplorerDatasetForAccount",
+  span: "CreateExplorerDatasetForAccount",
 }));
 
-export type CreateLogExplorerDatasetForZoneError = CloudflareOpError;
+export type CreateExplorerDatasetForZoneError = CloudflareOpError;
 /** Create a zone dataset Create a new Log Explorer dataset for the zone. List available zone datasets to see the dataset types and fields you can use. The `fields` property is optional. If not specified, all available fields will be enabled. For dataset field definitions, see: https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/ */
-export const createLogExplorerDatasetForZone: API.OperationMethod<
-  CreateLogExplorerDatasetForZoneRequest,
-  CreateLogExplorerDatasetForZoneResponse,
-  CreateLogExplorerDatasetForZoneError,
+export const createExplorerDatasetForZone: API.OperationMethod<
+  CreateExplorerDatasetForZoneRequest,
+  CreateExplorerDatasetForZoneResponse,
+  CreateExplorerDatasetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<CreateLogExplorerDatasetForZoneRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<CreateLogExplorerDatasetForZoneResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<CreateExplorerDatasetForZoneRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<CreateExplorerDatasetForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateLogExplorerDatasetForZone",
+  span: "CreateExplorerDatasetForZone",
 }));
 
 export type DeleteControlCmbConfigError =
@@ -731,6 +734,42 @@ export const deleteControlCmbConfig: API.OperationMethod<
   span: "DeleteControlCmbConfig",
 }));
 
+export type DeleteExplorerDatasetForAccountError = CloudflareOpError;
+/** Delete an account dataset Deletes a Log Explorer dataset for the account. Dataset deletion must not be protected. */
+export const deleteExplorerDatasetForAccount: API.OperationMethod<
+  DeleteExplorerDatasetForAccountRequest,
+  DeleteExplorerDatasetForAccountResponse,
+  DeleteExplorerDatasetForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(124, __c31, 0) as any as S.Schema<DeleteExplorerDatasetForAccountRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<DeleteExplorerDatasetForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteExplorerDatasetForAccount",
+}));
+
+export type DeleteExplorerDatasetForZoneError = CloudflareOpError;
+/** Delete a zone dataset Deletes a Log Explorer dataset for the zone. Dataset deletion must not be protected. */
+export const deleteExplorerDatasetForZone: API.OperationMethod<
+  DeleteExplorerDatasetForZoneRequest,
+  DeleteExplorerDatasetForZoneResponse,
+  DeleteExplorerDatasetForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c32, 0) as any as S.Schema<DeleteExplorerDatasetForZoneRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<DeleteExplorerDatasetForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteExplorerDatasetForZone",
+}));
+
 export type GetControlCmbConfigError =
   | LogsControlNotAuthorized
   | CmbConfigNotFound
@@ -743,7 +782,7 @@ export const getControlCmbConfig: API.OperationMethod<
   GetControlCmbConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<GetControlCmbConfigRequest>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetControlCmbConfigRequest>,
   output: __S(96, __c24, 0) as any as S.Schema<GetControlCmbConfigResponse>,
   errors: [LogsControlNotAuthorized, CmbConfigNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -761,7 +800,7 @@ export const getControlRetention: API.OperationMethod<
   GetControlRetentionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<GetControlRetentionRequest>,
+  input: __S(4, __c1, 0) as any as S.Schema<GetControlRetentionRequest>,
   output: __S(104, __c26, 0) as any as S.Schema<GetControlRetentionResponse>,
   errors: [LogsControlNotAuthorized, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -771,58 +810,94 @@ export const getControlRetention: API.OperationMethod<
   span: "GetControlRetention",
 }));
 
-export type GetGetError = CloudflareOpError;
-/** Retrieve logs Returns logs stored in R2 that match the provided query parameters. */
-export const getGet: API.OperationMethod<
-  GetGetRequest,
-  GetGetResponse,
-  GetGetError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetGetRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<GetGetResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetGet",
-}));
-
-export type GetLogExplorerDatasetForAccountError = CloudflareOpError;
+export type GetExplorerDatasetForAccountError = CloudflareOpError;
 /** Get an account dataset Retrieve a single Log Explorer dataset by ID for the account. */
-export const getLogExplorerDatasetForAccount: API.OperationMethod<
-  GetLogExplorerDatasetForAccountRequest,
-  GetLogExplorerDatasetForAccountResponse,
-  GetLogExplorerDatasetForAccountError,
+export const getExplorerDatasetForAccount: API.OperationMethod<
+  GetExplorerDatasetForAccountRequest,
+  GetExplorerDatasetForAccountResponse,
+  GetExplorerDatasetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<GetLogExplorerDatasetForAccountRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<GetLogExplorerDatasetForAccountResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetExplorerDatasetForAccountRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<GetExplorerDatasetForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetLogExplorerDatasetForAccount",
+  span: "GetExplorerDatasetForAccount",
 }));
 
-export type GetLogExplorerDatasetForZoneError = CloudflareOpError;
+export type GetExplorerDatasetForZoneError = CloudflareOpError;
 /** Get a zone dataset Retrieve a single Log Explorer dataset by ID for the zone. */
-export const getLogExplorerDatasetForZone: API.OperationMethod<
-  GetLogExplorerDatasetForZoneRequest,
-  GetLogExplorerDatasetForZoneResponse,
-  GetLogExplorerDatasetForZoneError,
+export const getExplorerDatasetForZone: API.OperationMethod<
+  GetExplorerDatasetForZoneRequest,
+  GetExplorerDatasetForZoneResponse,
+  GetExplorerDatasetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetLogExplorerDatasetForZoneRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<GetLogExplorerDatasetForZoneResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<GetExplorerDatasetForZoneRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<GetExplorerDatasetForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetLogExplorerDatasetForZone",
+  span: "GetExplorerDatasetForZone",
+}));
+
+export type GetExplorerQueryForAccountError = CloudflareOpError;
+/** Run a log query Run a SQL query against account-level datasets. The SQL query is passed as the `query` query parameter. Because the query appears in the URL, it is subject to gateway and proxy URL-length limits and may be recorded in access logs. This endpoint is deprecated in favour of the POST variant which sends the query in the request body. */
+export const getExplorerQueryForAccount: API.OperationMethod<
+  GetExplorerQueryForAccountRequest,
+  GetExplorerQueryForAccountResponse,
+  GetExplorerQueryForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<GetExplorerQueryForAccountRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<GetExplorerQueryForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetExplorerQueryForAccount",
+}));
+
+export type GetExplorerQueryForZoneError = CloudflareOpError;
+/** Run a log query Run a SQL query against zone-level datasets. The SQL query is passed as the `query` query parameter. Because the query appears in the URL, it is subject to gateway and proxy URL-length limits and may be recorded in access logs. This endpoint is deprecated in favour of the POST variant which sends the query in the request body. */
+export const getExplorerQueryForZone: API.OperationMethod<
+  GetExplorerQueryForZoneRequest,
+  GetExplorerQueryForZoneResponse,
+  GetExplorerQueryForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<GetExplorerQueryForZoneRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<GetExplorerQueryForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetExplorerQueryForZone",
+}));
+
+export type GetListError = CloudflareOpError;
+/** List log files Lists R2 objects containing logs matching the provided query parameters. */
+export const getList: API.OperationMethod<
+  GetListRequest,
+  GetListResponse,
+  GetListError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<GetListRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<GetListResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetList",
 }));
 
 export type GetRayidError = CloudflareOpError;
@@ -833,8 +908,8 @@ export const getRayid: API.OperationMethod<
   GetRayidError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetRayidRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<GetRayidResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetRayidRequest>,
+  output: __S(45, __c11, 1) as any as S.Schema<GetRayidResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -851,8 +926,8 @@ export const getReceived: API.OperationMethod<
   GetReceivedError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(21, __c5, 1) as any as S.Schema<GetReceivedRequest>,
-  output: __S(17, __c4, 1) as any as S.Schema<GetReceivedResponse>,
+  input: __S(49, __c12, 1) as any as S.Schema<GetReceivedRequest>,
+  output: __S(45, __c11, 1) as any as S.Schema<GetReceivedResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -865,12 +940,12 @@ export type GetReceivedFieldError = CloudflareOpError;
 /** List fields Lists all fields available. The response is json object with key-value pairs, where keys are field names, and values are descriptions. */
 export const getReceivedField: API.OperationMethod<
   GetReceivedFieldRequest,
-  LogshareFieldsResponse,
+  GetReceivedFieldResponse,
   GetReceivedFieldError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetReceivedFieldRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<LogshareFieldsResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetReceivedFieldRequest>,
+  output: __S(53, __c13, 1) as any as S.Schema<GetReceivedFieldResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -879,236 +954,150 @@ export const getReceivedField: API.OperationMethod<
   span: "GetReceivedField",
 }));
 
-export type ListGetError = CloudflareOpError;
-/** List log files Lists R2 objects containing logs matching the provided query parameters. */
-export const listGet: API.OperationMethod<
-  ListGetRequest,
-  ListGetResponse,
-  ListGetError,
+export type GetRetrieveError = CloudflareOpError;
+/** Retrieve logs Returns logs stored in R2 that match the provided query parameters. */
+export const getRetrieve: API.OperationMethod<
+  GetRetrieveRequest,
+  GetRetrieveResponse,
+  GetRetrieveError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<ListGetRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<ListGetResponse>,
+  input: __S(56, __c14, 0) as any as S.Schema<GetRetrieveRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<GetRetrieveResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListGet",
+  span: "GetRetrieve",
 }));
 
-export type ListLogExplorerDatasetAvailablesForAccountError = CloudflareOpError;
+export type ListAvailableExplorerDatasetsForAccountError = CloudflareOpError;
 /** List available account datasets Returns all dataset types that this account can create. Each entry includes the dataset schema and timestamp field. The schema shows all possible fields for a dataset. However, not all fields may be available for your account. When creating or updating a dataset, only fields available to your account can be enabled. If you request a field that is not available, you will receive an error. */
-export const listLogExplorerDatasetAvailablesForAccount: API.PaginatedOperationMethod<
-  ListLogExplorerDatasetAvailablesForAccountRequest,
-  ListLogExplorerDatasetAvailablesForAccountResponse,
-  ListLogExplorerDatasetAvailablesForAccountError,
+export const listAvailableExplorerDatasetsForAccount: API.PaginatedOperationMethod<
+  ListAvailableExplorerDatasetsForAccountRequest,
+  ListAvailableExplorerDatasetsForAccountResponse,
+  ListAvailableExplorerDatasetsForAccountError,
   CloudflareOpContext,
-  LexAvailableDestination
+  AvailableDestination
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListLogExplorerDatasetAvailablesForAccountRequest>,
-    output: __S(
-      43,
-      __c10,
-      3,
-    ) as any as S.Schema<ListLogExplorerDatasetAvailablesForAccountResponse>,
+    input: __S(60, __c15, 0) as any as S.Schema<ListAvailableExplorerDatasetsForAccountRequest>,
+    output: __S(67, __c16, 3) as any as S.Schema<ListAvailableExplorerDatasetsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListLogExplorerDatasetAvailablesForAccount",
+    span: "ListAvailableExplorerDatasetsForAccount",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type ListLogExplorerDatasetAvailablesForZoneError = CloudflareOpError;
+export type ListAvailableExplorerDatasetsForZoneError = CloudflareOpError;
 /** List available zone datasets Returns all dataset types that this zone can create. Each entry includes the dataset schema and timestamp field. The schema shows all possible fields for a dataset. However, not all fields may be available for your account. When creating or updating a dataset, only fields available to your account can be enabled. If you request a field that is not available, you will receive an error. */
-export const listLogExplorerDatasetAvailablesForZone: API.PaginatedOperationMethod<
-  ListLogExplorerDatasetAvailablesForZoneRequest,
-  ListLogExplorerDatasetAvailablesForZoneResponse,
-  ListLogExplorerDatasetAvailablesForZoneError,
+export const listAvailableExplorerDatasetsForZone: API.PaginatedOperationMethod<
+  ListAvailableExplorerDatasetsForZoneRequest,
+  ListAvailableExplorerDatasetsForZoneResponse,
+  ListAvailableExplorerDatasetsForZoneError,
   CloudflareOpContext,
-  LexAvailableDestination
+  AvailableDestination
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c12, 0) as any as S.Schema<ListLogExplorerDatasetAvailablesForZoneRequest>,
-    output: __S(43, __c10, 3) as any as S.Schema<ListLogExplorerDatasetAvailablesForZoneResponse>,
+    input: __S(68, __c17, 0) as any as S.Schema<ListAvailableExplorerDatasetsForZoneRequest>,
+    output: __S(67, __c16, 3) as any as S.Schema<ListAvailableExplorerDatasetsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListLogExplorerDatasetAvailablesForZone",
+    span: "ListAvailableExplorerDatasetsForZone",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type ListLogExplorerDatasetsForAccountError = CloudflareOpError;
+export type ListExplorerDatasetsForAccountError = CloudflareOpError;
 /** List account datasets Returns all Log Explorer datasets configured for the account. Pass `include_zones=true` to also include zone-level datasets that belong to this account. List responses omit the `fields` property; use the single-dataset endpoint to retrieve field configuration. */
-export const listLogExplorerDatasetsForAccount: API.PaginatedOperationMethod<
-  ListLogExplorerDatasetsForAccountRequest,
-  ListLogExplorerDatasetsForAccountResponse,
-  ListLogExplorerDatasetsForAccountError,
+export const listExplorerDatasetsForAccount: API.PaginatedOperationMethod<
+  ListExplorerDatasetsForAccountRequest,
+  ListExplorerDatasetsForAccountResponse,
+  ListExplorerDatasetsForAccountError,
   CloudflareOpContext,
-  LexDatasetSummary
+  DatasetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<ListLogExplorerDatasetsForAccountRequest>,
-    output: __S(58, __c14, 2) as any as S.Schema<ListLogExplorerDatasetsForAccountResponse>,
+    input: __S(72, __c18, 0) as any as S.Schema<ListExplorerDatasetsForAccountRequest>,
+    output: __S(78, __c19, 2) as any as S.Schema<ListExplorerDatasetsForAccountResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListLogExplorerDatasetsForAccount",
+    span: "ListExplorerDatasetsForAccount",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type ListLogExplorerDatasetsForZoneError = CloudflareOpError;
+export type ListExplorerDatasetsForZoneError = CloudflareOpError;
 /** List zone datasets Returns all Log Explorer datasets configured for the zone. List responses omit the `fields` property; use the single-dataset endpoint to retrieve field configuration. */
-export const listLogExplorerDatasetsForZone: API.PaginatedOperationMethod<
-  ListLogExplorerDatasetsForZoneRequest,
-  ListLogExplorerDatasetsForZoneResponse,
-  ListLogExplorerDatasetsForZoneError,
+export const listExplorerDatasetsForZone: API.PaginatedOperationMethod<
+  ListExplorerDatasetsForZoneRequest,
+  ListExplorerDatasetsForZoneResponse,
+  ListExplorerDatasetsForZoneError,
   CloudflareOpContext,
-  LexDatasetSummary
+  DatasetSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(60, __c15, 0) as any as S.Schema<ListLogExplorerDatasetsForZoneRequest>,
-    output: __S(58, __c14, 2) as any as S.Schema<ListLogExplorerDatasetsForZoneResponse>,
+    input: __S(80, __c20, 0) as any as S.Schema<ListExplorerDatasetsForZoneRequest>,
+    output: __S(78, __c19, 2) as any as S.Schema<ListExplorerDatasetsForZoneResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListLogExplorerDatasetsForZone",
+    span: "ListExplorerDatasetsForZone",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type LogExplorerDatasetsDeleteForAccountError = CloudflareOpError;
-/** Delete an account dataset Deletes a Log Explorer dataset for the account. Dataset deletion must not be protected. */
-export const logExplorerDatasetsDeleteForAccount: API.OperationMethod<
-  LogExplorerDatasetsDeleteForAccountRequest,
-  LogExplorerDatasetsDeleteForAccountResponse,
-  LogExplorerDatasetsDeleteForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<LogExplorerDatasetsDeleteForAccountRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<LogExplorerDatasetsDeleteForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "LogExplorerDatasetsDeleteForAccount",
-}));
-
-export type LogExplorerDatasetsDeleteForZoneError = CloudflareOpError;
-/** Delete a zone dataset Deletes a Log Explorer dataset for the zone. Dataset deletion must not be protected. */
-export const logExplorerDatasetsDeleteForZone: API.OperationMethod<
-  LogExplorerDatasetsDeleteForZoneRequest,
-  LogExplorerDatasetsDeleteForZoneResponse,
-  LogExplorerDatasetsDeleteForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<LogExplorerDatasetsDeleteForZoneRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<LogExplorerDatasetsDeleteForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "LogExplorerDatasetsDeleteForZone",
-}));
-
-export type SqlLogExplorerQueryForAccountError = CloudflareOpError;
-/** Run a log query Run a SQL query against account-level datasets. Timestamp fields are RFC3339 strings. Filter with: WHERE {timestamp_field} >= now() - INTERVAL '30' DAY WHERE {timestamp_field} >= '2026-04-01T00:00:00Z' WHERE {timestamp_field} BETWEEN '2026-04-01T00:00:00Z' AND '2026-04-30T23:59:59Z' List configured account datasets to see enabled account-level datasets. Zone-level datasets will not appear here. List available account datasets to inspect their schemas and timestamp fields. For more information about the datasets, and the meaning of each field, check out https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/ */
-export const sqlLogExplorerQueryForAccount: API.PaginatedOperationMethod<
-  SqlLogExplorerQueryForAccountRequest,
-  SqlLogExplorerQueryForAccountResponse,
-  SqlLogExplorerQueryForAccountError,
-  CloudflareOpContext,
-  LexQueryRow
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(72, __c18, 0) as any as S.Schema<SqlLogExplorerQueryForAccountRequest>,
-    output: __S(77, __c19, 1) as any as S.Schema<SqlLogExplorerQueryForAccountResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "SqlLogExplorerQueryForAccount",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type SqlLogExplorerQueryForZoneError = CloudflareOpError;
-/** Run a log query Run a SQL query against zone-level datasets. Timestamp fields are RFC3339 strings. Filter with: WHERE {timestamp_field} >= now() - INTERVAL '30' DAY WHERE {timestamp_field} >= '2026-04-01T00:00:00Z' WHERE {timestamp_field} BETWEEN '2026-04-01T00:00:00Z' AND '2026-04-30T23:59:59Z' List configured zone datasets to see enabled zone-level datasets. List available zone datasets to inspect their schemas and timestamp fields. For more information about the datasets, and the meaning of each field, check out https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/ */
-export const sqlLogExplorerQueryForZone: API.PaginatedOperationMethod<
-  SqlLogExplorerQueryForZoneRequest,
-  SqlLogExplorerQueryForZoneResponse,
-  SqlLogExplorerQueryForZoneError,
-  CloudflareOpContext,
-  LexQueryRow
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(80, __c20, 0) as any as S.Schema<SqlLogExplorerQueryForZoneRequest>,
-    output: __S(77, __c19, 1) as any as S.Schema<SqlLogExplorerQueryForZoneResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "SqlLogExplorerQueryForZone",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type UpdateLogExplorerDatasetForAccountError = CloudflareOpError;
+export type UpdateExplorerDatasetForAccountError = CloudflareOpError;
 /** Update an account dataset Updates the enabled state and/or field configuration of an account dataset. */
-export const updateLogExplorerDatasetForAccount: API.OperationMethod<
-  UpdateLogExplorerDatasetForAccountRequest,
-  UpdateLogExplorerDatasetForAccountResponse,
-  UpdateLogExplorerDatasetForAccountError,
+export const updateExplorerDatasetForAccount: API.OperationMethod<
+  UpdateExplorerDatasetForAccountRequest,
+  UpdateExplorerDatasetForAccountResponse,
+  UpdateExplorerDatasetForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<UpdateLogExplorerDatasetForAccountRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<UpdateLogExplorerDatasetForAccountResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<UpdateExplorerDatasetForAccountRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<UpdateExplorerDatasetForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateLogExplorerDatasetForAccount",
+  span: "UpdateExplorerDatasetForAccount",
 }));
 
-export type UpdateLogExplorerDatasetForZoneError = CloudflareOpError;
+export type UpdateExplorerDatasetForZoneError = CloudflareOpError;
 /** Update a zone dataset Updates the enabled state and/or field configuration of a zone dataset. */
-export const updateLogExplorerDatasetForZone: API.OperationMethod<
-  UpdateLogExplorerDatasetForZoneRequest,
-  UpdateLogExplorerDatasetForZoneResponse,
-  UpdateLogExplorerDatasetForZoneError,
+export const updateExplorerDatasetForZone: API.OperationMethod<
+  UpdateExplorerDatasetForZoneRequest,
+  UpdateExplorerDatasetForZoneResponse,
+  UpdateExplorerDatasetForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<UpdateLogExplorerDatasetForZoneRequest>,
-  output: __S(114, __c28, 2) as any as S.Schema<UpdateLogExplorerDatasetForZoneResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<UpdateExplorerDatasetForZoneRequest>,
+  output: __S(114, __c28, 2) as any as S.Schema<UpdateExplorerDatasetForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateLogExplorerDatasetForZone",
+  span: "UpdateExplorerDatasetForZone",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1118,23 +1107,37 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          start: S.String.pipe(T.Query()),
-          end: S.String.pipe(T.Query()),
-          bucket: S.String.pipe(T.Query()),
-          prefix: S.optional(S.String.pipe(T.Query())),
-          r2AccessKeyId: S.String.pipe(T.Header("R2-Access-Key-Id")),
-          r2SecretAccessKey: S.String.pipe(T.Header("R2-Secret-Access-Key"), T.SensitiveValue({})),
         })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/logs/retrieve", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/logs/control/cmb/config",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetGetRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "GetGetResponse",
-      });
+      ).annotate({ identifier: "GetControlCmbConfigRequest" });
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/logs/control/retention/flag",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetControlRetentionRequest" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1150,10 +1153,10 @@ function __c1(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetLogExplorerDatasetForAccountRequest" });
+      ).annotate({ identifier: "GetExplorerDatasetForAccountRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1169,73 +1172,60 @@ function __c2(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetLogExplorerDatasetForZoneRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          rayId: S.String.pipe(T.Label("ray_id")),
-          fields: S.optional(S.String.pipe(T.Query())),
-          timestamps: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/rayids/{ray_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRayidRequest" });
+      ).annotate({ identifier: "GetExplorerDatasetForZoneRequest" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.Unknown]);
-    case 1:
       return S.suspend(() =>
-        __S(16, __c4, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRayidResponse" });
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          query: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/logs/explorer/query/sql",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetExplorerQueryForAccountRequest" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Union([S.String, S.Number]);
+      return S.Array(__S(24, __c6, 0));
     case 1:
       return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          start: S.optional(__S(20, __c5, 0).pipe(T.Query())),
-          end: __S(20, __c5, 0).pipe(T.Query()),
-          fields: S.optional(S.String.pipe(T.Query())),
-          sample: S.optional(S.Number.pipe(T.Query())),
-          count: S.optional(S.Number.pipe(T.Query())),
-          timestamps: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/received", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetReceivedRequest" });
+        S.NullOr(__S(20, __c5, 0)).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetExplorerQueryForAccountResponse" });
   }
 }
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/received/fields", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetReceivedFieldRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LogshareFieldsResponse" });
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          query: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/explorer/query/sql", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetExplorerQueryForZoneRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1251,22 +1241,107 @@ function __c7(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/logs/list", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListGetRequest" });
+      ).annotate({ identifier: "GetListRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keys: S.optional(S.NullOr(__S(32, __c8, 0))),
+          keys: S.optional(S.NullOr(__S(36, __c9, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListGetResponse" });
+      ).annotate({ identifier: "GetListResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          rayId: S.String.pipe(T.Label("ray_id")),
+          fields: S.optional(S.String.pipe(T.Query())),
+          timestamps: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/rayids/{ray_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRayidRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Unknown]);
+    case 1:
+      return S.suspend(() =>
+        __S(44, __c11, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRayidResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([S.String, S.Number]);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          start: S.optional(__S(48, __c12, 0).pipe(T.Query())),
+          end: __S(48, __c12, 0).pipe(T.Query()),
+          fields: S.optional(S.String.pipe(T.Query())),
+          sample: S.optional(S.Number.pipe(T.Query())),
+          count: S.optional(S.Number.pipe(T.Query())),
+          timestamps: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/received", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetReceivedRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/received/fields", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetReceivedFieldRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetReceivedFieldResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          start: S.String.pipe(T.Query()),
+          end: S.String.pipe(T.Query()),
+          bucket: S.String.pipe(T.Query()),
+          prefix: S.optional(S.String.pipe(T.Query())),
+          r2AccessKeyId: S.String.pipe(T.Header("R2-Access-Key-Id")),
+          r2SecretAccessKey: S.String.pipe(T.Header("R2-Secret-Access-Key"), T.SensitiveValue({})),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/logs/retrieve", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRetrieveRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "GetRetrieveResponse",
+      });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1281,46 +1356,40 @@ function __c9(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogExplorerDatasetAvailablesForAccountRequest" });
+      ).annotate({ identifier: "ListAvailableExplorerDatasetsForAccountRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(S.NullOr(__S(44, __c11, 0))),
-          required: S.optional(S.NullOr(__S(32, __c8, 0))),
+          properties: S.optional(S.NullOr(__S(24, __c6, 0))),
+          required: S.optional(S.NullOr(__S(36, __c9, 0))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "LexAvailableDestinationSchema" });
+      ).annotate({ identifier: "AvailableDestinationSchema" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           dataset: S.String,
           objectType: S.String.pipe(T.Body("object_type")),
-          schema: __S(40, __c10, 0),
+          schema: __S(64, __c16, 0),
           timestampField: S.String.pipe(T.Body("timestamp_field")),
         }),
-      ).annotate({ identifier: "LexAvailableDestination" });
+      ).annotate({ identifier: "AvailableDestination" });
     case 2:
-      return S.Array(__S(41, __c10, 1));
+      return S.Array(__S(65, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(42, __c10, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(66, __c16, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogExplorerDatasetAvailablesForAccountResponse" });
+      ).annotate({ identifier: "ListAvailableExplorerDatasetsForAccountResponse" });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-  }
-}
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1335,10 +1404,10 @@ function __c12(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogExplorerDatasetAvailablesForZoneRequest" });
+      ).annotate({ identifier: "ListAvailableExplorerDatasetsForZoneRequest" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1354,10 +1423,10 @@ function __c13(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogExplorerDatasetsForAccountRequest" });
+      ).annotate({ identifier: "ListExplorerDatasetsForAccountRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1371,99 +1440,16 @@ function __c14(j: number): any {
           objectType: S.String.pipe(T.Body("object_type")),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
-      ).annotate({ identifier: "LexDatasetSummary" });
+      ).annotate({ identifier: "DatasetSummary" });
     case 1:
-      return S.Array(__S(56, __c14, 0));
+      return S.Array(__S(76, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(57, __c14, 1)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(77, __c19, 1)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogExplorerDatasetsForAccountResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/explorer/datasets", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogExplorerDatasetsForZoneRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          datasetId: S.String.pipe(T.Label("dataset_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/logs/explorer/datasets/{dataset_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LogExplorerDatasetsDeleteForAccountRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          datasetId: S.String.pipe(T.Label("dataset_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/logs/explorer/datasets/{dataset_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "LogExplorerDatasetsDeleteForZoneRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/logs/explorer/query/sql",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SqlLogExplorerQueryForAccountRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(44, __c11, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: S.NullOr(__S(76, __c19, 0)).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SqlLogExplorerQueryForAccountResponse" });
+      ).annotate({ identifier: "ListExplorerDatasetsForAccountResponse" });
   }
 }
 function __c20(j: number): any {
@@ -1474,10 +1460,10 @@ function __c20(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
         })
           .pipe(
-            T.Http({ method: "POST", uri: "/zones/{zone_id}/logs/explorer/query/sql", code: 200 }),
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/logs/explorer/datasets", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SqlLogExplorerQueryForZoneRequest" });
+      ).annotate({ identifier: "ListExplorerDatasetsForZoneRequest" });
   }
 }
 function __c21(j: number): any {
@@ -1501,7 +1487,7 @@ function __c21(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateLogExplorerDatasetForAccountRequest" });
+      ).annotate({ identifier: "UpdateExplorerDatasetForAccountRequest" });
   }
 }
 function __c22(j: number): any {
@@ -1525,7 +1511,7 @@ function __c22(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateLogExplorerDatasetForZoneRequest" });
+      ).annotate({ identifier: "UpdateExplorerDatasetForZoneRequest" });
   }
 }
 function __c23(j: number): any {
@@ -1609,7 +1595,7 @@ function __c27(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLogExplorerDatasetForAccountRequest" });
+      ).annotate({ identifier: "CreateExplorerDatasetForAccountRequest" });
   }
 }
 function __c28(j: number): any {
@@ -1620,7 +1606,7 @@ function __c28(j: number): any {
           enabled: S.Boolean,
           name: S.String,
         }),
-      ).annotate({ identifier: "LexLogField" });
+      ).annotate({ identifier: "LogField" });
     case 1:
       return S.Array(__S(112, __c28, 0));
     case 2:
@@ -1640,7 +1626,7 @@ function __c28(j: number): any {
             S.NullOr(S.Boolean).pipe(T.Body("filter_attack_traffic")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLogExplorerDatasetForAccountResponse" });
+      ).annotate({ identifier: "CreateExplorerDatasetForAccountResponse" });
   }
 }
 function __c29(j: number): any {
@@ -1658,7 +1644,7 @@ function __c29(j: number): any {
             T.Http({ method: "POST", uri: "/zones/{zone_id}/logs/explorer/datasets", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLogExplorerDatasetForZoneRequest" });
+      ).annotate({ identifier: "CreateExplorerDatasetForZoneRequest" });
   }
 }
 function __c30(j: number): any {
@@ -1689,16 +1675,17 @@ function __c31(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          datasetId: S.String.pipe(T.Label("dataset_id")),
         })
           .pipe(
             T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/logs/control/cmb/config",
+              method: "DELETE",
+              uri: "/accounts/{account_id}/logs/explorer/datasets/{dataset_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetControlCmbConfigRequest" });
+      ).annotate({ identifier: "DeleteExplorerDatasetForAccountRequest" });
   }
 }
 function __c32(j: number): any {
@@ -1707,16 +1694,17 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          datasetId: S.String.pipe(T.Label("dataset_id")),
         })
           .pipe(
             T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/logs/control/retention/flag",
+              method: "DELETE",
+              uri: "/zones/{zone_id}/logs/explorer/datasets/{dataset_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetControlRetentionRequest" });
+      ).annotate({ identifier: "DeleteExplorerDatasetForZoneRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

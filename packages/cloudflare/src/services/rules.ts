@@ -106,67 +106,87 @@ export type ListsKind = "ip" | "redirect" | "hostname" | "asn";
 export interface CreateListRequest {
   /** The Account ID for this resource. */
   accountId: string;
+  /** An informative summary of the list. */
   description?: string | undefined;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
   kind: ListsKind | (string & {});
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
 }
 export interface CreateListResponse {
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** An informative summary of the list. */
   description?: string | null | undefined;
+  /** The unique ID of the list. */
   id: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
   kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** Deprecated. Always returns 0. This field does not count Rulesets references. */
   numReferencingFilters: number;
 }
-export interface ListsListItemIpComment {
+export interface ListItemIpComment {
+  /** An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR. */
   ip: string;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
-export type ListsItemRedirectStatusCode = 301 | 302 | 307 | 308;
+export type ItemRedirectStatusCode = 301 | 302 | 307 | 308;
 /** The definition of the redirect. */
-export interface ListsItemRedirect {
+export interface ItemRedirect {
   includeSubdomains?: boolean | null | undefined;
   preservePathSuffix?: boolean | null | undefined;
   preserveQueryString?: boolean | null | undefined;
   sourceUrl: string;
-  statusCode?: ListsItemRedirectStatusCode | (number & {}) | null | undefined;
+  statusCode?: ItemRedirectStatusCode | (number & {}) | null | undefined;
   subpathMatching?: boolean | null | undefined;
   targetUrl: string;
 }
-export interface ListsListItemRedirectComment {
-  redirect: ListsItemRedirect;
+export interface ListItemRedirectComment {
+  /** The definition of the redirect. */
+  redirect: ItemRedirect;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
 /** Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-). */
-export interface ListsItemHostname {
+export interface ItemHostname {
   /** Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains. */
   excludeExactHostname?: boolean | null | undefined;
   urlHostname: string;
 }
-export interface ListsListItemHostnameComment {
-  hostname: ListsItemHostname;
+export interface ListItemHostnameComment {
+  /** Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-). */
+  hostname: ItemHostname;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
-export interface ListsListItemAsnComment {
+export interface ListItemAsnComment {
+  /** Defines a non-negative 32 bit integer. */
   asn: number;
+  /** Defines an informative summary of the list item. */
   comment?: string | undefined;
 }
-export type ListsItemsUpdateRequestCollectionItem =
-  | ListsListItemIpComment
-  | ListsListItemRedirectComment
-  | ListsListItemHostnameComment
-  | ListsListItemAsnComment;
-export type ListsItemsUpdateRequestCollection = Array<ListsItemsUpdateRequestCollectionItem>;
+export type ItemsUpdateRequestCollectionItem =
+  | ListItemIpComment
+  | ListItemRedirectComment
+  | ListItemHostnameComment
+  | ListItemAsnComment;
+export type ItemsUpdateRequestCollection = Array<ItemsUpdateRequestCollectionItem>;
 export interface CreateListItemRequest {
   /** The Account ID for this resource. */
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
-  body: ListsItemsUpdateRequestCollection;
+  body: ItemsUpdateRequestCollection;
 }
 export interface CreateListItemResponse {
+  /** The unique operation ID of the asynchronous action. */
   operationId: string;
 }
 export interface DeleteListRequest {
@@ -176,23 +196,25 @@ export interface DeleteListRequest {
   listId: string;
 }
 export interface DeleteListResponse {
+  /** The unique ID of the list. */
   id: string;
 }
-export interface DeleteListItemRequestItemsItem {
+export interface DeleteListItemRequestItem {
   /** Defines the unique ID of the item in the List. */
   id: string;
 }
 /** The list items to delete, identified by their unique IDs. */
-export type DeleteListItemRequestItemsList = Array<DeleteListItemRequestItemsItem>;
+export type DeleteListItemRequestItems = Array<DeleteListItemRequestItem>;
 export interface DeleteListItemRequest {
   /** The Account ID for this resource. */
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
   /** The list items to delete, identified by their unique IDs. */
-  items?: DeleteListItemRequestItemsList | undefined;
+  items?: DeleteListItemRequestItems | undefined;
 }
 export interface DeleteListItemResponse {
+  /** The unique operation ID of the asynchronous action. */
   operationId: string;
 }
 export interface GetListRequest {
@@ -202,13 +224,21 @@ export interface GetListRequest {
   listId: string;
 }
 export interface GetListResponse {
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** An informative summary of the list. */
   description?: string | null | undefined;
+  /** The unique ID of the list. */
   id: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
   kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** Deprecated. Always returns 0. This field does not count Rulesets references. */
   numReferencingFilters: number;
 }
 export interface GetListBulkOperationRequest {
@@ -218,34 +248,39 @@ export interface GetListBulkOperationRequest {
   operationId: string;
 }
 /** The current status of the asynchronous operation. */
-export type ListsBulkOperationPendingOrRunningStatus = "pending" | "running";
-export interface ListsBulkOperationPendingOrRunning {
+export type BulkOperationPendingOrRunningStatus = "pending" | "running";
+export interface BulkOperationPendingOrRunning {
+  /** The unique operation ID of the asynchronous action. */
   id: string;
   /** The current status of the asynchronous operation. */
-  status: ListsBulkOperationPendingOrRunningStatus;
+  status: BulkOperationPendingOrRunningStatus;
 }
 /** The current status of the asynchronous operation. */
-export type ListsBulkOperationCompletedStatus = "completed";
-export interface ListsBulkOperationCompleted {
+export type BulkOperationCompletedStatus = "completed";
+export interface BulkOperationCompleted {
+  /** The RFC 3339 timestamp of when the operation was completed. */
   completed: string;
+  /** The unique operation ID of the asynchronous action. */
   id: string;
   /** The current status of the asynchronous operation. */
-  status: ListsBulkOperationCompletedStatus;
+  status: BulkOperationCompletedStatus;
 }
 /** The current status of the asynchronous operation. */
-export type ListsBulkOperationFailedStatus = "failed";
-export interface ListsBulkOperationFailed {
+export type BulkOperationFailedStatus = "failed";
+export interface BulkOperationFailed {
+  /** The RFC 3339 timestamp of when the operation was completed. */
   completed: string;
   /** A message describing the error when the status is `failed`. */
   error: string;
+  /** The unique operation ID of the asynchronous action. */
   id: string;
   /** The current status of the asynchronous operation. */
-  status: ListsBulkOperationFailedStatus;
+  status: BulkOperationFailedStatus;
 }
 export type ListsOperation =
-  | ListsBulkOperationPendingOrRunning
-  | ListsBulkOperationCompleted
-  | ListsBulkOperationFailed;
+  | BulkOperationPendingOrRunning
+  | BulkOperationCompleted
+  | BulkOperationFailed;
 export type GetListBulkOperationResponse = ListsOperation;
 export interface GetListItemRequest {
   /** The Account ID for this resource. */
@@ -255,39 +290,59 @@ export interface GetListItemRequest {
   /** Defines the unique ID of the item in the List. */
   itemId: string;
 }
-export interface ListsListItemIpFull {
+export interface ListItemIpFull {
+  /** An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR. */
   ip: string;
+  /** Defines an informative summary of the list item. */
   comment?: string | null | undefined;
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** Defines the unique ID of the item in the List. */
   id: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
 }
-export interface ListsListItemHostnameFull {
-  hostname: ListsItemHostname;
+export interface ListItemHostnameFull {
+  /** Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-). */
+  hostname: ItemHostname;
+  /** Defines an informative summary of the list item. */
   comment?: string | null | undefined;
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** Defines the unique ID of the item in the List. */
   id: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
 }
-export interface ListsListItemRedirectFull {
-  redirect: ListsItemRedirect;
+export interface ListItemRedirectFull {
+  /** The definition of the redirect. */
+  redirect: ItemRedirect;
+  /** Defines an informative summary of the list item. */
   comment?: string | null | undefined;
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** Defines the unique ID of the item in the List. */
   id: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
 }
-export interface ListsListItemAsnFull {
+export interface ListItemAsnFull {
+  /** Defines a non-negative 32 bit integer. */
   asn: number;
+  /** Defines an informative summary of the list item. */
   comment?: string | null | undefined;
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** Defines the unique ID of the item in the List. */
   id: string;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
 }
 export type ListsItem =
-  | ListsListItemIpFull
-  | ListsListItemHostnameFull
-  | ListsListItemRedirectFull
-  | ListsListItemAsnFull;
+  | ListItemIpFull
+  | ListItemHostnameFull
+  | ListItemRedirectFull
+  | ListItemAsnFull;
 export type GetListItemResponse = ListsItem;
 export interface ListListItemsRequest {
   /** The Account ID for this resource. */
@@ -311,19 +366,27 @@ export interface ListListsRequest {
   /** The Account ID for this resource. */
   accountId: string;
 }
-export interface ListsList {
+export interface List {
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** An informative summary of the list. */
   description?: string | null | undefined;
+  /** The unique ID of the list. */
   id: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
   kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** Deprecated. Always returns 0. This field does not count Rulesets references. */
   numReferencingFilters: number;
 }
-export type ListListsResponseBodyList = Array<ListsList>;
+export type ListsResponseResult = Array<List>;
 export interface ListListsResponse {
-  result: ListListsResponseBodyList;
+  result: ListsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -332,16 +395,25 @@ export interface UpdateListRequest {
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
+  /** An informative summary of the list. */
   description?: string | undefined;
 }
 export interface UpdateListResponse {
+  /** The RFC 3339 timestamp of when the list was created. */
   createdOn: string;
+  /** An informative summary of the list. */
   description?: string | null | undefined;
+  /** The unique ID of the list. */
   id: string;
+  /** The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects). */
   kind: ListsKind;
+  /** The RFC 3339 timestamp of when the list was last modified. */
   modifiedOn: string;
+  /** An informative name for the list. Use this name in filter and rule expressions. */
   name: string;
+  /** The number of items in the list. */
   numItems: number;
+  /** Deprecated. Always returns 0. This field does not count Rulesets references. */
   numReferencingFilters: number;
 }
 export interface UpdateListItemRequest {
@@ -349,9 +421,10 @@ export interface UpdateListItemRequest {
   accountId: string;
   /** The unique ID of the list. */
   listId: string;
-  body: ListsItemsUpdateRequestCollection;
+  body: ItemsUpdateRequestCollection;
 }
 export interface UpdateListItemResponse {
+  /** The unique operation ID of the asynchronous action. */
   operationId: string;
 }
 export type CreateListError = ListAlreadyExists | Forbidden | CloudflareOpError;
@@ -515,7 +588,7 @@ export const listLists: API.PaginatedOperationMethod<
   ListListsResponse,
   ListListsError,
   CloudflareOpContext,
-  ListsList
+  List
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(8, __c1, 0) as any as S.Schema<ListListsRequest>,
@@ -621,7 +694,7 @@ function __c1(j: number): any {
           numItems: S.Number.pipe(T.Body("num_items")),
           numReferencingFilters: S.Number.pipe(T.Body("num_referencing_filters")),
         }),
-      ).annotate({ identifier: "ListsList" });
+      ).annotate({ identifier: "List" });
     case 2:
       return S.Array(__S(9, __c1, 1));
     case 3:
@@ -733,28 +806,28 @@ function __c7(j: number): any {
           ip: S.String,
           comment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListsListItemIpComment" });
+      ).annotate({ identifier: "ListItemIpComment" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           redirect: __S(72, __c9, 0),
           comment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListsListItemRedirectComment" });
+      ).annotate({ identifier: "ListItemRedirectComment" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           hostname: __S(73, __c9, 1),
           comment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListsListItemHostnameComment" });
+      ).annotate({ identifier: "ListItemHostnameComment" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           asn: S.Number,
           comment: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ListsListItemAsnComment" });
+      ).annotate({ identifier: "ListItemAsnComment" });
     case 4:
       return S.Union([__S(56, __c7, 0), __S(57, __c7, 1), __S(58, __c7, 2), __S(59, __c7, 3)]);
     case 5:
@@ -786,7 +859,7 @@ function __c9(j: number): any {
           subpathMatching: S.optional(S.NullOr(S.Boolean).pipe(T.Body("subpath_matching"))),
           targetUrl: S.String.pipe(T.Body("target_url")),
         }),
-      ).annotate({ identifier: "ListsItemRedirect" });
+      ).annotate({ identifier: "ItemRedirect" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -795,7 +868,7 @@ function __c9(j: number): any {
           ),
           urlHostname: S.String.pipe(T.Body("url_hostname")),
         }),
-      ).annotate({ identifier: "ListsItemHostname" });
+      ).annotate({ identifier: "ItemHostname" });
   }
 }
 function __c10(j: number): any {
@@ -830,7 +903,7 @@ function __c11(j: number): any {
         S.Struct({
           id: S.String,
         }),
-      ).annotate({ identifier: "DeleteListItemRequestItemsItem" });
+      ).annotate({ identifier: "DeleteListItemRequestItem" });
     case 1:
       return S.Array(__S(88, __c11, 0));
     case 2:
@@ -893,7 +966,7 @@ function __c13(j: number): any {
           id: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "ListsBulkOperationPendingOrRunning" });
+      ).annotate({ identifier: "BulkOperationPendingOrRunning" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -901,7 +974,7 @@ function __c13(j: number): any {
           id: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "ListsBulkOperationCompleted" });
+      ).annotate({ identifier: "BulkOperationCompleted" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -910,7 +983,7 @@ function __c13(j: number): any {
           id: S.String,
           status: S.String,
         }),
-      ).annotate({ identifier: "ListsBulkOperationFailed" });
+      ).annotate({ identifier: "BulkOperationFailed" });
     case 4:
       return S.Union([__S(105, __c13, 1), __S(106, __c13, 2), __S(107, __c13, 3)]);
     case 5:
@@ -954,7 +1027,7 @@ function __c15(j: number): any {
           id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
         }),
-      ).annotate({ identifier: "ListsListItemIpFull" });
+      ).annotate({ identifier: "ListItemIpFull" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -964,7 +1037,7 @@ function __c15(j: number): any {
           id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
         }),
-      ).annotate({ identifier: "ListsListItemHostnameFull" });
+      ).annotate({ identifier: "ListItemHostnameFull" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -974,7 +1047,7 @@ function __c15(j: number): any {
           id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
         }),
-      ).annotate({ identifier: "ListsListItemRedirectFull" });
+      ).annotate({ identifier: "ListItemRedirectFull" });
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -984,7 +1057,7 @@ function __c15(j: number): any {
           id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
         }),
-      ).annotate({ identifier: "ListsListItemAsnFull" });
+      ).annotate({ identifier: "ListItemAsnFull" });
     case 4:
       return S.Union([
         __S(120, __c15, 0),

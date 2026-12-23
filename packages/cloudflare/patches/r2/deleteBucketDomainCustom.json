@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsDomainsCustomDelete with distilled cloudflare/r2 deleteBucketDomainCustom",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#DeleteBucketDomainCustom/input/target",
-      "value": "com.cloudflare.r2#DeleteBucketDomainCustomRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#DeleteBucketDomainCustom/output/target",
-      "value": "com.cloudflare.r2#DeleteBucketDomainCustomResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#DeleteBucketDomainCustom/errors",
       "value": [

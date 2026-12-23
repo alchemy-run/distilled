@@ -98,7 +98,7 @@ export interface ApiKeyResponse {
   createdAt: string;
   id: string;
   /** The full secret on creation or rotation only. Metadata reads return a masked preview. Store a newly created secret securely; it cannot be retrieved later. */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
   name?: string | undefined;
   /** The pinned project, or null for a global key, which binds to no project. */
   projectId: string | null;

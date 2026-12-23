@@ -214,14 +214,14 @@ export interface ExchangeTokenRequest {
   /** RFC 8693 scope request. Explicit down-scoping is not supported; omit this parameter. */
   scope?: string | null | undefined;
   /** The sign-in token. It must match the bearer token on the request. */
-  subject_token: string | Redacted.Redacted<string>;
+  subject_token: Redacted.Redacted<string>;
   /** Subject token type. */
   subject_token_type: string;
 }
 /** A platform access token. */
 export interface TokenExchange {
   /** Project- or organization-scoped access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Token lifetime in seconds (default 300). */
   expires_in: number;
   /** Always `urn:ietf:params:oauth:token-type:access_token`. */
@@ -250,6 +250,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"

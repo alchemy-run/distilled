@@ -356,13 +356,13 @@ export interface DeviceConfiguration {
   SnowconeDeviceConfiguration?: SnowconeDeviceConfiguration | undefined;
 }
 export type ImpactLevel = "IL2" | "IL4" | "IL5" | "IL6" | "IL99" | (string & {});
-export type PhoneNumber = string | redacted.Redacted<string>;
-export type Email = string | redacted.Redacted<string>;
+export type PhoneNumber = redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
 export type DevicePickupId = string;
 export interface PickupDetails {
   Name?: string | undefined;
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
   IdentificationNumber?: string | undefined;
   IdentificationExpirationDate?: Date | undefined;
   IdentificationIssuingOrg?: string | undefined;

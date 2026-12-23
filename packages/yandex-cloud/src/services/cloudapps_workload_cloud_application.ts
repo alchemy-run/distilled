@@ -28,11 +28,17 @@ const TELEMETRY = {
 } as const;
 
 export interface GetCloudApplicationRequest {}
-export type CloudApplicationStatus = "STATUS_UNSPECIFIED" | "PROCESSING" | "DEPLOYED" | "FAILED";
+export type CloudApplicationStatus =
+  | "STATUS_UNSPECIFIED"
+  | "PROCESSING"
+  | "DEPLOYED"
+  | "FAILED"
+  | (string & {});
 export type CloudApplicationBillingBillingType =
   | "BILLING_TYPE_UNSPECIFIED"
   | "PAY_AS_YOU_GO"
-  | "SUBSCRIPTION";
+  | "SUBSCRIPTION"
+  | (string & {});
 export interface CloudApplicationBillingSubscription {
   /** Identifier of subscription instance */
   instanceId: string;
@@ -54,10 +60,13 @@ export interface GetCloudApplicationResponse {
   /** Application billing info */
   billing?: CloudApplicationBilling | undefined;
 }
-export type ResolveByWorkloadRequestWorkloadType = "WORKLOAD_TYPE_UNSPECIFIED" | "COMPUTE_INSTANCE";
+export type ResolveByWorkloadRequestWorkloadType =
+  | "WORKLOAD_TYPE_UNSPECIFIED"
+  | "COMPUTE_INSTANCE"
+  | (string & {});
 export interface ResolveByWorkloadRequest {
   /** Type of workload. See WorkloadType. */
-  workloadType?: ResolveByWorkloadRequestWorkloadType | (string & {}) | undefined;
+  workloadType?: ResolveByWorkloadRequestWorkloadType | undefined;
   /** Identifier of workload */
   workloadId?: string | undefined;
 }
@@ -130,8 +139,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          instanceId: S.String,
-          templateId: S.String,
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          templateId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CloudApplicationBillingSubscription" });
     case 1:
@@ -139,15 +148,15 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          subscriptions: __S(5, __c1, 1),
+          type: S.String.pipe(S.withDecodingDefaultKey("BILLING_TYPE_UNSPECIFIED")),
+          subscriptions: __S(5, __c1, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CloudApplicationBilling" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           billing: S.optional(__S(6, __c1, 2)),
         }),
       ).annotate({ identifier: "GetCloudApplicationResponse" });

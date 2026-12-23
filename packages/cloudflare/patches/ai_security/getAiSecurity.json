@@ -2,16 +2,6 @@
   "description": "Align ai_security#Get with distilled cloudflare/ai-security getAiSecurity",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_security#GetAiSecurity/input/target",
-      "value": "com.cloudflare.ai_security#GetAiSecurityRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_security#GetAiSecurity/output/target",
-      "value": "com.cloudflare.ai_security#GetAiSecurityResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_security#GetAiSecurity/errors",
       "value": [

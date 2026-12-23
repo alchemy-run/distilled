@@ -2,11 +2,6 @@
   "description": "Align alerting#DestinationsPagerdutyDelete with distilled cloudflare/alerting deleteDestinationPagerduty",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#DeleteDestinationPagerduty/input/target",
-      "value": "com.cloudflare.alerting#DeleteDestinationPagerdutyRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#DeleteDestinationPagerduty/errors",
       "value": [

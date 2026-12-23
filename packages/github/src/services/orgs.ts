@@ -494,10 +494,10 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface CreateWebhookRequestConfig {
   url: string;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. Set to `["*"]` to receive all possible events. */
 export type CreateWebhookRequestEventsList = Array<string>;
@@ -518,7 +518,7 @@ export interface OrgHookConfig {
   url?: string | undefined;
   insecure_ssl?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** Org Hook */
 export interface OrgHook {
@@ -1477,7 +1477,7 @@ export interface MinimalRepository {
   permissions?: MinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -1650,7 +1650,7 @@ export interface GetWebhookConfigForOrgRequest {
 export interface WebhookConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface GetWebhookDeliveryRequest {
@@ -1820,7 +1820,7 @@ export type AppPermissionsOrganizationCustomProperties = "read" | "write" | "adm
 export type AppPermissionsOrganizationCopilotSeatManagement = "read" | "write";
 /** The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization. */
 export type AppPermissionsOrganizationCopilotAgentSettings = "read" | "write";
-/** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change. */
+/** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. */
 export type AppPermissionsOrganizationCopilotRequests = "read";
 /** The level of permission to grant the access token for managing external custom properties for repositories in an organization. */
 export type AppPermissionsOrganizationExternalPropertiesForRepos = "read" | "write" | "admin";
@@ -1938,7 +1938,7 @@ export interface AppPermissions {
     | undefined;
   /** The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization. */
   organization_copilot_agent_settings?: AppPermissionsOrganizationCopilotAgentSettings | undefined;
-  /** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change. */
+  /** The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. */
   organization_copilot_requests?: AppPermissionsOrganizationCopilotRequests | undefined;
   /** The level of permission to grant the access token for managing external custom properties for repositories in an organization. */
   organization_external_properties_for_repos?:
@@ -3108,7 +3108,7 @@ export interface UpdatePatAccessesResponse {}
 export interface UpdateWebhookRequestConfig {
   url: string;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 /** Determines what [events](https://docs.github.com/webhooks/event-payloads) the hook is triggered for. */
@@ -3133,7 +3133,7 @@ export interface UpdateWebhookConfigForOrgRequest {
   hook_id: number;
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export type AssignTeamToOrgRoleError = GithubOpError;

@@ -975,10 +975,10 @@ export interface GetDocumentContentRequest {
   outputFormat?: DocumentOutputFormat | undefined;
   userContext?: UserContext | undefined;
 }
-export type PresignedUrl = string | redacted.Redacted<string>;
+export type PresignedUrl = redacted.Redacted<string>;
 export interface GetDocumentContentResponse {
   mimeType: string;
-  presignedUrl: string | redacted.Redacted<string>;
+  presignedUrl: redacted.Redacted<string>;
   documentContentLength?: number | undefined;
 }
 export type FlowIdentifier = string;
@@ -1110,7 +1110,7 @@ export interface GetSessionResponse {
 }
 export type SessionAttributesMap = { [key: string]: string | undefined };
 export type PromptSessionAttributesMap = { [key: string]: string | undefined };
-export type ApiPath = string | redacted.Redacted<string>;
+export type ApiPath = redacted.Redacted<string>;
 export type ConfirmationState = "CONFIRM" | "DENY" | (string & {});
 export type ResponseState = "FAILURE" | "REPROMPT" | (string & {});
 export type ImageInputFormat = "png" | "jpeg" | "gif" | "webp" | (string & {});
@@ -1128,7 +1128,7 @@ export type ResponseBody = { [key: string]: ContentBody | undefined };
 export interface ApiResult {
   actionGroup: string;
   httpMethod?: string | undefined;
-  apiPath?: string | redacted.Redacted<string> | undefined;
+  apiPath?: redacted.Redacted<string> | undefined;
   confirmationState?: ConfirmationState | undefined;
   responseState?: ResponseState | undefined;
   httpStatusCode?: number | undefined;
@@ -1151,10 +1151,10 @@ export type FileSourceType = "S3" | "BYTE_CONTENT" | (string & {});
 export interface S3ObjectFile {
   uri: string;
 }
-export type ByteContentBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type ByteContentBlob = redacted.Redacted<Uint8Array>;
 export interface ByteContentFile {
   mediaType: string;
-  data: Uint8Array | redacted.Redacted<Uint8Array>;
+  data: redacted.Redacted<Uint8Array>;
 }
 export interface FileSource {
   sourceType: FileSourceType;
@@ -1266,7 +1266,7 @@ export interface SessionState {
   knowledgeBaseConfigurations?: KnowledgeBaseConfiguration[] | undefined;
   conversationHistory?: ConversationHistory | undefined;
 }
-export type InputText = string | redacted.Redacted<string>;
+export type InputText = redacted.Redacted<string>;
 export type PerformanceConfigLatency = "standard" | "optimized" | (string & {});
 export interface PerformanceConfiguration {
   latency?: PerformanceConfigLatency | undefined;
@@ -1290,14 +1290,14 @@ export interface InvokeAgentRequest {
   sessionId: string;
   endSession?: boolean | undefined;
   enableTrace?: boolean | undefined;
-  inputText?: string | redacted.Redacted<string> | undefined;
+  inputText?: redacted.Redacted<string> | undefined;
   memoryId?: string | undefined;
   bedrockModelConfigurations?: BedrockModelConfigurations | undefined;
   streamingConfigurations?: StreamingConfigurations | undefined;
   promptCreationConfigurations?: PromptCreationConfigurations | undefined;
   sourceArn?: string | undefined;
 }
-export type PartBody = Uint8Array | redacted.Redacted<Uint8Array>;
+export type PartBody = redacted.Redacted<Uint8Array>;
 export interface Span {
   start?: number | undefined;
   end?: number | undefined;
@@ -1419,7 +1419,7 @@ export interface Attribution {
   citations?: Citation[] | undefined;
 }
 export interface PayloadPart {
-  bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  bytes?: redacted.Redacted<Uint8Array> | undefined;
   attribution?: Attribution | undefined;
 }
 export type TraceId = string;
@@ -1547,7 +1547,7 @@ export interface GuardrailTrace {
   outputAssessments?: GuardrailAssessment[] | undefined;
   metadata?: Metadata | undefined;
 }
-export type PromptText = string | redacted.Redacted<string>;
+export type PromptText = redacted.Redacted<string>;
 export type PromptType =
   | "PRE_PROCESSING"
   | "ORCHESTRATION"
@@ -1572,7 +1572,7 @@ export interface InferenceConfiguration {
 export type ModelIdentifier = string;
 export interface ModelInvocationInput {
   traceId?: string | undefined;
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
   type?: PromptType | undefined;
   overrideLambda?: string | undefined;
   promptCreationMode?: CreationMode | undefined;
@@ -1580,9 +1580,9 @@ export interface ModelInvocationInput {
   parserMode?: CreationMode | undefined;
   foundationModel?: string | undefined;
 }
-export type RationaleString = string | redacted.Redacted<string>;
+export type RationaleString = redacted.Redacted<string>;
 export interface PreProcessingParsedResponse {
-  rationale?: string | redacted.Redacted<string> | undefined;
+  rationale?: redacted.Redacted<string> | undefined;
   isValid?: boolean | undefined;
 }
 export interface RawResponse {
@@ -1607,7 +1607,7 @@ export type PreProcessingTrace =
   | { modelInvocationInput?: undefined; modelInvocationOutput: PreProcessingModelInvocationOutput };
 export interface Rationale {
   traceId?: string | undefined;
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export type InvocationType =
   | "ACTION_GROUP"
@@ -1616,8 +1616,8 @@ export type InvocationType =
   | "ACTION_GROUP_CODE_INTERPRETER"
   | "AGENT_COLLABORATOR"
   | (string & {});
-export type ActionGroupName = string | redacted.Redacted<string>;
-export type Verb = string | redacted.Redacted<string>;
+export type ActionGroupName = redacted.Redacted<string>;
+export type Verb = redacted.Redacted<string>;
 export interface Parameter {
   name?: string | undefined;
   type?: string | undefined;
@@ -1630,20 +1630,20 @@ export interface RequestBody {
 }
 export type ExecutionType = "LAMBDA" | "RETURN_CONTROL" | (string & {});
 export interface ActionGroupInvocationInput {
-  actionGroupName?: string | redacted.Redacted<string> | undefined;
-  verb?: string | redacted.Redacted<string> | undefined;
-  apiPath?: string | redacted.Redacted<string> | undefined;
+  actionGroupName?: redacted.Redacted<string> | undefined;
+  verb?: redacted.Redacted<string> | undefined;
+  apiPath?: redacted.Redacted<string> | undefined;
   parameters?: Parameter[] | undefined;
   requestBody?: RequestBody | undefined;
-  function?: string | redacted.Redacted<string> | undefined;
+  function?: redacted.Redacted<string> | undefined;
   executionType?: ExecutionType | undefined;
   invocationId?: string | undefined;
 }
-export type KnowledgeBaseLookupInputString = string | redacted.Redacted<string>;
-export type TraceKnowledgeBaseId = string | redacted.Redacted<string>;
+export type KnowledgeBaseLookupInputString = redacted.Redacted<string>;
+export type TraceKnowledgeBaseId = redacted.Redacted<string>;
 export interface KnowledgeBaseLookupInput {
-  text?: string | redacted.Redacted<string> | undefined;
-  knowledgeBaseId?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
+  knowledgeBaseId?: redacted.Redacted<string> | undefined;
 }
 export type Files = string[];
 export interface CodeInterpreterInvocationInput {
@@ -1652,14 +1652,14 @@ export interface CodeInterpreterInvocationInput {
 }
 export type AgentAliasArn = string;
 export type PayloadType = "TEXT" | "RETURN_CONTROL" | (string & {});
-export type AgentCollaboratorPayloadString = string | redacted.Redacted<string>;
+export type AgentCollaboratorPayloadString = redacted.Redacted<string>;
 export interface ReturnControlResults {
   invocationId?: string | undefined;
   returnControlInvocationResults?: InvocationResultMember[] | undefined;
 }
 export interface AgentCollaboratorInputPayload {
   type?: PayloadType | undefined;
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
   returnControlResults?: ReturnControlResults | undefined;
 }
 export interface AgentCollaboratorInvocationInput {
@@ -1683,9 +1683,9 @@ export type Type =
   | "ASK_USER"
   | "REPROMPT"
   | (string & {});
-export type ActionGroupOutputString = string | redacted.Redacted<string>;
+export type ActionGroupOutputString = redacted.Redacted<string>;
 export interface ActionGroupInvocationOutput {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
   metadata?: Metadata | undefined;
 }
 export interface ApiParameter {
@@ -1707,16 +1707,16 @@ export type ActionInvocationType =
   | "USER_CONFIRMATION"
   | "USER_CONFIRMATION_AND_RESULT"
   | (string & {});
-export type Name = string | redacted.Redacted<string>;
+export type Name = redacted.Redacted<string>;
 export interface ApiInvocationInput {
   actionGroup: string;
   httpMethod?: string | undefined;
-  apiPath?: string | redacted.Redacted<string> | undefined;
+  apiPath?: redacted.Redacted<string> | undefined;
   parameters?: ApiParameter[] | undefined;
   requestBody?: ApiRequestBody | undefined;
   actionInvocationType?: ActionInvocationType | undefined;
   agentId?: string | undefined;
-  collaboratorName?: string | redacted.Redacted<string> | undefined;
+  collaboratorName?: redacted.Redacted<string> | undefined;
 }
 export interface FunctionParameter {
   name?: string | undefined;
@@ -1730,7 +1730,7 @@ export interface FunctionInvocationInput {
   function?: string | undefined;
   actionInvocationType?: ActionInvocationType | undefined;
   agentId?: string | undefined;
-  collaboratorName?: string | redacted.Redacted<string> | undefined;
+  collaboratorName?: redacted.Redacted<string> | undefined;
 }
 export type InvocationInputMember =
   | { apiInvocationInput: ApiInvocationInput; functionInvocationInput?: undefined }
@@ -1742,7 +1742,7 @@ export interface ReturnControlPayload {
 }
 export interface AgentCollaboratorOutputPayload {
   type?: PayloadType | undefined;
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
   returnControlPayload?: ReturnControlPayload | undefined;
 }
 export interface AgentCollaboratorInvocationOutput {
@@ -1755,9 +1755,9 @@ export interface KnowledgeBaseLookupOutput {
   retrievedReferences?: RetrievedReference[] | undefined;
   metadata?: Metadata | undefined;
 }
-export type FinalResponseString = string | redacted.Redacted<string>;
+export type FinalResponseString = redacted.Redacted<string>;
 export interface FinalResponse {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
   metadata?: Metadata | undefined;
 }
 export type Source = "ACTION_GROUP" | "KNOWLEDGE_BASE" | "PARSER" | (string & {});
@@ -1824,9 +1824,9 @@ export type OrchestrationTrace =
       modelInvocationInput?: undefined;
       modelInvocationOutput: OrchestrationModelInvocationOutput;
     };
-export type OutputString = string | redacted.Redacted<string>;
+export type OutputString = redacted.Redacted<string>;
 export interface PostProcessingParsedResponse {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export interface PostProcessingModelInvocationOutput {
   traceId?: string | undefined;
@@ -1871,10 +1871,10 @@ export type RoutingClassifierTrace =
       modelInvocationInput?: undefined;
       modelInvocationOutput: RoutingClassifierModelInvocationOutput;
     };
-export type FailureReasonString = string | redacted.Redacted<string>;
+export type FailureReasonString = redacted.Redacted<string>;
 export interface FailureTrace {
   traceId?: string | undefined;
-  failureReason?: string | redacted.Redacted<string> | undefined;
+  failureReason?: redacted.Redacted<string> | undefined;
   failureCode?: number | undefined;
   metadata?: Metadata | undefined;
 }
@@ -1957,16 +1957,16 @@ export interface TracePart {
   trace?: Trace | undefined;
   callerChain?: Caller[] | undefined;
   eventTime?: Date | undefined;
-  collaboratorName?: string | redacted.Redacted<string> | undefined;
+  collaboratorName?: redacted.Redacted<string> | undefined;
   agentId?: string | undefined;
   agentAliasId?: string | undefined;
   agentVersion?: string | undefined;
 }
-export type FileBody = Uint8Array | redacted.Redacted<Uint8Array>;
+export type FileBody = redacted.Redacted<Uint8Array>;
 export interface OutputFile {
   name?: string | undefined;
   type?: string | undefined;
-  bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type OutputFiles = OutputFile[];
 export interface FilePart {
@@ -2246,11 +2246,11 @@ export interface FlowCompletionEvent {
 }
 export type FlowTraceNodeInputContent = { document: any };
 export type FlowNodeOutputName = string;
-export type FlowNodeInputExpression = string | redacted.Redacted<string>;
+export type FlowNodeInputExpression = redacted.Redacted<string>;
 export interface FlowTraceNodeInputSource {
   nodeName: string;
   outputFieldName: string;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
 }
 export type FlowNodeIODataType =
   | "String"
@@ -2574,10 +2574,10 @@ export interface InvokeFlowResponse {
   responseStream: stream.Stream<FlowResponseStream, Error, never>;
   executionId?: string | undefined;
 }
-export type Instruction = string | redacted.Redacted<string>;
+export type Instruction = redacted.Redacted<string>;
 export type SessionTTL = number;
-export type ResourceName = string | redacted.Redacted<string>;
-export type ResourceDescription = string | redacted.Redacted<string>;
+export type ResourceName = redacted.Redacted<string>;
+export type ResourceDescription = redacted.Redacted<string>;
 export type ActionGroupSignature =
   | "AMAZON.UserInput"
   | "AMAZON.CodeInterpreter"
@@ -2596,10 +2596,10 @@ export interface S3Identifier {
   s3BucketName?: string | undefined;
   s3ObjectKey?: string | undefined;
 }
-export type Payload = string | redacted.Redacted<string>;
+export type Payload = redacted.Redacted<string>;
 export type APISchema =
   | { s3: S3Identifier; payload?: undefined }
-  | { s3?: undefined; payload: string | redacted.Redacted<string> };
+  | { s3?: undefined; payload: redacted.Redacted<string> };
 export type FunctionDescription = string;
 export type ParameterName = string;
 export type ParameterDescription = string;
@@ -2612,7 +2612,7 @@ export interface ParameterDetail {
 export type ParameterMap = { [key: string]: ParameterDetail | undefined };
 export type RequireConfirmation = "ENABLED" | "DISABLED" | (string & {});
 export interface FunctionDefinition {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   description?: string | undefined;
   parameters?: { [key: string]: ParameterDetail | undefined } | undefined;
   requireConfirmation?: RequireConfirmation | undefined;
@@ -2621,8 +2621,8 @@ export type Functions = FunctionDefinition[];
 export type FunctionSchema = { functions: FunctionDefinition[] };
 export type ActionGroupSignatureParams = { [key: string]: string | undefined };
 export interface AgentActionGroup {
-  actionGroupName: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  actionGroupName: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   parentActionGroupSignature?: ActionGroupSignature | undefined;
   actionGroupExecutor?: ActionGroupExecutor | undefined;
   apiSchema?: APISchema | undefined;
@@ -2632,7 +2632,7 @@ export interface AgentActionGroup {
 export type AgentActionGroups = AgentActionGroup[];
 export interface KnowledgeBase {
   knowledgeBaseId: string;
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   retrievalConfiguration?: KnowledgeBaseRetrievalConfiguration | undefined;
 }
 export type KnowledgeBases = KnowledgeBase[];
@@ -2643,12 +2643,12 @@ export interface GuardrailConfigurationWithArn {
   guardrailVersion: string;
 }
 export type PromptState = "ENABLED" | "DISABLED" | (string & {});
-export type BasePromptTemplate = string | redacted.Redacted<string>;
+export type BasePromptTemplate = redacted.Redacted<string>;
 export interface PromptConfiguration {
   promptType?: PromptType | undefined;
   promptCreationMode?: CreationMode | undefined;
   promptState?: PromptState | undefined;
-  basePromptTemplate?: string | redacted.Redacted<string> | undefined;
+  basePromptTemplate?: redacted.Redacted<string> | undefined;
   inferenceConfiguration?: InferenceConfiguration | undefined;
   parserMode?: CreationMode | undefined;
   foundationModel?: string | undefined;
@@ -2660,11 +2660,11 @@ export interface PromptOverrideConfiguration {
   overrideLambda?: string | undefined;
 }
 export type AgentCollaboration = "SUPERVISOR" | "SUPERVISOR_ROUTER" | "DISABLED" | (string & {});
-export type CollaborationInstruction = string | redacted.Redacted<string>;
+export type CollaborationInstruction = redacted.Redacted<string>;
 export type RelayConversationHistory = "TO_COLLABORATOR" | "DISABLED" | (string & {});
 export interface CollaboratorConfiguration {
-  collaboratorName: string | redacted.Redacted<string>;
-  collaboratorInstruction: string | redacted.Redacted<string>;
+  collaboratorName: redacted.Redacted<string>;
+  collaboratorInstruction: redacted.Redacted<string>;
   agentAliasArn?: string | undefined;
   relayConversationHistory?: RelayConversationHistory | undefined;
 }
@@ -2680,7 +2680,7 @@ export interface InlineSessionState {
 export interface Collaborator {
   customerEncryptionKeyArn?: string | undefined;
   foundationModel: string;
-  instruction: string | redacted.Redacted<string>;
+  instruction: redacted.Redacted<string>;
   idleSessionTTLInSeconds?: number | undefined;
   actionGroups?: AgentActionGroup[] | undefined;
   knowledgeBases?: KnowledgeBase[] | undefined;
@@ -2688,7 +2688,7 @@ export interface Collaborator {
   promptOverrideConfiguration?: PromptOverrideConfiguration | undefined;
   agentCollaboration?: AgentCollaboration | undefined;
   collaboratorConfigurations?: CollaboratorConfiguration[] | undefined;
-  agentName?: string | redacted.Redacted<string> | undefined;
+  agentName?: redacted.Redacted<string> | undefined;
 }
 export type Collaborators = Collaborator[];
 export interface InlineBedrockModelConfigurations {
@@ -2702,7 +2702,7 @@ export interface CustomOrchestration {
 export interface InvokeInlineAgentRequest {
   customerEncryptionKeyArn?: string | undefined;
   foundationModel: string;
-  instruction: string | redacted.Redacted<string>;
+  instruction: redacted.Redacted<string>;
   idleSessionTTLInSeconds?: number | undefined;
   actionGroups?: AgentActionGroup[] | undefined;
   knowledgeBases?: KnowledgeBase[] | undefined;
@@ -2710,11 +2710,11 @@ export interface InvokeInlineAgentRequest {
   promptOverrideConfiguration?: PromptOverrideConfiguration | undefined;
   agentCollaboration?: AgentCollaboration | undefined;
   collaboratorConfigurations?: CollaboratorConfiguration[] | undefined;
-  agentName?: string | redacted.Redacted<string> | undefined;
+  agentName?: redacted.Redacted<string> | undefined;
   sessionId: string;
   endSession?: boolean | undefined;
   enableTrace?: boolean | undefined;
-  inputText?: string | redacted.Redacted<string> | undefined;
+  inputText?: redacted.Redacted<string> | undefined;
   streamingConfigurations?: StreamingConfigurations | undefined;
   promptCreationConfigurations?: PromptCreationConfigurations | undefined;
   inlineSessionState?: InlineSessionState | undefined;
@@ -2724,7 +2724,7 @@ export interface InvokeInlineAgentRequest {
   customOrchestration?: CustomOrchestration | undefined;
 }
 export interface InlineAgentPayloadPart {
-  bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  bytes?: redacted.Redacted<Uint8Array> | undefined;
   attribution?: Attribution | undefined;
 }
 export interface InlineAgentTracePart {
@@ -2732,7 +2732,7 @@ export interface InlineAgentTracePart {
   trace?: Trace | undefined;
   callerChain?: Caller[] | undefined;
   eventTime?: Date | undefined;
-  collaboratorName?: string | redacted.Redacted<string> | undefined;
+  collaboratorName?: redacted.Redacted<string> | undefined;
 }
 export interface InlineAgentReturnControlPayload {
   invocationInputs?: InvocationInputMember[] | undefined;
@@ -2976,7 +2976,7 @@ export type NodeExecutionContent = { document: any };
 export interface NodeInputSource {
   nodeName: string;
   outputFieldName: string;
-  expression: string | redacted.Redacted<string>;
+  expression: redacted.Redacted<string>;
 }
 export interface NodeInputExecutionChainItem {
   nodeName: string;
@@ -3404,7 +3404,7 @@ export type KnowledgeBaseQueryType = "TEXT" | "IMAGE" | (string & {});
 export type InputImageFormat = "png" | "jpeg" | "gif" | "webp" | (string & {});
 export interface InputImage {
   format: InputImageFormat;
-  inlineContent: Uint8Array | redacted.Redacted<Uint8Array>;
+  inlineContent: redacted.Redacted<Uint8Array>;
 }
 export interface KnowledgeBaseQuery {
   type?: KnowledgeBaseQueryType | undefined;
@@ -3441,9 +3441,9 @@ export interface RetrieveAndGenerateInput {
   text: string;
 }
 export type RetrieveAndGenerateType = "KNOWLEDGE_BASE" | "EXTERNAL_SOURCES" | (string & {});
-export type TextPromptTemplate = string | redacted.Redacted<string>;
+export type TextPromptTemplate = redacted.Redacted<string>;
 export interface PromptTemplate {
-  textPromptTemplate?: string | redacted.Redacted<string> | undefined;
+  textPromptTemplate?: redacted.Redacted<string> | undefined;
 }
 export type MaxTokens = number;
 export type RAGStopSequences = string[];
@@ -3485,12 +3485,12 @@ export type ExternalSourceType = "S3" | "BYTE_CONTENT" | (string & {});
 export interface S3ObjectDoc {
   uri: string;
 }
-export type Identifier = string | redacted.Redacted<string>;
+export type Identifier = redacted.Redacted<string>;
 export type ContentType = string;
 export interface ByteContentDoc {
-  identifier: string | redacted.Redacted<string>;
+  identifier: redacted.Redacted<string>;
   contentType: string;
-  data: Uint8Array | redacted.Redacted<Uint8Array>;
+  data: redacted.Redacted<Uint8Array>;
 }
 export interface ExternalSource {
   sourceType: ExternalSourceType;

@@ -59,6 +59,23 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class DestinationUnauthorized
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DestinationUnauthorized>()("DestinationUnauthorized", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 400, message: { matches: "error validating destination:.*status=401" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
@@ -110,18 +127,44 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export interface CheckDestinationExistsForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
+}
+export interface CheckDestinationExistsForAccountResponse {
+  exists?: boolean | null | undefined;
+}
+export interface CheckDestinationExistsForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
+}
+export interface CheckDestinationExistsForZoneResponse {
+  exists?: boolean | null | undefined;
+}
 export interface CreateEdgeRequest {
   /** Identifier. */
   zoneId: string;
+  /** Comma-separated list of fields. */
   fields?: string | undefined;
+  /** Filters to drill down into specific events. */
   filter?: string | undefined;
+  /** The sample parameter is the sample rate of the records set by the client: "sample": 1 is 100% of records "sample": 10 is 10% and so on. */
   sample?: number | undefined;
 }
 export interface CreateEdgeResponse {
+  /** Unique WebSocket address that will receive messages from Cloudflare's edge. */
   destinationConf?: string | null | undefined;
+  /** Comma-separated list of fields. */
   fields?: string | null | undefined;
+  /** Filters to drill down into specific events. */
   filter?: string | null | undefined;
+  /** The sample parameter is the sample rate of the records set by the client: "sample": 1 is 100% of records "sample": 10 is 10% and so on. */
   sample?: number | null | undefined;
+  /** Unique session id of the job. */
   sessionId?: string | null | undefined;
 }
 /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
@@ -168,31 +211,28 @@ export type LogpushDataset =
 export type LogpushFrequency = "high" | "low";
 /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
 export type LogpushKind = "" | "edge";
-export type LogpushMaxUploadBytesCase0 = 0;
+export type MaxUploadBytes0 = 0;
 /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
-export type LogpushMaxUploadBytes = LogpushMaxUploadBytesCase0 | (number & {}) | number;
-export type LogpushMaxUploadIntervalSecondsCase0 = 0;
+export type MaxUploadBytes = MaxUploadBytes0 | (number & {}) | number;
+export type MaxUploadIntervalSeconds0 = 0;
 /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
-export type LogpushMaxUploadIntervalSeconds =
-  | LogpushMaxUploadIntervalSecondsCase0
-  | (number & {})
-  | number;
-export type LogpushMaxUploadRecordsCase0 = 0;
+export type MaxUploadIntervalSeconds = MaxUploadIntervalSeconds0 | (number & {}) | number;
+export type MaxUploadRecords0 = 0;
 /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
-export type LogpushMaxUploadRecords = LogpushMaxUploadRecordsCase0 | (number & {}) | number;
+export type MaxUploadRecords = MaxUploadRecords0 | (number & {}) | number;
 /** List of field names to be included in the Logpush output. For the moment, there is no option to add all fields at once, so you must specify all the fields names you are interested in. */
-export type LogpushOutputOptionsFieldNamesList = Array<string>;
+export type OutputOptionsFieldNames = Array<string>;
 /** Specifies the output type, such as `ndjson` or `csv`. This sets default values for the rest of the settings, depending on the chosen output type. Some formatting rules, like string quoting, are different between output types. */
-export type LogpushOutputOptionsOutputType = "ndjson" | "csv";
+export type OutputOptionsOutputType = "ndjson" | "csv";
 /** String to specify the format for timestamps, such as `unixnano`, `unix`, `rfc3339`, `rfc3339ms` or `rfc3339ns`. */
-export type LogpushOutputOptionsTimestampFormat =
+export type OutputOptionsTimestampFormat =
   | "unixnano"
   | "unix"
   | "rfc3339"
   | "rfc3339ms"
   | "rfc3339ns";
 /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
-export interface LogpushOutputOptions {
+export interface OutputOptions {
   /** String to be prepended before each batch. */
   batchPrefix?: string | null | undefined;
   /** String to be appended after each batch. */
@@ -200,11 +240,11 @@ export interface LogpushOutputOptions {
   /** String to join fields. This field be ignored when `record_template` is set. */
   fieldDelimiter?: string | null | undefined;
   /** List of field names to be included in the Logpush output. For the moment, there is no option to add all fields at once, so you must specify all the fields names you are interested in. */
-  fieldNames?: LogpushOutputOptionsFieldNamesList | null | undefined;
+  fieldNames?: OutputOptionsFieldNames | null | undefined;
   /** If set to true, subrequests will be merged into the parent request. Only supported for the `http_requests` dataset. */
   mergeSubrequests?: boolean | null | undefined;
   /** Specifies the output type, such as `ndjson` or `csv`. This sets default values for the rest of the settings, depending on the chosen output type. Some formatting rules, like string quoting, are different between output types. */
-  outputType?: LogpushOutputOptionsOutputType | (string & {}) | null | undefined;
+  outputType?: OutputOptionsOutputType | (string & {}) | null | undefined;
   /** String to be inserted in-between the records as separator. */
   recordDelimiter?: string | null | undefined;
   /** String to be prepended before each record. */
@@ -216,100 +256,164 @@ export interface LogpushOutputOptions {
   /** Specifies the sampling rate as a floating number greater than 0 and at most 1. Sampling is applied on top of filtering, and regardless of the current `sample_interval` of the data. */
   sampleRate?: number | null | undefined;
   /** String to specify the format for timestamps, such as `unixnano`, `unix`, `rfc3339`, `rfc3339ms` or `rfc3339ns`. */
-  timestampFormat?: LogpushOutputOptionsTimestampFormat | (string & {}) | null | undefined;
+  timestampFormat?: OutputOptionsTimestampFormat | (string & {}) | null | undefined;
   /** If set to true, will cause all occurrences of `${` in the generated files to be replaced with `x{`. */
   "cve-2021-44228"?: boolean | null | undefined;
 }
 export interface CreateJobForAccountRequest {
   /** Identifier. */
   accountId: string;
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | (string & {}) | null | undefined;
-  destinationConf: string | Redacted.Redacted<string>;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
+  /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
   filter?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | (string & {}) | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | (string & {}) | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
+  /** Ownership challenge token to prove destination ownership. */
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateJobForAccountResponse {
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
+  /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | null | undefined;
+  /** If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null. */
   errorMessage?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | null | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | null | undefined;
+  /** Unique id of the job. */
   id?: number | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | null | undefined;
+  /** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. */
   lastComplete?: string | null | undefined;
+  /** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
   lastError?: string | null | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
 }
 export interface CreateJobForZoneRequest {
   /** Identifier. */
   zoneId: string;
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | (string & {}) | null | undefined;
-  destinationConf: string | Redacted.Redacted<string>;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
+  /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
   filter?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | (string & {}) | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | (string & {}) | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
+  /** Ownership challenge token to prove destination ownership. */
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateJobForZoneResponse {
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
+  /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | null | undefined;
+  /** If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null. */
   errorMessage?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | null | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | null | undefined;
+  /** Unique id of the job. */
   id?: number | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | null | undefined;
+  /** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. */
   lastComplete?: string | null | undefined;
+  /** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
   lastError?: string | null | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
 }
-export interface CreateOwnershipForAccountRequest {
+export interface CreateOwnershipChallengeForAccountRequest {
   /** Identifier. */
   accountId: string;
-  destinationConf: string | Redacted.Redacted<string>;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
 }
-export interface CreateOwnershipForAccountResponse {
+export interface CreateOwnershipChallengeForAccountResponse {
   filename?: string | null | undefined;
   message?: string | null | undefined;
   valid?: boolean | null | undefined;
 }
-export interface CreateOwnershipForZoneRequest {
+export interface CreateOwnershipChallengeForZoneRequest {
   /** Identifier. */
   zoneId: string;
-  destinationConf: string | Redacted.Redacted<string>;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
 }
-export interface CreateOwnershipForZoneResponse {
+export interface CreateOwnershipChallengeForZoneResponse {
   filename?: string | null | undefined;
   message?: string | null | undefined;
   valid?: boolean | null | undefined;
@@ -317,13 +421,16 @@ export interface CreateOwnershipForZoneResponse {
 export interface CreateTransformerRequest {
   /** Identifier. */
   accountId: string;
+  /** The SQL transformer query. Maximum 32 KB. The query must contain a FROM clause referencing a valid logpush dataset. */
   code: string;
+  /** Optional customer-provided description. */
   description?: string | undefined;
+  /** Customer-provided name for identification. */
   name: string;
 }
 /** Whether the job is zone-scoped or account-scoped. */
-export type LogpushTransformerJobRefObjectType = "zone" | "account";
-export interface LogpushTransformerJobRef {
+export type TransformerJobRefObjectType = "zone" | "account";
+export interface TransformerJobRef {
   /** The logpush job ID. */
   id?: number | null | undefined;
   /** The logpush job destination name. */
@@ -331,18 +438,22 @@ export interface LogpushTransformerJobRef {
   /** The zone or account tag. */
   objectTag?: string | null | undefined;
   /** Whether the job is zone-scoped or account-scoped. */
-  objectType?: LogpushTransformerJobRefObjectType | null | undefined;
+  objectType?: TransformerJobRefObjectType | null | undefined;
 }
 /** Logpush jobs that reference this transformer. */
-export type CreateTransformerResponseAssociatedJobsList = Array<LogpushTransformerJobRef>;
+export type CreateTransformerResponseAssociatedJobs = Array<TransformerJobRef>;
 export interface CreateTransformerResponse {
   /** Logpush jobs that reference this transformer. */
-  associatedJobs?: CreateTransformerResponseAssociatedJobsList | null | undefined;
+  associatedJobs?: CreateTransformerResponseAssociatedJobs | null | undefined;
   /** When the transformer was created (RFC 3339). */
   createdAt?: string | null | undefined;
+  /** The dataset this transformer operates on, derived from the SQL query's FROM clause. Informational only. May be absent if the dataset cannot be determined from the query. */
   dataset?: string | null | undefined;
+  /** Optional customer-provided description. */
   description?: string | null | undefined;
+  /** The transformer ID. */
   id?: number | null | undefined;
+  /** Customer-provided name for identification. */
   name?: string | null | undefined;
   /** When the transformer was last modified (RFC 3339). */
   updatedAt?: string | null | undefined;
@@ -354,6 +465,7 @@ export interface DeleteJobForAccountRequest {
   jobId: number;
 }
 export interface DeleteJobForAccountResponse {
+  /** Unique id of the job. */
   id?: number | null | undefined;
 }
 export interface DeleteJobForZoneRequest {
@@ -363,6 +475,7 @@ export interface DeleteJobForZoneRequest {
   jobId: number;
 }
 export interface DeleteJobForZoneResponse {
+  /** Unique id of the job. */
   id?: number | null | undefined;
 }
 export interface DeleteTransformerRequest {
@@ -375,273 +488,25 @@ export interface DeleteTransformerResponse {
   /** The deleted transformer's ID. */
   id?: number | null | undefined;
 }
-export interface DestinationExistsValidateForAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  destinationConf: string | Redacted.Redacted<string>;
-}
-export interface DestinationExistsValidateForAccountResponse {
-  exists?: boolean | null | undefined;
-}
-export interface DestinationExistsValidateForZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-  destinationConf: string | Redacted.Redacted<string>;
-}
-export interface DestinationExistsValidateForZoneResponse {
-  exists?: boolean | null | undefined;
-}
-export interface DestinationValidateForAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  destinationConf: string | Redacted.Redacted<string>;
-}
-export interface DestinationValidateForAccountResponse {
-  message?: string | null | undefined;
-  valid?: boolean | null | undefined;
-}
-export interface DestinationValidateForZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-  destinationConf: string | Redacted.Redacted<string>;
-}
-export interface DestinationValidateForZoneResponse {
-  message?: string | null | undefined;
-  valid?: boolean | null | undefined;
-}
-/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-export type GetDatasetFieldForAccountRequestDatasetId =
-  | "access_requests"
-  | "account_abuse_protection_events"
-  | "ai_gateway_events"
-  | "audit_logs"
-  | "audit_logs_v2"
-  | "biso_user_actions"
-  | "casb_findings"
-  | "device_posture_results"
-  | "dex_application_tests"
-  | "dex_device_state_events"
-  | "dlp_forensic_copies"
-  | "dns_firewall_logs"
-  | "dns_logs"
-  | "email_security_alerts"
-  | "email_security_post_delivery_events"
-  | "firewall_events"
-  | "gateway_dns"
-  | "gateway_http"
-  | "gateway_network"
-  | "http_requests"
-  | "ipsec_logs"
-  | "magic_bgp_logs"
-  | "magic_ids_detections"
-  | "mcp_portal_logs"
-  | "mnm_flow_logs"
-  | "nel_reports"
-  | "network_analytics_logs"
-  | "page_shield_events"
-  | "sinkhole_http_logs"
-  | "spectrum_events"
-  | "ssh_logs"
-  | "turnstile_events"
-  | "warp_config_changes"
-  | "warp_toggle_changes"
-  | "websocket_analytics"
-  | "workers_trace_events"
-  | "zaraz_events"
-  | "zero_trust_network_sessions";
-export interface GetDatasetFieldForAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-  datasetId: GetDatasetFieldForAccountRequestDatasetId | (string & {});
-}
-export type GetDatasetFieldForAccountResponseBodyMap = { [key: string]: string | undefined };
-export type GetDatasetFieldForAccountResponse = GetDatasetFieldForAccountResponseBodyMap;
-/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-export type GetDatasetFieldForZoneRequestDatasetId =
-  | "access_requests"
-  | "account_abuse_protection_events"
-  | "ai_gateway_events"
-  | "audit_logs"
-  | "audit_logs_v2"
-  | "biso_user_actions"
-  | "casb_findings"
-  | "device_posture_results"
-  | "dex_application_tests"
-  | "dex_device_state_events"
-  | "dlp_forensic_copies"
-  | "dns_firewall_logs"
-  | "dns_logs"
-  | "email_security_alerts"
-  | "email_security_post_delivery_events"
-  | "firewall_events"
-  | "gateway_dns"
-  | "gateway_http"
-  | "gateway_network"
-  | "http_requests"
-  | "ipsec_logs"
-  | "magic_bgp_logs"
-  | "magic_ids_detections"
-  | "mcp_portal_logs"
-  | "mnm_flow_logs"
-  | "nel_reports"
-  | "network_analytics_logs"
-  | "page_shield_events"
-  | "sinkhole_http_logs"
-  | "spectrum_events"
-  | "ssh_logs"
-  | "turnstile_events"
-  | "warp_config_changes"
-  | "warp_toggle_changes"
-  | "websocket_analytics"
-  | "workers_trace_events"
-  | "zaraz_events"
-  | "zero_trust_network_sessions";
-export interface GetDatasetFieldForZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-  datasetId: GetDatasetFieldForZoneRequestDatasetId | (string & {});
-}
-export type GetDatasetFieldForZoneResponseBodyMap = { [key: string]: string | undefined };
-export type GetDatasetFieldForZoneResponse = GetDatasetFieldForZoneResponseBodyMap;
-/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-export type GetDatasetJobForAccountRequestDatasetId =
-  | "access_requests"
-  | "account_abuse_protection_events"
-  | "ai_gateway_events"
-  | "audit_logs"
-  | "audit_logs_v2"
-  | "biso_user_actions"
-  | "casb_findings"
-  | "device_posture_results"
-  | "dex_application_tests"
-  | "dex_device_state_events"
-  | "dlp_forensic_copies"
-  | "dns_firewall_logs"
-  | "dns_logs"
-  | "email_security_alerts"
-  | "email_security_post_delivery_events"
-  | "firewall_events"
-  | "gateway_dns"
-  | "gateway_http"
-  | "gateway_network"
-  | "http_requests"
-  | "ipsec_logs"
-  | "magic_bgp_logs"
-  | "magic_ids_detections"
-  | "mcp_portal_logs"
-  | "mnm_flow_logs"
-  | "nel_reports"
-  | "network_analytics_logs"
-  | "page_shield_events"
-  | "sinkhole_http_logs"
-  | "spectrum_events"
-  | "ssh_logs"
-  | "turnstile_events"
-  | "warp_config_changes"
-  | "warp_toggle_changes"
-  | "websocket_analytics"
-  | "workers_trace_events"
-  | "zaraz_events"
-  | "zero_trust_network_sessions";
-export interface GetDatasetJobForAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-  datasetId: GetDatasetJobForAccountRequestDatasetId | (string & {});
-}
-export interface LogpushLogpushJob {
-  dataset?: LogpushDataset | null | undefined;
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
-  destinationName?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  errorMessage?: string | null | undefined;
-  filterAttackTraffic?: boolean | null | undefined;
-  frequency?: LogpushFrequency | null | undefined;
-  id?: number | null | undefined;
-  kind?: LogpushKind | null | undefined;
-  lastComplete?: string | null | undefined;
-  lastError?: string | null | undefined;
-  logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
-  name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
-}
-export type GetDatasetJobForAccountResponseBodyList = Array<LogpushLogpushJob | null>;
-export interface GetDatasetJobForAccountResponse {
-  result: GetDatasetJobForAccountResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-export type GetDatasetJobForZoneRequestDatasetId =
-  | "access_requests"
-  | "account_abuse_protection_events"
-  | "ai_gateway_events"
-  | "audit_logs"
-  | "audit_logs_v2"
-  | "biso_user_actions"
-  | "casb_findings"
-  | "device_posture_results"
-  | "dex_application_tests"
-  | "dex_device_state_events"
-  | "dlp_forensic_copies"
-  | "dns_firewall_logs"
-  | "dns_logs"
-  | "email_security_alerts"
-  | "email_security_post_delivery_events"
-  | "firewall_events"
-  | "gateway_dns"
-  | "gateway_http"
-  | "gateway_network"
-  | "http_requests"
-  | "ipsec_logs"
-  | "magic_bgp_logs"
-  | "magic_ids_detections"
-  | "mcp_portal_logs"
-  | "mnm_flow_logs"
-  | "nel_reports"
-  | "network_analytics_logs"
-  | "page_shield_events"
-  | "sinkhole_http_logs"
-  | "spectrum_events"
-  | "ssh_logs"
-  | "turnstile_events"
-  | "warp_config_changes"
-  | "warp_toggle_changes"
-  | "websocket_analytics"
-  | "workers_trace_events"
-  | "zaraz_events"
-  | "zero_trust_network_sessions";
-export interface GetDatasetJobForZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
-  datasetId: GetDatasetJobForZoneRequestDatasetId | (string & {});
-}
-export type GetDatasetJobForZoneResponseBodyList = Array<LogpushLogpushJob | null>;
-export interface GetDatasetJobForZoneResponse {
-  result: GetDatasetJobForZoneResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
 export interface GetEdgeRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface LogpushInstantLogsJob {
+export interface InstantLogsJob {
+  /** Unique WebSocket address that will receive messages from Cloudflare's edge. */
   destinationConf?: string | null | undefined;
+  /** Comma-separated list of fields. */
   fields?: string | null | undefined;
+  /** Filters to drill down into specific events. */
   filter?: string | null | undefined;
+  /** The sample parameter is the sample rate of the records set by the client: "sample": 1 is 100% of records "sample": 10 is 10% and so on. */
   sample?: number | null | undefined;
+  /** Unique session id of the job. */
   sessionId?: string | null | undefined;
 }
-export type GetEdgeResponseBodyList = Array<LogpushInstantLogsJob | null>;
+export type GetEdgeResponseResult = Array<InstantLogsJob | null>;
 export interface GetEdgeResponse {
-  result: GetEdgeResponseBodyList;
+  result: GetEdgeResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -652,23 +517,40 @@ export interface GetJobForAccountRequest {
   jobId: number;
 }
 export interface GetJobForAccountResponse {
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
+  /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | null | undefined;
+  /** If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null. */
   errorMessage?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | null | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | null | undefined;
+  /** Unique id of the job. */
   id?: number | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | null | undefined;
+  /** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. */
   lastComplete?: string | null | undefined;
+  /** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
   lastError?: string | null | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
 }
 export interface GetJobForZoneRequest {
   /** Identifier. */
@@ -677,23 +559,40 @@ export interface GetJobForZoneRequest {
   jobId: number;
 }
 export interface GetJobForZoneResponse {
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
+  /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | null | undefined;
+  /** If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null. */
   errorMessage?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | null | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | null | undefined;
+  /** Unique id of the job. */
   id?: number | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | null | undefined;
+  /** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. */
   lastComplete?: string | null | undefined;
+  /** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
   lastError?: string | null | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
 }
 export interface GetTransformerRequest {
   /** Identifier. */
@@ -702,20 +601,24 @@ export interface GetTransformerRequest {
   transformerId: number;
 }
 /** Logpush jobs that reference this transformer. */
-export type GetTransformerResponseAssociatedJobsList = Array<LogpushTransformerJobRef>;
+export type GetTransformerResponseAssociatedJobs = Array<TransformerJobRef>;
 export interface GetTransformerResponse {
   /** Logpush jobs that reference this transformer. */
-  associatedJobs?: GetTransformerResponseAssociatedJobsList | null | undefined;
+  associatedJobs?: GetTransformerResponseAssociatedJobs | null | undefined;
   /** When the transformer was created (RFC 3339). */
   createdAt?: string | null | undefined;
+  /** The dataset this transformer operates on, derived from the SQL query's FROM clause. Informational only. May be absent if the dataset cannot be determined from the query. */
   dataset?: string | null | undefined;
+  /** Optional customer-provided description. */
   description?: string | null | undefined;
+  /** The transformer ID. */
   id?: number | null | undefined;
+  /** Customer-provided name for identification. */
   name?: string | null | undefined;
   /** When the transformer was last modified (RFC 3339). */
   updatedAt?: string | null | undefined;
 }
-export interface GetTransformersContentRequest {
+export interface GetTransformerContentRequest {
   /** Identifier. */
   accountId: string;
   /** The transformer ID. */
@@ -723,17 +626,253 @@ export interface GetTransformersContentRequest {
   /** Specific version ID to retrieve. When omitted, the latest version is returned. */
   versionId?: number | undefined;
 }
-export interface GetTransformersContentResponse {
+export interface GetTransformerContentResponse {
   /** The SQL query content. */
   content?: string | null | undefined;
+}
+/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+export type ListDatasetFieldsForAccountRequestDatasetId =
+  | "access_requests"
+  | "account_abuse_protection_events"
+  | "ai_gateway_events"
+  | "audit_logs"
+  | "audit_logs_v2"
+  | "biso_user_actions"
+  | "casb_findings"
+  | "device_posture_results"
+  | "dex_application_tests"
+  | "dex_device_state_events"
+  | "dlp_forensic_copies"
+  | "dns_firewall_logs"
+  | "dns_logs"
+  | "email_security_alerts"
+  | "email_security_post_delivery_events"
+  | "firewall_events"
+  | "gateway_dns"
+  | "gateway_http"
+  | "gateway_network"
+  | "http_requests"
+  | "ipsec_logs"
+  | "magic_bgp_logs"
+  | "magic_ids_detections"
+  | "mcp_portal_logs"
+  | "mnm_flow_logs"
+  | "nel_reports"
+  | "network_analytics_logs"
+  | "page_shield_events"
+  | "sinkhole_http_logs"
+  | "spectrum_events"
+  | "ssh_logs"
+  | "turnstile_events"
+  | "warp_config_changes"
+  | "warp_toggle_changes"
+  | "websocket_analytics"
+  | "workers_trace_events"
+  | "zaraz_events"
+  | "zero_trust_network_sessions";
+export interface ListDatasetFieldsForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+  datasetId: ListDatasetFieldsForAccountRequestDatasetId | (string & {});
+}
+export type ListDatasetFieldsForAccountResponseResult = { [key: string]: string | undefined };
+export type ListDatasetFieldsForAccountResponse = ListDatasetFieldsForAccountResponseResult;
+/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+export type ListDatasetFieldsForZoneRequestDatasetId =
+  | "access_requests"
+  | "account_abuse_protection_events"
+  | "ai_gateway_events"
+  | "audit_logs"
+  | "audit_logs_v2"
+  | "biso_user_actions"
+  | "casb_findings"
+  | "device_posture_results"
+  | "dex_application_tests"
+  | "dex_device_state_events"
+  | "dlp_forensic_copies"
+  | "dns_firewall_logs"
+  | "dns_logs"
+  | "email_security_alerts"
+  | "email_security_post_delivery_events"
+  | "firewall_events"
+  | "gateway_dns"
+  | "gateway_http"
+  | "gateway_network"
+  | "http_requests"
+  | "ipsec_logs"
+  | "magic_bgp_logs"
+  | "magic_ids_detections"
+  | "mcp_portal_logs"
+  | "mnm_flow_logs"
+  | "nel_reports"
+  | "network_analytics_logs"
+  | "page_shield_events"
+  | "sinkhole_http_logs"
+  | "spectrum_events"
+  | "ssh_logs"
+  | "turnstile_events"
+  | "warp_config_changes"
+  | "warp_toggle_changes"
+  | "websocket_analytics"
+  | "workers_trace_events"
+  | "zaraz_events"
+  | "zero_trust_network_sessions";
+export interface ListDatasetFieldsForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+  datasetId: ListDatasetFieldsForZoneRequestDatasetId | (string & {});
+}
+export type ListDatasetFieldsForZoneResponseResult = { [key: string]: string | undefined };
+export type ListDatasetFieldsForZoneResponse = ListDatasetFieldsForZoneResponseResult;
+/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+export type ListDatasetJobsForAccountRequestDatasetId =
+  | "access_requests"
+  | "account_abuse_protection_events"
+  | "ai_gateway_events"
+  | "audit_logs"
+  | "audit_logs_v2"
+  | "biso_user_actions"
+  | "casb_findings"
+  | "device_posture_results"
+  | "dex_application_tests"
+  | "dex_device_state_events"
+  | "dlp_forensic_copies"
+  | "dns_firewall_logs"
+  | "dns_logs"
+  | "email_security_alerts"
+  | "email_security_post_delivery_events"
+  | "firewall_events"
+  | "gateway_dns"
+  | "gateway_http"
+  | "gateway_network"
+  | "http_requests"
+  | "ipsec_logs"
+  | "magic_bgp_logs"
+  | "magic_ids_detections"
+  | "mcp_portal_logs"
+  | "mnm_flow_logs"
+  | "nel_reports"
+  | "network_analytics_logs"
+  | "page_shield_events"
+  | "sinkhole_http_logs"
+  | "spectrum_events"
+  | "ssh_logs"
+  | "turnstile_events"
+  | "warp_config_changes"
+  | "warp_toggle_changes"
+  | "websocket_analytics"
+  | "workers_trace_events"
+  | "zaraz_events"
+  | "zero_trust_network_sessions";
+export interface ListDatasetJobsForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+  datasetId: ListDatasetJobsForAccountRequestDatasetId | (string & {});
+}
+export interface LogpushJob {
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+  dataset?: LogpushDataset | null | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
+  /** Sanitized destination descriptor with credentials removed. */
+  destinationName?: string | null | undefined;
+  /** Flag that indicates if the job is enabled. */
+  enabled?: boolean | null | undefined;
+  /** If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null. */
+  errorMessage?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
+  filterAttackTraffic?: boolean | null | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
+  frequency?: LogpushFrequency | null | undefined;
+  /** Unique id of the job. */
+  id?: number | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
+  kind?: LogpushKind | null | undefined;
+  /** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. */
+  lastComplete?: string | null | undefined;
+  /** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
+  lastError?: string | null | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
+  logpullOptions?: string | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
+  name?: string | null | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
+}
+export type ListDatasetJobsForAccountResponseResult = Array<LogpushJob | null>;
+export interface ListDatasetJobsForAccountResponse {
+  result: ListDatasetJobsForAccountResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+export type ListDatasetJobsForZoneRequestDatasetId =
+  | "access_requests"
+  | "account_abuse_protection_events"
+  | "ai_gateway_events"
+  | "audit_logs"
+  | "audit_logs_v2"
+  | "biso_user_actions"
+  | "casb_findings"
+  | "device_posture_results"
+  | "dex_application_tests"
+  | "dex_device_state_events"
+  | "dlp_forensic_copies"
+  | "dns_firewall_logs"
+  | "dns_logs"
+  | "email_security_alerts"
+  | "email_security_post_delivery_events"
+  | "firewall_events"
+  | "gateway_dns"
+  | "gateway_http"
+  | "gateway_network"
+  | "http_requests"
+  | "ipsec_logs"
+  | "magic_bgp_logs"
+  | "magic_ids_detections"
+  | "mcp_portal_logs"
+  | "mnm_flow_logs"
+  | "nel_reports"
+  | "network_analytics_logs"
+  | "page_shield_events"
+  | "sinkhole_http_logs"
+  | "spectrum_events"
+  | "ssh_logs"
+  | "turnstile_events"
+  | "warp_config_changes"
+  | "warp_toggle_changes"
+  | "websocket_analytics"
+  | "workers_trace_events"
+  | "zaraz_events"
+  | "zero_trust_network_sessions";
+export interface ListDatasetJobsForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
+  datasetId: ListDatasetJobsForZoneRequestDatasetId | (string & {});
+}
+export type ListDatasetJobsForZoneResponseResult = Array<LogpushJob | null>;
+export interface ListDatasetJobsForZoneResponse {
+  result: ListDatasetJobsForZoneResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListJobsForAccountRequest {
   /** Identifier. */
   accountId: string;
 }
-export type ListJobsForAccountResponseBodyList = Array<LogpushLogpushJob | null>;
+export type ListJobsForAccountResponseResult = Array<LogpushJob | null>;
 export interface ListJobsForAccountResponse {
-  result: ListJobsForAccountResponseBodyList;
+  result: ListJobsForAccountResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -741,9 +880,9 @@ export interface ListJobsForZoneRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type ListJobsForZoneResponseBodyList = Array<LogpushLogpushJob | null>;
+export type ListJobsForZoneResponseResult = Array<LogpushJob | null>;
 export interface ListJobsForZoneResponse {
-  result: ListJobsForZoneResponseBodyList;
+  result: ListJobsForZoneResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -752,22 +891,26 @@ export interface ListTransformersRequest {
   accountId: string;
 }
 /** Logpush jobs that reference this transformer. */
-export type LogpushTransformerAssociatedJobsList = Array<LogpushTransformerJobRef>;
+export type LogpushTransformerAssociatedJobs = Array<TransformerJobRef>;
 export interface LogpushTransformer {
   /** Logpush jobs that reference this transformer. */
-  associatedJobs?: LogpushTransformerAssociatedJobsList | null | undefined;
+  associatedJobs?: LogpushTransformerAssociatedJobs | null | undefined;
   /** When the transformer was created (RFC 3339). */
   createdAt?: string | null | undefined;
+  /** The dataset this transformer operates on, derived from the SQL query's FROM clause. Informational only. May be absent if the dataset cannot be determined from the query. */
   dataset?: string | null | undefined;
+  /** Optional customer-provided description. */
   description?: string | null | undefined;
+  /** The transformer ID. */
   id?: number | null | undefined;
+  /** Customer-provided name for identification. */
   name?: string | null | undefined;
   /** When the transformer was last modified (RFC 3339). */
   updatedAt?: string | null | undefined;
 }
-export type ListTransformersResponseBodyList = Array<LogpushTransformer>;
-export type ListTransformersResponse = ListTransformersResponseBodyList;
-export interface ListTransformersVersionsRequest {
+export type ListTransformersResponseResult = Array<LogpushTransformer>;
+export type ListTransformersResponse = ListTransformersResponseResult;
+export interface ListTransformerVersionsRequest {
   /** Identifier. */
   accountId: string;
   /** The transformer ID. */
@@ -775,7 +918,7 @@ export interface ListTransformersVersionsRequest {
   /** Maximum number of versions to return. */
   limit?: number | undefined;
 }
-export interface LogpushTransformerVersion {
+export interface TransformerVersion {
   /** When this version was created (RFC 3339). */
   createdAt?: string | null | undefined;
   /** Unique identifier for this version. */
@@ -783,156 +926,286 @@ export interface LogpushTransformerVersion {
   /** Sequential version number. */
   version?: number | null | undefined;
 }
-export type ListTransformersVersionsResponseBodyList = Array<LogpushTransformerVersion>;
-export type ListTransformersVersionsResponse = ListTransformersVersionsResponseBodyList;
-export interface OriginValidateForAccountRequest {
-  /** Identifier. */
-  accountId: string;
-  logpullOptions: string | null;
-}
-export interface OriginValidateForAccountResponse {
-  message?: string | null | undefined;
-  valid?: boolean | null | undefined;
-}
-export interface OriginValidateForZoneRequest {
-  /** Identifier. */
-  zoneId: string;
-  logpullOptions: string | null;
-}
-export interface OriginValidateForZoneResponse {
-  message?: string | null | undefined;
-  valid?: boolean | null | undefined;
-}
+export type ListTransformerVersionsResponseResult = Array<TransformerVersion>;
+export type ListTransformerVersionsResponse = ListTransformerVersionsResponseResult;
 /** A single log record to transform (JSON object). */
-export type PreviewTransformerRequestInputMap = { [key: string]: unknown | undefined };
+export type PreviewTransformerRequestInput = { [key: string]: unknown | undefined };
 export interface PreviewTransformerRequest {
   /** Identifier. */
   accountId: string;
   /** A single log record to transform (JSON object). */
-  input: PreviewTransformerRequestInputMap;
+  input: PreviewTransformerRequestInput;
+  /** The SQL transformer query. Maximum 32 KB. The query must contain a FROM clause referencing a valid logpush dataset. */
   sql: string;
 }
-export type PreviewTransformerResponseBodyItemMap = { [key: string]: unknown | undefined };
+export type PreviewTransformerResponseResultItem = { [key: string]: unknown | undefined };
 /** An array of transformed log records. Queries that produce multiple rows from a single input (e.g. via UNNEST) return one object per output row. Null if the query filtered out the input record. */
-export type PreviewTransformerResponseBodyList = Array<PreviewTransformerResponseBodyItemMap>;
-export type PreviewTransformerResponse = PreviewTransformerResponseBodyList | null;
+export type PreviewTransformerResponseResult = Array<PreviewTransformerResponseResultItem>;
+export type PreviewTransformerResponse = PreviewTransformerResponseResult | null;
 export interface UpdateJobForAccountRequest {
   /** Identifier. */
   accountId: string;
   /** Unique id of the job. */
   jobId: number;
-  destinationConf?: string | Redacted.Redacted<string> | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
+  /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
   filter?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | (string & {}) | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | (string & {}) | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
+  /** Ownership challenge token to prove destination ownership. */
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateJobForAccountResponse {
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
+  /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | null | undefined;
+  /** If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null. */
   errorMessage?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | null | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | null | undefined;
+  /** Unique id of the job. */
   id?: number | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | null | undefined;
+  /** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. */
   lastComplete?: string | null | undefined;
+  /** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
   lastError?: string | null | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
 }
 export interface UpdateJobForZoneRequest {
   /** Identifier. */
   zoneId: string;
   /** Unique id of the job. */
   jobId: number;
-  destinationConf?: string | Redacted.Redacted<string> | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | undefined;
+  /** The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/). */
   filter?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | (string & {}) | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | (string & {}) | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
-  ownershipChallenge?: string | Redacted.Redacted<string> | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
+  /** Ownership challenge token to prove destination ownership. */
+  ownershipChallenge?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateJobForZoneResponse {
+  /** Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/). */
   dataset?: LogpushDataset | null | undefined;
-  destinationConf?: string | Redacted.Redacted<string> | null | undefined;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf?: Redacted.Redacted<string> | null | undefined;
+  /** Sanitized destination descriptor with credentials removed. */
   destinationName?: string | null | undefined;
+  /** Flag that indicates if the job is enabled. */
   enabled?: boolean | null | undefined;
+  /** If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error_message and last_error are set to null. */
   errorMessage?: string | null | undefined;
+  /** When true, excludes DDoS attack traffic from logs. This option is supported for the `http_requests`, `firewall_events`, and `network_analytics_logs` datasets. */
   filterAttackTraffic?: boolean | null | undefined;
+  /** This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files. */
   frequency?: LogpushFrequency | null | undefined;
+  /** Unique id of the job. */
   id?: number | null | undefined;
+  /** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). */
   kind?: LogpushKind | null | undefined;
+  /** Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty. */
   lastComplete?: string | null | undefined;
+  /** Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the error_message field. */
   lastError?: string | null | undefined;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
   logpullOptions?: string | null | undefined;
-  maxUploadBytes?: LogpushMaxUploadBytes | null | undefined;
-  maxUploadIntervalSeconds?: LogpushMaxUploadIntervalSeconds | null | undefined;
-  maxUploadRecords?: LogpushMaxUploadRecords | null | undefined;
+  /** The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size. */
+  maxUploadBytes?: MaxUploadBytes | null | undefined;
+  /** The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this. */
+  maxUploadIntervalSeconds?: MaxUploadIntervalSeconds | null | undefined;
+  /** The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this. */
+  maxUploadRecords?: MaxUploadRecords | null | undefined;
+  /** Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job. */
   name?: string | null | undefined;
-  outputOptions?: LogpushOutputOptions | null | undefined;
+  /** The structured replacement for `logpull_options`. When including this field, the `logpull_option` field will be ignored. */
+  outputOptions?: OutputOptions | null | undefined;
 }
 export interface UpdateTransformerRequest {
   /** Identifier. */
   accountId: string;
   /** The transformer ID. */
   transformerId: number;
+  /** The SQL transformer query. Maximum 32 KB. The query must contain a FROM clause referencing a valid logpush dataset. */
   code?: string | undefined;
+  /** Optional customer-provided description. */
   description?: string | undefined;
+  /** Customer-provided name for identification. */
   name: string;
 }
 /** Logpush jobs that reference this transformer. */
-export type UpdateTransformerResponseAssociatedJobsList = Array<LogpushTransformerJobRef>;
+export type UpdateTransformerResponseAssociatedJobs = Array<TransformerJobRef>;
 export interface UpdateTransformerResponse {
   /** Logpush jobs that reference this transformer. */
-  associatedJobs?: UpdateTransformerResponseAssociatedJobsList | null | undefined;
+  associatedJobs?: UpdateTransformerResponseAssociatedJobs | null | undefined;
   /** When the transformer was created (RFC 3339). */
   createdAt?: string | null | undefined;
+  /** The dataset this transformer operates on, derived from the SQL query's FROM clause. Informational only. May be absent if the dataset cannot be determined from the query. */
   dataset?: string | null | undefined;
+  /** Optional customer-provided description. */
   description?: string | null | undefined;
+  /** The transformer ID. */
   id?: number | null | undefined;
+  /** Customer-provided name for identification. */
   name?: string | null | undefined;
   /** When the transformer was last modified (RFC 3339). */
   updatedAt?: string | null | undefined;
 }
-export interface ValidateOwnershipForAccountRequest {
+export interface ValidateDestinationForAccountRequest {
   /** Identifier. */
   accountId: string;
-  destinationConf: string | Redacted.Redacted<string>;
-  ownershipChallenge: string | Redacted.Redacted<string>;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
 }
-export interface ValidateOwnershipForAccountResponse {
+export interface ValidateDestinationForAccountResponse {
+  message?: string | null | undefined;
   valid?: boolean | null | undefined;
 }
-export interface ValidateOwnershipForZoneRequest {
+export interface ValidateDestinationForZoneRequest {
   /** Identifier. */
   zoneId: string;
-  destinationConf: string | Redacted.Redacted<string>;
-  ownershipChallenge: string | Redacted.Redacted<string>;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
 }
-export interface ValidateOwnershipForZoneResponse {
+export interface ValidateDestinationForZoneResponse {
+  message?: string | null | undefined;
   valid?: boolean | null | undefined;
 }
+export interface ValidateOriginForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
+  logpullOptions: string | null;
+}
+export interface ValidateOriginForAccountResponse {
+  message?: string | null | undefined;
+  valid?: boolean | null | undefined;
+}
+export interface ValidateOriginForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** This field is deprecated. Use `output_options` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately. */
+  logpullOptions: string | null;
+}
+export interface ValidateOriginForZoneResponse {
+  message?: string | null | undefined;
+  valid?: boolean | null | undefined;
+}
+export interface ValidateOwnershipChallengeForAccountRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
+  /** Ownership challenge token to prove destination ownership. */
+  ownershipChallenge: Redacted.Redacted<string>;
+}
+export interface ValidateOwnershipChallengeForAccountResponse {
+  valid?: boolean | null | undefined;
+}
+export interface ValidateOwnershipChallengeForZoneRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included. */
+  destinationConf: Redacted.Redacted<string>;
+  /** Ownership challenge token to prove destination ownership. */
+  ownershipChallenge: Redacted.Redacted<string>;
+}
+export interface ValidateOwnershipChallengeForZoneResponse {
+  valid?: boolean | null | undefined;
+}
+export type CheckDestinationExistsForAccountError = CloudflareOpError;
+/** Check destination exists Checks if there is an existing job with a destination. */
+export const checkDestinationExistsForAccount: API.OperationMethod<
+  CheckDestinationExistsForAccountRequest,
+  CheckDestinationExistsForAccountResponse,
+  CheckDestinationExistsForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(140, __c35, 0) as any as S.Schema<CheckDestinationExistsForAccountRequest>,
+  output: __S(144, __c36, 0) as any as S.Schema<CheckDestinationExistsForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckDestinationExistsForAccount",
+}));
+
+export type CheckDestinationExistsForZoneError = CloudflareOpError;
+/** Check destination exists Checks if there is an existing job with a destination. */
+export const checkDestinationExistsForZone: API.OperationMethod<
+  CheckDestinationExistsForZoneRequest,
+  CheckDestinationExistsForZoneResponse,
+  CheckDestinationExistsForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(148, __c37, 0) as any as S.Schema<CheckDestinationExistsForZoneRequest>,
+  output: __S(144, __c36, 0) as any as S.Schema<CheckDestinationExistsForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CheckDestinationExistsForZone",
+}));
+
 export type CreateEdgeError = CloudflareOpError;
 /** Create Instant Logs job Creates a new Instant Logs job for a zone. */
 export const createEdge: API.OperationMethod<
@@ -941,8 +1214,8 @@ export const createEdge: API.OperationMethod<
   CreateEdgeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<CreateEdgeRequest>,
-  output: __S(97, __c24, 1) as any as S.Schema<CreateEdgeResponse>,
+  input: __S(152, __c38, 0) as any as S.Schema<CreateEdgeRequest>,
+  output: __S(153, __c38, 1) as any as S.Schema<CreateEdgeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -951,7 +1224,7 @@ export const createEdge: API.OperationMethod<
   span: "CreateEdge",
 }));
 
-export type CreateJobForAccountError = CloudflareOpError;
+export type CreateJobForAccountError = DestinationUnauthorized | CloudflareOpError;
 /** Create Logpush job Creates a new Logpush job for an account. */
 export const createJobForAccount: API.OperationMethod<
   CreateJobForAccountRequest,
@@ -959,9 +1232,9 @@ export const createJobForAccount: API.OperationMethod<
   CreateJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<CreateJobForAccountRequest>,
-  output: __S(140, __c35, 0) as any as S.Schema<CreateJobForAccountResponse>,
-  errors: [],
+  input: __S(156, __c39, 0) as any as S.Schema<CreateJobForAccountRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<CreateJobForAccountResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -969,7 +1242,7 @@ export const createJobForAccount: API.OperationMethod<
   span: "CreateJobForAccount",
 }));
 
-export type CreateJobForZoneError = CloudflareOpError;
+export type CreateJobForZoneError = DestinationUnauthorized | CloudflareOpError;
 /** Create Logpush job Creates a new Logpush job for a zone. */
 export const createJobForZone: API.OperationMethod<
   CreateJobForZoneRequest,
@@ -977,9 +1250,9 @@ export const createJobForZone: API.OperationMethod<
   CreateJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<CreateJobForZoneRequest>,
-  output: __S(140, __c35, 0) as any as S.Schema<CreateJobForZoneResponse>,
-  errors: [],
+  input: __S(168, __c42, 0) as any as S.Schema<CreateJobForZoneRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<CreateJobForZoneResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -987,40 +1260,40 @@ export const createJobForZone: API.OperationMethod<
   span: "CreateJobForZone",
 }));
 
-export type CreateOwnershipForAccountError = CloudflareOpError;
+export type CreateOwnershipChallengeForAccountError = CloudflareOpError;
 /** Get ownership challenge Gets a new ownership challenge sent to your destination. */
-export const createOwnershipForAccount: API.OperationMethod<
-  CreateOwnershipForAccountRequest,
-  CreateOwnershipForAccountResponse,
-  CreateOwnershipForAccountError,
+export const createOwnershipChallengeForAccount: API.OperationMethod<
+  CreateOwnershipChallengeForAccountRequest,
+  CreateOwnershipChallengeForAccountResponse,
+  CreateOwnershipChallengeForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<CreateOwnershipForAccountRequest>,
-  output: __S(152, __c38, 0) as any as S.Schema<CreateOwnershipForAccountResponse>,
+  input: __S(172, __c43, 0) as any as S.Schema<CreateOwnershipChallengeForAccountRequest>,
+  output: __S(176, __c44, 0) as any as S.Schema<CreateOwnershipChallengeForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateOwnershipForAccount",
+  span: "CreateOwnershipChallengeForAccount",
 }));
 
-export type CreateOwnershipForZoneError = CloudflareOpError;
+export type CreateOwnershipChallengeForZoneError = CloudflareOpError;
 /** Get ownership challenge Gets a new ownership challenge sent to your destination. */
-export const createOwnershipForZone: API.OperationMethod<
-  CreateOwnershipForZoneRequest,
-  CreateOwnershipForZoneResponse,
-  CreateOwnershipForZoneError,
+export const createOwnershipChallengeForZone: API.OperationMethod<
+  CreateOwnershipChallengeForZoneRequest,
+  CreateOwnershipChallengeForZoneResponse,
+  CreateOwnershipChallengeForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(156, __c39, 0) as any as S.Schema<CreateOwnershipForZoneRequest>,
-  output: __S(152, __c38, 0) as any as S.Schema<CreateOwnershipForZoneResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateOwnershipChallengeForZoneRequest>,
+  output: __S(176, __c44, 0) as any as S.Schema<CreateOwnershipChallengeForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateOwnershipForZone",
+  span: "CreateOwnershipChallengeForZone",
 }));
 
 export type CreateTransformerError = CloudflareOpError;
@@ -1031,8 +1304,8 @@ export const createTransformer: API.OperationMethod<
   CreateTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c40, 0) as any as S.Schema<CreateTransformerRequest>,
-  output: __S(168, __c42, 0) as any as S.Schema<CreateTransformerResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<CreateTransformerRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<CreateTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1049,8 +1322,8 @@ export const deleteJobForAccount: API.OperationMethod<
   DeleteJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<DeleteJobForAccountRequest>,
-  output: __S(176, __c44, 0) as any as S.Schema<DeleteJobForAccountResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteJobForAccountRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteJobForAccountResponse>,
   errors: [JobNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1067,8 +1340,8 @@ export const deleteJobForZone: API.OperationMethod<
   DeleteJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DeleteJobForZoneRequest>,
-  output: __S(176, __c44, 0) as any as S.Schema<DeleteJobForZoneResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteJobForZoneRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteJobForZoneResponse>,
   errors: [JobNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1085,8 +1358,8 @@ export const deleteTransformer: API.OperationMethod<
   DeleteTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeleteTransformerRequest>,
-  output: __S(176, __c44, 0) as any as S.Schema<DeleteTransformerResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteTransformerRequest>,
+  output: __S(20, __c5, 0) as any as S.Schema<DeleteTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1095,160 +1368,6 @@ export const deleteTransformer: API.OperationMethod<
   span: "DeleteTransformer",
 }));
 
-export type DestinationExistsValidateForAccountError = CloudflareOpError;
-/** Check destination exists Checks if there is an existing job with a destination. */
-export const destinationExistsValidateForAccount: API.OperationMethod<
-  DestinationExistsValidateForAccountRequest,
-  DestinationExistsValidateForAccountResponse,
-  DestinationExistsValidateForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<DestinationExistsValidateForAccountRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DestinationExistsValidateForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DestinationExistsValidateForAccount",
-}));
-
-export type DestinationExistsValidateForZoneError = CloudflareOpError;
-/** Check destination exists Checks if there is an existing job with a destination. */
-export const destinationExistsValidateForZone: API.OperationMethod<
-  DestinationExistsValidateForZoneRequest,
-  DestinationExistsValidateForZoneResponse,
-  DestinationExistsValidateForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DestinationExistsValidateForZoneRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<DestinationExistsValidateForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DestinationExistsValidateForZone",
-}));
-
-export type DestinationValidateForAccountError = CloudflareOpError;
-/** Validate destination Validates destination. */
-export const destinationValidateForAccount: API.OperationMethod<
-  DestinationValidateForAccountRequest,
-  DestinationValidateForAccountResponse,
-  DestinationValidateForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DestinationValidateForAccountRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DestinationValidateForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DestinationValidateForAccount",
-}));
-
-export type DestinationValidateForZoneError = CloudflareOpError;
-/** Validate destination Validates destination. */
-export const destinationValidateForZone: API.OperationMethod<
-  DestinationValidateForZoneRequest,
-  DestinationValidateForZoneResponse,
-  DestinationValidateForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<DestinationValidateForZoneRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<DestinationValidateForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DestinationValidateForZone",
-}));
-
-export type GetDatasetFieldForAccountError = CloudflareOpError;
-/** List fields Lists all fields available for a dataset. The response result is. an object with key-value pairs, where keys are field names, and values are descriptions. */
-export const getDatasetFieldForAccount: API.OperationMethod<
-  GetDatasetFieldForAccountRequest,
-  GetDatasetFieldForAccountResponse,
-  GetDatasetFieldForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetDatasetFieldForAccountRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<GetDatasetFieldForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetDatasetFieldForAccount",
-}));
-
-export type GetDatasetFieldForZoneError = CloudflareOpError;
-/** List fields Lists all fields available for a dataset. The response result is. an object with key-value pairs, where keys are field names, and values are descriptions. */
-export const getDatasetFieldForZone: API.OperationMethod<
-  GetDatasetFieldForZoneRequest,
-  GetDatasetFieldForZoneResponse,
-  GetDatasetFieldForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetDatasetFieldForZoneRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<GetDatasetFieldForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetDatasetFieldForZone",
-}));
-
-export type GetDatasetJobForAccountError = CloudflareOpError;
-/** List Logpush jobs for a dataset Lists Logpush jobs for an account for a dataset. */
-export const getDatasetJobForAccount: API.PaginatedOperationMethod<
-  GetDatasetJobForAccountRequest,
-  GetDatasetJobForAccountResponse,
-  GetDatasetJobForAccountError,
-  CloudflareOpContext,
-  LogpushLogpushJob
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(44, __c11, 0) as any as S.Schema<GetDatasetJobForAccountRequest>,
-    output: __S(50, __c12, 2) as any as S.Schema<GetDatasetJobForAccountResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetDatasetJobForAccount",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type GetDatasetJobForZoneError = CloudflareOpError;
-/** List Logpush jobs for a dataset Lists Logpush jobs for a zone for a dataset. */
-export const getDatasetJobForZone: API.PaginatedOperationMethod<
-  GetDatasetJobForZoneRequest,
-  GetDatasetJobForZoneResponse,
-  GetDatasetJobForZoneError,
-  CloudflareOpContext,
-  LogpushLogpushJob
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<GetDatasetJobForZoneRequest>,
-    output: __S(50, __c12, 2) as any as S.Schema<GetDatasetJobForZoneResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetDatasetJobForZone",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
 export type GetEdgeError = CloudflareOpError;
 /** List Instant Logs jobs Lists Instant Logs jobs for a zone. */
 export const getEdge: API.PaginatedOperationMethod<
@@ -1256,11 +1375,11 @@ export const getEdge: API.PaginatedOperationMethod<
   GetEdgeResponse,
   GetEdgeError,
   CloudflareOpContext,
-  LogpushInstantLogsJob
+  InstantLogsJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c14, 0) as any as S.Schema<GetEdgeRequest>,
-    output: __S(59, __c14, 3) as any as S.Schema<GetEdgeResponse>,
+    input: __S(32, __c8, 0) as any as S.Schema<GetEdgeRequest>,
+    output: __S(35, __c8, 3) as any as S.Schema<GetEdgeResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1280,8 +1399,8 @@ export const getJobForAccount: API.OperationMethod<
   GetJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<GetJobForAccountRequest>,
-  output: __S(140, __c35, 0) as any as S.Schema<GetJobForAccountResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetJobForAccountRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<GetJobForAccountResponse>,
   errors: [JobNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1298,8 +1417,8 @@ export const getJobForZone: API.OperationMethod<
   GetJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<GetJobForZoneRequest>,
-  output: __S(140, __c35, 0) as any as S.Schema<GetJobForZoneResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetJobForZoneRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<GetJobForZoneResponse>,
   errors: [JobNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1316,8 +1435,8 @@ export const getTransformer: API.OperationMethod<
   GetTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<GetTransformerRequest>,
-  output: __S(168, __c42, 0) as any as S.Schema<GetTransformerResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetTransformerRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1326,23 +1445,105 @@ export const getTransformer: API.OperationMethod<
   span: "GetTransformer",
 }));
 
-export type GetTransformersContentError = CloudflareOpError;
+export type GetTransformerContentError = CloudflareOpError;
 /** Get transformer content Returns the SQL query content for a transformer. Without query params, returns the latest version. With `version_id`, returns the specified version. */
-export const getTransformersContent: API.OperationMethod<
-  GetTransformersContentRequest,
-  GetTransformersContentResponse,
-  GetTransformersContentError,
+export const getTransformerContent: API.OperationMethod<
+  GetTransformerContentRequest,
+  GetTransformerContentResponse,
+  GetTransformerContentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<GetTransformersContentRequest>,
-  output: __S(73, __c18, 1) as any as S.Schema<GetTransformersContentResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetTransformerContentRequest>,
+  output: __S(49, __c12, 1) as any as S.Schema<GetTransformerContentResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetTransformersContent",
+  span: "GetTransformerContent",
 }));
+
+export type ListDatasetFieldsForAccountError = CloudflareOpError;
+/** List fields Lists all fields available for a dataset. The response result is. an object with key-value pairs, where keys are field names, and values are descriptions. */
+export const listDatasetFieldsForAccount: API.OperationMethod<
+  ListDatasetFieldsForAccountRequest,
+  ListDatasetFieldsForAccountResponse,
+  ListDatasetFieldsForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(52, __c13, 0) as any as S.Schema<ListDatasetFieldsForAccountRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<ListDatasetFieldsForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDatasetFieldsForAccount",
+}));
+
+export type ListDatasetFieldsForZoneError = CloudflareOpError;
+/** List fields Lists all fields available for a dataset. The response result is. an object with key-value pairs, where keys are field names, and values are descriptions. */
+export const listDatasetFieldsForZone: API.OperationMethod<
+  ListDatasetFieldsForZoneRequest,
+  ListDatasetFieldsForZoneResponse,
+  ListDatasetFieldsForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(60, __c15, 0) as any as S.Schema<ListDatasetFieldsForZoneRequest>,
+  output: __S(57, __c14, 1) as any as S.Schema<ListDatasetFieldsForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDatasetFieldsForZone",
+}));
+
+export type ListDatasetJobsForAccountError = CloudflareOpError;
+/** List Logpush jobs for a dataset Lists Logpush jobs for an account for a dataset. */
+export const listDatasetJobsForAccount: API.PaginatedOperationMethod<
+  ListDatasetJobsForAccountRequest,
+  ListDatasetJobsForAccountResponse,
+  ListDatasetJobsForAccountError,
+  CloudflareOpContext,
+  LogpushJob
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(64, __c16, 0) as any as S.Schema<ListDatasetJobsForAccountRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListDatasetJobsForAccountResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDatasetJobsForAccount",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListDatasetJobsForZoneError = CloudflareOpError;
+/** List Logpush jobs for a dataset Lists Logpush jobs for a zone for a dataset. */
+export const listDatasetJobsForZone: API.PaginatedOperationMethod<
+  ListDatasetJobsForZoneRequest,
+  ListDatasetJobsForZoneResponse,
+  ListDatasetJobsForZoneError,
+  CloudflareOpContext,
+  LogpushJob
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(72, __c18, 0) as any as S.Schema<ListDatasetJobsForZoneRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListDatasetJobsForZoneResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListDatasetJobsForZone",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type ListJobsForAccountError = Forbidden | NotFound | CloudflareOpError;
 /** List Logpush jobs Lists Logpush jobs for an account. */
@@ -1351,11 +1552,11 @@ export const listJobsForAccount: API.PaginatedOperationMethod<
   ListJobsForAccountResponse,
   ListJobsForAccountError,
   CloudflareOpContext,
-  LogpushLogpushJob
+  LogpushJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(76, __c19, 0) as any as S.Schema<ListJobsForAccountRequest>,
-    output: __S(50, __c12, 2) as any as S.Schema<ListJobsForAccountResponse>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListJobsForAccountResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1374,11 +1575,11 @@ export const listJobsForZone: API.PaginatedOperationMethod<
   ListJobsForZoneResponse,
   ListJobsForZoneError,
   CloudflareOpContext,
-  LogpushLogpushJob
+  LogpushJob
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(80, __c20, 0) as any as S.Schema<ListJobsForZoneRequest>,
-    output: __S(50, __c12, 2) as any as S.Schema<ListJobsForZoneResponse>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListJobsForZoneResponse>,
     errors: [Forbidden, NotFound],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1408,58 +1609,22 @@ export const listTransformers: API.OperationMethod<
   span: "ListTransformers",
 }));
 
-export type ListTransformersVersionsError = CloudflareOpError;
+export type ListTransformerVersionsError = CloudflareOpError;
 /** List transformer versions Returns version metadata for a transformer, newest first. Each version corresponds to a SQL query update. */
-export const listTransformersVersions: API.OperationMethod<
-  ListTransformersVersionsRequest,
-  ListTransformersVersionsResponse,
-  ListTransformersVersionsError,
+export const listTransformerVersions: API.OperationMethod<
+  ListTransformerVersionsRequest,
+  ListTransformerVersionsResponse,
+  ListTransformerVersionsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<ListTransformersVersionsRequest>,
-  output: __S(91, __c22, 3) as any as S.Schema<ListTransformersVersionsResponse>,
+  input: __S(88, __c22, 0) as any as S.Schema<ListTransformerVersionsRequest>,
+  output: __S(91, __c22, 3) as any as S.Schema<ListTransformerVersionsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ListTransformersVersions",
-}));
-
-export type OriginValidateForAccountError = CloudflareOpError;
-/** Validate origin Validates logpull origin with logpull_options. */
-export const originValidateForAccount: API.OperationMethod<
-  OriginValidateForAccountRequest,
-  OriginValidateForAccountResponse,
-  OriginValidateForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<OriginValidateForAccountRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<OriginValidateForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "OriginValidateForAccount",
-}));
-
-export type OriginValidateForZoneError = CloudflareOpError;
-/** Validate origin Validates logpull origin with logpull_options. */
-export const originValidateForZone: API.OperationMethod<
-  OriginValidateForZoneRequest,
-  OriginValidateForZoneResponse,
-  OriginValidateForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<OriginValidateForZoneRequest>,
-  output: __S(24, __c6, 0) as any as S.Schema<OriginValidateForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "OriginValidateForZone",
+  span: "ListTransformerVersions",
 }));
 
 export type PreviewTransformerError = CloudflareOpError;
@@ -1470,8 +1635,8 @@ export const previewTransformer: API.OperationMethod<
   PreviewTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(105, __c26, 1) as any as S.Schema<PreviewTransformerRequest>,
-  output: __S(107, __c26, 3) as any as S.Schema<PreviewTransformerResponse>,
+  input: __S(93, __c23, 1) as any as S.Schema<PreviewTransformerRequest>,
+  output: __S(95, __c23, 3) as any as S.Schema<PreviewTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1480,7 +1645,7 @@ export const previewTransformer: API.OperationMethod<
   span: "PreviewTransformer",
 }));
 
-export type UpdateJobForAccountError = CloudflareOpError;
+export type UpdateJobForAccountError = DestinationUnauthorized | CloudflareOpError;
 /** Update Logpush job Updates a Logpush job. */
 export const updateJobForAccount: API.OperationMethod<
   UpdateJobForAccountRequest,
@@ -1488,9 +1653,9 @@ export const updateJobForAccount: API.OperationMethod<
   UpdateJobForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<UpdateJobForAccountRequest>,
-  output: __S(140, __c35, 0) as any as S.Schema<UpdateJobForAccountResponse>,
-  errors: [],
+  input: __S(96, __c24, 0) as any as S.Schema<UpdateJobForAccountRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<UpdateJobForAccountResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1498,7 +1663,7 @@ export const updateJobForAccount: API.OperationMethod<
   span: "UpdateJobForAccount",
 }));
 
-export type UpdateJobForZoneError = CloudflareOpError;
+export type UpdateJobForZoneError = DestinationUnauthorized | CloudflareOpError;
 /** Update Logpush job Updates a Logpush job. */
 export const updateJobForZone: API.OperationMethod<
   UpdateJobForZoneRequest,
@@ -1506,9 +1671,9 @@ export const updateJobForZone: API.OperationMethod<
   UpdateJobForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<UpdateJobForZoneRequest>,
-  output: __S(140, __c35, 0) as any as S.Schema<UpdateJobForZoneResponse>,
-  errors: [],
+  input: __S(100, __c25, 0) as any as S.Schema<UpdateJobForZoneRequest>,
+  output: __S(164, __c41, 0) as any as S.Schema<UpdateJobForZoneResponse>,
+  errors: [DestinationUnauthorized],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -1524,8 +1689,8 @@ export const updateTransformer: API.OperationMethod<
   UpdateTransformerError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<UpdateTransformerRequest>,
-  output: __S(168, __c42, 0) as any as S.Schema<UpdateTransformerResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<UpdateTransformerRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<UpdateTransformerResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1534,44 +1699,210 @@ export const updateTransformer: API.OperationMethod<
   span: "UpdateTransformer",
 }));
 
-export type ValidateOwnershipForAccountError = CloudflareOpError;
-/** Validate ownership challenge Validates ownership challenge of the destination. */
-export const validateOwnershipForAccount: API.OperationMethod<
-  ValidateOwnershipForAccountRequest,
-  ValidateOwnershipForAccountResponse,
-  ValidateOwnershipForAccountError,
+export type ValidateDestinationForAccountError = CloudflareOpError;
+/** Validate destination Validates destination. */
+export const validateDestinationForAccount: API.OperationMethod<
+  ValidateDestinationForAccountRequest,
+  ValidateDestinationForAccountResponse,
+  ValidateDestinationForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<ValidateOwnershipForAccountRequest>,
-  output: __S(124, __c31, 0) as any as S.Schema<ValidateOwnershipForAccountResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<ValidateDestinationForAccountRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateDestinationForAccountResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ValidateOwnershipForAccount",
+  span: "ValidateDestinationForAccount",
 }));
 
-export type ValidateOwnershipForZoneError = CloudflareOpError;
-/** Validate ownership challenge Validates ownership challenge of the destination. */
-export const validateOwnershipForZone: API.OperationMethod<
-  ValidateOwnershipForZoneRequest,
-  ValidateOwnershipForZoneResponse,
-  ValidateOwnershipForZoneError,
+export type ValidateDestinationForZoneError = CloudflareOpError;
+/** Validate destination Validates destination. */
+export const validateDestinationForZone: API.OperationMethod<
+  ValidateDestinationForZoneRequest,
+  ValidateDestinationForZoneResponse,
+  ValidateDestinationForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<ValidateOwnershipForZoneRequest>,
-  output: __S(124, __c31, 0) as any as S.Schema<ValidateOwnershipForZoneResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<ValidateDestinationForZoneRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateDestinationForZoneResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "ValidateOwnershipForZone",
+  span: "ValidateDestinationForZone",
+}));
+
+export type ValidateOriginForAccountError = CloudflareOpError;
+/** Validate origin Validates logpull origin with logpull_options. */
+export const validateOriginForAccount: API.OperationMethod<
+  ValidateOriginForAccountRequest,
+  ValidateOriginForAccountResponse,
+  ValidateOriginForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(120, __c30, 0) as any as S.Schema<ValidateOriginForAccountRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateOriginForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ValidateOriginForAccount",
+}));
+
+export type ValidateOriginForZoneError = CloudflareOpError;
+/** Validate origin Validates logpull origin with logpull_options. */
+export const validateOriginForZone: API.OperationMethod<
+  ValidateOriginForZoneRequest,
+  ValidateOriginForZoneResponse,
+  ValidateOriginForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(124, __c31, 0) as any as S.Schema<ValidateOriginForZoneRequest>,
+  output: __S(112, __c28, 0) as any as S.Schema<ValidateOriginForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ValidateOriginForZone",
+}));
+
+export type ValidateOwnershipChallengeForAccountError = CloudflareOpError;
+/** Validate ownership challenge Validates ownership challenge of the destination. */
+export const validateOwnershipChallengeForAccount: API.OperationMethod<
+  ValidateOwnershipChallengeForAccountRequest,
+  ValidateOwnershipChallengeForAccountResponse,
+  ValidateOwnershipChallengeForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c32, 0) as any as S.Schema<ValidateOwnershipChallengeForAccountRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ValidateOwnershipChallengeForAccountResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ValidateOwnershipChallengeForAccount",
+}));
+
+export type ValidateOwnershipChallengeForZoneError = CloudflareOpError;
+/** Validate ownership challenge Validates ownership challenge of the destination. */
+export const validateOwnershipChallengeForZone: API.OperationMethod<
+  ValidateOwnershipChallengeForZoneRequest,
+  ValidateOwnershipChallengeForZoneResponse,
+  ValidateOwnershipChallengeForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(136, __c34, 0) as any as S.Schema<ValidateOwnershipChallengeForZoneRequest>,
+  output: __S(132, __c33, 0) as any as S.Schema<ValidateOwnershipChallengeForZoneResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ValidateOwnershipChallengeForZone",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/logpush/ownership", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateOwnershipChallengeForZoneRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          code: S.String,
+          description: S.optional(S.String),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/logpush/transformers",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateTransformerRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.NullOr(S.String)),
+          objectTag: S.optional(S.NullOr(S.String).pipe(T.Body("object_tag"))),
+          objectType: S.optional(S.NullOr(S.String).pipe(T.Body("object_type"))),
+        }),
+      ).annotate({ identifier: "TransformerJobRef" });
+    case 1:
+      return S.Array(__S(8, __c2, 0));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          associatedJobs: S.optional(S.NullOr(__S(9, __c2, 1)).pipe(T.Body("associated_jobs"))),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          dataset: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.Number)),
+          name: S.optional(S.NullOr(S.String)),
+          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateTransformerResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.Number.pipe(T.Label("job_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/logpush/jobs/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteJobForAccountRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteJobForAccountResponse" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1586,7 +1917,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "DeleteJobForZoneRequest" });
   }
 }
-function __c1(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1605,104 +1936,115 @@ function __c1(j: number): any {
       ).annotate({ identifier: "DeleteTransformerRequest" });
   }
 }
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/logpush/validate/destination/exists",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DestinationExistsValidateForAccountRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          exists: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DestinationExistsValidateForAccountResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/zones/{zone_id}/logpush/validate/destination/exists",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DestinationExistsValidateForZoneRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/logpush/validate/destination",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DestinationValidateForAccountRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.NullOr(S.String)),
-          valid: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DestinationValidateForAccountResponse" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/zones/{zone_id}/logpush/validate/destination",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DestinationValidateForZoneRequest" });
-  }
-}
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logpush/edge/jobs", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEdgeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          destinationConf: S.optional(S.NullOr(S.String).pipe(T.Body("destination_conf"))),
+          fields: S.optional(S.NullOr(S.String)),
+          filter: S.optional(S.NullOr(S.String)),
+          sample: S.optional(S.NullOr(S.Number)),
+          sessionId: S.optional(S.NullOr(S.String).pipe(T.Body("session_id"))),
+        }),
+      ).annotate({ identifier: "InstantLogsJob" });
+    case 2:
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(33, __c8, 1)));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(34, __c8, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEdgeResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.Number.pipe(T.Label("job_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/logpush/jobs/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetJobForAccountRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          jobId: S.Number.pipe(T.Label("job_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logpush/jobs/{job_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetJobForZoneRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          transformerId: S.Number.pipe(T.Label("transformer_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/logpush/transformers/{transformer_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTransformerRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          transformerId: S.Number.pipe(T.Label("transformer_id")),
+          versionId: S.optional(S.Number.pipe(T.Query("version_id"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/logpush/transformers/{transformer_id}/content",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTransformerContentRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          content: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTransformerContentResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1718,20 +2060,20 @@ function __c8(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetFieldForAccountRequest" });
+      ).annotate({ identifier: "ListDatasetFieldsForAccountRequest" });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
     case 1:
       return S.suspend(() =>
-        __S(36, __c9, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetFieldForAccountResponse" });
+        __S(56, __c14, 0).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDatasetFieldsForAccountResponse" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1747,10 +2089,10 @@ function __c10(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetFieldForZoneRequest" });
+      ).annotate({ identifier: "ListDatasetFieldsForZoneRequest" });
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1766,10 +2108,10 @@ function __c11(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetJobForAccountRequest" });
+      ).annotate({ identifier: "ListDatasetJobsForAccountRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1790,29 +2132,29 @@ function __c12(j: number): any {
           lastComplete: S.optional(S.NullOr(S.String).pipe(T.Body("last_complete"))),
           lastError: S.optional(S.NullOr(S.String).pipe(T.Body("last_error"))),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(138, __c34, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
         }),
-      ).annotate({ identifier: "LogpushLogpushJob" });
+      ).annotate({ identifier: "LogpushJob" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(48, __c12, 0)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(68, __c17, 0)));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(49, __c12, 1).pipe(T.EnvelopePayload()),
+          result: __S(69, __c17, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetJobForAccountResponse" });
+      ).annotate({ identifier: "ListDatasetJobsForAccountResponse" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1828,115 +2170,7 @@ function __c13(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDatasetJobForZoneRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logpush/edge/jobs", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEdgeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          destinationConf: S.optional(S.NullOr(S.String).pipe(T.Body("destination_conf"))),
-          fields: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(S.String)),
-          sample: S.optional(S.NullOr(S.Number)),
-          sessionId: S.optional(S.NullOr(S.String).pipe(T.Body("session_id"))),
-        }),
-      ).annotate({ identifier: "LogpushInstantLogsJob" });
-    case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(57, __c14, 1)));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(58, __c14, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEdgeResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          jobId: S.Number.pipe(T.Label("job_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/logpush/jobs/{job_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetJobForAccountRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          jobId: S.Number.pipe(T.Label("job_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/logpush/jobs/{job_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetJobForZoneRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          transformerId: S.Number.pipe(T.Label("transformer_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/logpush/transformers/{transformer_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTransformerRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          transformerId: S.Number.pipe(T.Label("transformer_id")),
-          versionId: S.optional(S.Number.pipe(T.Query("version_id"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/logpush/transformers/{transformer_id}/content",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTransformersContentRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          content: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTransformersContentResponse" });
+      ).annotate({ identifier: "ListDatasetJobsForZoneRequest" });
   }
 }
 function __c19(j: number): any {
@@ -1982,7 +2216,7 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          associatedJobs: S.optional(S.NullOr(__S(165, __c41, 1)).pipe(T.Body("associated_jobs"))),
+          associatedJobs: S.optional(S.NullOr(__S(9, __c2, 1)).pipe(T.Body("associated_jobs"))),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           dataset: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
@@ -2016,7 +2250,7 @@ function __c22(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListTransformersVersionsRequest" });
+      ).annotate({ identifier: "ListTransformerVersionsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2024,16 +2258,189 @@ function __c22(j: number): any {
           id: S.optional(S.NullOr(S.Number)),
           version: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "LogpushTransformerVersion" });
+      ).annotate({ identifier: "TransformerVersion" });
     case 2:
       return S.Array(__S(89, __c22, 1));
     case 3:
       return S.suspend(() =>
         __S(90, __c22, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListTransformersVersionsResponse" });
+      ).annotate({ identifier: "ListTransformerVersionsResponse" });
   }
 }
 function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          input: __S(92, __c23, 0),
+          sql: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/logpush/transformers/preview",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PreviewTransformerRequest" });
+    case 2:
+      return S.Array(__S(92, __c23, 0));
+    case 3:
+      return S.suspend(() =>
+        S.NullOr(__S(94, __c23, 2)).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "PreviewTransformerResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jobId: S.Number.pipe(T.Label("job_id")),
+          destinationConf: S.optional(
+            S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+          ),
+          enabled: S.optional(S.Boolean),
+          filter: S.optional(S.NullOr(S.String)),
+          filterAttackTraffic: S.optional(S.Boolean.pipe(T.Body("filter_attack_traffic"))),
+          frequency: S.optional(S.NullOr(S.String)),
+          kind: S.optional(S.String),
+          logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadIntervalSeconds: S.optional(
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
+          ),
+          maxUploadRecords: S.optional(
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
+          ),
+          name: S.optional(S.NullOr(S.String)),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
+          ownershipChallenge: S.optional(
+            S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
+          ),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/logpush/jobs/{job_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateJobForAccountRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          jobId: S.Number.pipe(T.Label("job_id")),
+          destinationConf: S.optional(
+            S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+          ),
+          enabled: S.optional(S.Boolean),
+          filter: S.optional(S.NullOr(S.String)),
+          filterAttackTraffic: S.optional(S.Boolean.pipe(T.Body("filter_attack_traffic"))),
+          frequency: S.optional(S.NullOr(S.String)),
+          kind: S.optional(S.String),
+          logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadIntervalSeconds: S.optional(
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
+          ),
+          maxUploadRecords: S.optional(
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
+          ),
+          name: S.optional(S.NullOr(S.String)),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
+          ownershipChallenge: S.optional(
+            S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
+          ),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/logpush/jobs/{job_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateJobForZoneRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          transformerId: S.Number.pipe(T.Label("transformer_id")),
+          code: S.optional(S.String),
+          description: S.optional(S.String),
+          name: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/logpush/transformers/{transformer_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateTransformerRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/logpush/validate/destination",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ValidateDestinationForAccountRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.NullOr(S.String)),
+          valid: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ValidateDestinationForAccountResponse" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/logpush/validate/destination",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ValidateDestinationForZoneRequest" });
+  }
+}
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2049,10 +2456,123 @@ function __c23(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "OriginValidateForAccountRequest" });
+      ).annotate({ identifier: "ValidateOriginForAccountRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          logpullOptions: S.NullOr(S.String).pipe(T.Body("logpull_options")),
+        })
+          .pipe(
+            T.Http({ method: "POST", uri: "/zones/{zone_id}/logpush/validate/origin", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ValidateOriginForZoneRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+          ownershipChallenge: S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/logpush/ownership/validate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ValidateOwnershipChallengeForAccountRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          valid: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ValidateOwnershipChallengeForAccountResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+          ownershipChallenge: S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/logpush/ownership/validate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ValidateOwnershipChallengeForZoneRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/logpush/validate/destination/exists",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckDestinationExistsForAccountRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          exists: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckDestinationExistsForAccountResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/zones/{zone_id}/logpush/validate/destination/exists",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CheckDestinationExistsForZoneRequest" });
+  }
+}
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2077,196 +2597,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateEdgeResponse" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          logpullOptions: S.NullOr(S.String).pipe(T.Body("logpull_options")),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/zones/{zone_id}/logpush/validate/origin", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "OriginValidateForZoneRequest" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          input: __S(104, __c26, 0),
-          sql: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/logpush/transformers/preview",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PreviewTransformerRequest" });
-    case 2:
-      return S.Array(__S(104, __c26, 0));
-    case 3:
-      return S.suspend(() =>
-        S.NullOr(__S(106, __c26, 2)).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PreviewTransformerResponse" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          jobId: S.Number.pipe(T.Label("job_id")),
-          destinationConf: S.optional(
-            S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-          ),
-          enabled: S.optional(S.Boolean),
-          filter: S.optional(S.NullOr(S.String)),
-          filterAttackTraffic: S.optional(S.Boolean.pipe(T.Body("filter_attack_traffic"))),
-          frequency: S.optional(S.NullOr(S.String)),
-          kind: S.optional(S.String),
-          logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_bytes"))),
-          maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_interval_seconds")),
-          ),
-          maxUploadRecords: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_records")),
-          ),
-          name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(138, __c34, 2)).pipe(T.Body("output_options"))),
-          ownershipChallenge: S.optional(
-            S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
-          ),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/logpush/jobs/{job_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateJobForAccountRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          jobId: S.Number.pipe(T.Label("job_id")),
-          destinationConf: S.optional(
-            S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-          ),
-          enabled: S.optional(S.Boolean),
-          filter: S.optional(S.NullOr(S.String)),
-          filterAttackTraffic: S.optional(S.Boolean.pipe(T.Body("filter_attack_traffic"))),
-          frequency: S.optional(S.NullOr(S.String)),
-          kind: S.optional(S.String),
-          logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_bytes"))),
-          maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_interval_seconds")),
-          ),
-          maxUploadRecords: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_records")),
-          ),
-          name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(138, __c34, 2)).pipe(T.Body("output_options"))),
-          ownershipChallenge: S.optional(
-            S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
-          ),
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/logpush/jobs/{job_id}", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateJobForZoneRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          transformerId: S.Number.pipe(T.Label("transformer_id")),
-          code: S.optional(S.String),
-          description: S.optional(S.String),
-          name: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/logpush/transformers/{transformer_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateTransformerRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-          ownershipChallenge: S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/logpush/ownership/validate",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ValidateOwnershipForAccountRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          valid: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ValidateOwnershipForAccountResponse" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-          ownershipChallenge: S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/zones/{zone_id}/logpush/ownership/validate",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ValidateOwnershipForZoneRequest" });
-  }
-}
-function __c33(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2280,15 +2611,15 @@ function __c33(j: number): any {
           frequency: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(138, __c34, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
           ownershipChallenge: S.optional(
             S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
           ),
@@ -2298,7 +2629,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "CreateJobForAccountRequest" });
   }
 }
-function __c34(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.Union([S.Number, S.Number]);
@@ -2310,7 +2641,7 @@ function __c34(j: number): any {
           batchPrefix: S.optional(S.NullOr(S.String).pipe(T.Body("batch_prefix"))),
           batchSuffix: S.optional(S.NullOr(S.String).pipe(T.Body("batch_suffix"))),
           fieldDelimiter: S.optional(S.NullOr(S.String).pipe(T.Body("field_delimiter"))),
-          fieldNames: S.optional(S.NullOr(__S(137, __c34, 1)).pipe(T.Body("field_names"))),
+          fieldNames: S.optional(S.NullOr(__S(161, __c40, 1)).pipe(T.Body("field_names"))),
           mergeSubrequests: S.optional(S.NullOr(S.Boolean).pipe(T.Body("merge_subrequests"))),
           outputType: S.optional(S.NullOr(S.String).pipe(T.Body("output_type"))),
           recordDelimiter: S.optional(S.NullOr(S.String).pipe(T.Body("record_delimiter"))),
@@ -2321,10 +2652,10 @@ function __c34(j: number): any {
           timestampFormat: S.optional(S.NullOr(S.String).pipe(T.Body("timestamp_format"))),
           "cve-2021-44228": S.optional(S.NullOr(S.Boolean).pipe(T.Body("CVE-2021-44228"))),
         }),
-      ).annotate({ identifier: "LogpushOutputOptions" });
+      ).annotate({ identifier: "OutputOptions" });
   }
 }
-function __c35(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2345,20 +2676,20 @@ function __c35(j: number): any {
           lastComplete: S.optional(S.NullOr(S.String).pipe(T.Body("last_complete"))),
           lastError: S.optional(S.NullOr(S.String).pipe(T.Body("last_error"))),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(138, __c34, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateJobForAccountResponse" });
   }
 }
-function __c36(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2372,15 +2703,15 @@ function __c36(j: number): any {
           frequency: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.String),
           logpullOptions: S.optional(S.NullOr(S.String).pipe(T.Body("logpull_options"))),
-          maxUploadBytes: S.optional(S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_bytes"))),
+          maxUploadBytes: S.optional(S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_bytes"))),
           maxUploadIntervalSeconds: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_interval_seconds")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_interval_seconds")),
           ),
           maxUploadRecords: S.optional(
-            S.NullOr(__S(136, __c34, 0)).pipe(T.Body("max_upload_records")),
+            S.NullOr(__S(160, __c40, 0)).pipe(T.Body("max_upload_records")),
           ),
           name: S.optional(S.NullOr(S.String)),
-          outputOptions: S.optional(S.NullOr(__S(138, __c34, 2)).pipe(T.Body("output_options"))),
+          outputOptions: S.optional(S.NullOr(__S(162, __c40, 2)).pipe(T.Body("output_options"))),
           ownershipChallenge: S.optional(
             S.String.pipe(T.Body("ownership_challenge"), T.SensitiveValue({})),
           ),
@@ -2390,7 +2721,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CreateJobForZoneRequest" });
   }
 }
-function __c37(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2402,10 +2733,10 @@ function __c37(j: number): any {
             T.Http({ method: "POST", uri: "/accounts/{account_id}/logpush/ownership", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOwnershipForAccountRequest" });
+      ).annotate({ identifier: "CreateOwnershipChallengeForAccountRequest" });
   }
 }
-function __c38(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2414,101 +2745,7 @@ function __c38(j: number): any {
           message: S.optional(S.NullOr(S.String)),
           valid: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOwnershipForAccountResponse" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          destinationConf: S.String.pipe(T.Body("destination_conf"), T.SensitiveValue({})),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/logpush/ownership", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateOwnershipForZoneRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          code: S.String,
-          description: S.optional(S.String),
-          name: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/logpush/transformers",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateTransformerRequest" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.Number)),
-          name: S.optional(S.NullOr(S.String)),
-          objectTag: S.optional(S.NullOr(S.String).pipe(T.Body("object_tag"))),
-          objectType: S.optional(S.NullOr(S.String).pipe(T.Body("object_type"))),
-        }),
-      ).annotate({ identifier: "LogpushTransformerJobRef" });
-    case 1:
-      return S.Array(__S(164, __c41, 0));
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          associatedJobs: S.optional(S.NullOr(__S(165, __c41, 1)).pipe(T.Body("associated_jobs"))),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          dataset: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.Number)),
-          name: S.optional(S.NullOr(S.String)),
-          updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateTransformerResponse" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          jobId: S.Number.pipe(T.Label("job_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/logpush/jobs/{job_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteJobForAccountRequest" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.Number)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteJobForAccountResponse" });
+      ).annotate({ identifier: "CreateOwnershipChallengeForAccountResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

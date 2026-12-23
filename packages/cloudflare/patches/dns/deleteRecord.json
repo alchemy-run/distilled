@@ -2,16 +2,6 @@
   "description": "Align dns#RecordsDelete with distilled cloudflare/dns deleteRecord; classify DNS error 81044 (Record does not exist.) as RecordNotFound",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#DeleteRecord/input/target",
-      "value": "com.cloudflare.dns#DeleteRecordRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#DeleteRecord/output/target",
-      "value": "com.cloudflare.dns#DeleteRecordResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#DeleteRecord/errors",
       "value": [

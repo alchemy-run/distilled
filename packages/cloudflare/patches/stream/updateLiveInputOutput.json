@@ -2,16 +2,6 @@
   "description": "Align stream#LiveInputsOutputsUpdate with distilled cloudflare/stream updateLiveInputOutput",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#UpdateLiveInputOutput/input/target",
-      "value": "com.cloudflare.stream#UpdateLiveInputOutputRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#UpdateLiveInputOutput/output/target",
-      "value": "com.cloudflare.stream#UpdateLiveInputOutputResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.stream#UpdateLiveInputOutput/errors",
       "value": [

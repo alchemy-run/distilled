@@ -52,7 +52,7 @@ export interface GetsAllValidChannelAccessTokenKeyIdsRequest {
   /** `urn:ietf:params:oauth:client-assertion-type:jwt-bearer` */
   client_assertion_type: string;
   /** A JSON Web Token (JWT) (opens new window)the client needs to create and sign with the private key. */
-  client_assertion: string | Redacted.Redacted<string>;
+  client_assertion: Redacted.Redacted<string>;
 }
 /** Array of channel access token key IDs. */
 export type ChannelAccessTokenKeyIdsResponseKidsList = Array<string>;
@@ -67,12 +67,12 @@ export interface IssueChannelTokenRequest {
   /** Channel ID. */
   client_id: string;
   /** Channel secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 /** Issued short-lived channel access token */
 export interface IssueShortLivedChannelAccessTokenResponse {
   /** A short-lived channel access token. Valid for 30 days. Note: Channel access tokens cannot be refreshed. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Time until channel access token expires in seconds from time the token is issued. */
   expires_in: number;
   /** Token type. The value is always `Bearer`. */
@@ -84,12 +84,12 @@ export interface IssueChannelTokenByJWTRequest {
   /** urn:ietf:params:oauth:client-assertion-type:jwt-bearer */
   client_assertion_type: string;
   /** A JSON Web Token the client needs to create and sign with the private key of the Assertion Signing Key. */
-  client_assertion: string | Redacted.Redacted<string>;
+  client_assertion: Redacted.Redacted<string>;
 }
 /** Issued channel access token */
 export interface IssueChannelAccessTokenResponse {
   /** Channel access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Amount of time in seconds from issue to expiration of the channel access token */
   expires_in: number;
   /** A token type. */
@@ -109,7 +109,7 @@ export interface IssueStatelessChannelTokenByJWTAssertionRequest {
   /** URL-encoded value of `urn:ietf:params:oauth:client-assertion-type:jwt-bearer` */
   client_assertion_type: IssueStatelessChannelTokenByJWTAssertionRequestClientAssertionType;
   /** A JSON Web Token the client needs to create and sign with the private key of the Assertion Signing Key. */
-  client_assertion: string | Redacted.Redacted<string>;
+  client_assertion: Redacted.Redacted<string>;
 }
 /** `client_credentials` */
 export type IssueStatelessChannelTokenByClientSecretRequestGrantType = "client_credentials";
@@ -120,7 +120,7 @@ export interface IssueStatelessChannelTokenByClientSecretRequest {
   /** Channel ID. */
   client_id: string;
   /** Channel secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export type IssueStatelessChannelTokenRequestBody =
   | IssueStatelessChannelTokenByJWTAssertionRequest
@@ -131,7 +131,7 @@ export interface IssueStatelessChannelTokenRequest {
 /** Issued stateless channel access token */
 export interface IssueStatelessChannelAccessTokenResponse {
   /** A stateless channel access token. The token is an opaque string which means its format is an implementation detail and the consumer of this token should never try to use the data parsed from the token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Duration in seconds after which the issued access token expires */
   expires_in: number;
   /** Token type. The value is always `Bearer`. */
@@ -139,21 +139,21 @@ export interface IssueStatelessChannelAccessTokenResponse {
 }
 export interface RevokeChannelTokenRequest {
   /** A short-lived or long-lived channel access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface RevokeChannelTokenResponse {}
 export interface RevokeChannelTokenByJWTRequest {
   /** Channel ID */
   client_id: string;
   /** Channel Secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Channel access token */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface RevokeChannelTokenByJWTResponse {}
 export interface VerifyChannelTokenRequest {
   /** A short-lived or long-lived channel access token. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 /** Verification result */
 export interface VerifyChannelAccessTokenResponse {
@@ -166,7 +166,7 @@ export interface VerifyChannelAccessTokenResponse {
 }
 export interface VerifyChannelTokenByJWTRequest {
   /** Channel access token with a user-specified expiration (Channel Access Token v2.1). */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 /** Error response of the Channel access token */
 export interface ErrorResponse {

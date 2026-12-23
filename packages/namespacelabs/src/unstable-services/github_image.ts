@@ -137,13 +137,13 @@ export class Unauthenticated
 }
 
 export type StringList = Array<string>;
-export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT";
+export type StringMatcherOperator = "OPERATOR_UNKNOWN" | "IS_ANY_OF" | "IS_NOT" | (string & {});
 export interface StringMatcher {
   values?: StringList | undefined;
-  op?: StringMatcherOperator | (string & {}) | undefined;
+  op?: StringMatcherOperator | undefined;
 }
-export type ReleaseStage = "STAGE_UNKNOWN" | "PRODUCTION" | "CANARY";
-export type ReleaseStageList = Array<ReleaseStage | (string & {})>;
+export type ReleaseStage = "STAGE_UNKNOWN" | "PRODUCTION" | "CANARY" | (string & {});
+export type ReleaseStageList = Array<ReleaseStage>;
 export interface ListBaseImagesRequest {
   /** Filter by labels (e.g., "ubuntu-24.04", "macos-15"). */
   labels?: StringMatcher | undefined;
@@ -163,7 +163,7 @@ export interface Package {
   isDefault: boolean;
 }
 export type PackageList = Array<Package>;
-export type DeprecatedReleaseChannel = "CHANNEL_UNKNOWN" | "STABLE" | "EDGE";
+export type DeprecatedReleaseChannel = "CHANNEL_UNKNOWN" | "STABLE" | "EDGE" | (string & {});
 export interface BaseImageCaveat {
   text: string;
   linkUrl: string;
@@ -276,11 +276,11 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          type: S.String,
-          version: S.String,
-          build: S.String,
-          isDefault: S.Boolean,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
+          build: S.String.pipe(S.withDecodingDefaultKey("")),
+          isDefault: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Package" });
     case 5:
@@ -288,8 +288,8 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          text: S.String,
-          linkUrl: S.String,
+          text: S.String.pipe(S.withDecodingDefaultKey("")),
+          linkUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BaseImageCaveat" });
     case 7:
@@ -297,29 +297,29 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          ref: S.String,
-          os: S.String,
-          osName: S.String,
-          osVersion: S.String,
-          osBuild: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          ref: S.String.pipe(S.withDecodingDefaultKey("")),
+          os: S.String.pipe(S.withDecodingDefaultKey("")),
+          osName: S.String.pipe(S.withDecodingDefaultKey("")),
+          osVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          osBuild: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
-          packages: __S(5, __c0, 5),
-          defaultPackages: __S(5, __c0, 5),
-          releaseStage: S.String,
-          features: __S(0, __c0, 0),
-          releaseChannel: S.String,
-          caveats: __S(7, __c0, 7),
+          packages: __S(5, __c0, 5).pipe(S.withDecodingDefaultKey([])),
+          defaultPackages: __S(5, __c0, 5).pipe(S.withDecodingDefaultKey([])),
+          releaseStage: S.String.pipe(S.withDecodingDefaultKey("STAGE_UNKNOWN")),
+          features: __S(0, __c0, 0).pipe(S.withDecodingDefaultKey([])),
+          releaseChannel: S.String.pipe(S.withDecodingDefaultKey("CHANNEL_UNKNOWN")),
+          caveats: __S(7, __c0, 7).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BaseImage" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          label: S.String,
-          imageRef: S.String,
+          label: S.String.pipe(S.withDecodingDefaultKey("")),
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
           spec: S.optional(__S(8, __c0, 8)),
-          title: S.String,
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RunnerBaseImage" });
     case 10:
@@ -327,7 +327,7 @@ function __c0(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          images: __S(10, __c0, 10),
+          images: __S(10, __c0, 10).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListBaseImagesResponse" });
   }

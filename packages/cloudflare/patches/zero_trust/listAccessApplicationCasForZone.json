@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessApplicationsCasListForZone with distilled cloudflare/zero-trust listAccessApplicationCasForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationCasForZone/input/target",
-      "value": "com.cloudflare.zero_trust#ListAccessApplicationCasForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationCasForZone/output/target",
-      "value": "com.cloudflare.zero_trust#ListAccessApplicationCasForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessApplicationCasForZone/traits/smithy.api#paginated",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessShortLivedCertificateCAsListShortLivedCertificateCAs/traits/smithy.api#paginated",
       "value": {
         "mode": "page",
         "inputToken": "page",

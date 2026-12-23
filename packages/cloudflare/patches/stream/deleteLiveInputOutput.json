@@ -2,11 +2,6 @@
   "description": "Align stream#LiveInputsOutputsDelete with distilled cloudflare/stream deleteLiveInputOutput",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#DeleteLiveInputOutput/input/target",
-      "value": "com.cloudflare.stream#DeleteLiveInputOutputRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.stream#DeleteLiveInputOutput/errors",
       "value": [

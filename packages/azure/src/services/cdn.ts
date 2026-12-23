@@ -499,7 +499,7 @@ export type AFDDomainPropertiesExtendedPropertiesMap = { [key: string]: string |
 /** The JSON object that contains the properties to validate a domain. */
 export interface DomainValidationProperties {
   /** Challenge used for DNS TXT record or file based validation */
-  validationToken?: string | Redacted.Redacted<string> | undefined;
+  validationToken?: Redacted.Redacted<string> | undefined;
   /** The date time that the token expires */
   expirationDate?: string | undefined;
 }

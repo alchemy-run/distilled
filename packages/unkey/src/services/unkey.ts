@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { UnkeyServiceErrors } from "../errors.ts";
 import { paginateCursor } from "../pagination.ts";
-import { UnkeyProtocol, type UnkeyOpError, type UnkeyOpContext } from "../protocol.ts";
+import {
+  UnkeyProtocol,
+  UnkeyPublicProtocol,
+  type UnkeyPublicOpContext,
+  type UnkeyOpError,
+  type UnkeyOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -300,7 +306,7 @@ export interface KeyResponseData {
   credits?: KeyCreditsData | undefined;
   identity?: Identity | undefined;
   /** Decrypted key value (only when decrypt=true). */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   ratelimits?: KeyResponseDataRatelimitsList | undefined;
 }
 /** Array of API keys with complete configuration and metadata. */
@@ -329,14 +335,14 @@ export interface CliExchangeTokenRequest {
   /** loginId from cli.startDeviceLogin. */
   loginId?: string | undefined;
   /** Refresh token from the previous login or token exchange. */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
 }
 /** Session credentials returned by a successful token exchange. */
 export interface V2CliExchangeTokenResponseData {
   /** Short-lived access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Rotating refresh token. Store it. It is returned only once. */
-  refreshToken: string | Redacted.Redacted<string>;
+  refreshToken: Redacted.Redacted<string>;
   /** Seconds until the access token expires. Access tokens last 15 minutes. */
   expiresIn: number;
   /** Workspace the session belongs to. */
@@ -2764,7 +2770,7 @@ export interface PortalExchangeCodeRequest {
 }
 export interface V2PortalExchangeCodeResponseData {
   /** The portal access token. Store this as an httpOnly cookie for subsequent portal requests. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Unix timestamp in milliseconds when the access token expires (24 hours from creation). */
   expiresAt: number;
 }
@@ -3977,13 +3983,13 @@ export const cliExchangeToken: API.OperationMethod<
   CliExchangeTokenRequest,
   V2CliExchangeTokenResponseBody,
   CliExchangeTokenError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<CliExchangeTokenRequest>,
   output: __S(2018, __c63, 2) as any as S.Schema<V2CliExchangeTokenResponseBody>,
   errors: [BadRequest, Forbidden],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CliExchangeToken",
@@ -4049,13 +4055,13 @@ export const cliStartDeviceLogin: API.OperationMethod<
   CliStartDeviceLoginRequest,
   V2CliStartDeviceLoginResponseBody,
   CliStartDeviceLoginError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2144, __c67, 0) as any as S.Schema<CliStartDeviceLoginRequest>,
   output: __S(2146, __c67, 2) as any as S.Schema<V2CliStartDeviceLoginResponseBody>,
   errors: [BadRequest],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CliStartDeviceLogin",
@@ -5379,13 +5385,13 @@ export const liveness: API.OperationMethod<
   LivenessRequest,
   V2LivenessResponseBody,
   LivenessError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5280, __c165, 0) as any as S.Schema<LivenessRequest>,
   output: __S(5282, __c165, 2) as any as S.Schema<V2LivenessResponseBody>,
   errors: [],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Liveness",
@@ -5775,13 +5781,13 @@ export const portalExchangeCode: API.OperationMethod<
   PortalExchangeCodeRequest,
   V2PortalExchangeCodeResponseBody,
   PortalExchangeCodeError,
-  UnkeyOpContext
+  UnkeyPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<PortalExchangeCodeRequest>,
   output: __S(226, __c7, 2) as any as S.Schema<V2PortalExchangeCodeResponseBody>,
   errors: [BadRequest],
   serviceErrors: UnkeyServiceErrors,
-  protocol: UnkeyProtocol,
+  protocol: UnkeyPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PortalExchangeCode",

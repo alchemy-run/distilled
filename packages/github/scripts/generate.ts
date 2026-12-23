@@ -67,16 +67,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (tokens, client secrets, private keys): Redacted on the
-  // way out, `string | Redacted` accepted on the way in (the REST protocol
-  // unwraps).
+  // Sensitive strings (tokens, client secrets, private keys): Redacted both
+  // ways: decoded values arrive Redacted, and a caller sends Redacted (the REST
+  // protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // GitHub's oneOf/anyOf unions (nullable alternates, `simple-user | team`
   // actors, webhook config variants) are decoded passthrough: the TS type is

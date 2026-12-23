@@ -2,16 +2,6 @@
   "description": "Align user#TokensGet with distilled cloudflare/user getToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#GetToken/input/target",
-      "value": "com.cloudflare.user#GetTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.user#GetToken/output/target",
-      "value": "com.cloudflare.user#GetTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.user#GetToken/errors",
       "value": [

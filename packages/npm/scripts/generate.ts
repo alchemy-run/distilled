@@ -50,16 +50,12 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (the tokens `createToken` and `exchangeOidcToken`
-  // answer with): Redacted on the way out, `string | Redacted` accepted on
-  // the way in.
+  // Sensitive strings (the tokens `createToken` and `exchangeOidcToken` answer
+  // with): Redacted both ways: decoded values arrive Redacted, and a caller
+  // sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's `oneOf`s (a trusted publisher's provider config) are plain
   // value alternatives — the TS type is the case union, the schema stays
@@ -76,6 +72,7 @@ const spec: SdkSpec = {
     commonErrorType: "NpmOpError",
     serviceErrors: "NpmServiceErrors",
     protocol: "NpmProtocol",
+    noAuth: { protocol: "NpmPublicProtocol", contextType: "NpmPublicOpContext" },
     retry: "Retry.Retry",
   },
 

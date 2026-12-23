@@ -2,16 +2,6 @@
   "description": "Align web3#HostnamesList with distilled cloudflare/web3 listHostnames",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.web3#ListHostnames/input/target",
-      "value": "com.cloudflare.web3#ListHostnamesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.web3#ListHostnames/output/target",
-      "value": "com.cloudflare.web3#ListHostnamesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.web3#ListHostnames/traits/smithy.api#paginated",
       "value": {

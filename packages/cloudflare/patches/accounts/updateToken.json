@@ -2,16 +2,6 @@
   "description": "Align accounts#TokensUpdate with distilled cloudflare/accounts updateToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#UpdateToken/input/target",
-      "value": "com.cloudflare.accounts#UpdateTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#UpdateToken/output/target",
-      "value": "com.cloudflare.accounts#UpdateTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#UpdateToken/errors",
       "value": [

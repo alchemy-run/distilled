@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayCertificatesActivate with distilled cloudflare/zero-trust activateGatewayCertificate",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ActivateGatewayCertificate/input/target",
-      "value": "com.cloudflare.zero_trust#ActivateGatewayCertificateRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ActivateGatewayCertificate/output/target",
-      "value": "com.cloudflare.zero_trust#ActivateGatewayCertificateResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ActivateGatewayCertificate/errors",
       "value": [

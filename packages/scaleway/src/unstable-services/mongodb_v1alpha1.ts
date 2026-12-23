@@ -98,7 +98,7 @@ export interface CreateInstanceRequest {
   /** Username created when the Database Instance is created. */
   user_name: string;
   /** Password of the initial user. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Instance volume information. */
   volume?: CreateInstanceRequestVolumeDetails | undefined;
   /** One or multiple EndpointSpec used to expose your Database Instance. */
@@ -228,7 +228,7 @@ export interface CreateUserRequest {
   /** Name of the database user. */
   name?: string | undefined;
   /** Password of the database user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type UserRoleRole = "unknown_role" | "read" | "read_write" | "db_admin" | "sync";
 export interface UserRole {
@@ -571,7 +571,7 @@ export interface UpdateUserRequest {
   /** Name of the database user. */
   name: string;
   /** Password of the database user. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export type UpgradeInstanceRequestRegion = "fr-par";
 export interface UpgradeInstanceRequest {

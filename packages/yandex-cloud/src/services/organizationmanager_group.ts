@@ -420,10 +420,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -486,10 +490,14 @@ export interface UpdateGroupResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type MemberDeltaMemberAction = "MEMBER_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type MemberDeltaMemberAction =
+  | "MEMBER_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface MemberDelta {
   /** The action that is being performed on a group member. */
-  action?: MemberDeltaMemberAction | (string & {}) | undefined;
+  action?: MemberDeltaMemberAction | undefined;
   /** ID of the subject that is being added or removed from a group. Subject type can be one of following values: * `userAccount`: An account on Yandex, added to Yandex Cloud. * `federatedUser`: A federated account. This type represents a user from an identity federation, like Active Directory. */
   subjectId?: string | undefined;
 }
@@ -911,20 +919,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -972,8 +980,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subjectId: S.String,
-          subjectType: S.String,
+          subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subjectType: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GroupMember" });
     case 2:
@@ -981,8 +989,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(14, __c3, 2),
-          nextPageToken: S.String,
+          members: __S(14, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListMembersResponse" });
   }
@@ -1009,8 +1017,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(17, __c4, 1),
-          nextPageToken: S.String,
+          operations: __S(17, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1214,14 +1222,14 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          organizationId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          organizationId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          subjectContainerId: S.String,
-          externalId: S.String,
-          labels: __S(44, __c11, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          subjectContainerId: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalId: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(44, __c11, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetGroupResponse" });
   }
@@ -1246,8 +1254,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(68, __c17, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(68, __c17, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1263,16 +1271,16 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(72, __c18, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1299,8 +1307,8 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          groupId: S.String,
-          groupName: S.String,
+          groupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          groupName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GroupMembershipInfo" });
     case 2:
@@ -1308,8 +1316,8 @@ function __c19(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          groupMembershipInfo: __S(78, __c19, 2),
-          nextPageToken: S.String,
+          groupMembershipInfo: __S(78, __c19, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListEffectiveResponse" });
   }
@@ -1341,8 +1349,8 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(84, __c21, 0),
-          nextPageToken: S.String,
+          groups: __S(84, __c21, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListExternalResponse" });
   }

@@ -20,7 +20,6 @@
  */
 
 import { Crypto, hex } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
 import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
@@ -28,6 +27,7 @@ import {
   type WebhookSecret,
 } from "@distilled.cloud/core/webhooks";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import { GithubWebhookSignatureError } from "./errors.ts";
 
 export type { WebhookPayload, WebhookSecret } from "@distilled.cloud/core/webhooks";
@@ -52,7 +52,7 @@ const fail = (message: string, cause?: unknown) =>
  */
 export const verifySignature = /*@__PURE__*/ Effect.fn("GitHub.Webhooks.verifySignature")(
   function* (options: VerifySignatureOptions) {
-    const secret = reveal(options.secret);
+    const secret = Redacted.value(options.secret);
     if (secret === "") return yield* fail("The webhook secret is empty");
     const signature = options.signature;
     if (!signature || !signature.startsWith("sha256=")) {

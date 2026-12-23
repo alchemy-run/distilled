@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { WorkosServiceErrors } from "../errors.ts";
-import { WorkosProtocol, type WorkosOpError, type WorkosOpContext } from "../protocol.ts";
+import {
+  WorkosProtocol,
+  WorkosPublicProtocol,
+  type WorkosPublicOpContext,
+  type WorkosOpError,
+  type WorkosOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -131,8 +137,8 @@ export class Forbidden
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(5248, __c164, 0)),
           /*@__PURE__*/ S.suspend(() => __S(5216, __c163, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(5184, __c162, 0)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(64, __c2, 0)),
           S.String,
@@ -203,7 +209,7 @@ export class UnprocessableEntity
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(130, __c4, 2)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
-          /*@__PURE__*/ S.suspend(() => __S(10018, __c313, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(10082, __c315, 2)),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => S.Unknown),
           /*@__PURE__*/ S.suspend(() => __S(131, __c4, 3)),
@@ -288,9 +294,9 @@ export interface AcceptUserlandUserInvitesControllerResponse {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The token used to accept the invitation. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL where the recipient can accept the invitation. */
-  accept_invitation_url: string | Redacted.Redacted<string>;
+  accept_invitation_url: Redacted.Redacted<string>;
 }
 export interface AddAuthorizationOrganizationRolePermissionsControllerPermissionRequest {
   /** The ID of the organization. */
@@ -395,7 +401,7 @@ export interface AgentAdminControllerLinkClaimAttemptToExternalUserRequest {
   /** The operation to perform on the claim attempt. Currently only `link_external_user` is supported. */
   type: string;
   /** The token identifying the claim attempt. */
-  claim_attempt_token: string | Redacted.Redacted<string>;
+  claim_attempt_token: Redacted.Redacted<string>;
   /** The user to attach to the claim attempt, identified by email and external ID. */
   user: AgentAdminControllerLinkClaimAttemptToExternalUserRequestUser;
   /** The organization to place the agent in. Required when the user belongs to more than one organization. */
@@ -445,7 +451,7 @@ export interface ClaimViewResponse {
   /** Current status of the agent registration. */
   status: ClaimViewResponseStatus;
   /** The user code the agent needs to complete the claim. Null while the user must first consent at claim/approve. */
-  user_code: string | Redacted.Redacted<string> | null;
+  user_code: Redacted.Redacted<string> | null;
   /** Organizations the user belongs to, offered as placement choices. */
   organizations: ClaimViewResponseOrganizationsList;
   /** The agent client asking for access. Present when consent is required. */
@@ -461,7 +467,9 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase0 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
   type: string;
   /** The access token of the user delegating to the agent. The token identifies the user and organization; effective permissions are resolved server-side. */
-  user_access_token: string | Redacted.Redacted<string>;
+  user_access_token: Redacted.Redacted<string>;
+  /** Optional target resource URI for the minted token's `aud` claim (RFC 8707 resource indicator). When omitted, the token's audience defaults to your application's `client_id`. */
+  resource?: string | undefined;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -470,6 +478,8 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase1 {
   type: string;
   /** The organization the agent acts within when operating as itself. */
   organization_id: string;
+  /** Optional target resource URI for the minted token's `aud` claim (RFC 8707 resource indicator). When omitted, the token's audience defaults to your application's `client_id`. */
+  resource?: string | undefined;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -477,15 +487,15 @@ export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase2 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
   type: string;
   /** The agent's own access token to exchange for a new session on the same instance. The token must have been minted from this blueprint; permissions are re-derived from current authority. */
-  agent_access_token: string | Redacted.Redacted<string>;
+  agent_access_token: Redacted.Redacted<string>;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
 export interface AgentBlueprintsTokenControllerMintTokenRequestBodyCase3 {
   /** How the session is minted: `user_delegated`, `autonomous`, `agent_delegated`, or `refresh`. */
   type: string;
-  /** The refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it. */
-  refresh_token: string | Redacted.Redacted<string>;
+  /** The opaque refresh token issued with a previous agent access token. Refresh tokens are single-use: each refresh rotates it. */
+  refresh_token: Redacted.Redacted<string>;
   /** Optional caller-supplied context, echoed as an object with a `text` field in the `intent` claim of the minted access token. */
   intent?: string | undefined;
 }
@@ -504,13 +514,13 @@ export interface AgentBlueprintsTokenControllerMintTokenRequest {
 export type AgentTokenPermissionsList = Array<string>;
 export interface AgentToken {
   /** The agent access token (a JWT) carrying the effective permissions. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Always `Bearer`. */
   token_type: string;
   /** Number of seconds until the access token expires. */
   expires_in: number;
-  /** Single-use refresh token for rotating the access token within the session lifetime. */
-  refresh_token: string | Redacted.Redacted<string>;
+  /** Single-use, opaque refresh token for rotating the access token within the session lifetime. */
+  refresh_token: Redacted.Redacted<string>;
   /** The agent instance the session belongs to. */
   agent_instance_id: string;
   /** Whether this mint created the agent instance: `true` only for the mint that inserted the row, `false` when an existing instance was reused (including when a concurrent mint inserted it first). */
@@ -842,7 +852,7 @@ export interface AuthenticationChallenge {
   /** The timestamp when the challenge will expire. Does not apply to TOTP factors. */
   expires_at?: string | undefined;
   /** The one-time code for the challenge. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The unique ID of the authentication factor the challenge belongs to. */
   authentication_factor_id?: string | undefined;
   /** An ISO 8601 timestamp. */
@@ -986,7 +996,7 @@ export interface AuthorizeUserlandSsoControllerRequest {
   /** Additional OAuth scopes to request from the identity provider. */
   provider_scopes?: AuthorizeUserlandSsoControllerRequestProviderScopesList | undefined;
   /** A token representing a user invitation to redeem during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** Maximum allowable elapsed time, in seconds, since the user last actively authenticated. If the last authentication is older than this value, the user is prompted to re-authenticate; a value of `0` forces re-authentication. Only supported when the provider is `authkit`. */
   max_age?: number | undefined;
   /** Used to specify which screen to display when the provider is `authkit`. */
@@ -1033,7 +1043,7 @@ export interface ClientApiTokenControllerIssueClientApiTokenRequest {
 }
 export interface ClientApiTokenResponse {
   /** The Widgets API token. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** A set of key-value pairs to attach to the user. */
 export type UserObjectMetadataMap = { [key: string]: string | undefined };
@@ -1092,7 +1102,7 @@ export interface ConfirmUserlandUsersControllerEmailChangeRequest {
   /** The unique ID of the user. */
   id: string;
   /** The one-time code used to confirm the email change. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 /** Object containing metadata key/value pairs associated with the user. */
 export type ConfirmUserlandUsersControllerEmailChangeResponseUserMetadataMap = {
@@ -1167,6 +1177,7 @@ export type ConnectionConnectionType =
   | "IntuitOAuth"
   | "JumpCloudSAML"
   | "AuthentikSAML"
+  | "KeycloakOIDC"
   | "KeycloakSAML"
   | "LastPassSAML"
   | "LinkedInOAuth"
@@ -1420,7 +1431,7 @@ export interface NewConnectApplicationSecret {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The plaintext secret value. Only returned at creation time and cannot be retrieved later. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 /** The OAuth scopes granted to the application. */
 export type CreateOAuthApplicationDtoScopesList = Array<string>;
@@ -1620,11 +1631,11 @@ export interface AuthenticationFactorEnrolledTotp {
   /** The user's account name displayed in their authenticator app. Defaults to the user's email. */
   user: string;
   /** TOTP secret that can be manually entered into some authenticator apps in place of scanning a QR code. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Base64 encoded image containing scannable QR code. */
-  qr_code: string | Redacted.Redacted<string>;
+  qr_code: Redacted.Redacted<string>;
   /** The `otpauth` URI that is encoded by the provided `qr_code`. */
-  uri: string | Redacted.Redacted<string>;
+  uri: Redacted.Redacted<string>;
 }
 export interface AuthenticationFactorEnrolled {
   /** Distinguishes the authentication factor object. */
@@ -1637,6 +1648,8 @@ export interface AuthenticationFactorEnrolled {
   user_id?: string | undefined;
   /** SMS-based authentication factor details. */
   sms?: AuthenticationFactorEnrolledSms | undefined;
+  /** The timestamp when the authentication factor was last verified, or `null` if it has never been verified. */
+  last_verified_at: string | null;
   /** TOTP-based authentication factor details. Includes enrollment secrets only available at creation time. */
   totp?: AuthenticationFactorEnrolledTotp | undefined;
   /** An ISO 8601 timestamp. */
@@ -1868,7 +1881,7 @@ export interface CreateConnectionAttributeMapsDto {
 export type CreateConnectionSamlOptionsDtoIdpSigningCertsList = Array<string>;
 export interface CreateConnectionKeyPairDto {
   /** The PEM-encoded private key. */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
   /** The PEM-encoded X.509 certificate for the key. */
   cert: string;
 }
@@ -1919,7 +1932,7 @@ export interface CreateConnectionOidcOptionsDto {
   /** The OIDC client ID. */
   client_id: string;
   /** The OIDC client secret. Required for `client_secret_basic` and `client_secret_post`, and rejected for `private_key_jwt`, which authenticates with a key pair instead. This value is write-only and is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** A custom OAuth callback URL override. When omitted, the standard WorkOS-generated redirect URI is used. */
   redirect_uri?: string | undefined;
   /** Whether PKCE is enabled for the connection. */
@@ -1992,7 +2005,7 @@ export interface CreateDataIntegrationsControllerApiKeyConnectionRequest {
     | (string & {})
     | undefined;
   /** The API key secret to store for this integration. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Must be `add`: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard. */
   connection_intent: string;
 }
@@ -2083,7 +2096,7 @@ export interface CreateDataIntegrationsControllerClientCredentialsConnectionRequ
   /** The OAuth client ID to store for this integration. */
   client_id: string;
   /** The OAuth client secret to store for this integration. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Provider-specific configuration values collected for this installation, keyed by the provider's config field descriptors. */
   config?: CreateDataIntegrationsControllerClientCredentialsConnectionRequestConfigMap | undefined;
   /** Must be `add`: this endpoint only creates another connection. The first connection for an owner shape fills the compatibility slot; later connections are standard. */
@@ -2116,11 +2129,11 @@ export interface DataIntegrationCredentialsDto {
   /** OAuth client ID for the provider app. Required when `type` is `custom`; omit for `organization`. */
   client_id?: string | undefined;
   /** OAuth client secret for the provider app. Omit for eligible public OAuth clients or `organization` credentials. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface ApiKeyInstallationDto {
   /** The API key secret to store for the tenant. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The User identifier the API key is installed for. */
   user_id: string;
   /** An Organization identifier to scope the installation to a specific organization. */
@@ -2207,7 +2220,7 @@ export interface DataIntegrationCredentials {
   /** The OAuth client ID configured for the provider app. Null for `organization` credentials. */
   client_id: string | null;
   /** The last four characters of the OAuth client secret. The full secret is never returned. Null for `organization` credentials. */
-  redacted_client_secret: string | Redacted.Redacted<string> | null;
+  redacted_client_secret: Redacted.Redacted<string> | null;
 }
 /** Whether this is the compatibility connection visible to undeclared clients or a standard connection for plural-aware clients. */
 export type DataIntegrationInstallationConnectionRole = "compatibility" | "standard";
@@ -2325,9 +2338,9 @@ export interface CreateDataIntegrationsOrganizationControllerOrganizationDataIns
     | CreateDataIntegrationsOrganizationControllerOrganizationDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -2379,9 +2392,9 @@ export interface CreateDataIntegrationsUserManagementControllerUserDataInstallat
     | CreateDataIntegrationsUserManagementControllerUserDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -2415,14 +2428,18 @@ export interface CreateGroupsControllerRequest {
   /** An optional description of the Group. */
   description?: string | null | undefined;
 }
+/** The type of issuer, which identifies who operates it. `openai` is accepted only when OpenAI-issued auth is enabled for your team. */
+export type CreateIssuerTrustsControllerRequestType = "claude" | "openai";
 export interface CreateIssuerTrustsControllerRequest {
   /** The ID of the organization. */
   organization_id: string;
-  /** The type of issuer, which identifies who operates it. */
-  type: string;
+  /** The type of issuer, which identifies who operates it. `openai` is accepted only when OpenAI-issued auth is enabled for your team. */
+  type: CreateIssuerTrustsControllerRequestType | (string & {});
   /** The issuer URL. WorkOS fetches the issuer's OpenID configuration to confirm it before creating the trust. */
   issuer: string;
 }
+/** The type of issuer, which identifies who operates it. */
+export type IssuerTrustType = "claude" | "openai";
 export interface IssuerTrust {
   /** The Issuer Trust object. */
   object: string;
@@ -2431,7 +2448,7 @@ export interface IssuerTrust {
   /** The ID of the Organization that trusts the issuer. */
   organization_id: string;
   /** The type of issuer, which identifies who operates it. */
-  type: string;
+  type: IssuerTrustType;
   /** The issuer URL. ID-JAGs whose `iss` claim equals this URL are exchanged for access tokens scoped to the Organization. */
   issuer: string;
   /** Whether ID-JAGs from the issuer are accepted. A trust is created disabled. */
@@ -2469,7 +2486,7 @@ export interface CreateJumpWireWebDataVaultControllerRequest {
   /** Unique name for the object. */
   name: string;
   /** Plaintext data to encrypt and store. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** Map of values used to determine the encryption key. */
 export type ObjectMetadataContextMap = { [key: string]: string | undefined };
@@ -2552,7 +2569,7 @@ export interface OrganizationApiKeyWithValue {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The full API Key value. Only returned once at creation time. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface CreateOrganizationDomainsControllerRequest {
   /** The domain to add to the organization. */
@@ -2583,7 +2600,7 @@ export interface CreateOrganizationDomainsControllerResponse {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?:
     | CreateOrganizationDomainsControllerResponseVerificationStrategy
@@ -2644,7 +2661,7 @@ export interface OrganizationDomainsItem {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: OrganizationDomainsItemVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -2705,7 +2722,7 @@ export interface CreatePortalSessionsControllerRequest {
 }
 export interface PortalLinkResponse {
   /** An ephemeral link to initiate the Admin Portal. */
-  link?: string | Redacted.Redacted<string> | undefined;
+  link?: Redacted.Redacted<string> | undefined;
 }
 /** The kind of resource being protected: an MCP server or an API. */
 export type CreateProtectedResourcesControllerRequestKind = "mcp" | "api";
@@ -2767,7 +2784,7 @@ export interface RedirectUri {
 export interface CreateSamlIdpSigningCertificatesControllerRequest {
   /** Unique identifier for the Connection. */
   connectionId: string;
-  /** The PEM-encoded X.509 certificate. */
+  /** The PEM-encoded X.509 certificate. Must use an RSA key of at least 2048 bits or an ECDSA key on P-384 or P-521. */
   value: string;
 }
 export interface SamlIdpSigningCertificate {
@@ -2884,7 +2901,7 @@ export interface UserApiKeyWithValue {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The full API Key value. Only returned once at creation time. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** The locale to use when rendering the invitation email. Defaults to the environment's default locale. See [supported locales](/authkit/hosted-ui#localization). */
 export type CreateUserlandUserInvitesControllerRequestLocale =
@@ -3022,9 +3039,9 @@ export interface UserlandUserInvite {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The token used to accept the invitation. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The URL where the recipient can accept the invitation. */
-  accept_invitation_url?: string | Redacted.Redacted<string> | undefined;
+  accept_invitation_url?: Redacted.Redacted<string> | undefined;
 }
 /** An array of role identifiers. Limited to one role when Multiple Roles is disabled. Mutually exclusive with `role_slug`. */
 export type CreateUserlandUserOrganizationMembershipsControllerRequestRoleSlugsList = Array<string>;
@@ -3186,6 +3203,9 @@ export type CreateWebhookEndpointsControllerRequestEventsItem =
   | "radar.challenge_created"
   | "authentication.radar_risk_detected"
   | "authentication.reauthentication_succeeded"
+  | "authentication_factor.created"
+  | "authentication_factor.deleted"
+  | "authentication_factor.verified"
   | "api_key.created"
   | "api_key.revoked"
   | "api_key.updated"
@@ -3196,6 +3216,7 @@ export type CreateWebhookEndpointsControllerRequestEventsItem =
   | "connection.saml_certificate_renewal_required"
   | "connection.saml_certificate_renewed"
   | "connection.saml_certificate_replaced"
+  | "connection.saml_certificate_retired"
   | "connection.deleted"
   | "dsync.activated"
   | "dsync.deleted"
@@ -3297,7 +3318,7 @@ export interface WebhookEndpointJson {
   /** The URL to which webhooks are sent. */
   endpoint_url?: string | undefined;
   /** The secret used to sign webhook payloads. A scoped API key receives it only in the response that creates the endpoint. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Whether the Webhook Endpoint is enabled or disabled. */
   status?: WebhookEndpointJsonStatus | undefined;
   /** The events that the Webhook Endpoint is subscribed to. */
@@ -3406,7 +3427,7 @@ export interface DataIntegrationVendedCredentialCase0 {
   /** The authentication method for this credential. Additional values may be added in the future; handle unknown values gracefully. */
   auth_method: string;
   /** The vended secret. An OAuth access token when `auth_method` is `oauth`, the API key when `api_key`, or the client-credentials access token when `client_credentials`. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** The ISO-8601 formatted timestamp indicating when the credential expires, or `null` if it does not expire. Present for `oauth` and `client_credentials` credentials; absent for `api_key`. */
   expires_at: string | null;
   /** The scopes granted to the access token. Present for `oauth` and `client_credentials` credentials; absent for `api_key`. */
@@ -3426,7 +3447,7 @@ export interface DataIntegrationVendedCredentialCase1 {
   /** The authentication method for this credential. Additional values may be added in the future; handle unknown values gracefully. */
   auth_method: string;
   /** The API key secret. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Provider-declared, non-secret config from the installation snapshot, with current defaults for unset fields. Includes both integration- and installation-scope fields; omits undeclared fields and fields marked secret. Use these values to address a per-tenant host, such as Snowflake's `account` or Zendesk's `subdomain`. Empty when no values are disclosable. Changes to integration or organization pins require reconnecting or explicitly rebinding the connection. Defaults are live and can differ from a cached token's audience until refresh or re-mint. */
   config: DataIntegrationVendedCredentialCase1ConfigMap;
 }
@@ -3446,7 +3467,7 @@ export interface DataIntegrationVendedCredentialCase2 {
   /** The authentication method for this credential. Additional values may be added in the future; handle unknown values gracefully. */
   auth_method: string;
   /** The client-credentials access token. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** The ISO-8601 formatted timestamp indicating when the credential expires. */
   expires_at: string | null;
   /** The scopes granted to the access token. */
@@ -3606,7 +3627,7 @@ export interface DeleteAuthorizationResourcesControllerResponse {}
 export interface DeleteAuthorizedApplicationsControllerRequest {
   /** The ID of the user. */
   user_id: string;
-  /** The ID or client ID of the application. */
+  /** The ID of the authorized application, or the ID or client ID of the application. */
   application_id: string;
 }
 export interface DeleteAuthorizedApplicationsControllerResponse {}
@@ -4199,6 +4220,8 @@ export interface AuthenticationFactor {
   user_id?: string | undefined;
   /** SMS-based authentication factor details. */
   sms?: AuthenticationFactorEnrolledSms | undefined;
+  /** The timestamp when the authentication factor was last verified, or `null` if it has never been verified. */
+  last_verified_at: string | null;
   /** TOTP-based authentication factor details. */
   totp?: AuthenticationFactorTotp | undefined;
   /** An ISO 8601 timestamp. */
@@ -4314,7 +4337,7 @@ export interface DataIntegrationAccessTokenResponseCase0AccessToken {
   /** Distinguishes the access token object. */
   object: string;
   /** The OAuth access token for the connected integration. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The ISO-8601 formatted timestamp indicating when the access token expires. */
   expires_at: string | null;
   /** The scopes granted to the access token. */
@@ -4655,7 +4678,7 @@ export interface OrganizationDomainStandAlone {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: OrganizationDomainStandAloneVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -4733,7 +4756,7 @@ export interface RadarChallenge {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The code used to verify the Radar Challenge. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface GetRedirectUrisControllerRequest {
   /** The ID of the redirect URI. */
@@ -4772,6 +4795,7 @@ export type ProfileConnectionType =
   | "IntuitOAuth"
   | "JumpCloudSAML"
   | "AuthentikSAML"
+  | "KeycloakOIDC"
   | "KeycloakSAML"
   | "LastPassSAML"
   | "LinkedInOAuth"
@@ -4861,7 +4885,7 @@ export interface MagicAuth {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The code used to verify the Magic Auth code. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 export interface GetUserlandUserIdentitiesControllerRequest {
   /** The unique ID of the user. */
@@ -4972,7 +4996,7 @@ export interface EmailVerification {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The code used to verify the email. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 export interface GetWebhookEndpointsControllerRequest {
   /** Unique identifier of the Webhook Endpoint. */
@@ -5047,7 +5071,7 @@ export interface Object {
   /** Unique name of the object. */
   name: string;
   /** Decrypted plaintext value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export interface JumpWireWebDataVaultControllerShowByNameRequest {
   /** Unique name of the object. */
@@ -5819,6 +5843,7 @@ export type ListConnectionsControllerRequestConnectionType =
   | "IntuitOAuth"
   | "JumpCloudSAML"
   | "AuthentikSAML"
+  | "KeycloakOIDC"
   | "KeycloakSAML"
   | "LastPassSAML"
   | "LinkedInOAuth"
@@ -6202,13 +6227,17 @@ export interface EventSchemaDataApplicationAuthorization {
   /** The agent registration presented; `null` unless `kind` is `agent_registration`. Absent from events recorded before agent registrations could authorize grants. */
   agent_registration_id?: string | null | undefined;
 }
-/** Whether the resource is customer-registered, the environment itself, or an unregistered audience. */
-export type EventSchemaDataAuthkitOauthResourceKind = "registered" | "environment" | "unregistered";
+/** Whether the resource is customer-registered, the environment itself, a userland application, or an unregistered audience. */
+export type EventSchemaDataAuthkitOauthResourceKind =
+  | "registered"
+  | "environment"
+  | "application"
+  | "unregistered";
 /** The OAuth resource that tokens issued under the grant are for. */
 export interface EventSchemaDataAuthkitOauthResource {
   /** Unique identifier of the OAuth resource. */
   id: string;
-  /** Whether the resource is customer-registered, the environment itself, or an unregistered audience. */
+  /** Whether the resource is customer-registered, the environment itself, a userland application, or an unregistered audience. */
   kind: EventSchemaDataAuthkitOauthResourceKind;
   /** The URI of the resource. */
   uri: string;
@@ -6226,6 +6255,10 @@ export interface EventSchemaDataError {
   /** The ID of the Radar detection that blocked the authentication. Retrieve the detection with `GET /radar/detections/:id` to see why Radar acted. Only set on `policy_denied` errors that a Radar detection caused. */
   radar_detection_id?: string | undefined;
 }
+/** SMS-based authentication factor details. */
+export type EventSchemaDataSms = AuthenticationFactorEnrolledSms;
+/** TOTP-based authentication factor details. */
+export type EventSchemaDataTotp = AuthenticationFactorTotp;
 export type EventSchemaDataAction = "signup" | "login";
 /** SSO connection details. */
 export interface EventSchemaDataSso {
@@ -6265,6 +6298,7 @@ export type EventSchemaDataConnectionType =
   | "IntuitOAuth"
   | "JumpCloudSAML"
   | "AuthentikSAML"
+  | "KeycloakOIDC"
   | "KeycloakSAML"
   | "LastPassSAML"
   | "LinkedInOAuth"
@@ -6314,7 +6348,7 @@ export interface EventSchemaDataDomainsItem {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: EventSchemaDataDomainsItemVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -6386,7 +6420,7 @@ export interface EventSchemaDataOrganizationDomain {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: EventSchemaDataOrganizationDomainVerificationStrategy | undefined;
   /** An ISO 8601 timestamp. */
@@ -6538,7 +6572,7 @@ export interface EventSchemaData {
   client_kind?: string | undefined;
   /** The ID of the protected resource that refused the client, or `null` when refused by the environment's trusted client list without a protected resource. */
   protected_resource_id?: string | null | undefined;
-  /** Where the client was refused: `authorize` for an authorization request, `authorization_code` for an authorization code exchange, and `jwt_bearer` or `claude_id_jag` for a token exchange. */
+  /** Where the client was refused: `authorize` for an authorization request, `authorization_code` for an authorization code exchange, and `jwt_bearer`, `claude_id_jag` or `openai_id_jag` for a token exchange. `claude_id_jag` is the exchange of an ID-JAG from a Claude issuer the organization trusts, and `openai_id_jag` of one from an OpenAI issuer. */
   point?: string | undefined;
   /** Which clients the protected resource admitted when it refused this one: `any`, `verified`, `specific`, or `verified_or_specific`. `any` appears only with the reason `disallowed`. */
   allowed_clients?: string | undefined;
@@ -6582,6 +6616,12 @@ export interface EventSchemaData {
   connection_id?: string | null | undefined;
   /** The `jti` claim of the access token that was issued. */
   jti?: string | undefined;
+  /** SMS-based authentication factor details. */
+  sms?: AuthenticationFactorEnrolledSms | undefined;
+  /** The timestamp when the authentication factor was last verified, or `null` if it has never been verified. */
+  last_verified_at?: string | null | undefined;
+  /** TOTP-based authentication factor details. */
+  totp?: AuthenticationFactorTotp | undefined;
   /** The OAuth provider used for authentication. */
   provider?: string | undefined;
   /** The authentication method used. */
@@ -6613,6 +6653,8 @@ export interface EventSchemaData {
   renewed_at?: string | undefined;
   /** An ISO 8601 timestamp. */
   replaced_at?: string | undefined;
+  /** An ISO 8601 timestamp. */
+  retired_at?: string | undefined;
   /** Unique identifier for the group, assigned by the Directory Provider. Different Directory Providers use different ID formats. */
   idp_id?: string | undefined;
   /** The identifier of the Directory the Directory Group belongs to. */
@@ -6680,7 +6722,7 @@ export interface EventSchemaData {
   /** The prefix used in DNS verification. */
   verification_prefix?: string | undefined;
   /** Validation token to be used in DNS TXT record. */
-  verification_token?: string | Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
   /** Strategy used to verify the domain. */
   verification_strategy?: EventSchemaDataVerificationStrategy | undefined;
   /** The organization domain that failed verification. */
@@ -7695,7 +7737,7 @@ export interface WebhookEndpointList {
 }
 export interface LogoutSsoControllerRequest {
   /** The logout token returned from the [Logout Authorize](/reference/sso/logout/authorize) endpoint. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface LogoutSsoControllerResponse {}
 export interface LogoutUserlandSessionsControllerRequest {
@@ -7825,7 +7867,7 @@ export interface PatchConnectionOidcOptionsDto {
   /** The OIDC client ID. */
   client_id?: string | undefined;
   /** The OIDC client secret. Required when moving the connection to `client_secret_basic` or `client_secret_post`, and rejected for `private_key_jwt`, which authenticates with a key pair instead. This value is write-only and is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** A custom OAuth callback URL override. Set to `null` to revert to the standard WorkOS-generated redirect URI. */
   redirect_uri?: string | null | undefined;
   /** Whether PKCE is enabled for the connection. */
@@ -7915,7 +7957,7 @@ export interface ProviderControllerConfigureRequest {
   /** The OAuth client ID of the organization's own application. Providing it replaces the stored credentials. Omit both fields to preserve them. Only accepted for providers whose credentials are supplied by the organization. */
   client_id?: string | undefined;
   /** The OAuth client secret of the organization's own application. Requires `client_id`. Omit it for eligible public OAuth clients. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Provider-specific config values to set for the organization, keyed by config field. Only fields the provider declares are accepted, and each value must match that field's pattern. Accepted only for providers whose credentials are organization-managed; for shared or custom credential providers, config belongs on the integration itself (via the data-integrations API) and supplying it here is rejected. */
   config?: ProviderControllerConfigureRequestConfigMap | undefined;
 }
@@ -8439,9 +8481,9 @@ export interface ResendUserlandUserInvitesControllerRequest {
 }
 export interface ResetUserlandUsersControllerPassword0Request {
   /** The password reset token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The new password to set for the user. */
-  new_password?: string | Redacted.Redacted<string> | undefined;
+  new_password?: Redacted.Redacted<string> | undefined;
 }
 export interface ResetPasswordResponse {
   /** The user whose password was reset. */
@@ -8462,6 +8504,15 @@ export interface RevokeItContactsControllerRequest {
   contact_id: string;
 }
 export interface RevokeItContactsControllerResponse {}
+/** The types of pending authentications to revoke. `application_consent` revokes in-flight Connect consent screens and external authentication redirects. */
+export type RevokePendingAuthsControllerRequestTypesList = Array<string>;
+export interface RevokePendingAuthsControllerRequest {
+  /** The ID of the user. */
+  user_id: string;
+  /** The types of pending authentications to revoke. `application_consent` revokes in-flight Connect consent screens and external authentication redirects. */
+  types: RevokePendingAuthsControllerRequestTypesList;
+}
+export interface RevokePendingAuthsControllerResponse {}
 export interface RevokePortalSessionsControllerLinkRequest {
   /** An [Organization](/reference/organization) identifier. */
   organization: string;
@@ -8512,15 +8563,15 @@ export interface RevokeUserlandUserInvitesControllerResponse {
   /** An ISO 8601 timestamp. */
   updated_at: string;
   /** The token used to accept the invitation. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The URL where the recipient can accept the invitation. */
-  accept_invitation_url: string | Redacted.Redacted<string>;
+  accept_invitation_url: Redacted.Redacted<string>;
 }
 export interface SendPublicRadarChallengesControllerRadarSmsChallengeRequest {
   /** The ID of the user to send the SMS challenge to. */
   user_id: string;
   /** The pending authentication token from a previous authentication attempt that triggered the Radar challenge. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The phone number to send the SMS verification code to. */
   phone_number: string;
   /** The IP address of the user's request. */
@@ -8865,9 +8916,9 @@ export interface SsoControllerLogoutAuthorizeRequest {
 }
 export interface SsoLogoutAuthorizeResponse {
   /** The URL to redirect the user to in order to log out ([Logout Redirect](/reference/sso/logout) endpoint ready to use). */
-  logout_url?: string | Redacted.Redacted<string> | undefined;
+  logout_url?: Redacted.Redacted<string> | undefined;
   /** The logout token to be used in the [Logout Redirect](/reference/sso/logout) endpoint. */
-  logout_token?: string | Redacted.Redacted<string> | undefined;
+  logout_token?: Redacted.Redacted<string> | undefined;
 }
 export type SsoControllerTokenRequestGrantType =
   | "authorization_code"
@@ -8876,15 +8927,15 @@ export interface SsoControllerTokenRequest {
   /** The client ID of the WorkOS environment. */
   client_id: string;
   /** The client secret of the WorkOS environment. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The authorization code received from the authorization callback. Required when `grant_type` is `authorization_code`. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The grant type for the token request. */
   grant_type: SsoControllerTokenRequestGrantType | (string & {});
   /** The PKCE code verifier matching the `code_challenge` sent with the authorization request. Required when the authorization request included a `code_challenge`. Must be sent in the request body. */
-  code_verifier?: string | Redacted.Redacted<string> | undefined;
+  code_verifier?: Redacted.Redacted<string> | undefined;
   /** The OIDC ID token to exchange. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`. Must be sent in the request body. */
-  subject_token?: string | Redacted.Redacted<string> | undefined;
+  subject_token?: Redacted.Redacted<string> | undefined;
   /** The type of the subject token. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`. Must be sent in the request body. */
   subject_token_type?: string | undefined;
   /** The ID of the organization whose connection the subject token is validated against. Required when `grant_type` is `urn:ietf:params:oauth:grant-type:token-exchange`. Must be sent in the request body. */
@@ -8897,9 +8948,9 @@ export interface SsoTokenResponseOauthTokens {
   /** The OAuth provider used for authentication. */
   provider: string;
   /** The refresh token from the OAuth provider. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The access token from the OAuth provider. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The timestamp at which the access token expires. */
   expires_at: number;
   /** A list of OAuth scopes for which the access token is authorized. */
@@ -8909,7 +8960,7 @@ export interface SsoTokenResponse {
   /** The type of token issued. */
   token_type?: string | undefined;
   /** An access token that can be exchanged for a user profile. Access tokens are short-lived -- see the `expires_in` field for the exact lifetime. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The lifetime of the access token in seconds. */
   expires_in?: number | undefined;
   /** The user profile returned by the identity provider. */
@@ -9393,9 +9444,9 @@ export interface UpdateDataIntegrationsOrganizationControllerOrganizationDataIns
     | UpdateDataIntegrationsOrganizationControllerOrganizationDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -9443,9 +9494,9 @@ export interface UpdateDataIntegrationsUserManagementControllerUserDataInstallat
     | UpdateDataIntegrationsUserManagementControllerUserDataInstallationRequestConfigMap
     | undefined;
   /** The OAuth access token for the connected account. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OAuth refresh token for the connected account. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The ISO-8601 timestamp when the access token expires. Required when `access_token` is provided for tokens that expire. */
   expires_at?: string | undefined;
   /** The OAuth scopes granted for this connection. */
@@ -9495,7 +9546,7 @@ export interface UpdateJumpWireWebDataVaultControllerRequest {
   /** Unique identifier of the object. */
   id: string;
   /** New plaintext value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** ID of the expected current version for optimistic locking. */
   version_check?: string | null | undefined;
 }
@@ -9618,6 +9669,9 @@ export type UpdateWebhookEndpointsControllerRequestEventsItem =
   | "radar.challenge_created"
   | "authentication.radar_risk_detected"
   | "authentication.reauthentication_succeeded"
+  | "authentication_factor.created"
+  | "authentication_factor.deleted"
+  | "authentication_factor.verified"
   | "api_key.created"
   | "api_key.revoked"
   | "api_key.updated"
@@ -9628,6 +9682,7 @@ export type UpdateWebhookEndpointsControllerRequestEventsItem =
   | "connection.saml_certificate_renewal_required"
   | "connection.saml_certificate_renewed"
   | "connection.saml_certificate_replaced"
+  | "connection.saml_certificate_retired"
   | "connection.deleted"
   | "dsync.activated"
   | "dsync.deleted"
@@ -9740,7 +9795,7 @@ export interface UpsertDataIntegrationsControllerApiKeyRequest {
     | (string & {})
     | undefined;
   /** The API key secret to store for this integration. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Send `reauthorize` with `connected_account_id` to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route. */
   connection_intent?: string | undefined;
   /** The exact connected account to reauthorize. Required with `connection_intent: reauthorize`; it may also be sent on its own to reauthorize that connection. */
@@ -9773,7 +9828,7 @@ export interface UpsertDataIntegrationsControllerClientCredentialsRequest {
   /** The OAuth client ID to store for this integration. */
   client_id: string;
   /** The OAuth client secret to store for this integration. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Provider-specific configuration values collected for this installation, keyed by the provider's config field descriptors. */
   config?: UpsertDataIntegrationsControllerClientCredentialsRequestConfigMap | undefined;
   /** Send `reauthorize` with `connected_account_id` to reauthorize one exact connection. Omit it to use the compatibility connection; creating another connection lives on the POST route. */
@@ -9877,7 +9932,7 @@ export interface UserlandMagicAuthControllerSendMagicAuthCodeAndReturnRequest {
   /** The email address to send the magic code to. */
   email?: string | undefined;
   /** The invitation token to associate with this magic code. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
   ip_address?: string | undefined;
   /** The user agent string from the user's request. */
@@ -9908,7 +9963,7 @@ export interface UserlandMagicAuthControllerSendMagicAuthCodeAndReturnResponse {
   /** An ISO 8601 timestamp. */
   updated_at?: string | undefined;
   /** The code used to verify the Magic Auth code. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   /** The ID of the Radar authentication attempt created for this request when Radar is enabled. Pass this value to the authenticate endpoint to associate the subsequent authentication with this Radar attempt. */
   radar_auth_attempt_id?: string | undefined;
 }
@@ -9916,14 +9971,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase0 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. May be omitted by public clients that authenticate through other means, such as a PKCE `code_verifier`. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   grant_type: string;
   /** The authorization code received from the redirect. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The PKCE code verifier used to derive the code challenge passed to the authorization URL. */
-  code_verifier?: string | Redacted.Redacted<string> | undefined;
+  code_verifier?: Redacted.Redacted<string> | undefined;
   /** An invitation token to accept during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -9937,14 +9992,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase1 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The user's email address. */
   email: string;
   /** The user's password. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** An invitation token to accept during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -9960,10 +10015,10 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase2 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. May be omitted by public clients that authenticate through other means, such as a PKCE `code_verifier`. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   grant_type: string;
   /** The refresh token to exchange for new tokens. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The ID of the organization to scope the session to. */
   organization_id?: string | undefined;
   /** The IP address of the user's request. */
@@ -9977,14 +10032,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase3 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The one-time code for Magic Auth authentication. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The user's email address. */
   email: string;
   /** An invitation token to accept during authentication. */
-  invitation_token?: string | Redacted.Redacted<string> | undefined;
+  invitation_token?: Redacted.Redacted<string> | undefined;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -9998,12 +10053,12 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase4 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The email verification code. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10015,12 +10070,12 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase5 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The TOTP code from the authenticator app. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The ID of the MFA authentication challenge. */
   authentication_challenge_id: string;
   /** The IP address of the user's request. */
@@ -10034,10 +10089,10 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase6 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The token from the `email_completion_required` response. */
-  email_completion_token: string | Redacted.Redacted<string>;
+  email_completion_token: Redacted.Redacted<string>;
   /** The email address the user supplied for a profile the identity provider left without one. */
   email: string;
   /** The IP address of the user's request. Required when Radar is in Decision mode. */
@@ -10053,10 +10108,10 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase7 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The ID of the organization the user selected. */
   organization_id: string;
   /** The IP address of the user's request. */
@@ -10070,14 +10125,14 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase8 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The one-time code from the Radar email challenge. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The ID of the Radar email challenge being verified. */
   radar_challenge_id: string;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10089,16 +10144,16 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase9 {
   /** The client ID of the application. */
   client_id: string;
   /** The client secret of the application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   grant_type: string;
   /** The one-time code from the Radar SMS challenge. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The ID of the Radar SMS verification being confirmed. Required for sign-up challenges; omitted for sign-in challenges, where the verification is resolved server-side. */
   verification_id?: string | undefined;
   /** The phone number the Radar SMS challenge was sent to. Required for sign-up challenges; omitted for sign-in challenges, where the phone number on file is resolved server-side. */
   phone_number?: string | undefined;
   /** The pending authentication token from a previous authentication attempt. */
-  pending_authentication_token: string | Redacted.Redacted<string>;
+  pending_authentication_token: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10111,7 +10166,7 @@ export interface UserlandSessionsControllerAuthenticate0RequestBodyCase10 {
   client_id: string;
   grant_type: string;
   /** The device verification code. */
-  device_code: string | Redacted.Redacted<string>;
+  device_code: Redacted.Redacted<string>;
   /** The IP address of the user's request. */
   ip_address?: string | undefined;
   /** A unique identifier for the device. */
@@ -10166,9 +10221,9 @@ export interface UserlandAuthenticateResponseOauthTokens {
   /** The OAuth provider used for authentication. */
   provider: string;
   /** The refresh token from the OAuth provider. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The access token from the OAuth provider. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The timestamp at which the access token expires. */
   expires_at: number;
   /** A list of OAuth scopes for which the access token is authorized. */
@@ -10180,11 +10235,11 @@ export interface UserlandAuthenticateResponse {
   /** The ID of the organization the user selected to sign in to. */
   organization_id?: string | undefined;
   /** An authorization code that can be exchanged for tokens by a different application. */
-  authkit_authorization_code?: string | Redacted.Redacted<string> | undefined;
+  authkit_authorization_code?: Redacted.Redacted<string> | undefined;
   /** A JWT containing information about the current session. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** [Exchange this token](/reference/authkit/authentication/refresh-token) for a new access token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The authentication method used to initiate the session. */
   authentication_method?: UserlandAuthenticateResponseAuthenticationMethod | undefined;
   /** Information about the impersonator if this session was created via impersonation. */
@@ -10198,9 +10253,9 @@ export interface UserlandSsoControllerDeviceAuthorizationRequest {
 }
 export interface DeviceAuthorizationResponse {
   /** The device verification code. */
-  device_code?: string | Redacted.Redacted<string> | undefined;
+  device_code?: Redacted.Redacted<string> | undefined;
   /** The end-user verification code. */
-  user_code?: string | Redacted.Redacted<string> | undefined;
+  user_code?: Redacted.Redacted<string> | undefined;
   /** The end-user verification URI. */
   verification_uri?: string | undefined;
   /** Verification URI that includes the user code. */
@@ -10220,7 +10275,7 @@ export interface UserlandUserAuthenticationFactorsControllerCreate0Request {
   /** The user's account name displayed in their authenticator app. */
   totp_user?: string | undefined;
   /** The Base32-encoded shared secret for TOTP factors. This can be provided when creating the auth factor, otherwise it will be generated. The algorithm used to derive TOTP codes is SHA-1, the code length is 6 digits, and the timestep is 30 seconds - the secret must be compatible with these parameters. */
-  totp_secret?: string | Redacted.Redacted<string> | undefined;
+  totp_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface UserlandUserAuthenticationFactorEnrollResponse {
   /** The [authentication factor](/reference/authkit/mfa/authentication-factor) object that represents the additional authentication method used on top of the existing authentication strategy. */
@@ -10294,9 +10349,9 @@ export interface UserlandUsersControllerCreate0Request {
   /** An optional Radar signals ID to correlate client-side signals with this request. */
   signals_id?: string | undefined;
   /** The password to set for the user. Mutually exclusive with `password_hash`, `password_hash_type`, and `password_salt_position`. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** The hashed password to set for the user. Required with `password_hash_type`. Mutually exclusive with `password`. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** The algorithm originally used to hash the password, used when providing a `password_hash`. Required with `password_hash`. Mutually exclusive with `password`. */
   password_hash_type?:
     | UserlandUsersControllerCreate0RequestPasswordHashType
@@ -10456,9 +10511,9 @@ export interface PasswordReset {
   /** The timestamp when the password reset token was created. */
   created_at?: string | undefined;
   /** The token used to reset the password. */
-  password_reset_token?: string | Redacted.Redacted<string> | undefined;
+  password_reset_token?: Redacted.Redacted<string> | undefined;
   /** The URL where the user can reset their password. */
-  password_reset_url?: string | Redacted.Redacted<string> | undefined;
+  password_reset_url?: Redacted.Redacted<string> | undefined;
 }
 export interface UserlandUsersControllerDelete0Request {
   /** The unique ID of the user. */
@@ -10469,7 +10524,7 @@ export interface UserlandUsersControllerEmailVerification0Request {
   /** The ID of the user. */
   id: string;
   /** The one-time email verification code. */
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
 }
 export interface VerifyEmailResponse {
   /** The user whose email was verified. */
@@ -10547,9 +10602,9 @@ export interface UserlandUsersControllerUpdate0Request {
   /** The user's preferred locale. */
   locale?: string | null | undefined;
   /** The password to set for the user. Mutually exclusive with `password_hash`, `password_hash_type`, and `password_salt_position`. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The hashed password to set for the user. Required with `password_hash_type`. Mutually exclusive with `password`. */
-  password_hash?: string | Redacted.Redacted<string> | undefined;
+  password_hash?: Redacted.Redacted<string> | undefined;
   /** The algorithm originally used to hash the password, used when providing a `password_hash`. Required with `password_hash`. Mutually exclusive with `password`. */
   password_hash_type?:
     | UserlandUsersControllerUpdate0RequestPasswordHashType
@@ -10565,13 +10620,13 @@ export interface ValidateAgentAdminControllerCredentialRequestBodyCase0 {
   /** The kind of credential being validated -- an agent API key or an agent access token. */
   type: string;
   /** The credential value to validate: the API key value for `api_key`, or the access token (JWT) for `access_token`. */
-  credential: string | Redacted.Redacted<string>;
+  credential: Redacted.Redacted<string>;
 }
 export interface ValidateAgentAdminControllerCredentialRequestBodyCase1 {
   /** The kind of credential being validated -- an agent API key or an agent access token. */
   type: string;
   /** The credential value to validate: the API key value for `api_key`, or the access token (JWT) for `access_token`. */
-  credential: string | Redacted.Redacted<string>;
+  credential: Redacted.Redacted<string>;
   /** When provided, the access token's `aud` claim is verified against this value. Tokens issued for a different resource are rejected. */
   audience?: string | undefined;
 }
@@ -10594,7 +10649,7 @@ export interface ValidateAgentBlueprintsTokenControllerTokenRequest {
   /** The unique ID of the agent blueprint. */
   agent_blueprint_id: string;
   /** The agent access token (a JWT) to validate. */
-  agent_access_token: string | Redacted.Redacted<string>;
+  agent_access_token: Redacted.Redacted<string>;
 }
 /** The effective permission slugs carried by the token. */
 export type AgentTokenValidationPermissionsList = Array<string>;
@@ -10605,7 +10660,7 @@ export interface AgentTokenValidation {
   agent_instance_id: string;
   /** The agent instance session backing the token. */
   agent_instance_session_id: string;
-  /** The application grant backing the token, or `null` when the token is backed by an agent instance session. */
+  /** The ID of the application grant the token was issued under, or `null` if not applicable. */
   application_grant_id?: string | null | undefined;
   /** The organization the agent acts within. */
   organization_id: string;
@@ -10620,7 +10675,7 @@ export interface AgentTokenValidation {
 }
 export interface ValidateApiKeysControllerApiKeyRequest {
   /** The value for an API key. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface ApiKeyValidationResponse {
   api_key?: ApiKey | null | undefined;
@@ -10631,7 +10686,7 @@ export interface VerifyAuthenticationChallengesControllerRequest {
   /** The unique ID of the Authentication Challenge. */
   id: string;
   /** The one-time code to verify. */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface AuthenticationChallengeVerifyResponse {
   /** The authentication challenge object. */
@@ -10701,7 +10756,7 @@ export interface WidgetsPublicControllerIssueWidgetSessionTokenRequest {
 }
 export interface WidgetSessionTokenResponse {
   /** The widget session token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface ErrorBodyWithCode {
   /** The error code identifying the type of error. */
@@ -10713,10 +10768,10 @@ export interface ErrorBody {
   /** A human-readable description of the error. */
   message: string;
 }
-/** A list of human-readable error messages describing the validation failures. */
+/** A list of validation error messages. */
 export type ErrorBodyWithErrorMessageListMessageList = Array<string>;
 export interface ErrorBodyWithErrorMessageList {
-  /** A list of human-readable error messages describing the validation failures. */
+  /** A list of validation error messages. */
   message: ErrorBodyWithErrorMessageListMessageList;
   /** The error type. */
   error: string;
@@ -10849,6 +10904,7 @@ export type ErrorBodyCode =
   | "authentication_method_not_allowed"
   | "authorization_resource_external_id_conflict"
   | "bad_request"
+  | "blueprint_not_linked"
   | "both_saml_and_oidc_options_provided"
   | "cannot_deactivate_pending_organization_membership"
   | "cannot_delete_last_certificate"
@@ -10941,6 +10997,7 @@ export type ErrorBodyCode =
   | "invalid_refresh_token"
   | "invalid_request"
   | "invalid_request_parameters"
+  | "invalid_resource"
   | "invalid_role"
   | "invalid_state"
   | "invalid_url"
@@ -10967,6 +11024,7 @@ export type ErrorBodyCode =
   | "name_already_in_use"
   | "no_pending_email_change"
   | "not_claude_issuer"
+  | "not_openai_issuer"
   | "oidc_options_required"
   | "one_time_code_expired"
   | "one_time_code_previously_used"
@@ -10998,6 +11056,7 @@ export type ErrorBodyCode =
   | "radar_sms_challenge"
   | "radar_sms_sign_in_challenge"
   | "rate_limit_exceeded"
+  | "refresh_too_early"
   | "resource_has_dependents"
   | "resource_limit_exceeded"
   | "resource_type_update_in_progress"
@@ -11030,6 +11089,7 @@ export type ErrorBodyCode =
   | "user_not_member_of_organization"
   | "user_session_ended"
   | "verification_id_required"
+  | "weak_certificate_key"
   | "wildcard_default_redirect_uri_not_allowed"
   | "wrong_account";
 /** The list of validation errors. */
@@ -11096,7 +11156,7 @@ export interface Error400BodyCase34 {
   /** The email address of the user that must authenticate via SSO. */
   email: string;
   /** A token that links the subsequent SSO authentication back to the pending authentication so the authorization session can be completed. */
-  pending_authentication_token?: string | Redacted.Redacted<string> | undefined;
+  pending_authentication_token?: Redacted.Redacted<string> | undefined;
 }
 export type Error400Body7 =
   | ErrorBodyWithCode
@@ -11248,7 +11308,7 @@ export interface EmailCompletionRequiredErrorBodyWithEmailCompletionToken {
   /** A human-readable description of the error. */
   message: string;
   /** Pass this to the `email-completion` grant, with the address the user supplies, to finish authenticating. */
-  email_completion_token: string | Redacted.Redacted<string>;
+  email_completion_token: Redacted.Redacted<string>;
 }
 export type EmailVerificationRequiredErrorBody = ErrorBodyWithCode;
 export type EmailPasswordAuthDisabledErrorBody = ErrorBodyWithCode;
@@ -11429,8 +11489,8 @@ export const AcceptUserlandUserInvitesController: API.OperationMethod<
   AcceptUserlandUserInvitesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<AcceptUserlandUserInvitesControllerRequest>,
-  output: __S(10560, __c330, 0) as any as S.Schema<AcceptUserlandUserInvitesControllerResponse>,
+  input: __S(10592, __c331, 0) as any as S.Schema<AcceptUserlandUserInvitesControllerRequest>,
+  output: __S(10624, __c332, 0) as any as S.Schema<AcceptUserlandUserInvitesControllerResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11453,13 +11513,13 @@ export const AddAuthorizationOrganizationRolePermissionsControllerPermission: AP
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11232,
-    __c351,
+    11296,
+    __c353,
     0,
   ) as any as S.Schema<AddAuthorizationOrganizationRolePermissionsControllerPermissionRequest>,
   output: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<AddAuthorizationOrganizationRolePermissionsControllerPermissionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -11484,13 +11544,13 @@ export const AddAuthorizationRolePermissionsControllerPermission: API.OperationM
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11904,
-    __c372,
+    11968,
+    __c374,
     0,
   ) as any as S.Schema<AddAuthorizationRolePermissionsControllerPermissionRequest>,
   output: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<AddAuthorizationRolePermissionsControllerPermissionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -11514,8 +11574,8 @@ export const AddGroupMembershipsControllerMember: API.OperationMethod<
   AddGroupMembershipsControllerMemberError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12256, __c383, 0) as any as S.Schema<AddGroupMembershipsControllerMemberRequest>,
-  output: __S(12288, __c384, 0) as any as S.Schema<Group>,
+  input: __S(12320, __c385, 0) as any as S.Schema<AddGroupMembershipsControllerMemberRequest>,
+  output: __S(12352, __c386, 0) as any as S.Schema<Group>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11537,11 +11597,11 @@ export const AgentAdminControllerLinkClaimAttemptToExternalUser: API.OperationMe
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12641,
-    __c395,
+    12705,
+    __c397,
     1,
   ) as any as S.Schema<AgentAdminControllerLinkClaimAttemptToExternalUserRequest>,
-  output: __S(12645, __c395, 5) as any as S.Schema<ClaimViewResponse>,
+  output: __S(12709, __c397, 5) as any as S.Schema<ClaimViewResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11555,7 +11615,7 @@ export type AgentBlueprintsTokenControllerMintTokenError =
   | Forbidden
   | NotFound
   | WorkosOpError;
-/** Mint an agent token Mint an agent access token (and backing session) from an agent blueprint. The session can be user-delegated (exchanging a user access token), autonomous (the agent acting as itself in an organization), agent-delegated (the agent exchanging its own access token for a new session on the same instance), or a refresh of a previously issued refresh token. */
+/** Mint an agent token Mint an agent access token (and backing session) from an agent blueprint. The session can be user-delegated (exchanging a user access token), autonomous (the agent acting as itself in an organization), agent-delegated (the agent exchanging its own access token for a new session on the same instance), or a refresh of a previously issued refresh token. Pass an optional `resource` URI to target a specific audience; when omitted, the token's audience defaults to your application's `client_id`. */
 export const AgentBlueprintsTokenControllerMintToken: API.OperationMethod<
   AgentBlueprintsTokenControllerMintTokenRequest,
   AgentToken,
@@ -11620,8 +11680,8 @@ export const ApproveWaitlistEntriesController: API.OperationMethod<
   ApproveWaitlistEntriesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ApproveWaitlistEntriesControllerRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<ApproveWaitlistEntriesControllerResponse>,
+  input: __S(1728, __c54, 0) as any as S.Schema<ApproveWaitlistEntriesControllerRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<ApproveWaitlistEntriesControllerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11643,11 +11703,11 @@ export const AssignAuthorizationRoleAssignmentsControllerRole: API.OperationMeth
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2208,
-    __c69,
+    2240,
+    __c70,
     0,
   ) as any as S.Schema<AssignAuthorizationRoleAssignmentsControllerRoleRequest>,
-  output: __S(2241, __c70, 1) as any as S.Schema<UserRoleAssignment>,
+  output: __S(2273, __c71, 1) as any as S.Schema<UserRoleAssignment>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11669,13 +11729,13 @@ export const AttachProtectedResourcesControllerResourceIndicator: API.OperationM
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2720,
-    __c85,
+    2752,
+    __c86,
     0,
   ) as any as S.Schema<AttachProtectedResourcesControllerResourceIndicatorRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<AttachProtectedResourcesControllerResourceIndicatorResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
@@ -11694,8 +11754,8 @@ export const AuditLogExportsControllerExports: API.OperationMethod<
   AuditLogExportsControllerExportsError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<AuditLogExportsControllerExportsRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<AuditLogExportJson>,
+  input: __S(3232, __c101, 0) as any as S.Schema<AuditLogExportsControllerExportsRequest>,
+  output: __S(3264, __c102, 0) as any as S.Schema<AuditLogExportJson>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11713,11 +11773,11 @@ export const AuditLogsRetentionControllerAuditLogsRetention: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3648,
-    __c114,
+    3680,
+    __c115,
     0,
   ) as any as S.Schema<AuditLogsRetentionControllerAuditLogsRetentionRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<AuditLogsRetentionJson>,
+  output: __S(3712, __c116, 0) as any as S.Schema<AuditLogsRetentionJson>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11737,10 +11797,10 @@ export const AuditLogValidatorVersionsControllerSchemas: API.OperationMethod<
   AuditLogValidatorVersionsControllerSchemasError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4192, __c131, 0) as any as S.Schema<AuditLogValidatorVersionsControllerSchemasRequest>,
+  input: __S(4224, __c132, 0) as any as S.Schema<AuditLogValidatorVersionsControllerSchemasRequest>,
   output: __S(
-    4194,
-    __c131,
+    4226,
+    __c132,
     2,
   ) as any as S.Schema<AuditLogValidatorVersionsControllerSchemasResponse>,
   errors: [NotFound, UnprocessableEntity],
@@ -11762,8 +11822,8 @@ export const AuthenticationFactorsControllerChallenge: API.OperationMethod<
   AuthenticationFactorsControllerChallengeError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<AuthenticationFactorsControllerChallengeRequest>,
-  output: __S(4736, __c148, 0) as any as S.Schema<AuthenticationChallenge>,
+  input: __S(4736, __c148, 0) as any as S.Schema<AuthenticationFactorsControllerChallengeRequest>,
+  output: __S(4768, __c149, 0) as any as S.Schema<AuthenticationChallenge>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11780,8 +11840,8 @@ export const AuthorizationPermissionsControllerFind: API.OperationMethod<
   AuthorizationPermissionsControllerFindError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<AuthorizationPermissionsControllerFindRequest>,
-  output: __S(5280, __c165, 0) as any as S.Schema<AuthorizationPermission>,
+  input: __S(5280, __c165, 0) as any as S.Schema<AuthorizationPermissionsControllerFindRequest>,
+  output: __S(5312, __c166, 0) as any as S.Schema<AuthorizationPermission>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11802,8 +11862,8 @@ export const AuthorizationResourcesControllerFindById: API.OperationMethod<
   AuthorizationResourcesControllerFindByIdError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<AuthorizationResourcesControllerFindByIdRequest>,
-  output: __S(5696, __c178, 0) as any as S.Schema<AuthorizationResource>,
+  input: __S(5696, __c178, 0) as any as S.Schema<AuthorizationResourcesControllerFindByIdRequest>,
+  output: __S(5728, __c179, 0) as any as S.Schema<AuthorizationResource>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11818,13 +11878,13 @@ export const AuthorizeSsoController: API.OperationMethod<
   AuthorizeSsoControllerRequest,
   SsoAuthorizeUrlResponse,
   AuthorizeSsoControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<AuthorizeSsoControllerRequest>,
-  output: __S(6113, __c191, 1) as any as S.Schema<SsoAuthorizeUrlResponse>,
+  input: __S(6144, __c192, 0) as any as S.Schema<AuthorizeSsoControllerRequest>,
+  output: __S(6145, __c192, 1) as any as S.Schema<SsoAuthorizeUrlResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeSsoController",
@@ -11836,13 +11896,13 @@ export const AuthorizeUserlandSsoController: API.OperationMethod<
   AuthorizeUserlandSsoControllerRequest,
   AuthorizeUserlandSsoControllerResponse,
   AuthorizeUserlandSsoControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<AuthorizeUserlandSsoControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<AuthorizeUserlandSsoControllerResponse>,
+  input: __S(6528, __c204, 0) as any as S.Schema<AuthorizeUserlandSsoControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<AuthorizeUserlandSsoControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeUserlandSsoController",
@@ -11860,8 +11920,8 @@ export const CheckAuthorizationController: API.OperationMethod<
   CheckAuthorizationControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<CheckAuthorizationControllerRequest>,
-  output: __S(6849, __c214, 1) as any as S.Schema<AuthorizationCheck>,
+  input: __S(6880, __c215, 0) as any as S.Schema<CheckAuthorizationControllerRequest>,
+  output: __S(6881, __c215, 1) as any as S.Schema<AuthorizationCheck>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11883,11 +11943,11 @@ export const ClientApiTokenControllerIssueClientApiToken: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7232,
-    __c226,
+    7264,
+    __c227,
     0,
   ) as any as S.Schema<ClientApiTokenControllerIssueClientApiTokenRequest>,
-  output: __S(7233, __c226, 1) as any as S.Schema<ClientApiTokenResponse>,
+  output: __S(7265, __c227, 1) as any as S.Schema<ClientApiTokenResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11908,8 +11968,8 @@ export const CompleteExternalAuthControllerLogin: API.OperationMethod<
   CompleteExternalAuthControllerLoginError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7621, __c238, 5) as any as S.Schema<CompleteExternalAuthControllerLoginRequest>,
-  output: __S(7622, __c238, 6) as any as S.Schema<ExternalAuthCompleteResponse>,
+  input: __S(7653, __c239, 5) as any as S.Schema<CompleteExternalAuthControllerLoginRequest>,
+  output: __S(7654, __c239, 6) as any as S.Schema<ExternalAuthCompleteResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11953,8 +12013,8 @@ export const ConnectionsControllerFind: API.OperationMethod<
   ConnectionsControllerFindError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<ConnectionsControllerFindRequest>,
-  output: __S(8386, __c262, 2) as any as S.Schema<Connection>,
+  input: __S(8384, __c262, 0) as any as S.Schema<ConnectionsControllerFindRequest>,
+  output: __S(8418, __c263, 2) as any as S.Schema<Connection>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11975,8 +12035,8 @@ export const CreateAgentBlueprintsController: API.OperationMethod<
   CreateAgentBlueprintsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8737, __c273, 1) as any as S.Schema<CreateAgentBlueprintsControllerRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<AgentBlueprint>,
+  input: __S(8769, __c274, 1) as any as S.Schema<CreateAgentBlueprintsControllerRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<AgentBlueprint>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -11996,8 +12056,8 @@ export const CreateApplicationCredentialsController: API.OperationMethod<
   CreateApplicationCredentialsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<CreateApplicationCredentialsControllerRequest>,
-  output: __S(9249, __c289, 1) as any as S.Schema<NewConnectApplicationSecret>,
+  input: __S(9280, __c290, 0) as any as S.Schema<CreateApplicationCredentialsControllerRequest>,
+  output: __S(9281, __c290, 1) as any as S.Schema<NewConnectApplicationSecret>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12014,7 +12074,7 @@ export const CreateApplicationsController: API.OperationMethod<
   CreateApplicationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<CreateApplicationsControllerRequest>,
+  input: __S(9632, __c301, 0) as any as S.Schema<CreateApplicationsControllerRequest>,
   output: __S(1218, __c38, 2) as any as S.Schema<CreateApplicationsControllerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
@@ -12036,8 +12096,8 @@ export const CreateAuditLogEventsController: API.OperationMethod<
   CreateAuditLogEventsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9604, __c300, 4) as any as S.Schema<CreateAuditLogEventsControllerRequest>,
-  output: __S(9605, __c300, 5) as any as S.Schema<AuditLogEventCreateResponse>,
+  input: __S(9668, __c302, 4) as any as S.Schema<CreateAuditLogEventsControllerRequest>,
+  output: __S(9669, __c302, 5) as any as S.Schema<AuditLogEventCreateResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12054,8 +12114,8 @@ export const CreateAuditLogValidatorVersionsController: API.OperationMethod<
   CreateAuditLogValidatorVersionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9635, __c301, 3) as any as S.Schema<CreateAuditLogValidatorVersionsControllerRequest>,
-  output: __S(4259, __c133, 3) as any as S.Schema<AuditLogSchemaJson>,
+  input: __S(9699, __c303, 3) as any as S.Schema<CreateAuditLogValidatorVersionsControllerRequest>,
+  output: __S(4291, __c134, 3) as any as S.Schema<AuditLogSchemaJson>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12072,8 +12132,8 @@ export const CreateAuthenticationFactorsController: API.OperationMethod<
   CreateAuthenticationFactorsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<CreateAuthenticationFactorsControllerRequest>,
-  output: __S(9729, __c304, 1) as any as S.Schema<AuthenticationFactorEnrolled>,
+  input: __S(9728, __c304, 0) as any as S.Schema<CreateAuthenticationFactorsControllerRequest>,
+  output: __S(9793, __c306, 1) as any as S.Schema<AuthenticationFactorEnrolled>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12090,8 +12150,8 @@ export const CreateAuthkitOauthResourcesController: API.OperationMethod<
   CreateAuthkitOauthResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<CreateAuthkitOauthResourcesControllerRequest>,
-  output: __S(9792, __c306, 0) as any as S.Schema<AuthkitOauthResource>,
+  input: __S(9824, __c307, 0) as any as S.Schema<CreateAuthkitOauthResourcesControllerRequest>,
+  output: __S(9856, __c308, 0) as any as S.Schema<AuthkitOauthResource>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12114,11 +12174,11 @@ export const CreateAuthorizationGroupRoleAssignmentsController: API.OperationMet
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9824,
-    __c307,
+    9888,
+    __c309,
     0,
   ) as any as S.Schema<CreateAuthorizationGroupRoleAssignmentsControllerRequest>,
-  output: __S(9856, __c308, 0) as any as S.Schema<GroupRoleAssignment>,
+  output: __S(9920, __c310, 0) as any as S.Schema<GroupRoleAssignment>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12142,13 +12202,13 @@ export const CreateAuthorizationOrganizationRolesController: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9888,
-    __c309,
+    9952,
+    __c311,
     0,
   ) as any as S.Schema<CreateAuthorizationOrganizationRolesControllerRequest>,
   output: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<CreateAuthorizationOrganizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
@@ -12172,8 +12232,8 @@ export const CreateAuthorizationPermissionsController: API.OperationMethod<
   CreateAuthorizationPermissionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<CreateAuthorizationPermissionsControllerRequest>,
-  output: __S(9921, __c310, 1) as any as S.Schema<CreateAuthorizationPermissionsControllerResponse>,
+  input: __S(9984, __c312, 0) as any as S.Schema<CreateAuthorizationPermissionsControllerRequest>,
+  output: __S(9985, __c312, 1) as any as S.Schema<CreateAuthorizationPermissionsControllerResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12196,8 +12256,8 @@ export const CreateAuthorizationResourcesController: API.OperationMethod<
   CreateAuthorizationResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<CreateAuthorizationResourcesControllerRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<CreateAuthorizationResourcesControllerResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<CreateAuthorizationResourcesControllerRequest>,
+  output: __S(10048, __c314, 0) as any as S.Schema<CreateAuthorizationResourcesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12220,8 +12280,8 @@ export const CreateAuthorizationRolesController: API.OperationMethod<
   CreateAuthorizationRolesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10048, __c314, 0) as any as S.Schema<CreateAuthorizationRolesControllerRequest>,
-  output: __S(11264, __c352, 0) as any as S.Schema<CreateAuthorizationRolesControllerResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<CreateAuthorizationRolesControllerRequest>,
+  output: __S(11328, __c354, 0) as any as S.Schema<CreateAuthorizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12244,8 +12304,8 @@ export const CreateConnectionsController: API.OperationMethod<
   CreateConnectionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10085, __c315, 5) as any as S.Schema<CreateConnectionsControllerRequest>,
-  output: __S(8386, __c262, 2) as any as S.Schema<Connection>,
+  input: __S(10149, __c317, 5) as any as S.Schema<CreateConnectionsControllerRequest>,
+  output: __S(8418, __c263, 2) as any as S.Schema<Connection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12265,8 +12325,8 @@ export const CreateCorsOriginsControllerCorsOrigin: API.OperationMethod<
   CreateCorsOriginsControllerCorsOriginError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<CreateCorsOriginsControllerCorsOriginRequest>,
-  output: __S(10176, __c318, 0) as any as S.Schema<CorsOriginResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<CreateCorsOriginsControllerCorsOriginRequest>,
+  output: __S(10240, __c320, 0) as any as S.Schema<CorsOriginResponse>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12289,11 +12349,11 @@ export const CreateDataIntegrationsControllerApiKeyConnection: API.OperationMeth
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10208,
-    __c319,
+    10272,
+    __c321,
     0,
   ) as any as S.Schema<CreateDataIntegrationsControllerApiKeyConnectionRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12316,11 +12376,11 @@ export const CreateDataIntegrationsControllerClientCredentialsConnection: API.Op
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10272,
-    __c321,
+    10336,
+    __c323,
     0,
   ) as any as S.Schema<CreateDataIntegrationsControllerClientCredentialsConnectionRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12344,11 +12404,11 @@ export const CreateDataIntegrationsManagementControllerDataIntegration: API.Oper
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10305,
-    __c322,
+    10369,
+    __c324,
     1,
   ) as any as S.Schema<CreateDataIntegrationsManagementControllerDataIntegrationRequest>,
-  output: __S(10339, __c323, 3) as any as S.Schema<DataIntegration>,
+  output: __S(10403, __c325, 3) as any as S.Schema<DataIntegration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12371,11 +12431,11 @@ export const CreateDataIntegrationsOrganizationControllerOrganizationDataInstall
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10400,
-    __c325,
+    10464,
+    __c327,
     0,
   ) as any as S.Schema<CreateDataIntegrationsOrganizationControllerOrganizationDataInstallationRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12397,11 +12457,11 @@ export const CreateDataIntegrationsUserManagementControllerUserDataInstallation:
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10432,
-    __c326,
+    10496,
+    __c328,
     0,
   ) as any as S.Schema<CreateDataIntegrationsUserManagementControllerUserDataInstallationRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12422,8 +12482,8 @@ export const CreateFlagTargetsControllerTarget: API.OperationMethod<
   CreateFlagTargetsControllerTargetError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10464, __c327, 0) as any as S.Schema<CreateFlagTargetsControllerTargetRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<CreateFlagTargetsControllerTargetResponse>,
+  input: __S(10528, __c329, 0) as any as S.Schema<CreateFlagTargetsControllerTargetRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<CreateFlagTargetsControllerTargetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12445,8 +12505,8 @@ export const CreateGroupsController: API.OperationMethod<
   CreateGroupsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<CreateGroupsControllerRequest>,
-  output: __S(12288, __c384, 0) as any as S.Schema<Group>,
+  input: __S(10560, __c330, 0) as any as S.Schema<CreateGroupsControllerRequest>,
+  output: __S(12352, __c386, 0) as any as S.Schema<Group>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12468,8 +12528,8 @@ export const CreateIssuerTrustsController: API.OperationMethod<
   CreateIssuerTrustsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<CreateIssuerTrustsControllerRequest>,
-  output: __S(10624, __c332, 0) as any as S.Schema<IssuerTrust>,
+  input: __S(10656, __c333, 0) as any as S.Schema<CreateIssuerTrustsControllerRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<IssuerTrust>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12491,8 +12551,8 @@ export const CreateItContactsController: API.OperationMethod<
   CreateItContactsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<CreateItContactsControllerRequest>,
-  output: __S(10688, __c334, 0) as any as S.Schema<ItContact>,
+  input: __S(10720, __c335, 0) as any as S.Schema<CreateItContactsControllerRequest>,
+  output: __S(10752, __c336, 0) as any as S.Schema<ItContact>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12513,8 +12573,8 @@ export const CreateJumpWireWebDataVaultController: API.OperationMethod<
   CreateJumpWireWebDataVaultControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<CreateJumpWireWebDataVaultControllerRequest>,
-  output: __S(10752, __c336, 0) as any as S.Schema<ObjectMetadata>,
+  input: __S(10784, __c337, 0) as any as S.Schema<CreateJumpWireWebDataVaultControllerRequest>,
+  output: __S(10816, __c338, 0) as any as S.Schema<ObjectMetadata>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12531,8 +12591,8 @@ export const CreateLogoutUrisController: API.OperationMethod<
   CreateLogoutUrisControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<CreateLogoutUrisControllerRequest>,
-  output: __S(9792, __c306, 0) as any as S.Schema<LogoutUri>,
+  input: __S(10848, __c339, 0) as any as S.Schema<CreateLogoutUrisControllerRequest>,
+  output: __S(9856, __c308, 0) as any as S.Schema<LogoutUri>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12552,8 +12612,8 @@ export const CreateOrganizationApiKeysController: API.OperationMethod<
   CreateOrganizationApiKeysControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<CreateOrganizationApiKeysControllerRequest>,
-  output: __S(10817, __c338, 1) as any as S.Schema<OrganizationApiKeyWithValue>,
+  input: __S(10880, __c340, 0) as any as S.Schema<CreateOrganizationApiKeysControllerRequest>,
+  output: __S(10881, __c340, 1) as any as S.Schema<OrganizationApiKeyWithValue>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12570,8 +12630,8 @@ export const CreateOrganizationDomainsController: API.OperationMethod<
   CreateOrganizationDomainsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10880, __c340, 0) as any as S.Schema<CreateOrganizationDomainsControllerRequest>,
-  output: __S(10912, __c341, 0) as any as S.Schema<CreateOrganizationDomainsControllerResponse>,
+  input: __S(10944, __c342, 0) as any as S.Schema<CreateOrganizationDomainsControllerRequest>,
+  output: __S(10976, __c343, 0) as any as S.Schema<CreateOrganizationDomainsControllerResponse>,
   errors: [Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12592,8 +12652,8 @@ export const CreateOrganizationsController: API.OperationMethod<
   CreateOrganizationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10944, __c342, 0) as any as S.Schema<CreateOrganizationsControllerRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<Organization>,
+  input: __S(11008, __c344, 0) as any as S.Schema<CreateOrganizationsControllerRequest>,
+  output: __S(11041, __c345, 1) as any as S.Schema<Organization>,
   errors: [BadRequest, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12615,8 +12675,8 @@ export const CreatePortalSessionsController: API.OperationMethod<
   CreatePortalSessionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<CreatePortalSessionsControllerRequest>,
-  output: __S(11041, __c345, 1) as any as S.Schema<PortalLinkResponse>,
+  input: __S(11104, __c347, 0) as any as S.Schema<CreatePortalSessionsControllerRequest>,
+  output: __S(11105, __c347, 1) as any as S.Schema<PortalLinkResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12633,8 +12693,8 @@ export const CreateProtectedResourcesController: API.OperationMethod<
   CreateProtectedResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<CreateProtectedResourcesControllerRequest>,
-  output: __S(11104, __c347, 0) as any as S.Schema<ProtectedResource>,
+  input: __S(11136, __c348, 0) as any as S.Schema<CreateProtectedResourcesControllerRequest>,
+  output: __S(11168, __c349, 0) as any as S.Schema<ProtectedResource>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12651,8 +12711,8 @@ export const CreateRedirectUrisController: API.OperationMethod<
   CreateRedirectUrisControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11168, __c349, 0) as any as S.Schema<CreateRedirectUrisControllerRequest>,
-  output: __S(11200, __c350, 0) as any as S.Schema<RedirectUri>,
+  input: __S(11232, __c351, 0) as any as S.Schema<CreateRedirectUrisControllerRequest>,
+  output: __S(11264, __c352, 0) as any as S.Schema<RedirectUri>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12675,11 +12735,11 @@ export const CreateSamlIdpSigningCertificatesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11328,
-    __c354,
+    11392,
+    __c356,
     0,
   ) as any as S.Schema<CreateSamlIdpSigningCertificatesControllerRequest>,
-  output: __S(11360, __c355, 0) as any as S.Schema<SamlIdpSigningCertificate>,
+  output: __S(11424, __c357, 0) as any as S.Schema<SamlIdpSigningCertificate>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12702,11 +12762,11 @@ export const CreateSamlSpEncryptionCertificatesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11392,
-    __c356,
+    11456,
+    __c358,
     0,
   ) as any as S.Schema<CreateSamlSpEncryptionCertificatesControllerRequest>,
-  output: __S(11360, __c355, 0) as any as S.Schema<SamlSpEncryptionCertificate>,
+  output: __S(11424, __c357, 0) as any as S.Schema<SamlSpEncryptionCertificate>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12728,8 +12788,8 @@ export const CreateSamlSpSigningCertificatesController: API.OperationMethod<
   CreateSamlSpSigningCertificatesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11424, __c357, 0) as any as S.Schema<CreateSamlSpSigningCertificatesControllerRequest>,
-  output: __S(11360, __c355, 0) as any as S.Schema<SamlSpSigningCertificate>,
+  input: __S(11488, __c359, 0) as any as S.Schema<CreateSamlSpSigningCertificatesControllerRequest>,
+  output: __S(11424, __c357, 0) as any as S.Schema<SamlSpSigningCertificate>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12746,8 +12806,8 @@ export const CreateTeamsControllerTeam: API.OperationMethod<
   CreateTeamsControllerTeamError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<CreateTeamsControllerTeamRequest>,
-  output: __S(11488, __c359, 0) as any as S.Schema<Team>,
+  input: __S(11520, __c360, 0) as any as S.Schema<CreateTeamsControllerTeamRequest>,
+  output: __S(11552, __c361, 0) as any as S.Schema<Team>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12768,8 +12828,8 @@ export const CreateUserApiKeysController: API.OperationMethod<
   CreateUserApiKeysControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11520, __c360, 0) as any as S.Schema<CreateUserApiKeysControllerRequest>,
-  output: __S(11521, __c360, 1) as any as S.Schema<UserApiKeyWithValue>,
+  input: __S(11584, __c362, 0) as any as S.Schema<CreateUserApiKeysControllerRequest>,
+  output: __S(11585, __c362, 1) as any as S.Schema<UserApiKeyWithValue>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12790,8 +12850,8 @@ export const CreateUserlandUserInvitesController: API.OperationMethod<
   CreateUserlandUserInvitesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11584, __c362, 0) as any as S.Schema<CreateUserlandUserInvitesControllerRequest>,
-  output: __S(11616, __c363, 0) as any as S.Schema<UserlandUserInvite>,
+  input: __S(11648, __c364, 0) as any as S.Schema<CreateUserlandUserInvitesControllerRequest>,
+  output: __S(11680, __c365, 0) as any as S.Schema<UserlandUserInvite>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12813,13 +12873,13 @@ export const CreateUserlandUserOrganizationMembershipsController: API.OperationM
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11648,
-    __c364,
+    11712,
+    __c366,
     0,
   ) as any as S.Schema<CreateUserlandUserOrganizationMembershipsControllerRequest>,
   output: __S(
-    11680,
-    __c365,
+    11744,
+    __c367,
     0,
   ) as any as S.Schema<CreateUserlandUserOrganizationMembershipsControllerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
@@ -12838,8 +12898,8 @@ export const CreateWaitlistsControllerEntry: API.OperationMethod<
   CreateWaitlistsControllerEntryError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11776, __c368, 0) as any as S.Schema<CreateWaitlistsControllerEntryRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<WaitlistEntry>,
+  input: __S(11840, __c370, 0) as any as S.Schema<CreateWaitlistsControllerEntryRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<WaitlistEntry>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12860,8 +12920,8 @@ export const CreateWebhookEndpointsController: API.OperationMethod<
   CreateWebhookEndpointsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11808, __c369, 0) as any as S.Schema<CreateWebhookEndpointsControllerRequest>,
-  output: __S(11840, __c370, 0) as any as S.Schema<WebhookEndpointJson>,
+  input: __S(11872, __c371, 0) as any as S.Schema<CreateWebhookEndpointsControllerRequest>,
+  output: __S(11904, __c372, 0) as any as S.Schema<WebhookEndpointJson>,
   errors: [Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12882,11 +12942,11 @@ export const DataIntegrationsControllerFinishConnection: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11872,
-    __c371,
+    11936,
+    __c373,
     0,
   ) as any as S.Schema<DataIntegrationsControllerFinishConnectionRequest>,
-  output: __S(11873, __c371, 1) as any as S.Schema<DataIntegrationFinishConnectionResponse>,
+  output: __S(11937, __c373, 1) as any as S.Schema<DataIntegrationFinishConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12910,11 +12970,11 @@ export const DataIntegrationsControllerGetDataIntegrationAuthorizeUrl: API.Opera
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    11936,
-    __c373,
+    12000,
+    __c375,
     0,
   ) as any as S.Schema<DataIntegrationsControllerGetDataIntegrationAuthorizeUrlRequest>,
-  output: __S(11937, __c373, 1) as any as S.Schema<DataIntegrationAuthorizeUrlResponse>,
+  output: __S(12001, __c375, 1) as any as S.Schema<DataIntegrationAuthorizeUrlResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -12937,10 +12997,10 @@ export const DataIntegrationsControllerVendCredentials: API.OperationMethod<
   DataIntegrationsControllerVendCredentialsError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11968, __c374, 0) as any as S.Schema<DataIntegrationsControllerVendCredentialsRequest>,
+  input: __S(12032, __c376, 0) as any as S.Schema<DataIntegrationsControllerVendCredentialsRequest>,
   output: __S(
-    11969,
-    __c374,
+    12033,
+    __c376,
     1,
   ) as any as S.Schema<DataIntegrationsControllerVendCredentialsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
@@ -12964,13 +13024,13 @@ export const DeactivateUserlandUserOrganizationMembershipsController: API.Operat
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12000,
-    __c375,
+    12064,
+    __c377,
     0,
   ) as any as S.Schema<DeactivateUserlandUserOrganizationMembershipsControllerRequest>,
   output: __S(
-    11680,
-    __c365,
+    11744,
+    __c367,
     0,
   ) as any as S.Schema<DeactivateUserlandUserOrganizationMembershipsControllerResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
@@ -12989,8 +13049,8 @@ export const DecryptJumpWireWebKeyController: API.OperationMethod<
   DecryptJumpWireWebKeyControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12032, __c376, 0) as any as S.Schema<DecryptJumpWireWebKeyControllerRequest>,
-  output: __S(12033, __c376, 1) as any as S.Schema<DecryptResponse>,
+  input: __S(12096, __c378, 0) as any as S.Schema<DecryptJumpWireWebKeyControllerRequest>,
+  output: __S(12097, __c378, 1) as any as S.Schema<DecryptResponse>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13007,8 +13067,8 @@ export const DeleteAgentBlueprintsController: API.OperationMethod<
   DeleteAgentBlueprintsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12064, __c377, 0) as any as S.Schema<DeleteAgentBlueprintsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteAgentBlueprintsControllerResponse>,
+  input: __S(12128, __c379, 0) as any as S.Schema<DeleteAgentBlueprintsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteAgentBlueprintsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13025,8 +13085,8 @@ export const DeleteAgentInstancesController: API.OperationMethod<
   DeleteAgentInstancesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12096, __c378, 0) as any as S.Schema<DeleteAgentInstancesControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteAgentInstancesControllerResponse>,
+  input: __S(12160, __c380, 0) as any as S.Schema<DeleteAgentInstancesControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteAgentInstancesControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13043,8 +13103,8 @@ export const DeleteApiKeysController: API.OperationMethod<
   DeleteApiKeysControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12128, __c379, 0) as any as S.Schema<DeleteApiKeysControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteApiKeysControllerResponse>,
+  input: __S(12192, __c381, 0) as any as S.Schema<DeleteApiKeysControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteApiKeysControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13061,8 +13121,8 @@ export const DeleteApplicationCredentialsController: API.OperationMethod<
   DeleteApplicationCredentialsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12160, __c380, 0) as any as S.Schema<DeleteApplicationCredentialsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteApplicationCredentialsControllerResponse>,
+  input: __S(12224, __c382, 0) as any as S.Schema<DeleteApplicationCredentialsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteApplicationCredentialsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13079,8 +13139,8 @@ export const DeleteApplicationsController: API.OperationMethod<
   DeleteApplicationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12192, __c381, 0) as any as S.Schema<DeleteApplicationsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteApplicationsControllerResponse>,
+  input: __S(12256, __c383, 0) as any as S.Schema<DeleteApplicationsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteApplicationsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13097,8 +13157,8 @@ export const DeleteAuthenticationFactorsController: API.OperationMethod<
   DeleteAuthenticationFactorsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12224, __c382, 0) as any as S.Schema<DeleteAuthenticationFactorsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteAuthenticationFactorsControllerResponse>,
+  input: __S(12288, __c384, 0) as any as S.Schema<DeleteAuthenticationFactorsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteAuthenticationFactorsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13115,8 +13175,8 @@ export const DeleteAuthkitOauthResourcesController: API.OperationMethod<
   DeleteAuthkitOauthResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12320, __c385, 0) as any as S.Schema<DeleteAuthkitOauthResourcesControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteAuthkitOauthResourcesControllerResponse>,
+  input: __S(12384, __c387, 0) as any as S.Schema<DeleteAuthkitOauthResourcesControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteAuthkitOauthResourcesControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13139,13 +13199,13 @@ export const DeleteAuthorizationOrganizationRolesController: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12352,
-    __c386,
+    12416,
+    __c388,
     0,
   ) as any as S.Schema<DeleteAuthorizationOrganizationRolesControllerRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteAuthorizationOrganizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
@@ -13164,8 +13224,8 @@ export const DeleteAuthorizationPermissionsController: API.OperationMethod<
   DeleteAuthorizationPermissionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12384, __c387, 0) as any as S.Schema<DeleteAuthorizationPermissionsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteAuthorizationPermissionsControllerResponse>,
+  input: __S(12448, __c389, 0) as any as S.Schema<DeleteAuthorizationPermissionsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteAuthorizationPermissionsControllerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13188,13 +13248,13 @@ export const DeleteAuthorizationResourcesByExternalIdControllerByExternalId: API
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12416,
-    __c388,
+    12480,
+    __c390,
     0,
   ) as any as S.Schema<DeleteAuthorizationResourcesByExternalIdControllerByExternalIdRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteAuthorizationResourcesByExternalIdControllerByExternalIdResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
@@ -13218,8 +13278,8 @@ export const DeleteAuthorizationResourcesController: API.OperationMethod<
   DeleteAuthorizationResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12448, __c389, 0) as any as S.Schema<DeleteAuthorizationResourcesControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteAuthorizationResourcesControllerResponse>,
+  input: __S(12512, __c391, 0) as any as S.Schema<DeleteAuthorizationResourcesControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteAuthorizationResourcesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13229,15 +13289,15 @@ export const DeleteAuthorizationResourcesController: API.OperationMethod<
 }));
 
 export type DeleteAuthorizedApplicationsControllerError = NotFound | WorkosOpError;
-/** Delete an authorized application Delete an existing Authorized Connect Application. */
+/** Delete an authorized application Revoke an authorized Connect application for a user. Passing an authorized application ID (`authorized_connect_app_...`) revokes that authorization (along with any sibling authorizations sharing consent through the same OAuth resource template); passing an application ID or client ID revokes all authorizations for the user and application. */
 export const DeleteAuthorizedApplicationsController: API.OperationMethod<
   DeleteAuthorizedApplicationsControllerRequest,
   DeleteAuthorizedApplicationsControllerResponse,
   DeleteAuthorizedApplicationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12480, __c390, 0) as any as S.Schema<DeleteAuthorizedApplicationsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteAuthorizedApplicationsControllerResponse>,
+  input: __S(12544, __c392, 0) as any as S.Schema<DeleteAuthorizedApplicationsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteAuthorizedApplicationsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13254,8 +13314,8 @@ export const DeleteConnectionsController: API.OperationMethod<
   DeleteConnectionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12512, __c391, 0) as any as S.Schema<DeleteConnectionsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteConnectionsControllerResponse>,
+  input: __S(12576, __c393, 0) as any as S.Schema<DeleteConnectionsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteConnectionsControllerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13272,8 +13332,8 @@ export const DeleteCorsOriginsController: API.OperationMethod<
   DeleteCorsOriginsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12544, __c392, 0) as any as S.Schema<DeleteCorsOriginsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteCorsOriginsControllerResponse>,
+  input: __S(12608, __c394, 0) as any as S.Schema<DeleteCorsOriginsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteCorsOriginsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13293,13 +13353,13 @@ export const DeleteDataIntegrationsManagementControllerDataIntegration: API.Oper
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12576,
-    __c393,
+    12640,
+    __c395,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsManagementControllerDataIntegrationRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsManagementControllerDataIntegrationResponse>,
   errors: [NotFound],
@@ -13321,13 +13381,13 @@ export const DeleteDataIntegrationsManagementControllerOrganizationDataIntegrati
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12608,
-    __c394,
+    12672,
+    __c396,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsManagementControllerOrganizationDataIntegrationRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsManagementControllerOrganizationDataIntegrationResponse>,
   errors: [NotFound],
@@ -13351,13 +13411,13 @@ export const DeleteDataIntegrationsOrganizationControllerOrganizationDataInstall
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12736,
-    __c398,
+    12800,
+    __c400,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsOrganizationControllerOrganizationDataInstallationRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsOrganizationControllerOrganizationDataInstallationResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -13381,13 +13441,13 @@ export const DeleteDataIntegrationsUserManagementControllerUserDataInstallation:
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    12768,
-    __c399,
+    12832,
+    __c401,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsUserManagementControllerUserDataInstallationRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteDataIntegrationsUserManagementControllerUserDataInstallationResponse>,
   errors: [BadRequest, NotFound, Conflict],
@@ -13406,8 +13466,8 @@ export const DeleteDirectoriesControllerDirectory: API.OperationMethod<
   DeleteDirectoriesControllerDirectoryError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12800, __c400, 0) as any as S.Schema<DeleteDirectoriesControllerDirectoryRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteDirectoriesControllerDirectoryResponse>,
+  input: __S(12864, __c402, 0) as any as S.Schema<DeleteDirectoriesControllerDirectoryRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteDirectoriesControllerDirectoryResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13428,8 +13488,8 @@ export const DeleteFlagTargetsControllerTarget: API.OperationMethod<
   DeleteFlagTargetsControllerTargetError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12832, __c401, 0) as any as S.Schema<DeleteFlagTargetsControllerTargetRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteFlagTargetsControllerTargetResponse>,
+  input: __S(12896, __c403, 0) as any as S.Schema<DeleteFlagTargetsControllerTargetRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteFlagTargetsControllerTargetResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13446,8 +13506,8 @@ export const DeleteGroupsController: API.OperationMethod<
   DeleteGroupsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12864, __c402, 0) as any as S.Schema<DeleteGroupsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteGroupsControllerResponse>,
+  input: __S(12928, __c404, 0) as any as S.Schema<DeleteGroupsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteGroupsControllerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13464,8 +13524,8 @@ export const DeleteIssuerTrustsController: API.OperationMethod<
   DeleteIssuerTrustsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12896, __c403, 0) as any as S.Schema<DeleteIssuerTrustsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteIssuerTrustsControllerResponse>,
+  input: __S(12960, __c405, 0) as any as S.Schema<DeleteIssuerTrustsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteIssuerTrustsControllerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13482,8 +13542,8 @@ export const DeleteItContactsController: API.OperationMethod<
   DeleteItContactsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12928, __c404, 0) as any as S.Schema<DeleteItContactsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteItContactsControllerResponse>,
+  input: __S(12992, __c406, 0) as any as S.Schema<DeleteItContactsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteItContactsControllerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13500,8 +13560,8 @@ export const DeleteJumpWireWebDataVaultController: API.OperationMethod<
   DeleteJumpWireWebDataVaultControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12960, __c405, 0) as any as S.Schema<DeleteJumpWireWebDataVaultControllerRequest>,
-  output: __S(12961, __c405, 1) as any as S.Schema<DeleteObjectResponse>,
+  input: __S(13024, __c407, 0) as any as S.Schema<DeleteJumpWireWebDataVaultControllerRequest>,
+  output: __S(13025, __c407, 1) as any as S.Schema<DeleteObjectResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13522,8 +13582,8 @@ export const DeleteJumpWireWebKeyController: API.OperationMethod<
   DeleteJumpWireWebKeyControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12992, __c406, 0) as any as S.Schema<DeleteJumpWireWebKeyControllerRequest>,
-  output: __S(12993, __c406, 1) as any as S.Schema<DeleteVaultKeyResponse>,
+  input: __S(13056, __c408, 0) as any as S.Schema<DeleteJumpWireWebKeyControllerRequest>,
+  output: __S(13057, __c408, 1) as any as S.Schema<DeleteVaultKeyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13540,8 +13600,8 @@ export const DeleteLogoutUrisController: API.OperationMethod<
   DeleteLogoutUrisControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(13024, __c407, 0) as any as S.Schema<DeleteLogoutUrisControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteLogoutUrisControllerResponse>,
+  input: __S(13088, __c409, 0) as any as S.Schema<DeleteLogoutUrisControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteLogoutUrisControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13559,7 +13619,7 @@ export const DeleteOrganizationDomainsController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<DeleteOrganizationDomainsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteOrganizationDomainsControllerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteOrganizationDomainsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13577,7 +13637,7 @@ export const DeleteOrganizationsControllerOrganization: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<DeleteOrganizationsControllerOrganizationRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteOrganizationsControllerOrganizationResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteOrganizationsControllerOrganizationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13595,7 +13655,7 @@ export const DeleteProtectedResourcesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<DeleteProtectedResourcesControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteProtectedResourcesControllerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteProtectedResourcesControllerResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13613,7 +13673,7 @@ export const DeleteRedirectUrisController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<DeleteRedirectUrisControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteRedirectUrisControllerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteRedirectUrisControllerResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13636,8 +13696,8 @@ export const DeleteSamlIdpSigningCertificatesController: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<DeleteSamlIdpSigningCertificatesControllerRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteSamlIdpSigningCertificatesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound],
@@ -13661,8 +13721,8 @@ export const DeleteSamlSpEncryptionCertificatesController: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<DeleteSamlSpEncryptionCertificatesControllerRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteSamlSpEncryptionCertificatesControllerResponse>,
   errors: [Forbidden, NotFound],
@@ -13682,7 +13742,7 @@ export const DeleteSamlSpSigningCertificatesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<DeleteSamlSpSigningCertificatesControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteSamlSpSigningCertificatesControllerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteSamlSpSigningCertificatesControllerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13708,8 +13768,8 @@ export const DeleteUserlandUserOrganizationMembershipsController: API.OperationM
     0,
   ) as any as S.Schema<DeleteUserlandUserOrganizationMembershipsControllerRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DeleteUserlandUserOrganizationMembershipsControllerResponse>,
   errors: [NotFound, UnprocessableEntity],
@@ -13729,7 +13789,7 @@ export const DeleteWaitlistEntriesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<DeleteWaitlistEntriesControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteWaitlistEntriesControllerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteWaitlistEntriesControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13747,7 +13807,7 @@ export const DeleteWebhookEndpointsController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c16, 0) as any as S.Schema<DeleteWebhookEndpointsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<DeleteWebhookEndpointsControllerResponse>,
+  output: __S(2784, __c87, 0) as any as S.Schema<DeleteWebhookEndpointsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13791,8 +13851,8 @@ export const DetachProtectedResourcesControllerResourceIndicator: API.OperationM
     0,
   ) as any as S.Schema<DetachProtectedResourcesControllerResourceIndicatorRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<DetachProtectedResourcesControllerResourceIndicatorResponse>,
   errors: [NotFound, UnprocessableEntity],
@@ -13902,7 +13962,7 @@ export const ExportAuditLogExportsController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<ExportAuditLogExportsControllerRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<AuditLogExportJson>,
+  output: __S(3264, __c102, 0) as any as S.Schema<AuditLogExportJson>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -13956,7 +14016,7 @@ export const GetAgentBlueprintsController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetAgentBlueprintsControllerRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<AgentBlueprint>,
+  output: __S(8832, __c276, 0) as any as S.Schema<AgentBlueprint>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14010,7 +14070,7 @@ export const GetAuthenticationFactorsController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1408, __c44, 0) as any as S.Schema<GetAuthenticationFactorsControllerRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<AuthenticationFactor>,
+  output: __S(1472, __c46, 0) as any as S.Schema<AuthenticationFactor>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14031,11 +14091,11 @@ export const GetAuthorizationGroupRoleAssignmentsController: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1472,
-    __c46,
+    1504,
+    __c47,
     0,
   ) as any as S.Schema<GetAuthorizationGroupRoleAssignmentsControllerRequest>,
-  output: __S(9856, __c308, 0) as any as S.Schema<GroupRoleAssignment>,
+  output: __S(9920, __c310, 0) as any as S.Schema<GroupRoleAssignment>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14052,10 +14112,10 @@ export const GetAuthorizationOrganizationRolesController: API.OperationMethod<
   GetAuthorizationOrganizationRolesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<GetAuthorizationOrganizationRolesControllerRequest>,
+  input: __S(1536, __c48, 0) as any as S.Schema<GetAuthorizationOrganizationRolesControllerRequest>,
   output: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<GetAuthorizationOrganizationRolesControllerResponse>,
   errors: [Forbidden, NotFound],
@@ -14078,11 +14138,11 @@ export const GetAuthorizationResourcesByExternalIdControllerByExternalId: API.Op
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1536,
-    __c48,
+    1568,
+    __c49,
     0,
   ) as any as S.Schema<GetAuthorizationResourcesByExternalIdControllerByExternalIdRequest>,
-  output: __S(5696, __c178, 0) as any as S.Schema<AuthorizationResource>,
+  output: __S(5728, __c179, 0) as any as S.Schema<AuthorizationResource>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14099,8 +14159,8 @@ export const GetAuthorizationRolesController: API.OperationMethod<
   GetAuthorizationRolesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<GetAuthorizationRolesControllerRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Role>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetAuthorizationRolesControllerRequest>,
+  output: __S(1632, __c51, 0) as any as S.Schema<Role>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14124,13 +14184,13 @@ export const GetDataIntegrationsControllerUserlandUserToken: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1632,
-    __c51,
+    1664,
+    __c52,
     0,
   ) as any as S.Schema<GetDataIntegrationsControllerUserlandUserTokenRequest>,
   output: __S(
-    1633,
-    __c51,
+    1665,
+    __c52,
     1,
   ) as any as S.Schema<GetDataIntegrationsControllerUserlandUserTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
@@ -14150,11 +14210,11 @@ export const GetDataIntegrationsManagementControllerDataIntegration: API.Operati
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1664,
-    __c52,
+    1696,
+    __c53,
     0,
   ) as any as S.Schema<GetDataIntegrationsManagementControllerDataIntegrationRequest>,
-  output: __S(10339, __c323, 3) as any as S.Schema<DataIntegration>,
+  output: __S(10403, __c325, 3) as any as S.Schema<DataIntegration>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14174,11 +14234,11 @@ export const GetDataIntegrationsManagementControllerOrganizationDataIntegration:
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1792,
-    __c56,
+    1824,
+    __c57,
     0,
   ) as any as S.Schema<GetDataIntegrationsManagementControllerOrganizationDataIntegrationRequest>,
-  output: __S(10339, __c323, 3) as any as S.Schema<DataIntegration>,
+  output: __S(10403, __c325, 3) as any as S.Schema<DataIntegration>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14200,11 +14260,11 @@ export const GetDataIntegrationsOrganizationControllerOrganizationDataInstallati
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1824,
-    __c57,
+    1856,
+    __c58,
     0,
   ) as any as S.Schema<GetDataIntegrationsOrganizationControllerOrganizationDataInstallationRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14224,11 +14284,11 @@ export const GetDataIntegrationsOrganizationControllerOrganizationDataIntegratio
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1856,
-    __c58,
+    1888,
+    __c59,
     0,
   ) as any as S.Schema<GetDataIntegrationsOrganizationControllerOrganizationDataIntegrationsRequest>,
-  output: __S(1892, __c59, 4) as any as S.Schema<DataIntegrationsListResponse>,
+  output: __S(1924, __c60, 4) as any as S.Schema<DataIntegrationsListResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14250,11 +14310,11 @@ export const GetDataIntegrationsUserManagementControllerUserDataInstallation: AP
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1920,
-    __c60,
+    1952,
+    __c61,
     0,
   ) as any as S.Schema<GetDataIntegrationsUserManagementControllerUserDataInstallationRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14274,11 +14334,11 @@ export const GetDataIntegrationsUserManagementControllerUserDataIntegrations: AP
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    1952,
-    __c61,
+    1984,
+    __c62,
     0,
   ) as any as S.Schema<GetDataIntegrationsUserManagementControllerUserDataIntegrationsRequest>,
-  output: __S(1892, __c59, 4) as any as S.Schema<DataIntegrationsListResponse>,
+  output: __S(1924, __c60, 4) as any as S.Schema<DataIntegrationsListResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14295,8 +14355,8 @@ export const GetGroupsController: API.OperationMethod<
   GetGroupsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<GetGroupsControllerRequest>,
-  output: __S(12288, __c384, 0) as any as S.Schema<Group>,
+  input: __S(2016, __c63, 0) as any as S.Schema<GetGroupsControllerRequest>,
+  output: __S(12352, __c386, 0) as any as S.Schema<Group>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14313,8 +14373,8 @@ export const GetIssuerTrustsController: API.OperationMethod<
   GetIssuerTrustsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<GetIssuerTrustsControllerRequest>,
-  output: __S(10624, __c332, 0) as any as S.Schema<IssuerTrust>,
+  input: __S(2048, __c64, 0) as any as S.Schema<GetIssuerTrustsControllerRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<IssuerTrust>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14331,8 +14391,8 @@ export const GetJwtTemplatesControllerJwtTemplate: API.OperationMethod<
   GetJwtTemplatesControllerJwtTemplateError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<GetJwtTemplatesControllerJwtTemplateRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<JwtTemplate>,
+  input: __S(2080, __c65, 0) as any as S.Schema<GetJwtTemplatesControllerJwtTemplateRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<JwtTemplate>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14349,8 +14409,8 @@ export const GetOrganizationDomainsController: API.OperationMethod<
   GetOrganizationDomainsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<GetOrganizationDomainsControllerRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<OrganizationDomainStandAlone>,
+  input: __S(2144, __c67, 0) as any as S.Schema<GetOrganizationDomainsControllerRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<OrganizationDomainStandAlone>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14368,11 +14428,11 @@ export const GetOrganizationsControllerAuditLogConfiguration: API.OperationMetho
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2176,
-    __c68,
+    2208,
+    __c69,
     0,
   ) as any as S.Schema<GetOrganizationsControllerAuditLogConfigurationRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<AuditLogConfiguration>,
+  output: __S(2210, __c69, 2) as any as S.Schema<AuditLogConfiguration>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14389,8 +14449,8 @@ export const GetOrganizationsControllerByExternalId: API.OperationMethod<
   GetOrganizationsControllerByExternalIdError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<GetOrganizationsControllerByExternalIdRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<Organization>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetOrganizationsControllerByExternalIdRequest>,
+  output: __S(11041, __c345, 1) as any as S.Schema<Organization>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14407,8 +14467,8 @@ export const GetProtectedResourcesController: API.OperationMethod<
   GetProtectedResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<GetProtectedResourcesControllerRequest>,
-  output: __S(11104, __c347, 0) as any as S.Schema<ProtectedResource>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetProtectedResourcesControllerRequest>,
+  output: __S(11168, __c349, 0) as any as S.Schema<ProtectedResource>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14425,8 +14485,8 @@ export const GetPublicRadarChallengesController: API.OperationMethod<
   GetPublicRadarChallengesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2400, __c75, 0) as any as S.Schema<GetPublicRadarChallengesControllerRequest>,
-  output: __S(2401, __c75, 1) as any as S.Schema<RadarChallenge>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetPublicRadarChallengesControllerRequest>,
+  output: __S(2433, __c76, 1) as any as S.Schema<RadarChallenge>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14443,8 +14503,8 @@ export const GetRedirectUrisController: API.OperationMethod<
   GetRedirectUrisControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<GetRedirectUrisControllerRequest>,
-  output: __S(11200, __c350, 0) as any as S.Schema<RedirectUri>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetRedirectUrisControllerRequest>,
+  output: __S(11264, __c352, 0) as any as S.Schema<RedirectUri>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14465,8 +14525,8 @@ export const GetSamlSpSigningCertificatesController: API.OperationMethod<
   GetSamlSpSigningCertificatesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<GetSamlSpSigningCertificatesControllerRequest>,
-  output: __S(11360, __c355, 0) as any as S.Schema<SamlSpSigningCertificate>,
+  input: __S(2496, __c78, 0) as any as S.Schema<GetSamlSpSigningCertificatesControllerRequest>,
+  output: __S(11424, __c357, 0) as any as S.Schema<SamlSpSigningCertificate>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14483,8 +14543,8 @@ export const GetSsoControllerProfile: API.OperationMethod<
   GetSsoControllerProfileError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<GetSsoControllerProfileRequest>,
-  output: __S(2528, __c79, 0) as any as S.Schema<Profile>,
+  input: __S(2528, __c79, 0) as any as S.Schema<GetSsoControllerProfileRequest>,
+  output: __S(2560, __c80, 0) as any as S.Schema<Profile>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14501,8 +14561,8 @@ export const GetTeamsControllerTeam: API.OperationMethod<
   GetTeamsControllerTeamError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<GetTeamsControllerTeamRequest>,
-  output: __S(11488, __c359, 0) as any as S.Schema<Team>,
+  input: __S(2592, __c81, 0) as any as S.Schema<GetTeamsControllerTeamRequest>,
+  output: __S(11552, __c361, 0) as any as S.Schema<Team>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14519,8 +14579,8 @@ export const GetUserlandMagicAuthController: API.OperationMethod<
   GetUserlandMagicAuthControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<GetUserlandMagicAuthControllerRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<MagicAuth>,
+  input: __S(2624, __c82, 0) as any as S.Schema<GetUserlandMagicAuthControllerRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<MagicAuth>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14537,8 +14597,8 @@ export const GetUserlandUserIdentitiesController: API.OperationMethod<
   GetUserlandUserIdentitiesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<GetUserlandUserIdentitiesControllerRequest>,
-  output: __S(2659, __c83, 3) as any as S.Schema<GetUserlandUserIdentitiesControllerResponse>,
+  input: __S(2688, __c84, 0) as any as S.Schema<GetUserlandUserIdentitiesControllerRequest>,
+  output: __S(2691, __c84, 3) as any as S.Schema<GetUserlandUserIdentitiesControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14559,11 +14619,11 @@ export const GetUserlandUserIdentitiesControllerByIdentity: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2688,
-    __c84,
+    2720,
+    __c85,
     0,
   ) as any as S.Schema<GetUserlandUserIdentitiesControllerByIdentityRequest>,
-  output: __S(11744, __c367, 0) as any as S.Schema<UserlandUser>,
+  output: __S(11808, __c369, 0) as any as S.Schema<UserlandUser>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14580,8 +14640,8 @@ export const GetUserlandUserInvitesController: API.OperationMethod<
   GetUserlandUserInvitesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<GetUserlandUserInvitesControllerRequest>,
-  output: __S(11616, __c363, 0) as any as S.Schema<UserlandUserInvite>,
+  input: __S(2816, __c88, 0) as any as S.Schema<GetUserlandUserInvitesControllerRequest>,
+  output: __S(11680, __c365, 0) as any as S.Schema<UserlandUserInvite>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14598,8 +14658,8 @@ export const GetUserlandUserInvitesControllerByToken: API.OperationMethod<
   GetUserlandUserInvitesControllerByTokenError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<GetUserlandUserInvitesControllerByTokenRequest>,
-  output: __S(11616, __c363, 0) as any as S.Schema<UserlandUserInvite>,
+  input: __S(2848, __c89, 0) as any as S.Schema<GetUserlandUserInvitesControllerByTokenRequest>,
+  output: __S(11680, __c365, 0) as any as S.Schema<UserlandUserInvite>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14617,11 +14677,11 @@ export const GetUserlandUserOrganizationMembershipsController: API.OperationMeth
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2848,
-    __c89,
+    2880,
+    __c90,
     0,
   ) as any as S.Schema<GetUserlandUserOrganizationMembershipsControllerRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<UserlandUserOrganizationMembership>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UserlandUserOrganizationMembership>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14638,8 +14698,8 @@ export const GetUserlandUsersControllerByExternalId: API.OperationMethod<
   GetUserlandUsersControllerByExternalIdError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<GetUserlandUsersControllerByExternalIdRequest>,
-  output: __S(11744, __c367, 0) as any as S.Schema<UserlandUser>,
+  input: __S(2944, __c92, 0) as any as S.Schema<GetUserlandUsersControllerByExternalIdRequest>,
+  output: __S(11808, __c369, 0) as any as S.Schema<UserlandUser>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14656,8 +14716,8 @@ export const GetUserlandUsersControllerEmailVerification: API.OperationMethod<
   GetUserlandUsersControllerEmailVerificationError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<GetUserlandUsersControllerEmailVerificationRequest>,
-  output: __S(2624, __c82, 0) as any as S.Schema<EmailVerification>,
+  input: __S(2976, __c93, 0) as any as S.Schema<GetUserlandUsersControllerEmailVerificationRequest>,
+  output: __S(2656, __c83, 0) as any as S.Schema<EmailVerification>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14674,8 +14734,8 @@ export const GetWebhookEndpointsController: API.OperationMethod<
   GetWebhookEndpointsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<GetWebhookEndpointsControllerRequest>,
-  output: __S(11840, __c370, 0) as any as S.Schema<WebhookEndpointJson>,
+  input: __S(3008, __c94, 0) as any as S.Schema<GetWebhookEndpointsControllerRequest>,
+  output: __S(11904, __c372, 0) as any as S.Schema<WebhookEndpointJson>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14697,8 +14757,8 @@ export const InviteItContactsController: API.OperationMethod<
   InviteItContactsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<InviteItContactsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<InviteItContactsControllerResponse>,
+  input: __S(3040, __c95, 0) as any as S.Schema<InviteItContactsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<InviteItContactsControllerResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14715,8 +14775,8 @@ export const JumpWireWebDataVaultControllerIndex: API.OperationMethod<
   JumpWireWebDataVaultControllerIndexError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<JumpWireWebDataVaultControllerIndexRequest>,
-  output: __S(3043, __c95, 3) as any as S.Schema<ObjectListResponse>,
+  input: __S(3072, __c96, 0) as any as S.Schema<JumpWireWebDataVaultControllerIndexRequest>,
+  output: __S(3075, __c96, 3) as any as S.Schema<ObjectListResponse>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14733,8 +14793,8 @@ export const JumpWireWebDataVaultControllerShowById: API.OperationMethod<
   JumpWireWebDataVaultControllerShowByIdError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<JumpWireWebDataVaultControllerShowByIdRequest>,
-  output: __S(3136, __c98, 0) as any as S.Schema<Object>,
+  input: __S(3136, __c98, 0) as any as S.Schema<JumpWireWebDataVaultControllerShowByIdRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<Object>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14751,8 +14811,8 @@ export const JumpWireWebDataVaultControllerShowByName: API.OperationMethod<
   JumpWireWebDataVaultControllerShowByNameError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<JumpWireWebDataVaultControllerShowByNameRequest>,
-  output: __S(3136, __c98, 0) as any as S.Schema<Object>,
+  input: __S(3200, __c100, 0) as any as S.Schema<JumpWireWebDataVaultControllerShowByNameRequest>,
+  output: __S(3168, __c99, 0) as any as S.Schema<Object>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14769,8 +14829,8 @@ export const JumpWireWebDataVaultControllerVersions: API.OperationMethod<
   JumpWireWebDataVaultControllerVersionsError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<JumpWireWebDataVaultControllerVersionsRequest>,
-  output: __S(3267, __c102, 3) as any as S.Schema<VersionListResponse>,
+  input: __S(3296, __c103, 0) as any as S.Schema<JumpWireWebDataVaultControllerVersionsRequest>,
+  output: __S(3299, __c103, 3) as any as S.Schema<VersionListResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14790,8 +14850,8 @@ export const JumpWireWebKeyControllerCreateDataKey: API.OperationMethod<
   JumpWireWebKeyControllerCreateDataKeyError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<JumpWireWebKeyControllerCreateDataKeyRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<CreateDataKeyResponse>,
+  input: __S(3328, __c104, 0) as any as S.Schema<JumpWireWebKeyControllerCreateDataKeyRequest>,
+  output: __S(3360, __c105, 0) as any as S.Schema<CreateDataKeyResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14808,8 +14868,8 @@ export const JumpWireWebKeyControllerIndex: API.OperationMethod<
   JumpWireWebKeyControllerIndexError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<JumpWireWebKeyControllerIndexRequest>,
-  output: __S(3363, __c105, 3) as any as S.Schema<VaultKeyListResponse>,
+  input: __S(3392, __c106, 0) as any as S.Schema<JumpWireWebKeyControllerIndexRequest>,
+  output: __S(3395, __c106, 3) as any as S.Schema<VaultKeyListResponse>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14826,8 +14886,8 @@ export const JumpWireWebKeyControllerInfo: API.OperationMethod<
   JumpWireWebKeyControllerInfoError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<JumpWireWebKeyControllerInfoRequest>,
-  output: __S(3425, __c107, 1) as any as S.Schema<VaultKey>,
+  input: __S(3424, __c107, 0) as any as S.Schema<JumpWireWebKeyControllerInfoRequest>,
+  output: __S(3457, __c108, 1) as any as S.Schema<VaultKey>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14847,8 +14907,8 @@ export const JumpWireWebKeyControllerMetadata: API.OperationMethod<
   JumpWireWebKeyControllerMetadataError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<JumpWireWebKeyControllerMetadataRequest>,
-  output: __S(3458, __c108, 2) as any as S.Schema<JumpWireWebKeyControllerMetadataResponse>,
+  input: __S(3488, __c109, 0) as any as S.Schema<JumpWireWebKeyControllerMetadataRequest>,
+  output: __S(3490, __c109, 2) as any as S.Schema<JumpWireWebKeyControllerMetadataResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14865,8 +14925,8 @@ export const JumpWireWebKeyControllerRekey: API.OperationMethod<
   JumpWireWebKeyControllerRekeyError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<JumpWireWebKeyControllerRekeyRequest>,
-  output: __S(3328, __c104, 0) as any as S.Schema<CreateDataKeyResponse>,
+  input: __S(3520, __c110, 0) as any as S.Schema<JumpWireWebKeyControllerRekeyRequest>,
+  output: __S(3360, __c105, 0) as any as S.Schema<CreateDataKeyResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14883,8 +14943,8 @@ export const ListAgentAdminControllerRegistrations: API.OperationMethod<
   ListAgentAdminControllerRegistrationsError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<ListAgentAdminControllerRegistrationsRequest>,
-  output: __S(3522, __c110, 2) as any as S.Schema<ListAgentAdminControllerRegistrationsResponse>,
+  input: __S(3552, __c111, 0) as any as S.Schema<ListAgentAdminControllerRegistrationsRequest>,
+  output: __S(3554, __c111, 2) as any as S.Schema<ListAgentAdminControllerRegistrationsResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14901,8 +14961,8 @@ export const ListAgentBlueprintsController: API.OperationMethod<
   ListAgentBlueprintsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<ListAgentBlueprintsControllerRequest>,
-  output: __S(3554, __c111, 2) as any as S.Schema<ListAgentBlueprintsControllerResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<ListAgentBlueprintsControllerRequest>,
+  output: __S(3586, __c112, 2) as any as S.Schema<ListAgentBlueprintsControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14919,8 +14979,8 @@ export const ListAgentInstancesController: API.OperationMethod<
   ListAgentInstancesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<ListAgentInstancesControllerRequest>,
-  output: __S(3586, __c112, 2) as any as S.Schema<ListAgentInstancesControllerResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<ListAgentInstancesControllerRequest>,
+  output: __S(3618, __c113, 2) as any as S.Schema<ListAgentInstancesControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14937,8 +14997,8 @@ export const ListAgentInstanceSessionsController: API.OperationMethod<
   ListAgentInstanceSessionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<ListAgentInstanceSessionsControllerRequest>,
-  output: __S(3618, __c113, 2) as any as S.Schema<ListAgentInstanceSessionsControllerResponse>,
+  input: __S(3648, __c114, 0) as any as S.Schema<ListAgentInstanceSessionsControllerRequest>,
+  output: __S(3650, __c114, 2) as any as S.Schema<ListAgentInstanceSessionsControllerResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14955,8 +15015,8 @@ export const ListApplicationCredentialsController: API.OperationMethod<
   ListApplicationCredentialsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<ListApplicationCredentialsControllerRequest>,
-  output: __S(3715, __c116, 3) as any as S.Schema<ListApplicationCredentialsControllerResponse>,
+  input: __S(3744, __c117, 0) as any as S.Schema<ListApplicationCredentialsControllerRequest>,
+  output: __S(3747, __c117, 3) as any as S.Schema<ListApplicationCredentialsControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14973,8 +15033,8 @@ export const ListApplicationsController: API.OperationMethod<
   ListApplicationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<ListApplicationsControllerRequest>,
-  output: __S(3746, __c117, 2) as any as S.Schema<ConnectApplicationList>,
+  input: __S(3776, __c118, 0) as any as S.Schema<ListApplicationsControllerRequest>,
+  output: __S(3778, __c118, 2) as any as S.Schema<ConnectApplicationList>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -14991,8 +15051,8 @@ export const ListAuditLogValidatorsController: API.OperationMethod<
   ListAuditLogValidatorsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<ListAuditLogValidatorsControllerRequest>,
-  output: __S(3779, __c118, 3) as any as S.Schema<ListAuditLogValidatorsControllerResponse>,
+  input: __S(3808, __c119, 0) as any as S.Schema<ListAuditLogValidatorsControllerRequest>,
+  output: __S(3811, __c119, 3) as any as S.Schema<ListAuditLogValidatorsControllerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15009,8 +15069,8 @@ export const ListAuthkitOauthResourcesController: API.OperationMethod<
   ListAuthkitOauthResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<ListAuthkitOauthResourcesControllerRequest>,
-  output: __S(3841, __c120, 1) as any as S.Schema<ListAuthkitOauthResourcesControllerResponse>,
+  input: __S(3840, __c120, 0) as any as S.Schema<ListAuthkitOauthResourcesControllerRequest>,
+  output: __S(3873, __c121, 1) as any as S.Schema<ListAuthkitOauthResourcesControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15032,11 +15092,11 @@ export const ListAuthorizationControllerEffectivePermissions: API.OperationMetho
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3872,
-    __c121,
+    3904,
+    __c122,
     0,
   ) as any as S.Schema<ListAuthorizationControllerEffectivePermissionsRequest>,
-  output: __S(3905, __c122, 1) as any as S.Schema<AuthorizationPermissionList>,
+  output: __S(3937, __c123, 1) as any as S.Schema<AuthorizationPermissionList>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15058,11 +15118,11 @@ export const ListAuthorizationControllerEffectivePermissionsByExternalId: API.Op
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3936,
-    __c123,
+    3968,
+    __c124,
     0,
   ) as any as S.Schema<ListAuthorizationControllerEffectivePermissionsByExternalIdRequest>,
-  output: __S(3905, __c122, 1) as any as S.Schema<AuthorizationPermissionList>,
+  output: __S(3937, __c123, 1) as any as S.Schema<AuthorizationPermissionList>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15085,11 +15145,11 @@ export const ListAuthorizationControllerResourcesForMembership: API.OperationMet
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3968,
-    __c124,
+    4000,
+    __c125,
     0,
   ) as any as S.Schema<ListAuthorizationControllerResourcesForMembershipRequest>,
-  output: __S(4001, __c125, 1) as any as S.Schema<AuthorizationResourceList>,
+  output: __S(4033, __c126, 1) as any as S.Schema<AuthorizationResourceList>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15110,11 +15170,11 @@ export const ListAuthorizationGroupRoleAssignmentsController: API.OperationMetho
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4032,
-    __c126,
+    4064,
+    __c127,
     0,
   ) as any as S.Schema<ListAuthorizationGroupRoleAssignmentsControllerRequest>,
-  output: __S(4065, __c127, 1) as any as S.Schema<GroupRoleAssignmentList>,
+  output: __S(4097, __c128, 1) as any as S.Schema<GroupRoleAssignmentList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15135,11 +15195,11 @@ export const ListAuthorizationOrganizationRolesController: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4096,
-    __c128,
+    4128,
+    __c129,
     0,
   ) as any as S.Schema<ListAuthorizationOrganizationRolesControllerRequest>,
-  output: __S(4129, __c129, 1) as any as S.Schema<RoleList>,
+  output: __S(4161, __c130, 1) as any as S.Schema<RoleList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15156,8 +15216,8 @@ export const ListAuthorizationPermissionsController: API.OperationMethod<
   ListAuthorizationPermissionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<ListAuthorizationPermissionsControllerRequest>,
-  output: __S(3905, __c122, 1) as any as S.Schema<AuthorizationPermissionList>,
+  input: __S(4192, __c131, 0) as any as S.Schema<ListAuthorizationPermissionsControllerRequest>,
+  output: __S(3937, __c123, 1) as any as S.Schema<AuthorizationPermissionList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15180,13 +15240,13 @@ export const ListAuthorizationResourcesByExternalIdControllerOrganizationMembers
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4320,
-    __c135,
+    4352,
+    __c136,
     0,
   ) as any as S.Schema<ListAuthorizationResourcesByExternalIdControllerOrganizationMembershipsForResourceByExternalIdRequest>,
   output: __S(
-    4354,
-    __c136,
+    4386,
+    __c137,
     2,
   ) as any as S.Schema<UserlandUserOrganizationMembershipBaseWithUserList>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -15209,8 +15269,8 @@ export const ListAuthorizationResourcesController: API.OperationMethod<
   ListAuthorizationResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<ListAuthorizationResourcesControllerRequest>,
-  output: __S(4001, __c125, 1) as any as S.Schema<AuthorizationResourceList>,
+  input: __S(4416, __c138, 0) as any as S.Schema<ListAuthorizationResourcesControllerRequest>,
+  output: __S(4033, __c126, 1) as any as S.Schema<AuthorizationResourceList>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15233,13 +15293,13 @@ export const ListAuthorizationResourcesControllerOrganizationMembershipsForResou
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4416,
-    __c138,
+    4448,
+    __c139,
     0,
   ) as any as S.Schema<ListAuthorizationResourcesControllerOrganizationMembershipsForResourceRequest>,
   output: __S(
-    4354,
-    __c136,
+    4386,
+    __c137,
     2,
   ) as any as S.Schema<UserlandUserOrganizationMembershipBaseWithUserList>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -15262,11 +15322,11 @@ export const ListAuthorizationRoleAssignmentsControllerRoleAssignments: API.Oper
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4448,
-    __c139,
+    4480,
+    __c140,
     0,
   ) as any as S.Schema<ListAuthorizationRoleAssignmentsControllerRoleAssignmentsRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<UserRoleAssignmentList>,
+  output: __S(4513, __c141, 1) as any as S.Schema<UserRoleAssignmentList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15287,11 +15347,11 @@ export const ListAuthorizationRoleAssignmentsControllerRoleAssignmentsForResourc
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4512,
-    __c141,
+    4544,
+    __c142,
     0,
   ) as any as S.Schema<ListAuthorizationRoleAssignmentsControllerRoleAssignmentsForResourceRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<UserRoleAssignmentList>,
+  output: __S(4513, __c141, 1) as any as S.Schema<UserRoleAssignmentList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15312,11 +15372,11 @@ export const ListAuthorizationRoleAssignmentsControllerRoleAssignmentsForResourc
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4544,
-    __c142,
+    4576,
+    __c143,
     0,
   ) as any as S.Schema<ListAuthorizationRoleAssignmentsControllerRoleAssignmentsForResourceByExternalIdRequest>,
-  output: __S(4481, __c140, 1) as any as S.Schema<UserRoleAssignmentList>,
+  output: __S(4513, __c141, 1) as any as S.Schema<UserRoleAssignmentList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15333,8 +15393,8 @@ export const ListAuthorizationRolesController: API.OperationMethod<
   ListAuthorizationRolesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<ListAuthorizationRolesControllerRequest>,
-  output: __S(4129, __c129, 1) as any as S.Schema<RoleList>,
+  input: __S(4608, __c144, 0) as any as S.Schema<ListAuthorizationRolesControllerRequest>,
+  output: __S(4161, __c130, 1) as any as S.Schema<RoleList>,
   errors: [Forbidden],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15354,8 +15414,8 @@ export const ListAuthorizedApplicationsController: API.OperationMethod<
   ListAuthorizedApplicationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<ListAuthorizedApplicationsControllerRequest>,
-  output: __S(4611, __c144, 3) as any as S.Schema<AuthorizedConnectApplicationList>,
+  input: __S(4640, __c145, 0) as any as S.Schema<ListAuthorizedApplicationsControllerRequest>,
+  output: __S(4643, __c145, 3) as any as S.Schema<AuthorizedConnectApplicationList>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15372,8 +15432,8 @@ export const ListConnectionsController: API.OperationMethod<
   ListConnectionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<ListConnectionsControllerRequest>,
-  output: __S(4642, __c145, 2) as any as S.Schema<ConnectionList>,
+  input: __S(4672, __c146, 0) as any as S.Schema<ListConnectionsControllerRequest>,
+  output: __S(4674, __c146, 2) as any as S.Schema<ConnectionList>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15390,8 +15450,8 @@ export const ListCorsOriginsController: API.OperationMethod<
   ListCorsOriginsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4672, __c146, 0) as any as S.Schema<ListCorsOriginsControllerRequest>,
-  output: __S(4674, __c146, 2) as any as S.Schema<ListCorsOriginsControllerResponse>,
+  input: __S(4704, __c147, 0) as any as S.Schema<ListCorsOriginsControllerRequest>,
+  output: __S(4706, __c147, 2) as any as S.Schema<ListCorsOriginsControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15412,11 +15472,11 @@ export const ListDataIntegrationsManagementControllerDataIntegrations: API.Opera
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    4768,
-    __c149,
+    4800,
+    __c150,
     0,
   ) as any as S.Schema<ListDataIntegrationsManagementControllerDataIntegrationsRequest>,
-  output: __S(4770, __c149, 2) as any as S.Schema<DataIntegrationList>,
+  output: __S(4802, __c150, 2) as any as S.Schema<DataIntegrationList>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15433,8 +15493,8 @@ export const ListDirectoriesController: API.OperationMethod<
   ListDirectoriesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListDirectoriesControllerRequest>,
-  output: __S(4802, __c150, 2) as any as S.Schema<DirectoryList>,
+  input: __S(4832, __c151, 0) as any as S.Schema<ListDirectoriesControllerRequest>,
+  output: __S(4834, __c151, 2) as any as S.Schema<DirectoryList>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15455,8 +15515,8 @@ export const ListDirectoriesGroupsController: API.OperationMethod<
   ListDirectoriesGroupsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ListDirectoriesGroupsControllerRequest>,
-  output: __S(4834, __c151, 2) as any as S.Schema<ListDirectoriesGroupsControllerResponse>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ListDirectoriesGroupsControllerRequest>,
+  output: __S(4866, __c152, 2) as any as S.Schema<ListDirectoriesGroupsControllerResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15477,8 +15537,8 @@ export const ListDirectoriesUsersController: API.OperationMethod<
   ListDirectoriesUsersControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<ListDirectoriesUsersControllerRequest>,
-  output: __S(4866, __c152, 2) as any as S.Schema<ListDirectoriesUsersControllerResponse>,
+  input: __S(4896, __c153, 0) as any as S.Schema<ListDirectoriesUsersControllerRequest>,
+  output: __S(4898, __c153, 2) as any as S.Schema<ListDirectoriesUsersControllerResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15495,8 +15555,8 @@ export const ListEventsController: API.OperationMethod<
   ListEventsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ListEventsControllerRequest>,
-  output: __S(4922, __c153, 26) as any as S.Schema<EventList>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ListEventsControllerRequest>,
+  output: __S(4954, __c154, 26) as any as S.Schema<EventList>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15517,8 +15577,8 @@ export const ListFeatureFlagsController: API.OperationMethod<
   ListFeatureFlagsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<ListFeatureFlagsControllerRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<FlagList>,
+  input: __S(4992, __c156, 0) as any as S.Schema<ListFeatureFlagsControllerRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<FlagList>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15535,8 +15595,8 @@ export const ListGroupMembershipsControllerMembers: API.OperationMethod<
   ListGroupMembershipsControllerMembersError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<ListGroupMembershipsControllerMembersRequest>,
-  output: __S(5027, __c157, 3) as any as S.Schema<UserlandUserOrganizationMembershipBaseList>,
+  input: __S(5056, __c158, 0) as any as S.Schema<ListGroupMembershipsControllerMembersRequest>,
+  output: __S(5059, __c158, 3) as any as S.Schema<UserlandUserOrganizationMembershipBaseList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15553,8 +15613,8 @@ export const ListGroupsController: API.OperationMethod<
   ListGroupsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<ListGroupsControllerRequest>,
-  output: __S(5089, __c159, 1) as any as S.Schema<GroupList>,
+  input: __S(5088, __c159, 0) as any as S.Schema<ListGroupsControllerRequest>,
+  output: __S(5121, __c160, 1) as any as S.Schema<GroupList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15571,8 +15631,8 @@ export const ListIssuerTrustsController: API.OperationMethod<
   ListIssuerTrustsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<ListIssuerTrustsControllerRequest>,
-  output: __S(5122, __c160, 2) as any as S.Schema<IssuerTrustList>,
+  input: __S(5152, __c161, 0) as any as S.Schema<ListIssuerTrustsControllerRequest>,
+  output: __S(5154, __c161, 2) as any as S.Schema<IssuerTrustList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15589,8 +15649,8 @@ export const ListItContactsController: API.OperationMethod<
   ListItContactsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<ListItContactsControllerRequest>,
-  output: __S(5154, __c161, 2) as any as S.Schema<ItContactList>,
+  input: __S(5184, __c162, 0) as any as S.Schema<ListItContactsControllerRequest>,
+  output: __S(5186, __c162, 2) as any as S.Schema<ItContactList>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15607,8 +15667,8 @@ export const ListLogoutUrisController: API.OperationMethod<
   ListLogoutUrisControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<ListLogoutUrisControllerRequest>,
-  output: __S(3841, __c120, 1) as any as S.Schema<ListLogoutUrisControllerResponse>,
+  input: __S(5344, __c167, 0) as any as S.Schema<ListLogoutUrisControllerRequest>,
+  output: __S(3873, __c121, 1) as any as S.Schema<ListLogoutUrisControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15625,8 +15685,8 @@ export const ListOrganizationApiKeysController: API.OperationMethod<
   ListOrganizationApiKeysControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<ListOrganizationApiKeysControllerRequest>,
-  output: __S(5347, __c167, 3) as any as S.Schema<OrganizationApiKeyList>,
+  input: __S(5376, __c168, 0) as any as S.Schema<ListOrganizationApiKeysControllerRequest>,
+  output: __S(5379, __c168, 3) as any as S.Schema<OrganizationApiKeyList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15647,11 +15707,11 @@ export const ListOrganizationAuthorizedApplicationsController: API.OperationMeth
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5376,
-    __c168,
+    5408,
+    __c169,
     0,
   ) as any as S.Schema<ListOrganizationAuthorizedApplicationsControllerRequest>,
-  output: __S(5379, __c168, 3) as any as S.Schema<OrganizationAuthorizedConnectApplicationList>,
+  output: __S(5411, __c169, 3) as any as S.Schema<OrganizationAuthorizedConnectApplicationList>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15668,8 +15728,8 @@ export const ListOrganizationFeatureFlagsController: API.OperationMethod<
   ListOrganizationFeatureFlagsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<ListOrganizationFeatureFlagsControllerRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<FlagList>,
+  input: __S(5440, __c170, 0) as any as S.Schema<ListOrganizationFeatureFlagsControllerRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<FlagList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15687,11 +15747,11 @@ export const ListOrganizationMembershipGroupsControllerGroups: API.OperationMeth
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5440,
-    __c170,
+    5472,
+    __c171,
     0,
   ) as any as S.Schema<ListOrganizationMembershipGroupsControllerGroupsRequest>,
-  output: __S(5089, __c159, 1) as any as S.Schema<GroupList>,
+  output: __S(5121, __c160, 1) as any as S.Schema<GroupList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15708,8 +15768,8 @@ export const ListOrganizationsController: API.OperationMethod<
   ListOrganizationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<ListOrganizationsControllerRequest>,
-  output: __S(5474, __c171, 2) as any as S.Schema<OrganizationList>,
+  input: __S(5504, __c172, 0) as any as S.Schema<ListOrganizationsControllerRequest>,
+  output: __S(5506, __c172, 2) as any as S.Schema<OrganizationList>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15726,8 +15786,8 @@ export const ListProtectedResourcesController: API.OperationMethod<
   ListProtectedResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<ListProtectedResourcesControllerRequest>,
-  output: __S(5506, __c172, 2) as any as S.Schema<ProtectedResourceList>,
+  input: __S(5536, __c173, 0) as any as S.Schema<ListProtectedResourcesControllerRequest>,
+  output: __S(5538, __c173, 2) as any as S.Schema<ProtectedResourceList>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15745,11 +15805,11 @@ export const ListProtectedResourcesControllerPermissions: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5536,
-    __c173,
+    5568,
+    __c174,
     0,
   ) as any as S.Schema<ListProtectedResourcesControllerPermissionsRequest>,
-  output: __S(5539, __c173, 3) as any as S.Schema<ProtectedResourcePermissionList>,
+  output: __S(5571, __c174, 3) as any as S.Schema<ProtectedResourcePermissionList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15767,13 +15827,13 @@ export const ListProtectedResourcesControllerResourceIndicators: API.OperationMe
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5568,
-    __c174,
+    5600,
+    __c175,
     0,
   ) as any as S.Schema<ListProtectedResourcesControllerResourceIndicatorsRequest>,
   output: __S(
-    3841,
-    __c120,
+    3873,
+    __c121,
     1,
   ) as any as S.Schema<ListProtectedResourcesControllerResourceIndicatorsResponse>,
   errors: [NotFound],
@@ -15795,8 +15855,8 @@ export const ListProviderControllerForOrganization: API.OperationMethod<
   ListProviderControllerForOrganizationError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<ListProviderControllerForOrganizationRequest>,
-  output: __S(5602, __c175, 2) as any as S.Schema<DataIntegrationConfigurationListResponse>,
+  input: __S(5632, __c176, 0) as any as S.Schema<ListProviderControllerForOrganizationRequest>,
+  output: __S(5634, __c176, 2) as any as S.Schema<DataIntegrationConfigurationListResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15813,8 +15873,8 @@ export const ListRedirectUrisController: API.OperationMethod<
   ListRedirectUrisControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5728, __c179, 0) as any as S.Schema<ListRedirectUrisControllerRequest>,
-  output: __S(5730, __c179, 2) as any as S.Schema<ListRedirectUrisControllerResponse>,
+  input: __S(5760, __c180, 0) as any as S.Schema<ListRedirectUrisControllerRequest>,
+  output: __S(5762, __c180, 2) as any as S.Schema<ListRedirectUrisControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15835,8 +15895,8 @@ export const ListSamlIdpSigningCertificatesController: API.OperationMethod<
   ListSamlIdpSigningCertificatesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<ListSamlIdpSigningCertificatesControllerRequest>,
-  output: __S(5793, __c181, 1) as any as S.Schema<SamlIdpSigningCertificateList>,
+  input: __S(5792, __c181, 0) as any as S.Schema<ListSamlIdpSigningCertificatesControllerRequest>,
+  output: __S(5825, __c182, 1) as any as S.Schema<SamlIdpSigningCertificateList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15857,8 +15917,8 @@ export const ListSamlSpEncryptionCertificatesController: API.OperationMethod<
   ListSamlSpEncryptionCertificatesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5824, __c182, 0) as any as S.Schema<ListSamlSpEncryptionCertificatesControllerRequest>,
-  output: __S(5793, __c181, 1) as any as S.Schema<SamlSpEncryptionCertificateList>,
+  input: __S(5856, __c183, 0) as any as S.Schema<ListSamlSpEncryptionCertificatesControllerRequest>,
+  output: __S(5825, __c182, 1) as any as S.Schema<SamlSpEncryptionCertificateList>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15875,8 +15935,8 @@ export const ListUserApiKeysController: API.OperationMethod<
   ListUserApiKeysControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5856, __c183, 0) as any as S.Schema<ListUserApiKeysControllerRequest>,
-  output: __S(5859, __c183, 3) as any as S.Schema<UserApiKeyList>,
+  input: __S(5888, __c184, 0) as any as S.Schema<ListUserApiKeysControllerRequest>,
+  output: __S(5891, __c184, 3) as any as S.Schema<UserApiKeyList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15893,8 +15953,8 @@ export const ListUserlandUserFeatureFlagsController: API.OperationMethod<
   ListUserlandUserFeatureFlagsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5888, __c184, 0) as any as S.Schema<ListUserlandUserFeatureFlagsControllerRequest>,
-  output: __S(4993, __c156, 1) as any as S.Schema<FlagList>,
+  input: __S(5920, __c185, 0) as any as S.Schema<ListUserlandUserFeatureFlagsControllerRequest>,
+  output: __S(5025, __c157, 1) as any as S.Schema<FlagList>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15911,8 +15971,8 @@ export const ListUserlandUserInvitesController: API.OperationMethod<
   ListUserlandUserInvitesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<ListUserlandUserInvitesControllerRequest>,
-  output: __S(5922, __c185, 2) as any as S.Schema<UserlandUserInviteList>,
+  input: __S(5952, __c186, 0) as any as S.Schema<ListUserlandUserInvitesControllerRequest>,
+  output: __S(5954, __c186, 2) as any as S.Schema<UserlandUserInviteList>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15934,11 +15994,11 @@ export const ListUserlandUserOrganizationMembershipsController: API.OperationMet
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    5952,
-    __c186,
+    5984,
+    __c187,
     0,
   ) as any as S.Schema<ListUserlandUserOrganizationMembershipsControllerRequest>,
-  output: __S(5954, __c186, 2) as any as S.Schema<UserlandUserOrganizationMembershipList>,
+  output: __S(5986, __c187, 2) as any as S.Schema<UserlandUserOrganizationMembershipList>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15958,8 +16018,8 @@ export const ListUserlandUserSessionsController: API.OperationMethod<
   ListUserlandUserSessionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<ListUserlandUserSessionsControllerRequest>,
-  output: __S(5987, __c187, 3) as any as S.Schema<ListUserlandUserSessionsControllerResponse>,
+  input: __S(6016, __c188, 0) as any as S.Schema<ListUserlandUserSessionsControllerRequest>,
+  output: __S(6019, __c188, 3) as any as S.Schema<ListUserlandUserSessionsControllerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15976,8 +16036,8 @@ export const ListWaitlistsController: API.OperationMethod<
   ListWaitlistsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<ListWaitlistsControllerRequest>,
-  output: __S(6018, __c188, 2) as any as S.Schema<ListWaitlistsControllerResponse>,
+  input: __S(6048, __c189, 0) as any as S.Schema<ListWaitlistsControllerRequest>,
+  output: __S(6050, __c189, 2) as any as S.Schema<ListWaitlistsControllerResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -15994,8 +16054,8 @@ export const ListWaitlistsControllerEntries: API.OperationMethod<
   ListWaitlistsControllerEntriesError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<ListWaitlistsControllerEntriesRequest>,
-  output: __S(6082, __c190, 2) as any as S.Schema<ListWaitlistsControllerEntriesResponse>,
+  input: __S(6112, __c191, 0) as any as S.Schema<ListWaitlistsControllerEntriesRequest>,
+  output: __S(6114, __c191, 2) as any as S.Schema<ListWaitlistsControllerEntriesResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16012,8 +16072,8 @@ export const ListWebhookEndpointsController: API.OperationMethod<
   ListWebhookEndpointsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<ListWebhookEndpointsControllerRequest>,
-  output: __S(6146, __c192, 2) as any as S.Schema<WebhookEndpointList>,
+  input: __S(6176, __c193, 0) as any as S.Schema<ListWebhookEndpointsControllerRequest>,
+  output: __S(6178, __c193, 2) as any as S.Schema<WebhookEndpointList>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16028,13 +16088,13 @@ export const LogoutSsoController: API.OperationMethod<
   LogoutSsoControllerRequest,
   LogoutSsoControllerResponse,
   LogoutSsoControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<LogoutSsoControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<LogoutSsoControllerResponse>,
+  input: __S(6208, __c194, 0) as any as S.Schema<LogoutSsoControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<LogoutSsoControllerResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LogoutSsoController",
@@ -16046,13 +16106,13 @@ export const LogoutUserlandSessionsController: API.OperationMethod<
   LogoutUserlandSessionsControllerRequest,
   LogoutUserlandSessionsControllerResponse,
   LogoutUserlandSessionsControllerError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<LogoutUserlandSessionsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<LogoutUserlandSessionsControllerResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<LogoutUserlandSessionsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<LogoutUserlandSessionsControllerResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "LogoutUserlandSessionsController",
@@ -16066,8 +16126,8 @@ export const OrganizationsControllerFind: API.OperationMethod<
   OrganizationsControllerFindError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6240, __c195, 0) as any as S.Schema<OrganizationsControllerFindRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<Organization>,
+  input: __S(6272, __c196, 0) as any as S.Schema<OrganizationsControllerFindRequest>,
+  output: __S(11041, __c345, 1) as any as S.Schema<Organization>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16090,13 +16150,13 @@ export const PatchAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignment
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6272,
-    __c196,
+    6304,
+    __c197,
     0,
   ) as any as S.Schema<PatchAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmentsRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<PatchAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmentsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -16122,13 +16182,13 @@ export const PatchAuthorizationRoleAssignmentsControllerRoleAssignments: API.Ope
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6336,
-    __c198,
+    6368,
+    __c199,
     0,
   ) as any as S.Schema<PatchAuthorizationRoleAssignmentsControllerRoleAssignmentsRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<PatchAuthorizationRoleAssignmentsControllerRoleAssignmentsResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
@@ -16153,8 +16213,8 @@ export const PatchConnectionsController: API.OperationMethod<
   PatchConnectionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6372, __c199, 4) as any as S.Schema<PatchConnectionsControllerRequest>,
-  output: __S(8386, __c262, 2) as any as S.Schema<Connection>,
+  input: __S(6404, __c200, 4) as any as S.Schema<PatchConnectionsControllerRequest>,
+  output: __S(8418, __c263, 2) as any as S.Schema<Connection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16175,13 +16235,13 @@ export const ProtectedResourcesControllerLinkAgentBlueprint: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6400,
-    __c200,
+    6432,
+    __c201,
     0,
   ) as any as S.Schema<ProtectedResourcesControllerLinkAgentBlueprintRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<ProtectedResourcesControllerLinkAgentBlueprintResponse>,
   errors: [NotFound, Conflict],
@@ -16204,10 +16264,10 @@ export const ProtectedResourcesControllerLinkPermission: API.OperationMethod<
   ProtectedResourcesControllerLinkPermissionError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<ProtectedResourcesControllerLinkPermissionRequest>,
+  input: __S(6464, __c202, 0) as any as S.Schema<ProtectedResourcesControllerLinkPermissionRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<ProtectedResourcesControllerLinkPermissionResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
@@ -16231,13 +16291,13 @@ export const ProtectedResourcesControllerLinkPermissions: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6464,
-    __c202,
+    6496,
+    __c203,
     0,
   ) as any as S.Schema<ProtectedResourcesControllerLinkPermissionsRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<ProtectedResourcesControllerLinkPermissionsResponse>,
   errors: [NotFound, Conflict, UnprocessableEntity],
@@ -16260,8 +16320,8 @@ export const ProviderControllerConfigure: API.OperationMethod<
   ProviderControllerConfigureError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<ProviderControllerConfigureRequest>,
-  output: __S(5633, __c176, 1) as any as S.Schema<DataIntegrationConfigurationResponse>,
+  input: __S(6560, __c205, 0) as any as S.Schema<ProviderControllerConfigureRequest>,
+  output: __S(5665, __c177, 1) as any as S.Schema<DataIntegrationConfigurationResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16278,8 +16338,8 @@ export const RadarDetectionsControllerFind: API.OperationMethod<
   RadarDetectionsControllerFindError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<RadarDetectionsControllerFindRequest>,
-  output: __S(6572, __c205, 12) as any as S.Schema<RadarDetection>,
+  input: __S(6592, __c206, 0) as any as S.Schema<RadarDetectionsControllerFindRequest>,
+  output: __S(6604, __c206, 12) as any as S.Schema<RadarDetection>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16296,8 +16356,8 @@ export const RadarStandaloneControllerAssess: API.OperationMethod<
   RadarStandaloneControllerAssessError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<RadarStandaloneControllerAssessRequest>,
-  output: __S(6593, __c206, 1) as any as S.Schema<RadarStandaloneResponse>,
+  input: __S(6624, __c207, 0) as any as S.Schema<RadarStandaloneControllerAssessRequest>,
+  output: __S(6625, __c207, 1) as any as S.Schema<RadarStandaloneResponse>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16318,13 +16378,13 @@ export const RadarStandaloneControllerDeleteRadarListEntry: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6624,
-    __c207,
+    6656,
+    __c208,
     0,
   ) as any as S.Schema<RadarStandaloneControllerDeleteRadarListEntryRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<RadarStandaloneControllerDeleteRadarListEntryResponse>,
   errors: [BadRequest, NotFound],
@@ -16343,8 +16403,8 @@ export const RadarStandaloneControllerUpdateRadarList: API.OperationMethod<
   RadarStandaloneControllerUpdateRadarListError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<RadarStandaloneControllerUpdateRadarListRequest>,
-  output: __S(6657, __c208, 1) as any as S.Schema<RadarListEntryAlreadyPresentResponse>,
+  input: __S(6688, __c209, 0) as any as S.Schema<RadarStandaloneControllerUpdateRadarListRequest>,
+  output: __S(6689, __c209, 1) as any as S.Schema<RadarListEntryAlreadyPresentResponse>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16365,13 +16425,13 @@ export const RemoveAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmen
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6688,
-    __c209,
+    6720,
+    __c210,
     0,
   ) as any as S.Schema<RemoveAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmentRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<RemoveAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmentResponse>,
   errors: [Forbidden, NotFound],
@@ -16395,13 +16455,13 @@ export const RemoveAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmen
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6720,
-    __c210,
+    6752,
+    __c211,
     0,
   ) as any as S.Schema<RemoveAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmentsRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<RemoveAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmentsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -16424,11 +16484,11 @@ export const RemoveAuthorizationOrganizationRolePermissionsControllerPermission:
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6752,
-    __c211,
+    6784,
+    __c212,
     0,
   ) as any as S.Schema<RemoveAuthorizationOrganizationRolePermissionsControllerPermissionRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<Role>,
+  output: __S(1632, __c51, 0) as any as S.Schema<Role>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16450,13 +16510,13 @@ export const RemoveAuthorizationRoleAssignmentsControllerRoleByCriteria: API.Ope
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6784,
-    __c212,
+    6816,
+    __c213,
     0,
   ) as any as S.Schema<RemoveAuthorizationRoleAssignmentsControllerRoleByCriteriaRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<RemoveAuthorizationRoleAssignmentsControllerRoleByCriteriaResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -16479,13 +16539,13 @@ export const RemoveAuthorizationRoleAssignmentsControllerRoleById: API.Operation
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6816,
-    __c213,
+    6848,
+    __c214,
     0,
   ) as any as S.Schema<RemoveAuthorizationRoleAssignmentsControllerRoleByIdRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<RemoveAuthorizationRoleAssignmentsControllerRoleByIdResponse>,
   errors: [Forbidden, NotFound],
@@ -16504,8 +16564,8 @@ export const RemoveGroupMembershipsControllerMember: API.OperationMethod<
   RemoveGroupMembershipsControllerMemberError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<RemoveGroupMembershipsControllerMemberRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<RemoveGroupMembershipsControllerMemberResponse>,
+  input: __S(6912, __c216, 0) as any as S.Schema<RemoveGroupMembershipsControllerMemberRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<RemoveGroupMembershipsControllerMemberResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16527,11 +16587,11 @@ export const ReplaceAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignme
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    6912,
-    __c216,
+    6944,
+    __c217,
     0,
   ) as any as S.Schema<ReplaceAuthorizationGroupRoleAssignmentsControllerGroupRoleAssignmentsRequest>,
-  output: __S(4065, __c127, 1) as any as S.Schema<GroupRoleAssignmentList>,
+  output: __S(4097, __c128, 1) as any as S.Schema<GroupRoleAssignmentList>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16552,8 +16612,8 @@ export const ResendUserlandUserInvitesController: API.OperationMethod<
   ResendUserlandUserInvitesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<ResendUserlandUserInvitesControllerRequest>,
-  output: __S(11616, __c363, 0) as any as S.Schema<UserlandUserInvite>,
+  input: __S(6976, __c218, 0) as any as S.Schema<ResendUserlandUserInvitesControllerRequest>,
+  output: __S(11680, __c365, 0) as any as S.Schema<UserlandUserInvite>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16575,8 +16635,8 @@ export const ResetUserlandUsersControllerPassword0: API.OperationMethod<
   ResetUserlandUsersControllerPassword0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6976, __c218, 0) as any as S.Schema<ResetUserlandUsersControllerPassword0Request>,
-  output: __S(7008, __c219, 0) as any as S.Schema<ResetPasswordResponse>,
+  input: __S(7008, __c219, 0) as any as S.Schema<ResetUserlandUsersControllerPassword0Request>,
+  output: __S(7040, __c220, 0) as any as S.Schema<ResetPasswordResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16593,7 +16653,7 @@ export const RevokeAgentAdminControllerRegistration: API.OperationMethod<
   RevokeAgentAdminControllerRegistrationError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7040, __c220, 0) as any as S.Schema<RevokeAgentAdminControllerRegistrationRequest>,
+  input: __S(7072, __c221, 0) as any as S.Schema<RevokeAgentAdminControllerRegistrationRequest>,
   output: __S(1155, __c36, 3) as any as S.Schema<AgentRegistration>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
@@ -16604,14 +16664,14 @@ export const RevokeAgentAdminControllerRegistration: API.OperationMethod<
 }));
 
 export type RevokeAgentInstanceSessionsControllerError = NotFound | WorkosOpError;
-/** Revoke an agent instance session Revokes an agent instance session, invalidating its refresh token and every access token minted under it. Revocation is idempotent: revoking an already-revoked session keeps the original `revoked_at`, and revoking an already-expired session returns the session with `status: expired` and a null `revoked_at`. */
+/** Revoke an agent instance session Revokes an agent instance session along with its application grant and every other session issued under that grant, invalidating their refresh tokens and access tokens. Revocation is idempotent: revoking an already-revoked session keeps the original `revoked_at`, and revoking an already-expired session returns the session with `status: expired` and a null `revoked_at`. */
 export const RevokeAgentInstanceSessionsController: API.OperationMethod<
   RevokeAgentInstanceSessionsControllerRequest,
   AgentInstanceSession,
   RevokeAgentInstanceSessionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<RevokeAgentInstanceSessionsControllerRequest>,
+  input: __S(7104, __c222, 0) as any as S.Schema<RevokeAgentInstanceSessionsControllerRequest>,
   output: __S(1376, __c43, 0) as any as S.Schema<AgentInstanceSession>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
@@ -16629,14 +16689,32 @@ export const RevokeItContactsController: API.OperationMethod<
   RevokeItContactsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<RevokeItContactsControllerRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<RevokeItContactsControllerResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<RevokeItContactsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<RevokeItContactsControllerResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeItContactsController",
+}));
+
+export type RevokePendingAuthsControllerError = NotFound | UnprocessableEntity | WorkosOpError;
+/** Revoke pending authentications Revoke pending authentications of the specified types for a user. */
+export const RevokePendingAuthsController: API.OperationMethod<
+  RevokePendingAuthsControllerRequest,
+  RevokePendingAuthsControllerResponse,
+  RevokePendingAuthsControllerError,
+  WorkosOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(7168, __c224, 0) as any as S.Schema<RevokePendingAuthsControllerRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<RevokePendingAuthsControllerResponse>,
+  errors: [NotFound, UnprocessableEntity],
+  serviceErrors: WorkosServiceErrors,
+  protocol: WorkosProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokePendingAuthsController",
 }));
 
 export type RevokePortalSessionsControllerLinkError =
@@ -16650,8 +16728,8 @@ export const RevokePortalSessionsControllerLink: API.OperationMethod<
   RevokePortalSessionsControllerLinkError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<RevokePortalSessionsControllerLinkRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<RevokePortalSessionsControllerLinkResponse>,
+  input: __S(7200, __c225, 0) as any as S.Schema<RevokePortalSessionsControllerLinkRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<RevokePortalSessionsControllerLinkResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16668,8 +16746,8 @@ export const RevokeUserlandSessionsControllerSession: API.OperationMethod<
   RevokeUserlandSessionsControllerSessionError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<RevokeUserlandSessionsControllerSessionRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<RevokeUserlandSessionsControllerSessionResponse>,
+  input: __S(7232, __c226, 0) as any as S.Schema<RevokeUserlandSessionsControllerSessionRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<RevokeUserlandSessionsControllerSessionResponse>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16686,8 +16764,8 @@ export const RevokeUserlandUserInvitesController: API.OperationMethod<
   RevokeUserlandUserInvitesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<RevokeUserlandUserInvitesControllerRequest>,
-  output: __S(10560, __c330, 0) as any as S.Schema<RevokeUserlandUserInvitesControllerResponse>,
+  input: __S(7296, __c228, 0) as any as S.Schema<RevokeUserlandUserInvitesControllerRequest>,
+  output: __S(10624, __c332, 0) as any as S.Schema<RevokeUserlandUserInvitesControllerResponse>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16705,11 +16783,11 @@ export const SendPublicRadarChallengesControllerRadarSmsChallenge: API.Operation
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7264,
-    __c227,
+    7328,
+    __c229,
     0,
   ) as any as S.Schema<SendPublicRadarChallengesControllerRadarSmsChallengeRequest>,
-  output: __S(7265, __c227, 1) as any as S.Schema<SendRadarSmsChallengeResponse>,
+  output: __S(7329, __c229, 1) as any as S.Schema<SendRadarSmsChallengeResponse>,
   errors: [],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16730,8 +16808,8 @@ export const SendUserlandUsersControllerEmailChange: API.OperationMethod<
   SendUserlandUsersControllerEmailChangeError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7296, __c228, 0) as any as S.Schema<SendUserlandUsersControllerEmailChangeRequest>,
-  output: __S(7297, __c228, 1) as any as S.Schema<EmailChange>,
+  input: __S(7360, __c230, 0) as any as S.Schema<SendUserlandUsersControllerEmailChangeRequest>,
+  output: __S(7361, __c230, 1) as any as S.Schema<EmailChange>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16753,11 +16831,11 @@ export const SendUserlandUsersControllerVerificationEmail0: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7328,
-    __c229,
+    7392,
+    __c231,
     0,
   ) as any as S.Schema<SendUserlandUsersControllerVerificationEmail0Request>,
-  output: __S(7008, __c219, 0) as any as S.Schema<SendVerificationEmailResponse>,
+  output: __S(7040, __c220, 0) as any as S.Schema<SendVerificationEmailResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16779,13 +16857,13 @@ export const SetAuthorizationOrganizationRolePermissionsControllerPermissions: A
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7360,
-    __c230,
+    7424,
+    __c232,
     0,
   ) as any as S.Schema<SetAuthorizationOrganizationRolePermissionsControllerPermissionsRequest>,
   output: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<SetAuthorizationOrganizationRolePermissionsControllerPermissionsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
@@ -16810,13 +16888,13 @@ export const SetAuthorizationRolePermissionsControllerPermissions: API.Operation
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7392,
-    __c231,
+    7456,
+    __c233,
     0,
   ) as any as S.Schema<SetAuthorizationRolePermissionsControllerPermissionsRequest>,
   output: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<SetAuthorizationRolePermissionsControllerPermissionsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -16833,13 +16911,13 @@ export const SsoControllerJsonWebKeySet: API.OperationMethod<
   SsoControllerJsonWebKeySetRequest,
   JwksResponse,
   SsoControllerJsonWebKeySetError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7424, __c232, 0) as any as S.Schema<SsoControllerJsonWebKeySetRequest>,
-  output: __S(7427, __c232, 3) as any as S.Schema<JwksResponse>,
+  input: __S(7488, __c234, 0) as any as S.Schema<SsoControllerJsonWebKeySetRequest>,
+  output: __S(7491, __c234, 3) as any as S.Schema<JwksResponse>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SsoControllerJsonWebKeySet",
@@ -16853,8 +16931,8 @@ export const SsoControllerLogoutAuthorize: API.OperationMethod<
   SsoControllerLogoutAuthorizeError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<SsoControllerLogoutAuthorizeRequest>,
-  output: __S(7457, __c233, 1) as any as S.Schema<SsoLogoutAuthorizeResponse>,
+  input: __S(7520, __c235, 0) as any as S.Schema<SsoControllerLogoutAuthorizeRequest>,
+  output: __S(7521, __c235, 1) as any as S.Schema<SsoLogoutAuthorizeResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16869,13 +16947,13 @@ export const SsoControllerToken: API.OperationMethod<
   SsoControllerTokenRequest,
   SsoTokenResponse,
   SsoControllerTokenError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7488, __c234, 0) as any as S.Schema<SsoControllerTokenRequest>,
-  output: __S(7489, __c234, 1) as any as S.Schema<SsoTokenResponse>,
+  input: __S(7552, __c236, 0) as any as S.Schema<SsoControllerTokenRequest>,
+  output: __S(7553, __c236, 1) as any as S.Schema<SsoTokenResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SsoControllerToken",
@@ -16894,8 +16972,8 @@ export const SyncDirectoriesControllerDirectory: API.OperationMethod<
   SyncDirectoriesControllerDirectoryError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<SyncDirectoriesControllerDirectoryRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<SyncDirectoriesControllerDirectoryResponse>,
+  input: __S(7616, __c238, 0) as any as S.Schema<SyncDirectoriesControllerDirectoryRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<SyncDirectoriesControllerDirectoryResponse>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16913,13 +16991,13 @@ export const UnlinkProtectedResourcesControllerAgentBlueprint: API.OperationMeth
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7584,
-    __c237,
+    7680,
+    __c240,
     0,
   ) as any as S.Schema<UnlinkProtectedResourcesControllerAgentBlueprintRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<UnlinkProtectedResourcesControllerAgentBlueprintResponse>,
   errors: [NotFound],
@@ -16939,13 +17017,13 @@ export const UnlinkProtectedResourcesControllerPermission: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7648,
-    __c239,
+    7712,
+    __c241,
     0,
   ) as any as S.Schema<UnlinkProtectedResourcesControllerPermissionRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<UnlinkProtectedResourcesControllerPermissionResponse>,
   errors: [NotFound],
@@ -16969,8 +17047,8 @@ export const UpdateAgentBlueprintsController: API.OperationMethod<
   UpdateAgentBlueprintsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7682, __c240, 2) as any as S.Schema<UpdateAgentBlueprintsControllerRequest>,
-  output: __S(8800, __c275, 0) as any as S.Schema<AgentBlueprint>,
+  input: __S(7746, __c242, 2) as any as S.Schema<UpdateAgentBlueprintsControllerRequest>,
+  output: __S(8832, __c276, 0) as any as S.Schema<AgentBlueprint>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -16987,7 +17065,7 @@ export const UpdateApplicationsController: API.OperationMethod<
   UpdateApplicationsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7714, __c241, 2) as any as S.Schema<UpdateApplicationsControllerRequest>,
+  input: __S(7778, __c243, 2) as any as S.Schema<UpdateApplicationsControllerRequest>,
   output: __S(1218, __c38, 2) as any as S.Schema<UpdateApplicationsControllerResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
@@ -17009,11 +17087,11 @@ export const UpdateAuditLogsRetentionControllerAuditLogsRetention: API.Operation
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7744,
-    __c242,
+    7808,
+    __c244,
     0,
   ) as any as S.Schema<UpdateAuditLogsRetentionControllerAuditLogsRetentionRequest>,
-  output: __S(3680, __c115, 0) as any as S.Schema<AuditLogsRetentionJson>,
+  output: __S(3712, __c116, 0) as any as S.Schema<AuditLogsRetentionJson>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17036,13 +17114,13 @@ export const UpdateAuthorizationOrganizationRolesController: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7776,
-    __c243,
+    7840,
+    __c245,
     0,
   ) as any as S.Schema<UpdateAuthorizationOrganizationRolesControllerRequest>,
   output: __S(
-    11264,
-    __c352,
+    11328,
+    __c354,
     0,
   ) as any as S.Schema<UpdateAuthorizationOrganizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
@@ -17065,8 +17143,8 @@ export const UpdateAuthorizationPermissionsController: API.OperationMethod<
   UpdateAuthorizationPermissionsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<UpdateAuthorizationPermissionsControllerRequest>,
-  output: __S(5280, __c165, 0) as any as S.Schema<AuthorizationPermission>,
+  input: __S(7872, __c246, 0) as any as S.Schema<UpdateAuthorizationPermissionsControllerRequest>,
+  output: __S(5312, __c166, 0) as any as S.Schema<AuthorizationPermission>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17090,13 +17168,13 @@ export const UpdateAuthorizationResourcesByExternalIdControllerByExternalId: API
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7840,
-    __c245,
+    7904,
+    __c247,
     0,
   ) as any as S.Schema<UpdateAuthorizationResourcesByExternalIdControllerByExternalIdRequest>,
   output: __S(
-    9984,
-    __c312,
+    10048,
+    __c314,
     0,
   ) as any as S.Schema<UpdateAuthorizationResourcesByExternalIdControllerByExternalIdResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
@@ -17121,8 +17199,8 @@ export const UpdateAuthorizationResourcesController: API.OperationMethod<
   UpdateAuthorizationResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7872, __c246, 0) as any as S.Schema<UpdateAuthorizationResourcesControllerRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<UpdateAuthorizationResourcesControllerResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<UpdateAuthorizationResourcesControllerRequest>,
+  output: __S(10048, __c314, 0) as any as S.Schema<UpdateAuthorizationResourcesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17144,8 +17222,8 @@ export const UpdateAuthorizationRolesController: API.OperationMethod<
   UpdateAuthorizationRolesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<UpdateAuthorizationRolesControllerRequest>,
-  output: __S(11264, __c352, 0) as any as S.Schema<UpdateAuthorizationRolesControllerResponse>,
+  input: __S(7968, __c249, 0) as any as S.Schema<UpdateAuthorizationRolesControllerRequest>,
+  output: __S(11328, __c354, 0) as any as S.Schema<UpdateAuthorizationRolesControllerResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17169,11 +17247,11 @@ export const UpdateDataIntegrationsManagementControllerDataIntegration: API.Oper
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    7936,
-    __c248,
+    8032,
+    __c251,
     0,
   ) as any as S.Schema<UpdateDataIntegrationsManagementControllerDataIntegrationRequest>,
-  output: __S(10339, __c323, 3) as any as S.Schema<DataIntegration>,
+  output: __S(10403, __c325, 3) as any as S.Schema<DataIntegration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17197,11 +17275,11 @@ export const UpdateDataIntegrationsManagementControllerOrganizationDataIntegrati
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8032,
-    __c251,
+    8096,
+    __c253,
     0,
   ) as any as S.Schema<UpdateDataIntegrationsManagementControllerOrganizationDataIntegrationRequest>,
-  output: __S(10339, __c323, 3) as any as S.Schema<DataIntegration>,
+  output: __S(10403, __c325, 3) as any as S.Schema<DataIntegration>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17225,11 +17303,11 @@ export const UpdateDataIntegrationsOrganizationControllerOrganizationDataInstall
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8064,
-    __c252,
+    8128,
+    __c254,
     0,
   ) as any as S.Schema<UpdateDataIntegrationsOrganizationControllerOrganizationDataInstallationRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17252,11 +17330,11 @@ export const UpdateDataIntegrationsUserManagementControllerUserDataInstallation:
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8096,
-    __c253,
+    8160,
+    __c255,
     0,
   ) as any as S.Schema<UpdateDataIntegrationsUserManagementControllerUserDataInstallationRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17278,8 +17356,8 @@ export const UpdateGroupMembershipsControllerMembers: API.OperationMethod<
   UpdateGroupMembershipsControllerMembersError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<UpdateGroupMembershipsControllerMembersRequest>,
-  output: __S(2752, __c86, 0) as any as S.Schema<UpdateGroupMembershipsControllerMembersResponse>,
+  input: __S(8192, __c256, 0) as any as S.Schema<UpdateGroupMembershipsControllerMembersRequest>,
+  output: __S(2784, __c87, 0) as any as S.Schema<UpdateGroupMembershipsControllerMembersResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17301,8 +17379,8 @@ export const UpdateGroupsController: API.OperationMethod<
   UpdateGroupsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<UpdateGroupsControllerRequest>,
-  output: __S(12288, __c384, 0) as any as S.Schema<Group>,
+  input: __S(8224, __c257, 0) as any as S.Schema<UpdateGroupsControllerRequest>,
+  output: __S(12352, __c386, 0) as any as S.Schema<Group>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17324,8 +17402,8 @@ export const UpdateIssuerTrustsController: API.OperationMethod<
   UpdateIssuerTrustsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8192, __c256, 0) as any as S.Schema<UpdateIssuerTrustsControllerRequest>,
-  output: __S(10624, __c332, 0) as any as S.Schema<IssuerTrust>,
+  input: __S(8256, __c258, 0) as any as S.Schema<UpdateIssuerTrustsControllerRequest>,
+  output: __S(10688, __c334, 0) as any as S.Schema<IssuerTrust>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17342,7 +17420,7 @@ export const UpdateJumpWireWebDataVaultController: API.OperationMethod<
   UpdateJumpWireWebDataVaultControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<UpdateJumpWireWebDataVaultControllerRequest>,
+  input: __S(8288, __c259, 0) as any as S.Schema<UpdateJumpWireWebDataVaultControllerRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<ObjectWithoutValue>,
   errors: [BadRequest, Conflict],
   serviceErrors: WorkosServiceErrors,
@@ -17360,8 +17438,8 @@ export const UpdateJumpWireWebKeyController: API.OperationMethod<
   UpdateJumpWireWebKeyControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<UpdateJumpWireWebKeyControllerRequest>,
-  output: __S(8257, __c258, 1) as any as S.Schema<UpdateVaultKeyResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<UpdateJumpWireWebKeyControllerRequest>,
+  output: __S(8321, __c260, 1) as any as S.Schema<UpdateVaultKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17378,8 +17456,8 @@ export const UpdateJwtTemplatesControllerJwtTemplate: API.OperationMethod<
   UpdateJwtTemplatesControllerJwtTemplateError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<UpdateJwtTemplatesControllerJwtTemplateRequest>,
-  output: __S(2080, __c65, 0) as any as S.Schema<JwtTemplate>,
+  input: __S(8352, __c261, 0) as any as S.Schema<UpdateJwtTemplatesControllerJwtTemplateRequest>,
+  output: __S(2112, __c66, 0) as any as S.Schema<JwtTemplate>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17402,8 +17480,8 @@ export const UpdateOrganizationsControllerOrganization: API.OperationMethod<
   UpdateOrganizationsControllerOrganizationError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<UpdateOrganizationsControllerOrganizationRequest>,
-  output: __S(10977, __c343, 1) as any as S.Schema<Organization>,
+  input: __S(8448, __c264, 0) as any as S.Schema<UpdateOrganizationsControllerOrganizationRequest>,
+  output: __S(11041, __c345, 1) as any as S.Schema<Organization>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17423,8 +17501,8 @@ export const UpdateProtectedResourcesController: API.OperationMethod<
   UpdateProtectedResourcesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<UpdateProtectedResourcesControllerRequest>,
-  output: __S(11104, __c347, 0) as any as S.Schema<ProtectedResource>,
+  input: __S(8480, __c265, 0) as any as S.Schema<UpdateProtectedResourcesControllerRequest>,
+  output: __S(11168, __c349, 0) as any as S.Schema<ProtectedResource>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17445,13 +17523,13 @@ export const UpdateRadarStandaloneControllerRadarAttempt: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8448,
-    __c264,
+    8512,
+    __c266,
     0,
   ) as any as S.Schema<UpdateRadarStandaloneControllerRadarAttemptRequest>,
   output: __S(
-    2752,
-    __c86,
+    2784,
+    __c87,
     0,
   ) as any as S.Schema<UpdateRadarStandaloneControllerRadarAttemptResponse>,
   errors: [BadRequest, NotFound],
@@ -17474,8 +17552,8 @@ export const UpdateRedirectUrisController: API.OperationMethod<
   UpdateRedirectUrisControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<UpdateRedirectUrisControllerRequest>,
-  output: __S(11200, __c350, 0) as any as S.Schema<RedirectUri>,
+  input: __S(8544, __c267, 0) as any as S.Schema<UpdateRedirectUrisControllerRequest>,
+  output: __S(11264, __c352, 0) as any as S.Schema<RedirectUri>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17496,11 +17574,11 @@ export const UpdateUserlandUserOrganizationMembershipsController: API.OperationM
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8512,
-    __c266,
+    8576,
+    __c268,
     0,
   ) as any as S.Schema<UpdateUserlandUserOrganizationMembershipsControllerRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<UserlandUserOrganizationMembership>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UserlandUserOrganizationMembership>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17522,8 +17600,8 @@ export const UpdateWebhookEndpointsController: API.OperationMethod<
   UpdateWebhookEndpointsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<UpdateWebhookEndpointsControllerRequest>,
-  output: __S(11840, __c370, 0) as any as S.Schema<WebhookEndpointJson>,
+  input: __S(8608, __c269, 0) as any as S.Schema<UpdateWebhookEndpointsControllerRequest>,
+  output: __S(11904, __c372, 0) as any as S.Schema<WebhookEndpointJson>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17546,8 +17624,8 @@ export const UpsertDataIntegrationsControllerApiKey: API.OperationMethod<
   UpsertDataIntegrationsControllerApiKeyError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8576, __c268, 0) as any as S.Schema<UpsertDataIntegrationsControllerApiKeyRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  input: __S(8640, __c270, 0) as any as S.Schema<UpsertDataIntegrationsControllerApiKeyRequest>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17571,11 +17649,11 @@ export const UpsertDataIntegrationsControllerClientCredentials: API.OperationMet
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8608,
-    __c269,
+    8672,
+    __c271,
     0,
   ) as any as S.Schema<UpsertDataIntegrationsControllerClientCredentialsRequest>,
-  output: __S(10240, __c320, 0) as any as S.Schema<ConnectedAccount>,
+  output: __S(10304, __c322, 0) as any as S.Schema<ConnectedAccount>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17597,13 +17675,13 @@ export const UserlandMagicAuthControllerSendMagicAuthCodeAndReturn: API.Operatio
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8640,
-    __c270,
+    8704,
+    __c272,
     0,
   ) as any as S.Schema<UserlandMagicAuthControllerSendMagicAuthCodeAndReturnRequest>,
   output: __S(
-    8641,
-    __c270,
+    8705,
+    __c272,
     1,
   ) as any as S.Schema<UserlandMagicAuthControllerSendMagicAuthCodeAndReturnResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
@@ -17627,8 +17705,8 @@ export const UserlandSessionsControllerAuthenticate0: API.OperationMethod<
   UserlandSessionsControllerAuthenticate0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8672, __c271, 0) as any as S.Schema<UserlandSessionsControllerAuthenticate0Request>,
-  output: __S(8673, __c271, 1) as any as S.Schema<UserlandAuthenticateResponse>,
+  input: __S(8736, __c273, 0) as any as S.Schema<UserlandSessionsControllerAuthenticate0Request>,
+  output: __S(8737, __c273, 1) as any as S.Schema<UserlandAuthenticateResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17643,13 +17721,13 @@ export const UserlandSsoControllerDeviceAuthorization: API.OperationMethod<
   UserlandSsoControllerDeviceAuthorizationRequest,
   DeviceAuthorizationResponse,
   UserlandSsoControllerDeviceAuthorizationError,
-  WorkosOpContext
+  WorkosPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<UserlandSsoControllerDeviceAuthorizationRequest>,
-  output: __S(8705, __c272, 1) as any as S.Schema<DeviceAuthorizationResponse>,
+  input: __S(8928, __c279, 0) as any as S.Schema<UserlandSsoControllerDeviceAuthorizationRequest>,
+  output: __S(8929, __c279, 1) as any as S.Schema<DeviceAuthorizationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WorkosServiceErrors,
-  protocol: WorkosProtocol,
+  protocol: WorkosPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UserlandSsoControllerDeviceAuthorization",
@@ -17666,11 +17744,11 @@ export const UserlandUserAuthenticationFactorsControllerCreate0: API.OperationMe
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8896,
-    __c278,
+    8960,
+    __c280,
     0,
   ) as any as S.Schema<UserlandUserAuthenticationFactorsControllerCreate0Request>,
-  output: __S(8897, __c278, 1) as any as S.Schema<UserlandUserAuthenticationFactorEnrollResponse>,
+  output: __S(8961, __c280, 1) as any as S.Schema<UserlandUserAuthenticationFactorEnrollResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17690,11 +17768,11 @@ export const UserlandUserAuthenticationFactorsControllerList0: API.OperationMeth
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8928,
-    __c279,
+    8992,
+    __c281,
     0,
   ) as any as S.Schema<UserlandUserAuthenticationFactorsControllerList0Request>,
-  output: __S(8930, __c279, 2) as any as S.Schema<UserlandUserAuthenticationFactorList>,
+  output: __S(8994, __c281, 2) as any as S.Schema<UserlandUserAuthenticationFactorList>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17716,11 +17794,11 @@ export const UserlandUserOrganizationMembershipsControllerReactivate: API.Operat
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    8960,
-    __c280,
+    9024,
+    __c282,
     0,
   ) as any as S.Schema<UserlandUserOrganizationMembershipsControllerReactivateRequest>,
-  output: __S(2880, __c90, 0) as any as S.Schema<UserlandUserOrganizationMembership>,
+  output: __S(2912, __c91, 0) as any as S.Schema<UserlandUserOrganizationMembership>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17742,8 +17820,8 @@ export const UserlandUsersControllerCreate0: API.OperationMethod<
   UserlandUsersControllerCreate0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<UserlandUsersControllerCreate0Request>,
-  output: __S(8993, __c281, 1) as any as S.Schema<UserlandUsersControllerCreate0Response>,
+  input: __S(9056, __c283, 0) as any as S.Schema<UserlandUsersControllerCreate0Request>,
+  output: __S(9057, __c283, 1) as any as S.Schema<UserlandUsersControllerCreate0Response>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17765,11 +17843,11 @@ export const UserlandUsersControllerCreatePasswordResetToken: API.OperationMetho
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9024,
-    __c282,
+    9088,
+    __c284,
     0,
   ) as any as S.Schema<UserlandUsersControllerCreatePasswordResetTokenRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<PasswordReset>,
+  output: __S(9120, __c285, 0) as any as S.Schema<PasswordReset>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17786,8 +17864,8 @@ export const UserlandUsersControllerDelete0: API.OperationMethod<
   UserlandUsersControllerDelete0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<UserlandUsersControllerDelete0Request>,
-  output: __S(2752, __c86, 0) as any as S.Schema<UserlandUsersControllerDelete0Response>,
+  input: __S(9152, __c286, 0) as any as S.Schema<UserlandUsersControllerDelete0Request>,
+  output: __S(2784, __c87, 0) as any as S.Schema<UserlandUsersControllerDelete0Response>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17808,8 +17886,8 @@ export const UserlandUsersControllerEmailVerification0: API.OperationMethod<
   UserlandUsersControllerEmailVerification0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<UserlandUsersControllerEmailVerification0Request>,
-  output: __S(7008, __c219, 0) as any as S.Schema<VerifyEmailResponse>,
+  input: __S(9184, __c287, 0) as any as S.Schema<UserlandUsersControllerEmailVerification0Request>,
+  output: __S(7040, __c220, 0) as any as S.Schema<VerifyEmailResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17826,8 +17904,8 @@ export const UserlandUsersControllerGet0: API.OperationMethod<
   UserlandUsersControllerGet0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<UserlandUsersControllerGet0Request>,
-  output: __S(11744, __c367, 0) as any as S.Schema<UserlandUser>,
+  input: __S(9216, __c288, 0) as any as S.Schema<UserlandUsersControllerGet0Request>,
+  output: __S(11808, __c369, 0) as any as S.Schema<UserlandUser>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17844,8 +17922,8 @@ export const UserlandUsersControllerGetPasswordReset: API.OperationMethod<
   UserlandUsersControllerGetPasswordResetError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<UserlandUsersControllerGetPasswordResetRequest>,
-  output: __S(9056, __c283, 0) as any as S.Schema<PasswordReset>,
+  input: __S(9248, __c289, 0) as any as S.Schema<UserlandUsersControllerGetPasswordResetRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<PasswordReset>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17862,8 +17940,8 @@ export const UserlandUsersControllerList0: API.OperationMethod<
   UserlandUsersControllerList0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<UserlandUsersControllerList0Request>,
-  output: __S(9218, __c288, 2) as any as S.Schema<UserlandUserList>,
+  input: __S(9312, __c291, 0) as any as S.Schema<UserlandUsersControllerList0Request>,
+  output: __S(9314, __c291, 2) as any as S.Schema<UserlandUserList>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17880,8 +17958,8 @@ export const UserlandUsersControllerUpdate0: API.OperationMethod<
   UserlandUsersControllerUpdate0Error,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<UserlandUsersControllerUpdate0Request>,
-  output: __S(11744, __c367, 0) as any as S.Schema<UserlandUser>,
+  input: __S(9344, __c292, 0) as any as S.Schema<UserlandUsersControllerUpdate0Request>,
+  output: __S(11808, __c369, 0) as any as S.Schema<UserlandUser>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17898,8 +17976,8 @@ export const ValidateAgentAdminControllerCredential: API.OperationMethod<
   ValidateAgentAdminControllerCredentialError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<ValidateAgentAdminControllerCredentialRequest>,
-  output: __S(9313, __c291, 1) as any as S.Schema<AgentCredentialValidation>,
+  input: __S(9376, __c293, 0) as any as S.Schema<ValidateAgentAdminControllerCredentialRequest>,
+  output: __S(9377, __c293, 1) as any as S.Schema<AgentCredentialValidation>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17912,7 +17990,7 @@ export type ValidateAgentBlueprintsTokenControllerTokenError =
   | BadRequest
   | NotFound
   | WorkosOpError;
-/** Validate an agent token Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session is live (not revoked or expired, and -- for delegated sessions -- that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes. */
+/** Validate an agent token Validates an agent access token: verifies its signature against the environment, that it was minted under this blueprint, and that the backing session and application grant are live (not revoked or expired, and -- for delegated sessions -- that the delegating user session has not ended). Returns the token claims and session metadata when valid; invalid tokens are reported as errors with stable codes. */
 export const ValidateAgentBlueprintsTokenControllerToken: API.OperationMethod<
   ValidateAgentBlueprintsTokenControllerTokenRequest,
   AgentTokenValidation,
@@ -17920,11 +17998,11 @@ export const ValidateAgentBlueprintsTokenControllerToken: API.OperationMethod<
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9344,
-    __c292,
+    9408,
+    __c294,
     0,
   ) as any as S.Schema<ValidateAgentBlueprintsTokenControllerTokenRequest>,
-  output: __S(9345, __c292, 1) as any as S.Schema<AgentTokenValidation>,
+  output: __S(9409, __c294, 1) as any as S.Schema<AgentTokenValidation>,
   errors: [BadRequest, NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17941,8 +18019,8 @@ export const ValidateApiKeysControllerApiKey: API.OperationMethod<
   ValidateApiKeysControllerApiKeyError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9376, __c293, 0) as any as S.Schema<ValidateApiKeysControllerApiKeyRequest>,
-  output: __S(9377, __c293, 1) as any as S.Schema<ApiKeyValidationResponse>,
+  input: __S(9440, __c295, 0) as any as S.Schema<ValidateApiKeysControllerApiKeyRequest>,
+  output: __S(9441, __c295, 1) as any as S.Schema<ApiKeyValidationResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17963,8 +18041,8 @@ export const VerifyAuthenticationChallengesController: API.OperationMethod<
   VerifyAuthenticationChallengesControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<VerifyAuthenticationChallengesControllerRequest>,
-  output: __S(9409, __c294, 1) as any as S.Schema<AuthenticationChallengeVerifyResponse>,
+  input: __S(9472, __c296, 0) as any as S.Schema<VerifyAuthenticationChallengesControllerRequest>,
+  output: __S(9473, __c296, 1) as any as S.Schema<AuthenticationChallengeVerifyResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17981,8 +18059,8 @@ export const VerifyOrganizationDomainsController: API.OperationMethod<
   VerifyOrganizationDomainsControllerError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<VerifyOrganizationDomainsControllerRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<OrganizationDomainStandAlone>,
+  input: __S(9504, __c297, 0) as any as S.Schema<VerifyOrganizationDomainsControllerRequest>,
+  output: __S(2176, __c68, 0) as any as S.Schema<OrganizationDomainStandAlone>,
   errors: [BadRequest],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -17999,8 +18077,8 @@ export const WaitlistEntriesControllerDeny: API.OperationMethod<
   WaitlistEntriesControllerDenyError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<WaitlistEntriesControllerDenyRequest>,
-  output: __S(1760, __c55, 0) as any as S.Schema<WaitlistEntriesControllerDenyResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<WaitlistEntriesControllerDenyRequest>,
+  output: __S(1792, __c56, 0) as any as S.Schema<WaitlistEntriesControllerDenyResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -18017,8 +18095,8 @@ export const WaitlistsControllerFind: API.OperationMethod<
   WaitlistsControllerFindError,
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<WaitlistsControllerFindRequest>,
-  output: __S(6048, __c189, 0) as any as S.Schema<Waitlist>,
+  input: __S(9568, __c299, 0) as any as S.Schema<WaitlistsControllerFindRequest>,
+  output: __S(6080, __c190, 0) as any as S.Schema<Waitlist>,
   errors: [NotFound],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -18040,11 +18118,11 @@ export const WidgetsPublicControllerIssueWidgetSessionToken: API.OperationMethod
   WorkosOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9536,
-    __c298,
+    9600,
+    __c300,
     0,
   ) as any as S.Schema<WidgetsPublicControllerIssueWidgetSessionTokenRequest>,
-  output: __S(9537, __c298, 1) as any as S.Schema<WidgetSessionTokenResponse>,
+  output: __S(9601, __c300, 1) as any as S.Schema<WidgetSessionTokenResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: WorkosServiceErrors,
   protocol: WorkosProtocol,
@@ -18169,7 +18247,7 @@ function __c6(j: number): any {
           agent_instance_id: S.String,
           new_instance: S.Boolean,
           agent_instance_session_id: S.String,
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
         }),
       ).annotate({ identifier: "AgentToken" });
   }
@@ -18328,7 +18406,7 @@ function __c18(j: number): any {
           obfuscated_value: S.optional(S.String),
           last_used_at: S.optional(S.NullOr(S.String)),
           expires_at: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(__S(11296, __c353, 0)),
+          permissions: S.optional(__S(11360, __c355, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -18351,7 +18429,7 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metadata: __S(10752, __c336, 0),
+          metadata: __S(10816, __c338, 0),
           name: S.String,
         }),
       ).annotate({ identifier: "ObjectWithoutValue" });
@@ -18442,7 +18520,7 @@ function __c25(j: number): any {
           directory_id: S.optional(S.String),
           organization_id: S.optional(S.String),
           name: S.optional(S.String),
-          raw_attributes: S.optional(__S(4288, __c134, 0)),
+          raw_attributes: S.optional(__S(4320, __c135, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
@@ -18490,10 +18568,10 @@ function __c27(j: number): any {
           job_title: S.optional(S.NullOr(S.String)),
           username: S.optional(S.NullOr(S.String)),
           state: S.String,
-          raw_attributes: __S(4288, __c134, 0),
-          custom_attributes: __S(4288, __c134, 0),
-          role: S.optional(__S(2304, __c72, 0)),
-          roles: S.optional(__S(11712, __c366, 0)),
+          raw_attributes: __S(4320, __c135, 0),
+          custom_attributes: __S(4320, __c135, 0),
+          role: S.optional(__S(2336, __c73, 0)),
+          roles: S.optional(__S(11776, __c368, 0)),
           created_at: S.String,
           updated_at: S.String,
         }),
@@ -18521,7 +18599,7 @@ function __c29(j: number): any {
           name: S.String,
           description: S.NullOr(S.String),
           owner: S.NullOr(__S(960, __c30, 0)),
-          tags: __S(11296, __c353, 0),
+          tags: __S(11360, __c355, 0),
           enabled: S.Boolean,
           default_value: S.Boolean,
           created_at: S.String,
@@ -18585,7 +18663,7 @@ function __c34(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           owner: S.optional(S.NullOr(__S(960, __c30, 0))),
-          tags: S.optional(__S(11296, __c353, 0)),
+          tags: S.optional(__S(11360, __c355, 0)),
           enabled: S.optional(S.Boolean),
           default_value: S.optional(S.Boolean),
           created_at: S.optional(S.String),
@@ -18680,12 +18758,12 @@ function __c38(j: number): any {
           client_id: S.String,
           description: S.NullOr(S.String),
           name: S.String,
-          scopes: __S(11296, __c353, 0),
+          scopes: __S(11360, __c355, 0),
           created_at: S.String,
           updated_at: S.String,
           application_type: S.optional(S.String),
           redirect_uris: S.optional(__S(1217, __c38, 1)),
-          cors_origins: S.optional(__S(11296, __c353, 0)),
+          cors_origins: S.optional(__S(11360, __c355, 0)),
           uses_pkce: S.optional(S.Boolean),
           is_first_party: S.optional(S.Boolean),
           was_dynamically_registered: S.optional(S.Boolean),
@@ -18781,14 +18859,19 @@ function __c45(j: number): any {
           user: S.String,
         }),
       ).annotate({ identifier: "AuthenticationFactorTotp" });
-    case 1:
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
           id: S.optional(S.String),
           type: S.optional(S.String),
           user_id: S.optional(S.String),
-          sms: S.optional(__S(9696, __c303, 0)),
+          sms: S.optional(__S(9760, __c305, 0)),
+          last_verified_at: S.NullOr(S.String),
           totp: S.optional(__S(1440, __c45, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
@@ -18796,7 +18879,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "AuthenticationFactor" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18813,7 +18896,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetAuthorizationGroupRoleAssignmentsControllerRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18830,7 +18913,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetAuthorizationOrganizationRolesControllerRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18850,7 +18933,7 @@ function __c48(j: number): any {
       });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18860,7 +18943,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetAuthorizationRolesControllerRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18872,14 +18955,14 @@ function __c50(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           type: S.optional(S.String),
           resource_type_slug: S.optional(S.String),
-          permissions: S.optional(__S(11296, __c353, 0)),
+          permissions: S.optional(__S(11360, __c355, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "Role" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18898,7 +18981,7 @@ function __c51(j: number): any {
       });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18908,7 +18991,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetDataIntegrationsManagementControllerDataIntegrationRequest" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18924,13 +19007,13 @@ function __c53(j: number): any {
       ).annotate({ identifier: "ApproveWaitlistEntriesControllerRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18939,7 +19022,7 @@ function __c55(j: number): any {
           email: S.String,
           state: S.String,
           approved_at: S.NullOr(S.String),
-          additional_fields: S.optional(__S(1728, __c54, 0)),
+          additional_fields: S.optional(__S(1760, __c55, 0)),
           waitlist_id: S.optional(S.NullOr(S.String)),
           created_at: S.String,
           updated_at: S.String,
@@ -18948,7 +19031,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "ApproveWaitlistEntriesControllerResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18962,7 +19045,7 @@ function __c56(j: number): any {
       });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18983,7 +19066,7 @@ function __c57(j: number): any {
       });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19002,7 +19085,7 @@ function __c58(j: number): any {
       });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19014,12 +19097,12 @@ function __c59(j: number): any {
           account_display_name: S.NullOr(S.String),
           user_id: S.NullOr(S.String),
           organization_id: S.NullOr(S.String),
-          scopes: __S(11296, __c353, 0),
+          scopes: __S(11360, __c355, 0),
           auth_method: S.optional(S.String),
           api_key_last_4: S.optional(S.NullOr(S.String)),
           client_id: S.optional(S.NullOr(S.String)),
           client_secret_last_4: S.optional(S.NullOr(S.String)),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           state: S.String,
           established_by_user_id: S.optional(S.NullOr(S.String)),
           state_reason: S.optional(S.NullOr(S.String)),
@@ -19033,7 +19116,7 @@ function __c59(j: number): any {
         }),
       ).annotate({ identifier: "DataIntegrationsListResponseDataItemConnectedAccount" });
     case 1:
-      return S.Array(__S(1888, __c59, 0));
+      return S.Array(__S(1920, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19044,8 +19127,8 @@ function __c59(j: number): any {
           slug: S.String,
           integration_type: S.String,
           credentials_type: S.String,
-          scopes: S.NullOr(__S(11296, __c353, 0)),
-          auth_methods: S.optional(__S(8864, __c277, 0)),
+          scopes: S.NullOr(__S(11360, __c355, 0)),
+          auth_methods: S.optional(__S(8896, __c278, 0)),
           connection_owner: S.String,
           ownership: S.String,
           created_at: S.String,
@@ -19054,22 +19137,22 @@ function __c59(j: number): any {
           credentialsType: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          connected_account: S.NullOr(__S(1888, __c59, 0)),
-          connected_accounts: __S(1889, __c59, 1),
+          connected_account: S.NullOr(__S(1920, __c60, 0)),
+          connected_accounts: __S(1921, __c60, 1),
         }),
       ).annotate({ identifier: "DataIntegrationsListResponseDataItem" });
     case 3:
-      return S.Array(__S(1890, __c59, 2));
+      return S.Array(__S(1922, __c60, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(1891, __c59, 3)),
+          data: S.optional(__S(1923, __c60, 3)),
         }),
       ).annotate({ identifier: "DataIntegrationsListResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19091,7 +19174,7 @@ function __c60(j: number): any {
       });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19111,7 +19194,7 @@ function __c61(j: number): any {
       });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19128,7 +19211,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetGroupsControllerRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19145,7 +19228,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "GetIssuerTrustsControllerRequest" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19155,7 +19238,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetJwtTemplatesControllerJwtTemplateRequest" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19168,7 +19251,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "JwtTemplate" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19178,7 +19261,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "GetOrganizationDomainsControllerRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19197,7 +19280,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "OrganizationDomainStandAlone" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19223,12 +19306,12 @@ function __c68(j: number): any {
           organization_id: S.optional(S.String),
           retention_period_in_days: S.optional(S.Number),
           state: S.optional(S.String),
-          log_stream: S.optional(__S(2177, __c68, 1)),
+          log_stream: S.optional(__S(2209, __c69, 1)),
         }),
       ).annotate({ identifier: "AuditLogConfiguration" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19248,14 +19331,14 @@ function __c69(j: number): any {
       ).annotate({ identifier: "AssignAuthorizationRoleAssignmentsControllerRoleRequest" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           group_role_assignment_id: S.NullOr(S.String),
-          group: S.NullOr(__S(12672, __c396, 0)),
+          group: S.NullOr(__S(12736, __c398, 0)),
         }),
       ).annotate({ identifier: "UserRoleAssignmentSource" });
     case 1:
@@ -19264,16 +19347,16 @@ function __c70(j: number): any {
           object: S.String,
           id: S.String,
           organization_membership_id: S.String,
-          role: __S(2304, __c72, 0),
-          resource: __S(2272, __c71, 0),
-          source: __S(2240, __c70, 0),
+          role: __S(2336, __c73, 0),
+          resource: __S(2304, __c72, 0),
+          source: __S(2272, __c71, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "UserRoleAssignment" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19285,7 +19368,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "UserRoleAssignmentResource" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19295,7 +19378,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "SlimRole" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19307,7 +19390,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "GetOrganizationsControllerByExternalIdRequest" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19317,7 +19400,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "GetProtectedResourcesControllerRequest" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19343,7 +19426,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "RadarChallenge" });
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19353,7 +19436,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "GetRedirectUrisControllerRequest" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19369,7 +19452,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "GetSamlSpSigningCertificatesControllerRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19377,7 +19460,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "GetSsoControllerProfileRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19392,16 +19475,16 @@ function __c79(j: number): any {
           first_name: S.optional(S.NullOr(S.String)),
           last_name: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
-          role: S.optional(S.NullOr(__S(2304, __c72, 0))),
-          roles: S.optional(S.NullOr(__S(11712, __c366, 0))),
-          groups: S.optional(__S(11296, __c353, 0)),
-          custom_attributes: S.optional(__S(4288, __c134, 0)),
-          raw_attributes: S.optional(__S(4288, __c134, 0)),
+          role: S.optional(S.NullOr(__S(2336, __c73, 0))),
+          roles: S.optional(S.NullOr(__S(11776, __c368, 0))),
+          groups: S.optional(__S(11360, __c355, 0)),
+          custom_attributes: S.optional(__S(4320, __c135, 0)),
+          raw_attributes: S.optional(__S(4320, __c135, 0)),
         }),
       ).annotate({ identifier: "Profile" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19411,7 +19494,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "GetTeamsControllerTeamRequest" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19421,7 +19504,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "GetUserlandMagicAuthControllerRequest" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19438,7 +19521,7 @@ function __c82(j: number): any {
       ).annotate({ identifier: "MagicAuth" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19457,14 +19540,14 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "GetUserlandUserIdentitiesControllerResponseBodyItem" });
     case 2:
-      return S.Array(__S(2657, __c83, 1));
+      return S.Array(__S(2689, __c84, 1));
     case 3:
-      return S.suspend(() => __S(2658, __c83, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2690, __c84, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetUserlandUserIdentitiesControllerResponse",
       });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19481,7 +19564,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "GetUserlandUserIdentitiesControllerByIdentityRequest" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19498,7 +19581,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "AttachProtectedResourcesControllerResourceIndicatorRequest" });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -19506,7 +19589,7 @@ function __c86(j: number): any {
       });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19516,7 +19599,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "GetUserlandUserInvitesControllerRequest" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19532,7 +19615,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "GetUserlandUserInvitesControllerByTokenRequest" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19548,7 +19631,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "GetUserlandUserOrganizationMembershipsControllerRequest" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19560,17 +19643,17 @@ function __c90(j: number): any {
           status: S.optional(S.String),
           directory_managed: S.optional(S.Boolean),
           organization_name: S.optional(S.String),
-          custom_attributes: S.optional(__S(4288, __c134, 0)),
+          custom_attributes: S.optional(__S(4320, __c135, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
-          role: S.optional(__S(2304, __c72, 0)),
-          roles: S.optional(__S(11712, __c366, 0)),
-          user: S.optional(__S(11744, __c367, 0)),
+          role: S.optional(__S(2336, __c73, 0)),
+          roles: S.optional(__S(11776, __c368, 0)),
+          user: S.optional(__S(11808, __c369, 0)),
         }),
       ).annotate({ identifier: "UserlandUserOrganizationMembership" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19586,7 +19669,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "GetUserlandUsersControllerByExternalIdRequest" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19598,7 +19681,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "GetUserlandUsersControllerEmailVerificationRequest" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19608,14 +19691,14 @@ function __c93(j: number): any {
       ).annotate({ identifier: "GetWebhookEndpointsControllerRequest" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           contact_id: S.String.pipe(T.Label()),
-          intents: __S(8864, __c277, 0),
+          intents: __S(8896, __c278, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19626,7 +19709,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "InviteItContactsControllerRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19648,17 +19731,17 @@ function __c95(j: number): any {
         }),
       ).annotate({ identifier: "ObjectSummary" });
     case 2:
-      return S.Array(__S(3041, __c95, 1));
+      return S.Array(__S(3073, __c96, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3042, __c95, 2),
-          list_metadata: __S(3072, __c96, 0),
+          data: __S(3074, __c96, 2),
+          list_metadata: __S(3104, __c97, 0),
         }),
       ).annotate({ identifier: "ObjectListResponse" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19669,7 +19752,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "ListMetadata" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19679,20 +19762,20 @@ function __c97(j: number): any {
       ).annotate({ identifier: "JumpWireWebDataVaultControllerShowByIdRequest" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          metadata: __S(10752, __c336, 0),
+          metadata: __S(10816, __c338, 0),
           name: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "Object" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19702,7 +19785,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "JumpWireWebDataVaultControllerShowByNameRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19710,16 +19793,16 @@ function __c100(j: number): any {
           organization_id: S.optional(S.String),
           range_start: S.optional(S.String),
           range_end: S.optional(S.String),
-          actions: S.optional(__S(11296, __c353, 0)),
-          actors: S.optional(__S(11296, __c353, 0)),
-          actor_names: S.optional(__S(11296, __c353, 0)),
-          actor_ids: S.optional(__S(11296, __c353, 0)),
-          targets: S.optional(__S(11296, __c353, 0)),
+          actions: S.optional(__S(11360, __c355, 0)),
+          actors: S.optional(__S(11360, __c355, 0)),
+          actor_names: S.optional(__S(11360, __c355, 0)),
+          actor_ids: S.optional(__S(11360, __c355, 0)),
+          targets: S.optional(__S(11360, __c355, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/audit_logs/exports", code: 200 })),
       ).annotate({ identifier: "AuditLogExportsControllerExportsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19734,7 +19817,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "AuditLogExportJson" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19753,24 +19836,14 @@ function __c102(j: number): any {
         }),
       ).annotate({ identifier: "ObjectVersion" });
     case 2:
-      return S.Array(__S(3265, __c102, 1));
+      return S.Array(__S(3297, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3266, __c102, 2),
-          list_metadata: __S(3072, __c96, 0),
+          data: __S(3298, __c103, 2),
+          list_metadata: __S(3104, __c97, 0),
         }),
       ).annotate({ identifier: "VersionListResponse" });
-  }
-}
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          context: __S(1728, __c54, 0),
-        }).pipe(T.Http({ method: "POST", uri: "/vault/v1/keys/data-key", code: 200 })),
-      ).annotate({ identifier: "JumpWireWebKeyControllerCreateDataKeyRequest" });
   }
 }
 function __c104(j: number): any {
@@ -19778,7 +19851,17 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          context: __S(1728, __c54, 0),
+          context: __S(1760, __c55, 0),
+        }).pipe(T.Http({ method: "POST", uri: "/vault/v1/keys/data-key", code: 200 })),
+      ).annotate({ identifier: "JumpWireWebKeyControllerCreateDataKeyRequest" });
+  }
+}
+function __c105(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          context: __S(1760, __c55, 0),
           data_key: S.String,
           encrypted_keys: S.String,
           id: S.String,
@@ -19786,7 +19869,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "CreateDataKeyResponse" });
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19800,24 +19883,24 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          context: __S(1728, __c54, 0),
+          context: __S(1760, __c55, 0),
           created_at: S.String,
           id: S.String,
           provider: S.String,
         }),
       ).annotate({ identifier: "VaultKeySummary" });
     case 2:
-      return S.Array(__S(3361, __c105, 1));
+      return S.Array(__S(3393, __c106, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(3362, __c105, 2),
-          list_metadata: __S(3072, __c96, 0),
+          data: __S(3394, __c106, 2),
+          list_metadata: __S(3104, __c97, 0),
         }),
       ).annotate({ identifier: "VaultKeyListResponse" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19827,7 +19910,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "JumpWireWebKeyControllerInfoRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19840,14 +19923,14 @@ function __c107(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          context: __S(1728, __c54, 0),
+          context: __S(1760, __c55, 0),
           created_at: S.String,
           description: S.optional(S.NullOr(S.String)),
           id: S.String,
-          key_rotation: S.optional(S.NullOr(__S(3424, __c107, 0))),
+          key_rotation: S.optional(S.NullOr(__S(3456, __c108, 0))),
           provider: S.String,
           ready: S.Boolean,
-          rotations: S.optional(S.NullOr(__S(11296, __c353, 0))),
+          rotations: S.optional(S.NullOr(__S(11360, __c355, 0))),
           scheduled_deletion: S.optional(S.NullOr(S.String)),
           state: S.String,
           type: S.optional(S.NullOr(S.String)),
@@ -19855,34 +19938,34 @@ function __c107(j: number): any {
       ).annotate({ identifier: "VaultKey" });
   }
 }
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key_context: __S(1728, __c54, 0),
-        }).pipe(T.Http({ method: "PUT", uri: "/vault/v1/keys/metadata", code: 200 })),
-      ).annotate({ identifier: "JumpWireWebKeyControllerMetadataRequest" });
-    case 1:
-      return S.Record(S.String, __S(3425, __c107, 1));
-    case 2:
-      return S.suspend(() => __S(3457, __c108, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "JumpWireWebKeyControllerMetadataResponse",
-      });
-  }
-}
 function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          context: __S(1728, __c54, 0),
+          key_context: __S(1760, __c55, 0),
+        }).pipe(T.Http({ method: "PUT", uri: "/vault/v1/keys/metadata", code: 200 })),
+      ).annotate({ identifier: "JumpWireWebKeyControllerMetadataRequest" });
+    case 1:
+      return S.Record(S.String, __S(3457, __c108, 1));
+    case 2:
+      return S.suspend(() => __S(3489, __c109, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "JumpWireWebKeyControllerMetadataResponse",
+      });
+  }
+}
+function __c110(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          context: __S(1760, __c55, 0),
           encrypted_keys: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/vault/v1/keys/rekey", code: 200 })),
       ).annotate({ identifier: "JumpWireWebKeyControllerRekeyRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19901,13 +19984,13 @@ function __c110(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(3521, __c110, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(3553, __c111, 1)),
         }),
       ).annotate({ identifier: "ListAgentAdminControllerRegistrationsResponse" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19919,18 +20002,18 @@ function __c111(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/agents/blueprints", code: 200 })),
       ).annotate({ identifier: "ListAgentBlueprintsControllerRequest" });
     case 1:
-      return S.Array(__S(8800, __c275, 0));
+      return S.Array(__S(8832, __c276, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(3553, __c111, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(3585, __c112, 1)),
         }),
       ).annotate({ identifier: "ListAgentBlueprintsControllerResponse" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19949,13 +20032,13 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(3585, __c112, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(3617, __c113, 1)),
         }),
       ).annotate({ identifier: "ListAgentInstancesControllerResponse" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19975,13 +20058,13 @@ function __c113(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(3617, __c113, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(3649, __c114, 1)),
         }),
       ).annotate({ identifier: "ListAgentInstanceSessionsControllerResponse" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19993,7 +20076,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "AuditLogsRetentionControllerAuditLogsRetentionRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20003,7 +20086,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "AuditLogsRetentionJson" });
   }
 }
-function __c116(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20025,14 +20108,14 @@ function __c116(j: number): any {
         }),
       ).annotate({ identifier: "ListApplicationCredentialsControllerResponseBodyItem" });
     case 2:
-      return S.Array(__S(3713, __c116, 1));
+      return S.Array(__S(3745, __c117, 1));
     case 3:
-      return S.suspend(() => __S(3714, __c116, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(3746, __c117, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListApplicationCredentialsControllerResponse",
       });
   }
 }
-function __c117(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20041,7 +20124,7 @@ function __c117(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          registration_types: S.optional(__S(8864, __c277, 0).pipe(T.Query())),
+          registration_types: S.optional(__S(8896, __c278, 0).pipe(T.Query(), T.CommaDelimited())),
           organization_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/connect/applications", code: 200 })),
       ).annotate({ identifier: "ListApplicationsControllerRequest" });
@@ -20051,13 +20134,13 @@ function __c117(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(3745, __c117, 1)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(3777, __c118, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "ConnectApplicationList" });
   }
 }
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20073,24 +20156,24 @@ function __c118(j: number): any {
         S.Struct({
           object: S.optional(S.String),
           name: S.optional(S.String),
-          schema: S.optional(__S(4259, __c133, 3)),
+          schema: S.optional(__S(4291, __c134, 3)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogActionJson" });
     case 2:
-      return S.Array(__S(3777, __c118, 1));
+      return S.Array(__S(3809, __c119, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(3778, __c118, 2)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(3810, __c119, 2)),
         }),
       ).annotate({ identifier: "ListAuditLogValidatorsControllerResponse" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20105,21 +20188,21 @@ function __c119(j: number): any {
       ).annotate({ identifier: "ListAuthkitOauthResourcesControllerRequest" });
   }
 }
-function __c120(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9792, __c306, 0));
+      return S.Array(__S(9856, __c308, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(3840, __c120, 0)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(3872, __c121, 0)),
         }),
       ).annotate({ identifier: "ListAuthkitOauthResourcesControllerResponse" });
   }
 }
-function __c121(j: number): any {
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20140,21 +20223,21 @@ function __c121(j: number): any {
       ).annotate({ identifier: "ListAuthorizationControllerEffectivePermissionsRequest" });
   }
 }
-function __c122(j: number): any {
+function __c123(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5280, __c165, 0));
+      return S.Array(__S(5312, __c166, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(3904, __c122, 0)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(3936, __c123, 0)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "AuthorizationPermissionList" });
   }
 }
-function __c123(j: number): any {
+function __c124(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20178,7 +20261,7 @@ function __c123(j: number): any {
       });
   }
 }
-function __c124(j: number): any {
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20202,21 +20285,21 @@ function __c124(j: number): any {
       ).annotate({ identifier: "ListAuthorizationControllerResourcesForMembershipRequest" });
   }
 }
-function __c125(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(5696, __c178, 0));
+      return S.Array(__S(5728, __c179, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(4000, __c125, 0)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(4032, __c126, 0)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "AuthorizationResourceList" });
   }
 }
-function __c126(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20236,21 +20319,21 @@ function __c126(j: number): any {
       ).annotate({ identifier: "ListAuthorizationGroupRoleAssignmentsControllerRequest" });
   }
 }
-function __c127(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9856, __c308, 0));
+      return S.Array(__S(9920, __c310, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(4064, __c127, 0),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(4096, __c128, 0),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "GroupRoleAssignmentList" });
   }
 }
-function __c128(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20266,20 +20349,20 @@ function __c128(j: number): any {
       ).annotate({ identifier: "ListAuthorizationOrganizationRolesControllerRequest" });
   }
 }
-function __c129(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(1600, __c50, 0));
+      return S.Array(__S(1632, __c51, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(4128, __c129, 0)),
+          data: S.optional(__S(4160, __c130, 0)),
         }),
       ).annotate({ identifier: "RoleList" });
   }
 }
-function __c130(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20292,7 +20375,7 @@ function __c130(j: number): any {
       ).annotate({ identifier: "ListAuthorizationPermissionsControllerRequest" });
   }
 }
-function __c131(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20307,18 +20390,18 @@ function __c131(j: number): any {
         ),
       ).annotate({ identifier: "AuditLogValidatorVersionsControllerSchemasRequest" });
     case 1:
-      return S.Array(__S(4259, __c133, 3));
+      return S.Array(__S(4291, __c134, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(4193, __c131, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(4225, __c132, 1)),
         }),
       ).annotate({ identifier: "AuditLogValidatorVersionsControllerSchemasResponse" });
   }
 }
-function __c132(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20329,43 +20412,43 @@ function __c132(j: number): any {
       ).annotate({ identifier: "AuditLogValidatorVersionsControllerSchemasResponseListMetadata" });
   }
 }
-function __c133(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          metadata: __S(4288, __c134, 0),
+          metadata: __S(4320, __c135, 0),
         }),
       ).annotate({ identifier: "AuditLogSchemaJsonActor" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          metadata: S.optional(__S(4288, __c134, 0)),
+          metadata: S.optional(__S(4320, __c135, 0)),
         }),
       ).annotate({ identifier: "AuditLogSchemaJsonTargetsItem" });
     case 2:
-      return S.Array(__S(4257, __c133, 1));
+      return S.Array(__S(4289, __c134, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
           version: S.optional(S.Number),
-          actor: S.optional(__S(4256, __c133, 0)),
-          targets: S.optional(__S(4258, __c133, 2)),
-          metadata: S.optional(__S(4288, __c134, 0)),
+          actor: S.optional(__S(4288, __c134, 0)),
+          targets: S.optional(__S(4290, __c134, 2)),
+          metadata: S.optional(__S(4320, __c135, 0)),
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditLogSchemaJson" });
   }
 }
-function __c134(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c135(j: number): any {
+function __c136(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20392,7 +20475,7 @@ function __c135(j: number): any {
       });
   }
 }
-function __c136(j: number): any {
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20404,25 +20487,25 @@ function __c136(j: number): any {
           status: S.String,
           directory_managed: S.Boolean,
           organization_name: S.optional(S.String),
-          custom_attributes: S.optional(__S(4288, __c134, 0)),
+          custom_attributes: S.optional(__S(4320, __c135, 0)),
           created_at: S.String,
           updated_at: S.String,
-          user: __S(11744, __c367, 0),
+          user: __S(11808, __c369, 0),
         }),
       ).annotate({ identifier: "UserlandUserOrganizationMembershipBaseWithUser" });
     case 1:
-      return S.Array(__S(4352, __c136, 0));
+      return S.Array(__S(4384, __c137, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(4353, __c136, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(4385, __c137, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "UserlandUserOrganizationMembershipBaseWithUserList" });
   }
 }
-function __c137(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20441,7 +20524,7 @@ function __c137(j: number): any {
       ).annotate({ identifier: "ListAuthorizationResourcesControllerRequest" });
   }
 }
-function __c138(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20465,7 +20548,7 @@ function __c138(j: number): any {
       });
   }
 }
-function __c139(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20490,21 +20573,21 @@ function __c139(j: number): any {
       });
   }
 }
-function __c140(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2241, __c70, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(4480, __c140, 0),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(4512, __c141, 0),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "UserRoleAssignmentList" });
   }
 }
-function __c141(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20527,7 +20610,7 @@ function __c141(j: number): any {
       });
   }
 }
-function __c142(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20553,7 +20636,7 @@ function __c142(j: number): any {
       });
   }
 }
-function __c143(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20561,7 +20644,7 @@ function __c143(j: number): any {
       ).annotate({ identifier: "ListAuthorizationRolesControllerRequest" });
   }
 }
-function __c144(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20585,25 +20668,25 @@ function __c144(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          granted_scopes: __S(11296, __c353, 0),
+          granted_scopes: __S(11360, __c355, 0),
           oauth_resource: S.optional(S.String),
           organization_id: S.NullOr(S.String),
           application: __S(1218, __c38, 2),
         }),
       ).annotate({ identifier: "AuthorizedConnectApplicationListDataItem" });
     case 2:
-      return S.Array(__S(4609, __c144, 1));
+      return S.Array(__S(4641, __c145, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(4610, __c144, 2)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(4642, __c145, 2)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "AuthorizedConnectApplicationList" });
   }
 }
-function __c145(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20620,18 +20703,18 @@ function __c145(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/connections", code: 200 })),
       ).annotate({ identifier: "ListConnectionsControllerRequest" });
     case 1:
-      return S.Array(__S(8386, __c262, 2));
+      return S.Array(__S(8418, __c263, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(4641, __c145, 1)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(4673, __c146, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "ConnectionList" });
   }
 }
-function __c146(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20643,18 +20726,18 @@ function __c146(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/user_management/cors_origins", code: 200 })),
       ).annotate({ identifier: "ListCorsOriginsControllerRequest" });
     case 1:
-      return S.Array(__S(10176, __c318, 0));
+      return S.Array(__S(10240, __c320, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(4673, __c146, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(4705, __c147, 1)),
         }),
       ).annotate({ identifier: "ListCorsOriginsControllerResponse" });
   }
 }
-function __c147(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20665,7 +20748,7 @@ function __c147(j: number): any {
       ).annotate({ identifier: "AuthenticationFactorsControllerChallengeRequest" });
   }
 }
-function __c148(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20681,7 +20764,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "AuthenticationChallenge" });
   }
 }
-function __c149(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20694,18 +20777,18 @@ function __c149(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/data-integrations", code: 200 })),
       ).annotate({ identifier: "ListDataIntegrationsManagementControllerDataIntegrationsRequest" });
     case 1:
-      return S.Array(__S(10339, __c323, 3));
+      return S.Array(__S(10403, __c325, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(4769, __c149, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(4801, __c150, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "DataIntegrationList" });
   }
 }
-function __c150(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20725,13 +20808,13 @@ function __c150(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(4801, __c150, 1)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(4833, __c151, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "DirectoryList" });
   }
 }
-function __c151(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20750,13 +20833,13 @@ function __c151(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(4833, __c151, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(4865, __c152, 1)),
         }),
       ).annotate({ identifier: "ListDirectoriesGroupsControllerResponse" });
   }
 }
-function __c152(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20777,20 +20860,20 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(4865, __c152, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(4897, __c153, 1)),
         }),
       ).annotate({ identifier: "ListDirectoriesUsersControllerResponse" });
   }
 }
-function __c153(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          events: __S(11296, __c353, 0).pipe(T.Query()),
+          events: __S(11360, __c355, 0).pipe(T.Query(), T.CommaDelimited()),
           range_start: S.optional(S.String.pipe(T.Query())),
           range_end: S.optional(S.String.pipe(T.Query())),
           organization_id: S.optional(S.String.pipe(T.Query())),
@@ -20879,7 +20962,7 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "EventSchemaDataDomainsItem" });
     case 9:
-      return S.Array(__S(4904, __c153, 8));
+      return S.Array(__S(4936, __c154, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -20914,12 +20997,12 @@ function __c153(j: number): any {
             name: S.optional(S.String),
             description: S.optional(S.NullOr(S.String)),
             permissions_enforcement: S.optional(S.String),
-            allowed_auth_methods: S.optional(__S(8864, __c277, 0)),
-            permissions: S.optional(__S(11296, __c353, 0)),
-            scoped_permissions: S.optional(__S(8770, __c274, 2)),
-            invocable_by: S.optional(__S(8771, __c274, 3)),
-            invocable_as: S.optional(__S(8772, __c274, 4)),
-            session_settings: S.optional(__S(8769, __c274, 1)),
+            allowed_auth_methods: S.optional(__S(8896, __c278, 0)),
+            permissions: S.optional(__S(11360, __c355, 0)),
+            scoped_permissions: S.optional(__S(8802, __c275, 2)),
+            invocable_by: S.optional(__S(8803, __c275, 3)),
+            invocable_as: S.optional(__S(8804, __c275, 4)),
+            session_settings: S.optional(__S(8801, __c275, 1)),
             created_at: S.optional(S.String),
             updated_at: S.optional(S.String),
             environment_id: S.optional(S.String),
@@ -20933,15 +21016,15 @@ function __c153(j: number): any {
             agent_instance_id: S.optional(S.String),
             expires_at: S.optional(S.String),
             revoked_at: S.optional(S.NullOr(S.String)),
-            permission_slugs: S.optional(__S(11296, __c353, 0)),
+            permission_slugs: S.optional(__S(11360, __c355, 0)),
             agent_registration_claim_id: S.optional(S.String),
             login_hint: S.optional(S.String),
             agent_identity_id: S.optional(S.String),
             agent_identity_merged: S.optional(S.Boolean),
             completed_by_attempt_id: S.optional(S.String),
-            claimed_by: S.optional(__S(4897, __c153, 1)),
+            claimed_by: S.optional(__S(4929, __c154, 1)),
             completed_at: S.optional(S.String),
-            agent_identity: S.optional(__S(4898, __c153, 2)),
+            agent_identity: S.optional(__S(4930, __c154, 2)),
             status: S.optional(S.String),
             kind: S.optional(S.String),
             method: S.optional(S.String),
@@ -20951,7 +21034,7 @@ function __c153(j: number): any {
             owner: S.optional(S.Unknown),
             obfuscated_value: S.optional(S.String),
             last_used_at: S.optional(S.NullOr(S.String)),
-            previous_attributes: S.optional(__S(4899, __c153, 3)),
+            previous_attributes: S.optional(__S(4931, __c154, 3)),
             client_id: S.optional(S.String),
             client_name: S.optional(S.String),
             client_kind: S.optional(S.String),
@@ -20961,42 +21044,46 @@ function __c153(j: number): any {
             reason: S.optional(S.String),
             known_client_family: S.optional(S.NullOr(S.String)),
             application_id: S.optional(S.String),
-            application_actor: S.optional(__S(4900, __c153, 4)),
+            application_actor: S.optional(__S(4932, __c154, 4)),
             application_consent_id: S.optional(S.NullOr(S.String)),
-            application_authorization: S.optional(__S(4901, __c153, 5)),
-            authkit_oauth_resource: S.optional(__S(4902, __c153, 6)),
-            scopes: S.optional(__S(11296, __c353, 0)),
+            application_authorization: S.optional(__S(4933, __c154, 5)),
+            authkit_oauth_resource: S.optional(__S(4934, __c154, 6)),
+            scopes: S.optional(__S(11360, __c355, 0)),
             application_actor_id: S.optional(S.String),
             application_authorization_id: S.optional(S.String),
             authkit_oauth_resource_id: S.optional(S.String),
-            removed_scopes: S.optional(__S(11296, __c353, 0)),
+            removed_scopes: S.optional(__S(11360, __c355, 0)),
             grant_type: S.optional(S.String),
             issuer: S.optional(S.NullOr(S.String)),
             unverified_email: S.optional(S.NullOr(S.String)),
             unverified_email_domain: S.optional(S.NullOr(S.String)),
             signature_verified: S.optional(S.Boolean),
-            error: S.optional(__S(5184, __c162, 0)),
+            error: S.optional(__S(5216, __c163, 0)),
             connection_id: S.optional(S.NullOr(S.String)),
             jti: S.optional(S.String),
+            sms: S.optional(__S(9760, __c305, 0)),
+            last_verified_at: S.optional(S.NullOr(S.String)),
+            totp: S.optional(__S(1440, __c45, 0)),
             provider: S.optional(S.String),
             auth_method: S.optional(S.String),
             action: S.optional(S.String),
             control: S.optional(S.NullOr(S.String)),
             blocklist_type: S.optional(S.NullOr(S.String)),
             radar_detection_id: S.optional(S.String),
-            sso: S.optional(__S(4903, __c153, 7)),
+            sso: S.optional(__S(4935, __c154, 7)),
             state: S.optional(S.String),
             connection_type: S.optional(S.String),
             external_key: S.optional(S.String),
-            domains: S.optional(__S(4905, __c153, 9)),
-            connection: S.optional(__S(4906, __c153, 10)),
-            certificate: S.optional(__S(4907, __c153, 11)),
+            domains: S.optional(__S(4937, __c154, 9)),
+            connection: S.optional(__S(4938, __c154, 10)),
+            certificate: S.optional(__S(4939, __c154, 11)),
             days_until_expiry: S.optional(S.Number),
             renewed_at: S.optional(S.String),
             replaced_at: S.optional(S.String),
+            retired_at: S.optional(S.String),
             idp_id: S.optional(S.String),
             directory_id: S.optional(S.String),
-            raw_attributes: S.optional(__S(4288, __c134, 0)),
+            raw_attributes: S.optional(__S(4320, __c135, 0)),
             token_suffix: S.optional(S.String),
             user: S.optional(__S(866, __c27, 2)),
             group: S.optional(__S(800, __c25, 0)),
@@ -21005,11 +21092,11 @@ function __c153(j: number): any {
             emails: S.optional(__S(865, __c27, 1)),
             job_title: S.optional(S.NullOr(S.String)),
             username: S.optional(S.NullOr(S.String)),
-            custom_attributes: S.optional(__S(4288, __c134, 0)),
-            role: S.optional(__S(2304, __c72, 0)),
-            roles: S.optional(__S(11712, __c366, 0)),
+            custom_attributes: S.optional(__S(4320, __c135, 0)),
+            role: S.optional(__S(2336, __c73, 0)),
+            roles: S.optional(__S(11776, __c368, 0)),
             slug: S.optional(S.String),
-            tags: S.optional(__S(11296, __c353, 0)),
+            tags: S.optional(__S(11360, __c355, 0)),
             enabled: S.optional(S.Boolean),
             default_value: S.optional(S.Boolean),
             flag_id: S.optional(S.String),
@@ -21023,14 +21110,14 @@ function __c153(j: number): any {
             inviter_user_id: S.optional(S.NullOr(S.String)),
             accepted_user_id: S.optional(S.NullOr(S.String)),
             role_slug: S.optional(S.NullOr(S.String)),
-            metadata: S.optional(__S(1728, __c54, 0)),
+            metadata: S.optional(__S(1760, __c55, 0)),
             external_id: S.optional(S.NullOr(S.String)),
             stripe_customer_id: S.optional(S.String),
             domain: S.optional(S.String),
             verification_prefix: S.optional(S.String),
             verification_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
             verification_strategy: S.optional(S.String),
-            organization_domain: S.optional(__S(10912, __c341, 0)),
+            organization_domain: S.optional(__S(10976, __c343, 0)),
             directory_managed: S.optional(S.Boolean),
             resource_type_slug: S.optional(S.String),
             system: S.optional(S.Boolean),
@@ -21048,7 +21135,7 @@ function __c153(j: number): any {
             state_reason: S.optional(S.NullOr(S.String)),
             radar_challenge_id: S.optional(S.String),
             resource_type: S.optional(S.String),
-            impersonator: S.optional(__S(4928, __c154, 0)),
+            impersonator: S.optional(__S(4960, __c155, 0)),
             ended_at: S.optional(S.NullOr(S.String)),
             profile_picture_url: S.optional(S.NullOr(S.String)),
             email_verified: S.optional(S.Boolean),
@@ -21061,11 +21148,11 @@ function __c153(j: number): any {
             actor_name: S.optional(S.String),
             kv_name: S.optional(S.String),
             key_id: S.optional(S.String),
-            key_context: S.optional(__S(1728, __c54, 0)),
-            key_ids: S.optional(__S(11296, __c353, 0)),
+            key_context: S.optional(__S(1760, __c55, 0)),
+            key_ids: S.optional(__S(11360, __c355, 0)),
             key_name: S.optional(S.String),
             approved_at: S.optional(S.NullOr(S.String)),
-            additional_fields: S.optional(__S(1728, __c54, 0)),
+            additional_fields: S.optional(__S(1760, __c55, 0)),
             waitlist_id: S.optional(S.NullOr(S.String)),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -21080,7 +21167,7 @@ function __c153(j: number): any {
         }),
       ).annotate({ identifier: "EventSchemaContextGoogleAnalyticsSessionsItem" });
     case 14:
-      return S.Array(__S(4909, __c153, 13));
+      return S.Array(__S(4941, __c154, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -21095,7 +21182,7 @@ function __c153(j: number): any {
           value: S.optional(S.Boolean),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          tags: S.optional(__S(11296, __c353, 0)),
+          tags: S.optional(__S(11360, __c355, 0)),
           owner: S.optional(S.NullOr(__S(960, __c30, 0))),
           enabled: S.optional(S.Boolean),
           default_value: S.optional(S.Boolean),
@@ -21111,27 +21198,27 @@ function __c153(j: number): any {
         identifier: "EventSchemaContextPreviousAttributesContextConfiguredTargetsUsersItem",
       });
     case 18:
-      return S.Array(__S(4913, __c153, 17));
+      return S.Array(__S(4945, __c154, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          organizations: __S(12704, __c397, 0),
-          users: __S(4914, __c153, 18),
+          organizations: __S(12768, __c399, 0),
+          users: __S(4946, __c154, 18),
         }),
       ).annotate({ identifier: "EventSchemaContextPreviousAttributesContextConfiguredTargets" });
     case 20:
       return S.suspend(() =>
         S.Struct({
           access_type: S.optional(S.String),
-          configured_targets: S.optional(__S(4915, __c153, 19)),
+          configured_targets: S.optional(__S(4947, __c154, 19)),
         }),
       ).annotate({ identifier: "EventSchemaContextPreviousAttributesContext" });
     case 21:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            data: S.optional(__S(4912, __c153, 16)),
-            context: S.optional(__S(4916, __c153, 20)),
+            data: S.optional(__S(4944, __c154, 16)),
+            context: S.optional(__S(4948, __c154, 20)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -21141,13 +21228,13 @@ function __c153(j: number): any {
         S.StructWithRest(
           S.Struct({
             google_analytics_client_id: S.optional(S.String),
-            google_analytics_sessions: S.optional(__S(4910, __c153, 14)),
+            google_analytics_sessions: S.optional(__S(4942, __c154, 14)),
             ajs_anonymous_id: S.optional(S.String),
             client_id: S.optional(S.String),
-            actor: S.optional(__S(4911, __c153, 15)),
-            previous_attributes: S.optional(__S(4917, __c153, 21)),
+            actor: S.optional(__S(4943, __c154, 15)),
+            previous_attributes: S.optional(__S(4949, __c154, 21)),
             access_type: S.optional(S.String),
-            configured_targets: S.optional(__S(4915, __c153, 19)),
+            configured_targets: S.optional(__S(4947, __c154, 19)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -21158,13 +21245,13 @@ function __c153(j: number): any {
           object: S.String,
           id: S.String,
           event: S.String,
-          data: __S(4908, __c153, 12),
+          data: __S(4940, __c154, 12),
           created_at: S.String,
-          context: S.optional(__S(4918, __c153, 22)),
+          context: S.optional(__S(4950, __c154, 22)),
         }),
       ).annotate({ identifier: "EventSchema" });
     case 24:
-      return S.Array(__S(4919, __c153, 23));
+      return S.Array(__S(4951, __c154, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -21175,13 +21262,13 @@ function __c153(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(4920, __c153, 24)),
-          list_metadata: S.optional(__S(4921, __c153, 25)),
+          data: S.optional(__S(4952, __c154, 24)),
+          list_metadata: S.optional(__S(4953, __c154, 25)),
         }),
       ).annotate({ identifier: "EventList" });
   }
 }
-function __c154(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21192,7 +21279,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "EventSchemaDataImpersonator" });
   }
 }
-function __c155(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21205,7 +21292,7 @@ function __c155(j: number): any {
       ).annotate({ identifier: "ListFeatureFlagsControllerRequest" });
   }
 }
-function __c156(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(1088, __c34, 0));
@@ -21213,13 +21300,13 @@ function __c156(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(4992, __c156, 0)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(5024, __c157, 0)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "FlagList" });
   }
 }
-function __c157(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21248,24 +21335,24 @@ function __c157(j: number): any {
           status: S.String,
           directory_managed: S.Boolean,
           organization_name: S.optional(S.String),
-          custom_attributes: S.optional(__S(4288, __c134, 0)),
+          custom_attributes: S.optional(__S(4320, __c135, 0)),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "UserlandUserOrganizationMembershipBaseListDataItem" });
     case 2:
-      return S.Array(__S(5025, __c157, 1));
+      return S.Array(__S(5057, __c158, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(5026, __c157, 2)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(5058, __c158, 2)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "UserlandUserOrganizationMembershipBaseList" });
   }
 }
-function __c158(j: number): any {
+function __c159(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21282,21 +21369,21 @@ function __c158(j: number): any {
       ).annotate({ identifier: "ListGroupsControllerRequest" });
   }
 }
-function __c159(j: number): any {
+function __c160(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(12288, __c384, 0));
+      return S.Array(__S(12352, __c386, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(5088, __c159, 0)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(5120, __c160, 0)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "GroupList" });
   }
 }
-function __c160(j: number): any {
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21311,18 +21398,18 @@ function __c160(j: number): any {
         ),
       ).annotate({ identifier: "ListIssuerTrustsControllerRequest" });
     case 1:
-      return S.Array(__S(10624, __c332, 0));
+      return S.Array(__S(10688, __c334, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5121, __c160, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5153, __c161, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "IssuerTrustList" });
   }
 }
-function __c161(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21333,18 +21420,18 @@ function __c161(j: number): any {
         ),
       ).annotate({ identifier: "ListItContactsControllerRequest" });
     case 1:
-      return S.Array(__S(10688, __c334, 0));
+      return S.Array(__S(10752, __c336, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5153, __c161, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5185, __c162, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "ItContactList" });
   }
 }
-function __c162(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21356,7 +21443,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "EventSchemaDataError" });
   }
 }
-function __c163(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21368,7 +21455,7 @@ function __c163(j: number): any {
       ).annotate({ identifier: "InsufficientScopeErrorBodyWithRequiredScope" });
   }
 }
-function __c164(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21378,7 +21465,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "AuthorizationPermissionsControllerFindRequest" });
   }
 }
-function __c165(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21396,7 +21483,7 @@ function __c165(j: number): any {
       ).annotate({ identifier: "AuthorizationPermission" });
   }
 }
-function __c166(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21409,7 +21496,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "ListLogoutUrisControllerRequest" });
   }
 }
-function __c167(j: number): any {
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21428,29 +21515,29 @@ function __c167(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          owner: __S(10848, __c339, 0),
+          owner: __S(10912, __c341, 0),
           name: S.String,
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "OrganizationApiKey" });
     case 2:
-      return S.Array(__S(5345, __c167, 1));
+      return S.Array(__S(5377, __c168, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5346, __c167, 2),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5378, __c168, 2),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "OrganizationApiKeyList" });
   }
 }
-function __c168(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21473,7 +21560,7 @@ function __c168(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          granted_scopes: __S(11296, __c353, 0),
+          granted_scopes: __S(11360, __c355, 0),
           oauth_resource: S.optional(S.String),
           organization_id: S.String,
           application: __S(1218, __c38, 2),
@@ -21481,18 +21568,18 @@ function __c168(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationAuthorizedConnectApplicationListDataItem" });
     case 2:
-      return S.Array(__S(5377, __c168, 1));
+      return S.Array(__S(5409, __c169, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5378, __c168, 2),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5410, __c169, 2),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "OrganizationAuthorizedConnectApplicationList" });
   }
 }
-function __c169(j: number): any {
+function __c170(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21512,7 +21599,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "ListOrganizationFeatureFlagsControllerRequest" });
   }
 }
-function __c170(j: number): any {
+function __c171(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21532,7 +21619,7 @@ function __c170(j: number): any {
       ).annotate({ identifier: "ListOrganizationMembershipGroupsControllerGroupsRequest" });
   }
 }
-function __c171(j: number): any {
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21541,23 +21628,23 @@ function __c171(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          domains: S.optional(__S(11296, __c353, 0).pipe(T.Query())),
+          domains: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.CommaDelimited())),
           search: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 })),
       ).annotate({ identifier: "ListOrganizationsControllerRequest" });
     case 1:
-      return S.Array(__S(10977, __c343, 1));
+      return S.Array(__S(11041, __c345, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(5473, __c171, 1)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(5505, __c172, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "OrganizationList" });
   }
 }
-function __c172(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21569,18 +21656,18 @@ function __c172(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/protected_resources", code: 200 })),
       ).annotate({ identifier: "ListProtectedResourcesControllerRequest" });
     case 1:
-      return S.Array(__S(11104, __c347, 0));
+      return S.Array(__S(11168, __c349, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5505, __c172, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5537, __c173, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "ProtectedResourceList" });
   }
 }
-function __c173(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21604,18 +21691,18 @@ function __c173(j: number): any {
         }),
       ).annotate({ identifier: "ProtectedResourcePermission" });
     case 2:
-      return S.Array(__S(5537, __c173, 1));
+      return S.Array(__S(5569, __c174, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5538, __c173, 2),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5570, __c174, 2),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "ProtectedResourcePermissionList" });
   }
 }
-function __c174(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21629,7 +21716,7 @@ function __c174(j: number): any {
       ).annotate({ identifier: "ListProtectedResourcesControllerResourceIndicatorsRequest" });
   }
 }
-function __c175(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21645,17 +21732,17 @@ function __c175(j: number): any {
         ),
       ).annotate({ identifier: "ListProviderControllerForOrganizationRequest" });
     case 1:
-      return S.Array(__S(5633, __c176, 1));
+      return S.Array(__S(5665, __c177, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5601, __c175, 1),
+          data: __S(5633, __c176, 1),
         }),
       ).annotate({ identifier: "DataIntegrationConfigurationListResponse" });
   }
 }
-function __c176(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21676,16 +21763,16 @@ function __c176(j: number): any {
           slug: S.String,
           name: S.String,
           enabled: S.Boolean,
-          scopes: S.NullOr(__S(11296, __c353, 0)),
-          config: __S(1728, __c54, 0),
+          scopes: S.NullOr(__S(11360, __c355, 0)),
+          config: __S(1760, __c55, 0),
           created_at: S.String,
           updated_at: S.String,
-          credentials: S.optional(__S(5632, __c176, 0)),
+          credentials: S.optional(__S(5664, __c177, 0)),
         }),
       ).annotate({ identifier: "DataIntegrationConfigurationResponse" });
   }
 }
-function __c177(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21697,7 +21784,7 @@ function __c177(j: number): any {
       ).annotate({ identifier: "AuthorizationResourcesControllerFindByIdRequest" });
   }
 }
-function __c178(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21716,7 +21803,7 @@ function __c178(j: number): any {
       ).annotate({ identifier: "AuthorizationResource" });
   }
 }
-function __c179(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21728,18 +21815,18 @@ function __c179(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/user_management/redirect_uris", code: 200 })),
       ).annotate({ identifier: "ListRedirectUrisControllerRequest" });
     case 1:
-      return S.Array(__S(11200, __c350, 0));
+      return S.Array(__S(11264, __c352, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(5729, __c179, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(5761, __c180, 1)),
         }),
       ).annotate({ identifier: "ListRedirectUrisControllerResponse" });
   }
 }
-function __c180(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21755,20 +21842,20 @@ function __c180(j: number): any {
       ).annotate({ identifier: "ListSamlIdpSigningCertificatesControllerRequest" });
   }
 }
-function __c181(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(11360, __c355, 0));
+      return S.Array(__S(11424, __c357, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5792, __c181, 0),
+          data: __S(5824, __c182, 0),
         }),
       ).annotate({ identifier: "SamlIdpSigningCertificateList" });
   }
 }
-function __c182(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21784,7 +21871,7 @@ function __c182(j: number): any {
       ).annotate({ identifier: "ListSamlSpEncryptionCertificatesControllerRequest" });
   }
 }
-function __c183(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21804,29 +21891,29 @@ function __c183(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          owner: __S(11552, __c361, 0),
+          owner: __S(11616, __c363, 0),
           name: S.String,
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "UserApiKey" });
     case 2:
-      return S.Array(__S(5857, __c183, 1));
+      return S.Array(__S(5889, __c184, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5858, __c183, 2),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5890, __c184, 2),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "UserApiKeyList" });
   }
 }
-function __c184(j: number): any {
+function __c185(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21846,7 +21933,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "ListUserlandUserFeatureFlagsControllerRequest" });
   }
 }
-function __c185(j: number): any {
+function __c186(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21860,18 +21947,18 @@ function __c185(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/user_management/invitations", code: 200 })),
       ).annotate({ identifier: "ListUserlandUserInvitesControllerRequest" });
     case 1:
-      return S.Array(__S(11616, __c363, 0));
+      return S.Array(__S(11680, __c365, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5921, __c185, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5953, __c186, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "UserlandUserInviteList" });
   }
 }
-function __c186(j: number): any {
+function __c187(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21881,25 +21968,25 @@ function __c186(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
           organization_id: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(8864, __c277, 0).pipe(T.Query())),
+          statuses: S.optional(__S(8896, __c278, 0).pipe(T.Query(), T.CommaDelimited())),
           user_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/user_management/organization_memberships", code: 200 }),
         ),
       ).annotate({ identifier: "ListUserlandUserOrganizationMembershipsControllerRequest" });
     case 1:
-      return S.Array(__S(2880, __c90, 0));
+      return S.Array(__S(2912, __c91, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(5953, __c186, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(5985, __c187, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "UserlandUserOrganizationMembershipList" });
   }
 }
-function __c187(j: number): any {
+function __c188(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21916,7 +22003,7 @@ function __c187(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          impersonator: S.optional(__S(4928, __c154, 0)),
+          impersonator: S.optional(__S(4960, __c155, 0)),
           ip_address: S.NullOr(S.String),
           organization_id: S.optional(S.String),
           user_agent: S.NullOr(S.String),
@@ -21930,36 +22017,36 @@ function __c187(j: number): any {
         }),
       ).annotate({ identifier: "ListUserlandUserSessionsControllerResponseDataItem" });
     case 2:
-      return S.Array(__S(5985, __c187, 1));
+      return S.Array(__S(6017, __c188, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(5986, __c187, 2)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(6018, __c188, 2)),
         }),
       ).annotate({ identifier: "ListUserlandUserSessionsControllerResponse" });
   }
 }
-function __c188(j: number): any {
+function __c189(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/user_management/waitlists", code: 200 })),
       ).annotate({ identifier: "ListWaitlistsControllerRequest" });
     case 1:
-      return S.Array(__S(6048, __c189, 0));
+      return S.Array(__S(6080, __c190, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          data: __S(6017, __c188, 1),
-          list_metadata: __S(4224, __c132, 0),
+          data: __S(6049, __c189, 1),
+          list_metadata: __S(4256, __c133, 0),
         }),
       ).annotate({ identifier: "ListWaitlistsControllerResponse" });
   }
 }
-function __c189(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21972,7 +22059,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "Waitlist" });
   }
 }
-function __c190(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -21989,24 +22076,24 @@ function __c190(j: number): any {
         ),
       ).annotate({ identifier: "ListWaitlistsControllerEntriesRequest" });
     case 1:
-      return S.Array(__S(1760, __c55, 0));
+      return S.Array(__S(1792, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-          data: S.optional(__S(6081, __c190, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+          data: S.optional(__S(6113, __c191, 1)),
         }),
       ).annotate({ identifier: "ListWaitlistsControllerEntriesResponse" });
   }
 }
-function __c191(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          provider_scopes: S.optional(__S(11296, __c353, 0).pipe(T.Query())),
-          provider_query_params: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
+          provider_scopes: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.CommaDelimited())),
+          provider_query_params: S.optional(__S(1760, __c55, 0).pipe(T.Query(), T.QueryParams())),
           client_id: S.String.pipe(T.Query()),
           domain: S.optional(S.String.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
@@ -22029,7 +22116,7 @@ function __c191(j: number): any {
       ).annotate({ identifier: "SsoAuthorizeUrlResponse" });
   }
 }
-function __c192(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22041,18 +22128,18 @@ function __c192(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/webhook_endpoints", code: 200 })),
       ).annotate({ identifier: "ListWebhookEndpointsControllerRequest" });
     case 1:
-      return S.Array(__S(11840, __c370, 0));
+      return S.Array(__S(11904, __c372, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(6145, __c192, 1)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(6177, __c193, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "WebhookEndpointList" });
   }
 }
-function __c193(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22062,7 +22149,7 @@ function __c193(j: number): any {
       ).annotate({ identifier: "LogoutSsoControllerRequest" });
   }
 }
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22073,7 +22160,7 @@ function __c194(j: number): any {
       ).annotate({ identifier: "LogoutUserlandSessionsControllerRequest" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22083,14 +22170,14 @@ function __c195(j: number): any {
       ).annotate({ identifier: "OrganizationsControllerFindRequest" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           group_id: S.String.pipe(T.Label()),
-          add: S.optional(__S(6305, __c197, 1)),
-          remove: S.optional(__S(6305, __c197, 1)),
+          add: S.optional(__S(6337, __c198, 1)),
+          remove: S.optional(__S(6337, __c198, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -22103,7 +22190,7 @@ function __c196(j: number): any {
       });
   }
 }
-function __c197(j: number): any {
+function __c198(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22115,17 +22202,17 @@ function __c197(j: number): any {
         }),
       ).annotate({ identifier: "ReplaceGroupRoleAssignmentEntryDto" });
     case 1:
-      return S.Array(__S(6304, __c197, 0));
+      return S.Array(__S(6336, __c198, 0));
   }
 }
-function __c198(j: number): any {
+function __c199(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_membership_id: S.String.pipe(T.Label()),
-          add: S.optional(__S(6305, __c197, 1)),
-          remove: S.optional(__S(6305, __c197, 1)),
+          add: S.optional(__S(6337, __c198, 1)),
+          remove: S.optional(__S(6337, __c198, 1)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -22138,15 +22225,15 @@ function __c198(j: number): any {
       });
   }
 }
-function __c199(j: number): any {
+function __c200(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          standard_attributes: S.optional(__S(10112, __c316, 0)),
-          custom_attributes: S.optional(__S(6368, __c199, 0)),
+          standard_attributes: S.optional(__S(10176, __c318, 0)),
+          custom_attributes: S.optional(__S(6400, __c200, 0)),
         }),
       ).annotate({ identifier: "PatchConnectionAttributeMapsDto" });
     case 2:
@@ -22179,14 +22266,14 @@ function __c199(j: number): any {
           name: S.optional(S.String),
           external_id: S.optional(S.NullOr(S.String)),
           connection_type: S.optional(S.String),
-          attribute_maps: S.optional(__S(6369, __c199, 1)),
-          saml_options: S.optional(__S(6370, __c199, 2)),
-          oidc_options: S.optional(__S(6371, __c199, 3)),
+          attribute_maps: S.optional(__S(6401, __c200, 1)),
+          saml_options: S.optional(__S(6402, __c200, 2)),
+          oidc_options: S.optional(__S(6403, __c200, 3)),
         }).pipe(T.Http({ method: "PATCH", uri: "/connections/{id}", code: 200 })),
       ).annotate({ identifier: "PatchConnectionsControllerRequest" });
   }
 }
-function __c200(j: number): any {
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22203,7 +22290,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "ProtectedResourcesControllerLinkAgentBlueprintRequest" });
   }
 }
-function __c201(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22221,20 +22308,20 @@ function __c201(j: number): any {
       ).annotate({ identifier: "ProtectedResourcesControllerLinkPermissionRequest" });
   }
 }
-function __c202(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          permissions: __S(11137, __c348, 1),
+          permissions: __S(11201, __c350, 1),
         }).pipe(
           T.Http({ method: "POST", uri: "/protected_resources/{id}/permissions", code: 200 }),
         ),
       ).annotate({ identifier: "ProtectedResourcesControllerLinkPermissionsRequest" });
   }
 }
-function __c203(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22243,8 +22330,8 @@ function __c203(j: number): any {
           code_challenge: S.optional(S.String.pipe(T.Query())),
           domain_hint: S.optional(S.String.pipe(T.Query())),
           connection_id: S.optional(S.String.pipe(T.Query())),
-          provider_query_params: S.optional(__S(1728, __c54, 0).pipe(T.Query())),
-          provider_scopes: S.optional(__S(11296, __c353, 0).pipe(T.Query())),
+          provider_query_params: S.optional(__S(1760, __c55, 0).pipe(T.Query(), T.QueryParams())),
+          provider_scopes: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.CommaDelimited())),
           invitation_token: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
           max_age: S.optional(S.Number.pipe(T.Query())),
           screen_hint: S.optional(S.String.pipe(T.Query())),
@@ -22260,7 +22347,7 @@ function __c203(j: number): any {
       ).annotate({ identifier: "AuthorizeUserlandSsoControllerRequest" });
   }
 }
-function __c204(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22269,10 +22356,10 @@ function __c204(j: number): any {
           slug: S.String.pipe(T.Label()),
           ownership: S.optional(S.String.pipe(T.Query())),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11296, __c353, 0))),
+          scopes: S.optional(S.NullOr(__S(11360, __c355, 0))),
           client_id: S.optional(S.String),
           client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -22283,7 +22370,7 @@ function __c204(j: number): any {
       ).annotate({ identifier: "ProviderControllerConfigureRequest" });
   }
 }
-function __c205(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22304,7 +22391,7 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           list_id: S.String,
-          list: S.NullOr(__S(6561, __c205, 1)),
+          list: S.NullOr(__S(6593, __c206, 1)),
           entry: S.optional(S.String),
         }),
       ).annotate({ identifier: "RadarDetectionAllowedBy" });
@@ -22316,7 +22403,7 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "RadarDetectionBotDetectionSignal" });
     case 4:
-      return S.Array(__S(6563, __c205, 3));
+      return S.Array(__S(6595, __c206, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -22332,7 +22419,7 @@ function __c205(j: number): any {
         }),
       ).annotate({ identifier: "RadarDetectionDomainSignUps" });
     case 7:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(6561, __c205, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(6593, __c206, 1)));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -22346,36 +22433,36 @@ function __c205(j: number): any {
           attempt_id: S.String,
           ip_address: S.optional(S.String),
           user_agent: S.optional(S.NullOr(S.String)),
-          location: __S(6568, __c205, 8),
+          location: __S(6600, __c206, 8),
           created_at: S.String,
         }),
       ).annotate({ identifier: "RadarDetectionPreviousAttempt" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          signals: S.optional(__S(6564, __c205, 4)),
+          signals: S.optional(__S(6596, __c206, 4)),
           decided_by: S.optional(S.String),
-          ip_risk: S.optional(__S(8864, __c277, 0)),
-          email_pattern: S.optional(__S(8864, __c277, 0)),
-          browser_signals: S.optional(__S(8864, __c277, 0)),
-          ip_sign_ups: S.optional(__S(6565, __c205, 5)),
-          domain_sign_ups: S.optional(__S(6566, __c205, 6)),
+          ip_risk: S.optional(__S(8896, __c278, 0)),
+          email_pattern: S.optional(__S(8896, __c278, 0)),
+          browser_signals: S.optional(__S(8896, __c278, 0)),
+          ip_sign_ups: S.optional(__S(6597, __c206, 5)),
+          domain_sign_ups: S.optional(__S(6598, __c206, 6)),
           attempts: S.optional(S.Number),
           window_minutes: S.optional(S.Number),
           matched_on: S.optional(S.String),
           list_id: S.optional(S.String),
-          list: S.optional(S.NullOr(__S(6561, __c205, 1))),
-          also_matched_list_ids: S.optional(__S(11296, __c353, 0)),
-          also_matched_lists: S.optional(__S(6567, __c205, 7)),
+          list: S.optional(S.NullOr(__S(6593, __c206, 1))),
+          also_matched_list_ids: S.optional(__S(11360, __c355, 0)),
+          also_matched_lists: S.optional(__S(6599, __c206, 7)),
           matched_domain: S.optional(S.String),
-          previous: S.optional(__S(6569, __c205, 9)),
+          previous: S.optional(__S(6601, __c206, 9)),
           distance_km: S.optional(S.Number),
           speed_km_per_s: S.optional(S.Number),
           prior_sign_ups: S.optional(S.Number),
           window_days: S.optional(S.Number),
           matched_user_id: S.optional(S.String),
           last_activity_at: S.optional(S.NullOr(S.String)),
-          previous_device: S.optional(S.NullOr(__S(6569, __c205, 9))),
+          previous_device: S.optional(S.NullOr(__S(6601, __c206, 9))),
           type: S.optional(S.String),
           entry: S.optional(S.String),
           trigger: S.optional(S.String),
@@ -22388,9 +22475,9 @@ function __c205(j: number): any {
       return S.suspend(() =>
         S.Struct({
           summary: S.String,
-          allowed_by: S.optional(__S(6562, __c205, 2)),
+          allowed_by: S.optional(__S(6594, __c206, 2)),
           control: S.optional(S.String),
-          details: S.optional(__S(6570, __c205, 10)),
+          details: S.optional(__S(6602, __c206, 10)),
         }),
       ).annotate({ identifier: "RadarDetectionEvidence" });
     case 12:
@@ -22402,9 +22489,9 @@ function __c205(j: number): any {
           control: S.String,
           verdict: S.String,
           challenge_type: S.NullOr(S.String),
-          evidence: S.NullOr(__S(6571, __c205, 11)),
+          evidence: S.NullOr(__S(6603, __c206, 11)),
           ip_address: S.String,
-          location: __S(6568, __c205, 8),
+          location: __S(6600, __c206, 8),
           user_agent: S.String,
           email: S.String,
           user_id: S.NullOr(S.String),
@@ -22416,7 +22503,7 @@ function __c205(j: number): any {
       ).annotate({ identifier: "RadarDetection" });
   }
 }
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22441,7 +22528,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "RadarStandaloneResponse" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22453,7 +22540,7 @@ function __c207(j: number): any {
       ).annotate({ identifier: "RadarStandaloneControllerDeleteRadarListEntryRequest" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22471,7 +22558,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "RadarListEntryAlreadyPresentResponse" });
   }
 }
-function __c209(j: number): any {
+function __c210(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22490,7 +22577,7 @@ function __c209(j: number): any {
       });
   }
 }
-function __c210(j: number): any {
+function __c211(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22512,7 +22599,7 @@ function __c210(j: number): any {
       });
   }
 }
-function __c211(j: number): any {
+function __c212(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22532,7 +22619,7 @@ function __c211(j: number): any {
       });
   }
 }
-function __c212(j: number): any {
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22554,7 +22641,7 @@ function __c212(j: number): any {
       });
   }
 }
-function __c213(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22571,7 +22658,7 @@ function __c213(j: number): any {
       ).annotate({ identifier: "RemoveAuthorizationRoleAssignmentsControllerRoleByIdRequest" });
   }
 }
-function __c214(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22597,7 +22684,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "AuthorizationCheck" });
   }
 }
-function __c215(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22615,13 +22702,13 @@ function __c215(j: number): any {
       ).annotate({ identifier: "RemoveGroupMembershipsControllerMemberRequest" });
   }
 }
-function __c216(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           group_id: S.String.pipe(T.Label()),
-          role_assignments: __S(6305, __c197, 1),
+          role_assignments: __S(6337, __c198, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -22634,7 +22721,7 @@ function __c216(j: number): any {
       });
   }
 }
-function __c217(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22647,7 +22734,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "ResendUserlandUserInvitesControllerRequest" });
   }
 }
-function __c218(j: number): any {
+function __c219(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22660,17 +22747,17 @@ function __c218(j: number): any {
       ).annotate({ identifier: "ResetUserlandUsersControllerPassword0Request" });
   }
 }
-function __c219(j: number): any {
+function __c220(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(11744, __c367, 0)),
+          user: S.optional(__S(11808, __c369, 0)),
         }),
       ).annotate({ identifier: "ResetPasswordResponse" });
   }
 }
-function __c220(j: number): any {
+function __c221(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22680,7 +22767,7 @@ function __c220(j: number): any {
       ).annotate({ identifier: "RevokeAgentAdminControllerRegistrationRequest" });
   }
 }
-function __c221(j: number): any {
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22696,7 +22783,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "RevokeAgentInstanceSessionsControllerRequest" });
   }
 }
-function __c222(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22713,7 +22800,24 @@ function __c222(j: number): any {
       ).annotate({ identifier: "RevokeItContactsControllerRequest" });
   }
 }
-function __c223(j: number): any {
+function __c224(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String.pipe(T.Label()),
+          types: __S(11360, __c355, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/user_management/users/{user_id}/pending_auths/revoke",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RevokePendingAuthsControllerRequest" });
+  }
+}
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22724,7 +22828,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "RevokePortalSessionsControllerLinkRequest" });
   }
 }
-function __c224(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22734,19 +22838,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "RevokeUserlandSessionsControllerSessionRequest" });
   }
 }
-function __c225(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/user_management/invitations/{id}/revoke", code: 200 }),
-        ),
-      ).annotate({ identifier: "RevokeUserlandUserInvitesControllerRequest" });
-  }
-}
-function __c226(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22763,7 +22855,19 @@ function __c226(j: number): any {
       ).annotate({ identifier: "ClientApiTokenResponse" });
   }
 }
-function __c227(j: number): any {
+function __c228(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/user_management/invitations/{id}/revoke", code: 200 }),
+        ),
+      ).annotate({ identifier: "RevokeUserlandUserInvitesControllerRequest" });
+  }
+}
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22784,7 +22888,7 @@ function __c227(j: number): any {
       ).annotate({ identifier: "SendRadarSmsChallengeResponse" });
   }
 }
-function __c228(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22804,7 +22908,7 @@ function __c228(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          user: S.optional(__S(11744, __c367, 0)),
+          user: S.optional(__S(11808, __c369, 0)),
           new_email: S.optional(S.String),
           expires_at: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -22812,7 +22916,7 @@ function __c228(j: number): any {
       ).annotate({ identifier: "EmailChange" });
   }
 }
-function __c229(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22829,14 +22933,14 @@ function __c229(j: number): any {
       ).annotate({ identifier: "SendUserlandUsersControllerVerificationEmail0Request" });
   }
 }
-function __c230(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           slug: S.String.pipe(T.Label()),
-          permissions: S.optional(__S(11296, __c353, 0)),
+          permissions: S.optional(__S(11360, __c355, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -22849,20 +22953,20 @@ function __c230(j: number): any {
       });
   }
 }
-function __c231(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           slug: S.String.pipe(T.Label()),
-          permissions: S.optional(__S(11296, __c353, 0)),
+          permissions: S.optional(__S(11360, __c355, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/authorization/roles/{slug}/permissions", code: 200 }),
         ),
       ).annotate({ identifier: "SetAuthorizationRolePermissionsControllerPermissionsRequest" });
   }
 }
-function __c232(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22876,7 +22980,7 @@ function __c232(j: number): any {
           alg: S.String,
           kty: S.String,
           use: S.String,
-          x5c: __S(11296, __c353, 0),
+          x5c: __S(11360, __c355, 0),
           n: S.String,
           e: S.String,
           kid: S.String,
@@ -22884,16 +22988,16 @@ function __c232(j: number): any {
         }),
       ).annotate({ identifier: "JwksResponseKeysItem" });
     case 2:
-      return S.Array(__S(7425, __c232, 1));
+      return S.Array(__S(7489, __c234, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          keys: S.optional(__S(7426, __c232, 2)),
+          keys: S.optional(__S(7490, __c234, 2)),
         }),
       ).annotate({ identifier: "JwksResponse" });
   }
 }
-function __c233(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22910,15 +23014,15 @@ function __c233(j: number): any {
       ).annotate({ identifier: "SsoLogoutAuthorizeResponse" });
   }
 }
-function __c234(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          client_id: S.String.pipe(T.Query()),
-          client_secret: S.String.pipe(T.Query(), T.SensitiveValue({})),
-          code: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          grant_type: S.String.pipe(T.Query()),
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          code: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          grant_type: S.String,
           code_verifier: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subject_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           subject_token_type: S.optional(S.String),
@@ -22931,13 +23035,13 @@ function __c234(j: number): any {
           token_type: S.optional(S.String),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_in: S.optional(S.Number),
-          profile: S.optional(__S(2528, __c79, 0)),
-          oauth_tokens: S.optional(__S(7520, __c235, 0)),
+          profile: S.optional(__S(2560, __c80, 0)),
+          oauth_tokens: S.optional(__S(7584, __c237, 0)),
         }),
       ).annotate({ identifier: "SsoTokenResponse" });
   }
 }
-function __c235(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22946,12 +23050,12 @@ function __c235(j: number): any {
           refresh_token: S.String.pipe(T.SensitiveValue({})),
           access_token: S.String.pipe(T.SensitiveValue({})),
           expires_at: S.Number,
-          scopes: __S(11296, __c353, 0),
+          scopes: __S(11360, __c355, 0),
         }),
       ).annotate({ identifier: "SsoTokenResponseOauthTokens" });
   }
 }
-function __c236(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22961,7 +23065,57 @@ function __c236(j: number): any {
       ).annotate({ identifier: "SyncDirectoriesControllerDirectoryRequest" });
   }
 }
-function __c237(j: number): any {
+function __c239(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          email: S.optional(S.String),
+          first_name: S.optional(S.String),
+          last_name: S.optional(S.String),
+          name: S.optional(S.String),
+          metadata: S.optional(__S(1760, __c55, 0)),
+        }),
+      ).annotate({ identifier: "UserObject" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.optional(S.String),
+          label: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UserConsentOptionChoicesItem" });
+    case 2:
+      return S.Array(__S(7649, __c239, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          claim: S.optional(S.String),
+          type: S.optional(S.String),
+          label: S.optional(S.String),
+          choices: S.optional(__S(7650, __c239, 2)),
+        }),
+      ).annotate({ identifier: "UserConsentOption" });
+    case 4:
+      return S.Array(__S(7651, __c239, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          external_auth_id: S.optional(S.String),
+          user: S.optional(__S(7648, __c239, 0)),
+          user_consent_options: S.optional(__S(7652, __c239, 4)),
+          organization_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/authkit/oauth2/complete", code: 200 })),
+      ).annotate({ identifier: "CompleteExternalAuthControllerLoginRequest" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          redirect_uri: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ExternalAuthCompleteResponse" });
+  }
+}
+function __c240(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -22978,57 +23132,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "UnlinkProtectedResourcesControllerAgentBlueprintRequest" });
   }
 }
-function __c238(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          email: S.optional(S.String),
-          first_name: S.optional(S.String),
-          last_name: S.optional(S.String),
-          name: S.optional(S.String),
-          metadata: S.optional(__S(1728, __c54, 0)),
-        }),
-      ).annotate({ identifier: "UserObject" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.optional(S.String),
-          label: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UserConsentOptionChoicesItem" });
-    case 2:
-      return S.Array(__S(7617, __c238, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          claim: S.optional(S.String),
-          type: S.optional(S.String),
-          label: S.optional(S.String),
-          choices: S.optional(__S(7618, __c238, 2)),
-        }),
-      ).annotate({ identifier: "UserConsentOption" });
-    case 4:
-      return S.Array(__S(7619, __c238, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          external_auth_id: S.optional(S.String),
-          user: S.optional(__S(7616, __c238, 0)),
-          user_consent_options: S.optional(__S(7620, __c238, 4)),
-          organization_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/authkit/oauth2/complete", code: 200 })),
-      ).annotate({ identifier: "CompleteExternalAuthControllerLoginRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          redirect_uri: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ExternalAuthCompleteResponse" });
-  }
-}
-function __c239(j: number): any {
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23045,7 +23149,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "UnlinkProtectedResourcesControllerPermissionRequest" });
   }
 }
-function __c240(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -23064,19 +23168,19 @@ function __c240(j: number): any {
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           permissions_enforcement: S.optional(S.String),
-          allowed_auth_methods: S.optional(__S(8864, __c277, 0)),
+          allowed_auth_methods: S.optional(__S(8896, __c278, 0)),
           revoke_existing_grants: S.optional(S.Boolean),
-          permissions: S.optional(__S(7680, __c240, 0)),
-          invocable_by: S.optional(__S(8832, __c276, 0)),
-          invocable_as: S.optional(__S(8833, __c276, 1)),
-          session_settings: S.optional(__S(7681, __c240, 1)),
+          permissions: S.optional(__S(7744, __c242, 0)),
+          invocable_by: S.optional(__S(8864, __c277, 0)),
+          invocable_as: S.optional(__S(8865, __c277, 1)),
+          session_settings: S.optional(__S(7745, __c242, 1)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/agents/blueprints/{agent_blueprint_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateAgentBlueprintsControllerRequest" });
   }
 }
-function __c241(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23086,21 +23190,21 @@ function __c241(j: number): any {
         }),
       ).annotate({ identifier: "RedirectUriDto" });
     case 1:
-      return S.Array(__S(7712, __c241, 0));
+      return S.Array(__S(7776, __c243, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(S.NullOr(__S(11296, __c353, 0))),
-          redirect_uris: S.optional(S.NullOr(__S(7713, __c241, 1))),
-          cors_origins: S.optional(S.NullOr(__S(11296, __c353, 0))),
+          scopes: S.optional(S.NullOr(__S(11360, __c355, 0))),
+          redirect_uris: S.optional(S.NullOr(__S(7777, __c243, 1))),
+          cors_origins: S.optional(S.NullOr(__S(11360, __c355, 0))),
         }).pipe(T.Http({ method: "PUT", uri: "/connect/applications/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateApplicationsControllerRequest" });
   }
 }
-function __c242(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23113,7 +23217,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "UpdateAuditLogsRetentionControllerAuditLogsRetentionRequest" });
   }
 }
-function __c243(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23132,7 +23236,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "UpdateAuthorizationOrganizationRolesControllerRequest" });
   }
 }
-function __c244(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23144,7 +23248,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "UpdateAuthorizationPermissionsControllerRequest" });
   }
 }
-function __c245(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23169,7 +23273,7 @@ function __c245(j: number): any {
       });
   }
 }
-function __c246(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23186,7 +23290,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "UpdateAuthorizationResourcesControllerRequest" });
   }
 }
-function __c247(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23196,44 +23300,6 @@ function __c247(j: number): any {
           description: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/authorization/roles/{slug}", code: 200 })),
       ).annotate({ identifier: "UpdateAuthorizationRolesControllerRequest" });
-  }
-}
-function __c248(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slug: S.String.pipe(T.Label()),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11296, __c353, 0))),
-          credentials: S.optional(__S(10368, __c324, 0)),
-          api_key: S.optional(__S(10369, __c324, 1)),
-          custom_provider: S.optional(__S(7968, __c249, 0)),
-        }).pipe(T.Http({ method: "PUT", uri: "/data-integrations/{slug}", code: 200 })),
-      ).annotate({
-        identifier: "UpdateDataIntegrationsManagementControllerDataIntegrationRequest",
-      });
-  }
-}
-function __c249(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          authorization_url: S.optional(S.String),
-          token_url: S.optional(S.String),
-          refresh_token_url: S.optional(S.NullOr(S.String)),
-          pkce_enabled: S.optional(S.Boolean),
-          request_scope_separator: S.optional(S.String),
-          scopes_required: S.optional(S.Boolean),
-          client_secret_required: S.optional(S.Boolean),
-          additional_authorization_parameters: S.optional(__S(1728, __c54, 0)),
-          token_body_content_type: S.optional(S.String),
-          authenticate_via: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateCustomProviderDefinitionDto" });
   }
 }
 function __c250(j: number): any {
@@ -23263,7 +23329,7 @@ function __c250(j: number): any {
           email: S.String,
           email_verified: S.Boolean,
           external_id: S.NullOr(S.String),
-          metadata: S.optional(__S(1728, __c54, 0)),
+          metadata: S.optional(__S(1760, __c55, 0)),
           last_sign_in_at: S.NullOr(S.String),
           locale: S.optional(S.NullOr(S.String)),
           created_at: S.String,
@@ -23287,10 +23353,48 @@ function __c251(j: number): any {
           slug: S.String.pipe(T.Label()),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11296, __c353, 0))),
-          credentials: S.optional(__S(10368, __c324, 0)),
-          api_key: S.optional(__S(10369, __c324, 1)),
-          custom_provider: S.optional(__S(7968, __c249, 0)),
+          scopes: S.optional(S.NullOr(__S(11360, __c355, 0))),
+          credentials: S.optional(__S(10432, __c326, 0)),
+          api_key: S.optional(__S(10433, __c326, 1)),
+          custom_provider: S.optional(__S(8064, __c252, 0)),
+        }).pipe(T.Http({ method: "PUT", uri: "/data-integrations/{slug}", code: 200 })),
+      ).annotate({
+        identifier: "UpdateDataIntegrationsManagementControllerDataIntegrationRequest",
+      });
+  }
+}
+function __c252(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          authorization_url: S.optional(S.String),
+          token_url: S.optional(S.String),
+          refresh_token_url: S.optional(S.NullOr(S.String)),
+          pkce_enabled: S.optional(S.Boolean),
+          request_scope_separator: S.optional(S.String),
+          scopes_required: S.optional(S.Boolean),
+          client_secret_required: S.optional(S.Boolean),
+          additional_authorization_parameters: S.optional(__S(1760, __c55, 0)),
+          token_body_content_type: S.optional(S.String),
+          authenticate_via: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateCustomProviderDefinitionDto" });
+  }
+}
+function __c253(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String.pipe(T.Label()),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.Boolean),
+          scopes: S.optional(S.NullOr(__S(11360, __c355, 0))),
+          credentials: S.optional(__S(10432, __c326, 0)),
+          api_key: S.optional(__S(10433, __c326, 1)),
+          custom_provider: S.optional(__S(8064, __c252, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/data-integrations/{slug}/organization", code: 200 }),
         ),
@@ -23299,7 +23403,7 @@ function __c251(j: number): any {
       });
   }
 }
-function __c252(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23311,11 +23415,11 @@ function __c252(j: number): any {
           connection_intent: S.optional(S.String.pipe(T.Query())),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11296, __c353, 0)),
+          scopes: S.optional(__S(11360, __c355, 0)),
           state: S.optional(S.String),
           user_id: S.String,
         }).pipe(
@@ -23331,7 +23435,7 @@ function __c252(j: number): any {
       });
   }
 }
-function __c253(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23344,11 +23448,11 @@ function __c253(j: number): any {
           connection_intent: S.optional(S.String.pipe(T.Query())),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11296, __c353, 0)),
+          scopes: S.optional(__S(11360, __c355, 0)),
           state: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -23362,15 +23466,15 @@ function __c253(j: number): any {
       });
   }
 }
-function __c254(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           groupId: S.String.pipe(T.Label()),
-          add: S.optional(__S(11296, __c353, 0)),
-          remove: S.optional(__S(11296, __c353, 0)),
+          add: S.optional(__S(11360, __c355, 0)),
+          remove: S.optional(__S(11360, __c355, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -23381,7 +23485,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "UpdateGroupMembershipsControllerMembersRequest" });
   }
 }
-function __c255(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23400,7 +23504,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "UpdateGroupsControllerRequest" });
   }
 }
-function __c256(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23418,7 +23522,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "UpdateIssuerTrustsControllerRequest" });
   }
 }
-function __c257(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23430,7 +23534,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "UpdateJumpWireWebDataVaultControllerRequest" });
   }
 }
-function __c258(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23447,7 +23551,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "UpdateVaultKeyResponse" });
   }
 }
-function __c259(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23457,24 +23561,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "UpdateJwtTemplatesControllerJwtTemplateRequest" });
   }
 }
-function __c260(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          allow_profiles_outside_organization: S.optional(S.Boolean),
-          domains: S.optional(__S(11296, __c353, 0)),
-          domain_data: S.optional(__S(11009, __c344, 1)),
-          stripe_customer_id: S.optional(S.String),
-          metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
-          external_id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PUT", uri: "/organizations/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateOrganizationsControllerOrganizationRequest" });
-  }
-}
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23484,7 +23571,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "ConnectionsControllerFindRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23495,7 +23582,7 @@ function __c262(j: number): any {
         }),
       ).annotate({ identifier: "ConnectionDomainsItem" });
     case 1:
-      return S.Array(__S(8384, __c262, 0));
+      return S.Array(__S(8416, __c263, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -23506,14 +23593,31 @@ function __c262(j: number): any {
           name: S.optional(S.String),
           state: S.optional(S.String),
           status: S.optional(S.String),
-          domains: S.optional(__S(8385, __c262, 1)),
+          domains: S.optional(__S(8417, __c263, 1)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "Connection" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          allow_profiles_outside_organization: S.optional(S.Boolean),
+          domains: S.optional(__S(11360, __c355, 0)),
+          domain_data: S.optional(__S(11073, __c346, 1)),
+          stripe_customer_id: S.optional(S.String),
+          metadata: S.optional(S.NullOr(__S(1760, __c55, 0))),
+          external_id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PUT", uri: "/organizations/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateOrganizationsControllerOrganizationRequest" });
+  }
+}
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23524,7 +23628,7 @@ function __c263(j: number): any {
       ).annotate({ identifier: "UpdateProtectedResourcesControllerRequest" });
   }
 }
-function __c264(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23536,7 +23640,7 @@ function __c264(j: number): any {
       ).annotate({ identifier: "UpdateRadarStandaloneControllerRadarAttemptRequest" });
   }
 }
-function __c265(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23547,7 +23651,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "UpdateRedirectUrisControllerRequest" });
   }
 }
-function __c266(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23564,7 +23668,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "UpdateUserlandUserOrganizationMembershipsControllerRequest" });
   }
 }
-function __c267(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23572,12 +23676,12 @@ function __c267(j: number): any {
           id: S.String.pipe(T.Label()),
           endpoint_url: S.optional(S.String),
           status: S.optional(S.String),
-          events: S.optional(__S(8864, __c277, 0)),
+          events: S.optional(__S(8896, __c278, 0)),
         }).pipe(T.Http({ method: "PATCH", uri: "/webhook_endpoints/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateWebhookEndpointsControllerRequest" });
   }
 }
-function __c268(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23595,7 +23699,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "UpsertDataIntegrationsControllerApiKeyRequest" });
   }
 }
-function __c269(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23608,7 +23712,7 @@ function __c269(j: number): any {
           connection_owner: S.optional(S.String),
           client_id: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           connection_intent: S.optional(S.String),
           connected_account_id: S.optional(S.String),
         }).pipe(
@@ -23617,7 +23721,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "UpsertDataIntegrationsControllerClientCredentialsRequest" });
   }
 }
-function __c270(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23647,7 +23751,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "UserlandMagicAuthControllerSendMagicAuthCodeAndReturnResponse" });
   }
 }
-function __c271(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23658,19 +23762,117 @@ function __c271(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(11744, __c367, 0)),
+          user: S.optional(__S(11808, __c369, 0)),
           organization_id: S.optional(S.String),
           authkit_authorization_code: S.optional(S.String.pipe(T.SensitiveValue({}))),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           authentication_method: S.optional(S.String),
-          impersonator: S.optional(__S(4928, __c154, 0)),
-          oauth_tokens: S.optional(__S(7520, __c235, 0)),
+          impersonator: S.optional(__S(4960, __c155, 0)),
+          oauth_tokens: S.optional(__S(7584, __c237, 0)),
         }),
       ).annotate({ identifier: "UserlandAuthenticateResponse" });
   }
 }
-function __c272(j: number): any {
+function __c274(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          description: S.optional(S.String),
+          permissions_enforcement: S.optional(S.String),
+          allowed_auth_methods: S.optional(__S(8896, __c278, 0)),
+          permissions: S.optional(__S(8768, __c274, 0)),
+          invocable_by: S.optional(__S(8864, __c277, 0)),
+          invocable_as: S.optional(__S(8865, __c277, 1)),
+          session_settings: S.optional(__S(8801, __c275, 1)),
+        }).pipe(T.Http({ method: "POST", uri: "/agents/blueprints", code: 200 })),
+      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequest" });
+  }
+}
+function __c275(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+          instance_types: __S(8896, __c278, 0),
+        }),
+      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestPermissionsItemCase0" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          max_age_seconds: S.Number,
+          access_token_ttl_seconds: S.Number,
+          refresh_token_ttl_seconds: S.Number,
+        }),
+      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestSessionSettings" });
+    case 2:
+      return S.Array(__S(8800, __c275, 0));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          role_slugs: __S(11360, __c355, 0),
+          organization_ids: __S(11360, __c355, 0),
+        }),
+      ).annotate({ identifier: "AgentBlueprintInvocableBy" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          instance_types: __S(8896, __c278, 0),
+        }),
+      ).annotate({ identifier: "AgentBlueprintInvocableAs" });
+  }
+}
+function __c276(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          name: S.String,
+          description: S.NullOr(S.String),
+          permissions_enforcement: S.String,
+          allowed_auth_methods: __S(8896, __c278, 0),
+          permissions: __S(11360, __c355, 0),
+          scoped_permissions: __S(8802, __c275, 2),
+          invocable_by: __S(8803, __c275, 3),
+          invocable_as: __S(8804, __c275, 4),
+          session_settings: __S(8801, __c275, 1),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "AgentBlueprint" });
+  }
+}
+function __c277(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role_slugs: S.optional(__S(11360, __c355, 0)),
+          organization_ids: S.optional(__S(11360, __c355, 0)),
+        }),
+      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestInvocableBy" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          instance_types: S.optional(__S(8896, __c278, 0)),
+        }),
+      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestInvocableAs" });
+  }
+}
+function __c278(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23691,105 +23893,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "DeviceAuthorizationResponse" });
   }
 }
-function __c273(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          description: S.optional(S.String),
-          permissions_enforcement: S.optional(S.String),
-          allowed_auth_methods: S.optional(__S(8864, __c277, 0)),
-          permissions: S.optional(__S(8736, __c273, 0)),
-          invocable_by: S.optional(__S(8832, __c276, 0)),
-          invocable_as: S.optional(__S(8833, __c276, 1)),
-          session_settings: S.optional(__S(8769, __c274, 1)),
-        }).pipe(T.Http({ method: "POST", uri: "/agents/blueprints", code: 200 })),
-      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequest" });
-  }
-}
-function __c274(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          slug: S.String,
-          instance_types: __S(8864, __c277, 0),
-        }),
-      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestPermissionsItemCase0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          max_age_seconds: S.Number,
-          access_token_ttl_seconds: S.Number,
-          refresh_token_ttl_seconds: S.Number,
-        }),
-      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestSessionSettings" });
-    case 2:
-      return S.Array(__S(8768, __c274, 0));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          role_slugs: __S(11296, __c353, 0),
-          organization_ids: __S(11296, __c353, 0),
-        }),
-      ).annotate({ identifier: "AgentBlueprintInvocableBy" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          instance_types: __S(8864, __c277, 0),
-        }),
-      ).annotate({ identifier: "AgentBlueprintInvocableAs" });
-  }
-}
-function __c275(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          name: S.String,
-          description: S.NullOr(S.String),
-          permissions_enforcement: S.String,
-          allowed_auth_methods: __S(8864, __c277, 0),
-          permissions: __S(11296, __c353, 0),
-          scoped_permissions: __S(8770, __c274, 2),
-          invocable_by: __S(8771, __c274, 3),
-          invocable_as: __S(8772, __c274, 4),
-          session_settings: __S(8769, __c274, 1),
-          created_at: S.String,
-          updated_at: S.String,
-        }),
-      ).annotate({ identifier: "AgentBlueprint" });
-  }
-}
-function __c276(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          role_slugs: S.optional(__S(11296, __c353, 0)),
-          organization_ids: S.optional(__S(11296, __c353, 0)),
-        }),
-      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestInvocableBy" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          instance_types: S.optional(__S(8864, __c277, 0)),
-        }),
-      ).annotate({ identifier: "CreateAgentBlueprintsControllerRequestInvocableAs" });
-  }
-}
-function __c277(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c278(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23810,13 +23914,13 @@ function __c278(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          authentication_factor: S.optional(__S(9729, __c304, 1)),
-          authentication_challenge: S.optional(__S(4736, __c148, 0)),
+          authentication_factor: S.optional(__S(9793, __c306, 1)),
+          authentication_challenge: S.optional(__S(4768, __c149, 0)),
         }),
       ).annotate({ identifier: "UserlandUserAuthenticationFactorEnrollResponse" });
   }
 }
-function __c279(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23835,18 +23939,18 @@ function __c279(j: number): any {
         ),
       ).annotate({ identifier: "UserlandUserAuthenticationFactorsControllerList0Request" });
     case 1:
-      return S.Array(__S(1441, __c45, 1));
+      return S.Array(__S(1472, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
-          data: S.optional(__S(8929, __c279, 1)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
+          data: S.optional(__S(8993, __c281, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
         }),
       ).annotate({ identifier: "UserlandUserAuthenticationFactorList" });
   }
 }
-function __c280(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23862,7 +23966,7 @@ function __c280(j: number): any {
       ).annotate({ identifier: "UserlandUserOrganizationMembershipsControllerReactivateRequest" });
   }
 }
-function __c281(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23872,7 +23976,7 @@ function __c281(j: number): any {
           last_name: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
           email_verified: S.optional(S.NullOr(S.Boolean)),
-          metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          metadata: S.optional(S.NullOr(__S(1760, __c55, 0))),
           external_id: S.optional(S.NullOr(S.String)),
           ip_address: S.optional(S.NullOr(S.String)),
           user_agent: S.optional(S.NullOr(S.String)),
@@ -23895,7 +23999,7 @@ function __c281(j: number): any {
           email: S.optional(S.String),
           email_verified: S.optional(S.Boolean),
           external_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(1728, __c54, 0)),
+          metadata: S.optional(__S(1760, __c55, 0)),
           last_sign_in_at: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
@@ -23905,7 +24009,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "UserlandUsersControllerCreate0Response" });
   }
 }
-function __c282(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23916,7 +24020,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "UserlandUsersControllerCreatePasswordResetTokenRequest" });
   }
 }
-function __c283(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23933,7 +24037,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "PasswordReset" });
   }
 }
-function __c284(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23943,7 +24047,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "UserlandUsersControllerDelete0Request" });
   }
 }
-function __c285(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23960,7 +24064,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "UserlandUsersControllerEmailVerification0Request" });
   }
 }
-function __c286(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23970,7 +24074,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "UserlandUsersControllerGet0Request" });
   }
 }
-function __c287(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23980,33 +24084,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "UserlandUsersControllerGetPasswordResetRequest" });
   }
 }
-function __c288(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          before: S.optional(S.String.pipe(T.Query())),
-          after: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-          organization: S.optional(S.String.pipe(T.Query())),
-          organization_id: S.optional(S.String.pipe(T.Query())),
-          email: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/user_management/users", code: 200 })),
-      ).annotate({ identifier: "UserlandUsersControllerList0Request" });
-    case 1:
-      return S.Array(__S(11744, __c367, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.optional(S.String),
-          data: S.optional(__S(9217, __c288, 1)),
-          list_metadata: S.optional(__S(4224, __c132, 0)),
-        }),
-      ).annotate({ identifier: "UserlandUserList" });
-  }
-}
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24030,7 +24108,33 @@ function __c289(j: number): any {
       ).annotate({ identifier: "NewConnectApplicationSecret" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          before: S.optional(S.String.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          organization: S.optional(S.String.pipe(T.Query())),
+          organization_id: S.optional(S.String.pipe(T.Query())),
+          email: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/user_management/users", code: 200 })),
+      ).annotate({ identifier: "UserlandUsersControllerList0Request" });
+    case 1:
+      return S.Array(__S(11808, __c369, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.optional(S.String),
+          data: S.optional(__S(9313, __c291, 1)),
+          list_metadata: S.optional(__S(4256, __c133, 0)),
+        }),
+      ).annotate({ identifier: "UserlandUserList" });
+  }
+}
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24041,7 +24145,7 @@ function __c290(j: number): any {
           last_name: S.optional(S.String),
           name: S.optional(S.String),
           email_verified: S.optional(S.Boolean),
-          metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          metadata: S.optional(S.NullOr(__S(1760, __c55, 0))),
           external_id: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -24052,7 +24156,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "UserlandUsersControllerUpdate0Request" });
   }
 }
-function __c291(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24070,7 +24174,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "AgentCredentialValidation" });
   }
 }
-function __c292(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24093,7 +24197,7 @@ function __c292(j: number): any {
           agent_instance_session_id: S.String,
           application_grant_id: S.optional(S.NullOr(S.String)),
           organization_id: S.String,
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
           intent: S.NullOr(S.String),
           acting_user_id: S.NullOr(S.String),
           session_expires_at: S.String,
@@ -24101,7 +24205,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "AgentTokenValidation" });
   }
 }
-function __c293(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24118,7 +24222,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "ApiKeyValidationResponse" });
   }
 }
-function __c294(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24130,13 +24234,13 @@ function __c294(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          challenge: S.optional(__S(4736, __c148, 0)),
+          challenge: S.optional(__S(4768, __c149, 0)),
           valid: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AuthenticationChallengeVerifyResponse" });
   }
 }
-function __c295(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24146,7 +24250,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "VerifyOrganizationDomainsControllerRequest" });
   }
 }
-function __c296(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24158,7 +24262,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "WaitlistEntriesControllerDenyRequest" });
   }
 }
-function __c297(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24168,14 +24272,14 @@ function __c297(j: number): any {
       ).annotate({ identifier: "WaitlistsControllerFindRequest" });
   }
 }
-function __c298(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.optional(S.String),
           user_id: S.optional(S.String),
-          scopes: S.optional(__S(8864, __c277, 0)),
+          scopes: S.optional(__S(8896, __c278, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/widgets/token", code: 200 })),
       ).annotate({ identifier: "WidgetsPublicControllerIssueWidgetSessionTokenRequest" });
     case 1:
@@ -24186,7 +24290,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "WidgetSessionTokenResponse" });
   }
 }
-function __c299(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24196,7 +24300,7 @@ function __c299(j: number): any {
       ).annotate({ identifier: "CreateApplicationsControllerRequest" });
   }
 }
-function __c300(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24208,7 +24312,7 @@ function __c300(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogEventActorDto" });
     case 1:
-      return S.Array(__S(9600, __c300, 0));
+      return S.Array(__S(9664, __c302, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24221,9 +24325,9 @@ function __c300(j: number): any {
         S.Struct({
           action: S.optional(S.String),
           occurred_at: S.optional(S.String),
-          actor: S.optional(__S(9600, __c300, 0)),
-          targets: S.optional(__S(9601, __c300, 1)),
-          context: S.optional(__S(9602, __c300, 2)),
+          actor: S.optional(__S(9664, __c302, 0)),
+          targets: S.optional(__S(9665, __c302, 1)),
+          context: S.optional(__S(9666, __c302, 2)),
           metadata: S.optional(S.Unknown),
           version: S.optional(S.Number),
         }),
@@ -24232,7 +24336,7 @@ function __c300(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_id: S.optional(S.String),
-          event: S.optional(__S(9603, __c300, 3)),
+          event: S.optional(__S(9667, __c302, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/audit_logs/events", code: 200 })),
       ).annotate({ identifier: "CreateAuditLogEventsControllerRequest" });
     case 5:
@@ -24243,7 +24347,7 @@ function __c300(j: number): any {
       ).annotate({ identifier: "AuditLogEventCreateResponse" });
   }
 }
-function __c301(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24259,13 +24363,13 @@ function __c301(j: number): any {
         }),
       ).annotate({ identifier: "AuditLogSchemaTargetDto" });
     case 2:
-      return S.Array(__S(9633, __c301, 1));
+      return S.Array(__S(9697, __c303, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           actionName: S.String.pipe(T.Label()),
-          actor: S.optional(__S(9632, __c301, 0)),
-          targets: S.optional(__S(9634, __c301, 2)),
+          actor: S.optional(__S(9696, __c303, 0)),
+          targets: S.optional(__S(9698, __c303, 2)),
           metadata: S.optional(S.Unknown),
         }).pipe(
           T.Http({ method: "POST", uri: "/audit_logs/actions/{actionName}/schemas", code: 200 }),
@@ -24273,7 +24377,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "CreateAuditLogValidatorVersionsControllerRequest" });
   }
 }
-function __c302(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24287,7 +24391,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "CreateAuthenticationFactorsControllerRequest" });
   }
 }
-function __c303(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24297,7 +24401,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "AuthenticationFactorEnrolledSms" });
   }
 }
-function __c304(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24316,15 +24420,16 @@ function __c304(j: number): any {
           id: S.optional(S.String),
           type: S.optional(S.String),
           user_id: S.optional(S.String),
-          sms: S.optional(__S(9696, __c303, 0)),
-          totp: S.optional(__S(9728, __c304, 0)),
+          sms: S.optional(__S(9760, __c305, 0)),
+          last_verified_at: S.NullOr(S.String),
+          totp: S.optional(__S(9792, __c306, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuthenticationFactorEnrolled" });
   }
 }
-function __c305(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24337,7 +24442,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "CreateAuthkitOauthResourcesControllerRequest" });
   }
 }
-function __c306(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24352,7 +24457,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "AuthkitOauthResource" });
   }
 }
-function __c307(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24372,7 +24477,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "CreateAuthorizationGroupRoleAssignmentsControllerRequest" });
   }
 }
-function __c308(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24380,15 +24485,15 @@ function __c308(j: number): any {
           object: S.String,
           id: S.String,
           group_id: S.String,
-          role: __S(2304, __c72, 0),
-          resource: __S(2272, __c71, 0),
+          role: __S(2336, __c73, 0),
+          resource: __S(2304, __c72, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "GroupRoleAssignment" });
   }
 }
-function __c309(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24408,7 +24513,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "CreateAuthorizationOrganizationRolesControllerRequest" });
   }
 }
-function __c310(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24435,7 +24540,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "CreateAuthorizationPermissionsControllerResponse" });
   }
 }
-function __c311(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24452,7 +24557,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "CreateAuthorizationResourcesControllerRequest" });
   }
 }
-function __c312(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24471,7 +24576,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "CreateAuthorizationResourcesControllerResponse" });
   }
 }
-function __c313(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24481,17 +24586,17 @@ function __c313(j: number): any {
         }),
       ).annotate({ identifier: "ErrorBodyWithConstraintsPropertyError" });
     case 1:
-      return S.Array(__S(10016, __c313, 0));
+      return S.Array(__S(10080, __c315, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           message: S.optional(S.String),
-          errors: S.optional(__S(10017, __c313, 1)),
+          errors: S.optional(__S(10081, __c315, 1)),
         }),
       ).annotate({ identifier: "ErrorBodyWithConstraintsPropertyErrors" });
   }
 }
-function __c314(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24504,13 +24609,13 @@ function __c314(j: number): any {
       ).annotate({ identifier: "CreateAuthorizationRolesControllerRequest" });
   }
 }
-function __c315(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          standard_attributes: S.optional(__S(10112, __c316, 0)),
-          custom_attributes: S.optional(__S(1728, __c54, 0)),
+          standard_attributes: S.optional(__S(10176, __c318, 0)),
+          custom_attributes: S.optional(__S(1760, __c55, 0)),
         }),
       ).annotate({ identifier: "CreateConnectionAttributeMapsDto" });
     case 1:
@@ -24521,7 +24626,7 @@ function __c315(j: number): any {
         }),
       ).annotate({ identifier: "CreateConnectionKeyPairDto" });
     case 2:
-      return S.Array(__S(10081, __c315, 1));
+      return S.Array(__S(10145, __c317, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -24530,9 +24635,9 @@ function __c315(j: number): any {
           sp_entity_id: S.optional(S.String),
           idp_entity_id: S.optional(S.String),
           idp_sso_url: S.optional(S.String),
-          idp_signing_certs: S.optional(__S(11296, __c353, 0)),
-          sp_signing_key_pair: S.optional(__S(10081, __c315, 1)),
-          sp_encryption_key_pairs: S.optional(__S(10082, __c315, 2)),
+          idp_signing_certs: S.optional(__S(11360, __c355, 0)),
+          sp_signing_key_pair: S.optional(__S(10145, __c317, 1)),
+          sp_encryption_key_pairs: S.optional(__S(10146, __c317, 2)),
         }),
       ).annotate({ identifier: "CreateConnectionSamlOptionsDto" });
     case 4:
@@ -24544,7 +24649,7 @@ function __c315(j: number): any {
           redirect_uri: S.optional(S.String),
           pkce: S.optional(S.Boolean),
           token_authentication_method: S.optional(S.String),
-          jwt_signing_key_pair: S.optional(__S(10081, __c315, 1)),
+          jwt_signing_key_pair: S.optional(__S(10145, __c317, 1)),
           id_token_signature_algorithm: S.optional(S.String),
           fetch_user_info: S.optional(S.Boolean),
         }),
@@ -24556,14 +24661,14 @@ function __c315(j: number): any {
           name: S.optional(S.String),
           external_id: S.optional(S.String),
           connection_type: S.optional(S.String),
-          attribute_maps: S.optional(__S(10080, __c315, 0)),
-          saml_options: S.optional(__S(10083, __c315, 3)),
-          oidc_options: S.optional(__S(10084, __c315, 4)),
+          attribute_maps: S.optional(__S(10144, __c317, 0)),
+          saml_options: S.optional(__S(10147, __c317, 3)),
+          oidc_options: S.optional(__S(10148, __c317, 4)),
         }).pipe(T.Http({ method: "POST", uri: "/connections", code: 200 })),
       ).annotate({ identifier: "CreateConnectionsControllerRequest" });
   }
 }
-function __c316(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24578,7 +24683,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "CreateConnectionStandardAttributesDto" });
   }
 }
-function __c317(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24588,7 +24693,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "CreateCorsOriginsControllerCorsOriginRequest" });
   }
 }
-function __c318(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24602,7 +24707,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "CorsOriginResponse" });
   }
 }
-function __c319(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24619,7 +24724,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "CreateDataIntegrationsControllerApiKeyConnectionRequest" });
   }
 }
-function __c320(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24631,12 +24736,12 @@ function __c320(j: number): any {
           account_display_name: S.optional(S.NullOr(S.String)),
           user_id: S.optional(S.NullOr(S.String)),
           organization_id: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(__S(11296, __c353, 0)),
+          scopes: S.optional(__S(11360, __c355, 0)),
           auth_method: S.optional(S.String),
           api_key_last_4: S.optional(S.NullOr(S.String)),
           client_id: S.optional(S.NullOr(S.String)),
           client_secret_last_4: S.optional(S.NullOr(S.String)),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           state: S.optional(S.String),
           established_by_user_id: S.optional(S.NullOr(S.String)),
           state_reason: S.optional(S.NullOr(S.String)),
@@ -24647,7 +24752,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "ConnectedAccount" });
   }
 }
-function __c321(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24660,7 +24765,7 @@ function __c321(j: number): any {
           connection_owner: S.optional(S.String),
           client_id: S.String,
           client_secret: S.String.pipe(T.SensitiveValue({})),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           connection_intent: S.String,
         }).pipe(
           T.Http({
@@ -24674,7 +24779,7 @@ function __c321(j: number): any {
       });
   }
 }
-function __c322(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24687,7 +24792,7 @@ function __c322(j: number): any {
           request_scope_separator: S.optional(S.String),
           scopes_required: S.optional(S.Boolean),
           client_secret_required: S.optional(S.Boolean),
-          additional_authorization_parameters: S.optional(__S(1728, __c54, 0)),
+          additional_authorization_parameters: S.optional(__S(1760, __c55, 0)),
           token_body_content_type: S.optional(S.String),
           authenticate_via: S.optional(S.String),
         }),
@@ -24699,19 +24804,19 @@ function __c322(j: number): any {
           ownership: S.optional(S.String),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.Boolean),
-          scopes: S.optional(S.NullOr(__S(11296, __c353, 0))),
-          auth_methods: S.optional(__S(8864, __c277, 0)),
-          config: S.optional(__S(1728, __c54, 0)),
-          credentials: S.optional(__S(10368, __c324, 0)),
-          api_key: S.optional(__S(10369, __c324, 1)),
-          custom_provider: S.optional(__S(10304, __c322, 0)),
+          scopes: S.optional(S.NullOr(__S(11360, __c355, 0))),
+          auth_methods: S.optional(__S(8896, __c278, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
+          credentials: S.optional(__S(10432, __c326, 0)),
+          api_key: S.optional(__S(10433, __c326, 1)),
+          custom_provider: S.optional(__S(10368, __c324, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/data-integrations", code: 200 })),
       ).annotate({
         identifier: "CreateDataIntegrationsManagementControllerDataIntegrationRequest",
       });
   }
 }
-function __c323(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24744,7 +24849,7 @@ function __c323(j: number): any {
           request_scope_separator: S.String,
           scopes_required: S.Boolean,
           client_secret_required: S.Boolean,
-          additional_authorization_parameters: __S(1728, __c54, 0),
+          additional_authorization_parameters: __S(1760, __c55, 0),
           token_body_content_type: S.String,
           authenticate_via: S.String,
         }),
@@ -24760,20 +24865,20 @@ function __c323(j: number): any {
           description: S.NullOr(S.String),
           enabled: S.Boolean,
           state: S.String,
-          scopes: S.NullOr(__S(11296, __c353, 0)),
+          scopes: S.NullOr(__S(11360, __c355, 0)),
           redirect_uri: S.String,
-          auth_methods: __S(8864, __c277, 0),
-          credentials: S.NullOr(__S(10336, __c323, 0)),
-          installation: S.NullOr(__S(10337, __c323, 1)),
-          config: __S(1728, __c54, 0),
-          custom_provider: S.NullOr(__S(10338, __c323, 2)),
+          auth_methods: __S(8896, __c278, 0),
+          credentials: S.NullOr(__S(10400, __c325, 0)),
+          installation: S.NullOr(__S(10401, __c325, 1)),
+          config: __S(1760, __c55, 0),
+          custom_provider: S.NullOr(__S(10402, __c325, 2)),
           created_at: S.String,
           updated_at: S.String,
         }),
       ).annotate({ identifier: "DataIntegration" });
   }
 }
-function __c324(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24793,7 +24898,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "ApiKeyInstallationDto" });
   }
 }
-function __c325(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24802,14 +24907,14 @@ function __c325(j: number): any {
           slug: S.String.pipe(T.Label()),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11296, __c353, 0)),
+          scopes: S.optional(__S(11360, __c355, 0)),
           state: S.optional(S.String),
           user_id: S.String,
-          metadata: S.optional(__S(4288, __c134, 0)),
+          metadata: S.optional(__S(4320, __c135, 0)),
           connection_intent: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -24824,7 +24929,7 @@ function __c325(j: number): any {
       });
   }
 }
-function __c326(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24834,13 +24939,13 @@ function __c326(j: number): any {
           organization_id: S.optional(S.String.pipe(T.Query())),
           account_display_name: S.optional(S.NullOr(S.String)),
           account_identifier: S.optional(S.NullOr(S.String)),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           expires_at: S.optional(S.String),
-          scopes: S.optional(__S(11296, __c353, 0)),
+          scopes: S.optional(__S(11360, __c355, 0)),
           state: S.optional(S.String),
-          metadata: S.optional(__S(4288, __c134, 0)),
+          metadata: S.optional(__S(4320, __c135, 0)),
           connection_intent: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -24854,7 +24959,7 @@ function __c326(j: number): any {
       });
   }
 }
-function __c327(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24867,7 +24972,7 @@ function __c327(j: number): any {
       ).annotate({ identifier: "CreateFlagTargetsControllerTargetRequest" });
   }
 }
-function __c328(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24881,7 +24986,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "CreateGroupsControllerRequest" });
   }
 }
-function __c329(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24893,7 +24998,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "AcceptUserlandUserInvitesControllerRequest" });
   }
 }
-function __c330(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24917,7 +25022,7 @@ function __c330(j: number): any {
       ).annotate({ identifier: "AcceptUserlandUserInvitesControllerResponse" });
   }
 }
-function __c331(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24935,7 +25040,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "CreateIssuerTrustsControllerRequest" });
   }
 }
-function __c332(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24952,7 +25057,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "IssuerTrust" });
   }
 }
-function __c333(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24969,7 +25074,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "CreateItContactsControllerRequest" });
   }
 }
-function __c334(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24983,35 +25088,35 @@ function __c334(j: number): any {
       ).annotate({ identifier: "ItContact" });
   }
 }
-function __c335(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key_context: __S(1728, __c54, 0),
+          key_context: __S(1760, __c55, 0),
           name: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
         }).pipe(T.Http({ method: "POST", uri: "/vault/v1/kv", code: 200 })),
       ).annotate({ identifier: "CreateJumpWireWebDataVaultControllerRequest" });
   }
 }
-function __c336(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          context: __S(1728, __c54, 0),
+          context: __S(1760, __c55, 0),
           environment_id: S.String,
           id: S.String,
           key_id: S.String,
           updated_at: S.String,
-          updated_by: __S(12672, __c396, 0),
+          updated_by: __S(12736, __c398, 0),
           version_id: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ObjectMetadata" });
   }
 }
-function __c337(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25021,14 +25126,14 @@ function __c337(j: number): any {
       ).annotate({ identifier: "CreateLogoutUrisControllerRequest" });
   }
 }
-function __c338(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          permissions: S.optional(__S(11296, __c353, 0)),
+          permissions: S.optional(__S(11360, __c355, 0)),
           expires_at: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/organizations/{organizationId}/api_keys", code: 200 }),
@@ -25039,12 +25144,12 @@ function __c338(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          owner: __S(10848, __c339, 0),
+          owner: __S(10912, __c341, 0),
           name: S.String,
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
           created_at: S.String,
           updated_at: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
@@ -25052,7 +25157,7 @@ function __c338(j: number): any {
       ).annotate({ identifier: "OrganizationApiKeyWithValue" });
   }
 }
-function __c339(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25063,7 +25168,7 @@ function __c339(j: number): any {
       ).annotate({ identifier: "ApiKeyOwnerCase0" });
   }
 }
-function __c340(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25074,7 +25179,7 @@ function __c340(j: number): any {
       ).annotate({ identifier: "CreateOrganizationDomainsControllerRequest" });
   }
 }
-function __c341(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25093,33 +25198,33 @@ function __c341(j: number): any {
       ).annotate({ identifier: "CreateOrganizationDomainsControllerResponse" });
   }
 }
-function __c342(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           allow_profiles_outside_organization: S.optional(S.Boolean),
-          domains: S.optional(__S(11296, __c353, 0)),
-          domain_data: S.optional(__S(11009, __c344, 1)),
-          metadata: S.optional(S.NullOr(__S(1728, __c54, 0))),
+          domains: S.optional(__S(11360, __c355, 0)),
+          domain_data: S.optional(__S(11073, __c346, 1)),
+          metadata: S.optional(S.NullOr(__S(1760, __c55, 0))),
           external_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "POST", uri: "/organizations", code: 200 })),
       ).annotate({ identifier: "CreateOrganizationsControllerRequest" });
   }
 }
-function __c343(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10912, __c341, 0));
+      return S.Array(__S(10976, __c343, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           object: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          domains: S.optional(__S(10976, __c343, 0)),
-          metadata: S.optional(__S(1728, __c54, 0)),
+          domains: S.optional(__S(11040, __c345, 0)),
+          metadata: S.optional(__S(1760, __c55, 0)),
           external_id: S.optional(S.NullOr(S.String)),
           stripe_customer_id: S.optional(S.String),
           created_at: S.optional(S.String),
@@ -25129,7 +25234,7 @@ function __c343(j: number): any {
       ).annotate({ identifier: "Organization" });
   }
 }
-function __c344(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25139,10 +25244,10 @@ function __c344(j: number): any {
         }),
       ).annotate({ identifier: "OrganizationDomainDataDto" });
     case 1:
-      return S.Array(__S(11008, __c344, 0));
+      return S.Array(__S(11072, __c346, 0));
   }
 }
-function __c345(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25152,7 +25257,7 @@ function __c345(j: number): any {
           organization: S.optional(S.String),
           external_user_id: S.optional(S.String),
           intent: S.optional(S.String),
-          it_contact_emails: S.optional(__S(11296, __c353, 0)),
+          it_contact_emails: S.optional(__S(11360, __c355, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/portal/generate_link", code: 200 })),
       ).annotate({ identifier: "CreatePortalSessionsControllerRequest" });
     case 1:
@@ -25163,19 +25268,19 @@ function __c345(j: number): any {
       ).annotate({ identifier: "PortalLinkResponse" });
   }
 }
-function __c346(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           kind: S.String,
-          permissions: S.optional(__S(11137, __c348, 1)),
+          permissions: S.optional(__S(11201, __c350, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/protected_resources", code: 200 })),
       ).annotate({ identifier: "CreateProtectedResourcesControllerRequest" });
   }
 }
-function __c347(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25191,7 +25296,7 @@ function __c347(j: number): any {
       ).annotate({ identifier: "ProtectedResource" });
   }
 }
-function __c348(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25201,10 +25306,10 @@ function __c348(j: number): any {
         }),
       ).annotate({ identifier: "CreateProtectedResourcesControllerRequestPermissionsItem" });
     case 1:
-      return S.Array(__S(11136, __c348, 0));
+      return S.Array(__S(11200, __c350, 0));
   }
 }
-function __c349(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25214,7 +25319,7 @@ function __c349(j: number): any {
       ).annotate({ identifier: "CreateRedirectUrisControllerRequest" });
   }
 }
-function __c350(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25229,7 +25334,7 @@ function __c350(j: number): any {
       ).annotate({ identifier: "RedirectUri" });
   }
 }
-function __c351(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25248,7 +25353,7 @@ function __c351(j: number): any {
       });
   }
 }
-function __c352(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25260,7 +25365,7 @@ function __c352(j: number): any {
           description: S.NullOr(S.String),
           type: S.String,
           resource_type_slug: S.String,
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
           created_at: S.String,
           updated_at: S.String,
         }),
@@ -25269,13 +25374,13 @@ function __c352(j: number): any {
       });
   }
 }
-function __c353(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c354(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25292,7 +25397,7 @@ function __c354(j: number): any {
       ).annotate({ identifier: "CreateSamlIdpSigningCertificatesControllerRequest" });
   }
 }
-function __c355(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25307,7 +25412,7 @@ function __c355(j: number): any {
       ).annotate({ identifier: "SamlIdpSigningCertificate" });
   }
 }
-function __c356(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25323,7 +25428,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "CreateSamlSpEncryptionCertificatesControllerRequest" });
   }
 }
-function __c357(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25339,7 +25444,7 @@ function __c357(j: number): any {
       ).annotate({ identifier: "CreateSamlSpSigningCertificatesControllerRequest" });
   }
 }
-function __c358(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25350,7 +25455,7 @@ function __c358(j: number): any {
       ).annotate({ identifier: "CreateTeamsControllerTeamRequest" });
   }
 }
-function __c359(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25366,7 +25471,7 @@ function __c359(j: number): any {
       ).annotate({ identifier: "Team" });
   }
 }
-function __c360(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25374,7 +25479,7 @@ function __c360(j: number): any {
           userId: S.String.pipe(T.Label()),
           name: S.String,
           organization_id: S.String,
-          permissions: S.optional(__S(11296, __c353, 0)),
+          permissions: S.optional(__S(11360, __c355, 0)),
           expires_at: S.optional(S.String),
         }).pipe(
           T.Http({ method: "POST", uri: "/user_management/users/{userId}/api_keys", code: 200 }),
@@ -25385,12 +25490,12 @@ function __c360(j: number): any {
         S.Struct({
           object: S.String,
           id: S.String,
-          owner: __S(11552, __c361, 0),
+          owner: __S(11616, __c363, 0),
           name: S.String,
           obfuscated_value: S.String,
           last_used_at: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
           created_at: S.String,
           updated_at: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
@@ -25398,7 +25503,7 @@ function __c360(j: number): any {
       ).annotate({ identifier: "UserApiKeyWithValue" });
   }
 }
-function __c361(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25410,7 +25515,7 @@ function __c361(j: number): any {
       ).annotate({ identifier: "ApiKeyOwnerCase1" });
   }
 }
-function __c362(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25425,7 +25530,7 @@ function __c362(j: number): any {
       ).annotate({ identifier: "CreateUserlandUserInvitesControllerRequest" });
   }
 }
-function __c363(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25449,7 +25554,7 @@ function __c363(j: number): any {
       ).annotate({ identifier: "UserlandUserInvite" });
   }
 }
-function __c364(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25457,14 +25562,14 @@ function __c364(j: number): any {
           user_id: S.String,
           organization_id: S.String,
           role_slug: S.optional(S.String),
-          role_slugs: S.optional(__S(11296, __c353, 0)),
+          role_slugs: S.optional(__S(11360, __c355, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/user_management/organization_memberships", code: 200 }),
         ),
       ).annotate({ identifier: "CreateUserlandUserOrganizationMembershipsControllerRequest" });
   }
 }
-function __c365(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25476,23 +25581,23 @@ function __c365(j: number): any {
           status: S.String,
           directory_managed: S.Boolean,
           organization_name: S.optional(S.String),
-          custom_attributes: S.optional(__S(4288, __c134, 0)),
+          custom_attributes: S.optional(__S(4320, __c135, 0)),
           created_at: S.String,
           updated_at: S.String,
-          role: __S(2304, __c72, 0),
-          roles: __S(11712, __c366, 0),
-          user: __S(11744, __c367, 0),
+          role: __S(2336, __c73, 0),
+          roles: __S(11776, __c368, 0),
+          user: __S(11808, __c369, 0),
         }),
       ).annotate({ identifier: "CreateUserlandUserOrganizationMembershipsControllerResponse" });
   }
 }
-function __c366(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(2336, __c73, 0));
   }
 }
-function __c367(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25506,7 +25611,7 @@ function __c367(j: number): any {
           email: S.optional(S.String),
           email_verified: S.optional(S.Boolean),
           external_id: S.optional(S.NullOr(S.String)),
-          metadata: S.optional(__S(1728, __c54, 0)),
+          metadata: S.optional(__S(1760, __c55, 0)),
           last_sign_in_at: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.String),
@@ -25515,14 +25620,14 @@ function __c367(j: number): any {
       ).annotate({ identifier: "UserlandUser" });
   }
 }
-function __c368(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           email: S.String,
-          additional_fields: S.optional(__S(1728, __c54, 0)),
+          additional_fields: S.optional(__S(1760, __c55, 0)),
           send_confirmation_email: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "POST", uri: "/user_management/waitlists/{id}/entries", code: 200 }),
@@ -25530,18 +25635,18 @@ function __c368(j: number): any {
       ).annotate({ identifier: "CreateWaitlistsControllerEntryRequest" });
   }
 }
-function __c369(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           endpoint_url: S.optional(S.String),
-          events: S.optional(__S(8864, __c277, 0)),
+          events: S.optional(__S(8896, __c278, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/webhook_endpoints", code: 200 })),
       ).annotate({ identifier: "CreateWebhookEndpointsControllerRequest" });
   }
 }
-function __c370(j: number): any {
+function __c372(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25551,14 +25656,14 @@ function __c370(j: number): any {
           endpoint_url: S.optional(S.String),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           status: S.optional(S.String),
-          events: S.optional(__S(11296, __c353, 0)),
+          events: S.optional(__S(11360, __c355, 0)),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "WebhookEndpointJson" });
   }
 }
-function __c371(j: number): any {
+function __c373(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25571,12 +25676,12 @@ function __c371(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          connected_account: __S(10240, __c320, 0),
+          connected_account: __S(10304, __c322, 0),
         }),
       ).annotate({ identifier: "DataIntegrationFinishConnectionResponse" });
   }
 }
-function __c372(j: number): any {
+function __c374(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25588,7 +25693,7 @@ function __c372(j: number): any {
       ).annotate({ identifier: "AddAuthorizationRolePermissionsControllerPermissionRequest" });
   }
 }
-function __c373(j: number): any {
+function __c375(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25601,7 +25706,7 @@ function __c373(j: number): any {
           return_to: S.optional(S.String),
           code_challenge: S.optional(S.String),
           code_challenge_method: S.optional(S.String),
-          config: S.optional(__S(1728, __c54, 0)),
+          config: S.optional(__S(1760, __c55, 0)),
           connection_intent: S.optional(S.String),
           connected_account_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/data-integrations/{slug}/authorize", code: 200 })),
@@ -25616,7 +25721,7 @@ function __c373(j: number): any {
       ).annotate({ identifier: "DataIntegrationAuthorizeUrlResponse" });
   }
 }
-function __c374(j: number): any {
+function __c376(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25637,7 +25742,7 @@ function __c374(j: number): any {
       });
   }
 }
-function __c375(j: number): any {
+function __c377(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25653,7 +25758,7 @@ function __c375(j: number): any {
       ).annotate({ identifier: "DeactivateUserlandUserOrganizationMembershipsControllerRequest" });
   }
 }
-function __c376(j: number): any {
+function __c378(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25670,7 +25775,7 @@ function __c376(j: number): any {
       ).annotate({ identifier: "DecryptResponse" });
   }
 }
-function __c377(j: number): any {
+function __c379(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25682,7 +25787,7 @@ function __c377(j: number): any {
       ).annotate({ identifier: "DeleteAgentBlueprintsControllerRequest" });
   }
 }
-function __c378(j: number): any {
+function __c380(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25694,7 +25799,7 @@ function __c378(j: number): any {
       ).annotate({ identifier: "DeleteAgentInstancesControllerRequest" });
   }
 }
-function __c379(j: number): any {
+function __c381(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25704,7 +25809,7 @@ function __c379(j: number): any {
       ).annotate({ identifier: "DeleteApiKeysControllerRequest" });
   }
 }
-function __c380(j: number): any {
+function __c382(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25714,7 +25819,7 @@ function __c380(j: number): any {
       ).annotate({ identifier: "DeleteApplicationCredentialsControllerRequest" });
   }
 }
-function __c381(j: number): any {
+function __c383(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25724,7 +25829,7 @@ function __c381(j: number): any {
       ).annotate({ identifier: "DeleteApplicationsControllerRequest" });
   }
 }
-function __c382(j: number): any {
+function __c384(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25734,7 +25839,7 @@ function __c382(j: number): any {
       ).annotate({ identifier: "DeleteAuthenticationFactorsControllerRequest" });
   }
 }
-function __c383(j: number): any {
+function __c385(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25752,7 +25857,7 @@ function __c383(j: number): any {
       ).annotate({ identifier: "AddGroupMembershipsControllerMemberRequest" });
   }
 }
-function __c384(j: number): any {
+function __c386(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25768,7 +25873,7 @@ function __c384(j: number): any {
       ).annotate({ identifier: "Group" });
   }
 }
-function __c385(j: number): any {
+function __c387(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25784,7 +25889,7 @@ function __c385(j: number): any {
       ).annotate({ identifier: "DeleteAuthkitOauthResourcesControllerRequest" });
   }
 }
-function __c386(j: number): any {
+function __c388(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25801,7 +25906,7 @@ function __c386(j: number): any {
       ).annotate({ identifier: "DeleteAuthorizationOrganizationRolesControllerRequest" });
   }
 }
-function __c387(j: number): any {
+function __c389(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25811,7 +25916,7 @@ function __c387(j: number): any {
       ).annotate({ identifier: "DeleteAuthorizationPermissionsControllerRequest" });
   }
 }
-function __c388(j: number): any {
+function __c390(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25832,7 +25937,7 @@ function __c388(j: number): any {
       });
   }
 }
-function __c389(j: number): any {
+function __c391(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25845,7 +25950,7 @@ function __c389(j: number): any {
       ).annotate({ identifier: "DeleteAuthorizationResourcesControllerRequest" });
   }
 }
-function __c390(j: number): any {
+function __c392(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25862,7 +25967,7 @@ function __c390(j: number): any {
       ).annotate({ identifier: "DeleteAuthorizedApplicationsControllerRequest" });
   }
 }
-function __c391(j: number): any {
+function __c393(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25872,7 +25977,7 @@ function __c391(j: number): any {
       ).annotate({ identifier: "DeleteConnectionsControllerRequest" });
   }
 }
-function __c392(j: number): any {
+function __c394(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25882,7 +25987,7 @@ function __c392(j: number): any {
       ).annotate({ identifier: "DeleteCorsOriginsControllerRequest" });
   }
 }
-function __c393(j: number): any {
+function __c395(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25894,7 +25999,7 @@ function __c393(j: number): any {
       });
   }
 }
-function __c394(j: number): any {
+function __c396(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25908,7 +26013,7 @@ function __c394(j: number): any {
       });
   }
 }
-function __c395(j: number): any {
+function __c397(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25922,7 +26027,7 @@ function __c395(j: number): any {
         S.Struct({
           type: S.String,
           claim_attempt_token: S.String.pipe(T.SensitiveValue({})),
-          user: __S(12640, __c395, 0),
+          user: __S(12704, __c397, 0),
           organization_id: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/agents/claims/attempts", code: 200 })),
       ).annotate({ identifier: "AgentAdminControllerLinkClaimAttemptToExternalUserRequest" });
@@ -25938,27 +26043,27 @@ function __c395(j: number): any {
           id: S.String,
           name: S.String,
           permissions_enforcement: S.String,
-          permissions: __S(11296, __c353, 0),
+          permissions: __S(11360, __c355, 0),
         }),
       ).annotate({ identifier: "ClaimViewResponseAgentProfilesItem" });
     case 4:
-      return S.Array(__S(12643, __c395, 3));
+      return S.Array(__S(12707, __c397, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           status: S.String,
           user_code: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          organizations: __S(12704, __c397, 0),
-          agent_client: S.optional(__S(12672, __c396, 0)),
-          resource: S.optional(S.NullOr(__S(12642, __c395, 2))),
-          organization: S.optional(S.NullOr(__S(12672, __c396, 0))),
-          agent_profiles: S.optional(__S(12644, __c395, 4)),
+          organizations: __S(12768, __c399, 0),
+          agent_client: S.optional(__S(12736, __c398, 0)),
+          resource: S.optional(S.NullOr(__S(12706, __c397, 2))),
+          organization: S.optional(S.NullOr(__S(12736, __c398, 0))),
+          agent_profiles: S.optional(__S(12708, __c397, 4)),
         }),
       ).annotate({ identifier: "ClaimViewResponse" });
   }
 }
-function __c396(j: number): any {
+function __c398(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25969,13 +26074,13 @@ function __c396(j: number): any {
       ).annotate({ identifier: "ClaimViewResponseOrganizationsItem" });
   }
 }
-function __c397(j: number): any {
+function __c399(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(12672, __c396, 0));
+      return S.Array(__S(12736, __c398, 0));
   }
 }
-function __c398(j: number): any {
+function __c400(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25997,7 +26102,7 @@ function __c398(j: number): any {
       });
   }
 }
-function __c399(j: number): any {
+function __c401(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26019,7 +26124,7 @@ function __c399(j: number): any {
       });
   }
 }
-function __c400(j: number): any {
+function __c402(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26029,7 +26134,7 @@ function __c400(j: number): any {
       ).annotate({ identifier: "DeleteDirectoriesControllerDirectoryRequest" });
   }
 }
-function __c401(j: number): any {
+function __c403(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26046,7 +26151,7 @@ function __c401(j: number): any {
       ).annotate({ identifier: "DeleteFlagTargetsControllerTargetRequest" });
   }
 }
-function __c402(j: number): any {
+function __c404(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26063,7 +26168,7 @@ function __c402(j: number): any {
       ).annotate({ identifier: "DeleteGroupsControllerRequest" });
   }
 }
-function __c403(j: number): any {
+function __c405(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26080,7 +26185,7 @@ function __c403(j: number): any {
       ).annotate({ identifier: "DeleteIssuerTrustsControllerRequest" });
   }
 }
-function __c404(j: number): any {
+function __c406(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26097,7 +26202,7 @@ function __c404(j: number): any {
       ).annotate({ identifier: "DeleteItContactsControllerRequest" });
   }
 }
-function __c405(j: number): any {
+function __c407(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26115,7 +26220,7 @@ function __c405(j: number): any {
       ).annotate({ identifier: "DeleteObjectResponse" });
   }
 }
-function __c406(j: number): any {
+function __c408(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26132,7 +26237,7 @@ function __c406(j: number): any {
       ).annotate({ identifier: "DeleteVaultKeyResponse" });
   }
 }
-function __c407(j: number): any {
+function __c409(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

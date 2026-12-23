@@ -129,9 +129,9 @@ export interface ListWatermarksRequest {
   includeLogo?: boolean | undefined;
 }
 /** Logo metadata (null if no logo) */
-export type ListWatermarksResponseBodyItemMetadataLogo = CreateWatermarkResponseMetadataLogo;
-export type ListWatermarksResponseBodyItemMetadata = CreateWatermarkResponseMetadata;
-export interface ListWatermarksResponseBodyItem {
+export type ListWatermarksResponseResultItemMetadataLogo = CreateWatermarkResponseMetadataLogo;
+export type ListWatermarksResponseResultItemMetadata = CreateWatermarkResponseMetadata;
+export interface ListWatermarksResponseResultItem {
   /** ISO 8601 timestamp */
   createdAt: string;
   /** ETag for optimistic concurrency control */
@@ -148,8 +148,8 @@ export interface ListWatermarksResponseBodyItem {
   /** ISO 8601 timestamp */
   updatedAt: string;
 }
-export type ListWatermarksResponseBodyList = Array<ListWatermarksResponseBodyItem>;
-export type ListWatermarksResponse = ListWatermarksResponseBodyList;
+export type ListWatermarksResponseResult = Array<ListWatermarksResponseResultItem>;
+export type ListWatermarksResponse = ListWatermarksResponseResult;
 /** Watermark fields, sent as a JSON-encoded part */
 export type ReplaceWatermarkRequestMetadata = CreateWatermarkRequestMetadata;
 export interface ReplaceWatermarkRequest {

@@ -42,11 +42,6 @@ const spec: SdkSpec = {
   memberTraitPipes: {
     "smithy.api#sensitive": "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    m.traits["smithy.api#sensitive"] !== undefined
-      ? `string | import("effect/Redacted").Redacted<string>`
-      : undefined,
-
   // oneOf/anyOf shapes (analytics rules, curation items, …): the TS type is
   // the case union. Typesense returns just the active case's keys and the
   // wire names equal the TS names (identity memberName), so key-set

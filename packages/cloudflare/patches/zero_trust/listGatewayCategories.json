@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayCategoriesList with distilled cloudflare/zero-trust listGatewayCategories",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayCategories/input/target",
-      "value": "com.cloudflare.zero_trust#ListGatewayCategoriesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListGatewayCategories/output/target",
-      "value": "com.cloudflare.zero_trust#ListGatewayCategoriesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListGatewayCategories/traits/smithy.api#paginated",
       "value": {

@@ -2,16 +2,6 @@
   "description": "Align tenants#AccountsList with distilled cloudflare/tenants listAccounts",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.tenants#ListAccounts/input/target",
-      "value": "com.cloudflare.tenants#ListAccountsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.tenants#ListAccounts/output/target",
-      "value": "com.cloudflare.tenants#ListAccountsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.tenants#ListAccounts/traits/smithy.api#paginated",
       "value": {

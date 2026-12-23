@@ -2,16 +2,6 @@
   "description": "Align workers#ScriptsSchedulesGet with distilled cloudflare/workers getScriptSchedule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptSchedule/input/target",
-      "value": "com.cloudflare.workers#GetScriptScheduleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetScriptSchedule/output/target",
-      "value": "com.cloudflare.workers#GetScriptScheduleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#GetScriptSchedule/errors",
       "value": [

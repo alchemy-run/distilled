@@ -221,9 +221,9 @@ export interface GetInvestigationGroupPolicyResponse {
   investigationGroupArn?: string | undefined;
   policy?: string | undefined;
 }
-export type SensitiveStringWithLengthLimits = string | redacted.Redacted<string>;
+export type SensitiveStringWithLengthLimits = redacted.Redacted<string>;
 export interface ListInvestigationGroupsInput {
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
   maxResults?: number | undefined;
 }
 export interface ListInvestigationGroupsModel {
@@ -232,7 +232,7 @@ export interface ListInvestigationGroupsModel {
 }
 export type InvestigationGroups = ListInvestigationGroupsModel[];
 export interface ListInvestigationGroupsOutput {
-  nextToken?: string | redacted.Redacted<string> | undefined;
+  nextToken?: redacted.Redacted<string> | undefined;
   investigationGroups?: ListInvestigationGroupsModel[] | undefined;
 }
 export interface ListTagsForResourceRequest {

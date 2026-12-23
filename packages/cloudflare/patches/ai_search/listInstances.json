@@ -2,29 +2,8 @@
   "description": "Align ai_search#InstancesList with distilled cloudflare/aisearch listInstances",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstances/input/target",
-      "value": "com.cloudflare.ai_search#ListInstancesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstances/output/target",
-      "value": "com.cloudflare.ai_search#ListInstancesResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstances/traits/smithy.api#paginated",
-      "value": {
-        "mode": "page",
-        "inputToken": "page",
-        "outputToken": "resultInfo.page",
-        "items": "result",
-        "pageSize": "perPage"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#ListInstances/errors",
+      "path": "/shapes/com.cloudflare.ai_search#AiSearchListInstances/errors",
       "value": [
         {
           "target": "com.cloudflare.ai_search#InvalidRoute"

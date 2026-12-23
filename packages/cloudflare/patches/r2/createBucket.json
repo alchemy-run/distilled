@@ -29,16 +29,6 @@
       }
     },
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#CreateBucket/input/target",
-      "value": "com.cloudflare.r2#CreateBucketRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#CreateBucket/output/target",
-      "value": "com.cloudflare.r2#CreateBucketResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#CreateBucket/errors",
       "value": [

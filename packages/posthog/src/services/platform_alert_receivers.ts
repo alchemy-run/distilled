@@ -98,7 +98,7 @@ export interface CreatePlatformAlertReceiverRequest {
   /** ID of an incident.io HTTP alert source, the last part of its URL. Required when type=incident_io. */
   incident_io_alert_source_config_id?: string | undefined;
   /** Secret of the incident.io HTTP alert source, sent as a bearer token. Required when type=incident_io. Send it again on every update that changes the destination, because reads return it redacted. */
-  incident_io_secret?: string | Redacted.Redacted<string> | undefined;
+  incident_io_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface AlertReceiver {
   /** ID of the receiver. Routes name it in receiver_id. */
@@ -128,7 +128,7 @@ export interface AlertReceiver {
   /** ID of the incident.io HTTP alert source the events go to. */
   incident_io_alert_source_config_id?: string | undefined;
   /** incident.io alert source secret reduced to its last four characters. */
-  incident_io_secret?: string | Redacted.Redacted<string> | undefined;
+  incident_io_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface ListPlatformAlertReceiversRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -169,7 +169,7 @@ export interface UpdatePlatformAlertReceiversPartialRequest {
   /** ID of an incident.io HTTP alert source, the last part of its URL. Required when type=incident_io. */
   incident_io_alert_source_config_id?: string | undefined;
   /** Secret of the incident.io HTTP alert source, sent as a bearer token. Required when type=incident_io. Send it again on every update that changes the destination, because reads return it redacted. */
-  incident_io_secret?: string | Redacted.Redacted<string> | undefined;
+  incident_io_secret?: Redacted.Redacted<string> | undefined;
 }
 export type CreatePlatformAlertReceiverError = BadRequest | PosthogOpError;
 /** Add a receiver that routes can send alerts to. */

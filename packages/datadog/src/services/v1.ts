@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { DatadogServiceErrors } from "../errors.ts";
-import { DatadogProtocol, type DatadogOpError, type DatadogOpContext } from "../protocol.ts";
+import {
+  DatadogProtocol,
+  DatadogPublicProtocol,
+  type DatadogPublicOpContext,
+  type DatadogOpError,
+  type DatadogOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -223,7 +229,7 @@ export interface CreateAzureIntegrationRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -1267,8 +1273,8 @@ export interface FormulaAndFunctionUserJourneyQueryDefinition {
   name: string;
   search: UserJourneySearch;
 }
-/** Standard aggregation types for events-based queries. */
-export type EventsAggregationValue =
+/** The type of aggregation that can be performed on events-based queries. */
+export type EventsAggregation =
   | "avg"
   | "cardinality"
   | "count"
@@ -1279,9 +1285,8 @@ export type EventsAggregationValue =
   | "median"
   | "min"
   | "most_frequent"
-  | "sum";
-/** The type of aggregation that can be performed on events-based queries. */
-export type EventsAggregation = EventsAggregationValue | string;
+  | "sum"
+  | (string & {});
 /** Metric for retention compute. */
 export type RetentionComputeMetric = "__dd.retention" | "__dd.retention_rate";
 /** Compute configuration for retention queries. */
@@ -5550,11 +5555,11 @@ export interface MonitorThresholdWindowOptions {
 export interface MonitorThresholds {
   /** The monitor `CRITICAL` threshold. */
   critical?: number | undefined;
-  /** Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview. */
+  /** Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. */
   critical_query?: string | undefined;
   /** The monitor `CRITICAL` recovery threshold. */
   critical_recovery?: number | null | undefined;
-  /** Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview. */
+  /** Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. */
   critical_recovery_query?: string | undefined;
   /** The monitor `OK` threshold. */
   ok?: number | null | undefined;
@@ -5778,7 +5783,7 @@ export interface MonitorFormulaAndFunctionDataQualityQueryDefinition {
 }
 /** Monitor configuration options for data jobs queries. */
 export interface MonitorFormulaAndFunctionDataJobsMonitorOptions {
-  /** Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect. It requires a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. */
+  /** Deprecated compatibility option retained for existing configurations. Has no effect without organization-level enablement; contact Datadog Support before new use. Preserve existing values until a coordinated migration is available. Alert separately for each failed run instead of on the count of trailing failures. Only supported for `failed_runs` monitors with the `aastra` query dialect. It requires a `> 0` threshold with no warning threshold, an evaluation window of at most two days, and renotification disabled. */
   alert_on_every_failure?: boolean | undefined;
 }
 /** A formula and functions data jobs query. */
@@ -6684,7 +6689,7 @@ export interface SharedDashboard {
   /** Title of the shared dashboard. */
   title?: string | undefined;
   /** A unique token assigned to the shared dashboard. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   viewing_preferences?: ViewingPreferences | undefined;
 }
 /** Configuration options for what is shown in an alert event message. */
@@ -7166,7 +7171,7 @@ export type SyntheticsBasicAuthWebType = "web";
 /** Object to handle basic authentication when performing the test. */
 export interface SyntheticsBasicAuthWeb {
   /** Password to use for the basic authentication. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   type?: SyntheticsBasicAuthWebType | (string & {}) | undefined;
   /** Username to use for the basic authentication. */
   username?: string | undefined;
@@ -7180,11 +7185,11 @@ export interface SyntheticsBasicAuthSigv4 {
   /** Region for the `SIGV4` authentication. */
   region?: string | undefined;
   /** Secret key for the `SIGV4` authentication. */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
   /** Service name for the `SIGV4` authentication. */
   serviceName?: string | undefined;
   /** Session token for the `SIGV4` authentication. */
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   type: SyntheticsBasicAuthSigv4Type;
 }
 /** The type of authentication to use when performing the test. */
@@ -7194,7 +7199,7 @@ export interface SyntheticsBasicAuthNTLM {
   /** Domain for the authentication to use when performing the test. */
   domain?: string | undefined;
   /** Password for the authentication to use when performing the test. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   type: SyntheticsBasicAuthNTLMType;
   /** Username for the authentication to use when performing the test. */
   username?: string | undefined;
@@ -7206,7 +7211,7 @@ export type SyntheticsBasicAuthDigestType = "digest";
 /** Object to handle digest authentication when performing the test. */
 export interface SyntheticsBasicAuthDigest {
   /** Password to use for the digest authentication. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   type: SyntheticsBasicAuthDigestType;
   /** Username to use for the digest authentication. */
   username: string;
@@ -7224,7 +7229,7 @@ export interface SyntheticsBasicAuthOauthClient {
   /** Client ID to use when performing the authentication. */
   clientId: string;
   /** Client secret to use when performing the authentication. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Resource to use when performing the authentication. */
   resource?: string | undefined;
   /** Scope to use when performing the authentication. */
@@ -7243,9 +7248,9 @@ export interface SyntheticsBasicAuthOauthROP {
   /** Client ID to use when performing the authentication. */
   clientId?: string | undefined;
   /** Client secret to use when performing the authentication. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Password to use when performing the authentication. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Resource to use when performing the authentication. */
   resource?: string | undefined;
   /** Scope to use when performing the authentication. */
@@ -7277,7 +7282,7 @@ export interface SyntheticsBasicAuthJWT {
   /** JWT claims as a JSON string. */
   payload: string;
   /** Signing key for the JWT authentication. Use the shared secret for `HS256` or the private key (PEM format) for `RS256` and `ES256`. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Prefix added before the token in the `Authorization` header. Defaults to `Bearer`. */
   tokenPrefix?: string | undefined;
   type: SyntheticsBasicAuthJWTType;
@@ -7839,6 +7844,7 @@ export type SyntheticsStepType =
   | "assertPageContains"
   | "assertPageLacks"
   | "assertRequests"
+  | "assertVideoPlaying"
   | "click"
   | "drag"
   | "drop"
@@ -8261,7 +8267,7 @@ export interface DeleteAzureIntegrationRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -8533,12 +8539,12 @@ export interface EditGlobalVariableRequest {
   tags: EditGlobalVariableRequestTagsList;
   value?: SyntheticsGlobalVariableValue | undefined;
 }
-/** An array of Synthetic test IDs you want uptimes for. */
+/** At least one Synthetic test public ID. */
 export type FetchUptimesRequestPublicIdsList = Array<string>;
 export interface FetchUptimesRequest {
   /** Timestamp in seconds (Unix epoch) for the start of uptime. */
   from_ts: number;
-  /** An array of Synthetic test IDs you want uptimes for. */
+  /** At least one Synthetic test public ID. */
   public_ids: FetchUptimesRequestPublicIdsList;
   /** Timestamp in seconds (Unix epoch) for the end of uptime. */
   to_ts: number;
@@ -9698,7 +9704,7 @@ export interface SharedDashboardInvitesDataObjectAttributes {
   /** When the invited user's session expires. null if the invitation has no associated session. */
   session_expiry?: string | null | undefined;
   /** The unique token of the shared dashboard that was (or is to be) shared. */
-  share_token?: string | Redacted.Redacted<string> | undefined;
+  share_token?: Redacted.Redacted<string> | undefined;
 }
 /** Object containing the information for an invitation to a shared dashboard. */
 export interface SharedDashboardInvitesDataObject {
@@ -10198,7 +10204,7 @@ export interface AzureAccount {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -10389,11 +10395,11 @@ export interface HostMeta {
 /** Host Metrics collected. */
 export interface HostMetrics {
   /** The percent of CPU used (everything but idle). */
-  cpu?: number | undefined;
+  cpu?: number | null | undefined;
   /** The percent of CPU spent waiting on the IO (not reported for all platforms). */
-  iowait?: number | undefined;
+  iowait?: number | null | undefined;
   /** The system load over the last 15 minutes. */
-  load?: number | undefined;
+  load?: number | null | undefined;
 }
 /** Source or cloud provider associated with your host. */
 export type HostSourcesList = Array<string>;
@@ -11430,7 +11436,7 @@ export interface UpdateAzureHostFiltersRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -11474,7 +11480,7 @@ export interface UpdateAzureIntegrationRequest {
   /** Your Azure web application ID. */
   client_id?: string | undefined;
   /** Your Azure web application secret key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Limit the Azure container apps that are pulled into Datadog using tags. Only container apps that match one of the defined tags are imported into Datadog. */
   container_app_filters?: string | undefined;
   /** When enabled, Datadog's Cloud Security Management product scans resource configurations monitored by this app registration. Note: This requires resource_collection_enabled to be set to true. */
@@ -12245,7 +12251,7 @@ export const createLogsPipeline: API.OperationMethod<
 }));
 
 export type CreateMonitorError = BadRequest | Forbidden | DatadogOpError;
-/** Create a monitor Create a monitor using the specified options. #### Monitor Types The type of monitor chosen from: - anomaly: `query alert` - APM: `query alert` or `trace-analytics alert` - composite: `composite` - custom: `service check` - forecast: `query alert` - host: `service check` - integration: `query alert` or `service check` - live process: `process alert` - logs: `log alert` - metric: `query alert` - network: `service check` - outlier: `query alert` - process: `service check` - rum: `rum alert` - SLO: `slo alert` - watchdog: `event-v2 alert` - event-v2: `event-v2 alert` - audit: `audit alert` - error-tracking: `error-tracking alert` - database-monitoring: `database-monitoring alert` - network-performance: `network-performance alert` - cloud cost: `cost alert` - network-path: `network-path alert` **Notes**: - Synthetic monitors are created through the Synthetics API. See the [Synthetics API](https://docs.datadoghq.com/api/latest/synthetics/) documentation for more information. - Log monitors require an unscoped App Key. #### Query Types ##### Metric Alert Query Example: `time_aggr(time_window):space_aggr:metric{tags} [by {key}] operator #` - `time_aggr`: avg, sum, max, min, change, or pct_change - `time_window`: `last_#m` (with `#` between 1 and 10080 depending on the monitor type) or `last_#h`(with `#` between 1 and 168 depending on the monitor type) or `last_1d`, or `last_1w` - `space_aggr`: avg, sum, min, or max - `tags`: one or more tags (comma-separated), or * - `key`: a 'key' in key:value tag syntax; defines a separate alert for each tag in the group (multi-alert) - `operator`: <, <=, >, >=, ==, or != - `#`: an integer or decimal number used to set the threshold To use a dynamic threshold on a metric monitor with a formula query, replace `#` with the `threshold` keyword (for example, `... > threshold`) and provide the threshold as a query via `critical_query` on `options.thresholds`. This feature is in preview. If you are using the `_change_` or `_pct_change_` time aggregator, instead use `change_aggr(time_aggr(time_window), timeshift):space_aggr:metric{tags} [by {key}] operator #` with: - `change_aggr` change, pct_change - `time_aggr` avg, sum, max, min [Learn more](https://docs.datadoghq.com/monitors/create/types/#define-the-conditions) - `time_window` last\_#m (between 1 and 2880 depending on the monitor type), last\_#h (between 1 and 48 depending on the monitor type), or last_#d (1 or 2) - `timeshift` #m_ago (5, 10, 15, or 30), #h_ago (1, 2, or 4), or 1d_ago Use this to create an outlier monitor using the following query: `avg(last_30m):outliers(avg:system.cpu.user{role:es-events-data} by {host}, 'dbscan', 7) > 0` ##### Service Check Query Example: `"check".over(tags).last(count).by(group).count_by_status()` - `check` name of the check, for example `datadog.agent.up` - `tags` one or more quoted tags (comma-separated), or "*". for example: `.over("env:prod", "role:db")`; `over` cannot be blank. - `count` must be at greater than or equal to your max threshold (defined in the `options`). It is limited to 100. For example, if you've specified to notify on 1 critical, 3 ok, and 2 warn statuses, `count` should be at least 3. - `group` must be specified for check monitors. Per-check grouping is already explicitly known for some service checks. For example, Postgres integration monitors are tagged by `db`, `host`, and `port`, and Network monitors by `host`, `instance`, and `url`. See [Service Checks](https://docs.datadoghq.com/api/latest/service-checks/) documentation for more information. ##### Event Alert Query **Note:** The Event Alert Query has been replaced by the Event V2 Alert Query. For more information, see the [Event Migration guide](https://docs.datadoghq.com/service_management/events/guides/migrating_to_new_events_features/). ##### Event V2 Alert Query Example: `events(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg` and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### Process Alert Query Example: `processes(search).over(tags).rollup('count').last(timeframe) operator #` - `search` free text search string for querying processes. Matching processes match results on the [Live Processes](https://docs.datadoghq.com/infrastructure/process/?tab=linuxwindows) page. - `tags` one or more tags (comma-separated) - `timeframe` the timeframe to roll up the counts. Examples: 10m, 4h. Supported timeframes: s, m, h and d - `operator` <, <=, >, >=, ==, or != - `#` an integer or decimal number used to set the threshold ##### Logs Alert Query Example: `logs(query).index(index_name).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `index_name` For multi-index organizations, the log index in which the request is performed. - `rollup_method` The stats roll-up method - supports `count`, `avg` and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### Composite Query Example: `12345 && 67890`, where `12345` and `67890` are the IDs of non-composite monitors * `name` [*required*, *default* = **dynamic, based on query**]: The name of the alert. * `message` [*required*, *default* = **dynamic, based on query**]: A message to include with notifications for this monitor. Email notifications can be sent to specific users by using the same '@username' notation as events. * `tags` [*optional*, *default* = **empty list**]: A list of tags to associate with your monitor. When getting all monitor details via the API, use the `monitor_tags` argument to filter results by these tags. It is only available via the API and isn't visible or editable in the Datadog UI. ##### SLO Alert Query Example: `error_budget("slo_id").over("time_window") operator #` - `slo_id`: The alphanumeric SLO ID of the SLO you are configuring the alert for. - `time_window`: The time window of the SLO target you wish to alert on. Valid options: `7d`, `30d`, `90d`. - `operator`: `>=` or `>` ##### Audit Alert Query Example: `audits(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg` and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### CI Pipelines Alert Query Example: `ci-pipelines(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### CI Tests Alert Query Example: `ci-tests(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### Error Tracking Alert Query "New issue" example: `error-tracking(query).source(issue_source).new().rollup(rollup_method[, measure]).by(group_by).last(time_window) operator #` "High impact issue" example: `error-tracking(query).source(issue_source).impact().rollup(rollup_method[, measure]).by(group_by).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `issue_source` The issue source - supports `all`, `browser`, `mobile` and `backend` and defaults to `all` if omitted. - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality` and defaults to `count` if omitted. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `group by` Comma-separated list of attributes to group by - should contain at least `issue.id`. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Database Monitoring Alert Query** Example: `database-monitoring(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Network Performance Alert Query** Example: `network-performance(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Cost Alert Query** Example: `formula(query).timeframe_type(time_window).function(parameter) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `timeframe_type` The timeframe type to evaluate the cost - for `forecast` supports `current` - for `change`, `anomaly`, `threshold` supports `last` - `time_window` - supports daily roll-up e.g. `7d` - `function` - [optional, defaults to `threshold` monitor if omitted] supports `change`, `anomaly`, `forecast` - `parameter` Specify the parameter of the type - for `change`: - supports `relative`, `absolute` - [optional] supports `#`, where `#` is an integer or decimal number used to set the threshold - for `anomaly`: - supports `direction=both`, `direction=above`, `direction=below` - [optional] supports `threshold=#`, where `#` is an integer or decimal number used to set the threshold - `operator` - for `threshold` supports `<`, `<=`, `>`, `>=`, `==`, or `!=` - for `change` supports `>`, `<` - for `anomaly` supports `>=` - for `forecast` supports `>` - `#` an integer or decimal number used to set the threshold. **Network Path Alert Query** Example: `network-path(query).index(index_name).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `index_name` The data type to monitor on - supports `netpath-path` and `netpath-hop`. - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Data Jobs Alert Query** Job status example: `formula("failed_runs(run_query)").by(group_keys).last(time_window) > #` Job duration examples: `formula("job_duration(run_query)").detection(static).by(group_keys) > duration` and `formula("job_duration(run_query)").detection(anomaly).by(group_keys) > 0` - `run_query`: The name of the single query variable in `options.variables`. Job status monitors use a data jobs query; job duration monitors use a data quality query with the `duration` measure. - `group_keys`: The tags to group by, such as `entity_id,name,workspace_name`. - `time_window`: Number of minutes (#m), hours (#h), or days (#d), up to `10d`. - `#`: The number of trailing failed runs to alert above, as a non-negative integer. - `duration`: The duration to alert above, such as `2h`, `30m`, or a number of seconds. - `options.thresholds.critical`: Must equal the query threshold, in seconds for job duration. Anomaly job duration monitors omit `options.thresholds`. */
+/** Create a monitor Create a monitor using the specified options. #### Monitor Types The type of monitor chosen from: - anomaly: `query alert` - APM: `query alert` or `trace-analytics alert` - composite: `composite` - custom: `service check` - forecast: `query alert` - host: `service check` - integration: `query alert` or `service check` - live process: `process alert` - logs: `log alert` - metric: `query alert` - network: `service check` - outlier: `query alert` - process: `service check` - rum: `rum alert` - SLO: `slo alert` - watchdog: `event-v2 alert` - event-v2: `event-v2 alert` - audit: `audit alert` - error-tracking: `error-tracking alert` - database-monitoring: `database-monitoring alert` - network-performance: `network-performance alert` - cloud cost: `cost alert` - network-path: `network-path alert` **Notes**: - Synthetic monitors are created through the Synthetics API. See the [Synthetics API](https://docs.datadoghq.com/api/latest/synthetics/) documentation for more information. - Log monitors require an unscoped App Key. #### Query Types ##### Metric Alert Query Example: `time_aggr(time_window):space_aggr:metric{tags} [by {key}] operator #` - `time_aggr`: avg, sum, max, min, change, or pct_change - `time_window`: `last_#m` (with `#` between 1 and 10080 depending on the monitor type) or `last_#h`(with `#` between 1 and 168 depending on the monitor type) or `last_1d`, or `last_1w` - `space_aggr`: avg, sum, min, or max - `tags`: one or more tags (comma-separated), or * - `key`: a 'key' in key:value tag syntax; defines a separate alert for each tag in the group (multi-alert) - `operator`: <, <=, >, >=, ==, or != - `#`: an integer or decimal number used to set the threshold To use a dynamic threshold on a metric monitor with a formula query, replace `#` with the `threshold` keyword (for example, `... > threshold`) and provide the threshold as a query via `critical_query` on `options.thresholds`. If you are using the `_change_` or `_pct_change_` time aggregator, instead use `change_aggr(time_aggr(time_window), timeshift):space_aggr:metric{tags} [by {key}] operator #` with: - `change_aggr` change, pct_change - `time_aggr` avg, sum, max, min [Learn more](https://docs.datadoghq.com/monitors/create/types/#define-the-conditions) - `time_window` last\_#m (between 1 and 2880 depending on the monitor type), last\_#h (between 1 and 48 depending on the monitor type), or last_#d (1 or 2) - `timeshift` #m_ago (5, 10, 15, or 30), #h_ago (1, 2, or 4), or 1d_ago Use this to create an outlier monitor using the following query: `avg(last_30m):outliers(avg:system.cpu.user{role:es-events-data} by {host}, 'dbscan', 7) > 0` ##### Service Check Query Example: `"check".over(tags).last(count).by(group).count_by_status()` - `check` name of the check, for example `datadog.agent.up` - `tags` one or more quoted tags (comma-separated), or "*". for example: `.over("env:prod", "role:db")`; `over` cannot be blank. - `count` must be at greater than or equal to your max threshold (defined in the `options`). It is limited to 100. For example, if you've specified to notify on 1 critical, 3 ok, and 2 warn statuses, `count` should be at least 3. - `group` must be specified for check monitors. Per-check grouping is already explicitly known for some service checks. For example, Postgres integration monitors are tagged by `db`, `host`, and `port`, and Network monitors by `host`, `instance`, and `url`. See [Service Checks](https://docs.datadoghq.com/api/latest/service-checks/) documentation for more information. ##### Event Alert Query **Note:** The Event Alert Query has been replaced by the Event V2 Alert Query. For more information, see the [Event Migration guide](https://docs.datadoghq.com/service_management/events/guides/migrating_to_new_events_features/). ##### Event V2 Alert Query Example: `events(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg` and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### Process Alert Query Example: `processes(search).over(tags).rollup('count').last(timeframe) operator #` - `search` free text search string for querying processes. Matching processes match results on the [Live Processes](https://docs.datadoghq.com/infrastructure/process/?tab=linuxwindows) page. - `tags` one or more tags (comma-separated) - `timeframe` the timeframe to roll up the counts. Examples: 10m, 4h. Supported timeframes: s, m, h and d - `operator` <, <=, >, >=, ==, or != - `#` an integer or decimal number used to set the threshold ##### Logs Alert Query Example: `logs(query).index(index_name).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `index_name` For multi-index organizations, the log index in which the request is performed. - `rollup_method` The stats roll-up method - supports `count`, `avg` and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### Composite Query Example: `12345 && 67890`, where `12345` and `67890` are the IDs of non-composite monitors * `name` [*required*, *default* = **dynamic, based on query**]: The name of the alert. * `message` [*required*, *default* = **dynamic, based on query**]: A message to include with notifications for this monitor. Email notifications can be sent to specific users by using the same '@username' notation as events. * `tags` [*optional*, *default* = **empty list**]: A list of tags to associate with your monitor. When getting all monitor details via the API, use the `monitor_tags` argument to filter results by these tags. It is only available via the API and isn't visible or editable in the Datadog UI. ##### SLO Alert Query Example: `error_budget("slo_id").over("time_window") operator #` - `slo_id`: The alphanumeric SLO ID of the SLO you are configuring the alert for. - `time_window`: The time window of the SLO target you wish to alert on. Valid options: `7d`, `30d`, `90d`. - `operator`: `>=` or `>` ##### Audit Alert Query Example: `audits(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg` and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### CI Pipelines Alert Query Example: `ci-pipelines(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### CI Tests Alert Query Example: `ci-tests(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. ##### Error Tracking Alert Query "New issue" example: `error-tracking(query).source(issue_source).new().rollup(rollup_method[, measure]).by(group_by).last(time_window) operator #` "High impact issue" example: `error-tracking(query).source(issue_source).impact().rollup(rollup_method[, measure]).by(group_by).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `issue_source` The issue source - supports `all`, `browser`, `mobile` and `backend` and defaults to `all` if omitted. - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality` and defaults to `count` if omitted. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `group by` Comma-separated list of attributes to group by - should contain at least `issue.id`. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Database Monitoring Alert Query** Example: `database-monitoring(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Network Performance Alert Query** Example: `network-performance(query).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Cost Alert Query** Example: `formula(query).timeframe_type(time_window).function(parameter) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `timeframe_type` The timeframe type to evaluate the cost - for `forecast` supports `current` - for `change`, `anomaly`, `threshold` supports `last` - `time_window` - supports daily roll-up e.g. `7d` - `function` - [optional, defaults to `threshold` monitor if omitted] supports `change`, `anomaly`, `forecast` - `parameter` Specify the parameter of the type - for `change`: - supports `relative`, `absolute` - [optional] supports `#`, where `#` is an integer or decimal number used to set the threshold - for `anomaly`: - supports `direction=both`, `direction=above`, `direction=below` - [optional] supports `threshold=#`, where `#` is an integer or decimal number used to set the threshold - `operator` - for `threshold` supports `<`, `<=`, `>`, `>=`, `==`, or `!=` - for `change` supports `>`, `<` - for `anomaly` supports `>=` - for `forecast` supports `>` - `#` an integer or decimal number used to set the threshold. **Network Path Alert Query** Example: `network-path(query).index(index_name).rollup(rollup_method[, measure]).last(time_window) operator #` - `query` The search query - following the [Log search syntax](https://docs.datadoghq.com/logs/search_syntax/). - `index_name` The data type to monitor on - supports `netpath-path` and `netpath-hop`. - `rollup_method` The stats roll-up method - supports `count`, `avg`, and `cardinality`. - `measure` For `avg` and cardinality `rollup_method` - specify the measure or the facet name you want to use. - `time_window` #m (between 1 and 2880), #h (between 1 and 48). - `operator` `<`, `<=`, `>`, `>=`, `==`, or `!=`. - `#` an integer or decimal number used to set the threshold. **Data Jobs Alert Query** Job status example: `formula("failed_runs(run_query)").by(group_keys).last(time_window) > #` Job duration examples: `formula("job_duration(run_query)").detection(static).by(group_keys) > duration` and `formula("job_duration(run_query)").detection(anomaly).by(group_keys) > 0` - `run_query`: The name of the single query variable in `options.variables`. Job status monitors use a data jobs query; job duration monitors use a data quality query with the `duration` measure. - `group_keys`: The tags to group by, such as `entity_id,name,workspace_name`. - `time_window`: Number of minutes (#m), hours (#h), or days (#d), up to `10d`. - `#`: The number of trailing failed runs to alert above, as a non-negative integer. - `duration`: The duration to alert above, such as `2h`, `30m`, or a number of seconds. - `options.thresholds.critical`: Must equal the query threshold, in seconds for job duration. Anomaly job duration monitors omit `options.thresholds`. */
 export const createMonitor: API.OperationMethod<
   CreateMonitorRequest,
   Monitor,
@@ -12407,7 +12413,7 @@ export const createSyntheticsAPITest: API.OperationMethod<
 }));
 
 export type CreateSyntheticsBrowserTestError = BadRequest | Forbidden | DatadogOpError;
-/** Create a browser test Create a Synthetic browser test. Set `status` to `paused` to create the test without enabling scheduled runs. If you omit `status`, it defaults to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint before enabling scheduled runs. */
+/** Create a browser test Create a Synthetic browser test and return its configuration. Each step's `type` determines which fields it accepts in `params`. Set `status` to `paused` to create the test without enabling scheduled runs. If you omit `status`, it defaults to `live`. To verify a paused test, pass the returned `public_id` to the Trigger Synthetic tests endpoint before enabling scheduled runs. */
 export const createSyntheticsBrowserTest: API.OperationMethod<
   CreateSyntheticsBrowserTestRequest,
   SyntheticsBrowserTest,
@@ -12911,7 +12917,7 @@ export const editGlobalVariable: API.OperationMethod<
 }));
 
 export type FetchUptimesError = BadRequest | Forbidden | DatadogOpError;
-/** Fetch uptime for multiple tests Fetch uptime for multiple Synthetic tests by ID. */
+/** Fetch uptime for multiple tests Return uptime for one or more Synthetic test public IDs. The start must be within the last 460 days and earlier than the end. The end cannot fall on a future UTC date. Each request can span up to 365 days. */
 export const fetchUptimes: API.OperationMethod<
   FetchUptimesRequest,
   FetchUptimesResponse,
@@ -13186,13 +13192,13 @@ export const getIPRanges: API.OperationMethod<
   GetIPRangesRequest,
   IPRanges,
   GetIPRangesError,
-  DatadogOpContext
+  DatadogPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5952, __c186, 0) as any as S.Schema<GetIPRangesRequest>,
   output: __S(5955, __c186, 3) as any as S.Schema<IPRanges>,
   errors: [],
   serviceErrors: DatadogServiceErrors,
-  protocol: DatadogProtocol,
+  protocol: DatadogPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetIPRanges",
@@ -14103,7 +14109,7 @@ export const muteHost: API.OperationMethod<
 }));
 
 export type PatchTestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Patch a Synthetic test Apply JSON Patch operations to specific fields of a saved Synthetic test. Before editing an assertion or step by array index, retrieve the current test configuration to identify the entry you want to change. */
+/** Patch a Synthetic test Update and return a saved Synthetic test using JSON Patch. Send a `data` array of operations. Each operation requires `op` and `path`. Use `add`, `remove`, `replace`, or `test`. In patch paths, use field names exactly as they appear in the API JSON, even when the SDK uses a different name. For example, use `/options/tick_every` for the run interval, even if the SDK exposes it as `tickEvery`. Use `/config/configVariables` for a Synthetic API test's variables. To pause or resume scheduled runs without changing other fields, use the Pause or start a test endpoint. To change the run interval and resume scheduled runs in one request, replace `/options/tick_every` and set `/status` to `live` in the same `data` array. Before editing an assertion or step by array index, retrieve the current test configuration to identify the entry you want to change. */
 export const patchTest: API.OperationMethod<
   PatchTestRequest,
   SyntheticsTestDetails,
@@ -14373,7 +14379,7 @@ export const unmuteHost: API.OperationMethod<
 }));
 
 export type UpdateAPITestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Edit an API test Update the configuration of a saved Synthetic API test. To change specific fields, use the Patch a Synthetic test endpoint. */
+/** Edit an API test Save and return the updated configuration of a Synthetic API test. Include all required configuration fields, even if they are unchanged. To change specific fields, use the Patch a Synthetic test endpoint. To accept several HTTP status codes, use a `statusCode` assertion with `matches` and a string pattern. */
 export const updateAPITest: API.OperationMethod<
   UpdateAPITestRequest,
   SyntheticsAPITest,
@@ -14427,7 +14433,7 @@ export const updateAzureIntegration: API.OperationMethod<
 }));
 
 export type UpdateBrowserTestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Edit a browser test Update the configuration of a saved Synthetic browser test. To change specific fields, use the Patch a Synthetic test endpoint. */
+/** Edit a browser test Save and return the updated configuration of a Synthetic browser test. Include all required configuration fields, even if they are unchanged. To change specific fields, use the Patch a Synthetic test endpoint. Omit `steps` to keep the current steps. If you include `steps`, send the full list of steps you want to save. Send `steps: []` to clear all steps. */
 export const updateBrowserTest: API.OperationMethod<
   UpdateBrowserTestRequest,
   SyntheticsBrowserTest,
@@ -15313,9 +15319,9 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cpu: S.optional(S.Number),
-          iowait: S.optional(S.Number),
-          load: S.optional(S.Number),
+          cpu: S.optional(S.NullOr(S.Number)),
+          iowait: S.optional(S.NullOr(S.Number)),
+          load: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "HostMetrics" });
     case 5:
@@ -19344,7 +19350,7 @@ function __c176(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          monitor_ids: __S(96, __c3, 0).pipe(T.Query()),
+          monitor_ids: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/monitor/can_delete", code: 200 })),
       ).annotate({ identifier: "CheckCanDeleteMonitorRequest" });
   }

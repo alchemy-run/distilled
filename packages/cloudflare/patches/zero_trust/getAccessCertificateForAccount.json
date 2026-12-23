@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessCertificatesGetForAccount with distilled cloudflare/zero-trust getAccessCertificateForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCertificateForAccount/input/target",
-      "value": "com.cloudflare.zero_trust#GetAccessCertificateForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCertificateForAccount/output/target",
-      "value": "com.cloudflare.zero_trust#GetAccessCertificateForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessCertificateForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationGetAnMtlsCertificate/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessCertificateNotFound"

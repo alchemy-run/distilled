@@ -2,16 +2,6 @@
   "description": "Align rum#RulesUpdate with distilled cloudflare/rum updateRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rum#UpdateRule/input/target",
-      "value": "com.cloudflare.rum#UpdateRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rum#UpdateRule/output/target",
-      "value": "com.cloudflare.rum#UpdateRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rum#UpdateRule/errors",
       "value": [

@@ -2,11 +2,6 @@
   "description": "Align url_normalization#Delete with distilled cloudflare/url-normalization deleteUrlNormalization",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.url_normalization#DeleteUrlNormalization/input/target",
-      "value": "com.cloudflare.url_normalization#DeleteUrlNormalizationRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.url_normalization#DeleteUrlNormalization/errors",
       "value": [

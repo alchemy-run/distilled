@@ -25,6 +25,7 @@ import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import * as Send from "@distilled.cloud/core/send";
 import type * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -413,11 +414,13 @@ export const followSessionCommandLogs = (request: {
   readonly sessionId: string;
   readonly commandId: string;
 }): Stream.Stream<LogOutput, ToolboxSocketOpenError | InvalidInput, ToolboxSocketContext> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  if (sessionId instanceof InvalidInput) return Stream.fail(sessionId);
-  const commandId = encodeLabel("commandId", request.commandId);
-  if (commandId instanceof InvalidInput) return Stream.fail(commandId);
-  return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+  return Stream.unwrap(
+    Effect.gen(function* () {
+      const sessionId = yield* encodeLabel("sessionId", request.sessionId);
+      const commandId = yield* encodeLabel("commandId", request.commandId);
+      return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+    }),
+  );
 };
 
 /**
@@ -605,10 +608,9 @@ export const createPty = (
 export const connectPty = (request: {
   readonly sessionId: string;
 }): Effect.Effect<PtyConnection, PtyError | InvalidInput, ToolboxSocketContext | Scope.Scope> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  return sessionId instanceof InvalidInput
-    ? Effect.fail(sessionId)
-    : attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {});
+  return Effect.flatMap(encodeLabel("sessionId", request.sessionId), (sessionId) =>
+    attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {}),
+  );
 };
 
 // ---------------------------------------------------------------------------
@@ -650,7 +652,8 @@ const bulkRequest = Effect.fn(function* (path: string, body: HttpBody.HttpBody) 
   const root = yield* toolboxRoot(creds);
   const client = yield* HttpClient.HttpClient;
   const headers = requestHeaders(creds);
-  const response = yield* client.execute(
+  const response = yield* Send.execute(
+    client,
     HttpClientRequest.post(`${root}${path}`).pipe(
       HttpClientRequest.setHeaders(headers),
       HttpClientRequest.setBody(body),

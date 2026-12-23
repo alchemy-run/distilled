@@ -39,7 +39,7 @@ export interface AddClusterInstancesRequest {
   InstanceIdList: StringList;
   OsName?: string | undefined;
   ImageId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyId?: string | undefined;
   SgId?: string | undefined;
   InstanceImportMode?: string | undefined;
@@ -65,7 +65,7 @@ export interface AddInstancesRequest {
   InstanceIdList: StringList;
   OsName?: string | undefined;
   ImageId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyId?: string | undefined;
   SgId?: string | undefined;
   InstanceImportMode?: string | undefined;
@@ -319,7 +319,7 @@ export interface CreateClusterRequest {
   ProgramId?: string | undefined;
   KuberneteApiServer?: string | undefined;
   KuberneteNativeType?: string | undefined;
-  KuberneteNativeSecret?: string | Redacted.Redacted<string> | undefined;
+  KuberneteNativeSecret?: Redacted.Redacted<string> | undefined;
   ProgramIdList?: StringList | undefined;
   EnableLogCollection?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -1849,7 +1849,7 @@ export interface ClusterV2 {
   ClusterRemarkName?: string | null | undefined;
   KuberneteApiServer?: string | null | undefined;
   KuberneteNativeType?: string | null | undefined;
-  KuberneteNativeSecret?: string | Redacted.Redacted<string> | null | undefined;
+  KuberneteNativeSecret?: Redacted.Redacted<string> | null | undefined;
   EnableLogCollection?: boolean | undefined;
   Reason?: string | undefined;
 }
@@ -2292,7 +2292,7 @@ export interface KafkaDeliveryConfig {
   LineRule?: string | undefined;
   EnableAuth?: boolean | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   KafkaInfos?: DeliveryKafkaInfoList | undefined;
   EnableGlobalLineRule?: boolean | undefined;
   CustomRule?: string | null | undefined;
@@ -2339,7 +2339,7 @@ export interface DeliveryConfigBindGroup {
   EnableGlobalLineRule?: boolean | null | undefined;
   EnableAuth?: boolean | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   KafkaInfos?: DeliveryKafkaInfoList | null | undefined;
 }
 export type DeliveryConfigBindGroupList = Array<DeliveryConfigBindGroup>;
@@ -2360,10 +2360,10 @@ export interface DescribeDownloadInfoRequest {
   region?: string | undefined;
 }
 export interface CosCredentials {
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   TmpAppId?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   Domain?: string | undefined;
 }

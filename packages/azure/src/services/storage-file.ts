@@ -3090,7 +3090,7 @@ export interface UploadFileRangeFromURLRequest {
   /** If specified, the operation only succeeds if the resource's lease is active and matches this ID. */
   xMsLeaseId?: string | undefined;
   /** Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source. */
-  xMsCopySourceAuthorization?: string | Redacted.Redacted<string> | undefined;
+  xMsCopySourceAuthorization?: Redacted.Redacted<string> | undefined;
   /** If the file last write time should be preserved or overwritten */
   xMsFileLastWriteTime?:
     | UploadFileRangeFromURLRequestXMsFileLastWriteTime
@@ -5798,7 +5798,7 @@ function __c13(j: number): any {
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
           timeout: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           xMsFileExtendedInfo: S.optional(S.Boolean.pipe(T.Header("x-ms-file-extended-info"))),
           xMsAllowTrailingDot: S.optional(S.Boolean.pipe(T.Header("x-ms-allow-trailing-dot"))),
           xMsFileRequestIntent: S.optional(S.String.pipe(T.Header("x-ms-file-request-intent"))),
@@ -7104,7 +7104,7 @@ function __c45(j: number): any {
           prefix: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxresults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsFileRequestIntent: S.optional(S.String.pipe(T.Header("x-ms-file-request-intent"))),
         }).pipe(

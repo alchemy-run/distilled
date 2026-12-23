@@ -48,12 +48,13 @@ import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { AuthorityHost, Credentials, DEFAULT_AUTHORITY_HOST } from "./credentials.ts";
 import {
   GRAPH_ERROR_CODE_MAP,
   matchGraphErrorMessage,
   MicrosoftGraphParseError,
   type MicrosoftGraphServiceError,
+  TokenAcquisitionFailed,
   UnknownMicrosoftGraphError,
 } from "./errors.ts";
 
@@ -67,10 +68,13 @@ import {
  */
 export type MicrosoftGraphOpError =
   | MicrosoftGraphServiceError
-  | ErrorOf<typeof MicrosoftGraphProtocol>;
+  | ErrorOf<typeof MicrosoftGraphProtocol | typeof MicrosoftGraphPublicProtocol>;
 
 /** Context (requirements) shared by every generated Microsoft Graph operation. */
 export type MicrosoftGraphOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the Entra ID token operation, which sends no credentials. */
+export type MicrosoftGraphPublicOpContext = HttpClient.HttpClient;
 
 /** Input member a paginated operation reads its `@odata.nextLink` from. */
 const NEXT_LINK = "nextLink";
@@ -110,6 +114,13 @@ interface GraphError {
 }
 
 const str = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
+
+/** The OAuth `{ error, error_description }` body the token endpoint fails with. */
+const parseOAuthError = (body: unknown): { error: string; description?: string } | undefined => {
+  if (body === null || typeof body !== "object") return undefined;
+  const { error, error_description } = body as Record<string, unknown>;
+  return typeof error === "string" ? { error, description: str(error_description) } : undefined;
+};
 
 /** Extract `{ code, message, target, details }` from the OData error envelope. */
 const parseGraphError = (body: unknown): GraphError | undefined => {
@@ -184,7 +195,7 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
 // Decode
 // ---------------------------------------------------------------------------
 
-const decode = ({ response, outputAst, errors }: DecodeArgs) =>
+const decodeWith = ({ response, outputAst, errors }: DecodeArgs, oauthErrors: boolean) =>
   Effect.gen(function* () {
     // Read as text and parse tolerantly -- `$count` answers in text/plain and
     // gateway error pages are HTML. A body read that fails (reset or abort
@@ -203,6 +214,14 @@ const decode = ({ response, outputAst, errors }: DecodeArgs) =>
     const headers = response.headers as Record<string, string | undefined>;
 
     if (status >= 400) {
+      const oauth = oauthErrors && status < 500 && !nonJson ? parseOAuthError(json) : undefined;
+      if (oauth !== undefined) {
+        return yield* new TokenAcquisitionFailed({
+          status,
+          code: oauth.error,
+          message: oauth.description ?? `token endpoint returned HTTP ${status}`,
+        });
+      }
       const body = nonJson ? text : json;
       const graph = nonJson ? undefined : parseGraphError(json);
       const make = (Cls: DeclaredErrorClass, code?: string, message?: string) =>
@@ -273,6 +292,8 @@ const decode = ({ response, outputAst, errors }: DecodeArgs) =>
     );
   });
 
+const decode = (args: DecodeArgs) => decodeWith(args, false);
+
 const microsoftGraphProtocolMethods = {
   encode,
   decode,
@@ -280,3 +301,29 @@ const microsoftGraphProtocolMethods = {
 
 export const MicrosoftGraphProtocol: ProtocolOf<typeof microsoftGraphProtocolMethods> =
   microsoftGraphProtocolMethods;
+
+const encodePublic = ({ input, inputAst }: EncodeArgs) =>
+  Effect.flatMap(AuthorityHost, (authorityHost) =>
+    buildRequest({
+      input: unwrapRedactedDeep(input ?? {}),
+      inputAst,
+      baseUrl: (authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, ""),
+      headers: {},
+    }),
+  );
+
+/** A 4xx OAuth `{ error, error_description }` body is `TokenAcquisitionFailed`. */
+const decodePublic = (args: DecodeArgs) => decodeWith(args, true);
+
+const microsoftGraphPublicProtocolMethods = {
+  encode: encodePublic,
+  decode: decodePublic,
+} satisfies Protocol<unknown, unknown>;
+
+/**
+ * The protocol of operations that take no credentials (the Entra ID token
+ * endpoint): requests go to the `AuthorityHost` on the calling fiber
+ * (default https://login.microsoftonline.com) with no `Authorization` header.
+ */
+export const MicrosoftGraphPublicProtocol: ProtocolOf<typeof microsoftGraphPublicProtocolMethods> =
+  microsoftGraphPublicProtocolMethods;

@@ -2,16 +2,6 @@
   "description": "Align firewall#UaRulesGet with distilled cloudflare/firewall getUaRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#GetUaRule/input/target",
-      "value": "com.cloudflare.firewall#GetUaRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#GetUaRule/output/target",
-      "value": "com.cloudflare.firewall#GetUaRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#GetUaRule/errors",
       "value": [

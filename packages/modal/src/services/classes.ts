@@ -45,11 +45,13 @@ export class ClassNotFound
 export type FunctionFunctionType =
   | "FUNCTION_TYPE_UNSPECIFIED"
   | "FUNCTION_TYPE_GENERATOR"
-  | "FUNCTION_TYPE_FUNCTION";
+  | "FUNCTION_TYPE_FUNCTION"
+  | (string & {});
 export type ClassParameterInfoParameterSerializationFormat =
   | "PARAM_SERIALIZATION_FORMAT_UNSPECIFIED"
   | "PARAM_SERIALIZATION_FORMAT_PICKLE"
-  | "PARAM_SERIALIZATION_FORMAT_PROTO";
+  | "PARAM_SERIALIZATION_FORMAT_PROTO"
+  | (string & {});
 export type ParameterType =
   | "PARAM_TYPE_UNSPECIFIED"
   | "PARAM_TYPE_STRING"
@@ -60,10 +62,11 @@ export type ParameterType =
   | "PARAM_TYPE_LIST"
   | "PARAM_TYPE_DICT"
   | "PARAM_TYPE_NONE"
-  | "PARAM_TYPE_BOOL";
+  | "PARAM_TYPE_BOOL"
+  | (string & {});
 export type GenericPayloadTypeList = Array<GenericPayloadType>;
 export interface GenericPayloadType {
-  baseType?: ParameterType | (string & {}) | undefined;
+  baseType?: ParameterType | undefined;
   /** sub-type for generic types like lists */
   subTypes?: GenericPayloadTypeList | undefined;
 }
@@ -71,7 +74,7 @@ export interface GenericPayloadType {
 export interface ClassParameterSpec {
   name?: string | undefined;
   /** TODO: deprecate - use full_type instead */
-  type?: ParameterType | (string & {}) | undefined;
+  type?: ParameterType | undefined;
   hasDefault?: boolean | undefined;
   /** Default *values* are only registered for class parameters */
   stringDefault?: string | undefined;
@@ -84,15 +87,18 @@ export interface ClassParameterSpec {
 }
 export type ClassParameterSpecList = Array<ClassParameterSpec>;
 export interface ClassParameterInfo {
-  format?: ClassParameterInfoParameterSerializationFormat | (string & {}) | undefined;
+  format?: ClassParameterInfoParameterSerializationFormat | undefined;
   /** only set for PARAM_SERIALIZATION_FORMAT_PROTO */
   schema?: ClassParameterSpecList | undefined;
 }
 export type FunctionHandleMetadataMap = { [key: string]: FunctionHandleMetadata | undefined };
-export type FunctionSchemaFunctionSchemaType = "FUNCTION_SCHEMA_UNSPECIFIED" | "FUNCTION_SCHEMA_V1";
+export type FunctionSchemaFunctionSchemaType =
+  | "FUNCTION_SCHEMA_UNSPECIFIED"
+  | "FUNCTION_SCHEMA_V1"
+  | (string & {});
 export interface FunctionSchema {
   /** allows easy disambiguation between empty schema and no schema collection etc. */
-  schemaType?: FunctionSchemaFunctionSchemaType | (string & {}) | undefined;
+  schemaType?: FunctionSchemaFunctionSchemaType | undefined;
   arguments?: ClassParameterSpecList | undefined;
   returnType?: GenericPayloadType | undefined;
 }
@@ -103,12 +109,13 @@ export type DataFormat =
   | "DATA_FORMAT_PICKLE"
   | "DATA_FORMAT_ASGI"
   | "DATA_FORMAT_GENERATOR_DONE"
-  | "DATA_FORMAT_CBOR";
-export type DataFormatList = Array<DataFormat | (string & {})>;
+  | "DATA_FORMAT_CBOR"
+  | (string & {});
+export type DataFormatList = Array<DataFormat>;
 export interface FunctionHandleMetadata {
   /** contains all the info about a function that is needed to trigger the right behaviour when using a FunctionHandler. Notably excludes things purely used for *executing* the function in a container entrypoint Should be a subset and use IDs/types from `Function` above */
   functionName?: string | undefined;
-  functionType?: FunctionFunctionType | (string & {}) | undefined;
+  functionType?: FunctionFunctionType | undefined;
   webUrl?: string | undefined;
   isMethod?: boolean | undefined;
   /** used for methods */
@@ -167,7 +174,8 @@ export type WarningWarningType =
   | "WARNING_TYPE_UNSPECIFIED"
   | "WARNING_TYPE_CLIENT_DEPRECATION"
   | "WARNING_TYPE_RESOURCE_LIMIT"
-  | "WARNING_TYPE_FUNCTION_CONFIGURATION";
+  | "WARNING_TYPE_FUNCTION_CONFIGURATION"
+  | (string & {});
 export interface Warning {
   type: WarningWarningType;
   message: string;

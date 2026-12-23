@@ -495,6 +495,7 @@ export const datafyOperations = (
     init: Node;
     paginated: boolean;
     streaming?: boolean;
+    callsStream?: boolean;
     config: Node;
     strategy?: Node;
     error?: { exported: boolean };
@@ -555,7 +556,8 @@ export const datafyOperations = (
         init.callee.object.name === "API" &&
         (init.callee.property.name === "make" ||
           init.callee.property.name === "makePaginated" ||
-          init.callee.property.name === "makeStreaming")
+          init.callee.property.name === "makeStreaming" ||
+          init.callee.property.name === "makeStreamable")
       ) {
         const [fn, strategy] = init.arguments as Node[];
         if (
@@ -568,7 +570,10 @@ export const datafyOperations = (
           name: d.id.name,
           init: d.init,
           paginated: init.callee.property.name === "makePaginated",
-          streaming: init.callee.property.name === "makeStreaming",
+          streaming:
+            init.callee.property.name === "makeStreaming" ||
+            init.callee.property.name === "makeStreamable",
+          callsStream: init.callee.property.name === "makeStreaming",
           config: strip(fn.body),
           strategy,
         });
@@ -845,12 +850,18 @@ export const datafyOperations = (
       ]);
       return;
     }
-    const fn = o.paginated ? "API.opPaginated" : o.streaming ? "API.opStreaming" : "API.op";
+    const fn = o.paginated
+      ? "API.opPaginated"
+      : o.callsStream
+        ? "API.opStreaming"
+        : o.streaming
+          ? "API.opStreamable"
+          : "API.op";
     const marked = /\/\*[@#]__PURE__\*\/\s*$/.test(code.slice(o.init.start - 20, o.init.start));
     edits.push([
       o.init.start,
       o.init.end,
-      `${marked ? "" : "/*@__PURE__*/ "}${fn}((i${any})${any} => i === API.D ? ${literal(opHolders[i]!)} : API.call(${o.name}, i))`,
+      `${marked ? "" : "/*@__PURE__*/ "}${fn}((i${any})${any} => i === API.D ? ${literal(opHolders[i]!)} : API.${o.callsStream ? "callStreaming" : "call"}(${o.name}, i))`,
     ]);
   });
   // Module-level code that names a schema at import (error classes).

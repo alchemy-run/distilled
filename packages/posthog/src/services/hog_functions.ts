@@ -657,7 +657,7 @@ export interface HogFunctionsPublishCreateRequest {
   /** False (default) previews the publish: returns which config fields would change without changing anything. True applies the staged draft to the live function. */
   confirm?: boolean | undefined;
   /** From the preview response, and required when confirm=true on an enabled function. Expires after 15 minutes, and any edit to the draft or the live config invalidates it (409), so you always publish the exact draft you previewed. */
-  confirm_token?: string | Redacted.Redacted<string> | undefined;
+  confirm_token?: Redacted.Redacted<string> | undefined;
 }
 /** Config fields publishing would change (hog, inputs_schema, inputs, filters, mappings, masking). Only set on previews. */
 export type HogFunctionPublishResponseOutputChangedFieldsList = Array<string>;
@@ -667,7 +667,7 @@ export interface HogFunctionPublishResponseOutput {
   /** The staged draft's timestamp, for reference; publishing is confirmed via confirm_token. */
   draft_updated_at: string | null;
   /** Echo this back with confirm=true to publish the previewed draft. Only set on previews. */
-  confirm_token: string | Redacted.Redacted<string> | null;
+  confirm_token: Redacted.Redacted<string> | null;
   /** Config fields publishing would change (hog, inputs_schema, inputs, filters, mappings, masking). Only set on previews. */
   changed_fields: HogFunctionPublishResponseOutputChangedFieldsList | null;
   /** The function after publishing (only set when published=true). */
@@ -1453,7 +1453,7 @@ function __c10(j: number): any {
           id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
-          type: S.optional(__S(200, __c25, 0).pipe(T.Query())),
+          type: S.optional(__S(200, __c25, 0).pipe(T.Query(), T.CommaDelimited())),
           updated_at: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/api/projects/{project_id}/hog_functions/", code: 200 }),

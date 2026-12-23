@@ -2,16 +2,6 @@
   "description": "Align spectrum#AppsGet with distilled cloudflare/spectrum getApp",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#GetApp/input/target",
-      "value": "com.cloudflare.spectrum#GetAppRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#GetApp/output/target",
-      "value": "com.cloudflare.spectrum#GetAppResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.spectrum#GetApp/errors",
       "value": [

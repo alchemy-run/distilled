@@ -2,16 +2,6 @@
   "description": "Align queues#Update with distilled cloudflare/queues updateQueue",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#UpdateQueue/input/target",
-      "value": "com.cloudflare.queues#UpdateQueueRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#UpdateQueue/output/target",
-      "value": "com.cloudflare.queues#UpdateQueueResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#UpdateQueue/errors",
       "value": [

@@ -136,7 +136,7 @@ export type AccessTokenLabelsMap = { [key: string]: string | undefined };
 export type AccessTokenStatus = "active" | "expired";
 export interface AccessToken {
   /** A generated access token. Only available on creation. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The user who created the access token. */
   creator: string;
   /** The description of the access token. */

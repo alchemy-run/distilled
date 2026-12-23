@@ -34,7 +34,7 @@ export interface BatchGetDefaultRequest {
   configurationIds?: StringList | undefined;
 }
 /** Disk drive type. */
-export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME";
+export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
 /** Disk. */
 export interface Disk {
   /** ID of the disk. */
@@ -47,7 +47,7 @@ export interface Disk {
   sizeBytes: string;
 }
 /** RaidType represents different RAID configurations. */
-export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10";
+export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
 export type DiskList = Array<Disk>;
 /** RAID storage. */
 export interface Raid {
@@ -62,7 +62,8 @@ export type StoragePartitionType =
   | "EXT4"
   | "SWAP"
   | "EXT3"
-  | "XFS";
+  | "XFS"
+  | (string & {});
 export interface StoragePartition {
   /** Partition type. */
   type: StoragePartitionType;
@@ -164,7 +165,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          defaultStorages: __S(2, __c0, 2),
+          defaultStorages: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BatchGetDefaultResponse" });
   }
@@ -174,10 +175,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
-          sizeGib: S.String,
-          sizeBytes: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
+          sizeGib: S.String.pipe(S.withDecodingDefaultKey("0")),
+          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Disk" });
     case 1:
@@ -185,17 +186,17 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          disks: __S(9, __c1, 1),
+          type: S.String.pipe(S.withDecodingDefaultKey("RAID_TYPE_UNSPECIFIED")),
+          disks: __S(9, __c1, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Raid" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          sizeGib: S.String,
-          mountPoint: S.String,
-          sizeBytes: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED")),
+          sizeGib: S.String.pipe(S.withDecodingDefaultKey("0")),
+          mountPoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StoragePartition" });
     case 4:
@@ -205,7 +206,7 @@ function __c1(j: number): any {
         S.Struct({
           disk: S.optional(__S(8, __c1, 0)),
           raid: S.optional(__S(10, __c1, 2)),
-          partitions: __S(12, __c1, 4),
+          partitions: __S(12, __c1, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Storage" });
     case 6:
@@ -213,8 +214,8 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          configurationId: S.String,
-          storages: __S(14, __c1, 6),
+          configurationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          storages: __S(14, __c1, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "DefaultStorage" });
   }

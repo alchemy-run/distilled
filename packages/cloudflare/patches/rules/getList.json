@@ -2,16 +2,6 @@
   "description": "Align rules#ListsGet with distilled cloudflare/rules getList",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#GetList/input/target",
-      "value": "com.cloudflare.rules#GetListRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#GetList/output/target",
-      "value": "com.cloudflare.rules#GetListResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rules#GetList/errors",
       "value": [

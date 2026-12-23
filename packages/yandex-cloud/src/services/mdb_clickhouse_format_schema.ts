@@ -32,14 +32,15 @@ const TELEMETRY = {
 export type FormatSchemaType =
   | "FORMAT_SCHEMA_TYPE_UNSPECIFIED"
   | "FORMAT_SCHEMA_TYPE_PROTOBUF"
-  | "FORMAT_SCHEMA_TYPE_CAPNPROTO";
+  | "FORMAT_SCHEMA_TYPE_CAPNPROTO"
+  | (string & {});
 export interface CreateFormatSchemaRequest {
   /** ClickHouse cluster ID. To get a ClickHouse cluster ID, use the [ClusterService.List] method. */
   clusterId: string;
   /** Format schema name. */
   formatSchemaName?: string | undefined;
   /** Schema type. Possible values are the following: * FORMAT_SCHEMA_TYPE_PROTOBUF - [Protobuf](https://protobuf.dev/) data format (including [ProtobufSingle](https://clickhouse.com/docs/en/interfaces/formats#protobufsingle)). * FORMAT_SCHEMA_TYPE_CAPNPROTO - [Cap'n Proto](https://capnproto.org/) data format. */
-  type?: FormatSchemaType | (string & {}) | undefined;
+  type?: FormatSchemaType | undefined;
   /** [Link to the file](/docs/managed-clickhouse/operations/s3-access#get-link-to-object) of a format schema in Yandex Object Storage. Managed Service for ClickHouse works only with format schemas imported to Object Storage. */
   uri?: string | undefined;
 }
@@ -298,20 +299,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -360,10 +361,10 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          type: S.String,
-          uri: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("FORMAT_SCHEMA_TYPE_UNSPECIFIED")),
+          uri: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetFormatSchemaResponse" });
   }
@@ -390,8 +391,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          formatSchemas: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          formatSchemas: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListFormatSchemasResponse" });
   }

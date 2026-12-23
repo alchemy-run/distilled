@@ -2,16 +2,6 @@
   "description": "Align zones#HoldsDelete with distilled cloudflare/zones deleteHold",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#DeleteHold/input/target",
-      "value": "com.cloudflare.zones#DeleteHoldRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zones#DeleteHold/output/target",
-      "value": "com.cloudflare.zones#DeleteHoldResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zones#DeleteHold/errors",
       "value": [

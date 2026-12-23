@@ -2,16 +2,6 @@
   "description": "Align workers#RoutesGet with distilled cloudflare/workers getRoute",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetRoute/input/target",
-      "value": "com.cloudflare.workers#GetRouteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#GetRoute/output/target",
-      "value": "com.cloudflare.workers#GetRouteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#GetRoute/errors",
       "value": [

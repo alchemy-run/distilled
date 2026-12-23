@@ -91,17 +91,13 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings: Redacted on the way out, `string | Redacted`
-  // accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings: Redacted both ways: decoded values arrive Redacted, and
+  // a caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
     // `fields=id,name` (scripts/convert.ts adds `fields` to every GET).
     [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — wire names ARE
   // the TS names, so no runtime case discrimination is needed.

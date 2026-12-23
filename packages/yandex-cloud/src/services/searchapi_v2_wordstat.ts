@@ -31,20 +31,22 @@ export type GetDynamicsRequestPeriod =
   | "PERIOD_UNSPECIFIED"
   | "PERIOD_MONTHLY"
   | "PERIOD_WEEKLY"
-  | "PERIOD_DAILY";
+  | "PERIOD_DAILY"
+  | (string & {});
 export type StringList = Array<string>;
 export type Device =
   | "DEVICE_UNSPECIFIED"
   | "DEVICE_ALL"
   | "DEVICE_DESKTOP"
   | "DEVICE_PHONE"
-  | "DEVICE_TABLET";
-export type DeviceList = Array<Device | (string & {})>;
+  | "DEVICE_TABLET"
+  | (string & {});
+export type DeviceList = Array<Device>;
 export interface GetDynamicsRequest {
   /** Keyword. */
   phrase?: string | undefined;
   /** The period of aggregation of the number of queries. */
-  period?: GetDynamicsRequestPeriod | (string & {}) | undefined;
+  period?: GetDynamicsRequestPeriod | undefined;
   /** The start of the period data is requested for. */
   fromDate?: string | undefined;
   /** The end of the period data is requested for. */
@@ -73,12 +75,13 @@ export type GetRegionsDistributionRequestRegion =
   | "REGION_UNSPECIFIED"
   | "REGION_ALL"
   | "REGION_CITIES"
-  | "REGION_REGIONS";
+  | "REGION_REGIONS"
+  | (string & {});
 export interface GetRegionsDistributionRequest {
   /** Keyword */
   phrase?: string | undefined;
   /** Show query distribution only by city, only by region, or everywhere. */
-  region?: GetRegionsDistributionRequestRegion | (string & {}) | undefined;
+  region?: GetRegionsDistributionRequestRegion | undefined;
   /** A list of device types a query was made from. */
   devices?: DeviceList | undefined;
   /** ID of the folder. */
@@ -242,8 +245,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.optional(S.String),
-          count: S.String,
-          share: S.Number,
+          count: S.String.pipe(S.withDecodingDefaultKey("0")),
+          share: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "GetDynamicsResponseDynamicsInfo" });
     case 2:
@@ -251,7 +254,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(2, __c0, 2),
+          results: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetDynamicsResponse" });
   }
@@ -289,10 +292,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          region: S.String,
-          count: S.String,
-          share: S.Number,
-          affinityIndex: S.Number,
+          region: S.String.pipe(S.withDecodingDefaultKey("")),
+          count: S.String.pipe(S.withDecodingDefaultKey("0")),
+          share: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          affinityIndex: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "GetRegionsDistributionResponseRegionInfo" });
     case 2:
@@ -300,7 +303,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(14, __c3, 2),
+          results: __S(14, __c3, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRegionsDistributionResponse" });
   }
@@ -323,9 +326,9 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          label: S.String,
-          children: S.suspend(() => __S(18, __c4, 2)),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          label: S.String.pipe(S.withDecodingDefaultKey("")),
+          children: S.suspend(() => __S(18, __c4, 2)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRegionsTreeResponseRegionInfo" });
     case 2:
@@ -333,7 +336,7 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          regions: __S(18, __c4, 2),
+          regions: __S(18, __c4, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRegionsTreeResponse" });
   }
@@ -360,8 +363,8 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          phrase: S.String,
-          count: S.String,
+          phrase: S.String.pipe(S.withDecodingDefaultKey("")),
+          count: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetTopResponsePhraseInfo" });
     case 2:
@@ -369,9 +372,9 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          totalCount: S.String,
-          results: __S(22, __c5, 2),
-          associations: __S(22, __c5, 2),
+          totalCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          results: __S(22, __c5, 2).pipe(S.withDecodingDefaultKey([])),
+          associations: __S(22, __c5, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetTopResponse" });
   }

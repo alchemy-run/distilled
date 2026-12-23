@@ -143,7 +143,8 @@ export type TenantMemberRole =
   | "TENANT_MEMBER_ROLE_EDITOR"
   | "TENANT_MEMBER_ROLE_ADMIN"
   | "TENANT_MEMBER_ROLE_READER"
-  | "TENANT_MEMBER_ROLE_ACCOUNTANT";
+  | "TENANT_MEMBER_ROLE_ACCOUNTANT"
+  | (string & {});
 export interface TenantMember {
   /** The ID of the user. User IDs should be treated as opaque by clients. */
   userId: string;
@@ -249,11 +250,11 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String,
-          firstName: S.String,
-          lastName: S.String,
-          email: S.String,
-          role: S.String,
+          userId: S.String.pipe(S.withDecodingDefaultKey("")),
+          firstName: S.String.pipe(S.withDecodingDefaultKey("")),
+          lastName: S.String.pipe(S.withDecodingDefaultKey("")),
+          email: S.String.pipe(S.withDecodingDefaultKey("")),
+          role: S.String.pipe(S.withDecodingDefaultKey("TENANT_MEMBER_ROLE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "TenantMember" });
     case 2:
@@ -261,7 +262,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(2, __c0, 2),
+          members: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListTenantMembersResponse" });
   }

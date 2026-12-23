@@ -2,16 +2,6 @@
   "description": "Align stream#WatermarksCreate with distilled cloudflare/stream createWatermark",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#CreateWatermark/input/target",
-      "value": "com.cloudflare.stream#CreateWatermarkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#CreateWatermark/output/target",
-      "value": "com.cloudflare.stream#CreateWatermarkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.stream#CreateWatermark/errors",
       "value": [

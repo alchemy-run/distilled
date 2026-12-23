@@ -59,7 +59,7 @@ export interface ConfirmDedicatedNashaTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmDedicatedNashaTerminationResponse = string;
 export interface CreateDedicatedNashaChangeContactRequest {
@@ -322,7 +322,7 @@ export interface DedicatedStorageMetricsTokenResult {
   /** The url of the endpoint */
   endpoint?: string | undefined;
   /** The token value */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetDedicatedNashaPartitionRequest {
   /** The internal name of your storage */
@@ -1827,7 +1827,7 @@ function __c24(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(97, __c24, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(97, __c24, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/dedicated/nasha", code: 200 })),
       ).annotate({ identifier: "ListDedicatedNashaRequest" });
   }

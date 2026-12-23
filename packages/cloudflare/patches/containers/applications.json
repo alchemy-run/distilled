@@ -407,17 +407,17 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/name/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.containers#CreateApplicationRequest/members/name/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/scheduling_policy/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.containers#CreateApplicationRequest/members/scheduling_policy/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/configuration",
+      "path": "/shapes/com.cloudflare.containers#CreateApplicationRequest/members/configuration",
       "value": {
         "target": "com.cloudflare.containers#CcModifyUserDeploymentConfiguration",
         "traits": {
@@ -427,7 +427,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#CreateContainerApplicationRequest/members/affinities",
+      "path": "/shapes/com.cloudflare.containers#CreateApplicationRequest/members/affinities",
       "value": {
         "target": "smithy.api#Document",
         "traits": {
@@ -437,7 +437,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/configuration",
+      "path": "/shapes/com.cloudflare.containers#EditApplicationRequest/members/configuration",
       "value": {
         "target": "com.cloudflare.containers#CcModifyUserDeploymentConfiguration",
         "traits": {
@@ -447,7 +447,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/instances",
+      "path": "/shapes/com.cloudflare.containers#EditApplicationRequest/members/instances",
       "value": {
         "target": "smithy.api#Integer",
         "traits": {
@@ -457,7 +457,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/scheduling_policy",
+      "path": "/shapes/com.cloudflare.containers#EditApplicationRequest/members/scheduling_policy",
       "value": {
         "target": "com.cloudflare.containers#CcSchedulingPolicy",
         "traits": {
@@ -467,21 +467,13 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.containers#UpdateContainerApplicationRequest/members/affinities",
+      "path": "/shapes/com.cloudflare.containers#EditApplicationRequest/members/affinities",
       "value": {
         "target": "smithy.api#Document",
         "traits": {
           "smithy.api#documentation": "Placement affinities. Not in the API reference; Wrangler's ModifyApplicationRequestBody has it (https://github.com/cloudflare/workers-sdk/blob/main/packages/containers-shared/src/client/models/ModifyApplicationRequestBody.ts)."
         }
       }
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#CcContainersModifyApplicationConfiguration"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.containers#CcContainersModifyApplicationConfigurationAuthorizedKeysList"
     }
   ]
 }

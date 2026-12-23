@@ -41,39 +41,39 @@ export interface GetInventoryRequest {
   registrationId: string;
 }
 /** Browser extension host permissions (URL patterns). */
-export type BrexInstalledExtensionHostPermissionsList = Array<string>;
+export type InstalledExtensionHostPermissions = Array<string>;
 /** How the extension was installed. */
-export type BrexInstalledExtensionInstallType =
+export type InstalledExtensionInstallType =
   | "development"
   | "normal"
   | "admin"
   | "sideload"
   | "other";
 /** Browser extension API permissions. */
-export type BrexInstalledExtensionPermissionsList = Array<string>;
-export interface BrexInstalledExtension {
+export type InstalledExtensionPermissions = Array<string>;
+export interface InstalledExtension {
   /** Whether the extension is enabled. */
   enabled: boolean;
   /** Browser extension host permissions (URL patterns). */
-  hostPermissions: BrexInstalledExtensionHostPermissionsList;
+  hostPermissions: InstalledExtensionHostPermissions;
   /** Browser extension ID. */
   id: string;
   /** How the extension was installed. */
-  installType: BrexInstalledExtensionInstallType;
+  installType: InstalledExtensionInstallType;
   /** Browser extension display name. */
   name: string;
   /** Browser extension API permissions. */
-  permissions: BrexInstalledExtensionPermissionsList;
+  permissions: InstalledExtensionPermissions;
   /** Browser extension version string. */
   version: string;
 }
-export type GetInventoryResponseInstalledExtensionsList = Array<BrexInstalledExtension>;
+export type GetInventoryResponseInstalledExtensions = Array<InstalledExtension>;
 export interface GetInventoryResponse {
   /** Cloudflare account internal ID. */
   accountId: string;
   /** When the device state row was created. */
   createdAt: string;
-  installedExtensions: GetInventoryResponseInstalledExtensionsList;
+  installedExtensions: GetInventoryResponseInstalledExtensions;
   /** When the browser extension took the inventory snapshot. */
   observedAt: string;
   /** Physical device ID from trusted device identity. */
@@ -168,7 +168,7 @@ function __c1(j: number): any {
           permissions: __S(9, __c1, 1),
           version: S.String,
         }),
-      ).annotate({ identifier: "BrexInstalledExtension" });
+      ).annotate({ identifier: "InstalledExtension" });
     case 3:
       return S.Array(__S(10, __c1, 2));
     case 4:

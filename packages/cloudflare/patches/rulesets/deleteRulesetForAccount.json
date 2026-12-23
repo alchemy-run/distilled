@@ -2,13 +2,8 @@
   "description": "Align rulesets#DeleteForAccount with distilled cloudflare/rulesets deleteRulesetForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rulesets#DeleteRulesetForAccount/input/target",
-      "value": "com.cloudflare.rulesets#DeleteRulesetForAccountRequest"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.rulesets#DeleteRulesetForAccount/errors",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteAccountRuleset/errors",
       "value": [
         {
           "target": "com.cloudflare.rulesets#RulesetNotFound"

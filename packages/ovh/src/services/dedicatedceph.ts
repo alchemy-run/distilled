@@ -59,7 +59,7 @@ export interface ConfirmDedicatedCephTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmDedicatedCephTerminationResponse = string;
 /** List of new ACLs */
@@ -1735,7 +1735,7 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(105, __c26, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(105, __c26, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/dedicated/ceph", code: 200 })),
       ).annotate({ identifier: "ListDedicatedCephRequest" });
     case 3:

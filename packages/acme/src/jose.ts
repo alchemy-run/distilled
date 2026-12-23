@@ -8,7 +8,6 @@
  */
 
 import { fromBase64Url, toBase64Url } from "@distilled.cloud/core/base64";
-import { reveal } from "@distilled.cloud/core/redacted";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import { JoseError } from "./errors.ts";
@@ -79,9 +78,9 @@ export const generateAccountKey = (
   });
 
 /** Parse a private JWK from its JSON text. */
-export const parseJwk = (key: Redacted.Redacted<string> | string): Effect.Effect<Jwk, JoseError> =>
+export const parseJwk = (key: Redacted.Redacted<string>): Effect.Effect<Jwk, JoseError> =>
   Effect.try({
-    try: () => JSON.parse(reveal(key)) as Jwk,
+    try: () => JSON.parse(Redacted.value(key)) as Jwk,
     catch: (cause) =>
       new JoseError({
         message: "The account key is not a JSON Web Key.",
@@ -168,10 +167,10 @@ export const signExternalAccountBinding = (options: {
   readonly jwk: Jwk;
   readonly url: string;
   readonly keyId: string;
-  readonly hmacKey: Redacted.Redacted<string> | string;
+  readonly hmacKey: Redacted.Redacted<string>;
 }): Effect.Effect<FlattenedJws, JoseError> =>
   Effect.gen(function* () {
-    const raw = reveal(options.hmacKey);
+    const raw = Redacted.value(options.hmacKey);
     const keyBytes = fromBase64Url(raw);
     if (keyBytes === undefined || keyBytes.byteLength === 0) {
       return yield* new JoseError({

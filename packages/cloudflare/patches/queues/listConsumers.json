@@ -2,16 +2,6 @@
   "description": "Align queues#ConsumersList with distilled cloudflare/queues listConsumers",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#ListConsumers/input/target",
-      "value": "com.cloudflare.queues#ListConsumersRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#ListConsumers/output/target",
-      "value": "com.cloudflare.queues#ListConsumersResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#ListConsumers/traits/smithy.api#paginated",
       "value": {

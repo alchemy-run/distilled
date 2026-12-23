@@ -325,7 +325,8 @@ export type DependabotAlertReachabilityReason =
   | "reachable_vulnerable_function_called"
   | "unreachable_vulnerable_function_not_called"
   | "potentially_reachable_unresolved_dynamic_call"
-  | "potentially_reachable_vulnerability_not_reviewable";
+  | "potentially_reachable_vulnerability_not_reviewable"
+  | "potentially_reachable_minified_files_function";
 /** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. */
 export interface DependabotAlertReachability {
   /** The reachability verdict for the alert. - `reachable`: a path from the repository's code reaches a vulnerable function. - `unreachable`: no path from the repository's code reaches a vulnerable function. - `potentially_reachable`: reachability could not be determined with confidence; review manually. - `unavailable`: no verdict has been computed for the alert yet. - `disabled`: reachability analysis is not enabled for the repository. */
@@ -429,6 +430,68 @@ export interface DependabotRunnerSettings {
   /** Runner group Dependabot uses, or `null` for no group. */
   runner_group: string | null;
 }
+export interface GetUpdateJobRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The ID of the Dependabot version update job. You can find this at the end of the URL for the job on GitHub, or in the `job_id` field of the job. */
+  update_job_id: number;
+}
+/** The status of the job. */
+export type DependabotUpdateJobStatus =
+  | "queued"
+  | "in_progress"
+  | "completed"
+  | "completed_with_errors"
+  | "failed"
+  | "cancelled";
+/** What started the job. */
+export type DependabotUpdateJobTrigger =
+  | "api"
+  | "schedule"
+  | "button"
+  | "config_change"
+  | "unknown";
+/** The directories the job checked. */
+export type DependabotUpdateJobDirectoriesList = Array<string>;
+/** Numbers of the pull requests the job published. */
+export type DependabotUpdateJobPullRequestsList = Array<number>;
+export interface DependabotUpdateJobErrorsItem {
+  /** The type of error. */
+  type: string;
+  /** A description of the error. */
+  message: string;
+}
+/** Errors the job reported. */
+export type DependabotUpdateJobErrorsList = Array<DependabotUpdateJobErrorsItem>;
+/** A Dependabot version update job. */
+export interface DependabotUpdateJob {
+  /** The ID of the job. */
+  job_id: number;
+  /** The ID of the `dependabot.yml` entry the job ran. */
+  update_config_id: number;
+  /** The status of the job. */
+  status: DependabotUpdateJobStatus;
+  /** The time the job finished, in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+  finished_at: string | null;
+  /** What started the job. */
+  trigger: DependabotUpdateJobTrigger;
+  /** The `package-ecosystem` of the `dependabot.yml` entry, for example `npm` or `github-actions`. */
+  package_ecosystem: string | null;
+  /** The directories the job checked. */
+  directories: DependabotUpdateJobDirectoriesList;
+  /** The branch the job checked. */
+  target_branch: string;
+  /** The name of the multi-ecosystem group, if the job ran as part of a group run. */
+  multi_ecosystem_group: string | null;
+  /** Numbers of the pull requests the job published. */
+  pull_requests: DependabotUpdateJobPullRequestsList;
+  /** Errors the job reported. */
+  errors: DependabotUpdateJobErrorsList;
+  /** The URL of the job's page on GitHub. */
+  html_url: string;
+}
 export type ListAlertsForEnterpriseRequestHasCase1Item = "patch";
 export type ListAlertsForEnterpriseRequestHasCase1List = Array<
   ListAlertsForEnterpriseRequestHasCase1Item | (string & {})
@@ -524,7 +587,8 @@ export type DependabotAlertWithRepositoryReachabilityReason =
   | "reachable_vulnerable_function_called"
   | "unreachable_vulnerable_function_not_called"
   | "potentially_reachable_unresolved_dynamic_call"
-  | "potentially_reachable_vulnerability_not_reviewable";
+  | "potentially_reachable_vulnerability_not_reviewable"
+  | "potentially_reachable_minified_files_function";
 /** The reachability result for the vulnerability that triggered the alert, indicating whether a vulnerable function is reachable from the repository's own code. */
 export interface DependabotAlertWithRepositoryReachability {
   /** The reachability verdict for the alert. - `reachable`: a path from the repository's code reaches a vulnerable function. - `unreachable`: no path from the repository's code reaches a vulnerable function. - `potentially_reachable`: reachability could not be determined with confidence; review manually. - `unavailable`: no verdict has been computed for the alert yet. - `disabled`: reachability analysis is not enabled for the repository. */
@@ -984,7 +1048,7 @@ export interface MinimalRepository {
   permissions?: MinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -1085,6 +1149,35 @@ export interface SetSelectedReposForOrgSecretRequest {
   selected_repository_ids: SetSelectedReposForOrgSecretRequestSelectedRepositoryIdsList;
 }
 export interface SetSelectedReposForOrgSecretResponse {}
+export interface TriggerMultiEcosystemGroupUpdateRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The name of the multi-ecosystem group, as set under `multi-ecosystem-groups` in `dependabot.yml`. */
+  group_name: string;
+}
+/** One job per member of the group. */
+export type DependabotMultiEcosystemGroupUpdateJobsList = Array<DependabotUpdateJob>;
+/** The Dependabot version update jobs for a multi-ecosystem group, one per member. */
+export interface DependabotMultiEcosystemGroupUpdate {
+  /** The name of the multi-ecosystem group. */
+  multi_ecosystem_group: string;
+  /** One job per member of the group. */
+  jobs: DependabotMultiEcosystemGroupUpdateJobsList;
+}
+export interface TriggerVersionUpdateRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The entry's `package-ecosystem` in `dependabot.yml`, for example `npm` or `github-actions`. */
+  package_ecosystem: string;
+  /** A directory the entry covers, through its `directory` or `directories`. Use `/` for the repository root. */
+  directory: string;
+  /** The entry's `target-branch`. Defaults to the repository's default branch. */
+  target_branch?: string | undefined;
+}
 /** The state of the Dependabot alert. A `dismissed_reason` must be provided when setting the state to `dismissed`. */
 export type UpdateAlertRequestState = "dismissed" | "open";
 /** **Required when `state` is `dismissed`.** A reason for dismissing the alert. */
@@ -1199,7 +1292,7 @@ export const createOrUpdateRepoSecret: API.OperationMethod<
   CreateOrUpdateRepoSecretError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<CreateOrUpdateRepoSecretRequest>,
+  input: __S(672, __c21, 0) as any as S.Schema<CreateOrUpdateRepoSecretRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<CreateOrUpdateRepoSecretResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1217,7 +1310,7 @@ export const deleteOrgSecret: API.OperationMethod<
   DeleteOrgSecretError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<DeleteOrgSecretRequest>,
+  input: __S(1024, __c32, 0) as any as S.Schema<DeleteOrgSecretRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteOrgSecretResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1235,7 +1328,7 @@ export const deleteRepoSecret: API.OperationMethod<
   DeleteRepoSecretError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c29, 0) as any as S.Schema<DeleteRepoSecretRequest>,
+  input: __S(1056, __c33, 0) as any as S.Schema<DeleteRepoSecretRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<DeleteRepoSecretResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1253,8 +1346,8 @@ export const getAlert: API.OperationMethod<
   GetAlertError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetAlertRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DependabotAlert>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetAlertRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DependabotAlert>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1271,8 +1364,8 @@ export const getOrgPublicKey: API.OperationMethod<
   GetOrgPublicKeyError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c34, 0) as any as S.Schema<GetOrgPublicKeyRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<DependabotPublicKey>,
+  input: __S(1216, __c38, 0) as any as S.Schema<GetOrgPublicKeyRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<DependabotPublicKey>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1289,8 +1382,8 @@ export const getOrgSecret: API.OperationMethod<
   GetOrgSecretError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<GetOrgSecretRequest>,
-  output: __S(1184, __c37, 0) as any as S.Schema<OrganizationDependabotSecret>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetOrgSecretRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<OrganizationDependabotSecret>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1307,8 +1400,8 @@ export const getRepoPublicKey: API.OperationMethod<
   GetRepoPublicKeyError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c38, 0) as any as S.Schema<GetRepoPublicKeyRequest>,
-  output: __S(1120, __c35, 0) as any as S.Schema<DependabotPublicKey>,
+  input: __S(1344, __c42, 0) as any as S.Schema<GetRepoPublicKeyRequest>,
+  output: __S(1248, __c39, 0) as any as S.Schema<DependabotPublicKey>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1325,8 +1418,8 @@ export const getRepoSecret: API.OperationMethod<
   GetRepoSecretError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetRepoSecretRequest>,
-  output: __S(1280, __c40, 0) as any as S.Schema<DependabotSecret>,
+  input: __S(1376, __c43, 0) as any as S.Schema<GetRepoSecretRequest>,
+  output: __S(1408, __c44, 0) as any as S.Schema<DependabotSecret>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1353,6 +1446,24 @@ export const getRepositoryRunnerSettings: API.OperationMethod<
   span: "GetRepositoryRunnerSettings",
 }));
 
+export type GetUpdateJobError = GithubOpError;
+/** Get a Dependabot version update job Gets the status of a Dependabot version update job, the pull requests it published, and what it ran against. Requires write access to the repository, the same as the job's page on GitHub. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository. */
+export const getUpdateJob: API.OperationMethod<
+  GetUpdateJobRequest,
+  DependabotUpdateJob,
+  GetUpdateJobError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<GetUpdateJobRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<DependabotUpdateJob>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetUpdateJob",
+}));
+
 export type ListAlertsForEnterpriseError = GithubOpError;
 /** List Dependabot alerts for an enterprise Lists Dependabot alerts for repositories that are owned by the specified enterprise. The authenticated user must be a member of the enterprise to use this endpoint. Alerts are only returned for organizations in the enterprise for which you are an organization owner or a security manager. For more information about security managers, see "[Managing security managers in your organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)." OAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. */
 export const listAlertsForEnterprise: API.OperationMethod<
@@ -1361,8 +1472,8 @@ export const listAlertsForEnterprise: API.OperationMethod<
   ListAlertsForEnterpriseError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<ListAlertsForEnterpriseRequest>,
-  output: __S(258, __c8, 2) as any as S.Schema<ListAlertsForEnterpriseResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<ListAlertsForEnterpriseRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<ListAlertsForEnterpriseResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1379,8 +1490,8 @@ export const listAlertsForOrg: API.OperationMethod<
   ListAlertsForOrgError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListAlertsForOrgRequest>,
-  output: __S(258, __c8, 2) as any as S.Schema<ListAlertsForOrgResponse>,
+  input: __S(416, __c13, 0) as any as S.Schema<ListAlertsForOrgRequest>,
+  output: __S(354, __c11, 2) as any as S.Schema<ListAlertsForOrgResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1397,8 +1508,8 @@ export const listAlertsForRepo: API.OperationMethod<
   ListAlertsForRepoError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListAlertsForRepoRequest>,
-  output: __S(354, __c11, 2) as any as S.Schema<ListAlertsForRepoResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListAlertsForRepoRequest>,
+  output: __S(450, __c14, 2) as any as S.Schema<ListAlertsForRepoResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1417,8 +1528,8 @@ export const listOrgSecrets: API.PaginatedOperationMethod<
   OrganizationDependabotSecret
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListOrgSecretsRequest>,
-    output: __S(386, __c12, 2) as any as S.Schema<ListOrgSecretsResponse>,
+    input: __S(480, __c15, 0) as any as S.Schema<ListOrgSecretsRequest>,
+    output: __S(482, __c15, 2) as any as S.Schema<ListOrgSecretsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1445,8 +1556,8 @@ export const listRepoSecrets: API.PaginatedOperationMethod<
   DependabotSecret
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c13, 0) as any as S.Schema<ListRepoSecretsRequest>,
-    output: __S(418, __c13, 2) as any as S.Schema<ListRepoSecretsResponse>,
+    input: __S(512, __c16, 0) as any as S.Schema<ListRepoSecretsRequest>,
+    output: __S(514, __c16, 2) as any as S.Schema<ListRepoSecretsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1473,8 +1584,8 @@ export const listSelectedReposForOrgSecret: API.PaginatedOperationMethod<
   MinimalRepository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c14, 0) as any as S.Schema<ListSelectedReposForOrgSecretRequest>,
-    output: __S(460, __c14, 12) as any as S.Schema<ListSelectedReposForOrgSecretResponse>,
+    input: __S(544, __c17, 0) as any as S.Schema<ListSelectedReposForOrgSecretRequest>,
+    output: __S(556, __c17, 12) as any as S.Schema<ListSelectedReposForOrgSecretResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1499,7 +1610,7 @@ export const removeSelectedRepoFromOrgSecret: API.OperationMethod<
   RemoveSelectedRepoFromOrgSecretError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<RemoveSelectedRepoFromOrgSecretRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<RemoveSelectedRepoFromOrgSecretRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<RemoveSelectedRepoFromOrgSecretResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1519,8 +1630,8 @@ export const repositoryAccessForEnterprise: API.PaginatedOperationMethod<
   SimpleRepository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c16, 0) as any as S.Schema<RepositoryAccessForEnterpriseRequest>,
-    output: __S(545, __c17, 1) as any as S.Schema<DependabotRepositoryAccessDetails>,
+    input: __S(608, __c19, 0) as any as S.Schema<RepositoryAccessForEnterpriseRequest>,
+    output: __S(641, __c20, 1) as any as S.Schema<DependabotRepositoryAccessDetails>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1547,8 +1658,8 @@ export const repositoryAccessForOrg: API.PaginatedOperationMethod<
   SimpleRepository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c18, 0) as any as S.Schema<RepositoryAccessForOrgRequest>,
-    output: __S(545, __c17, 1) as any as S.Schema<DependabotRepositoryAccessDetails>,
+    input: __S(704, __c22, 0) as any as S.Schema<RepositoryAccessForOrgRequest>,
+    output: __S(641, __c20, 1) as any as S.Schema<DependabotRepositoryAccessDetails>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1573,7 +1684,7 @@ export const setRepositoryAccessDefaultLevel: API.OperationMethod<
   SetRepositoryAccessDefaultLevelError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<SetRepositoryAccessDefaultLevelRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<SetRepositoryAccessDefaultLevelRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SetRepositoryAccessDefaultLevelResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1591,7 +1702,7 @@ export const setRepositoryAccessDefaultLevelForEnterprise: API.OperationMethod<
   SetRepositoryAccessDefaultLevelForEnterpriseError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<SetRepositoryAccessDefaultLevelForEnterpriseRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<SetRepositoryAccessDefaultLevelForEnterpriseRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SetRepositoryAccessDefaultLevelForEnterpriseResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1609,7 +1720,7 @@ export const setRepositoryRunnerSettings: API.OperationMethod<
   SetRepositoryRunnerSettingsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<SetRepositoryRunnerSettingsRequest>,
+  input: __S(800, __c25, 0) as any as S.Schema<SetRepositoryRunnerSettingsRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<DependabotRunnerSettings>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1627,7 +1738,7 @@ export const setSelectedReposForOrgSecret: API.OperationMethod<
   SetSelectedReposForOrgSecretError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<SetSelectedReposForOrgSecretRequest>,
+  input: __S(832, __c26, 0) as any as S.Schema<SetSelectedReposForOrgSecretRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<SetSelectedReposForOrgSecretResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1635,6 +1746,42 @@ export const setSelectedReposForOrgSecret: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SetSelectedReposForOrgSecret",
+}));
+
+export type TriggerMultiEcosystemGroupUpdateError = GithubOpError;
+/** Trigger Dependabot version updates for a multi-ecosystem group Starts Dependabot version updates for every member of a multi-ecosystem group in `dependabot.yml`, together, so the group's combined pull request is created or updated. If the group's latest jobs are unfinished or started in the last minute, those jobs are returned instead of starting new ones. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository. */
+export const triggerMultiEcosystemGroupUpdate: API.OperationMethod<
+  TriggerMultiEcosystemGroupUpdateRequest,
+  DependabotMultiEcosystemGroupUpdate,
+  TriggerMultiEcosystemGroupUpdateError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c27, 0) as any as S.Schema<TriggerMultiEcosystemGroupUpdateRequest>,
+  output: __S(866, __c27, 2) as any as S.Schema<DependabotMultiEcosystemGroupUpdate>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TriggerMultiEcosystemGroupUpdate",
+}));
+
+export type TriggerVersionUpdateError = GithubOpError;
+/** Trigger a Dependabot version update Starts a Dependabot version update for one `dependabot.yml` entry, identified by its package ecosystem, a directory it covers, and its target branch. The job checks every directory of the entry. If the entry's latest version update job is unfinished or started in the last minute, that job is returned instead of starting a new one. Entries that belong to a multi-ecosystem group can't be updated on their own. Use "[Trigger Dependabot version updates for a multi-ecosystem group](https://docs.github.com/rest/dependabot/updates#trigger-dependabot-version-updates-for-a-multi-ecosystem-group)" instead. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint, or the `public_repo` scope for a public repository. */
+export const triggerVersionUpdate: API.OperationMethod<
+  TriggerVersionUpdateRequest,
+  DependabotUpdateJob,
+  TriggerVersionUpdateError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(896, __c28, 0) as any as S.Schema<TriggerVersionUpdateRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<DependabotUpdateJob>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "TriggerVersionUpdate",
 }));
 
 export type UpdateAlertError = GithubOpError;
@@ -1645,8 +1792,8 @@ export const updateAlert: API.OperationMethod<
   UpdateAlertError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(801, __c25, 1) as any as S.Schema<UpdateAlertRequest>,
-  output: __S(1056, __c33, 0) as any as S.Schema<DependabotAlert>,
+  input: __S(929, __c29, 1) as any as S.Schema<UpdateAlertRequest>,
+  output: __S(1184, __c37, 0) as any as S.Schema<DependabotAlert>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1663,7 +1810,7 @@ export const updateRepositoryAccessForEnterprise: API.OperationMethod<
   UpdateRepositoryAccessForEnterpriseError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<UpdateRepositoryAccessForEnterpriseRequest>,
+  input: __S(960, __c30, 0) as any as S.Schema<UpdateRepositoryAccessForEnterpriseRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateRepositoryAccessForEnterpriseResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1681,7 +1828,7 @@ export const updateRepositoryAccessForOrg: API.OperationMethod<
   UpdateRepositoryAccessForOrgError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<UpdateRepositoryAccessForOrgRequest>,
+  input: __S(992, __c31, 0) as any as S.Schema<UpdateRepositoryAccessForOrgRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<UpdateRepositoryAccessForOrgResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -1785,6 +1932,60 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          update_job_id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/repos/{owner}/{repo}/dependabot/updates/{update_job_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetUpdateJobRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          message: S.String,
+        }),
+      ).annotate({ identifier: "DependabotUpdateJobErrorsItem" });
+    case 1:
+      return S.Array(__S(288, __c9, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          job_id: S.Number,
+          update_config_id: S.Number,
+          status: S.String,
+          finished_at: S.NullOr(S.String),
+          trigger: S.String,
+          package_ecosystem: S.NullOr(S.String),
+          directories: __S(160, __c5, 0),
+          target_branch: S.String,
+          multi_ecosystem_group: S.NullOr(S.String),
+          pull_requests: __S(256, __c8, 0),
+          errors: __S(289, __c9, 1),
+          html_url: S.String,
+        }),
+      ).annotate({ identifier: "DependabotUpdateJob" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           enterprise: S.String.pipe(T.Label()),
           classification: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
@@ -1807,41 +2008,41 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListAlertsForEnterpriseRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           number: S.Number,
           state: S.String,
-          dependency: __S(1025, __c32, 1),
-          security_advisory: __S(1039, __c32, 15),
-          security_vulnerability: __S(1027, __c32, 3),
+          dependency: __S(1153, __c36, 1),
+          security_advisory: __S(1167, __c36, 15),
+          security_vulnerability: __S(1155, __c36, 3),
           url: S.String,
           html_url: S.String,
           created_at: S.String,
           updated_at: S.String,
           dismissed_at: S.NullOr(S.String),
-          dismissed_by: S.NullOr(__S(992, __c31, 0)),
+          dismissed_by: S.NullOr(__S(1120, __c35, 0)),
           dismissed_reason: S.NullOr(S.String),
           dismissed_comment: S.NullOr(S.String),
           fixed_at: S.NullOr(S.String),
           auto_dismissed_at: S.optional(S.NullOr(S.String)),
-          dismissal_request: S.optional(S.NullOr(__S(1041, __c32, 17))),
-          assignees: S.optional(__S(1042, __c32, 18)),
-          reachability: S.optional(__S(1043, __c32, 19)),
-          repository: __S(288, __c9, 0),
+          dismissal_request: S.optional(S.NullOr(__S(1169, __c36, 17))),
+          assignees: S.optional(__S(1170, __c36, 18)),
+          reachability: S.optional(__S(1171, __c36, 19)),
+          repository: __S(384, __c12, 0),
         }),
       ).annotate({ identifier: "DependabotAlertWithRepository" });
     case 1:
-      return S.Array(__S(256, __c8, 0));
+      return S.Array(__S(352, __c11, 0));
     case 2:
-      return S.suspend(() => __S(257, __c8, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(353, __c11, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAlertsForEnterpriseResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1850,7 +2051,7 @@ function __c9(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          owner: __S(992, __c31, 0),
+          owner: __S(1120, __c35, 0),
           private: S.Boolean,
           html_url: S.String,
           description: S.NullOr(S.String),
@@ -1896,7 +2097,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "SimpleRepository" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1924,7 +2125,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ListAlertsForOrgRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1952,14 +2153,14 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListAlertsForRepoRequest" });
     case 1:
-      return S.Array(__S(1056, __c33, 0));
+      return S.Array(__S(1184, __c37, 0));
     case 2:
-      return S.suspend(() => __S(353, __c11, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(449, __c14, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAlertsForRepoResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1970,17 +2171,17 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/orgs/{org}/dependabot/secrets", code: 200 })),
       ).annotate({ identifier: "ListOrgSecretsRequest" });
     case 1:
-      return S.Array(__S(1184, __c37, 0));
+      return S.Array(__S(1312, __c41, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          secrets: __S(385, __c12, 1),
+          secrets: __S(481, __c15, 1),
         }),
       ).annotate({ identifier: "ListOrgSecretsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1994,17 +2195,17 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListRepoSecretsRequest" });
     case 1:
-      return S.Array(__S(1280, __c40, 0));
+      return S.Array(__S(1408, __c44, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          secrets: __S(417, __c13, 1),
+          secrets: __S(513, __c16, 1),
         }),
       ).annotate({ identifier: "ListRepoSecretsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2068,26 +2269,26 @@ function __c14(j: number): any {
         identifier: "SecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewersItem",
       });
     case 6:
-      return S.Array(__S(453, __c14, 5));
+      return S.Array(__S(549, __c17, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          reviewers: S.optional(__S(454, __c14, 6)),
+          reviewers: S.optional(__S(550, __c17, 6)),
         }),
       ).annotate({ identifier: "SecurityAndAnalysisSecretScanningDelegatedBypassOptions" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          advanced_security: S.optional(__S(452, __c14, 4)),
-          code_security: S.optional(__S(452, __c14, 4)),
-          dependabot_security_updates: S.optional(__S(452, __c14, 4)),
-          secret_scanning: S.optional(__S(452, __c14, 4)),
-          secret_scanning_push_protection: S.optional(__S(452, __c14, 4)),
-          secret_scanning_non_provider_patterns: S.optional(__S(452, __c14, 4)),
-          secret_scanning_ai_detection: S.optional(__S(452, __c14, 4)),
-          secret_scanning_delegated_alert_dismissal: S.optional(__S(452, __c14, 4)),
-          secret_scanning_delegated_bypass: S.optional(__S(452, __c14, 4)),
-          secret_scanning_delegated_bypass_options: S.optional(__S(455, __c14, 7)),
+          advanced_security: S.optional(__S(548, __c17, 4)),
+          code_security: S.optional(__S(548, __c17, 4)),
+          dependabot_security_updates: S.optional(__S(548, __c17, 4)),
+          secret_scanning: S.optional(__S(548, __c17, 4)),
+          secret_scanning_push_protection: S.optional(__S(548, __c17, 4)),
+          secret_scanning_non_provider_patterns: S.optional(__S(548, __c17, 4)),
+          secret_scanning_ai_detection: S.optional(__S(548, __c17, 4)),
+          secret_scanning_delegated_alert_dismissal: S.optional(__S(548, __c17, 4)),
+          secret_scanning_delegated_bypass: S.optional(__S(548, __c17, 4)),
+          secret_scanning_delegated_bypass_options: S.optional(__S(551, __c17, 7)),
         }),
       ).annotate({ identifier: "SecurityAndAnalysis" });
     case 9:
@@ -2099,7 +2300,7 @@ function __c14(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          owner: __S(992, __c31, 0),
+          owner: __S(1120, __c35, 0),
           private: S.Boolean,
           html_url: S.String,
           description: S.NullOr(S.String),
@@ -2170,35 +2371,35 @@ function __c14(j: number): any {
           pushed_at: S.optional(S.NullOr(S.String)),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(__S(449, __c14, 1)),
+          permissions: S.optional(__S(545, __c17, 1)),
           role_name: S.optional(S.String),
           temp_clone_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           delete_branch_on_merge: S.optional(S.Boolean),
           subscribers_count: S.optional(S.Number),
           network_count: S.optional(S.Number),
-          code_of_conduct: S.optional(__S(450, __c14, 2)),
-          license: S.optional(S.NullOr(__S(451, __c14, 3))),
+          code_of_conduct: S.optional(__S(546, __c17, 2)),
+          license: S.optional(S.NullOr(__S(547, __c17, 3))),
           forks: S.optional(S.Number),
           open_issues: S.optional(S.Number),
           watchers: S.optional(S.Number),
           allow_forking: S.optional(S.Boolean),
           web_commit_signoff_required: S.optional(S.Boolean),
-          security_and_analysis: S.optional(S.NullOr(__S(456, __c14, 8))),
-          custom_properties: S.optional(__S(457, __c14, 9)),
+          security_and_analysis: S.optional(S.NullOr(__S(552, __c17, 8))),
+          custom_properties: S.optional(__S(553, __c17, 9)),
         }),
       ).annotate({ identifier: "MinimalRepository" });
     case 11:
-      return S.Array(__S(458, __c14, 10));
+      return S.Array(__S(554, __c17, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
           total_count: S.Number,
-          repositories: __S(459, __c14, 11),
+          repositories: __S(555, __c17, 11),
         }),
       ).annotate({ identifier: "ListSelectedReposForOrgSecretResponse" });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2216,7 +2417,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "RemoveSelectedRepoFromOrgSecretRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2234,34 +2435,20 @@ function __c16(j: number): any {
       ).annotate({ identifier: "RepositoryAccessForEnterpriseRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(288, __c9, 0)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(384, __c12, 0)));
     case 1:
       return S.suspend(() =>
         S.Struct({
           default_level: S.optional(S.NullOr(S.String)),
-          accessible_repositories: __S(544, __c17, 0),
+          accessible_repositories: __S(640, __c20, 0),
         }),
       ).annotate({ identifier: "DependabotRepositoryAccessDetails" });
   }
 }
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.String.pipe(T.Label()),
-          page: S.optional(S.Number.pipe(T.Query())),
-          per_page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/orgs/{org}/dependabot/repository-access", code: 200 }),
-        ),
-      ).annotate({ identifier: "RepositoryAccessForOrgRequest" });
-  }
-}
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2281,7 +2468,21 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateRepoSecretRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          page: S.optional(S.Number.pipe(T.Query())),
+          per_page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/orgs/{org}/dependabot/repository-access", code: 200 }),
+        ),
+      ).annotate({ identifier: "RepositoryAccessForOrgRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2298,7 +2499,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "SetRepositoryAccessDefaultLevelRequest" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2315,7 +2516,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "SetRepositoryAccessDefaultLevelForEnterpriseRequest" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2335,14 +2536,14 @@ function __c22(j: number): any {
       ).annotate({ identifier: "SetRepositoryRunnerSettingsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.String.pipe(T.Label()),
           secret_name: S.String.pipe(T.Label()),
-          selected_repository_ids: __S(768, __c24, 0),
+          selected_repository_ids: __S(256, __c8, 0),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2353,13 +2554,50 @@ function __c23(j: number): any {
       ).annotate({ identifier: "SetSelectedReposForOrgSecretRequest" });
   }
 }
-function __c24(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          group_name: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "TriggerMultiEcosystemGroupUpdateRequest" });
+    case 1:
+      return S.Array(__S(290, __c9, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          multi_ecosystem_group: S.String,
+          jobs: __S(865, __c27, 1),
+        }),
+      ).annotate({ identifier: "DependabotMultiEcosystemGroupUpdate" });
   }
 }
-function __c25(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          package_ecosystem: S.String,
+          directory: S.String,
+          target_branch: S.optional(S.String),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/repos/{owner}/{repo}/dependabot/updates", code: 200 }),
+        ),
+      ).annotate({ identifier: "TriggerVersionUpdateRequest" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2379,7 +2617,7 @@ function __c25(j: number): any {
           dismissed_reason: S.optional(S.String),
           dismissed_comment: S.optional(S.String),
           assignees: S.optional(__S(160, __c5, 0)),
-          agent_assignment: S.optional(__S(800, __c25, 0)),
+          agent_assignment: S.optional(__S(928, __c29, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2390,14 +2628,14 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateAlertRequest" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enterprise: S.String.pipe(T.Label()),
-          repository_ids_to_add: S.optional(__S(768, __c24, 0)),
-          repository_ids_to_remove: S.optional(__S(768, __c24, 0)),
+          repository_ids_to_add: S.optional(__S(256, __c8, 0)),
+          repository_ids_to_remove: S.optional(__S(256, __c8, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -2408,21 +2646,21 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateRepositoryAccessForEnterpriseRequest" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org: S.String.pipe(T.Label()),
-          repository_ids_to_add: S.optional(__S(768, __c24, 0)),
-          repository_ids_to_remove: S.optional(__S(768, __c24, 0)),
+          repository_ids_to_add: S.optional(__S(256, __c8, 0)),
+          repository_ids_to_remove: S.optional(__S(256, __c8, 0)),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/orgs/{org}/dependabot/repository-access", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateRepositoryAccessForOrgRequest" });
   }
 }
-function __c28(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2439,7 +2677,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteOrgSecretRequest" });
   }
 }
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2457,7 +2695,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteRepoSecretRequest" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2475,7 +2713,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetAlertRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2506,7 +2744,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "NullableSimpleUser" });
   }
 }
-function __c32(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2518,7 +2756,7 @@ function __c32(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          package: S.optional(__S(1024, __c32, 0)),
+          package: S.optional(__S(1152, __c36, 0)),
           manifest_path: S.optional(S.String),
           version_requirement: S.optional(S.NullOr(S.String)),
           scope: S.optional(S.NullOr(S.String)),
@@ -2534,14 +2772,14 @@ function __c32(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          package: __S(1024, __c32, 0),
+          package: __S(1152, __c36, 0),
           severity: S.String,
           vulnerable_version_range: S.String,
-          first_patched_version: S.NullOr(__S(1026, __c32, 2)),
+          first_patched_version: S.NullOr(__S(1154, __c36, 2)),
         }),
       ).annotate({ identifier: "DependabotAlertSecurityVulnerability" });
     case 4:
-      return S.Array(__S(1027, __c32, 3));
+      return S.Array(__S(1155, __c36, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2559,8 +2797,8 @@ function __c32(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          cvss_v3: S.optional(S.NullOr(__S(1030, __c32, 6))),
-          cvss_v4: S.optional(S.NullOr(__S(1030, __c32, 6))),
+          cvss_v3: S.optional(S.NullOr(__S(1158, __c36, 6))),
+          cvss_v4: S.optional(S.NullOr(__S(1158, __c36, 6))),
         }),
       ).annotate({ identifier: "CvssSeverities" });
     case 8:
@@ -2578,7 +2816,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "DependabotAlertSecurityAdvisoryCwesItem" });
     case 10:
-      return S.Array(__S(1033, __c32, 9));
+      return S.Array(__S(1161, __c36, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -2587,7 +2825,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "DependabotAlertSecurityAdvisoryIdentifiersItem" });
     case 12:
-      return S.Array(__S(1035, __c32, 11));
+      return S.Array(__S(1163, __c36, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -2595,7 +2833,7 @@ function __c32(j: number): any {
         }),
       ).annotate({ identifier: "DependabotAlertSecurityAdvisoryReferencesItem" });
     case 14:
-      return S.Array(__S(1037, __c32, 13));
+      return S.Array(__S(1165, __c36, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -2603,15 +2841,15 @@ function __c32(j: number): any {
           cve_id: S.NullOr(S.String),
           summary: S.String,
           description: S.String,
-          vulnerabilities: __S(1028, __c32, 4),
+          vulnerabilities: __S(1156, __c36, 4),
           severity: S.String,
           classification: S.optional(S.String),
-          cvss: __S(1029, __c32, 5),
-          cvss_severities: S.optional(S.NullOr(__S(1031, __c32, 7))),
-          epss: S.optional(S.NullOr(__S(1032, __c32, 8))),
-          cwes: __S(1034, __c32, 10),
-          identifiers: __S(1036, __c32, 12),
-          references: __S(1038, __c32, 14),
+          cvss: __S(1157, __c36, 5),
+          cvss_severities: S.optional(S.NullOr(__S(1159, __c36, 7))),
+          epss: S.optional(S.NullOr(__S(1160, __c36, 8))),
+          cwes: __S(1162, __c36, 10),
+          identifiers: __S(1164, __c36, 12),
+          references: __S(1166, __c36, 14),
           published_at: S.String,
           updated_at: S.String,
           withdrawn_at: S.NullOr(S.String),
@@ -2629,13 +2867,13 @@ function __c32(j: number): any {
         S.Struct({
           id: S.optional(S.Number),
           status: S.optional(S.String),
-          requester: S.optional(__S(1040, __c32, 16)),
+          requester: S.optional(__S(1168, __c36, 16)),
           created_at: S.optional(S.String),
           url: S.optional(S.String),
         }),
       ).annotate({ identifier: "DependabotAlertDismissalRequestSimple" });
     case 18:
-      return S.Array(__S(992, __c31, 0));
+      return S.Array(__S(1120, __c35, 0));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -2645,34 +2883,34 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DependabotAlertReachability" });
   }
 }
-function __c33(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           number: S.Number,
           state: S.String,
-          dependency: __S(1025, __c32, 1),
-          security_advisory: __S(1039, __c32, 15),
-          security_vulnerability: __S(1027, __c32, 3),
+          dependency: __S(1153, __c36, 1),
+          security_advisory: __S(1167, __c36, 15),
+          security_vulnerability: __S(1155, __c36, 3),
           url: S.String,
           html_url: S.String,
           created_at: S.String,
           updated_at: S.String,
           dismissed_at: S.NullOr(S.String),
-          dismissed_by: S.NullOr(__S(992, __c31, 0)),
+          dismissed_by: S.NullOr(__S(1120, __c35, 0)),
           dismissed_reason: S.NullOr(S.String),
           dismissed_comment: S.NullOr(S.String),
           fixed_at: S.NullOr(S.String),
           auto_dismissed_at: S.optional(S.NullOr(S.String)),
-          dismissal_request: S.optional(S.NullOr(__S(1041, __c32, 17))),
-          assignees: S.optional(__S(1042, __c32, 18)),
-          reachability: S.optional(__S(1043, __c32, 19)),
+          dismissal_request: S.optional(S.NullOr(__S(1169, __c36, 17))),
+          assignees: S.optional(__S(1170, __c36, 18)),
+          reachability: S.optional(__S(1171, __c36, 19)),
         }),
       ).annotate({ identifier: "DependabotAlert" });
   }
 }
-function __c34(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2684,7 +2922,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetOrgPublicKeyRequest" });
   }
 }
-function __c35(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2695,7 +2933,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "DependabotPublicKey" });
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2708,7 +2946,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetOrgSecretRequest" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2722,7 +2960,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "OrganizationDependabotSecret" });
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2739,7 +2977,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetRepoPublicKeyRequest" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2757,7 +2995,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetRepoSecretRequest" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

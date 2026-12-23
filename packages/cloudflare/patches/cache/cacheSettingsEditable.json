@@ -3,7 +3,7 @@
   "patches": [
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#GetCacheReserveResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#GetSettingsReserveResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -14,7 +14,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#PatchCacheReserveResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#EditSettingsReserveResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -25,7 +25,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#GetRegionalTieredCacheResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#GetSettingsRegionalTieredCacheResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -36,7 +36,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#PatchRegionalTieredCacheResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#EditSettingsRegionalTieredCacheResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -47,7 +47,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#GetSmartTieredCacheResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#GetSettingsSmartTieredCacheResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -58,7 +58,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#PatchSmartTieredCacheResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#EditSettingsSmartTieredCacheResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -69,7 +69,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#GetVariantResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#GetSettingsVariantResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {
@@ -80,7 +80,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.cache#PatchVariantResponse/members/editable",
+      "path": "/shapes/com.cloudflare.cache#EditSettingsVariantResponse/members/editable",
       "value": {
         "target": "smithy.api#Boolean",
         "traits": {

@@ -654,7 +654,7 @@ export interface SshAccessDto {
   /** ID of the sandbox this SSH access is for */
   sandboxId: string;
   /** SSH access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** When the SSH access expires */
   expiresAt: string;
   /** When the SSH access was created */
@@ -719,6 +719,12 @@ export interface OtelConfig {
   endpoint: string;
   /** Headers */
   headers?: OtelConfigHeadersMap | null | undefined;
+  /** Whether metrics reported by the organization's sandboxes are forwarded to the endpoint. Organization-level metrics are forwarded regardless. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxMetricsEnabled?: boolean | undefined;
+  /** Whether traces reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxTracesEnabled?: boolean | undefined;
+  /** Whether logs reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxLogsEnabled?: boolean | undefined;
   /** Organization ID the config belongs to */
   organizationId?: string | undefined;
 }
@@ -771,7 +777,7 @@ export interface Organization {
   scimEnabled: boolean;
   /** Default region ID */
   defaultRegionId?: string | undefined;
-  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored) */
+  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored, and while WorkOS has deleted it) */
   workosOrgId?: string | undefined;
   /** Connection state of the WorkOS SCIM directory, as last reported by WorkOS (absent when no directory has ever reported in) */
   directorySyncStatus?: DirectorySyncStatus | undefined;
@@ -810,7 +816,7 @@ export interface PortPreviewUrl {
   /** Preview url */
   url: string;
   /** Access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetRegionQuotaBySandboxIdRequest {
   /** ID of the sandbox */
@@ -1067,7 +1073,7 @@ export interface SignedPortPreviewUrl {
   /** Port number of the signed preview URL */
   port: number;
   /** Token of the signed preview URL */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Signed preview url */
   url: string;
 }
@@ -1323,7 +1329,7 @@ export interface RevokeSshAccessRequest {
   /** ID or name of the sandbox */
   sandboxIdOrName: string;
   /** SSH access token to revoke. If not provided, all SSH access for the sandbox will be revoked. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
 }
@@ -1474,7 +1480,7 @@ export interface UpdateSandboxStateRequest {
 export interface UpdateSandboxStateResponse {}
 export interface ValidateSshAccessRequest {
   /** SSH access token to validate */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
 }
@@ -2790,6 +2796,9 @@ function __c18(j: number): any {
         S.Struct({
           endpoint: S.String,
           headers: S.optional(S.NullOr(__S(24, __c3, 0))),
+          sandboxMetricsEnabled: S.optional(S.Boolean),
+          sandboxTracesEnabled: S.optional(S.Boolean),
+          sandboxLogsEnabled: S.optional(S.Boolean),
           organizationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OtelConfig" });

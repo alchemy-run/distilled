@@ -18,6 +18,7 @@ import { getAnn, getProps, rawResponseRootSymbol } from "./annotations.ts";
 import { isThrottling } from "./category.ts";
 import * as Pagination from "./pagination.ts";
 import type { Operation, Protocol } from "./protocol.ts";
+import { withResponseStatus } from "./response-status.ts";
 import { takeLastRequest } from "./retry-state.ts";
 import {
   type Backoff,
@@ -142,8 +143,8 @@ export type OperationMethod<I, O, E, R> = Effect.Effect<
  * themselves are module-private, so this is how to reach them as values.
  */
 export interface OperationSchemas<I, O> {
-  readonly input: S.Codec<I, any>;
-  readonly output: S.Codec<O, any>;
+  readonly input: S.Schema<I>;
+  readonly output: S.Schema<O>;
 }
 
 // NOTE: request/response ASTs are handed to the protocol RAW (Suspend nodes
@@ -225,7 +226,7 @@ export interface OperationConfig<
   /**
    * Input members `.stream()` sets over the caller's, for an operation that
    * streams only when its input asks (Boat's `executeSandboxCommand` with
-   * `stream: true`). The plain call sends the caller's input as given.
+   * `stream: true`). The plain call never sends them.
    */
   streamInput?: Readonly<Record<string, unknown>>;
 }
@@ -274,7 +275,7 @@ const backoffDelay = (
 const NO_BACKOFF: Backoff = { baseMs: 0, factor: 1, capMs: 0 };
 
 /**
- * BRAINSTORM: the sleep before retry `attempt` (1-based). The retry is
+ * The sleep before retry `attempt` (1-based). The retry is
  * recorded on the operation span; debug mode also makes the sleep a span.
  */
 const backoffSleep = (
@@ -630,7 +631,9 @@ const runWith = (
     const client = Context.get(context, HttpClient.HttpClient);
     return Effect.flatMap(protocol.encode({ input, inputAst, config: cfg }), (request) =>
       Effect.flatMap(Send.send(context, client, request), (response) =>
-        protocol.decode({ response, outputAst, errors, config: cfg }),
+        Effect.mapError(protocol.decode({ response, outputAst, errors, config: cfg }), (error) =>
+          withResponseStatus(error, response.status),
+        ),
       ),
     );
   });
@@ -662,7 +665,7 @@ const callUntraced = (
 };
 
 /**
- * BRAINSTORM: the call in its operation span (recorded only when an
+ * The call in its operation span (recorded only when an
  * exporter is installed), whose stack frame is the caller (captured here,
  * synchronously, while the caller is still on the JS stack).
  *
@@ -670,6 +673,16 @@ const callUntraced = (
  * ({@link failed}). The whole call runs under it, the part that runs before
  * any Effect of the protocol does included.
  */
+const withoutStreamInput = (
+  fixed: Readonly<Record<string, unknown>> | undefined,
+  input: unknown,
+): unknown => {
+  if (fixed === undefined || typeof input !== "object" || input === null) return input;
+  const sent: Record<string, unknown> = { ...input };
+  for (const name of Object.keys(fixed)) delete sent[name];
+  return sent;
+};
+
 const callOperation = (
   state: OperationState,
   input: unknown,
@@ -686,7 +699,7 @@ const callOperation = (
         debug,
         prepared.info,
         callSite,
-        input,
+        withoutStreamInput(prepared.cfg.streamInput, input),
         (sent) => callUntraced(prepared, sent, debug),
         debug === undefined ? undefined : { input: prepared.inputAst, output: prepared.outputAst },
       );
@@ -755,8 +768,12 @@ const OperationProto: object = /*@__PURE__*/ Object.setPrototypeOf(
   Function.prototype,
 );
 
-const makeOperation = (state: OperationState, proto: object): any => {
-  const fn = (input: unknown) => callOperation(state, input, fn);
+const makeOperation = (
+  state: OperationState,
+  proto: object,
+  run: (state: OperationState, input: unknown, entry: Function) => unknown = callOperation,
+): any => {
+  const fn = (input: unknown) => run(state, input, fn);
   defineState(fn, state);
   return Object.setPrototypeOf(fn, proto);
 };
@@ -969,26 +986,53 @@ export type StreamedItem<O> = O extends { readonly items: ReadonlyArray<infer It
     : unknown;
 
 /**
- * The callable half of a server-streaming operation: the call, which
- * collects the whole stream into `{ items }`, plus `.stream(input)`, which
- * emits each message as it arrives.
+ * The callable half of a server-streaming operation: the call is the
+ * stream, which emits each message as it arrives. The request goes out when
+ * the stream runs, and the connection closes when the stream ends or its
+ * reader stops.
  */
-export interface StreamingCall<I, O, E, R, Item> {
+export interface StreamingCall<I, E, R, Item> {
+  (input: I): Stream.Stream<Item, E, R>;
+}
+
+/**
+ * A server-streaming operation: an operation whose every success response is
+ * a stream (gRPC server streaming, `application/x-ndjson`,
+ * `text/event-stream`). Usable both ways an {@link OperationMethod} is: the
+ * call returns the stream on both the operation and the requirement-free
+ * call function `yield* operation` returns. Collect it with
+ * `Stream.runCollect`.
+ */
+export type StreamingOperationMethod<I, O, E, R, Item = StreamedItem<O>> = Effect.Effect<
+  StreamingCall<I, E, never, Item>,
+  never,
+  R
+> &
+  StreamingCall<I, E, R, Item> &
+  OperationSchemas<I, O>;
+
+/**
+ * The callable half of an operation that streams only when its input asks:
+ * the call, which returns its own output, plus `.stream(input)`, which sends
+ * the input that asks for a stream and emits each frame as it arrives.
+ */
+export interface StreamableCall<I, O, E, R, Item> {
   (input: I): Effect.Effect<O, E, R>;
   readonly stream: (input: I) => Stream.Stream<Item, E, R>;
 }
 
 /**
- * A server-streaming operation: usable both ways an {@link OperationMethod}
- * is, with `.stream` on both the operation and the requirement-free call
- * function `yield* operation` returns.
+ * An operation that streams only when its input asks (a `stream: true`
+ * request member): the plain call is a normal call, and `.stream` is the
+ * only way to stream. Its config sets `items` (one frame) and `streamInput`
+ * (what `.stream()` sends); `I` leaves out the `streamInput` members.
  */
-export type StreamingOperationMethod<I, O, E, R, Item = StreamedItem<O>> = Effect.Effect<
-  StreamingCall<I, O, E, never, Item>,
+export type StreamableOperationMethod<I, O, E, R, Item> = Effect.Effect<
+  StreamableCall<I, O, E, never, Item>,
   never,
   R
 > &
-  StreamingCall<I, O, E, R, Item> &
+  StreamableCall<I, O, E, R, Item> &
   OperationSchemas<I, O>;
 
 /** The `.stream()` of an operation its protocol can't stream: fails with {@link SdkError}. */
@@ -1002,47 +1046,69 @@ export const cannotStream = (
   );
 
 /** `.stream(input)` over an operation's protocol. */
-const streamCall =
-  (state: OperationState) =>
-  (input: unknown): Stream.Stream<any, any, any> =>
-    Stream.catchCause(
-      Stream.unwrap(
-        Effect.suspend(() => {
-          const prepared = prepareOr(state);
-          if (prepared instanceof SdkError) return Effect.succeed(Stream.fail(prepared));
-          const fixed = prepared.cfg.streamInput;
-          const sent = fixed === undefined ? input : { ...(input as object), ...fixed };
-          const run = (service: Protocol<any, any>) =>
-            service.stream === undefined ? cannotStream(prepared) : service.stream(prepared, sent);
-          return prepared.service !== undefined
-            ? Effect.succeed(run(prepared.service))
-            : Effect.map(protocolOf(prepared), run);
-        }),
-      ),
-      (cause) => Stream.fromEffect(failed(state, cause)),
-    );
+const streamOf = (state: OperationState, input: unknown): Stream.Stream<any, any, any> =>
+  Stream.catchCause(
+    Stream.unwrap(
+      Effect.suspend(() => {
+        const prepared = prepareOr(state);
+        if (prepared instanceof SdkError) return Effect.succeed(Stream.fail(prepared));
+        const fixed = prepared.cfg.streamInput;
+        const sent = fixed === undefined ? input : { ...(input as object), ...fixed };
+        const run = (service: Protocol<any, any>) =>
+          service.stream === undefined ? cannotStream(prepared) : service.stream(prepared, sent);
+        return prepared.service !== undefined
+          ? Effect.succeed(run(prepared.service))
+          : Effect.map(protocolOf(prepared), run);
+      }),
+    ),
+    (cause) => Stream.fromEffect(failed(state, cause)),
+  );
 
+/** The call of an operation {@link makeStreaming} makes: its stream. */
+const streamCall = (state: OperationState, input: unknown): Stream.Stream<any, any, any> =>
+  streamOf(state, input);
+
+const fallbackContext =
+  (context: Context.Context<never>) =>
+  (current: Context.Context<any>): Context.Context<any> =>
+    Context.merge(context, current);
+
+// `yield* operation` returns a context-bound call, with the same fallback
+// (not snapshot) context as `bindContext`.
 const StreamingOperationProto: object = /*@__PURE__*/ Object.create(OperationProto, {
+  asEffect: {
+    value(this: any) {
+      return Effect.map(Effect.context(), (context) => {
+        const merge = fallbackContext(context);
+        return (input: unknown) =>
+          Stream.updateContext(this(input) as Stream.Stream<any, any, any>, merge);
+      });
+    },
+    configurable: true,
+    writable: true,
+  },
+});
+
+const StreamableOperationProto: object = /*@__PURE__*/ Object.create(OperationProto, {
   stream: {
     get(this: any) {
-      const fn = streamCall(stateOf(this));
+      const state = stateOf(this);
+      const fn = (input: unknown) => streamOf(state, input);
       Object.defineProperty(this, "stream", { value: fn, configurable: true });
       return fn;
     },
     configurable: true,
   },
-  // `yield* operation` returns a context-bound call; its `.stream` gets the
-  // same fallback (not snapshot) context.
   asEffect: {
     value(this: any) {
       const state = stateOf(this);
       return Effect.map(Effect.context(), (context) => {
-        const merge = (current: Context.Context<any>): Context.Context<any> =>
-          Context.merge(context, current);
-        const call = (input: unknown) => Effect.updateContext(this(input), merge);
-        return Object.assign(call, {
-          stream: (input: unknown) => Stream.updateContext(streamCall(state)(input), merge),
-        });
+        const merge = fallbackContext(context);
+        return Object.assign(
+          (input: unknown) =>
+            Effect.updateContext(this(input) as Effect.Effect<any, any, any>, merge),
+          { stream: (input: unknown) => Stream.updateContext(streamOf(state, input), merge) },
+        );
       });
     },
     configurable: true,
@@ -1051,13 +1117,9 @@ const StreamingOperationProto: object = /*@__PURE__*/ Object.create(OperationPro
 });
 
 /**
- * Like {@link make}, for a server-streaming RPC whose output is `{ items }`:
- * calling it collects the stream, and `.stream(input)` emits each message as
+ * Like {@link make}, for a server-streaming operation whose output is
+ * `{ items }`: calling it returns the stream, which emits each message as
  * the protocol receives it (see {@link Protocol.stream}).
- *
- * An operation that streams only when its input asks keeps its own output:
- * its config sets `items` (one frame) and `streamInput` (what `.stream()`
- * sends), and the plain call is a normal call.
  */
 export function makeStreaming<
   I extends S.Top,
@@ -1074,7 +1136,33 @@ export function makeStreaming<
   MadeError<E, SE, PE>,
   PR | HttpClient.HttpClient
 > {
-  return makeOperation({ configFn }, StreamingOperationProto);
+  return makeOperation({ configFn }, StreamingOperationProto, streamCall);
+}
+
+/**
+ * Like {@link make}, for an operation that streams only when its input asks
+ * (a `stream: true` request member): the plain call is a normal call with
+ * its own output and never sends `streamInput`, and `.stream(input)` sends
+ * `streamInput` over the input and emits each frame, decoded against
+ * `items`. The generated input type leaves out the `streamInput` members.
+ */
+export function makeStreamable<
+  I extends S.Top,
+  O extends S.Top,
+  PE,
+  PR,
+  const E extends readonly ApiErrorClass[] = readonly [],
+  const SE extends readonly ApiErrorClass[] = readonly [],
+>(
+  configFn: () => OperationConfig<I, O, PE, PR, E, SE>,
+): StreamableOperationMethod<
+  S.Schema.Type<I>,
+  S.Schema.Type<O>,
+  MadeError<E, SE, PE>,
+  PR | HttpClient.HttpClient,
+  unknown
+> {
+  return makeOperation({ configFn }, StreamableOperationProto);
 }
 
 //#endregion
@@ -1229,12 +1317,13 @@ const dataState = function (this: DataFn): OperationState {
 let dataProto: object | undefined;
 let dataPaginatedProto: object | undefined;
 let dataStreamingProto: object | undefined;
+let dataStreamableProto: object | undefined;
 /**
  * While a lazy service loads its full module (see {@link lazyService}), the module's
  * definitions go to it instead (kind 0 operation, 1 paginated, 2 error class,
- * 3 streaming).
+ * 3 streaming, 4 streamable).
  */
-let definer: ((fn: DataFn, kind: 0 | 1 | 2 | 3) => unknown) | undefined;
+let definer: ((fn: DataFn, kind: 0 | 1 | 2 | 3 | 4) => unknown) | undefined;
 
 /** Runs `f` with `d` receiving the definitions it evaluates. */
 const defining = (d: typeof definer, f: () => void): void => {
@@ -1280,6 +1369,14 @@ const asOpStreaming = (fn: DataFn): any =>
     })),
   );
 
+const asOpStreamable = (fn: DataFn): any =>
+  Object.setPrototypeOf(
+    fn,
+    (dataStreamableProto ??= Object.create(StreamableOperationProto, {
+      [stateKey]: { get: dataState, configurable: true },
+    })),
+  );
+
 /** An operation described by data (see the region header). */
 export const op = (fn: DataFn): any => (definer ? definer(fn, 0) : asOp(fn));
 
@@ -1289,9 +1386,16 @@ export const opPaginated = (fn: DataFn): any => (definer ? definer(fn, 1) : asOp
 /** A server-streaming operation described by data. */
 export const opStreaming = (fn: DataFn): any => (definer ? definer(fn, 3) : asOpStreaming(fn));
 
+/** An operation that streams only when its input asks, described by data (see {@link makeStreamable}). */
+export const opStreamable = (fn: DataFn): any => (definer ? definer(fn, 4) : asOpStreamable(fn));
+
 /** The call path of a data operation. */
 export const call = (op: unknown, input: unknown): Effect.Effect<any, any, any> =>
   callOperation(stateOf(op), input, op as Function);
+
+/** The call path of a server-streaming data operation (see {@link makeStreaming}). */
+export const callStreaming = (op: unknown, input: unknown): Stream.Stream<any, any, any> =>
+  streamCall(stateOf(op), input);
 
 /**
  * Generated error classes described by data:
@@ -1369,7 +1473,8 @@ export const newError = (props: unknown, newTarget: Function | undefined, data: 
  * which passes its own URL and the namespaces every stub imports.
  *
  * `kinds` has one letter per operation definition of the full module: `o`
- * plain, `p` paginated, `s` server-streaming. While the stub's load evaluates the full module,
+ * plain, `p` paginated, `s` server-streaming, `t` streams when its input
+ * asks. While the stub's load evaluates the full module,
  * `op` / `opPaginated` / `error` hand back the stub's placeholders in
  * definition order instead of new values, and each placeholder takes the
  * data function it stands for: the full module's operations, error lists
@@ -1402,9 +1507,9 @@ interface LazyService {
 }
 
 /** The stub letter of each operation kind (see {@link lazyService}). */
-const KIND_LETTERS = ["o", "p", "", "s"] as const;
+const KIND_LETTERS = ["o", "p", "", "s", "t"] as const;
 
-const defineOrThrow = (svc: LazyService, fn: DataFn, kind: 0 | 1 | 2 | 3): any => {
+const defineOrThrow = (svc: LazyService, fn: DataFn, kind: 0 | 1 | 2 | 3 | 4): any => {
   if (kind === 2) {
     const i = svc.ei++;
     if (i >= svc.e.length) throw new Error(`distilled: ${svc.spec}: error ${i} has no stub`);
@@ -1750,9 +1855,18 @@ export const lazyService = (
       const kind = kinds[svc.o.length];
       const f: DataFn = function op(x) {
         // oxlint-disable-next-line distilled/or-throw -- the stub exports this placeholder, so it keeps its name; a load that fails on the operation's first call is caught in `prepareOr`
-        return x === D ? dataOfOrThrow(svc, 0, svc.o.indexOf(op))(D) : call(op, x);
+        if (x === D) return dataOfOrThrow(svc, 0, svc.o.indexOf(op))(D);
+        return kind === "s" ? callStreaming(op, x) : call(op, x);
       };
-      svc.o.push(kind === "p" ? asOpPaginated(f) : kind === "s" ? asOpStreaming(f) : asOp(f));
+      svc.o.push(
+        kind === "p"
+          ? asOpPaginated(f)
+          : kind === "s"
+            ? asOpStreaming(f)
+            : kind === "t"
+              ? asOpStreamable(f)
+              : asOp(f),
+      );
       return f;
     },
     e: (name: string) => {

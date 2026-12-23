@@ -48,9 +48,9 @@ export interface Sandbox {
   clientID: string;
   envdVersion: string;
   /** Access token used for envd communication */
-  envdAccessToken?: string | Redacted.Redacted<string> | undefined;
+  envdAccessToken?: Redacted.Redacted<string> | undefined;
   /** Token required for accessing sandbox via proxy. */
-  trafficAccessToken?: string | Redacted.Redacted<string> | null | undefined;
+  trafficAccessToken?: Redacted.Redacted<string> | null | undefined;
   /** Base domain where the sandbox traffic is accessible */
   domain?: string | null | undefined;
   /** Online vCPUs the sandbox runs with. A connect reports the count of the sandbox it returns, which differs from a requested cpuCount when the request was ignored. Absent from older API versions. */
@@ -84,7 +84,7 @@ export interface SandboxEgressProxyConfig {
   /** Optional SOCKS5 username (RFC 1929), max 255 bytes. */
   username?: string | undefined;
   /** Optional SOCKS5 password (RFC 1929), max 255 bytes. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   tls?: SandboxEgressProxyTLSConfig | null | undefined;
 }
 /** Sandbox ports that serve HTTPS rather than plaintext HTTP. Affects how the proxy reaches the service inside the sandbox; the public URL is HTTPS either way. Certificates are not verified, so self-signed ones work. The envd port (49983) cannot be listed. */
@@ -244,7 +244,7 @@ export interface SandboxDetail {
   envdVersion: string;
   envdUnresponsiveAtPause?: boolean | undefined;
   /** Access token used for envd communication */
-  envdAccessToken?: string | Redacted.Redacted<string> | undefined;
+  envdAccessToken?: Redacted.Redacted<string> | undefined;
   /** Whether internet access was explicitly enabled or disabled for the sandbox. Null means it was not explicitly set. */
   allowInternetAccess?: boolean | null | undefined;
   /** Base domain where the sandbox traffic is accessible */
@@ -1067,7 +1067,7 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(S.String.pipe(T.Query())),
-          state: S.optional(__S(144, __c18, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          state: S.optional(__S(144, __c18, 0).pipe(T.Query(), T.CommaDelimited())),
           order: S.optional(S.String.pipe(T.Query())),
           startedAfter: S.optional(S.String.pipe(T.Query())),
           template: S.optional(S.String.pipe(T.Query())),
@@ -1112,7 +1112,7 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sandbox_ids: __S(24, __c3, 0).pipe(T.Query(), T.CommaDelimited({})),
+          sandbox_ids: __S(24, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(T.Http({ method: "GET", uri: "/sandboxes/metrics", code: 200 })),
       ).annotate({ identifier: "ListSandboxesMetricsRequest" });
     case 1:

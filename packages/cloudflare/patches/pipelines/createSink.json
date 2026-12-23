@@ -2,16 +2,6 @@
   "description": "Align pipelines#SinksCreate with distilled cloudflare/pipelines createSink",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#CreateSink/input/target",
-      "value": "com.cloudflare.pipelines#CreateSinkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#CreateSink/output/target",
-      "value": "com.cloudflare.pipelines#CreateSinkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.pipelines#CreateSink/errors",
       "value": [

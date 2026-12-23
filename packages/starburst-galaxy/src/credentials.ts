@@ -5,7 +5,8 @@
  * (`https://<account>.galaxy.starburst.io`) and authenticates with OAuth 2.0
  * client credentials: a service account's client ID and secret are
  * exchanged at `POST https://<account-domain>/oauth/v2/token` (HTTP Basic
- * auth, `grant_type=client_credentials`) for an access token sent as
+ * auth, `grant_type=client_credentials`; the `createAccessToken`
+ * operation) for an access token sent as
  * `Authorization: Bearer <token>`. Access tokens last 10 minutes
  * (https://docs.starburst.io/starburst-galaxy/developer-tools/api/api-auth-token.html).
  *
@@ -24,22 +25,21 @@
  * time fails.
  */
 
+import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { originFromConfig } from "@distilled.cloud/core/protocol-http";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
-import type * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
+import * as Redacted from "effect/Redacted";
 import { TokenRequestFailed } from "./errors.ts";
-
-/** The token endpoint, relative to the account's origin. */
-const TOKEN_PATH = "/oauth/v2/token";
 
 /** Reuse a token until this long before its reported expiry. */
 const TOKEN_REFRESH_WINDOW_MS = 60_000;
@@ -84,12 +84,6 @@ const apiBaseUrlFor = (domain: string): Effect.Effect<string, ConfigError> => {
   return Effect.succeed(origin);
 };
 
-/** A successful token response; `access_token` is redacted as it is decoded. */
-const TokenResponse = Schema.Struct({
-  access_token: Schema.Redacted(Schema.String),
-  expires_in: Schema.Number,
-});
-
 /**
  * How long a token is reused: until 60 seconds before `expires_in`, but at
  * least half its lifetime, so a short-lived token is not exchanged on every
@@ -101,8 +95,9 @@ const reuseFor = (expiresInSeconds: number): number => {
 };
 
 /**
- * Builds the OAuth client-credentials token cache. The returned effect posts
- * the exchange through the captured `HttpClient` and reuses the token for
+ * Builds the OAuth client-credentials token cache. The returned effect calls
+ * the `createAccessToken` operation through the captured `HttpClient` and
+ * reuses the token for
  * {@link reuseFor} its `expires_in`. Concurrent resolutions of a cold or
  * stale cache share one exchange (core `refreshing`); a failed exchange is
  * not cached. The domain is checked here, once, before any exchange: a
@@ -115,32 +110,38 @@ export const makeClientCredentials = (
   Effect.gen(function* () {
     const client = yield* HttpClient.HttpClient;
     const apiBaseUrl = yield* apiBaseUrlFor(config.domain);
-    const url = `${apiBaseUrl}${TOKEN_PATH}`;
+    const url = `${apiBaseUrl}/oauth/v2/token`;
     const requestFailed = (reason: string, status: number | undefined) =>
       new TokenRequestFailed({
         message: `Starburst Galaxy token request to ${url} failed: ${reason}`,
         status,
       });
     const exchange = Effect.gen(function* () {
-      const token = yield* client
-        .execute(
-          HttpClientRequest.post(url).pipe(
-            HttpClientRequest.acceptJson,
-            HttpClientRequest.basicAuth(config.clientId, config.clientSecret),
-            HttpClientRequest.bodyUrlParams({ grant_type: "client_credentials" }),
-          ),
-        )
-        .pipe(
-          Effect.flatMap(HttpClientResponse.filterStatusOk),
-          Effect.mapError((cause) => requestFailed(cause.message, cause.response?.status)),
-          Effect.flatMap((response) =>
-            HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-              Effect.mapError((cause) => requestFailed(cause.message, response.status)),
-            ),
-          ),
-        );
+      const { createAccessToken } = yield* loadModule(() => import("./token-operation.ts")).pipe(
+        Effect.mapError((cause) => requestFailed(cause.message, undefined)),
+      );
+      const token = yield* createAccessToken({
+        authorization: Redacted.make(
+          `Basic ${toBase64(`${config.clientId}:${Redacted.value(config.clientSecret)}`)}`,
+        ),
+        grant_type: "client_credentials",
+      }).pipe(
+        Effect.provide(lenient),
+        Effect.provideService(
+          Credentials,
+          Effect.succeed({ accessToken: Redacted.make(""), apiBaseUrl }),
+        ),
+        Effect.provideService(HttpClient.HttpClient, client),
+        Effect.mapError((cause) =>
+          requestFailed(cause.message || cause._tag, responseStatusOf(cause)),
+        ),
+      );
+      const accessToken = reveal(token?.access_token);
+      if (typeof accessToken !== "string" || typeof token.expires_in !== "number") {
+        return yield* requestFailed("the response has no access_token or expires_in", undefined);
+      }
       return {
-        config: { accessToken: token.access_token, apiBaseUrl },
+        config: { accessToken: Redacted.make(accessToken), apiBaseUrl },
         refreshAt: Date.now() + reuseFor(token.expires_in),
       };
     });

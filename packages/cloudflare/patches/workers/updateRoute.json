@@ -2,16 +2,6 @@
   "description": "Align workers#RoutesUpdate with distilled cloudflare/workers updateRoute",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#UpdateRoute/input/target",
-      "value": "com.cloudflare.workers#UpdateRouteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workers#UpdateRoute/output/target",
-      "value": "com.cloudflare.workers#UpdateRouteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workers#UpdateRoute/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align ai_gateway#DatasetsUpdate with distilled cloudflare/ai-gateway updateDataset",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#UpdateDataset/input/target",
-      "value": "com.cloudflare.ai_gateway#UpdateDatasetRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#UpdateDataset/output/target",
-      "value": "com.cloudflare.ai_gateway#UpdateDatasetResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_gateway#UpdateDataset/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsEventNotificationsDelete with distilled cloudflare/r2 deleteBucketEventNotification",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#DeleteBucketEventNotification/input/target",
-      "value": "com.cloudflare.r2#DeleteBucketEventNotificationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#DeleteBucketEventNotification/output/target",
-      "value": "com.cloudflare.r2#DeleteBucketEventNotificationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#DeleteBucketEventNotification/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align magic_transit#PcapsList with distilled cloudflare/magic-transit listPcaps",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#ListPcaps/input/target",
-      "value": "com.cloudflare.magic_transit#ListPcapsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#ListPcaps/output/target",
-      "value": "com.cloudflare.magic_transit#ListPcapsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#ListPcaps/traits/smithy.api#paginated",
       "value": {

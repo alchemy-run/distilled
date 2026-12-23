@@ -238,11 +238,11 @@ export interface CreateAliasResponse {}
 export type DomainName = string;
 export type Url = string;
 export type ExternalUserName = string;
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface EwsAvailabilityProvider {
   EwsEndpoint: string;
   EwsUsername: string;
-  EwsPassword: string | redacted.Redacted<string>;
+  EwsPassword: redacted.Redacted<string>;
 }
 export type LambdaArn = string;
 export interface LambdaAvailabilityProvider {
@@ -356,12 +356,12 @@ export interface CreateOrganizationResponse {
 }
 export type ResourceName = string;
 export type ResourceType = "ROOM" | "EQUIPMENT" | (string & {});
-export type ResourceDescription = string | redacted.Redacted<string>;
+export type ResourceDescription = redacted.Redacted<string>;
 export interface CreateResourceRequest {
   OrganizationId: string;
   Name: string;
   Type: ResourceType;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   HiddenFromGlobalAddressList?: boolean | undefined;
 }
 export type ResourceId = string;
@@ -369,17 +369,17 @@ export interface CreateResourceResponse {
   ResourceId?: string | undefined;
 }
 export type UserName = string;
-export type UserAttribute = string | redacted.Redacted<string>;
+export type UserAttribute = redacted.Redacted<string>;
 export type UserRole = "USER" | "RESOURCE" | "SYSTEM_USER" | "REMOTE_USER" | (string & {});
 export type IdentityProviderUserId = string;
 export interface CreateUserRequest {
   OrganizationId: string;
   Name: string;
-  DisplayName: string | redacted.Redacted<string>;
-  Password?: string | redacted.Redacted<string> | undefined;
+  DisplayName: redacted.Redacted<string>;
+  Password?: redacted.Redacted<string> | undefined;
   Role?: UserRole | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   HiddenFromGlobalAddressList?: boolean | undefined;
   IdentityProviderUserId?: string | undefined;
 }
@@ -612,7 +612,7 @@ export interface DescribeResourceResponse {
   State?: EntityState | undefined;
   EnabledDate?: Date | undefined;
   DisabledDate?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   HiddenFromGlobalAddressList?: boolean | undefined;
 }
 export interface DescribeUserRequest {
@@ -624,26 +624,26 @@ export interface DescribeUserResponse {
   UserId?: string | undefined;
   Name?: string | undefined;
   Email?: string | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
   State?: EntityState | undefined;
   UserRole?: UserRole | undefined;
   EnabledDate?: Date | undefined;
   DisabledDate?: Date | undefined;
   MailboxProvisionedDate?: Date | undefined;
   MailboxDeprovisionedDate?: Date | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   HiddenFromGlobalAddressList?: boolean | undefined;
-  Initials?: string | redacted.Redacted<string> | undefined;
-  Telephone?: string | redacted.Redacted<string> | undefined;
-  Street?: string | redacted.Redacted<string> | undefined;
-  JobTitle?: string | redacted.Redacted<string> | undefined;
-  City?: string | redacted.Redacted<string> | undefined;
-  Company?: string | redacted.Redacted<string> | undefined;
-  ZipCode?: string | redacted.Redacted<string> | undefined;
-  Department?: string | redacted.Redacted<string> | undefined;
-  Country?: string | redacted.Redacted<string> | undefined;
-  Office?: string | redacted.Redacted<string> | undefined;
+  Initials?: redacted.Redacted<string> | undefined;
+  Telephone?: redacted.Redacted<string> | undefined;
+  Street?: redacted.Redacted<string> | undefined;
+  JobTitle?: redacted.Redacted<string> | undefined;
+  City?: redacted.Redacted<string> | undefined;
+  Company?: redacted.Redacted<string> | undefined;
+  ZipCode?: redacted.Redacted<string> | undefined;
+  Department?: redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
+  Office?: redacted.Redacted<string> | undefined;
   IdentityProviderUserId?: string | undefined;
   IdentityProviderIdentityStoreId?: string | undefined;
 }
@@ -1109,7 +1109,7 @@ export interface Resource {
   State?: EntityState | undefined;
   EnabledDate?: Date | undefined;
   DisabledDate?: Date | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export type Resources = Resource[];
 export interface ListResourcesResponse {
@@ -1132,7 +1132,7 @@ export interface ListTagsForResourceResponse {
 export type IdentityProviderUserIdPrefix = string;
 export interface ListUsersFilters {
   UsernamePrefix?: string | undefined;
-  DisplayNamePrefix?: string | redacted.Redacted<string> | undefined;
+  DisplayNamePrefix?: redacted.Redacted<string> | undefined;
   PrimaryEmailPrefix?: string | undefined;
   State?: EntityState | undefined;
   IdentityProviderUserIdPrefix?: string | undefined;
@@ -1208,12 +1208,12 @@ export interface PutMobileDeviceAccessOverrideRequest {
   Description?: string | undefined;
 }
 export interface PutMobileDeviceAccessOverrideResponse {}
-export type PolicyDescription = string | redacted.Redacted<string>;
+export type PolicyDescription = redacted.Redacted<string>;
 export interface PutRetentionPolicyRequest {
   OrganizationId: string;
   Id?: string | undefined;
   Name: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   FolderConfigurations: FolderConfiguration[];
 }
 export interface PutRetentionPolicyResponse {}
@@ -1232,7 +1232,7 @@ export interface RegisterToWorkMailResponse {}
 export interface ResetPasswordRequest {
   OrganizationId: string;
   UserId: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface ResetPasswordResponse {}
 export interface StartMailboxExportJobRequest {
@@ -1324,13 +1324,13 @@ export interface UpdatePrimaryEmailAddressRequest {
   Email: string;
 }
 export interface UpdatePrimaryEmailAddressResponse {}
-export type NewResourceDescription = string | redacted.Redacted<string>;
+export type NewResourceDescription = redacted.Redacted<string>;
 export interface UpdateResourceRequest {
   OrganizationId: string;
   ResourceId: string;
   Name?: string | undefined;
   BookingOptions?: BookingOptions | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Type?: ResourceType | undefined;
   HiddenFromGlobalAddressList?: boolean | undefined;
 }
@@ -1340,20 +1340,20 @@ export interface UpdateUserRequest {
   OrganizationId: string;
   UserId: string;
   Role?: UserRole | undefined;
-  DisplayName?: string | redacted.Redacted<string> | undefined;
-  FirstName?: string | redacted.Redacted<string> | undefined;
-  LastName?: string | redacted.Redacted<string> | undefined;
+  DisplayName?: redacted.Redacted<string> | undefined;
+  FirstName?: redacted.Redacted<string> | undefined;
+  LastName?: redacted.Redacted<string> | undefined;
   HiddenFromGlobalAddressList?: boolean | undefined;
-  Initials?: string | redacted.Redacted<string> | undefined;
-  Telephone?: string | redacted.Redacted<string> | undefined;
-  Street?: string | redacted.Redacted<string> | undefined;
-  JobTitle?: string | redacted.Redacted<string> | undefined;
-  City?: string | redacted.Redacted<string> | undefined;
-  Company?: string | redacted.Redacted<string> | undefined;
-  ZipCode?: string | redacted.Redacted<string> | undefined;
-  Department?: string | redacted.Redacted<string> | undefined;
-  Country?: string | redacted.Redacted<string> | undefined;
-  Office?: string | redacted.Redacted<string> | undefined;
+  Initials?: redacted.Redacted<string> | undefined;
+  Telephone?: redacted.Redacted<string> | undefined;
+  Street?: redacted.Redacted<string> | undefined;
+  JobTitle?: redacted.Redacted<string> | undefined;
+  City?: redacted.Redacted<string> | undefined;
+  Company?: redacted.Redacted<string> | undefined;
+  ZipCode?: redacted.Redacted<string> | undefined;
+  Department?: redacted.Redacted<string> | undefined;
+  Country?: redacted.Redacted<string> | undefined;
+  Office?: redacted.Redacted<string> | undefined;
   IdentityProviderUserId?: string | undefined;
 }
 export interface UpdateUserResponse {}

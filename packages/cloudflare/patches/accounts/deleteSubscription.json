@@ -2,16 +2,6 @@
   "description": "Align accounts#SubscriptionsDelete with distilled cloudflare/accounts deleteSubscription",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#DeleteSubscription/input/target",
-      "value": "com.cloudflare.accounts#DeleteSubscriptionRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#DeleteSubscription/output/target",
-      "value": "com.cloudflare.accounts#DeleteSubscriptionResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.accounts#DeleteSubscription/errors",
       "value": [

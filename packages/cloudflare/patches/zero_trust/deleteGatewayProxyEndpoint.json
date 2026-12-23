@@ -2,16 +2,6 @@
   "description": "Align zero_trust#GatewayProxyEndpointsDelete with distilled cloudflare/zero-trust deleteGatewayProxyEndpoint",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayProxyEndpoint/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteGatewayProxyEndpointRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayProxyEndpoint/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteGatewayProxyEndpointResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteGatewayProxyEndpoint/errors",
       "value": [

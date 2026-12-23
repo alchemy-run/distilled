@@ -33,7 +33,7 @@ export type LongList = Array<number>;
 export interface UserInfo {
   InstanceId: string;
   UserName: string;
-  PassWord: string | Redacted.Redacted<string>;
+  PassWord: Redacted.Redacted<string>;
   WhiteHost?: string | undefined;
   OldWhiteHost?: string | undefined;
   Describe?: string | undefined;
@@ -297,7 +297,7 @@ export interface DorisSourceInfo {
   Host?: string | undefined;
   Port?: number | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export interface BackupCosInfo {
   CosBucket?: string | undefined;
@@ -413,7 +413,7 @@ export interface DescribeBackUpSchedulesResponse {
 }
 export interface CosSourceInfo {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   CosPath?: string | undefined;
 }
 export interface DescribeBackUpTablesRequest {
@@ -1097,7 +1097,7 @@ export interface DescribeTableListRequest {
   InstanceId: string;
   DbName: string;
   UserName?: string | undefined;
-  PassWord?: string | Redacted.Redacted<string> | undefined;
+  PassWord?: Redacted.Redacted<string> | undefined;
   CatalogName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

@@ -2,18 +2,8 @@
   "description": "Align firewall#AccessRulesDeleteForZone with distilled cloudflare/firewall deleteAccessRuleForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForZone/input/target",
-      "value": "com.cloudflare.firewall#DeleteAccessRuleForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForZone/output/target",
-      "value": "com.cloudflare.firewall#DeleteAccessRuleForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.firewall#DeleteAccessRuleForZone/errors",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAZoneDeleteAnIpAccessRule/errors",
       "value": [
         {
           "target": "com.cloudflare.firewall#AccessRuleNotFound"

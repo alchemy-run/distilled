@@ -574,14 +574,14 @@ export type BareMetalMachinesCreateOrUpdateRequestTagsMap = { [key: string]: str
 /** AdministrativeCredentials represents the admin credentials for the device requiring password-based authentication. */
 export interface AdministrativeCredentials {
   /** The password of the administrator of the device used during initialization. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The username of the administrator of the device used during initialization. */
   username: string;
 }
 /** BareMetalMachineProperties represents the properties of a bare metal machine. */
 export interface BareMetalMachinePropertiesInput {
   /** The connection string for the baseboard management controller including IP address and protocol. */
-  bmcConnectionString: string | Redacted.Redacted<string>;
+  bmcConnectionString: Redacted.Redacted<string>;
   /** The credentials of the baseboard management controller on this bare metal machine. */
   bmcCredentials: AdministrativeCredentials;
   /** The MAC address of the BMC device. */
@@ -826,7 +826,7 @@ export type BareMetalMachineProvisioningState =
 /** BareMetalMachineProperties represents the properties of a bare metal machine. */
 export interface BareMetalMachineProperties {
   /** The connection string for the baseboard management controller including IP address and protocol. */
-  bmcConnectionString: string | Redacted.Redacted<string>;
+  bmcConnectionString: Redacted.Redacted<string>;
   /** The credentials of the baseboard management controller on this bare metal machine. */
   bmcCredentials: AdministrativeCredentials;
   /** The MAC address of the BMC device. */
@@ -1531,7 +1531,7 @@ export interface ServicePrincipalInformation {
   /** The application ID, also known as client ID, of the service principal. */
   applicationId: string;
   /** The password of the service principal. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The principal ID, also known as the object ID, of the service principal. */
   principalId: string;
   /** The tenant ID, also known as the directory ID, of the tenant in which the service principal is created. */
@@ -1713,7 +1713,7 @@ export type ClustersCreateOrUpdateResponseTagsMap = { [key: string]: string | un
 /** BareMetalMachineConfigurationData represents configuration for the bare metal machine. */
 export interface BareMetalMachineConfigurationData {
   /** The connection string for the baseboard management controller including IP address and protocol. */
-  bmcConnectionString?: string | Redacted.Redacted<string> | undefined;
+  bmcConnectionString?: Redacted.Redacted<string> | undefined;
   /** The credentials of the baseboard management controller on this bare metal machine. The password field is expected to be an Azure Key Vault key URL. Until the cluster is converted to utilize managed identity by setting the secret archive settings, the actual password value should be provided instead. */
   bmcCredentials: AdministrativeCredentials;
   /** The MAC address of the BMC for this machine. */
@@ -2820,7 +2820,7 @@ export interface ServiceLoadBalancerBgpPeer {
   /** The name used to identify this BGP peer for association with a BGP advertisement. */
   name: string;
   /** The authentication password for routers enforcing TCP MD5 authenticated sessions. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The IPv4 or IPv6 address used to connect this BGP session. */
   peerAddress: string;
   /** The autonomous system number expected from the remote end of the BGP session. */
@@ -3859,7 +3859,7 @@ export type VirtualMachinePropertiesVmDeviceModel = "T1" | "T2" | "T3";
 /** ImageRepositoryCredentials represents the credentials used to login to the image repository. */
 export interface ImageRepositoryCredentials {
   /** The password or token used to access an image in the target repository. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The URL of the authentication server used to validate the repository credentials. */
   registryUrl: string;
   /** The username used to access an image in the target repository. */
@@ -3905,7 +3905,7 @@ export interface VirtualMachineProperties {
   /** Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used in preference to this property. */
   networkData?: string | undefined;
   /** The Base64 encoded cloud-init network data. */
-  networkDataContent?: string | Redacted.Redacted<string> | undefined;
+  networkDataContent?: Redacted.Redacted<string> | undefined;
   /** The scheduling hints for the virtual machine. */
   placementHints?: VirtualMachinePropertiesPlacementHintsList | undefined;
   /** The list of ssh public keys. Each key will be added to the virtual machine using the cloud-init ssh_authorized_keys mechanism for the adminUsername. */
@@ -3915,7 +3915,7 @@ export interface VirtualMachineProperties {
   /** Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in preference to this property. */
   userData?: string | undefined;
   /** The Base64 encoded cloud-init user data. */
-  userDataContent?: string | Redacted.Redacted<string> | undefined;
+  userDataContent?: Redacted.Redacted<string> | undefined;
   /** Field Deprecated, use virtualizationModel instead. The type of the virtio interface. */
   virtioInterface?: VirtualMachinePropertiesVirtioInterface | undefined;
   /** The type of the device model to use. */
@@ -6264,7 +6264,7 @@ export interface UpdateClusterRequestIdentity {
 /** AdministrativeCredentialsPatch represents the admin credentials for the device requiring password-based authentication. */
 export interface AdministrativeCredentialsPatch {
   /** The password of the administrator of the device used during initialization. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The username of the administrator of the device used during initialization. */
   username?: string | undefined;
 }
@@ -6328,7 +6328,7 @@ export interface ServicePrincipalInformationPatch {
   /** The application ID, also known as client ID, of the service principal. */
   applicationId?: string | undefined;
   /** The password of the service principal. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The principal ID, also known as the object ID, of the service principal. */
   principalId?: string | undefined;
   /** The tenant ID, also known as the directory ID, of the tenant in which the service principal is created. */
@@ -7036,7 +7036,7 @@ export interface UpdateVirtualMachineRequestIdentity {
 /** ImageRepositoryCredentialsPatch represents the credentials used to login to the image repository for patch operations. */
 export interface ImageRepositoryCredentialsPatch {
   /** The password or token used to access an image in the target repository. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The URL of the authentication server used to validate the repository credentials. */
   registryUrl?: string | undefined;
   /** The username used to access an image in the target repository. */
@@ -7194,7 +7194,7 @@ export interface VirtualMachinePropertiesInput {
   /** Field Deprecated: The Base64 encoded cloud-init network data. The networkDataContent property will be used in preference to this property. */
   networkData?: string | undefined;
   /** The Base64 encoded cloud-init network data. */
-  networkDataContent?: string | Redacted.Redacted<string> | undefined;
+  networkDataContent?: Redacted.Redacted<string> | undefined;
   /** The scheduling hints for the virtual machine. */
   placementHints?: VirtualMachinePropertiesInputPlacementHintsList | undefined;
   /** The list of ssh public keys. Each key will be added to the virtual machine using the cloud-init ssh_authorized_keys mechanism for the adminUsername. */
@@ -7204,7 +7204,7 @@ export interface VirtualMachinePropertiesInput {
   /** Field Deprecated: The Base64 encoded cloud-init user data. The userDataContent property will be used in preference to this property. */
   userData?: string | undefined;
   /** The Base64 encoded cloud-init user data. */
-  userDataContent?: string | Redacted.Redacted<string> | undefined;
+  userDataContent?: Redacted.Redacted<string> | undefined;
   /** Field Deprecated, use virtualizationModel instead. The type of the virtio interface. */
   virtioInterface?: VirtualMachinePropertiesInputVirtioInterface | (string & {}) | undefined;
   /** The type of the device model to use. */

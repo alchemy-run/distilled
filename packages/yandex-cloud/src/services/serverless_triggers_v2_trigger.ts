@@ -103,8 +103,9 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
-export type LogLevelLevelList = Array<LogLevelLevel | (string & {})>;
+  | "FATAL"
+  | (string & {});
+export type LogLevelLevelList = Array<LogLevelLevel>;
 /** Logging triggers on log events matching the specified filters. */
 export interface Logging {
   /** ID of the log group to read from. */
@@ -124,8 +125,9 @@ export type ObjectStorageEventType =
   | "OBJECT_STORAGE_EVENT_TYPE_UNSPECIFIED"
   | "OBJECT_STORAGE_EVENT_TYPE_CREATE_OBJECT"
   | "OBJECT_STORAGE_EVENT_TYPE_UPDATE_OBJECT"
-  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT";
-export type ObjectStorageEventTypeList = Array<ObjectStorageEventType | (string & {})>;
+  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT"
+  | (string & {});
+export type ObjectStorageEventTypeList = Array<ObjectStorageEventType>;
 /** ObjectStorage triggers on object events in a bucket. Retry and dead-letter settings are configured on the Action. */
 export interface ObjectStorage {
   /** Event types to listen for. At least one value is required. */
@@ -144,8 +146,9 @@ export type ContainerRegistryEventType =
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE_TAG"
-  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG";
-export type ContainerRegistryEventTypeList = Array<ContainerRegistryEventType | (string & {})>;
+  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG"
+  | (string & {});
+export type ContainerRegistryEventTypeList = Array<ContainerRegistryEventType>;
 /** ContainerRegistry triggers on image and tag events in a registry. */
 export interface ContainerRegistry {
   /** Event types to listen for. At least one value is required. */
@@ -181,7 +184,7 @@ export interface IoTBrokerMessage {
 }
 export interface TelegramMessage {
   /** input only, always empty in output. Required on Create; on Update, changing it re-registers the webhook. */
-  botToken?: string | Redacted.Redacted<string> | undefined;
+  botToken?: Redacted.Redacted<string> | undefined;
   /** Types of Telegram updates to receive. Optional, default is ["message"]. */
   allowedUpdates?: StringList | undefined;
   /** input only. Overwrite a webhook the bot already has set to a different URL, instead of failing with "webhook already in use". If the webhook already points to this trigger, force does nothing - the existing webhook is kept. */
@@ -189,7 +192,7 @@ export interface TelegramMessage {
 }
 export interface YandexMessenger {
   /** OAuth token of the Yandex Messenger bot. input only, always empty in output. Required on Create; on Update, changing it re-registers the webhook. */
-  oauthToken?: string | Redacted.Redacted<string> | undefined;
+  oauthToken?: Redacted.Redacted<string> | undefined;
   /** input only. Overwrite a webhook the bot already has set to a different URL, instead of failing with "webhook already in use". If the webhook already points to this trigger, force does nothing - the existing webhook is kept. */
   force?: boolean | undefined;
   /** ID of the bot the token belongs to. output only. */
@@ -201,7 +204,7 @@ export interface YandexMessenger {
 }
 export interface MaxMessage {
   /** Input only, always empty in output. Required on Create; on Update, changing it re-registers the subscription. */
-  botToken?: string | Redacted.Redacted<string> | undefined;
+  botToken?: Redacted.Redacted<string> | undefined;
   /** Types of MAX updates to receive. Optional, default is ["message_created"]. */
   updateTypes?: StringList | undefined;
   /** Input only. Delete all existing webhook subscriptions before registering this trigger. Without force, registration fails if any subscription uses a different URL. */
@@ -212,7 +215,7 @@ export interface YandexForms {
   /** ID of the Yandex Form to receive submitted responses from. */
   surveyId?: string | undefined;
   /** OAuth token of a user with permission to modify the form's integration settings. Input only, always empty in output. Required on Create; on Update, changing it replaces the token used to manage the HTTP integration. */
-  oauthToken?: string | Redacted.Redacted<string> | undefined;
+  oauthToken?: Redacted.Redacted<string> | undefined;
   /** ID of the Yandex 360 for Business organization. */
   organizationId?: string | undefined;
   /** ID of the Yandex Identity Hub organization. */
@@ -419,7 +422,8 @@ export type TriggerStatus =
   | "CREATING"
   | "DELETING"
   | "UPDATING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 export interface GetTriggerResponse {
   /** ID of the trigger. */
   id: string;
@@ -793,20 +797,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -821,23 +825,23 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cronExpression: S.optional(S.String),
-          payload: S.optional(S.String),
+          cronExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          payload: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Timer" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxCount: S.optional(S.String),
-          maxBytes: S.optional(S.String),
+          maxCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          maxBytes: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           cutoff: S.optional(S.String),
         }),
       ).annotate({ identifier: "BatchSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          queueArn: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          queueArn: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(66, __c2, 2)),
           visibilityTimeout: S.optional(S.String),
         }),
@@ -845,24 +849,24 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          database: S.optional(S.String),
-          stream: S.optional(S.String),
-          consumer: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          database: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          stream: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          consumer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "YDS" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          bucketId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ObjectStorageBucketSettings" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.String),
+          email: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           attachmentsBucket: S.optional(__S(69, __c2, 5)),
           batchSettings: S.optional(__S(66, __c2, 2)),
         }),
@@ -870,8 +874,8 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          billingAccountId: S.optional(S.String),
-          budgetId: S.optional(S.String),
+          billingAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          budgetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BillingBudget" });
     case 8:
@@ -881,82 +885,90 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          logGroupId: S.optional(S.String),
-          resourceType: S.optional(__S(72, __c2, 8)),
-          resourceId: S.optional(__S(72, __c2, 8)),
-          streamName: S.optional(__S(72, __c2, 8)),
-          levels: S.optional(__S(73, __c2, 9)),
+          logGroupId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourceType: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          resourceId: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          streamName: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          levels: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
           batchSettings: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "Logging" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(__S(73, __c2, 9)),
-          bucketId: S.optional(S.String),
-          prefix: S.optional(S.String),
-          suffix: S.optional(S.String),
+          eventType: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
+          bucketId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          suffix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "ObjectStorage" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(__S(73, __c2, 9)),
-          registryId: S.optional(S.String),
-          imageName: S.optional(S.String),
-          tag: S.optional(S.String),
+          eventType: S.optional(__S(73, __c2, 9)).pipe(S.withDecodingDefaultKey([])),
+          registryId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          imageName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          tag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "ContainerRegistry" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          registryId: S.optional(S.String),
-          deviceId: S.optional(S.String),
-          mqttTopic: S.optional(S.String),
+          registryId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          deviceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mqttTopic: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "IoTMessage" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          brokerId: S.optional(S.String),
-          mqttTopic: S.optional(S.String),
+          brokerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mqttTopic: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           batchSettings: S.optional(__S(66, __c2, 2)),
         }),
       ).annotate({ identifier: "IoTBrokerMessage" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          botToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          allowedUpdates: S.optional(__S(72, __c2, 8)),
-          force: S.optional(S.Boolean),
+          botToken: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          allowedUpdates: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          force: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "TelegramMessage" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          force: S.optional(S.Boolean),
-          botId: S.optional(S.String),
-          botLogin: S.optional(S.String),
-          botDisplayName: S.optional(S.String),
+          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          force: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          botId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          botLogin: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          botDisplayName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "YandexMessenger" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          botToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          updateTypes: S.optional(__S(72, __c2, 8)),
-          force: S.optional(S.Boolean),
+          botToken: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          updateTypes: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
+          force: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaxMessage" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          surveyId: S.optional(S.String),
-          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          surveyId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          oauthToken: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
           organizationId: S.optional(S.String),
           cloudOrganizationId: S.optional(S.String),
         }),
@@ -983,38 +995,38 @@ function __c2(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          containerId: S.optional(S.String),
-          path: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          containerId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "InvokeContainer" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          functionId: S.optional(S.String),
-          functionTag: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          functionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          functionTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "InvokeFunction" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          gatewayId: S.optional(S.String),
-          path: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          gatewayId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GatewayWebsocketBroadcast" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          workflowId: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
+          workflowId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StartWorkflow" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          channelId: S.optional(S.String),
+          channelId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AgentRuntimeCall" });
     case 25:
@@ -1026,16 +1038,16 @@ function __c2(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          retryAttempts: S.optional(S.String),
+          retryAttempts: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           interval: S.optional(S.String),
         }),
       ).annotate({ identifier: "RetryPolicy" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          queueArn: S.optional(S.String),
-          serviceAccountId: S.optional(S.String),
-          messageAttributes: S.optional(__S(64, __c2, 0)),
+          queueArn: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          messageAttributes: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "PutQueueMessage" });
     case 28:
@@ -1101,15 +1113,15 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(64, __c2, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           source: S.optional(__S(83, __c2, 19)),
-          action: __S(94, __c2, 30),
-          status: S.String,
+          action: __S(94, __c2, 30).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetTriggerResponse" });
   }
@@ -1137,8 +1149,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(193, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(193, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1166,8 +1178,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          triggers: __S(225, __c7, 1),
-          nextPageToken: S.String,
+          triggers: __S(225, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTriggersResponse" });
   }

@@ -2,16 +2,6 @@
   "description": "Align page_rules#Delete with distilled cloudflare/page-rules deletePageRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.page_rules#DeletePageRule/input/target",
-      "value": "com.cloudflare.page_rules#DeletePageRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.page_rules#DeletePageRule/output/target",
-      "value": "com.cloudflare.page_rules#DeletePageRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.page_rules#DeletePageRule/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align workflows#Delete with distilled cloudflare/workflows deleteWorkflow",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#DeleteWorkflow/input/target",
-      "value": "com.cloudflare.workflows#DeleteWorkflowRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.workflows#DeleteWorkflow/output/target",
-      "value": "com.cloudflare.workflows#DeleteWorkflowResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.workflows#DeleteWorkflow/errors",
       "value": [

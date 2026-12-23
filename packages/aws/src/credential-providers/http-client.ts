@@ -3,11 +3,13 @@
  * response.
  */
 
+import * as Send from "@distilled.cloud/core/send";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
+import * as Region from "../region.ts";
 import { CredentialSourceError } from "./credential-source.ts";
 
 /**
@@ -27,6 +29,21 @@ export const withHttpClient = <A, E>(
     ),
   );
 
+/**
+ * Run an unsigned operation in the fiber's `Region` when one is in scope,
+ * else in `region`.
+ */
+export const withDefaultRegion =
+  (region: Region.RegionName) =>
+  <A, E, R>(effect: Effect.Effect<A, E, R>): Effect.Effect<A, E, R> =>
+    Effect.serviceOption(Region.Region).pipe(
+      Effect.flatMap((current) =>
+        Option.isSome(current)
+          ? effect
+          : Effect.provideService(effect, Region.Region, Effect.succeed(region)),
+      ),
+    );
+
 interface TextResponse {
   readonly status: number;
   readonly text: string;
@@ -40,7 +57,7 @@ export const requestText = (
   request: HttpClientRequest.HttpClientRequest,
   timeoutMs: number,
 ): Effect.Effect<TextResponse, CredentialSourceError> =>
-  HttpClient.execute(request).pipe(
+  Effect.flatMap(HttpClient.HttpClient, (client) => Send.execute(client, request)).pipe(
     Effect.flatMap((response) =>
       Effect.map(response.text, (text) => ({ status: response.status, text })),
     ),

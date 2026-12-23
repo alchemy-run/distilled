@@ -2,16 +2,6 @@
   "description": "Align healthchecks#Delete with distilled cloudflare/healthchecks deleteHealthcheck",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.healthchecks#DeleteHealthcheck/input/target",
-      "value": "com.cloudflare.healthchecks#DeleteHealthcheckRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.healthchecks#DeleteHealthcheck/output/target",
-      "value": "com.cloudflare.healthchecks#DeleteHealthcheckResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.healthchecks#DeleteHealthcheck/errors",
       "value": [

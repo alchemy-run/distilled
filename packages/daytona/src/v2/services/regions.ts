@@ -419,7 +419,7 @@ export interface CreateRegionProxyTokenResponse {
   /** When the token last changed: a rotation shortens the replaced token's lifetime. */
   updated_at: string;
   /** The secret, returned only when the token is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateRegionRegistrationTokenRequest {
   /** The organization ID */
@@ -451,7 +451,7 @@ export interface CreateRegionRegistrationTokenResponse {
   /** How many runners the token has enrolled. */
   uses: number;
   /** The secret, returned only when the token is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface DeleteOrganizationRegionRequest {
   /** The organization ID */
@@ -721,7 +721,7 @@ export interface RotateRegionProxyTokenResponse {
   /** When the token last changed: a rotation shortens the replaced token's lifetime. */
   updated_at: string;
   /** The secret, returned only when the token is created. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface UncordonRegionRunnerRequest {
   /** The organization ID */
@@ -764,6 +764,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"

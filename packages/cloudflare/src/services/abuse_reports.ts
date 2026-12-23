@@ -106,34 +106,15 @@ export class InvalidRequest
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface AppealsEligibilityRequest {
-  /** Cloudflare Account ID */
-  accountId: string;
-  /** Abuse Report ID */
-  reportId: string;
-}
-/** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). */
-export type AbuseReportsAppealType = "counter_notice" | "content_removed" | "misclassified";
-/** Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type. */
-export type AppealsEligibilityResponseAllowedTypesList = Array<AbuseReportsAppealType>;
-export interface AppealsEligibilityResponse {
-  /** Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type. */
-  allowedTypes: AppealsEligibilityResponseAllowedTypesList;
-  /** Number of appeals submitted against the report so far. */
-  appealCount: number;
-  /** Whether the report can currently be appealed under the policy applied to it. */
-  appealable: boolean;
-  /** Whether the report has at least one mitigation an appeal could reverse. */
-  hasAppealableMitigations: boolean;
-  /** Whether the report already has an open (undecided) appeal. */
-  hasOpenAppeal: boolean;
-  /** Whether the report is in its Notice and Takedown notice period. No mitigation is applied yet, but one will be applied at `notice_deadline` unless the report is resolved first. */
-  hasPendingNotice: boolean;
-  /** Maximum number of appeals allowed per report. */
-  maxAppeals: number;
-  /** When the notice period ends and the mitigation is applied. Present only when `has_pending_notice` is true. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html) */
-  noticeDeadline?: string | null | undefined;
-}
+export type CreateAbuseReportRequestAct =
+  | "abuse_dmca"
+  | "abuse_trademark"
+  | "abuse_general"
+  | "abuse_phishing"
+  | "abuse_children"
+  | "abuse_threat"
+  | "abuse_registrar_whois"
+  | "abuse_ncsei";
 /** Can be `0` for false or `1` for true. Must be value: 1 for DMCA reports */
 export type CreateAbuseReportRequestAgree = 1;
 /** Notification type based on the abuse type. For delegated reports, the report--including contact information and comments--will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. */
@@ -143,8 +124,8 @@ export type CreateAbuseReportRequestOwnerNotification = "send" | "send-anon" | "
 /** Notification type based on the abuse type. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. */
 export type CreateAbuseReportRequestNcmecNotification = "send" | "send-anon";
 /** The type of WHOIS data request per RDP procedure. */
-export type AbuseReportsRegistrarWhoIsFieldsRegWhoRequestType = "disclosure" | "invalid_whois";
-export type AbuseReportsRegistrarWhoIsFieldsRegWhoRequestedDataElementsItem =
+export type RegistrarWhoIsFieldsRegWhoRequestType = "disclosure" | "invalid_whois";
+export type RegistrarWhoIsFieldsRegWhoRequestedDataElement =
   | "registrant_name"
   | "registrant_organization"
   | "registrant_email"
@@ -163,16 +144,13 @@ export type AbuseReportsRegistrarWhoIsFieldsRegWhoRequestedDataElementsItem =
   | "tech_phone"
   | "tech_address";
 /** The specific WHOIS data elements being requested per RDP 10.2.2. Required for all WHOIS requests. */
-export type AbuseReportsRegistrarWhoIsFieldsRegWhoRequestedDataElementsList = Array<
-  AbuseReportsRegistrarWhoIsFieldsRegWhoRequestedDataElementsItem | (string & {})
+export type RegistrarWhoIsFieldsRegWhoRequestedDataElements = Array<
+  RegistrarWhoIsFieldsRegWhoRequestedDataElement | (string & {})
 >;
 /** The nature of the requestor per RDP 10.2.1.2. */
-export type AbuseReportsRegistrarWhoIsFieldsRegWhoRequestorType =
-  | "government"
-  | "corporation"
-  | "individual";
+export type RegistrarWhoIsFieldsRegWhoRequestorType = "government" | "corporation" | "individual";
 /** RDP-mandated fields for registrar WHOIS data disclosure requests. */
-export interface AbuseReportsRegistrarWhoIsFields {
+export interface RegistrarWhoIsFields {
   /** Optional authorization statement or power of attorney per RDP 10.2.1.3. */
   regWhoAuthorizationStatement?: string | null | undefined;
   /** Affirmation that the request is made in good faith per RDP 10.2.4. Must be true. */
@@ -182,22 +160,18 @@ export interface AbuseReportsRegistrarWhoIsFields {
   /** Legal rights and rationale for the request per RDP 10.2.3. Required for all WHOIS requests. */
   regWhoLegalBasis: string;
   /** The type of WHOIS data request per RDP procedure. */
-  regWhoRequestType: AbuseReportsRegistrarWhoIsFieldsRegWhoRequestType | (string & {});
+  regWhoRequestType: RegistrarWhoIsFieldsRegWhoRequestType | (string & {});
   /** The specific WHOIS data elements being requested per RDP 10.2.2. Required for all WHOIS requests. */
-  regWhoRequestedDataElements: AbuseReportsRegistrarWhoIsFieldsRegWhoRequestedDataElementsList;
+  regWhoRequestedDataElements: RegistrarWhoIsFieldsRegWhoRequestedDataElements;
   /** The nature of the requestor per RDP 10.2.1.2. */
-  regWhoRequestorType?:
-    | AbuseReportsRegistrarWhoIsFieldsRegWhoRequestorType
-    | (string & {})
-    | null
-    | undefined;
+  regWhoRequestorType?: RegistrarWhoIsFieldsRegWhoRequestorType | (string & {}) | null | undefined;
 }
 export interface CreateAbuseReportRequest {
   /** Cloudflare Account ID */
   accountId: string;
   /** The report type to be submitted. Example: abuse_general */
   reportParam: string;
-  act?: string | undefined;
+  act?: CreateAbuseReportRequestAct | (string & {}) | undefined;
   /** Any additional comments about the infringement not exceeding 2000 characters. With the exception of delegated reports, comments are kept internal to Cloudflare and not shared with the host or customer as part of regular processing. For the limited circumstances where we delegate reports to customers with established abuse-handling programs, comments may be shared in full. */
   comments?: string | undefined;
   /** Text not exceeding 100 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). */
@@ -254,19 +228,20 @@ export interface CreateAbuseReportRequest {
   sourceIps?: string | undefined;
   /** Notification type based on the abuse type. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. */
   ncmecNotification?: CreateAbuseReportRequestNcmecNotification | (string & {}) | undefined;
-  regWhoRequest?: AbuseReportsRegistrarWhoIsFields | undefined;
+  /** RDP-mandated fields for registrar WHOIS data disclosure requests. */
+  regWhoRequest?: RegistrarWhoIsFields | undefined;
   /** If the submitter is the target of NCSEI in the URLs of the abuse report. */
   ncseiSubjectRepresentation?: boolean | undefined;
 }
 export type CreateAbuseReportResponse = string;
-export interface GetRequest {
+export interface GetAbuseReportRequest {
   /** Cloudflare Account ID */
   accountId: string;
   /** Public report ID. */
   reportParam: string;
 }
 /** A summary of the mitigations related to this report. */
-export interface AbuseReportsMitigationSummary {
+export interface MitigationSummary {
   /** How many of the reported URLs were confirmed as abusive. */
   acceptedUrlCount: number;
   /** How many mitigations are active. */
@@ -279,16 +254,16 @@ export interface AbuseReportsMitigationSummary {
   pendingCount: number;
 }
 /** An enum value that represents the status of an abuse record */
-export type AbuseReportsReportStatus = "accepted" | "in_review";
+export type ReportStatus = "accepted" | "in_review";
 /** Information about the submitter of the report. */
-export interface AbuseReportsSubmitterDetails {
+export interface SubmitterDetails {
   company?: string | null | undefined;
   email?: string | null | undefined;
   name?: string | null | undefined;
   telephone?: string | null | undefined;
 }
 /** The abuse report type */
-export type AbuseReportsReportType =
+export type ReportType =
   | "PHISH"
   | "GEN"
   | "THREAT"
@@ -298,8 +273,8 @@ export type AbuseReportsReportType =
   | "REG_WHO"
   | "NCSEI"
   | "NETWORK";
-export type GetResponseUrlsList = Array<string>;
-export interface GetResponse {
+export type GetAbuseReportResponseUrls = Array<string>;
+export interface GetAbuseReportResponse {
   /** Creation date of report. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html) */
   cdate: string;
   /** Domain that relates to the report. */
@@ -310,22 +285,26 @@ export interface GetResponse {
   id: string;
   /** Justification for the report. */
   justification?: string | null | undefined;
-  mitigationSummary: AbuseReportsMitigationSummary;
+  /** A summary of the mitigations related to this report. */
+  mitigationSummary: MitigationSummary;
   /** Original work / Targeted brand in the alleged abuse. */
   originalWork?: string | null | undefined;
-  status: AbuseReportsReportStatus;
-  submitter?: AbuseReportsSubmitterDetails | null | undefined;
-  type: AbuseReportsReportType;
-  urls?: GetResponseUrlsList | null | undefined;
+  /** An enum value that represents the status of an abuse record */
+  status: ReportStatus;
+  /** Information about the submitter of the report. */
+  submitter?: SubmitterDetails | null | undefined;
+  /** The abuse report type */
+  type: ReportType;
+  urls?: GetAbuseReportResponseUrls | null | undefined;
 }
-export interface GetSubmittedRequest {
+export interface GetAbuseReportSubmittedRequest {
   /** Cloudflare Account ID */
   accountId: string;
   /** Public report code. */
   reportId: string;
 }
 /** Submitter-safe reason for a denied report. Null when unavailable. */
-export type GetSubmittedResponseDenialReason =
+export type GetAbuseReportSubmittedResponseDenialReason =
   | "unable_to_confirm"
   | "incomplete_report"
   | "not_on_cloudflare"
@@ -340,29 +319,32 @@ export type GetSubmittedResponseDenialReason =
   | "law_enforcement_referral_required"
   | "domain_dispute_process_required";
 /** Status visible to the account that submitted the report. */
-export type AbuseReportsSubmittedAbuseReportStatus = "submitted" | "accepted" | "denied";
+export type SubmittedAbuseReportStatus = "submitted" | "accepted" | "denied";
 /** Destination IP addresses supplied with a network abuse report. */
-export type GetSubmittedResponseDestinationIpsList = Array<string>;
+export type GetAbuseReportSubmittedResponseDestinationIps = Array<string>;
 /** Ports and protocols supplied with a network abuse report. */
-export type GetSubmittedResponsePortsProtocolsList = Array<string>;
+export type GetAbuseReportSubmittedResponsePortsProtocols = Array<string>;
 /** Source IP addresses supplied with a network abuse report. */
-export type GetSubmittedResponseSourceIpsList = Array<string>;
+export type GetAbuseReportSubmittedResponseSourceIps = Array<string>;
 /** Additional abuse classifications supplied with the report. */
-export type GetSubmittedResponseSubtypesList = Array<string>;
+export type GetAbuseReportSubmittedResponseSubtypes = Array<string>;
 /** URLs supplied with the report. */
-export type GetSubmittedResponseUrlsList = Array<string>;
-export interface GetSubmittedResponse {
+export type GetAbuseReportSubmittedResponseUrls = Array<string>;
+export interface GetAbuseReportSubmittedResponse {
   /** Time the report was submitted. */
   cdate: string;
   /** Submitter-safe reason for a denied report. Null when unavailable. */
-  denialReason: GetSubmittedResponseDenialReason | null;
+  denialReason: GetAbuseReportSubmittedResponseDenialReason | null;
   /** Domain identified in the report. */
   domain: string;
   /** Public report code. */
   id: string;
-  status: AbuseReportsSubmittedAbuseReportStatus;
-  submitter?: AbuseReportsSubmitterDetails | null | undefined;
-  type: AbuseReportsReportType;
+  /** Status visible to the account that submitted the report. */
+  status: SubmittedAbuseReportStatus;
+  /** Information about the submitter of the report. */
+  submitter?: SubmitterDetails | null | undefined;
+  /** The abuse report type */
+  type: ReportType;
   /** Authorized agent name supplied with the report. */
   agentName?: string | null | undefined;
   /** Additional comments supplied with the report. */
@@ -370,7 +352,7 @@ export interface GetSubmittedResponse {
   /** The string "on" when a court proceeding applies to the report; otherwise omitted. */
   court?: string | null | undefined;
   /** Destination IP addresses supplied with a network abuse report. */
-  destinationIps?: GetSubmittedResponseDestinationIpsList | null | undefined;
+  destinationIps?: GetAbuseReportSubmittedResponseDestinationIps | null | undefined;
   /** Whether the submitter provided the Digital Services Act attestation. */
   dsaAttestation: boolean;
   /** Submitter preference for notifying the hosting provider. */
@@ -386,32 +368,56 @@ export interface GetSubmittedResponse {
   /** Submitter preference for notifying the content owner. */
   ownerNotification?: string | null | undefined;
   /** Ports and protocols supplied with a network abuse report. */
-  portsProtocols?: GetSubmittedResponsePortsProtocolsList | null | undefined;
-  regWhoRequest?: AbuseReportsRegistrarWhoIsFields | null | undefined;
+  portsProtocols?: GetAbuseReportSubmittedResponsePortsProtocols | null | undefined;
+  /** RDP-mandated fields for registrar WHOIS data disclosure requests. */
+  regWhoRequest?: RegistrarWhoIsFields | null | undefined;
   /** Country associated with the reported activity. */
   reportedCountry?: string | null | undefined;
   /** User agent associated with the reported activity. */
   reportedUserAgent?: string | null | undefined;
   /** Source IP addresses supplied with a network abuse report. */
-  sourceIps?: GetSubmittedResponseSourceIpsList | null | undefined;
+  sourceIps?: GetAbuseReportSubmittedResponseSourceIps | null | undefined;
   /** Additional abuse classifications supplied with the report. */
-  subtypes?: GetSubmittedResponseSubtypesList | null | undefined;
+  subtypes?: GetAbuseReportSubmittedResponseSubtypes | null | undefined;
   /** Title supplied with the report. */
   title?: string | null | undefined;
   /** The string "on" when a UDRP proceeding applies to the report; otherwise omitted. */
   udrp?: string | null | undefined;
   /** URLs supplied with the report. */
-  urls: GetSubmittedResponseUrlsList;
+  urls: GetAbuseReportSubmittedResponseUrls;
   /** The string "on" when a URS proceeding applies to the report; otherwise omitted. */
   urs?: string | null | undefined;
 }
+export interface GetAppealEligibilityRequest {
+  /** Cloudflare Account ID */
+  accountId: string;
+  /** Abuse Report ID */
+  reportId: string;
+}
+/** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). */
+export type AppealType = "counter_notice" | "content_removed" | "misclassified";
+/** Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type. */
+export type GetAppealEligibilityResponseAllowedTypes = Array<AppealType>;
+export interface GetAppealEligibilityResponse {
+  /** Appeal types the report accepts right now, given its report type and notice period. Listed even when `appealable` is false, and empty when the report accepts no type. */
+  allowedTypes: GetAppealEligibilityResponseAllowedTypes;
+  /** Number of appeals submitted against the report so far. */
+  appealCount: number;
+  /** Whether the report can currently be appealed under the policy applied to it. */
+  appealable: boolean;
+  /** Whether the report has at least one mitigation an appeal could reverse. */
+  hasAppealableMitigations: boolean;
+  /** Whether the report already has an open (undecided) appeal. */
+  hasOpenAppeal: boolean;
+  /** Whether the report is in its Notice and Takedown notice period. No mitigation is applied yet, but one will be applied at `notice_deadline` unless the report is resolved first. */
+  hasPendingNotice: boolean;
+  /** Maximum number of appeals allowed per report. */
+  maxAppeals: number;
+  /** When the notice period ends and the mitigation is applied. Present only when `has_pending_notice` is true. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html) */
+  noticeDeadline?: string | null | undefined;
+}
 /** The status of a mitigation */
-export type AbuseReportsMitigationStatus =
-  | "pending"
-  | "active"
-  | "in_review"
-  | "cancelled"
-  | "removed";
+export type MitigationStatus = "pending" | "active" | "in_review" | "cancelled" | "removed";
 export interface ListAbuseReportsRequest {
   /** Cloudflare Account ID */
   accountId: string;
@@ -430,16 +436,16 @@ export interface ListAbuseReportsRequest {
   /** Returns reports created after the specified date */
   createdAfter?: string | undefined;
   /** Filter by the status of the report. */
-  status?: AbuseReportsReportStatus | (string & {}) | undefined;
+  status?: ReportStatus | (string & {}) | undefined;
   /** Filter by the type of the report. */
-  type?: AbuseReportsReportType | (string & {}) | undefined;
+  type?: ReportType | (string & {}) | undefined;
   /** Filter reports that have any mitigations in the given status. */
-  mitigationStatus?: AbuseReportsMitigationStatus | (string & {}) | undefined;
+  mitigationStatus?: MitigationStatus | (string & {}) | undefined;
   /** Also include reports in an open Notice and Takedown notice period. Combined with mitigation_status using OR, e.g. ?mitigation_status=active&pending_notice=true. */
   pendingNotice?: boolean | undefined;
 }
-export type AbuseReportsAbuseReportUrlsList = Array<string>;
-export interface AbuseReportsAbuseReport {
+export type AbuseReportUrls = Array<string>;
+export interface AbuseReport {
   /** Creation date of report. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html) */
   cdate: string;
   /** Domain that relates to the report. */
@@ -450,17 +456,83 @@ export interface AbuseReportsAbuseReport {
   id: string;
   /** Justification for the report. */
   justification?: string | null | undefined;
-  mitigationSummary: AbuseReportsMitigationSummary;
+  /** A summary of the mitigations related to this report. */
+  mitigationSummary: MitigationSummary;
   /** Original work / Targeted brand in the alleged abuse. */
   originalWork?: string | null | undefined;
-  status: AbuseReportsReportStatus;
-  submitter?: AbuseReportsSubmitterDetails | null | undefined;
-  type: AbuseReportsReportType;
-  urls?: AbuseReportsAbuseReportUrlsList | null | undefined;
+  /** An enum value that represents the status of an abuse record */
+  status: ReportStatus;
+  /** Information about the submitter of the report. */
+  submitter?: SubmitterDetails | null | undefined;
+  /** The abuse report type */
+  type: ReportType;
+  urls?: AbuseReportUrls | null | undefined;
 }
-export type ListAbuseReportsResponseReportsList = Array<AbuseReportsAbuseReport>;
+export type ListAbuseReportsResponseReports = Array<AbuseReport>;
 export interface ListAbuseReportsResponse {
-  reports: ListAbuseReportsResponseReportsList;
+  reports: ListAbuseReportsResponseReports;
+}
+export type ListAbuseReportsSubmittedRequestDomain = Array<string>;
+export type ListAbuseReportsSubmittedRequestStatus = Array<
+  SubmittedAbuseReportStatus | (string & {})
+>;
+export type ListAbuseReportsSubmittedRequestType = Array<ReportType | (string & {})>;
+export interface ListAbuseReportsSubmittedRequest {
+  /** Cloudflare Account ID */
+  accountId: string;
+  /** Page of submitted reports to return. */
+  page?: number | undefined;
+  /** Number of submitted reports per page. */
+  perPage?: number | undefined;
+  /** A property and direction to sort by (id, cdate, domain, type, status). */
+  sort?: string | undefined;
+  /** Filter by report code. */
+  id?: string | undefined;
+  /** Filter by reported domain. This parameter can be specified multiple times. */
+  domain?: ListAbuseReportsSubmittedRequestDomain | undefined;
+  /** Return reports submitted before this time. */
+  createdBefore?: string | undefined;
+  /** Return reports submitted after this time. */
+  createdAfter?: string | undefined;
+  /** Filter by submitter-facing status. This parameter can be specified multiple times. */
+  status?: ListAbuseReportsSubmittedRequestStatus | undefined;
+  /** Filter by report type. This parameter can be specified multiple times. */
+  type?: ListAbuseReportsSubmittedRequestType | undefined;
+}
+/** Submitter-safe reason for a denied report. Null when unavailable. */
+export type SubmittedAbuseReportListItemDenialReason =
+  | "unable_to_confirm"
+  | "incomplete_report"
+  | "not_on_cloudflare"
+  | "duplicate_report"
+  | "content_removed"
+  | "report_details_mismatch"
+  | "no_abuse_found"
+  | "missing_original_work"
+  | "direct_url_required"
+  | "wrong_report_category"
+  | "content_unavailable"
+  | "law_enforcement_referral_required"
+  | "domain_dispute_process_required";
+export interface SubmittedAbuseReportListItem {
+  /** Time the report was submitted. */
+  cdate: string;
+  /** Submitter-safe reason for a denied report. Null when unavailable. */
+  denialReason: SubmittedAbuseReportListItemDenialReason | null;
+  /** Domain identified in the report. */
+  domain: string;
+  /** Public report code. */
+  id: string;
+  /** Status visible to the account that submitted the report. */
+  status: SubmittedAbuseReportStatus;
+  /** Information about the submitter of the report. */
+  submitter?: SubmitterDetails | null | undefined;
+  /** The abuse report type */
+  type: ReportType;
+}
+export type ListAbuseReportsSubmittedResponseReports = Array<SubmittedAbuseReportListItem>;
+export interface ListAbuseReportsSubmittedResponse {
+  reports: ListAbuseReportsSubmittedResponseReports;
 }
 export interface ListEmailsRequest {
   /** Cloudflare Account ID */
@@ -473,7 +545,7 @@ export interface ListEmailsRequest {
   perPage?: number | undefined;
 }
 /** An email sent to the customer for an abuse report. */
-export interface AbuseReportsEmailListItem {
+export interface EmailListItem {
   /** Body content of the email. */
   body: string;
   /** Unique identifier of the email. */
@@ -485,9 +557,23 @@ export interface AbuseReportsEmailListItem {
   /** Subject line of the email. */
   subject: string;
 }
-export type ListEmailsResponseEmailsList = Array<AbuseReportsEmailListItem>;
+export type ListEmailsResponseEmails = Array<EmailListItem>;
 export interface ListEmailsResponse {
-  emails: ListEmailsResponseEmailsList;
+  emails: ListEmailsResponseEmails;
+}
+export interface ListEmailsSubmittedRequest {
+  /** Cloudflare Account ID */
+  accountId: string;
+  /** Public report code. */
+  reportId: string;
+  /** Page number to retrieve (default 1). */
+  page?: number | undefined;
+  /** Number of emails per page (default 20, max 100). */
+  perPage?: number | undefined;
+}
+export type ListEmailsSubmittedResponseEmails = Array<EmailListItem>;
+export interface ListEmailsSubmittedResponse {
+  emails: ListEmailsSubmittedResponseEmails;
 }
 export type ListMitigationsRequestSort =
   | "type,asc"
@@ -499,7 +585,7 @@ export type ListMitigationsRequestSort =
   | "entity_type,asc"
   | "entity_type,desc";
 /** The type of entity targeted by a mitigation. */
-export type AbuseReportsMitigatedEntityType =
+export type MitigatedEntityType =
   | "url_pattern"
   | "account"
   | "zone"
@@ -524,111 +610,42 @@ export interface ListMitigationsRequest {
   /** Returns mitigation that were dispatched after the given date */
   effectiveAfter?: string | undefined;
   /** Filter by the status of the mitigation. */
-  status?: AbuseReportsMitigationStatus | (string & {}) | undefined;
+  status?: MitigationStatus | (string & {}) | undefined;
   /** Filter by the type of entity the mitigation impacts. */
-  entityType?: AbuseReportsMitigatedEntityType | (string & {}) | undefined;
+  entityType?: MitigatedEntityType | (string & {}) | undefined;
 }
-export interface AbuseReportsMitigationListItem {
+export interface MitigationListItem {
   /** Date when the mitigation will become active. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html) */
   effectiveDate: string;
   entityId: string;
-  entityType: AbuseReportsMitigatedEntityType;
+  /** The type of entity targeted by a mitigation. */
+  entityType: MitigatedEntityType;
   /** ID of remediation. */
   id: string;
   /** Date when the mitigation is scheduled to be removed. Present only when a removal is scheduled, for example after an approved counter notice. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html) */
   scheduledRemovalDate?: string | null | undefined;
-  status: AbuseReportsMitigationStatus;
+  /** The status of a mitigation */
+  status: MitigationStatus;
+  /** The type of mitigation applied to a reported entity. */
   type: string;
 }
-export type ListMitigationsResponseMitigationsList = Array<AbuseReportsMitigationListItem>;
+export type ListMitigationsResponseMitigations = Array<MitigationListItem>;
 export interface ListMitigationsResponse {
-  mitigations: ListMitigationsResponseMitigationsList;
-}
-export type ListSubmittedRequestDomainList = Array<string>;
-export type ListSubmittedRequestStatusList = Array<
-  AbuseReportsSubmittedAbuseReportStatus | (string & {})
->;
-export type ListSubmittedRequestTypeList = Array<AbuseReportsReportType | (string & {})>;
-export interface ListSubmittedRequest {
-  /** Cloudflare Account ID */
-  accountId: string;
-  /** Page of submitted reports to return. */
-  page?: number | undefined;
-  /** Number of submitted reports per page. */
-  perPage?: number | undefined;
-  /** A property and direction to sort by (id, cdate, domain, type, status). */
-  sort?: string | undefined;
-  /** Filter by report code. */
-  id?: string | undefined;
-  /** Filter by reported domain. This parameter can be specified multiple times. */
-  domain?: ListSubmittedRequestDomainList | undefined;
-  /** Return reports submitted before this time. */
-  createdBefore?: string | undefined;
-  /** Return reports submitted after this time. */
-  createdAfter?: string | undefined;
-  /** Filter by submitter-facing status. This parameter can be specified multiple times. */
-  status?: ListSubmittedRequestStatusList | undefined;
-  /** Filter by report type. This parameter can be specified multiple times. */
-  type?: ListSubmittedRequestTypeList | undefined;
-}
-/** Submitter-safe reason for a denied report. Null when unavailable. */
-export type AbuseReportsSubmittedAbuseReportListItemDenialReason =
-  | "unable_to_confirm"
-  | "incomplete_report"
-  | "not_on_cloudflare"
-  | "duplicate_report"
-  | "content_removed"
-  | "report_details_mismatch"
-  | "no_abuse_found"
-  | "missing_original_work"
-  | "direct_url_required"
-  | "wrong_report_category"
-  | "content_unavailable"
-  | "law_enforcement_referral_required"
-  | "domain_dispute_process_required";
-export interface AbuseReportsSubmittedAbuseReportListItem {
-  /** Time the report was submitted. */
-  cdate: string;
-  /** Submitter-safe reason for a denied report. Null when unavailable. */
-  denialReason: AbuseReportsSubmittedAbuseReportListItemDenialReason | null;
-  /** Domain identified in the report. */
-  domain: string;
-  /** Public report code. */
-  id: string;
-  status: AbuseReportsSubmittedAbuseReportStatus;
-  submitter?: AbuseReportsSubmitterDetails | null | undefined;
-  type: AbuseReportsReportType;
-}
-export type ListSubmittedResponseReportsList = Array<AbuseReportsSubmittedAbuseReportListItem>;
-export interface ListSubmittedResponse {
-  reports: ListSubmittedResponseReportsList;
-}
-export interface ListSubmittedEmailsRequest {
-  /** Cloudflare Account ID */
-  accountId: string;
-  /** Public report code. */
-  reportId: string;
-  /** Page number to retrieve (default 1). */
-  page?: number | undefined;
-  /** Number of emails per page (default 20, max 100). */
-  perPage?: number | undefined;
-}
-export type ListSubmittedEmailsResponseEmailsList = Array<AbuseReportsEmailListItem>;
-export interface ListSubmittedEmailsResponse {
-  emails: ListSubmittedEmailsResponseEmailsList;
+  mitigations: ListMitigationsResponseMitigations;
 }
 /** Reason why the customer is appealing. */
-export type AbuseReportsAppealReason = "removed" | "misclassified";
-export interface AbuseReportsMitigationAppeal {
+export type AppealReason = "removed" | "misclassified";
+export interface MitigationAppeal {
   /** ID of the mitigation to appeal. */
   id: string;
-  reason: AbuseReportsAppealReason | (string & {});
+  /** Reason why the customer is appealing. */
+  reason: AppealReason | (string & {});
 }
 /** List of mitigations to appeal. */
-export type ReviewMitigationRequestAppealsList = Array<AbuseReportsMitigationAppeal>;
-export type AbuseReportsDMCACounterNoticeUrlsList = Array<string>;
+export type ReviewMitigationRequestAppeals = Array<MitigationAppeal>;
+export type DMCACounterNoticeUrls = Array<string>;
 /** Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement. */
-export interface AbuseReportsDMCACounterNotice {
+export interface DMCACounterNotice {
   city: string;
   company?: string | undefined;
   counterNoticeResponse?: string | undefined;
@@ -641,7 +658,7 @@ export interface AbuseReportsDMCACounterNotice {
   signature: string;
   state: string;
   streetAddress: string;
-  urls: AbuseReportsDMCACounterNoticeUrlsList;
+  urls: DMCACounterNoticeUrls;
   zipCode: string;
 }
 export interface ReviewMitigationRequest {
@@ -650,19 +667,22 @@ export interface ReviewMitigationRequest {
   /** Abuse Report ID */
   reportId: string;
   /** List of mitigations to appeal. */
-  appeals?: ReviewMitigationRequestAppealsList | undefined;
-  data?: AbuseReportsDMCACounterNotice | undefined;
+  appeals?: ReviewMitigationRequestAppeals | undefined;
+  /** Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement. */
+  data?: DMCACounterNotice | undefined;
   /** Optional explanation for a "content_removed" appeal, such as how the content was removed, or for a "misclassified" appeal, such as why the report is a mistake. Not accepted for "counter_notice". */
   explanation?: string | undefined;
-  type?: AbuseReportsAppealType | (string & {}) | undefined;
+  /** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). */
+  type?: AppealType | (string & {}) | undefined;
 }
-export type ReviewMitigationResponseBodyList = Array<AbuseReportsMitigationListItem>;
+export type ReviewMitigationResponseResult = Array<MitigationListItem>;
 export interface ReviewMitigationResponse {
-  result: ReviewMitigationResponseBodyList;
+  result: ReviewMitigationResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface AbuseReportsSubmitErrorResponseRequest {
+export interface Error400BodyRequest {
+  /** The report type for submitted reports. */
   act: string;
 }
 export interface AbuseReportsSubmitErrorResponse {
@@ -670,28 +690,10 @@ export interface AbuseReportsSubmitErrorResponse {
   errorCode: string;
   /** The error message for the error */
   msg: string;
-  request: AbuseReportsSubmitErrorResponseRequest;
+  request: Error400BodyRequest;
   /** The result should be 'error' for successful response */
   result: string;
 }
-export type AppealsEligibilityError = CloudflareOpError;
-/** Check whether a report can be appealed Returns whether the report is currently appealable, along with the signals behind that decision: whether it already has an open appeal, how many appeals have been submitted against it, and whether it has at least one mitigation that an appeal could reverse. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled. For other report types this operation returns the same `404 Report not found` response as a report that does not exist for the account. */
-export const appealsEligibility: API.OperationMethod<
-  AppealsEligibilityRequest,
-  AppealsEligibilityResponse,
-  AppealsEligibilityError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<AppealsEligibilityRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<AppealsEligibilityResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "AppealsEligibility",
-}));
-
 export type CreateAbuseReportError = InvalidRequest | CloudflareOpError;
 /** Submit an abuse report Submit an abuse report of a particular type. Requires the abuse-reports entitlement on the account (Enterprise accounts have it by default; other accounts must request access) and an API token with the `Trust and Safety Write` permission. If the account is not entitled, the request is rejected with an HTTP `401` response (see below). Delegated reports: In limited circumstances, Cloudflare delegates processing of abuse reports to select customers who have established abuse-handling programs. For these customers, Cloudflare may forward abuse reports directly and in full--including reporter contact information, comments, and supporting evidence--without redaction or preprocessing by Cloudflare. This allows the customer to investigate and respond using their own policies and processes. For delegated reports, the report--including contact information and comments--will be forwarded to the customer in full regardless of the `host_notification` and `owner_notification` values. */
 export const createAbuseReport: API.OperationMethod<
@@ -700,8 +702,8 @@ export const createAbuseReport: API.OperationMethod<
   CreateAbuseReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateAbuseReportRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<CreateAbuseReportResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<CreateAbuseReportRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<CreateAbuseReportResponse>,
   errors: [InvalidRequest],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -710,36 +712,58 @@ export const createAbuseReport: API.OperationMethod<
   span: "CreateAbuseReport",
 }));
 
-export type GetError = CloudflareOpError;
+export type GetAbuseReportError = CloudflareOpError;
 /** Get an abuse report against the account Retrieve the details of an abuse report made against a domain or other content associated with the account. To retrieve a report that the account submitted, use the submitted abuse report endpoint instead. */
-export const get: API.OperationMethod<GetRequest, GetResponse, GetError, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(56, __c7, 0) as any as S.Schema<GetRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<GetResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Get",
-  }));
-
-export type GetSubmittedError = CloudflareOpError;
-/** Get a submitted abuse report Retrieve a report submitted by the account. */
-export const getSubmitted: API.OperationMethod<
-  GetSubmittedRequest,
-  GetSubmittedResponse,
-  GetSubmittedError,
+export const getAbuseReport: API.OperationMethod<
+  GetAbuseReportRequest,
+  GetAbuseReportResponse,
+  GetAbuseReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetSubmittedRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<GetSubmittedResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetAbuseReportRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<GetAbuseReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSubmitted",
+  span: "GetAbuseReport",
+}));
+
+export type GetAbuseReportSubmittedError = CloudflareOpError;
+/** Get a submitted abuse report Retrieve a report submitted by the account. */
+export const getAbuseReportSubmitted: API.OperationMethod<
+  GetAbuseReportSubmittedRequest,
+  GetAbuseReportSubmittedResponse,
+  GetAbuseReportSubmittedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetAbuseReportSubmittedRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<GetAbuseReportSubmittedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAbuseReportSubmitted",
+}));
+
+export type GetAppealEligibilityError = CloudflareOpError;
+/** Check whether a report can be appealed Returns whether the report is currently appealable, along with the signals behind that decision: whether it already has an open appeal, how many appeals have been submitted against it, and whether it has at least one mitigation that an appeal could reverse. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled. For other report types this operation returns the same `404 Report not found` response as a report that does not exist for the account. */
+export const getAppealEligibility: API.OperationMethod<
+  GetAppealEligibilityRequest,
+  GetAppealEligibilityResponse,
+  GetAppealEligibilityError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<GetAppealEligibilityRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<GetAppealEligibilityResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAppealEligibility",
 }));
 
 export type ListAbuseReportsError = InvalidAccountId | CloudflareOpError;
@@ -750,14 +774,32 @@ export const listAbuseReports: API.OperationMethod<
   ListAbuseReportsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<ListAbuseReportsRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<ListAbuseReportsResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListAbuseReportsRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<ListAbuseReportsResponse>,
   errors: [InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListAbuseReports",
+}));
+
+export type ListAbuseReportsSubmittedError = CloudflareOpError;
+/** List submitted abuse reports List abuse reports submitted by the account. */
+export const listAbuseReportsSubmitted: API.OperationMethod<
+  ListAbuseReportsSubmittedRequest,
+  ListAbuseReportsSubmittedResponse,
+  ListAbuseReportsSubmittedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c14, 0) as any as S.Schema<ListAbuseReportsSubmittedRequest>,
+  output: __S(115, __c14, 3) as any as S.Schema<ListAbuseReportsSubmittedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListAbuseReportsSubmitted",
 }));
 
 export type ListEmailsError = CloudflareOpError;
@@ -768,14 +810,32 @@ export const listEmails: API.OperationMethod<
   ListEmailsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ListEmailsRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<ListEmailsResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<ListEmailsRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<ListEmailsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListEmails",
+}));
+
+export type ListEmailsSubmittedError = CloudflareOpError;
+/** List emails sent to an abuse report submitter List successful emails sent to the submitter of a report submitted by the account. Does not include emails sent to customers or hosts. */
+export const listEmailsSubmitted: API.OperationMethod<
+  ListEmailsSubmittedRequest,
+  ListEmailsSubmittedResponse,
+  ListEmailsSubmittedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(136, __c17, 0) as any as S.Schema<ListEmailsSubmittedRequest>,
+  output: __S(130, __c16, 2) as any as S.Schema<ListEmailsSubmittedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListEmailsSubmitted",
 }));
 
 export type ListMitigationsError = CloudflareOpError;
@@ -786,50 +846,14 @@ export const listMitigations: API.OperationMethod<
   ListMitigationsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<ListMitigationsRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<ListMitigationsResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListMitigationsRequest>,
+  output: __S(9, __c1, 1) as any as S.Schema<ListMitigationsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListMitigations",
-}));
-
-export type ListSubmittedError = CloudflareOpError;
-/** List submitted abuse reports List abuse reports submitted by the account. */
-export const listSubmitted: API.OperationMethod<
-  ListSubmittedRequest,
-  ListSubmittedResponse,
-  ListSubmittedError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<ListSubmittedRequest>,
-  output: __S(139, __c17, 3) as any as S.Schema<ListSubmittedResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListSubmitted",
-}));
-
-export type ListSubmittedEmailsError = CloudflareOpError;
-/** List emails sent to an abuse report submitter List successful emails sent to the submitter of a report submitted by the account. Does not include emails sent to customers or hosts. */
-export const listSubmittedEmails: API.OperationMethod<
-  ListSubmittedEmailsRequest,
-  ListSubmittedEmailsResponse,
-  ListSubmittedEmailsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ListSubmittedEmailsRequest>,
-  output: __S(114, __c14, 2) as any as S.Schema<ListSubmittedEmailsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListSubmittedEmails",
 }));
 
 export type ReviewMitigationError = CloudflareOpError;
@@ -839,11 +863,11 @@ export const reviewMitigation: API.PaginatedOperationMethod<
   ReviewMitigationResponse,
   ReviewMitigationError,
   CloudflareOpContext,
-  AbuseReportsMitigationListItem
+  MitigationListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(19, __c2, 3) as any as S.Schema<ReviewMitigationRequest>,
-    output: __S(20, __c2, 4) as any as S.Schema<ReviewMitigationResponse>,
+    input: __S(27, __c3, 3) as any as S.Schema<ReviewMitigationRequest>,
+    output: __S(28, __c3, 4) as any as S.Schema<ReviewMitigationResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -863,7 +887,7 @@ function __c0(j: number): any {
         S.Struct({
           act: S.String,
         }),
-      ).annotate({ identifier: "AbuseReportsSubmitErrorResponseRequest" });
+      ).annotate({ identifier: "Error400BodyRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -885,16 +909,28 @@ function __c1(j: number): any {
           reportId: S.String.pipe(T.Label("report_id")),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          sort: S.optional(S.String.pipe(T.Query())),
+          type: S.optional(S.String.pipe(T.Query())),
+          effectiveBefore: S.optional(S.String.pipe(T.Query("effective_before"))),
+          effectiveAfter: S.optional(S.String.pipe(T.Query("effective_after"))),
+          status: S.optional(S.String.pipe(T.Query())),
+          entityType: S.optional(S.String.pipe(T.Query("entity_type"))),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/abuse-reports/submitted/{report_id}/emails",
+              uri: "/accounts/{account_id}/abuse-reports/{report_id}/mitigations",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSubmittedEmailsRequest" });
+      ).annotate({ identifier: "ListMitigationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mitigations: __S(17, __c2, 1),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMitigationsResponse" });
   }
 }
 function __c2(j: number): any {
@@ -902,12 +938,32 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          effectiveDate: S.String.pipe(T.Body("effective_date")),
+          entityId: S.String.pipe(T.Body("entity_id")),
+          entityType: S.String.pipe(T.Body("entity_type")),
+          id: S.String,
+          scheduledRemovalDate: S.optional(
+            S.NullOr(S.String).pipe(T.Body("scheduled_removal_date")),
+          ),
+          status: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "MitigationListItem" });
+    case 1:
+      return S.Array(__S(16, __c2, 0));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           reason: S.String,
         }),
-      ).annotate({ identifier: "AbuseReportsMitigationAppeal" });
+      ).annotate({ identifier: "MitigationAppeal" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(24, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -926,14 +982,14 @@ function __c2(j: number): any {
           urls: __S(72, __c9, 0),
           zipCode: S.String.pipe(T.Body("zip_code")),
         }),
-      ).annotate({ identifier: "AbuseReportsDMCACounterNotice" });
+      ).annotate({ identifier: "DMCACounterNotice" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           reportId: S.String.pipe(T.Label("report_id")),
-          appeals: S.optional(__S(17, __c2, 1)),
-          data: S.optional(__S(18, __c2, 2)),
+          appeals: S.optional(__S(25, __c3, 1)),
+          data: S.optional(__S(26, __c3, 2)),
           explanation: S.optional(S.String),
           type: S.optional(S.String),
         })
@@ -949,51 +1005,13 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          result: __S(129, __c16, 1).pipe(T.EnvelopePayload()),
+          result: __S(17, __c2, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ReviewMitigationResponse" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          reportId: S.String.pipe(T.Label("report_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/abuse-reports/{report_id}/appeals/eligibility",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AppealsEligibilityRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          allowedTypes: __S(32, __c4, 0).pipe(T.Body("allowed_types")),
-          appealCount: S.Number.pipe(T.Body("appeal_count")),
-          appealable: S.Boolean,
-          hasAppealableMitigations: S.Boolean.pipe(T.Body("has_appealable_mitigations")),
-          hasOpenAppeal: S.Boolean.pipe(T.Body("has_open_appeal")),
-          hasPendingNotice: S.Boolean.pipe(T.Body("has_pending_notice")),
-          maxAppeals: S.Number.pipe(T.Body("max_appeals")),
-          noticeDeadline: S.optional(S.NullOr(S.String).pipe(T.Body("notice_deadline"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AppealsEligibilityResponse" });
-  }
-}
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1029,7 +1047,7 @@ function __c5(j: number): any {
           portsProtocols: S.optional(S.String.pipe(T.Body("ports_protocols"))),
           sourceIps: S.optional(S.String.pipe(T.Body("source_ips"))),
           ncmecNotification: S.optional(S.String.pipe(T.Body("ncmec_notification"))),
-          regWhoRequest: S.optional(__S(48, __c6, 0).pipe(T.Body("reg_who_request"))),
+          regWhoRequest: S.optional(__S(40, __c5, 0).pipe(T.Body("reg_who_request"))),
           ncseiSubjectRepresentation: S.optional(
             S.Boolean.pipe(T.Body("ncsei_subject_representation")),
           ),
@@ -1049,7 +1067,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateAbuseReportResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1063,14 +1081,20 @@ function __c6(j: number): any {
           ),
           regWhoLegalBasis: S.String.pipe(T.Body("reg_who_legal_basis")),
           regWhoRequestType: S.String.pipe(T.Body("reg_who_request_type")),
-          regWhoRequestedDataElements: __S(32, __c4, 0).pipe(
+          regWhoRequestedDataElements: __S(48, __c6, 0).pipe(
             T.Body("reg_who_requested_data_elements"),
           ),
           regWhoRequestorType: S.optional(
             S.NullOr(S.String).pipe(T.Body("reg_who_requestor_type")),
           ),
         }),
-      ).annotate({ identifier: "AbuseReportsRegistrarWhoIsFields" });
+      ).annotate({ identifier: "RegistrarWhoIsFields" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c7(j: number): any {
@@ -1089,7 +1113,7 @@ function __c7(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRequest" });
+      ).annotate({ identifier: "GetAbuseReportRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1105,7 +1129,7 @@ function __c7(j: number): any {
           type: S.String,
           urls: S.optional(S.NullOr(__S(72, __c9, 0))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetResponse" });
+      ).annotate({ identifier: "GetAbuseReportResponse" });
   }
 }
 function __c8(j: number): any {
@@ -1118,7 +1142,7 @@ function __c8(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           telephone: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AbuseReportsSubmitterDetails" });
+      ).annotate({ identifier: "SubmitterDetails" });
   }
 }
 function __c9(j: number): any {
@@ -1138,7 +1162,7 @@ function __c10(j: number): any {
           inReviewCount: S.Number.pipe(T.Body("in_review_count")),
           pendingCount: S.Number.pipe(T.Body("pending_count")),
         }),
-      ).annotate({ identifier: "AbuseReportsMitigationSummary" });
+      ).annotate({ identifier: "MitigationSummary" });
   }
 }
 function __c11(j: number): any {
@@ -1157,7 +1181,7 @@ function __c11(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubmittedRequest" });
+      ).annotate({ identifier: "GetAbuseReportSubmittedRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1182,7 +1206,7 @@ function __c11(j: number): any {
           originalWork: S.optional(S.NullOr(S.String).pipe(T.Body("original_work"))),
           ownerNotification: S.optional(S.NullOr(S.String).pipe(T.Body("owner_notification"))),
           portsProtocols: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("ports_protocols"))),
-          regWhoRequest: S.optional(S.NullOr(__S(48, __c6, 0)).pipe(T.Body("reg_who_request"))),
+          regWhoRequest: S.optional(S.NullOr(__S(40, __c5, 0)).pipe(T.Body("reg_who_request"))),
           reportedCountry: S.optional(S.NullOr(S.String).pipe(T.Body("reported_country"))),
           reportedUserAgent: S.optional(S.NullOr(S.String).pipe(T.Body("reported_user_agent"))),
           sourceIps: S.optional(S.NullOr(__S(72, __c9, 0)).pipe(T.Body("source_ips"))),
@@ -1192,10 +1216,42 @@ function __c11(j: number): any {
           urls: __S(72, __c9, 0),
           urs: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubmittedResponse" });
+      ).annotate({ identifier: "GetAbuseReportSubmittedResponse" });
   }
 }
 function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          reportId: S.String.pipe(T.Label("report_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/abuse-reports/{report_id}/appeals/eligibility",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAppealEligibilityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          allowedTypes: __S(48, __c6, 0).pipe(T.Body("allowed_types")),
+          appealCount: S.Number.pipe(T.Body("appeal_count")),
+          appealable: S.Boolean,
+          hasAppealableMitigations: S.Boolean.pipe(T.Body("has_appealable_mitigations")),
+          hasOpenAppeal: S.Boolean.pipe(T.Body("has_open_appeal")),
+          hasPendingNotice: S.Boolean.pipe(T.Body("has_pending_notice")),
+          maxAppeals: S.Number.pipe(T.Body("max_appeals")),
+          noticeDeadline: S.optional(S.NullOr(S.String).pipe(T.Body("notice_deadline"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAppealEligibilityResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1231,18 +1287,65 @@ function __c12(j: number): any {
           type: S.String,
           urls: S.optional(S.NullOr(__S(72, __c9, 0))),
         }),
-      ).annotate({ identifier: "AbuseReportsAbuseReport" });
+      ).annotate({ identifier: "AbuseReport" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          reports: __S(98, __c12, 2),
+          reports: __S(106, __c13, 2),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAbuseReportsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          sort: S.optional(S.String.pipe(T.Query())),
+          id: S.optional(S.String.pipe(T.Query())),
+          domain: S.optional(__S(72, __c9, 0).pipe(T.Query())),
+          createdBefore: S.optional(S.String.pipe(T.Query("created_before"))),
+          createdAfter: S.optional(S.String.pipe(T.Query("created_after"))),
+          status: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+          type: S.optional(__S(48, __c6, 0).pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/abuse-reports/submitted",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAbuseReportsSubmittedRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cdate: S.String,
+          denialReason: S.NullOr(S.String).pipe(T.Body("denial_reason")),
+          domain: S.String,
+          id: S.String,
+          status: S.String,
+          submitter: S.optional(S.NullOr(__S(64, __c8, 0))),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "SubmittedAbuseReportListItem" });
+    case 2:
+      return S.Array(__S(113, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          reports: __S(114, __c14, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAbuseReportsSubmittedResponse" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1263,7 +1366,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListEmailsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1274,68 +1377,15 @@ function __c14(j: number): any {
           sentAt: S.String.pipe(T.Body("sent_at")),
           subject: S.String,
         }),
-      ).annotate({ identifier: "AbuseReportsEmailListItem" });
+      ).annotate({ identifier: "EmailListItem" });
     case 1:
-      return S.Array(__S(112, __c14, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          emails: __S(113, __c14, 1),
+          emails: __S(129, __c16, 1),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEmailsResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          reportId: S.String.pipe(T.Label("report_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          sort: S.optional(S.String.pipe(T.Query())),
-          type: S.optional(S.String.pipe(T.Query())),
-          effectiveBefore: S.optional(S.String.pipe(T.Query("effective_before"))),
-          effectiveAfter: S.optional(S.String.pipe(T.Query("effective_after"))),
-          status: S.optional(S.String.pipe(T.Query())),
-          entityType: S.optional(S.String.pipe(T.Query("entity_type"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/abuse-reports/{report_id}/mitigations",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListMitigationsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          mitigations: __S(129, __c16, 1),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListMitigationsResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          effectiveDate: S.String.pipe(T.Body("effective_date")),
-          entityId: S.String.pipe(T.Body("entity_id")),
-          entityType: S.String.pipe(T.Body("entity_type")),
-          id: S.String,
-          scheduledRemovalDate: S.optional(
-            S.NullOr(S.String).pipe(T.Body("scheduled_removal_date")),
-          ),
-          status: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AbuseReportsMitigationListItem" });
-    case 1:
-      return S.Array(__S(128, __c16, 0));
   }
 }
 function __c17(j: number): any {
@@ -1344,45 +1394,19 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          reportId: S.String.pipe(T.Label("report_id")),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          sort: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(S.String.pipe(T.Query())),
-          domain: S.optional(__S(72, __c9, 0).pipe(T.Query())),
-          createdBefore: S.optional(S.String.pipe(T.Query("created_before"))),
-          createdAfter: S.optional(S.String.pipe(T.Query("created_after"))),
-          status: S.optional(__S(32, __c4, 0).pipe(T.Query())),
-          type: S.optional(__S(32, __c4, 0).pipe(T.Query())),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/abuse-reports/submitted",
+              uri: "/accounts/{account_id}/abuse-reports/submitted/{report_id}/emails",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSubmittedRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cdate: S.String,
-          denialReason: S.NullOr(S.String).pipe(T.Body("denial_reason")),
-          domain: S.String,
-          id: S.String,
-          status: S.String,
-          submitter: S.optional(S.NullOr(__S(64, __c8, 0))),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "AbuseReportsSubmittedAbuseReportListItem" });
-    case 2:
-      return S.Array(__S(137, __c17, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          reports: __S(138, __c17, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSubmittedResponse" });
+      ).annotate({ identifier: "ListEmailsSubmittedRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -2,18 +2,8 @@
   "description": "Align ai_search#InstancesUpdate with distilled cloudflare/aisearch updateInstance",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateInstance/input/target",
-      "value": "com.cloudflare.ai_search#UpdateInstanceRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateInstance/output/target",
-      "value": "com.cloudflare.ai_search#UpdateInstanceResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.ai_search#UpdateInstance/errors",
+      "path": "/shapes/com.cloudflare.ai_search#AiSearchUpdateInstance/errors",
       "value": [
         {
           "target": "com.cloudflare.ai_search#ValidationError"

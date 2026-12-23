@@ -130,6 +130,9 @@ export type CreateWebhookRequestEventsItem =
   | "project.created"
   | "project.removed"
   | "project.renamed"
+  | "project.connection.created"
+  | "project.connection.updated"
+  | "project.connection.deleted"
   | "project.env-variable.created"
   | "project.env-variable.updated"
   | "project.env-variable.deleted"
@@ -314,6 +317,9 @@ export type CreateWebhookResponseEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -353,7 +359,7 @@ export interface CreateWebhookResponse {
   /** The ID of the projects the webhook is associated with */
   projectIds?: CreateWebhookResponseProjectIdsList | undefined;
   /** The webhook secret used to sign the payload */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** A number containing the date when the webhook was updated in in milliseconds */
   updatedAt: number;
   /** A string with the URL of the webhook */
@@ -477,6 +483,9 @@ export type GetWebhookResponseEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -630,6 +639,9 @@ export type GetWebhooksResponseBodyCase0ItemEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"
@@ -659,6 +671,7 @@ export type GetWebhooksResponseBodyCase0ItemEventsList =
 export type GetWebhooksResponseBodyCase0ItemProjectIdsList = Array<string>;
 export type GetWebhooksResponseBodyCase0ItemProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -862,6 +875,9 @@ export type GetWebhooksResponseBodyCase1ItemEventsItem =
   | "page-integrity.script.detected"
   | "project-created"
   | "project-removed"
+  | "project.connection.created"
+  | "project.connection.deleted"
+  | "project.connection.updated"
   | "project.created"
   | "project.domain.created"
   | "project.domain.deleted"

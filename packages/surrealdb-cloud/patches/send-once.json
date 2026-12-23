@@ -1,0 +1,40 @@
+{
+  "description": "The API has \"no idempotency key\" (https://surrealdb.com/docs/reference/cli/cloud/long-running-operations): a create that is sent again after a 5xx or a lost response can make a second object. SurrealDB says so for instances, \"a retried create is a second instance and a second bill\", and its CLI does \"not retry it after a timeout or a `502`, because the request may already have been processed\"; for backups, \"a replayed request is a second snapshot\" (https://surrealdb.com/docs/reference/cli/cloud/commands/instance). The default retry policy re-sends a 5xx, so every POST that creates something is sent once.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateOrganization/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateOrganizationInvitation/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateInstance/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateCluster2/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudTriggerOnDemandBackup/traits/distilled.retry#policy",
+      "value": {
+        "maxAttempts": 1
+      }
+    }
+  ]
+}

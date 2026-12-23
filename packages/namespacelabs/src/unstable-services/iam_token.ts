@@ -138,14 +138,18 @@ export class Unauthenticated
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type RevokableTokenScope = "SCOPE_UNKNOWN" | "TENANT_SCOPE" | "TENANT_MEMBERSHIP_SCOPE";
+export type RevokableTokenScope =
+  | "SCOPE_UNKNOWN"
+  | "TENANT_SCOPE"
+  | "TENANT_MEMBERSHIP_SCOPE"
+  | (string & {});
 export interface BatchRevokeRevokableTokenRequest {
   /** Revoke tokens created before this timestamp. If not set, no time-based filtering is applied. */
   before?: string | undefined;
   /** Revoke tokens created by this actor_id (only applies to user actors). If not set, no actor-based filtering is applied. */
   createdByActorId?: string | undefined;
   /** Revoke tokens with the selected scope only. If not set, no scope-based filtering is applied. */
-  scope?: RevokableTokenScope | (string & {}) | undefined;
+  scope?: RevokableTokenScope | undefined;
 }
 export type StringList = Array<string>;
 export interface BatchRevokeRevokableTokenResponse {
@@ -185,9 +189,14 @@ export interface CreateRevokableTokenRequest {
   /** Configure the access permissions available with this token. */
   access?: AccessPolicy | undefined;
   /** Allows restricting the scope of the issued token. */
-  scope?: RevokableTokenScope | (string & {}) | undefined;
+  scope?: RevokableTokenScope | undefined;
 }
-export type RevokableTokenState = "STATE_UNKNOWN" | "ACTIVE" | "REVOKED" | "EXPIRED";
+export type RevokableTokenState =
+  | "STATE_UNKNOWN"
+  | "ACTIVE"
+  | "REVOKED"
+  | "EXPIRED"
+  | (string & {});
 export interface RevokableToken {
   /** The unique identifier for this token, prefixed with "tok_". This is used for revocation. */
   tokenId: string;
@@ -216,7 +225,7 @@ export interface RevokableToken {
 }
 export interface CreateRevokableTokenResponse {
   /** The bearer token that can be used for authentication. This value is only returned once at creation time and cannot be retrieved later. */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
   /** The token metadata, including the token_id (prefixed with "tok_") which can be used to revoke or list the token. */
   token?: RevokableToken | undefined;
 }
@@ -226,7 +235,7 @@ export interface IssueIdTokenRequest {
 }
 export interface IssueIdTokenResponse {
   /** The signed OIDC ID token. Use this token to authenticate with external services that trust the Namespace federation issuer (`https://federation.namespaceapis.com`). */
-  idToken: string | Redacted.Redacted<string>;
+  idToken: Redacted.Redacted<string>;
 }
 export interface IssueTenantTokenRequest {
   /** Which tenant credentials should be produced for. */
@@ -242,13 +251,13 @@ export interface IssueTenantTokenRequest {
 }
 export interface IssueTenantTokenResponse {
   /** The tenant Bearer token. Pass this in the `Authorization: Bearer {token}` header when calling Namespace APIs. */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
 }
 export interface IssueTenantTokenWithOIDCRequest {
   /** Which tenant credentials should be produced for. */
   tenantId?: string | undefined;
   /** The OIDC token from a trusted external issuer. */
-  oidcToken?: string | Redacted.Redacted<string> | undefined;
+  oidcToken?: Redacted.Redacted<string> | undefined;
   /** For how long the resulting credentials should be valid. */
   duration?: string | undefined;
   /** Optional, nonempty subset of the matched trust's effective permissions. If omitted, uses the trust's permissions or tenant defaults. */
@@ -256,7 +265,7 @@ export interface IssueTenantTokenWithOIDCRequest {
 }
 export interface IssueTenantTokenWithOIDCResponse {
   /** The tenant Bearer token. Pass this in the `Authorization: Bearer {token}` header when calling Namespace APIs. */
-  bearerToken: string | Redacted.Redacted<string>;
+  bearerToken: Redacted.Redacted<string>;
 }
 export interface ListRevokableTokensRequest {
   /** If a previous response returned a `pagination_cursor`, it can be specified to continue reading results with the same arguments as the original call. */
@@ -596,7 +605,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bearerToken: S.String.pipe(T.SensitiveValue({})),
+          bearerToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IssueTenantTokenResponse" });
   }
@@ -641,8 +650,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tokens: __S(13, __c3, 1),
-          paginationCursor: S.String,
+          tokens: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRevokableTokensResponse" });
   }
@@ -707,7 +716,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          revokedTokenIds: __S(28, __c7, 0),
+          revokedTokenIds: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "BatchRevokeRevokableTokenResponse" });
   }
@@ -740,7 +749,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bearerToken: S.String.pipe(T.SensitiveValue({})),
+          bearerToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           token: S.optional(__S(48, __c12, 0)),
         }),
       ).annotate({ identifier: "CreateRevokableTokenResponse" });
@@ -774,9 +783,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourceType: S.optional(S.String),
-          resourceId: S.optional(S.String),
-          actions: S.optional(__S(28, __c7, 0)),
+          resourceType: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          actions: S.optional(__S(28, __c7, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Permission" });
     case 1:
@@ -788,18 +797,18 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          tokenId: S.String,
-          tenantId: S.String,
-          name: S.String,
-          description: S.String,
+          tokenId: S.String.pipe(S.withDecodingDefaultKey("")),
+          tenantId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           revokedAt: S.optional(S.String),
-          revokedByActorId: S.String,
-          creatorActorId: S.String,
-          scope: S.String,
-          permissions: __S(45, __c11, 1),
-          state: S.String,
+          revokedByActorId: S.String.pipe(S.withDecodingDefaultKey("")),
+          creatorActorId: S.String.pipe(S.withDecodingDefaultKey("")),
+          scope: S.String.pipe(S.withDecodingDefaultKey("SCOPE_UNKNOWN")),
+          permissions: __S(45, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNKNOWN")),
         }),
       ).annotate({ identifier: "RevokableToken" });
   }
@@ -821,7 +830,7 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          idToken: S.String.pipe(T.SensitiveValue({})),
+          idToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IssueIdTokenResponse" });
   }

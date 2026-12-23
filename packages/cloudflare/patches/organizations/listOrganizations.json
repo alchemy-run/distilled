@@ -2,16 +2,6 @@
   "description": "Align organizations#List with distilled cloudflare/organizations listOrganizations",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#ListOrganizations/input/target",
-      "value": "com.cloudflare.organizations#ListOrganizationsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.organizations#ListOrganizations/output/target",
-      "value": "com.cloudflare.organizations#ListOrganizationsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.organizations#ListOrganizations/traits/smithy.api#paginated",
       "value": {

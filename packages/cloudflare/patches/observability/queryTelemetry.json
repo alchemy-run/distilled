@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#ObservabilityTelemetryQuery with distilled cloudflare/workers queryObservabilityTelemetry",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#QueryTelemetry/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.observability#InvalidRoute"
+        }
+      ]
+    }
+  ]
+}

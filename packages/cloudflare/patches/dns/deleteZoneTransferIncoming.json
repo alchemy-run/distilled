@@ -2,16 +2,6 @@
   "description": "Align dns#ZoneTransfersIncomingDelete with distilled cloudflare/dns deleteZoneTransferIncoming",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#DeleteZoneTransferIncoming/input/target",
-      "value": "com.cloudflare.dns#DeleteZoneTransferIncomingRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#DeleteZoneTransferIncoming/output/target",
-      "value": "com.cloudflare.dns#DeleteZoneTransferIncomingResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#DeleteZoneTransferIncoming/errors",
       "value": [

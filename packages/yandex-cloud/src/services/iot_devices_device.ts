@@ -70,7 +70,7 @@ export interface AddPasswordRequest {
   /** ID of the device to add a password for. To get a device ID make a [DeviceService.List] request. */
   deviceId: string;
   /** Passwords for the device. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface AddPasswordResponse {
   /** ID of the operation. */
@@ -111,7 +111,7 @@ export interface CreateDeviceRequest {
   /** Alias of a device topic. Alias is an alternate name of a device topic assigned by the user. Map alias to canonical topic name prefix, e.g. `my/custom/alias` match to `$device/{id}/events`. */
   topicAliases?: StringMap | undefined;
   /** Device password. The password must contain at least three character categories among the following: upper case latin, lower case latin, numbers and special symbols. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Resource labels as `key:value` pairs. */
   labels?: StringMap | undefined;
 }
@@ -189,7 +189,7 @@ export interface DeletePasswordRequest {
   /** ID of the device to delete a password for. To get a device ID make a [DeviceService.List] request. */
   deviceId: string;
   /** ID of the password to delete. To get a password ID make a [DeviceService.ListPasswords] request. */
-  passwordId: string | Redacted.Redacted<string>;
+  passwordId: Redacted.Redacted<string>;
 }
 export interface DeletePasswordResponse {
   /** ID of the operation. */
@@ -211,16 +211,21 @@ export interface DeletePasswordResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type DeviceView = "BASIC" | "FULL";
+export type DeviceView = "BASIC" | "FULL" | (string & {});
 export interface GetByNameRequest {
   /** ID of the registry to get device. To get a registry ID make a [yandex.cloud.iot.devices.v1.RegistryService.List] request. */
   registryId?: string | undefined;
   /** Name of the device to return. To get a device name make a [DeviceService.List] request. */
   deviceName?: string | undefined;
   /** Specifies which parts of the device resource should be returned in the response. */
-  deviceView?: DeviceView | (string & {}) | undefined;
+  deviceView?: DeviceView | undefined;
 }
-export type DeviceStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "DELETING";
+export type DeviceStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "DELETING"
+  | (string & {});
 export interface DeviceMonitoringData {
   lastAuthIp: string;
   lastAuthTime?: string | undefined;
@@ -253,7 +258,7 @@ export interface GetDeviceRequest {
   /** ID of the device to return. To get a device ID make a [DeviceService.List] request. */
   deviceId: string;
   /** Specifies which parts of the device resource should be returned in the response. */
-  deviceView?: DeviceView | (string & {}) | undefined;
+  deviceView?: DeviceView | undefined;
 }
 export interface GetDeviceResponse {
   /** ID of the device. */
@@ -305,7 +310,7 @@ export interface ListDevicesRequest {
   /** Page token. To get the next page of results, set `page_token` to the [ListDevicesResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
   /** Specifies which parts of the device resource should be returned in the response. */
-  deviceView?: DeviceView | (string & {}) | undefined;
+  deviceView?: DeviceView | undefined;
 }
 /** A device. For more information, see [Device](/docs/iot-core/concepts/index#device). */
 export interface Device {
@@ -389,7 +394,7 @@ export interface DevicePassword {
 export type DevicePasswordList = Array<DevicePassword>;
 export interface ListPasswordsResponse {
   /** List of passwords for the specified device. */
-  passwords: string | Redacted.Redacted<string>;
+  passwords: DevicePasswordList;
 }
 export interface UpdateDeviceRequest {
   /** ID of the device to update. To get a device ID make a [DeviceService.List] request. */
@@ -704,20 +709,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -766,8 +771,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(13, __c3, 1),
-          nextPageToken: S.String,
+          operations: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -790,8 +795,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.String,
-          id: S.String,
+          deviceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "DevicePassword" });
@@ -800,7 +805,7 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passwords: __S(18, __c4, 2).pipe(T.SensitiveValue({})),
+          passwords: __S(18, __c4, 2).pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListPasswordsResponse" });
   }
@@ -941,7 +946,7 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastAuthIp: S.String,
+          lastAuthIp: S.String.pipe(S.withDecodingDefaultKey("")),
           lastAuthTime: S.optional(S.String),
           lastPubActivityTime: S.optional(S.String),
           lastSubActivityTime: S.optional(S.String),
@@ -952,15 +957,15 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          registryId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          topicAliases: __S(28, __c7, 0),
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          topicAliases: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           monitoringData: S.optional(__S(48, __c12, 0)),
-          labels: __S(28, __c7, 0),
+          labels: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetByNameResponse" });
   }
@@ -1001,9 +1006,9 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deviceId: S.String,
-          fingerprint: S.String,
-          certificateData: S.String,
+          deviceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          fingerprint: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateData: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeviceCertificate" });
@@ -1012,7 +1017,7 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificates: __S(58, __c14, 2),
+          certificates: __S(58, __c14, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
@@ -1041,8 +1046,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          devices: __S(61, __c15, 1),
-          nextPageToken: S.String,
+          devices: __S(61, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDevicesResponse" });
   }

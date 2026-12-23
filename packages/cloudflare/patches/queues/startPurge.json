@@ -2,16 +2,6 @@
   "description": "Align queues#PurgeStart with distilled cloudflare/queues startPurge",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#StartPurge/input/target",
-      "value": "com.cloudflare.queues#StartPurgeRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#StartPurge/output/target",
-      "value": "com.cloudflare.queues#StartPurgeResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#StartPurge/errors",
       "value": [

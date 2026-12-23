@@ -2,16 +2,6 @@
   "description": "Align custom_hostnames#FallbackOriginGet with distilled cloudflare/custom-hostnames getFallbackOrigin",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#GetFallbackOrigin/input/target",
-      "value": "com.cloudflare.custom_hostnames#GetFallbackOriginRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#GetFallbackOrigin/output/target",
-      "value": "com.cloudflare.custom_hostnames#GetFallbackOriginResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.custom_hostnames#GetFallbackOrigin/errors",
       "value": [

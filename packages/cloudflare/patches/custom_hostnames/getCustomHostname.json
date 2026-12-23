@@ -2,16 +2,6 @@
   "description": "Align custom_hostnames#Get with distilled cloudflare/custom-hostnames getCustomHostname",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#GetCustomHostname/input/target",
-      "value": "com.cloudflare.custom_hostnames#GetCustomHostnameRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#GetCustomHostname/output/target",
-      "value": "com.cloudflare.custom_hostnames#GetCustomHostnameResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.custom_hostnames#GetCustomHostname/errors",
       "value": [

@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessCertificatesDeleteForAccount with distilled cloudflare/zero-trust deleteAccessCertificateForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCertificateForAccount/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessCertificateForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCertificateForAccount/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessCertificateForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessCertificateForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessMtlsAuthenticationDeleteAnMtlsCertificate/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessCertificateNotFound"

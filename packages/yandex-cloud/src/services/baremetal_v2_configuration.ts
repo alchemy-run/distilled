@@ -59,7 +59,8 @@ export type StoragePartitionType =
   | "EXT4"
   | "SWAP"
   | "EXT3"
-  | "XFS";
+  | "XFS"
+  | (string & {});
 export interface StoragePartition {
   /** Partition type. */
   type: StoragePartitionType;
@@ -70,7 +71,7 @@ export interface StoragePartition {
 }
 export type StoragePartitionList = Array<StoragePartition>;
 /** Disk drive type. */
-export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME";
+export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
 /** Disk. */
 export interface Disk {
   /** ID of the disk. */
@@ -81,7 +82,7 @@ export interface Disk {
   sizeBytes: string;
 }
 /** RaidType represents different RAID configurations. */
-export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10";
+export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
 export type DiskList = Array<Disk>;
 /** RAID storage. */
 export interface Raid {
@@ -207,7 +208,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rentalPeriodId: S.String,
+          rentalPeriodId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RentalPeriod" });
     case 2:
@@ -215,8 +216,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rentalPeriods: __S(2, __c0, 2),
-          nextPageToken: S.String,
+          rentalPeriods: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListConfigurationRentalPeriodsResponse" });
   }
@@ -243,9 +244,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          sizeBytes: S.String,
-          mountPoint: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("STORAGE_PARTITION_TYPE_UNSPECIFIED")),
+          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
+          mountPoint: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StoragePartition" });
     case 1:
@@ -253,9 +254,9 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
-          sizeBytes: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("DISK_DRIVE_TYPE_UNSPECIFIED")),
+          sizeBytes: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Disk" });
     case 3:
@@ -263,14 +264,14 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          disks: __S(19, __c2, 3),
+          type: S.String.pipe(S.withDecodingDefaultKey("RAID_TYPE_UNSPECIFIED")),
+          disks: __S(19, __c2, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Raid" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          partitions: __S(17, __c2, 1),
+          partitions: __S(17, __c2, 1).pipe(S.withDecodingDefaultKey([])),
           disk: S.optional(__S(18, __c2, 2)),
           raid: S.optional(__S(20, __c2, 4)),
         }),
@@ -280,8 +281,8 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          configurationId: S.String,
-          storages: __S(22, __c2, 6),
+          configurationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          storages: __S(22, __c2, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ResolveConfigurationDefaultStorageResponse" });
   }
@@ -308,7 +309,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          defaultStorages: __S(26, __c3, 2),
+          defaultStorages: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ResolveConfigurationsDefaultStoragesResponse" });
   }

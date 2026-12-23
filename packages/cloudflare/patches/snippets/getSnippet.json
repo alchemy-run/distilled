@@ -2,16 +2,6 @@
   "description": "Align snippets#Get with distilled cloudflare/snippets getSnippet",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.snippets#GetSnippet/input/target",
-      "value": "com.cloudflare.snippets#GetSnippetRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.snippets#GetSnippet/output/target",
-      "value": "com.cloudflare.snippets#GetSnippetResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.snippets#GetSnippet/errors",
       "value": [

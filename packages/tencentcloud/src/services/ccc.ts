@@ -194,7 +194,7 @@ export interface CreateAICallRequest {
   SdkAppId: number;
   Callee: string;
   LLMType: string;
-  APIKey: string | Redacted.Redacted<string>;
+  APIKey: Redacted.Redacted<string>;
   APIUrl: string;
   SystemPrompt?: string | undefined;
   Model?: string | undefined;
@@ -279,15 +279,15 @@ export interface ReturnKey {
 }
 export type ReturnKeyList = Array<ReturnKey>;
 export interface BasicAuth {
-  BasicToken?: string | Redacted.Redacted<string> | undefined;
+  BasicToken?: Redacted.Redacted<string> | undefined;
 }
 export interface BearerAuth {
-  BearerToken?: string | Redacted.Redacted<string> | undefined;
+  BearerToken?: Redacted.Redacted<string> | undefined;
 }
 export interface OauthConfig {
   TokenURL?: string | undefined;
   ClientId?: string | undefined;
-  ClientSecret?: string | Redacted.Redacted<string> | undefined;
+  ClientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface HttpCallbackConfig {
   Url?: string | undefined;
@@ -511,7 +511,7 @@ export interface CreateSDKLoginTokenRequest {
   region?: string | undefined;
 }
 export interface CreateSDKLoginTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   SdkURL?: string | undefined;
   RequestId?: string | undefined;
@@ -1036,7 +1036,7 @@ export interface DescribeExtensionRequest {
 export interface DescribeExtensionResponse {
   ExtensionId?: string | undefined;
   ExtensionDomain?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   OutboundProxy?: string | undefined;
   Transport?: string | undefined;
   RequestId?: string | undefined;
@@ -1720,7 +1720,7 @@ export interface ModifyStaffResponse {
 export interface ModifyStaffPasswordRequest {
   SdkAppId: number;
   Email: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1763,7 +1763,7 @@ export interface ResetExtensionPasswordRequest {
   region?: string | undefined;
 }
 export interface ResetExtensionPasswordResponse {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface RestoreMemberOnlineRequest {

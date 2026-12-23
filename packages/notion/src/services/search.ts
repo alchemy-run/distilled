@@ -468,7 +468,7 @@ export interface RichTextItemResponseEquation {
 }
 export interface RichTextItemResponse {
   /** The plain text content of the rich text object, without any styling. */
-  plain_text: string | Redacted.Redacted<string>;
+  plain_text: Redacted.Redacted<string>;
   /** A URL that the rich text object links to or mentions. */
   href: string | null;
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
@@ -663,6 +663,8 @@ export interface RelationArrayBasedPropertyValueResponse {
   /** Always `relation` */
   type: string;
   relation: RelationArrayBasedPropertyValueResponseRelationList;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
 }
 export type ArrayBasedPropertyValueResponse =
   | TitleArrayBasedPropertyValueResponse
@@ -710,6 +712,8 @@ export interface PagePropertyValueWithIdResponse {
   rich_text?: PagePropertyValueWithIdResponseRichTextList | undefined;
   people?: PagePropertyValueWithIdResponsePeopleList | undefined;
   relation?: PagePropertyValueWithIdResponseRelationList | undefined;
+  /** Whether the relation has more than 25 page references. Present on page property values; omitted in rollup array elements. */
+  has_more?: boolean | undefined;
   rollup?: PartialRollupValueResponse | undefined;
 }
 /** Property values of this page. */

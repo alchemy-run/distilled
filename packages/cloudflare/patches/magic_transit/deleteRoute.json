@@ -2,16 +2,6 @@
   "description": "Align magic_transit#RoutesDelete with distilled cloudflare/magic-transit deleteRoute",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#DeleteRoute/input/target",
-      "value": "com.cloudflare.magic_transit#DeleteRouteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#DeleteRoute/output/target",
-      "value": "com.cloudflare.magic_transit#DeleteRouteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#DeleteRoute/errors",
       "value": [

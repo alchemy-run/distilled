@@ -2,16 +2,6 @@
   "description": "Align tenant_custom_nameservers#Delete with distilled cloudflare/tenant-custom-nameservers deleteTenantCustomNameserver",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.tenant_custom_nameservers#DeleteTenantCustomNameserver/input/target",
-      "value": "com.cloudflare.tenant_custom_nameservers#DeleteTenantCustomNameserverRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.tenant_custom_nameservers#DeleteTenantCustomNameserver/output/target",
-      "value": "com.cloudflare.tenant_custom_nameservers#DeleteTenantCustomNameserverResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.tenant_custom_nameservers#DeleteTenantCustomNameserver/traits/smithy.api#paginated",
       "value": {

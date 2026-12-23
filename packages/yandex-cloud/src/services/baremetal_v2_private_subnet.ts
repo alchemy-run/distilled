@@ -36,7 +36,8 @@ export type PrivateSubnetState =
   | "READY"
   | "UPDATING"
   | "DELETING"
-  | "ERROR";
+  | "ERROR"
+  | (string & {});
 /** Represents a DNS server specified either by an IP address or by a Cloud DNS inbound endpoint. */
 export interface DnsServer {
   /** Manual DNS server IP address. */
@@ -86,7 +87,7 @@ export interface PrivateSubnet {
   /** Optional description of the private subnet. */
   description?: string | undefined;
   /** State of the private subnet. */
-  state?: PrivateSubnetState | (string & {}) | undefined;
+  state?: PrivateSubnetState | undefined;
   /** ID of the hardware pool that the private subnet belongs to. */
   hardwarePoolId?: string | undefined;
   /** Optional VRF options for the private subnet. If missing, the private subnet will be unrouted, i.e. it will lack a DHCP server and routing capabilities between this subnet and other private subnets. */
@@ -398,20 +399,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -433,25 +434,25 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          servers: S.optional(__S(17, __c2, 1)),
-          domainName: S.optional(S.String),
+          servers: S.optional(__S(17, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
+          domainName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DnsOptions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          startIp: S.optional(S.String),
-          endIp: S.optional(S.String),
+          startIp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          endIp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dnsOptions: S.optional(__S(18, __c2, 2)),
         }),
       ).annotate({ identifier: "DhcpOptions" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          vrfId: S.optional(S.String),
-          cidr: S.optional(S.String),
+          vrfId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cidr: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           dhcpOptions: S.optional(__S(19, __c2, 3)),
-          gatewayIp: S.optional(S.String),
+          gatewayIp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PrivateSubnetVrfOptions" });
     case 5:
@@ -463,18 +464,18 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          privateSubnetId: S.optional(S.String),
-          cloudId: S.optional(S.String),
-          folderId: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          state: S.optional(S.String),
-          hardwarePoolId: S.optional(S.String),
+          privateSubnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          folderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          state: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          hardwarePoolId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           vrfOptions: S.optional(__S(20, __c2, 4)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: S.optional(__S(21, __c2, 5)),
-          zoneId: S.optional(S.String),
+          annotations: S.optional(__S(21, __c2, 5)).pipe(S.withDecodingDefaultKey({})),
+          zoneId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PrivateSubnet" });
   }
@@ -518,18 +519,18 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          privateSubnetId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          state: S.String,
-          hardwarePoolId: S.String,
+          privateSubnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          hardwarePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
           vrfOptions: S.optional(__S(20, __c2, 4)),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(21, __c2, 5),
-          zoneId: S.String,
+          annotations: __S(21, __c2, 5).pipe(S.withDecodingDefaultKey({})),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetPrivateSubnetResponse" });
   }
@@ -558,8 +559,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(49, __c6, 1),
-          nextPageToken: S.String,
+          operations: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPrivateSubnetOperationsResponse" });
   }
@@ -589,8 +590,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          privateSubnets: __S(57, __c7, 1),
-          nextPageToken: S.String,
+          privateSubnets: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPrivateSubnetsResponse" });
   }

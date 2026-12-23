@@ -320,6 +320,12 @@ export interface OtelConfig {
   endpoint: string;
   /** Headers */
   headers?: OtelConfigHeadersMap | null | undefined;
+  /** Whether metrics reported by the organization's sandboxes are forwarded to the endpoint. Organization-level metrics are forwarded regardless. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxMetricsEnabled?: boolean | undefined;
+  /** Whether traces reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxTracesEnabled?: boolean | undefined;
+  /** Whether logs reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxLogsEnabled?: boolean | undefined;
   /** Organization ID the config belongs to */
   organizationId?: string | undefined;
 }
@@ -372,7 +378,7 @@ export interface Organization {
   scimEnabled: boolean;
   /** Default region ID */
   defaultRegionId?: string | undefined;
-  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored) */
+  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored, and while WorkOS has deleted it) */
   workosOrgId?: string | undefined;
   /** Connection state of the WorkOS SCIM directory, as last reported by WorkOS (absent when no directory has ever reported in) */
   directorySyncStatus?: DirectorySyncStatus | undefined;
@@ -403,7 +409,7 @@ export interface OidcIdPConfig {
   /** OAuth Client ID */
   clientId: string;
   /** OAuth Client Secret */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** OAuth scopes */
   scope?: string | undefined;
 }
@@ -543,13 +549,13 @@ export interface CreateRegionResponse {
   /** ID of the created region */
   id: string;
   /** Proxy API key for the region */
-  proxyApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  proxyApiKey?: Redacted.Redacted<string> | null | undefined;
   /** SSH Gateway API key for the region */
-  sshGatewayApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  sshGatewayApiKey?: Redacted.Redacted<string> | null | undefined;
   /** Snapshot Manager username for the region */
   snapshotManagerUsername?: string | null | undefined;
   /** Snapshot Manager password for the region */
-  snapshotManagerPassword?: string | Redacted.Redacted<string> | null | undefined;
+  snapshotManagerPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface DeclineOrganizationInvitationRequest {
   /** Invitation ID */
@@ -866,7 +872,7 @@ export interface RegenerateProxyApiKeyRequest {
 }
 export interface RegenerateApiKeyResponse {
   /** The newly generated API key */
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
 }
 export interface RegenerateSnapshotManagerCredentialsRequest {
   /** Region ID */
@@ -878,7 +884,7 @@ export interface SnapshotManagerCredentials {
   /** Snapshot Manager username for the region */
   username: string;
   /** Snapshot Manager password for the region */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface RegenerateSshGatewayApiKeyRequest {
   /** Region ID */
@@ -941,7 +947,7 @@ export interface UpdateOidcIdPConfig {
   /** OAuth Client ID */
   clientId?: string | undefined;
   /** OAuth Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes */
   scope?: string | undefined;
 }
@@ -996,6 +1002,12 @@ export interface UpdateOrganizationOtelConfigRequest {
   endpoint: string;
   /** Headers */
   headers?: UpdateOrganizationOtelConfigRequestHeadersMap | null | undefined;
+  /** Whether metrics reported by the organization's sandboxes are forwarded to the endpoint. Organization-level metrics are forwarded regardless. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxMetricsEnabled?: boolean | undefined;
+  /** Whether traces reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxTracesEnabled?: boolean | undefined;
+  /** Whether logs reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxLogsEnabled?: boolean | undefined;
 }
 export interface UpdateOrganizationOtelConfigResponse {}
 export type UpdateOrganizationRoleRequestPermissionsItem =
@@ -2063,6 +2075,9 @@ function __c8(j: number): any {
         S.Struct({
           endpoint: S.String,
           headers: S.optional(S.NullOr(__S(72, __c9, 0))),
+          sandboxMetricsEnabled: S.optional(S.Boolean),
+          sandboxTracesEnabled: S.optional(S.Boolean),
+          sandboxLogsEnabled: S.optional(S.Boolean),
           organizationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OtelConfig" });
@@ -3029,6 +3044,9 @@ function __c59(j: number): any {
           organizationId: S.String.pipe(T.Label()),
           endpoint: S.String,
           headers: S.optional(S.NullOr(__S(72, __c9, 0))),
+          sandboxMetricsEnabled: S.optional(S.Boolean),
+          sandboxTracesEnabled: S.optional(S.Boolean),
+          sandboxLogsEnabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({ method: "PUT", uri: "/organizations/{organizationId}/otel-config", code: 200 }),
         ),

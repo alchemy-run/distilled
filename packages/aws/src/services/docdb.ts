@@ -795,7 +795,7 @@ export interface CreateDBClusterMessage {
   EngineVersion?: string | undefined;
   Port?: number | undefined;
   MasterUsername?: string | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   PreferredBackupWindow?: string | undefined;
   PreferredMaintenanceWindow?: string | undefined;
   Tags?: Tag[] | undefined;
@@ -947,7 +947,7 @@ export interface PendingCloudwatchLogsExports {
 export interface PendingModifiedValues {
   DBInstanceClass?: string | undefined;
   AllocatedStorage?: number | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   Port?: number | undefined;
   BackupRetentionPeriod?: number | undefined;
   MultiAZ?: boolean | undefined;
@@ -1454,7 +1454,7 @@ export interface ModifyDBClusterMessage {
   DBClusterParameterGroupName?: string | undefined;
   VpcSecurityGroupIds?: string[] | undefined;
   Port?: number | undefined;
-  MasterUserPassword?: string | redacted.Redacted<string> | undefined;
+  MasterUserPassword?: redacted.Redacted<string> | undefined;
   PreferredBackupWindow?: string | undefined;
   PreferredMaintenanceWindow?: string | undefined;
   CloudwatchLogsExportConfiguration?: CloudwatchLogsExportConfiguration | undefined;

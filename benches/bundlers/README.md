@@ -50,8 +50,8 @@ module failed to load`.
 `fixtures/grpc-sockets.mjs` runs the gRPC transport for Workers. A Node module
 hook (`fixtures/sockets-hooks.mjs`) resolves `cloudflare:sockets` to a stub, so
 the check proves the bundled `import()` reaches the runtime. webpack replaces
-`import(variable)` with an empty context that always rejects, so its case is
-an expected failure (`it.fails`); see `todo.md`.
+`import(variable)` with an empty context that always rejects, so the import
+carries `/* webpackIgnore: true */`.
 
 ## Results (2026-11-08, one laptop run, 3 runs)
 

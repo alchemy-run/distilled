@@ -2,16 +2,6 @@
   "description": "Align email_routing#RulesCatchAllsGet with distilled cloudflare/email-routing getRuleCatchAll",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_routing#GetRuleCatchAll/input/target",
-      "value": "com.cloudflare.email_routing#GetRuleCatchAllRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_routing#GetRuleCatchAll/output/target",
-      "value": "com.cloudflare.email_routing#GetRuleCatchAllResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.email_routing#GetRuleCatchAll/errors",
       "value": [

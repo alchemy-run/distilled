@@ -39,7 +39,7 @@ export interface Token {
   /** An internal token identifier. */
   id: string;
   /** The textual representation of the token. */
-  text: string | Redacted.Redacted<string>;
+  text: Redacted.Redacted<string>;
   /** Indicates whether the token is special or not. Special tokens define the model's behavior and are not visible to users. */
   special: boolean;
 }
@@ -86,9 +86,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          text: S.String.pipe(T.SensitiveValue({})),
-          special: S.Boolean,
+          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          text: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
+          special: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Token" });
     case 2:
@@ -96,7 +96,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          tokens: __S(2, __c0, 2),
+          tokens: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TokenizeTokenizerResponse" });
   }

@@ -2,16 +2,6 @@
   "description": "Align stream#LiveInputsGet with distilled cloudflare/stream getLiveInput",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#GetLiveInput/input/target",
-      "value": "com.cloudflare.stream#GetLiveInputRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.stream#GetLiveInput/output/target",
-      "value": "com.cloudflare.stream#GetLiveInputResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.stream#GetLiveInput/errors",
       "value": [

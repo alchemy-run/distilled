@@ -16,6 +16,7 @@ import {
   NULLABLE_TRAIT,
   RAW_RESPONSE_TRAIT,
 } from "@distilled.cloud/dev/codegen/openapi";
+import { JSON_PRELUDE, TS_JSON_PRELUDE } from "@distilled.cloud/dev/codegen/prelude";
 
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
 const PAGINATED_TRAIT = "smithy.api#paginated";
@@ -93,6 +94,14 @@ const makeSpec = (protocol: string): SdkSpec => ({
   memberName,
   nullableTrait: NULLABLE_TRAIT,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+  prelude: {
+    ...JSON_PRELUDE,
+    Blob: "S.Union([S.instanceOf(Blob), S.instanceOf(Uint8Array), S.instanceOf(ArrayBuffer)])",
+  },
+  tsPrelude: {
+    ...TS_JSON_PRELUDE,
+    Blob: "Blob | Uint8Array | ArrayBuffer",
+  },
 
   extraBindings: [
     {
@@ -111,11 +120,6 @@ const makeSpec = (protocol: string): SdkSpec => ({
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
     [KEY_DICTIONARY_TRAIT]: "T.KeyDictionary",
   },
-  // ...so their TS type is the Redacted the protocol actually delivers.
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The spec's oneOf unions are plain value alternatives. Emit the TS union
   // with an opaque schema: the REST protocol passes union content through.

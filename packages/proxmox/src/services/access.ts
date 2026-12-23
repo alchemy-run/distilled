@@ -38,7 +38,7 @@ export interface DeleteAccessRolesByRoleidRequest {
 export type DeleteAccessRolesByRoleidResponse = null;
 export interface DeleteAccessTfaByUseridByIdRequest {
   id: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   userid: string;
 }
 export type DeleteAccessTfaByUseridByIdResponse = null;
@@ -341,7 +341,7 @@ export interface PostAccessDomainsRequest {
   "groups-overwrite"?: boolean | 0 | 1 | undefined;
   "issuer-url"?: string | undefined;
   mode?: PostAccessDomainsRequestMode | (string & {}) | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port?: number | undefined;
   prompt?: string | undefined;
   "query-userinfo"?: boolean | 0 | 1 | undefined;
@@ -389,10 +389,10 @@ export interface PostAccessOpenidLoginRequest {
 }
 export type PostAccessOpenidLoginResultCap = { [key: string]: unknown | undefined };
 export interface PostAccessOpenidLoginResult {
-  CSRFPreventionToken: string | Redacted.Redacted<string>;
+  CSRFPreventionToken: Redacted.Redacted<string>;
   cap: PostAccessOpenidLoginResultCap;
   clustername?: string | undefined;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   username: string;
 }
 export type PostAccessOpenidLoginResponse = PostAccessOpenidLoginResult;
@@ -405,7 +405,7 @@ export type PostAccessTfaByUseridRequestType = "totp" | "u2f" | "webauthn" | "re
 export interface PostAccessTfaByUseridRequest {
   challenge?: string | undefined;
   description?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   totp?: string | undefined;
   type: PostAccessTfaByUseridRequestType | (string & {});
   userid: string;
@@ -420,8 +420,8 @@ export interface PostAccessTfaByUseridResult {
 export type PostAccessTfaByUseridResponse = PostAccessTfaByUseridResult;
 export interface PostAccessTicketRequest {
   "new-format"?: boolean | 0 | 1 | undefined;
-  otp?: string | Redacted.Redacted<string> | undefined;
-  password: string | Redacted.Redacted<string>;
+  otp?: Redacted.Redacted<string> | undefined;
+  password: Redacted.Redacted<string>;
   path?: string | undefined;
   privs?: string | undefined;
   realm?: string | undefined;
@@ -429,9 +429,9 @@ export interface PostAccessTicketRequest {
   username: string;
 }
 export interface PostAccessTicketResult {
-  CSRFPreventionToken?: string | Redacted.Redacted<string> | undefined;
+  CSRFPreventionToken?: Redacted.Redacted<string> | undefined;
   clustername?: string | undefined;
-  ticket?: string | Redacted.Redacted<string> | undefined;
+  ticket?: Redacted.Redacted<string> | undefined;
   username: string;
 }
 export type PostAccessTicketResponse = PostAccessTicketResult;
@@ -444,7 +444,7 @@ export interface PostAccessUsersRequest {
   groups?: string | undefined;
   keys?: string | undefined;
   lastname?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   userid: string;
 }
 export type PostAccessUsersResponse = null;
@@ -469,7 +469,7 @@ export interface PostAccessVncticketRequest {
   path: string;
   port?: number | undefined;
   privs: string;
-  vncticket: string | Redacted.Redacted<string>;
+  vncticket: Redacted.Redacted<string>;
 }
 export type PostAccessVncticketResponse = null;
 export interface PutAccessAclRequest {
@@ -512,7 +512,7 @@ export interface PutAccessDomainsByRealmRequest {
   "groups-overwrite"?: boolean | 0 | 1 | undefined;
   "issuer-url"?: string | undefined;
   mode?: PutAccessDomainsByRealmRequestMode | (string & {}) | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port?: number | undefined;
   prompt?: string | undefined;
   "query-userinfo"?: boolean | 0 | 1 | undefined;
@@ -536,8 +536,8 @@ export interface PutAccessGroupsByGroupidRequest {
 }
 export type PutAccessGroupsByGroupidResponse = null;
 export interface PutAccessPasswordRequest {
-  "confirmation-password"?: string | Redacted.Redacted<string> | undefined;
-  password: string | Redacted.Redacted<string>;
+  "confirmation-password"?: Redacted.Redacted<string> | undefined;
+  password: Redacted.Redacted<string>;
   userid: string;
 }
 export type PutAccessPasswordResponse = null;
@@ -551,7 +551,7 @@ export interface PutAccessTfaByUseridByIdRequest {
   description?: string | undefined;
   enable?: boolean | 0 | 1 | undefined;
   id: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   userid: string;
 }
 export type PutAccessTfaByUseridByIdResponse = null;

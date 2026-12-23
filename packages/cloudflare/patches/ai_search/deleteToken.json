@@ -2,16 +2,6 @@
   "description": "Align ai_search#TokensDelete with distilled cloudflare/aisearch deleteToken",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#DeleteToken/input/target",
-      "value": "com.cloudflare.ai_search#DeleteTokenRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_search#DeleteToken/output/target",
-      "value": "com.cloudflare.ai_search#DeleteTokenResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_search#DeleteToken/errors",
       "value": [

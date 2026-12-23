@@ -2,16 +2,6 @@
   "description": "Align r2#BucketsLifecycleGet with distilled cloudflare/r2 getBucketLifecycle",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLifecycle/input/target",
-      "value": "com.cloudflare.r2#GetBucketLifecycleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.r2#GetBucketLifecycle/output/target",
-      "value": "com.cloudflare.r2#GetBucketLifecycleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.r2#GetBucketLifecycle/errors",
       "value": [

@@ -3,8 +3,10 @@ import * as API from "@distilled.cloud/core/api";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { CloudflareServiceErrors } from "../errors.ts";
+import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
+  CloudflarePaginatedProtocol,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -94,61 +96,159 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export interface NameserverSetCreateMember {
+  /** Number of IPv4 addresses and number of IPv6 addresses to allocate to this nameserver. All nameservers in an Advanced nameserver set must use the same value. */
+  ipCount?: number | undefined;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+}
+/** Lists each nameserver and the number of addresses to allocate to it. Requires a unique name for each entry in the set. */
+export type CreateSettingsAccountNameserverSetRequestNameservers = Array<NameserverSetCreateMember>;
+export interface CreateSettingsAccountNameserverSetRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Whether to allocate the nameservers from distinct Advanced anycast groups. */
+  advanced?: boolean | undefined;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet?: number | undefined;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  /** Lists each nameserver and the number of addresses to allocate to it. Requires a unique name for each entry in the set. */
+  nameservers: CreateSettingsAccountNameserverSetRequestNameservers;
+}
+/** IPv4 addresses assigned to the nameserver. */
+export type NameserverSetIpv4Addresses = Array<string>;
+/** IPv6 addresses assigned to the nameserver. */
+export type NameserverSetIpv6Addresses = Array<string>;
+export interface NameserverSetResponseMember {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: NameserverSetIpv4Addresses;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: NameserverSetIpv6Addresses;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+}
+export type NameserverSetStandardResponseNameservers = Array<NameserverSetResponseMember>;
+export interface NameserverSetStandardResponse {
+  /** When the nameserver set was created. */
+  createdOn: string;
+  /** Identifier for a nameserver set. */
+  id: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  /** Whether the nameserver set uses Advanced anycast groups. */
+  advanced: boolean;
+  nameservers: NameserverSetStandardResponseNameservers;
+}
+export type NameserverSetAddressGroup = "a" | "b" | "c";
+/** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+export type NameserverSetAddressGroups = Array<NameserverSetAddressGroup>;
+export interface NameserverSetAdvancedResponseMember {
+  /** IPv4 addresses assigned to the nameserver. */
+  ipv4: NameserverSetIpv4Addresses;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv4Groups: NameserverSetAddressGroups;
+  /** IPv6 addresses assigned to the nameserver. */
+  ipv6: NameserverSetIpv6Addresses;
+  /** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
+  ipv6Groups: NameserverSetAddressGroups;
+  /** A unique lowercase Punycode nameserver name within the set. */
+  name: string;
+}
+export type NameserverSetAdvancedResponseNameservers = Array<NameserverSetAdvancedResponseMember>;
+export interface NameserverSetAdvancedResponse {
+  /** When the nameserver set was created. */
+  createdOn: string;
+  /** Identifier for a nameserver set. */
+  id: string;
+  /** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same `ip_set` and `advanced` value may reuse addresses; otherwise, they use disjoint address groups. */
+  ipSet: number;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
+  name: string;
+  /** Whether the nameserver set uses Advanced anycast groups. */
+  advanced: boolean;
+  nameservers: NameserverSetAdvancedResponseNameservers;
+}
+export type NameserverSetResponse = NameserverSetStandardResponse | NameserverSetAdvancedResponse;
+export type CreateSettingsAccountNameserverSetResponse = NameserverSetResponse;
+export interface DeleteSettingsAccountNameserverSetRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for a nameserver set. */
+  nameserverSetId: string;
+}
+export interface DeleteSettingsAccountNameserverSetResponse {
+  /** Identifier for a nameserver set. */
+  id: string;
+}
 export interface EditSettingsAccountNameserverSetRequest {
   /** Identifier. */
   accountId: string;
   /** Identifier for a nameserver set. */
   nameserverSetId: string;
+  /** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses. */
   name?: string | undefined;
 }
-/** IPv4 addresses assigned to the nameserver. */
-export type DnsSettingsNameserverSetIpv4Addresses = Array<string>;
-/** IPv6 addresses assigned to the nameserver. */
-export type DnsSettingsNameserverSetIpv6Addresses = Array<string>;
-export interface DnsSettingsNameserverSetResponseMember {
-  ipv4: DnsSettingsNameserverSetIpv4Addresses;
-  ipv6: DnsSettingsNameserverSetIpv6Addresses;
-  name: string;
+export type EditSettingsAccountNameserverSetResponse = NameserverSetResponse;
+export interface GetSettingsAccountNameserverSetRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Identifier for a nameserver set. */
+  nameserverSetId: string;
 }
-export type DnsSettingsNameserverSetStandardResponseNameserversList =
-  Array<DnsSettingsNameserverSetResponseMember>;
-export interface DnsSettingsNameserverSetStandardResponse {
-  /** When the nameserver set was created. */
-  createdOn: string;
-  id: string;
-  ipSet: number;
-  name: string;
-  /** Whether the nameserver set uses Advanced anycast groups. */
-  advanced: boolean;
-  nameservers: DnsSettingsNameserverSetStandardResponseNameserversList;
+export type GetSettingsAccountNameserverSetResponse = NameserverSetResponse;
+export interface ListSettingsAccountNameserverSetsRequest {
+  /** Identifier. */
+  accountId: string;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of results per page. */
+  perPage?: number | undefined;
 }
-export type DnsSettingsNameserverSetAddressGroupsItem = "a" | "b" | "c";
-/** Advanced anycast group for each address in the corresponding address array. Entries have the same order as, and correspond one-to-one with, the addresses. */
-export type DnsSettingsNameserverSetAddressGroups =
-  Array<DnsSettingsNameserverSetAddressGroupsItem>;
-export interface DnsSettingsNameserverSetAdvancedResponseMember {
-  ipv4: DnsSettingsNameserverSetIpv4Addresses;
-  ipv4Groups: DnsSettingsNameserverSetAddressGroups;
-  ipv6: DnsSettingsNameserverSetIpv6Addresses;
-  ipv6Groups: DnsSettingsNameserverSetAddressGroups;
-  name: string;
+export type ListSettingsAccountNameserverSetsResponseResult = Array<NameserverSetResponse>;
+export interface ListSettingsAccountNameserverSetsResponse {
+  result: ListSettingsAccountNameserverSetsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
 }
-export type DnsSettingsNameserverSetAdvancedResponseNameserversList =
-  Array<DnsSettingsNameserverSetAdvancedResponseMember>;
-export interface DnsSettingsNameserverSetAdvancedResponse {
-  /** When the nameserver set was created. */
-  createdOn: string;
-  id: string;
-  ipSet: number;
-  name: string;
-  /** Whether the nameserver set uses Advanced anycast groups. */
-  advanced: boolean;
-  nameservers: DnsSettingsNameserverSetAdvancedResponseNameserversList;
-}
-export type DnsSettingsNameserverSetResponse =
-  | DnsSettingsNameserverSetStandardResponse
-  | DnsSettingsNameserverSetAdvancedResponse;
-export type EditSettingsAccountNameserverSetResponse = DnsSettingsNameserverSetResponse;
+export type CreateSettingsAccountNameserverSetError = CloudflareOpError;
+/** Create Custom Nameserver Set Creates a named Custom Nameserver Set. Only the customer-defined name can be changed later. To change nameservers or addresses, create a new set, move any zone assignments, and delete the old set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+export const createSettingsAccountNameserverSet: API.OperationMethod<
+  CreateSettingsAccountNameserverSetRequest,
+  CreateSettingsAccountNameserverSetResponse,
+  CreateSettingsAccountNameserverSetError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2, __c0, 2) as any as S.Schema<CreateSettingsAccountNameserverSetRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<CreateSettingsAccountNameserverSetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSettingsAccountNameserverSet",
+}));
+
+export type DeleteSettingsAccountNameserverSetError = CloudflareOpError;
+/** Delete Custom Nameserver Set Deletes an unassigned Custom Nameserver Set. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+export const deleteSettingsAccountNameserverSet: API.OperationMethod<
+  DeleteSettingsAccountNameserverSetRequest,
+  DeleteSettingsAccountNameserverSetResponse,
+  DeleteSettingsAccountNameserverSetError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c3, 0) as any as S.Schema<DeleteSettingsAccountNameserverSetRequest>,
+  output: __S(49, __c3, 1) as any as S.Schema<DeleteSettingsAccountNameserverSetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSettingsAccountNameserverSet",
+}));
+
 export type EditSettingsAccountNameserverSetError = CloudflareOpError;
 /** Update Custom Nameserver Set Renames a Custom Nameserver Set owned by the account. Only name may be supplied; immutable and unknown fields are rejected even if unchanged. An empty object or the existing name is a successful no-op. Requires the account-scoped creation entitlements for the existing set. */
 export const editSettingsAccountNameserverSet: API.OperationMethod<
@@ -157,8 +257,8 @@ export const editSettingsAccountNameserverSet: API.OperationMethod<
   EditSettingsAccountNameserverSetError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<EditSettingsAccountNameserverSetRequest>,
-  output: __S(10, __c0, 10) as any as S.Schema<EditSettingsAccountNameserverSetResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<EditSettingsAccountNameserverSetRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<EditSettingsAccountNameserverSetResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -167,8 +267,173 @@ export const editSettingsAccountNameserverSet: API.OperationMethod<
   span: "EditSettingsAccountNameserverSet",
 }));
 
+export type GetSettingsAccountNameserverSetError = CloudflareOpError;
+/** Get Custom Nameserver Set Gets a Custom Nameserver Set owned by an account. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+export const getSettingsAccountNameserverSet: API.OperationMethod<
+  GetSettingsAccountNameserverSetRequest,
+  GetSettingsAccountNameserverSetResponse,
+  GetSettingsAccountNameserverSetError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<GetSettingsAccountNameserverSetRequest>,
+  output: __S(16, __c1, 0) as any as S.Schema<GetSettingsAccountNameserverSetResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSettingsAccountNameserverSet",
+}));
+
+export type ListSettingsAccountNameserverSetsError = CloudflareOpError;
+/** List Custom Nameserver Sets Lists an account's Custom Nameserver Sets. For details, refer to [Nameserver sets](https://developers.cloudflare.com/dns/nameservers/custom-nameservers/nameserver-sets/). */
+export const listSettingsAccountNameserverSets: API.PaginatedOperationMethod<
+  ListSettingsAccountNameserverSetsRequest,
+  ListSettingsAccountNameserverSetsResponse,
+  ListSettingsAccountNameserverSetsError,
+  CloudflareOpContext,
+  NameserverSetResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(96, __c6, 0) as any as S.Schema<ListSettingsAccountNameserverSetsRequest>,
+    output: __S(98, __c6, 2) as any as S.Schema<ListSettingsAccountNameserverSetsResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListSettingsAccountNameserverSets",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ipCount: S.optional(S.Number.pipe(T.Body("ip_count"))),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "NameserverSetCreateMember" });
+    case 1:
+      return S.Array(__S(0, __c0, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          advanced: S.optional(S.Boolean),
+          ipSet: S.optional(S.Number.pipe(T.Body("ip_set"))),
+          name: S.String,
+          nameservers: __S(1, __c0, 1),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/dns_settings/nameserver_sets",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSettingsAccountNameserverSetRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(40, __c2, 8).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSettingsAccountNameserverSetResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4: __S(32, __c2, 0),
+          ipv6: __S(32, __c2, 0),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "NameserverSetResponseMember" });
+    case 2:
+      return S.Array(__S(33, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          ipSet: S.Number.pipe(T.Body("ip_set")),
+          name: S.String,
+          advanced: S.Boolean,
+          nameservers: __S(34, __c2, 2),
+        }),
+      ).annotate({ identifier: "NameserverSetStandardResponse" });
+    case 4:
+      return S.Array(S.String);
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          ipv4: __S(32, __c2, 0),
+          ipv4Groups: __S(36, __c2, 4).pipe(T.Body("ipv4_groups")),
+          ipv6: __S(32, __c2, 0),
+          ipv6Groups: __S(36, __c2, 4).pipe(T.Body("ipv6_groups")),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "NameserverSetAdvancedResponseMember" });
+    case 6:
+      return S.Array(__S(37, __c2, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          ipSet: S.Number.pipe(T.Body("ip_set")),
+          name: S.String,
+          advanced: S.Boolean,
+          nameservers: __S(38, __c2, 6),
+        }),
+      ).annotate({ identifier: "NameserverSetAdvancedResponse" });
+    case 8:
+      return S.Union([__S(35, __c2, 3), __S(39, __c2, 7)]);
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          nameserverSetId: S.String.pipe(T.Label("nameserver_set_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSettingsAccountNameserverSetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSettingsAccountNameserverSetResponse" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -186,60 +451,54 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "EditSettingsAccountNameserverSetRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          nameserverSetId: S.String.pipe(T.Label("nameserver_set_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSettingsAccountNameserverSetRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/dns_settings/nameserver_sets",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSettingsAccountNameserverSetsRequest" });
     case 1:
-      return S.Array(S.String);
+      return S.Array(__S(40, __c2, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          ipv4: __S(1, __c0, 1),
-          ipv6: __S(1, __c0, 1),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetResponseMember" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          ipSet: S.Number.pipe(T.Body("ip_set")),
-          name: S.String,
-          advanced: S.Boolean,
-          nameservers: __S(3, __c0, 3),
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetStandardResponse" });
-    case 5:
-      return S.Array(S.String);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          ipv4: __S(1, __c0, 1),
-          ipv4Groups: __S(5, __c0, 5).pipe(T.Body("ipv4_groups")),
-          ipv6: __S(1, __c0, 1),
-          ipv6Groups: __S(5, __c0, 5).pipe(T.Body("ipv6_groups")),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponseMember" });
-    case 7:
-      return S.Array(__S(6, __c0, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          ipSet: S.Number.pipe(T.Body("ip_set")),
-          name: S.String,
-          advanced: S.Boolean,
-          nameservers: __S(7, __c0, 7),
-        }),
-      ).annotate({ identifier: "DnsSettingsNameserverSetAdvancedResponse" });
-    case 9:
-      return S.Union([__S(4, __c0, 4), __S(8, __c0, 8)]);
-    case 10:
-      return S.suspend(() =>
-        __S(9, __c0, 9).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditSettingsAccountNameserverSetResponse" });
+          result: __S(97, __c6, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSettingsAccountNameserverSetsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

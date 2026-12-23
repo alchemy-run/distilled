@@ -284,9 +284,9 @@ export interface Verification {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: VerificationRejectionReasonsList | undefined;
 }
 export type UboEntryRejectionReasonsList = Array<string>;
@@ -296,9 +296,9 @@ export interface UboEntry {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: UboEntryRejectionReasonsList | undefined;
   ownershipPct?: number | undefined;
   isControllingPerson?: boolean | undefined;
@@ -549,6 +549,11 @@ export interface IMerchantStringApiKeysItems {
 export type IMerchantStringApiKeysList = Array<IMerchantStringApiKeysItems>;
 export type KycType = "person" | "business" | "both";
 export type StableCoin = "USDC" | "SBC" | "EUROe" | "FXUSD" | "HSUSD" | "CFUSD" | "YPUSD";
+/** The parent ISV's claim that it controls a settlement wallet it set for its sub-merchant. */
+export interface SettlementWalletIsvAttestation {
+  merchantId: string;
+  attestedAt: string;
+}
 export type DirectVendorSettlement = "brale";
 export type MpcWalletProvider = "metakeep" | "brale" | "turnkey";
 export interface IMerchantStringSettlementAddressesRecipientAddressesItems {
@@ -569,6 +574,7 @@ export interface IMerchantStringSettlementAddresses {
   stellar?: string | undefined;
   monad?: string | undefined;
   tempo?: string | undefined;
+  isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
   mpcWalletProvider?: MpcWalletProvider | undefined;
   recipientAddresses?: IMerchantStringSettlementAddressesRecipientAddressesList | undefined;
@@ -590,9 +596,9 @@ export type IMerchantUserPasskeysList = Array<IMerchantUserPasskey>;
 export type SsoProvider = "google";
 export interface IMerchantUser {
   email: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   scope: MerchantScope;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   passkeys?: IMerchantUserPasskeysList | undefined;
   resetNonce?: string | undefined;
   resetNonceUsed?: boolean | undefined;
@@ -627,6 +633,7 @@ export interface MerchantGoLiveChecklist {
   corporateStructureSubmitted?: boolean | undefined;
   applicationSubmitted?: boolean | undefined;
   applicationSubmittedAt?: string | undefined;
+  applicationReopenedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
 export interface MerchantKybVendorAccount {
@@ -678,6 +685,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -723,7 +731,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type WebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export interface WebhookSettings {
   webhookUrls: WebhookSettingsWebhookUrlsList;
@@ -742,6 +757,7 @@ export type PaymentProcessor =
   | "nmi_direct"
   | "mvb"
   | "fifththird"
+  | "worldpaycanada"
   | "natwest"
   | "crb"
   | "highnote"
@@ -787,6 +803,15 @@ export interface NuveiV1MerchantArgs {
   merchantSiteId: string;
   conversionAffiliateCountryCode?: string | undefined;
 }
+export type NatWestNamedMidCurrenciesList = Array<Currency>;
+export interface NatWestNamedMid {
+  entityId: string;
+  mcc?: string | null | undefined;
+  name: string;
+  enabled: boolean;
+  currencies?: NatWestNamedMidCurrenciesList | undefined;
+}
+export type CardSettingsNatWestAdditionalMidsList = Array<NatWestNamedMid>;
 export type CrbEnvironment = "sandbox" | "production";
 export type CrbBusinessType = "AA" | "BB" | "CD" | "CP" | "FD" | "FT" | "PP" | "WT" | "BI";
 /** The merchant's CRB banking identity. CRB is onboarded manually in CRB's dashboard -- these values are pasted into our merchant dashboard and verified live against CRB before being persisted. */
@@ -822,7 +847,7 @@ export interface PickHighnoteMerchantSettingsMerchantAcceptorIdOrVisaCardAccepto
   amexEnabled?: boolean | undefined;
 }
 export interface PayarcMerchantArgs {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   merchantId?: string | undefined;
 }
 export type Country =
@@ -1224,6 +1249,7 @@ export interface CardSettings {
   saveCardDefault?: boolean | undefined;
   ignoreProcessorLimit?: boolean | undefined;
   nameMatchThreshold?: number | undefined;
+  individualNameMatchThreshold?: number | undefined;
   verificationSettings?: CardSettingsVerificationSettings | undefined;
   avsCheck: boolean;
   threeDsChallengePreference: ThreeDsChallengePreference;
@@ -1231,6 +1257,7 @@ export interface CardSettings {
   greenlightMerchantArgs?: GreenlightMerchantArgs | undefined;
   neteviaMerchantArgs?: NeteviaMerchantArgs | undefined;
   nuveiV1MerchantArgs?: NuveiV1MerchantArgs | undefined;
+  natWestAdditionalMids?: CardSettingsNatWestAdditionalMidsList | undefined;
   crbMerchantArgs?: CrbMerchantSettings | undefined;
   highnoteMerchantArgs?: HighnoteMerchantSettings | undefined;
   highnote2MerchantArgs?:
@@ -1248,6 +1275,8 @@ export interface CardSettings {
   customStatementDescriptor?: boolean | undefined;
   cardOnFileSettings?: CardOnFileSettings | undefined;
   mitSettings?: CardOnFileSettings | undefined;
+  /** Unset follows the StoredCardOrchestrationAllMerchants runtime config. */
+  storedCardOrchestration?: boolean | undefined;
   /** When true, blocks a card payment if the same card token has been used by a different customer for this merchant. */
   blockCardReuseAcrossCustomers?: boolean | undefined;
   allowedCardNetworks?: CardSettingsAllowedCardNetworksList | undefined;
@@ -1301,7 +1330,7 @@ export interface ACHSettings {
 export type CitconSettingsFundPurpose = "goods" | "services" | "prizes" | "rebates" | "others";
 export interface CitconSettings {
   fundPurpose: CitconSettingsFundPurpose;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   apiKeyPreview?: string | undefined;
 }
 export interface AptpayCanadaMerchantSettings {
@@ -1340,7 +1369,7 @@ export interface PixSettings {
   merchantEmailNotifications: boolean;
   refundFeeSettings?: RefundFeeSettings | undefined;
 }
-export type IbanProcessor = "merge" | "ivy" | "mock";
+export type IbanProcessor = "merge" | "ivy" | "conduit" | "mock";
 export interface IbanSettings {
   rebateBps?: number | undefined;
   rebateFixed?: Cents | undefined;
@@ -2011,6 +2040,8 @@ export interface BraidMerchantSettings {
   rollingAccountId?: number | undefined;
   /** the Braid rolling account number */
   rollingAccountNumber?: string | undefined;
+  /** ACH "From" name set on the Braid business (max 16 chars). Unset means Braid uses the business name. */
+  achCompanyName?: string | undefined;
 }
 export interface IvySettings {
   gbpPayinAccountId: string;
@@ -2028,6 +2059,8 @@ export interface ConduitSettings {
   /** UK domestic deposit details of the GBP virtual account. */
   sortCode?: string | undefined;
   accountNumber?: string | undefined;
+  /** Beneficiary name payers must use for Confirmation of Payee to match. */
+  accountHolderName?: string | undefined;
 }
 /** Outstanding requirements blocking PAY_WITH_PAYPAL. */
 export type PayPalVendorSettingsRequirementsList = Array<string>;
@@ -2052,7 +2085,7 @@ export interface VendorSettingsKoard {
   enabled?: boolean | undefined;
   apiKeyPreview?: string | undefined;
   apiKeyId?: string | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   accountId: string;
 }
 export interface VendorSettingsTurnkey {
@@ -2090,7 +2123,7 @@ export interface VendorSettings {
   verisoul?: VerisoulVendorSettings | undefined;
 }
 export interface MerchantBankSettlementOptions {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   minRemainingBalance: Cents;
   useWire?: boolean | undefined;
 }
@@ -2136,7 +2169,7 @@ export interface InterchangeFees {
 }
 export interface IMerchantStringCheckbookSettings {
   merchantName: string;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   key: string;
   walletId: string;
   id: string;
@@ -2201,7 +2234,7 @@ export interface LinkedBankAccount {
   accountNumber: string;
   accountType: LinkedBankAccountAccountType;
   institutionName?: string | undefined;
-  plaidAccessToken: string | Redacted.Redacted<string>;
+  plaidAccessToken: Redacted.Redacted<string>;
   plaidAccountId: string;
 }
 export interface IMerchantStringProcessing {
@@ -2224,10 +2257,10 @@ export interface IMerchantString {
   customPayInFees?: CustomPayInFeesConfig | undefined;
   customPayInFeesBundling?: CustomPayInFeesBundling | undefined;
   wallets: IMerchantStringWallets;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   webhookValidationKey?: string | undefined;
   nmiWebhookValidationKey?: string | undefined;
-  nmiApiKey?: string | Redacted.Redacted<string> | undefined;
+  nmiApiKey?: Redacted.Redacted<string> | undefined;
   apiKeys: IMerchantStringApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -2319,7 +2352,6 @@ export interface IMerchantString {
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
   withdrawSettlementLocation: SettlementLocations;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantStringWhitelistedAncestorUrlsList | undefined;
@@ -2527,6 +2559,7 @@ export interface ICustomerString {
   fraudOverrideWhitelist?: boolean | undefined;
   excludeBlockCardReuseAcrossCustomers?: boolean | undefined;
   verisoul?: ICustomerVerisoulString | undefined;
+  updatedAt?: string | undefined;
 }
 export type IRefundCustomer = string | ICustomerString;
 export type IRefundMerchant = string | IMerchantString;
@@ -2632,7 +2665,7 @@ export interface TransactionHistoryItem {
   txType: string;
   chain: string;
   paymentAmount: string;
-  paymentToken: string | Redacted.Redacted<string>;
+  paymentToken: Redacted.Redacted<string>;
   to: string;
   from: string;
   registryContract: string;
@@ -2978,6 +3011,7 @@ export interface SessionInfo {
   userAgent: string;
   endUserIp: string;
 }
+export type NameMatchFailedCheck = "fullName" | "firstName" | "lastName";
 export type PanType = "DPAN" | "PAN" | "NetworkToken";
 /** How the Smart BIN node treated the processor order for a payment's first attempt. Same vocabulary as the `arm` column on `smart_bin_first_attempts`. `randomized` = training shuffle; `preserveOrder` = cost order kept (holdout, no issuer, fail-open, or a ranking that separated nothing); `reordered` = the ranking produced tiers and the cascade follows them. */
 export type SmartBinArm = "randomized" | "preserveOrder" | "reordered";
@@ -3068,7 +3102,258 @@ export type AVSResponseCode =
 export type CVVResponseCode = "M" | "N" | "P" | "S" | "U" | "X";
 export type Funding = "credit" | "debit" | "prepaid";
 export type Segment = "consumer" | "business" | "commercial";
-export type BinInfoCountry = string | Country;
+export type BinInfoCountry =
+  | "AF"
+  | "AL"
+  | "DZ"
+  | "AS"
+  | "AD"
+  | "AO"
+  | "AI"
+  | "AQ"
+  | "AG"
+  | "AR"
+  | "AM"
+  | "AW"
+  | "AU"
+  | "AT"
+  | "AX"
+  | "AZ"
+  | "BS"
+  | "BH"
+  | "BD"
+  | "BB"
+  | "BY"
+  | "BE"
+  | "BZ"
+  | "BJ"
+  | "BM"
+  | "BT"
+  | "BO"
+  | "BQ"
+  | "BA"
+  | "BW"
+  | "BV"
+  | "BR"
+  | "IO"
+  | "BN"
+  | "BG"
+  | "BF"
+  | "BI"
+  | "CV"
+  | "KH"
+  | "CM"
+  | "CA"
+  | "KY"
+  | "CF"
+  | "TD"
+  | "CL"
+  | "CN"
+  | "CX"
+  | "CC"
+  | "CO"
+  | "KM"
+  | "CD"
+  | "CG"
+  | "CK"
+  | "CR"
+  | "HR"
+  | "CU"
+  | "CW"
+  | "CY"
+  | "CZ"
+  | "CI"
+  | "DK"
+  | "DJ"
+  | "DM"
+  | "DO"
+  | "EC"
+  | "EG"
+  | "SV"
+  | "GQ"
+  | "ER"
+  | "EE"
+  | "EH"
+  | "SZ"
+  | "ET"
+  | "FK"
+  | "FO"
+  | "FJ"
+  | "FI"
+  | "FR"
+  | "GF"
+  | "PF"
+  | "TF"
+  | "GA"
+  | "GM"
+  | "GE"
+  | "DE"
+  | "GH"
+  | "GI"
+  | "GR"
+  | "GL"
+  | "GD"
+  | "GP"
+  | "GU"
+  | "GT"
+  | "GG"
+  | "GN"
+  | "GW"
+  | "GY"
+  | "HT"
+  | "HM"
+  | "VA"
+  | "HN"
+  | "HK"
+  | "HU"
+  | "IS"
+  | "IN"
+  | "ID"
+  | "IR"
+  | "IQ"
+  | "IE"
+  | "IM"
+  | "IL"
+  | "IT"
+  | "JM"
+  | "JP"
+  | "JE"
+  | "JO"
+  | "KZ"
+  | "KE"
+  | "KI"
+  | "KP"
+  | "KR"
+  | "KW"
+  | "KG"
+  | "LA"
+  | "LV"
+  | "LB"
+  | "LS"
+  | "LR"
+  | "LY"
+  | "LI"
+  | "LT"
+  | "LU"
+  | "MO"
+  | "MG"
+  | "MW"
+  | "MY"
+  | "MV"
+  | "ML"
+  | "MT"
+  | "MH"
+  | "MQ"
+  | "MR"
+  | "MU"
+  | "YT"
+  | "MX"
+  | "FM"
+  | "MD"
+  | "MC"
+  | "MN"
+  | "ME"
+  | "MS"
+  | "MA"
+  | "MZ"
+  | "MM"
+  | "NA"
+  | "NR"
+  | "NP"
+  | "NL"
+  | "NC"
+  | "NZ"
+  | "NI"
+  | "NE"
+  | "NG"
+  | "NU"
+  | "NF"
+  | "MP"
+  | "NO"
+  | "OM"
+  | "PK"
+  | "PW"
+  | "PS"
+  | "PA"
+  | "PG"
+  | "PY"
+  | "PE"
+  | "PH"
+  | "PN"
+  | "PL"
+  | "PT"
+  | "PR"
+  | "QA"
+  | "MK"
+  | "RO"
+  | "RU"
+  | "RW"
+  | "RE"
+  | "BL"
+  | "SH"
+  | "KN"
+  | "LC"
+  | "MF"
+  | "PM"
+  | "VC"
+  | "WS"
+  | "SM"
+  | "ST"
+  | "SA"
+  | "SN"
+  | "RS"
+  | "SC"
+  | "SL"
+  | "SG"
+  | "SX"
+  | "SK"
+  | "SI"
+  | "SB"
+  | "SO"
+  | "ZA"
+  | "GS"
+  | "SS"
+  | "ES"
+  | "LK"
+  | "SD"
+  | "SR"
+  | "SJ"
+  | "SE"
+  | "CH"
+  | "SY"
+  | "TW"
+  | "TJ"
+  | "TZ"
+  | "TH"
+  | "TL"
+  | "TG"
+  | "TK"
+  | "TO"
+  | "TT"
+  | "TN"
+  | "TR"
+  | "TM"
+  | "TC"
+  | "TV"
+  | "UG"
+  | "UA"
+  | "AE"
+  | "GB"
+  | "UM"
+  | "US"
+  | "UY"
+  | "UZ"
+  | "VU"
+  | "VE"
+  | "VN"
+  | "VG"
+  | "VI"
+  | "WF"
+  | "XK"
+  | "YE"
+  | "ZM"
+  | "ZW"
+  | (string & {});
 export interface BinInfo {
   cardType: Funding;
   cardName: string;
@@ -3112,10 +3397,47 @@ export interface OrchestrationTraversalStep {
   operation?: string | undefined;
 }
 export type OrchestrationInfoGraphTraversalList = Array<OrchestrationTraversalStep>;
-export type OrchestrationInfoProcessorListList = Array<PaymentProcessor>;
+/** What an orchestration rule can route a payment to. */
+export type RoutingTarget =
+  | "payarc"
+  | "mock"
+  | "shift4"
+  | "greenlight"
+  | "netevia"
+  | "nmi_direct"
+  | "mvb"
+  | "fifththird"
+  | "worldpaycanada"
+  | "natwest"
+  | "crb"
+  | "highnote"
+  | "highnote2"
+  | "nuveiv1"
+  | "koard"
+  | "fallback_payarc_shift4"
+  | "fallback_shift4_payarc"
+  | "fallback_shift4_nuvei"
+  | "fallback_nuvei_payarc"
+  | "fallback_payarc_nuvei"
+  | "fallback_shift4_greenlight"
+  | "fallback_greenlight_shift4"
+  | "fallback_natwest_shift4"
+  | "fallback_natwest_nuvei"
+  | "fallback_natwest_shift4_payarc"
+  | "fallback_natwest_shift4_nuvei"
+  | "fallback_shift4_natwest_payarc"
+  | "fallback_nuvei_natwest_payarc"
+  | "fallback_natwest_nuvei_payarc"
+  | "fallback_mvb_fifththird_shift4_payarc"
+  | "fallback_fifththird_mvb_shift4_payarc"
+  | "fallback_mvb_nuvei"
+  | "fallback_nuvei_fifththird"
+  | "fallback_fifththird_nuvei"
+  | (string & {});
+export type OrchestrationInfoProcessorListList = Array<RoutingTarget>;
 export type OrchestrationFailedAttemptModifiersList = Array<ProcessorModifierKind>;
 export interface OrchestrationFailedAttempt {
-  processor: PaymentProcessor;
+  processor: RoutingTarget;
   paymentId?: string | undefined;
   authCode?: string | undefined;
   panType?: PanType | undefined;
@@ -3123,15 +3445,17 @@ export interface OrchestrationFailedAttempt {
   modifiers?: OrchestrationFailedAttemptModifiersList | undefined;
 }
 export type OrchestrationInfoFailedAttemptsList = Array<OrchestrationFailedAttempt>;
+export type StoredCredentialSent = "processor" | "network" | "none";
 export interface OrchestrationInfo {
   ruleId?: string | undefined;
   ruleUsed?: string | undefined;
   resolvedPath?: string | undefined;
   graphTraversal?: OrchestrationInfoGraphTraversalList | undefined;
   processorList?: OrchestrationInfoProcessorListList | undefined;
-  successfulProcessor?: PaymentProcessor | undefined;
+  successfulProcessor?: RoutingTarget | undefined;
   usedFallback?: boolean | undefined;
   failedAttempts?: OrchestrationInfoFailedAttemptsList | undefined;
+  storedCredentialSent?: StoredCredentialSent | undefined;
 }
 export interface EnhancedTxInfo {
   firstName?: string | undefined;
@@ -3180,6 +3504,10 @@ export type CardPaymentStatus =
   | "CHARGEBACK_WON"
   | "VOIDED";
 export interface IPaymentStringCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   /** Network-assigned card account reference (PAR); stable across the FPAN and its wallet/network tokens. Not PCI data. */
@@ -3188,6 +3516,10 @@ export interface IPaymentStringCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
@@ -3213,7 +3545,7 @@ export interface IPaymentStringCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   nmiProcessor?: PaymentProcessor | undefined;
   processor: PaymentProcessor;
@@ -3242,7 +3574,7 @@ export interface IPaymentStringBankTransferInfo {
   /** The founding `AchAuthorization.paymentId` this debit belongs to, if this is a subsequent charge. */
   achAuthorizationId?: string | undefined;
   reason?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   batchedAt?: string | undefined;
   refundTransferId?: string | undefined;
   refundReview: boolean;
@@ -3266,6 +3598,18 @@ export interface IPaymentStringPixInfo {
   processor: PixProcessor;
   status: PixPaymentStatus;
 }
+/** The Conduit deposit that paid an IBAN payment. */
+export interface ConduitDepositDetails {
+  rail: string;
+  senderName?: string | undefined;
+  senderSortCode?: string | undefined;
+  senderAccountLast4?: string | undefined;
+  /** The reference as the payer's bank sent it. */
+  rawReference?: string | undefined;
+  sent: CurrencyCents;
+  credited: CurrencyCents;
+  fee: CurrencyCents;
+}
 export interface FailedIbanAttempt {
   transactionId: string;
   processed: string;
@@ -3280,6 +3624,7 @@ export type IbanPaymentStatus =
   | "EXPIRED"
   | "REFUNDED";
 export interface IPaymentStringIbanInfo {
+  conduitDeposit?: ConduitDepositDetails | undefined;
   reference?: string | undefined;
   failedAttempts?: IPaymentStringIbanInfoFailedAttemptsList | undefined;
   accountHolder?: string | undefined;
@@ -3289,7 +3634,7 @@ export interface IPaymentStringIbanInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   processor: IbanProcessor;
   status: IbanPaymentStatus;
 }
@@ -3303,7 +3648,7 @@ export type WirePaymentStatus =
 export interface IWirePaymentInfo {
   status: WirePaymentStatus;
   processor: WireProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   memo: string;
   transaction?: string | undefined;
   tokenSubtotal?: TokenSubtotal | undefined;
@@ -3358,7 +3703,7 @@ export interface IPayPalPaymentInfo {
   merchantId: string;
   status: PayPalPaymentStatus;
   processor: PayPalProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   authOnly?: boolean | undefined;
   transaction?: string | undefined;
   authorizationId?: string | undefined;
@@ -3400,7 +3745,7 @@ export interface IVenmoPaymentInfo {
   merchantId: string;
   status: VenmoPaymentStatus;
   processor: VenmoProcessor;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   authOnly?: boolean | undefined;
   transaction?: string | undefined;
   authorizationId?: string | undefined;
@@ -3429,7 +3774,7 @@ export interface IApaPaymentInfo {
   processor: ApaProcessor;
   apaTransactionId: string;
   credentialType: ApaCredentialType;
-  credentialValue: string | Redacted.Redacted<string>;
+  credentialValue: Redacted.Redacted<string>;
   transaction?: string | undefined;
   transactionHash?: string | undefined;
   rail?: string | undefined;
@@ -3759,7 +4104,7 @@ export interface IPaymentString {
   wallet?: string | undefined;
   marketplaceInfo?: MarketplaceInfo | undefined;
   destination?: IPaymentStringDestination | undefined;
-  destinationSettlementToken?: string | Redacted.Redacted<string> | undefined;
+  destinationSettlementToken?: Redacted.Redacted<string> | undefined;
   overrideAuditLog?: OverrideAuditLog | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;
@@ -3887,6 +4232,7 @@ export interface IMerchantMongooseTypesObjectIdSettlementAddresses {
   stellar?: string | undefined;
   monad?: string | undefined;
   tempo?: string | undefined;
+  isvAttestation?: SettlementWalletIsvAttestation | undefined;
   directVendor?: DirectVendorSettlement | undefined;
   mpcWalletProvider?: MpcWalletProvider | undefined;
   recipientAddresses?:
@@ -3991,10 +4337,10 @@ export interface IMerchantMongooseTypesObjectId {
   customPayInFees?: CustomPayInFeesConfig | undefined;
   customPayInFeesBundling?: CustomPayInFeesBundling | undefined;
   wallets: IMerchantStringWallets;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   webhookValidationKey?: string | undefined;
   nmiWebhookValidationKey?: string | undefined;
-  nmiApiKey?: string | Redacted.Redacted<string> | undefined;
+  nmiApiKey?: Redacted.Redacted<string> | undefined;
   apiKeys: IMerchantMongooseTypesObjectIdApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -4086,7 +4432,6 @@ export interface IMerchantMongooseTypesObjectId {
   onboardingStepStates?: PartialRecordOnboardingStepKeyOnboardingStepState | undefined;
   creditSeed: string;
   withdrawSettlementLocation: SettlementLocations;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: IMerchantMongooseTypesObjectIdWhitelistedAncestorUrlsList | undefined;
@@ -4220,12 +4565,17 @@ export interface ICustomerMongooseTypesObjectId {
   fraudOverrideWhitelist?: boolean | undefined;
   excludeBlockCardReuseAcrossCustomers?: boolean | undefined;
   verisoul?: ICustomerVerisoulMongooseTypesObjectId | undefined;
+  updatedAt?: string | undefined;
 }
 export type IPaymentMongooseTypesObjectIdCustomer = string | ICustomerMongooseTypesObjectId;
 export type IPaymentMongooseTypesObjectIdMerchant = string | IMerchantMongooseTypesObjectId;
 export type IPaymentMongooseTypesObjectIdCardInfoProcessorModifiersList =
   Array<ProcessorModifierKind>;
 export interface IPaymentMongooseTypesObjectIdCardInfo {
+  nameMatchFailedCheck?: NameMatchFailedCheck | undefined;
+  individualNameMatchThreshold?: number | undefined;
+  nameMatchLastNameScore?: number | undefined;
+  nameMatchFirstNameScore?: number | undefined;
   nameMatchThreshold?: number | undefined;
   nameMatchScore?: number | undefined;
   /** Network-assigned card account reference (PAR); stable across the FPAN and its wallet/network tokens. Not PCI data. */
@@ -4234,6 +4584,10 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
@@ -4259,7 +4613,7 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   processed3DS?: Verification3DS | undefined;
   cardType?: CardType | undefined;
   last4?: string | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   mobileWallet?: MobileWallet | undefined;
   nmiProcessor?: PaymentProcessor | undefined;
   processor: PaymentProcessor;
@@ -4272,6 +4626,7 @@ export type IPaymentMongooseTypesObjectIdBankTransferInfo = IPaymentStringBankTr
 export type IPaymentMongooseTypesObjectIdPixInfo = IPaymentStringPixInfo;
 export type IPaymentMongooseTypesObjectIdIbanInfoFailedAttemptsList = Array<FailedIbanAttempt>;
 export interface IPaymentMongooseTypesObjectIdIbanInfo {
+  conduitDeposit?: ConduitDepositDetails | undefined;
   reference?: string | undefined;
   failedAttempts?: IPaymentMongooseTypesObjectIdIbanInfoFailedAttemptsList | undefined;
   accountHolder?: string | undefined;
@@ -4281,7 +4636,7 @@ export interface IPaymentMongooseTypesObjectIdIbanInfo {
   tokenSubtotal?: TokenSubtotal | undefined;
   transaction?: string | undefined;
   expiration: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   processor: IbanProcessor;
   status: IbanPaymentStatus;
 }
@@ -4395,7 +4750,7 @@ export interface IPaymentMongooseTypesObjectId {
   wallet?: string | undefined;
   marketplaceInfo?: MarketplaceInfo | undefined;
   destination?: IPaymentMongooseTypesObjectIdDestination | undefined;
-  destinationSettlementToken?: string | Redacted.Redacted<string> | undefined;
+  destinationSettlementToken?: Redacted.Redacted<string> | undefined;
   overrideAuditLog?: OverrideAuditLog | undefined;
   customerUsdcTransferData?: CustomerUsdcTransferData | undefined;
   customerUsdcTransferDataV2?: CustomerUsdcTransferDataV2 | undefined;

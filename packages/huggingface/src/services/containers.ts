@@ -381,9 +381,9 @@ export interface RegistryTokenRequest {
 }
 export interface RegistryTokenResponse {
   /** EdDSA JWT signed by the moon JWT key, carrying `access[]`. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Identical to `token` -- Docker Distribution v2 accepts either field. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** JWT lifetime in seconds. */
   expires_in: number;
   /** ISO-8601 timestamp at which the JWT was minted. */
@@ -426,7 +426,7 @@ export interface XetReadTokenRequest {
 export interface XetReadTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface XetWriteTokenRequest {
   namespace: string;
@@ -435,7 +435,7 @@ export interface XetWriteTokenRequest {
 export interface XetWriteTokenResponse {
   casUrl: string;
   exp: number;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface Error400Body {
   error: string;

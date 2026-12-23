@@ -1,0 +1,14 @@
+{
+  "description": "Align d1#DatabaseImport with distilled cloudflare/d1 importDatabase",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.d1#ImportD1/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.d1#InvalidObjectIdentifier"
+        }
+      ]
+    }
+  ]
+}

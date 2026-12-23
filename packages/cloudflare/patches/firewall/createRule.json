@@ -2,16 +2,6 @@
   "description": "Align firewall#RulesCreate with distilled cloudflare/firewall createRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateRule/input/target",
-      "value": "com.cloudflare.firewall#CreateRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#CreateRule/output/target",
-      "value": "com.cloudflare.firewall#CreateRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#CreateRule/traits/smithy.api#paginated",
       "value": {

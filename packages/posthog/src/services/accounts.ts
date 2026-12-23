@@ -389,8 +389,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value: number;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -865,7 +868,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -1060,6 +1063,8 @@ export interface DataWarehouseSyncWarning {
   data_is_current?: boolean | null | undefined;
   /** Human-readable warning shown to the user */
   message: string;
+  /** ID of the materialized view (saved query) whose stored results the warning describes, used to link to the model. Set only on a view's refresh warning. Null on a warehouse source sync warning. */
+  saved_query_id?: string | null | undefined;
   /** Name of the ExternalDataSchema responsible for syncing the table */
   schema_name: string;
   /** ID of the ExternalDataSource, used to link to its management page. Null for self-managed tables. */
@@ -1150,6 +1155,8 @@ export interface AccountPersonsActorsQuery {
   filterTestAccounts?: boolean | null | undefined;
   /** Currently only person filters supported. No filters for querying groups. See `filter_conditions()` in actor_strategies.py. */
   fixedProperties?: AccountPersonsActorsQueryFixedPropertiesList | null | undefined;
+  /** Automatically include event distinct IDs for actors from a trends query. Defaults to true. */
+  includeEventDistinctIds?: boolean | null | undefined;
   kind?: string | undefined;
   limit?: number | null | undefined;
   /** Modifiers used when performing the query */
@@ -1323,7 +1330,7 @@ export interface ListAccountsAutomationsRequest {
 export interface AccountAutomation {
   /** ID of the workflow the caller can read. */
   workflow_id: string;
-  /** Name of the workflow. */
+  /** Name captured when the run was first recorded in account history. */
   workflow_name: string;
   /** ID of this execution, including repeated workflow runs. */
   invocation_id: string;
@@ -1331,9 +1338,19 @@ export interface AccountAutomation {
   status: string;
   /** Original trigger or scheduling time. */
   triggered_at: string;
+  /** When the workflow began executing, if known. */
+  started_at: string | null;
+  /** When the workflow stopped executing, if known. */
+  finished_at: string | null;
+  /** Error recorded for the run, if any. */
+  error_message: string | null;
+  /** Batch run ID for a run started by a batch. */
+  parent_run_id: string | null;
+  /** Whether the workflow still has a log view for this run. */
+  logs_available: boolean;
   /** Last successfully completed step time, or null when evidence is unavailable. */
   last_completed_step_at: string | null;
-  /** Current name of the last completed step, or null when unavailable. */
+  /** Recorded name of the last completed step, or null when unavailable. */
   last_completed_step_name: string | null;
   /** Future pause time from retained logs, or null. This does not guarantee an action. */
   expected_resume_at: string | null;
@@ -2931,6 +2948,7 @@ function __c16(j: number): any {
         S.Struct({
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
           fixedProperties: S.optional(S.NullOr(__S(491, __c15, 11))),
+          includeEventDistinctIds: S.optional(S.NullOr(S.Boolean)),
           kind: S.optional(S.String),
           limit: S.optional(S.NullOr(S.Number)),
           modifiers: S.optional(S.NullOr(__S(502, __c15, 22))),
@@ -3143,6 +3161,11 @@ function __c24(j: number): any {
           invocation_id: S.String,
           status: S.String,
           triggered_at: S.String,
+          started_at: S.NullOr(S.String),
+          finished_at: S.NullOr(S.String),
+          error_message: S.NullOr(S.String),
+          parent_run_id: S.NullOr(S.String),
+          logs_available: S.Boolean,
           last_completed_step_at: S.NullOr(S.String),
           last_completed_step_name: S.NullOr(S.String),
           expected_resume_at: S.NullOr(S.String),

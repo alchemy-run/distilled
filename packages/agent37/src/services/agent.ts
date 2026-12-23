@@ -113,7 +113,7 @@ export interface CreateResponseRequest {
   files?: CreateResponseRequestFilesList | undefined;
   /** Continue an existing conversation. Omit it to start a new one; the response returns the new session's id. The harness owns sessions and creates one on first use, so an id it has not seen simply starts a fresh thread under that id rather than erroring. The exception is a harness that issues its own session ids: `codex`, `grok`, `opencode` and `pi` reject a first turn on an id they did not issue with `400 validation_error` (`param: session_id`), so on those four always start a thread by omitting `session_id` and reuse the id the response returns. */
   session_id?: string | undefined;
-  /** Stream the turn as Server-Sent Events instead of one JSON body. `createResponse.stream(input)` sends it for you and emits each `AgentStreamEvent`; a plain call with it set fails to decode the stream. */
+  /** Stream the turn as Server-Sent Events instead of one JSON body. Only `createResponse.stream(input)` sends it, and emits each `AgentStreamEvent`; the plain call's input leaves it out. */
   stream?: boolean | undefined;
   /** The LLM to run this turn on, an id from `GET /v1/models` (on OpenClaw the ids are `provider/model`). On Hermes it applies to this turn only: omit it and the turn runs on the instance's default model, whatever earlier turns chose. On OpenClaw a named model is written to the session and sticks for the turns that follow; a turn that omits it leaves the session's model as is. A `model` OpenClaw does not allow (an id outside `GET /v1/models`) never starts the turn: the response settles with `status: "failed"` and `error.code` `agent_error`, with OpenClaw's reason in `message`, and the session keeps its previous model. See Models. */
   model?: string | undefined;
@@ -474,13 +474,13 @@ export const createDirectory: API.OperationMethod<
 
 export type CreateResponseError = Agent37AgentOpError;
 /** Send a message Run a turn through an agent template, stream or return its result, and continue the conversation. */
-export const createResponse: API.StreamingOperationMethod<
-  CreateResponseRequest,
+export const createResponse: API.StreamableOperationMethod<
+  Omit<CreateResponseRequest, "stream">,
   AgentResponse,
   CreateResponseError,
   Agent37AgentOpContext,
   AgentStreamEvent
-> = /*@__PURE__*/ API.makeStreaming(() => ({
+> = /*@__PURE__*/ API.makeStreamable(() => ({
   input: __S(417, __c13, 1) as any as S.Schema<CreateResponseRequest>,
   output: __S(33, __c1, 1) as any as S.Schema<AgentResponse>,
   errors: [],

@@ -2,16 +2,6 @@
   "description": "Align dns#DnssecDelete with distilled cloudflare/dns deleteDnssec",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#DeleteDnssec/input/target",
-      "value": "com.cloudflare.dns#DeleteDnssecRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#DeleteDnssec/output/target",
-      "value": "com.cloudflare.dns#DeleteDnssecResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#DeleteDnssec/errors",
       "value": [

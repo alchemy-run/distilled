@@ -2,16 +2,6 @@
   "description": "Align abuse_reports#Create with distilled cloudflare/abuse-reports createAbuseReport",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.abuse_reports#CreateAbuseReport/input/target",
-      "value": "com.cloudflare.abuse_reports#CreateAbuseReportRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.abuse_reports#CreateAbuseReport/output/target",
-      "value": "com.cloudflare.abuse_reports#CreateAbuseReportResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.abuse_reports#CreateAbuseReport/errors",
       "value": [

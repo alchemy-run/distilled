@@ -38,15 +38,11 @@ const atlasSpec: SdkSpec = {
   ],
 
   // Sensitive strings (passwords, connection strings, API keys): the schema
-  // member carries T.SensitiveValue; the REST protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // member carries T.SensitiveValue; the protocol wraps decoded values in
+  // Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions (Atlas models cloud-provider variants etc. as oneOf) surface as
   // TS type unions over an opaque schema — the REST protocol passes union
@@ -67,6 +63,7 @@ const atlasSpec: SdkSpec = {
     serviceErrors: "MongodbAtlasServiceErrors",
     protocol: "MongodbAtlasProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "MongodbAtlasPublicProtocol", contextType: "MongodbAtlasPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-mongodb-atlas)",
@@ -85,8 +82,6 @@ runGeneratorCli({
   description: "Generate the MongoDB Atlas Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // patches/ (if it ever exists) holds OpenAPI-document patches consumed by
-  // scripts/convert.ts; there is no smithy-model patch chain.
   patchesDir: false,
   spec: () => atlasSpec,
 });

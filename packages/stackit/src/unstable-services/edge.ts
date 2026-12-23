@@ -197,7 +197,7 @@ export interface GetTokenByInstanceIdRequest {
   expirationSeconds?: number | undefined;
 }
 export interface Token {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetTokenByInstanceNameRequest {
   /** The STACKIT portal project UUID the instance is part of. */

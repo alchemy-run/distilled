@@ -108,7 +108,7 @@ export interface CanvasesConnectorsCallRequest {
   /** A UUID string identifying this canvas. */
   id: string;
   /** Single-use token from a needs_approval response. Submit only after the viewer approves this exact call. Expires after 15 minutes. */
-  approval_token?: string | Redacted.Redacted<string> | undefined;
+  approval_token?: Redacted.Redacted<string> | undefined;
   /** Declared provider id, e.g. 'github'. */
   provider: string;
   /** Declared tool name, e.g. 'list_pull_requests'. */
@@ -131,7 +131,7 @@ export type CanvasConnectorCallResultResultMap = { [key: string]: unknown | unde
 /** Result of one connector call. `status` is 'ok' when `result` holds the tool's output. */
 export interface CanvasConnectorCallResult {
   /** Host-only, single-use approval token bound to this viewer, connection, canvas version, tool, and arguments. Never forward it to the canvas iframe. */
-  approval_token: string | Redacted.Redacted<string> | null;
+  approval_token: Redacted.Redacted<string> | null;
   /** 'ok' carries a result. 'not_connected' and 'needs_reauth' mean the viewer must connect the provider at connect_path. 'blocked' is team policy. 'write_blocked' is a tool that may write. 'needs_approval' requires the viewer to approve this call in the host. 'upstream_error' is a failure at the provider. * `ok` - Ok * `not_connected` - Not Connected * `needs_reauth` - Needs Reauth * `needs_approval` - Needs Approval * `blocked` - Blocked * `tool_missing` - Tool Missing * `write_blocked` - Write Blocked * `upstream_error` - Upstream Error */
   status: ConnectorCallStatusEnum;
   /** Tool output. Native tools return their documented shape; MCP tools return {content, structured_content, is_error}. */

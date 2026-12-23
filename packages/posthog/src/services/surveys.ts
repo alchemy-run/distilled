@@ -959,6 +959,8 @@ export interface Detail {
   name: string;
   short_id: string;
   type: string;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id: string;
@@ -2192,7 +2194,7 @@ function __c4(j: number): any {
           project_id: S.String.pipe(T.Label()),
           archived: S.optional(S.Boolean.pipe(T.Query())),
           created_by: S.optional(S.Number.pipe(T.Query())),
-          ids: S.optional(__S(320, __c20, 0).pipe(T.Query())),
+          ids: S.optional(__S(320, __c20, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           linked_flag_id: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
@@ -3143,6 +3145,7 @@ function __c27(j: number): any {
           name: S.String,
           short_id: S.String,
           type: S.String,
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 6:

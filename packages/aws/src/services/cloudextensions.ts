@@ -173,10 +173,10 @@ export type Description_256 = string;
 export type ClearableRoleArn = string;
 export interface RuntimeCredentials {}
 export type KeyId = string;
-export type SecretLiteral = string | redacted.Redacted<string>;
+export type SecretLiteral = redacted.Redacted<string>;
 export type SecretReference = string;
 export type SecretKey =
-  | { literal: string | redacted.Redacted<string>; reference?: undefined }
+  | { literal: redacted.Redacted<string>; reference?: undefined }
   | { literal?: undefined; reference: string };
 export interface ExtensionKey {
   accessKeyId?: string | undefined;

@@ -158,7 +158,7 @@ export interface DecryptResponse {
   /** ID of the key used for decryption. (UUID format) */
   key_id?: string | undefined;
   /** Key's decrypted data. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   /** (Optional) Data encrypted with the latest key rotation. If the data was already encrypted with the latest key rotation, no output will be returned in the response object. */
   ciphertext?: string | null | undefined;
 }
@@ -201,7 +201,7 @@ export interface EncryptRequest {
   /** ID of the key to use for encryption. The key must have an usage set to `symmetric_encryption` or `asymmetric_encryption`. (UUID format) */
   key_id: string;
   /** Plaintext data to encrypt. Data size must be between 1 and 65535 bytes. */
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   /** (Optional) Additional authenticated data. Additional data which will not be encrypted, but authenticated and appended to the encrypted payload. Only supported by keys with a usage set to `symmetric_encryption`. */
   associated_data?: string | null | undefined;
 }
@@ -231,7 +231,7 @@ export interface DataKey {
   /** Data encryption key ciphertext. Your data encryption key's ciphertext can be stored safely. It can only be decrypted through the keys you create in Key Manager, using the relevant key ID. */
   ciphertext?: string | undefined;
   /** Data encryption key plaintext. (Optional) Your data encryption key's plaintext allows you to use the key immediately upon creation. It must neither be stored or shared. */
-  plaintext?: string | Redacted.Redacted<string> | null | undefined;
+  plaintext?: Redacted.Redacted<string> | null | undefined;
   /** Data encryption key creation date. (RFC 3339 format) */
   created_at?: string | null | undefined;
 }
@@ -258,7 +258,7 @@ export interface GenerateKeyMaterialImportParametersResponse {
   /** The public key to wrap the key material. */
   public_key?: string | undefined;
   /** The token generated to authorize the import operation. */
-  import_token?: string | Redacted.Redacted<string> | undefined;
+  import_token?: Redacted.Redacted<string> | undefined;
 }
 export type GetKeyRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
 export interface GetKeyRequest {
@@ -282,7 +282,7 @@ export interface ImportKeyMaterialRequestEncryptedKeyMaterial {
   /** The encrypted key material to import. This material must be encrypted using the public key and the exact wrapping algorithm returned by the `GetKeyMaterialImportParameters` method. */
   data?: string | undefined;
   /** The secure import token returned by the `GetKeyMaterialImportParameters` method. */
-  import_token?: string | Redacted.Redacted<string> | undefined;
+  import_token?: Redacted.Redacted<string> | undefined;
 }
 export interface ImportKeyMaterialRequest {
   /** The region you want to target */
@@ -461,7 +461,7 @@ export interface UnwrapKeyRequest {
 export interface UnwrapKeyResponse {
   /** (UUID format) */
   key_id?: string | undefined;
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateKeyRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
 /** (Optional) Updated list of the key's tags. */
@@ -504,7 +504,7 @@ export interface WrapKeyRequest {
   /** The region you want to target */
   region?: WrapKeyRequestRegion | (string & {}) | undefined;
   key_id: string;
-  plaintext?: string | Redacted.Redacted<string> | undefined;
+  plaintext?: Redacted.Redacted<string> | undefined;
   associated_data?: string | null | undefined;
 }
 export interface WrapKeyResponse {

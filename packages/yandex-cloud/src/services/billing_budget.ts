@@ -29,14 +29,19 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type ResetPeriodType = "RESET_PERIOD_TYPE_UNSPECIFIED" | "MONTHLY" | "QUARTER" | "ANNUALLY";
+export type ResetPeriodType =
+  | "RESET_PERIOD_TYPE_UNSPECIFIED"
+  | "MONTHLY"
+  | "QUARTER"
+  | "ANNUALLY"
+  | (string & {});
 export type StringList = Array<string>;
 /** Define the unit of the [ThesholdRule.amount]. */
-export type ThresholdType = "THRESHOLD_TYPE_UNSPECIFIED" | "PERCENT" | "AMOUNT";
+export type ThresholdType = "THRESHOLD_TYPE_UNSPECIFIED" | "PERCENT" | "AMOUNT" | (string & {});
 /** Rules that define intermediate cost thresholds of the budget. */
 export interface ThresholdRule {
   /** Type of the rule. */
-  type?: ThresholdType | (string & {}) | undefined;
+  type?: ThresholdType | undefined;
   /** Amount of the rule. * Must be less than 100 if type is PERCENT. * Must be less than budget's amount if type is AMOUNT. */
   amount?: string | undefined;
   /** User account IDs. Specified users will be be notified if the threshold exceeds. */
@@ -61,7 +66,7 @@ export interface ConsumptionFilter {
 /** Cost budget specification describes budget that can be used to control cost of cloud resources usage. */
 export interface CostBudgetSpec {
   /** Periodic start type that resets budget after specified period is finished. First time budget is calculated in the current period, i.e. current month, quarter or year. */
-  resetPeriod?: ResetPeriodType | (string & {}) | undefined;
+  resetPeriod?: ResetPeriodType | undefined;
   /** Custom start date of the budget. Must be the first day of a month and must be formatted like YYYY-MM-DD. */
   startDate?: string | undefined;
   /** Max cost threshold of the budget. Amount currency is the same as corresponding [yandex.cloud.billing.v1.BillingAccount.currency]. */
@@ -78,7 +83,7 @@ export interface CostBudgetSpec {
 /** Expense budget specification describes budget that can be used to control expense of cloud resources usage. */
 export interface ExpenseBudgetSpec {
   /** Periodic start type that resets budget after specified period is finished. First time budget is calculated in the current period, i.e. current month, quarter or year. */
-  resetPeriod?: ResetPeriodType | (string & {}) | undefined;
+  resetPeriod?: ResetPeriodType | undefined;
   /** Custom start date of the budget. Must be the first day of a month and must be formatted like YYYY-MM-DD. */
   startDate?: string | undefined;
   /** Max expense threshold of the budget. Amount currency is the same as corresponding [yandex.cloud.billing.v1.BillingAccount.currency]. */
@@ -151,7 +156,12 @@ export interface GetBudgetRequest {
   /** ID of the budget to return. To get the budget ID, use [BudgetService.List] request. */
   id: string;
 }
-export type BudgetStatus = "BUDGET_STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "FINISHED";
+export type BudgetStatus =
+  | "BUDGET_STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "FINISHED"
+  | (string & {});
 export interface GetBudgetResponse {
   /** Cost budget specification. */
   costBudget?: CostBudgetSpec | undefined;
@@ -293,20 +303,20 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(1, __c0, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(2, __c0, 2)),
           response: S.optional(S.Unknown),
@@ -321,9 +331,11 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          amount: S.optional(S.String),
-          notificationUserAccountIds: S.optional(__S(8, __c1, 0)),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("THRESHOLD_TYPE_UNSPECIFIED")),
+          amount: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          notificationUserAccountIds: S.optional(__S(8, __c1, 0)).pipe(
+            S.withDecodingDefaultKey([]),
+          ),
         }),
       ).annotate({ identifier: "ThresholdRule" });
     case 2:
@@ -331,8 +343,8 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cloudId: S.optional(S.String),
-          folderIds: S.optional(__S(8, __c1, 0)),
+          cloudId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          folderIds: S.optional(__S(8, __c1, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CloudFoldersConsumptionFilter" });
     case 4:
@@ -340,8 +352,8 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          serviceIds: S.optional(__S(8, __c1, 0)),
-          cloudFoldersFilters: S.optional(__S(12, __c1, 4)),
+          serviceIds: S.optional(__S(8, __c1, 0)).pipe(S.withDecodingDefaultKey([])),
+          cloudFoldersFilters: S.optional(__S(12, __c1, 4)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConsumptionFilter" });
     case 6:
@@ -349,21 +361,25 @@ function __c1(j: number): any {
         S.Struct({
           resetPeriod: S.optional(S.String),
           startDate: S.optional(S.String),
-          amount: S.optional(S.String),
-          notificationUserAccountIds: S.optional(__S(8, __c1, 0)),
-          thresholdRules: S.optional(__S(10, __c1, 2)),
+          amount: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          notificationUserAccountIds: S.optional(__S(8, __c1, 0)).pipe(
+            S.withDecodingDefaultKey([]),
+          ),
+          thresholdRules: S.optional(__S(10, __c1, 2)).pipe(S.withDecodingDefaultKey([])),
           filter: S.optional(__S(13, __c1, 5)),
-          endDate: S.optional(S.String),
+          endDate: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CostBudgetSpec" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(S.String),
-          notificationUserAccountIds: S.optional(__S(8, __c1, 0)),
-          thresholdRules: S.optional(__S(10, __c1, 2)),
-          startDate: S.optional(S.String),
-          endDate: S.optional(S.String),
+          amount: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          notificationUserAccountIds: S.optional(__S(8, __c1, 0)).pipe(
+            S.withDecodingDefaultKey([]),
+          ),
+          thresholdRules: S.optional(__S(10, __c1, 2)).pipe(S.withDecodingDefaultKey([])),
+          startDate: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          endDate: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "BalanceBudgetSpec" });
   }
@@ -393,11 +409,11 @@ function __c3(j: number): any {
           costBudget: S.optional(__S(14, __c1, 6)),
           expenseBudget: S.optional(__S(14, __c1, 6)),
           balanceBudget: S.optional(__S(15, __c1, 7)),
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          billingAccountId: S.String,
-          status: S.String,
+          billingAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("BUDGET_STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetBudgetResponse" });
   }
@@ -424,8 +440,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          budgets: __S(33, __c4, 1),
-          nextPageToken: S.String,
+          budgets: __S(33, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBudgetsResponse" });
   }

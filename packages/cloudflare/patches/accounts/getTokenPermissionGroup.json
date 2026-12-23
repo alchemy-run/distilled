@@ -2,18 +2,8 @@
   "description": "Align accounts#TokensPermissionGroupsGet with distilled cloudflare/accounts getTokenPermissionGroup",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#ListTokensPermissionGroups/input/target",
-      "value": "com.cloudflare.accounts#ListTokensPermissionGroupsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.accounts#ListTokensPermissionGroups/output/target",
-      "value": "com.cloudflare.accounts#ListTokensPermissionGroupsResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.accounts#ListTokensPermissionGroups/errors",
+      "path": "/shapes/com.cloudflare.accounts#ListTokenPermissionGroups/errors",
       "value": [
         {
           "target": "com.cloudflare.accounts#InvalidRoute"

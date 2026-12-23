@@ -2,16 +2,6 @@
   "description": "Align diagnostics#EndpointHealthchecksUpdate with distilled cloudflare/diagnostics updateEndpointHealthcheck",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.diagnostics#UpdateEndpointHealthcheck/input/target",
-      "value": "com.cloudflare.diagnostics#UpdateEndpointHealthcheckRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.diagnostics#UpdateEndpointHealthcheck/output/target",
-      "value": "com.cloudflare.diagnostics#UpdateEndpointHealthcheckResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.diagnostics#UpdateEndpointHealthcheck/errors",
       "value": [

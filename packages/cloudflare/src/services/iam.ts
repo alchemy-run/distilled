@@ -187,46 +187,46 @@ export class UserGroupNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface BeginVerificationSsoRequest {
+export interface BeginSsoVerificationRequest {
   /** Account identifier tag. */
   accountId: string;
   /** SSO Connector identifier tag. */
   ssoConnectorId: string;
 }
-export interface IamMessagesItemSource {
+export interface IamMessageSource {
   pointer?: string | null | undefined;
 }
-export interface IamMessagesItem {
+export interface IamMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: IamMessagesItemSource | null | undefined;
+  source?: IamMessageSource | null | undefined;
 }
-export type IamMessages = Array<IamMessagesItem>;
-export interface BeginVerificationSsoResponse {
+export type IamMessages = Array<IamMessage>;
+export interface BeginSsoVerificationResponse {
   errors: IamMessages;
   messages: IamMessages;
   /** Whether the API call was successful. */
   success: boolean;
 }
 /** Array of allowed CORS origins. */
-export type CreateOauthClientRequestAllowedCorsOriginsList = Array<string>;
-export type IamOauthClientGrantTypesItem = "authorization_code" | "refresh_token";
+export type CreateOauthClientRequestAllowedCorsOrigins = Array<string>;
+export type OauthClientGrantType = "authorization_code" | "refresh_token";
 /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
-export type IamOauthClientGrantTypes = Array<IamOauthClientGrantTypesItem | (string & {})>;
+export type OauthClientGrantTypes = Array<OauthClientGrantType | (string & {})>;
 /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type CreateOauthClientRequestOptionalScopesList = Array<string>;
+export type CreateOauthClientRequestOptionalScopes = Array<string>;
 /** Array of allowed post-logout redirect URIs. */
-export type CreateOauthClientRequestPostLogoutRedirectUrisList = Array<string>;
+export type CreateOauthClientRequestPostLogoutRedirectUris = Array<string>;
 /** Array of allowed redirect URIs for the client. */
-export type CreateOauthClientRequestRedirectUrisList = Array<string>;
-export type IamOauthClientResponseTypesItem = "token" | "id_token" | "code";
+export type CreateOauthClientRequestRedirectUris = Array<string>;
+export type OauthClientResponseType = "token" | "id_token" | "code";
 /** Array of OAuth response types the client is allowed to use. */
-export type IamOauthClientResponseTypes = Array<IamOauthClientResponseTypesItem | (string & {})>;
+export type OauthClientResponseTypes = Array<OauthClientResponseType | (string & {})>;
 /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type CreateOauthClientRequestScopesList = Array<string>;
+export type CreateOauthClientRequestScopes = Array<string>;
 /** The authentication method the client uses at the token endpoint. */
-export type IamOauthClientTokenEndpointAuthMethod =
+export type OauthClientTokenEndpointAuthMethod =
   | "none"
   | "client_secret_basic"
   | "client_secret_post";
@@ -234,45 +234,48 @@ export interface CreateOauthClientRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: CreateOauthClientRequestAllowedCorsOriginsList | undefined;
+  allowedCorsOrigins?: CreateOauthClientRequestAllowedCorsOrigins | undefined;
   /** Human-readable name of the OAuth client. */
   clientName: string;
   /** URL of the home page of the client. */
   clientUri?: string | undefined;
-  grantTypes: IamOauthClientGrantTypes;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes: OauthClientGrantTypes;
   /** URL of the client's logo. */
   logoUri?: string | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: CreateOauthClientRequestOptionalScopesList | undefined;
+  optionalScopes?: CreateOauthClientRequestOptionalScopes | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: CreateOauthClientRequestPostLogoutRedirectUrisList | undefined;
+  postLogoutRedirectUris?: CreateOauthClientRequestPostLogoutRedirectUris | undefined;
   /** Array of allowed redirect URIs for the client. */
-  redirectUris: CreateOauthClientRequestRedirectUrisList;
-  responseTypes: IamOauthClientResponseTypes;
+  redirectUris: CreateOauthClientRequestRedirectUris;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes: OauthClientResponseTypes;
   /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes: CreateOauthClientRequestScopesList;
-  tokenEndpointAuthMethod: IamOauthClientTokenEndpointAuthMethod | (string & {});
+  scopes: CreateOauthClientRequestScopes;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod: OauthClientTokenEndpointAuthMethod | (string & {});
   /** URL that points to a terms of service document. */
   tosUri?: string | undefined;
 }
 /** Array of allowed CORS origins. */
-export type CreateOauthClientResponseAllowedCorsOriginsList = Array<string>;
+export type CreateOauthClientResponseAllowedCorsOrigins = Array<string>;
 /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type CreateOauthClientResponseOptionalScopesList = Array<string>;
+export type CreateOauthClientResponseOptionalScopes = Array<string>;
 /** Array of allowed post-logout redirect URIs. */
-export type CreateOauthClientResponsePostLogoutRedirectUrisList = Array<string>;
+export type CreateOauthClientResponsePostLogoutRedirectUris = Array<string>;
 /** Array of allowed redirect URIs for the client. */
-export type CreateOauthClientResponseRedirectUrisList = Array<string>;
+export type CreateOauthClientResponseRedirectUris = Array<string>;
 /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type CreateOauthClientResponseScopesList = Array<string>;
+export type CreateOauthClientResponseScopes = Array<string>;
 /** Current verification status for the client URI host. */
-export type IamOauthClientUriVerificationStatus = "pending" | "in_progress" | "verified" | "failed";
+export type OauthClientUriVerificationStatus = "pending" | "in_progress" | "verified" | "failed";
 /** Client URI domain control verification state. */
-export interface IamOauthClientUriVerification {
+export interface OauthClientUriVerification {
   /** Current verification status for the client URI host. */
-  status?: IamOauthClientUriVerificationStatus | null | undefined;
+  status?: OauthClientUriVerificationStatus | null | undefined;
   /** Exact TXT record value that must be added to DNS to prove ownership of the client URI host. */
   text?: string | null | undefined;
 }
@@ -280,31 +283,35 @@ export interface IamOauthClientUriVerification {
 export type CreateOauthClientResponseVisibility = "public" | "private";
 export interface CreateOauthClientResponse {
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: CreateOauthClientResponseAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: CreateOauthClientResponseAllowedCorsOrigins | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientGrantTypes | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: CreateOauthClientResponseOptionalScopesList | null | undefined;
+  optionalScopes?: CreateOauthClientResponseOptionalScopes | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: CreateOauthClientResponsePostLogoutRedirectUrisList | null | undefined;
+  postLogoutRedirectUris?: CreateOauthClientResponsePostLogoutRedirectUris | null | undefined;
   /** Array of allowed redirect URIs for the client. */
-  redirectUris?: CreateOauthClientResponseRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
+  redirectUris?: CreateOauthClientResponseRedirectUris | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientResponseTypes | null | undefined;
   /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: CreateOauthClientResponseScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
+  scopes?: CreateOauthClientResponseScopes | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientTokenEndpointAuthMethod | null | undefined;
   /** URL that points to a terms of service document. */
   tosUri?: string | null | undefined;
   /** The unique identifier for an OAuth client. */
   clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientUriVerification | null | undefined;
   /** Timestamp when the OAuth client was created. */
   createdAt?: string | null | undefined;
   /** Indicates whether the client has a rotated secret that has not yet been deleted. */
@@ -316,19 +323,21 @@ export interface CreateOauthClientResponse {
   /** Visibility of the OAuth client. */
   visibility: CreateOauthClientResponseVisibility;
   /** The client secret. This is the only time the secret is returned in a response. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 /** A scope object represents any resource that can have actions applied against invite. */
-export interface IamCreateResourceGroupScopeScopeObject {
+export interface CreateResourceGroupScopeObject {
+  /** This is a combination of pre-defined resource name and identifier (like Zone ID etc.) */
   key: string;
 }
 /** A list of scope objects for additional context. The number of Scope objects should not be zero. */
-export type IamCreateScopeObjectsList = Array<IamCreateResourceGroupScopeScopeObject>;
+export type CreateScopeObjects = Array<CreateResourceGroupScopeObject>;
 /** A scope is a combination of scope objects which provides additional context. */
-export interface IamCreateScope {
+export interface CreateScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
   key: string;
   /** A list of scope objects for additional context. The number of Scope objects should not be zero. */
-  objects: IamCreateScopeObjectsList;
+  objects: CreateScopeObjects;
 }
 export interface CreateResourceGroupRequest {
   /** Account identifier tag. */
@@ -336,7 +345,7 @@ export interface CreateResourceGroupRequest {
   /** Name of the resource group */
   name: string;
   /** The scope associated to the resource group */
-  scope: IamCreateScope;
+  scope: CreateScope;
 }
 /** Attributes associated to the resource group. */
 export interface CreateResourceGroupResponseMeta {
@@ -344,14 +353,15 @@ export interface CreateResourceGroupResponseMeta {
   value?: string | null | undefined;
 }
 /** A scope object represents any resource that can have actions applied against invite. */
-export type IamScopeObject = IamCreateResourceGroupScopeScopeObject;
+export type ScopeObject = CreateResourceGroupScopeObject;
 /** A list of scope objects for additional context. */
-export type IamScopeObjectsList = Array<IamCreateResourceGroupScopeScopeObject>;
+export type IamScopeObjects = Array<CreateResourceGroupScopeObject>;
 /** A scope is a combination of scope objects which provides additional context. */
 export interface IamScope {
+  /** This is a combination of pre-defined resource name and identifier (like Account ID etc.) */
   key: string;
   /** A list of scope objects for additional context. */
-  objects: IamScopeObjectsList;
+  objects: IamScopeObjects;
 }
 export interface CreateResourceGroupResponse {
   /** Identifier of the resource group. */
@@ -370,55 +380,66 @@ export interface CreateSsoRequest {
   beginVerification?: boolean | undefined;
   /** Email domain of the new SSO connector */
   emailDomain: string;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | undefined;
 }
 /** The status of the verification code from the verification process. */
-export type IamSsoConnectorVerificationInfoStatus = "awaiting" | "pending" | "failed" | "verified";
-export interface IamSsoConnectorVerificationInfo {
+export type SsoConnectorVerificationInfoStatus = "awaiting" | "pending" | "failed" | "verified";
+export interface SsoConnectorVerificationInfo {
+  /** DNS verification code. Add this entire string to the DNS TXT record of the email domain to validate ownership. */
   code?: string | null | undefined;
   /** The status of the verification code from the verification process. */
-  status?: IamSsoConnectorVerificationInfoStatus | null | undefined;
+  status?: SsoConnectorVerificationInfoStatus | null | undefined;
 }
 export interface CreateSsoResponse {
   /** Timestamp for the creation of the SSO connector */
   createdOn?: string | null | undefined;
   emailDomain?: string | null | undefined;
   enabled?: boolean | null | undefined;
+  /** SSO Connector identifier tag. */
   id?: string | null | undefined;
   /** Timestamp for the last update of the SSO connector */
   updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
+  verification?: SsoConnectorVerificationInfo | null | undefined;
 }
 /** Allow or deny operations against the resources. */
 export type IamAccess = "allow" | "deny";
 /** A named group of permissions that map to a group of operations against resources. */
-export interface IamPermissionGroupIdsItem {
+export interface PermissionGroupIdsItem {
+  /** Permission Group identifier tag. */
   id: string;
 }
 /** A set of permission groups that are specified to the policy. */
-export type IamPermissionGroupIds = Array<IamPermissionGroupIdsItem>;
+export type PermissionGroupIds = Array<PermissionGroupIdsItem>;
 /** A group of scoped resources. */
-export type IamResourceGroupIdsItem = IamPermissionGroupIdsItem;
+export interface ResourceGroupIdsItem {
+  /** Resource Group identifier tag. */
+  id: string;
+}
 /** A set of resource groups that are specified to the policy. */
-export type IamResourceGroupIds = Array<IamPermissionGroupIdsItem>;
-export interface IamUserGroupPolicyWriteBody {
+export type ResourceGroupIds = Array<ResourceGroupIdsItem>;
+export interface UserGroupPolicyWriteBody {
+  /** Allow or deny operations against the resources. */
   access: IamAccess | (string & {});
-  permissionGroups: IamPermissionGroupIds;
-  resourceGroups: IamResourceGroupIds;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: PermissionGroupIds;
+  /** A set of resource groups that are specified to the policy. */
+  resourceGroups: ResourceGroupIds;
 }
 /** Policies attached to the User group */
-export type CreateUserGroupRequestPoliciesList = Array<IamUserGroupPolicyWriteBody>;
+export type CreateUserGroupRequestPolicies = Array<UserGroupPolicyWriteBody>;
 export interface CreateUserGroupRequest {
   /** Account identifier tag. */
   accountId: string;
   /** Name of the User group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: CreateUserGroupRequestPoliciesList | undefined;
+  policies?: CreateUserGroupRequestPolicies | undefined;
 }
 /** Attributes associated to the permission group. */
-export interface IamPermissionGroupMeta {
+export interface PermissionGroupMeta {
   /** A category used to group permission groups. */
   category?: string | null | undefined;
   /** Indicates whether the permission group is deprecated. */
@@ -437,20 +458,20 @@ export interface IamPermissionGroupMeta {
   visibility?: string | null | undefined;
 }
 /** A named group of permissions that map to a group of operations against resources. */
-export interface IamPermissionGroup {
+export interface PermissionGroup {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: IamPermissionGroupMeta | null | undefined;
+  meta?: PermissionGroupMeta | null | undefined;
   /** Name of the permission group. */
   name?: string | null | undefined;
 }
 /** A set of permission groups that are specified to the policy. */
-export type IamPermissionGroups = Array<IamPermissionGroup>;
+export type PermissionGroups = Array<PermissionGroup>;
 /** Attributes associated to the resource group. */
-export type IamResourceGroupMeta = CreateResourceGroupResponseMeta;
+export type ResourceGroupMeta = CreateResourceGroupResponseMeta;
 /** A group of scoped resources. */
-export interface IamResourceGroup {
+export interface ResourceGroup {
   /** Identifier of the resource group. */
   id: string;
   /** Attributes associated to the resource group. */
@@ -461,16 +482,20 @@ export interface IamResourceGroup {
   scope: IamScope;
 }
 /** A list of resource groups that the policy applies to. */
-export type IamResourceGroups = Array<IamResourceGroup>;
+export type ResourceGroups = Array<ResourceGroup>;
 /** Policy */
-export interface CreateUserGroupResponsePoliciesItem {
+export interface CreateUserGroupResponsePolicy {
+  /** Allow or deny operations against the resources. */
   access?: IamAccess | null | undefined;
+  /** Policy identifier. */
   id?: string | null | undefined;
-  permissionGroups?: IamPermissionGroups | null | undefined;
-  resourceGroups?: IamResourceGroups | null | undefined;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups?: PermissionGroups | null | undefined;
+  /** A list of resource groups that the policy applies to. */
+  resourceGroups?: ResourceGroups | null | undefined;
 }
 /** Policies attached to the User group */
-export type CreateUserGroupResponsePoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
+export type CreateUserGroupResponsePolicies = Array<CreateUserGroupResponsePolicy>;
 export interface CreateUserGroupResponse {
   /** Timestamp for the creation of the user group */
   createdOn: string;
@@ -481,30 +506,34 @@ export interface CreateUserGroupResponse {
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: CreateUserGroupResponsePoliciesList | null | undefined;
+  policies?: CreateUserGroupResponsePolicies | null | undefined;
 }
-export type CreateUserGroupMemberRequestBodyItem = IamPermissionGroupIdsItem;
-export type CreateUserGroupMemberRequestBodyList = Array<IamPermissionGroupIdsItem>;
+export interface CreateUserGroupMemberRequestBodyItem {
+  /** The identifier of an existing account Member. */
+  id: string;
+}
+export type CreateUserGroupMemberRequestBody = Array<CreateUserGroupMemberRequestBodyItem>;
 export interface CreateUserGroupMemberRequest {
   /** Account identifier tag. */
   accountId: string;
   /** User Group identifier tag. */
   userGroupId: string;
-  body: CreateUserGroupMemberRequestBodyList;
+  body: CreateUserGroupMemberRequestBody;
 }
 /** The member's status in the account. */
-export type IamUserGroupMemberStatus = "accepted" | "pending";
+export type UserGroupMemberStatus = "accepted" | "pending";
 /** Member attached to a User Group. */
-export interface IamUserGroupMember {
+export interface UserGroupMember {
+  /** The contact email address of the user. */
   email?: string | null | undefined;
   /** Account member identifier. */
   id: string;
   /** The member's status in the account. */
-  status?: IamUserGroupMemberStatus | null | undefined;
+  status?: UserGroupMemberStatus | null | undefined;
 }
-export type CreateUserGroupMemberResponseBodyList = Array<IamUserGroupMember>;
+export type CreateUserGroupMemberResponseResult = Array<UserGroupMember>;
 export interface CreateUserGroupMemberResponse {
-  result: CreateUserGroupMemberResponseBodyList;
+  result: CreateUserGroupMemberResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -515,6 +544,17 @@ export interface DeleteOauthClientRequest {
   oauthClientId: string;
 }
 export interface DeleteOauthClientResponse {
+  /** Identifier */
+  id: string;
+}
+export interface DeleteOauthClientRotatedSecretRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** The unique identifier for an OAuth client. */
+  oauthClientId: string;
+}
+export interface DeleteOauthClientRotatedSecretResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteResourceGroupRequest {
@@ -524,15 +564,7 @@ export interface DeleteResourceGroupRequest {
   resourceGroupId: string;
 }
 export interface DeleteResourceGroupResponse {
-  id: string;
-}
-export interface DeleteRotatedSecretOauthClientRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** The unique identifier for an OAuth client. */
-  oauthClientId: string;
-}
-export interface DeleteRotatedSecretOauthClientResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteSsoRequest {
@@ -542,6 +574,7 @@ export interface DeleteSsoRequest {
   ssoConnectorId: string;
 }
 export interface DeleteSsoResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteUserGroupRequest {
@@ -551,6 +584,7 @@ export interface DeleteUserGroupRequest {
   userGroupId: string;
 }
 export interface DeleteUserGroupResponse {
+  /** Identifier */
   id: string;
 }
 export interface DeleteUserGroupMemberRequest {
@@ -564,6 +598,7 @@ export interface DeleteUserGroupMemberRequest {
 /** The member's status in the account. */
 export type DeleteUserGroupMemberResponseStatus = "accepted" | "pending";
 export interface DeleteUserGroupMemberResponse {
+  /** The contact email address of the user. */
   email?: string | null | undefined;
   /** Account member identifier. */
   id: string;
@@ -577,44 +612,48 @@ export interface GetOauthClientRequest {
   oauthClientId: string;
 }
 /** Array of allowed CORS origins. */
-export type GetOauthClientResponseAllowedCorsOriginsList = Array<string>;
+export type GetOauthClientResponseAllowedCorsOrigins = Array<string>;
 /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type GetOauthClientResponseOptionalScopesList = Array<string>;
+export type GetOauthClientResponseOptionalScopes = Array<string>;
 /** Array of allowed post-logout redirect URIs. */
-export type GetOauthClientResponsePostLogoutRedirectUrisList = Array<string>;
+export type GetOauthClientResponsePostLogoutRedirectUris = Array<string>;
 /** Array of allowed redirect URIs for the client. */
-export type GetOauthClientResponseRedirectUrisList = Array<string>;
+export type GetOauthClientResponseRedirectUris = Array<string>;
 /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type GetOauthClientResponseScopesList = Array<string>;
+export type GetOauthClientResponseScopes = Array<string>;
 /** Visibility of the OAuth client. */
 export type GetOauthClientResponseVisibility = "public" | "private";
 export interface GetOauthClientResponse {
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: GetOauthClientResponseAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: GetOauthClientResponseAllowedCorsOrigins | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientGrantTypes | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: GetOauthClientResponseOptionalScopesList | null | undefined;
+  optionalScopes?: GetOauthClientResponseOptionalScopes | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: GetOauthClientResponsePostLogoutRedirectUrisList | null | undefined;
+  postLogoutRedirectUris?: GetOauthClientResponsePostLogoutRedirectUris | null | undefined;
   /** Array of allowed redirect URIs for the client. */
-  redirectUris?: GetOauthClientResponseRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
+  redirectUris?: GetOauthClientResponseRedirectUris | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientResponseTypes | null | undefined;
   /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: GetOauthClientResponseScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
+  scopes?: GetOauthClientResponseScopes | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientTokenEndpointAuthMethod | null | undefined;
   /** URL that points to a terms of service document. */
   tosUri?: string | null | undefined;
   /** The unique identifier for an OAuth client. */
   clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientUriVerification | null | undefined;
   /** Timestamp when the OAuth client was created. */
   createdAt?: string | null | undefined;
   /** Indicates whether the client has a rotated secret that has not yet been deleted. */
@@ -633,12 +672,12 @@ export interface GetPermissionGroupRequest {
   permissionGroupId: string;
 }
 /** Attributes associated to the permission group. */
-export type GetPermissionGroupResponseMeta = IamPermissionGroupMeta;
+export type GetPermissionGroupResponseMeta = PermissionGroupMeta;
 export interface GetPermissionGroupResponse {
   /** Identifier of the permission group. */
   id: string;
   /** Attributes associated to the permission group. */
-  meta?: IamPermissionGroupMeta | null | undefined;
+  meta?: PermissionGroupMeta | null | undefined;
   /** Name of the permission group. */
   name?: string | null | undefined;
 }
@@ -671,11 +710,13 @@ export interface GetSsoResponse {
   createdOn?: string | null | undefined;
   emailDomain?: string | null | undefined;
   enabled?: boolean | null | undefined;
+  /** SSO Connector identifier tag. */
   id?: string | null | undefined;
   /** Timestamp for the last update of the SSO connector */
   updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
+  verification?: SsoConnectorVerificationInfo | null | undefined;
 }
 export interface GetUserGroupRequest {
   /** Account identifier tag. */
@@ -684,9 +725,9 @@ export interface GetUserGroupRequest {
   userGroupId: string;
 }
 /** Policy */
-export type GetUserGroupResponsePoliciesItem = CreateUserGroupResponsePoliciesItem;
+export type GetUserGroupResponsePolicy = CreateUserGroupResponsePolicy;
 /** Policies attached to the User group */
-export type GetUserGroupResponsePoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
+export type GetUserGroupResponsePolicies = Array<CreateUserGroupResponsePolicy>;
 export interface GetUserGroupResponse {
   /** Timestamp for the creation of the user group */
   createdOn: string;
@@ -697,7 +738,7 @@ export interface GetUserGroupResponse {
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: GetUserGroupResponsePoliciesList | null | undefined;
+  policies?: GetUserGroupResponsePolicies | null | undefined;
 }
 export interface GetUserGroupMemberRequest {
   /** Account identifier tag. */
@@ -711,6 +752,7 @@ export interface GetUserGroupMemberRequest {
 export type GetUserGroupMemberResponseStatus = "accepted" | "pending";
 /** Details of the user associated with this membership. */
 export interface GetUserGroupMemberResponseUser {
+  /** The contact email address of the user. */
   email?: string | null | undefined;
   /** User's first name. */
   firstName?: string | null | undefined;
@@ -722,6 +764,7 @@ export interface GetUserGroupMemberResponseUser {
 export interface GetUserGroupMemberResponse {
   /** When the member was added to the user group. */
   createdAt?: string | null | undefined;
+  /** The contact email address of the user. */
   email?: string | null | undefined;
   /** Account member identifier. */
   id: string;
@@ -735,45 +778,49 @@ export interface ListOauthClientsRequest {
   accountId: string;
 }
 /** Array of allowed CORS origins. */
-export type IamOauthClientAllowedCorsOriginsList = Array<string>;
+export type OauthClientAllowedCorsOrigins = Array<string>;
 /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type IamOauthClientOptionalScopesList = Array<string>;
+export type OauthClientOptionalScopes = Array<string>;
 /** Array of allowed post-logout redirect URIs. */
-export type IamOauthClientPostLogoutRedirectUrisList = Array<string>;
+export type OauthClientPostLogoutRedirectUris = Array<string>;
 /** Array of allowed redirect URIs for the client. */
-export type IamOauthClientRedirectUrisList = Array<string>;
+export type OauthClientRedirectUris = Array<string>;
 /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type IamOauthClientScopesList = Array<string>;
+export type OauthClientScopes = Array<string>;
 /** Visibility of the OAuth client. */
-export type IamOauthClientVisibility = "public" | "private";
+export type OauthClientVisibility = "public" | "private";
 /** An OAuth 2.0 client registration. */
-export interface IamOauthClient {
+export interface OauthClient {
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: IamOauthClientAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: OauthClientAllowedCorsOrigins | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientGrantTypes | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: IamOauthClientOptionalScopesList | null | undefined;
+  optionalScopes?: OauthClientOptionalScopes | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: IamOauthClientPostLogoutRedirectUrisList | null | undefined;
+  postLogoutRedirectUris?: OauthClientPostLogoutRedirectUris | null | undefined;
   /** Array of allowed redirect URIs for the client. */
-  redirectUris?: IamOauthClientRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
+  redirectUris?: OauthClientRedirectUris | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientResponseTypes | null | undefined;
   /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: IamOauthClientScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
+  scopes?: OauthClientScopes | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientTokenEndpointAuthMethod | null | undefined;
   /** URL that points to a terms of service document. */
   tosUri?: string | null | undefined;
   /** The unique identifier for an OAuth client. */
   clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientUriVerification | null | undefined;
   /** Timestamp when the OAuth client was created. */
   createdAt?: string | null | undefined;
   /** Indicates whether the client has a rotated secret that has not yet been deleted. */
@@ -783,19 +830,19 @@ export interface IamOauthClient {
   /** Timestamp when the OAuth client was last updated. */
   updatedAt?: string | null | undefined;
   /** Visibility of the OAuth client. */
-  visibility: IamOauthClientVisibility;
+  visibility: OauthClientVisibility;
 }
-export type ListOauthClientsResponseBodyList = Array<IamOauthClient>;
+export type ListOauthClientsResponseResult = Array<OauthClient>;
 export interface ListOauthClientsResponse {
-  result: ListOauthClientsResponseBodyList;
+  result: ListOauthClientsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export interface ListOauthScopesRequest {}
 /** The underlying resource scopes (Bach scopes) that define which resources this OAuth scope can act upon. */
-export type IamOauthScopeScopesList = Array<string>;
+export type OauthScopes = Array<string>;
 /** An available OAuth scope that can be assigned to an OAuth client. */
-export interface IamOauthScope {
+export interface OauthScope {
   /** Category for grouping scopes in the UI. */
   category?: string | null | undefined;
   /** The scope label to use in the scopes array when creating or updating an OAuth client. */
@@ -803,11 +850,11 @@ export interface IamOauthScope {
   /** Human-readable name of the OAuth scope. */
   name: string;
   /** The underlying resource scopes (Bach scopes) that define which resources this OAuth scope can act upon. */
-  scopes?: IamOauthScopeScopesList | null | undefined;
+  scopes?: OauthScopes | null | undefined;
 }
-export type ListOauthScopesResponseBodyList = Array<IamOauthScope>;
+export type ListOauthScopesResponseResult = Array<OauthScope>;
 export interface ListOauthScopesResponse {
-  result: ListOauthScopesResponseBodyList;
+  result: ListOauthScopesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -826,7 +873,7 @@ export interface ListPermissionGroupsRequest {
   perPage?: number | undefined;
 }
 export interface ListPermissionGroupsResponse {
-  result: IamPermissionGroups;
+  result: PermissionGroups;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -838,30 +885,32 @@ export interface ListResourceGroupsRequest {
   /** Name of the resource group to be fetched. */
   name?: string | undefined;
 }
-export type ListResourceGroupsResponseBodyList = Array<IamResourceGroup>;
+export type ListResourceGroupsResponseResult = Array<ResourceGroup>;
 export interface ListResourceGroupsResponse {
-  result: ListResourceGroupsResponseBodyList;
+  result: ListResourceGroupsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListSsosRequest {
+export interface ListSsoRequest {
   /** Account identifier tag. */
   accountId: string;
 }
-export interface IamSsoConnector {
+export interface SsoConnector {
   /** Timestamp for the creation of the SSO connector */
   createdOn?: string | null | undefined;
   emailDomain?: string | null | undefined;
   enabled?: boolean | null | undefined;
+  /** SSO Connector identifier tag. */
   id?: string | null | undefined;
   /** Timestamp for the last update of the SSO connector */
   updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
   useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
+  verification?: SsoConnectorVerificationInfo | null | undefined;
 }
-export type ListSsosResponseBodyList = Array<IamSsoConnector>;
-export interface ListSsosResponse {
-  result: ListSsosResponseBodyList;
+export type ListSsoResponseResult = Array<SsoConnector>;
+export interface ListSsoResponse {
+  result: ListSsoResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -881,9 +930,9 @@ export interface ListUserGroupMembersRequest {
   /** The sort order of returned user group members by email. */
   direction?: ListUserGroupMembersRequestDirection | (string & {}) | undefined;
 }
-export type ListUserGroupMembersResponseBodyList = Array<IamUserGroupMember>;
+export type ListUserGroupMembersResponseResult = Array<UserGroupMember>;
 export interface ListUserGroupMembersResponse {
-  result: ListUserGroupMembersResponseBodyList;
+  result: ListUserGroupMembersResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -906,11 +955,11 @@ export interface ListUserGroupsRequest {
   direction?: ListUserGroupsRequestDirection | (string & {}) | undefined;
 }
 /** Policy */
-export type IamUserGroupPoliciesItem = CreateUserGroupResponsePoliciesItem;
+export type UserGroupPolicy = CreateUserGroupResponsePolicy;
 /** Policies attached to the User group */
-export type IamUserGroupPoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
+export type UserGroupPolicies = Array<CreateUserGroupResponsePolicy>;
 /** A group of policies resources. */
-export interface IamUserGroup {
+export interface UserGroup {
   /** Timestamp for the creation of the user group */
   createdOn: string;
   /** Identifier of the user group. */
@@ -920,97 +969,114 @@ export interface IamUserGroup {
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: IamUserGroupPoliciesList | null | undefined;
+  policies?: UserGroupPolicies | null | undefined;
 }
 /** A list of user groups for the account. */
-export type IamUserGroups = Array<IamUserGroup>;
+export type UserGroups = Array<UserGroup>;
 export interface ListUserGroupsResponse {
-  result: IamUserGroups;
+  result: UserGroups;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export interface RotateOauthClientSecretRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** The unique identifier for an OAuth client. */
+  oauthClientId: string;
+}
+export interface RotateOauthClientSecretResponse {
+  /** The new client secret. */
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
+}
 /** Array of allowed CORS origins. */
-export type PatchOauthClientRequestAllowedCorsOriginsList = Array<string>;
+export type UpdateOauthClientRequestAllowedCorsOrigins = Array<string>;
 /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type PatchOauthClientRequestOptionalScopesList = Array<string>;
+export type UpdateOauthClientRequestOptionalScopes = Array<string>;
 /** Array of allowed post-logout redirect URIs. */
-export type PatchOauthClientRequestPostLogoutRedirectUrisList = Array<string>;
+export type UpdateOauthClientRequestPostLogoutRedirectUris = Array<string>;
 /** Array of allowed redirect URIs for the client. */
-export type PatchOauthClientRequestRedirectUrisList = Array<string>;
+export type UpdateOauthClientRequestRedirectUris = Array<string>;
 /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type PatchOauthClientRequestScopesList = Array<string>;
+export type UpdateOauthClientRequestScopes = Array<string>;
 /** Promote the OAuth client from private to public visibility. Only `public` is accepted; demotion to `private` is not supported. Promotion requires a non-empty client name, logo URI, verified client URI host, and at least one non-identity scope. */
-export type PatchOauthClientRequestVisibility = "public";
-export interface PatchOauthClientRequest {
+export type UpdateOauthClientRequestVisibility = "public";
+export interface UpdateOauthClientRequest {
   /** Account identifier tag. */
   accountId: string;
   /** The unique identifier for an OAuth client. */
   oauthClientId: string;
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: PatchOauthClientRequestAllowedCorsOriginsList | undefined;
+  allowedCorsOrigins?: UpdateOauthClientRequestAllowedCorsOrigins | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | undefined;
-  grantTypes?: IamOauthClientGrantTypes | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientGrantTypes | undefined;
   /** URL of the client's logo. */
   logoUri?: string | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: PatchOauthClientRequestOptionalScopesList | undefined;
+  optionalScopes?: UpdateOauthClientRequestOptionalScopes | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: PatchOauthClientRequestPostLogoutRedirectUrisList | undefined;
+  postLogoutRedirectUris?: UpdateOauthClientRequestPostLogoutRedirectUris | undefined;
   /** Array of allowed redirect URIs for the client. */
-  redirectUris?: PatchOauthClientRequestRedirectUrisList | undefined;
-  responseTypes?: IamOauthClientResponseTypes | undefined;
+  redirectUris?: UpdateOauthClientRequestRedirectUris | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientResponseTypes | undefined;
   /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: PatchOauthClientRequestScopesList | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | (string & {}) | undefined;
+  scopes?: UpdateOauthClientRequestScopes | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientTokenEndpointAuthMethod | (string & {}) | undefined;
   /** URL that points to a terms of service document. */
   tosUri?: string | undefined;
   /** Promote the OAuth client from private to public visibility. Only `public` is accepted; demotion to `private` is not supported. Promotion requires a non-empty client name, logo URI, verified client URI host, and at least one non-identity scope. */
-  visibility?: PatchOauthClientRequestVisibility | (string & {}) | undefined;
+  visibility?: UpdateOauthClientRequestVisibility | (string & {}) | undefined;
 }
 /** Array of allowed CORS origins. */
-export type PatchOauthClientResponseAllowedCorsOriginsList = Array<string>;
+export type UpdateOauthClientResponseAllowedCorsOrigins = Array<string>;
 /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-export type PatchOauthClientResponseOptionalScopesList = Array<string>;
+export type UpdateOauthClientResponseOptionalScopes = Array<string>;
 /** Array of allowed post-logout redirect URIs. */
-export type PatchOauthClientResponsePostLogoutRedirectUrisList = Array<string>;
+export type UpdateOauthClientResponsePostLogoutRedirectUris = Array<string>;
 /** Array of allowed redirect URIs for the client. */
-export type PatchOauthClientResponseRedirectUrisList = Array<string>;
+export type UpdateOauthClientResponseRedirectUris = Array<string>;
 /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-export type PatchOauthClientResponseScopesList = Array<string>;
+export type UpdateOauthClientResponseScopes = Array<string>;
 /** Visibility of the OAuth client. */
-export type PatchOauthClientResponseVisibility = "public" | "private";
-export interface PatchOauthClientResponse {
+export type UpdateOauthClientResponseVisibility = "public" | "private";
+export interface UpdateOauthClientResponse {
   /** Array of allowed CORS origins. */
-  allowedCorsOrigins?: PatchOauthClientResponseAllowedCorsOriginsList | null | undefined;
+  allowedCorsOrigins?: UpdateOauthClientResponseAllowedCorsOrigins | null | undefined;
   /** Human-readable name of the OAuth client. */
   clientName?: string | null | undefined;
   /** URL of the home page of the client. */
   clientUri?: string | null | undefined;
-  grantTypes?: IamOauthClientGrantTypes | null | undefined;
+  /** Array of OAuth grant types the client is allowed to use. `authorization_code` is required; `refresh_token` may be included optionally. */
+  grantTypes?: OauthClientGrantTypes | null | undefined;
   /** URL of the client's logo. */
   logoUri?: string | null | undefined;
   /** Scopes that the authorizing user may decline during consent. Each value must also appear in `scopes`. The scopes `openid`, `offline`, and `offline_access` cannot be optional. */
-  optionalScopes?: PatchOauthClientResponseOptionalScopesList | null | undefined;
+  optionalScopes?: UpdateOauthClientResponseOptionalScopes | null | undefined;
   /** URL that points to a privacy policy document. */
   policyUri?: string | null | undefined;
   /** Array of allowed post-logout redirect URIs. */
-  postLogoutRedirectUris?: PatchOauthClientResponsePostLogoutRedirectUrisList | null | undefined;
+  postLogoutRedirectUris?: UpdateOauthClientResponsePostLogoutRedirectUris | null | undefined;
   /** Array of allowed redirect URIs for the client. */
-  redirectUris?: PatchOauthClientResponseRedirectUrisList | null | undefined;
-  responseTypes?: IamOauthClientResponseTypes | null | undefined;
+  redirectUris?: UpdateOauthClientResponseRedirectUris | null | undefined;
+  /** Array of OAuth response types the client is allowed to use. */
+  responseTypes?: OauthClientResponseTypes | null | undefined;
   /** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes `offline_access` and `openid` are added or removed automatically based on `grant_types` and `response_types`. */
-  scopes?: PatchOauthClientResponseScopesList | null | undefined;
-  tokenEndpointAuthMethod?: IamOauthClientTokenEndpointAuthMethod | null | undefined;
+  scopes?: UpdateOauthClientResponseScopes | null | undefined;
+  /** The authentication method the client uses at the token endpoint. */
+  tokenEndpointAuthMethod?: OauthClientTokenEndpointAuthMethod | null | undefined;
   /** URL that points to a terms of service document. */
   tosUri?: string | null | undefined;
   /** The unique identifier for an OAuth client. */
   clientId: string;
-  clientUriVerification?: IamOauthClientUriVerification | null | undefined;
+  /** Client URI domain control verification state. */
+  clientUriVerification?: OauthClientUriVerification | null | undefined;
   /** Timestamp when the OAuth client was created. */
   createdAt?: string | null | undefined;
   /** Indicates whether the client has a rotated secret that has not yet been deleted. */
@@ -1020,37 +1086,7 @@ export interface PatchOauthClientResponse {
   /** Timestamp when the OAuth client was last updated. */
   updatedAt?: string | null | undefined;
   /** Visibility of the OAuth client. */
-  visibility: PatchOauthClientResponseVisibility;
-}
-export interface PatchSsoRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** SSO Connector identifier tag. */
-  ssoConnectorId: string;
-  /** SSO Connector enabled state */
-  enabled?: boolean | undefined;
-  useFedrampLanguage?: boolean | undefined;
-}
-export interface PatchSsoResponse {
-  /** Timestamp for the creation of the SSO connector */
-  createdOn?: string | null | undefined;
-  emailDomain?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-  /** Timestamp for the last update of the SSO connector */
-  updatedOn?: string | null | undefined;
-  useFedrampLanguage?: boolean | null | undefined;
-  verification?: IamSsoConnectorVerificationInfo | null | undefined;
-}
-export interface RotateSecretOauthClientRequest {
-  /** Account identifier tag. */
-  accountId: string;
-  /** The unique identifier for an OAuth client. */
-  oauthClientId: string;
-}
-export interface RotateSecretOauthClientResponse {
-  /** The new client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  visibility: UpdateOauthClientResponseVisibility;
 }
 export interface UpdateResourceGroupRequest {
   /** Account identifier tag. */
@@ -1060,7 +1096,7 @@ export interface UpdateResourceGroupRequest {
   /** Name of the resource group */
   name?: string | undefined;
   /** The scope associated to the resource group */
-  scope?: IamCreateScope | undefined;
+  scope?: CreateScope | undefined;
 }
 /** Attributes associated to the resource group. */
 export type UpdateResourceGroupResponseMeta = CreateResourceGroupResponseMeta;
@@ -1074,15 +1110,41 @@ export interface UpdateResourceGroupResponse {
   /** The scope associated to the resource group */
   scope: IamScope;
 }
-export interface UpdateUserGroupRequestPoliciesItem {
+export interface UpdateSsoRequest {
+  /** Account identifier tag. */
+  accountId: string;
+  /** SSO Connector identifier tag. */
+  ssoConnectorId: string;
+  /** SSO Connector enabled state */
+  enabled?: boolean | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
+  useFedrampLanguage?: boolean | undefined;
+}
+export interface UpdateSsoResponse {
+  /** Timestamp for the creation of the SSO connector */
+  createdOn?: string | null | undefined;
+  emailDomain?: string | null | undefined;
+  enabled?: boolean | null | undefined;
+  /** SSO Connector identifier tag. */
+  id?: string | null | undefined;
+  /** Timestamp for the last update of the SSO connector */
+  updatedOn?: string | null | undefined;
+  /** Controls the display of FedRAMP language to the user during SSO login */
+  useFedrampLanguage?: boolean | null | undefined;
+  verification?: SsoConnectorVerificationInfo | null | undefined;
+}
+export interface UpdateUserGroupRequestPolicy {
   /** Policy identifier. */
   id?: string | undefined;
+  /** Allow or deny operations against the resources. */
   access: IamAccess | (string & {});
-  permissionGroups: IamPermissionGroupIds;
-  resourceGroups: IamResourceGroupIds;
+  /** A set of permission groups that are specified to the policy. */
+  permissionGroups: PermissionGroupIds;
+  /** A set of resource groups that are specified to the policy. */
+  resourceGroups: ResourceGroupIds;
 }
 /** Policies attached to the User group */
-export type UpdateUserGroupRequestPoliciesList = Array<UpdateUserGroupRequestPoliciesItem>;
+export type UpdateUserGroupRequestPolicies = Array<UpdateUserGroupRequestPolicy>;
 export interface UpdateUserGroupRequest {
   /** Account identifier tag. */
   accountId: string;
@@ -1091,12 +1153,12 @@ export interface UpdateUserGroupRequest {
   /** Name of the User group. */
   name?: string | undefined;
   /** Policies attached to the User group */
-  policies?: UpdateUserGroupRequestPoliciesList | undefined;
+  policies?: UpdateUserGroupRequestPolicies | undefined;
 }
 /** Policy */
-export type UpdateUserGroupResponsePoliciesItem = CreateUserGroupResponsePoliciesItem;
+export type UpdateUserGroupResponsePolicy = CreateUserGroupResponsePolicy;
 /** Policies attached to the User group */
-export type UpdateUserGroupResponsePoliciesList = Array<CreateUserGroupResponsePoliciesItem>;
+export type UpdateUserGroupResponsePolicies = Array<CreateUserGroupResponsePolicy>;
 export interface UpdateUserGroupResponse {
   /** Timestamp for the creation of the user group */
   createdOn: string;
@@ -1107,40 +1169,40 @@ export interface UpdateUserGroupResponse {
   /** Name of the user group. */
   name: string;
   /** Policies attached to the User group */
-  policies?: UpdateUserGroupResponsePoliciesList | null | undefined;
+  policies?: UpdateUserGroupResponsePolicies | null | undefined;
 }
-export type UpdateUserGroupMemberRequestBodyItem = IamPermissionGroupIdsItem;
+export type UpdateUserGroupMemberRequestBodyItem = CreateUserGroupMemberRequestBodyItem;
 /** Set/Replace members to a user group. */
-export type UpdateUserGroupMemberRequestBodyList = Array<IamPermissionGroupIdsItem>;
+export type UpdateUserGroupMemberRequestBody = Array<CreateUserGroupMemberRequestBodyItem>;
 export interface UpdateUserGroupMemberRequest {
   /** Account identifier tag. */
   accountId: string;
   /** User Group identifier tag. */
   userGroupId: string;
-  body: UpdateUserGroupMemberRequestBodyList;
+  body: UpdateUserGroupMemberRequestBody;
 }
-export type UpdateUserGroupMemberResponseBodyList = Array<IamUserGroupMember>;
+export type UpdateUserGroupMemberResponseResult = Array<UserGroupMember>;
 export interface UpdateUserGroupMemberResponse {
-  result: UpdateUserGroupMemberResponseBodyList;
+  result: UpdateUserGroupMemberResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type BeginVerificationSsoError = CloudflareOpError;
+export type BeginSsoVerificationError = CloudflareOpError;
 /** Begin SSO connector verification Validates the user has added the DNS TXT record required for validating ownership of the domain they are trying to set up a connector for. */
-export const beginVerificationSso: API.OperationMethod<
-  BeginVerificationSsoRequest,
-  BeginVerificationSsoResponse,
-  BeginVerificationSsoError,
+export const beginSsoVerification: API.OperationMethod<
+  BeginSsoVerificationRequest,
+  BeginSsoVerificationResponse,
+  BeginSsoVerificationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<BeginVerificationSsoRequest>,
-  output: __S(316, __c39, 4) as any as S.Schema<BeginVerificationSsoResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<BeginSsoVerificationRequest>,
+  output: __S(316, __c39, 4) as any as S.Schema<BeginSsoVerificationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BeginVerificationSso",
+  span: "BeginSsoVerification",
 }));
 
 export type CreateOauthClientError = CloudflareOpError;
@@ -1222,7 +1284,7 @@ export const createUserGroupMember: API.PaginatedOperationMethod<
   CreateUserGroupMemberResponse,
   CreateUserGroupMemberError,
   CloudflareOpContext,
-  IamUserGroupMember
+  UserGroupMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(80, __c10, 0) as any as S.Schema<CreateUserGroupMemberRequest>,
@@ -1256,6 +1318,24 @@ export const deleteOauthClient: API.OperationMethod<
   span: "DeleteOauthClient",
 }));
 
+export type DeleteOauthClientRotatedSecretError = CloudflareOpError;
+/** Delete Rotated OAuth Client Secret Removes the old client secret after a rotation, keeping only the new one. Use this after you have updated your client configuration to use the new secret. The `has_rotated_secret` field on the client indicates whether there is an old secret to delete. */
+export const deleteOauthClientRotatedSecret: API.OperationMethod<
+  DeleteOauthClientRotatedSecretRequest,
+  DeleteOauthClientRotatedSecretResponse,
+  DeleteOauthClientRotatedSecretError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c14, 0) as any as S.Schema<DeleteOauthClientRotatedSecretRequest>,
+  output: __S(104, __c13, 0) as any as S.Schema<DeleteOauthClientRotatedSecretResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteOauthClientRotatedSecret",
+}));
+
 export type DeleteResourceGroupError = ResourceGroupNotFound | CloudflareOpError;
 /** Remove Resource Group Remove a resource group from an account. */
 export const deleteResourceGroup: API.OperationMethod<
@@ -1264,7 +1344,7 @@ export const deleteResourceGroup: API.OperationMethod<
   DeleteResourceGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<DeleteResourceGroupRequest>,
+  input: __S(120, __c15, 0) as any as S.Schema<DeleteResourceGroupRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<DeleteResourceGroupResponse>,
   errors: [ResourceGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -1272,24 +1352,6 @@ export const deleteResourceGroup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteResourceGroup",
-}));
-
-export type DeleteRotatedSecretOauthClientError = CloudflareOpError;
-/** Delete Rotated OAuth Client Secret Removes the old client secret after a rotation, keeping only the new one. Use this after you have updated your client configuration to use the new secret. The `has_rotated_secret` field on the client indicates whether there is an old secret to delete. */
-export const deleteRotatedSecretOauthClient: API.OperationMethod<
-  DeleteRotatedSecretOauthClientRequest,
-  DeleteRotatedSecretOauthClientResponse,
-  DeleteRotatedSecretOauthClientError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<DeleteRotatedSecretOauthClientRequest>,
-  output: __S(104, __c13, 0) as any as S.Schema<DeleteRotatedSecretOauthClientResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteRotatedSecretOauthClient",
 }));
 
 export type DeleteSsoError = CloudflareOpError;
@@ -1469,7 +1531,7 @@ export const listOauthClients: API.PaginatedOperationMethod<
   ListOauthClientsResponse,
   ListOauthClientsError,
   CloudflareOpContext,
-  IamOauthClient
+  OauthClient
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(208, __c26, 0) as any as S.Schema<ListOauthClientsRequest>,
@@ -1492,7 +1554,7 @@ export const listOauthScopes: API.PaginatedOperationMethod<
   ListOauthScopesResponse,
   ListOauthScopesError,
   CloudflareOpContext,
-  IamOauthScope
+  OauthScope
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(216, __c27, 0) as any as S.Schema<ListOauthScopesRequest>,
@@ -1515,7 +1577,7 @@ export const listPermissionGroups: API.PaginatedOperationMethod<
   ListPermissionGroupsResponse,
   ListPermissionGroupsError,
   CloudflareOpContext,
-  IamPermissionGroup
+  PermissionGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(224, __c28, 0) as any as S.Schema<ListPermissionGroupsRequest>,
@@ -1544,7 +1606,7 @@ export const listResourceGroups: API.PaginatedOperationMethod<
   ListResourceGroupsResponse,
   ListResourceGroupsError,
   CloudflareOpContext,
-  IamResourceGroup
+  ResourceGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(232, __c29, 0) as any as S.Schema<ListResourceGroupsRequest>,
@@ -1560,24 +1622,24 @@ export const listResourceGroups: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListSsosError = CloudflareOpError;
+export type ListSsoError = CloudflareOpError;
 /** Get all SSO connectors Lists all SSO connectors configured for the account. */
-export const listSsos: API.PaginatedOperationMethod<
-  ListSsosRequest,
-  ListSsosResponse,
-  ListSsosError,
+export const listSso: API.PaginatedOperationMethod<
+  ListSsoRequest,
+  ListSsoResponse,
+  ListSsoError,
   CloudflareOpContext,
-  IamSsoConnector
+  SsoConnector
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c30, 0) as any as S.Schema<ListSsosRequest>,
-    output: __S(243, __c30, 3) as any as S.Schema<ListSsosResponse>,
+    input: __S(240, __c30, 0) as any as S.Schema<ListSsoRequest>,
+    output: __S(243, __c30, 3) as any as S.Schema<ListSsoResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListSsos",
+    span: "ListSso",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -1593,7 +1655,7 @@ export const listUserGroupMembers: API.PaginatedOperationMethod<
   ListUserGroupMembersResponse,
   ListUserGroupMembersError,
   CloudflareOpContext,
-  IamUserGroupMember
+  UserGroupMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(248, __c31, 0) as any as S.Schema<ListUserGroupMembersRequest>,
@@ -1622,7 +1684,7 @@ export const listUserGroups: API.PaginatedOperationMethod<
   ListUserGroupsResponse,
   ListUserGroupsError,
   CloudflareOpContext,
-  IamUserGroup
+  UserGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(256, __c32, 0) as any as S.Schema<ListUserGroupsRequest>,
@@ -1644,58 +1706,40 @@ export const listUserGroups: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchOauthClientError = CloudflareOpError;
-/** Update OAuth Client Update an existing OAuth client. Only include fields you want to update. */
-export const patchOauthClient: API.OperationMethod<
-  PatchOauthClientRequest,
-  PatchOauthClientResponse,
-  PatchOauthClientError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<PatchOauthClientRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<PatchOauthClientResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchOauthClient",
-}));
-
-export type PatchSsoError = CloudflareOpError;
-/** Update SSO connector state Updates the state or configuration of an SSO connector. */
-export const patchSso: API.OperationMethod<
-  PatchSsoRequest,
-  PatchSsoResponse,
-  PatchSsoError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<PatchSsoRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<PatchSsoResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSso",
-}));
-
-export type RotateSecretOauthClientError = CloudflareOpError;
+export type RotateOauthClientSecretError = CloudflareOpError;
 /** Rotate OAuth Client Secret Creates a second client secret so you can update your client configuration before deleting the old one. The `has_rotated_secret` field on the client will be set to `true`. */
-export const rotateSecretOauthClient: API.OperationMethod<
-  RotateSecretOauthClientRequest,
-  RotateSecretOauthClientResponse,
-  RotateSecretOauthClientError,
+export const rotateOauthClientSecret: API.OperationMethod<
+  RotateOauthClientSecretRequest,
+  RotateOauthClientSecretResponse,
+  RotateOauthClientSecretError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<RotateSecretOauthClientRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<RotateSecretOauthClientResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<RotateOauthClientSecretRequest>,
+  output: __S(265, __c33, 1) as any as S.Schema<RotateOauthClientSecretResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "RotateSecretOauthClient",
+  span: "RotateOauthClientSecret",
+}));
+
+export type UpdateOauthClientError = CloudflareOpError;
+/** Update OAuth Client Update an existing OAuth client. Only include fields you want to update. */
+export const updateOauthClient: API.OperationMethod<
+  UpdateOauthClientRequest,
+  UpdateOauthClientResponse,
+  UpdateOauthClientError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(272, __c34, 0) as any as S.Schema<UpdateOauthClientRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<UpdateOauthClientResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateOauthClient",
 }));
 
 export type UpdateResourceGroupError = ResourceGroupNotFound | CloudflareOpError;
@@ -1706,7 +1750,7 @@ export const updateResourceGroup: API.OperationMethod<
   UpdateResourceGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<UpdateResourceGroupRequest>,
+  input: __S(280, __c35, 0) as any as S.Schema<UpdateResourceGroupRequest>,
   output: __S(360, __c45, 0) as any as S.Schema<UpdateResourceGroupResponse>,
   errors: [ResourceGroupNotFound],
   serviceErrors: CloudflareServiceErrors,
@@ -1714,6 +1758,24 @@ export const updateResourceGroup: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateResourceGroup",
+}));
+
+export type UpdateSsoError = CloudflareOpError;
+/** Update SSO connector state Updates the state or configuration of an SSO connector. */
+export const updateSso: API.OperationMethod<
+  UpdateSsoRequest,
+  UpdateSsoResponse,
+  UpdateSsoError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c36, 0) as any as S.Schema<UpdateSsoRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<UpdateSsoResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSso",
 }));
 
 export type UpdateUserGroupError = UserGroupNotFound | UserGroupNameInUse | CloudflareOpError;
@@ -1741,7 +1803,7 @@ export const updateUserGroupMember: API.PaginatedOperationMethod<
   UpdateUserGroupMemberResponse,
   UpdateUserGroupMemberError,
   CloudflareOpContext,
-  IamUserGroupMember
+  UserGroupMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(304, __c38, 0) as any as S.Schema<UpdateUserGroupMemberRequest>,
@@ -1781,7 +1843,7 @@ function __c1(j: number): any {
           code: S.optional(S.NullOr(S.String)),
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamSsoConnectorVerificationInfo" });
+      ).annotate({ identifier: "SsoConnectorVerificationInfo" });
   }
 }
 function __c2(j: number): any {
@@ -1809,7 +1871,7 @@ function __c3(j: number): any {
           permissionGroups: __S(33, __c4, 1).pipe(T.Body("permission_groups")),
           resourceGroups: __S(33, __c4, 1).pipe(T.Body("resource_groups")),
         }),
-      ).annotate({ identifier: "IamUserGroupPolicyWriteBody" });
+      ).annotate({ identifier: "UserGroupPolicyWriteBody" });
     case 1:
       return S.Array(__S(24, __c3, 0));
     case 2:
@@ -1833,7 +1895,7 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String,
         }),
-      ).annotate({ identifier: "IamPermissionGroupIdsItem" });
+      ).annotate({ identifier: "PermissionGroupIdsItem" });
     case 1:
       return S.Array(__S(32, __c4, 0));
   }
@@ -1852,7 +1914,7 @@ function __c5(j: number): any {
           scopes: S.optional(S.NullOr(S.String)),
           visibility: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroupMeta" });
+      ).annotate({ identifier: "PermissionGroupMeta" });
   }
 }
 function __c6(j: number): any {
@@ -1864,7 +1926,7 @@ function __c6(j: number): any {
           meta: S.optional(S.NullOr(__S(40, __c5, 0))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamPermissionGroup" });
+      ).annotate({ identifier: "PermissionGroup" });
     case 1:
       return S.Array(__S(48, __c6, 0));
   }
@@ -1879,7 +1941,7 @@ function __c7(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           scope: __S(354, __c44, 2),
         }),
-      ).annotate({ identifier: "IamResourceGroup" });
+      ).annotate({ identifier: "ResourceGroup" });
     case 1:
       return S.Array(__S(56, __c7, 0));
   }
@@ -1896,7 +1958,7 @@ function __c8(j: number): any {
           ),
           resourceGroups: S.optional(S.NullOr(__S(57, __c7, 1)).pipe(T.Body("resource_groups"))),
         }),
-      ).annotate({ identifier: "CreateUserGroupResponsePoliciesItem" });
+      ).annotate({ identifier: "CreateUserGroupResponsePolicy" });
     case 1:
       return S.Array(__S(64, __c8, 0));
   }
@@ -1944,7 +2006,7 @@ function __c11(j: number): any {
           id: S.String,
           status: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamUserGroupMember" });
+      ).annotate({ identifier: "UserGroupMember" });
     case 1:
       return S.Array(__S(88, __c11, 0));
     case 2:
@@ -1991,6 +2053,25 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          oauthClientId: S.String.pipe(T.Label("oauth_client_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/oauth_clients/{oauth_client_id}/rotate_secret",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteOauthClientRotatedSecretRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           resourceGroupId: S.String.pipe(T.Label("resource_group_id")),
         })
           .pipe(
@@ -2002,25 +2083,6 @@ function __c14(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteResourceGroupRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          oauthClientId: S.String.pipe(T.Label("oauth_client_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/oauth_clients/{oauth_client_id}/rotate_secret",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteRotatedSecretOauthClientRequest" });
   }
 }
 function __c16(j: number): any {
@@ -2310,7 +2372,7 @@ function __c26(j: number): any {
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
           visibility: S.String,
         }),
-      ).annotate({ identifier: "IamOauthClient" });
+      ).annotate({ identifier: "OauthClient" });
     case 2:
       return S.Array(__S(209, __c26, 1));
     case 3:
@@ -2338,7 +2400,7 @@ function __c27(j: number): any {
           name: S.String,
           scopes: S.optional(S.NullOr(__S(328, __c41, 0))),
         }),
-      ).annotate({ identifier: "IamOauthScope" });
+      ).annotate({ identifier: "OauthScope" });
     case 2:
       return S.Array(__S(217, __c27, 1));
     case 3:
@@ -2412,7 +2474,7 @@ function __c30(j: number): any {
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/sso_connectors", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSsosRequest" });
+      ).annotate({ identifier: "ListSsoRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2424,7 +2486,7 @@ function __c30(j: number): any {
           useFedrampLanguage: S.optional(S.NullOr(S.Boolean).pipe(T.Body("use_fedramp_language"))),
           verification: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
-      ).annotate({ identifier: "IamSsoConnector" });
+      ).annotate({ identifier: "SsoConnector" });
     case 2:
       return S.Array(__S(241, __c30, 1));
     case 3:
@@ -2433,7 +2495,7 @@ function __c30(j: number): any {
           result: __S(242, __c30, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSsosResponse" });
+      ).annotate({ identifier: "ListSsoResponse" });
   }
 }
 function __c31(j: number): any {
@@ -2484,7 +2546,7 @@ function __c32(j: number): any {
           name: S.String,
           policies: S.optional(S.NullOr(__S(65, __c8, 1))),
         }),
-      ).annotate({ identifier: "IamUserGroup" });
+      ).annotate({ identifier: "UserGroup" });
     case 2:
       return S.Array(__S(257, __c32, 1));
     case 3:
@@ -2497,6 +2559,33 @@ function __c32(j: number): any {
   }
 }
 function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          oauthClientId: S.String.pipe(T.Label("oauth_client_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/oauth_clients/{oauth_client_id}/rotate_secret",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RotateOauthClientSecretRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          clientSecret: S.optional(
+            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RotateOauthClientSecretResponse" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2528,58 +2617,10 @@ function __c33(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchOauthClientRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          ssoConnectorId: S.String.pipe(T.Label("sso_connector_id")),
-          enabled: S.optional(S.Boolean),
-          useFedrampLanguage: S.optional(S.Boolean.pipe(T.Body("use_fedramp_language"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/sso_connectors/{sso_connector_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSsoRequest" });
+      ).annotate({ identifier: "UpdateOauthClientRequest" });
   }
 }
 function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          oauthClientId: S.String.pipe(T.Label("oauth_client_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/oauth_clients/{oauth_client_id}/rotate_secret",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RotateSecretOauthClientRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          clientSecret: S.optional(
-            S.NullOr(S.String).pipe(T.Body("client_secret"), T.SensitiveValue({})),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "RotateSecretOauthClientResponse" });
-  }
-}
-function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2600,6 +2641,27 @@ function __c36(j: number): any {
       ).annotate({ identifier: "UpdateResourceGroupRequest" });
   }
 }
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ssoConnectorId: S.String.pipe(T.Label("sso_connector_id")),
+          enabled: S.optional(S.Boolean),
+          useFedrampLanguage: S.optional(S.Boolean.pipe(T.Body("use_fedramp_language"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/sso_connectors/{sso_connector_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSsoRequest" });
+  }
+}
 function __c37(j: number): any {
   switch (j) {
     case 0:
@@ -2610,7 +2672,7 @@ function __c37(j: number): any {
           permissionGroups: __S(33, __c4, 1).pipe(T.Body("permission_groups")),
           resourceGroups: __S(33, __c4, 1).pipe(T.Body("resource_groups")),
         }),
-      ).annotate({ identifier: "UpdateUserGroupRequestPoliciesItem" });
+      ).annotate({ identifier: "UpdateUserGroupRequestPolicy" });
     case 1:
       return S.Array(__S(296, __c37, 0));
     case 2:
@@ -2668,13 +2730,13 @@ function __c39(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BeginVerificationSsoRequest" });
+      ).annotate({ identifier: "BeginSsoVerificationRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           pointer: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamMessagesItemSource" });
+      ).annotate({ identifier: "IamMessageSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2683,7 +2745,7 @@ function __c39(j: number): any {
           message: S.String,
           source: S.optional(S.NullOr(__S(313, __c39, 1))),
         }),
-      ).annotate({ identifier: "IamMessagesItem" });
+      ).annotate({ identifier: "IamMessage" });
     case 3:
       return S.Array(__S(314, __c39, 2));
     case 4:
@@ -2693,7 +2755,7 @@ function __c39(j: number): any {
           messages: __S(315, __c39, 3),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BeginVerificationSsoResponse" });
+      ).annotate({ identifier: "BeginSsoVerificationResponse" });
   }
 }
 function __c40(j: number): any {
@@ -2775,7 +2837,7 @@ function __c42(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           text: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "IamOauthClientUriVerification" });
+      ).annotate({ identifier: "OauthClientUriVerification" });
   }
 }
 function __c43(j: number): any {
@@ -2805,7 +2867,7 @@ function __c44(j: number): any {
         S.Struct({
           key: S.String,
         }),
-      ).annotate({ identifier: "IamCreateResourceGroupScopeScopeObject" });
+      ).annotate({ identifier: "CreateResourceGroupScopeObject" });
     case 1:
       return S.Array(__S(352, __c44, 0));
     case 2:
@@ -2814,7 +2876,7 @@ function __c44(j: number): any {
           key: S.String,
           objects: __S(353, __c44, 1),
         }),
-      ).annotate({ identifier: "IamCreateScope" });
+      ).annotate({ identifier: "CreateScope" });
     case 3:
       return S.suspend(() =>
         S.Struct({

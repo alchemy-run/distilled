@@ -2,16 +2,6 @@
   "description": "Align alerting#PoliciesList with distilled cloudflare/alerting listPolicies",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#ListPolicies/input/target",
-      "value": "com.cloudflare.alerting#ListPoliciesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#ListPolicies/output/target",
-      "value": "com.cloudflare.alerting#ListPoliciesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#ListPolicies/traits/smithy.api#paginated",
       "value": {

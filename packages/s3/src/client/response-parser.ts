@@ -36,7 +36,7 @@ import {
 import { getIdentifier, getPropertySignatures, isBooleanAST, isNumberAST } from "../util/ast.ts";
 import { decodeFailure, decodeOrThrow, errorBody, holdsSensitive } from "../util/codec.ts";
 import type { Operation } from "./operation.ts";
-import { loadHandler, readResponse, Unreadable, type Protocol } from "./protocol.ts";
+import { ErrorDocument, loadHandler, readResponse, Unreadable, type Protocol } from "./protocol.ts";
 import type { Response } from "./response.ts";
 
 export interface ResponseParserOptions {
@@ -251,15 +251,22 @@ export const makeResponseParser = <A>(
   };
 
   // Return a function that parses responses
-  return Effect.fnUntraced(function* (response: Response) {
+  return Effect.fnUntraced(function* (received: Response) {
     const protocol = yield* handler;
+    let response = received;
     // Success path
-    if (response.status >= 200 && response.status < 300) {
-      const deserialized = (yield* readResponse(protocol, response)) as
-        | Record<string, unknown>
-        | Unreadable
-        | undefined;
-
+    const deserialized =
+      response.status >= 200 && response.status < 300
+        ? ((yield* readResponse(protocol, response)) as
+            | Record<string, unknown>
+            | Unreadable
+            | ErrorDocument
+            | undefined)
+        : undefined;
+    if (deserialized instanceof ErrorDocument) {
+      // A 2xx error body fails like the error response it is.
+      response = { ...response, body: deserialized.body };
+    } else if (response.status >= 200 && response.status < 300) {
       // Skip validation if requested - return raw deserialized response
       if (skipValidation) {
         return (deserialized instanceof Unreadable ? deserialized.asRead : deserialized) as A;

@@ -40,25 +40,29 @@ export type UserSettingsTransactionIsolation =
   | "TRANSACTION_ISOLATION_READ_UNCOMMITTED"
   | "TRANSACTION_ISOLATION_READ_COMMITTED"
   | "TRANSACTION_ISOLATION_REPEATABLE_READ"
-  | "TRANSACTION_ISOLATION_SERIALIZABLE";
+  | "TRANSACTION_ISOLATION_SERIALIZABLE"
+  | (string & {});
 export type UserSettingsSynchronousCommit =
   | "SYNCHRONOUS_COMMIT_UNSPECIFIED"
   | "SYNCHRONOUS_COMMIT_ON"
   | "SYNCHRONOUS_COMMIT_OFF"
   | "SYNCHRONOUS_COMMIT_LOCAL"
   | "SYNCHRONOUS_COMMIT_REMOTE_WRITE"
-  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY";
+  | "SYNCHRONOUS_COMMIT_REMOTE_APPLY"
+  | (string & {});
 export type UserSettingsLogStatement =
   | "LOG_STATEMENT_UNSPECIFIED"
   | "LOG_STATEMENT_NONE"
   | "LOG_STATEMENT_DDL"
   | "LOG_STATEMENT_MOD"
-  | "LOG_STATEMENT_ALL";
+  | "LOG_STATEMENT_ALL"
+  | (string & {});
 export type UserSettingsPoolingMode =
   | "POOLING_MODE_UNSPECIFIED"
   | "SESSION"
   | "TRANSACTION"
-  | "STATEMENT";
+  | "STATEMENT"
+  | (string & {});
 export type PGAuditSettingsPGAuditSettingsLog =
   | "PG_AUDIT_SETTINGS_LOG_UNSPECIFIED"
   | "PG_AUDIT_SETTINGS_LOG_READ"
@@ -67,10 +71,9 @@ export type PGAuditSettingsPGAuditSettingsLog =
   | "PG_AUDIT_SETTINGS_LOG_ROLE"
   | "PG_AUDIT_SETTINGS_LOG_DDL"
   | "PG_AUDIT_SETTINGS_LOG_MISC"
-  | "PG_AUDIT_SETTINGS_LOG_MISC_SET";
-export type PGAuditSettingsPGAuditSettingsLogList = Array<
-  PGAuditSettingsPGAuditSettingsLog | (string & {})
->;
+  | "PG_AUDIT_SETTINGS_LOG_MISC_SET"
+  | (string & {});
+export type PGAuditSettingsPGAuditSettingsLogList = Array<PGAuditSettingsPGAuditSettingsLog>;
 export interface PGAuditSettings {
   /** Defines which user queries will be written to the audit log. Corresponds to the [Pg audit log](https://yandex.cloud/en/docs/managed-postgresql/concepts/settings-list#setting-pg-audit-log) user setting. The possible values are the following: * PG_AUDIT_SETTINGS_LOG_READ: `SELECT` and `COPY` queries are logged if the data source is a relation or query. * PG_AUDIT_SETTINGS_LOG_WRITE: `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, and `COPY` queries are logged if the data target is a relation. * PG_AUDIT_SETTINGS_LOG_FUNCTION: Function invocations and `DO` sections are logged. * PG_AUDIT_SETTINGS_LOG_ROLE: Statements related to role and privilege management, such as `GRANT`, `REVOKE`, or `CREATE/ALTER/DROP ROLE`, are logged. * PG_AUDIT_SETTINGS_LOG_DDL: Any `DDL` statements that do not belong to the `ROLE` class are logged. * PG_AUDIT_SETTINGS_LOG_MISC: Miscellaneous commands, such as `DISCARD`, `FETCH`, `CHECKPOINT`, `VACUUM`, and `SET`, are logged. * PG_AUDIT_SETTINGS_LOG_MISC_SET: Miscellaneous `SET` commands, e.g., `SET ROLE`, are logged. The default value is PG_AUDIT_SETTINGS_LOG_UNSPECIFIED. In this case, the parameter is not configured. */
   log?: PGAuditSettingsPGAuditSettingsLogList | undefined;
@@ -78,19 +81,19 @@ export interface PGAuditSettings {
 /** PostgreSQL and connection pooler user settings. */
 export interface UserSettings {
   /** SQL sets an isolation level for each transaction. This setting defines the default isolation level to be set for all new SQL transactions. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/transaction-iso.html). */
-  defaultTransactionIsolation?: UserSettingsTransactionIsolation | (string & {}) | undefined;
+  defaultTransactionIsolation?: UserSettingsTransactionIsolation | undefined;
   /** The maximum time (in milliseconds) for any statement to wait for acquiring a lock on an table, index, row or other database object. If the wait time is longer than the specified amount, then this statement is aborted. Default value: `0` (no control is enforced, a statement waiting time is unlimited). */
   lockTimeout?: string | undefined;
   /** This setting controls logging of the duration of statements. The duration of each completed statement will be logged if the statement ran for at least the specified amount of time (in milliseconds). E.g., if this setting's value is set to `500`, a statement that took 300 milliseconds to complete will not be logged; on the other hand, the one that took 2000 milliseconds to complete, will be logged. Value of `0` forces PostgreSQL to log the duration of all statements. Value of `-1` (default) disables logging of the duration of statements. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-logging.html). */
   logMinDurationStatement?: string | undefined;
   /** This setting defines whether DBMS will commit transaction in a synchronous way. When synchronization is enabled, cluster waits for the synchronous operations to be completed prior to reporting `success` to the client. These operations guarantee different levels of the data safety and visibility in the cluster. For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT). */
-  synchronousCommit?: UserSettingsSynchronousCommit | (string & {}) | undefined;
+  synchronousCommit?: UserSettingsSynchronousCommit | undefined;
   /** The maximum storage space size (in kilobytes) that a single process can use to create temporary files. If a transaction exceeds this limit during execution, it will be aborted. A huge query may not fit into a server's RAM, therefore PostgreSQL will use some storage to store and execute such a query. Too big queries can make excessive use of the storage system, effectively making other quieries to run slow. This setting prevents execution of a big queries that can influence other queries by limiting size of temporary files. */
   tempFileLimit?: string | undefined;
   /** This setting specifies which SQL statements should be logged (on the user level). For more information, see the [PostgreSQL documentation](https://www.postgresql.org/docs/current/runtime-config-logging.html). */
-  logStatement?: UserSettingsLogStatement | (string & {}) | undefined;
+  logStatement?: UserSettingsLogStatement | undefined;
   /** Mode that the connection pooler is working in with specified user. For more information, see the [Odyssey documentation](https://github.com/yandex/odyssey/blob/master/documentation/configuration.md#pool-string). */
-  poolMode?: UserSettingsPoolingMode | (string & {}) | undefined;
+  poolMode?: UserSettingsPoolingMode | undefined;
   /** User can use [prepared statements](https://www.postgresql.org/docs/current/sql-prepare.html) with transaction pooling. This requires `pool_mode` to be set to TRANSACTION. [Odyssey documentation](https://pg-odyssey.tech/configuration/rules.html#pool_reserve_prepared_statement). */
   preparedStatementsPooling?: boolean | undefined;
   /** The connection pooler setting. It determines the maximum allowed replication lag (in seconds). Pooler will reject connections to the replica with a lag above this threshold. It can be useful to prevent application from reading stale data. Default value: 0 Value of `0` disables this mechanism */
@@ -110,8 +113,13 @@ export type StringList = Array<string>;
 export type UserPasswordEncryption =
   | "USER_PASSWORD_ENCRYPTION_UNSPECIFIED"
   | "USER_PASSWORD_ENCRYPTION_MD5"
-  | "USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256";
-export type AuthMethod = "AUTH_METHOD_UNSPECIFIED" | "AUTH_METHOD_PASSWORD" | "AUTH_METHOD_IAM";
+  | "USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256"
+  | (string & {});
+export type AuthMethod =
+  | "AUTH_METHOD_UNSPECIFIED"
+  | "AUTH_METHOD_PASSWORD"
+  | "AUTH_METHOD_IAM"
+  | (string & {});
 /** A message representing Connection Manager integration details and settings for a user in a cluster. */
 export interface UserConnectionManager {
   /** ID of the Connection Manager connection corresponding to the user. Ignored if specified in update requests. */
@@ -125,7 +133,7 @@ export interface UserSpec {
   /** Name of the PostgreSQL user. */
   name?: string | undefined;
   /** Password of the PostgreSQL user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user to access specific databases. */
   permissions?: PermissionList | undefined;
   /** Maximum number of database connections that should be available to the user. When used in session pooling, this setting limits the number of connections to every single host in PostgreSQL cluster. In this case, the setting's value must be greater than the total number of connections that backend services can open to access the PostgreSQL cluster. The setting's value should not exceed the value of the [Cluster.config.postgresql_config_12.effective_config.max_connections] setting. When used in transaction pooling, this setting limits the number of user's active transactions; therefore, in this mode user can open thousands of connections, but only `N` concurrent connections will be opened, where `N` is the value of the setting. Minimum value: `10` (default: `50`), when used in session pooling. */
@@ -139,11 +147,11 @@ export interface UserSpec {
   /** Deletion Protection inhibits deletion of the user Default value: `unspecified` (inherits cluster's deletion_protection) */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption?: string | Redacted.Redacted<string> | undefined;
+  userPasswordEncryption?: Redacted.Redacted<UserPasswordEncryption> | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Auth method for user */
-  authMethod?: AuthMethod | (string & {}) | undefined;
+  authMethod?: AuthMethod | undefined;
   /** Connection Manager Connection and settings associated with user */
   userConnectionManager?: UserConnectionManager | undefined;
 }
@@ -237,7 +245,7 @@ export interface GetUserResponse {
   /** Determines whether the user deletion protection is enabled. The default value is `unspecified`. In this case, the user configuration inherits the cluster's deletion protection settings. */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption: string | Redacted.Redacted<string>;
+  userPasswordEncryption: Redacted.Redacted<UserPasswordEncryption>;
   /** Connection Manager Connection and settings associated with user. Read only field. */
   connectionManager?: ConnectionManager | undefined;
   /** Connection Manager Connection and settings associated with user */
@@ -300,7 +308,7 @@ export interface User {
   /** Determines whether the user deletion protection is enabled. The default value is `unspecified`. In this case, the user configuration inherits the cluster's deletion protection settings. */
   deletionProtection?: boolean | undefined;
   /** Password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` password_encryption `` setting for cluster. */
-  userPasswordEncryption: string | Redacted.Redacted<string>;
+  userPasswordEncryption: Redacted.Redacted<UserPasswordEncryption>;
   /** Connection Manager Connection and settings associated with user. Read only field. */
   connectionManager?: ConnectionManager | undefined;
   /** Connection Manager Connection and settings associated with user */
@@ -351,7 +359,7 @@ export interface UpdateUserRequest {
   /** Field mask that specifies which fields of the PostgreSQL User resource should be updated. */
   updateMask?: string | undefined;
   /** New password for the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user to access specific databases. */
   permissions?: PermissionList | undefined;
   /** Maximum number of database connections available to the user. When used in session pooling, this setting limits the number of connections to every single host in PostgreSQL cluster. In this case, the setting's value must be greater than the total number of connections that backend services can open to access the PostgreSQL cluster. The setting's value should not exceed the value of the [Cluster.config.postgresql_config.max_connections] setting. When used in transaction pooling, this setting limits the number of user's active transactions; therefore, in this mode user can open thousands of connections, but only `N` concurrent connections will be opened, where `N` is the value of the setting. Minimum value: `10` (default: `50`), when used in session pooling. */
@@ -365,11 +373,11 @@ export interface UpdateUserRequest {
   /** Deletion Protection inhibits deletion of the user Default value: `unspecified` (inherits cluster's deletion_protection) */
   deletionProtection?: boolean | undefined;
   /** New password-based authentication method for user. Possible values are `` USER_PASSWORD_ENCRYPTION_MD5 `` or `` USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. */
-  userPasswordEncryption?: string | Redacted.Redacted<string> | undefined;
+  userPasswordEncryption?: Redacted.Redacted<UserPasswordEncryption> | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** User Auth method */
-  authMethod?: AuthMethod | (string & {}) | undefined;
+  authMethod?: AuthMethod | undefined;
 }
 export interface UpdateUserResponse {
   /** ID of the operation. */
@@ -570,20 +578,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -596,7 +604,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          databaseName: S.optional(S.String),
+          databaseName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Permission" });
   }
@@ -606,9 +614,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.optional(S.String),
-          connectionFolderId: S.optional(S.String),
-          secretFolderId: S.optional(S.String),
+          connectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          connectionFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UserConnectionManager" });
   }
@@ -622,19 +630,25 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          log: S.optional(__S(33, __c4, 1)),
+          log: S.optional(__S(33, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PGAuditSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          defaultTransactionIsolation: S.optional(S.String),
+          defaultTransactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           lockTimeout: S.optional(S.String),
           logMinDurationStatement: S.optional(S.String),
-          synchronousCommit: S.optional(S.String),
+          synchronousCommit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SYNCHRONOUS_COMMIT_UNSPECIFIED"),
+          ),
           tempFileLimit: S.optional(S.String),
-          logStatement: S.optional(S.String),
-          poolMode: S.optional(S.String),
+          logStatement: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_STATEMENT_UNSPECIFIED"),
+          ),
+          poolMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("POOLING_MODE_UNSPECIFIED")),
           preparedStatementsPooling: S.optional(S.Boolean),
           catchupTimeout: S.optional(S.String),
           walSenderTimeout: S.optional(S.String),
@@ -689,24 +703,26 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.String,
+          connectionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ConnectionManager" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          permissions: __S(32, __c4, 0),
-          connLimit: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          permissions: __S(32, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          connLimit: S.String.pipe(S.withDecodingDefaultKey("0")),
           settings: S.optional(__S(35, __c4, 3)),
           login: S.optional(S.Boolean),
-          grants: __S(36, __c4, 4),
+          grants: __S(36, __c4, 4).pipe(S.withDecodingDefaultKey([])),
           deletionProtection: S.optional(S.Boolean),
-          userPasswordEncryption: S.String.pipe(T.SensitiveValue({})),
+          userPasswordEncryption: S.String.pipe(T.SensitiveValue({})).pipe(
+            S.withDecodingDefaultKey("USER_PASSWORD_ENCRYPTION_UNSPECIFIED"),
+          ),
           connectionManager: S.optional(__S(56, __c7, 0)),
           userConnectionManager: S.optional(__S(24, __c3, 0)),
-          authMethod: S.String,
+          authMethod: S.String.pipe(S.withDecodingDefaultKey("AUTH_METHOD_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }
@@ -752,8 +768,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(73, __c9, 1),
-          nextPageToken: S.String,
+          users: __S(73, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }

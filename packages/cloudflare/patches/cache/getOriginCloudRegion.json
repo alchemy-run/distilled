@@ -2,16 +2,6 @@
   "description": "Align cache#OriginCloudRegionsGet with distilled cloudflare/cache getOriginCloudRegion",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cache#GetOriginCloudRegion/input/target",
-      "value": "com.cloudflare.cache#GetOriginCloudRegionRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.cache#GetOriginCloudRegion/output/target",
-      "value": "com.cloudflare.cache#GetOriginCloudRegionResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.cache#GetOriginCloudRegion/errors",
       "value": [

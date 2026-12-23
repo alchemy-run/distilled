@@ -110,41 +110,58 @@ export type Web3Target = "ethereum" | "ipfs" | "ipfs_universal_path";
 export interface CreateHostnameRequest {
   /** Specify the identifier of the hostname. */
   zoneId: string;
+  /** Specify an optional description of the hostname. */
   description?: string | undefined;
+  /** Specify the DNSLink value used if the target is ipfs. */
   dnslink?: string | undefined;
+  /** Specify the hostname that points to the target gateway via CNAME. */
   name: string;
+  /** Specify the target gateway of the hostname. */
   target: Web3Target | (string & {});
 }
 /** Specifies the status of the hostname's activation. */
 export type Web3Status = "active" | "pending" | "deleting" | "error";
 export interface CreateHostnameResponse {
   createdOn?: string | null | undefined;
+  /** Specify an optional description of the hostname. */
   description?: string | null | undefined;
+  /** Specify the DNSLink value used if the target is ipfs. */
   dnslink?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** Specify the hostname that points to the target gateway via CNAME. */
   name?: string | null | undefined;
+  /** Specifies the status of the hostname's activation. */
   status?: Web3Status | null | undefined;
+  /** Specify the target gateway of the hostname. */
   target?: Web3Target | null | undefined;
 }
 /** Specify the type of content list entry to block. */
-export type Web3ContentListEntryType = "cid" | "content_path";
+export type ContentListEntryType = "cid" | "content_path";
 export interface CreateHostnameIpfsUniversalPathContentListEntryRequest {
   /** Specify the identifier of the hostname. */
   zoneId: string;
   /** Specify the identifier of the hostname. */
   identifier: string;
+  /** Specify the CID or content path of content to block. */
   content: string;
+  /** Specify an optional description of the content list entry. */
   description?: string | undefined;
-  type: Web3ContentListEntryType | (string & {});
+  /** Specify the type of content list entry to block. */
+  type: ContentListEntryType | (string & {});
 }
 export interface CreateHostnameIpfsUniversalPathContentListEntryResponse {
+  /** Specify the CID or content path of content to block. */
   content?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Specify an optional description of the content list entry. */
   description?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
-  type?: Web3ContentListEntryType | null | undefined;
+  /** Specify the type of content list entry to block. */
+  type?: ContentListEntryType | null | undefined;
 }
 export interface DeleteHostnameRequest {
   /** Specify the identifier of the hostname. */
@@ -153,6 +170,7 @@ export interface DeleteHostnameRequest {
   identifier: string;
 }
 export interface DeleteHostnameResponse {
+  /** Specify the identifier of the hostname. */
   id: string;
 }
 export interface DeleteHostnameIpfsUniversalPathContentListEntryRequest {
@@ -164,7 +182,34 @@ export interface DeleteHostnameIpfsUniversalPathContentListEntryRequest {
   contentListEntryIdentifier: string;
 }
 export interface DeleteHostnameIpfsUniversalPathContentListEntryResponse {
+  /** Specify the identifier of the hostname. */
   id: string;
+}
+export interface EditHostnameRequest {
+  /** Specify the identifier of the hostname. */
+  zoneId: string;
+  /** Specify the identifier of the hostname. */
+  identifier: string;
+  /** Specify an optional description of the hostname. */
+  description?: string | undefined;
+  /** Specify the DNSLink value used if the target is ipfs. */
+  dnslink?: string | undefined;
+}
+export interface EditHostnameResponse {
+  createdOn?: string | null | undefined;
+  /** Specify an optional description of the hostname. */
+  description?: string | null | undefined;
+  /** Specify the DNSLink value used if the target is ipfs. */
+  dnslink?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** Specify the hostname that points to the target gateway via CNAME. */
+  name?: string | null | undefined;
+  /** Specifies the status of the hostname's activation. */
+  status?: Web3Status | null | undefined;
+  /** Specify the target gateway of the hostname. */
+  target?: Web3Target | null | undefined;
 }
 export interface GetHostnameRequest {
   /** Specify the identifier of the hostname. */
@@ -174,12 +219,18 @@ export interface GetHostnameRequest {
 }
 export interface GetHostnameResponse {
   createdOn?: string | null | undefined;
+  /** Specify an optional description of the hostname. */
   description?: string | null | undefined;
+  /** Specify the DNSLink value used if the target is ipfs. */
   dnslink?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** Specify the hostname that points to the target gateway via CNAME. */
   name?: string | null | undefined;
+  /** Specifies the status of the hostname's activation. */
   status?: Web3Status | null | undefined;
+  /** Specify the target gateway of the hostname. */
   target?: Web3Target | null | undefined;
 }
 export interface GetHostnameIpfsUniversalPathContentListRequest {
@@ -189,9 +240,10 @@ export interface GetHostnameIpfsUniversalPathContentListRequest {
   identifier: string;
 }
 /** Behavior of the content list. */
-export type Web3ContentListAction = "block";
+export type ContentListAction = "block";
 export interface GetHostnameIpfsUniversalPathContentListResponse {
-  action?: Web3ContentListAction | null | undefined;
+  /** Behavior of the content list. */
+  action?: ContentListAction | null | undefined;
 }
 export interface GetHostnameIpfsUniversalPathContentListEntryRequest {
   /** Specify the identifier of the hostname. */
@@ -202,12 +254,16 @@ export interface GetHostnameIpfsUniversalPathContentListEntryRequest {
   contentListEntryIdentifier: string;
 }
 export interface GetHostnameIpfsUniversalPathContentListEntryResponse {
+  /** Specify the CID or content path of content to block. */
   content?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Specify an optional description of the content list entry. */
   description?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
-  type?: Web3ContentListEntryType | null | undefined;
+  /** Specify the type of content list entry to block. */
+  type?: ContentListEntryType | null | undefined;
 }
 export interface ListHostnameIpfsUniversalPathContentListEntriesRequest {
   /** Specify the identifier of the hostname. */
@@ -216,75 +272,74 @@ export interface ListHostnameIpfsUniversalPathContentListEntriesRequest {
   identifier: string;
 }
 /** Specify a content list entry to block. */
-export interface Web3ContentListEntry {
+export interface ContentListEntry {
+  /** Specify the CID or content path of content to block. */
   content?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Specify an optional description of the content list entry. */
   description?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
-  type?: Web3ContentListEntryType | null | undefined;
+  /** Specify the type of content list entry to block. */
+  type?: ContentListEntryType | null | undefined;
 }
 /** Provides content list entries. */
-export type Web3ContentListEntries = Array<Web3ContentListEntry>;
+export type ContentListEntries = Array<ContentListEntry>;
 export interface ListHostnameIpfsUniversalPathContentListEntriesResponse {
-  entries?: Web3ContentListEntries | null | undefined;
+  /** Provides content list entries. */
+  entries?: ContentListEntries | null | undefined;
 }
 export interface ListHostnamesRequest {
   /** Specify the identifier of the hostname. */
   zoneId: string;
 }
-export interface Web3Web3Hostname {
+export interface Web3Hostname {
   createdOn?: string | null | undefined;
+  /** Specify an optional description of the hostname. */
   description?: string | null | undefined;
+  /** Specify the DNSLink value used if the target is ipfs. */
   dnslink?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** Specify the hostname that points to the target gateway via CNAME. */
   name?: string | null | undefined;
+  /** Specifies the status of the hostname's activation. */
   status?: Web3Status | null | undefined;
+  /** Specify the target gateway of the hostname. */
   target?: Web3Target | null | undefined;
 }
-export type ListHostnamesResponseBodyList = Array<Web3Web3Hostname>;
+export type ListHostnamesResponseResult = Array<Web3Hostname>;
 export interface ListHostnamesResponse {
-  result: ListHostnamesResponseBodyList;
+  result: ListHostnamesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface PatchHostnameRequest {
-  /** Specify the identifier of the hostname. */
-  zoneId: string;
-  /** Specify the identifier of the hostname. */
-  identifier: string;
-  description?: string | undefined;
-  dnslink?: string | undefined;
-}
-export interface PatchHostnameResponse {
-  createdOn?: string | null | undefined;
-  description?: string | null | undefined;
-  dnslink?: string | null | undefined;
-  id?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  status?: Web3Status | null | undefined;
-  target?: Web3Target | null | undefined;
-}
 /** Specify a content list entry to block. */
-export interface Web3ContentListEntryInput {
+export interface ContentListEntryInput {
+  /** Specify the CID or content path of content to block. */
   content?: string | undefined;
+  /** Specify an optional description of the content list entry. */
   description?: string | undefined;
-  type?: Web3ContentListEntryType | (string & {}) | undefined;
+  /** Specify the type of content list entry to block. */
+  type?: ContentListEntryType | (string & {}) | undefined;
 }
 /** Provides content list entries. */
-export type Web3ContentListEntriesInput = Array<Web3ContentListEntryInput>;
-export interface PutHostnameIpfsUniversalPathContentListRequest {
+export type ContentListEntriesInput = Array<ContentListEntryInput>;
+export interface UpdateHostnameIpfsUniversalPathContentListRequest {
   /** Specify the identifier of the hostname. */
   zoneId: string;
   /** Specify the identifier of the hostname. */
   identifier: string;
-  action: Web3ContentListAction | (string & {});
-  entries: Web3ContentListEntriesInput;
+  /** Behavior of the content list. */
+  action: ContentListAction | (string & {});
+  /** Provides content list entries. */
+  entries: ContentListEntriesInput;
 }
-export interface PutHostnameIpfsUniversalPathContentListResponse {
-  action?: Web3ContentListAction | null | undefined;
+export interface UpdateHostnameIpfsUniversalPathContentListResponse {
+  /** Behavior of the content list. */
+  action?: ContentListAction | null | undefined;
 }
 export interface UpdateHostnameIpfsUniversalPathContentListEntryRequest {
   /** Specify the identifier of the hostname. */
@@ -293,17 +348,24 @@ export interface UpdateHostnameIpfsUniversalPathContentListEntryRequest {
   identifier: string;
   /** Specify the identifier of the hostname. */
   contentListEntryIdentifier: string;
+  /** Specify the CID or content path of content to block. */
   content: string;
+  /** Specify an optional description of the content list entry. */
   description?: string | undefined;
-  type: Web3ContentListEntryType | (string & {});
+  /** Specify the type of content list entry to block. */
+  type: ContentListEntryType | (string & {});
 }
 export interface UpdateHostnameIpfsUniversalPathContentListEntryResponse {
+  /** Specify the CID or content path of content to block. */
   content?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Specify an optional description of the content list entry. */
   description?: string | null | undefined;
+  /** Specify the identifier of the hostname. */
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
-  type?: Web3ContentListEntryType | null | undefined;
+  /** Specify the type of content list entry to block. */
+  type?: ContentListEntryType | null | undefined;
 }
 export type CreateHostnameError = Web3HostnameNotEntitled | Forbidden | CloudflareOpError;
 /** Create Web3 Hostname Creates a new Web3 hostname for serving decentralized web content. */
@@ -313,8 +375,8 @@ export const createHostname: API.OperationMethod<
   CreateHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateHostnameRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CreateHostnameResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<CreateHostnameRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<CreateHostnameResponse>,
   errors: [Web3HostnameNotEntitled, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -332,13 +394,13 @@ export const createHostnameIpfsUniversalPathContentListEntry: API.OperationMetho
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    32,
-    __c8,
+    36,
+    __c9,
     0,
   ) as any as S.Schema<CreateHostnameIpfsUniversalPathContentListEntryRequest>,
   output: __S(
-    36,
-    __c9,
+    40,
+    __c10,
     0,
   ) as any as S.Schema<CreateHostnameIpfsUniversalPathContentListEntryResponse>,
   errors: [],
@@ -357,8 +419,8 @@ export const deleteHostname: API.OperationMethod<
   DeleteHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<DeleteHostnameRequest>,
-  output: __S(44, __c11, 0) as any as S.Schema<DeleteHostnameResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<DeleteHostnameRequest>,
+  output: __S(48, __c12, 0) as any as S.Schema<DeleteHostnameResponse>,
   errors: [Web3HostnameNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -376,13 +438,13 @@ export const deleteHostnameIpfsUniversalPathContentListEntry: API.OperationMetho
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    48,
-    __c12,
+    52,
+    __c13,
     0,
   ) as any as S.Schema<DeleteHostnameIpfsUniversalPathContentListEntryRequest>,
   output: __S(
-    44,
-    __c11,
+    48,
+    __c12,
     0,
   ) as any as S.Schema<DeleteHostnameIpfsUniversalPathContentListEntryResponse>,
   errors: [],
@@ -393,6 +455,24 @@ export const deleteHostnameIpfsUniversalPathContentListEntry: API.OperationMetho
   span: "DeleteHostnameIpfsUniversalPathContentListEntry",
 }));
 
+export type EditHostnameError = Web3HostnameNotFound | Forbidden | CloudflareOpError;
+/** Edit Web3 Hostname Updates a Web3 hostname configuration. */
+export const editHostname: API.OperationMethod<
+  EditHostnameRequest,
+  EditHostnameResponse,
+  EditHostnameError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c14, 0) as any as S.Schema<EditHostnameRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<EditHostnameResponse>,
+  errors: [Web3HostnameNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditHostname",
+}));
+
 export type GetHostnameError = Web3HostnameNotFound | Forbidden | CloudflareOpError;
 /** Web3 Hostname Details Retrieves details for a specific Web3 hostname, including its target gateway and DNSLink settings. */
 export const getHostname: API.OperationMethod<
@@ -401,8 +481,8 @@ export const getHostname: API.OperationMethod<
   GetHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetHostnameRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetHostnameResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetHostnameRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetHostnameResponse>,
   errors: [Web3HostnameNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -423,8 +503,8 @@ export const getHostnameIpfsUniversalPathContentList: API.OperationMethod<
   GetHostnameIpfsUniversalPathContentListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<GetHostnameIpfsUniversalPathContentListRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<GetHostnameIpfsUniversalPathContentListResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetHostnameIpfsUniversalPathContentListRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<GetHostnameIpfsUniversalPathContentListResponse>,
   errors: [Web3HostnameNotFound, InvalidWeb3HostnameTarget, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -441,8 +521,12 @@ export const getHostnameIpfsUniversalPathContentListEntry: API.OperationMethod<
   GetHostnameIpfsUniversalPathContentListEntryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetHostnameIpfsUniversalPathContentListEntryRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetHostnameIpfsUniversalPathContentListEntryResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<GetHostnameIpfsUniversalPathContentListEntryRequest>,
+  output: __S(
+    40,
+    __c10,
+    0,
+  ) as any as S.Schema<GetHostnameIpfsUniversalPathContentListEntryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -463,10 +547,14 @@ export const listHostnameIpfsUniversalPathContentListEntries: API.OperationMetho
   ListHostnameIpfsUniversalPathContentListEntriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<ListHostnameIpfsUniversalPathContentListEntriesRequest>,
+  input: __S(
+    12,
+    __c3,
+    0,
+  ) as any as S.Schema<ListHostnameIpfsUniversalPathContentListEntriesRequest>,
   output: __S(
-    7,
-    __c1,
+    15,
+    __c3,
     3,
   ) as any as S.Schema<ListHostnameIpfsUniversalPathContentListEntriesResponse>,
   errors: [Web3HostnameNotFound, InvalidWeb3HostnameTarget, Forbidden],
@@ -484,11 +572,11 @@ export const listHostnames: API.PaginatedOperationMethod<
   ListHostnamesResponse,
   ListHostnamesError,
   CloudflareOpContext,
-  Web3Web3Hostname
+  Web3Hostname
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c2, 0) as any as S.Schema<ListHostnamesRequest>,
-    output: __S(11, __c2, 3) as any as S.Schema<ListHostnamesResponse>,
+    input: __S(16, __c4, 0) as any as S.Schema<ListHostnamesRequest>,
+    output: __S(19, __c4, 3) as any as S.Schema<ListHostnamesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -500,44 +588,26 @@ export const listHostnames: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchHostnameError = Web3HostnameNotFound | Forbidden | CloudflareOpError;
-/** Edit Web3 Hostname Updates a Web3 hostname configuration. */
-export const patchHostname: API.OperationMethod<
-  PatchHostnameRequest,
-  PatchHostnameResponse,
-  PatchHostnameError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<PatchHostnameRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<PatchHostnameResponse>,
-  errors: [Web3HostnameNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchHostname",
-}));
-
-export type PutHostnameIpfsUniversalPathContentListError =
+export type UpdateHostnameIpfsUniversalPathContentListError =
   | Web3HostnameNotFound
   | InvalidWeb3HostnameTarget
   | Forbidden
   | CloudflareOpError;
 /** Update IPFS Universal Path Gateway Content List Updates the IPFS Universal Path Gateway content list for a Web3 hostname. */
-export const putHostnameIpfsUniversalPathContentList: API.OperationMethod<
-  PutHostnameIpfsUniversalPathContentListRequest,
-  PutHostnameIpfsUniversalPathContentListResponse,
-  PutHostnameIpfsUniversalPathContentListError,
+export const updateHostnameIpfsUniversalPathContentList: API.OperationMethod<
+  UpdateHostnameIpfsUniversalPathContentListRequest,
+  UpdateHostnameIpfsUniversalPathContentListResponse,
+  UpdateHostnameIpfsUniversalPathContentListError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c4, 2) as any as S.Schema<PutHostnameIpfsUniversalPathContentListRequest>,
-  output: __S(60, __c15, 0) as any as S.Schema<PutHostnameIpfsUniversalPathContentListResponse>,
+  input: __S(22, __c5, 2) as any as S.Schema<UpdateHostnameIpfsUniversalPathContentListRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<UpdateHostnameIpfsUniversalPathContentListResponse>,
   errors: [Web3HostnameNotFound, InvalidWeb3HostnameTarget, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutHostnameIpfsUniversalPathContentList",
+  span: "UpdateHostnameIpfsUniversalPathContentList",
 }));
 
 export type UpdateHostnameIpfsUniversalPathContentListEntryError = CloudflareOpError;
@@ -549,13 +619,13 @@ export const updateHostnameIpfsUniversalPathContentListEntry: API.OperationMetho
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    20,
-    __c5,
+    24,
+    __c6,
     0,
   ) as any as S.Schema<UpdateHostnameIpfsUniversalPathContentListEntryRequest>,
   output: __S(
-    36,
-    __c9,
+    40,
+    __c10,
     0,
   ) as any as S.Schema<UpdateHostnameIpfsUniversalPathContentListEntryResponse>,
   errors: [],
@@ -568,6 +638,35 @@ export const updateHostnameIpfsUniversalPathContentListEntry: API.OperationMetho
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          identifier: S.String.pipe(T.Label()),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHostnameIpfsUniversalPathContentListRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetHostnameIpfsUniversalPathContentListResponse" });
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -587,7 +686,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GetHostnameIpfsUniversalPathContentListEntryRequest" });
   }
 }
-function __c1(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -614,18 +713,18 @@ function __c1(j: number): any {
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "Web3ContentListEntry" });
+      ).annotate({ identifier: "ContentListEntry" });
     case 2:
-      return S.Array(__S(5, __c1, 1));
+      return S.Array(__S(13, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: S.optional(S.NullOr(__S(6, __c1, 2))),
+          entries: S.optional(S.NullOr(__S(14, __c3, 2))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListHostnameIpfsUniversalPathContentListEntriesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -647,40 +746,19 @@ function __c2(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           target: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "Web3Web3Hostname" });
+      ).annotate({ identifier: "Web3Hostname" });
     case 2:
-      return S.Array(__S(9, __c2, 1));
+      return S.Array(__S(17, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(10, __c2, 2).pipe(T.EnvelopePayload()),
+          result: __S(18, __c4, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListHostnamesResponse" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          identifier: S.String.pipe(T.Label()),
-          description: S.optional(S.String),
-          dnslink: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/web3/hostnames/{identifier}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchHostnameRequest" });
-  }
-}
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -689,16 +767,16 @@ function __c4(j: number): any {
           description: S.optional(S.String),
           type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Web3ContentListEntryInput" });
+      ).annotate({ identifier: "ContentListEntryInput" });
     case 1:
-      return S.Array(__S(16, __c4, 0));
+      return S.Array(__S(20, __c5, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           identifier: S.String.pipe(T.Label()),
           action: S.String,
-          entries: __S(17, __c4, 1),
+          entries: __S(21, __c5, 1),
         })
           .pipe(
             T.Http({
@@ -708,10 +786,10 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutHostnameIpfsUniversalPathContentListRequest" });
+      ).annotate({ identifier: "UpdateHostnameIpfsUniversalPathContentListRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -734,7 +812,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateHostnameIpfsUniversalPathContentListEntryRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -750,7 +828,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateHostnameRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -767,7 +845,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateHostnameResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -789,7 +867,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateHostnameIpfsUniversalPathContentListEntryRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -804,7 +882,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateHostnameIpfsUniversalPathContentListEntryResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -823,7 +901,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteHostnameRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -833,7 +911,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "DeleteHostnameResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -853,7 +931,28 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteHostnameIpfsUniversalPathContentListEntryRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          identifier: S.String.pipe(T.Label()),
+          description: S.optional(S.String),
+          dnslink: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/web3/hostnames/{identifier}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditHostnameRequest" });
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -870,35 +969,6 @@ function __c13(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetHostnameRequest" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          identifier: S.String.pipe(T.Label()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetHostnameIpfsUniversalPathContentListRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetHostnameIpfsUniversalPathContentListResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

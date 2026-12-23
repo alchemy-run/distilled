@@ -2,16 +2,6 @@
   "description": "Align resource_sharing#RecipientsGet with distilled cloudflare/resource-sharing getRecipient",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.resource_sharing#GetRecipient/input/target",
-      "value": "com.cloudflare.resource_sharing#GetRecipientRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.resource_sharing#GetRecipient/output/target",
-      "value": "com.cloudflare.resource_sharing#GetRecipientResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.resource_sharing#GetRecipient/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align firewall#WafPackagesList with distilled cloudflare/firewall listWafPackages",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#ListWafPackages/input/target",
-      "value": "com.cloudflare.firewall#ListWafPackagesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#ListWafPackages/output/target",
-      "value": "com.cloudflare.firewall#ListWafPackagesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#ListWafPackages/traits/smithy.api#paginated",
       "value": {

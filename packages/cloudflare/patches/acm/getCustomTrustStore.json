@@ -2,16 +2,6 @@
   "description": "Align acm#CustomTrustStoreGet with distilled cloudflare/acm getCustomTrustStore",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.acm#GetCustomTrustStore/input/target",
-      "value": "com.cloudflare.acm#GetCustomTrustStoreRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.acm#GetCustomTrustStore/output/target",
-      "value": "com.cloudflare.acm#GetCustomTrustStoreResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.acm#GetCustomTrustStore/errors",
       "value": [

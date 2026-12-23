@@ -498,55 +498,55 @@ export interface AddCustomAttributesRequest {
   CustomAttributes: SchemaAttributeType[];
 }
 export interface AddCustomAttributesResponse {}
-export type ClientIdType = string | redacted.Redacted<string>;
-export type ClientSecretType = string | redacted.Redacted<string>;
+export type ClientIdType = redacted.Redacted<string>;
+export type ClientSecretType = redacted.Redacted<string>;
 export interface AddUserPoolClientSecretRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientId: redacted.Redacted<string>;
+  ClientSecret?: redacted.Redacted<string> | undefined;
 }
 export type ClientSecretIdType = string;
 export interface ClientSecretDescriptorType {
   ClientSecretId?: string | undefined;
-  ClientSecretValue?: string | redacted.Redacted<string> | undefined;
+  ClientSecretValue?: redacted.Redacted<string> | undefined;
   ClientSecretCreateDate?: Date | undefined;
 }
 export interface AddUserPoolClientSecretResponse {
   ClientSecretDescriptor?: ClientSecretDescriptorType | undefined;
 }
-export type UsernameType = string | redacted.Redacted<string>;
+export type UsernameType = redacted.Redacted<string>;
 export type GroupNameType = string;
 export interface AdminAddUserToGroupRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   GroupName: string;
 }
 export interface AdminAddUserToGroupResponse {}
 export type ClientMetadataType = { [key: string]: string | undefined };
 export interface AdminConfirmSignUpRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface AdminConfirmSignUpResponse {}
 export type AttributeNameType = string;
-export type AttributeValueType = string | redacted.Redacted<string>;
+export type AttributeValueType = redacted.Redacted<string>;
 export interface AttributeType {
   Name: string;
-  Value?: string | redacted.Redacted<string> | undefined;
+  Value?: redacted.Redacted<string> | undefined;
 }
 export type AttributeListType = AttributeType[];
-export type PasswordType = string | redacted.Redacted<string>;
+export type PasswordType = redacted.Redacted<string>;
 export type ForceAliasCreation = boolean;
 export type MessageActionType = "RESEND" | "SUPPRESS" | (string & {});
 export type DeliveryMediumType = "SMS" | "EMAIL" | (string & {});
 export type DeliveryMediumListType = DeliveryMediumType[];
 export interface AdminCreateUserRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   UserAttributes?: AttributeType[] | undefined;
   ValidationData?: AttributeType[] | undefined;
-  TemporaryPassword?: string | redacted.Redacted<string> | undefined;
+  TemporaryPassword?: redacted.Redacted<string> | undefined;
   ForceAliasCreation?: boolean | undefined;
   MessageAction?: MessageActionType | undefined;
   DesiredDeliveryMediums?: DeliveryMediumType[] | undefined;
@@ -568,7 +568,7 @@ export interface MFAOptionType {
 }
 export type MFAOptionListType = MFAOptionType[];
 export interface UserType {
-  Username?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
   Attributes?: AttributeType[] | undefined;
   UserCreateDate?: Date | undefined;
   UserLastModifiedDate?: Date | undefined;
@@ -581,18 +581,18 @@ export interface AdminCreateUserResponse {
 }
 export interface AdminDeleteSoftwareTokenRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export interface AdminDeleteSoftwareTokenResponse {}
 export interface AdminDeleteUserRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export interface AdminDeleteUserResponse {}
 export type AttributeNameListType = string[];
 export interface AdminDeleteUserAttributesRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   UserAttributeNames: string[];
 }
 export interface AdminDeleteUserAttributesResponse {}
@@ -609,25 +609,25 @@ export interface AdminDisableProviderForUserRequest {
 export interface AdminDisableProviderForUserResponse {}
 export interface AdminDisableUserRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export interface AdminDisableUserResponse {}
 export interface AdminEnableUserRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export interface AdminEnableUserResponse {}
 export type DeviceKeyType = string;
 export interface AdminForgetDeviceRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   DeviceKey: string;
 }
 export interface AdminForgetDeviceResponse {}
 export interface AdminGetDeviceRequest {
   DeviceKey: string;
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export interface DeviceType {
   DeviceKey?: string | undefined;
@@ -641,11 +641,11 @@ export interface AdminGetDeviceResponse {
 }
 export interface AdminGetUserRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export type UserMFASettingListType = string[];
 export interface AdminGetUserResponse {
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   UserAttributes?: AttributeType[] | undefined;
   UserCreateDate?: Date | undefined;
   UserLastModifiedDate?: Date | undefined;
@@ -657,7 +657,7 @@ export interface AdminGetUserResponse {
 }
 export interface AdminGetUserAuthFactorsRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export type AuthFactorType =
   | "PASSWORD"
@@ -668,7 +668,7 @@ export type AuthFactorType =
   | (string & {});
 export type ConfiguredUserAuthFactorsListType = AuthFactorType[];
 export interface AdminGetUserAuthFactorsResponse {
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   PreferredMfaSetting?: string | undefined;
   UserMFASettingList?: string[] | undefined;
   ConfiguredUserAuthFactors?: AuthFactorType[] | undefined;
@@ -699,16 +699,16 @@ export interface ContextDataType {
   HttpHeaders: HttpHeader[];
   EncodedData?: string | undefined;
 }
-export type SessionType = string | redacted.Redacted<string>;
+export type SessionType = redacted.Redacted<string>;
 export interface AdminInitiateAuthRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   AuthFlow: AuthFlowType;
   AuthParameters?: { [key: string]: string | undefined } | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ContextData?: ContextDataType | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
 export type ChallengeNameType =
   | "SMS_MFA"
@@ -729,24 +729,24 @@ export type ChallengeNameType =
   | "PASSWORD_SRP"
   | (string & {});
 export type ChallengeParametersType = { [key: string]: string | undefined };
-export type TokenModelType = string | redacted.Redacted<string>;
+export type TokenModelType = redacted.Redacted<string>;
 export type IntegerType = number;
 export interface NewDeviceMetadataType {
   DeviceKey?: string | undefined;
   DeviceGroupKey?: string | undefined;
 }
 export interface AuthenticationResultType {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
   ExpiresIn?: number | undefined;
   TokenType?: string | undefined;
-  RefreshToken?: string | redacted.Redacted<string> | undefined;
-  IdToken?: string | redacted.Redacted<string> | undefined;
+  RefreshToken?: redacted.Redacted<string> | undefined;
+  IdToken?: redacted.Redacted<string> | undefined;
   NewDeviceMetadata?: NewDeviceMetadataType | undefined;
 }
 export type AvailableChallengeListType = ChallengeNameType[];
 export interface AdminInitiateAuthResponse {
   ChallengeName?: ChallengeNameType | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
   ChallengeParameters?: { [key: string]: string | undefined } | undefined;
   AuthenticationResult?: AuthenticationResultType | undefined;
   AvailableChallenges?: ChallengeNameType[] | undefined;
@@ -761,7 +761,7 @@ export type QueryLimitType = number;
 export type SearchPaginationTokenType = string;
 export interface AdminListDevicesRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   Limit?: number | undefined;
   PaginationToken?: string | undefined;
 }
@@ -772,7 +772,7 @@ export interface AdminListDevicesResponse {
 }
 export type PaginationKey = string;
 export interface AdminListGroupsForUserRequest {
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   UserPoolId: string;
   Limit?: number | undefined;
   NextToken?: string | undefined;
@@ -796,7 +796,7 @@ export interface AdminListGroupsForUserResponse {
 }
 export interface AdminListUserAuthEventsRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   MaxResults?: number | undefined;
   NextToken?: string | undefined;
 }
@@ -853,13 +853,13 @@ export interface AdminListUserAuthEventsResponse {
 }
 export interface AdminListUserSessionsRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   NextToken?: string | undefined;
 }
 export type SessionIdType = string;
 export type SessionTypeType = "TOKEN" | "SSO" | (string & {});
 export type SessionDeviceType = string;
-export type SessionIpAddressType = string | redacted.Redacted<string>;
+export type SessionIpAddressType = redacted.Redacted<string>;
 export type SessionLocationCityType = string;
 export type SessionLocationCountryType = string;
 export interface SessionLocationType {
@@ -869,11 +869,11 @@ export interface SessionLocationType {
 export interface SessionDescriptionType {
   SessionId?: string | undefined;
   SessionType?: SessionTypeType | undefined;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   CreateDate?: Date | undefined;
   LastActiveDate?: Date | undefined;
   DeviceType?: string | undefined;
-  LastIPAddress?: string | redacted.Redacted<string> | undefined;
+  LastIPAddress?: redacted.Redacted<string> | undefined;
   LastLocation?: SessionLocationType | undefined;
   OriginSessionId?: string | undefined;
   IsCurrentSession?: boolean | undefined;
@@ -885,30 +885,30 @@ export interface AdminListUserSessionsResponse {
 }
 export interface AdminRemoveUserFromGroupRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   GroupName: string;
 }
 export interface AdminRemoveUserFromGroupResponse {}
 export interface AdminResetUserPasswordRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface AdminResetUserPasswordResponse {}
 export type ChallengeResponsesType = { [key: string]: string | undefined };
 export interface AdminRespondToAuthChallengeRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   ChallengeName: ChallengeNameType;
   ChallengeResponses?: { [key: string]: string | undefined } | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ContextData?: ContextDataType | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface AdminRespondToAuthChallengeResponse {
   ChallengeName?: ChallengeNameType | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
   ChallengeParameters?: { [key: string]: string | undefined } | undefined;
   AuthenticationResult?: AuthenticationResultType | undefined;
   AvailableChallenges?: ChallengeNameType[] | undefined;
@@ -916,7 +916,7 @@ export interface AdminRespondToAuthChallengeResponse {
 export type RevokeAssociatedSessionsType = "NONE" | "LINKED" | (string & {});
 export interface AdminRevokeUserSessionRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   SessionId: string;
   RevokeAssociatedSessions?: RevokeAssociatedSessionsType | undefined;
 }
@@ -941,27 +941,27 @@ export interface AdminSetUserMFAPreferenceRequest {
   SoftwareTokenMfaSettings?: SoftwareTokenMfaSettingsType | undefined;
   EmailMfaSettings?: EmailMfaSettingsType | undefined;
   WebAuthnMfaSettings?: WebAuthnMfaSettingsType | undefined;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   UserPoolId: string;
 }
 export interface AdminSetUserMFAPreferenceResponse {}
 export interface AdminSetUserPasswordRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
-  Password: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   Permanent?: boolean | undefined;
 }
 export interface AdminSetUserPasswordResponse {}
 export interface AdminSetUserSettingsRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   MFAOptions: MFAOptionType[];
 }
 export interface AdminSetUserSettingsResponse {}
 export type EventIdType = string;
 export interface AdminUpdateAuthEventFeedbackRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   EventId: string;
   FeedbackValue: FeedbackValueType;
 }
@@ -969,31 +969,31 @@ export interface AdminUpdateAuthEventFeedbackResponse {}
 export type DeviceRememberedStatusType = "remembered" | "not_remembered" | (string & {});
 export interface AdminUpdateDeviceStatusRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   DeviceKey: string;
   DeviceRememberedStatus?: DeviceRememberedStatusType | undefined;
 }
 export interface AdminUpdateDeviceStatusResponse {}
 export interface AdminUpdateUserAttributesRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   UserAttributes: AttributeType[];
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface AdminUpdateUserAttributesResponse {}
 export interface AdminUserGlobalSignOutRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export interface AdminUserGlobalSignOutResponse {}
 export interface AssociateSoftwareTokenRequest {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
-export type SecretCodeType = string | redacted.Redacted<string>;
+export type SecretCodeType = redacted.Redacted<string>;
 export interface AssociateSoftwareTokenResponse {
-  SecretCode?: string | redacted.Redacted<string> | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  SecretCode?: redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
 export type RestoreIdType = string;
 export interface CancelPointInTimeRecoveryRequest {
@@ -1030,14 +1030,14 @@ export interface CancelPointInTimeRecoveryResponse {
   Restoration?: RestorationType | undefined;
 }
 export interface ChangePasswordRequest {
-  PreviousPassword?: string | redacted.Redacted<string> | undefined;
-  ProposedPassword: string | redacted.Redacted<string>;
-  AccessToken: string | redacted.Redacted<string>;
+  PreviousPassword?: redacted.Redacted<string> | undefined;
+  ProposedPassword: redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface ChangePasswordResponse {}
 export type Document = unknown;
 export interface CompleteWebAuthnRegistrationRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   Credential: any;
 }
 export interface CompleteWebAuthnRegistrationResponse {}
@@ -1047,7 +1047,7 @@ export interface DeviceSecretVerifierConfigType {
 }
 export type DeviceNameType = string;
 export interface ConfirmDeviceRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   DeviceKey: string;
   DeviceSecretVerifierConfig?: DeviceSecretVerifierConfigType | undefined;
   DeviceName?: string | undefined;
@@ -1055,36 +1055,36 @@ export interface ConfirmDeviceRequest {
 export interface ConfirmDeviceResponse {
   UserConfirmationNecessary?: boolean | undefined;
 }
-export type SecretHashType = string | redacted.Redacted<string>;
+export type SecretHashType = redacted.Redacted<string>;
 export type ConfirmationCodeType = string;
 export interface UserContextDataType {
   IpAddress?: string | undefined;
   EncodedData?: string | undefined;
 }
 export interface ConfirmForgotPasswordRequest {
-  ClientId: string | redacted.Redacted<string>;
-  SecretHash?: string | redacted.Redacted<string> | undefined;
-  Username: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
+  SecretHash?: redacted.Redacted<string> | undefined;
+  Username: redacted.Redacted<string>;
   ConfirmationCode: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface ConfirmForgotPasswordResponse {}
 export interface ConfirmSignUpRequest {
-  ClientId: string | redacted.Redacted<string>;
-  SecretHash?: string | redacted.Redacted<string> | undefined;
-  Username: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
+  SecretHash?: redacted.Redacted<string> | undefined;
+  Username: redacted.Redacted<string>;
   ConfirmationCode: string;
   ForceAliasCreation?: boolean | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
 export interface ConfirmSignUpResponse {
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
 export type CIMDPolicyNameType = string;
 export type CacheDurationType = number;
@@ -1092,7 +1092,7 @@ export type URLPatternType = string;
 export type URLPatternListType = string[];
 export interface CreateCIMDPolicyRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   PolicyName: string;
   CacheDuration?: number | undefined;
   URLPatterns: string[];
@@ -1101,7 +1101,7 @@ export type CIMDPolicyIdType = string;
 export interface CIMDPolicyType {
   UserPoolId: string;
   CIMDPolicyId: string;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   PolicyName: string;
   CacheDuration?: number | undefined;
   URLPatterns?: string[] | undefined;
@@ -1192,7 +1192,7 @@ export interface AssetType {
 export type AssetListType = AssetType[];
 export interface CreateManagedLoginBrandingRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   UseCognitoProvidedValues?: boolean | undefined;
   Settings?: any | undefined;
   Assets?: AssetType[] | undefined;
@@ -1244,7 +1244,7 @@ export type LinkUrlType = string;
 export type LinksType = { [key: string]: string | undefined };
 export interface CreateTermsRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   TermsName: string;
   TermsSource: TermsSourceType;
   Enforcement: TermsEnforcementType;
@@ -1254,7 +1254,7 @@ export type TermsIdType = string;
 export interface TermsType {
   TermsId: string;
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   TermsName: string;
   TermsSource: TermsSourceType;
   Enforcement: TermsEnforcementType;
@@ -1621,7 +1621,7 @@ export interface CreateUserPoolClientRequest {
   UserPoolId: string;
   ClientName: string;
   GenerateSecret?: boolean | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   RefreshTokenValidity?: number | undefined;
   AccessTokenValidity?: number | undefined;
   IdTokenValidity?: number | undefined;
@@ -1649,8 +1649,8 @@ export type ClientTypeType = "REGULAR" | "DCR" | (string & {});
 export interface UserPoolClientType {
   UserPoolId?: string | undefined;
   ClientName?: string | undefined;
-  ClientId?: string | redacted.Redacted<string> | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   ClientSecretArn?: string | undefined;
   LastModifiedDate?: Date | undefined;
   CreationDate?: Date | undefined;
@@ -1753,12 +1753,12 @@ export interface DeleteTermsRequest {
 }
 export interface DeleteTermsResponse {}
 export interface DeleteUserRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface DeleteUserResponse {}
 export interface DeleteUserAttributesRequest {
   UserAttributeNames: string[];
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface DeleteUserAttributesResponse {}
 export interface DeleteUserPoolRequest {
@@ -1767,12 +1767,12 @@ export interface DeleteUserPoolRequest {
 export interface DeleteUserPoolResponse {}
 export interface DeleteUserPoolClientRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
 }
 export interface DeleteUserPoolClientResponse {}
 export interface DeleteUserPoolClientSecretRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   ClientSecretId: string;
 }
 export interface DeleteUserPoolClientSecretResponse {}
@@ -1789,7 +1789,7 @@ export interface DeleteUserPoolReplicaResponse {
   UserPoolReplica?: UserPoolReplicaType | undefined;
 }
 export interface DeleteWebAuthnCredentialRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   CredentialId: string;
 }
 export interface DeleteWebAuthnCredentialResponse {}
@@ -1817,7 +1817,7 @@ export interface DescribeManagedLoginBrandingResponse {
 }
 export interface DescribeManagedLoginBrandingByClientRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   ReturnMergedResources?: boolean | undefined;
 }
 export interface DescribeManagedLoginBrandingByClientResponse {
@@ -1839,7 +1839,7 @@ export interface DescribeResourceServerResponse {
 }
 export interface DescribeRiskConfigurationRequest {
   UserPoolId: string;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
 }
 export type EventFilterType = "SIGN_IN" | "PASSWORD_CHANGE" | "SIGN_UP" | (string & {});
 export type EventFiltersType = EventFilterType[];
@@ -1894,7 +1894,7 @@ export interface RiskExceptionConfigurationType {
 }
 export interface RiskConfigurationType {
   UserPoolId?: string | undefined;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   CompromisedCredentialsRiskConfiguration?: CompromisedCredentialsRiskConfigurationType | undefined;
   AccountTakeoverRiskConfiguration?: AccountTakeoverRiskConfigurationType | undefined;
   RiskExceptionConfiguration?: RiskExceptionConfigurationType | undefined;
@@ -1911,7 +1911,7 @@ export interface DescribeTermsResponse {
   Terms?: TermsType | undefined;
 }
 export interface DescribeTermsByClientRequest {
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   UserPoolId: string;
   TermsName: string;
 }
@@ -1933,7 +1933,7 @@ export interface DescribeUserPoolResponse {
 }
 export interface DescribeUserPoolClientRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
 }
 export interface DescribeUserPoolClientResponse {
   UserPoolClient?: UserPoolClientType | undefined;
@@ -1967,15 +1967,15 @@ export interface DescribeUserPoolDomainResponse {
   DomainDescription?: DomainDescriptionType | undefined;
 }
 export interface ForgetDeviceRequest {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
   DeviceKey: string;
 }
 export interface ForgetDeviceResponse {}
 export interface ForgotPasswordRequest {
-  ClientId: string | redacted.Redacted<string>;
-  SecretHash?: string | redacted.Redacted<string> | undefined;
+  ClientId: redacted.Redacted<string>;
+  SecretHash?: redacted.Redacted<string> | undefined;
   UserContextData?: UserContextDataType | undefined;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
@@ -1988,13 +1988,13 @@ export interface ForgotPasswordResponse {
   CodeDeliveryDetails?: CodeDeliveryDetailsType | undefined;
 }
 export interface GetClientTokenRequest {
-  ClientId: string | redacted.Redacted<string>;
-  Secret: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
+  Secret: redacted.Redacted<string>;
   Scopes?: string[] | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface ClientAuthenticationResultType {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
   ExpiresIn?: number | undefined;
   TokenType?: string | undefined;
 }
@@ -2009,19 +2009,19 @@ export interface GetCSVHeaderResponse {
   UserPoolId?: string | undefined;
   CSVHeader?: string[] | undefined;
 }
-export type GetDerivedTokenTokenModelType = string | redacted.Redacted<string>;
+export type GetDerivedTokenTokenModelType = redacted.Redacted<string>;
 export type TokenTypeIdentifierType = "ACCESS_TOKEN" | "ID_TOKEN" | "SAML2" | (string & {});
 export type AudienceType = string;
 export type AudienceListType = string[];
 export type ResourceListType = string[];
 export type IssuedTokenTypeIdentifierType = "ACCESS_TOKEN" | "ID_TOKEN" | (string & {});
 export interface GetDerivedTokenRequest {
-  ClientId: string | redacted.Redacted<string>;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
-  SubjectToken: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
+  ClientSecret?: redacted.Redacted<string> | undefined;
+  SubjectToken: redacted.Redacted<string>;
   SubjectTokenType: TokenTypeIdentifierType;
   SubjectTokenProviderName?: string | undefined;
-  ActorToken?: string | redacted.Redacted<string> | undefined;
+  ActorToken?: redacted.Redacted<string> | undefined;
   ActorTokenType?: TokenTypeIdentifierType | undefined;
   ActorTokenProviderName?: string | undefined;
   Scopes?: string[] | undefined;
@@ -2031,7 +2031,7 @@ export interface GetDerivedTokenRequest {
 }
 export type OAuthTokenTypeType = "Bearer" | "N_A" | (string & {});
 export interface GetDerivedTokenResponse {
-  IssuedToken: string | redacted.Redacted<string>;
+  IssuedToken: redacted.Redacted<string>;
   IssuedTokenType: IssuedTokenTypeIdentifierType;
   TokenType: OAuthTokenTypeType;
   ExpiresIn?: number | undefined;
@@ -2039,7 +2039,7 @@ export interface GetDerivedTokenResponse {
 }
 export interface GetDeviceRequest {
   DeviceKey: string;
-  AccessToken?: string | redacted.Redacted<string> | undefined;
+  AccessToken?: redacted.Redacted<string> | undefined;
 }
 export interface GetDeviceResponse {
   Device: DeviceType;
@@ -2112,9 +2112,9 @@ export interface GetSigningCertificateResponse {
   Certificate?: string | undefined;
 }
 export interface GetTokensFromRefreshTokenRequest {
-  RefreshToken: string | redacted.Redacted<string>;
-  ClientId: string | redacted.Redacted<string>;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  RefreshToken: redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   DeviceKey?: string | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
@@ -2123,14 +2123,14 @@ export interface GetTokensFromRefreshTokenResponse {
 }
 export interface GetUICustomizationRequest {
   UserPoolId: string;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
 }
 export type ImageUrlType = string;
 export type CSSType = string;
 export type CSSVersionType = string;
 export interface UICustomizationType {
   UserPoolId?: string | undefined;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   ImageUrl?: string | undefined;
   CSS?: string | undefined;
   CSSVersion?: string | undefined;
@@ -2141,17 +2141,17 @@ export interface GetUICustomizationResponse {
   UICustomization: UICustomizationType;
 }
 export interface GetUserRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface GetUserResponse {
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   UserAttributes: AttributeType[];
   MFAOptions?: MFAOptionType[] | undefined;
   PreferredMfaSetting?: string | undefined;
   UserMFASettingList?: string[] | undefined;
 }
 export interface GetUserAttributeVerificationCodeRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   AttributeName: string;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
@@ -2159,17 +2159,17 @@ export interface GetUserAttributeVerificationCodeResponse {
   CodeDeliveryDetails?: CodeDeliveryDetailsType | undefined;
 }
 export interface GetUserAuthFactorsRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface GetUserAuthFactorsResponse {
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   PreferredMfaSetting?: string | undefined;
   UserMFASettingList?: string[] | undefined;
   ConfiguredUserAuthFactors?: AuthFactorType[] | undefined;
 }
 export interface GetUserPoolClientSessionConfigurationRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
 }
 export type SSOSessionMaxValidityMinutesType = number;
 export interface ClientSSOSessionConfigType {
@@ -2177,7 +2177,7 @@ export interface ClientSSOSessionConfigType {
 }
 export interface GetUserPoolClientSessionConfigurationResponse {
   UserPoolId?: string | undefined;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   SSOSession?: ClientSSOSessionConfigType | undefined;
 }
 export interface GetUserPoolMfaConfigRequest {
@@ -2228,21 +2228,21 @@ export interface GetUserPoolSessionConfigurationResponse {
   TokenSession?: UserPoolTokenSessionConfigType | undefined;
 }
 export interface GlobalSignOutRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface GlobalSignOutResponse {}
 export interface InitiateAuthRequest {
   AuthFlow: AuthFlowType;
   AuthParameters?: { [key: string]: string | undefined } | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
 export interface InitiateAuthResponse {
   ChallengeName?: ChallengeNameType | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
   ChallengeParameters?: { [key: string]: string | undefined } | undefined;
   AuthenticationResult?: AuthenticationResultType | undefined;
   AvailableChallenges?: ChallengeNameType[] | undefined;
@@ -2263,7 +2263,7 @@ export interface ListCIMDPoliciesRequest {
 }
 export interface CIMDPolicySummaryType {
   CIMDPolicyId: string;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   PolicyName: string;
   CacheDuration?: number | undefined;
   CreationDate?: Date | undefined;
@@ -2292,7 +2292,7 @@ export interface ListClientMetadataURLsResponse {
   ClientMetadataURLs: ClientMetadataURLType[];
 }
 export interface ListDevicesRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   Limit?: number | undefined;
   PaginationToken?: string | undefined;
 }
@@ -2394,7 +2394,7 @@ export interface ListUserPoolClientsRequest {
   ClientType?: ClientTypeType | undefined;
 }
 export interface UserPoolClientDescription {
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   UserPoolId?: string | undefined;
   ClientName?: string | undefined;
 }
@@ -2405,7 +2405,7 @@ export interface ListUserPoolClientsResponse {
 }
 export interface ListUserPoolClientSecretsRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   NextToken?: string | undefined;
 }
 export type ClientSecretDescriptorListType = ClientSecretDescriptorType[];
@@ -2456,7 +2456,7 @@ export interface ListUsersResponse {
   PaginationToken?: string | undefined;
 }
 export interface ListUserSessionsRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   NextToken?: string | undefined;
 }
 export interface ListUserSessionsResponse {
@@ -2475,7 +2475,7 @@ export interface ListUsersInGroupResponse {
 }
 export type WebAuthnCredentialsQueryLimitType = number;
 export interface ListWebAuthnCredentialsRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
 }
@@ -2496,10 +2496,10 @@ export interface ListWebAuthnCredentialsResponse {
   NextToken?: string | undefined;
 }
 export interface ResendConfirmationCodeRequest {
-  ClientId: string | redacted.Redacted<string>;
-  SecretHash?: string | redacted.Redacted<string> | undefined;
+  ClientId: redacted.Redacted<string>;
+  SecretHash?: redacted.Redacted<string> | undefined;
   UserContextData?: UserContextDataType | undefined;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
@@ -2507,9 +2507,9 @@ export interface ResendConfirmationCodeResponse {
   CodeDeliveryDetails?: CodeDeliveryDetailsType | undefined;
 }
 export interface RespondToAuthChallengeRequest {
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   ChallengeName: ChallengeNameType;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
   ChallengeResponses?: { [key: string]: string | undefined } | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
   UserContextData?: UserContextDataType | undefined;
@@ -2517,20 +2517,20 @@ export interface RespondToAuthChallengeRequest {
 }
 export interface RespondToAuthChallengeResponse {
   ChallengeName?: ChallengeNameType | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
   ChallengeParameters?: { [key: string]: string | undefined } | undefined;
   AuthenticationResult?: AuthenticationResultType | undefined;
   AvailableChallenges?: ChallengeNameType[] | undefined;
 }
 export interface RevokeTokenRequest {
-  Token: string | redacted.Redacted<string>;
-  ClientId: string | redacted.Redacted<string>;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
+  Token: redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
+  ClientSecret?: redacted.Redacted<string> | undefined;
   RevokeAssociatedSessions?: RevokeAssociatedSessionsType | undefined;
 }
 export interface RevokeTokenResponse {}
 export interface RevokeUserSessionRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   SessionId: string;
   RevokeAssociatedSessions?: RevokeAssociatedSessionsType | undefined;
 }
@@ -2544,7 +2544,7 @@ export interface SetLogDeliveryConfigurationResponse {
 }
 export interface SetRiskConfigurationRequest {
   UserPoolId: string;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   CompromisedCredentialsRiskConfiguration?: CompromisedCredentialsRiskConfigurationType | undefined;
   AccountTakeoverRiskConfiguration?: AccountTakeoverRiskConfigurationType | undefined;
   RiskExceptionConfiguration?: RiskExceptionConfigurationType | undefined;
@@ -2555,7 +2555,7 @@ export interface SetRiskConfigurationResponse {
 export type ImageFileType = Uint8Array;
 export interface SetUICustomizationRequest {
   UserPoolId: string;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   CSS?: string | undefined;
   ImageFile?: Uint8Array | undefined;
 }
@@ -2567,17 +2567,17 @@ export interface SetUserMFAPreferenceRequest {
   SoftwareTokenMfaSettings?: SoftwareTokenMfaSettingsType | undefined;
   EmailMfaSettings?: EmailMfaSettingsType | undefined;
   WebAuthnMfaSettings?: WebAuthnMfaSettingsType | undefined;
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface SetUserMFAPreferenceResponse {}
 export interface SetUserPoolClientSessionConfigurationRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   SSOSession: ClientSSOSessionConfigType;
 }
 export interface SetUserPoolClientSessionConfigurationResponse {
   UserPoolId?: string | undefined;
-  ClientId?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
   SSOSession?: ClientSSOSessionConfigType | undefined;
 }
 export interface SetUserPoolMfaConfigRequest {
@@ -2606,15 +2606,15 @@ export interface SetUserPoolSessionConfigurationResponse {
   TokenSession?: UserPoolTokenSessionConfigType | undefined;
 }
 export interface SetUserSettingsRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   MFAOptions: MFAOptionType[];
 }
 export interface SetUserSettingsResponse {}
 export interface SignUpRequest {
-  ClientId: string | redacted.Redacted<string>;
-  SecretHash?: string | redacted.Redacted<string> | undefined;
-  Username: string | redacted.Redacted<string>;
-  Password?: string | redacted.Redacted<string> | undefined;
+  ClientId: redacted.Redacted<string>;
+  SecretHash?: redacted.Redacted<string> | undefined;
+  Username: redacted.Redacted<string>;
+  Password?: redacted.Redacted<string> | undefined;
   UserAttributes?: AttributeType[] | undefined;
   ValidationData?: AttributeType[] | undefined;
   AnalyticsMetadata?: AnalyticsMetadataType | undefined;
@@ -2625,7 +2625,7 @@ export interface SignUpResponse {
   UserConfirmed: boolean;
   CodeDeliveryDetails?: CodeDeliveryDetailsType | undefined;
   UserSub: string;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
 export interface StartPointInTimeRecoveryRequest {
   UserPoolId: string;
@@ -2642,7 +2642,7 @@ export interface StartUserImportJobResponse {
   UserImportJob?: UserImportJobType | undefined;
 }
 export interface StartWebAuthnRegistrationRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
 }
 export interface StartWebAuthnRegistrationResponse {
   CredentialCreationOptions: any;
@@ -2667,16 +2667,16 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateAuthEventFeedbackRequest {
   UserPoolId: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
   EventId: string;
-  FeedbackToken: string | redacted.Redacted<string>;
+  FeedbackToken: redacted.Redacted<string>;
   FeedbackValue: FeedbackValueType;
 }
 export interface UpdateAuthEventFeedbackResponse {}
 export interface UpdateCIMDPolicyRequest {
   UserPoolId: string;
   CIMDPolicyId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   PolicyName?: string | undefined;
   CacheDuration?: number | undefined;
   URLPatterns: string[];
@@ -2693,7 +2693,7 @@ export interface UpdateClientMetadataURLStateRequest {
 }
 export interface UpdateClientMetadataURLStateResponse {}
 export interface UpdateDeviceStatusRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   DeviceKey: string;
   DeviceRememberedStatus?: DeviceRememberedStatusType | undefined;
 }
@@ -2758,7 +2758,7 @@ export interface UpdateTermsResponse {
 }
 export interface UpdateUserAttributesRequest {
   UserAttributes: AttributeType[];
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   ClientMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export type CodeDeliveryDetailsListType = CodeDeliveryDetailsType[];
@@ -2795,7 +2795,7 @@ export interface UpdateUserPoolRequest {
 export interface UpdateUserPoolResponse {}
 export interface UpdateUserPoolClientRequest {
   UserPoolId: string;
-  ClientId: string | redacted.Redacted<string>;
+  ClientId: redacted.Redacted<string>;
   ClientName?: string | undefined;
   RefreshTokenValidity?: number | undefined;
   AccessTokenValidity?: number | undefined;
@@ -2843,20 +2843,20 @@ export interface UpdateUserPoolReplicaRequest {
 export interface UpdateUserPoolReplicaResponse {
   UserPoolReplica?: UserPoolReplicaType | undefined;
 }
-export type SoftwareTokenMFAUserCodeType = string | redacted.Redacted<string>;
+export type SoftwareTokenMFAUserCodeType = redacted.Redacted<string>;
 export interface VerifySoftwareTokenRequest {
-  AccessToken?: string | redacted.Redacted<string> | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
-  UserCode: string | redacted.Redacted<string>;
+  AccessToken?: redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
+  UserCode: redacted.Redacted<string>;
   FriendlyDeviceName?: string | undefined;
 }
 export type VerifySoftwareTokenResponseType = "SUCCESS" | "ERROR" | (string & {});
 export interface VerifySoftwareTokenResponse {
   Status?: VerifySoftwareTokenResponseType | undefined;
-  Session?: string | redacted.Redacted<string> | undefined;
+  Session?: redacted.Redacted<string> | undefined;
 }
 export interface VerifyUserAttributeRequest {
-  AccessToken: string | redacted.Redacted<string>;
+  AccessToken: redacted.Redacted<string>;
   AttributeName: string;
   Code: string;
 }
@@ -4804,7 +4804,7 @@ export const associateSoftwareToken: API.OperationMethod<
   AssociateSoftwareTokenRequest & RegionInput,
   AssociateSoftwareTokenResponse,
   AssociateSoftwareTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6240, __c195, 0) as any as S.Schema<AssociateSoftwareTokenRequest>,
   output: __S(6241, __c195, 1) as any as S.Schema<AssociateSoftwareTokenResponse>,
@@ -4911,7 +4911,7 @@ export const changePassword: API.OperationMethod<
   ChangePasswordRequest & RegionInput,
   ChangePasswordResponse,
   ChangePasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6336, __c198, 0) as any as S.Schema<ChangePasswordRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<ChangePasswordResponse>,
@@ -4964,7 +4964,7 @@ export const completeWebAuthnRegistration: API.OperationMethod<
   CompleteWebAuthnRegistrationRequest & RegionInput,
   CompleteWebAuthnRegistrationResponse,
   CompleteWebAuthnRegistrationError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6368, __c199, 0) as any as S.Schema<CompleteWebAuthnRegistrationRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<CompleteWebAuthnRegistrationResponse>,
@@ -5026,7 +5026,7 @@ export const confirmDevice: API.OperationMethod<
   ConfirmDeviceRequest & RegionInput,
   ConfirmDeviceResponse,
   ConfirmDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6401, __c200, 1) as any as S.Schema<ConfirmDeviceRequest>,
   output: __S(6402, __c200, 2) as any as S.Schema<ConfirmDeviceResponse>,
@@ -5088,7 +5088,7 @@ export const confirmForgotPassword: API.OperationMethod<
   ConfirmForgotPasswordRequest & RegionInput,
   ConfirmForgotPasswordResponse,
   ConfirmForgotPasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6432, __c201, 0) as any as S.Schema<ConfirmForgotPasswordRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<ConfirmForgotPasswordResponse>,
@@ -5159,7 +5159,7 @@ export const confirmSignUp: API.OperationMethod<
   ConfirmSignUpRequest & RegionInput,
   ConfirmSignUpResponse,
   ConfirmSignUpError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6496, __c203, 0) as any as S.Schema<ConfirmSignUpRequest>,
   output: __S(6497, __c203, 1) as any as S.Schema<ConfirmSignUpResponse>,
@@ -6138,7 +6138,7 @@ export const deleteUser: API.OperationMethod<
   DeleteUserRequest & RegionInput,
   DeleteUserResponse,
   DeleteUserError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<DeleteUserRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserResponse>,
@@ -6190,7 +6190,7 @@ export const deleteUserAttributes: API.OperationMethod<
   DeleteUserAttributesRequest & RegionInput,
   DeleteUserAttributesResponse,
   DeleteUserAttributesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<DeleteUserAttributesRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<DeleteUserAttributesResponse>,
@@ -6441,7 +6441,7 @@ export const deleteWebAuthnCredential: API.OperationMethod<
   DeleteWebAuthnCredentialRequest & RegionInput,
   DeleteWebAuthnCredentialResponse,
   DeleteWebAuthnCredentialError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<DeleteWebAuthnCredentialRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<DeleteWebAuthnCredentialResponse>,
@@ -7044,7 +7044,7 @@ export const forgetDevice: API.OperationMethod<
   ForgetDeviceRequest & RegionInput,
   ForgetDeviceResponse,
   ForgetDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<ForgetDeviceRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<ForgetDeviceResponse>,
@@ -7127,7 +7127,7 @@ export const forgotPassword: API.OperationMethod<
   ForgotPasswordRequest & RegionInput,
   ForgotPasswordResponse,
   ForgotPasswordError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1792, __c56, 0) as any as S.Schema<ForgotPasswordRequest>,
   output: __S(1824, __c57, 0) as any as S.Schema<ForgotPasswordResponse>,
@@ -7352,7 +7352,7 @@ export const getDevice: API.OperationMethod<
   GetDeviceRequest & RegionInput,
   GetDeviceResponse,
   GetDeviceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<GetDeviceRequest>,
   output: __S(5216, __c163, 0) as any as S.Schema<GetDeviceResponse>,
@@ -7620,7 +7620,7 @@ export const getTokensFromRefreshToken: API.OperationMethod<
   GetTokensFromRefreshTokenRequest & RegionInput,
   GetTokensFromRefreshTokenResponse,
   GetTokensFromRefreshTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2240, __c70, 0) as any as S.Schema<GetTokensFromRefreshTokenRequest>,
   output: __S(2241, __c70, 1) as any as S.Schema<GetTokensFromRefreshTokenResponse>,
@@ -7711,7 +7711,7 @@ export const getUser: API.OperationMethod<
   GetUserRequest & RegionInput,
   GetUserResponse,
   GetUserError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2336, __c73, 0) as any as S.Schema<GetUserRequest>,
   output: __S(2337, __c73, 1) as any as S.Schema<GetUserResponse>,
@@ -7787,7 +7787,7 @@ export const getUserAttributeVerificationCode: API.OperationMethod<
   GetUserAttributeVerificationCodeRequest & RegionInput,
   GetUserAttributeVerificationCodeResponse,
   GetUserAttributeVerificationCodeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2368, __c74, 0) as any as S.Schema<GetUserAttributeVerificationCodeRequest>,
   output: __S(1824, __c57, 0) as any as S.Schema<GetUserAttributeVerificationCodeResponse>,
@@ -7851,7 +7851,7 @@ export const getUserAuthFactors: API.OperationMethod<
   GetUserAuthFactorsRequest & RegionInput,
   GetUserAuthFactorsResponse,
   GetUserAuthFactorsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2400, __c75, 0) as any as S.Schema<GetUserAuthFactorsRequest>,
   output: __S(5344, __c167, 0) as any as S.Schema<GetUserAuthFactorsResponse>,
@@ -8055,7 +8055,7 @@ export const globalSignOut: API.OperationMethod<
   GlobalSignOutRequest & RegionInput,
   GlobalSignOutResponse,
   GlobalSignOutError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2624, __c82, 0) as any as S.Schema<GlobalSignOutRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<GlobalSignOutResponse>,
@@ -8132,7 +8132,7 @@ export const initiateAuth: API.OperationMethod<
   InitiateAuthRequest & RegionInput,
   InitiateAuthResponse,
   InitiateAuthError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2656, __c83, 0) as any as S.Schema<InitiateAuthRequest>,
   output: __S(5472, __c171, 0) as any as S.Schema<InitiateAuthResponse>,
@@ -8428,7 +8428,7 @@ export const listDevices: API.OperationMethod<
   ListDevicesRequest & RegionInput,
   ListDevicesResponse,
   ListDevicesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2784, __c87, 0) as any as S.Schema<ListDevicesRequest>,
   output: __S(5601, __c175, 1) as any as S.Schema<ListDevicesResponse>,
@@ -9049,7 +9049,7 @@ export const listUserSessions: API.OperationMethod<
   ListUserSessionsRequest & RegionInput,
   ListUserSessionsResponse,
   ListUserSessionsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3232, __c101, 0) as any as S.Schema<ListUserSessionsRequest>,
   output: __S(5795, __c181, 3) as any as S.Schema<ListUserSessionsResponse>,
@@ -9151,7 +9151,7 @@ export const listWebAuthnCredentials: API.OperationMethod<
   ListWebAuthnCredentialsRequest & RegionInput,
   ListWebAuthnCredentialsResponse,
   ListWebAuthnCredentialsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3296, __c103, 0) as any as S.Schema<ListWebAuthnCredentialsRequest>,
   output: __S(3299, __c103, 3) as any as S.Schema<ListWebAuthnCredentialsResponse>,
@@ -9224,7 +9224,7 @@ export const resendConfirmationCode: API.OperationMethod<
   ResendConfirmationCodeRequest & RegionInput,
   ResendConfirmationCodeResponse,
   ResendConfirmationCodeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3328, __c104, 0) as any as S.Schema<ResendConfirmationCodeRequest>,
   output: __S(1824, __c57, 0) as any as S.Schema<ResendConfirmationCodeResponse>,
@@ -9316,7 +9316,7 @@ export const respondToAuthChallenge: API.OperationMethod<
   RespondToAuthChallengeRequest & RegionInput,
   RespondToAuthChallengeResponse,
   RespondToAuthChallengeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3360, __c105, 0) as any as S.Schema<RespondToAuthChallengeRequest>,
   output: __S(5472, __c171, 0) as any as S.Schema<RespondToAuthChallengeResponse>,
@@ -9378,7 +9378,7 @@ export const revokeToken: API.OperationMethod<
   RevokeTokenRequest & RegionInput,
   RevokeTokenResponse,
   RevokeTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3392, __c106, 0) as any as S.Schema<RevokeTokenRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<RevokeTokenResponse>,
@@ -9422,7 +9422,7 @@ export const revokeUserSession: API.OperationMethod<
   RevokeUserSessionRequest & RegionInput,
   RevokeUserSessionResponse,
   RevokeUserSessionError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c107, 0) as any as S.Schema<RevokeUserSessionRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<RevokeUserSessionResponse>,
@@ -9633,7 +9633,7 @@ export const setUserMFAPreference: API.OperationMethod<
   SetUserMFAPreferenceRequest & RegionInput,
   SetUserMFAPreferenceResponse,
   SetUserMFAPreferenceError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<SetUserMFAPreferenceRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<SetUserMFAPreferenceResponse>,
@@ -9831,7 +9831,7 @@ export const setUserSettings: API.OperationMethod<
   SetUserSettingsRequest & RegionInput,
   SetUserSettingsResponse,
   SetUserSettingsError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c115, 0) as any as S.Schema<SetUserSettingsRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<SetUserSettingsResponse>,
@@ -9909,7 +9909,7 @@ export const signUp: API.OperationMethod<
   SignUpRequest & RegionInput,
   SignUpResponse,
   SignUpError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3712, __c116, 0) as any as S.Schema<SignUpRequest>,
   output: __S(3713, __c116, 1) as any as S.Schema<SignUpResponse>,
@@ -10062,7 +10062,7 @@ export const startWebAuthnRegistration: API.OperationMethod<
   StartWebAuthnRegistrationRequest & RegionInput,
   StartWebAuthnRegistrationResponse,
   StartWebAuthnRegistrationError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3808, __c119, 0) as any as S.Schema<StartWebAuthnRegistrationRequest>,
   output: __S(3809, __c119, 1) as any as S.Schema<StartWebAuthnRegistrationResponse>,
@@ -10246,7 +10246,7 @@ export const updateAuthEventFeedback: API.OperationMethod<
   UpdateAuthEventFeedbackRequest & RegionInput,
   UpdateAuthEventFeedbackResponse,
   UpdateAuthEventFeedbackError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3936, __c123, 0) as any as S.Schema<UpdateAuthEventFeedbackRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<UpdateAuthEventFeedbackResponse>,
@@ -10402,7 +10402,7 @@ export const updateDeviceStatus: API.OperationMethod<
   UpdateDeviceStatusRequest & RegionInput,
   UpdateDeviceStatusResponse,
   UpdateDeviceStatusError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4032, __c126, 0) as any as S.Schema<UpdateDeviceStatusRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<UpdateDeviceStatusResponse>,
@@ -10798,7 +10798,7 @@ export const updateUserAttributes: API.OperationMethod<
   UpdateUserAttributesRequest & RegionInput,
   UpdateUserAttributesResponse,
   UpdateUserAttributesError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4256, __c133, 0) as any as S.Schema<UpdateUserAttributesRequest>,
   output: __S(4258, __c133, 2) as any as S.Schema<UpdateUserAttributesResponse>,
@@ -11129,7 +11129,7 @@ export const verifySoftwareToken: API.OperationMethod<
   VerifySoftwareTokenRequest & RegionInput,
   VerifySoftwareTokenResponse,
   VerifySoftwareTokenError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4416, __c138, 0) as any as S.Schema<VerifySoftwareTokenRequest>,
   output: __S(4417, __c138, 1) as any as S.Schema<VerifySoftwareTokenResponse>,
@@ -11193,7 +11193,7 @@ export const verifyUserAttribute: API.OperationMethod<
   VerifyUserAttributeRequest & RegionInput,
   VerifyUserAttributeResponse,
   VerifyUserAttributeError,
-  Credentials | HttpClient.HttpClient
+  HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4448, __c139, 0) as any as S.Schema<VerifyUserAttributeRequest>,
   output: __S(4544, __c142, 0) as any as S.Schema<VerifyUserAttributeResponse>,

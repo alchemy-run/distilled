@@ -419,25 +419,25 @@ export class UnsupportedBindingConfiguration
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export type AddressMapsIpsBulkCreateRequestIpsList = Array<string>;
-export interface AddressMapsIpsBulkCreateRequest {
+export type BulkCreateAddressMapIpsRequestIps = Array<string>;
+export interface BulkCreateAddressMapIpsRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
   /** Identifier of an Address Map. */
   addressMapId: string;
-  ips: AddressMapsIpsBulkCreateRequestIpsList;
+  ips: BulkCreateAddressMapIpsRequestIps;
 }
-export interface AddressingMessagesItemSource {
+export interface AddressingMessageSource {
   pointer?: string | null | undefined;
 }
-export interface AddressingMessagesItem {
+export interface AddressingMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: AddressingMessagesItemSource | null | undefined;
+  source?: AddressingMessageSource | null | undefined;
 }
-export type AddressingMessages = Array<AddressingMessagesItem>;
-export interface AddressMapsIpsBulkCreateResponseResultInfo {
+export type AddressingMessages = Array<AddressingMessage>;
+export interface BulkCreateAddressMapIpsResponseResultInfo {
   /** Total number of results for the requested service. */
   count?: number | null | undefined;
   /** Current page within paginated list of results. */
@@ -449,105 +449,168 @@ export interface AddressMapsIpsBulkCreateResponseResultInfo {
   /** The number of total pages in the entire result set. */
   totalPages?: number | null | undefined;
 }
-export interface AddressMapsIpsBulkCreateResponse {
+export interface BulkCreateAddressMapIpsResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
-export type AddressMapsIpsBulkDeleteRequestIpsList = Array<string>;
-export interface AddressMapsIpsBulkDeleteRequest {
+export type BulkCreateAddressMapZonesRequestZones = Array<string>;
+export interface BulkCreateAddressMapZonesRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
   /** Identifier of an Address Map. */
   addressMapId: string;
-  ips: AddressMapsIpsBulkDeleteRequestIpsList;
+  zones: BulkCreateAddressMapZonesRequestZones;
 }
-export type AddressMapsIpsBulkDeleteResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
-export interface AddressMapsIpsBulkDeleteResponse {
+export type BulkCreateAddressMapZonesResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
+export interface BulkCreateAddressMapZonesResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
-export type AddressMapsZonesBulkCreateRequestZonesList = Array<string>;
-export interface AddressMapsZonesBulkCreateRequest {
+export type BulkDeleteAddressMapIpsRequestIps = Array<string>;
+export interface BulkDeleteAddressMapIpsRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
   /** Identifier of an Address Map. */
   addressMapId: string;
-  zones: AddressMapsZonesBulkCreateRequestZonesList;
+  ips: BulkDeleteAddressMapIpsRequestIps;
 }
-export type AddressMapsZonesBulkCreateResponseResultInfo =
-  AddressMapsIpsBulkCreateResponseResultInfo;
-export interface AddressMapsZonesBulkCreateResponse {
+export type BulkDeleteAddressMapIpsResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
+export interface BulkDeleteAddressMapIpsResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
-export type AddressMapsZonesBulkDeleteRequestZonesList = Array<string>;
-export interface AddressMapsZonesBulkDeleteRequest {
+export type BulkDeleteAddressMapZonesRequestZones = Array<string>;
+export interface BulkDeleteAddressMapZonesRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
   /** Identifier of an Address Map. */
   addressMapId: string;
-  zones: AddressMapsZonesBulkDeleteRequestZonesList;
+  zones: BulkDeleteAddressMapZonesRequestZones;
 }
-export type AddressMapsZonesBulkDeleteResponseResultInfo =
-  AddressMapsIpsBulkCreateResponseResultInfo;
-export interface AddressMapsZonesBulkDeleteResponse {
+export type BulkDeleteAddressMapZonesResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
+export interface BulkDeleteAddressMapZonesResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
-export type CreateAddressMapRequestIpsList = Array<string>;
+export type CreateAddressMapRequestIps = Array<string>;
 /** The type of the membership. */
 export type AddressingKind = "zone" | "account";
-export interface AddressingAddressMapsMembershipRequest {
+export interface AddressMapsMembershipRequest {
+  /** The identifier for the membership (eg. a zone or account tag). */
   identifier?: string | undefined;
+  /** The type of the membership. */
   kind?: AddressingKind | (string & {}) | undefined;
 }
 /** Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership. */
-export type AddressingMembershipRequests = Array<AddressingAddressMapsMembershipRequest>;
+export type MembershipRequests = Array<AddressMapsMembershipRequest>;
 export interface CreateAddressMapRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
+  /** An optional description field which may be used to describe the types of IPs or zones on the map. */
   description?: string | null | undefined;
+  /** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled. */
   enabled?: boolean | null | undefined;
-  ips?: CreateAddressMapRequestIpsList | undefined;
-  memberships?: AddressingMembershipRequests | undefined;
+  ips?: CreateAddressMapRequestIps | undefined;
+  /** Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership. */
+  memberships?: MembershipRequests | undefined;
 }
-export interface AddressingAddressMapsIp {
+export interface AddressMapsIp {
   createdAt?: string | null | undefined;
+  /** An IPv4 or IPv6 address. */
   ip?: string | null | undefined;
 }
 /** The set of IPs on the Address Map. */
-export type AddressingIps = Array<AddressingAddressMapsIp>;
-export interface AddressingAddressMapsMembership {
+export type AddressingIps = Array<AddressMapsIp>;
+export interface AddressMapsMembership {
+  /** Controls whether the membership can be deleted via the API or not. */
   canDelete?: boolean | null | undefined;
   createdAt?: string | null | undefined;
+  /** The identifier for the membership (eg. a zone or account tag). */
   identifier?: string | null | undefined;
+  /** The type of the membership. */
   kind?: AddressingKind | null | undefined;
 }
 /** Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership. */
-export type AddressingMemberships = Array<AddressingAddressMapsMembership>;
+export type AddressingMemberships = Array<AddressMapsMembership>;
 export interface CreateAddressMapResponse {
+  /** If set to false, then the Address Map cannot be deleted via API. This is true for Cloudflare-managed maps. */
   canDelete?: boolean | null | undefined;
+  /** If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps. */
   canModifyIps?: boolean | null | undefined;
   createdAt?: string | null | undefined;
+  /** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account. */
   defaultSni?: string | null | undefined;
+  /** An optional description field which may be used to describe the types of IPs or zones on the map. */
   description?: string | null | undefined;
+  /** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled. */
   enabled?: boolean | null | undefined;
+  /** Identifier of an Address Map. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** The set of IPs on the Address Map. */
   ips?: AddressingIps | null | undefined;
+  /** Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership. */
   memberships?: AddressingMemberships | null | undefined;
+}
+export interface CreateAddressMapAccountRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an Address Map. */
+  addressMapId: string;
+  /** Identifier of a Cloudflare account. */
+  memberAccountId: string;
+}
+export type CreateAddressMapAccountResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
+export interface CreateAddressMapAccountResponse {
+  errors: AddressingMessages;
+  messages: AddressingMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
+}
+export interface CreateAddressMapIpsRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an Address Map. */
+  addressMapId: string;
+  /** An IPv4 or IPv6 address. */
+  ipAddress: string;
+}
+export type CreateAddressMapIpsResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
+export interface CreateAddressMapIpsResponse {
+  errors: AddressingMessages;
+  messages: AddressingMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
+}
+export interface CreateAddressMapZoneRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an Address Map. */
+  addressMapId: string;
+  /** Identifier of a zone. */
+  memberZoneId: string;
+}
+export type CreateAddressMapZoneResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
+export interface CreateAddressMapZoneResponse {
+  errors: AddressingMessages;
+  messages: AddressingMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
 export interface CreateLoaDocumentRequest {
   /** Identifier of a Cloudflare account. */
@@ -556,48 +619,78 @@ export interface CreateLoaDocumentRequest {
   loaDocument: string;
 }
 export interface CreateLoaDocumentResponse {
+  /** Identifier of a Cloudflare account. */
   accountId?: string | null | undefined;
+  /** Whether the LOA has been auto-generated for the prefix owner by Cloudflare. */
   autoGenerated?: boolean | null | undefined;
   created?: string | null | undefined;
+  /** Name of LOA document. Max file size 10MB, and supported filetype is pdf. */
   filename?: string | null | undefined;
+  /** Identifier for the uploaded LOA document. */
   id?: string | null | undefined;
+  /** File size of the uploaded LOA document. */
   sizeBytes?: number | null | undefined;
+  /** Whether the LOA has been verified by Cloudflare staff. */
   verified?: boolean | null | undefined;
+  /** Timestamp of the moment the LOA was marked as validated. */
   verifiedAt?: string | null | undefined;
 }
 export interface CreatePrefixRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
+  /** Autonomous System Number (ASN) the prefix will be advertised under. Use 13335 for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The IRR route and RPKI ROA must authorize this ASN. */
   asn: number;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr: string;
+  /** Whether Cloudflare is allowed to generate the LOA document on behalf of the prefix owner. */
   delegateLoaCreation?: boolean | undefined;
+  /** Description of the prefix. */
   description?: string | undefined;
+  /** Identifier for the uploaded LOA document. */
   loaDocumentId?: string | null | undefined;
 }
 /** State of ASN ownership validation for a customer-owned Autonomous System Number (ASN). Returned when an ASN ownership validation result exists. Omitted when validation does not apply, such as for Cloudflare-owned ASNs. Verification is reused for prefixes with the same account and ASN. Refer to [ASN ownership validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#asn-ownership-validation) for state meanings and resolutions. */
-export type AddressingAsnOwnershipValidationState = "pending" | "valid" | "missing" | "invalid";
+export type AsnOwnershipValidationState = "pending" | "valid" | "missing" | "invalid";
 /** State of Autonomous System Provider Authorization (ASPA) validation for a customer-owned ASN. Returned when an ASPA validation result exists. Publishing an ASPA is optional. A published ASPA must authorize AS13335 as a provider. An invalid result blocks approval. If omitted, no ASPA validation result is available. Omission does not indicate successful validation or confirm that no ASPA exists. Refer to [ASPA validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#aspa-validation) for state meanings and resolutions, and [ASPA authorization](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/#aspa-authorization) for publication guidance. */
-export type AddressingAspaValidationState = "pending" | "valid" | "invalid";
+export type AspaValidationState = "pending" | "valid" | "invalid";
 export interface CreatePrefixResponse {
+  /** Identifier of a Cloudflare account. */
   accountId?: string | null | undefined;
+  /** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
   advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
   advertisedModifiedAt?: string | null | undefined;
+  /** Approval state of the prefix (P = pending, V = approved). Approval does not advertise the prefix or activate traffic. */
   approved?: string | null | undefined;
+  /** Autonomous System Number (ASN) the prefix will be advertised under. Use 13335 for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The IRR route and RPKI ROA must authorize this ASN. */
   asn?: number | null | undefined;
-  asnOwnershipValidationState?: AddressingAsnOwnershipValidationState | null | undefined;
-  aspaValidationState?: AddressingAspaValidationState | null | undefined;
+  /** State of ASN ownership validation for a customer-owned Autonomous System Number (ASN). Returned when an ASN ownership validation result exists. Omitted when validation does not apply, such as for Cloudflare-owned ASNs. Verification is reused for prefixes with the same account and ASN. Refer to [ASN ownership validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#asn-ownership-validation) for state meanings and resolutions. */
+  asnOwnershipValidationState?: AsnOwnershipValidationState | null | undefined;
+  /** State of Autonomous System Provider Authorization (ASPA) validation for a customer-owned ASN. Returned when an ASPA validation result exists. Publishing an ASPA is optional. A published ASPA must authorize AS13335 as a provider. An invalid result blocks approval. If omitted, no ASPA validation result is available. Omission does not indicate successful validation or confirm that no ASPA exists. Refer to [ASPA validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#aspa-validation) for state meanings and resolutions, and [ASPA authorization](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/#aspa-authorization) for publication guidance. */
+  aspaValidationState?: AspaValidationState | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Whether Cloudflare is allowed to generate the LOA document on behalf of the prefix owner. */
   delegateLoaCreation?: boolean | null | undefined;
+  /** Description of the prefix. */
   description?: string | null | undefined;
+  /** Identifier of an IP Prefix. */
   id?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   irrValidationState?: string | null | undefined;
+  /** Identifier for the uploaded LOA document. */
   loaDocumentId?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
   onDemandEnabled?: boolean | null | undefined;
+  /** Whether advertisement status of the prefix is locked, meaning it cannot be changed. */
   onDemandLocked?: boolean | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   ownershipValidationState?: string | null | undefined;
+  /** Token used to verify ownership of the prefix and, when applicable, its ASN. Use the same token for both checks. Refer to the [BYOIP onboarding guide](https://developers.cloudflare.com/byoip/get-started/) for verification instructions. */
   ownershipValidationToken?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   rpkiValidationState?: string | null | undefined;
 }
 export interface CreatePrefixBgpPrefixRequest {
@@ -605,43 +698,61 @@ export interface CreatePrefixBgpPrefixRequest {
   accountId: string;
   /** Identifier of an IP Prefix. */
   prefixId: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr: string;
 }
-export interface AddressingBgpSignalOpts {
+export interface BgpSignalOpts {
+  /** Whether control of advertisement of the prefix to the Internet is enabled to be performed via BGP signal */
   enabled?: boolean | null | undefined;
+  /** Last time BGP signaling control was toggled. This field is null if BGP signaling has never been enabled. */
   modifiedAt?: string | null | undefined;
 }
-export interface AddressingBgpOnDemand {
+export interface BgpOnDemand {
+  /** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
   advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
   advertisedModifiedAt?: string | null | undefined;
+  /** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
   onDemandEnabled?: boolean | null | undefined;
+  /** Whether the advertisement status of the prefix is locked, meaning it cannot be changed. */
   onDemandLocked?: boolean | null | undefined;
 }
 export interface CreatePrefixBgpPrefixResponse {
+  /** Autonomous System Number (ASN) the prefix will be advertised under. */
   asn?: number | null | undefined;
+  /** Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute */
   asnPrependCount?: number | null | undefined;
+  /** Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route. */
   autoAdvertiseWithdraw?: boolean | null | undefined;
-  bgpSignalOpts?: AddressingBgpSignalOpts | null | undefined;
+  bgpSignalOpts?: BgpSignalOpts | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Identifier of BGP Prefix. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
-  onDemand?: AddressingBgpOnDemand | null | undefined;
+  onDemand?: BgpOnDemand | null | undefined;
 }
 export interface CreatePrefixDelegationRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
   /** Identifier of an IP Prefix. */
   prefixId: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr: string;
+  /** Account identifier for the account to which prefix is being delegated. */
   delegatedAccountId: string;
 }
 export interface CreatePrefixDelegationResponse {
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Account identifier for the account to which prefix is being delegated. */
   delegatedAccountId?: string | null | undefined;
+  /** Identifier of a Delegation. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Identifier of an IP Prefix. */
   parentPrefixId?: string | null | undefined;
 }
 export interface CreatePrefixServiceBindingRequest {
@@ -649,7 +760,9 @@ export interface CreatePrefixServiceBindingRequest {
   accountId: string;
   /** Identifier of an IP Prefix. */
   prefixId: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr: string;
+  /** Identifier of a Service on the Cloudflare network. Available services and their IDs may be found in the **List Services** endpoint. */
   serviceId: string;
 }
 /** When a binding has been deployed to a majority of Cloudflare datacenters, the binding will become active and can be used with its associated service. */
@@ -660,24 +773,81 @@ export interface AddressingProvisioning {
   state?: AddressingProvisioningState | null | undefined;
 }
 export interface CreatePrefixServiceBindingResponse {
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
+  /** Identifier of a Service Binding. */
   id?: string | null | undefined;
+  /** Status of a Service Binding's deployment to the Cloudflare network */
   provisioning?: AddressingProvisioning | null | undefined;
+  /** Identifier of a Service on the Cloudflare network. Available services and their IDs may be found in the **List Services** endpoint. */
   serviceId?: string | null | undefined;
+  /** Name of a service running on the Cloudflare network */
   serviceName?: string | null | undefined;
+}
+export interface CreatePrefixValidateRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an IP Prefix. */
+  prefixId: string;
+}
+export interface CreatePrefixValidateResponse {
+  /** Identifier of a Cloudflare account. */
+  accountId?: string | null | undefined;
+  /** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
+  advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
+  advertisedModifiedAt?: string | null | undefined;
+  /** Approval state of the prefix (P = pending, V = approved). Approval does not advertise the prefix or activate traffic. */
+  approved?: string | null | undefined;
+  /** Autonomous System Number (ASN) the prefix will be advertised under. Use 13335 for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The IRR route and RPKI ROA must authorize this ASN. */
+  asn?: number | null | undefined;
+  /** State of ASN ownership validation for a customer-owned Autonomous System Number (ASN). Returned when an ASN ownership validation result exists. Omitted when validation does not apply, such as for Cloudflare-owned ASNs. Verification is reused for prefixes with the same account and ASN. Refer to [ASN ownership validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#asn-ownership-validation) for state meanings and resolutions. */
+  asnOwnershipValidationState?: AsnOwnershipValidationState | null | undefined;
+  /** State of Autonomous System Provider Authorization (ASPA) validation for a customer-owned ASN. Returned when an ASPA validation result exists. Publishing an ASPA is optional. A published ASPA must authorize AS13335 as a provider. An invalid result blocks approval. If omitted, no ASPA validation result is available. Omission does not indicate successful validation or confirm that no ASPA exists. Refer to [ASPA validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#aspa-validation) for state meanings and resolutions, and [ASPA authorization](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/#aspa-authorization) for publication guidance. */
+  aspaValidationState?: AspaValidationState | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
+  cidr?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  /** Whether Cloudflare is allowed to generate the LOA document on behalf of the prefix owner. */
+  delegateLoaCreation?: boolean | null | undefined;
+  /** Description of the prefix. */
+  description?: string | null | undefined;
+  /** Identifier of an IP Prefix. */
+  id?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
+  irrValidationState?: string | null | undefined;
+  /** Identifier for the uploaded LOA document. */
+  loaDocumentId?: string | null | undefined;
+  modifiedAt?: string | null | undefined;
+  /** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
+  onDemandEnabled?: boolean | null | undefined;
+  /** Whether advertisement status of the prefix is locked, meaning it cannot be changed. */
+  onDemandLocked?: boolean | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
+  ownershipValidationState?: string | null | undefined;
+  /** Token used to verify ownership of the prefix and, when applicable, its ASN. Use the same token for both checks. Refer to the [BYOIP onboarding guide](https://developers.cloudflare.com/byoip/get-started/) for verification instructions. */
+  ownershipValidationToken?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
+  rpkiValidationState?: string | null | undefined;
 }
 export interface CreateRegionalHostnameRequest {
   /** Identifier. */
   zoneId: string;
+  /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
   hostname: string;
+  /** Identifying key for the region */
   regionKey: string;
+  /** Configure which routing method to use for the regional hostname */
   routing?: string | undefined;
 }
 export interface CreateRegionalHostnameResponse {
   /** When the regional hostname was created */
   createdOn: string;
+  /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
   hostname: string;
+  /** Identifying key for the region */
   regionKey: string;
+  /** Configure which routing method to use for the regional hostname */
   routing: string;
 }
 export interface DeleteAddressMapRequest {
@@ -686,13 +856,13 @@ export interface DeleteAddressMapRequest {
   /** Identifier of an Address Map. */
   addressMapId: string;
 }
-export type DeleteAddressMapResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
+export type DeleteAddressMapResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
 export interface DeleteAddressMapResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
 export interface DeleteAddressMapAccountRequest {
   /** Identifier of a Cloudflare account. */
@@ -702,15 +872,15 @@ export interface DeleteAddressMapAccountRequest {
   /** Identifier of a Cloudflare account. */
   memberAccountId: string;
 }
-export type DeleteAddressMapAccountResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
+export type DeleteAddressMapAccountResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
 export interface DeleteAddressMapAccountResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
-export interface DeleteAddressMapIpRequest {
+export interface DeleteAddressMapIpsRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
   /** Identifier of an Address Map. */
@@ -718,13 +888,13 @@ export interface DeleteAddressMapIpRequest {
   /** An IPv4 or IPv6 address. */
   ipAddress: string;
 }
-export type DeleteAddressMapIpResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
-export interface DeleteAddressMapIpResponse {
+export type DeleteAddressMapIpsResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
+export interface DeleteAddressMapIpsResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
 export interface DeleteAddressMapZoneRequest {
   /** Identifier of a Cloudflare account. */
@@ -734,13 +904,13 @@ export interface DeleteAddressMapZoneRequest {
   /** Identifier of a zone. */
   memberZoneId: string;
 }
-export type DeleteAddressMapZoneResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
+export type DeleteAddressMapZoneResponseResultInfo = BulkCreateAddressMapIpsResponseResultInfo;
 export interface DeleteAddressMapZoneResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
   success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
+  resultInfo?: BulkCreateAddressMapIpsResponseResultInfo | null | undefined;
 }
 export interface DeletePrefixRequest {
   /** Identifier of a Cloudflare account. */
@@ -749,6 +919,20 @@ export interface DeletePrefixRequest {
   prefixId: string;
 }
 export interface DeletePrefixResponse {
+  errors: AddressingMessages;
+  messages: AddressingMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+}
+export interface DeletePrefixBgpPrefixRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an IP Prefix. */
+  prefixId: string;
+  /** Identifier of BGP Prefix. */
+  bgpPrefixId: string;
+}
+export interface DeletePrefixBgpPrefixResponse {
   errors: AddressingMessages;
   messages: AddressingMessages;
   /** Whether the API call was successful. */
@@ -763,21 +947,8 @@ export interface DeletePrefixDelegationRequest {
   delegationId: string;
 }
 export interface DeletePrefixDelegationResponse {
+  /** Identifier of a Delegation. */
   id?: string | null | undefined;
-}
-export interface DeletePrefixesBgpPrefixRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an IP Prefix. */
-  prefixId: string;
-  /** Identifier of BGP Prefix. */
-  bgpPrefixId: string;
-}
-export interface AddressingApiResponseCommon {
-  errors: AddressingMessages;
-  messages: AddressingMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
 }
 export interface DeletePrefixServiceBindingRequest {
   /** Identifier of a Cloudflare account. */
@@ -793,14 +964,154 @@ export interface DeleteRegionalHostnameRequest {
   /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
   hostname: string;
 }
-export type DlsMessagesItemSource = AddressingMessagesItemSource;
-export type DlsMessagesItem = AddressingMessagesItem;
-export type DlsMessages = Array<AddressingMessagesItem>;
+export type DlsMessageSource = AddressingMessageSource;
+export type DlsMessage = AddressingMessage;
+export type DlsMessages = Array<AddressingMessage>;
 export interface DeleteRegionalHostnameResponse {
   errors: DlsMessages;
   messages: DlsMessages;
   /** Whether the API call was successful. */
   success: boolean;
+}
+export interface EditAddressMapRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an Address Map. */
+  addressMapId: string;
+  /** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account. */
+  defaultSni?: string | null | undefined;
+  /** An optional description field which may be used to describe the types of IPs or zones on the map. */
+  description?: string | null | undefined;
+  /** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled. */
+  enabled?: boolean | null | undefined;
+}
+export interface EditAddressMapResponse {
+  /** If set to false, then the Address Map cannot be deleted via API. This is true for Cloudflare-managed maps. */
+  canDelete?: boolean | null | undefined;
+  /** If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps. */
+  canModifyIps?: boolean | null | undefined;
+  createdAt?: string | null | undefined;
+  /** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account. */
+  defaultSni?: string | null | undefined;
+  /** An optional description field which may be used to describe the types of IPs or zones on the map. */
+  description?: string | null | undefined;
+  /** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled. */
+  enabled?: boolean | null | undefined;
+  /** Identifier of an Address Map. */
+  id?: string | null | undefined;
+  modifiedAt?: string | null | undefined;
+}
+export interface EditPrefixRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an IP Prefix. */
+  prefixId: string;
+  /** Description of the prefix. */
+  description: string;
+}
+export interface EditPrefixResponse {
+  /** Identifier of a Cloudflare account. */
+  accountId?: string | null | undefined;
+  /** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
+  advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
+  advertisedModifiedAt?: string | null | undefined;
+  /** Approval state of the prefix (P = pending, V = approved). Approval does not advertise the prefix or activate traffic. */
+  approved?: string | null | undefined;
+  /** Autonomous System Number (ASN) the prefix will be advertised under. Use 13335 for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The IRR route and RPKI ROA must authorize this ASN. */
+  asn?: number | null | undefined;
+  /** State of ASN ownership validation for a customer-owned Autonomous System Number (ASN). Returned when an ASN ownership validation result exists. Omitted when validation does not apply, such as for Cloudflare-owned ASNs. Verification is reused for prefixes with the same account and ASN. Refer to [ASN ownership validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#asn-ownership-validation) for state meanings and resolutions. */
+  asnOwnershipValidationState?: AsnOwnershipValidationState | null | undefined;
+  /** State of Autonomous System Provider Authorization (ASPA) validation for a customer-owned ASN. Returned when an ASPA validation result exists. Publishing an ASPA is optional. A published ASPA must authorize AS13335 as a provider. An invalid result blocks approval. If omitted, no ASPA validation result is available. Omission does not indicate successful validation or confirm that no ASPA exists. Refer to [ASPA validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#aspa-validation) for state meanings and resolutions, and [ASPA authorization](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/#aspa-authorization) for publication guidance. */
+  aspaValidationState?: AspaValidationState | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
+  cidr?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  /** Whether Cloudflare is allowed to generate the LOA document on behalf of the prefix owner. */
+  delegateLoaCreation?: boolean | null | undefined;
+  /** Description of the prefix. */
+  description?: string | null | undefined;
+  /** Identifier of an IP Prefix. */
+  id?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
+  irrValidationState?: string | null | undefined;
+  /** Identifier for the uploaded LOA document. */
+  loaDocumentId?: string | null | undefined;
+  modifiedAt?: string | null | undefined;
+  /** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
+  onDemandEnabled?: boolean | null | undefined;
+  /** Whether advertisement status of the prefix is locked, meaning it cannot be changed. */
+  onDemandLocked?: boolean | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
+  ownershipValidationState?: string | null | undefined;
+  /** Token used to verify ownership of the prefix and, when applicable, its ASN. Use the same token for both checks. Refer to the [BYOIP onboarding guide](https://developers.cloudflare.com/byoip/get-started/) for verification instructions. */
+  ownershipValidationToken?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
+  rpkiValidationState?: string | null | undefined;
+}
+export interface EditPrefixAdvertisementStatusRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an IP Prefix. */
+  prefixId: string;
+  /** Advertisement status of the prefix. If `true`, the BGP route for the prefix is advertised to the Internet. If `false`, the BGP route is withdrawn. */
+  advertised: boolean;
+}
+export interface EditPrefixAdvertisementStatusResponse {
+  /** Advertisement status of the prefix. If `true`, the BGP route for the prefix is advertised to the Internet. If `false`, the BGP route is withdrawn. */
+  advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
+  advertisedModifiedAt?: string | null | undefined;
+}
+export interface EditPrefixBgpPrefixRequestOnDemand {
+  advertised?: boolean | undefined;
+}
+export interface EditPrefixBgpPrefixRequest {
+  /** Identifier of a Cloudflare account. */
+  accountId: string;
+  /** Identifier of an IP Prefix. */
+  prefixId: string;
+  /** Identifier of BGP Prefix. */
+  bgpPrefixId: string;
+  /** Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute */
+  asnPrependCount?: number | undefined;
+  /** Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route. */
+  autoAdvertiseWithdraw?: boolean | undefined;
+  onDemand?: EditPrefixBgpPrefixRequestOnDemand | undefined;
+}
+export interface EditPrefixBgpPrefixResponse {
+  /** Autonomous System Number (ASN) the prefix will be advertised under. */
+  asn?: number | null | undefined;
+  /** Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute */
+  asnPrependCount?: number | null | undefined;
+  /** Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route. */
+  autoAdvertiseWithdraw?: boolean | null | undefined;
+  bgpSignalOpts?: BgpSignalOpts | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
+  cidr?: string | null | undefined;
+  createdAt?: string | null | undefined;
+  /** Identifier of BGP Prefix. */
+  id?: string | null | undefined;
+  modifiedAt?: string | null | undefined;
+  onDemand?: BgpOnDemand | null | undefined;
+}
+export interface EditRegionalHostnameRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
+  hostname: string;
+  /** Identifying key for the region */
+  regionKey: string;
+}
+export interface EditRegionalHostnameResponse {
+  /** When the regional hostname was created */
+  createdOn: string;
+  /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
+  hostname: string;
+  /** Identifying key for the region */
+  regionKey: string;
+  /** Configure which routing method to use for the regional hostname */
+  routing: string;
 }
 export interface GetAddressMapRequest {
   /** Identifier of a Cloudflare account. */
@@ -809,15 +1120,23 @@ export interface GetAddressMapRequest {
   addressMapId: string;
 }
 export interface GetAddressMapResponse {
+  /** If set to false, then the Address Map cannot be deleted via API. This is true for Cloudflare-managed maps. */
   canDelete?: boolean | null | undefined;
+  /** If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps. */
   canModifyIps?: boolean | null | undefined;
   createdAt?: string | null | undefined;
+  /** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account. */
   defaultSni?: string | null | undefined;
+  /** An optional description field which may be used to describe the types of IPs or zones on the map. */
   description?: string | null | undefined;
+  /** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled. */
   enabled?: boolean | null | undefined;
+  /** Identifier of an Address Map. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** The set of IPs on the Address Map. */
   ips?: AddressingIps | null | undefined;
+  /** Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership. */
   memberships?: AddressingMemberships | null | undefined;
 }
 export interface GetLoaDocumentRequest {
@@ -836,25 +1155,43 @@ export interface GetPrefixRequest {
   prefixId: string;
 }
 export interface GetPrefixResponse {
+  /** Identifier of a Cloudflare account. */
   accountId?: string | null | undefined;
+  /** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
   advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
   advertisedModifiedAt?: string | null | undefined;
+  /** Approval state of the prefix (P = pending, V = approved). Approval does not advertise the prefix or activate traffic. */
   approved?: string | null | undefined;
+  /** Autonomous System Number (ASN) the prefix will be advertised under. Use 13335 for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The IRR route and RPKI ROA must authorize this ASN. */
   asn?: number | null | undefined;
-  asnOwnershipValidationState?: AddressingAsnOwnershipValidationState | null | undefined;
-  aspaValidationState?: AddressingAspaValidationState | null | undefined;
+  /** State of ASN ownership validation for a customer-owned Autonomous System Number (ASN). Returned when an ASN ownership validation result exists. Omitted when validation does not apply, such as for Cloudflare-owned ASNs. Verification is reused for prefixes with the same account and ASN. Refer to [ASN ownership validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#asn-ownership-validation) for state meanings and resolutions. */
+  asnOwnershipValidationState?: AsnOwnershipValidationState | null | undefined;
+  /** State of Autonomous System Provider Authorization (ASPA) validation for a customer-owned ASN. Returned when an ASPA validation result exists. Publishing an ASPA is optional. A published ASPA must authorize AS13335 as a provider. An invalid result blocks approval. If omitted, no ASPA validation result is available. Omission does not indicate successful validation or confirm that no ASPA exists. Refer to [ASPA validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#aspa-validation) for state meanings and resolutions, and [ASPA authorization](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/#aspa-authorization) for publication guidance. */
+  aspaValidationState?: AspaValidationState | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Whether Cloudflare is allowed to generate the LOA document on behalf of the prefix owner. */
   delegateLoaCreation?: boolean | null | undefined;
+  /** Description of the prefix. */
   description?: string | null | undefined;
+  /** Identifier of an IP Prefix. */
   id?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   irrValidationState?: string | null | undefined;
+  /** Identifier for the uploaded LOA document. */
   loaDocumentId?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
   onDemandEnabled?: boolean | null | undefined;
+  /** Whether advertisement status of the prefix is locked, meaning it cannot be changed. */
   onDemandLocked?: boolean | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   ownershipValidationState?: string | null | undefined;
+  /** Token used to verify ownership of the prefix and, when applicable, its ASN. Use the same token for both checks. Refer to the [BYOIP onboarding guide](https://developers.cloudflare.com/byoip/get-started/) for verification instructions. */
   ownershipValidationToken?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   rpkiValidationState?: string | null | undefined;
 }
 export interface GetPrefixAdvertisementStatusRequest {
@@ -864,7 +1201,9 @@ export interface GetPrefixAdvertisementStatusRequest {
   prefixId: string;
 }
 export interface GetPrefixAdvertisementStatusResponse {
+  /** Advertisement status of the prefix. If `true`, the BGP route for the prefix is advertised to the Internet. If `false`, the BGP route is withdrawn. */
   advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
   advertisedModifiedAt?: string | null | undefined;
 }
 export interface GetPrefixBgpPrefixRequest {
@@ -876,15 +1215,20 @@ export interface GetPrefixBgpPrefixRequest {
   bgpPrefixId: string;
 }
 export interface GetPrefixBgpPrefixResponse {
+  /** Autonomous System Number (ASN) the prefix will be advertised under. */
   asn?: number | null | undefined;
+  /** Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute */
   asnPrependCount?: number | null | undefined;
+  /** Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route. */
   autoAdvertiseWithdraw?: boolean | null | undefined;
-  bgpSignalOpts?: AddressingBgpSignalOpts | null | undefined;
+  bgpSignalOpts?: BgpSignalOpts | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Identifier of BGP Prefix. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
-  onDemand?: AddressingBgpOnDemand | null | undefined;
+  onDemand?: BgpOnDemand | null | undefined;
 }
 export interface GetPrefixServiceBindingRequest {
   /** Identifier of a Cloudflare account. */
@@ -895,10 +1239,15 @@ export interface GetPrefixServiceBindingRequest {
   bindingId: string;
 }
 export interface GetPrefixServiceBindingResponse {
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
+  /** Identifier of a Service Binding. */
   id?: string | null | undefined;
+  /** Status of a Service Binding's deployment to the Cloudflare network */
   provisioning?: AddressingProvisioning | null | undefined;
+  /** Identifier of a Service on the Cloudflare network. Available services and their IDs may be found in the **List Services** endpoint. */
   serviceId?: string | null | undefined;
+  /** Name of a service running on the Cloudflare network */
   serviceName?: string | null | undefined;
 }
 export interface GetRegionalHostnameRequest {
@@ -910,27 +1259,36 @@ export interface GetRegionalHostnameRequest {
 export interface GetRegionalHostnameResponse {
   /** When the regional hostname was created */
   createdOn: string;
+  /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
   hostname: string;
+  /** Identifying key for the region */
   regionKey: string;
+  /** Configure which routing method to use for the regional hostname */
   routing: string;
 }
 export interface ListAddressMapsRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
 }
-export interface AddressingAddressMaps {
+export interface AddressMaps {
+  /** If set to false, then the Address Map cannot be deleted via API. This is true for Cloudflare-managed maps. */
   canDelete?: boolean | null | undefined;
+  /** If set to false, then the IPs on the Address Map cannot be modified via the API. This is true for Cloudflare-managed maps. */
   canModifyIps?: boolean | null | undefined;
   createdAt?: string | null | undefined;
+  /** If you have legacy TLS clients which do not send the TLS server name indicator, then you can specify one default SNI on the map. If Cloudflare receives a TLS handshake from a client without an SNI, it will respond with the default SNI on those IPs. The default SNI can be any valid zone or subdomain owned by the account. */
   defaultSni?: string | null | undefined;
+  /** An optional description field which may be used to describe the types of IPs or zones on the map. */
   description?: string | null | undefined;
+  /** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled. */
   enabled?: boolean | null | undefined;
+  /** Identifier of an Address Map. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
 }
-export type ListAddressMapsResponseBodyList = Array<AddressingAddressMaps>;
+export type ListAddressMapsResponseResult = Array<AddressMaps>;
 export interface ListAddressMapsResponse {
-  result: ListAddressMapsResponseBodyList;
+  result: ListAddressMapsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -939,57 +1297,73 @@ export interface ListLeasesRequest {
   accountId: string;
 }
 /** CIDRs attached to the lease */
-export type AddressingLeaseCidrsList = Array<string>;
+export type AddressingLeaseCidrs = Array<string>;
 export interface AddressingLease {
   /** Timestamp of the moment the lease was created. */
   activeFrom?: string | null | undefined;
   /** CIDRs attached to the lease */
-  cidrs?: AddressingLeaseCidrsList | null | undefined;
+  cidrs?: AddressingLeaseCidrs | null | undefined;
+  /** Timestamp of the moment the object was created. */
   createdAt?: string | null | undefined;
+  /** Identifier for the lease */
   id?: string | null | undefined;
+  /** Timestamp of the moment the object was modified. */
   modifiedAt?: string | null | undefined;
+  /** Cloudflare account ID of the account owning the lease. */
   ownerId?: string | null | undefined;
   /** Describes the purpose of the addresses. */
   purpose?: string | null | undefined;
 }
-export type ListLeasesResponseBodyList = Array<AddressingLease>;
-export type ListLeasesResponse = ListLeasesResponseBodyList;
+export type ListLeasesResponseResult = Array<AddressingLease>;
+export type ListLeasesResponse = ListLeasesResponseResult;
 export interface ListLoaDocumentsRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
 }
-export interface AddressingLoaDocument {
+export interface LoaDocument {
+  /** Identifier of a Cloudflare account. */
   accountId?: string | null | undefined;
+  /** Whether the LOA has been auto-generated for the prefix owner by Cloudflare. */
   autoGenerated?: boolean | null | undefined;
   created?: string | null | undefined;
+  /** Name of LOA document. Max file size 10MB, and supported filetype is pdf. */
   filename?: string | null | undefined;
+  /** Identifier for the uploaded LOA document. */
   id?: string | null | undefined;
+  /** File size of the uploaded LOA document. */
   sizeBytes?: number | null | undefined;
+  /** Whether the LOA has been verified by Cloudflare staff. */
   verified?: boolean | null | undefined;
+  /** Timestamp of the moment the LOA was marked as validated. */
   verifiedAt?: string | null | undefined;
 }
-export type ListLoaDocumentsResponseBodyList = Array<AddressingLoaDocument>;
-export type ListLoaDocumentsResponse = ListLoaDocumentsResponseBodyList;
+export type ListLoaDocumentsResponseResult = Array<LoaDocument>;
+export type ListLoaDocumentsResponse = ListLoaDocumentsResponseResult;
 export interface ListPrefixBgpPrefixesRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
   /** Identifier of an IP Prefix. */
   prefixId: string;
 }
-export interface AddressingIpamBgpPrefixes {
+export interface IpamBgpPrefixes {
+  /** Autonomous System Number (ASN) the prefix will be advertised under. */
   asn?: number | null | undefined;
+  /** Number of times to prepend the Cloudflare ASN to the BGP AS-Path attribute */
   asnPrependCount?: number | null | undefined;
+  /** Determines if Cloudflare advertises a BYOIP BGP prefix even when there is no matching BGP prefix in the Magic routing table. When true, Cloudflare will automatically withdraw the BGP prefix when there are no matching BGP routes, and will resume advertising when there is at least one matching BGP route. */
   autoAdvertiseWithdraw?: boolean | null | undefined;
-  bgpSignalOpts?: AddressingBgpSignalOpts | null | undefined;
+  bgpSignalOpts?: BgpSignalOpts | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Identifier of BGP Prefix. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
-  onDemand?: AddressingBgpOnDemand | null | undefined;
+  onDemand?: BgpOnDemand | null | undefined;
 }
-export type ListPrefixBgpPrefixesResponseBodyList = Array<AddressingIpamBgpPrefixes>;
+export type ListPrefixBgpPrefixesResponseResult = Array<IpamBgpPrefixes>;
 export interface ListPrefixBgpPrefixesResponse {
-  result: ListPrefixBgpPrefixesResponseBodyList;
+  result: ListPrefixBgpPrefixesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -999,17 +1373,21 @@ export interface ListPrefixDelegationsRequest {
   /** Identifier of an IP Prefix. */
   prefixId: string;
 }
-export interface AddressingIpamDelegations {
+export interface IpamDelegations {
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Account identifier for the account to which prefix is being delegated. */
   delegatedAccountId?: string | null | undefined;
+  /** Identifier of a Delegation. */
   id?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Identifier of an IP Prefix. */
   parentPrefixId?: string | null | undefined;
 }
-export type ListPrefixDelegationsResponseBodyList = Array<AddressingIpamDelegations>;
+export type ListPrefixDelegationsResponseResult = Array<IpamDelegations>;
 export interface ListPrefixDelegationsResponse {
-  result: ListPrefixDelegationsResponseBodyList;
+  result: ListPrefixDelegationsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1017,31 +1395,49 @@ export interface ListPrefixesRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
 }
-export interface AddressingIpamPrefixes {
+export interface IpamPrefixes {
+  /** Identifier of a Cloudflare account. */
   accountId?: string | null | undefined;
+  /** Prefix advertisement status to the Internet. This field is only not 'null' if on demand is enabled. */
   advertised?: boolean | null | undefined;
+  /** Last time the advertisement status was changed. This field is only not 'null' if on demand is enabled. */
   advertisedModifiedAt?: string | null | undefined;
+  /** Approval state of the prefix (P = pending, V = approved). Approval does not advertise the prefix or activate traffic. */
   approved?: string | null | undefined;
+  /** Autonomous System Number (ASN) the prefix will be advertised under. Use 13335 for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The IRR route and RPKI ROA must authorize this ASN. */
   asn?: number | null | undefined;
-  asnOwnershipValidationState?: AddressingAsnOwnershipValidationState | null | undefined;
-  aspaValidationState?: AddressingAspaValidationState | null | undefined;
+  /** State of ASN ownership validation for a customer-owned Autonomous System Number (ASN). Returned when an ASN ownership validation result exists. Omitted when validation does not apply, such as for Cloudflare-owned ASNs. Verification is reused for prefixes with the same account and ASN. Refer to [ASN ownership validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#asn-ownership-validation) for state meanings and resolutions. */
+  asnOwnershipValidationState?: AsnOwnershipValidationState | null | undefined;
+  /** State of Autonomous System Provider Authorization (ASPA) validation for a customer-owned ASN. Returned when an ASPA validation result exists. Publishing an ASPA is optional. A published ASPA must authorize AS13335 as a provider. An invalid result blocks approval. If omitted, no ASPA validation result is available. Omission does not indicate successful validation or confirm that no ASPA exists. Refer to [ASPA validation states](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#aspa-validation) for state meanings and resolutions, and [ASPA authorization](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/#aspa-authorization) for publication guidance. */
+  aspaValidationState?: AspaValidationState | null | undefined;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
   createdAt?: string | null | undefined;
+  /** Whether Cloudflare is allowed to generate the LOA document on behalf of the prefix owner. */
   delegateLoaCreation?: boolean | null | undefined;
+  /** Description of the prefix. */
   description?: string | null | undefined;
+  /** Identifier of an IP Prefix. */
   id?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   irrValidationState?: string | null | undefined;
+  /** Identifier for the uploaded LOA document. */
   loaDocumentId?: string | null | undefined;
   modifiedAt?: string | null | undefined;
+  /** Whether advertisement of the prefix to the Internet may be dynamically enabled or disabled. */
   onDemandEnabled?: boolean | null | undefined;
+  /** Whether advertisement status of the prefix is locked, meaning it cannot be changed. */
   onDemandLocked?: boolean | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   ownershipValidationState?: string | null | undefined;
+  /** Token used to verify ownership of the prefix and, when applicable, its ASN. Use the same token for both checks. Refer to the [BYOIP onboarding guide](https://developers.cloudflare.com/byoip/get-started/) for verification instructions. */
   ownershipValidationToken?: string | null | undefined;
+  /** State of one kind of validation for an IP prefix. */
   rpkiValidationState?: string | null | undefined;
 }
-export type ListPrefixesResponseBodyList = Array<AddressingIpamPrefixes>;
+export type ListPrefixesResponseResult = Array<IpamPrefixes>;
 export interface ListPrefixesResponse {
-  result: ListPrefixesResponseBodyList;
+  result: ListPrefixesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1051,16 +1447,21 @@ export interface ListPrefixServiceBindingsRequest {
   /** Identifier of an IP Prefix. */
   prefixId: string;
 }
-export interface AddressingServiceBinding {
+export interface ServiceBinding {
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   cidr?: string | null | undefined;
+  /** Identifier of a Service Binding. */
   id?: string | null | undefined;
+  /** Status of a Service Binding's deployment to the Cloudflare network */
   provisioning?: AddressingProvisioning | null | undefined;
+  /** Identifier of a Service on the Cloudflare network. Available services and their IDs may be found in the **List Services** endpoint. */
   serviceId?: string | null | undefined;
+  /** Name of a service running on the Cloudflare network */
   serviceName?: string | null | undefined;
 }
-export type ListPrefixServiceBindingsResponseBodyList = Array<AddressingServiceBinding>;
+export type ListPrefixServiceBindingsResponseResult = Array<ServiceBinding>;
 export interface ListPrefixServiceBindingsResponse {
-  result: ListPrefixServiceBindingsResponseBodyList;
+  result: ListPrefixServiceBindingsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1068,15 +1469,16 @@ export interface ListRegionalHostnameRegionsRequest {
   /** Identifier. */
   accountId: string;
 }
-export interface ListRegionalHostnameRegionsResponseBodyItem {
+export interface ListRegionalHostnameRegionsResponseResultItem {
+  /** Identifying key for the region */
   key?: string | null | undefined;
   /** Human-readable text label for the region */
   label?: string | null | undefined;
 }
-export type ListRegionalHostnameRegionsResponseBodyList =
-  Array<ListRegionalHostnameRegionsResponseBodyItem>;
+export type ListRegionalHostnameRegionsResponseResult =
+  Array<ListRegionalHostnameRegionsResponseResultItem>;
 export interface ListRegionalHostnameRegionsResponse {
-  result: ListRegionalHostnameRegionsResponseBodyList;
+  result: ListRegionalHostnameRegionsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1084,16 +1486,19 @@ export interface ListRegionalHostnamesRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface DlsRegionalHostnameResponse {
+export interface RegionalHostnameResponse {
   /** When the regional hostname was created */
   createdOn: string;
+  /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
   hostname: string;
+  /** Identifying key for the region */
   regionKey: string;
+  /** Configure which routing method to use for the regional hostname */
   routing: string;
 }
-export type ListRegionalHostnamesResponseBodyList = Array<DlsRegionalHostnameResponse>;
+export type ListRegionalHostnamesResponseResult = Array<RegionalHostnameResponse>;
 export interface ListRegionalHostnamesResponse {
-  result: ListRegionalHostnamesResponseBodyList;
+  result: ListRegionalHostnamesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1101,260 +1506,88 @@ export interface ListServicesRequest {
   /** Identifier of a Cloudflare account. */
   accountId: string;
 }
-export interface ListServicesResponseBodyItem {
+export interface ListServicesResponseResultItem {
+  /** Identifier of a Service on the Cloudflare network. Available services and their IDs may be found in the **List Services** endpoint. */
   id?: string | null | undefined;
+  /** Name of a service running on the Cloudflare network */
   name?: string | null | undefined;
 }
-export type ListServicesResponseBodyList = Array<ListServicesResponseBodyItem>;
+export type ListServicesResponseResult = Array<ListServicesResponseResultItem>;
 export interface ListServicesResponse {
-  result: ListServicesResponseBodyList;
+  result: ListServicesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface PatchAddressMapRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an Address Map. */
-  addressMapId: string;
-  defaultSni?: string | null | undefined;
-  description?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-}
-export interface PatchAddressMapResponse {
-  canDelete?: boolean | null | undefined;
-  canModifyIps?: boolean | null | undefined;
-  createdAt?: string | null | undefined;
-  defaultSni?: string | null | undefined;
-  description?: string | null | undefined;
-  enabled?: boolean | null | undefined;
-  id?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-}
-export interface PatchPrefixRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an IP Prefix. */
-  prefixId: string;
-  description: string;
-}
-export interface PatchPrefixResponse {
-  accountId?: string | null | undefined;
-  advertised?: boolean | null | undefined;
-  advertisedModifiedAt?: string | null | undefined;
-  approved?: string | null | undefined;
-  asn?: number | null | undefined;
-  asnOwnershipValidationState?: AddressingAsnOwnershipValidationState | null | undefined;
-  aspaValidationState?: AddressingAspaValidationState | null | undefined;
-  cidr?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  delegateLoaCreation?: boolean | null | undefined;
-  description?: string | null | undefined;
-  id?: string | null | undefined;
-  irrValidationState?: string | null | undefined;
-  loaDocumentId?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  onDemandEnabled?: boolean | null | undefined;
-  onDemandLocked?: boolean | null | undefined;
-  ownershipValidationState?: string | null | undefined;
-  ownershipValidationToken?: string | null | undefined;
-  rpkiValidationState?: string | null | undefined;
-}
-export interface PatchPrefixAdvertisementStatusRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an IP Prefix. */
-  prefixId: string;
-  advertised: boolean;
-}
-export interface PatchPrefixAdvertisementStatusResponse {
-  advertised?: boolean | null | undefined;
-  advertisedModifiedAt?: string | null | undefined;
-}
-export interface PatchPrefixBgpPrefixRequestOnDemand {
-  advertised?: boolean | undefined;
-}
-export interface PatchPrefixBgpPrefixRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an IP Prefix. */
-  prefixId: string;
-  /** Identifier of BGP Prefix. */
-  bgpPrefixId: string;
-  asnPrependCount?: number | undefined;
-  autoAdvertiseWithdraw?: boolean | undefined;
-  onDemand?: PatchPrefixBgpPrefixRequestOnDemand | undefined;
-}
-export interface PatchPrefixBgpPrefixResponse {
-  asn?: number | null | undefined;
-  asnPrependCount?: number | null | undefined;
-  autoAdvertiseWithdraw?: boolean | null | undefined;
-  bgpSignalOpts?: AddressingBgpSignalOpts | null | undefined;
-  cidr?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  id?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  onDemand?: AddressingBgpOnDemand | null | undefined;
-}
-export interface PatchRegionalHostnameRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** DNS hostname to be regionalized, must be a subdomain of the zone. Wildcards are supported for one level, e.g `*.example.com` */
-  hostname: string;
-  regionKey: string;
-}
-export interface PatchRegionalHostnameResponse {
-  /** When the regional hostname was created */
-  createdOn: string;
-  hostname: string;
-  regionKey: string;
-  routing: string;
-}
-export interface PutAddressMapAccountRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an Address Map. */
-  addressMapId: string;
-  /** Identifier of a Cloudflare account. */
-  memberAccountId: string;
-}
-export type PutAddressMapAccountResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
-export interface PutAddressMapAccountResponse {
-  errors: AddressingMessages;
-  messages: AddressingMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
-}
-export interface PutAddressMapIpRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an Address Map. */
-  addressMapId: string;
-  /** An IPv4 or IPv6 address. */
-  ipAddress: string;
-}
-export type PutAddressMapIpResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
-export interface PutAddressMapIpResponse {
-  errors: AddressingMessages;
-  messages: AddressingMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
-}
-export interface PutAddressMapZoneRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an Address Map. */
-  addressMapId: string;
-  /** Identifier of a zone. */
-  memberZoneId: string;
-}
-export type PutAddressMapZoneResponseResultInfo = AddressMapsIpsBulkCreateResponseResultInfo;
-export interface PutAddressMapZoneResponse {
-  errors: AddressingMessages;
-  messages: AddressingMessages;
-  /** Whether the API call was successful. */
-  success: boolean;
-  resultInfo?: AddressMapsIpsBulkCreateResponseResultInfo | null | undefined;
-}
-export interface ValidatePrefixRequest {
-  /** Identifier of a Cloudflare account. */
-  accountId: string;
-  /** Identifier of an IP Prefix. */
-  prefixId: string;
-}
-export interface ValidatePrefixResponse {
-  accountId?: string | null | undefined;
-  advertised?: boolean | null | undefined;
-  advertisedModifiedAt?: string | null | undefined;
-  approved?: string | null | undefined;
-  asn?: number | null | undefined;
-  asnOwnershipValidationState?: AddressingAsnOwnershipValidationState | null | undefined;
-  aspaValidationState?: AddressingAspaValidationState | null | undefined;
-  cidr?: string | null | undefined;
-  createdAt?: string | null | undefined;
-  delegateLoaCreation?: boolean | null | undefined;
-  description?: string | null | undefined;
-  id?: string | null | undefined;
-  irrValidationState?: string | null | undefined;
-  loaDocumentId?: string | null | undefined;
-  modifiedAt?: string | null | undefined;
-  onDemandEnabled?: boolean | null | undefined;
-  onDemandLocked?: boolean | null | undefined;
-  ownershipValidationState?: string | null | undefined;
-  ownershipValidationToken?: string | null | undefined;
-  rpkiValidationState?: string | null | undefined;
-}
-export type AddressMapsIpsBulkCreateError = CloudflareOpError;
+export type BulkCreateAddressMapIpsError = CloudflareOpError;
 /** Add Multiple IPs to an Address Map Add multiple IPs to a particular address map. */
-export const addressMapsIpsBulkCreate: API.OperationMethod<
-  AddressMapsIpsBulkCreateRequest,
-  AddressMapsIpsBulkCreateResponse,
-  AddressMapsIpsBulkCreateError,
+export const bulkCreateAddressMapIps: API.OperationMethod<
+  BulkCreateAddressMapIpsRequest,
+  BulkCreateAddressMapIpsResponse,
+  BulkCreateAddressMapIpsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<AddressMapsIpsBulkCreateRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<AddressMapsIpsBulkCreateResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<BulkCreateAddressMapIpsRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<BulkCreateAddressMapIpsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AddressMapsIpsBulkCreate",
+  span: "BulkCreateAddressMapIps",
 }));
 
-export type AddressMapsIpsBulkDeleteError = CloudflareOpError;
-/** Remove Multiple IPs from an Address Map Remove multiple IPs from a particular address map. */
-export const addressMapsIpsBulkDelete: API.OperationMethod<
-  AddressMapsIpsBulkDeleteRequest,
-  AddressMapsIpsBulkDeleteResponse,
-  AddressMapsIpsBulkDeleteError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<AddressMapsIpsBulkDeleteRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<AddressMapsIpsBulkDeleteResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "AddressMapsIpsBulkDelete",
-}));
-
-export type AddressMapsZonesBulkCreateError = CloudflareOpError;
+export type BulkCreateAddressMapZonesError = CloudflareOpError;
 /** Add Multiple Zones to an Address Map Add multiple zones as members of a particular address map. */
-export const addressMapsZonesBulkCreate: API.OperationMethod<
-  AddressMapsZonesBulkCreateRequest,
-  AddressMapsZonesBulkCreateResponse,
-  AddressMapsZonesBulkCreateError,
+export const bulkCreateAddressMapZones: API.OperationMethod<
+  BulkCreateAddressMapZonesRequest,
+  BulkCreateAddressMapZonesResponse,
+  BulkCreateAddressMapZonesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<AddressMapsZonesBulkCreateRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<AddressMapsZonesBulkCreateResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<BulkCreateAddressMapZonesRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<BulkCreateAddressMapZonesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AddressMapsZonesBulkCreate",
+  span: "BulkCreateAddressMapZones",
 }));
 
-export type AddressMapsZonesBulkDeleteError = CloudflareOpError;
-/** Remove Multiple Zones from an Address Map Remove multiple zones as members of a particular address map. */
-export const addressMapsZonesBulkDelete: API.OperationMethod<
-  AddressMapsZonesBulkDeleteRequest,
-  AddressMapsZonesBulkDeleteResponse,
-  AddressMapsZonesBulkDeleteError,
+export type BulkDeleteAddressMapIpsError = CloudflareOpError;
+/** Remove Multiple IPs from an Address Map Remove multiple IPs from a particular address map. */
+export const bulkDeleteAddressMapIps: API.OperationMethod<
+  BulkDeleteAddressMapIpsRequest,
+  BulkDeleteAddressMapIpsResponse,
+  BulkDeleteAddressMapIpsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<AddressMapsZonesBulkDeleteRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<AddressMapsZonesBulkDeleteResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<BulkDeleteAddressMapIpsRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<BulkDeleteAddressMapIpsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "AddressMapsZonesBulkDelete",
+  span: "BulkDeleteAddressMapIps",
+}));
+
+export type BulkDeleteAddressMapZonesError = CloudflareOpError;
+/** Remove Multiple Zones from an Address Map Remove multiple zones as members of a particular address map. */
+export const bulkDeleteAddressMapZones: API.OperationMethod<
+  BulkDeleteAddressMapZonesRequest,
+  BulkDeleteAddressMapZonesResponse,
+  BulkDeleteAddressMapZonesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<BulkDeleteAddressMapZonesRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<BulkDeleteAddressMapZonesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteAddressMapZones",
 }));
 
 export type CreateAddressMapError =
@@ -1379,6 +1612,73 @@ export const createAddressMap: API.OperationMethod<
   span: "CreateAddressMap",
 }));
 
+export type CreateAddressMapAccountError =
+  | MethodNotAllowed
+  | FeatureNotEnabled
+  | InvalidAccountId
+  | CloudflareOpError;
+/** Add an account membership to an Address Map Add an account as a member of a particular address map. */
+export const createAddressMapAccount: API.OperationMethod<
+  CreateAddressMapAccountRequest,
+  CreateAddressMapAccountResponse,
+  CreateAddressMapAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<CreateAddressMapAccountRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<CreateAddressMapAccountResponse>,
+  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAddressMapAccount",
+}));
+
+export type CreateAddressMapIpsError =
+  | MethodNotAllowed
+  | FeatureNotEnabled
+  | InvalidAccountId
+  | AddressMapNotFound
+  | CloudflareOpError;
+/** Add an IP to an Address Map Add an IP from a prefix owned by the account to a particular address map. */
+export const createAddressMapIps: API.OperationMethod<
+  CreateAddressMapIpsRequest,
+  CreateAddressMapIpsResponse,
+  CreateAddressMapIpsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c10, 0) as any as S.Schema<CreateAddressMapIpsRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<CreateAddressMapIpsResponse>,
+  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId, AddressMapNotFound],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAddressMapIps",
+}));
+
+export type CreateAddressMapZoneError =
+  | MethodNotAllowed
+  | FeatureNotEnabled
+  | InvalidAccountId
+  | CloudflareOpError;
+/** Add a zone membership to an Address Map Add a zone as a member of a particular address map. */
+export const createAddressMapZone: API.OperationMethod<
+  CreateAddressMapZoneRequest,
+  CreateAddressMapZoneResponse,
+  CreateAddressMapZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<CreateAddressMapZoneRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<CreateAddressMapZoneResponse>,
+  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAddressMapZone",
+}));
+
 export type CreateLoaDocumentError = InvalidAccountId | InvalidLoaForm | CloudflareOpError;
 /** Upload LOA Document Submit LOA document (pdf format) under the account. */
 export const createLoaDocument: API.OperationMethod<
@@ -1387,8 +1687,8 @@ export const createLoaDocument: API.OperationMethod<
   CreateLoaDocumentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<CreateLoaDocumentRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<CreateLoaDocumentResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<CreateLoaDocumentRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<CreateLoaDocumentResponse>,
   errors: [InvalidAccountId, InvalidLoaForm],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1409,8 +1709,8 @@ export const createPrefix: API.OperationMethod<
   CreatePrefixError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<CreatePrefixRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<CreatePrefixResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<CreatePrefixRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<CreatePrefixResponse>,
   errors: [InvalidAccountId, InvalidNetworkCidr, IrrEntryNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1431,8 +1731,8 @@ export const createPrefixBgpPrefix: API.OperationMethod<
   CreatePrefixBgpPrefixError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<CreatePrefixBgpPrefixRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<CreatePrefixBgpPrefixResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<CreatePrefixBgpPrefixRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<CreatePrefixBgpPrefixResponse>,
   errors: [NonexistentAccountPrefix, InvalidAccountId, InvalidNetworkCidr],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1453,8 +1753,8 @@ export const createPrefixDelegation: API.OperationMethod<
   CreatePrefixDelegationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreatePrefixDelegationRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<CreatePrefixDelegationResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreatePrefixDelegationRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<CreatePrefixDelegationResponse>,
   errors: [PrefixNotFound, MissingAccountId, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1474,14 +1774,32 @@ export const createPrefixServiceBinding: API.OperationMethod<
   CreatePrefixServiceBindingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreatePrefixServiceBindingRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<CreatePrefixServiceBindingResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreatePrefixServiceBindingRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<CreatePrefixServiceBindingResponse>,
   errors: [UnsupportedBindingConfiguration, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreatePrefixServiceBinding",
+}));
+
+export type CreatePrefixValidateError = CloudflareOpError;
+/** Validate Prefix Triggers a new prefix validation. The checks run asynchronously and include IRR, RPKI, prefix ownership, and, when applicable, ASN ownership and Autonomous System Provider Authorization (ASPA). Use Prefix Details to monitor the results. Approval does not advertise the prefix or activate traffic. */
+export const createPrefixValidate: API.OperationMethod<
+  CreatePrefixValidateRequest,
+  CreatePrefixValidateResponse,
+  CreatePrefixValidateError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c22, 0) as any as S.Schema<CreatePrefixValidateRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<CreatePrefixValidateResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePrefixValidate",
 }));
 
 export type CreateRegionalHostnameError =
@@ -1496,8 +1814,8 @@ export const createRegionalHostname: API.OperationMethod<
   CreateRegionalHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<CreateRegionalHostnameRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<CreateRegionalHostnameResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateRegionalHostnameRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<CreateRegionalHostnameResponse>,
   errors: [InvalidZoneId, InvalidHostname, RegionalHostnameEmpty],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1519,8 +1837,8 @@ export const deleteAddressMap: API.OperationMethod<
   DeleteAddressMapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DeleteAddressMapRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeleteAddressMapResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteAddressMapRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<DeleteAddressMapResponse>,
   errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId, AddressMapNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1541,8 +1859,8 @@ export const deleteAddressMapAccount: API.OperationMethod<
   DeleteAddressMapAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeleteAddressMapAccountRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeleteAddressMapAccountResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteAddressMapAccountRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<DeleteAddressMapAccountResponse>,
   errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1551,27 +1869,27 @@ export const deleteAddressMapAccount: API.OperationMethod<
   span: "DeleteAddressMapAccount",
 }));
 
-export type DeleteAddressMapIpError =
+export type DeleteAddressMapIpsError =
   | MethodNotAllowed
   | FeatureNotEnabled
   | InvalidAccountId
   | AddressMapNotFound
   | CloudflareOpError;
 /** Remove an IP from an Address Map Remove an IP from a particular address map. */
-export const deleteAddressMapIp: API.OperationMethod<
-  DeleteAddressMapIpRequest,
-  DeleteAddressMapIpResponse,
-  DeleteAddressMapIpError,
+export const deleteAddressMapIps: API.OperationMethod<
+  DeleteAddressMapIpsRequest,
+  DeleteAddressMapIpsResponse,
+  DeleteAddressMapIpsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DeleteAddressMapIpRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeleteAddressMapIpResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteAddressMapIpsRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<DeleteAddressMapIpsResponse>,
   errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId, AddressMapNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteAddressMapIp",
+  span: "DeleteAddressMapIps",
 }));
 
 export type DeleteAddressMapZoneError =
@@ -1586,8 +1904,8 @@ export const deleteAddressMapZone: API.OperationMethod<
   DeleteAddressMapZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteAddressMapZoneRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeleteAddressMapZoneResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteAddressMapZoneRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<DeleteAddressMapZoneResponse>,
   errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1608,14 +1926,32 @@ export const deletePrefix: API.OperationMethod<
   DeletePrefixError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DeletePrefixRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<DeletePrefixResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<DeletePrefixRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DeletePrefixResponse>,
   errors: [MethodNotAllowed, PrefixNotFound, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePrefix",
+}));
+
+export type DeletePrefixBgpPrefixError = CloudflareOpError;
+/** Delete BGP Prefix Delete a BGP Prefix associated with the specified IP Prefix. A BGP Prefix must be withdrawn before it can be deleted. */
+export const deletePrefixBgpPrefix: API.OperationMethod<
+  DeletePrefixBgpPrefixRequest,
+  DeletePrefixBgpPrefixResponse,
+  DeletePrefixBgpPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(248, __c31, 0) as any as S.Schema<DeletePrefixBgpPrefixRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DeletePrefixBgpPrefixResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeletePrefixBgpPrefix",
 }));
 
 export type DeletePrefixDelegationError = DelegationNotFound | InvalidAccountId | CloudflareOpError;
@@ -1626,32 +1962,14 @@ export const deletePrefixDelegation: API.OperationMethod<
   DeletePrefixDelegationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeletePrefixDelegationRequest>,
-  output: __S(217, __c27, 1) as any as S.Schema<DeletePrefixDelegationResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DeletePrefixDelegationRequest>,
+  output: __S(257, __c32, 1) as any as S.Schema<DeletePrefixDelegationResponse>,
   errors: [DelegationNotFound, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeletePrefixDelegation",
-}));
-
-export type DeletePrefixesBgpPrefixError = CloudflareOpError;
-/** Delete BGP Prefix Delete a BGP Prefix associated with the specified IP Prefix. A BGP Prefix must be withdrawn before it can be deleted. */
-export const deletePrefixesBgpPrefix: API.OperationMethod<
-  DeletePrefixesBgpPrefixRequest,
-  AddressingApiResponseCommon,
-  DeletePrefixesBgpPrefixError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeletePrefixesBgpPrefixRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<AddressingApiResponseCommon>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeletePrefixesBgpPrefix",
 }));
 
 export type DeletePrefixServiceBindingError =
@@ -1662,12 +1980,12 @@ export type DeletePrefixServiceBindingError =
 /** Delete Service Binding Delete a Service Binding */
 export const deletePrefixServiceBinding: API.OperationMethod<
   DeletePrefixServiceBindingRequest,
-  AddressingApiResponseCommon,
+  DeletePrefixBgpPrefixResponse,
   DeletePrefixServiceBindingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DeletePrefixServiceBindingRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<AddressingApiResponseCommon>,
+  input: __S(264, __c33, 0) as any as S.Schema<DeletePrefixServiceBindingRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DeletePrefixBgpPrefixResponse>,
   errors: [BindingNotFound, InvalidAccountId, PrefixNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1689,14 +2007,123 @@ export const deleteRegionalHostname: API.OperationMethod<
   DeleteRegionalHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DeleteRegionalHostnameRequest>,
-  output: __S(208, __c26, 0) as any as S.Schema<DeleteRegionalHostnameResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<DeleteRegionalHostnameRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DeleteRegionalHostnameResponse>,
   errors: [MethodNotAllowed, InvalidZoneId, RegionalHostnameNotFound, RegionalHostnameEmpty],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteRegionalHostname",
+}));
+
+export type EditAddressMapError =
+  | MethodNotAllowed
+  | FeatureNotEnabled
+  | InvalidAccountId
+  | CloudflareOpError;
+/** Update Address Map Modify properties of an address map owned by the account. */
+export const editAddressMap: API.OperationMethod<
+  EditAddressMapRequest,
+  EditAddressMapResponse,
+  EditAddressMapError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(280, __c35, 0) as any as S.Schema<EditAddressMapRequest>,
+  output: __S(281, __c35, 1) as any as S.Schema<EditAddressMapResponse>,
+  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditAddressMap",
+}));
+
+export type EditPrefixError =
+  | MethodNotAllowed
+  | PrefixNotFound
+  | InvalidAccountId
+  | CloudflareOpError;
+/** Update Prefix Description Modify the description for a prefix owned by the account. */
+export const editPrefix: API.OperationMethod<
+  EditPrefixRequest,
+  EditPrefixResponse,
+  EditPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c36, 0) as any as S.Schema<EditPrefixRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<EditPrefixResponse>,
+  errors: [MethodNotAllowed, PrefixNotFound, InvalidAccountId],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditPrefix",
+}));
+
+export type EditPrefixAdvertisementStatusError =
+  | PrefixNotFound
+  | InvalidAccountId
+  | CloudflareOpError;
+/** Update Prefix Dynamic Advertisement Status Advertise or withdraw the BGP route for a prefix. **Deprecated:** Prefer the BGP Prefixes endpoints, which additionally allow for advertising and withdrawing subnets of an IP prefix. */
+export const editPrefixAdvertisementStatus: API.OperationMethod<
+  EditPrefixAdvertisementStatusRequest,
+  EditPrefixAdvertisementStatusResponse,
+  EditPrefixAdvertisementStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(296, __c37, 0) as any as S.Schema<EditPrefixAdvertisementStatusRequest>,
+  output: __S(304, __c38, 0) as any as S.Schema<EditPrefixAdvertisementStatusResponse>,
+  errors: [PrefixNotFound, InvalidAccountId],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditPrefixAdvertisementStatus",
+}));
+
+export type EditPrefixBgpPrefixError =
+  | BgpPrefixNotFound
+  | PrefixNotFound
+  | InvalidAccountId
+  | CloudflareOpError;
+/** Update BGP Prefix Update the properties of a BGP Prefix, such as the on demand advertisement status (advertised or withdrawn). */
+export const editPrefixBgpPrefix: API.OperationMethod<
+  EditPrefixBgpPrefixRequest,
+  EditPrefixBgpPrefixResponse,
+  EditPrefixBgpPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(313, __c39, 1) as any as S.Schema<EditPrefixBgpPrefixRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<EditPrefixBgpPrefixResponse>,
+  errors: [BgpPrefixNotFound, PrefixNotFound, InvalidAccountId],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditPrefixBgpPrefix",
+}));
+
+export type EditRegionalHostnameError =
+  | InvalidZoneId
+  | RegionalHostnameNotFound
+  | RegionalHostnameEmpty
+  | CloudflareOpError;
+/** Update Regional Hostname Update the configuration for a specific Regional Hostname. Only the region_key of a hostname is mutable. */
+export const editRegionalHostname: API.OperationMethod<
+  EditRegionalHostnameRequest,
+  EditRegionalHostnameResponse,
+  EditRegionalHostnameError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c40, 0) as any as S.Schema<EditRegionalHostnameRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<EditRegionalHostnameResponse>,
+  errors: [InvalidZoneId, RegionalHostnameNotFound, RegionalHostnameEmpty],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditRegionalHostname",
 }));
 
 export type GetAddressMapError =
@@ -1711,7 +2138,7 @@ export const getAddressMap: API.OperationMethod<
   GetAddressMapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<GetAddressMapRequest>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetAddressMapRequest>,
   output: __S(68, __c8, 4) as any as S.Schema<GetAddressMapResponse>,
   errors: [AddressMapNotFound, InvalidAccountId, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -1729,8 +2156,8 @@ export const getLoaDocument: API.OperationMethod<
   GetLoaDocumentError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<GetLoaDocumentRequest>,
-  output: __S(257, __c32, 1) as any as S.Schema<GetLoaDocumentResponse>,
+  input: __S(336, __c42, 0) as any as S.Schema<GetLoaDocumentRequest>,
+  output: __S(337, __c42, 1) as any as S.Schema<GetLoaDocumentResponse>,
   errors: [LoaDocumentNotFound, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1747,8 +2174,8 @@ export const getPrefix: API.OperationMethod<
   GetPrefixError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetPrefixRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<GetPrefixResponse>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetPrefixRequest>,
+  output: __S(112, __c14, 0) as any as S.Schema<GetPrefixResponse>,
   errors: [PrefixNotFound, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1768,8 +2195,8 @@ export const getPrefixAdvertisementStatus: API.OperationMethod<
   GetPrefixAdvertisementStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetPrefixAdvertisementStatusRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<GetPrefixAdvertisementStatusResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetPrefixAdvertisementStatusRequest>,
+  output: __S(304, __c38, 0) as any as S.Schema<GetPrefixAdvertisementStatusResponse>,
   errors: [PrefixNotFound, InvalidAccountId],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1790,8 +2217,8 @@ export const getPrefixBgpPrefix: API.OperationMethod<
   GetPrefixBgpPrefixError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetPrefixBgpPrefixRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<GetPrefixBgpPrefixResponse>,
+  input: __S(360, __c45, 0) as any as S.Schema<GetPrefixBgpPrefixRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<GetPrefixBgpPrefixResponse>,
   errors: [BgpPrefixNotFound, InvalidAccountId, PrefixNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1812,8 +2239,8 @@ export const getPrefixServiceBinding: API.OperationMethod<
   GetPrefixServiceBindingError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetPrefixServiceBindingRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<GetPrefixServiceBindingResponse>,
+  input: __S(368, __c46, 0) as any as S.Schema<GetPrefixServiceBindingRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<GetPrefixServiceBindingResponse>,
   errors: [BindingNotFound, InvalidAccountId, PrefixNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1834,8 +2261,8 @@ export const getRegionalHostname: API.OperationMethod<
   GetRegionalHostnameError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<GetRegionalHostnameRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<GetRegionalHostnameResponse>,
+  input: __S(376, __c47, 0) as any as S.Schema<GetRegionalHostnameRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<GetRegionalHostnameResponse>,
   errors: [InvalidZoneId, RegionalHostnameNotFound, RegionalHostnameEmpty],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1851,11 +2278,11 @@ export const listAddressMaps: API.PaginatedOperationMethod<
   ListAddressMapsResponse,
   ListAddressMapsError,
   CloudflareOpContext,
-  AddressingAddressMaps
+  AddressMaps
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(312, __c39, 0) as any as S.Schema<ListAddressMapsRequest>,
-    output: __S(315, __c39, 3) as any as S.Schema<ListAddressMapsResponse>,
+    input: __S(384, __c48, 0) as any as S.Schema<ListAddressMapsRequest>,
+    output: __S(387, __c48, 3) as any as S.Schema<ListAddressMapsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1875,8 +2302,8 @@ export const listLeases: API.OperationMethod<
   ListLeasesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<ListLeasesRequest>,
-  output: __S(323, __c40, 3) as any as S.Schema<ListLeasesResponse>,
+  input: __S(392, __c49, 0) as any as S.Schema<ListLeasesRequest>,
+  output: __S(395, __c49, 3) as any as S.Schema<ListLeasesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1893,8 +2320,8 @@ export const listLoaDocuments: API.OperationMethod<
   ListLoaDocumentsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<ListLoaDocumentsRequest>,
-  output: __S(331, __c41, 3) as any as S.Schema<ListLoaDocumentsResponse>,
+  input: __S(400, __c50, 0) as any as S.Schema<ListLoaDocumentsRequest>,
+  output: __S(403, __c50, 3) as any as S.Schema<ListLoaDocumentsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1910,11 +2337,11 @@ export const listPrefixBgpPrefixes: API.PaginatedOperationMethod<
   ListPrefixBgpPrefixesResponse,
   ListPrefixBgpPrefixesError,
   CloudflareOpContext,
-  AddressingIpamBgpPrefixes
+  IpamBgpPrefixes
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c42, 0) as any as S.Schema<ListPrefixBgpPrefixesRequest>,
-    output: __S(339, __c42, 3) as any as S.Schema<ListPrefixBgpPrefixesResponse>,
+    input: __S(408, __c51, 0) as any as S.Schema<ListPrefixBgpPrefixesRequest>,
+    output: __S(411, __c51, 3) as any as S.Schema<ListPrefixBgpPrefixesResponse>,
     errors: [PrefixNotFound, InvalidAccountId],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1933,11 +2360,11 @@ export const listPrefixDelegations: API.PaginatedOperationMethod<
   ListPrefixDelegationsResponse,
   ListPrefixDelegationsError,
   CloudflareOpContext,
-  AddressingIpamDelegations
+  IpamDelegations
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(344, __c43, 0) as any as S.Schema<ListPrefixDelegationsRequest>,
-    output: __S(347, __c43, 3) as any as S.Schema<ListPrefixDelegationsResponse>,
+    input: __S(416, __c52, 0) as any as S.Schema<ListPrefixDelegationsRequest>,
+    output: __S(419, __c52, 3) as any as S.Schema<ListPrefixDelegationsResponse>,
     errors: [PrefixNotFound, InvalidAccountId],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1956,11 +2383,11 @@ export const listPrefixes: API.PaginatedOperationMethod<
   ListPrefixesResponse,
   ListPrefixesError,
   CloudflareOpContext,
-  AddressingIpamPrefixes
+  IpamPrefixes
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c44, 0) as any as S.Schema<ListPrefixesRequest>,
-    output: __S(355, __c44, 3) as any as S.Schema<ListPrefixesResponse>,
+    input: __S(424, __c53, 0) as any as S.Schema<ListPrefixesRequest>,
+    output: __S(427, __c53, 3) as any as S.Schema<ListPrefixesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1979,11 +2406,11 @@ export const listPrefixServiceBindings: API.PaginatedOperationMethod<
   ListPrefixServiceBindingsResponse,
   ListPrefixServiceBindingsError,
   CloudflareOpContext,
-  AddressingServiceBinding
+  ServiceBinding
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(360, __c45, 0) as any as S.Schema<ListPrefixServiceBindingsRequest>,
-    output: __S(363, __c45, 3) as any as S.Schema<ListPrefixServiceBindingsResponse>,
+    input: __S(432, __c54, 0) as any as S.Schema<ListPrefixServiceBindingsRequest>,
+    output: __S(435, __c54, 3) as any as S.Schema<ListPrefixServiceBindingsResponse>,
     errors: [PrefixNotFound, InvalidAccountId],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2002,11 +2429,11 @@ export const listRegionalHostnameRegions: API.PaginatedOperationMethod<
   ListRegionalHostnameRegionsResponse,
   ListRegionalHostnameRegionsError,
   CloudflareOpContext,
-  ListRegionalHostnameRegionsResponseBodyItem
+  ListRegionalHostnameRegionsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(368, __c46, 0) as any as S.Schema<ListRegionalHostnameRegionsRequest>,
-    output: __S(371, __c46, 3) as any as S.Schema<ListRegionalHostnameRegionsResponse>,
+    input: __S(440, __c55, 0) as any as S.Schema<ListRegionalHostnameRegionsRequest>,
+    output: __S(443, __c55, 3) as any as S.Schema<ListRegionalHostnameRegionsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2025,11 +2452,11 @@ export const listRegionalHostnames: API.PaginatedOperationMethod<
   ListRegionalHostnamesResponse,
   ListRegionalHostnamesError,
   CloudflareOpContext,
-  DlsRegionalHostnameResponse
+  RegionalHostnameResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(376, __c47, 0) as any as S.Schema<ListRegionalHostnamesRequest>,
-    output: __S(379, __c47, 3) as any as S.Schema<ListRegionalHostnamesResponse>,
+    input: __S(448, __c56, 0) as any as S.Schema<ListRegionalHostnamesRequest>,
+    output: __S(451, __c56, 3) as any as S.Schema<ListRegionalHostnamesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2048,11 +2475,11 @@ export const listServices: API.PaginatedOperationMethod<
   ListServicesResponse,
   ListServicesError,
   CloudflareOpContext,
-  ListServicesResponseBodyItem
+  ListServicesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c48, 0) as any as S.Schema<ListServicesRequest>,
-    output: __S(387, __c48, 3) as any as S.Schema<ListServicesResponse>,
+    input: __S(456, __c57, 0) as any as S.Schema<ListServicesRequest>,
+    output: __S(459, __c57, 3) as any as S.Schema<ListServicesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2063,200 +2490,6 @@ export const listServices: API.PaginatedOperationMethod<
   }),
   cloudflarePaginate,
 ) as any;
-
-export type PatchAddressMapError =
-  | MethodNotAllowed
-  | FeatureNotEnabled
-  | InvalidAccountId
-  | CloudflareOpError;
-/** Update Address Map Modify properties of an address map owned by the account. */
-export const patchAddressMap: API.OperationMethod<
-  PatchAddressMapRequest,
-  PatchAddressMapResponse,
-  PatchAddressMapError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<PatchAddressMapRequest>,
-  output: __S(393, __c49, 1) as any as S.Schema<PatchAddressMapResponse>,
-  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchAddressMap",
-}));
-
-export type PatchPrefixError =
-  | MethodNotAllowed
-  | PrefixNotFound
-  | InvalidAccountId
-  | CloudflareOpError;
-/** Update Prefix Description Modify the description for a prefix owned by the account. */
-export const patchPrefix: API.OperationMethod<
-  PatchPrefixRequest,
-  PatchPrefixResponse,
-  PatchPrefixError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<PatchPrefixRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<PatchPrefixResponse>,
-  errors: [MethodNotAllowed, PrefixNotFound, InvalidAccountId],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchPrefix",
-}));
-
-export type PatchPrefixAdvertisementStatusError =
-  | PrefixNotFound
-  | InvalidAccountId
-  | CloudflareOpError;
-/** Update Prefix Dynamic Advertisement Status Advertise or withdraw the BGP route for a prefix. **Deprecated:** Prefer the BGP Prefixes endpoints, which additionally allow for advertising and withdrawing subnets of an IP prefix. */
-export const patchPrefixAdvertisementStatus: API.OperationMethod<
-  PatchPrefixAdvertisementStatusRequest,
-  PatchPrefixAdvertisementStatusResponse,
-  PatchPrefixAdvertisementStatusError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<PatchPrefixAdvertisementStatusRequest>,
-  output: __S(280, __c35, 0) as any as S.Schema<PatchPrefixAdvertisementStatusResponse>,
-  errors: [PrefixNotFound, InvalidAccountId],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchPrefixAdvertisementStatus",
-}));
-
-export type PatchPrefixBgpPrefixError =
-  | BgpPrefixNotFound
-  | PrefixNotFound
-  | InvalidAccountId
-  | CloudflareOpError;
-/** Update BGP Prefix Update the properties of a BGP Prefix, such as the on demand advertisement status (advertised or withdrawn). */
-export const patchPrefixBgpPrefix: API.OperationMethod<
-  PatchPrefixBgpPrefixRequest,
-  PatchPrefixBgpPrefixResponse,
-  PatchPrefixBgpPrefixError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(417, __c52, 1) as any as S.Schema<PatchPrefixBgpPrefixRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<PatchPrefixBgpPrefixResponse>,
-  errors: [BgpPrefixNotFound, PrefixNotFound, InvalidAccountId],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchPrefixBgpPrefix",
-}));
-
-export type PatchRegionalHostnameError =
-  | InvalidZoneId
-  | RegionalHostnameNotFound
-  | RegionalHostnameEmpty
-  | CloudflareOpError;
-/** Update Regional Hostname Update the configuration for a specific Regional Hostname. Only the region_key of a hostname is mutable. */
-export const patchRegionalHostname: API.OperationMethod<
-  PatchRegionalHostnameRequest,
-  PatchRegionalHostnameResponse,
-  PatchRegionalHostnameError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<PatchRegionalHostnameRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<PatchRegionalHostnameResponse>,
-  errors: [InvalidZoneId, RegionalHostnameNotFound, RegionalHostnameEmpty],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchRegionalHostname",
-}));
-
-export type PutAddressMapAccountError =
-  | MethodNotAllowed
-  | FeatureNotEnabled
-  | InvalidAccountId
-  | CloudflareOpError;
-/** Add an account membership to an Address Map Add an account as a member of a particular address map. */
-export const putAddressMapAccount: API.OperationMethod<
-  PutAddressMapAccountRequest,
-  PutAddressMapAccountResponse,
-  PutAddressMapAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<PutAddressMapAccountRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<PutAddressMapAccountResponse>,
-  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutAddressMapAccount",
-}));
-
-export type PutAddressMapIpError =
-  | MethodNotAllowed
-  | FeatureNotEnabled
-  | InvalidAccountId
-  | AddressMapNotFound
-  | CloudflareOpError;
-/** Add an IP to an Address Map Add an IP from a prefix owned by the account to a particular address map. */
-export const putAddressMapIp: API.OperationMethod<
-  PutAddressMapIpRequest,
-  PutAddressMapIpResponse,
-  PutAddressMapIpError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<PutAddressMapIpRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<PutAddressMapIpResponse>,
-  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId, AddressMapNotFound],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutAddressMapIp",
-}));
-
-export type PutAddressMapZoneError =
-  | MethodNotAllowed
-  | FeatureNotEnabled
-  | InvalidAccountId
-  | CloudflareOpError;
-/** Add a zone membership to an Address Map Add a zone as a member of a particular address map. */
-export const putAddressMapZone: API.OperationMethod<
-  PutAddressMapZoneRequest,
-  PutAddressMapZoneResponse,
-  PutAddressMapZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<PutAddressMapZoneRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<PutAddressMapZoneResponse>,
-  errors: [MethodNotAllowed, FeatureNotEnabled, InvalidAccountId],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutAddressMapZone",
-}));
-
-export type ValidatePrefixError = CloudflareOpError;
-/** Validate Prefix Triggers a new prefix validation. The checks run asynchronously and include IRR, RPKI, prefix ownership, and, when applicable, ASN ownership and Autonomous System Provider Authorization (ASPA). Use Prefix Details to monitor the results. Approval does not advertise the prefix or activate traffic. */
-export const validatePrefix: API.OperationMethod<
-  ValidatePrefixRequest,
-  ValidatePrefixResponse,
-  ValidatePrefixError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<ValidatePrefixRequest>,
-  output: __S(88, __c11, 0) as any as S.Schema<ValidatePrefixResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ValidatePrefix",
-}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -2276,7 +2509,7 @@ function __c0(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddressMapsIpsBulkCreateRequest" });
+      ).annotate({ identifier: "BulkCreateAddressMapIpsRequest" });
   }
 }
 function __c1(j: number): any {
@@ -2290,20 +2523,22 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
+          count: S.optional(S.NullOr(S.Number)),
+          page: S.optional(S.NullOr(S.Number)),
+          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
+          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
+          totalPages: S.optional(S.NullOr(S.Number).pipe(T.Body("total_pages"))),
         }),
-      ).annotate({ identifier: "AddressingMessagesItemSource" });
+      ).annotate({ identifier: "BulkCreateAddressMapIpsResponseResultInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }),
-      ).annotate({ identifier: "AddressingMessagesItem" });
-    case 2:
-      return S.Array(__S(17, __c2, 1));
+          errors: __S(26, __c3, 2),
+          messages: __S(26, __c3, 2),
+          success: S.Boolean,
+          resultInfo: S.optional(S.NullOr(__S(16, __c2, 0)).pipe(T.Body("result_info"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkCreateAddressMapIpsResponse" });
   }
 }
 function __c3(j: number): any {
@@ -2311,45 +2546,23 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.NullOr(S.Number)),
-          page: S.optional(S.NullOr(S.Number)),
-          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
-          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
-          totalPages: S.optional(S.NullOr(S.Number).pipe(T.Body("total_pages"))),
+          pointer: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AddressMapsIpsBulkCreateResponseResultInfo" });
+      ).annotate({ identifier: "AddressingMessageSource" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(18, __c2, 2),
-          messages: __S(18, __c2, 2),
-          success: S.Boolean,
-          resultInfo: S.optional(S.NullOr(__S(24, __c3, 0)).pipe(T.Body("result_info"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddressMapsIpsBulkCreateResponse" });
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(24, __c3, 0))),
+        }),
+      ).annotate({ identifier: "AddressingMessage" });
+    case 2:
+      return S.Array(__S(25, __c3, 1));
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          addressMapId: S.String.pipe(T.Label("address_map_id")),
-          ips: __S(8, __c1, 0),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddressMapsIpsBulkDeleteRequest" });
-  }
-}
-function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2366,7 +2579,27 @@ function __c5(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddressMapsZonesBulkCreateRequest" });
+      ).annotate({ identifier: "BulkCreateAddressMapZonesRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          addressMapId: S.String.pipe(T.Label("address_map_id")),
+          ips: __S(8, __c1, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteAddressMapIpsRequest" });
   }
 }
 function __c6(j: number): any {
@@ -2386,7 +2619,7 @@ function __c6(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AddressMapsZonesBulkDeleteRequest" });
+      ).annotate({ identifier: "BulkDeleteAddressMapZonesRequest" });
   }
 }
 function __c7(j: number): any {
@@ -2397,7 +2630,7 @@ function __c7(j: number): any {
           identifier: S.optional(S.String),
           kind: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AddressingAddressMapsMembershipRequest" });
+      ).annotate({ identifier: "AddressMapsMembershipRequest" });
     case 1:
       return S.Array(__S(56, __c7, 0));
     case 2:
@@ -2428,7 +2661,7 @@ function __c8(j: number): any {
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           ip: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AddressingAddressMapsIp" });
+      ).annotate({ identifier: "AddressMapsIp" });
     case 1:
       return S.Array(__S(64, __c8, 0));
     case 2:
@@ -2439,7 +2672,7 @@ function __c8(j: number): any {
           identifier: S.optional(S.NullOr(S.String)),
           kind: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AddressingAddressMapsMembership" });
+      ).annotate({ identifier: "AddressMapsMembership" });
     case 3:
       return S.Array(__S(66, __c8, 2));
     case 4:
@@ -2460,6 +2693,66 @@ function __c8(j: number): any {
   }
 }
 function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          addressMapId: S.String.pipe(T.Label("address_map_id")),
+          memberAccountId: S.String.pipe(T.Label("member_account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/accounts/{member_account_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAddressMapAccountRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          addressMapId: S.String.pipe(T.Label("address_map_id")),
+          ipAddress: S.String.pipe(T.Label("ip_address")),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips/{ip_address}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAddressMapIpsRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          addressMapId: S.String.pipe(T.Label("address_map_id")),
+          memberZoneId: S.String.pipe(T.Label("member_zone_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/zones/{member_zone_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAddressMapZoneRequest" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2492,7 +2785,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateLoaDocumentResponse" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2515,7 +2808,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreatePrefixRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2554,7 +2847,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreatePrefixResponse" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2574,7 +2867,27 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CreatePrefixBgpPrefixRequest" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          asn: S.optional(S.NullOr(S.Number)),
+          asnPrependCount: S.optional(S.NullOr(S.Number).pipe(T.Body("asn_prepend_count"))),
+          autoAdvertiseWithdraw: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("auto_advertise_withdraw")),
+          ),
+          bgpSignalOpts: S.optional(S.NullOr(__S(136, __c17, 0)).pipe(T.Body("bgp_signal_opts"))),
+          cidr: S.optional(S.NullOr(S.String)),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
+          onDemand: S.optional(S.NullOr(__S(137, __c17, 1)).pipe(T.Body("on_demand"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePrefixBgpPrefixResponse" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2582,7 +2895,7 @@ function __c13(j: number): any {
           enabled: S.optional(S.NullOr(S.Boolean)),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
         }),
-      ).annotate({ identifier: "AddressingBgpSignalOpts" });
+      ).annotate({ identifier: "BgpSignalOpts" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2593,30 +2906,10 @@ function __c13(j: number): any {
           onDemandEnabled: S.optional(S.NullOr(S.Boolean).pipe(T.Body("on_demand_enabled"))),
           onDemandLocked: S.optional(S.NullOr(S.Boolean).pipe(T.Body("on_demand_locked"))),
         }),
-      ).annotate({ identifier: "AddressingBgpOnDemand" });
+      ).annotate({ identifier: "BgpOnDemand" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          asn: S.optional(S.NullOr(S.Number)),
-          asnPrependCount: S.optional(S.NullOr(S.Number).pipe(T.Body("asn_prepend_count"))),
-          autoAdvertiseWithdraw: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("auto_advertise_withdraw")),
-          ),
-          bgpSignalOpts: S.optional(S.NullOr(__S(104, __c13, 0)).pipe(T.Body("bgp_signal_opts"))),
-          cidr: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          id: S.optional(S.NullOr(S.String)),
-          modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
-          onDemand: S.optional(S.NullOr(__S(105, __c13, 1)).pipe(T.Body("on_demand"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreatePrefixBgpPrefixResponse" });
-  }
-}
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2648,7 +2941,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreatePrefixDelegationResponse" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2669,21 +2962,21 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreatePrefixServiceBindingRequest" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           cidr: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
-          provisioning: S.optional(S.NullOr(__S(144, __c18, 0))),
+          provisioning: S.optional(S.NullOr(__S(168, __c21, 0))),
           serviceId: S.optional(S.NullOr(S.String).pipe(T.Body("service_id"))),
           serviceName: S.optional(S.NullOr(S.String).pipe(T.Body("service_name"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePrefixServiceBindingResponse" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2693,7 +2986,26 @@ function __c18(j: number): any {
       ).annotate({ identifier: "AddressingProvisioning" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/validate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreatePrefixValidateRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2714,7 +3026,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateRegionalHostnameRequest" });
   }
 }
-function __c20(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2727,7 +3039,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateRegionalHostnameResponse" });
   }
 }
-function __c21(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2746,7 +3058,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteAddressMapRequest" });
   }
 }
-function __c22(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2766,7 +3078,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteAddressMapAccountRequest" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2783,10 +3095,10 @@ function __c23(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteAddressMapIpRequest" });
+      ).annotate({ identifier: "DeleteAddressMapIpsRequest" });
   }
 }
-function __c24(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2806,7 +3118,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteAddressMapZoneRequest" });
   }
 }
-function __c25(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2825,19 +3137,39 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeletePrefixRequest" });
   }
 }
-function __c26(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(18, __c2, 2),
-          messages: __S(18, __c2, 2),
+          errors: __S(26, __c3, 2),
+          messages: __S(26, __c3, 2),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeletePrefixResponse" });
   }
 }
-function __c27(j: number): any {
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+          bgpPrefixId: S.String.pipe(T.Label("bgp_prefix_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePrefixBgpPrefixRequest" });
+  }
+}
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2863,27 +3195,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeletePrefixDelegationResponse" });
   }
 }
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          prefixId: S.String.pipe(T.Label("prefix_id")),
-          bgpPrefixId: S.String.pipe(T.Label("bgp_prefix_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeletePrefixesBgpPrefixRequest" });
-  }
-}
-function __c29(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2903,7 +3215,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeletePrefixServiceBindingRequest" });
   }
 }
-function __c30(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2922,7 +3234,144 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteRegionalHostnameRequest" });
   }
 }
-function __c31(j: number): any {
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          addressMapId: S.String.pipe(T.Label("address_map_id")),
+          defaultSni: S.optional(S.NullOr(S.String).pipe(T.Body("default_sni"))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditAddressMapRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          canDelete: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_delete"))),
+          canModifyIps: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_modify_ips"))),
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          defaultSni: S.optional(S.NullOr(S.String).pipe(T.Body("default_sni"))),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditAddressMapResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+          description: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPrefixRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+          advertised: S.Boolean,
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPrefixAdvertisementStatusRequest" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertised: S.optional(S.NullOr(S.Boolean)),
+          advertisedModifiedAt: S.optional(
+            S.NullOr(S.String).pipe(T.Body("advertised_modified_at")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPrefixAdvertisementStatusResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          advertised: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "EditPrefixBgpPrefixRequestOnDemand" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+          bgpPrefixId: S.String.pipe(T.Label("bgp_prefix_id")),
+          asnPrependCount: S.optional(S.Number.pipe(T.Body("asn_prepend_count"))),
+          autoAdvertiseWithdraw: S.optional(S.Boolean.pipe(T.Body("auto_advertise_withdraw"))),
+          onDemand: S.optional(__S(312, __c39, 0).pipe(T.Body("on_demand"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditPrefixBgpPrefixRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          hostname: S.String.pipe(T.Label()),
+          regionKey: S.String.pipe(T.Body("region_key")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/addressing/regional_hostnames/{hostname}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditRegionalHostnameRequest" });
+  }
+}
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2941,7 +3390,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetAddressMapRequest" });
   }
 }
-function __c32(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2966,7 +3415,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetLoaDocumentResponse" });
   }
 }
-function __c33(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2985,7 +3434,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetPrefixRequest" });
   }
 }
-function __c34(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3004,20 +3453,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetPrefixAdvertisementStatusRequest" });
   }
 }
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertised: S.optional(S.NullOr(S.Boolean)),
-          advertisedModifiedAt: S.optional(
-            S.NullOr(S.String).pipe(T.Body("advertised_modified_at")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPrefixAdvertisementStatusResponse" });
-  }
-}
-function __c36(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3037,7 +3473,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetPrefixBgpPrefixRequest" });
   }
 }
-function __c37(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3057,7 +3493,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetPrefixServiceBindingRequest" });
   }
 }
-function __c38(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3076,7 +3512,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetRegionalHostnameRequest" });
   }
 }
-function __c39(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3104,19 +3540,19 @@ function __c39(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
         }),
-      ).annotate({ identifier: "AddressingAddressMaps" });
+      ).annotate({ identifier: "AddressMaps" });
     case 2:
-      return S.Array(__S(313, __c39, 1));
+      return S.Array(__S(385, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(314, __c39, 2).pipe(T.EnvelopePayload()),
+          result: __S(386, __c48, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAddressMapsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3141,14 +3577,14 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "AddressingLease" });
     case 2:
-      return S.Array(__S(321, __c40, 1));
+      return S.Array(__S(393, __c49, 1));
     case 3:
       return S.suspend(() =>
-        __S(322, __c40, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(394, __c49, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLeasesResponse" });
   }
 }
-function __c41(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3176,16 +3612,16 @@ function __c41(j: number): any {
           verified: S.optional(S.NullOr(S.Boolean)),
           verifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("verified_at"))),
         }),
-      ).annotate({ identifier: "AddressingLoaDocument" });
+      ).annotate({ identifier: "LoaDocument" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(401, __c50, 1));
     case 3:
       return S.suspend(() =>
-        __S(330, __c41, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(402, __c50, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLoaDocumentsResponse" });
   }
 }
-function __c42(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3210,26 +3646,26 @@ function __c42(j: number): any {
           autoAdvertiseWithdraw: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("auto_advertise_withdraw")),
           ),
-          bgpSignalOpts: S.optional(S.NullOr(__S(104, __c13, 0)).pipe(T.Body("bgp_signal_opts"))),
+          bgpSignalOpts: S.optional(S.NullOr(__S(136, __c17, 0)).pipe(T.Body("bgp_signal_opts"))),
           cidr: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           id: S.optional(S.NullOr(S.String)),
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
-          onDemand: S.optional(S.NullOr(__S(105, __c13, 1)).pipe(T.Body("on_demand"))),
+          onDemand: S.optional(S.NullOr(__S(137, __c17, 1)).pipe(T.Body("on_demand"))),
         }),
-      ).annotate({ identifier: "AddressingIpamBgpPrefixes" });
+      ).annotate({ identifier: "IpamBgpPrefixes" });
     case 2:
-      return S.Array(__S(337, __c42, 1));
+      return S.Array(__S(409, __c51, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(338, __c42, 2).pipe(T.EnvelopePayload()),
+          result: __S(410, __c51, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPrefixBgpPrefixesResponse" });
   }
 }
-function __c43(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3256,19 +3692,19 @@ function __c43(j: number): any {
           modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
           parentPrefixId: S.optional(S.NullOr(S.String).pipe(T.Body("parent_prefix_id"))),
         }),
-      ).annotate({ identifier: "AddressingIpamDelegations" });
+      ).annotate({ identifier: "IpamDelegations" });
     case 2:
-      return S.Array(__S(345, __c43, 1));
+      return S.Array(__S(417, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(346, __c43, 2).pipe(T.EnvelopePayload()),
+          result: __S(418, __c52, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPrefixDelegationsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3314,19 +3750,19 @@ function __c44(j: number): any {
           ),
           rpkiValidationState: S.optional(S.NullOr(S.String).pipe(T.Body("rpki_validation_state"))),
         }),
-      ).annotate({ identifier: "AddressingIpamPrefixes" });
+      ).annotate({ identifier: "IpamPrefixes" });
     case 2:
-      return S.Array(__S(353, __c44, 1));
+      return S.Array(__S(425, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(354, __c44, 2).pipe(T.EnvelopePayload()),
+          result: __S(426, __c53, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPrefixesResponse" });
   }
 }
-function __c45(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3348,23 +3784,23 @@ function __c45(j: number): any {
         S.Struct({
           cidr: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
-          provisioning: S.optional(S.NullOr(__S(144, __c18, 0))),
+          provisioning: S.optional(S.NullOr(__S(168, __c21, 0))),
           serviceId: S.optional(S.NullOr(S.String).pipe(T.Body("service_id"))),
           serviceName: S.optional(S.NullOr(S.String).pipe(T.Body("service_name"))),
         }),
-      ).annotate({ identifier: "AddressingServiceBinding" });
+      ).annotate({ identifier: "ServiceBinding" });
     case 2:
-      return S.Array(__S(361, __c45, 1));
+      return S.Array(__S(433, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(362, __c45, 2).pipe(T.EnvelopePayload()),
+          result: __S(434, __c54, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPrefixServiceBindingsResponse" });
   }
 }
-function __c46(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3386,19 +3822,19 @@ function __c46(j: number): any {
           key: S.optional(S.NullOr(S.String)),
           label: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListRegionalHostnameRegionsResponseBodyItem" });
+      ).annotate({ identifier: "ListRegionalHostnameRegionsResponseResultItem" });
     case 2:
-      return S.Array(__S(369, __c46, 1));
+      return S.Array(__S(441, __c55, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(370, __c46, 2).pipe(T.EnvelopePayload()),
+          result: __S(442, __c55, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRegionalHostnameRegionsResponse" });
   }
 }
-function __c47(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3422,19 +3858,19 @@ function __c47(j: number): any {
           regionKey: S.String.pipe(T.Body("region_key")),
           routing: S.String,
         }),
-      ).annotate({ identifier: "DlsRegionalHostnameResponse" });
+      ).annotate({ identifier: "RegionalHostnameResponse" });
     case 2:
-      return S.Array(__S(377, __c47, 1));
+      return S.Array(__S(449, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(378, __c47, 2).pipe(T.EnvelopePayload()),
+          result: __S(450, __c56, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListRegionalHostnamesResponse" });
   }
 }
-function __c48(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3452,219 +3888,16 @@ function __c48(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListServicesResponseBodyItem" });
+      ).annotate({ identifier: "ListServicesResponseResultItem" });
     case 2:
-      return S.Array(__S(385, __c48, 1));
+      return S.Array(__S(457, __c57, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(386, __c48, 2).pipe(T.EnvelopePayload()),
+          result: __S(458, __c57, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListServicesResponse" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          addressMapId: S.String.pipe(T.Label("address_map_id")),
-          defaultSni: S.optional(S.NullOr(S.String).pipe(T.Body("default_sni"))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAddressMapRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          canDelete: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_delete"))),
-          canModifyIps: S.optional(S.NullOr(S.Boolean).pipe(T.Body("can_modify_ips"))),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          defaultSni: S.optional(S.NullOr(S.String).pipe(T.Body("default_sni"))),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          id: S.optional(S.NullOr(S.String)),
-          modifiedAt: S.optional(S.NullOr(S.String).pipe(T.Body("modified_at"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAddressMapResponse" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          prefixId: S.String.pipe(T.Label("prefix_id")),
-          description: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchPrefixRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          prefixId: S.String.pipe(T.Label("prefix_id")),
-          advertised: S.Boolean,
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchPrefixAdvertisementStatusRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          advertised: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "PatchPrefixBgpPrefixRequestOnDemand" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          prefixId: S.String.pipe(T.Label("prefix_id")),
-          bgpPrefixId: S.String.pipe(T.Label("bgp_prefix_id")),
-          asnPrependCount: S.optional(S.Number.pipe(T.Body("asn_prepend_count"))),
-          autoAdvertiseWithdraw: S.optional(S.Boolean.pipe(T.Body("auto_advertise_withdraw"))),
-          onDemand: S.optional(__S(416, __c52, 0).pipe(T.Body("on_demand"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchPrefixBgpPrefixRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          hostname: S.String.pipe(T.Label()),
-          regionKey: S.String.pipe(T.Body("region_key")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/addressing/regional_hostnames/{hostname}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRegionalHostnameRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          addressMapId: S.String.pipe(T.Label("address_map_id")),
-          memberAccountId: S.String.pipe(T.Label("member_account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/accounts/{member_account_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutAddressMapAccountRequest" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          addressMapId: S.String.pipe(T.Label("address_map_id")),
-          ipAddress: S.String.pipe(T.Label("ip_address")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips/{ip_address}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutAddressMapIpRequest" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          addressMapId: S.String.pipe(T.Label("address_map_id")),
-          memberZoneId: S.String.pipe(T.Label("member_zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/addressing/address_maps/{address_map_id}/zones/{member_zone_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutAddressMapZoneRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          prefixId: S.String.pipe(T.Label("prefix_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/addressing/prefixes/{prefix_id}/validate",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ValidatePrefixRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

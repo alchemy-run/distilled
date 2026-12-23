@@ -2,16 +2,6 @@
   "description": "Align alerting#DestinationsPagerdutyLink with distilled cloudflare/alerting linkDestinationPagerduty",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#LinkDestinationPagerduty/input/target",
-      "value": "com.cloudflare.alerting#LinkDestinationPagerdutyRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#LinkDestinationPagerduty/output/target",
-      "value": "com.cloudflare.alerting#LinkDestinationPagerdutyResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#LinkDestinationPagerduty/errors",
       "value": [

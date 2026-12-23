@@ -71,10 +71,10 @@ export interface ImportUser {
   Job?: string | undefined;
   Nationality?: string | undefined;
   Zone?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   CustomizationAttributes?: MemberMapList | undefined;
   Salt?: Salt | undefined;
-  PasswordEncryptTypeEnum?: string | Redacted.Redacted<string> | undefined;
+  PasswordEncryptTypeEnum?: Redacted.Redacted<string> | undefined;
   IndexedAttribute1?: string | undefined;
   IndexedAttribute2?: string | undefined;
   IndexedAttribute3?: string | undefined;
@@ -139,7 +139,7 @@ export interface CreateUserRequest {
   UserStoreId: string;
   PhoneNumber: string;
   Email: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   UserName: string;
   Nickname?: string | undefined;
   Address?: string | undefined;
@@ -444,13 +444,13 @@ export interface ResetPasswordRequest {
   region?: string | undefined;
 }
 export interface ResetPasswordResponse {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface SetPasswordRequest {
   UserStoreId: string;
   UserId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

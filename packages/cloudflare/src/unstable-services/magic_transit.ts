@@ -17,6 +17,15 @@ export type { CloudflareOpError, CloudflareOpContext };
 
 /** Fallback camelCase->wire mapping for opaque content (mined from the distilled SDK). */
 const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
+  burstSensitivity: "burst_sensitivity",
+  createdOn: "created_on",
+  documentationUrl: "documentation_url",
+  mitigationType: "mitigation_type",
+  modifiedOn: "modified_on",
+  perPage: "per_page",
+  rateSensitivity: "rate_sensitivity",
+  resultInfo: "result_info",
+  totalCount: "total_count",
   accountAppId: "account_app_id",
   allowNullCipher: "allow_null_cipher",
   automaticReturnRouting: "automatic_return_routing",
@@ -54,7 +63,6 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   cpuTimeStealMs: "cpu_time_steal_ms",
   cpuTimeSystemMs: "cpu_time_system_ms",
   cpuTimeUserMs: "cpu_time_user_ms",
-  createdOn: "created_on",
   criticalCelcius: "critical_celcius",
   currentCelcius: "current_celcius",
   customRemoteIdentities: "custom_remote_identities",
@@ -208,7 +216,6 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   modifiedInterconnects: "modified_interconnects",
   modifiedIpsecTunnel: "modified_ipsec_tunnel",
   modifiedIpsecTunnels: "modified_ipsec_tunnels",
-  modifiedOn: "modified_on",
   modifiedRoute: "modified_route",
   modifiedRoutes: "modified_routes",
   mountPoint: "mount_point",
@@ -358,12 +365,88 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+/** Action to take when a route matches one of the targets in this profile */
+export type BgpFilterMatchAction = "allow" | "deny";
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type CreateBgpFilterProfileRequestTargets = Array<string>;
+export interface CreateBgpFilterProfileRequest {
+  /** Identifier */
+  accountId: string;
+  /** Description of the filter profile */
+  description?: string | undefined;
+  /** Action to take when a route matches one of the targets in this profile */
+  matchAction: BgpFilterMatchAction | (string & {});
+  /** Friendly name for the filter profile */
+  name: string;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets: CreateBgpFilterProfileRequestTargets;
+}
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type CreateBgpFilterProfileResponseTargets = Array<string>;
+export interface CreateBgpFilterProfileResponse {
+  createdOn?: string | null | undefined;
+  /** Description of the filter profile */
+  description: string;
+  /** Identifier */
+  id: string;
+  /** Action to take when a route matches one of the targets in this profile */
+  matchAction: BgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
+  /** Friendly name for the filter profile */
+  name: string;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets: CreateBgpFilterProfileResponseTargets;
+}
+export interface DeleteBgpFilterProfileRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  profileId: string;
+}
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type DeleteBgpFilterProfileResponseTargets = Array<string>;
+export interface DeleteBgpFilterProfileResponse {
+  createdOn?: string | null | undefined;
+  /** Description of the filter profile */
+  description: string;
+  /** Identifier */
+  id: string;
+  /** Action to take when a route matches one of the targets in this profile */
+  matchAction: BgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
+  /** Friendly name for the filter profile */
+  name: string;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets: DeleteBgpFilterProfileResponseTargets;
+}
+export interface GetBgpFilterProfileRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  profileId: string;
+}
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type GetBgpFilterProfileResponseTargets = Array<string>;
+export interface GetBgpFilterProfileResponse {
+  createdOn?: string | null | undefined;
+  /** Description of the filter profile */
+  description: string;
+  /** Identifier */
+  id: string;
+  /** Action to take when a route matches one of the targets in this profile */
+  matchAction: BgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
+  /** Friendly name for the filter profile */
+  name: string;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets: GetBgpFilterProfileResponseTargets;
+}
 export interface GetBgpSettingsRequest {
   /** Identifier */
   accountId: string;
 }
 /** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. */
-export interface MagicBgpRedistributeSources {
+export interface BgpRedistributeSources {
   /** Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set. */
   staticWan: boolean;
 }
@@ -372,10 +455,65 @@ export interface GetBgpSettingsResponse {
   cloudflareAsn: number;
   /** When the BGP settings were last modified. Absent if the account's BGP settings have never been updated. */
   modifiedOn?: string | null | undefined;
-  redistribute: MagicBgpRedistributeSources;
+  /** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. */
+  redistribute: BgpRedistributeSources;
+}
+export interface ListBgpFilterProfilesRequest {
+  /** Identifier */
+  accountId: string;
+}
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type BgpFilterProfileTargets = Array<string>;
+export interface BgpFilterProfile {
+  createdOn?: string | null | undefined;
+  /** Description of the filter profile */
+  description: string;
+  /** Identifier */
+  id: string;
+  /** Action to take when a route matches one of the targets in this profile */
+  matchAction: BgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
+  /** Friendly name for the filter profile */
+  name: string;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets: BgpFilterProfileTargets;
+}
+export type ListBgpFilterProfilesResponseResult = Array<BgpFilterProfile>;
+export type ListBgpFilterProfilesResponse = ListBgpFilterProfilesResponseResult;
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type UpdateBgpFilterProfileRequestTargets = Array<string>;
+export interface UpdateBgpFilterProfileRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  profileId: string;
+  /** Description of the filter profile */
+  description?: string | undefined;
+  /** Action to take when a route matches one of the targets in this profile */
+  matchAction?: BgpFilterMatchAction | (string & {}) | undefined;
+  /** Friendly name for the filter profile */
+  name?: string | undefined;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets?: UpdateBgpFilterProfileRequestTargets | undefined;
+}
+/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+export type UpdateBgpFilterProfileResponseTargets = Array<string>;
+export interface UpdateBgpFilterProfileResponse {
+  createdOn?: string | null | undefined;
+  /** Description of the filter profile */
+  description: string;
+  /** Identifier */
+  id: string;
+  /** Action to take when a route matches one of the targets in this profile */
+  matchAction: BgpFilterMatchAction;
+  modifiedOn?: string | null | undefined;
+  /** Friendly name for the filter profile */
+  name: string;
+  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
+  targets: UpdateBgpFilterProfileResponseTargets;
 }
 /** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values. */
-export interface MagicUpdateBgpSettingsRedistributeSources {
+export interface UpdateBgpSettingsRedistributeSources {
   /** Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set. */
   staticWan?: boolean | undefined;
 }
@@ -384,15 +522,71 @@ export interface UpdateBgpSettingsRequest {
   accountId: string;
   /** The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295. */
   cloudflareAsn?: number | undefined;
-  redistribute?: MagicUpdateBgpSettingsRedistributeSources | undefined;
+  /** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values. */
+  redistribute?: UpdateBgpSettingsRedistributeSources | undefined;
 }
 export interface UpdateBgpSettingsResponse {
   /** The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. */
   cloudflareAsn: number;
   /** When the BGP settings were last modified. Absent if the account's BGP settings have never been updated. */
   modifiedOn?: string | null | undefined;
-  redistribute: MagicBgpRedistributeSources;
+  /** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. */
+  redistribute: BgpRedistributeSources;
 }
+export type CreateBgpFilterProfileError = CloudflareOpError;
+/** Create BGP Filter Profile Creates a new BGP filter profile for an account. */
+export const createBgpFilterProfile: API.OperationMethod<
+  CreateBgpFilterProfileRequest,
+  CreateBgpFilterProfileResponse,
+  CreateBgpFilterProfileError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<CreateBgpFilterProfileRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<CreateBgpFilterProfileResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateBgpFilterProfile",
+}));
+
+export type DeleteBgpFilterProfileError = CloudflareOpError;
+/** Delete BGP Filter Profile Deletes a BGP filter profile. */
+export const deleteBgpFilterProfile: API.OperationMethod<
+  DeleteBgpFilterProfileRequest,
+  DeleteBgpFilterProfileResponse,
+  DeleteBgpFilterProfileError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<DeleteBgpFilterProfileRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<DeleteBgpFilterProfileResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBgpFilterProfile",
+}));
+
+export type GetBgpFilterProfileError = CloudflareOpError;
+/** Get BGP Filter Profile Gets a specific BGP filter profile for an account. */
+export const getBgpFilterProfile: API.OperationMethod<
+  GetBgpFilterProfileRequest,
+  GetBgpFilterProfileResponse,
+  GetBgpFilterProfileError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<GetBgpFilterProfileRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GetBgpFilterProfileResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBgpFilterProfile",
+}));
+
 export type GetBgpSettingsError = CloudflareOpError;
 /** Get BGP Settings Gets the BGP settings for an account, including the default ASN and redistribution configuration. */
 export const getBgpSettings: API.OperationMethod<
@@ -401,14 +595,50 @@ export const getBgpSettings: API.OperationMethod<
   GetBgpSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetBgpSettingsRequest>,
-  output: __S(3, __c1, 1) as any as S.Schema<GetBgpSettingsResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetBgpSettingsRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<GetBgpSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBgpSettings",
+}));
+
+export type ListBgpFilterProfilesError = CloudflareOpError;
+/** List BGP Filter Profiles Lists all BGP filter profiles for an account. */
+export const listBgpFilterProfiles: API.OperationMethod<
+  ListBgpFilterProfilesRequest,
+  ListBgpFilterProfilesResponse,
+  ListBgpFilterProfilesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<ListBgpFilterProfilesRequest>,
+  output: __S(31, __c7, 3) as any as S.Schema<ListBgpFilterProfilesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListBgpFilterProfiles",
+}));
+
+export type UpdateBgpFilterProfileError = CloudflareOpError;
+/** Update BGP Filter Profile Updates a BGP filter profile. Omitted properties are left unchanged. To clear an existing description send `description: ""`. */
+export const updateBgpFilterProfile: API.OperationMethod<
+  UpdateBgpFilterProfileRequest,
+  UpdateBgpFilterProfileResponse,
+  UpdateBgpFilterProfileError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<UpdateBgpFilterProfileRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<UpdateBgpFilterProfileResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateBgpFilterProfile",
 }));
 
 export type UpdateBgpSettingsError = CloudflareOpError;
@@ -419,8 +649,8 @@ export const updateBgpSettings: API.OperationMethod<
   UpdateBgpSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5, __c2, 1) as any as S.Schema<UpdateBgpSettingsRequest>,
-  output: __S(3, __c1, 1) as any as S.Schema<UpdateBgpSettingsResponse>,
+  input: __S(37, __c9, 1) as any as S.Schema<UpdateBgpSettingsRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<UpdateBgpSettingsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -436,6 +666,88 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          description: S.optional(S.String),
+          matchAction: S.String.pipe(T.Body("match_action")),
+          name: S.String,
+          targets: __S(4, __c1, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/bgp/filter_profiles",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBgpFilterProfileRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.String,
+          id: S.String,
+          matchAction: S.String.pipe(T.Body("match_action")),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.String,
+          targets: __S(4, __c1, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBgpFilterProfileResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          profileId: S.String.pipe(T.Label("profile_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteBgpFilterProfileRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          profileId: S.String.pipe(T.Label("profile_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBgpFilterProfileRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/bgp/settings", code: 200 }),
@@ -444,38 +756,97 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GetBgpSettingsRequest" });
   }
 }
-function __c1(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           staticWan: S.Boolean.pipe(T.Body("static:wan")),
         }),
-      ).annotate({ identifier: "MagicBgpRedistributeSources" });
+      ).annotate({ identifier: "BgpRedistributeSources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           cloudflareAsn: S.Number.pipe(T.Body("cloudflare_asn")),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          redistribute: __S(2, __c1, 0),
+          redistribute: __S(24, __c6, 0),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetBgpSettingsResponse" });
   }
 }
-function __c2(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/bgp/filter_profiles",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListBgpFilterProfilesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.String,
+          id: S.String,
+          matchAction: S.String.pipe(T.Body("match_action")),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.String,
+          targets: __S(4, __c1, 0),
+        }),
+      ).annotate({ identifier: "BgpFilterProfile" });
+    case 2:
+      return S.Array(__S(29, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(30, __c7, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListBgpFilterProfilesResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          profileId: S.String.pipe(T.Label("profile_id")),
+          description: S.optional(S.String),
+          matchAction: S.optional(S.String.pipe(T.Body("match_action"))),
+          name: S.optional(S.String),
+          targets: S.optional(__S(4, __c1, 0)),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateBgpFilterProfileRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           staticWan: S.optional(S.Boolean.pipe(T.Body("static:wan"))),
         }),
-      ).annotate({ identifier: "MagicUpdateBgpSettingsRedistributeSources" });
+      ).annotate({ identifier: "UpdateBgpSettingsRedistributeSources" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cloudflareAsn: S.optional(S.Number.pipe(T.Body("cloudflare_asn"))),
-          redistribute: S.optional(__S(4, __c2, 0)),
+          redistribute: S.optional(__S(36, __c9, 0)),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/magic/bgp/settings", code: 200 }),

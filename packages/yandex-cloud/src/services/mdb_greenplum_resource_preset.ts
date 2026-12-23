@@ -29,12 +29,12 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type ResourcePresetType = "TYPE_UNSPECIFIED" | "MASTER" | "SEGMENT";
+export type ResourcePresetType = "TYPE_UNSPECIFIED" | "MASTER" | "SEGMENT" | (string & {});
 export interface GetResourcePresetRequest {
   /** ID of the resource preset to return. To get the resource preset ID, use a [ResourcePresetService.List] request. */
   resourcePresetId: string;
   /** Required. ResourcePreset type - master or segment. */
-  type?: ResourcePresetType | (string & {}) | undefined;
+  type?: ResourcePresetType | undefined;
 }
 export type StringList = Array<string>;
 export interface GetResourcePresetResponse {
@@ -61,7 +61,7 @@ export interface ListResourcePresetsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListResourcePresetsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
   /** Required. ResourcePreset type - master or segment. */
-  type?: ResourcePresetType | (string & {}) | undefined;
+  type?: ResourcePresetType | undefined;
 }
 /** A preset of resources for hardware configuration of Greenplum® hosts. */
 export interface ResourcePreset {
@@ -161,14 +161,14 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          zoneIds: __S(4, __c1, 0),
-          diskTypeIds: __S(4, __c1, 0),
-          cores: S.String,
-          memory: S.String,
-          type: S.String,
-          hostCountDivider: S.String,
-          maxSegmentInHostCount: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneIds: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          diskTypeIds: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          cores: S.String.pipe(S.withDecodingDefaultKey("0")),
+          memory: S.String.pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          hostCountDivider: S.String.pipe(S.withDecodingDefaultKey("0")),
+          maxSegmentInHostCount: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetResourcePresetResponse" });
   }
@@ -195,8 +195,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourcePresets: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          resourcePresets: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResourcePresetsResponse" });
   }

@@ -34,43 +34,55 @@ export type SearchQuerySearchType =
   | "SEARCH_TYPE_COM"
   | "SEARCH_TYPE_KK"
   | "SEARCH_TYPE_BE"
-  | "SEARCH_TYPE_UZ";
+  | "SEARCH_TYPE_UZ"
+  | (string & {});
 export type SearchQueryFamilyMode =
   | "FAMILY_MODE_UNSPECIFIED"
   | "FAMILY_MODE_NONE"
   | "FAMILY_MODE_MODERATE"
-  | "FAMILY_MODE_STRICT";
+  | "FAMILY_MODE_STRICT"
+  | (string & {});
 export type SearchQueryFixTypoMode =
   | "FIX_TYPO_MODE_UNSPECIFIED"
   | "FIX_TYPO_MODE_ON"
-  | "FIX_TYPO_MODE_OFF";
+  | "FIX_TYPO_MODE_OFF"
+  | (string & {});
 export interface SearchQuery {
   /** Search type that determines the domain name that will be used for the search queries. */
-  searchType?: SearchQuerySearchType | (string & {}) | undefined;
+  searchType?: SearchQuerySearchType | undefined;
   /** Search query text */
   queryText?: string | undefined;
   /** Rule for filtering search results and determines whether any documents should be excluded. */
-  familyMode?: SearchQueryFamilyMode | (string & {}) | undefined;
+  familyMode?: SearchQueryFamilyMode | undefined;
   /** The number of a requested page with search results */
   page?: string | undefined;
   /** Typos autocorrections mode */
-  fixTypoMode?: SearchQueryFixTypoMode | (string & {}) | undefined;
+  fixTypoMode?: SearchQueryFixTypoMode | undefined;
 }
 export type SortSpecSortMode =
   | "SORT_MODE_UNSPECIFIED"
   | "SORT_MODE_BY_RELEVANCE"
-  | "SORT_MODE_BY_TIME";
-export type SortSpecSortOrder = "SORT_ORDER_UNSPECIFIED" | "SORT_ORDER_ASC" | "SORT_ORDER_DESC";
+  | "SORT_MODE_BY_TIME"
+  | (string & {});
+export type SortSpecSortOrder =
+  | "SORT_ORDER_UNSPECIFIED"
+  | "SORT_ORDER_ASC"
+  | "SORT_ORDER_DESC"
+  | (string & {});
 export interface SortSpec {
   /** Documents sorting mode. */
-  sortMode?: SortSpecSortMode | (string & {}) | undefined;
+  sortMode?: SortSpecSortMode | undefined;
   /** Documents sorting order. */
-  sortOrder?: SortSpecSortOrder | (string & {}) | undefined;
+  sortOrder?: SortSpecSortOrder | undefined;
 }
-export type GroupSpecGroupMode = "GROUP_MODE_UNSPECIFIED" | "GROUP_MODE_FLAT" | "GROUP_MODE_DEEP";
+export type GroupSpecGroupMode =
+  | "GROUP_MODE_UNSPECIFIED"
+  | "GROUP_MODE_FLAT"
+  | "GROUP_MODE_DEEP"
+  | (string & {});
 export interface GroupSpec {
   /** Grouping method. */
-  groupMode?: GroupSpecGroupMode | (string & {}) | undefined;
+  groupMode?: GroupSpecGroupMode | undefined;
   /** Maximum number of groups that can be returned per page with search results. */
   groupsOnPage?: string | undefined;
   /** Maximum number of documents that can be returned per group. */
@@ -83,8 +95,13 @@ export type WebSearchRequestLocalization =
   | "LOCALIZATION_BE"
   | "LOCALIZATION_KK"
   | "LOCALIZATION_TR"
-  | "LOCALIZATION_EN";
-export type WebSearchRequestFormat = "FORMAT_UNSPECIFIED" | "FORMAT_XML" | "FORMAT_HTML";
+  | "LOCALIZATION_EN"
+  | (string & {});
+export type WebSearchRequestFormat =
+  | "FORMAT_UNSPECIFIED"
+  | "FORMAT_XML"
+  | "FORMAT_HTML"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface SearchMetadata {
   /** Search flags, `key:value` pairs. No more than 64. The string length in characters for each key must be 1-63. */
@@ -95,7 +112,8 @@ export type WebSearchRequestPeriod =
   | "PERIOD_ALL_TIME"
   | "PERIOD_DAY"
   | "PERIOD_2_WEEKS"
-  | "PERIOD_MONTH";
+  | "PERIOD_MONTH"
+  | (string & {});
 export interface SearchWebSearchAsyncRequest {
   /** Search query. */
   query?: SearchQuery | undefined;
@@ -108,17 +126,17 @@ export interface SearchWebSearchAsyncRequest {
   /** ID of the search country or region that impacts the document ranking rules. */
   region?: string | undefined;
   /** The notification language for a search response. */
-  l10n?: WebSearchRequestLocalization | (string & {}) | undefined;
+  l10n?: WebSearchRequestLocalization | undefined;
   /** ID of the folder. */
   folderId?: string | undefined;
   /** Search results format. */
-  responseFormat?: WebSearchRequestFormat | (string & {}) | undefined;
+  responseFormat?: WebSearchRequestFormat | undefined;
   /** User-Agent request header value. */
   userAgent?: string | undefined;
   /** Search flags */
   metadata?: SearchMetadata | undefined;
   /** Get results for the certain period */
-  period?: WebSearchRequestPeriod | (string & {}) | undefined;
+  period?: WebSearchRequestPeriod | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -231,20 +249,20 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(6, __c0, 6),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(6, __c0, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(7, __c0, 7)),
           response: S.optional(S.Unknown),

@@ -31,7 +31,28 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type BrexExtensionEventField =
+export interface BrowserExtensionConfigInput {
+  /** Minimum required browser extension version. */
+  minExtensionVersion?: string | undefined;
+  /** Access team name. The service derives `team_domain` as `<team_name>.cloudflareaccess.com`. */
+  teamName: string;
+}
+export interface CreateConfigRequest {
+  /** Cloudflare account ID. */
+  accountId: string;
+  config: BrowserExtensionConfigInput;
+}
+export interface CreateConfigResponse {
+  /** Minimum required browser extension version. */
+  minExtensionVersion?: string | null | undefined;
+  /** Team domain for the browser extension. */
+  teamDomain: string;
+  /** ISO 8601 timestamp of when the configuration was created. */
+  createdAt: string;
+  /** ISO 8601 timestamp of the last configuration update. */
+  updatedAt: string;
+}
+export type ExtensionEventField =
   | "timestamp"
   | "durationMs"
   | "eventName"
@@ -45,7 +66,7 @@ export type BrexExtensionEventField =
   | "inventoryExtensionId"
   | "inventoryExtensionName"
   | "inventoryExtensionVersion";
-export type BrexExtensionEventFilterOperator =
+export type ExtensionEventFilterOperator =
   | "eq"
   | "neq"
   | "in"
@@ -56,43 +77,43 @@ export type BrexExtensionEventFilterOperator =
   | "notIncludes"
   | "gte"
   | "lte";
-export type BrexExtensionEventFilterValueCase2List = Array<string>;
-export type BrexExtensionEventFilterValueCase3List = Array<number>;
-export type BrexExtensionEventFilterValue =
+export type ExtensionEventFilterValueList = Array<string>;
+export type ExtensionEventFilterList = Array<number>;
+export type ExtensionEventFilterValue =
   | string
   | number
-  | BrexExtensionEventFilterValueCase2List
-  | BrexExtensionEventFilterValueCase3List;
-export interface BrexExtensionEventFilter {
-  field: BrexExtensionEventField | (string & {});
-  op: BrexExtensionEventFilterOperator | (string & {});
-  value: BrexExtensionEventFilterValue;
+  | ExtensionEventFilterValueList
+  | ExtensionEventFilterList;
+export interface ExtensionEventFilter {
+  field: ExtensionEventField | (string & {});
+  op: ExtensionEventFilterOperator | (string & {});
+  value: ExtensionEventFilterValue;
 }
-export type ConfigLogsExtensionEventsTimeseriesRequestFiltersList = Array<BrexExtensionEventFilter>;
-export type ConfigLogsExtensionEventsTimeseriesRequestGroupByItem = "eventName" | "action";
+export type CreateConfigLogExtensionEventTimeseriesRequestFilters = Array<ExtensionEventFilter>;
+export type CreateConfigLogExtensionEventTimeseriesRequestGroupByItem = "eventName" | "action";
 /** Fields to group each bucket by. Each requested field is returned on every slot. An empty array returns one total per bucket. */
-export type ConfigLogsExtensionEventsTimeseriesRequestGroupByList = Array<
-  ConfigLogsExtensionEventsTimeseriesRequestGroupByItem | (string & {})
+export type CreateConfigLogExtensionEventTimeseriesRequestGroupBy = Array<
+  CreateConfigLogExtensionEventTimeseriesRequestGroupByItem | (string & {})
 >;
-export type ConfigLogsExtensionEventsTimeseriesRequestStatsItem = "eventsTotal";
-export type ConfigLogsExtensionEventsTimeseriesRequestStatsList = Array<
-  ConfigLogsExtensionEventsTimeseriesRequestStatsItem | (string & {})
+export type CreateConfigLogExtensionEventTimeseriesRequestStat = "eventsTotal";
+export type CreateConfigLogExtensionEventTimeseriesRequestStats = Array<
+  CreateConfigLogExtensionEventTimeseriesRequestStat | (string & {})
 >;
-export interface ConfigLogsExtensionEventsTimeseriesRequest {
+export interface CreateConfigLogExtensionEventTimeseriesRequest {
   /** Cloudflare account ID. */
   accountId: string;
-  filters?: ConfigLogsExtensionEventsTimeseriesRequestFiltersList | undefined;
+  filters?: CreateConfigLogExtensionEventTimeseriesRequestFilters | undefined;
   /** Start of the query range (inclusive). */
   from: string;
   /** Fields to group each bucket by. Each requested field is returned on every slot. An empty array returns one total per bucket. */
-  groupBy?: ConfigLogsExtensionEventsTimeseriesRequestGroupByList | undefined;
+  groupBy?: CreateConfigLogExtensionEventTimeseriesRequestGroupBy | undefined;
   /** Bucket size, for example `15 minutes`, `1 hours`, or `1 days`. Defaults to `1 hours` for ranges shorter than 10 days and `1 days` otherwise. A request must not produce more than 1440 buckets. */
   resolution?: string | undefined;
-  stats?: ConfigLogsExtensionEventsTimeseriesRequestStatsList | undefined;
+  stats?: CreateConfigLogExtensionEventTimeseriesRequestStats | undefined;
   /** End of the query range (exclusive). The range must not exceed 30 days. */
   to: string;
 }
-export interface BrexExtensionEventsTimeseriesSlot {
+export interface ExtensionEventsTimeseriesSlot {
   /** Present when `action` is in `groupBy`. */
   action?: string | null | undefined;
   /** Present when `eventName` is in `groupBy`. */
@@ -101,33 +122,12 @@ export interface BrexExtensionEventsTimeseriesSlot {
   /** Start of the time bucket. */
   timestamp: string;
 }
-export type ConfigLogsExtensionEventsTimeseriesResponseSlotsList =
-  Array<BrexExtensionEventsTimeseriesSlot>;
-export interface ConfigLogsExtensionEventsTimeseriesResponse {
+export type CreateConfigLogExtensionEventTimeseriesResponseSlots =
+  Array<ExtensionEventsTimeseriesSlot>;
+export interface CreateConfigLogExtensionEventTimeseriesResponse {
   /** Bucket size used for the query. */
   resolution: string;
-  slots: ConfigLogsExtensionEventsTimeseriesResponseSlotsList;
-}
-export interface BrexBrowserExtensionConfigInput {
-  /** Minimum required browser extension version. */
-  minExtensionVersion?: string | undefined;
-  /** Access team name. The service derives `team_domain` as `<team_name>.cloudflareaccess.com`. */
-  teamName: string;
-}
-export interface CreateConfigRequest {
-  /** Cloudflare account ID. */
-  accountId: string;
-  config: BrexBrowserExtensionConfigInput;
-}
-export interface CreateConfigResponse {
-  /** Minimum required browser extension version. */
-  minExtensionVersion?: string | null | undefined;
-  /** Team domain for the browser extension. */
-  teamDomain: string;
-  /** ISO 8601 timestamp of when the configuration was created. */
-  createdAt: string;
-  /** ISO 8601 timestamp of the last configuration update. */
-  updatedAt: string;
+  slots: CreateConfigLogExtensionEventTimeseriesResponseSlots;
 }
 export interface GetConfigRequest {
   /** Cloudflare account ID. */
@@ -152,39 +152,39 @@ export interface ListInventoriesRequest {
   perPage?: number | undefined;
 }
 /** Browser extension host permissions (URL patterns). */
-export type BrexInstalledExtensionHostPermissionsList = Array<string>;
+export type InstalledExtensionHostPermissions = Array<string>;
 /** How the extension was installed. */
-export type BrexInstalledExtensionInstallType =
+export type InstalledExtensionInstallType =
   | "development"
   | "normal"
   | "admin"
   | "sideload"
   | "other";
 /** Browser extension API permissions. */
-export type BrexInstalledExtensionPermissionsList = Array<string>;
-export interface BrexInstalledExtension {
+export type InstalledExtensionPermissions = Array<string>;
+export interface InstalledExtension {
   /** Whether the extension is enabled. */
   enabled: boolean;
   /** Browser extension host permissions (URL patterns). */
-  hostPermissions: BrexInstalledExtensionHostPermissionsList;
+  hostPermissions: InstalledExtensionHostPermissions;
   /** Browser extension ID. */
   id: string;
   /** How the extension was installed. */
-  installType: BrexInstalledExtensionInstallType;
+  installType: InstalledExtensionInstallType;
   /** Browser extension display name. */
   name: string;
   /** Browser extension API permissions. */
-  permissions: BrexInstalledExtensionPermissionsList;
+  permissions: InstalledExtensionPermissions;
   /** Browser extension version string. */
   version: string;
 }
-export type BrexDeviceStateInstalledExtensionsList = Array<BrexInstalledExtension>;
-export interface BrexDeviceState {
+export type DeviceStateInstalledExtensions = Array<InstalledExtension>;
+export interface DeviceState {
   /** Cloudflare account internal ID. */
   accountId: string;
   /** When the device state row was created. */
   createdAt: string;
-  installedExtensions: BrexDeviceStateInstalledExtensionsList;
+  installedExtensions: DeviceStateInstalledExtensions;
   /** When the browser extension took the inventory snapshot. */
   observedAt: string;
   /** Physical device ID from trusted device identity. */
@@ -194,29 +194,27 @@ export interface BrexDeviceState {
   /** When the device state row was last updated. */
   updatedAt: string;
 }
-export type ListInventoriesResponseBodyList = Array<BrexDeviceState>;
+export type ListInventoriesResponseResult = Array<DeviceState>;
 export interface ListInventoriesResponse {
-  result: ListInventoriesResponseBodyList;
+  result: ListInventoriesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type SearchConfigLogsExtensionEventRequestFieldsList = Array<
-  BrexExtensionEventField | (string & {})
->;
-export type SearchConfigLogsExtensionEventRequestFiltersList = Array<BrexExtensionEventFilter>;
-export interface SearchConfigLogsExtensionEventRequest {
+export type SearchConfigLogExtensionEventRequestFields = Array<ExtensionEventField | (string & {})>;
+export type SearchConfigLogExtensionEventRequestFilters = Array<ExtensionEventFilter>;
+export interface SearchConfigLogExtensionEventRequest {
   /** Cloudflare account ID. */
   accountId: string;
-  fields?: SearchConfigLogsExtensionEventRequestFieldsList | undefined;
-  filters?: SearchConfigLogsExtensionEventRequestFiltersList | undefined;
+  fields?: SearchConfigLogExtensionEventRequestFields | undefined;
+  filters?: SearchConfigLogExtensionEventRequestFilters | undefined;
   from: string;
   includeTotal?: boolean | undefined;
   limit?: number | undefined;
   page?: number | undefined;
   to: string;
 }
-export type BrexExtensionEventLogRowMatchedDlpProfilesList = Array<string>;
-export interface BrexExtensionEventLogRow {
+export type ExtensionEventLogRowMatchedDlpProfiles = Array<string>;
+export interface ExtensionEventLogRow {
   action?: string | null | undefined;
   durationMs?: number | null | undefined;
   /** Client-generated event ID. Use it to fetch a detection's trace. */
@@ -225,19 +223,19 @@ export interface BrexExtensionEventLogRow {
   inventoryExtensionId?: string | null | undefined;
   inventoryExtensionName?: string | null | undefined;
   inventoryExtensionVersion?: string | null | undefined;
-  matchedDlpProfiles?: BrexExtensionEventLogRowMatchedDlpProfilesList | null | undefined;
+  matchedDlpProfiles?: ExtensionEventLogRowMatchedDlpProfiles | null | undefined;
   policyId?: string | null | undefined;
   registrationId?: string | null | undefined;
   timestamp?: string | null | undefined;
   url?: string | null | undefined;
   userEmail?: string | null | undefined;
 }
-export type SearchConfigLogsExtensionEventResponseBodyList = Array<BrexExtensionEventLogRow>;
-export type SearchConfigLogsExtensionEventResponse = SearchConfigLogsExtensionEventResponseBodyList;
+export type SearchConfigLogExtensionEventResponseResult = Array<ExtensionEventLogRow>;
+export type SearchConfigLogExtensionEventResponse = SearchConfigLogExtensionEventResponseResult;
 export interface UpdateConfigRequest {
   /** Cloudflare account ID. */
   accountId: string;
-  config: BrexBrowserExtensionConfigInput;
+  config: BrowserExtensionConfigInput;
 }
 export interface UpdateConfigResponse {
   /** Minimum required browser extension version. */
@@ -249,24 +247,6 @@ export interface UpdateConfigResponse {
   /** ISO 8601 timestamp of the last configuration update. */
   updatedAt: string;
 }
-export type ConfigLogsExtensionEventsTimeseriesError = CloudflareOpError;
-/** Query browser extension event timeseries Returns browser extension event counts grouped by time bucket and the requested `groupBy` fields. Accepts the same filters as event log search. When `resolution` is omitted, ranges shorter than 10 days use `1 hours` buckets and ranges of 10 days or more use `1 days`. Empty buckets are omitted. Results over 10000 slots return 400. */
-export const configLogsExtensionEventsTimeseries: API.OperationMethod<
-  ConfigLogsExtensionEventsTimeseriesRequest,
-  ConfigLogsExtensionEventsTimeseriesResponse,
-  ConfigLogsExtensionEventsTimeseriesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ConfigLogsExtensionEventsTimeseriesRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<ConfigLogsExtensionEventsTimeseriesResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ConfigLogsExtensionEventsTimeseries",
-}));
-
 export type CreateConfigError = CloudflareOpError;
 /** Create browser extension configuration Creates the browser extension configuration for an account. */
 export const createConfig: API.OperationMethod<
@@ -275,14 +255,32 @@ export const createConfig: API.OperationMethod<
   CreateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateConfigRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<CreateConfigResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateConfigRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<CreateConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateConfig",
+}));
+
+export type CreateConfigLogExtensionEventTimeseriesError = CloudflareOpError;
+/** Query browser extension event timeseries Returns browser extension event counts grouped by time bucket and the requested `groupBy` fields. Accepts the same filters as event log search. When `resolution` is omitted, ranges shorter than 10 days use `1 hours` buckets and ranges of 10 days or more use `1 days`. Empty buckets are omitted. Results over 10000 slots return 400. */
+export const createConfigLogExtensionEventTimeseries: API.OperationMethod<
+  CreateConfigLogExtensionEventTimeseriesRequest,
+  CreateConfigLogExtensionEventTimeseriesResponse,
+  CreateConfigLogExtensionEventTimeseriesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<CreateConfigLogExtensionEventTimeseriesRequest>,
+  output: __S(27, __c3, 3) as any as S.Schema<CreateConfigLogExtensionEventTimeseriesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateConfigLogExtensionEventTimeseries",
 }));
 
 export type GetConfigError = CloudflareOpError;
@@ -294,7 +292,7 @@ export const getConfig: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetConfigRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<GetConfigResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<GetConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -310,7 +308,7 @@ export const listInventories: API.PaginatedOperationMethod<
   ListInventoriesResponse,
   ListInventoriesError,
   CloudflareOpContext,
-  BrexDeviceState
+  DeviceState
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(56, __c7, 0) as any as S.Schema<ListInventoriesRequest>,
@@ -332,22 +330,22 @@ export const listInventories: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type SearchConfigLogsExtensionEventError = CloudflareOpError;
+export type SearchConfigLogExtensionEventError = CloudflareOpError;
 /** Search browser extension event logs Searches browser extension event logs for an account. The request accepts only supported fields and filters; raw SQL is not accepted. */
-export const searchConfigLogsExtensionEvent: API.OperationMethod<
-  SearchConfigLogsExtensionEventRequest,
-  SearchConfigLogsExtensionEventResponse,
-  SearchConfigLogsExtensionEventError,
+export const searchConfigLogExtensionEvent: API.OperationMethod<
+  SearchConfigLogExtensionEventRequest,
+  SearchConfigLogExtensionEventResponse,
+  SearchConfigLogExtensionEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<SearchConfigLogsExtensionEventRequest>,
-  output: __S(67, __c8, 3) as any as S.Schema<SearchConfigLogsExtensionEventResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<SearchConfigLogExtensionEventRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<SearchConfigLogExtensionEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "SearchConfigLogsExtensionEvent",
+  span: "SearchConfigLogExtensionEvent",
 }));
 
 export type UpdateConfigError = CloudflareOpError;
@@ -359,7 +357,7 @@ export const updateConfig: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<UpdateConfigRequest>,
-  output: __S(32, __c4, 0) as any as S.Schema<UpdateConfigResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<UpdateConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -375,73 +373,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filters: S.optional(__S(19, __c2, 3)),
-          from: S.String,
-          groupBy: S.optional(__S(20, __c2, 4)),
-          resolution: S.optional(S.String),
-          stats: S.optional(__S(20, __c2, 4)),
-          to: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/browser-extension/config/logs/extension-events/timeseries",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ConfigLogsExtensionEventsTimeseriesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          action: S.optional(S.NullOr(S.String)),
-          eventName: S.optional(S.NullOr(S.String)),
-          eventsTotal: S.Number,
-          timestamp: S.String,
-        }),
-      ).annotate({ identifier: "BrexExtensionEventsTimeseriesSlot" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          resolution: S.String,
-          slots: __S(2, __c0, 2),
-        }),
-      ).annotate({ identifier: "ConfigLogsExtensionEventsTimeseriesResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-    case 1:
-      return S.Union([S.String, S.Number, __S(8, __c1, 0), __S(16, __c2, 0)]);
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          field: S.String,
-          op: S.String,
-          value: __S(17, __c2, 1),
-        }),
-      ).annotate({ identifier: "BrexExtensionEventFilter" });
-    case 3:
-      return S.Array(__S(18, __c2, 2));
-    case 4:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          config: __S(40, __c5, 0),
+          config: __S(16, __c2, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -452,7 +384,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateConfigRequest" });
   }
 }
-function __c4(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -465,7 +397,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreateConfigResponse" });
   }
 }
-function __c5(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -473,7 +405,73 @@ function __c5(j: number): any {
           minExtensionVersion: S.optional(S.String.pipe(T.Body("min_extension_version"))),
           teamName: S.String.pipe(T.Body("team_name")),
         }),
-      ).annotate({ identifier: "BrexBrowserExtensionConfigInput" });
+      ).annotate({ identifier: "BrowserExtensionConfigInput" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filters: S.optional(__S(43, __c5, 3)),
+          from: S.String,
+          groupBy: S.optional(__S(44, __c5, 4)),
+          resolution: S.optional(S.String),
+          stats: S.optional(__S(44, __c5, 4)),
+          to: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/browser-extension/config/logs/extension-events/timeseries",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateConfigLogExtensionEventTimeseriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.NullOr(S.String)),
+          eventName: S.optional(S.NullOr(S.String)),
+          eventsTotal: S.Number,
+          timestamp: S.String,
+        }),
+      ).annotate({ identifier: "ExtensionEventsTimeseriesSlot" });
+    case 2:
+      return S.Array(__S(25, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          resolution: S.String,
+          slots: __S(26, __c3, 2),
+        }),
+      ).annotate({ identifier: "CreateConfigLogExtensionEventTimeseriesResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.Union([S.String, S.Number, __S(32, __c4, 0), __S(40, __c5, 0)]);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          field: S.String,
+          op: S.String,
+          value: __S(41, __c5, 1),
+        }),
+      ).annotate({ identifier: "ExtensionEventFilter" });
+    case 3:
+      return S.Array(__S(42, __c5, 2));
+    case 4:
+      return S.Array(S.String);
   }
 }
 function __c6(j: number): any {
@@ -512,14 +510,14 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
-          hostPermissions: __S(8, __c1, 0),
+          hostPermissions: __S(32, __c4, 0),
           id: S.String,
           installType: S.String,
           name: S.String,
-          permissions: __S(8, __c1, 0),
+          permissions: __S(32, __c4, 0),
           version: S.String,
         }),
-      ).annotate({ identifier: "BrexInstalledExtension" });
+      ).annotate({ identifier: "InstalledExtension" });
     case 2:
       return S.Array(__S(57, __c7, 1));
     case 3:
@@ -533,7 +531,7 @@ function __c7(j: number): any {
           registrationId: S.String.pipe(T.Body("registration_id")),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
-      ).annotate({ identifier: "BrexDeviceState" });
+      ).annotate({ identifier: "DeviceState" });
     case 4:
       return S.Array(__S(59, __c7, 3));
     case 5:
@@ -551,8 +549,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          fields: S.optional(__S(20, __c2, 4)),
-          filters: S.optional(__S(19, __c2, 3)),
+          fields: S.optional(__S(44, __c5, 4)),
+          filters: S.optional(__S(43, __c5, 3)),
           from: S.String,
           includeTotal: S.optional(S.Boolean),
           limit: S.optional(S.Number),
@@ -565,7 +563,7 @@ function __c8(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "SearchConfigLogsExtensionEventRequest" });
+      ).annotate({ identifier: "SearchConfigLogExtensionEventRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -576,19 +574,19 @@ function __c8(j: number): any {
           inventoryExtensionId: S.optional(S.NullOr(S.String)),
           inventoryExtensionName: S.optional(S.NullOr(S.String)),
           inventoryExtensionVersion: S.optional(S.NullOr(S.String)),
-          matchedDlpProfiles: S.optional(S.NullOr(__S(8, __c1, 0))),
+          matchedDlpProfiles: S.optional(S.NullOr(__S(32, __c4, 0))),
           policyId: S.optional(S.NullOr(S.String)),
           registrationId: S.optional(S.NullOr(S.String)),
           timestamp: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
           userEmail: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "BrexExtensionEventLogRow" });
+      ).annotate({ identifier: "ExtensionEventLogRow" });
     case 2:
       return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() => __S(66, __c8, 2).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "SearchConfigLogsExtensionEventResponse",
+        identifier: "SearchConfigLogExtensionEventResponse",
       });
   }
 }
@@ -598,7 +596,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          config: __S(40, __c5, 0),
+          config: __S(16, __c2, 0),
         }).pipe(
           T.Http({
             method: "PUT",

@@ -103,45 +103,56 @@ export class InvalidHealthcheckEndpoint
 }
 
 /** type of check to perform */
-export type MagicTransitCheckType = "icmp";
+export type CheckType = "icmp";
 export interface CreateEndpointHealthcheckRequest {
   /** Identifier */
   accountId: string;
-  checkType: MagicTransitCheckType | (string & {});
+  /** type of check to perform */
+  checkType: CheckType | (string & {});
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | undefined;
 }
 export interface CreateEndpointHealthcheckResponse {
-  checkType: MagicTransitCheckType;
+  /** type of check to perform */
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
   id: string;
 }
 /** If no source colo names specified, all colos will be used. China colos are unavailable for traceroutes. */
 export type MagicTransitColos = Array<string>;
 /** Type of packet sent. */
-export type MagicTransitPacketType = "icmp" | "tcp" | "udp" | "gre" | "gre+icmp";
+export type PacketType = "icmp" | "tcp" | "udp" | "gre" | "gre+icmp";
 export interface MagicTransitOptions {
+  /** Max TTL. */
   maxTtl?: number | undefined;
-  packetType?: MagicTransitPacketType | (string & {}) | undefined;
+  /** Type of packet sent. */
+  packetType?: PacketType | (string & {}) | undefined;
+  /** Number of packets sent at each TTL. */
   packetsPerTtl?: number | undefined;
+  /** For UDP and TCP, specifies the destination port. For ICMP, specifies the initial ICMP sequence value. Default value 0 will choose the best value to use for each protocol. */
   port?: number | undefined;
+  /** Set the time (in seconds) to wait for a response to a probe. */
   waitTime?: number | undefined;
 }
 export type MagicTransitTargets = Array<string>;
 export interface CreateTracerouteRequest {
   /** Identifier */
   accountId: string;
+  /** If no source colo names specified, all colos will be used. China colos are unavailable for traceroutes. */
   colos?: MagicTransitColos | undefined;
   options?: MagicTransitOptions | undefined;
   targets: MagicTransitTargets;
 }
 export interface MagicTransitColo {
+  /** Source colo city. */
   city?: string | null | undefined;
+  /** Source colo name. */
   name?: string | null | undefined;
 }
 /** Errors resulting from collecting traceroute from colo to target. */
@@ -153,42 +164,58 @@ export type MagicTransitError =
   | "Could not gather traceroute data: Code 4";
 /** Field appears if there is an additional annotation printed when the probe returns. Field also appears when running a GRE+ICMP traceroute to denote which traceroute a node comes from. */
 export type MagicTransitLabels = Array<string>;
-export interface MagicTransitNodeResult {
+export interface NodeResult {
+  /** AS number associated with the node object. */
   asn?: string | null | undefined;
+  /** IP address of the node. */
   ip?: string | null | undefined;
+  /** Field appears if there is an additional annotation printed when the probe returns. Field also appears when running a GRE+ICMP traceroute to denote which traceroute a node comes from. */
   labels?: MagicTransitLabels | null | undefined;
+  /** Maximum RTT in ms. */
   maxRttMs?: number | null | undefined;
+  /** Mean RTT in ms. */
   meanRttMs?: number | null | undefined;
+  /** Minimum RTT in ms. */
   minRttMs?: number | null | undefined;
+  /** Host name of the address, this may be the same as the IP address. */
   name?: string | null | undefined;
+  /** Number of packets with a response from this node. */
   packetCount?: number | null | undefined;
+  /** Standard deviation of the RTTs in ms. */
   stdDevRttMs?: number | null | undefined;
 }
 /** An array of node objects. */
-export type MagicTransitHopResultNodesList = Array<MagicTransitNodeResult>;
-export interface MagicTransitHopResult {
+export type HopResultNodes = Array<NodeResult>;
+export interface HopResult {
   /** An array of node objects. */
-  nodes?: MagicTransitHopResultNodesList | null | undefined;
+  nodes?: HopResultNodes | null | undefined;
+  /** Number of packets where no response was received. */
   packetsLost?: number | null | undefined;
+  /** Number of packets sent with specified TTL. */
   packetsSent?: number | null | undefined;
+  /** The time to live (TTL). */
   packetsTtl?: number | null | undefined;
 }
-export type MagicTransitColoResultHopsList = Array<MagicTransitHopResult>;
-export interface MagicTransitColoResult {
+export type ColoResultHops = Array<HopResult>;
+export interface ColoResult {
   colo?: MagicTransitColo | null | undefined;
+  /** Errors resulting from collecting traceroute from colo to target. */
   error?: MagicTransitError | null | undefined;
-  hops?: MagicTransitColoResultHopsList | null | undefined;
+  hops?: ColoResultHops | null | undefined;
+  /** Aggregated statistics from all hops about the target. */
   targetSummary?: unknown | null | undefined;
+  /** Total time of traceroute in ms. */
   tracerouteTimeMs?: number | null | undefined;
 }
-export type MagicTransitTargetResultColosList = Array<MagicTransitColoResult>;
-export interface MagicTransitTargetResult {
-  colos?: MagicTransitTargetResultColosList | null | undefined;
+export type TargetResultColos = Array<ColoResult>;
+export interface TargetResult {
+  colos?: TargetResultColos | null | undefined;
+  /** The target hostname, IPv6, or IPv6 address. */
   target?: string | null | undefined;
 }
-export type CreateTracerouteResponseBodyList = Array<MagicTransitTargetResult>;
+export type CreateTracerouteResponseResult = Array<TargetResult>;
 export interface CreateTracerouteResponse {
-  result: CreateTracerouteResponseBodyList;
+  result: CreateTracerouteResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -198,17 +225,17 @@ export interface DeleteEndpointHealthcheckRequest {
   /** UUID. */
   id: string;
 }
-export interface MagicTransitMessagesItemSource {
+export interface MagicTransitMessageSource {
   pointer?: string | null | undefined;
 }
-export interface MagicTransitMessagesItem {
+export interface MagicTransitMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: MagicTransitMessagesItemSource | null | undefined;
+  source?: MagicTransitMessageSource | null | undefined;
 }
-export type MagicTransitMessages = Array<MagicTransitMessagesItem>;
-export interface MagicTransitApiResponseCommon {
+export type MagicTransitMessages = Array<MagicTransitMessage>;
+export interface DeleteEndpointHealthcheckResponse {
   errors: MagicTransitMessages;
   messages: MagicTransitMessages;
   /** Whether the API call was successful. */
@@ -221,45 +248,51 @@ export interface GetEndpointHealthcheckRequest {
   id: string;
 }
 export interface GetEndpointHealthcheckResponse {
-  checkType: MagicTransitCheckType;
+  /** type of check to perform */
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
   id: string;
 }
 export interface ListEndpointHealthchecksRequest {
   /** Identifier */
   accountId: string;
 }
-export interface MagicTransitEndpointHealthCheckResponse {
-  checkType: MagicTransitCheckType;
+export interface EndpointHealthCheckResponse {
+  /** type of check to perform */
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
   id: string;
 }
-export type ListEndpointHealthchecksResponseBodyList =
-  Array<MagicTransitEndpointHealthCheckResponse>;
-export type ListEndpointHealthchecksResponse = ListEndpointHealthchecksResponseBodyList;
+export type ListEndpointHealthchecksResponseResult = Array<EndpointHealthCheckResponse>;
+export type ListEndpointHealthchecksResponse = ListEndpointHealthchecksResponseResult;
 export interface UpdateEndpointHealthcheckRequest {
   /** Identifier */
   accountId: string;
   /** UUID. */
   id: string;
-  checkType: MagicTransitCheckType | (string & {});
+  /** type of check to perform */
+  checkType: CheckType | (string & {});
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | undefined;
 }
 export interface UpdateEndpointHealthcheckResponse {
-  checkType: MagicTransitCheckType;
+  /** type of check to perform */
+  checkType: CheckType;
   /** the IP address of the host to perform checks against */
   endpoint: string;
   /** Optional name associated with this check */
   name?: string | null | undefined;
+  /** UUID. */
   id: string;
 }
 export type CreateEndpointHealthcheckError =
@@ -290,7 +323,7 @@ export const createTraceroute: API.PaginatedOperationMethod<
   CreateTracerouteResponse,
   CreateTracerouteError,
   CloudflareOpContext,
-  MagicTransitTargetResult
+  TargetResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(34, __c2, 2) as any as S.Schema<CreateTracerouteRequest>,
@@ -313,12 +346,12 @@ export type DeleteEndpointHealthcheckError =
 /** Delete Endpoint Health Check Delete Endpoint Health Check. */
 export const deleteEndpointHealthcheck: API.OperationMethod<
   DeleteEndpointHealthcheckRequest,
-  MagicTransitApiResponseCommon,
+  DeleteEndpointHealthcheckResponse,
   DeleteEndpointHealthcheckError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c3, 0) as any as S.Schema<DeleteEndpointHealthcheckRequest>,
-  output: __S(52, __c3, 4) as any as S.Schema<MagicTransitApiResponseCommon>,
+  output: __S(52, __c3, 4) as any as S.Schema<DeleteEndpointHealthcheckResponse>,
   errors: [EndpointHealthcheckNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -474,7 +507,7 @@ function __c2(j: number): any {
           packetCount: S.optional(S.NullOr(S.Number).pipe(T.Body("packet_count"))),
           stdDevRttMs: S.optional(S.NullOr(S.Number).pipe(T.Body("std_dev_rtt_ms"))),
         }),
-      ).annotate({ identifier: "MagicTransitNodeResult" });
+      ).annotate({ identifier: "NodeResult" });
     case 5:
       return S.Array(__S(36, __c2, 4));
     case 6:
@@ -485,7 +518,7 @@ function __c2(j: number): any {
           packetsSent: S.optional(S.NullOr(S.Number).pipe(T.Body("packets_sent"))),
           packetsTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("packets_ttl"))),
         }),
-      ).annotate({ identifier: "MagicTransitHopResult" });
+      ).annotate({ identifier: "HopResult" });
     case 7:
       return S.Array(__S(38, __c2, 6));
     case 8:
@@ -497,7 +530,7 @@ function __c2(j: number): any {
           targetSummary: S.optional(S.NullOr(S.Unknown).pipe(T.Body("target_summary"))),
           tracerouteTimeMs: S.optional(S.NullOr(S.Number).pipe(T.Body("traceroute_time_ms"))),
         }),
-      ).annotate({ identifier: "MagicTransitColoResult" });
+      ).annotate({ identifier: "ColoResult" });
     case 9:
       return S.Array(__S(40, __c2, 8));
     case 10:
@@ -506,7 +539,7 @@ function __c2(j: number): any {
           colos: S.optional(S.NullOr(__S(41, __c2, 9))),
           target: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicTransitTargetResult" });
+      ).annotate({ identifier: "TargetResult" });
     case 11:
       return S.Array(__S(42, __c2, 10));
     case 12:
@@ -540,7 +573,7 @@ function __c3(j: number): any {
         S.Struct({
           pointer: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicTransitMessagesItemSource" });
+      ).annotate({ identifier: "MagicTransitMessageSource" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -549,7 +582,7 @@ function __c3(j: number): any {
           message: S.String,
           source: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
-      ).annotate({ identifier: "MagicTransitMessagesItem" });
+      ).annotate({ identifier: "MagicTransitMessage" });
     case 3:
       return S.Array(__S(50, __c3, 2));
     case 4:
@@ -559,7 +592,7 @@ function __c3(j: number): any {
           messages: __S(51, __c3, 3),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MagicTransitApiResponseCommon" });
+      ).annotate({ identifier: "DeleteEndpointHealthcheckResponse" });
   }
 }
 function __c4(j: number): any {
@@ -605,7 +638,7 @@ function __c5(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           id: S.String,
         }),
-      ).annotate({ identifier: "MagicTransitEndpointHealthCheckResponse" });
+      ).annotate({ identifier: "EndpointHealthCheckResponse" });
     case 2:
       return S.Array(__S(81, __c5, 1));
     case 3:

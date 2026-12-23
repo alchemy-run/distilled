@@ -207,14 +207,14 @@ export interface ReceiverAddress {
   CompanyName?: string | undefined;
   PostalCode?: string | undefined;
 }
-export type SensitiveBasicStringWithoutSpace = string | redacted.Redacted<string>;
+export type SensitiveBasicStringWithoutSpace = redacted.Redacted<string>;
 export interface InvoiceProfile {
   AccountId?: string | undefined;
   ReceiverName?: string | undefined;
   ReceiverAddress?: ReceiverAddress | undefined;
-  ReceiverEmail?: string | redacted.Redacted<string> | undefined;
+  ReceiverEmail?: redacted.Redacted<string> | undefined;
   Issuer?: string | undefined;
-  TaxRegistrationNumber?: string | redacted.Redacted<string> | undefined;
+  TaxRegistrationNumber?: redacted.Redacted<string> | undefined;
 }
 export type ProfileList = InvoiceProfile[];
 export interface BatchGetInvoiceProfileResponse {
@@ -251,11 +251,12 @@ export interface CreateInvoiceUnitResponse {
 export type ProcurementPortalName =
   | "SAP_BUSINESS_NETWORK"
   | "COUPA"
+  | "JAGGAER"
   | "ZIP"
   | "CUSTOM"
   | (string & {});
 export type BuyerDomain = "NetworkID" | (string & {});
-export type EmailString = string | redacted.Redacted<string>;
+export type EmailString = redacted.Redacted<string>;
 export type SupplierDomain = "NetworkID" | (string & {});
 export type InvoiceUnitArns = string[];
 export type SellerOfRecords = string[];
@@ -270,7 +271,7 @@ export interface TestEnvPreferenceInput {
   SupplierIdentifier: string;
   ProcurementPortalSharedSecret?: string | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
-  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
 }
 export type EinvoiceDeliveryDocumentType =
   | "AWS_CLOUD_INVOICE"
@@ -309,18 +310,18 @@ export interface MarketplacePunchOutPreference {
 }
 export interface Contact {
   Name?: string | undefined;
-  Email?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
 }
 export type Contacts = Contact[];
 export interface CreateProcurementPortalPreferenceRequest {
   ProcurementPortalName: ProcurementPortalName;
   BuyerDomain: BuyerDomain;
   BuyerIdentifier: string;
-  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
-  ProcurementPortalSharedSecret?: string | redacted.Redacted<string> | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   TestEnvPreference?: TestEnvPreferenceInput | undefined;
   EinvoiceDeliveryEnabled: boolean;
@@ -356,11 +357,11 @@ export interface GetEinvoiceDocumentRequest {
   EinvoiceId: string;
   DocumentFormat: DocumentFormat;
 }
-export type DocumentContent = string | redacted.Redacted<string>;
+export type DocumentContent = redacted.Redacted<string>;
 export interface GetEinvoiceDocumentResponse {
   EinvoiceId: string;
   DocumentFormat: DocumentFormat;
-  Document: string | redacted.Redacted<string>;
+  Document: redacted.Redacted<string>;
 }
 export type StringWithoutNewLine = string;
 export interface GetInvoicePDFRequest {
@@ -414,7 +415,7 @@ export interface TestEnvPreference {
   ProcurementPortalSharedSecret?: string | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   PurchaseOrderRetrievalEndpoint?: string | undefined;
-  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
 }
 export type ProcurementPortalPreferenceStatus =
   | "PENDING_VERIFICATION"
@@ -431,7 +432,7 @@ export interface ProcurementPortalPreference {
   ProcurementPortalName: ProcurementPortalName;
   BuyerDomain: BuyerDomain;
   BuyerIdentifier: string;
-  EinvoiceDeliveryEmail?: string | redacted.Redacted<string> | undefined;
+  EinvoiceDeliveryEmail?: redacted.Redacted<string> | undefined;
   SupplierDomain: SupplierDomain;
   SupplierIdentifier: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
@@ -689,7 +690,7 @@ export interface ListTagsForResourceResponse {
 export interface PutProcurementPortalPreferenceRequest {
   ProcurementPortalPreferenceArn: string;
   Selector?: ProcurementPortalPreferenceSelector | undefined;
-  ProcurementPortalSharedSecret?: string | redacted.Redacted<string> | undefined;
+  ProcurementPortalSharedSecret?: redacted.Redacted<string> | undefined;
   ProcurementPortalInstanceEndpoint?: string | undefined;
   TestEnvPreference?: TestEnvPreferenceInput | undefined;
   EinvoiceDeliveryEnabled: boolean;

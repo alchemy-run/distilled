@@ -228,37 +228,37 @@ export interface BatchRemoveRoleOutput {
   removedAccessorIds: string[];
   errors: BatchError[];
 }
-export type ChannelName = string | redacted.Redacted<string>;
-export type ChannelDescription = string | redacted.Redacted<string>;
+export type ChannelName = redacted.Redacted<string>;
+export type ChannelDescription = redacted.Redacted<string>;
 export interface CreateChannelInput {
   spaceId: string;
-  channelName: string | redacted.Redacted<string>;
-  channelDescription?: string | redacted.Redacted<string> | undefined;
+  channelName: redacted.Redacted<string>;
+  channelDescription?: redacted.Redacted<string> | undefined;
 }
 export interface CreateChannelOutput {
   channelId: string;
 }
-export type SpaceName = string | redacted.Redacted<string>;
+export type SpaceName = redacted.Redacted<string>;
 export type SpaceSubdomain = string;
 export type TierLevel = "BASIC" | "STANDARD" | (string & {});
-export type SpaceDescription = string | redacted.Redacted<string>;
+export type SpaceDescription = redacted.Redacted<string>;
 export type KMSKey = string;
 export type TagKey = string;
 export type TagValue = string;
 export type Tags = { [key: string]: string | undefined };
 export type Arn = string;
 export type FeatureEnableParameter = "ENABLED" | "DISABLED" | (string & {});
-export type EmailDomain = string | redacted.Redacted<string>;
-export type AllowedDomainsList = (string | redacted.Redacted<string>)[];
+export type EmailDomain = redacted.Redacted<string>;
+export type AllowedDomainsList = redacted.Redacted<string>[];
 export interface SupportedEmailDomainsParameters {
   enabled?: FeatureEnableParameter | undefined;
-  allowedDomains?: (string | redacted.Redacted<string>)[] | undefined;
+  allowedDomains?: redacted.Redacted<string>[] | undefined;
 }
 export interface CreateSpaceInput {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   subdomain: string;
   tier: TierLevel;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   userKMSKey?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   roleArn?: string | undefined;
@@ -294,8 +294,8 @@ export type ChannelStatus =
 export interface GetChannelOutput {
   spaceId: string;
   channelId: string;
-  channelName: string | redacted.Redacted<string>;
-  channelDescription?: string | redacted.Redacted<string> | undefined;
+  channelName: redacted.Redacted<string>;
+  channelDescription?: redacted.Redacted<string> | undefined;
   createDateTime: Date;
   deleteDateTime?: Date | undefined;
   channelRoles?: { [key: string]: ChannelRole[] | undefined } | undefined;
@@ -320,18 +320,18 @@ export type ContentSize = number;
 export type FeatureEnableStatus = "ENABLED" | "DISABLED" | "NOT_ALLOWED" | (string & {});
 export interface SupportedEmailDomainsStatus {
   enabled?: FeatureEnableStatus | undefined;
-  allowedDomains?: (string | redacted.Redacted<string>)[] | undefined;
+  allowedDomains?: redacted.Redacted<string>[] | undefined;
 }
 export interface GetSpaceOutput {
   spaceId: string;
   arn: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: string;
   configurationStatus: ConfigurationStatus;
   clientId: string;
   identityStoreId?: string | undefined;
   applicationArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   vanityDomainStatus: VanityDomainStatus;
   vanityDomain: string;
   randomDomain: string;
@@ -358,8 +358,8 @@ export type GroupCount = number;
 export interface ChannelData {
   spaceId: string;
   channelId: string;
-  channelName: string | redacted.Redacted<string>;
-  channelDescription?: string | redacted.Redacted<string> | undefined;
+  channelName: redacted.Redacted<string>;
+  channelDescription?: redacted.Redacted<string> | undefined;
   createDateTime: Date;
   deleteDateTime?: Date | undefined;
   channelStatus: ChannelStatus;
@@ -379,8 +379,8 @@ export interface ListSpacesInput {
 export interface SpaceData {
   spaceId: string;
   arn: string;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   status: string;
   configurationStatus: ConfigurationStatus;
   vanityDomainStatus: VanityDomainStatus;
@@ -411,13 +411,13 @@ export interface RegisterAdminInput {
   adminId: string;
 }
 export interface RegisterAdminResponse {}
-export type InviteTitle = string | redacted.Redacted<string>;
-export type InviteBody = string | redacted.Redacted<string>;
+export type InviteTitle = redacted.Redacted<string>;
+export type InviteBody = redacted.Redacted<string>;
 export interface SendInvitesInput {
   spaceId: string;
   accessorIds: string[];
-  title: string | redacted.Redacted<string>;
-  body: string | redacted.Redacted<string>;
+  title: redacted.Redacted<string>;
+  body: redacted.Redacted<string>;
 }
 export interface SendInvitesResponse {}
 export interface TagResourceRequest {
@@ -434,13 +434,13 @@ export interface UntagResourceResponse {}
 export interface UpdateChannelInput {
   spaceId: string;
   channelId: string;
-  channelName: string | redacted.Redacted<string>;
-  channelDescription?: string | redacted.Redacted<string> | undefined;
+  channelName: redacted.Redacted<string>;
+  channelDescription?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateChannelOutput {}
 export interface UpdateSpaceInput {
   spaceId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   tier?: TierLevel | undefined;
   roleArn?: string | undefined;
   supportedEmailDomains?: SupportedEmailDomainsParameters | undefined;

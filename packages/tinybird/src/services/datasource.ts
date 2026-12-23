@@ -64,7 +64,7 @@ export interface CreateDatasourceRequest {
   /** Default: `false`. When using `true` and sending the data in the request body, Tinybird will return block status while loading using Line-delimited JSON. */
   progress?: string | undefined;
   /** Auth token with create or append permissions. Required only if no Bearer Authorization header is found */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Default: `true` The `type_guessing` parameter is not taken into account when replacing or appending data to an existing Data Source. When using `false` all columns are created as `String` otherwise it tries to guess the column types based on the CSV contents. Sometimes you are not familiar with the data and the first step is to get familiar with it: by disabling the type guessing, we enable you to quickly import everything as strings that you can explore with SQL and cast to the right type or shape in whatever way you see fit via a Pipe. */
   type_guessing?: string | undefined;
   /** Optional. Enables returning debug information from logs. It can include `blocks`, `block_log` and/or `hook_log` */
@@ -107,7 +107,7 @@ export interface DeleteDatasourceRequest {
   /** Default: `false`. It allows you to test the deletion. When using `true` it will execute all deletion validations and return the possible affected materializations and other dependencies of a given Data Source. */
   dry_run?: string | undefined;
   /** Auth token. Only required if no Bearer Authorization header is sent. It must have `DROP:datasource_name` scope for the given Data Source. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export type DeleteDatasourceResponseBodyMap = { [key: string]: unknown | undefined };
 export type DeleteDatasourceResponse = DeleteDatasourceResponseBodyMap;
@@ -143,7 +143,7 @@ export interface UpdateDatasourceRequest {
   /** new name for the Data Source */
   name?: string | undefined;
   /** Auth token. Only required if no Bearer Authorization header is sent. It should have `DATASOURCES:CREATE` scope for the given Data Source */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Connector ID to link it to */
   connector?: string | undefined;
   /** Optional: custom query to collect from the external data source */

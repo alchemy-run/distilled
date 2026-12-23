@@ -2,16 +2,6 @@
   "description": "Align pipelines#StreamsGet with distilled cloudflare/pipelines getStream",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#GetStream/input/target",
-      "value": "com.cloudflare.pipelines#GetStreamRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pipelines#GetStream/output/target",
-      "value": "com.cloudflare.pipelines#GetStreamResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.pipelines#GetStream/errors",
       "value": [

@@ -88,7 +88,7 @@ export interface CreateServiceUserRequest {
 }
 export interface CreateServiceUserResponse {
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   serviceUserId: string;
   expiresAt?: string | undefined;
 }
@@ -104,7 +104,8 @@ export type EnvironmentRole =
   | "ENVIRONMENT_ROLE_CONTRIBUTOR"
   | "ENVIRONMENT_ROLE_NO_ACCESS"
   | "ENVIRONMENT_ROLE_MODAL_ADMINISTERED_OBSERVER"
-  | "ENVIRONMENT_ROLE_CUSTOM";
+  | "ENVIRONMENT_ROLE_CUSTOM"
+  | (string & {});
 export type StringList = Array<string>;
 /** Workspace custom role. Built-in Viewer and Contributor are not represented here. */
 export interface EnvironmentRoleDefinition {
@@ -160,7 +161,7 @@ export interface RotateServiceUserRequest {
 export interface RotateServiceUserResponseRotationInfo {
   serviceUserName: string;
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   expiresAt?: string | undefined;
 }
 export type RotateServiceUserResponseRotationInfoList =

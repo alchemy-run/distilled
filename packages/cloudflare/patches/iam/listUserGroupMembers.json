@@ -2,27 +2,6 @@
   "description": "Align iam#UserGroupsMembersList with distilled cloudflare/iam listUserGroupMembers",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#ListUserGroupMembers/input/target",
-      "value": "com.cloudflare.iam#ListUserGroupMembersRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#ListUserGroupMembers/output/target",
-      "value": "com.cloudflare.iam#ListUserGroupMembersResponse"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.iam#ListUserGroupMembers/traits/smithy.api#paginated",
-      "value": {
-        "mode": "page",
-        "inputToken": "page",
-        "outputToken": "resultInfo.page",
-        "items": "result",
-        "pageSize": "perPage"
-      }
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.iam#ListUserGroupMembers/errors",
       "value": [

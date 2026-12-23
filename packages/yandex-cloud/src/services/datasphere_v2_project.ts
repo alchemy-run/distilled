@@ -36,10 +36,11 @@ export type ResourceType =
   | "RESOURCE_TYPE_DATASET"
   | "RESOURCE_TYPE_S3"
   | "RESOURCE_TYPE_NODE"
-  | "RESOURCE_TYPE_ALIAS";
+  | "RESOURCE_TYPE_ALIAS"
+  | (string & {});
 export interface AddResourceRequest {
   projectId?: string | undefined;
-  resourceType?: ResourceType | (string & {}) | undefined;
+  resourceType?: ResourceType | undefined;
   resourceId: string;
 }
 export type DocumentList = Array<unknown>;
@@ -74,12 +75,13 @@ export interface AddResourceResponse {
 }
 export type StringMap = { [key: string]: string | undefined };
 export type StringList = Array<string>;
-export type ProjectSettingsIde = "IDE_UNSPECIFIED" | "JUPYTER_LAB";
+export type ProjectSettingsIde = "IDE_UNSPECIFIED" | "JUPYTER_LAB" | (string & {});
 export type ProjectSettingsStaleExecutionTimeoutMode =
   | "STALE_EXECUTION_TIMEOUT_MODE_UNSPECIFIED"
   | "ONE_HOUR"
   | "THREE_HOURS"
-  | "NO_TIMEOUT";
+  | "NO_TIMEOUT"
+  | (string & {});
 export interface ProjectSettings {
   /** ID of the service account, on whose behalf all operations with clusters will be performed. */
   serviceAccountId?: string | undefined;
@@ -92,11 +94,11 @@ export interface ProjectSettings {
   /** Is early access preview enabled for the project. */
   earlyAccess?: boolean | undefined;
   /** Project IDE. */
-  ide?: ProjectSettingsIde | (string & {}) | undefined;
+  ide?: ProjectSettingsIde | undefined;
   /** Default project folder ID. */
   defaultFolderId?: string | undefined;
   /** Timeout to automatically stop stale executions. */
-  staleExecTimeoutMode?: ProjectSettingsStaleExecutionTimeoutMode | (string & {}) | undefined;
+  staleExecTimeoutMode?: ProjectSettingsStaleExecutionTimeoutMode | undefined;
   /** Timeout for VM deallocation. */
   vmInactivityTimeout?: string | undefined;
   /** Default VM configuration for DEDICATED mode. */
@@ -248,7 +250,8 @@ export type RestrictionMetaRestrictionValueType =
   | "RESTRICTION_VALUE_TYPE_UNSPECIFIED"
   | "BOOLEAN"
   | "LONG"
-  | "STRING";
+  | "STRING"
+  | (string & {});
 export interface RestrictionMeta {
   /** Name of restriction. */
   name: string;
@@ -361,7 +364,7 @@ export interface OpenProjectResponse {
 }
 export interface RemoveResourceRequest {
   projectId?: string | undefined;
-  resourceType?: ResourceType | (string & {}) | undefined;
+  resourceType?: ResourceType | undefined;
   resourceId: string;
 }
 export interface RemoveResourceResponse {
@@ -462,10 +465,14 @@ export interface SetUnitBalanceResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -885,20 +892,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -941,16 +948,18 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serviceAccountId: S.optional(S.String),
-          subnetId: S.optional(S.String),
-          dataProcClusterId: S.optional(S.String),
-          securityGroupIds: S.optional(__S(12, __c3, 0)),
-          earlyAccess: S.optional(S.Boolean),
-          ide: S.optional(S.String),
-          defaultFolderId: S.optional(S.String),
-          staleExecTimeoutMode: S.optional(S.String),
+          serviceAccountId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          dataProcClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          securityGroupIds: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          earlyAccess: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          ide: S.optional(S.String).pipe(S.withDecodingDefaultKey("IDE_UNSPECIFIED")),
+          defaultFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          staleExecTimeoutMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("STALE_EXECUTION_TIMEOUT_MODE_UNSPECIFIED"),
+          ),
           vmInactivityTimeout: S.optional(S.String),
-          defaultDedicatedSpec: S.optional(S.String),
+          defaultDedicatedSpec: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ProjectSettings" });
     case 2:
@@ -1164,15 +1173,15 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c4, 0),
-          createdById: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c4, 0).pipe(S.withDecodingDefaultKey({})),
+          createdById: S.String.pipe(S.withDecodingDefaultKey("")),
           settings: S.optional(__S(17, __c4, 1)),
           limits: S.optional(__S(18, __c4, 2)),
-          communityId: S.String,
+          communityId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetProjectResponse" });
   }
@@ -1195,7 +1204,7 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          restrictions: __S(70, __c17, 2),
+          restrictions: __S(70, __c17, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRestrictionsResponse" });
   }
@@ -1207,10 +1216,10 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          boolValue: S.optional(__S(68, __c17, 0)),
-          longValue: S.optional(__S(12, __c3, 0)),
-          stringValue: S.optional(__S(12, __c3, 0)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          boolValue: S.optional(__S(68, __c17, 0)).pipe(S.withDecodingDefaultKey([])),
+          longValue: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          stringValue: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Restriction" });
     case 2:
@@ -1233,8 +1242,8 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          valueType: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          valueType: S.String.pipe(S.withDecodingDefaultKey("RESTRICTION_VALUE_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "RestrictionMeta" });
     case 2:
@@ -1242,7 +1251,7 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          restrictionsMeta: __S(74, __c18, 2),
+          restrictionsMeta: __S(74, __c18, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetRestrictionsMetaResponse" });
   }
@@ -1290,8 +1299,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(84, __c21, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(84, __c21, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1307,16 +1316,16 @@ function __c22(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(88, __c22, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1345,8 +1354,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          projects: __S(93, __c23, 1),
-          nextPageToken: S.String,
+          projects: __S(93, __c23, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListProjectsResponse" });
   }

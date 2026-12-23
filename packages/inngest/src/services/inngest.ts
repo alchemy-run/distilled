@@ -54,7 +54,7 @@ export class Conflict
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(5, __c1, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(17, __c2, 1)),
           S.String,
         ]),
       ),
@@ -174,7 +174,7 @@ export interface CreateV2PartnerAccountRequest {
   name?: string | undefined;
 }
 export interface V2CreateAccountData {
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   createdAt?: string | undefined;
   email?: string | undefined;
   id?: string | undefined;
@@ -197,9 +197,9 @@ export interface CreateV2WebhookRequest {
   /** Target environment for the webhook (e.g., 'production', 'staging', 'development') */
   xInngestEnv?: string | undefined;
   eventFilter?: V2EventFilter | undefined;
-  /** Descriptive name for the webhook */
+  /** Descriptive name for the webhook (max 128 characters) */
   name?: string | undefined;
-  /** Optional inline JS function which is called to respond to GET requests */
+  /** Optional inline JS function which is called to respond to GET and POST requests */
   response?: string | undefined;
   /** The inline JS transform function for incoming events */
   transform?: string | undefined;
@@ -218,6 +218,17 @@ export interface V2Webhook {
 export interface V2CreateWebhookResponse {
   data?: V2Webhook | undefined;
   metadata?: V2ResponseMetadata | undefined;
+}
+export interface CreateV2Webhook2Request {
+  /** Target environment for the webhook (e.g., 'production', 'staging', 'development') */
+  xInngestEnv: string;
+  eventFilter?: V2EventFilter | undefined;
+  /** Descriptive name for the webhook (max 128 characters) */
+  name?: string | undefined;
+  /** Optional inline JS function which is called to respond to GET and POST requests */
+  response?: string | undefined;
+  /** The inline JS transform function for incoming events */
+  transform?: string | undefined;
 }
 export interface FetchV2AccountRequest {}
 export interface V2Account {
@@ -298,6 +309,42 @@ export interface V2FetchAccountsResponse {
   metadata?: V2ResponseMetadata | undefined;
   page?: V2Page | undefined;
 }
+export interface GetV2AccountUsageRequest {}
+export interface V2AccountUsageExecutionCap {
+  /** Whether execution-cap enforcement is enabled for the account */
+  enforced?: boolean | undefined;
+  /** Execution threshold for refusing new runs when enforcement is enabled: included allowance plus the configured overage buffer */
+  limit?: string | undefined;
+}
+export interface V2AccountUsageLimits {
+  /** Effective base concurrent-step limit, including the platform ceiling and excluding burst capacity. Does not report current utilization */
+  concurrentSteps?: string | undefined;
+  /** Effective limit on concurrent Connect worker connections, including the platform ceiling. Does not report current utilization */
+  workers?: string | undefined;
+}
+export interface V2AccountUsageSeats {
+  /** Effective seat allowance, including add-ons and account overrides. Omitted when unlimited */
+  limit?: string | undefined;
+  /** Current account membership count, not a monthly total */
+  used?: string | undefined;
+}
+export interface V2AccountUsage {
+  executionCap?: V2AccountUsageExecutionCap | undefined;
+  /** Executions used in the current period: function runs plus steps, across all environments. May lag recent activity; accounts without a finite execution cap may use counts cached for up to 24 hours */
+  executions?: string | undefined;
+  /** Executions included in the plan for the period. Usage can go past it when the plan allows overage. Omitted when unlimited */
+  executionsLimit?: string | undefined;
+  limits?: V2AccountUsageLimits | undefined;
+  /** End of the current period, exclusive */
+  periodEnd?: string | undefined;
+  /** Start of the current period, inclusive */
+  periodStart?: string | undefined;
+  seats?: V2AccountUsageSeats | undefined;
+}
+export interface V2GetAccountUsageResponse {
+  data?: V2AccountUsage | undefined;
+  metadata?: V2ResponseMetadata | undefined;
+}
 export interface InvokeV2FunctionRequest {
   /** The ID of the app containing the function */
   appId: string;
@@ -339,6 +386,14 @@ export interface V2ListWebhooksResponse {
   data: V2ListWebhooksResponseDataList;
   metadata?: V2ResponseMetadata | undefined;
   page?: V2Page | undefined;
+}
+export interface ListV2Webhooks2Request {
+  /** Pagination cursor from previous response */
+  cursor?: string | undefined;
+  /** Number of webhooks to return per page (min: 1, max: 100) */
+  limit?: number | undefined;
+  /** Target environment for the webhooks (e.g., 'production', 'staging', 'development') */
+  xInngestEnv: string;
 }
 export interface PatchV2EnvRequest {
   /** The ID of the environment to update */
@@ -390,6 +445,22 @@ export interface V2SubmitFeedbackResponse {
   data?: V2FeedbackData | undefined;
   metadata?: V2ResponseMetadata | undefined;
 }
+export interface UpdateV2WebhookRequest {
+  /** The ID of the webhook to update */
+  id: string;
+  /** Target environment for the webhook (e.g., 'production', 'staging', 'development') */
+  xInngestEnv: string;
+  /** New name for the webhook (max 128 characters) */
+  name?: string | undefined;
+  /** New inline JS response function for GET and POST requests. Pass an empty string to remove the custom response. */
+  response?: string | undefined;
+  /** New inline JS transform function for incoming events */
+  transform?: string | undefined;
+}
+export interface V2UpdateWebhookResponse {
+  data?: V2Webhook | undefined;
+  metadata?: V2ResponseMetadata | undefined;
+}
 export interface V2Error {
   code?: string | undefined;
   message?: string | undefined;
@@ -406,8 +477,8 @@ export const createV2Env: API.OperationMethod<
   CreateV2EnvError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<CreateV2EnvRequest>,
-  output: __S(64, __c16, 0) as any as S.Schema<V2CreateEnvResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<CreateV2EnvRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<V2CreateEnvResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -424,8 +495,8 @@ export const createV2PartnerAccount: API.OperationMethod<
   CreateV2PartnerAccountError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<CreateV2PartnerAccountRequest>,
-  output: __S(70, __c17, 2) as any as S.Schema<V2CreateAccountResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateV2PartnerAccountRequest>,
+  output: __S(186, __c23, 2) as any as S.Schema<V2CreateAccountResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -440,21 +511,44 @@ export type CreateV2WebhookError =
   | Conflict
   | UnprocessableEntity
   | InngestOpError;
-/** Create webhook Creates a new webhook for receiving events */
+/** Create webhook Creates a new webhook for receiving events. Prefer POST /v2/webhooks. The POST /v2/env/webhooks alias is deprecated but remains supported for backward compatibility. */
 export const createV2Webhook: API.OperationMethod<
   CreateV2WebhookRequest,
   V2CreateWebhookResponse,
   CreateV2WebhookError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<CreateV2WebhookRequest>,
-  output: __S(73, __c18, 1) as any as S.Schema<V2CreateWebhookResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<CreateV2WebhookRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<V2CreateWebhookResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateV2Webhook",
+}));
+
+export type CreateV2Webhook2Error =
+  | BadRequest
+  | Forbidden
+  | Conflict
+  | UnprocessableEntity
+  | InngestOpError;
+/** Create webhook Creates a new webhook for receiving events. Prefer POST /v2/webhooks. The POST /v2/env/webhooks alias is deprecated but remains supported for backward compatibility. */
+export const createV2Webhook2: API.OperationMethod<
+  CreateV2Webhook2Request,
+  V2CreateWebhookResponse,
+  CreateV2Webhook2Error,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(216, __c27, 0) as any as S.Schema<CreateV2Webhook2Request>,
+  output: __S(208, __c26, 0) as any as S.Schema<V2CreateWebhookResponse>,
+  errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateV2Webhook2",
 }));
 
 export type FetchV2AccountError = Forbidden | InngestOpError;
@@ -465,8 +559,8 @@ export const fetchV2Account: API.OperationMethod<
   FetchV2AccountError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<FetchV2AccountRequest>,
-  output: __S(81, __c20, 1) as any as S.Schema<V2FetchAccountResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<FetchV2AccountRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<V2FetchAccountResponse>,
   errors: [Forbidden],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -485,8 +579,8 @@ export const fetchV2AccountEnvs: API.PaginatedOperationMethod<
   V2Env
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<FetchV2AccountEnvsRequest>,
-    output: __S(14, __c3, 2) as any as S.Schema<V2FetchAccountEnvsResponse>,
+    input: __S(40, __c5, 0) as any as S.Schema<FetchV2AccountEnvsRequest>,
+    output: __S(42, __c5, 2) as any as S.Schema<V2FetchAccountEnvsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -514,8 +608,8 @@ export const fetchV2AccountEventKeys: API.PaginatedOperationMethod<
   V2EventKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<FetchV2AccountEventKeysRequest>,
-    output: __S(26, __c6, 2) as any as S.Schema<V2FetchAccountEventKeysResponse>,
+    input: __S(56, __c7, 0) as any as S.Schema<FetchV2AccountEventKeysRequest>,
+    output: __S(66, __c8, 2) as any as S.Schema<V2FetchAccountEventKeysResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -543,8 +637,8 @@ export const fetchV2AccountSigningKeys: API.PaginatedOperationMethod<
   V2EventKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(28, __c7, 0) as any as S.Schema<FetchV2AccountSigningKeysRequest>,
-    output: __S(26, __c6, 2) as any as S.Schema<V2FetchAccountSigningKeysResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<FetchV2AccountSigningKeysRequest>,
+    output: __S(66, __c8, 2) as any as S.Schema<V2FetchAccountSigningKeysResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -572,8 +666,8 @@ export const fetchV2PartnerAccounts: API.PaginatedOperationMethod<
   V2Account
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c8, 0) as any as S.Schema<FetchV2PartnerAccountsRequest>,
-    output: __S(34, __c8, 2) as any as S.Schema<V2FetchAccountsResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<FetchV2PartnerAccountsRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<V2FetchAccountsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
@@ -591,6 +685,24 @@ export const fetchV2PartnerAccounts: API.PaginatedOperationMethod<
   paginateCursor,
 ) as any;
 
+export type GetV2AccountUsageError = Forbidden | InngestOpError;
+/** Get account usage Returns the account's execution usage for the current UTC calendar month, plus current seat usage and effective capacity limits. For accounts with a finite execution cap, uses the same monthly execution total as the dashboard cap indicator. Other accounts use billing-page usage, which may be cached for up to 24 hours. Usage can lag recent activity. Includes configured execution-cap policy, not live blocked status. Only available in Inngest Cloud. The dev server returns 501 with guidance to run: inngest api --prod get-account-usage. */
+export const getV2AccountUsage: API.OperationMethod<
+  GetV2AccountUsageRequest,
+  V2GetAccountUsageResponse,
+  GetV2AccountUsageError,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetV2AccountUsageRequest>,
+  output: __S(93, __c11, 5) as any as S.Schema<V2GetAccountUsageResponse>,
+  errors: [Forbidden],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetV2AccountUsage",
+}));
+
 export type InvokeV2FunctionError =
   | BadRequest
   | Forbidden
@@ -605,8 +717,8 @@ export const invokeV2Function: API.OperationMethod<
   InvokeV2FunctionError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<InvokeV2FunctionRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<V2InvokeFunctionResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<InvokeV2FunctionRequest>,
+  output: __S(17, __c2, 1) as any as S.Schema<V2InvokeFunctionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -616,7 +728,7 @@ export const invokeV2Function: API.OperationMethod<
 }));
 
 export type ListV2WebhooksError = BadRequest | Forbidden | InngestOpError;
-/** List webhooks Lists all webhooks in the specified environment */
+/** List webhooks Lists all webhooks in the specified environment. Prefer GET /v2/webhooks. The GET /v2/env/webhooks alias is deprecated but remains supported for backward compatibility. */
 export const listV2Webhooks: API.PaginatedOperationMethod<
   ListV2WebhooksRequest,
   V2ListWebhooksResponse,
@@ -625,14 +737,43 @@ export const listV2Webhooks: API.PaginatedOperationMethod<
   V2Webhook
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c10, 0) as any as S.Schema<ListV2WebhooksRequest>,
-    output: __S(42, __c10, 2) as any as S.Schema<V2ListWebhooksResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListV2WebhooksRequest>,
+    output: __S(113, __c14, 1) as any as S.Schema<V2ListWebhooksResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: InngestServiceErrors,
     protocol: InngestProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListV2Webhooks",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "page.cursor",
+      items: "data",
+      pageSize: "limit",
+    } as const,
+  }),
+  paginateCursor,
+) as any;
+
+export type ListV2Webhooks2Error = BadRequest | Forbidden | InngestOpError;
+/** List webhooks Lists all webhooks in the specified environment. Prefer GET /v2/webhooks. The GET /v2/env/webhooks alias is deprecated but remains supported for backward compatibility. */
+export const listV2Webhooks2: API.PaginatedOperationMethod<
+  ListV2Webhooks2Request,
+  V2ListWebhooksResponse,
+  ListV2Webhooks2Error,
+  InngestOpContext,
+  V2Webhook
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(120, __c15, 0) as any as S.Schema<ListV2Webhooks2Request>,
+    output: __S(113, __c14, 1) as any as S.Schema<V2ListWebhooksResponse>,
+    errors: [BadRequest, Forbidden],
+    serviceErrors: InngestServiceErrors,
+    protocol: InngestProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListV2Webhooks2",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -658,8 +799,8 @@ export const patchV2Env: API.OperationMethod<
   PatchV2EnvError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<PatchV2EnvRequest>,
-  output: __S(64, __c16, 0) as any as S.Schema<V2PatchEnvsResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<PatchV2EnvRequest>,
+  output: __S(176, __c22, 0) as any as S.Schema<V2PatchEnvsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, EnvironmentNotFound],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -676,8 +817,8 @@ export const sendV2Event: API.OperationMethod<
   SendV2EventError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<SendV2EventRequest>,
-  output: __S(50, __c12, 2) as any as S.Schema<V2SendEventResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<SendV2EventRequest>,
+  output: __S(138, __c17, 2) as any as S.Schema<V2SendEventResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
@@ -694,14 +835,32 @@ export const submitV2Feedback: API.OperationMethod<
   SubmitV2FeedbackError,
   InngestOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<SubmitV2FeedbackRequest>,
-  output: __S(54, __c13, 2) as any as S.Schema<V2SubmitFeedbackResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<SubmitV2FeedbackRequest>,
+  output: __S(146, __c18, 2) as any as S.Schema<V2SubmitFeedbackResponse>,
   errors: [],
   serviceErrors: InngestServiceErrors,
   protocol: InngestProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SubmitV2Feedback",
+}));
+
+export type UpdateV2WebhookError = BadRequest | Forbidden | NotFound | InngestOpError;
+/** Update webhook Updates a webhook's name, transform, or response. Omitted fields are left unchanged. */
+export const updateV2Webhook: API.OperationMethod<
+  UpdateV2WebhookRequest,
+  V2UpdateWebhookResponse,
+  UpdateV2WebhookError,
+  InngestOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(152, __c19, 0) as any as S.Schema<UpdateV2WebhookRequest>,
+  output: __S(208, __c26, 0) as any as S.Schema<V2UpdateWebhookResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: InngestServiceErrors,
+  protocol: InngestProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateV2Webhook",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -729,6 +888,25 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          from: S.optional(S.String),
+          until: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2TimeRange" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          cachedUntil: S.optional(S.String),
+          fetchedAt: S.optional(S.String),
+          timeRange: S.optional(__S(8, __c1, 0)),
+        }),
+      ).annotate({ identifier: "V2ResponseMetadata" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           completedAt: S.optional(S.String),
           error: S.optional(S.String),
           queuedAt: S.optional(S.String),
@@ -740,32 +918,42 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4, __c1, 0)),
-          metadata: S.optional(__S(9, __c2, 1)),
+          data: S.optional(__S(16, __c2, 0)),
+          metadata: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "V2InvokeFunctionResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/account", code: 200 })),
+      ).annotate({ identifier: "FetchV2AccountRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(32, __c4, 0)),
+          metadata: S.optional(__S(9, __c1, 1)),
+        }),
+      ).annotate({ identifier: "V2FetchAccountResponse" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(S.String),
-          until: S.optional(S.String),
+          createdAt: S.optional(S.String),
+          email: S.optional(S.String),
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          updatedAt: S.optional(S.String),
         }),
-      ).annotate({ identifier: "V2TimeRange" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cachedUntil: S.optional(S.String),
-          fetchedAt: S.optional(S.String),
-          timeRange: S.optional(__S(8, __c2, 0)),
-        }),
-      ).annotate({ identifier: "V2ResponseMetadata" });
+      ).annotate({ identifier: "V2Account" });
   }
 }
-function __c3(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -776,18 +964,18 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/envs", code: 200 })),
       ).annotate({ identifier: "FetchV2AccountEnvsRequest" });
     case 1:
-      return S.Array(__S(60, __c15, 0));
+      return S.Array(__S(168, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(13, __c3, 1),
-          metadata: S.optional(__S(9, __c2, 1)),
-          page: S.optional(__S(16, __c4, 0)),
+          data: __S(41, __c5, 1),
+          metadata: S.optional(__S(9, __c1, 1)),
+          page: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "V2FetchAccountEnvsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -799,7 +987,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "V2Page" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -811,7 +999,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "FetchV2AccountEventKeysRequest" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -824,18 +1012,18 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "V2EventKey" });
     case 1:
-      return S.Array(__S(24, __c6, 0));
+      return S.Array(__S(64, __c8, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(25, __c6, 1),
-          metadata: S.optional(__S(9, __c2, 1)),
-          page: S.optional(__S(16, __c4, 0)),
+          data: __S(65, __c8, 1),
+          metadata: S.optional(__S(9, __c1, 1)),
+          page: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "V2FetchAccountEventKeysResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -847,7 +1035,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "FetchV2AccountSigningKeysRequest" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -857,18 +1045,66 @@ function __c8(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/partner/accounts", code: 200 })),
       ).annotate({ identifier: "FetchV2PartnerAccountsRequest" });
     case 1:
-      return S.Array(__S(84, __c21, 0));
+      return S.Array(__S(32, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(33, __c8, 1),
-          metadata: S.optional(__S(9, __c2, 1)),
-          page: S.optional(__S(16, __c4, 0)),
+          data: __S(81, __c10, 1),
+          metadata: S.optional(__S(9, __c1, 1)),
+          page: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "V2FetchAccountsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/account/usage", code: 200 })),
+      ).annotate({ identifier: "GetV2AccountUsageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enforced: S.optional(S.Boolean),
+          limit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2AccountUsageExecutionCap" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          concurrentSteps: S.optional(S.String),
+          workers: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2AccountUsageLimits" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.optional(S.String),
+          used: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "V2AccountUsageSeats" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          executionCap: S.optional(__S(89, __c11, 1)),
+          executions: S.optional(S.String),
+          executionsLimit: S.optional(S.String),
+          limits: S.optional(__S(90, __c11, 2)),
+          periodEnd: S.optional(S.String),
+          periodStart: S.optional(S.String),
+          seats: S.optional(__S(91, __c11, 3)),
+        }),
+      ).annotate({ identifier: "V2AccountUsage" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(92, __c11, 4)),
+          metadata: S.optional(__S(9, __c1, 1)),
+        }),
+      ).annotate({ identifier: "V2GetAccountUsageResponse" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -883,7 +1119,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "InvokeV2FunctionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -891,21 +1127,37 @@ function __c10(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
-        }).pipe(T.Http({ method: "GET", uri: "/env/webhooks", code: 200 })),
+        }).pipe(T.Http({ method: "GET", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "ListV2WebhooksRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(202, __c25, 2));
     case 1:
-      return S.Array(__S(78, __c19, 2));
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(41, __c10, 1),
-          metadata: S.optional(__S(9, __c2, 1)),
-          page: S.optional(__S(16, __c4, 0)),
+          data: __S(112, __c14, 0),
+          metadata: S.optional(__S(9, __c1, 1)),
+          page: S.optional(__S(48, __c6, 0)),
         }),
       ).annotate({ identifier: "V2ListWebhooksResponse" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cursor: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          xInngestEnv: S.String.pipe(T.Header("X-Inngest-Env")),
+        }).pipe(T.Http({ method: "GET", uri: "/env/webhooks", code: 200 })),
+      ).annotate({ identifier: "ListV2Webhooks2Request" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -917,7 +1169,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PatchV2EnvRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -938,13 +1190,13 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(49, __c12, 1)),
-          metadata: S.optional(__S(9, __c2, 1)),
+          data: S.optional(__S(137, __c17, 1)),
+          metadata: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "V2SendEventResponse" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -964,13 +1216,27 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(53, __c13, 1)),
-          metadata: S.optional(__S(9, __c2, 1)),
+          data: S.optional(__S(145, __c18, 1)),
+          metadata: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "V2SubmitFeedbackResponse" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          xInngestEnv: S.String.pipe(T.Header("X-Inngest-Env")),
+          name: S.optional(S.String),
+          response: S.optional(S.String),
+          transform: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/webhooks/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateV2WebhookRequest" });
+  }
+}
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -981,7 +1247,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "CreateV2EnvRequest" });
   }
 }
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -995,18 +1261,18 @@ function __c15(j: number): any {
       ).annotate({ identifier: "V2Env" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(60, __c15, 0)),
-          metadata: S.optional(__S(9, __c2, 1)),
+          data: S.optional(__S(168, __c21, 0)),
+          metadata: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "V2CreateEnvResponse" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1029,41 +1295,34 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(69, __c17, 1)),
-          metadata: S.optional(__S(9, __c2, 1)),
+          data: S.optional(__S(185, __c23, 1)),
+          metadata: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "V2CreateAccountResponse" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           xInngestEnv: S.optional(S.String.pipe(T.Header("X-Inngest-Env"))),
-          eventFilter: S.optional(__S(77, __c19, 1)),
+          eventFilter: S.optional(__S(201, __c25, 1)),
           name: S.optional(S.String),
           response: S.optional(S.String),
           transform: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/env/webhooks", code: 200 })),
+        }).pipe(T.Http({ method: "POST", uri: "/webhooks", code: 200 })),
       ).annotate({ identifier: "CreateV2WebhookRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(__S(78, __c19, 2)),
-          metadata: S.optional(__S(9, __c2, 1)),
-        }),
-      ).annotate({ identifier: "V2CreateWebhookResponse" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(76, __c19, 0)),
+          events: S.optional(__S(200, __c25, 0)),
           filter: S.optional(S.String),
         }),
       ).annotate({ identifier: "V2EventFilter" });
@@ -1072,7 +1331,7 @@ function __c19(j: number): any {
         S.Struct({
           createdAt: S.optional(S.String),
           environment: S.optional(S.String),
-          eventFilter: S.optional(__S(77, __c19, 1)),
+          eventFilter: S.optional(__S(201, __c25, 1)),
           id: S.optional(S.String),
           name: S.optional(S.String),
           response: S.optional(S.String),
@@ -1083,33 +1342,29 @@ function __c19(j: number): any {
       ).annotate({ identifier: "V2Webhook" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/account", code: 200 })),
-      ).annotate({ identifier: "FetchV2AccountRequest" });
-    case 1:
-      return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(84, __c21, 0)),
-          metadata: S.optional(__S(9, __c2, 1)),
+          data: S.optional(__S(202, __c25, 2)),
+          metadata: S.optional(__S(9, __c1, 1)),
         }),
-      ).annotate({ identifier: "V2FetchAccountResponse" });
+      ).annotate({ identifier: "V2CreateWebhookResponse" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createdAt: S.optional(S.String),
-          email: S.optional(S.String),
-          id: S.optional(S.String),
+          xInngestEnv: S.String.pipe(T.Header("X-Inngest-Env")),
+          eventFilter: S.optional(__S(201, __c25, 1)),
           name: S.optional(S.String),
-          updatedAt: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "V2Account" });
+          response: S.optional(S.String),
+          transform: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/env/webhooks", code: 200 })),
+      ).annotate({ identifier: "CreateV2Webhook2Request" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

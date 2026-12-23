@@ -34,43 +34,55 @@ export type SearchQuerySearchType =
   | "SEARCH_TYPE_COM"
   | "SEARCH_TYPE_KK"
   | "SEARCH_TYPE_BE"
-  | "SEARCH_TYPE_UZ";
+  | "SEARCH_TYPE_UZ"
+  | (string & {});
 export type SearchQueryFamilyMode =
   | "FAMILY_MODE_UNSPECIFIED"
   | "FAMILY_MODE_NONE"
   | "FAMILY_MODE_MODERATE"
-  | "FAMILY_MODE_STRICT";
+  | "FAMILY_MODE_STRICT"
+  | (string & {});
 export type SearchQueryFixTypoMode =
   | "FIX_TYPO_MODE_UNSPECIFIED"
   | "FIX_TYPO_MODE_ON"
-  | "FIX_TYPO_MODE_OFF";
+  | "FIX_TYPO_MODE_OFF"
+  | (string & {});
 export interface SearchQuery {
   /** Search type that determines the domain name that will be used for the search queries. */
-  searchType?: SearchQuerySearchType | (string & {}) | undefined;
+  searchType?: SearchQuerySearchType | undefined;
   /** Search query text */
   queryText?: string | undefined;
   /** Rule for filtering search results and determines whether any documents should be excluded. */
-  familyMode?: SearchQueryFamilyMode | (string & {}) | undefined;
+  familyMode?: SearchQueryFamilyMode | undefined;
   /** The number of a requested page with search results */
   page?: string | undefined;
   /** Typos autocorrections mode */
-  fixTypoMode?: SearchQueryFixTypoMode | (string & {}) | undefined;
+  fixTypoMode?: SearchQueryFixTypoMode | undefined;
 }
 export type SortSpecSortMode =
   | "SORT_MODE_UNSPECIFIED"
   | "SORT_MODE_BY_RELEVANCE"
-  | "SORT_MODE_BY_TIME";
-export type SortSpecSortOrder = "SORT_ORDER_UNSPECIFIED" | "SORT_ORDER_ASC" | "SORT_ORDER_DESC";
+  | "SORT_MODE_BY_TIME"
+  | (string & {});
+export type SortSpecSortOrder =
+  | "SORT_ORDER_UNSPECIFIED"
+  | "SORT_ORDER_ASC"
+  | "SORT_ORDER_DESC"
+  | (string & {});
 export interface SortSpec {
   /** Documents sorting mode. */
-  sortMode?: SortSpecSortMode | (string & {}) | undefined;
+  sortMode?: SortSpecSortMode | undefined;
   /** Documents sorting order. */
-  sortOrder?: SortSpecSortOrder | (string & {}) | undefined;
+  sortOrder?: SortSpecSortOrder | undefined;
 }
-export type GroupSpecGroupMode = "GROUP_MODE_UNSPECIFIED" | "GROUP_MODE_FLAT" | "GROUP_MODE_DEEP";
+export type GroupSpecGroupMode =
+  | "GROUP_MODE_UNSPECIFIED"
+  | "GROUP_MODE_FLAT"
+  | "GROUP_MODE_DEEP"
+  | (string & {});
 export interface GroupSpec {
   /** Grouping method. */
-  groupMode?: GroupSpecGroupMode | (string & {}) | undefined;
+  groupMode?: GroupSpecGroupMode | undefined;
   /** Maximum number of groups that can be returned per page with search results. */
   groupsOnPage?: string | undefined;
   /** Maximum number of documents that can be returned per group. */
@@ -83,8 +95,13 @@ export type WebSearchRequestLocalization =
   | "LOCALIZATION_BE"
   | "LOCALIZATION_KK"
   | "LOCALIZATION_TR"
-  | "LOCALIZATION_EN";
-export type WebSearchRequestFormat = "FORMAT_UNSPECIFIED" | "FORMAT_XML" | "FORMAT_HTML";
+  | "LOCALIZATION_EN"
+  | (string & {});
+export type WebSearchRequestFormat =
+  | "FORMAT_UNSPECIFIED"
+  | "FORMAT_XML"
+  | "FORMAT_HTML"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface SearchMetadata {
   /** Search flags, `key:value` pairs. No more than 64. The string length in characters for each key must be 1-63. */
@@ -95,7 +112,8 @@ export type WebSearchRequestPeriod =
   | "PERIOD_ALL_TIME"
   | "PERIOD_DAY"
   | "PERIOD_2_WEEKS"
-  | "PERIOD_MONTH";
+  | "PERIOD_MONTH"
+  | (string & {});
 export interface SearchWebSearchRequest {
   /** Search query. */
   query?: SearchQuery | undefined;
@@ -108,17 +126,17 @@ export interface SearchWebSearchRequest {
   /** ID of the search country or region that impacts the document ranking rules. */
   region?: string | undefined;
   /** The notification language for a search response. */
-  l10n?: WebSearchRequestLocalization | (string & {}) | undefined;
+  l10n?: WebSearchRequestLocalization | undefined;
   /** ID of the folder. */
   folderId?: string | undefined;
   /** Search results format. */
-  responseFormat?: WebSearchRequestFormat | (string & {}) | undefined;
+  responseFormat?: WebSearchRequestFormat | undefined;
   /** User-Agent request header value. */
   userAgent?: string | undefined;
   /** Search flags */
   metadata?: SearchMetadata | undefined;
   /** Get results for the certain period */
-  period?: WebSearchRequestPeriod | (string & {}) | undefined;
+  period?: WebSearchRequestPeriod | undefined;
 }
 export interface SearchWebSearchResponse {
   /** Search results, either in XML or HTML format depending on the request settings. */
@@ -203,7 +221,7 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rawData: S.String,
+          rawData: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchWebSearchResponse" });
   }

@@ -2,16 +2,6 @@
   "description": "Align email_routing#RulesCreate with distilled cloudflare/email-routing createRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_routing#CreateRule/input/target",
-      "value": "com.cloudflare.email_routing#CreateRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.email_routing#CreateRule/output/target",
-      "value": "com.cloudflare.email_routing#CreateRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.email_routing#CreateRule/errors",
       "value": [

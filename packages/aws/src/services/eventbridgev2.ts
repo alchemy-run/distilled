@@ -351,33 +351,33 @@ export interface CreateEventBusResponse {
 }
 export type EventSourceName = string;
 export type AwsServiceSource = string;
-export type EventPattern = string | redacted.Redacted<string>;
+export type EventPattern = redacted.Redacted<string>;
 export type DeadLetterQueueArn = string;
 export interface OnFailureConfiguration {
   Arn?: string | undefined;
 }
 export interface AwsServiceEventsSourceConfiguration {
   AwsService: string;
-  Pattern?: string | redacted.Redacted<string> | undefined;
+  Pattern?: redacted.Redacted<string> | undefined;
   OnFailureConfiguration?: OnFailureConfiguration | undefined;
 }
 export type PartnerEventSourceArn = string;
 export interface PartnerEventsSourceConfiguration {
   PartnerEventSourceArn: string;
-  Pattern?: string | redacted.Redacted<string> | undefined;
+  Pattern?: redacted.Redacted<string> | undefined;
   PartnerBusKmsKeyIdentifier?: string | undefined;
   OnFailureConfiguration?: OnFailureConfiguration | undefined;
 }
 export type WebhookHeaderName = string;
-export type WebhookSecretValue = string | redacted.Redacted<string>;
+export type WebhookSecretValue = redacted.Redacted<string>;
 export interface WebhookStaticTokenAuthConfiguration {
   TokenHttpHeader: string;
-  SecretValue?: string | redacted.Redacted<string> | undefined;
+  SecretValue?: redacted.Redacted<string> | undefined;
 }
 export type WebhookUsername = string;
 export interface WebhookBasicHttpAuthConfiguration {
   Username?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export type WebhookHmacAlgorithm = "SHA256" | "SHA1" | (string & {});
 export type WebhookHmacEncoding = "HEX" | "BASE64" | (string & {});
@@ -402,7 +402,7 @@ export interface WebhookHmacAuthConfiguration {
   TimestampToleranceInSeconds?: number | undefined;
   MessageIdHttpHeader?: string | undefined;
   SignedMessageComposition: WebhookSignedMessageComposition;
-  SecretValue?: string | redacted.Redacted<string> | undefined;
+  SecretValue?: redacted.Redacted<string> | undefined;
   SecretEncoding?: WebhookSecretEncoding | undefined;
 }
 export type WebhookAuthConfiguration =
@@ -476,10 +476,10 @@ export type EventSourceState =
   | "DELETING"
   | "DELETE_FAILED"
   | (string & {});
-export type WebhookUrl = string | redacted.Redacted<string>;
+export type WebhookUrl = redacted.Redacted<string>;
 export type WebhookSecretArn = string;
 export interface WebhookDetails {
-  WebhookUrl?: string | redacted.Redacted<string> | undefined;
+  WebhookUrl?: redacted.Redacted<string> | undefined;
   SecretArn?: string | undefined;
 }
 export interface EventSourceDetails {
@@ -608,7 +608,7 @@ export interface InvokeConfiguration {
 export type FilterLanguage = "EVENT_BRIDGE_PATTERN" | (string & {});
 export type FilterScope = "DATA" | "METADATA" | "SYSTEM_METADATA" | (string & {});
 export interface Filter {
-  Pattern: string | redacted.Redacted<string>;
+  Pattern: redacted.Redacted<string>;
   Scope: FilterScope;
 }
 export type FilterList = Filter[];
@@ -866,7 +866,7 @@ export interface ListTagsForResourceResponse {
 }
 export type Source = string;
 export type DetailType = string;
-export type EventDetail = string | redacted.Redacted<string>;
+export type EventDetail = redacted.Redacted<string>;
 export type EventResource = string;
 export type PutEventsResourceList = string[];
 export type EventGroupId = string;
@@ -878,7 +878,7 @@ export interface PutEventsSystemMetadata {
 export interface PutEventsRequestEntry {
   Source: string;
   DetailType: string;
-  Detail?: string | redacted.Redacted<string> | undefined;
+  Detail?: redacted.Redacted<string> | undefined;
   Resources?: string[] | undefined;
   Time?: Date | undefined;
   SystemMetadata?: PutEventsSystemMetadata | undefined;
@@ -906,10 +906,10 @@ export interface PutEventsResponse {
   FailedEntryCount?: number | undefined;
   Entries?: PutEventsResultEntry[] | undefined;
 }
-export type EventData = Uint8Array | redacted.Redacted<Uint8Array>;
+export type EventData = redacted.Redacted<Uint8Array>;
 export type EventMetadataKey = string;
-export type EventMetadataValue = string | redacted.Redacted<string>;
-export type EventMetadataMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type EventMetadataValue = redacted.Redacted<string>;
+export type EventMetadataMap = { [key: string]: redacted.Redacted<string> | undefined };
 export type ContentType = string;
 export interface PutRawEventsSystemMetadata {
   ContentType: string;
@@ -917,8 +917,8 @@ export interface PutRawEventsSystemMetadata {
   EventGroupId?: string | undefined;
 }
 export interface PutRawEventsRequestEntry {
-  Data: Uint8Array | redacted.Redacted<Uint8Array>;
-  Metadata?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Data: redacted.Redacted<Uint8Array>;
+  Metadata?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   SystemMetadata: PutRawEventsSystemMetadata;
 }
 export type PutRawEventsRequestEntryList = PutRawEventsRequestEntry[];
@@ -970,19 +970,19 @@ export interface RevokeResourceResponse {
 export type WebhookEventSourceArn = string;
 export type WebhookCredential =
   | {
-      StaticTokenSecretValue: string | redacted.Redacted<string>;
+      StaticTokenSecretValue: redacted.Redacted<string>;
       BasicHttpPassword?: undefined;
       HmacSecretValue?: undefined;
     }
   | {
       StaticTokenSecretValue?: undefined;
-      BasicHttpPassword: string | redacted.Redacted<string>;
+      BasicHttpPassword: redacted.Redacted<string>;
       HmacSecretValue?: undefined;
     }
   | {
       StaticTokenSecretValue?: undefined;
       BasicHttpPassword?: undefined;
-      HmacSecretValue: string | redacted.Redacted<string>;
+      HmacSecretValue: redacted.Redacted<string>;
     };
 export interface RotateWebhookCredentialsRequest {
   EventSourceArn: string;

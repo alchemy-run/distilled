@@ -1030,7 +1030,7 @@ export type WebHookEventSubscriptionDestinationPropertiesInputMinimumTlsVersionA
 /** Information about the webhook destination properties for an event subscription. */
 export interface WebHookEventSubscriptionDestinationPropertiesInput {
   /** The URL that represents the endpoint of the destination of an event subscription. */
-  endpointUrl?: string | Redacted.Redacted<string> | undefined;
+  endpointUrl?: Redacted.Redacted<string> | undefined;
   /** Maximum number of events per batch. */
   maxEventsPerBatch?: number | undefined;
   /** Preferred batch size in Kilobytes. */
@@ -1619,7 +1619,7 @@ export type WebHookEventSubscriptionDestinationPropertiesMinimumTlsVersionAllowe
 /** Information about the webhook destination properties for an event subscription. */
 export interface WebHookEventSubscriptionDestinationProperties {
   /** The URL that represents the endpoint of the destination of an event subscription. */
-  endpointUrl?: string | Redacted.Redacted<string> | undefined;
+  endpointUrl?: Redacted.Redacted<string> | undefined;
   /** The base URL that represents the endpoint of the destination of an event subscription. */
   endpointBaseUrl?: string | undefined;
   /** Maximum number of events per batch. */
@@ -5095,9 +5095,9 @@ export interface ListNamespaceSharedAccessKeysRequest {
 /** Shared access keys of the Namespace. */
 export interface NamespaceSharedAccessKeys {
   /** Shared access key1 for the namespace. */
-  key1?: string | Redacted.Redacted<string> | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Shared access key2 for the namespace. */
-  key2?: string | Redacted.Redacted<string> | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListNamespaceTopicByNamespaceRequest {
   /** Subscription credentials that uniquely identify a Microsoft Azure subscription. The subscription ID forms part of the URI for every service call. */
@@ -6907,9 +6907,9 @@ export interface RegenerateNamespaceKeyRequest {
 /** Shared access keys of the Namespace. */
 export interface RegenerateNamespaceKeyResponse {
   /** Shared access key1 for the namespace. */
-  key1?: string | Redacted.Redacted<string> | undefined;
+  key1?: Redacted.Redacted<string> | undefined;
   /** Shared access key2 for the namespace. */
-  key2?: string | Redacted.Redacted<string> | undefined;
+  key2?: Redacted.Redacted<string> | undefined;
   location?: string | undefined;
 }
 export interface RegenerateNamespaceTopicKeyRequest {

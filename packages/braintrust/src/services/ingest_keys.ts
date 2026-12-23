@@ -79,7 +79,7 @@ export interface CreateIngestKeyResponse {
   org_id: string;
   project_id: string;
   preview_name: string;
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface DeleteIngestKeyRequest {
   id: string;
@@ -115,7 +115,7 @@ export interface ListIngestKeysResponseObjectsItem {
   project_id: string;
   preview_name: string;
   /** Null when the organization's API URL cannot be used for ingest keys */
-  url: string | Redacted.Redacted<string> | null;
+  url: Redacted.Redacted<string> | null;
 }
 export type ListIngestKeysResponseObjectsList = Array<ListIngestKeysResponseObjectsItem>;
 export interface ListIngestKeysResponse {

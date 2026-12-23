@@ -2,16 +2,6 @@
   "description": "Align secrets_store#StoresDelete with distilled cloudflare/secrets-store deleteStore",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.secrets_store#DeleteStore/input/target",
-      "value": "com.cloudflare.secrets_store#DeleteStoreRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.secrets_store#DeleteStore/output/target",
-      "value": "com.cloudflare.secrets_store#DeleteStoreResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.secrets_store#DeleteStore/errors",
       "value": [

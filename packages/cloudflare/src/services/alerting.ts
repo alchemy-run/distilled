@@ -8,6 +8,8 @@ import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
   CloudflarePaginatedProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -321,20 +323,25 @@ export interface CreateDestinationPagerdutyRequest {
   accountId: string;
 }
 export interface CreateDestinationPagerdutyResponse {
-  id?: string | Redacted.Redacted<string> | null | undefined;
+  /** token in form of UUID */
+  id?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateDestinationWebhookRequest {
   /** The account id */
   accountId: string;
+  /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  /** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
+  secret?: Redacted.Redacted<string> | undefined;
+  /** The POST endpoint to call when dispatching a notification. */
   url: string;
 }
 export interface CreateDestinationWebhookResponse {
+  /** UUID */
   id?: string | null | undefined;
 }
 /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
-export type AaaAlertType =
+export type AlertType =
   | "abuse_report_alert"
   | "access_custom_certificate_expiration_type"
   | "advanced_ddos_attack_l4_alert"
@@ -427,122 +434,120 @@ export type AaaAlertType =
   | "workers_observability_real_time_issue"
   | "zone_aop_custom_certificate_expiration_type";
 /** Usage depends on specific alert type */
-export type AaaFiltersActionsList = Array<string>;
+export type AaaFiltersActions = Array<string>;
 /** Used for configuring radar_notification */
-export type AaaFiltersAffectedAsnsList = Array<string>;
+export type AaaFiltersAffectedAsns = Array<string>;
 /** Used for configuring incident_alert */
-export type AaaFiltersAffectedComponentsList = Array<string>;
+export type AaaFiltersAffectedComponents = Array<string>;
 /** Used for configuring radar_notification */
-export type AaaFiltersAffectedLocationsList = Array<string>;
+export type AaaFiltersAffectedLocations = Array<string>;
 /** Used for configuring maintenance_event_notification */
-export type AaaFiltersAirportCodeList = Array<string>;
+export type AaaFiltersAirportCode = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersAlertTriggerPreferencesList = Array<string>;
+export type AaaFiltersAlertTriggerPreferences = Array<string>;
 export type PoliciesListResultItemFiltersCustomAnalyticsList = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersAlertTriggerPreferencesValueList = Array<string>;
+export type AaaFiltersAlertTriggerPreferencesValue = Array<string>;
 /** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures. */
-export type AaaFiltersCheckIdList = Array<string>;
+export type AaaFiltersCheckId = Array<string>;
 /** Used for configuring load_balancing_pool_enablement_alert */
-export type AaaFiltersEnabledList = Array<string>;
+export type AaaFiltersEnabled = Array<string>;
 /** Used for configuring pages_event_alert */
-export type AaaFiltersEnvironmentList = Array<string>;
+export type AaaFiltersEnvironment = Array<string>;
 /** Used for configuring pages_event_alert */
-export type AaaFiltersEventList = Array<string>;
+export type AaaFiltersEvent = Array<string>;
 /** Used for configuring load_balancing_health_alert */
-export type AaaFiltersEventSourceList = Array<string>;
+export type AaaFiltersEventSource = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersEventTypeList = Array<string>;
+export type AaaFiltersEventType = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersGroupByList = Array<string>;
+export type AaaFiltersGroupBy = Array<string>;
 /** Used for configuring health_check_status_notification */
-export type AaaFiltersHealthCheckIdList = Array<string>;
+export type AaaFiltersHealthCheckId = Array<string>;
 export type AaaFiltersIncidentImpactItem =
   | "INCIDENT_IMPACT_NONE"
   | "INCIDENT_IMPACT_MINOR"
   | "INCIDENT_IMPACT_MAJOR"
   | "INCIDENT_IMPACT_CRITICAL";
 /** Used for configuring incident_alert */
-export type AaaFiltersIncidentImpactList = Array<AaaFiltersIncidentImpactItem | (string & {})>;
+export type AaaFiltersIncidentImpact = Array<AaaFiltersIncidentImpactItem | (string & {})>;
 /** Used for configuring stream_live_notifications */
-export type AaaFiltersInputIdList = Array<string>;
+export type AaaFiltersInputId = Array<string>;
 /** Used for configuring security_insights_alert */
-export type AaaFiltersInsightClassList = Array<string>;
+export type AaaFiltersInsightClass = Array<string>;
 /** Used for configuring billing_usage_alert */
-export type AaaFiltersLimitList = Array<string>;
+export type AaaFiltersLimit = Array<string>;
 /** Used for configuring logo_match_alert */
-export type AaaFiltersLogoTagList = Array<string>;
+export type AaaFiltersLogoTag = Array<string>;
 /** Used for configuring advanced_ddos_attack_l4_alert */
-export type AaaFiltersMegabitsPerSecondList = Array<string>;
+export type AaaFiltersMegabitsPerSecond = Array<string>;
 /** Used for configuring load_balancing_health_alert */
-export type AaaFiltersNewHealthList = Array<string>;
+export type AaaFiltersNewHealth = Array<string>;
 /** Used for configuring tunnel_health_event */
-export type AaaFiltersNewStatusList = Array<string>;
+export type AaaFiltersNewStatus = Array<string>;
 /** Used for configuring advanced_ddos_attack_l4_alert */
-export type AaaFiltersPacketsPerSecondList = Array<string>;
+export type AaaFiltersPacketsPerSecond = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersPoolIdList = Array<string>;
+export type AaaFiltersPoolId = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersPopNamesList = Array<string>;
+export type AaaFiltersPopNames = Array<string>;
 /** Used for configuring billing_usage_alert */
-export type AaaFiltersProductList = Array<string>;
+export type AaaFiltersProduct = Array<string>;
 /** Used for configuring pages_event_alert */
-export type AaaFiltersProjectIdList = Array<string>;
+export type AaaFiltersProjectId = Array<string>;
 /** Used for configuring advanced_ddos_attack_l4_alert */
-export type AaaFiltersProtocolList = Array<string>;
+export type AaaFiltersProtocol = Array<string>;
 /** Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID. */
-export type AaaFiltersQueryIdList = Array<string>;
+export type AaaFiltersQueryId = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersQueryTagList = Array<string>;
+export type AaaFiltersQueryTag = Array<string>;
 /** Used for configuring advanced_ddos_attack_l7_alert */
-export type AaaFiltersRequestsPerSecondList = Array<string>;
+export type AaaFiltersRequestsPerSecond = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersSelectorsList = Array<string>;
+export type AaaFiltersSelectors = Array<string>;
 /** Used for configuring clickhouse_alert_fw_ent_anomaly */
-export type AaaFiltersServicesList = Array<string>;
+export type AaaFiltersServices = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersSloList = Array<string>;
+export type AaaFiltersSlo = Array<string>;
 /** Used for configuring health_check_status_notification */
-export type AaaFiltersStatusList = Array<string>;
+export type AaaFiltersStatus = Array<string>;
 /** Used for configuring advanced_ddos_attack_l7_alert */
-export type AaaFiltersTargetHostnameList = Array<string>;
+export type AaaFiltersTargetHostname = Array<string>;
 /** Used for configuring advanced_ddos_attack_l4_alert */
-export type AaaFiltersTargetIpList = Array<string>;
+export type AaaFiltersTargetIp = Array<string>;
 /** Used for configuring advanced_ddos_attack_l7_alert */
-export type AaaFiltersTargetZoneNameList = Array<string>;
+export type AaaFiltersTargetZoneName = Array<string>;
 /** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. */
-export type AaaFiltersTokenIdList = Array<string>;
+export type AaaFiltersTokenId = Array<string>;
 /** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero. */
-export type AaaFiltersTotalSpendDollarsList = Array<string>;
-export type AaaFiltersTrafficExclusionsItem = "security_events";
+export type AaaFiltersTotalSpendDollars = Array<string>;
+export type AaaFiltersTrafficExclusion = "security_events";
 /** Used for configuring traffic_anomalies_alert */
-export type AaaFiltersTrafficExclusionsList = Array<
-  AaaFiltersTrafficExclusionsItem | (string & {})
->;
+export type AaaFiltersTrafficExclusions = Array<AaaFiltersTrafficExclusion | (string & {})>;
 /** Used for configuring tunnel_health_event */
-export type AaaFiltersTunnelIdList = Array<string>;
+export type AaaFiltersTunnelId = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersTunnelNameList = Array<string>;
+export type AaaFiltersTunnelName = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersTypeList = Array<string>;
+export type AaaFiltersType = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersWhereList = Array<string>;
+export type AaaFiltersWhere = Array<string>;
 /** Usage depends on specific alert type */
-export type AaaFiltersZonesList = Array<string>;
+export type AaaFiltersZones = Array<string>;
 /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
 export interface AaaFilters {
   /** Usage depends on specific alert type */
-  actions?: AaaFiltersActionsList | null | undefined;
+  actions?: AaaFiltersActions | null | undefined;
   /** Used for configuring radar_notification */
-  affectedAsns?: AaaFiltersAffectedAsnsList | null | undefined;
+  affectedAsns?: AaaFiltersAffectedAsns | null | undefined;
   /** Used for configuring incident_alert */
-  affectedComponents?: AaaFiltersAffectedComponentsList | null | undefined;
+  affectedComponents?: AaaFiltersAffectedComponents | null | undefined;
   /** Used for configuring radar_notification */
-  affectedLocations?: AaaFiltersAffectedLocationsList | null | undefined;
+  affectedLocations?: AaaFiltersAffectedLocations | null | undefined;
   /** Used for configuring maintenance_event_notification */
-  airportCode?: AaaFiltersAirportCodeList | null | undefined;
+  airportCode?: AaaFiltersAirportCode | null | undefined;
   /** Usage depends on specific alert type */
-  alertTriggerPreferences?: AaaFiltersAlertTriggerPreferencesList | null | undefined;
+  alertTriggerPreferences?: AaaFiltersAlertTriggerPreferences | null | undefined;
   /** Long evaluation window for a `custom_analytics` alert (e.g. `1h`). */
   alertTriggerPreferencesLongWindow?:
     | PoliciesListResultItemFiltersCustomAnalyticsList
@@ -564,144 +569,154 @@ export interface AaaFilters {
     | null
     | undefined;
   /** Usage depends on specific alert type */
-  alertTriggerPreferencesValue?: AaaFiltersAlertTriggerPreferencesValueList | null | undefined;
+  alertTriggerPreferencesValue?: AaaFiltersAlertTriggerPreferencesValue | null | undefined;
   /** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures. */
-  checkId?: AaaFiltersCheckIdList | null | undefined;
+  checkId?: AaaFiltersCheckId | null | undefined;
   /** Used for configuring load_balancing_pool_enablement_alert */
-  enabled?: AaaFiltersEnabledList | null | undefined;
+  enabled?: AaaFiltersEnabled | null | undefined;
   /** Used for configuring pages_event_alert */
-  environment?: AaaFiltersEnvironmentList | null | undefined;
+  environment?: AaaFiltersEnvironment | null | undefined;
   /** Used for configuring pages_event_alert */
-  event?: AaaFiltersEventList | null | undefined;
+  event?: AaaFiltersEvent | null | undefined;
   /** Used for configuring load_balancing_health_alert */
-  eventSource?: AaaFiltersEventSourceList | null | undefined;
+  eventSource?: AaaFiltersEventSource | null | undefined;
   /** Usage depends on specific alert type */
-  eventType?: AaaFiltersEventTypeList | null | undefined;
+  eventType?: AaaFiltersEventType | null | undefined;
   /** How often a `custom_analytics` alert evaluates its query (e.g. `5m`). */
   executionInterval?: PoliciesListResultItemFiltersCustomAnalyticsList | null | undefined;
   /** Usage depends on specific alert type */
-  groupBy?: AaaFiltersGroupByList | null | undefined;
+  groupBy?: AaaFiltersGroupBy | null | undefined;
   /** Used for configuring health_check_status_notification */
-  healthCheckId?: AaaFiltersHealthCheckIdList | null | undefined;
+  healthCheckId?: AaaFiltersHealthCheckId | null | undefined;
   /** Used for configuring incident_alert */
-  incidentImpact?: AaaFiltersIncidentImpactList | null | undefined;
+  incidentImpact?: AaaFiltersIncidentImpact | null | undefined;
   /** Used for configuring stream_live_notifications */
-  inputId?: AaaFiltersInputIdList | null | undefined;
+  inputId?: AaaFiltersInputId | null | undefined;
   /** Used for configuring security_insights_alert */
-  insightClass?: AaaFiltersInsightClassList | null | undefined;
+  insightClass?: AaaFiltersInsightClass | null | undefined;
   /** Used for configuring billing_usage_alert */
-  limit?: AaaFiltersLimitList | null | undefined;
+  limit?: AaaFiltersLimit | null | undefined;
   /** Used for configuring logo_match_alert */
-  logoTag?: AaaFiltersLogoTagList | null | undefined;
+  logoTag?: AaaFiltersLogoTag | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  megabitsPerSecond?: AaaFiltersMegabitsPerSecondList | null | undefined;
+  megabitsPerSecond?: AaaFiltersMegabitsPerSecond | null | undefined;
   /** Used for configuring load_balancing_health_alert */
-  newHealth?: AaaFiltersNewHealthList | null | undefined;
+  newHealth?: AaaFiltersNewHealth | null | undefined;
   /** Used for configuring tunnel_health_event */
-  newStatus?: AaaFiltersNewStatusList | null | undefined;
+  newStatus?: AaaFiltersNewStatus | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  packetsPerSecond?: AaaFiltersPacketsPerSecondList | null | undefined;
+  packetsPerSecond?: AaaFiltersPacketsPerSecond | null | undefined;
   /** Usage depends on specific alert type */
-  poolId?: AaaFiltersPoolIdList | null | undefined;
+  poolId?: AaaFiltersPoolId | null | undefined;
   /** Usage depends on specific alert type */
-  popNames?: AaaFiltersPopNamesList | null | undefined;
+  popNames?: AaaFiltersPopNames | null | undefined;
   /** Used for configuring billing_usage_alert */
-  product?: AaaFiltersProductList | null | undefined;
+  product?: AaaFiltersProduct | null | undefined;
   /** Used for configuring pages_event_alert */
-  projectId?: AaaFiltersProjectIdList | null | undefined;
+  projectId?: AaaFiltersProjectId | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  protocol?: AaaFiltersProtocolList | null | undefined;
+  protocol?: AaaFiltersProtocol | null | undefined;
   /** Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID. */
-  queryId?: AaaFiltersQueryIdList | null | undefined;
+  queryId?: AaaFiltersQueryId | null | undefined;
   /** Usage depends on specific alert type */
-  queryTag?: AaaFiltersQueryTagList | null | undefined;
+  queryTag?: AaaFiltersQueryTag | null | undefined;
   /** Used for configuring advanced_ddos_attack_l7_alert */
-  requestsPerSecond?: AaaFiltersRequestsPerSecondList | null | undefined;
+  requestsPerSecond?: AaaFiltersRequestsPerSecond | null | undefined;
   /** Usage depends on specific alert type */
-  selectors?: AaaFiltersSelectorsList | null | undefined;
+  selectors?: AaaFiltersSelectors | null | undefined;
   /** Used for configuring clickhouse_alert_fw_ent_anomaly */
-  services?: AaaFiltersServicesList | null | undefined;
+  services?: AaaFiltersServices | null | undefined;
   /** Usage depends on specific alert type */
-  slo?: AaaFiltersSloList | null | undefined;
+  slo?: AaaFiltersSlo | null | undefined;
   /** Data source of a `custom_analytics` alert: `sql_api` (the condition in `selectors` is a SQL API query) or `workers_analytics_engine`. */
   source?: PoliciesListResultItemFiltersCustomAnalyticsList | null | undefined;
   /** Used for configuring health_check_status_notification */
-  status?: AaaFiltersStatusList | null | undefined;
+  status?: AaaFiltersStatus | null | undefined;
   /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetHostname?: AaaFiltersTargetHostnameList | null | undefined;
+  targetHostname?: AaaFiltersTargetHostname | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  targetIp?: AaaFiltersTargetIpList | null | undefined;
+  targetIp?: AaaFiltersTargetIp | null | undefined;
   /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetZoneName?: AaaFiltersTargetZoneNameList | null | undefined;
+  targetZoneName?: AaaFiltersTargetZoneName | null | undefined;
   /** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. */
-  tokenId?: AaaFiltersTokenIdList | null | undefined;
+  tokenId?: AaaFiltersTokenId | null | undefined;
   /** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero. */
-  totalSpendDollars?: AaaFiltersTotalSpendDollarsList | null | undefined;
+  totalSpendDollars?: AaaFiltersTotalSpendDollars | null | undefined;
   /** Used for configuring traffic_anomalies_alert */
-  trafficExclusions?: AaaFiltersTrafficExclusionsList | null | undefined;
+  trafficExclusions?: AaaFiltersTrafficExclusions | null | undefined;
   /** Used for configuring tunnel_health_event */
-  tunnelId?: AaaFiltersTunnelIdList | null | undefined;
+  tunnelId?: AaaFiltersTunnelId | null | undefined;
   /** Usage depends on specific alert type */
-  tunnelName?: AaaFiltersTunnelNameList | null | undefined;
+  tunnelName?: AaaFiltersTunnelName | null | undefined;
   /** Usage depends on specific alert type */
-  type?: AaaFiltersTypeList | null | undefined;
+  type?: AaaFiltersType | null | undefined;
   /** Usage depends on specific alert type */
-  where?: AaaFiltersWhereList | null | undefined;
+  where?: AaaFiltersWhere | null | undefined;
   /** Usage depends on specific alert type */
-  zones?: AaaFiltersZonesList | null | undefined;
+  zones?: AaaFiltersZones | null | undefined;
 }
 export interface AaaMechanismsEmailItem {
   /** The email address */
   id?: string | null | undefined;
 }
-export type AaaMechanismsEmailList = Array<AaaMechanismsEmailItem>;
+export type AaaMechanismsEmail = Array<AaaMechanismsEmailItem>;
 export interface AaaMechanismsPagerdutyItem {
+  /** UUID */
   id?: string | null | undefined;
 }
-export type AaaMechanismsPagerdutyList = Array<AaaMechanismsPagerdutyItem>;
-export type AaaMechanismsWebhooksItem = AaaMechanismsPagerdutyItem;
-export type AaaMechanismsWebhooksList = Array<AaaMechanismsPagerdutyItem>;
+export type AaaMechanismsPagerduty = Array<AaaMechanismsPagerdutyItem>;
+export type AaaMechanismsWebhook = AaaMechanismsPagerdutyItem;
+export type AaaMechanismsWebhooks = Array<AaaMechanismsPagerdutyItem>;
 /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
 export interface AaaMechanisms {
-  email?: AaaMechanismsEmailList | null | undefined;
-  pagerduty?: AaaMechanismsPagerdutyList | null | undefined;
-  webhooks?: AaaMechanismsWebhooksList | null | undefined;
+  email?: AaaMechanismsEmail | null | undefined;
+  pagerduty?: AaaMechanismsPagerduty | null | undefined;
+  webhooks?: AaaMechanismsWebhooks | null | undefined;
 }
 export interface CreatePolicyRequest {
   /** The account id */
   accountId: string;
+  /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | undefined;
-  alertType: AaaAlertType | (string & {});
+  /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
+  alertType: AlertType | (string & {});
+  /** Optional description for the Notification policy. */
   description?: string | undefined;
+  /** Whether or not the Notification policy is enabled. */
   enabled: boolean;
+  /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
   filters?: AaaFilters | undefined;
+  /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
   mechanisms: AaaMechanisms;
+  /** Name of the policy. */
   name: string;
 }
 export interface CreatePolicyResponse {
+  /** UUID */
   id?: string | null | undefined;
 }
-export interface AaaSilenceCreateRequest {
+export interface SilenceCreateRequest {
   /** When the silence ends. */
   endTime?: string | undefined;
+  /** The unique identifier of a notification policy */
   policyId?: string | undefined;
   /** When the silence starts. */
   startTime?: string | undefined;
 }
-export type CreateSilenceRequestBodyList = Array<AaaSilenceCreateRequest>;
+export type CreateSilenceRequestBody = Array<SilenceCreateRequest>;
 export interface CreateSilenceRequest {
   /** The account id */
   accountId: string;
-  body: CreateSilenceRequestBodyList;
+  body: CreateSilenceRequestBody;
 }
-export interface AaaMessages3Item {
+export interface AaaMessage {
   code?: number | null | undefined;
   message: string;
 }
-export type AaaMessages3 = Array<AaaMessages3Item>;
-export interface AaaApiResponseCommon2 {
-  errors: AaaMessages3;
-  messages: AaaMessages3;
+export type AaaMessages = Array<AaaMessage>;
+export interface DeleteDestinationPagerdutyResponse {
+  errors: AaaMessages;
+  messages: AaaMessages;
   /** Whether the API call was successful */
   success: boolean;
 }
@@ -721,7 +736,7 @@ export interface DeletePolicyRequest {
   /** The unique identifier of a notification policy */
   policyId: string;
 }
-export interface AaaResultInfo2 {
+export interface AaaResultInfo {
   /** Total number of results for the requested service */
   count?: number | null | undefined;
   /** Current page within paginated list of results */
@@ -732,11 +747,11 @@ export interface AaaResultInfo2 {
   totalCount?: number | null | undefined;
 }
 export interface DeletePolicyResponse {
-  errors: AaaMessages3;
-  messages: AaaMessages3;
+  errors: AaaMessages;
+  messages: AaaMessages;
   /** Whether the API call was successful */
   success: boolean;
-  resultInfo?: AaaResultInfo2 | null | undefined;
+  resultInfo?: AaaResultInfo | null | undefined;
 }
 export interface DeleteSilenceRequest {
   /** The account id */
@@ -749,28 +764,33 @@ export interface GetDestinationEligibleRequest {
   accountId: string;
 }
 /** Determines type of delivery mechanism. */
-export type AaaSchemasType = "email" | "pagerduty" | "webhook";
+export type SchemasType = "email" | "pagerduty" | "webhook";
 export interface AaaEligibility {
+  /** Determines whether or not the account is eligible for the delivery mechanism. */
   eligible?: boolean | null | undefined;
+  /** Beta flag. Users can create a policy with a mechanism that is not ready, but we cannot guarantee successful delivery of notifications. */
   ready?: boolean | null | undefined;
-  type?: AaaSchemasType | null | undefined;
+  /** Determines type of delivery mechanism. */
+  type?: SchemasType | null | undefined;
 }
-export type GetDestinationEligibleResponseBodyValueList = Array<AaaEligibility>;
-export type GetDestinationEligibleResponseBodyMap = {
-  [key: string]: GetDestinationEligibleResponseBodyValueList | undefined;
+export type GetDestinationEligibleResponseResultValue = Array<AaaEligibility>;
+export type GetDestinationEligibleResponseResult = {
+  [key: string]: GetDestinationEligibleResponseResultValue | undefined;
 };
-export type GetDestinationEligibleResponse = GetDestinationEligibleResponseBodyMap;
+export type GetDestinationEligibleResponse = GetDestinationEligibleResponseResult;
 export interface GetDestinationPagerdutyRequest {
   /** The account id */
   accountId: string;
 }
 export interface AaaPagerduty {
+  /** UUID */
   id?: string | null | undefined;
+  /** The name of the pagerduty service. */
   name?: string | null | undefined;
 }
-export type GetDestinationPagerdutyResponseBodyList = Array<AaaPagerduty>;
+export type GetDestinationPagerdutyResponseResult = Array<AaaPagerduty>;
 export interface GetDestinationPagerdutyResponse {
-  result: GetDestinationPagerdutyResponseBodyList;
+  result: GetDestinationPagerdutyResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -781,7 +801,7 @@ export interface GetDestinationWebhookRequest {
   webhookId: string;
 }
 /** Type of webhook endpoint. */
-export type AaaComponentsSchemasType =
+export type ComponentsSchemasType =
   | "datadog"
   | "discord"
   | "feishu"
@@ -791,12 +811,19 @@ export type AaaComponentsSchemasType =
   | "slack"
   | "splunk";
 export interface GetDestinationWebhookResponse {
+  /** Timestamp of when the webhook destination was created. */
   createdAt?: string | null | undefined;
+  /** The unique identifier of a webhook */
   id?: string | null | undefined;
+  /** Timestamp of the last time an attempt to dispatch a notification to this webhook failed. */
   lastFailure?: string | null | undefined;
+  /** Timestamp of the last time Cloudflare was able to successfully dispatch a notification using this webhook. */
   lastSuccess?: string | null | undefined;
+  /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name?: string | null | undefined;
-  type?: AaaComponentsSchemasType | null | undefined;
+  /** Type of webhook endpoint. */
+  type?: ComponentsSchemasType | null | undefined;
+  /** The POST endpoint to call when dispatching a notification. */
   url?: string | null | undefined;
 }
 export interface GetPolicyRequest {
@@ -806,16 +833,42 @@ export interface GetPolicyRequest {
   policyId: string;
 }
 export interface GetPolicyResponse {
+  /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | null | undefined;
-  alertType?: AaaAlertType | null | undefined;
+  /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
+  alertType?: AlertType | null | undefined;
   created?: string | null | undefined;
+  /** Optional description for the Notification policy. */
   description?: string | null | undefined;
+  /** Whether or not the Notification policy is enabled. */
   enabled?: boolean | null | undefined;
+  /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
   filters?: AaaFilters | null | undefined;
+  /** The unique identifier of a notification policy */
   id?: string | null | undefined;
+  /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
   mechanisms?: AaaMechanisms | null | undefined;
   modified?: string | null | undefined;
+  /** Name of the policy. */
   name?: string | null | undefined;
+}
+export interface GetPolicyEmailDetailsRequest {
+  /** The account id */
+  accountId: string;
+  /** The unique identifier of a notification policy */
+  policyId: string;
+  email: string;
+  token: Redacted.Redacted<string>;
+}
+export interface GetPolicyEmailDetailsResponse {
+  /** The account id */
+  accountId?: string | null | undefined;
+  email?: string | null | undefined;
+  /** The unique identifier of a notification policy */
+  id?: string | null | undefined;
+  /** Name of the policy. */
+  name?: string | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface GetSilenceRequest {
   /** The account id */
@@ -828,7 +881,9 @@ export interface GetSilenceResponse {
   createdAt?: string | null | undefined;
   /** When the silence ends. */
   endTime?: string | null | undefined;
+  /** Silence ID */
   id?: string | null | undefined;
+  /** The unique identifier of a notification policy */
   policyId?: string | null | undefined;
   /** When the silence starts. */
   startTime?: string | null | undefined;
@@ -842,6 +897,7 @@ export interface LinkDestinationPagerdutyRequest {
   tokenId: string;
 }
 export interface LinkDestinationPagerdutyResponse {
+  /** UUID */
   id?: string | null | undefined;
 }
 export interface ListAvailableAlertsRequest {
@@ -849,38 +905,49 @@ export interface ListAvailableAlertsRequest {
   accountId: string;
 }
 /** Format of additional configuration options (filters) for the alert type. Data type of filters during policy creation: Array of strings. */
-export type AaaFilterOptions = Array<unknown>;
-export interface AaaAlertTypes {
+export type FilterOptions = Array<unknown>;
+export interface AlertTypes {
+  /** Describes the alert type. */
   description?: string | null | undefined;
+  /** Alert type name. */
   displayName?: string | null | undefined;
-  filterOptions?: AaaFilterOptions | null | undefined;
+  /** Format of additional configuration options (filters) for the alert type. Data type of filters during policy creation: Array of strings. */
+  filterOptions?: FilterOptions | null | undefined;
+  /** Use this value when creating and updating a notification policy. */
   type?: string | null | undefined;
 }
-export type ListAvailableAlertsResponseBodyValueList = Array<AaaAlertTypes>;
-export type ListAvailableAlertsResponseBodyMap = {
-  [key: string]: ListAvailableAlertsResponseBodyValueList | undefined;
+export type ListAvailableAlertsResponseResultValue = Array<AlertTypes>;
+export type ListAvailableAlertsResponseResult = {
+  [key: string]: ListAvailableAlertsResponseResultValue | undefined;
 };
-export type ListAvailableAlertsResponse = ListAvailableAlertsResponseBodyMap;
+export type ListAvailableAlertsResponse = ListAvailableAlertsResponseResult;
 export interface ListDestinationWebhooksRequest {
   /** The account id */
   accountId: string;
 }
 export interface AaaWebhooksOutput {
+  /** Timestamp of when the webhook destination was created. */
   createdAt?: string | null | undefined;
+  /** The unique identifier of a webhook */
   id?: string | null | undefined;
+  /** Timestamp of the last time an attempt to dispatch a notification to this webhook failed. */
   lastFailure?: string | null | undefined;
+  /** Timestamp of the last time Cloudflare was able to successfully dispatch a notification using this webhook. */
   lastSuccess?: string | null | undefined;
+  /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name?: string | null | undefined;
-  type?: AaaComponentsSchemasType | null | undefined;
+  /** Type of webhook endpoint. */
+  type?: ComponentsSchemasType | null | undefined;
+  /** The POST endpoint to call when dispatching a notification. */
   url?: string | null | undefined;
 }
-export type ListDestinationWebhooksResponseBodyList = Array<AaaWebhooksOutput>;
+export type ListDestinationWebhooksResponseResult = Array<AaaWebhooksOutput>;
 export interface ListDestinationWebhooksResponse {
-  result: ListDestinationWebhooksResponseBodyList;
+  result: ListDestinationWebhooksResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListHistoriesRequest {
+export interface ListHistoryRequest {
   /** The account id */
   accountId: string;
   /** Number of items per page. */
@@ -893,21 +960,30 @@ export interface ListHistoriesRequest {
   since?: string | undefined;
 }
 /** The type of mechanism to which the notification has been dispatched. This can be email/pagerduty/webhook based on the mechanism configured. */
-export type AaaMechanismType = "email" | "pagerduty" | "webhook";
+export type MechanismType = "email" | "pagerduty" | "webhook";
 export interface AaaHistory {
+  /** Message body included in the notification sent. */
   alertBody?: string | null | undefined;
+  /** Type of notification that has been dispatched. */
   alertType?: string | null | undefined;
+  /** Description of the notification policy (if present). */
   description?: string | null | undefined;
+  /** UUID */
   id?: string | null | undefined;
+  /** The mechanism to which the notification has been dispatched. */
   mechanism?: string | null | undefined;
-  mechanismType?: AaaMechanismType | null | undefined;
+  /** The type of mechanism to which the notification has been dispatched. This can be email/pagerduty/webhook based on the mechanism configured. */
+  mechanismType?: MechanismType | null | undefined;
+  /** Name of the policy. */
   name?: string | null | undefined;
+  /** The unique identifier of a notification policy */
   policyId?: string | null | undefined;
+  /** Timestamp of when the notification was dispatched in ISO 8601 format. */
   sent?: string | null | undefined;
 }
-export type ListHistoriesResponseBodyList = Array<AaaHistory>;
-export interface ListHistoriesResponse {
-  result: ListHistoriesResponseBodyList;
+export type ListHistoryResponseResult = Array<AaaHistory>;
+export interface ListHistoryResponse {
+  result: ListHistoryResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -916,20 +992,28 @@ export interface ListPoliciesRequest {
   accountId: string;
 }
 export interface AaaPolicies {
+  /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | null | undefined;
-  alertType?: AaaAlertType | null | undefined;
+  /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
+  alertType?: AlertType | null | undefined;
   created?: string | null | undefined;
+  /** Optional description for the Notification policy. */
   description?: string | null | undefined;
+  /** Whether or not the Notification policy is enabled. */
   enabled?: boolean | null | undefined;
+  /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
   filters?: AaaFilters | null | undefined;
+  /** The unique identifier of a notification policy */
   id?: string | null | undefined;
+  /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
   mechanisms?: AaaMechanisms | null | undefined;
   modified?: string | null | undefined;
+  /** Name of the policy. */
   name?: string | null | undefined;
 }
-export type ListPoliciesResponseBodyList = Array<AaaPolicies>;
+export type ListPoliciesResponseResult = Array<AaaPolicies>;
 export interface ListPoliciesResponse {
-  result: ListPoliciesResponseBodyList;
+  result: ListPoliciesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -942,33 +1026,20 @@ export interface AaaSilence {
   createdAt?: string | null | undefined;
   /** When the silence ends. */
   endTime?: string | null | undefined;
+  /** Silence ID */
   id?: string | null | undefined;
+  /** The unique identifier of a notification policy */
   policyId?: string | null | undefined;
   /** When the silence starts. */
   startTime?: string | null | undefined;
   /** When the silence was modified. */
   updatedAt?: string | null | undefined;
 }
-export type ListSilencesResponseBodyList = Array<AaaSilence>;
+export type ListSilencesResponseResult = Array<AaaSilence>;
 export interface ListSilencesResponse {
-  result: ListSilencesResponseBodyList;
+  result: ListSilencesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export interface PoliciesEmailDetailsRequest {
-  /** The account id */
-  accountId: string;
-  /** The unique identifier of a notification policy */
-  policyId: string;
-  email: string;
-  token: string | Redacted.Redacted<string>;
-}
-export interface PoliciesEmailDetailsResponse {
-  accountId?: string | null | undefined;
-  email?: string | null | undefined;
-  id?: string | null | undefined;
-  name?: string | null | undefined;
-  token?: string | Redacted.Redacted<string> | null | undefined;
 }
 /** Severity level for the test alert. Defaults to INFO (1) if omitted. */
 export type TestPolicyRequestSeverity = 0 | 1 | 2 | 3 | 4;
@@ -988,17 +1059,19 @@ export interface TestPolicyRequest {
   /** State event type for stateful test alerts. Use with state_correlation_id. */
   stateEvent?: TestPolicyRequestStateEvent | (number & {}) | undefined;
 }
-export interface UnsubscribePoliciesEmailRequest {
+export interface UnsubscribePolicyEmailRequest {
   /** The account id */
   accountId: string;
   /** The unique identifier of a notification policy */
   policyId: string;
   email: string;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
-export interface UnsubscribePoliciesEmailResponse {
+export interface UnsubscribePolicyEmailResponse {
+  /** The account id */
   accountId?: string | null | undefined;
   email?: string | null | undefined;
+  /** The unique identifier of a notification policy */
   id?: string | null | undefined;
 }
 export interface UpdateDestinationWebhookRequest {
@@ -1006,9 +1079,11 @@ export interface UpdateDestinationWebhookRequest {
   accountId: string;
   /** The unique identifier of a webhook */
   webhookId: string;
+  /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name: string;
 }
 export interface UpdateDestinationWebhookResponse {
+  /** UUID */
   id?: string | null | undefined;
 }
 export interface UpdatePolicyRequest {
@@ -1016,33 +1091,42 @@ export interface UpdatePolicyRequest {
   accountId: string;
   /** The unique identifier of a notification policy */
   policyId: string;
+  /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | undefined;
-  alertType?: AaaAlertType | (string & {}) | undefined;
+  /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
+  alertType?: AlertType | (string & {}) | undefined;
+  /** Optional description for the Notification policy. */
   description?: string | undefined;
+  /** Whether or not the Notification policy is enabled. */
   enabled?: boolean | undefined;
+  /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
   filters?: AaaFilters | undefined;
+  /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
   mechanisms?: AaaMechanisms | undefined;
+  /** Name of the policy. */
   name?: string | undefined;
 }
 export interface UpdatePolicyResponse {
+  /** UUID */
   id?: string | null | undefined;
 }
-export interface AaaSilenceUpdateRequest {
+export interface SilenceUpdateRequest {
   /** When the silence ends. */
   endTime?: string | undefined;
+  /** Silence ID */
   id?: string | undefined;
   /** When the silence starts. */
   startTime?: string | undefined;
 }
-export type UpdateSilenceRequestBodyList = Array<AaaSilenceUpdateRequest>;
+export type UpdateSilenceRequestBody = Array<SilenceUpdateRequest>;
 export interface UpdateSilenceRequest {
   /** The account id */
   accountId: string;
-  body: UpdateSilenceRequestBodyList;
+  body: UpdateSilenceRequestBody;
 }
-export type UpdateSilenceResponseBodyList = Array<AaaSilence>;
+export type UpdateSilenceResponseResult = Array<AaaSilence>;
 export interface UpdateSilenceResponse {
-  result: UpdateSilenceResponseBodyList;
+  result: UpdateSilenceResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1120,12 +1204,12 @@ export type CreateSilenceError =
 /** Create Silences Creates a new silence for an account. */
 export const createSilence: API.OperationMethod<
   CreateSilenceRequest,
-  AaaApiResponseCommon2,
+  DeleteDestinationPagerdutyResponse,
   CreateSilenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(42, __c5, 2) as any as S.Schema<CreateSilenceRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<AaaApiResponseCommon2>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [InvalidRoute, InvalidSilence, SilenceAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1138,12 +1222,12 @@ export type DeleteDestinationPagerdutyError = InvalidRoute | CloudflareOpError;
 /** Delete PagerDuty Services Deletes all the PagerDuty Services connected to the account. */
 export const deleteDestinationPagerduty: API.OperationMethod<
   DeleteDestinationPagerdutyRequest,
-  AaaApiResponseCommon2,
+  DeleteDestinationPagerdutyResponse,
   DeleteDestinationPagerdutyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<DeleteDestinationPagerdutyRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<AaaApiResponseCommon2>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1156,12 +1240,12 @@ export type DeleteDestinationWebhookError = InvalidRoute | CloudflareOpError;
 /** Delete a webhook Delete a configured webhook destination. */
 export const deleteDestinationWebhook: API.OperationMethod<
   DeleteDestinationWebhookRequest,
-  AaaApiResponseCommon2,
+  DeleteDestinationPagerdutyResponse,
   DeleteDestinationWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<DeleteDestinationWebhookRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<AaaApiResponseCommon2>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1192,12 +1276,12 @@ export type DeleteSilenceError = InvalidRoute | SilenceNotFound | CloudflareOpEr
 /** Delete Silence Deletes an existing silence for an account. */
 export const deleteSilence: API.OperationMethod<
   DeleteSilenceRequest,
-  AaaApiResponseCommon2,
+  DeleteDestinationPagerdutyResponse,
   DeleteSilenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<DeleteSilenceRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<AaaApiResponseCommon2>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [InvalidRoute, SilenceNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1283,6 +1367,24 @@ export const getPolicy: API.OperationMethod<
   span: "GetPolicy",
 }));
 
+export type GetPolicyEmailDetailsError = CloudflareOpError;
+/** Show email unsubscribe details Shows details for unsubscribing an email address from a notification policy. */
+export const getPolicyEmailDetails: API.OperationMethod<
+  GetPolicyEmailDetailsRequest,
+  GetPolicyEmailDetailsResponse,
+  GetPolicyEmailDetailsError,
+  CloudflarePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c16, 0) as any as S.Schema<GetPolicyEmailDetailsRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<GetPolicyEmailDetailsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflarePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPolicyEmailDetails",
+}));
+
 export type GetSilenceError = InvalidRoute | SilenceNotFound | CloudflareOpError;
 /** Get Silence Gets a specific silence for an account. */
 export const getSilence: API.OperationMethod<
@@ -1291,8 +1393,8 @@ export const getSilence: API.OperationMethod<
   GetSilenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<GetSilenceRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<GetSilenceResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetSilenceRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<GetSilenceResponse>,
   errors: [InvalidRoute, SilenceNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1309,7 +1411,7 @@ export const linkDestinationPagerduty: API.OperationMethod<
   LinkDestinationPagerdutyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<LinkDestinationPagerdutyRequest>,
+  input: __S(144, __c18, 0) as any as S.Schema<LinkDestinationPagerdutyRequest>,
   output: __S(16, __c2, 0) as any as S.Schema<LinkDestinationPagerdutyResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
@@ -1327,8 +1429,8 @@ export const listAvailableAlerts: API.OperationMethod<
   ListAvailableAlertsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ListAvailableAlertsRequest>,
-  output: __S(149, __c18, 5) as any as S.Schema<ListAvailableAlertsResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<ListAvailableAlertsRequest>,
+  output: __S(157, __c19, 5) as any as S.Schema<ListAvailableAlertsResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1347,8 +1449,8 @@ export const listDestinationWebhooks: API.PaginatedOperationMethod<
   AaaWebhooksOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c19, 0) as any as S.Schema<ListDestinationWebhooksRequest>,
-    output: __S(155, __c19, 3) as any as S.Schema<ListDestinationWebhooksResponse>,
+    input: __S(160, __c20, 0) as any as S.Schema<ListDestinationWebhooksRequest>,
+    output: __S(163, __c20, 3) as any as S.Schema<ListDestinationWebhooksResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1360,24 +1462,24 @@ export const listDestinationWebhooks: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListHistoriesError = CloudflareOpError;
+export type ListHistoryError = CloudflareOpError;
 /** List History Gets a list of history records for notifications sent to an account. The records are displayed for last `x` number of days based on the zone plan (free = 30, pro = 30, biz = 30, ent = 90). */
-export const listHistories: API.PaginatedOperationMethod<
-  ListHistoriesRequest,
-  ListHistoriesResponse,
-  ListHistoriesError,
+export const listHistory: API.PaginatedOperationMethod<
+  ListHistoryRequest,
+  ListHistoryResponse,
+  ListHistoryError,
   CloudflareOpContext,
   AaaHistory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<ListHistoriesRequest>,
-    output: __S(163, __c20, 3) as any as S.Schema<ListHistoriesResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<ListHistoryRequest>,
+    output: __S(171, __c21, 3) as any as S.Schema<ListHistoryResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListHistories",
+    span: "ListHistory",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -1399,8 +1501,8 @@ export const listPolicies: API.PaginatedOperationMethod<
   AaaPolicies
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(168, __c21, 0) as any as S.Schema<ListPoliciesRequest>,
-    output: __S(171, __c21, 3) as any as S.Schema<ListPoliciesResponse>,
+    input: __S(176, __c22, 0) as any as S.Schema<ListPoliciesRequest>,
+    output: __S(179, __c22, 3) as any as S.Schema<ListPoliciesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1422,8 +1524,8 @@ export const listSilences: API.PaginatedOperationMethod<
   AaaSilence
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c22, 0) as any as S.Schema<ListSilencesRequest>,
-    output: __S(186, __c23, 2) as any as S.Schema<ListSilencesResponse>,
+    input: __S(184, __c23, 0) as any as S.Schema<ListSilencesRequest>,
+    output: __S(194, __c24, 2) as any as S.Schema<ListSilencesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1435,34 +1537,16 @@ export const listSilences: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PoliciesEmailDetailsError = CloudflareOpError;
-/** Show email unsubscribe details Shows details for unsubscribing an email address from a notification policy. */
-export const policiesEmailDetails: API.OperationMethod<
-  PoliciesEmailDetailsRequest,
-  PoliciesEmailDetailsResponse,
-  PoliciesEmailDetailsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<PoliciesEmailDetailsRequest>,
-  output: __S(193, __c24, 1) as any as S.Schema<PoliciesEmailDetailsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PoliciesEmailDetails",
-}));
-
 export type TestPolicyError = CloudflareOpError;
 /** Test a Notification policy Send a test notification for a policy to verify delivery mechanisms are working as expected. */
 export const testPolicy: API.OperationMethod<
   TestPolicyRequest,
-  AaaApiResponseCommon2,
+  DeleteDestinationPagerdutyResponse,
   TestPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(200, __c25, 0) as any as S.Schema<TestPolicyRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<AaaApiResponseCommon2>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1471,22 +1555,22 @@ export const testPolicy: API.OperationMethod<
   span: "TestPolicy",
 }));
 
-export type UnsubscribePoliciesEmailError = CloudflareOpError;
+export type UnsubscribePolicyEmailError = CloudflareOpError;
 /** Unsubscribe email from a Notification policy Unsubscribes an email address from a notification policy. */
-export const unsubscribePoliciesEmail: API.OperationMethod<
-  UnsubscribePoliciesEmailRequest,
-  UnsubscribePoliciesEmailResponse,
-  UnsubscribePoliciesEmailError,
-  CloudflareOpContext
+export const unsubscribePolicyEmail: API.OperationMethod<
+  UnsubscribePolicyEmailRequest,
+  UnsubscribePolicyEmailResponse,
+  UnsubscribePolicyEmailError,
+  CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<UnsubscribePoliciesEmailRequest>,
-  output: __S(209, __c26, 1) as any as S.Schema<UnsubscribePoliciesEmailResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<UnsubscribePolicyEmailRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<UnsubscribePolicyEmailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
+  protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UnsubscribePoliciesEmail",
+  span: "UnsubscribePolicyEmail",
 }));
 
 export type UpdateDestinationWebhookError =
@@ -1554,7 +1638,7 @@ export const updateSilence: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(234, __c29, 2) as any as S.Schema<UpdateSilenceRequest>,
-    output: __S(186, __c23, 2) as any as S.Schema<UpdateSilenceResponse>,
+    output: __S(194, __c24, 2) as any as S.Schema<UpdateSilenceResponse>,
     errors: [SilenceNotFound, InvalidSilence],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1766,7 +1850,7 @@ function __c5(j: number): any {
           policyId: S.optional(S.String.pipe(T.Body("policy_id"))),
           startTime: S.optional(S.String.pipe(T.Body("start_time"))),
         }),
-      ).annotate({ identifier: "AaaSilenceCreateRequest" });
+      ).annotate({ identifier: "SilenceCreateRequest" });
     case 1:
       return S.Array(__S(40, __c5, 0));
     case 2:
@@ -1794,7 +1878,7 @@ function __c6(j: number): any {
           code: S.optional(S.NullOr(S.Number)),
           message: S.String,
         }),
-      ).annotate({ identifier: "AaaMessages3Item" });
+      ).annotate({ identifier: "AaaMessage" });
     case 1:
       return S.Array(__S(48, __c6, 0));
   }
@@ -1808,7 +1892,7 @@ function __c7(j: number): any {
           messages: __S(49, __c6, 1),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AaaApiResponseCommon2" });
+      ).annotate({ identifier: "DeleteDestinationPagerdutyResponse" });
   }
 }
 function __c8(j: number): any {
@@ -1873,7 +1957,7 @@ function __c10(j: number): any {
           perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
           totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
         }),
-      ).annotate({ identifier: "AaaResultInfo2" });
+      ).annotate({ identifier: "AaaResultInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2043,6 +2127,37 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          policyId: S.String.pipe(T.Label("policy_id")),
+          email: S.String.pipe(T.Query()),
+          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyEmailDetailsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          email: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyEmailDetailsResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
           silenceId: S.String.pipe(T.Label("silence_id")),
         })
           .pipe(
@@ -2067,7 +2182,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetSilenceResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2086,7 +2201,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "LinkDestinationPagerdutyRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2109,21 +2224,21 @@ function __c18(j: number): any {
         S.Struct({
           description: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String).pipe(T.Body("display_name"))),
-          filterOptions: S.optional(S.NullOr(__S(145, __c18, 1)).pipe(T.Body("filter_options"))),
+          filterOptions: S.optional(S.NullOr(__S(153, __c19, 1)).pipe(T.Body("filter_options"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AaaAlertTypes" });
+      ).annotate({ identifier: "AlertTypes" });
     case 3:
-      return S.Array(__S(146, __c18, 2));
+      return S.Array(__S(154, __c19, 2));
     case 4:
-      return S.Record(S.String, __S(147, __c18, 3));
+      return S.Record(S.String, __S(155, __c19, 3));
     case 5:
       return S.suspend(() =>
-        __S(148, __c18, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(156, __c19, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAvailableAlertsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2152,17 +2267,17 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "AaaWebhooksOutput" });
     case 2:
-      return S.Array(__S(153, __c19, 1));
+      return S.Array(__S(161, __c20, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(154, __c19, 2).pipe(T.EnvelopePayload()),
+          result: __S(162, __c20, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListDestinationWebhooksResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2177,7 +2292,7 @@ function __c20(j: number): any {
             T.Http({ method: "GET", uri: "/accounts/{account_id}/alerting/v3/history", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListHistoriesRequest" });
+      ).annotate({ identifier: "ListHistoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2193,17 +2308,17 @@ function __c20(j: number): any {
         }),
       ).annotate({ identifier: "AaaHistory" });
     case 2:
-      return S.Array(__S(161, __c20, 1));
+      return S.Array(__S(169, __c21, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(162, __c20, 2).pipe(T.EnvelopePayload()),
+          result: __S(170, __c21, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListHistoriesResponse" });
+      ).annotate({ identifier: "ListHistoryResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2235,17 +2350,17 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "AaaPolicies" });
     case 2:
-      return S.Array(__S(169, __c21, 1));
+      return S.Array(__S(177, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(170, __c21, 2).pipe(T.EnvelopePayload()),
+          result: __S(178, __c22, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPoliciesResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2263,7 +2378,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListSilencesRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2277,45 +2392,14 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "AaaSilence" });
     case 1:
-      return S.Array(__S(184, __c23, 0));
+      return S.Array(__S(192, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(185, __c23, 1).pipe(T.EnvelopePayload()),
+          result: __S(193, __c24, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListSilencesResponse" });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          policyId: S.String.pipe(T.Label("policy_id")),
-          email: S.String.pipe(T.Query()),
-          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PoliciesEmailDetailsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
-          email: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PoliciesEmailDetailsResponse" });
   }
 }
 function __c25(j: number): any {
@@ -2359,7 +2443,7 @@ function __c26(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UnsubscribePoliciesEmailRequest" });
+      ).annotate({ identifier: "UnsubscribePolicyEmailRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -2367,7 +2451,7 @@ function __c26(j: number): any {
           email: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UnsubscribePoliciesEmailResponse" });
+      ).annotate({ identifier: "UnsubscribePolicyEmailResponse" });
   }
 }
 function __c27(j: number): any {
@@ -2425,7 +2509,7 @@ function __c29(j: number): any {
           id: S.optional(S.String),
           startTime: S.optional(S.String.pipe(T.Body("start_time"))),
         }),
-      ).annotate({ identifier: "AaaSilenceUpdateRequest" });
+      ).annotate({ identifier: "SilenceUpdateRequest" });
     case 1:
       return S.Array(__S(232, __c29, 0));
     case 2:

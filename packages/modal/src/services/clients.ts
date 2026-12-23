@@ -29,7 +29,8 @@ export type WarningWarningType =
   | "WARNING_TYPE_UNSPECIFIED"
   | "WARNING_TYPE_CLIENT_DEPRECATION"
   | "WARNING_TYPE_RESOURCE_LIMIT"
-  | "WARNING_TYPE_FUNCTION_CONFIGURATION";
+  | "WARNING_TYPE_FUNCTION_CONFIGURATION"
+  | (string & {});
 export interface Warning {
   type: WarningWarningType;
   message: string;

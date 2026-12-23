@@ -4,6 +4,7 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Duration from "effect/Duration";
+import type * as Redacted from "effect/Redacted";
 import { ZeroSslServiceErrors } from "../errors.ts";
 import { ZeroSslProtocol, type ZeroSslOpError, type ZeroSslOpContext } from "../protocol.ts";
 import * as Retry from "../retry.ts";
@@ -1479,7 +1480,7 @@ export interface EabCredentials {
   /** Returns your EAB KID value. */
   eab_kid: string;
   /** Returns your EAB HMAC key value. */
-  eab_hmac_key: import("effect/Redacted").Redacted<string>;
+  eab_hmac_key: Redacted.Redacted<string>;
 }
 export interface GetCertificateRequest {
   /** Use this parameter to specify your certificate ID / hash. */

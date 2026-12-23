@@ -2789,7 +2789,7 @@ export interface ConversationStreamTokenStream {
   /** The channel to subscribe to. */
   channel?: string | undefined;
   /** The token to connect with. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** The request that issues a new token for the contact. */
 export interface ConversationStreamTokenLinksSelf {
@@ -5747,7 +5747,7 @@ export type TeamAdminIdsList = Array<number>;
 export type AdminPriorityLevelPrimaryAdminIdsList = Array<number>;
 /** The secondary admin ids for the team */
 export type AdminPriorityLevelSecondaryAdminIdsList = Array<number>;
-/** Admin priority levels for the team */
+/** Admin priority levels for the team. This field is only present when the team's distribution type is load balanced. */
 export interface AdminPriorityLevel {
   /** The primary admin ids for the team */
   primary_admin_ids?: AdminPriorityLevelPrimaryAdminIdsList | null | undefined;
@@ -5767,7 +5767,7 @@ export interface Team {
   admin_priority_level?: AdminPriorityLevel | null | undefined;
   /** The assignment limit for the team. This field is only present when the team's distribution type is load balanced. */
   assignment_limit?: number | null | undefined;
-  /** Describes how assignments are distributed among the team members */
+  /** Describes how assignments are distributed among the team members: `round_robin`, `load_balanced` or `manual`, or `null` when the team has no distribution method saved. */
   distribution_method?: string | null | undefined;
 }
 export interface GetTeamMetricsRequest {
@@ -17485,19 +17485,19 @@ function __c167(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          states: S.optional(__S(10432, __c326, 0).pipe(T.Query())),
-          locales: S.optional(__S(7264, __c227, 0).pipe(T.Query())),
-          tag_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query())),
+          states: S.optional(__S(10432, __c326, 0).pipe(T.Query(), T.CommaDelimited())),
+          locales: S.optional(__S(7264, __c227, 0).pipe(T.Query(), T.CommaDelimited())),
+          tag_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
           tag_operator: S.optional(S.String.pipe(T.Query())),
-          any_tag_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query())),
-          folder_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query())),
+          any_tag_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
+          folder_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
           folder_entity_type: S.optional(S.String.pipe(T.Query())),
-          content_types: S.optional(__S(10432, __c326, 0).pipe(T.Query())),
+          content_types: S.optional(__S(10432, __c326, 0).pipe(T.Query(), T.CommaDelimited())),
           copilot_state: S.optional(S.String.pipe(T.Query())),
           fin_service_state: S.optional(S.String.pipe(T.Query())),
           fin_sales_state: S.optional(S.String.pipe(T.Query())),
-          created_by_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query())),
-          last_updated_by_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query())),
+          created_by_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
+          last_updated_by_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
           created_at_after: S.optional(S.Number.pipe(T.Query())),
           created_at_before: S.optional(S.Number.pipe(T.Query())),
           updated_at_after: S.optional(S.Number.pipe(T.Query())),
@@ -20020,7 +20020,7 @@ function __c292(j: number): any {
       return S.suspend(() =>
         S.Struct({
           custom_object_type_identifier: S.String.pipe(T.Label()),
-          external_id: __S(9344, __c292, 0).pipe(T.Query()),
+          external_id: __S(9344, __c292, 0).pipe(T.Query(), T.QueryParams()),
         }).pipe(
           T.Http({
             method: "DELETE",

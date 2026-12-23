@@ -60,6 +60,7 @@ import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 
 export type { UploadBody };
+import * as Send from "@distilled.cloud/core/send";
 import { type Config, Credentials } from "./credentials.ts";
 import { MetaBusinessParseError } from "./errors.ts";
 
@@ -195,7 +196,7 @@ const upload = (
           HttpClientRequest.setHeaders({ ...headers, ...extra }),
         );
         if (body !== undefined) request = HttpClientRequest.setBody(request, body);
-        const response = yield* http.execute(request);
+        const response = yield* Send.execute(http, request);
         const ok = response.status >= 200 && response.status < 300;
         const text = yield* response.text;
         const parsed = yield* Effect.try({

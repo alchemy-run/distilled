@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { CoinbaseServiceErrors } from "../errors.ts";
-import { CoinbaseProtocol, type CoinbaseOpError, type CoinbaseOpContext } from "../protocol.ts";
+import {
+  CoinbaseProtocol,
+  CoinbasePublicProtocol,
+  type CoinbasePublicOpContext,
+  type CoinbaseOpError,
+  type CoinbaseOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -192,6 +198,10 @@ export interface AuthorizeCoinbasePaymentSessionRequest {
   customerDisplay?: OperationCustomerDisplay | undefined;
   /** An optional merchant-provided internal identifier for this Coinbase authorization, from the merchant's own system--not visible to the payer. */
   externalReferenceId?: string | undefined;
+  /** The payer's Coinbase OAuth access token with the `coinbase:stablecoins:payment-create` scope, as `Bearer <access_token>`. A CDP API key JWT is not accepted. */
+  authorization: Redacted.Redacted<string>;
+  /** The `authorizationId` returned from a successful `POST https://login.coinbase.com/api/v1/authorization-challenges` step. Identifies the MFA challenge that gates this authorization. Must be a lowercase UUID v4. */
+  cbAuthzId: string;
 }
 /** The current status of a payment action (authorization, capture, void, or refund). */
 export type PaymentActionStatus = "pending" | "succeeded" | "failed";
@@ -2360,7 +2370,7 @@ export type WebhookSubscriptionResponseEventTypesList = Array<EventType>;
 /** Additional metadata for the subscription. */
 export interface WebhookSubscriptionResponseMetadata {
   /** Use the root-level `secret` field instead. Maintained for backward compatibility only. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   [key: string]: unknown;
 }
 /** Effective filters stored on the webhook subscription. The response includes client-supplied labels plus labels defaulted or injected by the server. * `onchain.activity.detected`, `wallet.activity.detected`, and `wallet.activity.multi` include `network`. It defaults to `base-mainnet` when omitted from the request. * `wallet.activity.multi` includes the requested comma-separated `wallet_addresses`. * `health.*` includes the requested `service`. * Project-scoped events include the authenticated `project`. * Entity-scoped events include the authenticated `entity`. * User-scoped events include the authenticated `user_uuid` and a `sandbox` value. */
@@ -2379,7 +2389,7 @@ export interface WebhookSubscriptionResponse {
   /** Additional metadata for the subscription. */
   metadata?: WebhookSubscriptionResponseMetadata | undefined;
   /** Secret for webhook signature validation. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Unique identifier for the subscription. */
   subscriptionId: string;
   target: WebhookTarget;
@@ -2446,41 +2456,41 @@ export interface ExportEvmAccountRequest {
   /** The 0x-prefixed address of the EVM account. The address does not need to be checksummed. */
   address: string;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
-  exportEncryptionKey: string | Redacted.Redacted<string>;
+  exportEncryptionKey: Redacted.Redacted<string>;
 }
 export interface ExportEvmAccountResponse {
   /** The base64-encoded, encrypted private key of the EVM account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface ExportEvmAccountByNameRequest {
   /** The name of the EVM account. */
   name: string;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
-  exportEncryptionKey: string | Redacted.Redacted<string>;
+  exportEncryptionKey: Redacted.Redacted<string>;
 }
 export interface ExportEvmAccountByNameResponse {
   /** The base64-encoded, encrypted private key of the EVM account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface ExportSolanaAccountRequest {
   /** The base58 encoded address of the Solana account. */
   address: string;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
-  exportEncryptionKey: string | Redacted.Redacted<string>;
+  exportEncryptionKey: Redacted.Redacted<string>;
 }
 export interface ExportSolanaAccountResponse {
   /** The base64-encoded, encrypted private key of the Solana account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface ExportSolanaAccountByNameRequest {
   /** The name of the Solana account. */
   name: string;
   /** The base64-encoded, public part of the RSA key in DER format used to encrypt the account private key. */
-  exportEncryptionKey: string | Redacted.Redacted<string>;
+  exportEncryptionKey: Redacted.Redacted<string>;
 }
 export interface ExportSolanaAccountByNameResponse {
   /** The base64-encoded, encrypted private key of the Solana account which is a 32 byte raw private key. The private key is encrypted in transport using the exportEncryptionKey in the request. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
 }
 export interface GetAccountPolicyRequest {
   /** The ID of the account whose policy to get. */
@@ -3102,13 +3112,13 @@ export interface ImportEndUserRequest {
   userId: string;
   authenticationMethods: AuthenticationMethods;
   /** The base64-encoded, encrypted private key to import. The private key must be encrypted using the CDP SDK's encryption scheme. This is a 32-byte raw private key. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
   /** The type of key being imported. Determines what type of account will be associated for the end user. */
   keyType: ImportEndUserRequestKeyType | (string & {});
 }
 export interface ImportEvmAccountRequest {
   /** The base64-encoded, encrypted private key of the EVM account. The private key must be encrypted using the CDP SDK's encryption scheme. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all EVM accounts in the developer's CDP Project. */
   name?: string | undefined;
   /** The ID of the account-level policy to apply to the account. */
@@ -3116,7 +3126,7 @@ export interface ImportEvmAccountRequest {
 }
 export interface ImportSolanaAccountRequest {
   /** The base64-encoded, encrypted 32-byte private key of the Solana account. The private key must be encrypted using the CDP SDK's encryption scheme. */
-  encryptedPrivateKey: string | Redacted.Redacted<string>;
+  encryptedPrivateKey: Redacted.Redacted<string>;
   /** An optional name for the account. Account names can consist of alphanumeric characters and hyphens, and be between 2 and 36 characters long. Account names must be unique across all EVM accounts in the developer's CDP Project. */
   name?: string | undefined;
 }
@@ -5556,7 +5566,7 @@ export interface UpdateWebhookSubscriptionRequest {
 }
 export interface ValidateEndUserAccessTokenRequest {
   /** The access token in JWT format to verify. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
 }
 export interface VoidPaymentSessionRequest {
   /** The unique identifier of the payment session. */
@@ -5688,13 +5698,13 @@ export const authorizeCoinbasePaymentSession: API.OperationMethod<
   AuthorizeCoinbasePaymentSessionRequest,
   Authorization,
   AuthorizeCoinbasePaymentSessionError,
-  CoinbaseOpContext
+  CoinbasePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c106, 0) as any as S.Schema<AuthorizeCoinbasePaymentSessionRequest>,
   output: __S(1712, __c107, 0) as any as S.Schema<Authorization>,
   errors: [],
   serviceErrors: CoinbaseServiceErrors,
-  protocol: CoinbaseProtocol,
+  protocol: CoinbasePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "AuthorizeCoinbasePaymentSession",
@@ -10277,6 +10287,8 @@ function __c106(j: number): any {
           metadata: S.optional(__S(1728, __c108, 0)),
           customerDisplay: S.optional(__S(1760, __c110, 0)),
           externalReferenceId: S.optional(S.String),
+          authorization: S.String.pipe(T.Header("Authorization"), T.SensitiveValue({})),
+          cbAuthzId: S.String.pipe(T.Header("cb-authz-id")),
         }).pipe(
           T.Http({
             method: "POST",
@@ -10945,7 +10957,7 @@ function __c142(j: number): any {
       return S.suspend(() =>
         S.Struct({
           paymentSessionId: S.String.pipe(T.Label()),
-          addresses: __S(48, __c3, 0).pipe(T.Query()),
+          addresses: __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           network: S.optional(S.String.pipe(T.Query())),
           asset: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -11364,7 +11376,7 @@ function __c160(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(__S(1392, __c87, 0).pipe(T.Query())),
+          sort: S.optional(__S(1392, __c87, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/end-users", code: 200 })),
       ).annotate({ identifier: "ListEndUsersRequest" });
     case 1:
@@ -11648,7 +11660,7 @@ function __c176(j: number): any {
         S.Struct({
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          owner: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          owner: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/accounts", code: 200 })),
       ).annotate({ identifier: "ListFoundationAccountsRequest" });
@@ -11670,7 +11682,7 @@ function __c177(j: number): any {
         S.Struct({
           userId: S.String.pipe(T.Label()),
           address: S.String.pipe(T.Label()),
-          vaultIds: S.optional(__S(48, __c3, 0).pipe(T.Query())),
+          vaultIds: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           projectID: S.optional(S.String.pipe(T.Query())),

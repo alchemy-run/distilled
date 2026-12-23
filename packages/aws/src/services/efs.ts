@@ -558,13 +558,13 @@ export interface CreateMountSessionRequest {
 export type IpAddress = string;
 export type Ipv6Address = string;
 export type MountSessionPort = number;
-export type MountToken = string | redacted.Redacted<string>;
+export type MountToken = redacted.Redacted<string>;
 export interface MountSessionEndpoint {
   AvailabilityZoneId?: string | undefined;
   Ipv4Address?: string | undefined;
   Ipv6Address?: string | undefined;
   Port?: number | undefined;
-  MountToken?: string | redacted.Redacted<string> | undefined;
+  MountToken?: redacted.Redacted<string> | undefined;
   IssuedAt?: Date | undefined;
 }
 export type MountSessionEndpoints = MountSessionEndpoint[];

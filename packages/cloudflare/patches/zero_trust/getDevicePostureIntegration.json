@@ -2,16 +2,6 @@
   "description": "Align zero_trust#DevicesPostureIntegrationsGet with distilled cloudflare/zero-trust getDevicePostureIntegration",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetDevicePostureIntegration/input/target",
-      "value": "com.cloudflare.zero_trust#GetDevicePostureIntegrationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetDevicePostureIntegration/output/target",
-      "value": "com.cloudflare.zero_trust#GetDevicePostureIntegrationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#GetDevicePostureIntegration/errors",
       "value": [

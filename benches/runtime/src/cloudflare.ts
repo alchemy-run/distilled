@@ -219,8 +219,8 @@ const createZoneBody = envelope(zoneItem(0));
 
 //#region Inputs
 
-const listScriptsInput: Workers.ListScriptsRequest = { accountId: ACCOUNT };
-const putScriptSecretInput: Workers.PutScriptSecretRequest = {
+const listScriptsInput: Workers.ListLegacyScriptsRequest = { accountId: ACCOUNT };
+const putScriptSecretInput: Workers.UpdateSecretRequest = {
   accountId: ACCOUNT,
   scriptName: "alchemy-worker-0",
   name: "API_KEY",
@@ -241,11 +241,11 @@ const getNamespaceInput: KV.GetNamespaceRequest = {
   namespaceId: "0f2ac74b498b48028cb68387c421e279",
 };
 
-const listDatabasesInput: D1.ListDatabasesRequest = {
+const listDatabasesInput: D1.ListD1Request = {
   accountId: ACCOUNT,
   perPage: 20,
 };
-const createDatabaseInput: D1.CreateDatabaseRequest = {
+const createDatabaseInput: D1.CreateD1Request = {
   accountId: ACCOUNT,
   name: "alchemy-db",
   primaryLocationHint: "enam",
@@ -380,12 +380,12 @@ export const cloudflareCases = async (): Promise<Case[]> => {
   {
     const listCtx = await cfContext(listScriptsBody);
     const putCtx = await cfContext(putScriptSecretBody);
-    const encList = encoder(Workers.ListScriptsRequest);
-    const encPut = encoder(Workers.PutScriptSecretRequest);
-    const decList = decoder(Workers.ListScriptsResponse);
-    const listDecodedInput = camelized(Workers.ListScriptsResponse, listScriptsBody, true);
-    const buildList = build(Workers.ListScriptsRequest);
-    const buildPut = build(Workers.PutScriptSecretRequest);
+    const encList = encoder(Workers.ListLegacyScriptsRequest);
+    const encPut = encoder(Workers.UpdateSecretRequest);
+    const decList = decoder(Workers.ListLegacyScriptsResponse);
+    const listDecodedInput = camelized(Workers.ListLegacyScriptsResponse, listScriptsBody, true);
+    const buildList = build(Workers.ListLegacyScriptsRequest);
+    const buildPut = build(Workers.UpdateSecretRequest);
     cases.push(
       {
         provider: "cloudflare",
@@ -409,7 +409,7 @@ export const cloudflareCases = async (): Promise<Case[]> => {
         op: "listScripts",
         stage: "wire-decode",
         note: "JSON.parse + key mapping, 20 scripts",
-        fn: wireDecode(Workers.ListScriptsResponse, listScriptsBody),
+        fn: wireDecode(Workers.ListLegacyScriptsResponse, listScriptsBody),
       },
       {
         provider: "cloudflare",
@@ -425,7 +425,7 @@ export const cloudflareCases = async (): Promise<Case[]> => {
         op: "listScripts",
         stage: "call",
         note: "paginated protocol, 20-script envelope",
-        fn: call(listCtx, () => Workers.listScripts(listScriptsInput)),
+        fn: call(listCtx, () => Workers.listLegacyScripts(listScriptsInput)),
       },
       {
         provider: "cloudflare",
@@ -449,7 +449,7 @@ export const cloudflareCases = async (): Promise<Case[]> => {
         op: "putScriptSecret",
         stage: "call",
         note: "EnvelopePayloadRoot response",
-        fn: call(putCtx, () => Workers.putScriptSecret(putScriptSecretInput)),
+        fn: call(putCtx, () => Workers.updateSecret(putScriptSecretInput)),
       },
     );
   }
@@ -555,14 +555,14 @@ export const cloudflareCases = async (): Promise<Case[]> => {
   {
     const listCtx = await cfContext(listDatabasesBody);
     const createCtx = await cfContext(createDatabaseBody);
-    const encList = encoder(D1.ListDatabasesRequest);
-    const encCreate = encoder(D1.CreateDatabaseRequest);
-    const decList = decoder(D1.ListDatabasesResponse);
-    const decCreate = decoder(D1.CreateDatabaseResponse);
-    const listDecodedInput = camelized(D1.ListDatabasesResponse, listDatabasesBody, true);
-    const createDecodedInput = camelized(D1.CreateDatabaseResponse, createDatabaseBody);
-    const buildList = build(D1.ListDatabasesRequest);
-    const buildCreate = build(D1.CreateDatabaseRequest);
+    const encList = encoder(D1.ListD1Request);
+    const encCreate = encoder(D1.CreateD1Request);
+    const decList = decoder(D1.ListD1Response);
+    const decCreate = decoder(D1.CreateD1Response);
+    const listDecodedInput = camelized(D1.ListD1Response, listDatabasesBody, true);
+    const createDecodedInput = camelized(D1.CreateD1Response, createDatabaseBody);
+    const buildList = build(D1.ListD1Request);
+    const buildCreate = build(D1.CreateD1Request);
     cases.push(
       {
         provider: "cloudflare",
@@ -586,7 +586,7 @@ export const cloudflareCases = async (): Promise<Case[]> => {
         op: "listDatabases",
         stage: "wire-decode",
         note: "JSON.parse + key mapping, 20 databases",
-        fn: wireDecode(D1.ListDatabasesResponse, listDatabasesBody),
+        fn: wireDecode(D1.ListD1Response, listDatabasesBody),
       },
       {
         provider: "cloudflare",
@@ -602,7 +602,7 @@ export const cloudflareCases = async (): Promise<Case[]> => {
         op: "listDatabases",
         stage: "call",
         note: "paginated protocol, 20-db envelope",
-        fn: call(listCtx, () => D1.listDatabases(listDatabasesInput)),
+        fn: call(listCtx, () => D1.listD1(listDatabasesInput)),
       },
       {
         provider: "cloudflare",
@@ -634,7 +634,7 @@ export const cloudflareCases = async (): Promise<Case[]> => {
         op: "createDatabase",
         stage: "call",
         note: "7-field envelope",
-        fn: call(createCtx, () => D1.createDatabase(createDatabaseInput)),
+        fn: call(createCtx, () => D1.createD1(createDatabaseInput)),
       },
     );
   }

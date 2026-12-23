@@ -127,16 +127,6 @@ export interface ContextLayerProposalsApplyCreateRequest {
   organization_id: string;
   proposal_id: string;
 }
-export interface CreateContextLayerCommitRequest {
-  /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
-  organization_id: string;
-  /** A `git bundle` carrying the ref to land, created in the agent's clone (for example `git bundle create out.bundle origin/main..main`). */
-  bundle: string;
-  /** Optional run summary stored in the landed commit body. */
-  summary?: string | undefined;
-  /** Land a dated dreaming branch (`dream/<YYYY-MM-DD>`) as one merge commit instead of rebasing onto `main`. Omit for ordinary commits on `main`. */
-  branch?: string | null | undefined;
-}
 export interface CreateContextLayerDreamsPendingDiscardRequest {
   /** ID of the organization you're trying to access. To find the ID of the organization, make a call to /api/organizations/. */
   organization_id: string;
@@ -400,8 +390,8 @@ export const contextLayerDreamsPendingApplyCreate: API.OperationMethod<
   ContextLayerDreamsPendingApplyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<ContextLayerDreamsPendingApplyCreateRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(120, __c15, 0) as any as S.Schema<ContextLayerDreamsPendingApplyCreateRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -418,8 +408,8 @@ export const contextLayerEnableCreate: API.OperationMethod<
   ContextLayerEnableCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c18, 0) as any as S.Schema<ContextLayerEnableCreateRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(136, __c17, 0) as any as S.Schema<ContextLayerEnableCreateRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -436,8 +426,8 @@ export const contextLayerExportRetrieve: API.OperationMethod<
   ContextLayerExportRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<ContextLayerExportRetrieveRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<WikiExport>,
+  input: __S(144, __c18, 0) as any as S.Schema<ContextLayerExportRetrieveRequest>,
+  output: __S(145, __c18, 1) as any as S.Schema<WikiExport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -454,32 +444,14 @@ export const contextLayerProposalsApplyCreate: API.OperationMethod<
   ContextLayerProposalsApplyCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<ContextLayerProposalsApplyCreateRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(152, __c19, 0) as any as S.Schema<ContextLayerProposalsApplyCreateRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ContextLayerProposalsApplyCreate",
-}));
-
-export type CreateContextLayerCommitError = BadRequest | Conflict | PosthogOpError;
-/** Land agent commits from a git bundle The organization's context wiki: a git repo of Markdown pages hosted by PostHog. */
-export const createContextLayerCommit: API.OperationMethod<
-  CreateContextLayerCommitRequest,
-  ContextLayerStatus,
-  CreateContextLayerCommitError,
-  PosthogOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<CreateContextLayerCommitRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
-  errors: [BadRequest, Conflict],
-  serviceErrors: PosthogServiceErrors,
-  protocol: PosthogProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateContextLayerCommit",
 }));
 
 export type CreateContextLayerDreamsPendingDiscardError = NotFound | Conflict | PosthogOpError;
@@ -490,8 +462,8 @@ export const createContextLayerDreamsPendingDiscard: API.OperationMethod<
   CreateContextLayerDreamsPendingDiscardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<CreateContextLayerDreamsPendingDiscardRequest>,
-  output: __S(177, __c22, 1) as any as S.Schema<CreateContextLayerDreamsPendingDiscardResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<CreateContextLayerDreamsPendingDiscardRequest>,
+  output: __S(161, __c20, 1) as any as S.Schema<CreateContextLayerDreamsPendingDiscardResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -508,8 +480,8 @@ export const getContextLayerChannelPage: API.OperationMethod<
   GetContextLayerChannelPageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<GetContextLayerChannelPageRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<ChannelWikiPage>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetContextLayerChannelPageRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<ChannelWikiPage>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -526,8 +498,8 @@ export const getContextLayerDream: API.OperationMethod<
   GetContextLayerDreamError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetContextLayerDreamRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<DreamRunDetail>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetContextLayerDreamRequest>,
+  output: __S(25, __c3, 1) as any as S.Schema<DreamRunDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -544,8 +516,8 @@ export const getContextLayerDreamsPending: API.OperationMethod<
   GetContextLayerDreamsPendingError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetContextLayerDreamsPendingRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<PendingDreamDetail>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetContextLayerDreamsPendingRequest>,
+  output: __S(49, __c6, 1) as any as S.Schema<PendingDreamDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -562,8 +534,8 @@ export const getContextLayerPage: API.OperationMethod<
   GetContextLayerPageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<GetContextLayerPageRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<WikiPage>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetContextLayerPageRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<WikiPage>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -580,8 +552,8 @@ export const getContextLayerStatus: API.OperationMethod<
   GetContextLayerStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetContextLayerStatusRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetContextLayerStatusRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -598,8 +570,8 @@ export const getContextLayerTree: API.OperationMethod<
   GetContextLayerTreeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetContextLayerTreeRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<WikiTree>,
+  input: __S(80, __c10, 0) as any as S.Schema<GetContextLayerTreeRequest>,
+  output: __S(81, __c10, 1) as any as S.Schema<WikiTree>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -616,8 +588,8 @@ export const getContextLayerWikiReport: API.OperationMethod<
   GetContextLayerWikiReportError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<GetContextLayerWikiReportRequest>,
-  output: __S(99, __c12, 3) as any as S.Schema<WikiHealthReport>,
+  input: __S(88, __c11, 0) as any as S.Schema<GetContextLayerWikiReportRequest>,
+  output: __S(91, __c11, 3) as any as S.Schema<WikiHealthReport>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -634,8 +606,8 @@ export const listContextLayerDreams: API.OperationMethod<
   ListContextLayerDreamsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<ListContextLayerDreamsRequest>,
-  output: __S(109, __c13, 5) as any as S.Schema<DreamRunList>,
+  input: __S(96, __c12, 0) as any as S.Schema<ListContextLayerDreamsRequest>,
+  output: __S(101, __c12, 5) as any as S.Schema<DreamRunList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -652,8 +624,8 @@ export const listContextLayerProposals: API.OperationMethod<
   ListContextLayerProposalsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<ListContextLayerProposalsRequest>,
-  output: __S(115, __c14, 3) as any as S.Schema<PaginatedWikiPageProposalList>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListContextLayerProposalsRequest>,
+  output: __S(107, __c13, 3) as any as S.Schema<PaginatedWikiPageProposalList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -670,8 +642,8 @@ export const updateContextLayerPage: API.OperationMethod<
   UpdateContextLayerPageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<UpdateContextLayerPageRequest>,
-  output: __S(136, __c17, 0) as any as S.Schema<ContextLayerStatus>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpdateContextLayerPageRequest>,
+  output: __S(128, __c16, 0) as any as S.Schema<ContextLayerStatus>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -715,30 +687,6 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          channel_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/organizations/{organization_id}/context_layer/channel-pages/{channel_id}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetContextLayerChannelPageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          path: S.String,
-          exists: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ChannelWikiPage" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
           sha: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -751,13 +699,13 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          run: __S(48, __c6, 0),
-          files: __S(41, __c5, 1),
+          run: __S(40, __c5, 0),
+          files: __S(33, __c4, 1),
         }),
       ).annotate({ identifier: "DreamRunDetail" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -769,10 +717,10 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "DreamFileDiff" });
     case 1:
-      return S.Array(__S(40, __c5, 0));
+      return S.Array(__S(32, __c4, 0));
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -788,7 +736,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DreamRun" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -806,13 +754,13 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dream: __S(64, __c8, 0),
-          files: __S(41, __c5, 1),
+          dream: __S(56, __c7, 0),
+          files: __S(33, __c4, 1),
         }),
       ).annotate({ identifier: "PendingDreamDetail" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -827,7 +775,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PendingDream" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -860,7 +808,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "WikiPage" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -876,7 +824,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetContextLayerStatusRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -899,7 +847,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "WikiTree" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -922,17 +870,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "WikiHealthFinding" });
     case 2:
-      return S.Array(__S(97, __c12, 1));
+      return S.Array(__S(89, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           head_sha: S.String,
-          findings: __S(98, __c12, 2),
+          findings: __S(90, __c11, 2),
         }),
       ).annotate({ identifier: "WikiHealthReport" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -962,22 +910,22 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "UnpublishedDreamRun" });
     case 3:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(56, __c7, 0));
     case 4:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(40, __c5, 0));
     case 5:
       return S.suspend(() =>
         S.Struct({
           head_sha: S.String,
-          active_run: S.NullOr(__S(105, __c13, 1)),
-          unpublished_run: S.NullOr(__S(106, __c13, 2)),
-          pending_dreams: __S(107, __c13, 3),
-          dreams: __S(108, __c13, 4),
+          active_run: S.NullOr(__S(97, __c12, 1)),
+          unpublished_run: S.NullOr(__S(98, __c12, 2)),
+          pending_dreams: __S(99, __c12, 3),
+          dreams: __S(100, __c12, 4),
         }),
       ).annotate({ identifier: "DreamRunList" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1006,19 +954,19 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "WikiPageProposal" });
     case 2:
-      return S.Array(__S(113, __c14, 1));
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(114, __c14, 2),
+          results: __S(106, __c13, 2),
         }),
       ).annotate({ identifier: "PaginatedWikiPageProposalList" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1037,7 +985,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateContextLayerPageRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1054,7 +1002,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ContextLayerDreamsPendingApplyCreateRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1064,7 +1012,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ContextLayerStatus" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1080,7 +1028,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ContextLayerEnableCreateRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1103,7 +1051,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "WikiExport" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1120,27 +1068,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "ContextLayerProposalsApplyCreateRequest" });
   }
 }
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.String.pipe(T.Label()),
-          bundle: S.String,
-          summary: S.optional(S.String),
-          branch: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/organizations/{organization_id}/context_layer/commits/",
-            code: 200,
-            contentType: "form-urlencoded",
-          }),
-        ),
-      ).annotate({ identifier: "CreateContextLayerCommitRequest" });
-  }
-}
-function __c22(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1159,6 +1087,30 @@ function __c22(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({
         identifier: "CreateContextLayerDreamsPendingDiscardResponse",
       });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.String.pipe(T.Label()),
+          channel_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/organizations/{organization_id}/context_layer/channel-pages/{channel_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetContextLayerChannelPageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          path: S.String,
+          exists: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ChannelWikiPage" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

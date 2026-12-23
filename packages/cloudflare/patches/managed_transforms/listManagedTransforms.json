@@ -2,16 +2,6 @@
   "description": "Align managed_transforms#List with distilled cloudflare/managed-transforms listManagedTransforms",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.managed_transforms#ListManagedTransforms/input/target",
-      "value": "com.cloudflare.managed_transforms#ListManagedTransformsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.managed_transforms#ListManagedTransforms/output/target",
-      "value": "com.cloudflare.managed_transforms#ListManagedTransformsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.managed_transforms#ListManagedTransforms/errors",
       "value": [

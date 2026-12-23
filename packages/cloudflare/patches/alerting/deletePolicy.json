@@ -2,11 +2,6 @@
   "description": "Align alerting#PoliciesDelete with distilled cloudflare/alerting deletePolicy",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#DeletePolicy/input/target",
-      "value": "com.cloudflare.alerting#DeletePolicyRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#DeletePolicy/errors",
       "value": [

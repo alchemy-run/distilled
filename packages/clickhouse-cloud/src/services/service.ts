@@ -156,7 +156,7 @@ export interface IpAccessListEntry {
 export type CreateServiceRequestIpAccessListList = Array<IpAccessListEntry>;
 /** Autoscaling mode. "vertical" (the default when omitted) runs a fixed replica count while memory scales between minReplicaMemoryGb and maxReplicaMemoryGb; "horizontal" scales the replica count between minReplicas and maxReplicas at a fixed per-replica memory (minReplicaMemoryGb equal to maxReplicaMemoryGb). Horizontal requires the feature to be enabled for the organization. */
 export type CreateServiceRequestAutoscalingMode = "vertical" | "horizontal";
-/** The `encryption_config.json` stored alongside this backup in your bucket, passed through unchanged. Supply the file contents verbatim rather than constructing this object -- its shape is versioned and depends on your cloud provider. See [Export backups to your own cloud account](https://clickhouse.com/docs/cloud/manage/backups/export-backups-to-own-cloud-account) for what it contains. Accepted only for organizations enrolled in the private preview, and only when the backup is of a service that has transparent data encryption enabled. Such a restore always produces a service with transparent data encryption enabled, inherited from the source service. */
+/** The `encryption_config.json` stored alongside a backup in your bucket, passed through unchanged. Supply the file contents verbatim rather than constructing this object -- its shape is versioned and depends on your cloud provider. See [Export backups to your own cloud account](https://clickhouse.com/docs/cloud/manage/backups/export-backups-to-own-cloud-account) for what it contains. Accepted only for organizations enrolled in the private preview. With `backupId`, it is accepted only when the backup is of a service that has transparent data encryption enabled. Such a restore always produces a service with transparent data encryption enabled, inherited from the source service. Without `backupId`, it creates an empty service that holds the encryption keys of that backup, so that you can run `RESTORE` on the new service yourself, for example in another region. This requires `hasTransparentDataEncryption` to be `true`, and is not available for BYOC services or for a service added to an existing data warehouse. */
 export type BackupEncryptionConfig = { [key: string]: unknown | undefined };
 /** DEPRECATED. To associate the service with private endpoints, first create the service, then use the `Update Service Basic Details` endpoint with the `privateEndpointIds` field to modify private endpoints. */
 export type CreateServiceRequestPrivateEndpointIdsList = Array<string>;
@@ -221,7 +221,7 @@ export interface CreateServiceRequest {
   dataWarehouseId?: string | undefined;
   /** Name of the new data warehouse, with this service as its primary. Alphanumerical string with whitespaces up to 50 characters. Defaults to "<service name> warehouse". Must be unique in the organization (case-insensitive). Cannot be used with dataWarehouseId. */
   dataWarehouseName?: string | undefined;
-  /** Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance. If the backup is stored in your organization's own bucket, `backupEncryptionConfig` is required; it must be omitted otherwise. */
+  /** Optional backup ID used as an initial state for the new service. When used the region and the tier of the new instance must be the same as the values of the original instance. If the backup is stored in your organization's own bucket, `backupEncryptionConfig` is required; it must be omitted for a backup stored in ClickHouse Cloud. */
   backupId?: string | undefined;
   backupEncryptionConfig?: BackupEncryptionConfig | undefined;
   /** DEPRECATED. To associate the service with private endpoints, first create the service, then use the `Update Service Basic Details` endpoint with the `privateEndpointIds` field to modify private endpoints. */
@@ -242,7 +242,7 @@ export interface CreateServiceRequest {
   complianceType?: CreateServiceRequestComplianceType | (string & {}) | undefined;
   /** Tags associated with the service. */
   tags?: CreateServiceRequestTagsList | undefined;
-  /** Enables the underlying infra for collecting core dumps. Default is enabled. */
+  /** Enables the underlying infra for collecting core dumps. Defaults to the organization's crash report setting. */
   enableCoreDumps?: boolean | undefined;
   /** When true, the service cannot be deleted: the delete endpoint returns 409 until deletion protection is turned off. Default is false. Setting it to true requires the `control-plane:service:delete` permission granted for all services in the organization (not service by service), in addition to `control-plane:organization:create-service`. */
   deletionProtection?: boolean | undefined;
@@ -463,7 +463,7 @@ export interface Service {
   /** Service creation timestamp. ISO-8601. */
   createdAt?: string | undefined;
   /** Optional customer provided disk encryption key */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Optional role to use for disk encryption */
   encryptionAssumedRoleIdentifier?: string | undefined;
   /** IAM role used for accessing objects in s3 */
@@ -491,6 +491,10 @@ export interface Service {
   transparentDataEncryptionAzureKey?: TransparentDataEncryptionAzureKey | undefined;
   /** The ID of the IAM role used for encryption. This is only available if hasTransparentDataEncryption is true. */
   encryptionRoleId?: string | undefined;
+  /** Timestamp of the last password reset for the default user. This is not set until the password is first reset after the service is created. ISO-8601. */
+  passwordLastResetAt?: string | undefined;
+  /** Timestamp the service last switched to a different Transparent Data Encryption key. Automatic key rotation in the KMS does not update it. This is only available if hasTransparentDataEncryption is true. ISO-8601. */
+  dataEncryptionKeyRotatedAt?: string | undefined;
   /** True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. */
   mcpEnabled?: boolean | undefined;
   /** True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. */
@@ -511,7 +515,7 @@ export interface Service {
 export interface ServicePostResponse {
   service: Service;
   /** Password for the newly created service. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateServicePrivateEndpointRequest {
   /** ID of the requested organization. */
@@ -791,13 +795,13 @@ export interface UpdateServicePasswordRequest {
   /** ID of the service to update password. */
   serviceId: string;
   /** Optional password hash. Used to avoid password transmission over network. If not provided a new password is generated and is provided in the response. Otherwise this hash is used. Algorithm: echo -n "yourpassword" | sha256sum | tr -d '-' | xxd -r -p | base64 */
-  newPasswordHash?: string | Redacted.Redacted<string> | undefined;
+  newPasswordHash?: Redacted.Redacted<string> | undefined;
   /** Optional double SHA1 password hash for MySQL protocol. If newPasswordHash is not provided this key will be ignored and the generated password will be used. Algorithm: echo -n "yourpassword" | sha1sum | tr -d '-' | xxd -r -p | sha1sum | tr -d '-' */
-  newDoubleSha1Hash?: string | Redacted.Redacted<string> | undefined;
+  newDoubleSha1Hash?: Redacted.Redacted<string> | undefined;
 }
 export interface ServicePasswordPatchResponse {
   /** New service password. Provided only if there was no 'newPasswordHash' in the request */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Target autoscaling mode. Omit to keep the service on its current mode. "vertical" runs a fixed replica count while memory scales between minReplicaMemoryGb and maxReplicaMemoryGb; "horizontal" scales the replica count between minReplicas and maxReplicas at a fixed per-replica memory (minReplicaMemoryGb equal to maxReplicaMemoryGb). Switching to horizontal requires the feature to be enabled for the organization. */
 export type UpdateServiceReplicaScalingRequestAutoscalingMode = "vertical" | "horizontal";
@@ -822,7 +826,7 @@ export interface UpdateServiceReplicaScalingRequest {
   idleScaling?: boolean | undefined;
   /** Set minimum idling timeout (in minutes). Must be >= 5 minutes. */
   idleTimeoutMinutes?: number | undefined;
-  /** Custom instance profile. Omit to leave the current profile unchanged. Profiles other than v1-default and v2-default are only available for ENTERPRISE and BYOC organization tiers. Standard values: 'v1-default', 'v2-default', 'v1-highmem-xs', 'v1-highmem-s', 'v1-highmem-m', 'v1-highmem-l', 'v1-highmem-xl'. A BYOC profile (e.g. 'v1-standard-byoc-16') is a pin: minReplicaMemoryGb and maxReplicaMemoryGb must both be sent and equal that profile's memory size, and a memory range cannot be combined with it. To move a pinned BYOC service to a memory range, send the range without a profile, or with 'v1-default'. A non-BYOC custom profile other than v2-default cannot be combined with a memory change; send the profile alone to change only the name. The profile cannot switch a service between Gen 1 and Gen 2 hardware (to or from 'v2-default'): the request is rejected with a 400 error; contact support to move it. While a schedule entry is active the new profile is stored on the schedule base config and the running service keeps the entry profile until the window ends. Use the serviceProfiles endpoint to list the profiles available to the organization. */
+  /** Custom instance profile. Omit to leave the current profile unchanged. Profiles other than v1-default and v2-default are only available for ENTERPRISE and BYOC organization tiers. Standard values: 'v1-default', 'v2-default', 'v1-highmem-xs', 'v1-highmem-s', 'v1-highmem-m', 'v1-highmem-l', 'v1-highmem-xl'. A BYOC profile (e.g. 'v1-standard-byoc-16') is a pin: minReplicaMemoryGb and maxReplicaMemoryGb must both be sent and equal that profile's memory size, and a memory range cannot be combined with it. To move a pinned BYOC service to a memory range, send the range without a profile, or with 'v1-default'. A non-BYOC custom profile other than v2-default cannot be combined with a memory change; send the profile alone to change only the name. An organization enabled for Gen 2 can switch a service between Gen 1 and Gen 2 hardware in either direction by sending 'v2-default' or 'v1-default'. In either direction, a Gen 1 / Gen 2 switch from or to a custom profile is not available this way (contact support to move the service), and the service's schedule entries must be deleted first. Moving onto Gen 2 also needs Gen 2 included in the organization plan (SCALE or ENTERPRISE) or settings, an AWS region where Gen 2 is available, and a service that is not on BYOC infrastructure. Gen 2 services use a fixed size and cannot idle, so after a move onto Gen 2 minReplicaMemoryGb must equal maxReplicaMemoryGb (and fit the Gen 2 maximum memory per replica where the region sets a separate one), the replica count must be fixed (equal minReplicas and maxReplicas, or numReplicas in vertical mode) and idleScaling cannot be true (send idleScaling as false if the service idles today); omitted fields keep the service's current values, so send any that need to change in the same request. A switch that does not meet these conditions is rejected with a 400 error. While a schedule entry is active, a profile change within the same generation is stored on the schedule base config and the running service keeps the entry profile until the window ends. Use the serviceProfiles endpoint to list the profiles available to the organization. */
   profile?: string | undefined;
 }
 /** Cloud provider */
@@ -942,7 +946,7 @@ export interface ServiceScalingPatchResponse {
   /** Service creation timestamp. ISO-8601. */
   createdAt?: string | undefined;
   /** Optional customer provided disk encryption key */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Optional role to use for disk encryption */
   encryptionAssumedRoleIdentifier?: string | undefined;
   /** IAM role used for accessing objects in s3 */
@@ -972,6 +976,10 @@ export interface ServiceScalingPatchResponse {
   transparentDataEncryptionAzureKey?: TransparentDataEncryptionAzureKey | undefined;
   /** The ID of the IAM role used for encryption. This is only available if hasTransparentDataEncryption is true. */
   encryptionRoleId?: string | undefined;
+  /** Timestamp of the last password reset for the default user. This is not set until the password is first reset after the service is created. ISO-8601. */
+  passwordLastResetAt?: string | undefined;
+  /** Timestamp the service last switched to a different Transparent Data Encryption key. Automatic key rotation in the KMS does not update it. This is only available if hasTransparentDataEncryption is true. ISO-8601. */
+  dataEncryptionKeyRotatedAt?: string | undefined;
   /** True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. */
   mcpEnabled?: boolean | undefined;
   /** True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. */
@@ -1390,7 +1398,7 @@ export const updateServicePassword: API.OperationMethod<
 }));
 
 export type UpdateServiceReplicaScalingError = ClickHouseCloudOpError;
-/** Update service auto scaling settings Updates minimum and maximum memory limits per replica and idle mode scaling behavior for the service. Supports both vertical autoscaling (fixed replica count, variable memory) and horizontal autoscaling (variable replica count, fixed memory). The memory settings are available only for "production" services and must be a multiple of 4 starting from 8GB. For horizontal autoscaling (autoscalingMode "horizontal" with minReplicas/maxReplicas), contact support to enable the feature for your organization. An optional profile changes the custom instance profile in place. Omit it to keep the current profile. On a BYOC service, equal memory values without a profile must be one of the following sizes: 48, 116, 172, 232; send a BYOC profile to pin a size from the infrastructure's catalogue. When BYOC vertical autoscaling is enabled for the organization (contact support), a minReplicaMemoryGb lower than maxReplicaMemoryGb scales the service vertically between sizes listed by the serviceProfiles endpoint; this unpins any BYOC profile, and the service then reports 'v1-default'. Gen 2 (v2-default) services use a fixed size and cannot idle: minReplicaMemoryGb must equal maxReplicaMemoryGb, the replica count is fixed (numReplicas, or equal minReplicas and maxReplicas in either mode), and idleScaling cannot be true. */
+/** Update service auto scaling settings Updates minimum and maximum memory limits per replica and idle mode scaling behavior for the service. Supports both vertical autoscaling (fixed replica count, variable memory) and horizontal autoscaling (variable replica count, fixed memory). The memory settings are available only for "production" services and must be a multiple of 4 starting from 8GB. For horizontal autoscaling (autoscalingMode "horizontal" with minReplicas/maxReplicas), contact support to enable the feature for your organization. An optional profile changes the custom instance profile in place. Omit it to keep the current profile. Sending 'v2-default' or 'v1-default' can move the service between Gen 1 and Gen 2 hardware; see the profile field for the conditions. On a BYOC service, equal memory values without a profile must be one of the following sizes: 48, 116, 172, 232; send a BYOC profile to pin a size from the infrastructure's catalogue. When BYOC vertical autoscaling is enabled for the organization (contact support), a minReplicaMemoryGb lower than maxReplicaMemoryGb scales the service vertically between sizes listed by the serviceProfiles endpoint; this unpins any BYOC profile, and the service then reports 'v1-default'. Gen 2 (v2-default) services use a fixed size and cannot idle: minReplicaMemoryGb must equal maxReplicaMemoryGb, the replica count is fixed (numReplicas, or equal minReplicas and maxReplicas in either mode), and idleScaling cannot be true. */
 export const updateServiceReplicaScaling: API.OperationMethod<
   UpdateServiceReplicaScalingRequest,
   ServiceScalingPatchResponse,
@@ -1853,6 +1861,8 @@ function __c15(j: number): any {
           transparentDataEncryptionKeyId: S.optional(S.String),
           transparentDataEncryptionAzureKey: S.optional(__S(198, __c24, 6)),
           encryptionRoleId: S.optional(S.String),
+          passwordLastResetAt: S.optional(S.String),
+          dataEncryptionKeyRotatedAt: S.optional(S.String),
           mcpEnabled: S.optional(S.Boolean),
           queryEndpointsEnabled: S.optional(S.Boolean),
           sqlConsoleJwtAuthEnabled: S.optional(S.Boolean),
@@ -2171,6 +2181,8 @@ function __c25(j: number): any {
           transparentDataEncryptionKeyId: S.optional(S.String),
           transparentDataEncryptionAzureKey: S.optional(__S(198, __c24, 6)),
           encryptionRoleId: S.optional(S.String),
+          passwordLastResetAt: S.optional(S.String),
+          dataEncryptionKeyRotatedAt: S.optional(S.String),
           mcpEnabled: S.optional(S.Boolean),
           queryEndpointsEnabled: S.optional(S.Boolean),
           sqlConsoleJwtAuthEnabled: S.optional(S.Boolean),

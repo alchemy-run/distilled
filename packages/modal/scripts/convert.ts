@@ -10,8 +10,8 @@
  * The proto→Smithy converter lives in `@distilled.cloud/dev/codegen/proto`.
  * Operations are unary gRPC methods, stamped as
  * `POST /<package>.<Service>/<Method>` with proto3 JSON field names.
- * Server-streaming RPCs are kept as operations that collect the stream
- * (`{ items }`); client- and bidi-streaming RPCs are skipped.
+ * Server-streaming RPCs are kept as streaming operations (`{ items }`, one
+ * item per message); client- and bidi-streaming RPCs are skipped.
  *
  * Modal's control plane only speaks binary gRPC (it answers JSON with 415).
  * The model describes the proto3 JSON shape; `src/descriptors.ts` (written
@@ -88,6 +88,7 @@ const convertService = (
     skipStreaming: true,
     collectServerStreams: true,
     skipDeprecated: true,
+    binary: true,
   });
   if (result.converted === 0) {
     totalStreaming += result.skippedStreaming;

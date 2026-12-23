@@ -2231,14 +2231,14 @@ export interface GetDataAccessRequest {
   AuditContext?: string | undefined;
   InstanceScope?: InstanceScope | undefined;
 }
-export type AccessKeyId = string | redacted.Redacted<string>;
-export type SecretAccessKey = string | redacted.Redacted<string>;
-export type SessionToken = string | redacted.Redacted<string>;
+export type AccessKeyId = redacted.Redacted<string>;
+export type SecretAccessKey = redacted.Redacted<string>;
+export type SessionToken = redacted.Redacted<string>;
 export type Expiration = Date;
 export interface Credentials {
-  AccessKeyId?: string | redacted.Redacted<string> | undefined;
-  SecretAccessKey?: string | redacted.Redacted<string> | undefined;
-  SessionToken?: string | redacted.Redacted<string> | undefined;
+  AccessKeyId?: redacted.Redacted<string> | undefined;
+  SecretAccessKey?: redacted.Redacted<string> | undefined;
+  SessionToken?: redacted.Redacted<string> | undefined;
   Expiration?: Date | undefined;
 }
 export interface GetDataAccessResult {

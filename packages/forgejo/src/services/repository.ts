@@ -1077,8 +1077,8 @@ export type MigrateRepoRequestService =
   | "forgejo"
   | "pagure";
 export interface MigrateRepoRequest {
-  auth_password?: string | Redacted.Redacted<string> | undefined;
-  auth_token?: string | Redacted.Redacted<string> | undefined;
+  auth_password?: Redacted.Redacted<string> | undefined;
+  auth_token?: Redacted.Redacted<string> | undefined;
   auth_username?: string | undefined;
   clone_addr: string;
   description?: string | undefined;
@@ -1114,7 +1114,7 @@ export interface RegisterRepoRunnerRequest {
 }
 export interface RegisterRunnerResponse {
   id?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   uuid?: string | undefined;
 }
 export interface RejectRepoTransferRequest {
@@ -1151,7 +1151,7 @@ export interface RepoAddPushMirrorRequest {
   branch_filter?: string | undefined;
   interval?: string | undefined;
   remote_address?: string | undefined;
-  remote_password?: string | Redacted.Redacted<string> | undefined;
+  remote_password?: Redacted.Redacted<string> | undefined;
   remote_username?: string | undefined;
   sync_on_commit?: boolean | undefined;
   use_ssh?: boolean | undefined;
@@ -3720,7 +3720,7 @@ export interface UpdateRepoSecretRequest {
   /** name of the secret */
   secretname: string;
   /** Data of the secret. Special characters will be retained. Line endings will be normalized to LF to match the behaviour of browsers. Encode the data with Base64 if line endings should be retained. */
-  data: string | Redacted.Redacted<string>;
+  data: Redacted.Redacted<string>;
 }
 export interface UpdateRepoSecretResponse {}
 export interface UpdateRepoVariableRequest {

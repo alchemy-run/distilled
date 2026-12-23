@@ -1,0 +1,41 @@
+{
+  "description": "Type validateAndTestPolicyFile's data entries, which the spec leaves as bare objects: each failing policy test is { user, errors } (live, 2026-10-03 and 2026-12-13: data [{ user: '100.64.0.1', errors: ['[acl test error]: ...'] }]).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ValidateAndTestPolicyFileResponseDataItem",
+      "value": {
+        "type": "structure",
+        "members": {
+          "user": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The user or address the failing test ran as."
+            }
+          },
+          "errors": {
+            "target": "com.tailscale.api#ValidateAndTestPolicyFileResponseDataItemErrors",
+            "traits": {
+              "smithy.api#documentation": "Why the test failed."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.tailscale.api#ValidateAndTestPolicyFileResponseDataItemErrors",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "smithy.api#String"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.tailscale.api#ValidateAndTestPolicyFileResponseDataList/member/target",
+      "value": "com.tailscale.api#ValidateAndTestPolicyFileResponseDataItem"
+    }
+  ]
+}

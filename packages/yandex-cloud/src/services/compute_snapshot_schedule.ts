@@ -177,7 +177,8 @@ export type SnapshotScheduleStatus =
   | "ACTIVE"
   | "INACTIVE"
   | "DELETING"
-  | "UPDATING";
+  | "UPDATING"
+  | (string & {});
 export interface GetSnapshotScheduleResponse {
   /** ID of the snapshot schedule. */
   id: string;
@@ -240,14 +241,24 @@ export interface ListDisksRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListSnapshotScheduleDisksResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
-export type DiskStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type DiskStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 export interface DiskPlacementPolicy {
   /** Placement group ID. */
   placementGroupId: string;
   placementGroupPartition: string;
 }
 /** PCI topology of the instance. */
-export type PCITopology = "PCI_TOPOLOGY_UNSPECIFIED" | "PCI_TOPOLOGY_V1" | "PCI_TOPOLOGY_V2";
+export type PCITopology =
+  | "PCI_TOPOLOGY_UNSPECIFIED"
+  | "PCI_TOPOLOGY_V1"
+  | "PCI_TOPOLOGY_V2"
+  | (string & {});
 /** A first hardware generation, by default compatible with all legacy images. Allows switching to PCI_TOPOLOGY_V2 and back. */
 export interface LegacyHardwareFeatures {
   /** PCI topology of the instance. */
@@ -362,7 +373,13 @@ export interface ListSnapshotsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListSnapshotScheduleOperationsResponse.next_page_token] returned by a previous list request. */
   pageToken?: string | undefined;
 }
-export type SnapshotStatus = "STATUS_UNSPECIFIED" | "CREATING" | "READY" | "ERROR" | "DELETING";
+export type SnapshotStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "READY"
+  | "ERROR"
+  | "DELETING"
+  | (string & {});
 /** A Snapshot resource. For more information, see [Snapshots](/docs/compute/concepts/snapshot). */
 export interface Snapshot {
   /** ID of the snapshot. */
@@ -468,10 +485,14 @@ export interface SetAccessBindingsResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -905,20 +926,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -938,14 +959,14 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           startAt: S.optional(S.String),
-          expression: S.optional(S.String),
+          expression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SchedulePolicy" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          labels: S.optional(__S(16, __c2, 0)),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          labels: S.optional(__S(16, __c2, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "SnapshotSpec" });
   }
@@ -1118,13 +1139,13 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           schedulePolicy: S.optional(__S(24, __c3, 0)),
           retentionPeriod: S.optional(S.String),
           snapshotCount: S.optional(S.String),
@@ -1153,8 +1174,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(120, __c15, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(120, __c15, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1170,16 +1191,16 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(128, __c16, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1204,28 +1225,28 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          placementGroupId: S.String,
-          placementGroupPartition: S.String,
+          placementGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          placementGroupPartition: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskPlacementPolicy" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          typeId: S.String,
-          zoneId: S.String,
-          size: S.String,
-          blockSize: S.String,
-          productIds: __S(32, __c4, 0),
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          typeId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          blockSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          productIds: __S(32, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           sourceImageId: S.optional(S.String),
           sourceSnapshotId: S.optional(S.String),
-          instanceIds: __S(32, __c4, 0),
+          instanceIds: __S(32, __c4, 0).pipe(S.withDecodingDefaultKey([])),
           diskPlacementPolicy: S.optional(__S(137, __c17, 1)),
           hardwareGeneration: S.optional(__S(146, __c18, 2)),
           kmsKey: S.optional(__S(147, __c18, 3)),
@@ -1236,8 +1257,8 @@ function __c17(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          disks: __S(139, __c17, 3),
-          nextPageToken: S.String,
+          disks: __S(139, __c17, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDisksResponse" });
   }
@@ -1247,14 +1268,14 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pciTopology: S.String,
+          pciTopology: S.String.pipe(S.withDecodingDefaultKey("PCI_TOPOLOGY_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LegacyHardwareFeatures" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          secureBootTemplateId: S.String,
-          vtpmEnabled: S.Boolean,
+          secureBootTemplateId: S.String.pipe(S.withDecodingDefaultKey("")),
+          vtpmEnabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Generation2HardwareFeatures" });
     case 2:
@@ -1267,8 +1288,8 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          keyId: S.String,
-          versionId: S.String,
+          keyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "KMSKey" });
   }
@@ -1295,8 +1316,8 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(153, __c19, 1),
-          nextPageToken: S.String,
+          operations: __S(153, __c19, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1321,17 +1342,17 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(16, __c2, 0),
-          storageSize: S.String,
-          diskSize: S.String,
-          productIds: __S(32, __c4, 0),
-          status: S.String,
-          sourceDiskId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          storageSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          diskSize: S.String.pipe(S.withDecodingDefaultKey("0")),
+          productIds: __S(32, __c4, 0).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          sourceDiskId: S.String.pipe(S.withDecodingDefaultKey("")),
           hardwareGeneration: S.optional(__S(146, __c18, 2)),
           kmsKey: S.optional(__S(147, __c18, 3)),
         }),
@@ -1341,8 +1362,8 @@ function __c20(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          snapshots: __S(162, __c20, 2),
-          nextPageToken: S.String,
+          snapshots: __S(162, __c20, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSnapshotsResponse" });
   }
@@ -1371,8 +1392,8 @@ function __c21(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          snapshotSchedules: __S(169, __c21, 1),
-          nextPageToken: S.String,
+          snapshotSchedules: __S(169, __c21, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSnapshotSchedulesResponse" });
   }

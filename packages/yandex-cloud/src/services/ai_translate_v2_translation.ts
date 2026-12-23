@@ -55,7 +55,7 @@ export interface ListLanguagesResponse {
   /** List of supported languages. */
   languages: LanguageList;
 }
-export type TranslateRequestFormat = "FORMAT_UNSPECIFIED" | "PLAIN_TEXT" | "HTML";
+export type TranslateRequestFormat = "FORMAT_UNSPECIFIED" | "PLAIN_TEXT" | "HTML" | (string & {});
 export interface GlossaryPair {
   /** Text in the source language. */
   sourceText?: string | undefined;
@@ -79,7 +79,7 @@ export interface TranslateTranslationRequest {
   /** The target language to translate the text. Most languages are specified in [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) format (for example, `` ru ``), but the field are not limited to it. */
   targetLanguageCode?: string | undefined;
   /** Format of the text to be translated. */
-  format?: TranslateRequestFormat | (string & {}) | undefined;
+  format?: TranslateRequestFormat | undefined;
   /** Array of the strings to translate. The maximum total length of all strings is 10000 characters. */
   texts?: StringList | undefined;
   /** ID of the folder to which you have access. Required for authorization with a [user account](https://yandex.cloud/docs/iam/concepts/users/accounts). Do not specify this field if you make the request on behalf of a [service account](https://yandex.cloud/docs/iam/concepts/users/accounts#sa). */
@@ -177,7 +177,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.String,
+          languageCode: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DetectLanguageResponse" });
   }
@@ -206,8 +206,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.String,
-          name: S.String,
+          code: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Language" });
     case 2:
@@ -215,7 +215,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          languages: __S(18, __c2, 2),
+          languages: __S(18, __c2, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListLanguagesResponse" });
   }
@@ -267,8 +267,8 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          text: S.String,
-          detectedLanguageCode: S.String,
+          text: S.String.pipe(S.withDecodingDefaultKey("")),
+          detectedLanguageCode: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TranslatedText" });
     case 6:
@@ -276,7 +276,7 @@ function __c3(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          translations: __S(30, __c3, 6),
+          translations: __S(30, __c3, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TranslateTranslationResponse" });
   }

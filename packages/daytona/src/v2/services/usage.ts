@@ -22,7 +22,6 @@ const TELEMETRY = {
   ],
   prefix: "DaytonaV2",
   service: "Usage",
-  labels: "daytona_v2",
   propagate: "w3c",
 } as const;
 
@@ -134,51 +133,6 @@ export class RateLimited
   declare readonly retryAfter?: Duration.Duration;
 }
 
-export interface GetSandboxUsageRequest {
-  /** The sandbox ID */
-  sandbox_id: string;
-}
-export interface SandboxUsageSample {
-  /** Average CPU used over the latest sampling interval, in cores (1 core = 2 vCPUs; a macOS core is one Mac CPU). */
-  cpu_cores: number;
-  /** Whether CPU and memory measurements are available. */
-  cpu_memory_available: boolean;
-  /** CPU time used since the sandbox started, in core-nanoseconds (1 core = 2 vCPUs; a macOS core is one Mac CPU). */
-  cpu_nanoseconds: number;
-  /** Disk bytes read since the sandbox started. */
-  disk_read_bytes: number;
-  /** Disk bytes read per second over the latest sampling interval. */
-  disk_read_bytes_per_second: number;
-  /** Total sandbox disk size, in bytes. */
-  disk_total_bytes: number;
-  /** Current disk space used, in bytes. */
-  disk_used_bytes: number;
-  /** Disk bytes written since the sandbox started. */
-  disk_written_bytes: number;
-  /** Disk bytes written per second over the latest sampling interval. */
-  disk_written_bytes_per_second: number;
-  /** Current physical memory use, in bytes. */
-  memory_bytes: number;
-  /** Network bytes received since the sandbox started. */
-  network_received_bytes: number;
-  /** Network bytes received per second over the latest sampling interval. */
-  network_received_bytes_per_second: number;
-  /** Network bytes sent since the sandbox started. */
-  network_sent_bytes: number;
-  /** Network bytes sent per second over the latest sampling interval. */
-  network_sent_bytes_per_second: number;
-  /** Time the measurement was taken. */
-  sampled_at: string;
-}
-/** Latest resource measurements for the sandbox. */
-export type SandboxUsageUsageList = Array<SandboxUsageSample>;
-/** Current resource use for a sandbox. */
-export interface SandboxUsage {
-  /** The sandbox ID. */
-  sandbox_id: string;
-  /** Latest resource measurements for the sandbox. */
-  usage: SandboxUsageUsageList;
-}
 export interface GetUsageBudgetRequest {}
 /** A project's monthly spend budget and its current state. */
 export interface ProjectBudget {
@@ -220,6 +174,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"
@@ -365,29 +320,6 @@ export interface ErrorBody {
   /** Trace ID to quote when contacting support. */
   trace_id?: string | null | undefined;
 }
-export type GetSandboxUsageError =
-  | RateLimited
-  | Overloaded
-  | LimitExceeded
-  | DeleteLockTimeout
-  | DaytonaOpError;
-/** Get current sandbox usage Returns the latest resource measurements for a running sandbox. */
-export const getSandboxUsage: API.OperationMethod<
-  GetSandboxUsageRequest,
-  SandboxUsage,
-  GetSandboxUsageError,
-  DaytonaOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<GetSandboxUsageRequest>,
-  output: __S(7, __c1, 3) as any as S.Schema<SandboxUsage>,
-  errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
-  serviceErrors: DaytonaServiceErrors,
-  protocol: DaytonaProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetSandboxUsage",
-}));
-
 export type GetUsageBudgetError =
   | RateLimited
   | Overloaded
@@ -401,8 +333,8 @@ export const getUsageBudget: API.OperationMethod<
   GetUsageBudgetError,
   DaytonaOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetUsageBudgetRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<ProjectBudget>,
+  input: __S(2, __c1, 0) as any as S.Schema<GetUsageBudgetRequest>,
+  output: __S(3, __c1, 1) as any as S.Schema<ProjectBudget>,
   errors: [RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout],
   serviceErrors: DaytonaServiceErrors,
   protocol: DaytonaProtocol,
@@ -435,45 +367,6 @@ function __c0(j: number): any {
   }
 }
 function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          sandbox_id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/sandboxes/{sandbox_id}/usage", code: 200 })),
-      ).annotate({ identifier: "GetSandboxUsageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          cpu_cores: S.Number,
-          cpu_memory_available: S.Boolean,
-          cpu_nanoseconds: S.Number,
-          disk_read_bytes: S.Number,
-          disk_read_bytes_per_second: S.Number,
-          disk_total_bytes: S.Number,
-          disk_used_bytes: S.Number,
-          disk_written_bytes: S.Number,
-          disk_written_bytes_per_second: S.Number,
-          memory_bytes: S.Number,
-          network_received_bytes: S.Number,
-          network_received_bytes_per_second: S.Number,
-          network_sent_bytes: S.Number,
-          network_sent_bytes_per_second: S.Number,
-          sampled_at: S.String,
-        }),
-      ).annotate({ identifier: "SandboxUsageSample" });
-    case 2:
-      return S.Array(__S(5, __c1, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          sandbox_id: S.String,
-          usage: __S(6, __c1, 2),
-        }),
-      ).annotate({ identifier: "SandboxUsage" });
-  }
-}
-function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

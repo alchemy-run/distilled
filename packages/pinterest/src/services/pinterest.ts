@@ -6984,7 +6984,7 @@ export interface CreateConversionTagResponse {
 export interface CreateConversionTokenRequest {}
 /** A successful conversion access token response. */
 export interface ConversionAccessToken {
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   token_type?: string | undefined;
 }
 /** User list type */
@@ -7435,11 +7435,58 @@ export interface ConversionEvents {
   num_events_received: number;
 }
 /** The locale used within a feed for product descriptions. */
-export type CatalogsRetailFeedsCreateRequestDefaultLocale = CatalogsLocale | string;
+export type CatalogsRetailFeedsCreateRequestDefaultLocale =
+  | "af-ZA"
+  | "ar-SA"
+  | "bg-BG"
+  | "bn-IN"
+  | "cs-CZ"
+  | "da-DK"
+  | "de"
+  | "el-GR"
+  | "en-AU"
+  | "en-CA"
+  | "en-GB"
+  | "en-IN"
+  | "en-US"
+  | "es-419"
+  | "es-AR"
+  | "es-ES"
+  | "es-MX"
+  | "fi-FI"
+  | "fr"
+  | "fr-CA"
+  | "he-IL"
+  | "hi-IN"
+  | "hr-HR"
+  | "hu-HU"
+  | "id-ID"
+  | "it"
+  | "ja"
+  | "ko-KR"
+  | "ms-MY"
+  | "nb-NO"
+  | "nl"
+  | "pl-PL"
+  | "pt-BR"
+  | "pt-PT"
+  | "ro-RO"
+  | "ru-RU"
+  | "sk-SK"
+  | "sv-SE"
+  | "te-IN"
+  | "th-TH"
+  | "tl-PH"
+  | "tr"
+  | "uk-UA"
+  | "vi-VN"
+  | "zh-CN"
+  | "zh-TW"
+  | (string & {});
 /** This field is **OPTIONAL**. Use this if your feed file requires username and password. */
 export interface CatalogsFeedCredentials {
   /** The required password for downloading a feed. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The required username for downloading a feed. */
   username: string;
 }
@@ -8029,7 +8076,54 @@ export interface CatalogsRetailFeedsCreateRequest {
   default_country: Country | (string & {});
 }
 /** The locale used within a feed for product descriptions. */
-export type CatalogsHotelFeedsCreateRequestDefaultLocale = CatalogsLocale | string;
+export type CatalogsHotelFeedsCreateRequestDefaultLocale =
+  | "af-ZA"
+  | "ar-SA"
+  | "bg-BG"
+  | "bn-IN"
+  | "cs-CZ"
+  | "da-DK"
+  | "de"
+  | "el-GR"
+  | "en-AU"
+  | "en-CA"
+  | "en-GB"
+  | "en-IN"
+  | "en-US"
+  | "es-419"
+  | "es-AR"
+  | "es-ES"
+  | "es-MX"
+  | "fi-FI"
+  | "fr"
+  | "fr-CA"
+  | "he-IL"
+  | "hi-IN"
+  | "hr-HR"
+  | "hu-HU"
+  | "id-ID"
+  | "it"
+  | "ja"
+  | "ko-KR"
+  | "ms-MY"
+  | "nb-NO"
+  | "nl"
+  | "pl-PL"
+  | "pt-BR"
+  | "pt-PT"
+  | "ro-RO"
+  | "ru-RU"
+  | "sk-SK"
+  | "sv-SE"
+  | "te-IN"
+  | "th-TH"
+  | "tl-PH"
+  | "tr"
+  | "uk-UA"
+  | "vi-VN"
+  | "zh-CN"
+  | "zh-TW"
+  | (string & {});
 export type CatalogsHotelFeedsCreateRequestCatalogType = "HOTEL";
 /** Request object for creating a feed. Please, be aware that "default_country" and "default_locale" are not required in the spec for forward compatibility but for now the API will not accept requests without those fields. */
 export interface CatalogsHotelFeedsCreateRequest {
@@ -8047,7 +8141,54 @@ export interface CatalogsHotelFeedsCreateRequest {
   catalog_type: CatalogsHotelFeedsCreateRequestCatalogType;
 }
 /** The locale used within a feed for product descriptions. */
-export type CatalogsCreativeAssetsFeedsCreateRequestDefaultLocale = CatalogsLocale | string;
+export type CatalogsCreativeAssetsFeedsCreateRequestDefaultLocale =
+  | "af-ZA"
+  | "ar-SA"
+  | "bg-BG"
+  | "bn-IN"
+  | "cs-CZ"
+  | "da-DK"
+  | "de"
+  | "el-GR"
+  | "en-AU"
+  | "en-CA"
+  | "en-GB"
+  | "en-IN"
+  | "en-US"
+  | "es-419"
+  | "es-AR"
+  | "es-ES"
+  | "es-MX"
+  | "fi-FI"
+  | "fr"
+  | "fr-CA"
+  | "he-IL"
+  | "hi-IN"
+  | "hr-HR"
+  | "hu-HU"
+  | "id-ID"
+  | "it"
+  | "ja"
+  | "ko-KR"
+  | "ms-MY"
+  | "nb-NO"
+  | "nl"
+  | "pl-PL"
+  | "pt-BR"
+  | "pt-PT"
+  | "ro-RO"
+  | "ru-RU"
+  | "sk-SK"
+  | "sv-SE"
+  | "te-IN"
+  | "th-TH"
+  | "tl-PH"
+  | "tr"
+  | "uk-UA"
+  | "vi-VN"
+  | "zh-CN"
+  | "zh-TW"
+  | (string & {});
 export type CatalogsCreativeAssetsFeedsCreateRequestCatalogType = "CREATIVE_ASSETS";
 /** Request object for creating a feed. */
 export interface CatalogsCreativeAssetsFeedsCreateRequest {
@@ -8071,7 +8212,54 @@ export type CatalogsVerticalFeedsCreateRequest =
   | CatalogsHotelFeedsCreateRequest
   | CatalogsCreativeAssetsFeedsCreateRequest;
 /** The locale used within a feed for product descriptions. */
-export type CatalogsFeedsCreateRequestDefaultLocale = CatalogsLocale | string;
+export type CatalogsFeedsCreateRequestDefaultLocale =
+  | "af-ZA"
+  | "ar-SA"
+  | "bg-BG"
+  | "bn-IN"
+  | "cs-CZ"
+  | "da-DK"
+  | "de"
+  | "el-GR"
+  | "en-AU"
+  | "en-CA"
+  | "en-GB"
+  | "en-IN"
+  | "en-US"
+  | "es-419"
+  | "es-AR"
+  | "es-ES"
+  | "es-MX"
+  | "fi-FI"
+  | "fr"
+  | "fr-CA"
+  | "he-IL"
+  | "hi-IN"
+  | "hr-HR"
+  | "hu-HU"
+  | "id-ID"
+  | "it"
+  | "ja"
+  | "ko-KR"
+  | "ms-MY"
+  | "nb-NO"
+  | "nl"
+  | "pl-PL"
+  | "pt-BR"
+  | "pt-PT"
+  | "ro-RO"
+  | "ru-RU"
+  | "sk-SK"
+  | "sv-SE"
+  | "te-IN"
+  | "th-TH"
+  | "tl-PH"
+  | "tr"
+  | "uk-UA"
+  | "vi-VN"
+  | "zh-CN"
+  | "zh-TW"
+  | (string & {});
 /** Request object for creating a feed. Please, be aware that "default_country" and "default_locale" are not required in the spec for forward compatibility but for now the API will not accept requests without those fields. */
 export interface CatalogsFeedsCreateRequest {
   /** The locale used within a feed for product descriptions. */
@@ -8412,9 +8600,9 @@ export interface MediaUploadParameters {
   key?: string | undefined;
   policy?: string | undefined;
   x_amz_algorithm?: string | undefined;
-  x_amz_credential?: string | Redacted.Redacted<string> | undefined;
+  x_amz_credential?: Redacted.Redacted<string> | undefined;
   x_amz_date?: string | undefined;
-  x_amz_security_token?: string | Redacted.Redacted<string> | undefined;
+  x_amz_security_token?: Redacted.Redacted<string> | undefined;
   x_amz_signature?: string | undefined;
 }
 /** Media upload that has been registered but not uploaded/processed yet. */
@@ -13101,11 +13289,11 @@ export interface IntegrationRecord {
   external_business_id?: string | null | undefined;
   /** Integration record ID. */
   id: string;
-  partner_access_token?: string | Redacted.Redacted<string> | null | undefined;
+  partner_access_token?: Redacted.Redacted<string> | null | undefined;
   partner_access_token_expiry?: number | null | undefined;
   partner_metadata?: string | null | undefined;
   partner_primary_email?: string | null | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | null | undefined;
   partner_refresh_token_expiry?: number | null | undefined;
   scopes?: string | null | undefined;
   updated_time?: number | undefined;
@@ -20905,11 +21093,11 @@ export interface PatchIntegrationsCommerceRequest {
   connected_lba_id?: string | undefined;
   connected_merchant_id?: string | undefined;
   connected_tag_id?: string | undefined;
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   partner_access_token_expiry?: number | undefined;
   partner_metadata?: string | undefined;
   partner_primary_email?: string | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   partner_refresh_token_expiry?: number | undefined;
   scopes?: string | undefined;
 }
@@ -20925,9 +21113,9 @@ export interface PostAdAccountsSubscriptionRequest {
   /** Standard HTTPS webhook URL. */
   webhook_url: string;
   /** Partner access token. Only for clients that requires authentication. We recommend to avoid this param. */
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   /** Partner refresh token. Only for clients that requires authentication. We recommend to avoid this param. */
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   /** Partner metadata. Only for clients that requires special handling. We recommend to avoid this param. */
   partner_metadata?: PartnerMetadata | undefined;
 }
@@ -20997,11 +21185,11 @@ export interface PostIntegrationsCommerceRequest {
   connected_lba_id?: string | undefined;
   connected_merchant_id?: string | undefined;
   connected_tag_id?: string | undefined;
-  partner_access_token?: string | Redacted.Redacted<string> | undefined;
+  partner_access_token?: Redacted.Redacted<string> | undefined;
   partner_access_token_expiry?: number | undefined;
   partner_metadata?: string | undefined;
   partner_primary_email?: string | undefined;
-  partner_refresh_token?: string | Redacted.Redacted<string> | undefined;
+  partner_refresh_token?: Redacted.Redacted<string> | undefined;
   partner_refresh_token_expiry?: number | undefined;
   scopes?: string | undefined;
 }
@@ -31747,14 +31935,14 @@ function __c6(j: number): any {
           ad_account_id: S.String.pipe(T.Label()),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          targeting_types: __S(96, __c3, 0).pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          targeting_types: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
           view_window_days: S.optional(S.Number.pipe(T.Query())),
           conversion_report_time: S.optional(S.String.pipe(T.Query())),
-          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           reporting_timezone: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -31892,7 +32080,7 @@ function __c11(j: number): any {
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
           ad_group_ids: __S(11520, __c360, 0).pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
@@ -32064,14 +32252,14 @@ function __c17(j: number): any {
           ad_group_ids: __S(11520, __c360, 0).pipe(T.Query()),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          targeting_types: __S(96, __c3, 0).pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          targeting_types: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
           view_window_days: S.optional(S.Number.pipe(T.Query())),
           conversion_report_time: S.optional(S.String.pipe(T.Query())),
-          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           reporting_timezone: S.optional(S.String.pipe(T.Query())),
           sort_columns: S.optional(__S(11520, __c360, 0).pipe(T.Query())),
           sort_ascending: S.optional(S.Boolean.pipe(T.Query())),
@@ -32348,7 +32536,7 @@ function __c26(j: number): any {
           pin_ids: __S(11520, __c360, 0).pipe(T.Query()),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
@@ -32383,7 +32571,7 @@ function __c27(j: number): any {
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
           ad_ids: S.optional(__S(11520, __c360, 0).pipe(T.Query())),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
@@ -32458,14 +32646,14 @@ function __c29(j: number): any {
           ad_ids: __S(11520, __c360, 0).pipe(T.Query()),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          targeting_types: __S(96, __c3, 0).pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          targeting_types: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
           view_window_days: S.optional(S.Number.pipe(T.Query())),
           conversion_report_time: S.optional(S.String.pipe(T.Query())),
-          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           reporting_timezone: S.optional(S.String.pipe(T.Query())),
           sort_columns: S.optional(__S(11520, __c360, 0).pipe(T.Query())),
           sort_ascending: S.optional(S.Boolean.pipe(T.Query())),
@@ -33631,7 +33819,7 @@ function __c65(j: number): any {
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
           campaign_ids: __S(11520, __c360, 0).pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
@@ -33671,14 +33859,14 @@ function __c66(j: number): any {
           campaign_ids: __S(11520, __c360, 0).pipe(T.Query()),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          targeting_types: __S(96, __c3, 0).pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          targeting_types: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
           view_window_days: S.optional(S.Number.pipe(T.Query())),
           conversion_report_time: S.optional(S.String.pipe(T.Query())),
-          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          attribution_types: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           reporting_timezone: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -33947,7 +34135,7 @@ function __c80(j: number): any {
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
           country_code: S.String.pipe(T.Query()),
-          keywords: __S(11520, __c360, 0).pipe(T.Query()),
+          keywords: __S(11520, __c360, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -34516,7 +34704,7 @@ function __c107(j: number): any {
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
           app_types: S.optional(S.String.pipe(T.Query())),
-          metric_types: __S(96, __c3, 0).pipe(T.Query()),
+          metric_types: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/pins/analytics", code: 200 })),
       ).annotate({ identifier: "GetMultiPinsAnalyticsRequest" });
@@ -34724,7 +34912,7 @@ function __c119(j: number): any {
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
           app_types: S.optional(S.String.pipe(T.Query())),
-          metric_types: __S(3808, __c119, 0).pipe(T.Query()),
+          metric_types: __S(3808, __c119, 0).pipe(T.Query(), T.CommaDelimited()),
           split_field: S.optional(S.String.pipe(T.Query())),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/pins/{pin_id}/analytics", code: 200 })),
@@ -34761,7 +34949,7 @@ function __c121(j: number): any {
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
           product_group_ids: __S(11520, __c360, 0).pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),
@@ -35232,7 +35420,7 @@ function __c138(j: number): any {
           app_types: S.optional(S.String.pipe(T.Query())),
           content_type: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
-          metric_types: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          metric_types: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           split_field: S.optional(S.String.pipe(T.Query())),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/user_account/analytics", code: 200 })),
@@ -35265,7 +35453,7 @@ function __c139(j: number): any {
           app_types: S.optional(S.String.pipe(T.Query())),
           content_type: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
-          metric_types: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          metric_types: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           num_of_pins: S.optional(S.Number.pipe(T.Query())),
           created_in_last_n_days: S.optional(S.Number.pipe(T.Query())),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
@@ -35346,7 +35534,7 @@ function __c142(j: number): any {
           app_types: S.optional(S.String.pipe(T.Query())),
           content_type: S.optional(S.String.pipe(T.Query())),
           source: S.optional(S.String.pipe(T.Query())),
-          metric_types: S.optional(__S(96, __c3, 0).pipe(T.Query())),
+          metric_types: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           num_of_pins: S.optional(S.Number.pipe(T.Query())),
           created_in_last_n_days: S.optional(S.Number.pipe(T.Query())),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
@@ -35958,7 +36146,7 @@ function __c171(j: number): any {
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
-          ids: S.optional(__S(11520, __c360, 0).pipe(T.Query())),
+          ids: S.optional(__S(11520, __c360, 0).pipe(T.Query(), T.CommaDelimited())),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
           bookmark: S.optional(S.String.pipe(T.Query())),
           page_size: S.optional(S.Number.pipe(T.Query())),
@@ -36013,7 +36201,7 @@ function __c174(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(__S(672, __c21, 0).pipe(T.Query())),
+          id: S.optional(__S(672, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
           feed_id: S.optional(S.String.pipe(T.Query())),
           catalog_id: S.optional(S.String.pipe(T.Query())),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
@@ -42608,7 +42796,7 @@ function __c391(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ad_account_id: S.String.pipe(T.Label()),
-          event_names: __S(11520, __c360, 0).pipe(T.Query()),
+          event_names: __S(11520, __c360, 0).pipe(T.Query(), T.CommaDelimited()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -42886,7 +43074,7 @@ function __c405(j: number): any {
       return S.suspend(() =>
         S.Struct({
           catalog_id: S.String.pipe(T.Label()),
-          ids: __S(11520, __c360, 0).pipe(T.Query()),
+          ids: __S(11520, __c360, 0).pipe(T.Query(), T.CommaDelimited()),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "DELETE", uri: "/catalogs/{catalog_id}/local_stores", code: 200 }),
@@ -42929,7 +43117,7 @@ function __c407(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: __S(672, __c21, 0).pipe(T.Query()),
+          id: __S(672, __c21, 0).pipe(T.Query(), T.CommaDelimited()),
           ad_account_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "DELETE", uri: "/catalogs/product_groups/multiple", code: 200 })),
       ).annotate({ identifier: "DeleteCatalogsProductGroupManyRequest" });
@@ -43504,7 +43692,7 @@ function __c438(j: number): any {
           ad_account_id: S.String.pipe(T.Label()),
           start_date: S.String.pipe(T.Query()),
           end_date: S.String.pipe(T.Query()),
-          columns: __S(96, __c3, 0).pipe(T.Query()),
+          columns: __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           granularity: S.String.pipe(T.Query()),
           click_window_days: S.optional(S.Number.pipe(T.Query())),
           engagement_window_days: S.optional(S.Number.pipe(T.Query())),

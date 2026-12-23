@@ -156,12 +156,12 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export interface WhatsAppSignupCallback {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   callbackUrl?: string | undefined;
 }
-export type AssociateInProgressToken = string | redacted.Redacted<string>;
+export type AssociateInProgressToken = redacted.Redacted<string>;
 export type WhatsAppPhoneNumber = string;
-export type TwoFactorPin = string | redacted.Redacted<string>;
+export type TwoFactorPin = redacted.Redacted<string>;
 export type IsoCountryCode = string;
 export interface Tag {
   key: string;
@@ -170,7 +170,7 @@ export interface Tag {
 export type TagList = Tag[];
 export interface WabaPhoneNumberSetupFinalization {
   id: string;
-  twoFactorPin: string | redacted.Redacted<string>;
+  twoFactorPin: redacted.Redacted<string>;
   dataLocalizationRegion?: string | undefined;
   tags?: Tag[] | undefined;
 }
@@ -190,7 +190,7 @@ export interface WabaSetupFinalization {
   tags?: Tag[] | undefined;
 }
 export interface WhatsAppSetupFinalization {
-  associateInProgressToken: string | redacted.Redacted<string>;
+  associateInProgressToken: redacted.Redacted<string>;
   phoneNumbers: WabaPhoneNumberSetupFinalization[];
   phoneNumberParent?: string | undefined;
   waba?: WabaSetupFinalization | undefined;
@@ -232,7 +232,7 @@ export type LinkedAccountWithIncompleteSetup = {
   [key: string]: LinkedWhatsAppBusinessAccountIdMetaData | undefined;
 };
 export interface WhatsAppSignupCallbackResult {
-  associateInProgressToken?: string | redacted.Redacted<string> | undefined;
+  associateInProgressToken?: redacted.Redacted<string> | undefined;
   linkedAccountsWithIncompleteSetup?:
     | { [key: string]: LinkedWhatsAppBusinessAccountIdMetaData | undefined }
     | undefined;
@@ -477,12 +477,12 @@ export interface GetWhatsAppBusinessPublicKeyOutput {
   businessPublicKey?: string | undefined;
   businessPublicKeySignatureStatus?: string | undefined;
 }
-export type WhatsAppDestinationPhoneNumber = string | redacted.Redacted<string>;
-export type WhatsAppBusinessScopedUserId = string | redacted.Redacted<string>;
+export type WhatsAppDestinationPhoneNumber = redacted.Redacted<string>;
+export type WhatsAppBusinessScopedUserId = redacted.Redacted<string>;
 export interface GetWhatsAppCallPermissionInput {
   originationPhoneNumberId: string;
-  destinationPhoneNumber?: string | redacted.Redacted<string> | undefined;
-  endUserBsuid?: string | redacted.Redacted<string> | undefined;
+  destinationPhoneNumber?: redacted.Redacted<string> | undefined;
+  endUserBsuid?: redacted.Redacted<string> | undefined;
 }
 export type WhatsAppCallPermissionStatus = string;
 export interface WhatsAppCallPermission {
@@ -767,28 +767,28 @@ export interface PutWhatsAppBusinessPublicKeyInput {
   kmsKeyArn?: string | undefined;
 }
 export interface PutWhatsAppBusinessPublicKeyOutput {}
-export type WhatsAppCallEventBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type WhatsAppCallEventBlob = redacted.Redacted<Uint8Array>;
 export interface SendWhatsAppCallEventInput {
   originationPhoneNumberId: string;
   metaApiVersion: string;
-  callEvent: Uint8Array | redacted.Redacted<Uint8Array>;
+  callEvent: redacted.Redacted<Uint8Array>;
 }
 export interface SendWhatsAppCallEventOutput {
   callId: string;
 }
-export type WhatsAppConversionEventBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type WhatsAppConversionEventBlob = redacted.Redacted<Uint8Array>;
 export interface SendWhatsAppConversionEventInput {
   id: string;
   datasetId: string;
-  eventData: Uint8Array | redacted.Redacted<Uint8Array>;
+  eventData: redacted.Redacted<Uint8Array>;
 }
 export interface SendWhatsAppConversionEventOutput {
   requestId: string;
 }
-export type WhatsAppMessageBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type WhatsAppMessageBlob = redacted.Redacted<Uint8Array>;
 export interface SendWhatsAppMessageInput {
   originationPhoneNumberId: string;
-  message: Uint8Array | redacted.Redacted<Uint8Array>;
+  message: redacted.Redacted<Uint8Array>;
   metaApiVersion: string;
 }
 export interface SendWhatsAppMessageOutput {
@@ -847,11 +847,11 @@ export interface UpdateWhatsAppMessageTemplateInput {
   ctaUrlLinkTrackingOptedOut?: boolean | undefined;
 }
 export interface UpdateWhatsAppMessageTemplateOutput {}
-export type MetaWhatsAppUsername = string | redacted.Redacted<string>;
+export type MetaWhatsAppUsername = redacted.Redacted<string>;
 export type MetaWhatsAppUsernameTransferAction = string;
 export interface UpdateWhatsAppUsernameInput {
   originationPhoneNumberId: string;
-  username: string | redacted.Redacted<string>;
+  username: redacted.Redacted<string>;
   transferAction?: string | undefined;
 }
 export interface UpdateWhatsAppUsernameOutput {

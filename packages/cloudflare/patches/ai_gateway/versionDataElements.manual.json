@@ -13,22 +13,22 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#GetVersionDynamicRoutingResponse/members/data/target",
+      "path": "/shapes/com.cloudflare.ai_gateway#GetDynamicRoutingVersionResponse/members/data/target",
       "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#ListDynamicRoutingsResponseDataRoutesItemVersion/members/data/target",
+      "path": "/shapes/com.cloudflare.ai_gateway#ListDynamicRoutingResponseDataRoutesItemVersion/members/data/target",
       "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#ListVersionsDynamicRoutingResponseDataVersionsItem/members/data/target",
+      "path": "/shapes/com.cloudflare.ai_gateway#ListDynamicRoutingVersionsResponseDataVersionsItem/members/data/target",
       "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#PatchDynamicRoutingResponseRouteVersion/members/data/target",
+      "path": "/shapes/com.cloudflare.ai_gateway#UpdateDynamicRoutingResponseRouteVersion/members/data/target",
       "value": "com.cloudflare.ai_gateway#CreateDynamicRoutingRequestElementsList"
     }
   ]

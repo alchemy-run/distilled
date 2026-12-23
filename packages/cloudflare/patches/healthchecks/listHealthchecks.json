@@ -2,27 +2,6 @@
   "description": "Align healthchecks#List with distilled cloudflare/healthchecks listHealthchecks",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.healthchecks#ListHealthchecks/input/target",
-      "value": "com.cloudflare.healthchecks#ListHealthchecksRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.healthchecks#ListHealthchecks/output/target",
-      "value": "com.cloudflare.healthchecks#ListHealthchecksResponse"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.healthchecks#ListHealthchecks/traits/smithy.api#paginated",
-      "value": {
-        "mode": "page",
-        "inputToken": "page",
-        "outputToken": "resultInfo.page",
-        "items": "result",
-        "pageSize": "perPage"
-      }
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.healthchecks#ListHealthchecks/errors",
       "value": [

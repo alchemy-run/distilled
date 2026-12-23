@@ -145,7 +145,7 @@ export interface CreateSandboxPreviewUrlRequest {
 /** A preview URL and its access token. */
 export interface PreviewUrl {
   /** Secret value sent in the `x-daytona-preview-token` header. A sandbox access token also works as an Authorization Bearer token or in the `daytona_token` query parameter; an opaque preview token works only in the header. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Host-based preview URL, `<scheme>://<port>-<sandbox_id>.<domain>/`. */
   url: string;
 }
@@ -165,9 +165,9 @@ export interface SignedPreviewUrl {
   /** When the link stops resolving (natural expiry), to the second. */
   expires_at: string;
   /** The link's signed token, as it appears in `url`. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Host-based preview URL, `<scheme>://<port>-<token>.<domain>/` -- the token stands in the hostname where the sandbox ID otherwise would. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
 }
 export interface DeleteSandboxPortRequest {
   /** The sandbox ID */
@@ -244,6 +244,7 @@ export type ApiErrorCode =
   | "STALE_SECRETS_REVISION"
   | "SECRETS_TRANSITION_IN_PROGRESS"
   | "STALE_NETWORK_POLICY_REVISION"
+  | "STALE_PROCESS_EXIT_ACTION"
   | "SECRET_ALREADY_EXISTS"
   | "NETWORK_POLICY_DOMAINS_REQUIRE_BLOCK_ALL"
   | "NETWORK_POLICY_TRANSITION_IN_PROGRESS"

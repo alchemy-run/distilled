@@ -2,16 +2,6 @@
   "description": "Align zero_trust#AccessBookmarksDelete with distilled cloudflare/zero-trust deleteAccessBookmark",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessBookmark/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessBookmarkRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessBookmark/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessBookmarkResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessBookmark/errors",
       "value": [

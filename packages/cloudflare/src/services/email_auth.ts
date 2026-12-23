@@ -47,14 +47,18 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface GetDmarcReportRequest {
+export interface EditDmarcReportRequest {
   /** Zone identifier. */
   zoneId: string;
+  /** Enable or disable DMARC reports for this zone */
+  enabled?: boolean | null | undefined;
+  /** Skip the DMARC setup wizard */
+  skipWizard?: boolean | null | undefined;
 }
 /** Resolved IP addresses from SPF */
-export type EmailAuthApprovedSourceResponseIpsList = Array<string>;
+export type ApprovedSourceResponseIps = Array<string>;
 /** A single approved sending source */
-export interface EmailAuthApprovedSourceResponse {
+export interface ApprovedSourceResponse {
   /** Deprecated, use created_at */
   created?: string | null | undefined;
   /** Creation timestamp */
@@ -62,7 +66,7 @@ export interface EmailAuthApprovedSourceResponse {
   /** The source domain */
   domain?: string | null | undefined;
   /** Resolved IP addresses from SPF */
-  ips?: EmailAuthApprovedSourceResponseIpsList | null | undefined;
+  ips?: ApprovedSourceResponseIps | null | undefined;
   /** Deprecated, use modified_at */
   modified?: string | null | undefined;
   /** Last modification timestamp */
@@ -75,11 +79,11 @@ export interface EmailAuthApprovedSourceResponse {
   tag?: string | null | undefined;
 }
 /** List of approved sending sources (omitted when empty) */
-export type GetDmarcReportResponseApprovedSourcesList = Array<EmailAuthApprovedSourceResponse>;
+export type EditDmarcReportResponseApprovedSources = Array<ApprovedSourceResponse>;
 /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
-export type EmailAuthDnsRecordInfoResolvedList = Array<string>;
+export type DnsRecordInfoResolved = Array<string>;
 /** Summary of a single DNS record */
-export interface EmailAuthDnsRecordInfo {
+export interface DnsRecordInfo {
   /** Record content */
   content?: string | null | undefined;
   /** DNS record ID */
@@ -87,64 +91,64 @@ export interface EmailAuthDnsRecordInfo {
   /** DNS record name */
   name?: string | null | undefined;
   /** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records. */
-  resolved?: EmailAuthDnsRecordInfoResolvedList | null | undefined;
+  resolved?: DnsRecordInfoResolved | null | undefined;
   /** Time to live in seconds */
   ttl?: number | null | undefined;
   /** Record type */
   type?: string | null | undefined;
 }
 /** BIMI TXT records */
-export type EmailAuthZoneDnsRecordsBimiRecordsList = Array<EmailAuthDnsRecordInfo>;
+export type ZoneDnsRecordsBimiRecords = Array<DnsRecordInfo>;
 /** CNAME records for DKIM selectors. Each selector is resolved independently; when a selector's CNAME resolves to a DKIM TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-export type EmailAuthZoneDnsRecordsCnameDkimRecordsList = Array<EmailAuthDnsRecordInfo>;
+export type ZoneDnsRecordsCnameDkimRecords = Array<DnsRecordInfo>;
 /** CNAME records at _dmarc. When such a CNAME resolves to a DMARC TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-export type EmailAuthZoneDnsRecordsCnameDmarcRecordsList = Array<EmailAuthDnsRecordInfo>;
+export type ZoneDnsRecordsCnameDmarcRecords = Array<DnsRecordInfo>;
 /** CNAME records at the zone apex. When such a CNAME resolves to an SPF TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-export type EmailAuthZoneDnsRecordsCnameSpfRecordsList = Array<EmailAuthDnsRecordInfo>;
+export type ZoneDnsRecordsCnameSpfRecords = Array<DnsRecordInfo>;
 /** DKIM TXT records */
-export type EmailAuthZoneDnsRecordsDkimRecordsList = Array<EmailAuthDnsRecordInfo>;
+export type ZoneDnsRecordsDkimRecords = Array<DnsRecordInfo>;
 /** DMARC TXT records */
-export type EmailAuthZoneDnsRecordsDmarcRecordsList = Array<EmailAuthDnsRecordInfo>;
+export type ZoneDnsRecordsDmarcRecords = Array<DnsRecordInfo>;
 /** A DMARC TXT record that a recursive lookup of _dmarc.{zone} returned. Such a record usually lives in another zone outside this account's control, so this schema omits the DNS record ID. The API therefore treats such a record as read-only. */
-export interface EmailAuthResolvedDmarcRecord {
+export interface ResolvedDmarcRecord {
   /** The TXT record value. The API joins all character-strings into a single string. */
   content?: string | null | undefined;
   /** The name the API queried. */
   name?: string | null | undefined;
 }
 /** DMARC records that a recursive lookup of _dmarc.{zone} returned. The API populates this only when the zone lacks a DMARC TXT record of its own, which usually means a CNAME delegates DMARC to another zone. */
-export type EmailAuthZoneDnsRecordsResolvedDmarcRecordsList = Array<EmailAuthResolvedDmarcRecord>;
+export type ZoneDnsRecordsResolvedDmarcRecords = Array<ResolvedDmarcRecord>;
 /** SPF TXT records */
-export type EmailAuthZoneDnsRecordsSpfRecordsList = Array<EmailAuthDnsRecordInfo>;
+export type ZoneDnsRecordsSpfRecords = Array<DnsRecordInfo>;
 /** Live DNS records for the zone, grouped by type */
-export interface EmailAuthZoneDnsRecords {
+export interface ZoneDnsRecords {
   /** BIMI TXT records */
-  bimiRecords?: EmailAuthZoneDnsRecordsBimiRecordsList | null | undefined;
+  bimiRecords?: ZoneDnsRecordsBimiRecords | null | undefined;
   /** CNAME records for DKIM selectors. Each selector is resolved independently; when a selector's CNAME resolves to a DKIM TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-  cnameDkimRecords?: EmailAuthZoneDnsRecordsCnameDkimRecordsList | null | undefined;
+  cnameDkimRecords?: ZoneDnsRecordsCnameDkimRecords | null | undefined;
   /** CNAME records at _dmarc. When such a CNAME resolves to a DMARC TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-  cnameDmarcRecords?: EmailAuthZoneDnsRecordsCnameDmarcRecordsList | null | undefined;
+  cnameDmarcRecords?: ZoneDnsRecordsCnameDmarcRecords | null | undefined;
   /** CNAME records at the zone apex. When such a CNAME resolves to an SPF TXT record, the API returns that record's content in the `resolved` field of the corresponding entry. */
-  cnameSpfRecords?: EmailAuthZoneDnsRecordsCnameSpfRecordsList | null | undefined;
+  cnameSpfRecords?: ZoneDnsRecordsCnameSpfRecords | null | undefined;
   /** DKIM TXT records */
-  dkimRecords?: EmailAuthZoneDnsRecordsDkimRecordsList | null | undefined;
+  dkimRecords?: ZoneDnsRecordsDkimRecords | null | undefined;
   /** DMARC TXT records */
-  dmarcRecords?: EmailAuthZoneDnsRecordsDmarcRecordsList | null | undefined;
+  dmarcRecords?: ZoneDnsRecordsDmarcRecords | null | undefined;
   /** DMARC records that a recursive lookup of _dmarc.{zone} returned. The API populates this only when the zone lacks a DMARC TXT record of its own, which usually means a CNAME delegates DMARC to another zone. */
-  resolvedDmarcRecords?: EmailAuthZoneDnsRecordsResolvedDmarcRecordsList | null | undefined;
+  resolvedDmarcRecords?: ZoneDnsRecordsResolvedDmarcRecords | null | undefined;
   /** SPF TXT records */
-  spfRecords?: EmailAuthZoneDnsRecordsSpfRecordsList | null | undefined;
+  spfRecords?: ZoneDnsRecordsSpfRecords | null | undefined;
 }
 /** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
-export type EmailAuthDmarcStatus =
+export type DmarcStatus =
   | "missing-dmarc-report"
   | "multiple-dmarc-reports"
   | "missing-dmarc-rua"
   | "cname-on-dmarc-record"
   | "unauthorized-reporting-domain";
-export interface GetDmarcReportResponse {
+export interface EditDmarcReportResponse {
   /** List of approved sending sources (omitted when empty) */
-  approvedSources?: GetDmarcReportResponseApprovedSourcesList | null | undefined;
+  approvedSources?: EditDmarcReportResponseApprovedSources | null | undefined;
   /** Deprecated, use created_at */
   created?: string | null | undefined;
   /** Creation timestamp */
@@ -155,27 +159,61 @@ export interface GetDmarcReportResponse {
   modified?: string | null | undefined;
   /** Last modification timestamp */
   modifiedAt?: string | null | undefined;
-  records?: EmailAuthZoneDnsRecords | null | undefined;
+  /** Live DNS records for the zone, grouped by type */
+  records?: ZoneDnsRecords | null | undefined;
   /** Prefix for DMARC RUA addresses (32-char hex string) */
   ruaPrefix?: string | null | undefined;
   /** Whether to skip the setup wizard */
   skipWizard?: boolean | null | undefined;
-  status?: EmailAuthDmarcStatus | null | undefined;
+  /** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
+  status?: DmarcStatus | null | undefined;
   /** Use `zone_id` instead */
   tag?: string | null | undefined;
   /** Zone identifier */
   zoneId?: string | null | undefined;
 }
-export interface GetSpfInspectRequest {
+export interface GetDmarcReportRequest {
+  /** Zone identifier. */
+  zoneId: string;
+}
+/** List of approved sending sources (omitted when empty) */
+export type GetDmarcReportResponseApprovedSources = Array<ApprovedSourceResponse>;
+export interface GetDmarcReportResponse {
+  /** List of approved sending sources (omitted when empty) */
+  approvedSources?: GetDmarcReportResponseApprovedSources | null | undefined;
+  /** Deprecated, use created_at */
+  created?: string | null | undefined;
+  /** Creation timestamp */
+  createdAt?: string | null | undefined;
+  /** Whether DMARC reports are enabled */
+  enabled?: boolean | null | undefined;
+  /** Deprecated, use modified_at */
+  modified?: string | null | undefined;
+  /** Last modification timestamp */
+  modifiedAt?: string | null | undefined;
+  /** Live DNS records for the zone, grouped by type */
+  records?: ZoneDnsRecords | null | undefined;
+  /** Prefix for DMARC RUA addresses (32-char hex string) */
+  ruaPrefix?: string | null | undefined;
+  /** Whether to skip the setup wizard */
+  skipWizard?: boolean | null | undefined;
+  /** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. */
+  status?: DmarcStatus | null | undefined;
+  /** Use `zone_id` instead */
+  tag?: string | null | undefined;
+  /** Zone identifier */
+  zoneId?: string | null | undefined;
+}
+export interface InspectSpfRequest {
   /** Zone identifier. */
   zoneId: string;
   /** DNS record ID (rec_tag) to inspect */
   id: string;
 }
 /** Parsed SPF components (mechanisms) */
-export type EmailAuthSpfTreeComponentsList = Array<EmailAuthSpfComponent>;
+export type SpfTreeComponents = Array<SpfComponent>;
 /** An error encountered during SPF inspection */
-export interface EmailAuthInspectError {
+export interface InspectError {
   /** Error code. Known values: - `lookup_failed` -- DNS TXT lookup failed - `spf_not_found` -- no SPF record found - `invalid_spf` -- record does not start with `v=spf1` - `invalid_domain` -- PSL validation failed - `loop_detected` -- include/redirect cycle detected - `invalid_mechanism` -- unrecognised or malformed mechanism - `resource_limit_exceeded` -- internal resource protection limits exceeded (recursion depth or query budget) - `max_lookups` -- RFC 7208 10-lookup limit exceeded */
   code: string;
   /** Additional error-specific details (optional). - For `invalid_domain` errors: the invalid domain string - For `invalid_mechanism` errors: the invalid mechanism text (e.g., "invalidmech123") - For `loop_detected` errors: the domain that caused the loop - For other error types: not present */
@@ -186,22 +224,22 @@ export interface EmailAuthInspectError {
   message: string;
 }
 /** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-export type EmailAuthSpfTreeErrorsList = Array<EmailAuthInspectError>;
+export type SpfTreeErrors = Array<InspectError>;
 /** Recursive SPF inspection tree */
-export interface EmailAuthSpfTree {
+export interface SpfTree {
   /** Parsed SPF components (mechanisms) */
-  components: EmailAuthSpfTreeComponentsList;
+  components: SpfTreeComponents;
   /** Domain being inspected */
   domain: string;
   /** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-  errors?: EmailAuthSpfTreeErrorsList | null | undefined;
+  errors?: SpfTreeErrors | null | undefined;
   /** Raw SPF record content */
   record: string;
   /** Total number of DNS lookups performed across all includes */
   totalLookups: number;
 }
 /** SPF mechanism result qualifier */
-export type EmailAuthSpfResult =
+export type SpfResult =
   | "pass"
   | "neutral"
   | "fail"
@@ -210,7 +248,7 @@ export type EmailAuthSpfResult =
   | "temp_error"
   | "perm_error";
 /** Component type (UPPERCASE) */
-export type EmailAuthSpfComponentType =
+export type SpfComponentType =
   | "ALL"
   | "A"
   | "MX"
@@ -221,67 +259,52 @@ export type EmailAuthSpfComponentType =
   | "PTR"
   | "REDIRECT";
 /** A single SPF component (mechanism) in the inspection tree. The `value` field includes the qualifier prefix (e.g., "-all", "~mx:example.com") to match the raw SPF record syntax. The qualifier is also available separately in the `result` field for programmatic access. */
-export interface EmailAuthSpfComponent {
+export interface SpfComponent {
   /** Number of DNS lookups this component requires (per RFC 7208). - MX, A, EXISTS, INCLUDE, REDIRECT, PTR: 1 - IP4, IP6, ALL: 0 */
   lookupCount: number;
   /** Nested SPF tree for INCLUDE or REDIRECT mechanisms. Only present for INCLUDE/REDIRECT components. */
-  nested?: EmailAuthSpfTree | null | undefined;
-  result: EmailAuthSpfResult;
+  nested?: SpfTree | null | undefined;
+  /** SPF mechanism result qualifier */
+  result: SpfResult;
   /** Component type (UPPERCASE) */
-  type: EmailAuthSpfComponentType;
+  type: SpfComponentType;
   /** Component value with qualifier prefix. For IP4/IP6, stores just the IP address (no "ip4:" or "ip6:" prefix). Examples: "203.0.113.1", "203.0.113.0/24", "2001:db8::1/64", "-all", "~mx:example.com", "include:_spf.example.com" */
   value: string;
 }
 /** Parsed SPF components (mechanisms) */
-export type GetSpfInspectResponseComponentsList = Array<EmailAuthSpfComponent>;
+export type InspectSpfResponseComponents = Array<SpfComponent>;
 /** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-export type GetSpfInspectResponseErrorsList = Array<EmailAuthInspectError>;
-export interface GetSpfInspectResponse {
+export type InspectSpfResponseErrors = Array<InspectError>;
+export interface InspectSpfResponse {
   /** Parsed SPF components (mechanisms) */
-  components: GetSpfInspectResponseComponentsList;
+  components: InspectSpfResponseComponents;
   /** Domain being inspected */
   domain: string;
   /** All errors encountered during inspection, collected from the entire tree. This includes errors from nested includes at any depth, providing a quick overview of all issues without needing to traverse the nested structure. Each error includes a `domain` field to identify where it occurred. Empty array if no errors (omitted from JSON when empty). */
-  errors?: GetSpfInspectResponseErrorsList | null | undefined;
+  errors?: InspectSpfResponseErrors | null | undefined;
   /** Raw SPF record content */
   record: string;
   /** Total number of DNS lookups performed across all includes */
   totalLookups: number;
 }
-export interface PatchDmarcReportRequest {
-  /** Zone identifier. */
-  zoneId: string;
-  /** Enable or disable DMARC reports for this zone */
-  enabled?: boolean | null | undefined;
-  /** Skip the DMARC setup wizard */
-  skipWizard?: boolean | null | undefined;
-}
-/** List of approved sending sources (omitted when empty) */
-export type PatchDmarcReportResponseApprovedSourcesList = Array<EmailAuthApprovedSourceResponse>;
-export interface PatchDmarcReportResponse {
-  /** List of approved sending sources (omitted when empty) */
-  approvedSources?: PatchDmarcReportResponseApprovedSourcesList | null | undefined;
-  /** Deprecated, use created_at */
-  created?: string | null | undefined;
-  /** Creation timestamp */
-  createdAt?: string | null | undefined;
-  /** Whether DMARC reports are enabled */
-  enabled?: boolean | null | undefined;
-  /** Deprecated, use modified_at */
-  modified?: string | null | undefined;
-  /** Last modification timestamp */
-  modifiedAt?: string | null | undefined;
-  records?: EmailAuthZoneDnsRecords | null | undefined;
-  /** Prefix for DMARC RUA addresses (32-char hex string) */
-  ruaPrefix?: string | null | undefined;
-  /** Whether to skip the setup wizard */
-  skipWizard?: boolean | null | undefined;
-  status?: EmailAuthDmarcStatus | null | undefined;
-  /** Use `zone_id` instead */
-  tag?: string | null | undefined;
-  /** Zone identifier */
-  zoneId?: string | null | undefined;
-}
+export type EditDmarcReportError = CloudflareOpError;
+/** Configure DMARC Reports Updates the DMARC report configuration for a zone. At least one of `enabled` or `skip_wizard` must be provided. When enabling, the handler will ensure the DMARC RUA record exists in DNS. */
+export const editDmarcReport: API.OperationMethod<
+  EditDmarcReportRequest,
+  EditDmarcReportResponse,
+  EditDmarcReportError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<EditDmarcReportRequest>,
+  output: __S(24, __c1, 8) as any as S.Schema<EditDmarcReportResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditDmarcReport",
+}));
+
 export type GetDmarcReportError = CloudflareOpError;
 /** Get DMARC Report Status Retrieves the current DMARC report configuration and status for a zone. Returns the RUA prefix, enabled status, approved sources, and DNS records. */
 export const getDmarcReport: API.OperationMethod<
@@ -290,7 +313,7 @@ export const getDmarcReport: API.OperationMethod<
   GetDmarcReportError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetDmarcReportRequest>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetDmarcReportRequest>,
   output: __S(24, __c1, 8) as any as S.Schema<GetDmarcReportResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -300,40 +323,22 @@ export const getDmarcReport: API.OperationMethod<
   span: "GetDmarcReport",
 }));
 
-export type GetSpfInspectError = CloudflareOpError;
+export type InspectSpfError = CloudflareOpError;
 /** Inspect SPF Record Inspects a specific SPF TXT record and returns a parsed tree structure in the spflimit-worker format. The record ID must be provided via the `id` query parameter. Returns a recursive tree showing: - Parsed components with their qualifiers and types - Nested includes recursively resolved within components - Per-component and total lookup counts - Detailed error information with context */
-export const getSpfInspect: API.OperationMethod<
-  GetSpfInspectRequest,
-  GetSpfInspectResponse,
-  GetSpfInspectError,
+export const inspectSpf: API.OperationMethod<
+  InspectSpfRequest,
+  InspectSpfResponse,
+  InspectSpfError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetSpfInspectRequest>,
-  output: __S(39, __c2, 7) as any as S.Schema<GetSpfInspectResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<InspectSpfRequest>,
+  output: __S(55, __c3, 7) as any as S.Schema<InspectSpfResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSpfInspect",
-}));
-
-export type PatchDmarcReportError = CloudflareOpError;
-/** Configure DMARC Reports Updates the DMARC report configuration for a zone. At least one of `enabled` or `skip_wizard` must be provided. When enabling, the handler will ensure the DMARC RUA record exists in DNS. */
-export const patchDmarcReport: API.OperationMethod<
-  PatchDmarcReportRequest,
-  PatchDmarcReportResponse,
-  PatchDmarcReportError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<PatchDmarcReportRequest>,
-  output: __S(24, __c1, 8) as any as S.Schema<PatchDmarcReportResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchDmarcReport",
+  span: "InspectSpf",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -343,12 +348,18 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          skipWizard: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_wizard"))),
         })
           .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/email/auth/dmarc-reports", code: 200 }),
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/email/auth/dmarc-reports",
+              code: 200,
+            }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDmarcReportRequest" });
+      ).annotate({ identifier: "EditDmarcReportRequest" });
   }
 }
 function __c1(j: number): any {
@@ -368,7 +379,7 @@ function __c1(j: number): any {
           slug: S.optional(S.NullOr(S.String)),
           tag: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailAuthApprovedSourceResponse" });
+      ).annotate({ identifier: "ApprovedSourceResponse" });
     case 2:
       return S.Array(__S(17, __c1, 1));
     case 3:
@@ -381,7 +392,7 @@ function __c1(j: number): any {
           ttl: S.optional(S.NullOr(S.Number)),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailAuthDnsRecordInfo" });
+      ).annotate({ identifier: "DnsRecordInfo" });
     case 4:
       return S.Array(__S(19, __c1, 3));
     case 5:
@@ -390,7 +401,7 @@ function __c1(j: number): any {
           content: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "EmailAuthResolvedDmarcRecord" });
+      ).annotate({ identifier: "ResolvedDmarcRecord" });
     case 6:
       return S.Array(__S(21, __c1, 5));
     case 7:
@@ -411,7 +422,7 @@ function __c1(j: number): any {
           ),
           spfRecords: S.optional(S.NullOr(__S(20, __c1, 4)).pipe(T.Body("spf_records"))),
         }),
-      ).annotate({ identifier: "EmailAuthZoneDnsRecords" });
+      ).annotate({ identifier: "ZoneDnsRecords" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -428,10 +439,24 @@ function __c1(j: number): any {
           tag: S.optional(S.NullOr(S.String)),
           zoneId: S.optional(S.NullOr(S.String).pipe(T.Body("zone_id"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDmarcReportResponse" });
+      ).annotate({ identifier: "EditDmarcReportResponse" });
   }
 }
 function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/email/auth/dmarc-reports", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDmarcReportRequest" });
+  }
+}
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -443,9 +468,9 @@ function __c2(j: number): any {
             T.Http({ method: "GET", uri: "/zones/{zone_id}/email/auth/spf/inspect", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSpfInspectRequest" });
+      ).annotate({ identifier: "InspectSpfRequest" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.suspend(() => __S(37, __c2, 5)));
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(53, __c3, 5)));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -454,61 +479,41 @@ function __c2(j: number): any {
           domain: S.String,
           message: S.String,
         }),
-      ).annotate({ identifier: "EmailAuthInspectError" });
+      ).annotate({ identifier: "InspectError" });
     case 3:
-      return S.Array(__S(34, __c2, 2));
+      return S.Array(__S(50, __c3, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          components: __S(33, __c2, 1),
+          components: __S(49, __c3, 1),
           domain: S.String,
-          errors: S.optional(S.NullOr(__S(35, __c2, 3))),
+          errors: S.optional(S.NullOr(__S(51, __c3, 3))),
           record: S.String,
           totalLookups: S.Number.pipe(T.Body("total_lookups")),
         }),
-      ).annotate({ identifier: "EmailAuthSpfTree" });
+      ).annotate({ identifier: "SpfTree" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           lookupCount: S.Number.pipe(T.Body("lookup_count")),
-          nested: S.optional(S.NullOr(__S(36, __c2, 4))),
+          nested: S.optional(S.NullOr(__S(52, __c3, 4))),
           result: S.String,
           type: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "EmailAuthSpfComponent" });
+      ).annotate({ identifier: "SpfComponent" });
     case 6:
-      return S.Array(__S(37, __c2, 5));
+      return S.Array(__S(53, __c3, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          components: __S(38, __c2, 6),
+          components: __S(54, __c3, 6),
           domain: S.String,
-          errors: S.optional(S.NullOr(__S(35, __c2, 3))),
+          errors: S.optional(S.NullOr(__S(51, __c3, 3))),
           record: S.String,
           totalLookups: S.Number.pipe(T.Body("total_lookups")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSpfInspectResponse" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          skipWizard: S.optional(S.NullOr(S.Boolean).pipe(T.Body("skip_wizard"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/email/auth/dmarc-reports",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchDmarcReportRequest" });
+      ).annotate({ identifier: "InspectSpfResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

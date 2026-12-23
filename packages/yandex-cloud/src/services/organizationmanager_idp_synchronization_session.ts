@@ -72,7 +72,7 @@ export interface GetSessionRequest {
   sessionId: string;
 }
 /** Synchronization mode. */
-export type SyncMode = "SYNC_MODE_UNSPECIFIED" | "FULL_SYNC" | "DELTA";
+export type SyncMode = "SYNC_MODE_UNSPECIFIED" | "FULL_SYNC" | "DELTA" | (string & {});
 /** Status of a synchronization session. */
 export type SessionStatus =
   | "SESSION_STATUS_UNSPECIFIED"
@@ -80,9 +80,15 @@ export type SessionStatus =
   | "PENDING"
   | "COMPLETED"
   | "FAILED"
-  | "EXPIRED";
+  | "EXPIRED"
+  | (string & {});
 /** Type of object related to synchronization. */
-export type RelatedObjectType = "RELATED_OBJECT_TYPE_UNSPECIFIED" | "USER" | "GROUP" | "MEMBERSHIP";
+export type RelatedObjectType =
+  | "RELATED_OBJECT_TYPE_UNSPECIFIED"
+  | "USER"
+  | "GROUP"
+  | "MEMBERSHIP"
+  | (string & {});
 /** Type of change during synchronization. */
 export type ChangeType =
   | "CHANGE_TYPE_UNSPECIFIED"
@@ -91,11 +97,12 @@ export type ChangeType =
   | "DELETE"
   | "ACTIVATE"
   | "DEACTIVATE"
-  | "PASSWORD_HASH_UPDATE";
+  | "PASSWORD_HASH_UPDATE"
+  | (string & {});
 /** Information about changes during synchronization. */
 export interface ChangeInfo {
   /** Type of change. */
-  changeType?: ChangeType | (string & {}) | undefined;
+  changeType?: ChangeType | undefined;
   /** Number of successful changes. */
   successful?: string | undefined;
   /** Number of failed changes. */
@@ -105,7 +112,7 @@ export type ChangeInfoList = Array<ChangeInfo>;
 /** Progress entry for synchronization. */
 export interface ProgressEntry {
   /** Type of object being synchronized. */
-  objectType?: RelatedObjectType | (string & {}) | undefined;
+  objectType?: RelatedObjectType | undefined;
   /** List of change information. */
   changeInfo?: ChangeInfoList | undefined;
 }
@@ -116,7 +123,8 @@ export type SessionType =
   | "AD_SYNC"
   | "AD_PASSWORD_HASH"
   | "AD_USER_CONTROL"
-  | "LDAP_SYNC";
+  | "LDAP_SYNC"
+  | (string & {});
 /** Synchronization session information. */
 export interface SynchronizationSession {
   /** Unique identifier of the session. */
@@ -191,7 +199,7 @@ export interface OpenSessionRequest {
   /** ID of the agent opening the session. */
   agentId?: string | undefined;
   /** Type of synchronization session. */
-  sessionType?: SessionType | (string & {}) | undefined;
+  sessionType?: SessionType | undefined;
 }
 export interface OpenSessionResponse {
   /** ID of the operation. */
@@ -384,20 +392,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -433,16 +441,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.String,
-          agentId: S.String,
+          sessionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          agentId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           closedAt: S.optional(S.String),
-          syncMode: S.String,
-          status: S.String,
-          progressEntries: __S(19, __c4, 3),
-          failReason: S.String,
-          sessionType: S.String,
+          syncMode: S.String.pipe(S.withDecodingDefaultKey("SYNC_MODE_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("SESSION_STATUS_UNSPECIFIED")),
+          progressEntries: __S(19, __c4, 3).pipe(S.withDecodingDefaultKey([])),
+          failReason: S.String.pipe(S.withDecodingDefaultKey("")),
+          sessionType: S.String.pipe(S.withDecodingDefaultKey("SESSION_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "SynchronizationSession" });
   }
@@ -452,9 +460,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changeType: S.optional(S.String),
-          successful: S.optional(S.String),
-          failed: S.optional(S.String),
+          changeType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CHANGE_TYPE_UNSPECIFIED"),
+          ),
+          successful: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          failed: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ChangeInfo" });
     case 1:
@@ -462,8 +472,10 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objectType: S.optional(S.String),
-          changeInfo: S.optional(__S(17, __c4, 1)),
+          objectType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("RELATED_OBJECT_TYPE_UNSPECIFIED"),
+          ),
+          changeInfo: S.optional(__S(17, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ProgressEntry" });
     case 3:
@@ -510,8 +522,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessions: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          sessions: __S(25, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }

@@ -2,16 +2,6 @@
   "description": "Align snippets#Delete with distilled cloudflare/snippets deleteSnippet",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.snippets#DeleteSnippet/input/target",
-      "value": "com.cloudflare.snippets#DeleteSnippetRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.snippets#DeleteSnippet/output/target",
-      "value": "com.cloudflare.snippets#DeleteSnippetResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.snippets#DeleteSnippet/errors",
       "value": [

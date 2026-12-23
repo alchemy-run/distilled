@@ -859,7 +859,7 @@ export interface GenerateVLEmbeddingResponse {
   RequestId?: string | undefined;
 }
 export interface GetOCRResultRequest {
-  OCRToken: string | Redacted.Redacted<string>;
+  OCRToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -916,7 +916,7 @@ export interface GetOCRTokenRequest {
   region?: string | undefined;
 }
 export interface GetOCRTokenResponse {
-  OCRToken?: string | Redacted.Redacted<string> | undefined;
+  OCRToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface HandwritingEssayOCRRequest {
@@ -2600,6 +2600,7 @@ export interface SubmitMultimodalDocParseJobRequest {
   FileEndPageNumber?: number | undefined;
   TaskType?: number | undefined;
   EnableTableCellCoord?: boolean | undefined;
+  MarkdownImageResponseType?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -8496,6 +8497,7 @@ function __c98(j: number): any {
           FileEndPageNumber: S.optional(S.Number),
           TaskType: S.optional(S.Number),
           EnableTableCellCoord: S.optional(S.Boolean),
+          MarkdownImageResponseType: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

@@ -372,7 +372,7 @@ export interface CloudInstanceInstance {
   /** Instance id */
   region?: string | undefined;
   /** Rescue password if instance is in RESCUE status */
-  rescuePassword?: string | Redacted.Redacted<string> | null | undefined;
+  rescuePassword?: Redacted.Redacted<string> | null | undefined;
   /** Instance SSH key */
   sshKey?: CloudSshkeySshKeyDetail | null | undefined;
   /** Instance ssh key id */
@@ -475,7 +475,7 @@ export interface CloudProjectCertificateImport {
   /** Optional PEM encoded certificate chain */
   chain?: string | null | undefined;
   /** PEM encoded certificate private key */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export interface AddCertificateRequest {
   /** Service name */
@@ -1393,7 +1393,7 @@ export interface CheckCloudProjectDatabaseMysqlMigrationRequest {
   /** Source MySQL host */
   sourceHost: string;
   /** Source MySQL user password */
-  sourcePassword: string | Redacted.Redacted<string>;
+  sourcePassword: Redacted.Redacted<string>;
   /** Source MySQL port */
   sourcePort: number;
   /** Source MySQL ssl enabler */
@@ -1450,7 +1450,7 @@ export interface ConfirmCloudProjectTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmCloudProjectTerminationResponse = string;
 /** Storage class */
@@ -2321,14 +2321,14 @@ export interface CreateCloudProjectAiAuthorizationResponse {}
 /** AI Solutions basic auth credentials input */
 export interface CloudProjectAiBasicAuthCredentialsInput {
   /** Basic Auth Password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Basic Auth Username */
   username: string;
 }
 /** AI Solutions SSH credentials input */
 export interface CloudProjectAiSshCredentialsInput {
   /** SSH private key */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   /** SSH public key */
   publicKey?: string | undefined;
 }
@@ -2346,7 +2346,7 @@ export interface CloudProjectAiS3CredentialsInput {
   /** S3(TM) compatible Region */
   region: string;
   /** S3(TM) compatible Private Key */
-  secretKey: string | Redacted.Redacted<string>;
+  secretKey: Redacted.Redacted<string>;
 }
 /** AI Solutions data store credentials Object */
 export interface CloudProjectAiDataStoreCredentialsInput {
@@ -2837,7 +2837,7 @@ export interface CreateCloudProjectAiRegistryRequest {
   /** Service name */
   serviceName: string;
   /** Docker registry password */
-  password: string | Redacted.Redacted<string> | null;
+  password: Redacted.Redacted<string> | null;
   /** Region where the registry is available */
   region: string;
   /** Docker registry URL */
@@ -2852,7 +2852,7 @@ export interface CloudProjectAiRegistryRegistry {
   /** Registry Id */
   id?: string | undefined;
   /** Docker registry password */
-  password: string | Redacted.Redacted<string> | null;
+  password: Redacted.Redacted<string> | null;
   /** Region where the registry is available */
   region: string;
   /** Registry update date */
@@ -2896,7 +2896,7 @@ export interface CloudProjectAiTokenTokenSpec {
 /** AI Solutions Application Token Status Object */
 export interface CloudProjectAiTokenTokenStatus {
   /** Application token value to use as a Bearer */
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
   /** Application token version */
   version?: number | undefined;
 }
@@ -2990,7 +2990,7 @@ export interface CloudContainerRegistryOIDCConfigurationInput {
   /** The OIDC Configuration ClientID */
   clientId: string;
   /** The OIDC Configuration Client Secret */
-  clientSecret: string | Redacted.Redacted<string> | null;
+  clientSecret: Redacted.Redacted<string> | null;
   /** The OIDC Configuration Endpoint */
   endpoint: string;
   /** The OIDC Configuration GroupFilter */
@@ -3034,7 +3034,7 @@ export interface CloudContainerRegistryUser {
   /** User ID */
   id?: string | undefined;
   /** User password */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** User name */
   user?: string | undefined;
 }
@@ -3462,7 +3462,7 @@ export interface CloudProjectDatabaseServiceUserWithPassword {
   /** User ID */
   id?: string | undefined;
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Current status of the user */
   status?: CloudProjectDatabaseStatusEnum | undefined;
   /** Name of the user */
@@ -3583,7 +3583,7 @@ export interface CloudProjectDatabaseServiceUserWithPasswordAndRoles {
   /** User ID */
   id?: string | undefined;
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Roles the user belongs to */
   roles?: CloudProjectDatabaseServiceUserWithPasswordAndRolesRolesList | undefined;
   /** Current status of the user */
@@ -4457,7 +4457,7 @@ export interface CloudProjectDatabaseM3dbUserWithPassword {
   /** User ID */
   id?: string | undefined;
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Current status of the user */
   status?: CloudProjectDatabaseStatusEnum | undefined;
   /** Name of the user */
@@ -4676,7 +4676,7 @@ export interface CreateCloudProjectDatabaseMysqlMigrationRequest {
   /** Source MySQL host */
   sourceHost: string;
   /** Source MySQL user password */
-  sourcePassword: string | Redacted.Redacted<string>;
+  sourcePassword: Redacted.Redacted<string>;
   /** Source MySQL port */
   sourcePort: number;
   /** Source MySQL ssl enabler */
@@ -4896,7 +4896,7 @@ export interface CloudProjectDatabaseOpensearchUserWithPassword {
   /** User ID */
   id?: string | undefined;
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Current status of the user */
   status?: CloudProjectDatabaseStatusEnum | undefined;
   /** Name of the user */
@@ -5164,7 +5164,7 @@ export interface CloudProjectDatabaseRedisUserWithPassword {
   /** Keys of the user */
   keys?: CloudProjectDatabaseRedisUserWithPasswordKeysList | undefined;
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Current status of the user */
   status?: CloudProjectDatabaseStatusEnum | undefined;
   /** Name of the user */
@@ -5322,7 +5322,7 @@ export interface CloudInstanceAccess {
   /** Login */
   login?: string | undefined;
   /** Password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Application access type */
   type?: string | undefined;
   /** Url */
@@ -5421,7 +5421,7 @@ export interface CreateCloudProjectInstanceRescueModeRequest {
 /** RescueAdminPassword */
 export interface CloudInstanceRescueAdminPassword {
   /** Admin password to connect to your rescue server with */
-  adminPassword?: string | Redacted.Redacted<string> | null | undefined;
+  adminPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateCloudProjectInstanceShelveRequest {
   /** Service name */
@@ -5823,7 +5823,7 @@ export interface CreateCloudProjectKubeKubeconfigRequest {
 /** Kubeconfig description */
 export interface CloudKubeKubeconfig {
   /** kubeconfig file */
-  content?: string | Redacted.Redacted<string> | undefined;
+  content?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCloudProjectKubeLogSubscriptionRequest {
   /** Service name */
@@ -6642,15 +6642,15 @@ export interface CreateCloudProjectRegionKeymanagerCertificateRequest {
   /** Region name */
   regionName: string;
   /** Content of the certificate */
-  certificate: string | Redacted.Redacted<string>;
+  certificate: Redacted.Redacted<string>;
   /** Content of the intermediates certificates if any */
-  intermediates?: string | Redacted.Redacted<string> | undefined;
+  intermediates?: Redacted.Redacted<string> | undefined;
   /** Name of the certificate */
   name: string;
   /** Private key */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
   /** Private key passphrase if any */
-  privateKeyPassphrase?: string | Redacted.Redacted<string> | undefined;
+  privateKeyPassphrase?: Redacted.Redacted<string> | undefined;
 }
 /** Secret reference */
 export interface CloudKeymanagerSecretRef {
@@ -7733,7 +7733,7 @@ export interface CloudStorageContainerAccess {
   /** Storage access endpoints */
   endpoints?: CloudStorageContainerAccessEndpointsList | undefined;
   /** Storage access token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCloudProjectStorageCorsRequest {
   /** Service name */
@@ -7814,7 +7814,7 @@ export interface CloudUserUserDetail {
   /** User id on openstack */
   openstackId?: string | null | undefined;
   /** User password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** User roles */
   roles?: CloudUserUserDetailRolesList | undefined;
   /** User status */
@@ -7887,7 +7887,7 @@ export interface CloudUserS3CredentialsWithSecret {
   /** S3(TM) compatible access key */
   access?: string | undefined;
   /** S3(TM) compatible access key secret */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Tenant id */
   tenantId?: string | undefined;
   /** User id */
@@ -7904,7 +7904,7 @@ export interface CreateCloudProjectUserS3CredentialsSecretRequest {
 /** S3(TM) compatible storage credentials secret only */
 export interface CloudUserS3CredentialsSecretOnly {
   /** S3(TM) compatible access key secret */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCloudProjectUserTokenRequest {
   /** Service name */
@@ -7912,7 +7912,7 @@ export interface CreateCloudProjectUserTokenRequest {
   /** User ID */
   userId: number;
   /** User password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Endpoint */
 export interface CloudAuthenticationEndpoint {
@@ -7962,7 +7962,7 @@ export interface CloudAuthenticationOpenstackToken {
 }
 /** Token */
 export interface CloudAuthenticationToken {
-  X_Auth_Token?: string | Redacted.Redacted<string> | undefined;
+  X_Auth_Token?: Redacted.Redacted<string> | undefined;
   token?: CloudAuthenticationOpenstackToken | undefined;
 }
 export interface CreateCloudProjectVolumeRequest {
@@ -10412,9 +10412,9 @@ export interface CloudProjectAiDataStoreAuth {
   /** S3(TM) compatible URL of the datastore */
   s3Url?: string | null | undefined;
   /** Secret key to the datastore */
-  secretKey?: string | Redacted.Redacted<string> | null | undefined;
+  secretKey?: Redacted.Redacted<string> | null | undefined;
   /** Swift (or S3(TM) compatible) Auth token */
-  token?: string | Redacted.Redacted<string> | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
   /** Swift storage URL */
   url?: string | null | undefined;
 }
@@ -10642,7 +10642,7 @@ export interface CloudContainerRegistryOIDCConfiguration {
   /** The OIDC Configuration ClientID */
   clientId: string;
   /** The OIDC Configuration Client Secret */
-  clientSecret: string | Redacted.Redacted<string> | null;
+  clientSecret: Redacted.Redacted<string> | null;
   /** The OIDC Configuration creation date */
   createdAt?: string | undefined;
   /** The OIDC Configuration Endpoint */
@@ -11426,7 +11426,7 @@ export interface CloudProjectDatabaseKafkaUserAccess {
   /** User cert */
   cert?: string | undefined;
   /** User key for the cert */
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCloudProjectDatabaseM3aggregatorRequest {
   /** Service name */
@@ -14644,7 +14644,7 @@ export interface CloudProjectProductAgreements {
 }
 export interface ListCloudEligibilityRequest {
   /** Voucher code */
-  voucher?: string | Redacted.Redacted<string> | undefined;
+  voucher?: Redacted.Redacted<string> | undefined;
 }
 /** Possible eligibility actions */
 export type CloudProjectEligibilityAction =
@@ -19071,7 +19071,7 @@ export interface PutCloudProjectAiRegistryRequest {
   /** Registry ID */
   registryId: string;
   /** Docker registry password */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Docker registry URL */
   url?: string | null | undefined;
   /** Docker registry username */
@@ -19132,7 +19132,7 @@ export interface PutCloudProjectContainerRegistryOpenIdConnectRequest {
   /** The OIDC Configuration ClientID */
   clientId?: string | null | undefined;
   /** The OIDC Configuration Client Secret */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
   /** The OIDC Configuration Endpoint */
   endpoint?: string | null | undefined;
   /** The OIDC Configuration GroupFilter */
@@ -19693,7 +19693,7 @@ export interface PutCloudProjectDatabaseMongodbUserRequest {
   /** User ID */
   userId: string;
   /** Password of the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Roles the user belongs to */
   roles?: PutCloudProjectDatabaseMongodbUserRequestRolesList | undefined;
 }
@@ -20461,7 +20461,7 @@ export interface ResetCloudProjectDatabaseCassandraPrometheusCredentialsRequest 
 /** Prometheus credentials */
 export interface CloudProjectDatabaseServicePrometheusAccess {
   /** Password of the Prometheus access */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Name of the Prometheus access */
   username?: string | undefined;
 }
@@ -64052,7 +64052,7 @@ function __c909(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(29089, __c909, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(29089, __c909, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/cloud/project", code: 200 })),
       ).annotate({ identifier: "GetProjectsRequest" });
   }

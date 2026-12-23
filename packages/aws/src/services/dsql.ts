@@ -173,6 +173,7 @@ export type ClusterArnList = string[];
 export interface MultiRegionProperties {
   witnessRegion?: string | undefined;
   clusters?: string[] | undefined;
+  multiRegionEnabled?: boolean | undefined;
 }
 export type PolicyDocument = string;
 export type RecoveryPeriodInDays = number;
@@ -512,7 +513,7 @@ export type CreateClusterError =
   | ThrottlingException
   | CommonErrors;
 /**
- * The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the *multiRegionProperties* parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.
+ * The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the *multiRegionProperties* parameter to create a cluster that is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region.
  *
  * Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the **Required permissions** section below.
  *
@@ -548,11 +549,7 @@ export type CreateClusterError =
  *
  * ### dsql:UpdateClusterRecoveryConfiguration
  *
- * With this permission, you can set the cluster's recovery period. You need this permission in the following cases:
- *
- * - You create an empty cluster and specify `recoveryPeriodInDays`.
- *
- * - You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify `recoveryPeriodInDays`, the new cluster copies the source cluster's recovery period.
+ * With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
  *
  * Resources: `arn:aws:dsql:region:account-id:cluster/*`
  *
@@ -1092,7 +1089,7 @@ export type UpdateClusterError =
   | ThrottlingException
   | CommonErrors;
 /**
- * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. With the *multiRegionProperties* parameter, you can set the witness Region and peer clusters of a multi-Region cluster.
+ * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. Use the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region.
  *
  * *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects any request that includes *multiRegionProperties*. To use a different witness Region or peer clusters, create a new multi-Region cluster.
  *
@@ -1636,7 +1633,11 @@ function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ witnessRegion: S.optional(S.String), clusters: S.optional(__S(144, __c18, 0)) }),
+        S.Struct({
+          witnessRegion: S.optional(S.String),
+          clusters: S.optional(__S(144, __c18, 0)),
+          multiRegionEnabled: S.optional(S.Boolean),
+        }),
       ).annotate({ identifier: "MultiRegionProperties" });
     case 1:
       return S.suspend(() => S.Struct({ metricGroup: S.String })).annotate({

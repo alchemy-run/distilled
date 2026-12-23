@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { GustoServiceErrors } from "../errors.ts";
-import { GustoProtocol, type GustoOpError, type GustoOpContext } from "../protocol.ts";
+import {
+  GustoProtocol,
+  GustoPublicProtocol,
+  type GustoPublicOpContext,
+  type GustoOpError,
+  type GustoOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -542,7 +548,7 @@ export type ContractorMemberPortalInvitationStatusStatus =
 /** Member portal invitation status information. Only included when the include param has the portal_invitations value set. */
 export interface ContractorMemberPortalInvitationStatus {
   /** The date and time when the password reset was last resent. */
-  last_password_resent_at?: string | Redacted.Redacted<string> | null | undefined;
+  last_password_resent_at?: Redacted.Redacted<string> | null | undefined;
   /** The current status of the member portal invitation. */
   status?: ContractorMemberPortalInvitationStatusStatus | undefined;
   /** Whether the invitation token has expired. */
@@ -3367,13 +3373,13 @@ export interface CreatePartnerManagedCompanyRequest {
 /** Object returned when creating a partner managed company */
 export interface PartnerManagedCompany {
   /** Access token that can be used for OAuth access to the account. Access tokens expire 2 hours after they are issued. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Gusto's UUID for the company */
   company_uuid?: string | undefined;
   /** Time of access_token expiration in seconds */
   expires_in?: number | undefined;
   /** Refresh token that can be exchanged for a new access token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 /** The type of entity to act on. */
 export type CreatePayrollBatchRequestBatchItemEntityType = "payroll";
@@ -3524,7 +3530,7 @@ export interface CreatePlaidProcessorTokenRequest {
   /** The owner type of the bank account */
   owner_type: CreatePlaidProcessorTokenRequestOwnerType | (string & {});
   /** The Plaid processor token */
-  processor_token: string | Redacted.Redacted<string>;
+  processor_token: Redacted.Redacted<string>;
 }
 export interface CreateProvisionRequestCompanyAddressesItem {
   city?: string | undefined;
@@ -4939,7 +4945,7 @@ export type ShowEmployeesItemMemberPortalInvitationStatusStatus =
 /** Member portal invitation status information. Only included when the include param has the portal_invitations value set. */
 export interface ShowEmployeesItemMemberPortalInvitationStatus {
   /** The date and time when the password reset was last resent. */
-  last_password_resent_at?: string | Redacted.Redacted<string> | null | undefined;
+  last_password_resent_at?: Redacted.Redacted<string> | null | undefined;
   /** The current status of the member portal invitation. */
   status?: ShowEmployeesItemMemberPortalInvitationStatusStatus | undefined;
   /** Whether the invitation token has expired. */
@@ -7068,7 +7074,7 @@ export type EmployeeMemberPortalInvitationStatusStatus =
 /** Member portal invitation status information. Only included when the include param has the portal_invitations value set. */
 export interface EmployeeMemberPortalInvitationStatus {
   /** The date and time when the password reset was last resent. */
-  last_password_resent_at?: string | Redacted.Redacted<string> | null | undefined;
+  last_password_resent_at?: Redacted.Redacted<string> | null | undefined;
   /** The current status of the member portal invitation. */
   status?: EmployeeMemberPortalInvitationStatusStatus | undefined;
   /** Whether the invitation token has expired. */
@@ -8985,12 +8991,12 @@ export interface OauthAccessTokenRequestBodyCase0 {
   /** Your client ID */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Set system_access to create a system access token, refresh_token to refresh an existing token */
   grant_type: OauthAccessTokenRequestBodyCase0GrantType;
   /** The redirect URI you set up via the Developer Portal */
   redirect_uri?: string | undefined;
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 /** Set system_access to create a system access token, refresh_token to refresh an existing token */
 export type OauthAccessTokenRequestBodyCase1GrantType = "system_access";
@@ -8998,7 +9004,7 @@ export interface OauthAccessTokenRequestBodyCase1 {
   /** Your client ID */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Set system_access to create a system access token, refresh_token to refresh an existing token */
   grant_type: OauthAccessTokenRequestBodyCase1GrantType;
 }
@@ -9010,25 +9016,25 @@ export interface OauthAccessTokenRequest {
 }
 export interface CreateTokenAuthentication {
   /** A new access token that can be used for subsequent authenticated requests */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Datetime for when the new access token is created. */
   created_at: number;
   /** The TTL of this token. After this amount of time, you must hit the refresh token endpoint to continue making authenticated requests. */
   expires_in: number;
   /** A token that must be passed to the refresh token endpoint to get a new authenticated token. Only present when refresh token is provided. */
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   /** The literal string 'Bearer' */
   token_type: string;
 }
 export interface RefreshTokenAuthentication {
   /** A new access token that can be used for subsequent authenticated requests */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** Datetime for when the new access token is created. */
   created_at: number;
   /** The TTL of this token. After this amount of time, you must hit the refresh token endpoint to continue making authenticated requests. */
   expires_in: number;
   /** A token that must be passed to the refresh token endpoint to get a new authenticated token. Only present when refresh token is provided. */
-  refresh_token?: string | Redacted.Redacted<string> | null | undefined;
+  refresh_token?: Redacted.Redacted<string> | null | undefined;
   /** The literal string 'Bearer' */
   token_type: string;
   /** All of the scopes for which the access token provides access. */
@@ -11228,7 +11234,7 @@ export interface PutV1VerifyWebhookSubscriptionUuidRequest {
   /** The webhook subscription UUID. */
   webhook_subscription_uuid: string;
   /** The verification token received at the webhook subscription URL. */
-  verification_token: string | Redacted.Redacted<string>;
+  verification_token: Redacted.Redacted<string>;
 }
 export type PutWebhookSubscriptionUuidRequestSubscriptionTypesItem =
   | "BankAccount"
@@ -11289,9 +11295,9 @@ export interface RevokeAccessTokenRequest {
   /** Your client id */
   client_id: string;
   /** Your client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The access token that will be revoked. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeAccessTokenResponse {}
 /** Payment method for the employee */
@@ -15979,13 +15985,13 @@ export const oauthAccessToken: API.OperationMethod<
   OauthAccessTokenRequest,
   OauthAccessTokenResponse,
   OauthAccessTokenError,
-  GustoOpContext
+  GustoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7264, __c227, 0) as any as S.Schema<OauthAccessTokenRequest>,
   output: __S(7265, __c227, 1) as any as S.Schema<OauthAccessTokenResponse>,
   errors: [],
   serviceErrors: GustoServiceErrors,
-  protocol: GustoProtocol,
+  protocol: GustoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "OauthAccessToken",
@@ -17545,13 +17551,13 @@ export const revokeAccessToken: API.OperationMethod<
   RevokeAccessTokenRequest,
   RevokeAccessTokenResponse,
   RevokeAccessTokenError,
-  GustoOpContext
+  GustoPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10528, __c329, 0) as any as S.Schema<RevokeAccessTokenRequest>,
   output: __S(4576, __c143, 0) as any as S.Schema<RevokeAccessTokenResponse>,
   errors: [],
   serviceErrors: GustoServiceErrors,
-  protocol: GustoProtocol,
+  protocol: GustoPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeAccessToken",
@@ -18114,7 +18120,7 @@ function __c17(j: number): any {
           onboarded_active: S.optional(S.Boolean.pipe(T.Query())),
           terminated: S.optional(S.Boolean.pipe(T.Query())),
           terminated_today: S.optional(S.Boolean.pipe(T.Query())),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -18408,12 +18414,12 @@ function __c27(j: number): any {
           payroll_uuid: S.optional(S.String.pipe(T.Query())),
           search_term: S.optional(S.String.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           onboarded: S.optional(S.Boolean.pipe(T.Query())),
           onboarded_active: S.optional(S.Boolean.pipe(T.Query())),
           terminated: S.optional(S.Boolean.pipe(T.Query())),
           terminated_today: S.optional(S.Boolean.pipe(T.Query())),
-          uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
+          uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/companies/{company_id}/employees", code: 200 })),
@@ -19000,7 +19006,7 @@ function __c50(j: number): any {
         S.Struct({
           company_id: S.String.pipe(T.Label()),
           payroll_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           page: S.optional(S.Number.pipe(T.Query())),
           per: S.optional(S.Number.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
@@ -19239,11 +19245,11 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           company_id: S.String.pipe(T.Label()),
-          processing_statuses: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
-          payroll_types: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          processing_statuses: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
+          payroll_types: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           processed: S.optional(S.Boolean.pipe(T.Query())),
           include_off_cycle: S.optional(S.Boolean.pipe(T.Query())),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
           start_date: S.optional(S.String.pipe(T.Query())),
           end_date: S.optional(S.String.pipe(T.Query())),
           date_filter_by: S.optional(S.String.pipe(T.Query())),
@@ -19922,7 +19928,7 @@ function __c79(j: number): any {
       return S.suspend(() =>
         S.Struct({
           contractor_uuid: S.String.pipe(T.Label()),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/contractors/{contractor_uuid}", code: 200 })),
       ).annotate({ identifier: "GetContractorRequest" });
   }
@@ -21171,7 +21177,7 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           employee_id: S.String.pipe(T.Label()),
-          include: S.optional(__S(5792, __c181, 0).pipe(T.Query())),
+          include: S.optional(__S(5792, __c181, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/employees/{employee_id}", code: 200 })),
       ).annotate({ identifier: "GetEmployeesRequest" });
   }
@@ -22267,7 +22273,7 @@ function __c176(j: number): any {
           company_uuid: S.String.pipe(T.Label()),
           period_start: S.optional(S.String.pipe(T.Query())),
           period_end: S.optional(S.String.pipe(T.Query())),
-          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
+          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
           include_amendments: S.optional(S.Boolean.pipe(T.Query())),
           sort_by: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
@@ -22337,8 +22343,8 @@ function __c179(j: number): any {
       return S.suspend(() =>
         S.Struct({
           company_uuid: S.String.pipe(T.Label()),
-          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
-          payroll_uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query())),
+          jurisdiction: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
+          payroll_uuids: S.optional(__S(3552, __c111, 0).pipe(T.Query(), T.CommaDelimited())),
           due_date_from: S.optional(S.String.pipe(T.Query())),
           due_date_to: S.optional(S.String.pipe(T.Query())),
           payment_sent_on_from: S.optional(S.String.pipe(T.Query())),

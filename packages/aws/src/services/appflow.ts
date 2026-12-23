@@ -332,125 +332,125 @@ export interface ConnectorProfileProperties {
   CustomConnector?: CustomConnectorProfileProperties | undefined;
   Pardot?: PardotConnectorProfileProperties | undefined;
 }
-export type ApiKey = string | redacted.Redacted<string>;
-export type SecretKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
+export type SecretKey = redacted.Redacted<string>;
 export interface AmplitudeConnectorProfileCredentials {
-  apiKey: string | redacted.Redacted<string>;
-  secretKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
+  secretKey: redacted.Redacted<string>;
 }
 export type ApplicationKey = string;
 export interface DatadogConnectorProfileCredentials {
-  apiKey: string | redacted.Redacted<string>;
-  applicationKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
+  applicationKey: redacted.Redacted<string>;
 }
 export type ApiToken = string;
 export interface DynatraceConnectorProfileCredentials {
-  apiToken: string | redacted.Redacted<string>;
+  apiToken: redacted.Redacted<string>;
 }
 export type ClientId = string;
-export type ClientSecret = string | redacted.Redacted<string>;
-export type AccessToken = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
+export type AccessToken = redacted.Redacted<string>;
 export type RefreshToken = string;
 export type AuthCode = string;
 export type RedirectUri = string;
-export type CodeVerifier = string | redacted.Redacted<string>;
+export type CodeVerifier = redacted.Redacted<string>;
 export interface ConnectorOAuthRequest {
   authCode?: string | undefined;
   redirectUri?: string | undefined;
-  codeVerifier?: string | redacted.Redacted<string> | undefined;
+  codeVerifier?: redacted.Redacted<string> | undefined;
 }
 export interface GoogleAnalyticsConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface HoneycodeConnectorProfileCredentials {
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
-export type AccessKeyId = string | redacted.Redacted<string>;
+export type AccessKeyId = redacted.Redacted<string>;
 export type Username = string;
 export type Key = string;
 export interface InforNexusConnectorProfileCredentials {
-  accessKeyId: string | redacted.Redacted<string>;
+  accessKeyId: redacted.Redacted<string>;
   userId: string;
-  secretAccessKey: string | redacted.Redacted<string>;
-  datakey: string | redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
+  datakey: redacted.Redacted<string>;
 }
 export interface MarketoConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
-export type Password = string | redacted.Redacted<string>;
+export type Password = redacted.Redacted<string>;
 export interface RedshiftConnectorProfileCredentials {
   username?: string | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
 }
-export type ClientCredentialsArn = string | redacted.Redacted<string>;
-export type JwtToken = string | redacted.Redacted<string>;
+export type ClientCredentialsArn = redacted.Redacted<string>;
+export type JwtToken = redacted.Redacted<string>;
 export interface SalesforceConnectorProfileCredentials {
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
-  clientCredentialsArn?: string | redacted.Redacted<string> | undefined;
+  clientCredentialsArn?: redacted.Redacted<string> | undefined;
   oAuth2GrantType?: OAuth2GrantType | undefined;
-  jwtToken?: string | redacted.Redacted<string> | undefined;
+  jwtToken?: redacted.Redacted<string> | undefined;
 }
 export interface OAuth2Credentials {
   clientId?: string | undefined;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface ServiceNowConnectorProfileCredentials {
   username?: string | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
   oAuth2Credentials?: OAuth2Credentials | undefined;
 }
 export interface SingularConnectorProfileCredentials {
-  apiKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
 }
 export interface SlackConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
-export type PrivateKey = string | redacted.Redacted<string>;
+export type PrivateKey = redacted.Redacted<string>;
 export interface SnowflakeConnectorProfileCredentials {
   username: string;
-  password?: string | redacted.Redacted<string> | undefined;
-  privateKey?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
+  privateKey?: redacted.Redacted<string> | undefined;
 }
-export type ApiSecretKey = string | redacted.Redacted<string>;
+export type ApiSecretKey = redacted.Redacted<string>;
 export interface TrendmicroConnectorProfileCredentials {
-  apiSecretKey: string | redacted.Redacted<string>;
+  apiSecretKey: redacted.Redacted<string>;
 }
 export interface VeevaConnectorProfileCredentials {
   username: string;
-  password: string | redacted.Redacted<string>;
+  password: redacted.Redacted<string>;
 }
 export interface ZendeskConnectorProfileCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface BasicAuthCredentials {
   username: string;
-  password: string | redacted.Redacted<string>;
+  password: redacted.Redacted<string>;
 }
 export interface OAuthCredentials {
   clientId: string;
-  clientSecret: string | redacted.Redacted<string>;
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  clientSecret: redacted.Redacted<string>;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
 }
 export interface SAPODataConnectorProfileCredentials {
@@ -459,16 +459,16 @@ export interface SAPODataConnectorProfileCredentials {
 }
 export type AuthenticationType = "OAUTH2" | "APIKEY" | "BASIC" | "CUSTOM" | (string & {});
 export interface ApiKeyCredentials {
-  apiKey: string | redacted.Redacted<string>;
-  apiSecretKey?: string | redacted.Redacted<string> | undefined;
+  apiKey: redacted.Redacted<string>;
+  apiSecretKey?: redacted.Redacted<string> | undefined;
 }
 export type CustomAuthenticationType = string;
-export type CredentialsMapKey = string | redacted.Redacted<string>;
-export type CredentialsMapValue = string | redacted.Redacted<string>;
-export type CredentialsMap = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type CredentialsMapKey = redacted.Redacted<string>;
+export type CredentialsMapValue = redacted.Redacted<string>;
+export type CredentialsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CustomAuthCredentials {
   customAuthenticationType: string;
-  credentialsMap?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  credentialsMap?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CustomConnectorProfileCredentials {
   authenticationType: AuthenticationType;
@@ -478,10 +478,10 @@ export interface CustomConnectorProfileCredentials {
   custom?: CustomAuthCredentials | undefined;
 }
 export interface PardotConnectorProfileCredentials {
-  accessToken?: string | redacted.Redacted<string> | undefined;
-  refreshToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
+  refreshToken?: redacted.Redacted<string> | undefined;
   oAuthRequest?: ConnectorOAuthRequest | undefined;
-  clientCredentialsArn?: string | redacted.Redacted<string> | undefined;
+  clientCredentialsArn?: redacted.Redacted<string> | undefined;
 }
 export interface ConnectorProfileCredentials {
   Amplitude?: AmplitudeConnectorProfileCredentials | undefined;

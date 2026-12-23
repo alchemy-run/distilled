@@ -326,7 +326,7 @@ export type SecretType = "AKV_SECRET_URI" | "SECRET_VALUE";
 /** Secret */
 export interface Secret {
   /** The value of the secret for the respective type */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** Type of secret */
   type?: SecretType | (string & {}) | undefined;
 }
@@ -3894,8 +3894,8 @@ function __c35(j: number): any {
           executionTo: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           maxpagesize: S.optional(S.Number.pipe(T.Query())),
-          createdByTypes: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          testIds: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          createdByTypes: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          testIds: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           nextLink: S.optional(S.String),
         }).pipe(
           T.Http({

@@ -27,6 +27,7 @@ import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
+import * as Send from "@distilled.cloud/core/send";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -128,12 +129,6 @@ const envelopeOf = (text: string) =>
   );
 
 const isOk = (status: number) => status >= 200 && status < 300;
-
-/** A path label, encoded, or the `InvalidInput` that refuses it. */
-const label = (member: string, value: string): Effect.Effect<string, InvalidInput> => {
-  const encoded = encodeLabel(member, value);
-  return encoded instanceof InvalidInput ? Effect.fail(encoded) : Effect.succeed(encoded);
-};
 
 /** `params` without the unset members, as URL query parameters. */
 const queryOf = (params: Record<string, string | undefined>): Record<string, string> =>
@@ -277,18 +272,17 @@ const openEventStream = (
     const client = yield* HttpClient.HttpClient;
     const transport = (cause: HttpClientError.HttpClientError) =>
       new ToolboxStreamError({ message: `Daytona event stream ${path} failed: ${cause.message}` });
-    const response = yield* client
-      .execute(
-        HttpClientRequest.get(`${root}${path}`).pipe(
-          HttpClientRequest.setUrlParams(queryOf(query)),
-          HttpClientRequest.setHeaders({
-            ...requestHeaders(creds),
-            ...queryOf(headers),
-            Accept: "text/event-stream",
-          }),
-        ),
-      )
-      .pipe(Effect.mapError(transport));
+    const response = yield* Send.execute(
+      client,
+      HttpClientRequest.get(`${root}${path}`).pipe(
+        HttpClientRequest.setUrlParams(queryOf(query)),
+        HttpClientRequest.setHeaders({
+          ...requestHeaders(creds),
+          ...queryOf(headers),
+          Accept: "text/event-stream",
+        }),
+      ),
+    ).pipe(Effect.mapError(transport));
     if (!isOk(response.status)) {
       return yield* new ToolboxStreamError(yield* failureOf(response));
     }
@@ -458,7 +452,7 @@ export const streamProcessLogs = (
 > =>
   Stream.unwrap(
     Effect.gen(function* () {
-      const id = yield* label("id", request.id);
+      const id = yield* encodeLabel("id", request.id);
       const body = yield* openEventStream(
         `/processes/${id}/logs`,
         { follow: "true", cursor: request.cursor, encoding: request.encoding },
@@ -672,7 +666,7 @@ export const attachPty = (
   Credentials | HttpClient.HttpClient | Socket.WebSocketConstructor | Scope.Scope
 > =>
   Effect.gen(function* () {
-    const id = yield* label("id", request.id);
+    const id = yield* encodeLabel("id", request.id);
     const services = yield* Effect.context<Credentials | HttpClient.HttpClient>();
     const creds = yield* credentialsFor(request.sandboxId);
     const root = yield* toolboxRoot(creds);
@@ -823,7 +817,8 @@ const bulkRequest = (
     const creds = yield* credentialsFor(sandboxId);
     const root = yield* toolboxRoot(creds);
     const client = yield* HttpClient.HttpClient;
-    const response = yield* client.execute(
+    const response = yield* Send.execute(
+      client,
       HttpClientRequest.post(`${root}${path}`).pipe(
         HttpClientRequest.setUrlParams(queryOf(query)),
         HttpClientRequest.setHeaders(requestHeaders(creds)),

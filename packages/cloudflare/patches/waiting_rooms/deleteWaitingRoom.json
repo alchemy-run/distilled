@@ -2,16 +2,6 @@
   "description": "Align waiting_rooms#Delete with distilled cloudflare/waiting-rooms deleteWaitingRoom",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#DeleteWaitingRoom/input/target",
-      "value": "com.cloudflare.waiting_rooms#DeleteWaitingRoomRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.waiting_rooms#DeleteWaitingRoom/output/target",
-      "value": "com.cloudflare.waiting_rooms#DeleteWaitingRoomResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.waiting_rooms#DeleteWaitingRoom/errors",
       "value": [

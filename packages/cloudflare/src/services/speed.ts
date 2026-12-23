@@ -138,29 +138,31 @@ export interface CreatePageTestRequest {
   region?: CreatePageTestRequestRegion | (string & {}) | undefined;
 }
 /** The type of device. */
-export type ObservatoryDeviceType = "DESKTOP" | "MOBILE";
+export type DeviceType = "DESKTOP" | "MOBILE";
 /** The error code of the Lighthouse result. */
-export type ObservatoryLighthouseErrorCode =
+export type LighthouseErrorCode =
   | "NOT_REACHABLE"
   | "DNS_FAILURE"
   | "NOT_HTML"
   | "LIGHTHOUSE_TIMEOUT"
   | "UNKNOWN";
-export interface ObservatoryLighthouseReportError {
-  code?: ObservatoryLighthouseErrorCode | null | undefined;
+export interface LighthouseReportError {
+  /** The error code of the Lighthouse result. */
+  code?: LighthouseErrorCode | null | undefined;
   /** Detailed error message. */
   detail?: string | null | undefined;
   /** The final URL displayed to the user. */
   finalDisplayedUrl?: string | null | undefined;
 }
 /** The state of the Lighthouse report. */
-export type ObservatoryLighthouseState = "RUNNING" | "COMPLETE" | "FAILED";
+export type LighthouseState = "RUNNING" | "COMPLETE" | "FAILED";
 /** The Lighthouse report. */
-export interface ObservatoryLighthouseReport {
+export interface LighthouseReport {
   /** Cumulative Layout Shift. */
   cls?: number | null | undefined;
-  deviceType?: ObservatoryDeviceType | null | undefined;
-  error?: ObservatoryLighthouseReportError | null | undefined;
+  /** The type of device. */
+  deviceType?: DeviceType | null | undefined;
+  error?: LighthouseReportError | null | undefined;
   /** First Contentful Paint. */
   fcp?: number | null | undefined;
   /** The URL to the full Lighthouse JSON report. */
@@ -171,7 +173,8 @@ export interface ObservatoryLighthouseReport {
   performanceScore?: number | null | undefined;
   /** Speed Index. */
   si?: number | null | undefined;
-  state?: ObservatoryLighthouseState | null | undefined;
+  /** The state of the Lighthouse report. */
+  state?: LighthouseState | null | undefined;
   /** Total Blocking Time. */
   tbt?: number | null | undefined;
   /** Time To First Byte. */
@@ -203,19 +206,26 @@ export type ObservatoryRegion =
   | "us-south1"
   | "us-west1";
 /** A test region with a label. */
-export interface ObservatoryLabeledRegion {
+export interface LabeledRegion {
   label?: string | null | undefined;
+  /** A test region. */
   value?: ObservatoryRegion | null | undefined;
 }
 /** The frequency of the test. */
-export type ObservatoryScheduleFrequency = "DAILY" | "WEEKLY";
+export type ScheduleFrequency = "DAILY" | "WEEKLY";
 export interface CreatePageTestResponse {
   date?: string | null | undefined;
-  desktopReport?: ObservatoryLighthouseReport | null | undefined;
+  /** The Lighthouse report. */
+  desktopReport?: LighthouseReport | null | undefined;
+  /** UUID. */
   id?: string | null | undefined;
-  mobileReport?: ObservatoryLighthouseReport | null | undefined;
-  region?: ObservatoryLabeledRegion | null | undefined;
-  scheduleFrequency?: ObservatoryScheduleFrequency | null | undefined;
+  /** The Lighthouse report. */
+  mobileReport?: LighthouseReport | null | undefined;
+  /** A test region with a label. */
+  region?: LabeledRegion | null | undefined;
+  /** The frequency of the test. */
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
+  /** A URL. */
   url?: string | null | undefined;
 }
 /** A test region. */
@@ -249,26 +259,36 @@ export interface CreateScheduleRequest {
   /** A test region. */
   region?: CreateScheduleRequestRegion | (string & {}) | undefined;
   /** The frequency of the scheduled test. Defaults to WEEKLY for free plans, DAILY for paid plans. */
-  frequency?: ObservatoryScheduleFrequency | (string & {}) | undefined;
+  frequency?: ScheduleFrequency | (string & {}) | undefined;
 }
 /** The test schedule. */
 export interface ObservatorySchedule {
-  frequency?: ObservatoryScheduleFrequency | null | undefined;
+  /** The frequency of the test. */
+  frequency?: ScheduleFrequency | null | undefined;
+  /** A test region. */
   region?: ObservatoryRegion | null | undefined;
+  /** A URL. */
   url?: string | null | undefined;
 }
-export interface ObservatoryPageTest {
+export interface PageTest {
   date?: string | null | undefined;
-  desktopReport?: ObservatoryLighthouseReport | null | undefined;
+  /** The Lighthouse report. */
+  desktopReport?: LighthouseReport | null | undefined;
+  /** UUID. */
   id?: string | null | undefined;
-  mobileReport?: ObservatoryLighthouseReport | null | undefined;
-  region?: ObservatoryLabeledRegion | null | undefined;
-  scheduleFrequency?: ObservatoryScheduleFrequency | null | undefined;
+  /** The Lighthouse report. */
+  mobileReport?: LighthouseReport | null | undefined;
+  /** A test region with a label. */
+  region?: LabeledRegion | null | undefined;
+  /** The frequency of the test. */
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
+  /** A URL. */
   url?: string | null | undefined;
 }
 export interface CreateScheduleResponse {
+  /** The test schedule. */
   schedule?: ObservatorySchedule | null | undefined;
-  test?: ObservatoryPageTest | null | undefined;
+  test?: PageTest | null | undefined;
 }
 /** A test region. */
 export type DeletePageTestRequestRegion =
@@ -349,12 +369,68 @@ export interface GetPageTestRequest {
 }
 export interface GetPageTestResponse {
   date?: string | null | undefined;
-  desktopReport?: ObservatoryLighthouseReport | null | undefined;
+  /** The Lighthouse report. */
+  desktopReport?: LighthouseReport | null | undefined;
+  /** UUID. */
   id?: string | null | undefined;
-  mobileReport?: ObservatoryLighthouseReport | null | undefined;
-  region?: ObservatoryLabeledRegion | null | undefined;
-  scheduleFrequency?: ObservatoryScheduleFrequency | null | undefined;
+  /** The Lighthouse report. */
+  mobileReport?: LighthouseReport | null | undefined;
+  /** A test region with a label. */
+  region?: LabeledRegion | null | undefined;
+  /** The frequency of the test. */
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
+  /** A URL. */
   url?: string | null | undefined;
+}
+export interface GetPageTrendRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** A URL. */
+  url: string;
+  /** A test region. */
+  region: ObservatoryRegion | (string & {});
+  /** The type of device. */
+  deviceType: DeviceType | (string & {});
+  start: string;
+  end?: string | undefined;
+  /** The timezone of the start and end timestamps. */
+  tz: string;
+  /** A comma-separated list of metrics to include in the results. */
+  metrics: string;
+}
+/** Cumulative Layout Shift trend. */
+export type GetPageTrendResponseCls = Array<number | null>;
+/** First Contentful Paint trend. */
+export type GetPageTrendResponseFcp = Array<number | null>;
+/** Largest Contentful Paint trend. */
+export type GetPageTrendResponseLcp = Array<number | null>;
+/** The Lighthouse score trend. */
+export type GetPageTrendResponsePerformanceScore = Array<number | null>;
+/** Speed Index trend. */
+export type GetPageTrendResponseSi = Array<number | null>;
+/** Total Blocking Time trend. */
+export type GetPageTrendResponseTbt = Array<number | null>;
+/** Time To First Byte trend. */
+export type GetPageTrendResponseTtfb = Array<number | null>;
+/** Time To Interactive trend. */
+export type GetPageTrendResponseTti = Array<number | null>;
+export interface GetPageTrendResponse {
+  /** Cumulative Layout Shift trend. */
+  cls?: GetPageTrendResponseCls | null | undefined;
+  /** First Contentful Paint trend. */
+  fcp?: GetPageTrendResponseFcp | null | undefined;
+  /** Largest Contentful Paint trend. */
+  lcp?: GetPageTrendResponseLcp | null | undefined;
+  /** The Lighthouse score trend. */
+  performanceScore?: GetPageTrendResponsePerformanceScore | null | undefined;
+  /** Speed Index trend. */
+  si?: GetPageTrendResponseSi | null | undefined;
+  /** Total Blocking Time trend. */
+  tbt?: GetPageTrendResponseTbt | null | undefined;
+  /** Time To First Byte trend. */
+  ttfb?: GetPageTrendResponseTtfb | null | undefined;
+  /** Time To Interactive trend. */
+  tti?: GetPageTrendResponseTti | null | undefined;
 }
 /** A test region. */
 export type GetScheduleRequestRegion =
@@ -388,8 +464,11 @@ export interface GetScheduleRequest {
   region?: GetScheduleRequestRegion | (string & {}) | undefined;
 }
 export interface GetScheduleResponse {
-  frequency?: ObservatoryScheduleFrequency | null | undefined;
+  /** The frequency of the test. */
+  frequency?: ScheduleFrequency | null | undefined;
+  /** A test region. */
   region?: ObservatoryRegion | null | undefined;
+  /** A URL. */
   url?: string | null | undefined;
 }
 export interface ListAvailabilitiesRequest {
@@ -397,7 +476,7 @@ export interface ListAvailabilitiesRequest {
   zoneId: string;
 }
 /** Counts per account plan. */
-export interface ObservatoryPlanPropertiesInfo {
+export interface PlanPropertiesInfo {
   business?: number | null | undefined;
   enterprise?: number | null | undefined;
   free?: number | null | undefined;
@@ -405,7 +484,8 @@ export interface ObservatoryPlanPropertiesInfo {
 }
 /** The number of tests available per plan. */
 export interface ListAvailabilitiesResponseQuotaQuotasPerPlan {
-  value?: ObservatoryPlanPropertiesInfo | null | undefined;
+  /** Counts per account plan. */
+  value?: PlanPropertiesInfo | null | undefined;
 }
 /** The number of schedules available per plan. */
 export type ListAvailabilitiesResponseQuotaScheduleQuotasPerPlan =
@@ -422,22 +502,21 @@ export interface ListAvailabilitiesResponseQuota {
   /** The number of schedules available per plan. */
   scheduleQuotasPerPlan?: ListAvailabilitiesResponseQuotaQuotasPerPlan | null | undefined;
 }
-export type ListAvailabilitiesResponseRegionsList = Array<ObservatoryLabeledRegion>;
-export type ListAvailabilitiesResponseRegionsPerPlanBusinessList = Array<ObservatoryLabeledRegion>;
-export type ListAvailabilitiesResponseRegionsPerPlanEnterpriseList =
-  Array<ObservatoryLabeledRegion>;
-export type ListAvailabilitiesResponseRegionsPerPlanFreeList = Array<ObservatoryLabeledRegion>;
-export type ListAvailabilitiesResponseRegionsPerPlanProList = Array<ObservatoryLabeledRegion>;
+export type ListAvailabilitiesResponseRegions = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanBusiness = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanEnterprise = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanFree = Array<LabeledRegion>;
+export type ListAvailabilitiesResponseRegionsPerPlanPro = Array<LabeledRegion>;
 /** Available regions. */
 export interface ListAvailabilitiesResponseRegionsPerPlan {
-  business?: ListAvailabilitiesResponseRegionsPerPlanBusinessList | null | undefined;
-  enterprise?: ListAvailabilitiesResponseRegionsPerPlanEnterpriseList | null | undefined;
-  free?: ListAvailabilitiesResponseRegionsPerPlanFreeList | null | undefined;
-  pro?: ListAvailabilitiesResponseRegionsPerPlanProList | null | undefined;
+  business?: ListAvailabilitiesResponseRegionsPerPlanBusiness | null | undefined;
+  enterprise?: ListAvailabilitiesResponseRegionsPerPlanEnterprise | null | undefined;
+  free?: ListAvailabilitiesResponseRegionsPerPlanFree | null | undefined;
+  pro?: ListAvailabilitiesResponseRegionsPerPlanPro | null | undefined;
 }
 export interface ListAvailabilitiesResponse {
   quota?: ListAvailabilitiesResponseQuota | null | undefined;
-  regions?: ListAvailabilitiesResponseRegionsList | null | undefined;
+  regions?: ListAvailabilitiesResponseRegions | null | undefined;
   /** Available regions. */
   regionsPerPlan?: ListAvailabilitiesResponseRegionsPerPlan | null | undefined;
 }
@@ -445,16 +524,19 @@ export interface ListPagesRequest {
   /** Identifier. */
   zoneId: string;
 }
-export type ListPagesResponseBodyItemTestsList = Array<ObservatoryPageTest>;
-export interface ListPagesResponseBodyItem {
-  region?: ObservatoryLabeledRegion | null | undefined;
-  scheduleFrequency?: ObservatoryScheduleFrequency | null | undefined;
-  tests?: ListPagesResponseBodyItemTestsList | null | undefined;
+export type ListPagesResponseResultItemTests = Array<PageTest>;
+export interface ListPagesResponseResultItem {
+  /** A test region with a label. */
+  region?: LabeledRegion | null | undefined;
+  /** The frequency of the test. */
+  scheduleFrequency?: ScheduleFrequency | null | undefined;
+  tests?: ListPagesResponseResultItemTests | null | undefined;
+  /** A URL. */
   url?: string | null | undefined;
 }
-export type ListPagesResponseBodyList = Array<ListPagesResponseBodyItem>;
+export type ListPagesResponseResult = Array<ListPagesResponseResultItem>;
 export interface ListPagesResponse {
-  result: ListPagesResponseBodyList;
+  result: ListPagesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -491,61 +573,11 @@ export interface ListPageTestsRequest {
   /** A test region. */
   region?: ListPageTestsRequestRegion | (string & {}) | undefined;
 }
-export type ListPageTestsResponseBodyList = Array<ObservatoryPageTest>;
+export type ListPageTestsResponseResult = Array<PageTest>;
 export interface ListPageTestsResponse {
-  result: ListPageTestsResponseBodyList;
+  result: ListPageTestsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export interface TrendPageRequest {
-  /** Identifier. */
-  zoneId: string;
-  /** A URL. */
-  url: string;
-  /** A test region. */
-  region: ObservatoryRegion | (string & {});
-  /** The type of device. */
-  deviceType: ObservatoryDeviceType | (string & {});
-  start: string;
-  end?: string | undefined;
-  /** The timezone of the start and end timestamps. */
-  tz: string;
-  /** A comma-separated list of metrics to include in the results. */
-  metrics: string;
-}
-/** Cumulative Layout Shift trend. */
-export type TrendPageResponseClsList = Array<number | null>;
-/** First Contentful Paint trend. */
-export type TrendPageResponseFcpList = Array<number | null>;
-/** Largest Contentful Paint trend. */
-export type TrendPageResponseLcpList = Array<number | null>;
-/** The Lighthouse score trend. */
-export type TrendPageResponsePerformanceScoreList = Array<number | null>;
-/** Speed Index trend. */
-export type TrendPageResponseSiList = Array<number | null>;
-/** Total Blocking Time trend. */
-export type TrendPageResponseTbtList = Array<number | null>;
-/** Time To First Byte trend. */
-export type TrendPageResponseTtfbList = Array<number | null>;
-/** Time To Interactive trend. */
-export type TrendPageResponseTtiList = Array<number | null>;
-export interface TrendPageResponse {
-  /** Cumulative Layout Shift trend. */
-  cls?: TrendPageResponseClsList | null | undefined;
-  /** First Contentful Paint trend. */
-  fcp?: TrendPageResponseFcpList | null | undefined;
-  /** Largest Contentful Paint trend. */
-  lcp?: TrendPageResponseLcpList | null | undefined;
-  /** The Lighthouse score trend. */
-  performanceScore?: TrendPageResponsePerformanceScoreList | null | undefined;
-  /** Speed Index trend. */
-  si?: TrendPageResponseSiList | null | undefined;
-  /** Total Blocking Time trend. */
-  tbt?: TrendPageResponseTbtList | null | undefined;
-  /** Time To First Byte trend. */
-  ttfb?: TrendPageResponseTtfbList | null | undefined;
-  /** Time To Interactive trend. */
-  tti?: TrendPageResponseTtiList | null | undefined;
 }
 export type CreatePageTestError = CloudflareOpError;
 /** Start page test Starts a test for a specific webpage, in a specific region. */
@@ -641,6 +673,24 @@ export const getPageTest: API.OperationMethod<
   span: "GetPageTest",
 }));
 
+export type GetPageTrendError = CloudflareOpError;
+/** List core web vital metrics trend Lists the core web vital metrics trend over time for a specific page. */
+export const getPageTrend: API.OperationMethod<
+  GetPageTrendRequest,
+  GetPageTrendResponse,
+  GetPageTrendError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(120, __c15, 0) as any as S.Schema<GetPageTrendRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<GetPageTrendResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPageTrend",
+}));
+
 export type GetScheduleError = TestScheduleNotFound | Forbidden | CloudflareOpError;
 /** Get a page test schedule Retrieves the test schedule for a page in a specific region. */
 export const getSchedule: API.OperationMethod<
@@ -649,8 +699,8 @@ export const getSchedule: API.OperationMethod<
   GetScheduleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<GetScheduleRequest>,
-  output: __S(121, __c15, 1) as any as S.Schema<GetScheduleResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetScheduleRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<GetScheduleResponse>,
   errors: [TestScheduleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -667,8 +717,8 @@ export const listAvailabilities: API.OperationMethod<
   ListAvailabilitiesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListAvailabilitiesRequest>,
-  output: __S(6, __c0, 6) as any as S.Schema<ListAvailabilitiesResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<ListAvailabilitiesRequest>,
+  output: __S(14, __c1, 6) as any as S.Schema<ListAvailabilitiesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -684,11 +734,11 @@ export const listPages: API.PaginatedOperationMethod<
   ListPagesResponse,
   ListPagesError,
   CloudflareOpContext,
-  ListPagesResponseBodyItem
+  ListPagesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<ListPagesRequest>,
-    output: __S(11, __c1, 3) as any as S.Schema<ListPagesResponse>,
+    input: __S(16, __c2, 0) as any as S.Schema<ListPagesRequest>,
+    output: __S(19, __c2, 3) as any as S.Schema<ListPagesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -707,11 +757,11 @@ export const listPageTests: API.PaginatedOperationMethod<
   ListPageTestsResponse,
   ListPageTestsError,
   CloudflareOpContext,
-  ObservatoryPageTest
+  PageTest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(24, __c3, 0) as any as S.Schema<ListPageTestsRequest>,
-    output: __S(25, __c3, 1) as any as S.Schema<ListPageTestsResponse>,
+    input: __S(32, __c4, 0) as any as S.Schema<ListPageTestsRequest>,
+    output: __S(33, __c4, 1) as any as S.Schema<ListPageTestsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -729,26 +779,32 @@ export const listPageTests: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type TrendPageError = CloudflareOpError;
-/** List core web vital metrics trend Lists the core web vital metrics trend over time for a specific page. */
-export const trendPage: API.OperationMethod<
-  TrendPageRequest,
-  TrendPageResponse,
-  TrendPageError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<TrendPageRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<TrendPageResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "TrendPage",
-}));
-
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          url: S.String.pipe(T.Label()),
+          region: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/zones/{zone_id}/speed_api/schedule/{url}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetScheduleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetScheduleResponse" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -768,21 +824,21 @@ function __c0(j: number): any {
           free: S.optional(S.NullOr(S.Number)),
           pro: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ObservatoryPlanPropertiesInfo" });
+      ).annotate({ identifier: "PlanPropertiesInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.NullOr(__S(1, __c0, 1))),
+          value: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "ListAvailabilitiesResponseQuotaQuotasPerPlan" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           plan: S.optional(S.NullOr(S.String)),
-          quotasPerPlan: S.optional(S.NullOr(__S(2, __c0, 2))),
+          quotasPerPlan: S.optional(S.NullOr(__S(10, __c1, 2))),
           remainingSchedules: S.optional(S.NullOr(S.Number)),
           remainingTests: S.optional(S.NullOr(S.Number)),
-          scheduleQuotasPerPlan: S.optional(S.NullOr(__S(2, __c0, 2))),
+          scheduleQuotasPerPlan: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "ListAvailabilitiesResponseQuota" });
     case 4:
@@ -790,23 +846,23 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          business: S.optional(S.NullOr(__S(4, __c0, 4))),
-          enterprise: S.optional(S.NullOr(__S(4, __c0, 4))),
-          free: S.optional(S.NullOr(__S(4, __c0, 4))),
-          pro: S.optional(S.NullOr(__S(4, __c0, 4))),
+          business: S.optional(S.NullOr(__S(12, __c1, 4))),
+          enterprise: S.optional(S.NullOr(__S(12, __c1, 4))),
+          free: S.optional(S.NullOr(__S(12, __c1, 4))),
+          pro: S.optional(S.NullOr(__S(12, __c1, 4))),
         }),
       ).annotate({ identifier: "ListAvailabilitiesResponseRegionsPerPlan" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          quota: S.optional(S.NullOr(__S(3, __c0, 3))),
-          regions: S.optional(S.NullOr(__S(4, __c0, 4))),
-          regionsPerPlan: S.optional(S.NullOr(__S(5, __c0, 5))),
+          quota: S.optional(S.NullOr(__S(11, __c1, 3))),
+          regions: S.optional(S.NullOr(__S(12, __c1, 4))),
+          regionsPerPlan: S.optional(S.NullOr(__S(13, __c1, 5))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAvailabilitiesResponse" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -821,28 +877,28 @@ function __c1(j: number): any {
         S.Struct({
           region: S.optional(S.NullOr(__S(48, __c6, 0))),
           scheduleFrequency: S.optional(S.NullOr(S.String)),
-          tests: S.optional(S.NullOr(__S(16, __c2, 0))),
+          tests: S.optional(S.NullOr(__S(24, __c3, 0))),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ListPagesResponseBodyItem" });
+      ).annotate({ identifier: "ListPagesResponseResultItem" });
     case 2:
-      return S.Array(__S(9, __c1, 1));
+      return S.Array(__S(17, __c2, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(10, __c1, 2).pipe(T.EnvelopePayload()),
+          result: __S(18, __c2, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPagesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(80, __c10, 0));
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -865,50 +921,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(16, __c2, 0).pipe(T.EnvelopePayload()),
+          result: __S(24, __c3, 0).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListPageTestsResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          url: S.String.pipe(T.Label()),
-          region: S.String.pipe(T.Query()),
-          deviceType: S.String.pipe(T.Query()),
-          start: S.String.pipe(T.Query()),
-          end: S.optional(S.String.pipe(T.Query())),
-          tz: S.String.pipe(T.Query()),
-          metrics: S.String.pipe(T.Query()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/speed_api/pages/{url}/trend",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TrendPageRequest" });
-    case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          cls: S.optional(S.NullOr(__S(33, __c4, 1))),
-          fcp: S.optional(S.NullOr(__S(33, __c4, 1))),
-          lcp: S.optional(S.NullOr(__S(33, __c4, 1))),
-          performanceScore: S.optional(S.NullOr(__S(33, __c4, 1))),
-          si: S.optional(S.NullOr(__S(33, __c4, 1))),
-          tbt: S.optional(S.NullOr(__S(33, __c4, 1))),
-          ttfb: S.optional(S.NullOr(__S(33, __c4, 1))),
-          tti: S.optional(S.NullOr(__S(33, __c4, 1))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "TrendPageResponse" });
   }
 }
 function __c5(j: number): any {
@@ -939,7 +955,7 @@ function __c6(j: number): any {
           label: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ObservatoryLabeledRegion" });
+      ).annotate({ identifier: "LabeledRegion" });
   }
 }
 function __c7(j: number): any {
@@ -951,7 +967,7 @@ function __c7(j: number): any {
           detail: S.optional(S.NullOr(S.String)),
           finalDisplayedUrl: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ObservatoryLighthouseReportError" });
+      ).annotate({ identifier: "LighthouseReportError" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -968,7 +984,7 @@ function __c7(j: number): any {
           ttfb: S.optional(S.NullOr(S.Number)),
           tti: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "ObservatoryLighthouseReport" });
+      ).annotate({ identifier: "LighthouseReport" });
   }
 }
 function __c8(j: number): any {
@@ -1032,7 +1048,7 @@ function __c10(j: number): any {
           scheduleFrequency: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ObservatoryPageTest" });
+      ).annotate({ identifier: "PageTest" });
   }
 }
 function __c11(j: number): any {
@@ -1112,21 +1128,37 @@ function __c15(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           url: S.String.pipe(T.Label()),
-          region: S.optional(S.String.pipe(T.Query())),
+          region: S.String.pipe(T.Query()),
+          deviceType: S.String.pipe(T.Query()),
+          start: S.String.pipe(T.Query()),
+          end: S.optional(S.String.pipe(T.Query())),
+          tz: S.String.pipe(T.Query()),
+          metrics: S.String.pipe(T.Query()),
         })
           .pipe(
-            T.Http({ method: "GET", uri: "/zones/{zone_id}/speed_api/schedule/{url}", code: 200 }),
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/speed_api/pages/{url}/trend",
+              code: 200,
+            }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetScheduleRequest" });
+      ).annotate({ identifier: "GetPageTrendRequest" });
     case 1:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.Number));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          frequency: S.optional(S.NullOr(S.String)),
-          region: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          cls: S.optional(S.NullOr(__S(121, __c15, 1))),
+          fcp: S.optional(S.NullOr(__S(121, __c15, 1))),
+          lcp: S.optional(S.NullOr(__S(121, __c15, 1))),
+          performanceScore: S.optional(S.NullOr(__S(121, __c15, 1))),
+          si: S.optional(S.NullOr(__S(121, __c15, 1))),
+          tbt: S.optional(S.NullOr(__S(121, __c15, 1))),
+          ttfb: S.optional(S.NullOr(__S(121, __c15, 1))),
+          tti: S.optional(S.NullOr(__S(121, __c15, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetScheduleResponse" });
+      ).annotate({ identifier: "GetPageTrendResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

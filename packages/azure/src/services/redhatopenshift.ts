@@ -854,7 +854,7 @@ export type FipsValidatedModules = "Disabled" | "Enabled";
 /** ClusterProfile represents a cluster profile. */
 export interface ClusterProfile {
   /** The pull secret for the cluster. */
-  pullSecret?: string | Redacted.Redacted<string> | undefined;
+  pullSecret?: Redacted.Redacted<string> | undefined;
   /** The domain for the cluster. */
   domain?: string | undefined;
   /** The version of the cluster. */
@@ -876,7 +876,7 @@ export interface ServicePrincipalProfile {
   /** The client ID used for the cluster. */
   clientId?: string | undefined;
   /** The client secret used for the cluster. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** PlatformWorkloadIdentity stores information representing a single workload identity. */
 export interface PlatformWorkloadIdentity {
@@ -1273,7 +1273,7 @@ export interface HcpOpenShiftClustersRequestAdminCredentialRequest {
 /** HCP cluster admin credential */
 export interface HcpOpenShiftClusterAdminCredential {
   /** Admin kubeconfig with a temporary client certificate */
-  kubeconfig: string | Redacted.Redacted<string>;
+  kubeconfig: Redacted.Redacted<string>;
   /** Expiration timestamp for the kubeconfig's client certificate */
   expirationTimestamp: string;
   /** The Location header contains the URL where the status of the long running operation can be checked. */
@@ -1496,7 +1496,7 @@ export interface ListOpenShiftClusterAdminCredentialsRequest {
 /** OpenShiftClusterAdminKubeconfig represents an OpenShift cluster's admin kubeconfig. */
 export interface OpenShiftClusterAdminKubeconfig {
   /** The base64-encoded kubeconfig file. */
-  kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  kubeconfig?: Redacted.Redacted<string> | undefined;
 }
 export interface ListOpenShiftClusterByResourceGroupRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1563,7 +1563,7 @@ export interface OpenShiftClusterCredentials {
   /** The username for the kubeadmin user. */
   kubeadminUsername?: string | undefined;
   /** The password for the kubeadmin user. */
-  kubeadminPassword?: string | Redacted.Redacted<string> | undefined;
+  kubeadminPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ListOpenShiftClustersRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -1764,7 +1764,7 @@ export type OpenShiftClustersCreateOrUpdateRequestTagsMap = { [key: string]: str
 /** ClusterProfile represents a cluster profile. */
 export interface ClusterProfileInput {
   /** The pull secret for the cluster. */
-  pullSecret?: string | Redacted.Redacted<string> | undefined;
+  pullSecret?: Redacted.Redacted<string> | undefined;
   /** The domain for the cluster. */
   domain?: string | undefined;
   /** The version of the cluster. */

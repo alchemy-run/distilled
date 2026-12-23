@@ -60,7 +60,7 @@ export type GetStorageByStorageResult = { [key: string]: unknown | undefined };
 export type GetStorageByStorageResponse = GetStorageByStorageResult;
 export interface PostStorageRequest {}
 export interface PostStorageResultConfig {
-  "encryption-key"?: string | Redacted.Redacted<string> | undefined;
+  "encryption-key"?: Redacted.Redacted<string> | undefined;
 }
 export type PostStorageResultType =
   | "btrfs"

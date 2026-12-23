@@ -1,0 +1,650 @@
+{
+  "description": "The spec types three request bodies as an open object and documents their fields in the schema's description instead: `CloudCreateCluster`, `CloudUpdateClusterCloudflare` and `CloudUpdateClusterMlConfig` (https://api.surrealdb.com/openapi/public.yaml read 2026-12-21, \"Forwarded to Cloud untouched, and validated there\"). An unknown field is refused with a 400 that names no field, so a caller has to know them. These shapes are those descriptions: field names, which are required, which take `null`, the `location_hint` values, and the model providers' keys as secrets. The bodies are flattened into the request, as the converter does for every body with documented properties. Live on 2026-12-21: a create with the Earth fields answered 201 (request 37dae8cf-658c-49d8-8435-80d66153f1c7), a settings change that left `network` out kept it and one with `null` cleared it (0ab3d484-ea32-4dfa-af78-7b1c5d8c392a, 2433e5b6-5115-4d09-b4d0-8483ca62dba8), a `location_hint` outside the region was refused with the values that are allowed (3d9fa79d-72e9-400b-9f94-3fc73ce041d3), and an unknown field was refused (0bbe3868-6865-48df-a767-5db95b6a918d). The `ml` bodies have not been sent: no Agent Memory product is open to the test organization.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterMlProviderInput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "api_key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "At most 4 KiB, with no whitespace or control characters. Stored encrypted and never returned.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "extra_body": {
+            "target": "com.surrealdb.cloud#CloudMlProviderExtraBodyMap",
+            "traits": {
+              "smithy.api#documentation": "Extra JSON merged into the provider's requests."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A model provider's key."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterMlAnthropicProviderInput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "api_key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "At most 4 KiB, with no whitespace or control characters. Stored encrypted and never returned.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Anthropic's key. It takes no `extra_body`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterMlOpenaiCompatibleProviderInput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "base_url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "The endpoint's https URL. It must not be or resolve to a loopback, link-local, reserved or cluster address, nor a private one outside the networks SurrealDB has allowed for the organization.",
+              "smithy.api#required": {}
+            }
+          },
+          "api_key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "At most 4 KiB, with no whitespace or control characters. Stored encrypted and never returned.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          },
+          "extra_body": {
+            "target": "com.surrealdb.cloud#CloudMlOpenaiCompatibleProviderExtraBodyMap",
+            "traits": {
+              "smithy.api#documentation": "Extra JSON merged into the endpoint's requests."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "A model endpoint of your own that speaks the OpenAI chat-completions API, used for chat only."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterMlEmbeddingsInput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "api_key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A Gemini key. At most 4 KiB, with no whitespace or control characters. Stored encrypted and never returned.",
+              "smithy.api#required": {},
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterMlHttpBackendInput",
+      "value": {
+        "type": "structure",
+        "members": {
+          "kind": {
+            "target": "com.surrealdb.cloud#CloudMlHttpBackendKind",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "url": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "model": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "api_key": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "At most 4 KiB, with no whitespace or control characters. Stored encrypted and never returned.",
+              "smithy.api#sensitive": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An HTTP service Spectron calls."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterMlModalityInput",
+      "value": {
+        "type": "union",
+        "members": {
+          "CloudMlGeminiBackend": {
+            "target": "com.surrealdb.cloud#CloudMlGeminiBackend"
+          },
+          "ClusterMlHttpBackendInput": {
+            "target": "com.surrealdb.cloud#ClusterMlHttpBackendInput"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterMlRerankerInput",
+      "value": {
+        "type": "union",
+        "members": {
+          "CloudMlGeminiBackend": {
+            "target": "com.surrealdb.cloud#CloudMlGeminiBackend"
+          },
+          "ClusterMlHttpBackendInput": {
+            "target": "com.surrealdb.cloud#ClusterMlHttpBackendInput"
+          },
+          "CloudMlOpenrouterReranker": {
+            "target": "com.surrealdb.cloud#CloudMlOpenrouterReranker"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CreateClusterMlProviders",
+      "value": {
+        "type": "structure",
+        "members": {
+          "openai": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput"
+          },
+          "anthropic": {
+            "target": "com.surrealdb.cloud#ClusterMlAnthropicProviderInput"
+          },
+          "google": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput"
+          },
+          "cerebras": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput"
+          },
+          "openrouter": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput"
+          },
+          "openai_compatible": {
+            "target": "com.surrealdb.cloud#ClusterMlOpenaiCompatibleProviderInput"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The providers the cluster has keys for: at least one."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CreateClusterMlModalities",
+      "value": {
+        "type": "structure",
+        "members": {
+          "ocr": {
+            "target": "com.surrealdb.cloud#ClusterMlModalityInput"
+          },
+          "stt": {
+            "target": "com.surrealdb.cloud#ClusterMlModalityInput"
+          },
+          "clip": {
+            "target": "com.surrealdb.cloud#ClusterMlModalityInput"
+          },
+          "doc_parser": {
+            "target": "com.surrealdb.cloud#CloudMlDocParser"
+          },
+          "reranker": {
+            "target": "com.surrealdb.cloud#ClusterMlRerankerInput"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CreateClusterMl",
+      "value": {
+        "type": "structure",
+        "members": {
+          "providers": {
+            "target": "com.surrealdb.cloud#CreateClusterMlProviders",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "default_llm": {
+            "target": "com.surrealdb.cloud#CloudMlDefaultLlm",
+            "traits": {
+              "smithy.api#documentation": "Names a provider with a key.",
+              "smithy.api#required": {}
+            }
+          },
+          "embeddings": {
+            "target": "com.surrealdb.cloud#ClusterMlEmbeddingsInput",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "modalities": {
+            "target": "com.surrealdb.cloud#CreateClusterMlModalities"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The model configuration of a dedicated Agent Memory cluster."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#ClusterLocationHint",
+      "value": {
+        "type": "enum",
+        "members": {
+          "WNAM": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "wnam"
+            }
+          },
+          "ENAM": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "enam"
+            }
+          },
+          "WEUR": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "weur"
+            }
+          },
+          "EEUR": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "eeur"
+            }
+          },
+          "APAC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "apac"
+            }
+          },
+          "OC": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "oc"
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The Cloudflare location where Earth creates the cluster's database."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CreateClusterCloudflare",
+      "value": {
+        "type": "structure",
+        "members": {
+          "location_hint": {
+            "target": "com.surrealdb.cloud#ClusterLocationHint",
+            "traits": {
+              "smithy.api#documentation": "The Cloudflare location inside the region: `wnam` or `enam` in `cloudflare-us`, `weur` or `eeur` in `cloudflare-eu`, any of those or `apac` or `oc` in `cloudflare-world`. A placement, not data residency. It cannot change after create."
+            }
+          },
+          "capabilities": {
+            "target": "com.surrealdb.cloud#CloudClusterCapabilities",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "network": {
+            "target": "com.surrealdb.cloud#CloudClusterNetwork",
+            "traits": {
+              "smithy.api#documentation": "Left out, every address is admitted."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An Earth cluster's settings."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CreateClusterResource",
+      "value": {
+        "type": "structure",
+        "members": {
+          "component_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "A component of the product.",
+              "smithy.api#required": {}
+            }
+          },
+          "node_tier_id": {
+            "target": "smithy.api#String"
+          },
+          "replicas": {
+            "target": "smithy.api#Integer"
+          },
+          "storage_gb": {
+            "target": "smithy.api#Integer"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "An override for one component of the product."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CreateClusterResourceList",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.surrealdb.cloud#CreateClusterResource"
+        }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/body/target",
+      "value": "com.surrealdb.cloud#CloudCreateCluster"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/product_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "A product from `listProducts`.",
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/name",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "Unique among the organization's clusters. Surrounding whitespace is removed, and what remains must not be empty.",
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/region",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The slug of one of the product's regions, as `listProducts` lists them (for example `aws-euw1`). Exactly one of `region` and `region_id` is required."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/region_id",
+      "value": {
+        "target": "smithy.api#String",
+        "traits": {
+          "smithy.api#documentation": "The id of one of the product's regions. Prefer `region`."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/cloudflare",
+      "value": {
+        "target": "com.surrealdb.cloud#CreateClusterCloudflare",
+        "traits": {
+          "smithy.api#documentation": "Required exactly when a component of the product lists `cloudflare` in its `required_config` (Earth), and refused otherwise."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/ml",
+      "value": {
+        "target": "com.surrealdb.cloud#CreateClusterMl",
+        "traits": {
+          "smithy.api#documentation": "Required exactly when a component of the product lists `ml` in its `required_config` (an Agent Memory product), and refused otherwise."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/resources",
+      "value": {
+        "target": "com.surrealdb.cloud#CreateClusterResourceList",
+        "traits": {
+          "smithy.api#documentation": "Overrides for particular components. Components not listed take the product's defaults."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateClusterRequest/members/access_type",
+      "value": {
+        "target": "com.surrealdb.cloud#CloudAccessType",
+        "traits": {
+          "smithy.api#documentation": "Which networks reach the Agent Memory user API; `public` when absent. `private` and `dual` need a dedicated Agent Memory product, PrivateLink enabled for the organization and a region that offers it."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.surrealdb.cloud#CloudCreateCluster"
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflareRequest/members/body/target",
+      "value": "com.surrealdb.cloud#CloudUpdateClusterCloudflare"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflareRequest/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflareRequest/members/capabilities",
+      "value": {
+        "target": "com.surrealdb.cloud#CloudClusterCapabilities",
+        "traits": {
+          "smithy.api#documentation": "Replaces the cluster's capabilities whole.",
+          "smithy.api#required": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflareRequest/members/network",
+      "value": {
+        "target": "com.surrealdb.cloud#CloudClusterNetwork",
+        "traits": {
+          "smithy.api#documentation": "Left out, the cluster keeps its network; an object replaces it whole, and `null` opens the cluster to every address again.",
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterCloudflare"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#UpdateClusterMlProviders",
+      "value": {
+        "type": "structure",
+        "members": {
+          "openai": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "anthropic": {
+            "target": "com.surrealdb.cloud#ClusterMlAnthropicProviderInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "google": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "cerebras": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "openrouter": {
+            "target": "com.surrealdb.cloud#ClusterMlProviderInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "openai_compatible": {
+            "target": "com.surrealdb.cloud#ClusterMlOpenaiCompatibleProviderInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Each provider is replaced whole when present; `null` removes it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#UpdateClusterMlModalities",
+      "value": {
+        "type": "structure",
+        "members": {
+          "ocr": {
+            "target": "com.surrealdb.cloud#ClusterMlModalityInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "stt": {
+            "target": "com.surrealdb.cloud#ClusterMlModalityInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "clip": {
+            "target": "com.surrealdb.cloud#ClusterMlModalityInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "doc_parser": {
+            "target": "com.surrealdb.cloud#CloudMlDocParser",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          },
+          "reranker": {
+            "target": "com.surrealdb.cloud#ClusterMlRerankerInput",
+            "traits": {
+              "com.distilled.openapi#nullable": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Each modality is replaced whole when present, so one that keeps its `api_key` sends it again; `null` removes it."
+        }
+      }
+    },
+    {
+      "op": "test",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMlRequest/members/body/target",
+      "value": "com.surrealdb.cloud#CloudUpdateClusterMlConfig"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMlRequest/members/body"
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMlRequest/members/providers",
+      "value": {
+        "target": "com.surrealdb.cloud#UpdateClusterMlProviders",
+        "traits": {
+          "smithy.api#documentation": "The last provider key cannot be cleared."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMlRequest/members/default_llm",
+      "value": {
+        "target": "com.surrealdb.cloud#CloudMlDefaultLlm",
+        "traits": {
+          "smithy.api#documentation": "Names a provider with a key; `null` clears it.",
+          "com.distilled.openapi#nullable": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMlRequest/members/embeddings",
+      "value": {
+        "target": "com.surrealdb.cloud#ClusterMlEmbeddingsInput",
+        "traits": {
+          "smithy.api#documentation": "Cannot be cleared."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMlRequest/members/modalities",
+      "value": {
+        "target": "com.surrealdb.cloud#UpdateClusterMlModalities"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.surrealdb.cloud#CloudUpdateClusterMlConfig"
+    }
+  ]
+}

@@ -2,16 +2,6 @@
   "description": "Align queues#ConsumersCreate with distilled cloudflare/queues createConsumer",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#CreateConsumer/input/target",
-      "value": "com.cloudflare.queues#CreateConsumerRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#CreateConsumer/output/target",
-      "value": "com.cloudflare.queues#CreateConsumerResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#CreateConsumer/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align magic_network_monitoring#ConfigsDelete with distilled cloudflare/magic-network-monitoring deleteConfig",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#DeleteConfig/input/target",
-      "value": "com.cloudflare.magic_network_monitoring#DeleteConfigRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_network_monitoring#DeleteConfig/output/target",
-      "value": "com.cloudflare.magic_network_monitoring#DeleteConfigResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_network_monitoring#DeleteConfig/errors",
       "value": [

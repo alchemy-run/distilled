@@ -2,16 +2,6 @@
   "description": "Align magic_transit#IpsecTunnelsDelete with distilled cloudflare/magic-transit deleteIpsecTunnel",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#DeleteIpsecTunnel/input/target",
-      "value": "com.cloudflare.magic_transit#DeleteIpsecTunnelRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#DeleteIpsecTunnel/output/target",
-      "value": "com.cloudflare.magic_transit#DeleteIpsecTunnelResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#DeleteIpsecTunnel/errors",
       "value": [
@@ -25,11 +15,6 @@
           "target": "com.cloudflare.magic_transit#Forbidden"
         }
       ]
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#DeleteIpsecTunnelRequest/members/xMagicNewHcTarget",
-      "path": "/shapes/com.cloudflare.magic_transit#DeleteIpsecTunnelRequest/members/xMagicNewHcTarget"
     }
   ]
 }

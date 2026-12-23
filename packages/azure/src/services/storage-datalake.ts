@@ -362,7 +362,7 @@ export interface CreatePathRequest {
   /** Specify this header value to operate only on a blob if it has not been modified since the specified date/time. */
   xMsSourceIfUnmodifiedSince?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -518,7 +518,7 @@ export interface FlushPathDataRequest {
   /** Provides a client-generated, opaque value with a 1 KB character limit that is recorded in the analytics logs when storage analytics logging is enabled. */
   xMsClientRequestId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -888,7 +888,7 @@ export interface PathAppendDataRequest {
   /** Provides a client-generated, opaque value with a 1 KB character limit that is recorded in the analytics logs when storage analytics logging is enabled. */
   xMsClientRequestId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -997,7 +997,7 @@ export interface ReadPathRequest {
   /** Specify this header value to operate only on a blob if it has not been modified since the specified date/time. */
   ifUnmodifiedSince?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -2571,7 +2571,7 @@ function __c7(j: number): any {
           delimiter: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           showonly: S.optional(S.String.pipe(T.Query())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),

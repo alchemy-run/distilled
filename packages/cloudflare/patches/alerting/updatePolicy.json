@@ -2,16 +2,6 @@
   "description": "Align alerting#PoliciesUpdate with distilled cloudflare/alerting updatePolicy",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#UpdatePolicy/input/target",
-      "value": "com.cloudflare.alerting#UpdatePolicyRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#UpdatePolicy/output/target",
-      "value": "com.cloudflare.alerting#UpdatePolicyResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#UpdatePolicy/errors",
       "value": [

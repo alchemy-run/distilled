@@ -80,7 +80,7 @@ export class NotFound
 export type CreateIntakeRequestRegionId = "eu01" | "eu02";
 export interface DremioAuth {
   /** A Dremio personal access token for authentication */
-  personalAccessToken: string | Redacted.Redacted<string>;
+  personalAccessToken: Redacted.Redacted<string>;
   /** The URL to the Dremio instance's OAuth 2.0 token endpoint */
   tokenEndpoint: string;
 }
@@ -220,7 +220,7 @@ export interface CreateIntakeUserRequest {
   /** Labels are key-value pairs associated with the resource. */
   labels?: CreateIntakeUserRequestLabelsMap | null | undefined;
   /** A password chosen by the user. The password must consist of at least of each of these categories: * lower case letter * upper case letter * number * other character */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   type?: UserType | (string & {}) | undefined;
 }
 /** Configuration properties for supported clients. */
@@ -373,7 +373,7 @@ export interface ListIntakeUsersResponse {
 export type UpdateIntakeRequestRegionId = "eu01" | "eu02";
 export interface DremioAuthPatch {
   /** A Dremio personal access token for authentication */
-  personalAccessToken?: string | Redacted.Redacted<string> | undefined;
+  personalAccessToken?: Redacted.Redacted<string> | undefined;
   /** The URL to the Dremio instance's OAuth 2.0 token endpoint */
   tokenEndpoint?: string | undefined;
 }
@@ -460,7 +460,7 @@ export interface UpdateIntakeUserRequest {
   /** Labels are key-value pairs associated with the resource. To update labels: - Provide a new set of key-value pairs to replace the existing labels. - Send empty object `{}` to remove all labels. - Omit this field to leave the labels unchanged. */
   labels?: UpdateIntakeUserRequestLabelsMap | null | undefined;
   /** A password chosen by the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   type?: UserType | (string & {}) | undefined;
 }
 export type CreateIntakeError = BadRequest | Conflict | StackitOpError;

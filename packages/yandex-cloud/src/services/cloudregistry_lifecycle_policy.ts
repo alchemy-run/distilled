@@ -30,12 +30,16 @@ const TELEMETRY = {
 } as const;
 
 /** State of the lifecycle policy. */
-export type LifecyclePolicyState = "LIFECYCLE_POLICY_STATE_UNSPECIFIED" | "DISABLED" | "ENABLED";
+export type LifecyclePolicyState =
+  | "LIFECYCLE_POLICY_STATE_UNSPECIFIED"
+  | "DISABLED"
+  | "ENABLED"
+  | (string & {});
 export interface ChangeStateRequest {
   /** ID of the lifecycle policy to change state. */
   policyId: string;
   /** Target state of the lifecycle policy. */
-  state?: LifecyclePolicyState | (string & {}) | undefined;
+  state?: LifecyclePolicyState | undefined;
 }
 export interface ChangeStateResponse {}
 /** Rule that keeps artifacts younger than specified age. */
@@ -57,7 +61,8 @@ export interface DeleteByVersionCondition {
 export type DeleteLifecycleRuleKind =
   | "DELETE_LIFECYCLE_RULE_KIND_UNSPECIFIED"
   | "HARD_DELETE"
-  | "SOFT_DELETE";
+  | "SOFT_DELETE"
+  | (string & {});
 /** Rule that deletes artifacts based on specified conditions. */
 export interface DeleteLifecycleRule {
   /** Delete artifacts older than specified days. */
@@ -67,7 +72,7 @@ export interface DeleteLifecycleRule {
   /** Always delete (use with caution). */
   always?: boolean | undefined;
   /** Type of deletion. */
-  type?: DeleteLifecycleRuleKind | (string & {}) | undefined;
+  type?: DeleteLifecycleRuleKind | undefined;
   /** Cooldown period in days before deletion. */
   cooldownPeriodDays?: string | undefined;
 }
@@ -75,21 +80,23 @@ export type DockerFiltersTagStatus =
   | "TAG_STATUS_UNSPECIFIED"
   | "TAG_STATUS_ANY"
   | "TAGGED"
-  | "UNTAGGED";
+  | "UNTAGGED"
+  | (string & {});
 /** Docker-specific filters for lifecycle rules. */
 export interface DockerFilters {
   /** Filter by tag status. */
-  tagStatus?: DockerFiltersTagStatus | (string & {}) | undefined;
+  tagStatus?: DockerFiltersTagStatus | undefined;
 }
 export type MavenFiltersVersionType =
   | "VERSION_TYPE_UNSPECIFIED"
   | "VERSION_TYPE_ANY"
   | "RELEASE"
-  | "SNAPSHOT";
+  | "SNAPSHOT"
+  | (string & {});
 /** Maven-specific filters for lifecycle rules. */
 export interface MavenFilters {
   /** Filter by version type. */
-  versionType?: MavenFiltersVersionType | (string & {}) | undefined;
+  versionType?: MavenFiltersVersionType | undefined;
 }
 /** A rule that defines lifecycle policy behavior. */
 export interface LifecycleRule {
@@ -121,7 +128,7 @@ export interface CreateLifecyclePolicyRequest {
   /** List of lifecycle rules. */
   rules?: LifecycleRuleList | undefined;
   /** Initial state of the lifecycle policy. */
-  state?: LifecyclePolicyState | (string & {}) | undefined;
+  state?: LifecyclePolicyState | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -240,7 +247,8 @@ export type LifecycleRuleType =
   | "LIFECYCLE_RULE_TYPE_UNSPECIFIED"
   | "LIFECYCLE_RULE_TYPE_HARD_DELETE"
   | "LIFECYCLE_RULE_TYPE_SOFT_DELETE"
-  | "LIFECYCLE_RULE_TYPE_RETAIN";
+  | "LIFECYCLE_RULE_TYPE_RETAIN"
+  | (string & {});
 /** Rule that matched the artifact during the dry run. */
 export interface AffectedArtifactTriggeredRule {
   /** Type of the rule that matched. */
@@ -375,7 +383,7 @@ export interface UpdateLifecyclePolicyRequest {
   /** List of lifecycle rules. */
   rules?: LifecycleRuleList | undefined;
   /** State of the lifecycle policy. */
-  state?: LifecyclePolicyState | (string & {}) | undefined;
+  state?: LifecyclePolicyState | undefined;
 }
 export interface UpdateLifecyclePolicyResponse {
   /** ID of the operation. */
@@ -656,20 +664,20 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c2, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c2, 1)),
           response: S.optional(S.Unknown),
@@ -682,19 +690,19 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          youngerThanDays: S.optional(S.String),
+          youngerThanDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "KeepByAgeLifecycleRule" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keepVersionsCount: S.optional(S.String),
+          keepVersionsCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "KeepByVersionLifecycleRule" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versionsCountGreaterThan: S.optional(S.String),
+          versionsCountGreaterThan: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DeleteByVersionCondition" });
     case 3:
@@ -703,20 +711,24 @@ function __c3(j: number): any {
           olderThanDays: S.optional(S.String),
           versionCondition: S.optional(__S(26, __c3, 2)),
           always: S.optional(S.Boolean),
-          type: S.optional(S.String),
-          cooldownPeriodDays: S.optional(S.String),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DELETE_LIFECYCLE_RULE_KIND_UNSPECIFIED"),
+          ),
+          cooldownPeriodDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DeleteLifecycleRule" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tagStatus: S.optional(S.String),
+          tagStatus: S.optional(S.String).pipe(S.withDecodingDefaultKey("TAG_STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "DockerFilters" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          versionType: S.optional(S.String),
+          versionType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("VERSION_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "MavenFilters" });
     case 6:
@@ -727,9 +739,9 @@ function __c3(j: number): any {
           delete: S.optional(__S(27, __c3, 3)),
           dockerFilters: S.optional(__S(28, __c3, 4)),
           mavenFilters: S.optional(__S(29, __c3, 5)),
-          pathPrefix: S.optional(S.String),
-          versionRegexp: S.optional(S.String),
-          description: S.optional(S.String),
+          pathPrefix: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionRegexp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LifecycleRule" });
     case 7:
@@ -775,12 +787,12 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          policyId: S.String,
+          policyId: S.String.pipe(S.withDecodingDefaultKey("")),
           runAt: S.optional(S.String),
-          artifactsToHardDeleteCount: S.String,
-          artifactsToSoftDeleteCount: S.String,
-          dryRunId: S.String,
-          policySnapshot: __S(31, __c3, 7),
+          artifactsToHardDeleteCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          artifactsToSoftDeleteCount: S.String.pipe(S.withDecodingDefaultKey("0")),
+          dryRunId: S.String.pipe(S.withDecodingDefaultKey("")),
+          policySnapshot: __S(31, __c3, 7).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetDryRunResultResponse" });
   }
@@ -807,16 +819,16 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
-          rules: __S(31, __c3, 7),
-          state: S.String,
-          registryId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          rules: __S(31, __c3, 7).pipe(S.withDecodingDefaultKey([])),
+          state: S.String.pipe(S.withDecodingDefaultKey("LIFECYCLE_POLICY_STATE_UNSPECIFIED")),
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           modifiedAt: S.optional(S.String),
-          createdBy: S.String,
-          modifiedBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          modifiedBy: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetLifecyclePolicyResponse" });
   }
@@ -844,16 +856,16 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ruleType: S.String,
-          ruleIndex: S.String,
+          ruleType: S.String.pipe(S.withDecodingDefaultKey("LIFECYCLE_RULE_TYPE_UNSPECIFIED")),
+          ruleIndex: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "AffectedArtifactTriggeredRule" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          path: S.String,
-          version: S.String,
-          artifactId: S.String,
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
+          artifactId: S.String.pipe(S.withDecodingDefaultKey("")),
           affectedBy: S.optional(__S(73, __c9, 1)),
         }),
       ).annotate({ identifier: "AffectedArtifact" });
@@ -862,8 +874,8 @@ function __c9(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          artifacts: __S(75, __c9, 3),
-          nextPageToken: S.String,
+          artifacts: __S(75, __c9, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDryRunArtifactsResponse" });
   }
@@ -893,8 +905,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(81, __c10, 1),
-          nextPageToken: S.String,
+          results: __S(81, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDryRunResultsResponse" });
   }
@@ -921,8 +933,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policies: __S(89, __c11, 1),
-          nextPageToken: S.String,
+          policies: __S(89, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLifecyclePolicyResponse" });
   }

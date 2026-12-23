@@ -2,16 +2,6 @@
   "description": "Align spectrum#AppsUpdate with distilled cloudflare/spectrum updateApp",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#UpdateApp/input/target",
-      "value": "com.cloudflare.spectrum#UpdateAppRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#UpdateApp/output/target",
-      "value": "com.cloudflare.spectrum#UpdateAppResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.spectrum#UpdateApp/errors",
       "value": [

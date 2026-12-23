@@ -2,16 +2,6 @@
   "description": "Align addressing#AddressMapsList with distilled cloudflare/addressing listAddressMaps",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#ListAddressMaps/input/target",
-      "value": "com.cloudflare.addressing#ListAddressMapsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.addressing#ListAddressMaps/output/target",
-      "value": "com.cloudflare.addressing#ListAddressMapsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.addressing#ListAddressMaps/traits/smithy.api#paginated",
       "value": {

@@ -89,7 +89,7 @@ export interface GetRuntimeLogsRequest {
 }
 export interface GetRuntimeLogsResponse {}
 export type GetRuntimeLogsError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Get logs for a deployment Returns a stream of logs for a given deployment. */
+/** Get logs for a deployment Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan's line limit. A final line can indicate a limit with `source: "delimiter"` and `level: "error"`. For a bounded JSON response, call `POST /v1/observability/events` with `event: "vercel.log"` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects. */
 export const getRuntimeLogs: API.OperationMethod<
   GetRuntimeLogsRequest,
   GetRuntimeLogsResponse,

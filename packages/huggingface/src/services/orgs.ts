@@ -133,6 +133,7 @@ export type ExportAuditLogResponseBodyItemType =
   | "org.settings.profile"
   | "org.settings.resource_groups"
   | "org.settings.publisher_gating"
+  | "org.settings.gated_repositories"
   | "org.settings.inference_providers"
   | "org.settings.inference_providers.keys.add"
   | "org.settings.inference_providers.keys.remove"
@@ -160,6 +161,10 @@ export type ExportAuditLogResponseBodyItemType =
   | "org.token_approval.authorization_request.denied"
   | "org.token_repo_scope.enabled"
   | "org.token_repo_scope.disabled"
+  | "org.token_fine_grained.enabled"
+  | "org.token_fine_grained.disabled"
+  | "org.token_classic_exemption.enabled"
+  | "org.token_classic_exemption.disabled"
   | "org.oauth_app_approval.enabled"
   | "org.oauth_app_approval.disabled"
   | "org.oauth_app_approval.requested"
@@ -545,24 +550,25 @@ export interface ListMemberAccessTokensResponseBodyItemOwner {
   fullname: string;
   avatarUrl: string;
 }
-/** `pending` while the token awaits an administrator's decision, `approved` once it may act on the organization, `denied` if an administrator refused it, and `revoked` if an administrator withdrew access it had already been granted */
+/** `pending` while the token awaits an administrator's decision, `approved` once it may act on the organization, `denied` if an administrator refused it, `revoked` if an administrator withdrew access it had already been granted, and `exempt` for `read` and `write` tokens created before the organization exempted existing tokens from its token policy: they work without being fine-grained or approved, and an administrator can still revoke them */
 export type ListMemberAccessTokensResponseBodyItemAuthorizationStatus =
   | "pending"
   | "approved"
   | "revoked"
-  | "denied";
+  | "denied"
+  | "exempt";
 /** User who granted the token its access. Absent when `authorizedAt` is, and when that account has since been deleted */
 export interface ListMemberAccessTokensResponseBodyItemAuthorizationAuthorizer {
   name: string;
   fullname: string;
   avatarUrl: string;
 }
-/** Where the token stands in the organization's approval flow. Reported by organizations that require administrator approval of member tokens, and on any token whose access has been revoked */
+/** Where the token stands in the organization's approval flow. Reported by organizations that require administrator approval of member tokens, on any token whose access has been revoked, and on `exempt` tokens */
 export interface ListMemberAccessTokensResponseBodyItemAuthorization {
-  /** `pending` while the token awaits an administrator's decision, `approved` once it may act on the organization, `denied` if an administrator refused it, and `revoked` if an administrator withdrew access it had already been granted */
+  /** `pending` while the token awaits an administrator's decision, `approved` once it may act on the organization, `denied` if an administrator refused it, `revoked` if an administrator withdrew access it had already been granted, and `exempt` for `read` and `write` tokens created before the organization exempted existing tokens from its token policy: they work without being fine-grained or approved, and an administrator can still revoke them */
   status: ListMemberAccessTokensResponseBodyItemAuthorizationStatus;
-  /** Date the token first requested access to the organization */
-  requestedAt: string;
+  /** Date the token first requested access to the organization. Absent on `exempt` tokens */
+  requestedAt?: string | undefined;
   /** Date the token was granted access, recorded when the organization grants it automatically because the owner already holds write access */
   authorizedAt?: string | undefined;
   /** User who granted the token its access. Absent when `authorizedAt` is, and when that account has since been deleted */
@@ -672,7 +678,8 @@ export type ListMemberAccessTokensResponseBodyItemFineGrainedScopedItemPermissio
   | "job.read"
   | "job.write"
   | "vps.read"
-  | "vps.write";
+  | "vps.write"
+  | "zero-gpu.write";
 /** Permissions the token holds on the entity */
 export type ListMemberAccessTokensResponseBodyItemFineGrainedScopedItemPermissionsList =
   Array<ListMemberAccessTokensResponseBodyItemFineGrainedScopedItemPermissionsItem>;
@@ -705,7 +712,7 @@ export interface ListMemberAccessTokensResponseBodyItem {
   lastUsedAt?: string | undefined;
   /** Organization member the token belongs to */
   owner: ListMemberAccessTokensResponseBodyItemOwner;
-  /** Where the token stands in the organization's approval flow. Reported by organizations that require administrator approval of member tokens, and on any token whose access has been revoked */
+  /** Where the token stands in the organization's approval flow. Reported by organizations that require administrator approval of member tokens, on any token whose access has been revoked, and on `exempt` tokens */
   authorization?: ListMemberAccessTokensResponseBodyItemAuthorization | undefined;
   /** Permissions carried by a `fineGrained` token, narrowed to those that bear on the organization. Absent on `read` and `write` tokens, whose access is not expressed as a permission list, and never covering the account-wide permissions the token may hold elsewhere */
   fineGrained?: ListMemberAccessTokensResponseBodyItemFineGrained | undefined;
@@ -778,6 +785,7 @@ export type OAuthAppApprovalsResponseBodyItemAppScopeItem =
   | "read-memberships"
   | "inference-api"
   | "jobs"
+  | "vps"
   | "read-endpoints"
   | "write-endpoints"
   | "webhooks"
@@ -817,6 +825,13 @@ export interface OAuthAppApprovalsResponseBodyItem {
 }
 export type OAuthAppApprovalsResponseBodyList = Array<OAuthAppApprovalsResponseBodyItem>;
 export type OAuthAppApprovalsResponse = OAuthAppApprovalsResponseBodyList;
+export interface OAuthAppPolicyRequest {
+  name: string;
+  requiresApproval: boolean;
+}
+export interface OAuthAppPolicyResponse {
+  requiresApproval: boolean;
+}
 export interface RevokeMemberTokenRequest {
   name: string;
   tokenId: string;
@@ -824,7 +839,7 @@ export interface RevokeMemberTokenRequest {
 export interface RevokeMemberTokenResponse {}
 /** OIDC client secret */
 export interface RotateSsoCredentialsRequestBodyCase0 {
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 /** SAML IdP x509 certificate */
 export interface RotateSsoCredentialsRequestBodyCase1 {
@@ -937,11 +952,13 @@ export interface UpdateNetworkSecurityResponse {
 export interface UpdateTokenPolicyRequest {
   name: string;
   enforceFineGrained: boolean;
+  exemptExistingClassicTokens?: boolean | undefined;
   requiresApproval?: boolean | undefined;
   requiresRepoScope?: boolean | undefined;
 }
 export interface UpdateTokenPolicyResponse {
   enforceFineGrained: boolean;
+  exemptExistingClassicTokens: boolean;
   requiresApproval: boolean;
   requiresRepoScope: boolean;
 }
@@ -1007,7 +1024,7 @@ export const changeMemberRole: API.OperationMethod<
   ChangeMemberRoleError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(370, __c23, 2) as any as S.Schema<ChangeMemberRoleRequest>,
+  input: __S(386, __c24, 2) as any as S.Schema<ChangeMemberRoleRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<ChangeMemberRoleResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
@@ -1025,8 +1042,8 @@ export const creditsPurchaseLink: API.OperationMethod<
   CreditsPurchaseLinkError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreditsPurchaseLinkRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<CreditsPurchaseLinkResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<CreditsPurchaseLinkRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<CreditsPurchaseLinkResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1043,7 +1060,7 @@ export const denyMemberToken: API.OperationMethod<
   DenyMemberTokenError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DenyMemberTokenRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<DenyMemberTokenRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DenyMemberTokenResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
@@ -1061,7 +1078,7 @@ export const denyOAuthApp: API.OperationMethod<
   DenyOAuthAppError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DenyOAuthAppRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<DenyOAuthAppRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<DenyOAuthAppResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
@@ -1079,8 +1096,8 @@ export const exportAuditLog: API.OperationMethod<
   ExportAuditLogError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ExportAuditLogRequest>,
-  output: __S(439, __c27, 7) as any as S.Schema<ExportAuditLogResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<ExportAuditLogRequest>,
+  output: __S(455, __c28, 7) as any as S.Schema<ExportAuditLogResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1097,8 +1114,8 @@ export const exportBlogAnalytics: API.OperationMethod<
   ExportBlogAnalyticsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ExportBlogAnalyticsRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<ExportBlogAnalyticsResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<ExportBlogAnalyticsRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<ExportBlogAnalyticsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1115,8 +1132,8 @@ export const exportRepoAnalytics: API.OperationMethod<
   ExportRepoAnalyticsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<ExportRepoAnalyticsRequest>,
-  output: __S(464, __c29, 0) as any as S.Schema<ExportRepoAnalyticsResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<ExportRepoAnalyticsRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<ExportRepoAnalyticsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1341,6 +1358,24 @@ export const oAuthAppApprovals: API.OperationMethod<
   span: "OAuthAppApprovals",
 }));
 
+export type OAuthAppPolicyError = HuggingFaceOpError;
+/** OAuth app policy Turn admin approval of third-party OAuth apps on or off. While it's on, OAuth tokens only get a member's rights in the organization for apps an admin has approved. Third-party means any app not made by Hugging Face and not owned by or bound to the organization. That includes the apps of the organization's own Spaces, because any member who can write to a Space can enable OAuth on it. */
+export const oAuthAppPolicy: API.OperationMethod<
+  OAuthAppPolicyRequest,
+  OAuthAppPolicyResponse,
+  OAuthAppPolicyError,
+  HuggingFaceOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(288, __c18, 0) as any as S.Schema<OAuthAppPolicyRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<OAuthAppPolicyResponse>,
+  errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
+  protocol: HuggingFaceProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "OAuthAppPolicy",
+}));
+
 export type RevokeMemberTokenError = HuggingFaceOpError;
 /** Revoke member token An org admin can revoke a token's access to the org. The token itself isn't deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint. */
 export const revokeMemberToken: API.OperationMethod<
@@ -1349,7 +1384,7 @@ export const revokeMemberToken: API.OperationMethod<
   RevokeMemberTokenError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<RevokeMemberTokenRequest>,
+  input: __S(304, __c19, 0) as any as S.Schema<RevokeMemberTokenRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<RevokeMemberTokenResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
@@ -1367,8 +1402,8 @@ export const rotateSsoCredentials: API.OperationMethod<
   RotateSsoCredentialsError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<RotateSsoCredentialsRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<RotateSsoCredentialsResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<RotateSsoCredentialsRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<RotateSsoCredentialsResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1385,7 +1420,7 @@ export const streamUsage: API.OperationMethod<
   StreamUsageError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<StreamUsageRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<StreamUsageRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<StreamUsageResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
@@ -1403,8 +1438,8 @@ export const updateNetworkSecurity: API.OperationMethod<
   UpdateNetworkSecurityError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(340, __c21, 4) as any as S.Schema<UpdateNetworkSecurityRequest>,
-  output: __S(345, __c21, 9) as any as S.Schema<UpdateNetworkSecurityResponse>,
+  input: __S(356, __c22, 4) as any as S.Schema<UpdateNetworkSecurityRequest>,
+  output: __S(361, __c22, 9) as any as S.Schema<UpdateNetworkSecurityResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1414,15 +1449,15 @@ export const updateNetworkSecurity: API.OperationMethod<
 }));
 
 export type UpdateTokenPolicyError = HuggingFaceOpError;
-/** Update token policy Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending. */
+/** Update token policy Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. With `exemptExistingClassicTokens`, READ/WRITE tokens created before it was enabled keep working without approval, so members can migrate to fine-grained tokens at their own pace. Fine-grained tokens are not exempt. Omitted `exemptExistingClassicTokens`, `requiresApproval` and `requiresRepoScope` keep their current value. They are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending. */
 export const updateTokenPolicy: API.OperationMethod<
   UpdateTokenPolicyRequest,
   UpdateTokenPolicyResponse,
   UpdateTokenPolicyError,
   HuggingFaceOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<UpdateTokenPolicyRequest>,
-  output: __S(353, __c22, 1) as any as S.Schema<UpdateTokenPolicyResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<UpdateTokenPolicyRequest>,
+  output: __S(369, __c23, 1) as any as S.Schema<UpdateTokenPolicyResponse>,
   errors: [],
   serviceErrors: HuggingFaceServiceErrors,
   protocol: HuggingFaceProtocol,
@@ -1863,7 +1898,7 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          requestedAt: S.String,
+          requestedAt: S.optional(S.String),
           authorizedAt: S.optional(S.String),
           authorizer: S.optional(__S(224, __c14, 0)),
         }),
@@ -2041,6 +2076,29 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
+          requiresApproval: S.Boolean,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/organizations/{name}/settings/oauth-apps",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "OAuthAppPolicyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          requiresApproval: S.Boolean,
+        }),
+      ).annotate({ identifier: "OAuthAppPolicyResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
           tokenId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -2052,7 +2110,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "RevokeMemberTokenRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2073,7 +2131,7 @@ function __c19(j: number): any {
       });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2085,7 +2143,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "StreamUsageRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2095,7 +2153,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "UpdateNetworkSecurityRequestBlockedContentsItem" });
     case 1:
-      return S.Array(__S(336, __c21, 0));
+      return S.Array(__S(352, __c22, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2104,7 +2162,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "UpdateNetworkSecurityRequestAllowedContentsItem" });
     case 3:
-      return S.Array(__S(338, __c21, 2));
+      return S.Array(__S(354, __c22, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2113,8 +2171,8 @@ function __c21(j: number): any {
           enforceIpRestriction: S.optional(S.Boolean),
           highRateLimits: S.optional(S.Boolean),
           ipRanges: S.optional(__S(80, __c5, 0)),
-          blockedContents: S.optional(__S(337, __c21, 1)),
-          allowedContents: S.optional(__S(339, __c21, 3)),
+          blockedContents: S.optional(__S(353, __c22, 1)),
+          allowedContents: S.optional(__S(355, __c22, 3)),
           keepReposMetadataVisible: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -2132,7 +2190,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "UpdateNetworkSecurityResponseBlockedContentsItem" });
     case 6:
-      return S.Array(__S(341, __c21, 5));
+      return S.Array(__S(357, __c22, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2141,7 +2199,7 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "UpdateNetworkSecurityResponseAllowedContentsItem" });
     case 8:
-      return S.Array(__S(343, __c21, 7));
+      return S.Array(__S(359, __c22, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -2149,8 +2207,8 @@ function __c21(j: number): any {
           enforceIpRestriction: S.Boolean,
           highRateLimits: S.Boolean,
           ipRanges: __S(80, __c5, 0),
-          blockedContents: __S(342, __c21, 6),
-          allowedContents: __S(344, __c21, 8),
+          blockedContents: __S(358, __c22, 6),
+          allowedContents: __S(360, __c22, 8),
           keepReposMetadataVisible: S.Boolean,
           areCidrRangesApproved: S.Boolean,
           validatedIpRanges: __S(80, __c5, 0),
@@ -2158,13 +2216,14 @@ function __c21(j: number): any {
       ).annotate({ identifier: "UpdateNetworkSecurityResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           enforceFineGrained: S.Boolean,
+          exemptExistingClassicTokens: S.optional(S.Boolean),
           requiresApproval: S.optional(S.Boolean),
           requiresRepoScope: S.optional(S.Boolean),
         }).pipe(
@@ -2175,13 +2234,14 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enforceFineGrained: S.Boolean,
+          exemptExistingClassicTokens: S.Boolean,
           requiresApproval: S.Boolean,
           requiresRepoScope: S.Boolean,
         }),
       ).annotate({ identifier: "UpdateTokenPolicyResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2191,14 +2251,14 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ChangeMemberRoleRequestResourceGroupsItem" });
     case 1:
-      return S.Array(__S(368, __c23, 0));
+      return S.Array(__S(384, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
           username: S.String.pipe(T.Label()),
           role: S.String,
-          resourceGroups: S.optional(__S(369, __c23, 1)),
+          resourceGroups: S.optional(__S(385, __c24, 1)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -2209,7 +2269,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ChangeMemberRoleRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2232,7 +2292,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreditsPurchaseLinkResponse" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2249,7 +2309,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DenyMemberTokenRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2266,7 +2326,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DenyOAuthAppRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2321,22 +2381,22 @@ function __c27(j: number): any {
           data: S.optional(S.Unknown),
           message: S.String,
           ip: S.optional(S.String),
-          location: S.optional(__S(433, __c27, 1)),
+          location: S.optional(__S(449, __c28, 1)),
           userAgent: S.optional(S.String),
-          author: __S(434, __c27, 2),
-          token: S.optional(__S(435, __c27, 3)),
-          oauth: S.optional(__S(436, __c27, 4)),
+          author: __S(450, __c28, 2),
+          token: S.optional(__S(451, __c28, 3)),
+          oauth: S.optional(__S(452, __c28, 4)),
         }),
       ).annotate({ identifier: "ExportAuditLogResponseBodyItem" });
     case 6:
-      return S.Array(__S(437, __c27, 5));
+      return S.Array(__S(453, __c28, 5));
     case 7:
-      return S.suspend(() => __S(438, __c27, 6).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(454, __c28, 6).pipe(T.RawResponseRoot())).annotate({
         identifier: "ExportAuditLogResponse",
       });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2352,7 +2412,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "ExportBlogAnalyticsRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.String.pipe(T.RawResponseRoot())).annotate({
@@ -2360,7 +2420,7 @@ function __c29(j: number): any {
       });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

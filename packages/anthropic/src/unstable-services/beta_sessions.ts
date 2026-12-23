@@ -26,7 +26,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -73,26 +74,17 @@ export type AnthropicBetaCase1 =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
   | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
   | "ce-connectors-2026-09-16"
   | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
+  | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "thinking-display-titles-2026-12-01"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type AddSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Mount a file uploaded via the Files API into the session. */
@@ -136,7 +128,26 @@ export interface ArchiveSessionRequest {
 export type BetaManagedAgentsSessionStatus = "rescheduling" | "running" | "idle" | "terminated";
 export type BetaManagedAgentsSessionMetadataMap = { [key: string]: string | undefined };
 /** The model that will power your agent. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type BetaManagedAgentsModel = unknown | string;
+export type BetaManagedAgentsModel =
+  | "claude-opus-5-6"
+  | "claude-sonnet-5-6"
+  | "claude-fable-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-opus-5-5"
+  | "claude-fable-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export type BetaManagedAgentsSpeed = "standard" | "fast";
 /** Low effort. Favors latency over reasoning depth. */
 export interface BetaManagedAgentsEffortLow {
@@ -1034,7 +1045,7 @@ export interface BetaManagedAgentsGitHubRepositoryResourceParams {
   /** Github URL of the repository */
   url: string;
   /** GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones. */
-  authorization_token?: string | Redacted.Redacted<string> | undefined;
+  authorization_token?: Redacted.Redacted<string> | undefined;
   /** Mount path in the container. Defaults to `/workspace/<repo-name>`. */
   mount_path?: string | null | undefined;
   /** Branch or commit to check out. Defaults to the repository's default branch. */
@@ -1251,6 +1262,8 @@ export interface DeleteSessionResourceRequest {
 /** Confirmation of resource deletion. */
 export interface BetaManagedAgentsDeleteSessionResource {
   type: string;
+  /** ID of the deleted session resource. */
+  session_resource_id: string;
   id: string;
 }
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
@@ -2550,7 +2563,7 @@ export interface UpdateSessionResourceRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
   /** New authorization token for the resource. Currently only `github_repository` resources support token rotation. */
-  authorization_token: string | Redacted.Redacted<string>;
+  authorization_token: Redacted.Redacted<string>;
 }
 /** The updated session resource. */
 export type BetaManagedAgentsUpdateSessionResource =
@@ -2639,7 +2652,7 @@ export const deleteSession: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<DeleteSessionRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<BetaManagedAgentsDeletedSession>,
+  output: __S(257, __c16, 1) as any as S.Schema<BetaManagedAgentsDeletedSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2656,8 +2669,8 @@ export const deleteSessionResource: API.OperationMethod<
   DeleteSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteSessionResourceRequest>,
-  output: __S(272, __c17, 0) as any as S.Schema<BetaManagedAgentsDeleteSessionResource>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteSessionResourceRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<BetaManagedAgentsDeleteSessionResource>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2674,7 +2687,7 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetSessionRequest>,
+  input: __S(288, __c18, 0) as any as S.Schema<GetSessionRequest>,
   output: __S(93, __c5, 13) as any as S.Schema<BetaManagedAgentsSession>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -2692,8 +2705,8 @@ export const getSessionResource: API.OperationMethod<
   GetSessionResourceError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetSessionResourceRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<GetSessionResourceResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetSessionResourceRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<GetSessionResourceResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -2710,7 +2723,7 @@ export const getSessionThread: API.OperationMethod<
   GetSessionThreadError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetSessionThreadRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetSessionThreadRequest>,
   output: __S(226, __c14, 2) as any as S.Schema<BetaManagedAgentsSessionThread>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -2730,8 +2743,8 @@ export const listSessionEvents: API.PaginatedOperationMethod<
   BetaManagedAgentsSessionEvent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c22, 0) as any as S.Schema<ListSessionEventsRequest>,
-    output: __S(385, __c24, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
+    input: __S(336, __c21, 0) as any as S.Schema<ListSessionEventsRequest>,
+    output: __S(353, __c22, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -2818,7 +2831,7 @@ export const listSessionThreadEvents: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c8, 0) as any as S.Schema<ListSessionThreadEventsRequest>,
-    output: __S(385, __c24, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
+    output: __S(353, __c22, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -2960,7 +2973,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -3014,7 +3027,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.Unknown,
+          id: S.String,
           speed: S.optional(S.String),
           effort: S.optional(S.Unknown),
           inference_geo: S.optional(S.String),
@@ -3157,7 +3170,7 @@ function __c7(j: number): any {
           order: S.optional(S.String.pipe(T.Query())),
           memory_store_id: S.optional(S.String.pipe(T.Query())),
           deployment_id: S.optional(S.String.pipe(T.Query())),
-          statuses__: S.optional(__S(368, __c23, 0).pipe(T.Query("statuses[]"))),
+          statuses__: S.optional(__S(16, __c1, 0).pipe(T.Query("statuses[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
@@ -3205,7 +3218,7 @@ function __c9(j: number): any {
           session_id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          statuses__: S.optional(__S(368, __c23, 0).pipe(T.Query("statuses[]"))),
+          statuses__: S.optional(__S(16, __c1, 0).pipe(T.Query("statuses[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
@@ -3397,11 +3410,7 @@ function __c16(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/sessions/{session_id}", code: 200 })),
       ).annotate({ identifier: "DeleteSessionRequest" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
@@ -3410,7 +3419,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "BetaManagedAgentsDeletedSession" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3428,9 +3437,17 @@ function __c18(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DeleteSessionResourceRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          session_resource_id: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "BetaManagedAgentsDeleteSessionResource" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3443,7 +3460,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetSessionRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3467,7 +3484,7 @@ function __c20(j: number): any {
       });
   }
 }
-function __c21(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3487,7 +3504,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetSessionThreadRequest" });
   }
 }
-function __c22(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3496,7 +3513,7 @@ function __c22(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          types__: S.optional(__S(368, __c23, 0).pipe(T.Query("types[]"))),
+          types__: S.optional(__S(16, __c1, 0).pipe(T.Query("types[]"))),
           created_at_gte_: S.optional(S.String.pipe(T.Query("created_at[gte]"))),
           created_at_gt_: S.optional(S.String.pipe(T.Query("created_at[gt]"))),
           created_at_lte_: S.optional(S.String.pipe(T.Query("created_at[lte]"))),
@@ -3508,20 +3525,14 @@ function __c22(j: number): any {
       ).annotate({ identifier: "ListSessionEventsRequest" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c24(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(384, __c24, 0),
+          data: __S(352, __c22, 0),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListSessionEvents" });

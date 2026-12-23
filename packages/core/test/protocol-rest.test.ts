@@ -32,10 +32,12 @@ import {
   type RestParseErrorInfo,
 } from "../src/protocol-rest.ts";
 import type { Protocol } from "../src/protocol.ts";
+import { responseStatusOf } from "../src/response-status.ts";
 import * as ResponseValidation from "../src/response-validation.ts";
 import * as L from "../src/schema-lite.ts";
 import * as S from "../src/schema.ts";
 import { SdkError } from "../src/sdk-error.ts";
+import * as Sse from "../src/sse.ts";
 import * as T from "../src/trait.ts";
 
 // =============================================================================
@@ -145,6 +147,19 @@ const ThingInput = S.Struct({
   limit: S.optional(S.Number.pipe(T.Query("limit"))),
   tags: S.optional(S.Array(S.String).pipe(T.Query("tag"))),
   states: S.optional(S.Array(S.String).pipe(T.Query("state"), T.CommaDelimited())),
+  amount: S.optional(
+    S.Struct({
+      value: S.Number,
+      currency: S.String.pipe(T.Body("currency_code")),
+      range: S.optional(S.Struct({ gte: S.optional(S.Number) })),
+    }).pipe(T.Query("amount"), T.DeepObject()),
+  ),
+  window: S.optional(
+    S.Struct({
+      start: S.optional(S.String.pipe(T.Body("start_at"))),
+      kinds: S.optional(S.Array(S.String)),
+    }).pipe(T.Query("window"), T.QueryParams()),
+  ),
   trace: S.optional(S.String.pipe(T.Header("X-Trace-Id"))),
   displayName: S.optional(S.String.pipe(T.Body("display_name"))),
   secret: S.optional(S.String.pipe(SensitiveValue(), T.Body("secret_value"))),
@@ -269,6 +284,30 @@ describe("restProtocol request encoding", () => {
       creds(),
     );
     expect(recorded.requests[0]!.url).toBe("https://api.test/things/t1?state=running%2Cpaused");
+  });
+
+  test("sends a DeepObject query member in bracket notation with wire names", async () => {
+    const recorded: Recorded = { requests: [] };
+    await succeed(
+      createThing({ id: "t1", amount: { value: 10, currency: "EUR", range: { gte: 1 } } }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+    );
+    expect(decodeURIComponent(recorded.requests[0]!.url)).toBe(
+      "https://api.test/things/t1?amount[value]=10&amount[currency_code]=EUR&amount[range][gte]=1",
+    );
+  });
+
+  test("sends each entry of a QueryParams member as its own parameter", async () => {
+    const recorded: Recorded = { requests: [] };
+    await succeed(
+      createThing({ id: "t1", window: { start: "2026-01-01", kinds: ["a", "b"] } }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+    );
+    expect(recorded.requests[0]!.url).toBe(
+      "https://api.test/things/t1?start_at=2026-01-01&kinds=a&kinds=b",
+    );
   });
 
   test("unwraps Redacted input values before serializing them", async () => {
@@ -620,6 +659,42 @@ describe("restProtocol success decoding", () => {
     ).toBeNull();
   });
 
+  describe("an output with no members (the spec declares no body)", () => {
+    const bodylessOp = API.make(() => ({
+      input: ThingInput,
+      output: L.Struct({}),
+      errors: [],
+      serviceErrors: API_ERRORS as any,
+      protocol: DefaultProtocol,
+    }));
+
+    test.each([
+      [null, () => json(null)],
+      ["OK", () => new Response("OK", { status: 200 })],
+      [[1], () => json([1])],
+      [{}, () => new Response(null, { status: 200 })],
+    ])("strict validation passes the body %j through unchecked", async (expected, body) => {
+      expect(
+        await succeed(
+          bodylessOp({ id: "t1" }),
+          fakeClient(body),
+          creds(),
+          ResponseValidation.strict,
+        ),
+      ).toEqual(expected);
+    });
+
+    test("a 4xx still fails with its error", async () => {
+      const error = await failWith(
+        bodylessOp({ id: "t1" }),
+        fakeClient(() => json(null, 404)),
+        creds(),
+        ResponseValidation.strict,
+      );
+      expect(error).toBeInstanceOf(NotFound);
+    });
+  });
+
   test("an empty 200 body decodes to an empty string when the output is a string", async () => {
     const getText = API.make(() => ({
       input: S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
@@ -806,6 +881,232 @@ describe("restProtocol success decoding", () => {
     expect(out.contentType).toBe("image/jpeg");
     const body = await Effect.runPromise(Stream.mkUint8Array(out.body));
     expect(Array.from(body)).toEqual(Array.from(bytes));
+  });
+});
+
+describe("restProtocol JSON header members", () => {
+  const Arg = S.Struct({
+    path: S.String,
+    mode: S.optional(S.Struct({ tag: S.String.pipe(T.Body(".tag")) })),
+    clientModified: S.optional(S.String.pipe(T.Body("client_modified"))),
+  });
+  const Result = S.Struct({
+    name: S.String,
+    contentHash: S.optional(S.String.pipe(T.Body("content_hash"))),
+  });
+  const Input = S.Struct({
+    arg: S.optional(Arg.pipe(T.Header("Dropbox-API-Arg", { json: true }))),
+  }).pipe(T.Http({ method: "POST", uri: "/files/download" }));
+  const opWith = (output: S.Top) =>
+    API.make(() => ({
+      input: Input,
+      output,
+      protocol: DefaultProtocol,
+    })) as unknown as (input: Record<string, unknown>) => Effect.Effect<any, any, any>;
+  const jsonOp = opWith(
+    S.Struct({
+      id: S.optional(S.String),
+      result: S.optional(Result.pipe(T.Header("Dropbox-API-Result", { json: true }))),
+    }),
+  );
+
+  test("sends the member as ASCII JSON text with wire key names", async () => {
+    const recorded: Recorded = { requests: [] };
+    await succeed(
+      jsonOp({ arg: { path: "/café ✓ 😀.txt", mode: { tag: "add" } } }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+    );
+    const header = recorded.requests[0]!.headers["dropbox-api-arg"]!;
+    expect(header).toBe('{"path":"/caf\\u00e9 \\u2713 \\ud83d\\ude00.txt","mode":{".tag":"add"}}');
+    expect(JSON.parse(header)).toEqual({ path: "/café ✓ 😀.txt", mode: { ".tag": "add" } });
+  });
+
+  test("decodes the response header into the member with TS key names", async () => {
+    const out = await succeed(
+      jsonOp({}),
+      fakeClient(() =>
+        json({ id: "f1" }, 200, {
+          "Dropbox-API-Result": '{"name":"caf\\u00e9.txt","content_hash":"abc"}',
+        }),
+      ),
+      creds(),
+      ResponseValidation.strict,
+    );
+    expect(out).toEqual({ id: "f1", result: { name: "café.txt", contentHash: "abc" } });
+  });
+
+  test("decodes the header next to a binary body", async () => {
+    const bytes = new Uint8Array([1, 2, 3]);
+    const out = await succeed(
+      opWith(
+        S.Struct({
+          body: S.Unknown.pipe(RawResponse(), BinaryResponse()),
+          result: S.optional(Result.pipe(T.Header("Dropbox-API-Result", { json: true }))),
+        }),
+      )({}),
+      fakeClient(
+        () =>
+          new Response(bytes, {
+            status: 200,
+            headers: { "dropbox-api-result": '{"name":"a.txt","content_hash":"h"}' },
+          }),
+      ),
+      creds(),
+    );
+    expect(out.result).toEqual({ name: "a.txt", contentHash: "h" });
+    const body = await Effect.runPromise(Stream.mkUint8Array(out.body));
+    expect(Array.from(body)).toEqual([1, 2, 3]);
+  });
+
+  test("a header that is not JSON stays text in lenient mode and fails strict mode", async () => {
+    const respond = () => json({ id: "f1" }, 200, { "dropbox-api-result": "{not json" });
+    const out = await succeed(jsonOp({}), fakeClient(respond), creds());
+    expect(out).toEqual({ id: "f1", result: "{not json" });
+    const error = await failWith(
+      jsonOp({}),
+      fakeClient(respond),
+      creds(),
+      ResponseValidation.strict,
+    );
+    expect(error).toBeInstanceOf(TestParseError);
+  });
+});
+
+describe("restProtocol decoding defaults", () => {
+  // A proto3 message as the generator emits it: fields without presence
+  // carry their default, a message field and an `optional` field do not.
+  const Owner = L.Struct({ id: L.String.pipe(L.withDecodingDefaultKey("")) });
+  const Machine = L.Struct({
+    name: L.String.pipe(L.withDecodingDefaultKey("")),
+    ready: L.Boolean.pipe(L.withDecodingDefaultKey(false)),
+    cpus: L.Number.pipe(L.withDecodingDefaultKey(0)),
+    diskBytes: L.String.pipe(L.withDecodingDefaultKey("0")),
+    state: L.String.pipe(L.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+    tags: L.Array(L.String).pipe(L.withDecodingDefaultKey([])),
+    labels: L.Record(L.String, L.String).pipe(L.withDecodingDefaultKey({})),
+    instanceId: L.String.pipe(T.Body("instance_id"), L.withDecodingDefaultKey("")),
+    token: L.String.pipe(SensitiveValue(), L.withDecodingDefaultKey("")),
+    // Also sent in requests, so its type stays optional.
+    site: L.optional(L.String).pipe(L.withDecodingDefaultKey("")),
+    owner: L.optional(Owner),
+    note: L.optional(L.String),
+    owners: L.Array(Owner).pipe(L.withDecodingDefaultKey([])),
+  });
+  const MachineInput = L.Struct({
+    id: L.String.pipe(T.Label()),
+    site: L.optional(L.String).pipe(L.withDecodingDefaultKey("")),
+  }).pipe(T.Http({ method: "POST", uri: "/machines/{id}" }));
+  const getMachine = API.make(() => ({
+    input: MachineInput,
+    output: Machine,
+    errors: [],
+    serviceErrors: API_ERRORS as any,
+    protocol: DefaultProtocol,
+  })) as unknown as (input: Record<string, unknown>) => Effect.Effect<any, any, any>;
+
+  const defaults = {
+    name: "",
+    ready: false,
+    cpus: 0,
+    diskBytes: "0",
+    state: "STATE_UNSPECIFIED",
+    tags: [],
+    labels: {},
+    instanceId: "",
+    token: Redacted.make(""),
+    site: "",
+    owners: [],
+  };
+
+  test.each([
+    ["lenient", ResponseValidation.lenient],
+    ["strict", ResponseValidation.strict],
+  ])("a member the response leaves out decodes to its default (%s)", async (_, validation) => {
+    const recorded: Recorded = { requests: [] };
+    const out = await succeed(
+      getMachine({ id: "m1" }),
+      fakeClient(() => json({}), recorded),
+      creds(),
+      validation,
+    );
+    expect(out).toEqual(defaults);
+    expect("owner" in out).toBe(false);
+    expect("note" in out).toBe(false);
+    // The request sends no default for `site`, which the caller left out.
+    expect(bodyText(recorded.requests[0]!)).not.toContain("site");
+  });
+
+  test("a null member is not filled: lenient mode keeps it and strict validation reports it", async () => {
+    const respond = fakeClient(() => json({ name: null, tags: null }));
+    const out = await succeed(getMachine({ id: "m1" }), respond, creds());
+    expect(out).toEqual({ ...defaults, name: null, tags: null });
+    const error = await failWith(
+      getMachine({ id: "m1" }),
+      respond,
+      creds(),
+      ResponseValidation.strict,
+    );
+    expect(error).toBeInstanceOf(TestParseError);
+  });
+
+  test.each([
+    ["lenient", ResponseValidation.lenient],
+    ["strict", ResponseValidation.strict],
+  ])("a message that is present gets its own members' defaults (%s)", async (_, validation) => {
+    const out = await succeed(
+      getMachine({ id: "m1" }),
+      fakeClient(() => json({ owner: {}, owners: [{}, { id: "o2" }] })),
+      creds(),
+      validation,
+    );
+    expect(out.owner).toEqual({ id: "" });
+    expect(out.owners).toEqual([{ id: "" }, { id: "o2" }]);
+  });
+
+  test("a value on the wire is kept", async () => {
+    const wire = {
+      name: "m1",
+      ready: true,
+      cpus: 4,
+      diskBytes: "1024",
+      state: "RUNNING",
+      tags: ["a"],
+      labels: { env: "dev" },
+      instance_id: "i-1",
+      token: "t0k",
+      site: "ams",
+      note: "",
+    };
+    const out = await succeed(
+      getMachine({ id: "m1" }),
+      fakeClient(() => json(wire)),
+      creds(),
+    );
+    expect(out).toEqual({
+      name: "m1",
+      ready: true,
+      cpus: 4,
+      diskBytes: "1024",
+      state: "RUNNING",
+      tags: ["a"],
+      labels: { env: "dev" },
+      instanceId: "i-1",
+      token: Redacted.make("t0k"),
+      site: "ams",
+      note: "",
+      owners: [],
+    });
+  });
+
+  test("each response gets its own default list and map", async () => {
+    const respond = fakeClient(() => json({}));
+    const first = await succeed(getMachine({ id: "m1" }), respond, creds());
+    first.tags.push("mutated");
+    first.labels.mutated = "yes";
+    const second = await succeed(getMachine({ id: "m1" }), respond, creds());
+    expect(second.tags).toEqual([]);
+    expect(second.labels).toEqual({});
   });
 });
 
@@ -1284,5 +1585,166 @@ describe("restProtocol raw body members", () => {
       creds(),
     );
     expect(out).toEqual({ items: [] });
+  });
+});
+
+describe("restProtocol default Accept header", () => {
+  const GetInput = S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
+    T.Http({ method: "GET", uri: "/things/{id}" }),
+  );
+  const Frame = S.Struct({ n: S.Number });
+
+  const acceptOf = async (
+    call: (recorded: Recorded) => Promise<unknown>,
+  ): Promise<string | undefined> => {
+    const recorded: Recorded = { requests: [] };
+    await call(recorded);
+    expect(recorded.requests).toHaveLength(1);
+    return recorded.requests[0]!.headers.accept;
+  };
+
+  const sse = (body: string) =>
+    new Response(body, { status: 200, headers: { "content-type": "text/event-stream" } });
+
+  test("a JSON response asks for application/json", async () => {
+    const accept = await acceptOf((recorded) =>
+      succeed(
+        createThing({ id: "t1" }),
+        fakeClient(() => json({}), recorded),
+        creds(),
+      ),
+    );
+    expect(accept).toBe("application/json");
+  });
+
+  test("an event stream asks for text/event-stream", async () => {
+    const events = API.makeStreaming(() => ({
+      input: GetInput,
+      output: S.Struct({ items: S.Array(Frame) }),
+      errors: [],
+      protocol: DefaultProtocol,
+      framing: Sse.sse,
+    })) as unknown as (input: unknown) => Stream.Stream<unknown, any, any>;
+    const accept = await acceptOf((recorded) =>
+      succeed(
+        Stream.runCollect(events({ id: "t1" })),
+        fakeClient(() => sse('data: {"n":1}\n\n'), recorded),
+        creds(),
+      ),
+    );
+    expect(accept).toBe("text/event-stream");
+  });
+
+  test("an operation that streams when its input asks streams only through .stream", async () => {
+    const op = API.makeStreamable(() => ({
+      input: S.Struct({
+        id: S.String.pipe(T.Label()),
+        stream: S.optional(S.Boolean.pipe(T.Query("stream"))),
+      }).pipe(T.Http({ method: "GET", uri: "/things/{id}" })),
+      output: S.Struct({ n: S.Number }),
+      errors: [],
+      protocol: DefaultProtocol,
+      framing: Sse.sse,
+      items: Frame,
+      streamInput: { stream: true },
+    })) as unknown as ((input: unknown) => Effect.Effect<unknown, any, any>) & {
+      readonly stream: (input: unknown) => Stream.Stream<unknown, any, any>;
+    };
+    const plain: Recorded = { requests: [] };
+    await succeed(
+      op({ id: "t1", stream: true }),
+      fakeClient(() => json({ n: 1 }), plain),
+      creds(),
+    );
+    expect(plain.requests[0]!.headers.accept).toBe("application/json");
+    expect(plain.requests[0]!.url).toBe("https://api.test/things/t1");
+    const streamed: Recorded = { requests: [] };
+    await succeed(
+      Stream.runCollect(op.stream({ id: "t1" })),
+      fakeClient(() => sse('data: {"n":1}\n\n'), streamed),
+      creds(),
+    );
+    expect(streamed.requests[0]!.headers.accept).toBe("text/event-stream");
+    expect(streamed.requests[0]!.url).toBe("https://api.test/things/t1?stream=true");
+  });
+
+  test("a download asks for any media type, or the one the operation declares", async () => {
+    const download = (input: S.Top) =>
+      API.make(() => ({
+        input,
+        output: S.Unknown.pipe(BinaryResponse()),
+        protocol: DefaultProtocol,
+      })) as unknown as (input: unknown) => Effect.Effect<any, any, any>;
+    const bytes = () => new Response(new Uint8Array([1, 2]), { status: 200 });
+    const any = await acceptOf((recorded) =>
+      succeed(download(GetInput)({ id: "t1" }), fakeClient(bytes, recorded), creds()),
+    );
+    expect(any).toBe("*/*");
+    const PdfInput = S.Struct({ id: S.String.pipe(T.Label()) }).pipe(
+      T.Http({ method: "GET", uri: "/things/{id}/pdf", accept: "application/pdf" }),
+    );
+    const declared = await acceptOf((recorded) =>
+      succeed(download(PdfInput)({ id: "t1" }), fakeClient(bytes, recorded), creds()),
+    );
+    expect(declared).toBe("application/pdf");
+  });
+
+  test("an Accept member wins over the default of a text output, any media type", async () => {
+    const op = API.make(() => ({
+      input: S.Struct({
+        id: S.String.pipe(T.Label()),
+        accept: S.optional(S.String.pipe(T.Header("Accept"))),
+      }).pipe(T.Http({ method: "GET", uri: "/things/{id}" })),
+      output: S.String,
+      protocol: DefaultProtocol,
+    })) as unknown as (input: unknown) => Effect.Effect<any, any, any>;
+    const text = () =>
+      new Response("diff", { status: 200, headers: { "content-type": "text/x-diff" } });
+    const accept = await acceptOf((recorded) =>
+      succeed(op({ id: "t1", accept: "text/x-diff" }), fakeClient(text, recorded), creds()),
+    );
+    expect(accept).toBe("text/x-diff");
+    const fallback = await acceptOf((recorded) =>
+      succeed(op({ id: "t1" }), fakeClient(text, recorded), creds()),
+    );
+    expect(fallback).toBe("*/*");
+  });
+
+  test("an Accept from the protocol's headers wins over the default", async () => {
+    const protocol = restProtocol({
+      ...baseOptions,
+      headers: (c: Creds) => ({
+        authorization: `Bearer ${c.token}`,
+        Accept: "application/json, image/*",
+      }),
+    });
+    const accept = await acceptOf((recorded) =>
+      succeed(
+        thingOp(protocol)({ id: "t1" }),
+        fakeClient(() => json({}), recorded),
+        creds(),
+      ),
+    );
+    expect(accept).toBe("application/json, image/*");
+  });
+});
+
+describe("restProtocol response status", () => {
+  test("every failure decoded from a response carries its HTTP status", async () => {
+    const typed = await failOn(() => json({ message: "thing is locked" }, 409));
+    expect(typed._tag).toBe("ThingLocked");
+    expect(responseStatusOf(typed)).toBe(409);
+    const core = await failOn(() => json({ message: "nope" }, 403));
+    expect(core._tag).toBe("Forbidden");
+    expect(responseStatusOf(core)).toBe(403);
+    const unknown = await failOn(() => json({ message: "odd" }, 418), createThing);
+    expect(responseStatusOf(unknown)).toBe(418);
+    const server = await failOn(() => json({}, 599), createThing);
+    expect(responseStatusOf(server)).toBe(599);
+  });
+
+  test("a failure without a response carries none", () => {
+    expect(responseStatusOf(new SdkError({ message: "no response" }))).toBeUndefined();
+    expect(responseStatusOf("not an error")).toBeUndefined();
   });
 });

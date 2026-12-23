@@ -364,7 +364,7 @@ export interface DescribeAppDimensionMetricsResponse {
 }
 export interface DescribeApplicationExitReportDetailRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   ClientIdentify?: string | undefined;
   StartEventTime?: number | undefined;
   EndEventTime?: number | undefined;
@@ -381,7 +381,7 @@ export interface DescribeApplicationExitReportDetailResponse {
 }
 export interface DescribeApplicationExitReportListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1431,7 +1431,7 @@ export interface DescribeExceptionDetailResponse {
 export interface DescribeExceptionReportListRequest {
   ProductId?: string | undefined;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   IssueType?: number | undefined;
   SortField?: string | undefined;
   SortType?: string | undefined;
@@ -1491,9 +1491,9 @@ export interface DescribeFileCertificateRequest {
   region?: string | undefined;
 }
 export interface DescribeFileCertificateResponse {
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   SecretID?: string | undefined;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   StartTime?: number | undefined;
   ExpiredTime?: number | undefined;
   BucketAddress?: string | undefined;
@@ -1518,7 +1518,7 @@ export interface DescribeFOOMMallocProblemDetailResponse {
 }
 export interface DescribeFOOMMallocProblemListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1538,7 +1538,7 @@ export interface DescribeFOOMMallocProblemListResponse {
 export interface DescribeFOOMMallocReportListRequest {
   ProductId: string;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   Feature?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1574,7 +1574,7 @@ export interface DescribeFOOMProblemDetailResponse {
 }
 export interface DescribeFOOMProblemListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1594,7 +1594,7 @@ export interface DescribeFOOMProblemListResponse {
 export interface DescribeFOOMReportListRequest {
   ProductId: string;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   Feature?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1729,7 +1729,7 @@ export interface DescribeIssuesDistributionRequest {
   DimType?: string | undefined;
   Dimension?: string | undefined;
   Intervals?: LongList | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   IssueId?: string | undefined;
   IssueType?: number | undefined;
   ParamLimit?: number | undefined;
@@ -1755,7 +1755,7 @@ export interface DescribeIssuesListRequest {
   FormList?: string | undefined;
   FormListA?: string | undefined;
   FormListB?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   IssueType?: number | undefined;
   SortField?: string | undefined;
   SortType?: string | undefined;
@@ -1777,7 +1777,7 @@ export interface DescribeIssuesListResponse {
 }
 export interface DescribeIssuesStatisticsTrendRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormList?: string | undefined;
   IssueId?: string | undefined;
   IssueType?: number | undefined;
@@ -1834,7 +1834,7 @@ export interface DescribeLagANRProblemAccountDetailResponse {
 export interface DescribeLagANRProblemFeatureAccountsRequest {
   ProductId: string;
   FormListString?: string | undefined;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   Feature?: string | undefined;
   SortField?: string | undefined;
   SortType?: string | undefined;
@@ -1853,7 +1853,7 @@ export interface DescribeLagANRProblemFeatureAccountsResponse {
 }
 export interface DescribeLagANRProblemListRequest {
   ProductId: string;
-  ParamToken?: string | Redacted.Redacted<string> | undefined;
+  ParamToken?: Redacted.Redacted<string> | undefined;
   FormListString?: string | undefined;
   PageNumber?: number | undefined;
   PageSize?: number | undefined;
@@ -1948,7 +1948,7 @@ export interface Kafka {
   KafkaTopic?: string | undefined;
   KafkaVersion?: string | undefined;
   SaslUserName?: string | undefined;
-  SaslPassword?: string | Redacted.Redacted<string> | undefined;
+  SaslPassword?: Redacted.Redacted<string> | undefined;
   SaslMechanism?: string | undefined;
   SinkId?: number | undefined;
 }
@@ -2017,9 +2017,9 @@ export interface DescribeReleaseFileSignRequest {
   region?: string | undefined;
 }
 export interface DescribeReleaseFileSignResponse {
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   SecretID?: string | undefined;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   StartTime?: number | undefined;
   ExpiredTime?: number | undefined;
   RequestId?: string | undefined;
@@ -2811,6 +2811,7 @@ export interface EventView {
   Environment?: string | undefined;
   Measurements?: FloatKeyValueList | null | undefined;
   Tags?: StringKeyValueList | null | undefined;
+  RawResourceUrl?: string | undefined;
 }
 export interface SymbolicatedView {
   SymbolicationVersion?: number | undefined;
@@ -2947,6 +2948,7 @@ export interface ExplorationEventItem {
   EventProperties?: StringKeyValueList | null | undefined;
   ExceptionStacks?: ExplorationExceptionStackList | null | undefined;
   Tags?: StringKeyValueList | undefined;
+  RawResourceUrl?: string | undefined;
 }
 export type ExplorationEventItemList = Array<ExplorationEventItem>;
 export interface DescribeTDEMEventSearchResponse {
@@ -3488,7 +3490,7 @@ export interface DescribeTokenRequest {
   region?: string | undefined;
 }
 export interface DescribeTokenResponse {
-  Data?: string | Redacted.Redacted<string> | undefined;
+  Data?: Redacted.Redacted<string> | undefined;
   Code?: number | undefined;
   Message?: string | undefined;
   RequestId?: string | undefined;
@@ -3537,6 +3539,7 @@ export interface DescribeUserJourneySanKeyRequest {
   StartPage?: string | undefined;
   EndPage?: string | undefined;
   HasStruggle?: boolean | undefined;
+  StatsOnly?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3653,7 +3656,7 @@ export interface ModifyProjectRequest {
   KafkaTopic?: string | undefined;
   KafkaVersion?: string | undefined;
   SaslUserName?: string | undefined;
-  SaslPassword?: string | Redacted.Redacted<string> | undefined;
+  SaslPassword?: Redacted.Redacted<string> | undefined;
   SaslMechanism?: string | undefined;
   SinkId?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -7910,6 +7913,7 @@ function __c31(j: number): any {
           Environment: S.optional(S.String),
           Measurements: S.optional(S.NullOr(__S(513, __c32, 1))),
           Tags: S.optional(S.NullOr(__S(531, __c33, 3))),
+          RawResourceUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "EventView" });
     case 4:
@@ -8142,6 +8146,7 @@ function __c36(j: number): any {
           EventProperties: S.optional(S.NullOr(__S(531, __c33, 3))),
           ExceptionStacks: S.optional(S.NullOr(__S(529, __c33, 1))),
           Tags: S.optional(__S(531, __c33, 3)),
+          RawResourceUrl: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExplorationEventItem" });
     case 1:
@@ -9068,6 +9073,7 @@ function __c67(j: number): any {
           StartPage: S.optional(S.String),
           EndPage: S.optional(S.String),
           HasStruggle: S.optional(S.Boolean),
+          StatsOnly: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "rum", version: "2021-06-22", action: "DescribeUserJourneySanKey" }),

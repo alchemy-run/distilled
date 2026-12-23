@@ -2,11 +2,6 @@
   "description": "Align iam#OauthScopesList with distilled cloudflare/iam listOauthScopes",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.iam#ListOauthScopes/output/target",
-      "value": "com.cloudflare.iam#ListOauthScopesResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.iam#ListOauthScopes/traits/smithy.api#paginated",
       "value": {

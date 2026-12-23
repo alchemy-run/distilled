@@ -165,7 +165,7 @@ export interface CollectorOutputInstance {
   Type: string;
   InstanceId: string;
   ESUserName?: string | undefined;
-  ESUserPasswd?: string | Redacted.Redacted<string> | undefined;
+  ESUserPasswd?: Redacted.Redacted<string> | undefined;
   EnableMonitoring?: number | undefined;
   EnableDashboard?: number | undefined;
   KafkaEndpoint?: string | undefined;
@@ -175,7 +175,7 @@ export interface CollectorOutputInstance {
   SesTopicName?: string | undefined;
   SesTopicAddress?: string | undefined;
   SesTopicUserName?: string | undefined;
-  SesTopicPasswd?: string | Redacted.Redacted<string> | undefined;
+  SesTopicPasswd?: Redacted.Redacted<string> | undefined;
   LogstashListenPort?: number | undefined;
   SesSpaceId?: string | undefined;
 }
@@ -258,7 +258,7 @@ export interface CreateIndexRequest {
   IndexName: string;
   IndexMetaJson: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -293,7 +293,7 @@ export interface CreateInstanceRequest {
   EsVersion: string;
   VpcId: string;
   SubnetId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   ChargeType?: string | undefined;
@@ -405,7 +405,7 @@ export interface CreateServerlessInstanceRequest {
   IndexMetaJson?: string | undefined;
   SpaceId?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   ServerlessDi?: ServerlessDi | undefined;
   AutoGetIp?: number | undefined;
   TagList?: TagInfoList | undefined;
@@ -416,6 +416,18 @@ export interface CreateServerlessInstanceRequest {
 export interface CreateServerlessInstanceResponse {
   InstanceId?: string | undefined;
   DealName?: string | null | undefined;
+  RequestId?: string | undefined;
+}
+export interface CreateServerlessSpaceUserRequest {
+  SpaceId: string;
+  Username: string;
+  Password: Redacted.Redacted<string>;
+  PrivilegeType: number;
+  IndicesScope?: StringList | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface CreateServerlessSpaceUserResponse {
   RequestId?: string | undefined;
 }
 export interface VpcInfo {
@@ -466,7 +478,7 @@ export interface DeleteIndexRequest {
   IndexType: string;
   IndexName: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   BackingIndexName?: string | undefined;
   IndexPhrase?: string | undefined;
   IndexNames?: StringList | undefined;
@@ -819,7 +831,7 @@ export interface DescribeIndexListRequest {
   InstanceId?: string | undefined;
   IndexName?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Offset?: number | undefined;
   Limit?: number | undefined;
   OrderBy?: string | undefined;
@@ -903,7 +915,7 @@ export interface DescribeIndexMetaRequest {
   IndexType: string;
   IndexName: string;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -986,6 +998,21 @@ export interface TaskDetail {
   ProcessInfo?: ProcessDetail | null | undefined;
 }
 export type TaskDetailList = Array<TaskDetail>;
+export interface GrayNodeState {
+  NodeId?: string | undefined;
+  Status?: string | undefined;
+}
+export type GrayNodeStateList = Array<GrayNodeState>;
+export interface GrayBatch {
+  BatchIndex?: number | undefined;
+  Nodes?: GrayNodeStateList | undefined;
+}
+export type GrayBatchList = Array<GrayBatch>;
+export interface GrayUpgradeOperation {
+  Status?: string | undefined;
+  AvailableActions?: StringList | undefined;
+  Batches?: GrayBatchList | undefined;
+}
 export interface Operation {
   Id?: number | undefined;
   StartTime?: string | undefined;
@@ -998,6 +1025,7 @@ export interface Operation {
   SubAccountUin?: string | null | undefined;
   AutoScaleTag?: number | undefined;
   SuspendedReason?: string | undefined;
+  GrayUpgrade?: GrayUpgradeOperation | undefined;
 }
 export type OperationList = Array<Operation>;
 export interface DescribeInstanceOperationsResponse {
@@ -1429,7 +1457,7 @@ export interface ServerlessIndexNetworkField {
   VpcUid?: string | null | undefined;
   SubnetUid?: string | null | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ServerlessIndexMetaField {
   AppId?: number | null | undefined;
@@ -1583,7 +1611,7 @@ export interface DescribeServerlessSpaceUserRequest {
 }
 export interface ServerlessSpaceUser {
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   CreateTime?: string | null | undefined;
   Status?: number | null | undefined;
   IndicesScope?: StringList | null | undefined;
@@ -1614,7 +1642,7 @@ export interface DescribeSpaceKibanaToolsRequest {
   region?: string | undefined;
 }
 export interface DescribeSpaceKibanaToolsResponse {
-  KibanaToken?: string | Redacted.Redacted<string> | undefined;
+  KibanaToken?: Redacted.Redacted<string> | undefined;
   ExpireTime?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -2085,6 +2113,8 @@ export interface RestartInstanceRequest {
   ForceRestart?: boolean | undefined;
   RestartMode?: number | undefined;
   UpgradeKernel?: boolean | undefined;
+  EnableGrayUpgrade?: boolean | undefined;
+  AcceptUnhealthyRisk?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2131,7 +2161,7 @@ export interface RestoreClusterSnapshotRequest {
   RepositoryName: string;
   SnapshotName: string;
   TargetInstanceId: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   IndexSettings?: string | undefined;
   IncludeGlobalState?: StringList | undefined;
   Indices?: string | undefined;
@@ -2226,7 +2256,7 @@ export interface UpdateIndexRequest {
   IndexName: string;
   UpdateMetaJson?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   RolloverBackingIndex?: boolean | undefined;
   MountIndex?: boolean | undefined;
   IndexUuid?: string | undefined;
@@ -2254,7 +2284,7 @@ export interface UpdateInstanceRequest {
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   EsConfig?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EsAcl?: EsAcl | undefined;
   DiskSize?: number | undefined;
   NodeType?: string | undefined;
@@ -2310,7 +2340,7 @@ export interface UpdateInstancePublicAccessRequest {
   InstanceName?: string | undefined;
   NodeNum?: number | undefined;
   EsConfig?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EsAcl?: EsAcl | undefined;
   DiskSize?: number | undefined;
   NodeType?: string | undefined;
@@ -2371,7 +2401,7 @@ export interface UpdateJdkResponse {
 export interface LogstashBindedES {
   ESInstanceId: string;
   ESUserName: string;
-  ESPassword: string | Redacted.Redacted<string>;
+  ESPassword: Redacted.Redacted<string>;
 }
 export interface UpdateLogstashInstanceRequest {
   InstanceId: string;
@@ -2423,13 +2453,28 @@ export interface UpdateRequestTargetNodeTypesRequest {
 export interface UpdateRequestTargetNodeTypesResponse {
   RequestId?: string | undefined;
 }
+export interface DiSinkServerless {
+  ServerlessId: string | null;
+}
+export interface UpdateServerlessDiRequest {
+  DiId: string;
+  DiSourceCvm?: DiSourceCvm | undefined;
+  DiSourceTke?: DiSourceTke | undefined;
+  DiSinkServerless?: DiSinkServerless | undefined;
+  ServerlessId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface UpdateServerlessDiResponse {
+  RequestId?: string | undefined;
+}
 export interface KibanaPublicAcl {
   WhiteIpList?: StringList | undefined;
 }
 export interface UpdateServerlessInstanceRequest {
   InstanceId: string;
   UpdateMetaJson?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KibanaPrivateAccess?: string | undefined;
   KibanaPublicAccess?: string | undefined;
   KibanaPublicAcl?: KibanaPublicAcl | undefined;
@@ -2465,6 +2510,8 @@ export interface UpgradeInstanceRequest {
   ShardAllocationBytes?: number | undefined;
   EnableScheduleRecoverGroup?: boolean | undefined;
   EnableScheduleOperationDuration?: EnableScheduleOperationDuration | undefined;
+  EnableGrayUpgrade?: boolean | undefined;
+  AcceptUnhealthyRisk?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2526,8 +2573,8 @@ export const createAutoBackUpStrategy: API.OperationMethod<
   CreateAutoBackUpStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<CreateAutoBackUpStrategyRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<CreateAutoBackUpStrategyResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<CreateAutoBackUpStrategyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<CreateAutoBackUpStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2543,8 +2590,8 @@ export const createClusterSnapshot: API.OperationMethod<
   CreateClusterSnapshotError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<CreateClusterSnapshotRequest>,
-  output: __S(545, __c34, 1) as any as S.Schema<CreateClusterSnapshotResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<CreateClusterSnapshotRequest>,
+  output: __S(529, __c33, 1) as any as S.Schema<CreateClusterSnapshotResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2628,8 +2675,8 @@ export const createLogstashInstance: API.OperationMethod<
   CreateLogstashInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c106, 0) as any as S.Schema<CreateLogstashInstanceRequest>,
-  output: __S(1712, __c107, 0) as any as S.Schema<CreateLogstashInstanceResponse>,
+  input: __S(1664, __c104, 0) as any as S.Schema<CreateLogstashInstanceRequest>,
+  output: __S(1680, __c105, 0) as any as S.Schema<CreateLogstashInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2645,7 +2692,7 @@ export const createServerlessInstance: API.OperationMethod<
   CreateServerlessInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1893, __c118, 5) as any as S.Schema<CreateServerlessInstanceRequest>,
+  input: __S(1889, __c118, 1) as any as S.Schema<CreateServerlessInstanceRequest>,
   output: __S(1488, __c93, 0) as any as S.Schema<CreateServerlessInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2655,6 +2702,23 @@ export const createServerlessInstance: API.OperationMethod<
   span: "CreateServerlessInstance",
 }));
 
+export type CreateServerlessSpaceUserError = TencentCloudOpError;
+export const createServerlessSpaceUser: API.OperationMethod<
+  CreateServerlessSpaceUserRequest,
+  CreateServerlessSpaceUserResponse,
+  CreateServerlessSpaceUserError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<CreateServerlessSpaceUserRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<CreateServerlessSpaceUserResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateServerlessSpaceUser",
+}));
+
 export type CreateServerlessSpaceV2Error = TencentCloudOpError;
 export const createServerlessSpaceV2: API.OperationMethod<
   CreateServerlessSpaceV2Request,
@@ -2662,8 +2726,8 @@ export const createServerlessSpaceV2: API.OperationMethod<
   CreateServerlessSpaceV2Error,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CreateServerlessSpaceV2Request>,
-  output: __S(113, __c7, 1) as any as S.Schema<CreateServerlessSpaceV2Response>,
+  input: __S(128, __c8, 0) as any as S.Schema<CreateServerlessSpaceV2Request>,
+  output: __S(129, __c8, 1) as any as S.Schema<CreateServerlessSpaceV2Response>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2679,8 +2743,8 @@ export const deleteAutoBackUpStrategy: API.OperationMethod<
   DeleteAutoBackUpStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteAutoBackUpStrategyRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<DeleteAutoBackUpStrategyResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteAutoBackUpStrategyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<DeleteAutoBackUpStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2696,8 +2760,8 @@ export const deleteClusterSnapshot: API.OperationMethod<
   DeleteClusterSnapshotError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<DeleteClusterSnapshotRequest>,
-  output: __S(1712, __c107, 0) as any as S.Schema<DeleteClusterSnapshotResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteClusterSnapshotRequest>,
+  output: __S(1680, __c105, 0) as any as S.Schema<DeleteClusterSnapshotResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2713,8 +2777,8 @@ export const deleteIndex: API.OperationMethod<
   DeleteIndexError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteIndexRequest>,
-  output: __S(179, __c11, 3) as any as S.Schema<DeleteIndexResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteIndexRequest>,
+  output: __S(195, __c12, 3) as any as S.Schema<DeleteIndexResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2730,7 +2794,7 @@ export const deleteInstance: API.OperationMethod<
   DeleteInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DeleteInstanceRequest>,
+  input: __S(208, __c13, 0) as any as S.Schema<DeleteInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<DeleteInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2747,7 +2811,7 @@ export const deleteLogstashInstance: API.OperationMethod<
   DeleteLogstashInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteLogstashInstanceRequest>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteLogstashInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<DeleteLogstashInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2764,7 +2828,7 @@ export const deleteLogstashPipelines: API.OperationMethod<
   DeleteLogstashPipelinesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DeleteLogstashPipelinesRequest>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteLogstashPipelinesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<DeleteLogstashPipelinesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2781,7 +2845,7 @@ export const deleteServerlessInstance: API.OperationMethod<
   DeleteServerlessInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<DeleteServerlessInstanceRequest>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteServerlessInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<DeleteServerlessInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2798,7 +2862,7 @@ export const deleteServerlessSpaceUser: API.OperationMethod<
   DeleteServerlessSpaceUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteServerlessSpaceUserRequest>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteServerlessSpaceUserRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<DeleteServerlessSpaceUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2815,8 +2879,8 @@ export const describeAutoBackUpStrategy: API.OperationMethod<
   DescribeAutoBackUpStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<DescribeAutoBackUpStrategyRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<DescribeAutoBackUpStrategyResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<DescribeAutoBackUpStrategyRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<DescribeAutoBackUpStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2832,8 +2896,8 @@ export const describeAutoScaleDiskInfo: API.OperationMethod<
   DescribeAutoScaleDiskInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<DescribeAutoScaleDiskInfoRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<DescribeAutoScaleDiskInfoResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<DescribeAutoScaleDiskInfoRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<DescribeAutoScaleDiskInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2849,8 +2913,8 @@ export const describeClusterDiskRange: API.OperationMethod<
   DescribeClusterDiskRangeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DescribeClusterDiskRangeRequest>,
-  output: __S(355, __c22, 3) as any as S.Schema<DescribeClusterDiskRangeResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<DescribeClusterDiskRangeRequest>,
+  output: __S(371, __c23, 3) as any as S.Schema<DescribeClusterDiskRangeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2866,8 +2930,8 @@ export const describeClusterSnapshot: API.OperationMethod<
   DescribeClusterSnapshotError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DescribeClusterSnapshotRequest>,
-  output: __S(369, __c23, 1) as any as S.Schema<DescribeClusterSnapshotResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DescribeClusterSnapshotRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<DescribeClusterSnapshotResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2883,8 +2947,8 @@ export const describeCosBackupStrategyViews: API.OperationMethod<
   DescribeCosBackupStrategyViewsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DescribeCosBackupStrategyViewsRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<DescribeCosBackupStrategyViewsResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DescribeCosBackupStrategyViewsRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<DescribeCosBackupStrategyViewsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2900,8 +2964,8 @@ export const describeDiagnose: API.OperationMethod<
   DescribeDiagnoseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DescribeDiagnoseRequest>,
-  output: __S(430, __c26, 14) as any as S.Schema<DescribeDiagnoseResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<DescribeDiagnoseRequest>,
+  output: __S(446, __c27, 14) as any as S.Schema<DescribeDiagnoseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2917,8 +2981,8 @@ export const describeEsInstanceEventLists: API.OperationMethod<
   DescribeEsInstanceEventListsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<DescribeEsInstanceEventListsRequest>,
-  output: __S(451, __c28, 3) as any as S.Schema<DescribeEsInstanceEventListsResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DescribeEsInstanceEventListsRequest>,
+  output: __S(467, __c29, 3) as any as S.Schema<DescribeEsInstanceEventListsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2934,8 +2998,8 @@ export const describeEventDataDetail: API.OperationMethod<
   DescribeEventDataDetailError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DescribeEventDataDetailRequest>,
-  output: __S(466, __c29, 2) as any as S.Schema<DescribeEventDataDetailResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<DescribeEventDataDetailRequest>,
+  output: __S(482, __c30, 2) as any as S.Schema<DescribeEventDataDetailResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2951,8 +3015,8 @@ export const describeEventInfoList: API.OperationMethod<
   DescribeEventInfoListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<DescribeEventInfoListRequest>,
-  output: __S(483, __c30, 3) as any as S.Schema<DescribeEventInfoListResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<DescribeEventInfoListRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<DescribeEventInfoListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2968,8 +3032,8 @@ export const describeForceMergeTask: API.OperationMethod<
   DescribeForceMergeTaskError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<DescribeForceMergeTaskRequest>,
-  output: __S(499, __c31, 3) as any as S.Schema<DescribeForceMergeTaskResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DescribeForceMergeTaskRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<DescribeForceMergeTaskResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -2985,8 +3049,8 @@ export const describeIndexList: API.OperationMethod<
   DescribeIndexListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<DescribeIndexListRequest>,
-  output: __S(514, __c32, 2) as any as S.Schema<DescribeIndexListResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<DescribeIndexListRequest>,
+  output: __S(546, __c34, 2) as any as S.Schema<DescribeIndexListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3002,8 +3066,8 @@ export const describeIndexMeta: API.OperationMethod<
   DescribeIndexMetaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<DescribeIndexMetaRequest>,
-  output: __S(561, __c35, 1) as any as S.Schema<DescribeIndexMetaResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<DescribeIndexMetaRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<DescribeIndexMetaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3019,8 +3083,8 @@ export const describeInstanceLogs: API.OperationMethod<
   DescribeInstanceLogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<DescribeInstanceLogsRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<DescribeInstanceLogsResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<DescribeInstanceLogsRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<DescribeInstanceLogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3036,8 +3100,8 @@ export const describeInstanceOperations: API.OperationMethod<
   DescribeInstanceOperationsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<DescribeInstanceOperationsRequest>,
-  output: __S(632, __c39, 8) as any as S.Schema<DescribeInstanceOperationsResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<DescribeInstanceOperationsRequest>,
+  output: __S(653, __c40, 13) as any as S.Schema<DescribeInstanceOperationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3053,8 +3117,8 @@ export const describeInstancePluginList: API.OperationMethod<
   DescribeInstancePluginListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<DescribeInstancePluginListRequest>,
-  output: __S(643, __c40, 3) as any as S.Schema<DescribeInstancePluginListResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<DescribeInstancePluginListRequest>,
+  output: __S(659, __c41, 3) as any as S.Schema<DescribeInstancePluginListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3070,8 +3134,8 @@ export const describeInstances: API.OperationMethod<
   DescribeInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<DescribeInstancesRequest>,
-  output: __S(667, __c41, 11) as any as S.Schema<DescribeInstancesResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<DescribeInstancesRequest>,
+  output: __S(683, __c42, 11) as any as S.Schema<DescribeInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3087,8 +3151,8 @@ export const describeLogstashInstanceLogs: API.OperationMethod<
   DescribeLogstashInstanceLogsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<DescribeLogstashInstanceLogsRequest>,
-  output: __S(594, __c37, 2) as any as S.Schema<DescribeLogstashInstanceLogsResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<DescribeLogstashInstanceLogsRequest>,
+  output: __S(610, __c38, 2) as any as S.Schema<DescribeLogstashInstanceLogsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3104,8 +3168,8 @@ export const describeLogstashInstanceOperations: API.OperationMethod<
   DescribeLogstashInstanceOperationsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<DescribeLogstashInstanceOperationsRequest>,
-  output: __S(632, __c39, 8) as any as S.Schema<DescribeLogstashInstanceOperationsResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<DescribeLogstashInstanceOperationsRequest>,
+  output: __S(653, __c40, 13) as any as S.Schema<DescribeLogstashInstanceOperationsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3121,8 +3185,8 @@ export const describeLogstashInstances: API.OperationMethod<
   DescribeLogstashInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<DescribeLogstashInstancesRequest>,
-  output: __S(757, __c47, 5) as any as S.Schema<DescribeLogstashInstancesResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<DescribeLogstashInstancesRequest>,
+  output: __S(773, __c48, 5) as any as S.Schema<DescribeLogstashInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3138,8 +3202,8 @@ export const describeLogstashPipelines: API.OperationMethod<
   DescribeLogstashPipelinesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<DescribeLogstashPipelinesRequest>,
-  output: __S(787, __c49, 3) as any as S.Schema<DescribeLogstashPipelinesResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<DescribeLogstashPipelinesRequest>,
+  output: __S(803, __c50, 3) as any as S.Schema<DescribeLogstashPipelinesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3155,8 +3219,8 @@ export const describeLogstashViews: API.OperationMethod<
   DescribeLogstashViewsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<DescribeLogstashViewsRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<DescribeLogstashViewsResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<DescribeLogstashViewsRequest>,
+  output: __S(851, __c53, 3) as any as S.Schema<DescribeLogstashViewsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3172,8 +3236,8 @@ export const describeRegions: API.OperationMethod<
   DescribeRegionsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<DescribeRegionsRequest>,
-  output: __S(851, __c53, 3) as any as S.Schema<DescribeRegionsResponse>,
+  input: __S(864, __c54, 0) as any as S.Schema<DescribeRegionsRequest>,
+  output: __S(867, __c54, 3) as any as S.Schema<DescribeRegionsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3189,8 +3253,8 @@ export const describeRequestInstancePolicy: API.OperationMethod<
   DescribeRequestInstancePolicyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<DescribeRequestInstancePolicyRequest>,
-  output: __S(865, __c54, 1) as any as S.Schema<DescribeRequestInstancePolicyResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<DescribeRequestInstancePolicyRequest>,
+  output: __S(881, __c55, 1) as any as S.Schema<DescribeRequestInstancePolicyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3206,8 +3270,8 @@ export const describeServerlessInstances: API.OperationMethod<
   DescribeServerlessInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<DescribeServerlessInstancesRequest>,
-  output: __S(886, __c55, 6) as any as S.Schema<DescribeServerlessInstancesResponse>,
+  input: __S(896, __c56, 0) as any as S.Schema<DescribeServerlessInstancesRequest>,
+  output: __S(902, __c56, 6) as any as S.Schema<DescribeServerlessInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3223,8 +3287,8 @@ export const describeServerlessMetrics: API.OperationMethod<
   DescribeServerlessMetricsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<DescribeServerlessMetricsRequest>,
-  output: __S(900, __c56, 4) as any as S.Schema<DescribeServerlessMetricsResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<DescribeServerlessMetricsRequest>,
+  output: __S(916, __c57, 4) as any as S.Schema<DescribeServerlessMetricsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3240,8 +3304,8 @@ export const describeServerlessSpaces: API.OperationMethod<
   DescribeServerlessSpacesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<DescribeServerlessSpacesRequest>,
-  output: __S(921, __c57, 9) as any as S.Schema<DescribeServerlessSpacesResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<DescribeServerlessSpacesRequest>,
+  output: __S(937, __c58, 9) as any as S.Schema<DescribeServerlessSpacesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3257,8 +3321,8 @@ export const describeServerlessSpaceUser: API.OperationMethod<
   DescribeServerlessSpaceUserError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<DescribeServerlessSpaceUserRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<DescribeServerlessSpaceUserResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<DescribeServerlessSpaceUserRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<DescribeServerlessSpaceUserResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3274,8 +3338,8 @@ export const describeSnapshotViews: API.OperationMethod<
   DescribeSnapshotViewsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<DescribeSnapshotViewsRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<DescribeSnapshotViewsResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<DescribeSnapshotViewsRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<DescribeSnapshotViewsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3291,8 +3355,8 @@ export const describeSpaceKibanaTools: API.OperationMethod<
   DescribeSpaceKibanaToolsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DescribeSpaceKibanaToolsRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<DescribeSpaceKibanaToolsResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<DescribeSpaceKibanaToolsRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<DescribeSpaceKibanaToolsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3308,8 +3372,8 @@ export const describeUpgrade: API.OperationMethod<
   DescribeUpgradeError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<DescribeUpgradeRequest>,
-  output: __S(977, __c61, 1) as any as S.Schema<DescribeUpgradeResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<DescribeUpgradeRequest>,
+  output: __S(993, __c62, 1) as any as S.Schema<DescribeUpgradeResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3325,8 +3389,8 @@ export const describeUserCosSnapshotList: API.OperationMethod<
   DescribeUserCosSnapshotListError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Schema<DescribeUserCosSnapshotListRequest>,
-  output: __S(999, __c62, 7) as any as S.Schema<DescribeUserCosSnapshotListResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<DescribeUserCosSnapshotListRequest>,
+  output: __S(1031, __c64, 7) as any as S.Schema<DescribeUserCosSnapshotListResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3342,8 +3406,8 @@ export const describeViews: API.OperationMethod<
   DescribeViewsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<DescribeViewsRequest>,
-  output: __S(1030, __c64, 6) as any as S.Schema<DescribeViewsResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<DescribeViewsRequest>,
+  output: __S(1046, __c65, 6) as any as S.Schema<DescribeViewsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3359,7 +3423,7 @@ export const diagnoseInstance: API.OperationMethod<
   DiagnoseInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<DiagnoseInstanceRequest>,
+  input: __S(1056, __c66, 0) as any as S.Schema<DiagnoseInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<DiagnoseInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3376,8 +3440,8 @@ export const exportIpTraceLog: API.OperationMethod<
   ExportIpTraceLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Schema<ExportIpTraceLogRequest>,
-  output: __S(1059, __c66, 3) as any as S.Schema<ExportIpTraceLogResponse>,
+  input: __S(1072, __c67, 0) as any as S.Schema<ExportIpTraceLogRequest>,
+  output: __S(1075, __c67, 3) as any as S.Schema<ExportIpTraceLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3393,8 +3457,8 @@ export const getDiagnoseSettings: API.OperationMethod<
   GetDiagnoseSettingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Schema<GetDiagnoseSettingsRequest>,
-  output: __S(1075, __c67, 3) as any as S.Schema<GetDiagnoseSettingsResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<GetDiagnoseSettingsRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<GetDiagnoseSettingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3410,8 +3474,8 @@ export const getIpTraceStatus: API.OperationMethod<
   GetIpTraceStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Schema<GetIpTraceStatusRequest>,
-  output: __S(1089, __c68, 1) as any as S.Schema<GetIpTraceStatusResponse>,
+  input: __S(1104, __c69, 0) as any as S.Schema<GetIpTraceStatusRequest>,
+  output: __S(1105, __c69, 1) as any as S.Schema<GetIpTraceStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3427,8 +3491,8 @@ export const getRequestTargetNodeTypes: API.OperationMethod<
   GetRequestTargetNodeTypesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Schema<GetRequestTargetNodeTypesRequest>,
-  output: __S(1121, __c70, 1) as any as S.Schema<GetRequestTargetNodeTypesResponse>,
+  input: __S(1136, __c71, 0) as any as S.Schema<GetRequestTargetNodeTypesRequest>,
+  output: __S(1137, __c71, 1) as any as S.Schema<GetRequestTargetNodeTypesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3444,8 +3508,8 @@ export const inquirePriceRenewInstance: API.OperationMethod<
   InquirePriceRenewInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Schema<InquirePriceRenewInstanceRequest>,
-  output: __S(1137, __c71, 1) as any as S.Schema<InquirePriceRenewInstanceResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<InquirePriceRenewInstanceRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<InquirePriceRenewInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3461,8 +3525,8 @@ export const installInstanceModel: API.OperationMethod<
   InstallInstanceModelError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Schema<InstallInstanceModelRequest>,
-  output: __S(1153, __c72, 1) as any as S.Schema<InstallInstanceModelResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<InstallInstanceModelRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<InstallInstanceModelResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3478,7 +3542,7 @@ export const modifyAutoBackUpCommonInfo: API.OperationMethod<
   ModifyAutoBackUpCommonInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Schema<ModifyAutoBackUpCommonInfoRequest>,
+  input: __S(1184, __c74, 0) as any as S.Schema<ModifyAutoBackUpCommonInfoRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<ModifyAutoBackUpCommonInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3495,8 +3559,8 @@ export const modifyAutoBackUpStrategy: API.OperationMethod<
   ModifyAutoBackUpStrategyError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Schema<ModifyAutoBackUpStrategyRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyAutoBackUpStrategyResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<ModifyAutoBackUpStrategyRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<ModifyAutoBackUpStrategyResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3512,8 +3576,8 @@ export const modifyAutoScaleDiskInfo: API.OperationMethod<
   ModifyAutoScaleDiskInfoError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Schema<ModifyAutoScaleDiskInfoRequest>,
-  output: __S(320, __c20, 0) as any as S.Schema<ModifyAutoScaleDiskInfoResponse>,
+  input: __S(1248, __c78, 0) as any as S.Schema<ModifyAutoScaleDiskInfoRequest>,
+  output: __S(304, __c19, 0) as any as S.Schema<ModifyAutoScaleDiskInfoResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3529,7 +3593,7 @@ export const modifyEsVipSecurityGroup: API.OperationMethod<
   ModifyEsVipSecurityGroupError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Schema<ModifyEsVipSecurityGroupRequest>,
+  input: __S(1264, __c79, 0) as any as S.Schema<ModifyEsVipSecurityGroupRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<ModifyEsVipSecurityGroupResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3546,8 +3610,8 @@ export const queryIpTraceLog: API.OperationMethod<
   QueryIpTraceLogError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1264, __c79, 0) as any as S.Schema<QueryIpTraceLogRequest>,
-  output: __S(1267, __c79, 3) as any as S.Schema<QueryIpTraceLogResponse>,
+  input: __S(1280, __c80, 0) as any as S.Schema<QueryIpTraceLogRequest>,
+  output: __S(1283, __c80, 3) as any as S.Schema<QueryIpTraceLogResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3563,8 +3627,8 @@ export const queryZoneResource: API.OperationMethod<
   QueryZoneResourceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Schema<QueryZoneResourceRequest>,
-  output: __S(1285, __c80, 5) as any as S.Schema<QueryZoneResourceResponse>,
+  input: __S(1296, __c81, 0) as any as S.Schema<QueryZoneResourceRequest>,
+  output: __S(1301, __c81, 5) as any as S.Schema<QueryZoneResourceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3580,8 +3644,8 @@ export const queryZoneResourceForLogstash: API.OperationMethod<
   QueryZoneResourceForLogstashError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Schema<QueryZoneResourceForLogstashRequest>,
-  output: __S(1317, __c82, 5) as any as S.Schema<QueryZoneResourceForLogstashResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<QueryZoneResourceForLogstashRequest>,
+  output: __S(1333, __c83, 5) as any as S.Schema<QueryZoneResourceForLogstashResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3597,7 +3661,7 @@ export const requestInstances: API.OperationMethod<
   RequestInstancesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Schema<RequestInstancesRequest>,
+  input: __S(1344, __c84, 0) as any as S.Schema<RequestInstancesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<RequestInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3614,8 +3678,8 @@ export const requestInstancesByGet: API.OperationMethod<
   RequestInstancesByGetError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1344, __c84, 0) as any as S.Schema<RequestInstancesByGetRequest>,
-  output: __S(1345, __c84, 1) as any as S.Schema<RequestInstancesByGetResponse>,
+  input: __S(1360, __c85, 0) as any as S.Schema<RequestInstancesByGetRequest>,
+  output: __S(1361, __c85, 1) as any as S.Schema<RequestInstancesByGetResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3631,7 +3695,7 @@ export const restartInstance: API.OperationMethod<
   RestartInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Schema<RestartInstanceRequest>,
+  input: __S(1376, __c86, 0) as any as S.Schema<RestartInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<RestartInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3648,7 +3712,7 @@ export const restartKibana: API.OperationMethod<
   RestartKibanaError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c86, 0) as any as S.Schema<RestartKibanaRequest>,
+  input: __S(1392, __c87, 0) as any as S.Schema<RestartKibanaRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<RestartKibanaResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3665,7 +3729,7 @@ export const restartLogstashInstance: API.OperationMethod<
   RestartLogstashInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1392, __c87, 0) as any as S.Schema<RestartLogstashInstanceRequest>,
+  input: __S(1504, __c94, 0) as any as S.Schema<RestartLogstashInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<RestartLogstashInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3682,7 +3746,7 @@ export const restartNodes: API.OperationMethod<
   RestartNodesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c94, 0) as any as S.Schema<RestartNodesRequest>,
+  input: __S(1520, __c95, 0) as any as S.Schema<RestartNodesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<RestartNodesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3699,8 +3763,8 @@ export const restoreClusterSnapshot: API.OperationMethod<
   RestoreClusterSnapshotError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1520, __c95, 0) as any as S.Schema<RestoreClusterSnapshotRequest>,
-  output: __S(1712, __c107, 0) as any as S.Schema<RestoreClusterSnapshotResponse>,
+  input: __S(1536, __c96, 0) as any as S.Schema<RestoreClusterSnapshotRequest>,
+  output: __S(1680, __c105, 0) as any as S.Schema<RestoreClusterSnapshotResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3716,7 +3780,7 @@ export const saveAndDeployLogstashPipeline: API.OperationMethod<
   SaveAndDeployLogstashPipelineError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1537, __c96, 1) as any as S.Schema<SaveAndDeployLogstashPipelineRequest>,
+  input: __S(1553, __c97, 1) as any as S.Schema<SaveAndDeployLogstashPipelineRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<SaveAndDeployLogstashPipelineResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3733,8 +3797,8 @@ export const searchServerlessSpaceData: API.OperationMethod<
   SearchServerlessSpaceDataError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1552, __c97, 0) as any as S.Schema<SearchServerlessSpaceDataRequest>,
-  output: __S(1553, __c97, 1) as any as S.Schema<SearchServerlessSpaceDataResponse>,
+  input: __S(1568, __c98, 0) as any as S.Schema<SearchServerlessSpaceDataRequest>,
+  output: __S(1569, __c98, 1) as any as S.Schema<SearchServerlessSpaceDataResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3750,7 +3814,7 @@ export const startLogstashPipelines: API.OperationMethod<
   StartLogstashPipelinesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c98, 0) as any as S.Schema<StartLogstashPipelinesRequest>,
+  input: __S(1584, __c99, 0) as any as S.Schema<StartLogstashPipelinesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<StartLogstashPipelinesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3767,7 +3831,7 @@ export const stopLogstashPipelines: API.OperationMethod<
   StopLogstashPipelinesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1584, __c99, 0) as any as S.Schema<StopLogstashPipelinesRequest>,
+  input: __S(1600, __c100, 0) as any as S.Schema<StopLogstashPipelinesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<StopLogstashPipelinesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3784,7 +3848,7 @@ export const updateDiagnoseSettings: API.OperationMethod<
   UpdateDiagnoseSettingsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c100, 0) as any as S.Schema<UpdateDiagnoseSettingsRequest>,
+  input: __S(1616, __c101, 0) as any as S.Schema<UpdateDiagnoseSettingsRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateDiagnoseSettingsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3801,7 +3865,7 @@ export const updateDictionaries: API.OperationMethod<
   UpdateDictionariesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1616, __c101, 0) as any as S.Schema<UpdateDictionariesRequest>,
+  input: __S(1632, __c102, 0) as any as S.Schema<UpdateDictionariesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateDictionariesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3818,7 +3882,7 @@ export const updateIndex: API.OperationMethod<
   UpdateIndexError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c102, 0) as any as S.Schema<UpdateIndexRequest>,
+  input: __S(1648, __c103, 0) as any as S.Schema<UpdateIndexRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateIndexResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3835,8 +3899,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1649, __c103, 1) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<UpdateInstanceResponse>,
+  input: __S(1697, __c106, 1) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<UpdateInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3852,8 +3916,8 @@ export const updateInstancePublicAccess: API.OperationMethod<
   UpdateInstancePublicAccessError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c108, 0) as any as S.Schema<UpdateInstancePublicAccessRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<UpdateInstancePublicAccessResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<UpdateInstancePublicAccessRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<UpdateInstancePublicAccessResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -3869,7 +3933,7 @@ export const updateIpTraceStatus: API.OperationMethod<
   UpdateIpTraceStatusError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1744, __c109, 0) as any as S.Schema<UpdateIpTraceStatusRequest>,
+  input: __S(1760, __c110, 0) as any as S.Schema<UpdateIpTraceStatusRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateIpTraceStatusResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3886,7 +3950,7 @@ export const updateJdk: API.OperationMethod<
   UpdateJdkError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c110, 0) as any as S.Schema<UpdateJdkRequest>,
+  input: __S(1776, __c111, 0) as any as S.Schema<UpdateJdkRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateJdkResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3903,7 +3967,7 @@ export const updateLogstashInstance: API.OperationMethod<
   UpdateLogstashInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1777, __c111, 1) as any as S.Schema<UpdateLogstashInstanceRequest>,
+  input: __S(1793, __c112, 1) as any as S.Schema<UpdateLogstashInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateLogstashInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3920,7 +3984,7 @@ export const updateLogstashPipelineDesc: API.OperationMethod<
   UpdateLogstashPipelineDescError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c112, 0) as any as S.Schema<UpdateLogstashPipelineDescRequest>,
+  input: __S(1808, __c113, 0) as any as S.Schema<UpdateLogstashPipelineDescRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateLogstashPipelineDescResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3937,7 +4001,7 @@ export const updatePlugins: API.OperationMethod<
   UpdatePluginsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1808, __c113, 0) as any as S.Schema<UpdatePluginsRequest>,
+  input: __S(1824, __c114, 0) as any as S.Schema<UpdatePluginsRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdatePluginsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3954,7 +4018,7 @@ export const updateRequestTargetNodeTypes: API.OperationMethod<
   UpdateRequestTargetNodeTypesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c114, 0) as any as S.Schema<UpdateRequestTargetNodeTypesRequest>,
+  input: __S(1840, __c115, 0) as any as S.Schema<UpdateRequestTargetNodeTypesRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateRequestTargetNodeTypesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3964,6 +4028,23 @@ export const updateRequestTargetNodeTypes: API.OperationMethod<
   span: "UpdateRequestTargetNodeTypes",
 }));
 
+export type UpdateServerlessDiError = TencentCloudOpError;
+export const updateServerlessDi: API.OperationMethod<
+  UpdateServerlessDiRequest,
+  UpdateServerlessDiResponse,
+  UpdateServerlessDiError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1857, __c116, 1) as any as S.Schema<UpdateServerlessDiRequest>,
+  output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessDiResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateServerlessDi",
+}));
+
 export type UpdateServerlessInstanceError = TencentCloudOpError;
 export const updateServerlessInstance: API.OperationMethod<
   UpdateServerlessInstanceRequest,
@@ -3971,7 +4052,7 @@ export const updateServerlessInstance: API.OperationMethod<
   UpdateServerlessInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1841, __c115, 1) as any as S.Schema<UpdateServerlessInstanceRequest>,
+  input: __S(1873, __c117, 1) as any as S.Schema<UpdateServerlessInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -3988,7 +4069,7 @@ export const updateServerlessSpace: API.OperationMethod<
   UpdateServerlessSpaceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c116, 0) as any as S.Schema<UpdateServerlessSpaceRequest>,
+  input: __S(1920, __c120, 0) as any as S.Schema<UpdateServerlessSpaceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpdateServerlessSpaceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4005,7 +4086,7 @@ export const upgradeInstance: API.OperationMethod<
   UpgradeInstanceError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1872, __c117, 0) as any as S.Schema<UpgradeInstanceRequest>,
+  input: __S(1936, __c121, 0) as any as S.Schema<UpgradeInstanceRequest>,
   output: __S(1216, __c76, 0) as any as S.Schema<UpgradeInstanceResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -4022,8 +4103,8 @@ export const upgradeLicense: API.OperationMethod<
   UpgradeLicenseError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1904, __c119, 0) as any as S.Schema<UpgradeLicenseRequest>,
-  output: __S(1680, __c105, 0) as any as S.Schema<UpgradeLicenseResponse>,
+  input: __S(1952, __c122, 0) as any as S.Schema<UpgradeLicenseRequest>,
+  output: __S(1728, __c108, 0) as any as S.Schema<UpgradeLicenseResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -4200,7 +4281,24 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          VpcInfo: __S(129, __c8, 1),
+          SpaceId: S.String,
+          Username: S.String,
+          Password: S.String.pipe(T.SensitiveValue({})),
+          PrivilegeType: S.Number,
+          IndicesScope: S.optional(__S(16, __c1, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "CreateServerlessSpaceUser" }),
+        ),
+      ).annotate({ identifier: "CreateServerlessSpaceUserRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          VpcInfo: __S(145, __c9, 1),
           SpaceName: S.optional(S.String),
           Zone: S.optional(S.String),
           KibanaWhiteIpList: S.optional(__S(16, __c1, 0)),
@@ -4220,7 +4318,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "CreateServerlessSpaceV2Response" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4233,10 +4331,10 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "VpcInfo" });
     case 1:
-      return S.Array(__S(128, __c8, 0));
+      return S.Array(__S(144, __c9, 0));
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4250,7 +4348,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteAutoBackUpStrategyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4265,7 +4363,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteClusterSnapshotRequest" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4291,20 +4389,20 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "BatchIndexResult" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(193, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
           SuccessCount: S.optional(S.Number),
           FailedCount: S.optional(S.Number),
-          Results: S.optional(__S(178, __c11, 2)),
+          Results: S.optional(__S(194, __c12, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DeleteIndexResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4317,7 +4415,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "DeleteInstanceRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4330,7 +4428,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "DeleteLogstashInstanceRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4344,7 +4442,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "DeleteLogstashPipelinesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4357,7 +4455,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "DeleteServerlessInstanceRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4371,33 +4469,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteServerlessSpaceUserRequest" });
   }
 }
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "DescribeAutoBackUpStrategy" }),
-        ),
-      ).annotate({ identifier: "DescribeAutoBackUpStrategyRequest" });
-  }
-}
 function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(48, __c3, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          CosBackupList: S.optional(__S(288, __c18, 0)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeAutoBackUpStrategyResponse" });
-  }
-}
-function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4411,7 +4483,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateAutoBackUpStrategyRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4422,7 +4494,33 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateAutoBackUpStrategyResponse" });
   }
 }
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "DescribeAutoBackUpStrategy" }),
+        ),
+      ).annotate({ identifier: "DescribeAutoBackUpStrategyRequest" });
+  }
+}
 function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(48, __c3, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          CosBackupList: S.optional(__S(336, __c21, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeAutoBackUpStrategyResponse" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4443,7 +4541,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DescribeAutoScaleDiskInfoResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4472,17 +4570,17 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "NodeTypeDiskSizeRange" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(369, __c23, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NodeTypeDiskSizeRangeList: S.optional(__S(354, __c22, 2)),
+          NodeTypeDiskSizeRangeList: S.optional(__S(370, __c23, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterDiskRangeResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4499,14 +4597,14 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.optional(S.String),
-          Snapshots: S.optional(__S(387, __c24, 3)),
+          Snapshots: S.optional(__S(403, __c25, 3)),
           RepositoryName: S.optional(S.String),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeClusterSnapshotResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4518,7 +4616,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "Failures" });
     case 1:
-      return S.Array(__S(384, __c24, 0));
+      return S.Array(__S(400, __c25, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4535,7 +4633,7 @@ function __c24(j: number): any {
           TotalShards: S.optional(S.NullOr(S.Number)),
           FailedShards: S.optional(S.NullOr(S.Number)),
           SuccessfulShards: S.optional(S.NullOr(S.Number)),
-          Failures: S.optional(S.NullOr(__S(385, __c24, 1))),
+          Failures: S.optional(S.NullOr(__S(401, __c25, 1))),
           UserBackUp: S.optional(S.NullOr(S.String)),
           EsRepositoryType: S.optional(S.NullOr(S.Number)),
           PaasEsRepository: S.optional(S.NullOr(S.String)),
@@ -4557,10 +4655,10 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "Snapshots" });
     case 3:
-      return S.Array(__S(386, __c24, 2));
+      return S.Array(__S(402, __c25, 2));
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4577,7 +4675,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DescribeCosBackupStrategyViewsRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4599,21 +4697,21 @@ function __c26(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          Dimensions: S.optional(__S(433, __c27, 1)),
+          Dimensions: S.optional(__S(449, __c28, 1)),
           Value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Metric" });
     case 3:
-      return S.Array(__S(418, __c26, 2));
+      return S.Array(__S(434, __c27, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           Key: S.optional(S.String),
-          Metrics: S.optional(__S(419, __c26, 3)),
+          Metrics: S.optional(__S(435, __c27, 3)),
         }),
       ).annotate({ identifier: "MetricDetail" });
     case 5:
-      return S.Array(__S(420, __c26, 4));
+      return S.Array(__S(436, __c27, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -4623,7 +4721,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "LogDetail" });
     case 7:
-      return S.Array(__S(422, __c26, 6));
+      return S.Array(__S(438, __c27, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -4633,7 +4731,7 @@ function __c26(j: number): any {
         }),
       ).annotate({ identifier: "SettingDetail" });
     case 9:
-      return S.Array(__S(424, __c26, 8));
+      return S.Array(__S(440, __c27, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -4643,13 +4741,13 @@ function __c26(j: number): any {
           Summary: S.optional(S.String),
           Advise: S.optional(S.String),
           Detail: S.optional(S.String),
-          MetricDetails: S.optional(S.NullOr(__S(421, __c26, 5))),
-          LogDetails: S.optional(S.NullOr(__S(423, __c26, 7))),
-          SettingDetails: S.optional(S.NullOr(__S(425, __c26, 9))),
+          MetricDetails: S.optional(S.NullOr(__S(437, __c27, 5))),
+          LogDetails: S.optional(S.NullOr(__S(439, __c27, 7))),
+          SettingDetails: S.optional(S.NullOr(__S(441, __c27, 9))),
         }),
       ).annotate({ identifier: "DiagnoseJobResult" });
     case 11:
-      return S.Array(__S(426, __c26, 10));
+      return S.Array(__S(442, __c27, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -4659,23 +4757,23 @@ function __c26(j: number): any {
           Completed: S.optional(S.Boolean),
           Score: S.optional(S.Number),
           JobType: S.optional(S.Number),
-          JobParam: S.optional(__S(417, __c26, 1)),
-          JobResults: S.optional(__S(427, __c26, 11)),
+          JobParam: S.optional(__S(433, __c27, 1)),
+          JobResults: S.optional(__S(443, __c27, 11)),
         }),
       ).annotate({ identifier: "DiagnoseResult" });
     case 13:
-      return S.Array(__S(428, __c26, 12));
+      return S.Array(__S(444, __c27, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          DiagnoseResults: S.optional(__S(429, __c26, 13)),
+          DiagnoseResults: S.optional(__S(445, __c27, 13)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeDiagnoseResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4685,10 +4783,10 @@ function __c27(j: number): any {
         }),
       ).annotate({ identifier: "Dimension" });
     case 1:
-      return S.Array(__S(432, __c27, 0));
+      return S.Array(__S(448, __c28, 0));
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4731,18 +4829,18 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "EventDataInfoOverview" });
     case 2:
-      return S.Array(__S(449, __c28, 1));
+      return S.Array(__S(465, __c29, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          EventDataInfoList: S.optional(S.NullOr(__S(450, __c28, 2))),
+          EventDataInfoList: S.optional(S.NullOr(__S(466, __c29, 2))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEsInstanceEventListsResponse" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4780,13 +4878,13 @@ function __c29(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          EventDataDetail: S.optional(__S(465, __c29, 1)),
+          EventDataDetail: S.optional(__S(481, __c30, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEventDataDetailResponse" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4804,17 +4902,17 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "EventTypeInfo" });
     case 2:
-      return S.Array(__S(481, __c30, 1));
+      return S.Array(__S(497, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          EventTypeInfoList: S.optional(__S(482, __c30, 2)),
+          EventTypeInfoList: S.optional(__S(498, __c31, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeEventInfoListResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4848,18 +4946,50 @@ function __c31(j: number): any {
         }),
       ).annotate({ identifier: "CrontabTaskInfo" });
     case 2:
-      return S.Array(__S(497, __c31, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          CrontabTaskInfo: S.optional(__S(498, __c31, 2)),
+          CrontabTaskInfo: S.optional(__S(514, __c32, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeForceMergeTaskResponse" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          SnapshotName: S.String,
+          Indices: S.optional(S.String),
+          EsRepositoryType: S.optional(S.Number),
+          UserEsRepository: S.optional(S.String),
+          StorageDuration: S.optional(S.Number),
+          CosRetention: S.optional(S.Number),
+          RetainUntilDate: S.optional(S.String),
+          RetentionGraceTime: S.optional(S.Number),
+          RemoteCos: S.optional(S.Number),
+          RemoteCosRegion: S.optional(S.String),
+          MultiAz: S.optional(S.Number),
+          MaxSnapshotPerSec: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "CreateClusterSnapshot" }),
+        ),
+      ).annotate({ identifier: "CreateClusterSnapshotRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.optional(S.NullOr(S.String)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateClusterSnapshotResponse" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4879,18 +5009,18 @@ function __c32(j: number): any {
         }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "DescribeIndexList" })),
       ).annotate({ identifier: "DescribeIndexListRequest" });
     case 1:
-      return S.Array(__S(533, __c33, 5));
+      return S.Array(__S(565, __c35, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          IndexMetaFields: S.optional(S.NullOr(__S(513, __c32, 1))),
+          IndexMetaFields: S.optional(S.NullOr(__S(545, __c34, 1))),
           TotalCount: S.optional(S.NullOr(S.Number)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeIndexListResponse" });
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4904,7 +5034,7 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "BackingIndexMetaField" });
     case 1:
-      return S.Array(__S(528, __c33, 0));
+      return S.Array(__S(560, __c35, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4951,13 +5081,13 @@ function __c33(j: number): any {
           IndexStatus: S.optional(S.NullOr(S.String)),
           IndexStorage: S.optional(S.NullOr(S.Number)),
           IndexCreateTime: S.optional(S.NullOr(S.String)),
-          BackingIndices: S.optional(S.NullOr(__S(529, __c33, 1))),
+          BackingIndices: S.optional(S.NullOr(__S(561, __c35, 1))),
           ClusterId: S.optional(S.NullOr(S.String)),
           ClusterName: S.optional(S.NullOr(S.String)),
           ClusterVersion: S.optional(S.NullOr(S.String)),
-          IndexPolicyField: S.optional(S.NullOr(__S(530, __c33, 2))),
-          IndexOptionsField: S.optional(S.NullOr(__S(531, __c33, 3))),
-          IndexSettingsField: S.optional(S.NullOr(__S(532, __c33, 4))),
+          IndexPolicyField: S.optional(S.NullOr(__S(562, __c35, 2))),
+          IndexOptionsField: S.optional(S.NullOr(__S(563, __c35, 3))),
+          IndexSettingsField: S.optional(S.NullOr(__S(564, __c35, 4))),
           IndexAliasesField: S.optional(S.NullOr(__S(16, __c1, 0))),
           AppId: S.optional(S.NullOr(S.Number)),
           IndexDocs: S.optional(S.NullOr(S.Number)),
@@ -4973,39 +5103,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "IndexMetaField" });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          SnapshotName: S.String,
-          Indices: S.optional(S.String),
-          EsRepositoryType: S.optional(S.Number),
-          UserEsRepository: S.optional(S.String),
-          StorageDuration: S.optional(S.Number),
-          CosRetention: S.optional(S.Number),
-          RetainUntilDate: S.optional(S.String),
-          RetentionGraceTime: S.optional(S.Number),
-          RemoteCos: S.optional(S.Number),
-          RemoteCosRegion: S.optional(S.String),
-          MultiAz: S.optional(S.Number),
-          MaxSnapshotPerSec: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "CreateClusterSnapshot" }),
-        ),
-      ).annotate({ identifier: "CreateClusterSnapshotRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.optional(S.NullOr(S.String)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateClusterSnapshotResponse" });
-  }
-}
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5021,13 +5119,13 @@ function __c35(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          IndexMetaField: S.optional(S.NullOr(__S(533, __c33, 5))),
+          IndexMetaField: S.optional(S.NullOr(__S(565, __c35, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeIndexMetaResponse" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5050,7 +5148,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "DescribeInstanceLogsRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5066,18 +5164,18 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "InstanceLog" });
     case 1:
-      return S.Array(__S(592, __c37, 0));
+      return S.Array(__S(608, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          InstanceLogList: S.optional(__S(593, __c37, 1)),
+          InstanceLogList: S.optional(__S(609, __c38, 1)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceLogsResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5094,13 +5192,13 @@ function __c38(j: number): any {
       ).annotate({ identifier: "DescribeInstanceOperationsRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          OldInfo: S.optional(__S(433, __c27, 1)),
-          NewInfo: S.optional(__S(433, __c27, 1)),
+          OldInfo: S.optional(__S(449, __c28, 1)),
+          NewInfo: S.optional(__S(449, __c28, 1)),
         }),
       ).annotate({ identifier: "OperationDetail" });
     case 1:
@@ -5117,7 +5215,7 @@ function __c39(j: number): any {
         }),
       ).annotate({ identifier: "SubTaskDetail" });
     case 2:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(641, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5134,42 +5232,69 @@ function __c39(j: number): any {
           Name: S.optional(S.String),
           Progress: S.optional(S.Number),
           FinishTime: S.optional(S.String),
-          SubTasks: S.optional(__S(626, __c39, 2)),
+          SubTasks: S.optional(__S(642, __c40, 2)),
           ElapsedTime: S.optional(S.NullOr(S.Number)),
-          ProcessInfo: S.optional(S.NullOr(__S(627, __c39, 3))),
+          ProcessInfo: S.optional(S.NullOr(__S(643, __c40, 3))),
         }),
       ).annotate({ identifier: "TaskDetail" });
     case 5:
-      return S.Array(__S(628, __c39, 4));
+      return S.Array(__S(644, __c40, 4));
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          NodeId: S.optional(S.String),
+          Status: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GrayNodeState" });
+    case 7:
+      return S.Array(__S(646, __c40, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          BatchIndex: S.optional(S.Number),
+          Nodes: S.optional(__S(647, __c40, 7)),
+        }),
+      ).annotate({ identifier: "GrayBatch" });
+    case 9:
+      return S.Array(__S(648, __c40, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          Status: S.optional(S.String),
+          AvailableActions: S.optional(__S(16, __c1, 0)),
+          Batches: S.optional(__S(649, __c40, 9)),
+        }),
+      ).annotate({ identifier: "GrayUpgradeOperation" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           Id: S.optional(S.Number),
           StartTime: S.optional(S.String),
           Type: S.optional(S.String),
-          Detail: S.optional(__S(624, __c39, 0)),
+          Detail: S.optional(__S(640, __c40, 0)),
           Result: S.optional(S.String),
-          Tasks: S.optional(__S(629, __c39, 5)),
+          Tasks: S.optional(__S(645, __c40, 5)),
           Progress: S.optional(S.Number),
           RollbackTag: S.optional(S.Number),
           SubAccountUin: S.optional(S.NullOr(S.String)),
           AutoScaleTag: S.optional(S.Number),
           SuspendedReason: S.optional(S.String),
+          GrayUpgrade: S.optional(__S(650, __c40, 10)),
         }),
       ).annotate({ identifier: "Operation" });
-    case 7:
-      return S.Array(__S(630, __c39, 6));
-    case 8:
+    case 12:
+      return S.Array(__S(651, __c40, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          Operations: S.optional(__S(631, __c39, 7)),
+          Operations: S.optional(__S(652, __c40, 12)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstanceOperationsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5198,18 +5323,18 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "DescribeInstancePluginInfo" });
     case 2:
-      return S.Array(__S(641, __c40, 1));
+      return S.Array(__S(657, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          PluginList: S.optional(__S(642, __c40, 2)),
+          PluginList: S.optional(__S(658, __c41, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstancePluginListResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5240,19 +5365,19 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "DictInfo" });
     case 2:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(673, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          MainDict: S.optional(__S(658, __c41, 2)),
-          Stopwords: S.optional(__S(658, __c41, 2)),
-          QQDict: S.optional(__S(658, __c41, 2)),
-          Synonym: S.optional(__S(658, __c41, 2)),
+          MainDict: S.optional(__S(674, __c42, 2)),
+          Stopwords: S.optional(__S(674, __c42, 2)),
+          QQDict: S.optional(__S(674, __c42, 2)),
+          Synonym: S.optional(__S(674, __c42, 2)),
           UpdateType: S.optional(S.String),
-          AnsjMain: S.optional(S.NullOr(__S(658, __c41, 2))),
-          AnsjStop: S.optional(S.NullOr(__S(658, __c41, 2))),
-          AnsjAmbiguity: S.optional(S.NullOr(__S(658, __c41, 2))),
-          AnsjSynonyms: S.optional(S.NullOr(__S(658, __c41, 2))),
+          AnsjMain: S.optional(S.NullOr(__S(674, __c42, 2))),
+          AnsjStop: S.optional(S.NullOr(__S(674, __c42, 2))),
+          AnsjAmbiguity: S.optional(S.NullOr(__S(674, __c42, 2))),
+          AnsjSynonyms: S.optional(S.NullOr(__S(674, __c42, 2))),
         }),
       ).annotate({ identifier: "EsDictionaryInfo" });
     case 4:
@@ -5279,7 +5404,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "KibanaNodeInfo" });
     case 6:
-      return S.Array(__S(704, __c44, 0));
+      return S.Array(__S(720, __c45, 0));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5295,7 +5420,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "OptionalWebServiceInfo" });
     case 8:
-      return S.Array(__S(663, __c41, 7));
+      return S.Array(__S(679, __c42, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -5323,13 +5448,13 @@ function __c41(j: number): any {
           KibanaUrl: S.optional(S.String),
           EsVersion: S.optional(S.String),
           EsConfig: S.optional(S.String),
-          EsAcl: S.optional(__S(672, __c42, 0)),
+          EsAcl: S.optional(__S(688, __c43, 0)),
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           Deadline: S.optional(S.String),
           InstanceType: S.optional(S.Number),
-          IkConfig: S.optional(__S(659, __c41, 3)),
-          MasterNodeInfo: S.optional(__S(660, __c41, 4)),
+          IkConfig: S.optional(__S(675, __c42, 3)),
+          MasterNodeInfo: S.optional(__S(676, __c42, 4)),
           CosBackup: S.optional(__S(48, __c3, 0)),
           AllowCosBackup: S.optional(S.Boolean),
           TagList: S.optional(__S(833, __c52, 1)),
@@ -5347,14 +5472,14 @@ function __c41(j: number): any {
           MultiZoneInfo: S.optional(S.NullOr(__S(97, __c6, 1))),
           DeployMode: S.optional(S.NullOr(S.Number)),
           PublicAccess: S.optional(S.NullOr(S.String)),
-          EsPublicAcl: S.optional(__S(672, __c42, 0)),
+          EsPublicAcl: S.optional(__S(688, __c43, 0)),
           KibanaPrivateUrl: S.optional(S.NullOr(S.String)),
           KibanaPublicAccess: S.optional(S.NullOr(S.String)),
           KibanaPrivateAccess: S.optional(S.NullOr(S.String)),
           SecurityType: S.optional(S.NullOr(S.Number)),
           SceneType: S.optional(S.NullOr(S.Number)),
           KibanaConfig: S.optional(S.NullOr(S.String)),
-          KibanaNodeInfo: S.optional(S.NullOr(__S(661, __c41, 5))),
+          KibanaNodeInfo: S.optional(S.NullOr(__S(677, __c42, 5))),
           WebNodeTypeInfo: S.optional(S.NullOr(__S(82, __c5, 2))),
           Jdk: S.optional(S.NullOr(S.String)),
           Protocol: S.optional(S.NullOr(S.String)),
@@ -5374,9 +5499,9 @@ function __c41(j: number): any {
           HealthStatus: S.optional(S.NullOr(S.Number)),
           EsPrivateUrl: S.optional(S.NullOr(S.String)),
           EsPrivateDomain: S.optional(S.NullOr(S.String)),
-          EsConfigSets: S.optional(S.NullOr(__S(662, __c41, 6))),
+          EsConfigSets: S.optional(S.NullOr(__S(678, __c42, 6))),
           OperationDuration: S.optional(S.NullOr(__S(1472, __c92, 0))),
-          OptionalWebServiceInfos: S.optional(S.NullOr(__S(664, __c41, 8))),
+          OptionalWebServiceInfos: S.optional(S.NullOr(__S(680, __c42, 8))),
           AutoIndexEnabled: S.optional(S.NullOr(S.Boolean)),
           EnableHybridStorage: S.optional(S.NullOr(S.Boolean)),
           ProcessPercent: S.optional(S.NullOr(S.Number)),
@@ -5385,7 +5510,7 @@ function __c41(j: number): any {
           CdcId: S.optional(S.NullOr(S.String)),
           KibanaPrivateVip: S.optional(S.NullOr(S.String)),
           CustomKibanaPrivateUrl: S.optional(S.NullOr(S.String)),
-          OutboundPublicAcls: S.optional(S.NullOr(__S(689, __c43, 1))),
+          OutboundPublicAcls: S.optional(S.NullOr(__S(705, __c44, 1))),
           NetConnectScheme: S.optional(S.NullOr(S.String)),
           DisasterRecoverGroupAffinity: S.optional(S.NullOr(S.Number)),
           SubProductCode: S.optional(S.NullOr(S.String)),
@@ -5412,18 +5537,18 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "InstanceInfo" });
     case 10:
-      return S.Array(__S(665, __c41, 9));
+      return S.Array(__S(681, __c42, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          InstanceList: S.optional(__S(666, __c41, 10)),
+          InstanceList: S.optional(__S(682, __c42, 10)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeInstancesResponse" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5434,7 +5559,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "EsAcl" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5444,10 +5569,10 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "OutboundPublicAcl" });
     case 1:
-      return S.Array(__S(688, __c43, 0));
+      return S.Array(__S(704, __c44, 0));
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5458,7 +5583,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "EsConfigSetInfo" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5482,7 +5607,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DescribeLogstashInstanceLogsRequest" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5503,7 +5628,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "DescribeLogstashInstanceOperationsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5532,7 +5657,7 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "LogstashNodeInfo" });
     case 2:
-      return S.Array(__S(753, __c47, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5557,10 +5682,10 @@ function __c47(j: number): any {
           CreateTime: S.optional(S.String),
           UpdateTime: S.optional(S.String),
           Deadline: S.optional(S.String),
-          Nodes: S.optional(__S(754, __c47, 2)),
+          Nodes: S.optional(__S(770, __c48, 2)),
           BindedESInstanceId: S.optional(S.String),
           YMLConfig: S.optional(S.NullOr(S.String)),
-          ExtendedFiles: S.optional(S.NullOr(__S(769, __c48, 1))),
+          ExtendedFiles: S.optional(S.NullOr(__S(785, __c49, 1))),
           OperationDuration: S.optional(S.NullOr(__S(1472, __c92, 0))),
           CpuNum: S.optional(S.NullOr(S.Number)),
           TagList: S.optional(S.NullOr(__S(833, __c52, 1))),
@@ -5571,18 +5696,18 @@ function __c47(j: number): any {
         }),
       ).annotate({ identifier: "LogstashInstanceInfo" });
     case 4:
-      return S.Array(__S(755, __c47, 3));
+      return S.Array(__S(771, __c48, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          InstanceList: S.optional(__S(756, __c47, 4)),
+          InstanceList: S.optional(__S(772, __c48, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeLogstashInstancesResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5592,10 +5717,10 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "LogstashExtendedFile" });
     case 1:
-      return S.Array(__S(768, __c48, 0));
+      return S.Array(__S(784, __c49, 0));
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5624,53 +5749,15 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "LogstashPipelineInfo" });
     case 2:
-      return S.Array(__S(785, __c49, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          TotalCount: S.optional(S.Number),
-          LogstashPipelineList: S.optional(__S(786, __c49, 2)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeLogstashPipelinesResponse" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          LogstashInstanceId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "DescribeLogstashViews" }),
-        ),
-      ).annotate({ identifier: "DescribeLogstashViewsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          NodeId: S.optional(S.NullOr(S.String)),
-          NodeIp: S.optional(S.NullOr(S.String)),
-          NodeHttpIp: S.optional(S.NullOr(S.String)),
-          Zone: S.optional(S.NullOr(S.String)),
-          DiskSize: S.optional(S.NullOr(S.Number)),
-          DiskUsage: S.optional(S.NullOr(S.Number)),
-          MemSize: S.optional(S.NullOr(S.Number)),
-          MemUsage: S.optional(S.NullOr(S.Number)),
-          JvmMemUsage: S.optional(S.NullOr(S.Number)),
-          CpuNum: S.optional(S.NullOr(S.Number)),
-          CpuUsage: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "LogstashNodeView" });
-    case 2:
       return S.Array(__S(801, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          NodesView: S.optional(__S(802, __c50, 2)),
+          TotalCount: S.optional(S.Number),
+          LogstashPipelineList: S.optional(__S(802, __c50, 2)),
           RequestId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DescribeLogstashViewsResponse" });
+      ).annotate({ identifier: "DescribeLogstashPipelinesResponse" });
   }
 }
 function __c51(j: number): any {
@@ -5789,6 +5876,44 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          LogstashInstanceId: S.String,
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "DescribeLogstashViews" }),
+        ),
+      ).annotate({ identifier: "DescribeLogstashViewsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          NodeId: S.optional(S.NullOr(S.String)),
+          NodeIp: S.optional(S.NullOr(S.String)),
+          NodeHttpIp: S.optional(S.NullOr(S.String)),
+          Zone: S.optional(S.NullOr(S.String)),
+          DiskSize: S.optional(S.NullOr(S.Number)),
+          DiskUsage: S.optional(S.NullOr(S.Number)),
+          MemSize: S.optional(S.NullOr(S.Number)),
+          MemUsage: S.optional(S.NullOr(S.Number)),
+          JvmMemUsage: S.optional(S.NullOr(S.Number)),
+          CpuNum: S.optional(S.NullOr(S.Number)),
+          CpuUsage: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "LogstashNodeView" });
+    case 2:
+      return S.Array(__S(849, __c53, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          NodesView: S.optional(__S(850, __c53, 2)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeLogstashViewsResponse" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "DescribeRegions" })),
       ).annotate({ identifier: "DescribeRegionsRequest" });
@@ -5800,18 +5925,18 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "RegionsData" });
     case 2:
-      return S.Array(__S(849, __c53, 1));
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          RegionSet: S.optional(__S(850, __c53, 2)),
+          RegionSet: S.optional(__S(866, __c54, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeRegionsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5840,7 +5965,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "DescribeRequestInstancePolicyResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5898,9 +6023,9 @@ function __c55(j: number): any {
           IndexStorage: S.optional(S.NullOr(S.Number)),
           IndexCreateTime: S.optional(S.NullOr(S.String)),
           InstanceId: S.optional(S.NullOr(S.String)),
-          IndexOptionsField: S.optional(S.NullOr(__S(881, __c55, 1))),
-          IndexSettingsField: S.optional(S.NullOr(__S(882, __c55, 2))),
-          IndexNetworkField: S.optional(S.NullOr(__S(883, __c55, 3))),
+          IndexOptionsField: S.optional(S.NullOr(__S(897, __c56, 1))),
+          IndexSettingsField: S.optional(S.NullOr(__S(898, __c56, 2))),
+          IndexNetworkField: S.optional(S.NullOr(__S(899, __c56, 3))),
           KibanaUrl: S.optional(S.NullOr(S.String)),
           KibanaPrivateUrl: S.optional(S.NullOr(S.String)),
           IndexAccessUrl: S.optional(S.NullOr(S.String)),
@@ -5913,18 +6038,18 @@ function __c55(j: number): any {
         }),
       ).annotate({ identifier: "ServerlessIndexMetaField" });
     case 5:
-      return S.Array(__S(884, __c55, 4));
+      return S.Array(__S(900, __c56, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          IndexMetaFields: S.optional(S.NullOr(__S(885, __c55, 5))),
+          IndexMetaFields: S.optional(S.NullOr(__S(901, __c56, 5))),
           TotalCount: S.optional(S.NullOr(S.Number)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeServerlessInstancesResponse" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5953,11 +6078,11 @@ function __c56(j: number): any {
       return S.suspend(() =>
         S.Struct({
           IndexId: S.optional(S.String),
-          MetricAllData: S.optional(__S(897, __c56, 1)),
+          MetricAllData: S.optional(__S(913, __c57, 1)),
         }),
       ).annotate({ identifier: "MetricMapByIndexId" });
     case 3:
-      return S.Array(__S(898, __c56, 2));
+      return S.Array(__S(914, __c57, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -5966,13 +6091,13 @@ function __c56(j: number): any {
           ReadReqTimes: S.optional(S.Number),
           WriteReqTimes: S.optional(S.Number),
           DocCount: S.optional(S.Number),
-          MetricMapList: S.optional(S.NullOr(__S(899, __c56, 3))),
+          MetricMapList: S.optional(S.NullOr(__S(915, __c57, 3))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeServerlessMetricsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6000,13 +6125,13 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "DiDataSourceCvmInstance" });
     case 2:
-      return S.Array(__S(913, __c57, 1));
+      return S.Array(__S(929, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           VpcId: S.optional(S.NullOr(S.String)),
           LogPaths: S.optional(S.NullOr(__S(16, __c1, 0))),
-          CvmInstances: S.optional(S.NullOr(__S(914, __c57, 2))),
+          CvmInstances: S.optional(S.NullOr(__S(930, __c58, 2))),
           CollectorId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DiDataSourceCvm" });
@@ -6041,9 +6166,9 @@ function __c57(j: number): any {
           DiId: S.optional(S.NullOr(S.String)),
           CreateTime: S.optional(S.NullOr(S.String)),
           Status: S.optional(S.NullOr(S.Number)),
-          DiDataSourceCvm: S.optional(S.NullOr(__S(915, __c57, 3))),
-          DiDataSourceTke: S.optional(S.NullOr(__S(916, __c57, 4))),
-          DiDataSinkServerless: S.optional(S.NullOr(__S(917, __c57, 5))),
+          DiDataSourceCvm: S.optional(S.NullOr(__S(931, __c58, 3))),
+          DiDataSourceTke: S.optional(S.NullOr(__S(932, __c58, 4))),
+          DiDataSinkServerless: S.optional(S.NullOr(__S(933, __c58, 5))),
           DiDataSourceType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DiData" });
@@ -6058,10 +6183,10 @@ function __c57(j: number): any {
           KibanaUrl: S.optional(S.NullOr(S.String)),
           KibanaPrivateUrl: S.optional(S.NullOr(S.String)),
           IndexAccessUrl: S.optional(S.NullOr(S.String)),
-          KibanaPublicAcl: S.optional(S.NullOr(__S(672, __c42, 0))),
+          KibanaPublicAcl: S.optional(S.NullOr(__S(688, __c43, 0))),
           KibanaEmbedUrl: S.optional(S.NullOr(S.String)),
-          DiDataList: S.optional(S.NullOr(__S(918, __c57, 6))),
-          VpcInfo: S.optional(S.NullOr(__S(129, __c8, 1))),
+          DiDataList: S.optional(S.NullOr(__S(934, __c58, 6))),
+          VpcInfo: S.optional(S.NullOr(__S(145, __c9, 1))),
           Region: S.optional(S.NullOr(S.String)),
           Zone: S.optional(S.NullOr(S.String)),
           EnableKibanaPublicAccess: S.optional(S.NullOr(S.Number)),
@@ -6075,18 +6200,18 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "ServerlessSpace" });
     case 8:
-      return S.Array(__S(919, __c57, 7));
+      return S.Array(__S(935, __c58, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.NullOr(S.Number)),
-          ServerlessSpaces: S.optional(S.NullOr(__S(920, __c57, 8))),
+          ServerlessSpaces: S.optional(S.NullOr(__S(936, __c58, 8))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeServerlessSpacesResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6114,18 +6239,18 @@ function __c58(j: number): any {
         }),
       ).annotate({ identifier: "ServerlessSpaceUser" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(945, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ServerlessSpaceUsers: S.optional(__S(930, __c58, 2)),
+          ServerlessSpaceUsers: S.optional(__S(946, __c59, 2)),
           TotalCount: S.optional(S.Number),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeServerlessSpaceUserResponse" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6142,14 +6267,14 @@ function __c59(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Snapshots: S.optional(S.NullOr(__S(387, __c24, 3))),
+          Snapshots: S.optional(S.NullOr(__S(403, __c25, 3))),
           FailedMsgs: S.optional(S.NullOr(__S(16, __c1, 0))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeSnapshotViewsResponse" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6170,7 +6295,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "DescribeSpaceKibanaToolsResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6189,62 +6314,6 @@ function __c61(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeUpgradeResponse" });
-  }
-}
-function __c62(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          CosBucket: S.optional(S.String),
-          BasePath: S.optional(S.String),
-          ClusterInstanceId: S.optional(S.String),
-          PaasEsRepository: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "DescribeUserCosSnapshotList" }),
-        ),
-      ).annotate({ identifier: "DescribeUserCosSnapshotListRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          IndexName: S.optional(S.NullOr(S.String)),
-          IsShardComplete: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "CommonIndexInfo" });
-    case 2:
-      return S.Array(__S(993, __c62, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          DataStreamName: S.optional(S.NullOr(S.String)),
-          IsShardComplete: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "DataStreamInfo" });
-    case 4:
-      return S.Array(__S(995, __c62, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          CosBucket: S.optional(S.NullOr(S.String)),
-          BasePath: S.optional(S.NullOr(S.String)),
-          SnapshotName: S.optional(S.NullOr(S.String)),
-          State: S.optional(S.NullOr(S.String)),
-          Version: S.optional(S.NullOr(S.String)),
-          CommonIndexArr: S.optional(S.NullOr(__S(994, __c62, 2))),
-          DataStreamArr: S.optional(S.NullOr(__S(996, __c62, 4))),
-        }),
-      ).annotate({ identifier: "CosSnapShotInfo" });
-    case 6:
-      return S.Array(__S(997, __c62, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          CosSnapshotInfoList: S.optional(__S(998, __c62, 6)),
-          TotalCount: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DescribeUserCosSnapshotListResponse" });
   }
 }
 function __c63(j: number): any {
@@ -6278,6 +6347,62 @@ function __c63(j: number): any {
   }
 }
 function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          CosBucket: S.optional(S.String),
+          BasePath: S.optional(S.String),
+          ClusterInstanceId: S.optional(S.String),
+          PaasEsRepository: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "DescribeUserCosSnapshotList" }),
+        ),
+      ).annotate({ identifier: "DescribeUserCosSnapshotListRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IndexName: S.optional(S.NullOr(S.String)),
+          IsShardComplete: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "CommonIndexInfo" });
+    case 2:
+      return S.Array(__S(1025, __c64, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          DataStreamName: S.optional(S.NullOr(S.String)),
+          IsShardComplete: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "DataStreamInfo" });
+    case 4:
+      return S.Array(__S(1027, __c64, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          CosBucket: S.optional(S.NullOr(S.String)),
+          BasePath: S.optional(S.NullOr(S.String)),
+          SnapshotName: S.optional(S.NullOr(S.String)),
+          State: S.optional(S.NullOr(S.String)),
+          Version: S.optional(S.NullOr(S.String)),
+          CommonIndexArr: S.optional(S.NullOr(__S(1026, __c64, 2))),
+          DataStreamArr: S.optional(S.NullOr(__S(1028, __c64, 4))),
+        }),
+      ).annotate({ identifier: "CosSnapShotInfo" });
+    case 6:
+      return S.Array(__S(1029, __c64, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          CosSnapshotInfoList: S.optional(__S(1030, __c64, 6)),
+          TotalCount: S.optional(S.Number),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DescribeUserCosSnapshotListResponse" });
+  }
+}
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6340,7 +6465,7 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "NodeView" });
     case 3:
-      return S.Array(__S(1026, __c64, 2));
+      return S.Array(__S(1042, __c65, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6357,19 +6482,19 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "KibanaView" });
     case 5:
-      return S.Array(__S(1028, __c64, 4));
+      return S.Array(__S(1044, __c65, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          ClusterView: S.optional(S.NullOr(__S(1025, __c64, 1))),
-          NodesView: S.optional(S.NullOr(__S(1027, __c64, 3))),
-          KibanasView: S.optional(S.NullOr(__S(1029, __c64, 5))),
+          ClusterView: S.optional(S.NullOr(__S(1041, __c65, 1))),
+          NodesView: S.optional(S.NullOr(__S(1043, __c65, 3))),
+          KibanasView: S.optional(S.NullOr(__S(1045, __c65, 5))),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribeViewsResponse" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6382,7 +6507,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "DiagnoseInstanceRequest" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6411,17 +6536,17 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "IpTimePair" });
     case 2:
-      return S.Array(__S(1057, __c66, 1));
+      return S.Array(__S(1073, __c67, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          IpTraceList: S.optional(__S(1058, __c66, 2)),
+          IpTraceList: S.optional(__S(1074, __c67, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportIpTraceLogResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6439,11 +6564,11 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "DiagnoseJobMeta" });
     case 2:
-      return S.Array(__S(1073, __c67, 1));
+      return S.Array(__S(1089, __c68, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          DiagnoseJobMetas: S.optional(__S(1074, __c67, 2)),
+          DiagnoseJobMetas: S.optional(__S(1090, __c68, 2)),
           Status: S.optional(S.Number),
           CronTime: S.optional(S.String),
           Count: S.optional(S.Number),
@@ -6453,7 +6578,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "GetDiagnoseSettingsResponse" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6467,7 +6592,7 @@ function __c68(j: number): any {
         S.Struct({
           OpenIpTrace: S.optional(S.Boolean),
           DurationTime: S.optional(S.Number),
-          IpTraceConfig: S.optional(__S(1104, __c69, 0)),
+          IpTraceConfig: S.optional(__S(1120, __c70, 0)),
           LastStartTime: S.optional(S.String),
           LastEndTime: S.optional(S.String),
           FilterKibanaIp: S.optional(S.Boolean),
@@ -6476,7 +6601,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "GetIpTraceStatusResponse" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6493,7 +6618,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "IpTraceConfig" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6513,7 +6638,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "GetRequestTargetNodeTypesResponse" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6536,7 +6661,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "InquirePriceRenewInstanceResponse" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6562,7 +6687,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "InstallInstanceModelResponse" });
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6572,21 +6697,6 @@ function __c73(j: number): any {
           T.Action({ service: "es", version: "2018-04-16", action: "ModifyAutoBackUpCommonInfo" }),
         ),
       ).annotate({ identifier: "ModifyAutoBackUpCommonInfoRequest" });
-  }
-}
-function __c74(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          StrategyName: S.String,
-          CosBackup: __S(48, __c3, 0),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "ModifyAutoBackUpStrategy" }),
-        ),
-      ).annotate({ identifier: "ModifyAutoBackUpStrategyRequest" });
   }
 }
 function __c75(j: number): any {
@@ -6621,6 +6731,21 @@ function __c77(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
+          StrategyName: S.String,
+          CosBackup: __S(48, __c3, 0),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "ModifyAutoBackUpStrategy" }),
+        ),
+      ).annotate({ identifier: "ModifyAutoBackUpStrategyRequest" });
+  }
+}
+function __c78(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
           AutoScaleDiskInfoList: S.optional(__S(1425, __c89, 1)),
           DeleteNodeTypeList: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
@@ -6630,7 +6755,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ModifyAutoScaleDiskInfoRequest" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6644,7 +6769,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "ModifyEsVipSecurityGroupRequest" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6679,18 +6804,18 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "IpTraceLogEntry" });
     case 2:
-      return S.Array(__S(1265, __c79, 1));
+      return S.Array(__S(1281, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           Total: S.optional(S.Number),
-          IpTraceLogList: S.optional(__S(1266, __c79, 2)),
+          IpTraceLogList: S.optional(__S(1282, __c80, 2)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryIpTraceLogResponse" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6710,63 +6835,63 @@ function __c80(j: number): any {
         S.Struct({
           NodeTypeName: S.optional(S.String),
           Available: S.optional(S.Boolean),
-          NodeTypeInfo: S.optional(__S(1296, __c81, 0)),
+          NodeTypeInfo: S.optional(__S(1312, __c82, 0)),
           SsdAvailable: S.optional(S.Boolean),
-          SsdDiskSizeRange: S.optional(__S(1297, __c81, 1)),
+          SsdDiskSizeRange: S.optional(__S(1313, __c82, 1)),
           SsdSoldOutReason: S.optional(S.String),
-          SsdSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          SsdSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           SataAvailable: S.optional(S.Boolean),
-          SataDiskSizeRange: S.optional(__S(1297, __c81, 1)),
+          SataDiskSizeRange: S.optional(__S(1313, __c82, 1)),
           SataSoldOutReason: S.optional(S.String),
-          SataSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          SataSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           LocalDiskInfo: S.optional(S.NullOr(__S(64, __c4, 0))),
-          DiskCountRange: S.optional(__S(1300, __c81, 4)),
+          DiskCountRange: S.optional(__S(1316, __c82, 4)),
           HSsdAvailable: S.optional(S.Boolean),
-          HSsdDiskSizeRange: S.optional(__S(1297, __c81, 1)),
+          HSsdDiskSizeRange: S.optional(__S(1313, __c82, 1)),
           HSsdSoldOutReason: S.optional(S.String),
-          HSsdSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          HSsdSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           ThroughputAvailable: S.optional(S.Boolean),
-          ThroughputDiskSizeRange: S.optional(__S(1297, __c81, 1)),
+          ThroughputDiskSizeRange: S.optional(__S(1313, __c82, 1)),
           ThroughputSoldOutReason: S.optional(S.String),
-          ThroughputSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          ThroughputSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           BigDataAvailable: S.optional(S.Boolean),
-          BigDataDiskSizeRange: S.optional(__S(1297, __c81, 1)),
+          BigDataDiskSizeRange: S.optional(__S(1313, __c82, 1)),
           BigDataSoldOutReason: S.optional(S.String),
-          BigDataSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          BigDataSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           HighIOAvailable: S.optional(S.Boolean),
           HighIOSoldOutReason: S.optional(S.String),
-          HighIODiskSizeRange: S.optional(__S(1297, __c81, 1)),
-          HighIOSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          HighIODiskSizeRange: S.optional(__S(1313, __c82, 1)),
+          HighIOSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           BssdAvailable: S.optional(S.NullOr(S.Boolean)),
-          BssdDiskSizeRange: S.optional(S.NullOr(__S(1297, __c81, 1))),
+          BssdDiskSizeRange: S.optional(S.NullOr(__S(1313, __c82, 1))),
           BssdSoldOutReason: S.optional(S.NullOr(S.String)),
-          BssdSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          BssdSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           GpuInfo: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "NodeTypeResource" });
     case 2:
-      return S.Array(__S(1281, __c80, 1));
+      return S.Array(__S(1297, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ZoneName: S.optional(S.String),
           Available: S.optional(S.Boolean),
-          NodeTypeList: S.optional(__S(1282, __c80, 2)),
+          NodeTypeList: S.optional(__S(1298, __c81, 2)),
           AvailNodeFamilies: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "ZoneResource" });
     case 4:
-      return S.Array(__S(1283, __c80, 3));
+      return S.Array(__S(1299, __c81, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ZoneResources: S.optional(__S(1284, __c80, 4)),
+          ZoneResources: S.optional(__S(1300, __c81, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryZoneResourceResponse" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6799,7 +6924,7 @@ function __c81(j: number): any {
         }),
       ).annotate({ identifier: "FamilyResourceStat" });
     case 3:
-      return S.Array(__S(1298, __c81, 2));
+      return S.Array(__S(1314, __c82, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -6809,7 +6934,7 @@ function __c81(j: number): any {
       ).annotate({ identifier: "DiskCountRange" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6830,63 +6955,63 @@ function __c82(j: number): any {
         S.Struct({
           NodeTypeName: S.optional(S.String),
           Available: S.optional(S.Boolean),
-          NodeTypeInfo: S.optional(__S(1296, __c81, 0)),
+          NodeTypeInfo: S.optional(__S(1312, __c82, 0)),
           SsdAvailable: S.optional(S.Boolean),
-          SsdDiskSizeRange: S.optional(__S(1297, __c81, 1)),
-          SsdSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          SsdDiskSizeRange: S.optional(__S(1313, __c82, 1)),
+          SsdSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           SataAvailable: S.optional(S.Boolean),
-          SataDiskSizeRange: S.optional(__S(1297, __c81, 1)),
+          SataDiskSizeRange: S.optional(__S(1313, __c82, 1)),
           SsdSoldOutReason: S.optional(S.String),
           SataSoldOutReason: S.optional(S.String),
-          SataSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          SataSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           LocalDiskInfo: S.optional(S.NullOr(__S(64, __c4, 0))),
-          DiskCountRange: S.optional(S.NullOr(__S(1300, __c81, 4))),
+          DiskCountRange: S.optional(S.NullOr(__S(1316, __c82, 4))),
           HSsdAvailable: S.optional(S.NullOr(S.Boolean)),
           HSsdSoldOutReason: S.optional(S.NullOr(S.String)),
-          HSsdSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
-          HSsdDiskSizeRange: S.optional(S.NullOr(__S(1297, __c81, 1))),
+          HSsdSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
+          HSsdDiskSizeRange: S.optional(S.NullOr(__S(1313, __c82, 1))),
           ThroughputAvailable: S.optional(S.NullOr(S.Boolean)),
           ThroughputSoldOutReason: S.optional(S.NullOr(S.String)),
-          ThroughputSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
-          ThroughputDiskSizeRange: S.optional(S.NullOr(__S(1297, __c81, 1))),
+          ThroughputSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
+          ThroughputDiskSizeRange: S.optional(S.NullOr(__S(1313, __c82, 1))),
           BigDataAvailable: S.optional(S.NullOr(S.Boolean)),
           BigDataSoldOutReason: S.optional(S.NullOr(S.String)),
-          BigDataSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
-          BigDataDiskSizeRange: S.optional(S.NullOr(__S(1297, __c81, 1))),
+          BigDataSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
+          BigDataDiskSizeRange: S.optional(S.NullOr(__S(1313, __c82, 1))),
           HighIOAvailable: S.optional(S.NullOr(S.Boolean)),
           HighIOSoldOutReason: S.optional(S.NullOr(S.String)),
-          HighIOSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
-          HighIODiskSizeRange: S.optional(S.NullOr(__S(1297, __c81, 1))),
+          HighIOSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
+          HighIODiskSizeRange: S.optional(S.NullOr(__S(1313, __c82, 1))),
           BssdAvailable: S.optional(S.NullOr(S.Boolean)),
           BssdSoldOutReason: S.optional(S.NullOr(S.String)),
-          BssdDiskSizeRange: S.optional(S.NullOr(__S(1297, __c81, 1))),
-          BssdSoldOutDetail: S.optional(S.NullOr(__S(1299, __c81, 3))),
+          BssdDiskSizeRange: S.optional(S.NullOr(__S(1313, __c82, 1))),
+          BssdSoldOutDetail: S.optional(S.NullOr(__S(1315, __c82, 3))),
           GpuInfo: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "LogstashNodeTypeResource" });
     case 2:
-      return S.Array(__S(1313, __c82, 1));
+      return S.Array(__S(1329, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ZoneName: S.optional(S.String),
           Available: S.optional(S.Boolean),
-          NodeTypeList: S.optional(__S(1314, __c82, 2)),
+          NodeTypeList: S.optional(__S(1330, __c83, 2)),
           AvailNodeFamilies: S.optional(__S(16, __c1, 0)),
         }),
       ).annotate({ identifier: "LogstashZoneResource" });
     case 4:
-      return S.Array(__S(1315, __c82, 3));
+      return S.Array(__S(1331, __c83, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          ZoneResources: S.optional(__S(1316, __c82, 4)),
+          ZoneResources: S.optional(__S(1332, __c83, 4)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "QueryZoneResourceForLogstashResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6896,7 +7021,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "RequestInstancesRequest" });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6918,7 +7043,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "RequestInstancesByGetResponse" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6927,20 +7052,11 @@ function __c85(j: number): any {
           ForceRestart: S.optional(S.Boolean),
           RestartMode: S.optional(S.Number),
           UpgradeKernel: S.optional(S.Boolean),
+          EnableGrayUpgrade: S.optional(S.Boolean),
+          AcceptUnhealthyRisk: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "RestartInstance" })),
       ).annotate({ identifier: "RestartInstanceRequest" });
-  }
-}
-function __c86(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "RestartKibana" })),
-      ).annotate({ identifier: "RestartKibanaRequest" });
   }
 }
 function __c87(j: number): any {
@@ -6949,12 +7065,9 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          Type: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "RestartLogstashInstance" }),
-        ),
-      ).annotate({ identifier: "RestartLogstashInstanceRequest" });
+        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "RestartKibana" })),
+      ).annotate({ identifier: "RestartKibanaRequest" });
   }
 }
 function __c88(j: number): any {
@@ -7080,6 +7193,20 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
+          Type: S.optional(S.Number),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "RestartLogstashInstance" }),
+        ),
+      ).annotate({ identifier: "RestartLogstashInstanceRequest" });
+  }
+}
+function __c95(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
           NodeNames: __S(16, __c1, 0),
           ForceRestart: S.optional(S.Boolean),
           RestartMode: S.optional(S.String),
@@ -7095,7 +7222,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "RestartNodesRequest" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7117,7 +7244,7 @@ function __c95(j: number): any {
       ).annotate({ identifier: "RestoreClusterSnapshotRequest" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7137,7 +7264,7 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
-          Pipeline: __S(1536, __c96, 0),
+          Pipeline: __S(1552, __c97, 0),
           OpType: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -7150,7 +7277,7 @@ function __c96(j: number): any {
       ).annotate({ identifier: "SaveAndDeployLogstashPipelineRequest" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7174,7 +7301,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "SearchServerlessSpaceDataResponse" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7188,7 +7315,7 @@ function __c98(j: number): any {
       ).annotate({ identifier: "StartLogstashPipelinesRequest" });
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7202,7 +7329,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "StopLogstashPipelinesRequest" });
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7217,7 +7344,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "UpdateDiagnoseSettingsRequest" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7234,7 +7361,7 @@ function __c101(j: number): any {
       ).annotate({ identifier: "UpdateDictionariesRequest" });
   }
 }
-function __c102(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7254,97 +7381,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "UpdateIndexRequest" });
   }
 }
-function __c103(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          EsConfig: S.optional(S.String),
-          JvmHeapConfig: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "OtherConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          InstanceName: S.optional(S.String),
-          NodeNum: S.optional(S.Number),
-          EsConfig: S.optional(S.String),
-          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          EsAcl: S.optional(__S(672, __c42, 0)),
-          DiskSize: S.optional(S.Number),
-          NodeType: S.optional(S.String),
-          MasterNodeNum: S.optional(S.Number),
-          MasterNodeType: S.optional(S.String),
-          MasterNodeDiskSize: S.optional(S.Number),
-          ForceRestart: S.optional(S.Boolean),
-          CosBackup: S.optional(__S(48, __c3, 0)),
-          NodeInfoList: S.optional(__S(81, __c5, 1)),
-          PublicAccess: S.optional(S.String),
-          EsPublicAcl: S.optional(__S(672, __c42, 0)),
-          KibanaPublicAccess: S.optional(S.String),
-          KibanaPrivateAccess: S.optional(S.String),
-          BasicSecurityType: S.optional(S.Number),
-          KibanaPrivatePort: S.optional(S.Number),
-          ScaleType: S.optional(S.Number),
-          MultiZoneInfo: S.optional(__S(97, __c6, 1)),
-          SceneType: S.optional(S.Number),
-          KibanaConfig: S.optional(S.String),
-          WebNodeTypeInfo: S.optional(__S(82, __c5, 2)),
-          SwitchPrivateLink: S.optional(S.String),
-          EnableCerebro: S.optional(S.Boolean),
-          CerebroPublicAccess: S.optional(S.String),
-          CerebroPrivateAccess: S.optional(S.String),
-          EsConfigSet: S.optional(__S(704, __c44, 0)),
-          OperationDuration: S.optional(__S(1664, __c104, 0)),
-          KibanaAlteringPublicAccess: S.optional(S.String),
-          KibanaPrivateDomain: S.optional(S.String),
-          CerebroPrivateDomain: S.optional(S.String),
-          Protocol: S.optional(S.String),
-          OutboundPublicAcls: S.optional(__S(689, __c43, 1)),
-          OutboundPublicAccess: S.optional(S.String),
-          CvmDelayOnlineTime: S.optional(S.Number),
-          ShardAllocationConcurrents: S.optional(S.Number),
-          ShardAllocationBytes: S.optional(S.Number),
-          ReadWriteMode: S.optional(S.Number),
-          EnableScheduleRecoverGroup: S.optional(S.Boolean),
-          EnableScheduleOperationDuration: S.optional(__S(1440, __c90, 0)),
-          EnableDestroyProtection: S.optional(S.String),
-          AutoScaleDiskInfoList: S.optional(__S(1425, __c89, 1)),
-          AutoScaleDiskDeleteNodeTypeList: S.optional(__S(16, __c1, 0)),
-          OtherConfig: S.optional(__S(1648, __c103, 0)),
-          WaitGreen: S.optional(S.String),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpdateInstance" })),
-      ).annotate({ identifier: "UpdateInstanceRequest" });
-  }
-}
 function __c104(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Periods: __S(1456, __c91, 0),
-          TimeStart: S.String,
-          TimeEnd: S.String,
-          TimeZone: S.String,
-          MoreInstances: S.optional(__S(16, __c1, 0)),
-        }),
-      ).annotate({ identifier: "OperationDurationUpdated" });
-  }
-}
-function __c105(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          DealName: S.optional(S.NullOr(S.String)),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "UpdateInstanceResponse" });
-  }
-}
-function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7376,7 +7413,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "CreateLogstashInstanceRequest" });
   }
 }
-function __c107(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7387,9 +7424,16 @@ function __c107(j: number): any {
       ).annotate({ identifier: "CreateLogstashInstanceResponse" });
   }
 }
-function __c108(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          EsConfig: S.optional(S.String),
+          JvmHeapConfig: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OtherConfig" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           InstanceId: S.String,
@@ -7397,7 +7441,7 @@ function __c108(j: number): any {
           NodeNum: S.optional(S.Number),
           EsConfig: S.optional(S.String),
           Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          EsAcl: S.optional(__S(672, __c42, 0)),
+          EsAcl: S.optional(__S(688, __c43, 0)),
           DiskSize: S.optional(S.Number),
           NodeType: S.optional(S.String),
           MasterNodeNum: S.optional(S.Number),
@@ -7407,7 +7451,7 @@ function __c108(j: number): any {
           CosBackup: S.optional(__S(48, __c3, 0)),
           NodeInfoList: S.optional(__S(81, __c5, 1)),
           PublicAccess: S.optional(S.String),
-          EsPublicAcl: S.optional(__S(672, __c42, 0)),
+          EsPublicAcl: S.optional(__S(688, __c43, 0)),
           KibanaPublicAccess: S.optional(S.String),
           KibanaPrivateAccess: S.optional(S.String),
           BasicSecurityType: S.optional(S.Number),
@@ -7421,8 +7465,91 @@ function __c108(j: number): any {
           EnableCerebro: S.optional(S.Boolean),
           CerebroPublicAccess: S.optional(S.String),
           CerebroPrivateAccess: S.optional(S.String),
-          EsConfigSet: S.optional(__S(704, __c44, 0)),
-          OperationDuration: S.optional(__S(1664, __c104, 0)),
+          EsConfigSet: S.optional(__S(720, __c45, 0)),
+          OperationDuration: S.optional(__S(1712, __c107, 0)),
+          KibanaAlteringPublicAccess: S.optional(S.String),
+          KibanaPrivateDomain: S.optional(S.String),
+          CerebroPrivateDomain: S.optional(S.String),
+          Protocol: S.optional(S.String),
+          OutboundPublicAcls: S.optional(__S(705, __c44, 1)),
+          OutboundPublicAccess: S.optional(S.String),
+          CvmDelayOnlineTime: S.optional(S.Number),
+          ShardAllocationConcurrents: S.optional(S.Number),
+          ShardAllocationBytes: S.optional(S.Number),
+          ReadWriteMode: S.optional(S.Number),
+          EnableScheduleRecoverGroup: S.optional(S.Boolean),
+          EnableScheduleOperationDuration: S.optional(__S(1440, __c90, 0)),
+          EnableDestroyProtection: S.optional(S.String),
+          AutoScaleDiskInfoList: S.optional(__S(1425, __c89, 1)),
+          AutoScaleDiskDeleteNodeTypeList: S.optional(__S(16, __c1, 0)),
+          OtherConfig: S.optional(__S(1696, __c106, 0)),
+          WaitGreen: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpdateInstance" })),
+      ).annotate({ identifier: "UpdateInstanceRequest" });
+  }
+}
+function __c107(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Periods: __S(1456, __c91, 0),
+          TimeStart: S.String,
+          TimeEnd: S.String,
+          TimeZone: S.String,
+          MoreInstances: S.optional(__S(16, __c1, 0)),
+        }),
+      ).annotate({ identifier: "OperationDurationUpdated" });
+  }
+}
+function __c108(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          DealName: S.optional(S.NullOr(S.String)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateInstanceResponse" });
+  }
+}
+function __c109(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          InstanceName: S.optional(S.String),
+          NodeNum: S.optional(S.Number),
+          EsConfig: S.optional(S.String),
+          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          EsAcl: S.optional(__S(688, __c43, 0)),
+          DiskSize: S.optional(S.Number),
+          NodeType: S.optional(S.String),
+          MasterNodeNum: S.optional(S.Number),
+          MasterNodeType: S.optional(S.String),
+          MasterNodeDiskSize: S.optional(S.Number),
+          ForceRestart: S.optional(S.Boolean),
+          CosBackup: S.optional(__S(48, __c3, 0)),
+          NodeInfoList: S.optional(__S(81, __c5, 1)),
+          PublicAccess: S.optional(S.String),
+          EsPublicAcl: S.optional(__S(688, __c43, 0)),
+          KibanaPublicAccess: S.optional(S.String),
+          KibanaPrivateAccess: S.optional(S.String),
+          BasicSecurityType: S.optional(S.Number),
+          KibanaPrivatePort: S.optional(S.Number),
+          ScaleType: S.optional(S.Number),
+          MultiZoneInfo: S.optional(__S(97, __c6, 1)),
+          SceneType: S.optional(S.Number),
+          KibanaConfig: S.optional(S.String),
+          WebNodeTypeInfo: S.optional(__S(82, __c5, 2)),
+          SwitchPrivateLink: S.optional(S.String),
+          EnableCerebro: S.optional(S.Boolean),
+          CerebroPublicAccess: S.optional(S.String),
+          CerebroPrivateAccess: S.optional(S.String),
+          EsConfigSet: S.optional(__S(720, __c45, 0)),
+          OperationDuration: S.optional(__S(1712, __c107, 0)),
           KibanaAlteringPublicAccess: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -7431,7 +7558,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdateInstancePublicAccessRequest" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7439,14 +7566,14 @@ function __c109(j: number): any {
           InstanceId: S.optional(S.String),
           OpenIpTrace: S.optional(S.Boolean),
           DurationTime: S.optional(S.Number),
-          IpTraceConfig: S.optional(__S(1104, __c69, 0)),
+          IpTraceConfig: S.optional(__S(1120, __c70, 0)),
           FilterKibanaIp: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpdateIpTraceStatus" })),
       ).annotate({ identifier: "UpdateIpTraceStatusRequest" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7460,7 +7587,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdateJdkRequest" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7477,12 +7604,12 @@ function __c111(j: number): any {
           NodeNum: S.optional(S.Number),
           YMLConfig: S.optional(S.String),
           UserDnsIp: S.optional(S.String),
-          BindedES: S.optional(__S(1776, __c111, 0)),
+          BindedES: S.optional(__S(1792, __c112, 0)),
           InstanceName: S.optional(S.String),
-          ExtendedFiles: S.optional(__S(769, __c48, 1)),
+          ExtendedFiles: S.optional(__S(785, __c49, 1)),
           NodeType: S.optional(S.String),
           DiskSize: S.optional(S.Number),
-          OperationDuration: S.optional(__S(1664, __c104, 0)),
+          OperationDuration: S.optional(__S(1712, __c107, 0)),
           MultiZoneInfo: S.optional(__S(97, __c6, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
@@ -7491,7 +7618,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateLogstashInstanceRequest" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7506,7 +7633,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateLogstashPipelineDescRequest" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7522,7 +7649,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "UpdatePluginsRequest" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7540,7 +7667,28 @@ function __c114(j: number): any {
       ).annotate({ identifier: "UpdateRequestTargetNodeTypesRequest" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ServerlessId: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "DiSinkServerless" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          DiId: S.String,
+          DiSourceCvm: S.optional(__S(1904, __c119, 0)),
+          DiSourceTke: S.optional(__S(1907, __c119, 3)),
+          DiSinkServerless: S.optional(__S(1856, __c116, 0)),
+          ServerlessId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessDi" })),
+      ).annotate({ identifier: "UpdateServerlessDiRequest" });
+  }
+}
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7556,7 +7704,7 @@ function __c115(j: number): any {
           Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           KibanaPrivateAccess: S.optional(S.String),
           KibanaPublicAccess: S.optional(S.String),
-          KibanaPublicAcl: S.optional(__S(1840, __c115, 0)),
+          KibanaPublicAcl: S.optional(__S(1872, __c117, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessInstance" }),
@@ -7564,47 +7712,39 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UpdateServerlessInstanceRequest" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          SpaceId: S.String,
-          SpaceName: S.optional(S.String),
-          KibanaPrivateAccess: S.optional(S.String),
-          KibanaPublicAccess: S.optional(S.String),
-          KibanaPublicAcl: S.optional(__S(672, __c42, 0)),
+          DiSourceType: S.optional(S.String),
+          DiSourceCvm: S.optional(__S(1904, __c119, 0)),
+          DiSourceTke: S.optional(__S(1907, __c119, 3)),
+        }),
+      ).annotate({ identifier: "ServerlessDi" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          IndexName: S.String,
+          Zone: S.optional(S.String),
+          VpcId: S.optional(S.String),
+          SubnetId: S.optional(S.String),
+          IndexMetaJson: S.optional(S.String),
+          SpaceId: S.optional(S.String),
+          Username: S.optional(S.String),
+          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          ServerlessDi: S.optional(__S(1888, __c118, 0)),
+          AutoGetIp: S.optional(S.Number),
+          TagList: S.optional(__S(833, __c52, 1)),
+          KibanaWhiteIpList: S.optional(__S(16, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessSpace" }),
+          T.Action({ service: "es", version: "2018-04-16", action: "CreateServerlessInstance" }),
         ),
-      ).annotate({ identifier: "UpdateServerlessSpaceRequest" });
+      ).annotate({ identifier: "CreateServerlessInstanceRequest" });
   }
 }
-function __c117(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          InstanceId: S.String,
-          EsVersion: S.String,
-          CheckOnly: S.optional(S.Boolean),
-          LicenseType: S.optional(S.String),
-          BasicSecurityType: S.optional(S.Number),
-          UpgradeMode: S.optional(S.String),
-          CosBackup: S.optional(S.Boolean),
-          SkipCheckForceRestart: S.optional(S.Boolean),
-          CvmDelayOnlineTime: S.optional(S.Number),
-          ShardAllocationConcurrents: S.optional(S.Number),
-          ShardAllocationBytes: S.optional(S.Number),
-          EnableScheduleRecoverGroup: S.optional(S.Boolean),
-          EnableScheduleOperationDuration: S.optional(__S(1440, __c90, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpgradeInstance" })),
-      ).annotate({ identifier: "UpgradeInstanceRequest" });
-  }
-}
-function __c118(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7622,7 +7762,7 @@ function __c118(j: number): any {
         }),
       ).annotate({ identifier: "DiSourceTkePodLabel" });
     case 2:
-      return S.Array(__S(1889, __c118, 1));
+      return S.Array(__S(1905, __c119, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -7633,42 +7773,56 @@ function __c118(j: number): any {
           ContainerName: S.optional(S.String),
           LogFilters: S.optional(S.String),
           ConfigContent: S.optional(S.String),
-          PodLabel: S.optional(__S(1890, __c118, 2)),
+          PodLabel: S.optional(__S(1906, __c119, 2)),
           InputType: S.optional(S.String),
           InputPath: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiSourceTke" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          DiSourceType: S.optional(S.String),
-          DiSourceCvm: S.optional(__S(1888, __c118, 0)),
-          DiSourceTke: S.optional(__S(1891, __c118, 3)),
-        }),
-      ).annotate({ identifier: "ServerlessDi" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          IndexName: S.String,
-          Zone: S.optional(S.String),
-          VpcId: S.optional(S.String),
-          SubnetId: S.optional(S.String),
-          IndexMetaJson: S.optional(S.String),
-          SpaceId: S.optional(S.String),
-          Username: S.optional(S.String),
-          Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          ServerlessDi: S.optional(__S(1892, __c118, 4)),
-          AutoGetIp: S.optional(S.Number),
-          TagList: S.optional(__S(833, __c52, 1)),
-          KibanaWhiteIpList: S.optional(__S(16, __c1, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "es", version: "2018-04-16", action: "CreateServerlessInstance" }),
-        ),
-      ).annotate({ identifier: "CreateServerlessInstanceRequest" });
   }
 }
-function __c119(j: number): any {
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          SpaceId: S.String,
+          SpaceName: S.optional(S.String),
+          KibanaPrivateAccess: S.optional(S.String),
+          KibanaPublicAccess: S.optional(S.String),
+          KibanaPublicAcl: S.optional(__S(688, __c43, 0)),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({ service: "es", version: "2018-04-16", action: "UpdateServerlessSpace" }),
+        ),
+      ).annotate({ identifier: "UpdateServerlessSpaceRequest" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          InstanceId: S.String,
+          EsVersion: S.String,
+          CheckOnly: S.optional(S.Boolean),
+          LicenseType: S.optional(S.String),
+          BasicSecurityType: S.optional(S.Number),
+          UpgradeMode: S.optional(S.String),
+          CosBackup: S.optional(S.Boolean),
+          SkipCheckForceRestart: S.optional(S.Boolean),
+          CvmDelayOnlineTime: S.optional(S.Number),
+          ShardAllocationConcurrents: S.optional(S.Number),
+          ShardAllocationBytes: S.optional(S.Number),
+          EnableScheduleRecoverGroup: S.optional(S.Boolean),
+          EnableScheduleOperationDuration: S.optional(__S(1440, __c90, 0)),
+          EnableGrayUpgrade: S.optional(S.Boolean),
+          AcceptUnhealthyRisk: S.optional(S.Boolean),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(T.Action({ service: "es", version: "2018-04-16", action: "UpgradeInstance" })),
+      ).annotate({ identifier: "UpgradeInstanceRequest" });
+  }
+}
+function __c122(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

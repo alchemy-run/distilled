@@ -2,16 +2,6 @@
   "description": "Align ai_gateway#BillingSpendingLimitCreate with distilled cloudflare/ai-gateway createBillingSpendingLimit",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#CreateBillingSpendingLimit/input/target",
-      "value": "com.cloudflare.ai_gateway#CreateBillingSpendingLimitRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.ai_gateway#CreateBillingSpendingLimit/output/target",
-      "value": "com.cloudflare.ai_gateway#CreateBillingSpendingLimitResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.ai_gateway#CreateBillingSpendingLimit/errors",
       "value": [

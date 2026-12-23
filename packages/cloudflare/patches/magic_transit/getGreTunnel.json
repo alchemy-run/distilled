@@ -2,16 +2,6 @@
   "description": "Align magic_transit#GreTunnelsGet with distilled cloudflare/magic-transit getGreTunnel",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#GetGreTunnel/input/target",
-      "value": "com.cloudflare.magic_transit#GetGreTunnelRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#GetGreTunnel/output/target",
-      "value": "com.cloudflare.magic_transit#GetGreTunnelResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#GetGreTunnel/errors",
       "value": [
@@ -25,11 +15,6 @@
           "target": "com.cloudflare.magic_transit#Forbidden"
         }
       ]
-    },
-    {
-      "op": "move",
-      "from": "/shapes/com.cloudflare.magic_transit#GetGreTunnelRequest/members/xMagicNewHcTarget",
-      "path": "/shapes/com.cloudflare.magic_transit#GetGreTunnelRequest/members/xMagicNewHcTarget"
     }
   ]
 }

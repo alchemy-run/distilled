@@ -46,7 +46,7 @@ export type KeyValuePairOptionList = Array<KeyValuePairOption>;
 export interface EndpointItem {
   DatabaseRegion: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   InstanceId?: string | undefined;
   CvmInstanceId?: string | undefined;
   UniqDcgId?: string | undefined;
@@ -191,7 +191,7 @@ export interface Endpoint {
   Ip?: string | undefined;
   Port?: number | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   DbName?: string | undefined;
   VpcId?: string | undefined;
   SubnetId?: string | undefined;
@@ -206,8 +206,8 @@ export interface Endpoint {
   AccountRole?: string | undefined;
   RoleExternalId?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
-  TmpToken?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
+  TmpToken?: Redacted.Redacted<string> | undefined;
   EncryptConn?: string | undefined;
   DatabaseNetEnv?: string | undefined;
   CcnOwnerUin?: string | undefined;
@@ -362,10 +362,13 @@ export interface CompareObjectItem {
   Views?: CompareViewItemList | null | undefined;
 }
 export type CompareObjectItemList = Array<CompareObjectItem>;
+export type CompareKeyValuePairOpt = KeyValuePairOption;
+export type CompareKeyValuePairOptList = Array<KeyValuePairOption>;
 export interface CompareObject {
   ObjectMode: string;
   ObjectItems?: CompareObjectItemList | undefined;
   AdvancedObjects?: StringList | null | undefined;
+  ExtraAttr?: CompareKeyValuePairOptList | undefined;
 }
 export interface CompareOptions {
   Method?: string | undefined;
@@ -393,7 +396,7 @@ export interface CreateConsumerGroupRequest {
   SubscribeId: string;
   ConsumerGroupName: string;
   AccountName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Description?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -879,8 +882,8 @@ export interface DescribeMigrateDBInstancesRequest {
   Offset?: number | undefined;
   AccountMode?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
-  TmpToken?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
+  TmpToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -980,7 +983,7 @@ export interface DBInfo {
   Host?: string | undefined;
   Port?: number | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   CvmInstanceId?: string | undefined;
   UniqVpnGwId?: string | undefined;
   UniqDcgId?: string | undefined;
@@ -993,8 +996,8 @@ export interface DBInfo {
   AccountRole?: string | undefined;
   AccountMode?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
-  TmpToken?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
+  TmpToken?: Redacted.Redacted<string> | undefined;
   EncryptConn?: string | undefined;
   SetId?: string | undefined;
   Shard?: string | undefined;
@@ -1637,7 +1640,7 @@ export interface ModifyConsumerGroupPasswordRequest {
   SubscribeId: string;
   AccountName: string;
   ConsumerGroupName: string;
-  NewPassword: string | Redacted.Redacted<string>;
+  NewPassword: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5998,6 +6001,7 @@ function __c83(j: number): any {
           ObjectMode: S.String,
           ObjectItems: S.optional(__S(2663, __c83, 7)),
           AdvancedObjects: S.optional(S.NullOr(__S(128, __c4, 0))),
+          ExtraAttr: S.optional(__S(97, __c3, 1)),
         }),
       ).annotate({ identifier: "CompareObject" });
   }

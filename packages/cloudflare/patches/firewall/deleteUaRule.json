@@ -2,16 +2,6 @@
   "description": "Align firewall#UaRulesDelete with distilled cloudflare/firewall deleteUaRule",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#DeleteUaRule/input/target",
-      "value": "com.cloudflare.firewall#DeleteUaRuleRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#DeleteUaRule/output/target",
-      "value": "com.cloudflare.firewall#DeleteUaRuleResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#DeleteUaRule/errors",
       "value": [

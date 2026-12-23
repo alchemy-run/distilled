@@ -2,11 +2,6 @@
   "description": "Align alerting#DestinationsWebhooksDelete with distilled cloudflare/alerting deleteDestinationWebhook",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#DeleteDestinationWebhook/input/target",
-      "value": "com.cloudflare.alerting#DeleteDestinationWebhookRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#DeleteDestinationWebhook/errors",
       "value": [

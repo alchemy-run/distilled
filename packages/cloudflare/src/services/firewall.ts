@@ -19,6 +19,9 @@ export type { CloudflareOpError, CloudflareOpContext };
 
 /** Fallback camelCase->wire mapping for opaque content (mined from the distilled SDK). */
 const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
+  perPage: "per_page",
+  resultInfo: "result_info",
+  totalCount: "total_count",
   allowedModes: "allowed_modes",
   contentType: "content_type",
   createdOn: "created_on",
@@ -27,11 +30,8 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   modifiedOn: "modified_on",
   modifiedRulesCount: "modified_rules_count",
   packageId: "package_id",
-  perPage: "per_page",
-  resultInfo: "result_info",
   rewriteAction: "rewrite_action",
   rulesCount: "rules_count",
-  totalCount: "total_count",
 };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
@@ -167,12 +167,24 @@ export class UaRuleNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type BulkDeleteFiltersRequestId = Array<string>;
+export interface BulkDeleteFiltersRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  id: BulkDeleteFiltersRequestId;
+}
+export interface BulkDeleteFiltersResponseResultItem {
+  /** The unique identifier of the filter. */
+  id?: string | null | undefined;
+}
+export type BulkDeleteFiltersResponseResult = Array<BulkDeleteFiltersResponseResultItem>;
+export type BulkDeleteFiltersResponse = BulkDeleteFiltersResponseResult;
 export interface BulkDeleteRulesRequest {
   /** Defines an identifier. */
   zoneId: string;
 }
 /** The action to apply to a matched request. The `log` action is only available on an Enterprise plan. */
-export type FirewallSchemasAction =
+export type SchemasAction =
   | "block"
   | "challenge"
   | "js_challenge"
@@ -181,7 +193,7 @@ export type FirewallSchemasAction =
   | "log"
   | "bypass";
 /** A list of products to bypass for a request when using the `bypass` action. */
-export type FirewallProductsItem =
+export type FirewallProduct =
   | "zoneLockdown"
   | "uaBlock"
   | "bic"
@@ -189,106 +201,141 @@ export type FirewallProductsItem =
   | "securityLevel"
   | "rateLimit"
   | "waf";
-export type FirewallProducts = Array<FirewallProductsItem>;
+export type FirewallProducts = Array<FirewallProduct>;
 export interface FirewallFilter {
+  /** An informative summary of the filter. */
   description?: string | null | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
   expression?: string | null | undefined;
+  /** The unique identifier of the filter. */
   id?: string | null | undefined;
+  /** When true, indicates that the filter is currently paused. */
   paused?: boolean | null | undefined;
+  /** A short reference tag. Allows you to select related filters. */
   ref?: string | null | undefined;
 }
-export interface FirewallDeletedFilter {
+export interface DeletedFilter {
+  /** When true, indicates that the firewall rule was deleted. */
   deleted: boolean;
+  /** The unique identifier of the filter. */
   id: string;
 }
-export type FirewallFilterRuleResponseFilter = FirewallFilter | FirewallDeletedFilter;
-export interface FirewallFilterRuleResponse {
-  action?: FirewallSchemasAction | null | undefined;
+export type FilterRuleResponseFilter = FirewallFilter | DeletedFilter;
+export interface FilterRuleResponse {
+  /** The action to apply to a matched request. The `log` action is only available on an Enterprise plan. */
+  action?: SchemasAction | null | undefined;
+  /** An informative summary of the firewall rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the firewall rule. */
   id?: string | null | undefined;
+  /** When true, indicates that the firewall rule is currently paused. */
   paused?: boolean | null | undefined;
+  /** The priority of the rule. Optional value used to define the processing order. A lower number indicates a higher priority. If not provided, rules with a defined priority will be processed before rules without a priority. */
   priority?: number | null | undefined;
   products?: FirewallProducts | null | undefined;
+  /** A short reference tag. Allows you to select related firewall rules. */
   ref?: string | null | undefined;
-  filter?: FirewallFilterRuleResponseFilter | null | undefined;
+  filter?: FilterRuleResponseFilter | null | undefined;
 }
-export type BulkDeleteRulesResponseBodyList = Array<FirewallFilterRuleResponse>;
+export type BulkDeleteRulesResponseResult = Array<FilterRuleResponse>;
 export interface BulkDeleteRulesResponse {
-  result: BulkDeleteRulesResponseBodyList;
+  result: BulkDeleteRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface BulkPatchRulesRequest {
+export interface BulkEditRulesRequest {
   /** Defines an identifier. */
   zoneId: string;
   /** The unique identifier of the firewall rule. */
   id: string;
 }
-export type BulkPatchRulesResponseBodyList = Array<FirewallFilterRuleResponse>;
-export interface BulkPatchRulesResponse {
-  result: BulkPatchRulesResponseBodyList;
+export type BulkEditRulesResponseResult = Array<FilterRuleResponse>;
+export interface BulkEditRulesResponse {
+  result: BulkEditRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface BulkPutRulesRequest {
+export interface FilterRuleUpdateRequestInput {
+  /** An informative summary of the filter. */
+  description?: string | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
+  expression?: string | undefined;
+  /** When true, indicates that the filter is currently paused. */
+  paused?: boolean | undefined;
+  /** A short reference tag. Allows you to select related filters. */
+  ref?: string | undefined;
+}
+export type BulkUpdateFiltersRequestBody = Array<FilterRuleUpdateRequestInput>;
+export interface BulkUpdateFiltersRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  body: BulkUpdateFiltersRequestBody;
+}
+export type BulkUpdateFiltersResponseResult = Array<FirewallFilter>;
+export interface BulkUpdateFiltersResponse {
+  result: BulkUpdateFiltersResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface BulkUpdateRulesRequest {
   /** Defines an identifier. */
   zoneId: string;
   /** The unique identifier of the firewall rule. */
   id: string;
 }
-export type BulkPutRulesResponseBodyList = Array<FirewallFilterRuleResponse>;
-export interface BulkPutRulesResponse {
-  result: BulkPutRulesResponseBodyList;
+export type BulkUpdateRulesResponseResult = Array<FilterRuleResponse>;
+export interface BulkUpdateRulesResponse {
+  result: BulkUpdateRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** The configuration target. You must set the target to `ip` when specifying an IP address in the rule. */
-export type FirewallIpConfigurationTarget = "ip";
-export interface FirewallIpConfiguration {
+export type IpConfigurationTarget = "ip";
+export interface IpConfiguration {
   /** The configuration target. You must set the target to `ip` when specifying an IP address in the rule. */
-  target?: FirewallIpConfigurationTarget | (string & {}) | null | undefined;
+  target?: IpConfigurationTarget | (string & {}) | null | undefined;
   /** The IP address to match. This address will be compared to the IP address of incoming requests. */
   value?: string | null | undefined;
 }
 /** The configuration target. You must set the target to `ip6` when specifying an IPv6 address in the rule. */
-export type FirewallIpv6ConfigurationTarget = "ip6";
-export interface FirewallIpv6Configuration {
+export type Ipv6ConfigurationTarget = "ip6";
+export interface Ipv6Configuration {
   /** The configuration target. You must set the target to `ip6` when specifying an IPv6 address in the rule. */
-  target?: FirewallIpv6ConfigurationTarget | (string & {}) | null | undefined;
+  target?: Ipv6ConfigurationTarget | (string & {}) | null | undefined;
   /** The IPv6 address to match. */
   value?: string | null | undefined;
 }
 /** The configuration target. You must set the target to `ip_range` when specifying an IP address range in the rule. */
-export type FirewallCidrConfigurationTarget = "ip_range";
-export interface FirewallCidrConfiguration {
+export type CidrConfigurationTarget = "ip_range";
+export interface CidrConfiguration {
   /** The configuration target. You must set the target to `ip_range` when specifying an IP address range in the rule. */
-  target?: FirewallCidrConfigurationTarget | (string & {}) | null | undefined;
+  target?: CidrConfigurationTarget | (string & {}) | null | undefined;
   /** The IP address range to match. You can only use prefix lengths `/16` and `/24` for IPv4 ranges, and prefix lengths `/32`, `/48`, and `/64` for IPv6 ranges. */
   value?: string | null | undefined;
 }
 /** The configuration target. You must set the target to `asn` when specifying an Autonomous System Number (ASN) in the rule. */
-export type FirewallAsnConfigurationTarget = "asn";
-export interface FirewallAsnConfiguration {
+export type AsnConfigurationTarget = "asn";
+export interface AsnConfiguration {
   /** The configuration target. You must set the target to `asn` when specifying an Autonomous System Number (ASN) in the rule. */
-  target?: FirewallAsnConfigurationTarget | (string & {}) | null | undefined;
+  target?: AsnConfigurationTarget | (string & {}) | null | undefined;
   /** The AS number to match. */
   value?: string | null | undefined;
 }
 /** The configuration target. You must set the target to `country` when specifying a country code in the rule. */
-export type FirewallCountryConfigurationTarget = "country";
-export interface FirewallCountryConfiguration {
+export type CountryConfigurationTarget = "country";
+export interface CountryConfiguration {
   /** The configuration target. You must set the target to `country` when specifying a country code in the rule. */
-  target?: FirewallCountryConfigurationTarget | (string & {}) | null | undefined;
+  target?: CountryConfigurationTarget | (string & {}) | null | undefined;
   /** The two-letter ISO-3166-1 alpha-2 code to match. For more information, refer to [IP Access rules: Parameters](https://developers.cloudflare.com/waf/tools/ip-access-rules/parameters/#country). */
   value?: string | null | undefined;
 }
 /** The rule configuration. */
 export type FirewallConfiguration =
-  | FirewallIpConfiguration
-  | FirewallIpv6Configuration
-  | FirewallCidrConfiguration
-  | FirewallAsnConfiguration
-  | FirewallCountryConfiguration;
+  | IpConfiguration
+  | Ipv6Configuration
+  | CidrConfiguration
+  | AsnConfiguration
+  | CountryConfiguration;
 /** The action to apply to a matched request. */
 export type CreateAccessRuleForAccountRequestMode =
   | "block"
@@ -299,20 +346,21 @@ export type CreateAccessRuleForAccountRequestMode =
 export interface CreateAccessRuleForAccountRequest {
   /** Defines an account identifier. */
   accountId: string;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
   /** The action to apply to a matched request. */
   mode: CreateAccessRuleForAccountRequestMode | (string & {});
   notes?: string | undefined;
 }
 /** The action to apply to a matched request. */
-export type FirewallSchemasMode =
+export type SchemasMode =
   | "block"
   | "challenge"
   | "whitelist"
   | "js_challenge"
   | "managed_challenge";
 /** The available actions that a rule can apply to a matched request. */
-export type CreateAccessRuleForAccountResponseAllowedModesList = Array<FirewallSchemasMode>;
+export type CreateAccessRuleForAccountResponseAllowedModes = Array<SchemasMode>;
 /** The action to apply to a matched request. */
 export type CreateAccessRuleForAccountResponseMode =
   | "block"
@@ -324,22 +372,27 @@ export type CreateAccessRuleForAccountResponseMode =
 export type CreateAccessRuleForAccountResponseScopeType = "user" | "organization";
 /** All zones owned by the user will have the rule applied. */
 export interface CreateAccessRuleForAccountResponseScope {
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Defines an identifier. */
   id?: string | null | undefined;
   /** Defines the scope of the rule. */
   type?: CreateAccessRuleForAccountResponseScopeType | null | undefined;
 }
 export interface CreateAccessRuleForAccountResponse {
   /** The available actions that a rule can apply to a matched request. */
-  allowedModes: CreateAccessRuleForAccountResponseAllowedModesList;
+  allowedModes: CreateAccessRuleForAccountResponseAllowedModes;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
   /** The timestamp of when the rule was created. */
   createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
   id: string;
   /** The action to apply to a matched request. */
   mode: CreateAccessRuleForAccountResponseMode;
   /** The timestamp of when the rule was last modified. */
   modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
   notes?: string | null | undefined;
   /** All zones owned by the user will have the rule applied. */
   scope: CreateAccessRuleForAccountResponseScope;
@@ -354,13 +407,14 @@ export type CreateAccessRuleForZoneRequestMode =
 export interface CreateAccessRuleForZoneRequest {
   /** Defines an identifier. */
   zoneId: string;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
   /** The action to apply to a matched request. */
   mode: CreateAccessRuleForZoneRequestMode | (string & {});
   notes?: string | undefined;
 }
 /** The available actions that a rule can apply to a matched request. */
-export type CreateAccessRuleForZoneResponseAllowedModesList = Array<FirewallSchemasMode>;
+export type CreateAccessRuleForZoneResponseAllowedModes = Array<SchemasMode>;
 /** The action to apply to a matched request. */
 export type CreateAccessRuleForZoneResponseMode =
   | "block"
@@ -370,96 +424,122 @@ export type CreateAccessRuleForZoneResponseMode =
   | "managed_challenge";
 export interface CreateAccessRuleForZoneResponse {
   /** The available actions that a rule can apply to a matched request. */
-  allowedModes: CreateAccessRuleForZoneResponseAllowedModesList;
+  allowedModes: CreateAccessRuleForZoneResponseAllowedModes;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
   /** The timestamp of when the rule was created. */
   createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
   id: string;
   /** The action to apply to a matched request. */
   mode: CreateAccessRuleForZoneResponseMode;
   /** The timestamp of when the rule was last modified. */
   modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
   notes?: string | null | undefined;
 }
+export type FirewallFilterInput = FilterRuleUpdateRequestInput;
+export type CreateFilterRequestBody = Array<FilterRuleUpdateRequestInput>;
+export interface CreateFilterRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  body: CreateFilterRequestBody;
+}
+export type CreateFilterResponseResult = Array<FirewallFilter>;
+export interface CreateFilterResponse {
+  result: CreateFilterResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
 /** The configuration target. You must set the target to `ip` when specifying an IP address in the Zone Lockdown rule. */
-export type FirewallSchemasIpConfigurationTarget = "ip";
-export interface FirewallSchemasIpConfiguration {
+export type SchemasIpConfigurationTarget = "ip";
+export interface SchemasIpConfiguration {
   /** The configuration target. You must set the target to `ip` when specifying an IP address in the Zone Lockdown rule. */
-  target?: FirewallSchemasIpConfigurationTarget | (string & {}) | null | undefined;
+  target?: SchemasIpConfigurationTarget | (string & {}) | null | undefined;
   /** The IP address to match. This address will be compared to the IP address of incoming requests. */
   value?: string | null | undefined;
 }
 /** The configuration target. You must set the target to `ip_range` when specifying an IP address range in the Zone Lockdown rule. */
-export type FirewallSchemasCidrConfigurationTarget = "ip_range";
-export interface FirewallSchemasCidrConfiguration {
+export type SchemasCidrConfigurationTarget = "ip_range";
+export interface SchemasCidrConfiguration {
   /** The configuration target. You must set the target to `ip_range` when specifying an IP address range in the Zone Lockdown rule. */
-  target?: FirewallSchemasCidrConfigurationTarget | (string & {}) | null | undefined;
+  target?: SchemasCidrConfigurationTarget | (string & {}) | null | undefined;
   /** The IP address range to match. You can only use prefix lengths `/16` and `/24`. */
   value?: string | null | undefined;
 }
-export type FirewallConfigurationsItem =
-  | FirewallSchemasIpConfiguration
-  | FirewallSchemasCidrConfiguration;
+export type FirewallConfiguration2 = SchemasIpConfiguration | SchemasCidrConfiguration;
 /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
-export type FirewallConfigurations = Array<FirewallConfigurationsItem>;
+export type FirewallConfigurations = Array<FirewallConfiguration2>;
 /** The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
 export type FirewallUrls = Array<string>;
 export interface CreateLockdownRequest {
   /** Defines an identifier. */
   zoneId: string;
+  /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
   configurations: FirewallConfigurations;
+  /** An informative summary of the rule. This value is sanitized and any tags will be removed. */
   description?: string | undefined;
+  /** When true, indicates that the rule is currently paused. */
   paused?: boolean | undefined;
+  /** The priority of the rule to control the processing order. A lower number indicates higher priority. If not provided, any rules with a configured priority will be processed before rules without a priority. */
   priority?: number | undefined;
+  /** The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
   urls: FirewallUrls;
 }
 /** The URLs to include in the rule definition. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
-export type FirewallSchemasUrls = Array<string>;
+export type SchemasUrls = Array<string>;
 export interface CreateLockdownResponse {
+  /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
   configurations: FirewallConfigurations;
+  /** The timestamp of when the rule was created. */
   createdOn: string;
+  /** An informative summary of the rule. */
   description: string;
+  /** The unique identifier of the Zone Lockdown rule. */
   id: string;
+  /** The timestamp of when the rule was last modified. */
   modifiedOn: string;
+  /** When true, indicates that the rule is currently paused. */
   paused: boolean;
-  urls: FirewallSchemasUrls;
+  /** The URLs to include in the rule definition. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
+  urls: SchemasUrls;
   /** The priority of the Zone Lockdown rule, echoed on reads. */
   priority?: number | null | undefined;
 }
 /** The action to perform. */
 export type FirewallMode = "simulate" | "ban" | "challenge" | "js_challenge" | "managed_challenge";
-export interface FirewallCustomResponse {
+export interface CustomResponse {
+  /** The response body to return. The value must conform to the configured content type. */
   body?: string | undefined;
+  /** The content type of the body. Must be one of the following: `text/plain`, `text/xml`, or `application/json`. */
   contentType?: string | undefined;
 }
 export interface FirewallAction {
+  /** The action to perform. */
   mode?: FirewallMode | (string & {}) | undefined;
-  response?: FirewallCustomResponse | undefined;
+  /** A custom content type and reponse to return when the threshold is exceeded. The custom response configured in this object will override the custom error for the zone. This object is optional. Notes: If you omit this object, Cloudflare will use the default HTML error page. If "mode" is "challenge", "managed_challenge", or "js_challenge", Cloudflare will use the zone challenge pages and you should not provide the "response" object. */
+  response?: CustomResponse | undefined;
+  /** The time in seconds during which Cloudflare will perform the mitigation action. Must be an integer value greater than or equal to the period. Notes: If "mode" is "challenge", "managed_challenge", or "js_challenge", Cloudflare will use the zone's Challenge Passage time and you should not provide this value. */
   timeout?: number | undefined;
-}
-export interface FirewallFilterInput {
-  description?: string | undefined;
-  expression?: string | undefined;
-  paused?: boolean | undefined;
-  ref?: string | undefined;
 }
 export interface CreateRuleRequest {
   /** Defines an identifier. */
   zoneId: string;
+  /** The action to perform when the threshold of matched traffic within the configured period is exceeded. */
   action: FirewallAction;
-  filter: FirewallFilterInput;
+  filter: FilterRuleUpdateRequestInput;
 }
-export type CreateRuleResponseBodyList = Array<FirewallFilterRuleResponse>;
+export type CreateRuleResponseResult = Array<FilterRuleResponse>;
 export interface CreateRuleResponse {
-  result: CreateRuleResponseBodyList;
+  result: CreateRuleResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** The configuration target. You must set the target to `ua` when specifying a user agent in the rule. */
-export type FirewallUaConfigurationTarget = "ua";
-export interface FirewallUaConfiguration {
+export type UaConfigurationTarget = "ua";
+export interface UaConfiguration {
   /** The configuration target. You must set the target to `ua` when specifying a user agent in the rule. */
-  target?: FirewallUaConfigurationTarget | (string & {}) | undefined;
+  target?: UaConfigurationTarget | (string & {}) | undefined;
   /** the user agent to exactly match */
   value?: string | undefined;
 }
@@ -473,35 +553,39 @@ export type CreateUaRuleRequestMode =
 export interface CreateUaRuleRequest {
   /** Defines an identifier. */
   zoneId: string;
-  configuration: FirewallUaConfiguration;
+  configuration: UaConfiguration;
+  /** An informative summary of the rule. This value is sanitized and any tags will be removed. */
   description?: string | undefined;
   /** The action to apply to a matched request. */
   mode: CreateUaRuleRequestMode | (string & {});
+  /** When true, indicates that the rule is currently paused. */
   paused?: boolean | undefined;
 }
 /** The configuration object for the current rule. */
-export interface FirewallSchemasConfiguration {
+export interface SchemasConfiguration {
   /** The configuration target for this rule. You must set the target to `ua` for User Agent Blocking rules. */
   target?: string | null | undefined;
   /** The exact user agent string to match. This value will be compared to the received `User-Agent` HTTP header value. */
   value?: string | null | undefined;
 }
 /** The action to apply to a matched request. */
-export type FirewallComponentsSchemasMode =
-  | "block"
-  | "challenge"
-  | "js_challenge"
-  | "managed_challenge";
+export type ComponentsSchemasMode = "block" | "challenge" | "js_challenge" | "managed_challenge";
 export interface CreateUaRuleResponse {
-  configuration?: FirewallSchemasConfiguration | null | undefined;
+  /** The configuration object for the current rule. */
+  configuration?: SchemasConfiguration | null | undefined;
+  /** An informative summary of the rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the User Agent Blocking rule. */
   id?: string | null | undefined;
-  mode?: FirewallComponentsSchemasMode | null | undefined;
+  /** The action to apply to a matched request. */
+  mode?: ComponentsSchemasMode | null | undefined;
+  /** When true, indicates that the rule is currently paused. */
   paused?: boolean | null | undefined;
 }
 export interface CreateWafOverrideRequest {
   /** Defines an identifier. */
   zoneId: string;
+  /** The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
   urls: FirewallUrls;
 }
 export interface CreateWafOverrideResponse {}
@@ -512,6 +596,7 @@ export interface DeleteAccessRuleForAccountRequest {
   ruleId: string;
 }
 export interface DeleteAccessRuleForAccountResponse {
+  /** Defines an identifier. */
   id: string;
 }
 /** The level to attempt to delete similar rules defined for other zones with the same owner. The default value is `none`, which will only delete the current rule. Using `basic` will delete rules that match the same action (mode) and configuration, while using `aggressive` will delete rules that match the same configuration. */
@@ -525,7 +610,18 @@ export interface DeleteAccessRuleForZoneRequest {
   cascade?: DeleteAccessRuleForZoneRequestCascade | (string & {}) | undefined;
 }
 export interface DeleteAccessRuleForZoneResponse {
+  /** The unique identifier of the IP Access rule. */
   id?: string | null | undefined;
+}
+export interface DeleteFilterRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** The unique identifier of the filter. */
+  filterId: string;
+}
+export interface DeleteFilterResponse {
+  /** The unique identifier of the filter. */
+  id: string;
 }
 export interface DeleteLockdownRequest {
   /** Defines an identifier. */
@@ -534,6 +630,7 @@ export interface DeleteLockdownRequest {
   lockDownsId: string;
 }
 export interface DeleteLockdownResponse {
+  /** The unique identifier of the Zone Lockdown rule. */
   id?: string | null | undefined;
 }
 export interface DeleteRuleRequest {
@@ -541,16 +638,23 @@ export interface DeleteRuleRequest {
   zoneId: string;
   /** The unique identifier of the firewall rule. */
   ruleId: string;
+  /** When true, indicates that Cloudflare should also delete the associated filter if there are no other firewall rules referencing the filter. */
   deleteFilterIfUnused?: boolean | undefined;
 }
-export type DeleteRuleResponseFilter = FirewallFilter | FirewallDeletedFilter;
+export type DeleteRuleResponseFilter = FirewallFilter | DeletedFilter;
 export interface DeleteRuleResponse {
-  action?: FirewallSchemasAction | null | undefined;
+  /** The action to apply to a matched request. The `log` action is only available on an Enterprise plan. */
+  action?: SchemasAction | null | undefined;
+  /** An informative summary of the firewall rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the firewall rule. */
   id?: string | null | undefined;
+  /** When true, indicates that the firewall rule is currently paused. */
   paused?: boolean | null | undefined;
+  /** The priority of the rule. Optional value used to define the processing order. A lower number indicates a higher priority. If not provided, rules with a defined priority will be processed before rules without a priority. */
   priority?: number | null | undefined;
   products?: FirewallProducts | null | undefined;
+  /** A short reference tag. Allows you to select related firewall rules. */
   ref?: string | null | undefined;
   filter?: DeleteRuleResponseFilter | null | undefined;
 }
@@ -561,6 +665,7 @@ export interface DeleteUaRuleRequest {
   uaRuleId: string;
 }
 export interface DeleteUaRuleResponse {
+  /** The unique identifier of the User Agent Blocking rule. */
   id?: string | null | undefined;
 }
 export interface DeleteWafOverrideRequest {
@@ -570,6 +675,270 @@ export interface DeleteWafOverrideRequest {
   overridesId: string;
 }
 export interface DeleteWafOverrideResponse {}
+/** The action to apply to a matched request. */
+export type EditAccessRuleForAccountRequestMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface EditAccessRuleForAccountRequest {
+  /** Defines an account identifier. */
+  accountId: string;
+  /** Unique identifier for a rule. */
+  ruleId: string;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The action to apply to a matched request. */
+  mode: EditAccessRuleForAccountRequestMode | (string & {});
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | undefined;
+}
+/** The available actions that a rule can apply to a matched request. */
+export type EditAccessRuleForAccountResponseAllowedModes = Array<SchemasMode>;
+/** The action to apply to a matched request. */
+export type EditAccessRuleForAccountResponseMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+/** Defines the scope of the rule. */
+export type EditAccessRuleForAccountResponseScopeType = "user" | "organization";
+/** All zones owned by the user will have the rule applied. */
+export interface EditAccessRuleForAccountResponseScope {
+  /** The contact email address of the user. */
+  email?: string | null | undefined;
+  /** Defines an identifier. */
+  id?: string | null | undefined;
+  /** Defines the scope of the rule. */
+  type?: EditAccessRuleForAccountResponseScopeType | null | undefined;
+}
+export interface EditAccessRuleForAccountResponse {
+  /** The available actions that a rule can apply to a matched request. */
+  allowedModes: EditAccessRuleForAccountResponseAllowedModes;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The timestamp of when the rule was created. */
+  createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
+  id: string;
+  /** The action to apply to a matched request. */
+  mode: EditAccessRuleForAccountResponseMode;
+  /** The timestamp of when the rule was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | null | undefined;
+  /** All zones owned by the user will have the rule applied. */
+  scope: EditAccessRuleForAccountResponseScope;
+}
+/** The action to apply to a matched request. */
+export type EditAccessRuleForZoneRequestMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface EditAccessRuleForZoneRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** Unique identifier for a rule. */
+  ruleId: string;
+  /** The action to apply to a matched request. */
+  mode?: EditAccessRuleForZoneRequestMode | (string & {}) | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | undefined;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+}
+/** The available actions that a rule can apply to a matched request. */
+export type EditAccessRuleForZoneResponseAllowedModes = Array<SchemasMode>;
+/** The action to apply to a matched request. */
+export type EditAccessRuleForZoneResponseMode =
+  | "block"
+  | "challenge"
+  | "whitelist"
+  | "js_challenge"
+  | "managed_challenge";
+export interface EditAccessRuleForZoneResponse {
+  /** The available actions that a rule can apply to a matched request. */
+  allowedModes: EditAccessRuleForZoneResponseAllowedModes;
+  /** The rule configuration. */
+  configuration: FirewallConfiguration;
+  /** The timestamp of when the rule was created. */
+  createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
+  id: string;
+  /** The action to apply to a matched request. */
+  mode: EditAccessRuleForZoneResponseMode;
+  /** The timestamp of when the rule was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
+  notes?: string | null | undefined;
+}
+export interface EditRuleRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** The unique identifier of the firewall rule. */
+  ruleId: string;
+}
+export type EditRuleResponseResult = Array<FilterRuleResponse>;
+export interface EditRuleResponse {
+  result: EditRuleResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+/** The default action performed by the rules in the WAF package. */
+export type ActionMode = "simulate" | "block" | "challenge";
+/** The sensitivity of the WAF package. */
+export type FirewallSensitivity = "high" | "medium" | "low" | "off";
+export interface EditWafPackageRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** Defines a package identifier. */
+  packageId: string;
+  /** The default action performed by the rules in the WAF package. */
+  actionMode?: ActionMode | (string & {}) | undefined;
+  /** The sensitivity of the WAF package. */
+  sensitivity?: FirewallSensitivity | (string & {}) | undefined;
+}
+/** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode (`anomaly` value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode (`traditional` value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action). */
+export type DetectionMode = "anomaly" | "traditional";
+/** When set to `active`, indicates that the WAF package will be applied to the zone. */
+export type FirewallStatus = "active";
+export interface EditWafPackageResponse {
+  /** A summary of the purpose/function of the WAF package. */
+  description: string;
+  /** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode (`anomaly` value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode (`traditional` value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action). */
+  detectionMode: DetectionMode;
+  /** Defines an identifier. */
+  id: string;
+  /** The name of the WAF package. */
+  name: string;
+  /** When set to `active`, indicates that the WAF package will be applied to the zone. */
+  status?: FirewallStatus | null | undefined;
+  /** Defines an identifier. */
+  zoneId: string;
+  /** The default action performed by the rules in the WAF package. */
+  actionMode: ActionMode;
+  /** The sensitivity of the WAF package. */
+  sensitivity: FirewallSensitivity;
+}
+/** Defines the state of the rules contained in the rule group. When `on`, the rules in the group are configurable/usable. */
+export type EditWafPackageGroupRequestMode = "on" | "off";
+export interface EditWafPackageGroupRequest {
+  /** Defines an identifier of a schema. */
+  zoneId: string;
+  /** Defines the unique identifier of a WAF package. */
+  packageId: string;
+  /** Defines the unique identifier of a WAF package. */
+  groupId: string;
+  /** Defines the state of the rules contained in the rule group. When `on`, the rules in the group are configurable/usable. */
+  mode?: EditWafPackageGroupRequestMode | (string & {}) | undefined;
+}
+export type EditWafPackageGroupResponse = unknown;
+/** Defines the mode/action of the rule when triggered. You must use a value from the `allowed_modes` array of the current rule. */
+export type EditWafPackageRuleRequestMode =
+  | "default"
+  | "disable"
+  | "simulate"
+  | "block"
+  | "challenge"
+  | "on"
+  | "off";
+export interface EditWafPackageRuleRequest {
+  /** Defines an identifier of a schema. */
+  zoneId: string;
+  /** Defines the unique identifier of a WAF package. */
+  packageId: string;
+  /** Defines the unique identifier of a WAF package. */
+  ruleId: string;
+  /** Defines the mode/action of the rule when triggered. You must use a value from the `allowed_modes` array of the current rule. */
+  mode?: EditWafPackageRuleRequestMode | (string & {}) | undefined;
+}
+/** Defines the rule group to which the current WAF rule belongs. */
+export interface AnomalyRuleGroup {
+  /** Defines the unique identifier of the rule group. */
+  id?: string | null | undefined;
+  /** Defines the name of the rule group. */
+  name?: string | null | undefined;
+}
+/** Defines the mode anomaly. When set to `on`, the current WAF rule will be used when evaluating the request. Applies to anomaly detection WAF rules. */
+export type ModeAnomaly = "on" | "off";
+/** Defines the available modes for the current WAF rule. Applies to anomaly detection WAF rules. */
+export type AllowedModesAnomaly = Array<ModeAnomaly>;
+/** When triggered, anomaly detection WAF rules contribute to an overall threat score that will determine if a request is considered malicious. You can configure the total scoring threshold through the 'sensitivity' property of the WAF package. */
+export interface AnomalyRule {
+  /** Defines the public description of the WAF rule. */
+  description: string;
+  /** Defines the rule group to which the current WAF rule belongs. */
+  group: AnomalyRuleGroup;
+  /** Defines the unique identifier of the WAF rule. */
+  id: string;
+  /** Defines the unique identifier of a WAF package. */
+  packageId: string;
+  /** Defines the order in which the individual WAF rule is executed within its rule group. */
+  priority: string;
+  /** Defines the available modes for the current WAF rule. Applies to anomaly detection WAF rules. */
+  allowedModes: AllowedModesAnomaly;
+  /** Defines the mode anomaly. When set to `on`, the current WAF rule will be used when evaluating the request. Applies to anomaly detection WAF rules. */
+  mode: ModeAnomaly;
+}
+/** Defines the rule group to which the current WAF rule belongs. */
+export type TraditionalDenyRuleGroup = AnomalyRuleGroup;
+/** Defines the action that the current WAF rule will perform when triggered. Applies to traditional (deny) WAF rules. */
+export type ModeDenyTraditional = "default" | "disable" | "simulate" | "block" | "challenge";
+/** Defines the list of possible actions of the WAF rule when it is triggered. */
+export type AllowedModesDenyTraditional = Array<ModeDenyTraditional>;
+/** Defines the default action/mode of a rule. */
+export type DefaultMode = "disable" | "simulate" | "block" | "challenge";
+/** When triggered, traditional WAF rules cause the firewall to immediately act upon the request based on the configuration of the rule. A 'deny' rule will immediately respond to the request based on the configured rule action/mode (for example, 'block') and no other rules will be processed. */
+export interface TraditionalDenyRule {
+  /** Defines the public description of the WAF rule. */
+  description: string;
+  /** Defines the rule group to which the current WAF rule belongs. */
+  group: AnomalyRuleGroup;
+  /** Defines the unique identifier of the WAF rule. */
+  id: string;
+  /** Defines the unique identifier of a WAF package. */
+  packageId: string;
+  /** Defines the order in which the individual WAF rule is executed within its rule group. */
+  priority: string;
+  /** Defines the list of possible actions of the WAF rule when it is triggered. */
+  allowedModes: AllowedModesDenyTraditional;
+  /** Defines the default action/mode of a rule. */
+  defaultMode: DefaultMode;
+  /** Defines the action that the current WAF rule will perform when triggered. Applies to traditional (deny) WAF rules. */
+  mode: ModeDenyTraditional;
+}
+/** Defines the rule group to which the current WAF rule belongs. */
+export type TraditionalAllowRuleGroup = AnomalyRuleGroup;
+/** When set to `on`, the current rule will be used when evaluating the request. Applies to traditional (allow) WAF rules. */
+export type ModeAllowTraditional = "on" | "off";
+/** Defines the available modes for the current WAF rule. */
+export type AllowedModesAllowTraditional = Array<ModeAllowTraditional>;
+/** When triggered, traditional WAF rules cause the firewall to immediately act on the request based on the rule configuration. An 'allow' rule will immediately allow the request and no other rules will be processed. */
+export interface TraditionalAllowRule {
+  /** Defines the public description of the WAF rule. */
+  description: string;
+  /** Defines the rule group to which the current WAF rule belongs. */
+  group: AnomalyRuleGroup;
+  /** Defines the unique identifier of the WAF rule. */
+  id: string;
+  /** Defines the unique identifier of a WAF package. */
+  packageId: string;
+  /** Defines the order in which the individual WAF rule is executed within its rule group. */
+  priority: string;
+  /** Defines the available modes for the current WAF rule. */
+  allowedModes: AllowedModesAllowTraditional;
+  /** When set to `on`, the current rule will be used when evaluating the request. Applies to traditional (allow) WAF rules. */
+  mode: ModeAllowTraditional;
+}
+export type EditWafPackageRuleResponseResult =
+  | AnomalyRule
+  | TraditionalDenyRule
+  | TraditionalAllowRule;
+export type EditWafPackageRuleResponse = EditWafPackageRuleResponseResult;
 export interface GetAccessRuleForAccountRequest {
   /** Defines an account identifier. */
   accountId: string;
@@ -577,7 +946,7 @@ export interface GetAccessRuleForAccountRequest {
   ruleId: string;
 }
 /** The available actions that a rule can apply to a matched request. */
-export type GetAccessRuleForAccountResponseAllowedModesList = Array<FirewallSchemasMode>;
+export type GetAccessRuleForAccountResponseAllowedModes = Array<SchemasMode>;
 /** The action to apply to a matched request. */
 export type GetAccessRuleForAccountResponseMode =
   | "block"
@@ -589,22 +958,27 @@ export type GetAccessRuleForAccountResponseMode =
 export type GetAccessRuleForAccountResponseScopeType = "user" | "organization";
 /** All zones owned by the user will have the rule applied. */
 export interface GetAccessRuleForAccountResponseScope {
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Defines an identifier. */
   id?: string | null | undefined;
   /** Defines the scope of the rule. */
   type?: GetAccessRuleForAccountResponseScopeType | null | undefined;
 }
 export interface GetAccessRuleForAccountResponse {
   /** The available actions that a rule can apply to a matched request. */
-  allowedModes: GetAccessRuleForAccountResponseAllowedModesList;
+  allowedModes: GetAccessRuleForAccountResponseAllowedModes;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
   /** The timestamp of when the rule was created. */
   createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
   id: string;
   /** The action to apply to a matched request. */
   mode: GetAccessRuleForAccountResponseMode;
   /** The timestamp of when the rule was last modified. */
   modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
   notes?: string | null | undefined;
   /** All zones owned by the user will have the rule applied. */
   scope: GetAccessRuleForAccountResponseScope;
@@ -697,6 +1071,24 @@ export interface GetAccessRuleResponse {
   /** All zones owned by the user will have the rule applied. */
   scope?: AccessRulesGetResponseScope | null | undefined;
 }
+export interface GetFilterRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** The unique identifier of the filter. */
+  filterId: string;
+}
+export interface GetFilterResponse {
+  /** An informative summary of the filter. */
+  description?: string | null | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
+  expression?: string | null | undefined;
+  /** The unique identifier of the filter. */
+  id?: string | null | undefined;
+  /** When true, indicates that the filter is currently paused. */
+  paused?: boolean | null | undefined;
+  /** A short reference tag. Allows you to select related filters. */
+  ref?: string | null | undefined;
+}
 export interface GetLockdownRequest {
   /** Defines an identifier. */
   zoneId: string;
@@ -704,13 +1096,20 @@ export interface GetLockdownRequest {
   lockDownsId: string;
 }
 export interface GetLockdownResponse {
+  /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
   configurations: FirewallConfigurations;
+  /** The timestamp of when the rule was created. */
   createdOn: string;
+  /** An informative summary of the rule. */
   description: string;
+  /** The unique identifier of the Zone Lockdown rule. */
   id: string;
+  /** The timestamp of when the rule was last modified. */
   modifiedOn: string;
+  /** When true, indicates that the rule is currently paused. */
   paused: boolean;
-  urls: FirewallSchemasUrls;
+  /** The URLs to include in the rule definition. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
+  urls: SchemasUrls;
   /** The priority of the Zone Lockdown rule, echoed on reads. */
   priority?: number | null | undefined;
 }
@@ -722,14 +1121,20 @@ export interface GetRuleRequest {
   /** The unique identifier of the firewall rule. */
   id?: string | undefined;
 }
-export type GetRuleResponseFilter = FirewallFilter | FirewallDeletedFilter;
+export type GetRuleResponseFilter = FirewallFilter | DeletedFilter;
 export interface GetRuleResponse {
-  action?: FirewallSchemasAction | null | undefined;
+  /** The action to apply to a matched request. The `log` action is only available on an Enterprise plan. */
+  action?: SchemasAction | null | undefined;
+  /** An informative summary of the firewall rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the firewall rule. */
   id?: string | null | undefined;
+  /** When true, indicates that the firewall rule is currently paused. */
   paused?: boolean | null | undefined;
+  /** The priority of the rule. Optional value used to define the processing order. A lower number indicates a higher priority. If not provided, rules with a defined priority will be processed before rules without a priority. */
   priority?: number | null | undefined;
   products?: FirewallProducts | null | undefined;
+  /** A short reference tag. Allows you to select related firewall rules. */
   ref?: string | null | undefined;
   filter?: GetRuleResponseFilter | null | undefined;
 }
@@ -740,10 +1145,15 @@ export interface GetUaRuleRequest {
   uaRuleId: string;
 }
 export interface GetUaRuleResponse {
-  configuration?: FirewallSchemasConfiguration | null | undefined;
+  /** The configuration object for the current rule. */
+  configuration?: SchemasConfiguration | null | undefined;
+  /** An informative summary of the rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the User Agent Blocking rule. */
   id?: string | null | undefined;
-  mode?: FirewallComponentsSchemasMode | null | undefined;
+  /** The action to apply to a matched request. */
+  mode?: ComponentsSchemasMode | null | undefined;
+  /** When true, indicates that the rule is currently paused. */
   paused?: boolean | null | undefined;
 }
 export interface GetWafOverrideRequest {
@@ -803,7 +1213,7 @@ export interface ListAccessRulesForAccountRequest {
   /** Defines an account identifier. */
   accountId: string;
   /** The action to apply to a matched request. */
-  mode?: FirewallSchemasMode | (string & {}) | undefined;
+  mode?: SchemasMode | (string & {}) | undefined;
   /** Defines the string to search for in the notes of existing IP Access rules. Notes: For example, the string 'attack' would match IP Access rules with notes 'Attack 26/02' and 'Attack 27/02'. The search is case insensitive. */
   notes?: string | undefined;
   /** Defines the search requirements. When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match. */
@@ -819,41 +1229,46 @@ export interface ListAccessRulesForAccountRequest {
   configuration?: ListAccessRulesForAccountRequestConfiguration | undefined;
 }
 /** The available actions that a rule can apply to a matched request. */
-export type FirewallSchemasRuleAllowedModesList = Array<FirewallSchemasMode>;
+export type SchemasRuleAllowedModes = Array<SchemasMode>;
 /** The action to apply to a matched request. */
-export type FirewallSchemasRuleMode =
+export type SchemasRuleMode =
   | "block"
   | "challenge"
   | "whitelist"
   | "js_challenge"
   | "managed_challenge";
 /** Defines the scope of the rule. */
-export type FirewallSchemasRuleScopeType = "user" | "organization";
+export type SchemasRuleScopeType = "user" | "organization";
 /** All zones owned by the user will have the rule applied. */
-export interface FirewallSchemasRuleScope {
+export interface SchemasRuleScope {
+  /** The contact email address of the user. */
   email?: string | null | undefined;
+  /** Defines an identifier. */
   id?: string | null | undefined;
   /** Defines the scope of the rule. */
-  type?: FirewallSchemasRuleScopeType | null | undefined;
+  type?: SchemasRuleScopeType | null | undefined;
 }
-export interface FirewallSchemasRule {
+export interface SchemasRule {
   /** The available actions that a rule can apply to a matched request. */
-  allowedModes: FirewallSchemasRuleAllowedModesList;
+  allowedModes: SchemasRuleAllowedModes;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
   /** The timestamp of when the rule was created. */
   createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
   id: string;
   /** The action to apply to a matched request. */
-  mode: FirewallSchemasRuleMode;
+  mode: SchemasRuleMode;
   /** The timestamp of when the rule was last modified. */
   modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
   notes?: string | null | undefined;
   /** All zones owned by the user will have the rule applied. */
-  scope: FirewallSchemasRuleScope;
+  scope: SchemasRuleScope;
 }
-export type ListAccessRulesForAccountResponseBodyList = Array<FirewallSchemasRule>;
+export type ListAccessRulesForAccountResponseResult = Array<SchemasRule>;
 export interface ListAccessRulesForAccountResponse {
-  result: ListAccessRulesForAccountResponseBodyList;
+  result: ListAccessRulesForAccountResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -882,7 +1297,7 @@ export interface ListAccessRulesForZoneRequest {
   /** Defines an identifier. */
   zoneId: string;
   /** The action to apply to a matched request. */
-  mode?: FirewallSchemasMode | (string & {}) | undefined;
+  mode?: SchemasMode | (string & {}) | undefined;
   /** The string to search for in the notes of existing IP Access rules. Notes: For example, the string 'attack' would match IP Access rules with notes 'Attack 26/02' and 'Attack 27/02'. The search is case insensitive. */
   notes?: string | undefined;
   /** When set to `all`, all the search requirements must match. When set to `any`, only one of the search requirements has to match. */
@@ -898,7 +1313,7 @@ export interface ListAccessRulesForZoneRequest {
   configuration?: ListAccessRulesForZoneRequestConfiguration | undefined;
 }
 /** The available actions that a rule can apply to a matched request. */
-export type FirewallRuleAllowedModesList = Array<FirewallSchemasMode>;
+export type FirewallRuleAllowedModes = Array<SchemasMode>;
 /** The action to apply to a matched request. */
 export type FirewallRuleMode =
   | "block"
@@ -908,20 +1323,46 @@ export type FirewallRuleMode =
   | "managed_challenge";
 export interface FirewallRule {
   /** The available actions that a rule can apply to a matched request. */
-  allowedModes: FirewallRuleAllowedModesList;
+  allowedModes: FirewallRuleAllowedModes;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
   /** The timestamp of when the rule was created. */
   createdOn?: string | null | undefined;
+  /** The unique identifier of the IP Access rule. */
   id: string;
   /** The action to apply to a matched request. */
   mode: FirewallRuleMode;
   /** The timestamp of when the rule was last modified. */
   modifiedOn?: string | null | undefined;
+  /** An informative summary of the rule, typically used as a reminder or explanation. */
   notes?: string | null | undefined;
 }
-export type ListAccessRulesForZoneResponseBodyList = Array<FirewallRule>;
+export type ListAccessRulesForZoneResponseResult = Array<FirewallRule>;
 export interface ListAccessRulesForZoneResponse {
-  result: ListAccessRulesForZoneResponseBodyList;
+  result: ListAccessRulesForZoneResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListFiltersRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  paused?: boolean | undefined;
+  /** A case-insensitive string to find in the expression. */
+  expression?: string | undefined;
+  /** A case-insensitive string to find in the description. */
+  description?: string | undefined;
+  /** The filter ref (a short reference tag) to search for. Must be an exact match. */
+  ref?: string | undefined;
+  /** Page number of paginated results. */
+  page?: number | undefined;
+  /** Number of filters per page. */
+  perPage?: number | undefined;
+  /** The unique identifier of the filter. */
+  id?: string | undefined;
+}
+export type ListFiltersResponseResult = Array<FirewallFilter>;
+export interface ListFiltersResponse {
+  result: ListFiltersResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -952,19 +1393,26 @@ export interface ListLockdownsRequest {
   ipSearch?: string | undefined;
 }
 export interface FirewallZonelockdown {
+  /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
   configurations: FirewallConfigurations;
+  /** The timestamp of when the rule was created. */
   createdOn: string;
+  /** An informative summary of the rule. */
   description: string;
+  /** The unique identifier of the Zone Lockdown rule. */
   id: string;
+  /** The timestamp of when the rule was last modified. */
   modifiedOn: string;
+  /** When true, indicates that the rule is currently paused. */
   paused: boolean;
-  urls: FirewallSchemasUrls;
+  /** The URLs to include in the rule definition. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
+  urls: SchemasUrls;
   /** The priority of the Zone Lockdown rule, echoed on reads. */
   priority?: number | null | undefined;
 }
-export type ListLockdownsResponseBodyList = Array<FirewallZonelockdown>;
+export type ListLockdownsResponseResult = Array<FirewallZonelockdown>;
 export interface ListLockdownsResponse {
-  result: ListLockdownsResponseBodyList;
+  result: ListLockdownsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -984,9 +1432,9 @@ export interface ListRulesRequest {
   /** When true, indicates that the firewall rule is currently paused. */
   paused?: boolean | undefined;
 }
-export type ListRulesResponseBodyList = Array<FirewallFilterRuleResponse>;
+export type ListRulesResponseResult = Array<FilterRuleResponse>;
 export interface ListRulesResponse {
-  result: ListRulesResponseBodyList;
+  result: ListRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1005,15 +1453,20 @@ export interface ListUaRulesRequest {
   paused?: boolean | undefined;
 }
 export interface FirewallFirewalluablock {
-  configuration?: FirewallSchemasConfiguration | null | undefined;
+  /** The configuration object for the current rule. */
+  configuration?: SchemasConfiguration | null | undefined;
+  /** An informative summary of the rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the User Agent Blocking rule. */
   id?: string | null | undefined;
-  mode?: FirewallComponentsSchemasMode | null | undefined;
+  /** The action to apply to a matched request. */
+  mode?: ComponentsSchemasMode | null | undefined;
+  /** When true, indicates that the rule is currently paused. */
   paused?: boolean | null | undefined;
 }
-export type ListUaRulesResponseBodyList = Array<FirewallFirewalluablock>;
+export type ListUaRulesResponseResult = Array<FirewallFirewalluablock>;
 export interface ListUaRulesResponse {
-  result: ListUaRulesResponseBodyList;
+  result: ListUaRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1059,20 +1512,28 @@ export interface ListWafPackageGroupsRequest {
 /** Defines the state of the rules contained in the rule group. When `on`, the rules in the group are configurable/usable. */
 export type WafManagedRulesMode = "on" | "off";
 /** Defines the available states for the rule group. */
-export type WafManagedRulesAllowedModes = Array<WafManagedRulesMode>;
-export interface WafManagedRulesSchemasGroup {
+export type AllowedModes = Array<WafManagedRulesMode>;
+export interface SchemasGroup {
+  /** Defines an informative summary of what the rule group does. */
   description: string | null;
+  /** Defines the unique identifier of the rule group. */
   id: string;
+  /** Defines the number of rules within the group that have been modified from their default configuration. */
   modifiedRulesCount?: number | null | undefined;
+  /** Defines the name of the rule group. */
   name: string;
+  /** Defines the unique identifier of a WAF package. */
   packageId?: string | null | undefined;
+  /** Defines the number of rules in the current rule group. */
   rulesCount: number;
-  allowedModes?: WafManagedRulesAllowedModes | null | undefined;
+  /** Defines the available states for the rule group. */
+  allowedModes?: AllowedModes | null | undefined;
+  /** Defines the state of the rules contained in the rule group. When `on`, the rules in the group are configurable/usable. */
   mode: WafManagedRulesMode;
 }
-export type ListWafPackageGroupsResponseBodyList = Array<WafManagedRulesSchemasGroup>;
+export type ListWafPackageGroupsResponseResult = Array<SchemasGroup>;
 export interface ListWafPackageGroupsResponse {
-  result: ListWafPackageGroupsResponseBodyList;
+  result: ListWafPackageGroupsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1108,76 +1569,10 @@ export interface ListWafPackageRulesRequest {
   /** Defines the order in which the individual WAF rule is executed within its rule group. */
   priority?: string | undefined;
 }
-/** Defines the rule group to which the current WAF rule belongs. */
-export interface WafManagedRulesAnomalyRuleGroup {
-  id?: string | null | undefined;
-  name?: string | null | undefined;
-}
-/** Defines the mode anomaly. When set to `on`, the current WAF rule will be used when evaluating the request. Applies to anomaly detection WAF rules. */
-export type WafManagedRulesModeAnomaly = "on" | "off";
-/** Defines the available modes for the current WAF rule. Applies to anomaly detection WAF rules. */
-export type WafManagedRulesAllowedModesAnomaly = Array<WafManagedRulesModeAnomaly>;
-/** When triggered, anomaly detection WAF rules contribute to an overall threat score that will determine if a request is considered malicious. You can configure the total scoring threshold through the 'sensitivity' property of the WAF package. */
-export interface WafManagedRulesAnomalyRule {
-  description: string;
-  /** Defines the rule group to which the current WAF rule belongs. */
-  group: WafManagedRulesAnomalyRuleGroup;
-  id: string;
-  packageId: string;
-  priority: string;
-  allowedModes: WafManagedRulesAllowedModesAnomaly;
-  mode: WafManagedRulesModeAnomaly;
-}
-/** Defines the rule group to which the current WAF rule belongs. */
-export type WafManagedRulesTraditionalDenyRuleGroup = WafManagedRulesAnomalyRuleGroup;
-/** Defines the action that the current WAF rule will perform when triggered. Applies to traditional (deny) WAF rules. */
-export type WafManagedRulesModeDenyTraditional =
-  | "default"
-  | "disable"
-  | "simulate"
-  | "block"
-  | "challenge";
-/** Defines the list of possible actions of the WAF rule when it is triggered. */
-export type WafManagedRulesAllowedModesDenyTraditional = Array<WafManagedRulesModeDenyTraditional>;
-/** Defines the default action/mode of a rule. */
-export type WafManagedRulesDefaultMode = "disable" | "simulate" | "block" | "challenge";
-/** When triggered, traditional WAF rules cause the firewall to immediately act upon the request based on the configuration of the rule. A 'deny' rule will immediately respond to the request based on the configured rule action/mode (for example, 'block') and no other rules will be processed. */
-export interface WafManagedRulesTraditionalDenyRule {
-  description: string;
-  /** Defines the rule group to which the current WAF rule belongs. */
-  group: WafManagedRulesAnomalyRuleGroup;
-  id: string;
-  packageId: string;
-  priority: string;
-  allowedModes: WafManagedRulesAllowedModesDenyTraditional;
-  defaultMode: WafManagedRulesDefaultMode;
-  mode: WafManagedRulesModeDenyTraditional;
-}
-/** Defines the rule group to which the current WAF rule belongs. */
-export type WafManagedRulesTraditionalAllowRuleGroup = WafManagedRulesAnomalyRuleGroup;
-/** When set to `on`, the current rule will be used when evaluating the request. Applies to traditional (allow) WAF rules. */
-export type WafManagedRulesModeAllowTraditional = "on" | "off";
-/** Defines the available modes for the current WAF rule. */
-export type WafManagedRulesAllowedModesAllowTraditional =
-  Array<WafManagedRulesModeAllowTraditional>;
-/** When triggered, traditional WAF rules cause the firewall to immediately act on the request based on the rule configuration. An 'allow' rule will immediately allow the request and no other rules will be processed. */
-export interface WafManagedRulesTraditionalAllowRule {
-  description: string;
-  /** Defines the rule group to which the current WAF rule belongs. */
-  group: WafManagedRulesAnomalyRuleGroup;
-  id: string;
-  packageId: string;
-  priority: string;
-  allowedModes: WafManagedRulesAllowedModesAllowTraditional;
-  mode: WafManagedRulesModeAllowTraditional;
-}
-export type WafManagedRulesRule =
-  | WafManagedRulesAnomalyRule
-  | WafManagedRulesTraditionalDenyRule
-  | WafManagedRulesTraditionalAllowRule;
-export type ListWafPackageRulesResponseBodyList = Array<WafManagedRulesRule>;
+export type WafManagedRule = AnomalyRule | TraditionalDenyRule | TraditionalAllowRule;
+export type ListWafPackageRulesResponseResult = Array<WafManagedRule>;
 export interface ListWafPackageRulesResponse {
-  result: ListWafPackageRulesResponseBodyList;
+  result: ListWafPackageRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1203,16 +1598,13 @@ export interface ListWafPackagesRequest {
   /** The name of the WAF package. */
   name?: string | undefined;
 }
-export interface FirewallMessagesItem {
+export interface FirewallMessage {
   code: number;
   message: string;
 }
-export type FirewallMessages = Array<FirewallMessagesItem>;
-export type FirewallApiResponseCollectionResultCase1List = Array<unknown>;
-export type FirewallApiResponseCollectionResult =
-  | unknown
-  | FirewallApiResponseCollectionResultCase1List
-  | string;
+export type FirewallMessages = Array<FirewallMessage>;
+export type ApiResponseCollectionResultList = Array<unknown>;
+export type ApiResponseCollectionResult = unknown | ApiResponseCollectionResultList | string;
 export interface FirewallResultInfo {
   /** Defines the total number of results for the requested service. */
   count?: number | null | undefined;
@@ -1223,248 +1615,91 @@ export interface FirewallResultInfo {
   /** Defines the total results available without any search parameters. */
   totalCount?: number | null | undefined;
 }
-export interface FirewallApiResponseCollection {
+export interface ApiResponseCollection {
   errors: FirewallMessages;
   messages: FirewallMessages;
-  result: FirewallApiResponseCollectionResult;
+  result: ApiResponseCollectionResult;
   /** Defines whether the API call was successful. */
   success: boolean;
   resultInfo?: FirewallResultInfo | null | undefined;
 }
-/** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode (`anomaly` value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode (`traditional` value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action). */
-export type FirewallDetectionMode = "anomaly" | "traditional";
-/** When set to `active`, indicates that the WAF package will be applied to the zone. */
-export type FirewallStatus = "active";
-export interface FirewallPackageDefinition {
+export interface PackageDefinition {
+  /** A summary of the purpose/function of the WAF package. */
   description: string;
-  detectionMode: FirewallDetectionMode;
+  /** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode (`anomaly` value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode (`traditional` value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action). */
+  detectionMode: DetectionMode;
+  /** Defines an identifier. */
   id: string;
+  /** The name of the WAF package. */
   name: string;
+  /** When set to `active`, indicates that the WAF package will be applied to the zone. */
   status?: FirewallStatus | null | undefined;
+  /** Defines an identifier. */
   zoneId: string;
 }
-/** The default action performed by the rules in the WAF package. */
-export type FirewallActionMode = "simulate" | "block" | "challenge";
-/** The sensitivity of the WAF package. */
-export type FirewallSensitivity = "high" | "medium" | "low" | "off";
-export interface FirewallAnomalyPackage {
+export interface AnomalyPackage {
+  /** A summary of the purpose/function of the WAF package. */
   description: string;
-  detectionMode: FirewallDetectionMode;
+  /** The mode that defines how rules within the package are evaluated during the course of a request. When a package uses anomaly detection mode (`anomaly` value), each rule is given a score when triggered. If the total score of all triggered rules exceeds the sensitivity defined in the WAF package, the action configured in the package will be performed. Traditional detection mode (`traditional` value) will decide the action to take when it is triggered by the request. If multiple rules are triggered, the action providing the highest protection will be applied (for example, a 'block' action will win over a 'challenge' action). */
+  detectionMode: DetectionMode;
+  /** Defines an identifier. */
   id: string;
+  /** The name of the WAF package. */
   name: string;
+  /** When set to `active`, indicates that the WAF package will be applied to the zone. */
   status?: FirewallStatus | null | undefined;
+  /** Defines an identifier. */
   zoneId: string;
-  actionMode: FirewallActionMode;
+  /** The default action performed by the rules in the WAF package. */
+  actionMode: ActionMode;
+  /** The sensitivity of the WAF package. */
   sensitivity: FirewallSensitivity;
 }
-export type FirewallPackage = FirewallPackageDefinition | FirewallAnomalyPackage;
-export type FirewallPackageResponseCollectionCase1ResultList = Array<FirewallPackage>;
-export interface FirewallPackageResponseCollectionCase1 {
-  result?: FirewallPackageResponseCollectionCase1ResultList | null | undefined;
+export type FirewallPackage = PackageDefinition | AnomalyPackage;
+export type PackageResponseCollectionObjectResult = Array<FirewallPackage>;
+export interface PackageResponseCollectionObject {
+  result?: PackageResponseCollectionObjectResult | null | undefined;
 }
-export type FirewallPackageResponseCollection =
-  | FirewallApiResponseCollection
-  | FirewallPackageResponseCollectionCase1;
+export type PackageResponseCollection = ApiResponseCollection | PackageResponseCollectionObject;
 export interface ListWafPackagesResponse {
-  result: FirewallPackageResponseCollection;
+  result: PackageResponseCollection;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** The action to apply to a matched request. */
-export type PatchAccessRuleForAccountRequestMode =
-  | "block"
-  | "challenge"
-  | "whitelist"
-  | "js_challenge"
-  | "managed_challenge";
-export interface PatchAccessRuleForAccountRequest {
-  /** Defines an account identifier. */
-  accountId: string;
-  /** Unique identifier for a rule. */
-  ruleId: string;
-  configuration: FirewallConfiguration;
-  /** The action to apply to a matched request. */
-  mode: PatchAccessRuleForAccountRequestMode | (string & {});
-  notes?: string | undefined;
+export interface UpdateFilterRequest {
+  /** Defines an identifier. */
+  zoneId: string;
+  /** The unique identifier of the filter. */
+  filterId: string;
+  /** An informative summary of the filter. */
+  description?: string | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
+  expression?: string | undefined;
+  /** When true, indicates that the filter is currently paused. */
+  paused?: boolean | undefined;
+  /** A short reference tag. Allows you to select related filters. */
+  ref?: string | undefined;
 }
-/** The available actions that a rule can apply to a matched request. */
-export type PatchAccessRuleForAccountResponseAllowedModesList = Array<FirewallSchemasMode>;
-/** The action to apply to a matched request. */
-export type PatchAccessRuleForAccountResponseMode =
-  | "block"
-  | "challenge"
-  | "whitelist"
-  | "js_challenge"
-  | "managed_challenge";
-/** Defines the scope of the rule. */
-export type PatchAccessRuleForAccountResponseScopeType = "user" | "organization";
-/** All zones owned by the user will have the rule applied. */
-export interface PatchAccessRuleForAccountResponseScope {
-  email?: string | null | undefined;
+export interface UpdateFilterResponse {
+  /** An informative summary of the filter. */
+  description?: string | null | undefined;
+  /** The filter expression. For more information, refer to [Expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/). */
+  expression?: string | null | undefined;
+  /** The unique identifier of the filter. */
   id?: string | null | undefined;
-  /** Defines the scope of the rule. */
-  type?: PatchAccessRuleForAccountResponseScopeType | null | undefined;
-}
-export interface PatchAccessRuleForAccountResponse {
-  /** The available actions that a rule can apply to a matched request. */
-  allowedModes: PatchAccessRuleForAccountResponseAllowedModesList;
-  configuration: FirewallConfiguration;
-  /** The timestamp of when the rule was created. */
-  createdOn?: string | null | undefined;
-  id: string;
-  /** The action to apply to a matched request. */
-  mode: PatchAccessRuleForAccountResponseMode;
-  /** The timestamp of when the rule was last modified. */
-  modifiedOn?: string | null | undefined;
-  notes?: string | null | undefined;
-  /** All zones owned by the user will have the rule applied. */
-  scope: PatchAccessRuleForAccountResponseScope;
-}
-/** The action to apply to a matched request. */
-export type PatchAccessRuleForZoneRequestMode =
-  | "block"
-  | "challenge"
-  | "whitelist"
-  | "js_challenge"
-  | "managed_challenge";
-export interface PatchAccessRuleForZoneRequest {
-  /** Defines an identifier. */
-  zoneId: string;
-  /** Unique identifier for a rule. */
-  ruleId: string;
-  /** The action to apply to a matched request. */
-  mode?: PatchAccessRuleForZoneRequestMode | (string & {}) | undefined;
-  notes?: string | undefined;
-}
-/** The available actions that a rule can apply to a matched request. */
-export type PatchAccessRuleForZoneResponseAllowedModesList = Array<FirewallSchemasMode>;
-/** The action to apply to a matched request. */
-export type PatchAccessRuleForZoneResponseMode =
-  | "block"
-  | "challenge"
-  | "whitelist"
-  | "js_challenge"
-  | "managed_challenge";
-export interface PatchAccessRuleForZoneResponse {
-  /** The available actions that a rule can apply to a matched request. */
-  allowedModes: PatchAccessRuleForZoneResponseAllowedModesList;
-  configuration: FirewallConfiguration;
-  /** The timestamp of when the rule was created. */
-  createdOn?: string | null | undefined;
-  id: string;
-  /** The action to apply to a matched request. */
-  mode: PatchAccessRuleForZoneResponseMode;
-  /** The timestamp of when the rule was last modified. */
-  modifiedOn?: string | null | undefined;
-  notes?: string | null | undefined;
-}
-export interface PatchRuleRequest {
-  /** Defines an identifier. */
-  zoneId: string;
-  /** The unique identifier of the firewall rule. */
-  ruleId: string;
-}
-export type PatchRuleResponseBodyList = Array<FirewallFilterRuleResponse>;
-export interface PatchRuleResponse {
-  result: PatchRuleResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-/** Defines the state of the rules contained in the rule group. When `on`, the rules in the group are configurable/usable. */
-export type PatchWafPackageGroupRequestMode = "on" | "off";
-export interface PatchWafPackageGroupRequest {
-  /** Defines an identifier of a schema. */
-  zoneId: string;
-  /** Defines the unique identifier of a WAF package. */
-  packageId: string;
-  /** Defines the unique identifier of a WAF package. */
-  groupId: string;
-  /** Defines the state of the rules contained in the rule group. When `on`, the rules in the group are configurable/usable. */
-  mode?: PatchWafPackageGroupRequestMode | (string & {}) | undefined;
-}
-export type PatchWafPackageGroupResponse = unknown;
-/** Defines the mode/action of the rule when triggered. You must use a value from the `allowed_modes` array of the current rule. */
-export type PatchWafPackageRuleRequestMode =
-  | "default"
-  | "disable"
-  | "simulate"
-  | "block"
-  | "challenge"
-  | "on"
-  | "off";
-export interface PatchWafPackageRuleRequest {
-  /** Defines an identifier of a schema. */
-  zoneId: string;
-  /** Defines the unique identifier of a WAF package. */
-  packageId: string;
-  /** Defines the unique identifier of a WAF package. */
-  ruleId: string;
-  /** Defines the mode/action of the rule when triggered. You must use a value from the `allowed_modes` array of the current rule. */
-  mode?: PatchWafPackageRuleRequestMode | (string & {}) | undefined;
-}
-export type PatchWafPackageRuleResponseBody =
-  | WafManagedRulesAnomalyRule
-  | WafManagedRulesTraditionalDenyRule
-  | WafManagedRulesTraditionalAllowRule;
-export type PatchWafPackageRuleResponse = PatchWafPackageRuleResponseBody;
-export interface PayloadLoggingDeleteForAccountRequest {
-  /** Defines an account identifier. */
-  accountId: string;
-}
-export interface PayloadLoggingDeleteForAccountResponse {
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
-}
-export interface PayloadLoggingDeleteForZoneRequest {
-  /** Defines an identifier. */
-  zoneId: string;
-}
-export interface PayloadLoggingDeleteForZoneResponse {
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
-}
-export interface PayloadLoggingGetForAccountRequest {
-  /** Defines an account identifier. */
-  accountId: string;
-}
-export interface PayloadLoggingGetForAccountResponse {
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
-}
-export interface PayloadLoggingGetForZoneRequest {
-  /** Defines an identifier. */
-  zoneId: string;
-}
-export interface PayloadLoggingGetForZoneResponse {
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
-}
-export interface PayloadLoggingUpdateForAccountRequest {
-  /** Defines an account identifier. */
-  accountId: string;
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
-}
-export interface PayloadLoggingUpdateForAccountResponse {
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
-}
-export interface PayloadLoggingUpdateForZoneRequest {
-  /** Defines an identifier. */
-  zoneId: string;
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
-}
-export interface PayloadLoggingUpdateForZoneResponse {
-  /** Defines the X25519 public key, as standard base64 of exactly 32 bytes, that encrypts matched payloads. Cloudflare stores only the public key; keep the private key to decrypt logged payloads. */
-  publicKey: string;
+  /** When true, indicates that the filter is currently paused. */
+  paused?: boolean | null | undefined;
+  /** A short reference tag. Allows you to select related filters. */
+  ref?: string | null | undefined;
 }
 export interface UpdateLockdownRequest {
   /** Defines an identifier. */
   zoneId: string;
   /** The unique identifier of the Zone Lockdown rule. */
   lockDownsId: string;
+  /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
   configurations: FirewallConfigurations;
+  /** The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
   urls: FirewallUrls;
   /** An informative summary of the rule. This value is sanitized and any tags will be removed. */
   description?: string | undefined;
@@ -1474,13 +1709,20 @@ export interface UpdateLockdownRequest {
   priority?: number | undefined;
 }
 export interface UpdateLockdownResponse {
+  /** A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ip_range` configurations. */
   configurations: FirewallConfigurations;
+  /** The timestamp of when the rule was created. */
   createdOn: string;
+  /** An informative summary of the rule. */
   description: string;
+  /** The unique identifier of the Zone Lockdown rule. */
   id: string;
+  /** The timestamp of when the rule was last modified. */
   modifiedOn: string;
+  /** When true, indicates that the rule is currently paused. */
   paused: boolean;
-  urls: FirewallSchemasUrls;
+  /** The URLs to include in the rule definition. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
+  urls: SchemasUrls;
   /** The priority of the Zone Lockdown rule, echoed on reads. */
   priority?: number | null | undefined;
 }
@@ -1489,17 +1731,24 @@ export interface UpdateRuleRequest {
   zoneId: string;
   /** The unique identifier of the firewall rule. */
   ruleId: string;
+  /** The action to perform when the threshold of matched traffic within the configured period is exceeded. */
   action: FirewallAction;
-  filter: FirewallFilterInput;
+  filter: FilterRuleUpdateRequestInput;
 }
-export type UpdateRuleResponseFilter = FirewallFilter | FirewallDeletedFilter;
+export type UpdateRuleResponseFilter = FirewallFilter | DeletedFilter;
 export interface UpdateRuleResponse {
-  action?: FirewallSchemasAction | null | undefined;
+  /** The action to apply to a matched request. The `log` action is only available on an Enterprise plan. */
+  action?: SchemasAction | null | undefined;
+  /** An informative summary of the firewall rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the firewall rule. */
   id?: string | null | undefined;
+  /** When true, indicates that the firewall rule is currently paused. */
   paused?: boolean | null | undefined;
+  /** The priority of the rule. Optional value used to define the processing order. A lower number indicates a higher priority. If not provided, rules with a defined priority will be processed before rules without a priority. */
   priority?: number | null | undefined;
   products?: FirewallProducts | null | undefined;
+  /** A short reference tag. Allows you to select related firewall rules. */
   ref?: string | null | undefined;
   filter?: UpdateRuleResponseFilter | null | undefined;
 }
@@ -1515,43 +1764,77 @@ export interface UpdateUaRuleRequest {
   zoneId: string;
   /** The unique identifier of the User Agent Blocking rule. */
   uaRuleId: string;
+  /** The rule configuration. */
   configuration: FirewallConfiguration;
+  /** An informative summary of the rule. This value is sanitized and any tags will be removed. */
   description?: string | undefined;
   /** The action to apply to a matched request. */
   mode: UpdateUaRuleRequestMode | (string & {});
+  /** When true, indicates that the rule is currently paused. */
   paused?: boolean | undefined;
 }
 export interface UpdateUaRuleResponse {
-  configuration?: FirewallSchemasConfiguration | null | undefined;
+  /** The configuration object for the current rule. */
+  configuration?: SchemasConfiguration | null | undefined;
+  /** An informative summary of the rule. */
   description?: string | null | undefined;
+  /** The unique identifier of the User Agent Blocking rule. */
   id?: string | null | undefined;
-  mode?: FirewallComponentsSchemasMode | null | undefined;
+  /** The action to apply to a matched request. */
+  mode?: ComponentsSchemasMode | null | undefined;
+  /** When true, indicates that the rule is currently paused. */
   paused?: boolean | null | undefined;
 }
 /** The WAF rule action to apply. */
-export type FirewallWafRewriteAction = "challenge" | "block" | "simulate" | "disable" | "default";
+export type WafRewriteAction = "challenge" | "block" | "simulate" | "disable" | "default";
 /** Specifies that, when a WAF rule matches, its configured action will be replaced by the action configured in this object. */
-export interface FirewallRewriteAction {
-  block?: FirewallWafRewriteAction | (string & {}) | undefined;
-  challenge?: FirewallWafRewriteAction | (string & {}) | undefined;
-  default?: FirewallWafRewriteAction | (string & {}) | undefined;
-  disable?: FirewallWafRewriteAction | (string & {}) | undefined;
-  simulate?: FirewallWafRewriteAction | (string & {}) | undefined;
+export interface RewriteAction {
+  /** The WAF rule action to apply. */
+  block?: WafRewriteAction | (string & {}) | undefined;
+  /** The WAF rule action to apply. */
+  challenge?: WafRewriteAction | (string & {}) | undefined;
+  /** The WAF rule action to apply. */
+  default?: WafRewriteAction | (string & {}) | undefined;
+  /** The WAF rule action to apply. */
+  disable?: WafRewriteAction | (string & {}) | undefined;
+  /** The WAF rule action to apply. */
+  simulate?: WafRewriteAction | (string & {}) | undefined;
 }
 /** The WAF rule action to apply. */
-export type FirewallRulesValue = "challenge" | "block" | "simulate" | "disable" | "default";
+export type FirewallRule2 = "challenge" | "block" | "simulate" | "disable" | "default";
 /** An object that allows you to override the action of specific WAF rules. Each key of this object must be the ID of a WAF rule, and each value must be a valid WAF action. Unless you are disabling a rule, ensure that you also enable the rule group that this WAF rule belongs to. When creating a new URI-based WAF override, you must provide a `groups` object or a `rules` object. */
-export type FirewallRules = { [key: string]: FirewallRulesValue | (string & {}) | undefined };
+export type FirewallRules = { [key: string]: FirewallRule2 | (string & {}) | undefined };
 export interface UpdateWafOverrideRequest {
   /** Defines an identifier. */
   zoneId: string;
   /** The unique identifier of the WAF override. */
   overridesId: string;
-  rewriteAction: FirewallRewriteAction;
+  /** Specifies that, when a WAF rule matches, its configured action will be replaced by the action configured in this object. */
+  rewriteAction: RewriteAction;
+  /** An object that allows you to override the action of specific WAF rules. Each key of this object must be the ID of a WAF rule, and each value must be a valid WAF action. Unless you are disabling a rule, ensure that you also enable the rule group that this WAF rule belongs to. When creating a new URI-based WAF override, you must provide a `groups` object or a `rules` object. */
   rules: FirewallRules;
+  /** The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. */
   urls: FirewallUrls;
 }
 export interface UpdateWafOverrideResponse {}
+export type BulkDeleteFiltersError = CloudflareOpError;
+/** Delete filters Deletes one or more existing filters. */
+export const bulkDeleteFilters: API.OperationMethod<
+  BulkDeleteFiltersRequest,
+  BulkDeleteFiltersResponse,
+  BulkDeleteFiltersError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1088, __c68, 0) as any as S.Schema<BulkDeleteFiltersRequest>,
+  output: __S(1091, __c68, 3) as any as S.Schema<BulkDeleteFiltersResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteFilters",
+}));
+
 export type BulkDeleteRulesError = CloudflareOpError;
 /** Delete firewall rules **This endpoint has been deprecated and returns 410 Gone. Please use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/) instead.** Deletes existing firewall rules. */
 export const bulkDeleteRules: API.PaginatedOperationMethod<
@@ -1559,11 +1842,11 @@ export const bulkDeleteRules: API.PaginatedOperationMethod<
   BulkDeleteRulesResponse,
   BulkDeleteRulesError,
   CloudflareOpContext,
-  FirewallFilterRuleResponse
+  FilterRuleResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1008, __c63, 0) as any as S.Schema<BulkDeleteRulesRequest>,
-    output: __S(1058, __c66, 2) as any as S.Schema<BulkDeleteRulesResponse>,
+    input: __S(1120, __c70, 0) as any as S.Schema<BulkDeleteRulesRequest>,
+    output: __S(1186, __c74, 2) as any as S.Schema<BulkDeleteRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1575,47 +1858,70 @@ export const bulkDeleteRules: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type BulkPatchRulesError = CloudflareOpError;
+export type BulkEditRulesError = CloudflareOpError;
 /** Update priority of firewall rules **This endpoint has been deprecated and returns 410 Gone. Please use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/) instead.** Updates the priority of existing firewall rules. */
-export const bulkPatchRules: API.PaginatedOperationMethod<
-  BulkPatchRulesRequest,
-  BulkPatchRulesResponse,
-  BulkPatchRulesError,
+export const bulkEditRules: API.PaginatedOperationMethod<
+  BulkEditRulesRequest,
+  BulkEditRulesResponse,
+  BulkEditRulesError,
   CloudflareOpContext,
-  FirewallFilterRuleResponse
+  FilterRuleResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1072, __c67, 0) as any as S.Schema<BulkPatchRulesRequest>,
-    output: __S(1058, __c66, 2) as any as S.Schema<BulkPatchRulesResponse>,
+    input: __S(1200, __c75, 0) as any as S.Schema<BulkEditRulesRequest>,
+    output: __S(1186, __c74, 2) as any as S.Schema<BulkEditRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "BulkPatchRules",
+    span: "BulkEditRules",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
 ) as any;
 
-export type BulkPutRulesError = CloudflareOpError;
-/** Update firewall rules **This endpoint has been deprecated and returns 410 Gone. Please use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/) instead.** Updates one or more existing firewall rules. */
-export const bulkPutRules: API.PaginatedOperationMethod<
-  BulkPutRulesRequest,
-  BulkPutRulesResponse,
-  BulkPutRulesError,
+export type BulkUpdateFiltersError = CloudflareOpError;
+/** Update filters Updates one or more existing filters. */
+export const bulkUpdateFilters: API.PaginatedOperationMethod<
+  BulkUpdateFiltersRequest,
+  BulkUpdateFiltersResponse,
+  BulkUpdateFiltersError,
   CloudflareOpContext,
-  FirewallFilterRuleResponse
+  FirewallFilter
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1088, __c68, 0) as any as S.Schema<BulkPutRulesRequest>,
-    output: __S(1058, __c66, 2) as any as S.Schema<BulkPutRulesResponse>,
+    input: __S(0, __c0, 0) as any as S.Schema<BulkUpdateFiltersRequest>,
+    output: __S(49, __c3, 1) as any as S.Schema<BulkUpdateFiltersResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "BulkPutRules",
+    span: "BulkUpdateFilters",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type BulkUpdateRulesError = CloudflareOpError;
+/** Update firewall rules **This endpoint has been deprecated and returns 410 Gone. Please use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/) instead.** Updates one or more existing firewall rules. */
+export const bulkUpdateRules: API.PaginatedOperationMethod<
+  BulkUpdateRulesRequest,
+  BulkUpdateRulesResponse,
+  BulkUpdateRulesError,
+  CloudflareOpContext,
+  FilterRuleResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(64, __c4, 0) as any as S.Schema<BulkUpdateRulesRequest>,
+    output: __S(1186, __c74, 2) as any as S.Schema<BulkUpdateRulesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "BulkUpdateRules",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -1629,8 +1935,8 @@ export const createAccessRuleForAccount: API.OperationMethod<
   CreateAccessRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateAccessRuleForAccountRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<CreateAccessRuleForAccountResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<CreateAccessRuleForAccountRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<CreateAccessRuleForAccountResponse>,
   errors: [DuplicateAccessRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1647,8 +1953,8 @@ export const createAccessRuleForZone: API.OperationMethod<
   CreateAccessRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateAccessRuleForZoneRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<CreateAccessRuleForZoneResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<CreateAccessRuleForZoneRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<CreateAccessRuleForZoneResponse>,
   errors: [DuplicateAccessRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1656,6 +1962,29 @@ export const createAccessRuleForZone: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "CreateAccessRuleForZone",
 }));
+
+export type CreateFilterError = CloudflareOpError;
+/** Create filters Creates one or more filters. */
+export const createFilter: API.PaginatedOperationMethod<
+  CreateFilterRequest,
+  CreateFilterResponse,
+  CreateFilterError,
+  CloudflareOpContext,
+  FirewallFilter
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(192, __c12, 0) as any as S.Schema<CreateFilterRequest>,
+    output: __S(49, __c3, 1) as any as S.Schema<CreateFilterResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "CreateFilter",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
 
 export type CreateLockdownError = DuplicateLockdown | Forbidden | CloudflareOpError;
 /** Create a Zone Lockdown rule Creates a new Zone Lockdown rule. */
@@ -1665,8 +1994,8 @@ export const createLockdown: API.OperationMethod<
   CreateLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<CreateLockdownRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<CreateLockdownResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<CreateLockdownRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<CreateLockdownResponse>,
   errors: [DuplicateLockdown, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1682,11 +2011,11 @@ export const createRule: API.PaginatedOperationMethod<
   CreateRuleResponse,
   CreateRuleError,
   CloudflareOpContext,
-  FirewallFilterRuleResponse
+  FilterRuleResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<CreateRuleRequest>,
-    output: __S(1058, __c66, 2) as any as S.Schema<CreateRuleResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<CreateRuleRequest>,
+    output: __S(1186, __c74, 2) as any as S.Schema<CreateRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1706,8 +2035,8 @@ export const createUaRule: API.OperationMethod<
   CreateUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<CreateUaRuleRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<CreateUaRuleResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<CreateUaRuleRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<CreateUaRuleResponse>,
   errors: [DuplicateUaRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1724,8 +2053,8 @@ export const createWafOverride: API.OperationMethod<
   CreateWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CreateWafOverrideRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<CreateWafOverrideResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<CreateWafOverrideRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<CreateWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1742,8 +2071,8 @@ export const deleteAccessRuleForAccount: API.OperationMethod<
   DeleteAccessRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DeleteAccessRuleForAccountRequest>,
-  output: __S(305, __c19, 1) as any as S.Schema<DeleteAccessRuleForAccountResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<DeleteAccessRuleForAccountRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<DeleteAccessRuleForAccountResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1760,14 +2089,32 @@ export const deleteAccessRuleForZone: API.OperationMethod<
   DeleteAccessRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<DeleteAccessRuleForZoneRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteAccessRuleForZoneResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteAccessRuleForZoneRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<DeleteAccessRuleForZoneResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteAccessRuleForZone",
+}));
+
+export type DeleteFilterError = CloudflareOpError;
+/** Delete a filter Deletes an existing filter. */
+export const deleteFilter: API.OperationMethod<
+  DeleteFilterRequest,
+  DeleteFilterResponse,
+  DeleteFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c28, 0) as any as S.Schema<DeleteFilterRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<DeleteFilterResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteFilter",
 }));
 
 export type DeleteLockdownError = LockdownNotFound | Forbidden | CloudflareOpError;
@@ -1778,8 +2125,8 @@ export const deleteLockdown: API.OperationMethod<
   DeleteLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<DeleteLockdownRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteLockdownResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<DeleteLockdownRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<DeleteLockdownResponse>,
   errors: [LockdownNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1796,8 +2143,8 @@ export const deleteRule: API.OperationMethod<
   DeleteRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<DeleteRuleRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<DeleteRuleResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<DeleteRuleRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<DeleteRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1814,8 +2161,8 @@ export const deleteUaRule: API.OperationMethod<
   DeleteUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<DeleteUaRuleRequest>,
-  output: __S(336, __c21, 0) as any as S.Schema<DeleteUaRuleResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<DeleteUaRuleRequest>,
+  output: __S(432, __c27, 0) as any as S.Schema<DeleteUaRuleResponse>,
   errors: [UaRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1832,14 +2179,127 @@ export const deleteWafOverride: API.OperationMethod<
   DeleteWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<DeleteWafOverrideRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<DeleteWafOverrideResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<DeleteWafOverrideRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<DeleteWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteWafOverride",
+}));
+
+export type EditAccessRuleForAccountError = AccessRuleNotFound | Forbidden | CloudflareOpError;
+/** Update an IP Access rule Updates an IP Access rule defined at the account level. Note: This operation will affect all zones in the account. */
+export const editAccessRuleForAccount: API.OperationMethod<
+  EditAccessRuleForAccountRequest,
+  EditAccessRuleForAccountResponse,
+  EditAccessRuleForAccountError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(544, __c34, 0) as any as S.Schema<EditAccessRuleForAccountRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<EditAccessRuleForAccountResponse>,
+  errors: [AccessRuleNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditAccessRuleForAccount",
+}));
+
+export type EditAccessRuleForZoneError = AccessRuleNotFound | Forbidden | CloudflareOpError;
+/** Update an IP Access rule Updates an IP Access rule defined at the zone level. You can only update the rule action (`mode` parameter) and notes. */
+export const editAccessRuleForZone: API.OperationMethod<
+  EditAccessRuleForZoneRequest,
+  EditAccessRuleForZoneResponse,
+  EditAccessRuleForZoneError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(560, __c35, 0) as any as S.Schema<EditAccessRuleForZoneRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<EditAccessRuleForZoneResponse>,
+  errors: [AccessRuleNotFound, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditAccessRuleForZone",
+}));
+
+export type EditRuleError = CloudflareOpError;
+/** Update priority of a firewall rule **This endpoint has been deprecated and returns 410 Gone. Please use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/) instead.** Updates the priority of an existing firewall rule. */
+export const editRule: API.PaginatedOperationMethod<
+  EditRuleRequest,
+  EditRuleResponse,
+  EditRuleError,
+  CloudflareOpContext,
+  FilterRuleResponse
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(576, __c36, 0) as any as S.Schema<EditRuleRequest>,
+    output: __S(1186, __c74, 2) as any as S.Schema<EditRuleResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "EditRule",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type EditWafPackageError = CloudflareOpError;
+/** Update a WAF package Updates a WAF package. You can update the sensitivity and the action of an anomaly detection WAF package. **Note:** Applies only to the [previous version of WAF managed rules](https://developers.cloudflare.com/support/firewall/managed-rules-web-application-firewall-waf/understanding-waf-managed-rules-web-application-firewall/). */
+export const editWafPackage: API.OperationMethod<
+  EditWafPackageRequest,
+  EditWafPackageResponse,
+  EditWafPackageError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(592, __c37, 0) as any as S.Schema<EditWafPackageRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<EditWafPackageResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditWafPackage",
+}));
+
+export type EditWafPackageGroupError = CloudflareOpError;
+/** Update a WAF rule group Updates a WAF rule group. You can update the state (`mode` parameter) of a rule group. **Note:** Applies only to the [previous version of WAF managed rules](https://developers.cloudflare.com/support/firewall/managed-rules-web-application-firewall-waf/understanding-waf-managed-rules-web-application-firewall/). */
+export const editWafPackageGroup: API.OperationMethod<
+  EditWafPackageGroupRequest,
+  EditWafPackageGroupResponse,
+  EditWafPackageGroupError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(608, __c38, 0) as any as S.Schema<EditWafPackageGroupRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<EditWafPackageGroupResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditWafPackageGroup",
+}));
+
+export type EditWafPackageRuleError = CloudflareOpError;
+/** Update a WAF rule Updates a WAF rule. You can only update the mode/action of the rule. **Note:** Applies only to the [previous version of WAF managed rules](https://developers.cloudflare.com/support/firewall/managed-rules-web-application-firewall-waf/understanding-waf-managed-rules-web-application-firewall/). */
+export const editWafPackageRule: API.OperationMethod<
+  EditWafPackageRuleRequest,
+  EditWafPackageRuleResponse,
+  EditWafPackageRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(640, __c40, 0) as any as S.Schema<EditWafPackageRuleRequest>,
+  output: __S(641, __c40, 1) as any as S.Schema<EditWafPackageRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditWafPackageRule",
 }));
 
 export type GetAccessRuleForAccountError = AccessRuleNotFound | Forbidden | CloudflareOpError;
@@ -1850,8 +2310,8 @@ export const getAccessRuleForAccount: API.OperationMethod<
   GetAccessRuleForAccountError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetAccessRuleForAccountRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<GetAccessRuleForAccountResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetAccessRuleForAccountRequest>,
+  output: __S(128, __c8, 0) as any as S.Schema<GetAccessRuleForAccountResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1868,14 +2328,32 @@ export const getAccessRuleForZone: API.OperationMethod<
   GetAccessRuleForZoneError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetAccessRuleForZoneRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<GetAccessRuleResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetAccessRuleForZoneRequest>,
+  output: __S(690, __c43, 2) as any as S.Schema<GetAccessRuleResponse>,
   errors: [AccessRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAccessRuleForZone",
+}));
+
+export type GetFilterError = CloudflareOpError;
+/** Get a filter Fetches the details of a filter. */
+export const getFilter: API.OperationMethod<
+  GetFilterRequest,
+  GetFilterResponse,
+  GetFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(704, __c44, 0) as any as S.Schema<GetFilterRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<GetFilterResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFilter",
 }));
 
 export type GetLockdownError = LockdownNotFound | Forbidden | CloudflareOpError;
@@ -1886,8 +2364,8 @@ export const getLockdown: API.OperationMethod<
   GetLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetLockdownRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetLockdownResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetLockdownRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<GetLockdownResponse>,
   errors: [LockdownNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1904,8 +2382,8 @@ export const getRule: API.OperationMethod<
   GetRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetRuleRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<GetRuleResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetRuleRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<GetRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1922,8 +2400,8 @@ export const getUaRule: API.OperationMethod<
   GetUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetUaRuleRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<GetUaRuleResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<GetUaRuleRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<GetUaRuleResponse>,
   errors: [UaRuleNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1940,8 +2418,8 @@ export const getWafOverride: API.OperationMethod<
   GetWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetWafOverrideRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<GetWafOverrideResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<GetWafOverrideRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<GetWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1958,8 +2436,8 @@ export const getWafPackage: API.OperationMethod<
   GetWafPackageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetWafPackageRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<GetWafPackageResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<GetWafPackageRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<GetWafPackageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1976,8 +2454,8 @@ export const getWafPackageGroup: API.OperationMethod<
   GetWafPackageGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetWafPackageGroupRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<GetWafPackageGroupResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<GetWafPackageGroupRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<GetWafPackageGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1994,8 +2472,8 @@ export const getWafPackageRule: API.OperationMethod<
   GetWafPackageRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetWafPackageRuleRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<GetWafPackageRuleResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<GetWafPackageRuleRequest>,
+  output: __S(624, __c39, 0) as any as S.Schema<GetWafPackageRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2011,11 +2489,11 @@ export const listAccessRulesForAccount: API.PaginatedOperationMethod<
   ListAccessRulesForAccountResponse,
   ListAccessRulesForAccountError,
   CloudflareOpContext,
-  FirewallSchemasRule
+  SchemasRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(592, __c37, 0) as any as S.Schema<ListAccessRulesForAccountRequest>,
-    output: __S(595, __c37, 3) as any as S.Schema<ListAccessRulesForAccountResponse>,
+    input: __S(848, __c53, 0) as any as S.Schema<ListAccessRulesForAccountRequest>,
+    output: __S(851, __c53, 3) as any as S.Schema<ListAccessRulesForAccountResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2043,14 +2521,43 @@ export const listAccessRulesForZone: API.PaginatedOperationMethod<
   FirewallRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c38, 0) as any as S.Schema<ListAccessRulesForZoneRequest>,
-    output: __S(611, __c38, 3) as any as S.Schema<ListAccessRulesForZoneResponse>,
+    input: __S(864, __c54, 0) as any as S.Schema<ListAccessRulesForZoneRequest>,
+    output: __S(867, __c54, 3) as any as S.Schema<ListAccessRulesForZoneResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListAccessRulesForZone",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListFiltersError = CloudflareOpError;
+/** List filters Fetches filters in a zone. You can filter the results using several optional parameters. */
+export const listFilters: API.PaginatedOperationMethod<
+  ListFiltersRequest,
+  ListFiltersResponse,
+  ListFiltersError,
+  CloudflareOpContext,
+  FirewallFilter
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(880, __c55, 0) as any as S.Schema<ListFiltersRequest>,
+    output: __S(49, __c3, 1) as any as S.Schema<ListFiltersResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListFilters",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -2072,8 +2579,8 @@ export const listLockdowns: API.PaginatedOperationMethod<
   FirewallZonelockdown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(624, __c39, 0) as any as S.Schema<ListLockdownsRequest>,
-    output: __S(627, __c39, 3) as any as S.Schema<ListLockdownsResponse>,
+    input: __S(896, __c56, 0) as any as S.Schema<ListLockdownsRequest>,
+    output: __S(899, __c56, 3) as any as S.Schema<ListLockdownsResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2098,11 +2605,11 @@ export const listRules: API.PaginatedOperationMethod<
   ListRulesResponse,
   ListRulesError,
   CloudflareOpContext,
-  FirewallFilterRuleResponse
+  FilterRuleResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(640, __c40, 0) as any as S.Schema<ListRulesRequest>,
-    output: __S(1058, __c66, 2) as any as S.Schema<ListRulesResponse>,
+    input: __S(912, __c57, 0) as any as S.Schema<ListRulesRequest>,
+    output: __S(1186, __c74, 2) as any as S.Schema<ListRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2130,8 +2637,8 @@ export const listUaRules: API.PaginatedOperationMethod<
   FirewallFirewalluablock
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(656, __c41, 0) as any as S.Schema<ListUaRulesRequest>,
-    output: __S(659, __c41, 3) as any as S.Schema<ListUaRulesResponse>,
+    input: __S(928, __c58, 0) as any as S.Schema<ListUaRulesRequest>,
+    output: __S(931, __c58, 3) as any as S.Schema<ListUaRulesResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2157,8 +2664,8 @@ export const listWafOverrides: API.OperationMethod<
   ListWafOverridesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<ListWafOverridesRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<ListWafOverridesResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<ListWafOverridesRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<ListWafOverridesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2174,11 +2681,11 @@ export const listWafPackageGroups: API.PaginatedOperationMethod<
   ListWafPackageGroupsResponse,
   ListWafPackageGroupsError,
   CloudflareOpContext,
-  WafManagedRulesSchemasGroup
+  SchemasGroup
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(688, __c43, 0) as any as S.Schema<ListWafPackageGroupsRequest>,
-    output: __S(691, __c43, 3) as any as S.Schema<ListWafPackageGroupsResponse>,
+    input: __S(960, __c60, 0) as any as S.Schema<ListWafPackageGroupsRequest>,
+    output: __S(963, __c60, 3) as any as S.Schema<ListWafPackageGroupsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2203,11 +2710,11 @@ export const listWafPackageRules: API.PaginatedOperationMethod<
   ListWafPackageRulesResponse,
   ListWafPackageRulesError,
   CloudflareOpContext,
-  WafManagedRulesRule
+  WafManagedRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(704, __c44, 0) as any as S.Schema<ListWafPackageRulesRequest>,
-    output: __S(706, __c44, 2) as any as S.Schema<ListWafPackageRulesResponse>,
+    input: __S(976, __c61, 0) as any as S.Schema<ListWafPackageRulesRequest>,
+    output: __S(978, __c61, 2) as any as S.Schema<ListWafPackageRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2234,8 +2741,8 @@ export const listWafPackages: API.PaginatedOperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(736, __c46, 0) as any as S.Schema<ListWafPackagesRequest>,
-    output: __S(749, __c46, 13) as any as S.Schema<ListWafPackagesResponse>,
+    input: __S(992, __c62, 0) as any as S.Schema<ListWafPackagesRequest>,
+    output: __S(1005, __c62, 13) as any as S.Schema<ListWafPackagesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -2253,207 +2760,22 @@ export const listWafPackages: API.PaginatedOperationMethod<
   cloudflarePaginate,
 );
 
-export type PatchAccessRuleForAccountError = AccessRuleNotFound | Forbidden | CloudflareOpError;
-/** Update an IP Access rule Updates an IP Access rule defined at the account level. Note: This operation will affect all zones in the account. */
-export const patchAccessRuleForAccount: API.OperationMethod<
-  PatchAccessRuleForAccountRequest,
-  PatchAccessRuleForAccountResponse,
-  PatchAccessRuleForAccountError,
+export type UpdateFilterError = CloudflareOpError;
+/** Update a filter Updates an existing filter. */
+export const updateFilter: API.OperationMethod<
+  UpdateFilterRequest,
+  UpdateFilterResponse,
+  UpdateFilterError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<PatchAccessRuleForAccountRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<PatchAccessRuleForAccountResponse>,
-  errors: [AccessRuleNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchAccessRuleForAccount",
-}));
-
-export type PatchAccessRuleForZoneError = AccessRuleNotFound | Forbidden | CloudflareOpError;
-/** Update an IP Access rule Updates an IP Access rule defined at the zone level. You can only update the rule action (`mode` parameter) and notes. */
-export const patchAccessRuleForZone: API.OperationMethod<
-  PatchAccessRuleForZoneRequest,
-  PatchAccessRuleForZoneResponse,
-  PatchAccessRuleForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<PatchAccessRuleForZoneRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<PatchAccessRuleForZoneResponse>,
-  errors: [AccessRuleNotFound, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchAccessRuleForZone",
-}));
-
-export type PatchRuleError = CloudflareOpError;
-/** Update priority of a firewall rule **This endpoint has been deprecated and returns 410 Gone. Please use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/) instead.** Updates the priority of an existing firewall rule. */
-export const patchRule: API.PaginatedOperationMethod<
-  PatchRuleRequest,
-  PatchRuleResponse,
-  PatchRuleError,
-  CloudflareOpContext,
-  FirewallFilterRuleResponse
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(784, __c49, 0) as any as S.Schema<PatchRuleRequest>,
-    output: __S(1058, __c66, 2) as any as S.Schema<PatchRuleResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "PatchRule",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type PatchWafPackageGroupError = CloudflareOpError;
-/** Update a WAF rule group Updates a WAF rule group. You can update the state (`mode` parameter) of a rule group. **Note:** Applies only to the [previous version of WAF managed rules](https://developers.cloudflare.com/support/firewall/managed-rules-web-application-firewall-waf/understanding-waf-managed-rules-web-application-firewall/). */
-export const patchWafPackageGroup: API.OperationMethod<
-  PatchWafPackageGroupRequest,
-  PatchWafPackageGroupResponse,
-  PatchWafPackageGroupError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<PatchWafPackageGroupRequest>,
-  output: __S(544, __c34, 0) as any as S.Schema<PatchWafPackageGroupResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<UpdateFilterRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<UpdateFilterResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PatchWafPackageGroup",
-}));
-
-export type PatchWafPackageRuleError = CloudflareOpError;
-/** Update a WAF rule Updates a WAF rule. You can only update the mode/action of the rule. **Note:** Applies only to the [previous version of WAF managed rules](https://developers.cloudflare.com/support/firewall/managed-rules-web-application-firewall-waf/understanding-waf-managed-rules-web-application-firewall/). */
-export const patchWafPackageRule: API.OperationMethod<
-  PatchWafPackageRuleRequest,
-  PatchWafPackageRuleResponse,
-  PatchWafPackageRuleError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<PatchWafPackageRuleRequest>,
-  output: __S(817, __c51, 1) as any as S.Schema<PatchWafPackageRuleResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchWafPackageRule",
-}));
-
-export type PayloadLoggingDeleteForAccountError = CloudflareOpError;
-/** Delete the payload logging key Deletes the payload logging public key of the account. */
-export const payloadLoggingDeleteForAccount: API.OperationMethod<
-  PayloadLoggingDeleteForAccountRequest,
-  PayloadLoggingDeleteForAccountResponse,
-  PayloadLoggingDeleteForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<PayloadLoggingDeleteForAccountRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<PayloadLoggingDeleteForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PayloadLoggingDeleteForAccount",
-}));
-
-export type PayloadLoggingDeleteForZoneError = CloudflareOpError;
-/** Delete the payload logging key Deletes the payload logging public key of the zone. */
-export const payloadLoggingDeleteForZone: API.OperationMethod<
-  PayloadLoggingDeleteForZoneRequest,
-  PayloadLoggingDeleteForZoneResponse,
-  PayloadLoggingDeleteForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<PayloadLoggingDeleteForZoneRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<PayloadLoggingDeleteForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PayloadLoggingDeleteForZone",
-}));
-
-export type PayloadLoggingGetForAccountError = CloudflareOpError;
-/** Get the payload logging key Fetches the public key that payload logging uses to encrypt matched payloads for the account. */
-export const payloadLoggingGetForAccount: API.OperationMethod<
-  PayloadLoggingGetForAccountRequest,
-  PayloadLoggingGetForAccountResponse,
-  PayloadLoggingGetForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c55, 0) as any as S.Schema<PayloadLoggingGetForAccountRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<PayloadLoggingGetForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PayloadLoggingGetForAccount",
-}));
-
-export type PayloadLoggingGetForZoneError = CloudflareOpError;
-/** Get the payload logging key Fetches the public key that payload logging uses to encrypt matched payloads for the zone */
-export const payloadLoggingGetForZone: API.OperationMethod<
-  PayloadLoggingGetForZoneRequest,
-  PayloadLoggingGetForZoneResponse,
-  PayloadLoggingGetForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<PayloadLoggingGetForZoneRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<PayloadLoggingGetForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PayloadLoggingGetForZone",
-}));
-
-export type PayloadLoggingUpdateForAccountError = CloudflareOpError;
-/** Set the payload logging key Creates or replaces the public key that payload logging uses to encrypt matched payloads for the account. It applies to every zone in the account that has no zone key. Requires a plan that includes payload logging (Enterprise); otherwise it returns 403. */
-export const payloadLoggingUpdateForAccount: API.OperationMethod<
-  PayloadLoggingUpdateForAccountRequest,
-  PayloadLoggingUpdateForAccountResponse,
-  PayloadLoggingUpdateForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<PayloadLoggingUpdateForAccountRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<PayloadLoggingUpdateForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PayloadLoggingUpdateForAccount",
-}));
-
-export type PayloadLoggingUpdateForZoneError = CloudflareOpError;
-/** Set the payload logging key Creates or replaces the public key that payload logging uses to encrypt matched payloads for the zone. The zone key takes precedence over the account key. Requires a plan that includes payload logging (Enterprise); otherwise it returns 403. */
-export const payloadLoggingUpdateForZone: API.OperationMethod<
-  PayloadLoggingUpdateForZoneRequest,
-  PayloadLoggingUpdateForZoneResponse,
-  PayloadLoggingUpdateForZoneError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<PayloadLoggingUpdateForZoneRequest>,
-  output: __S(848, __c53, 0) as any as S.Schema<PayloadLoggingUpdateForZoneResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PayloadLoggingUpdateForZone",
+  span: "UpdateFilter",
 }));
 
 export type UpdateLockdownError =
@@ -2468,8 +2790,8 @@ export const updateLockdown: API.OperationMethod<
   UpdateLockdownError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<UpdateLockdownRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<UpdateLockdownResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<UpdateLockdownRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<UpdateLockdownResponse>,
   errors: [LockdownNotFound, DuplicateLockdown, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2486,8 +2808,8 @@ export const updateRule: API.OperationMethod<
   UpdateRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<UpdateRuleRequest>,
-  output: __S(384, __c24, 0) as any as S.Schema<UpdateRuleResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<UpdateRuleRequest>,
+  output: __S(496, __c31, 0) as any as S.Schema<UpdateRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2504,8 +2826,8 @@ export const updateUaRule: API.OperationMethod<
   UpdateUaRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<UpdateUaRuleRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<UpdateUaRuleResponse>,
+  input: __S(1056, __c66, 0) as any as S.Schema<UpdateUaRuleRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<UpdateUaRuleResponse>,
   errors: [UaRuleNotFound, DuplicateUaRule, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2522,8 +2844,8 @@ export const updateWafOverride: API.OperationMethod<
   UpdateWafOverrideError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(994, __c62, 2) as any as S.Schema<UpdateWafOverrideRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<UpdateWafOverrideResponse>,
+  input: __S(1074, __c67, 2) as any as S.Schema<UpdateWafOverrideRequest>,
+  output: __S(368, __c23, 0) as any as S.Schema<UpdateWafOverrideResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2538,8 +2860,66 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          body: __S(16, __c1, 0).pipe(T.HttpBody()),
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/filters", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkUpdateFiltersRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(32, __c2, 0));
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.String),
+          expression: S.optional(S.String),
+          paused: S.optional(S.Boolean),
+          ref: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FilterRuleUpdateRequestInput" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1136, __c71, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(48, __c3, 0).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkUpdateFiltersResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          id: S.String,
+        })
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkUpdateRulesRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          configuration: __S(32, __c2, 0),
+          configuration: __S(112, __c7, 0),
           mode: S.String,
           notes: S.optional(S.String),
         })
@@ -2554,7 +2934,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CreateAccessRuleForAccountRequest" });
   }
 }
-function __c1(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2562,22 +2942,39 @@ function __c1(j: number): any {
           target: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "FirewallIpConfiguration" });
+      ).annotate({ identifier: "IpConfiguration" });
   }
 }
-function __c2(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
-        __S(16, __c1, 0),
-        __S(16, __c1, 0),
-        __S(16, __c1, 0),
-        __S(16, __c1, 0),
-        __S(16, __c1, 0),
+        __S(96, __c6, 0),
+        __S(96, __c6, 0),
+        __S(96, __c6, 0),
+        __S(96, __c6, 0),
+        __S(96, __c6, 0),
       ]);
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowedModes: __S(1152, __c72, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(112, __c7, 0),
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          notes: S.optional(S.NullOr(S.String)),
+          scope: __S(144, __c9, 0),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAccessRuleForAccountResponse" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2589,30 +2986,13 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateAccessRuleForAccountResponseScope" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowedModes: __S(1024, __c64, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(32, __c2, 0),
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          id: S.String,
-          mode: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          notes: S.optional(S.NullOr(S.String)),
-          scope: __S(48, __c3, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAccessRuleForAccountResponse" });
-  }
-}
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          configuration: __S(32, __c2, 0),
+          configuration: __S(112, __c7, 0),
           mode: S.String,
           notes: S.optional(S.String),
         })
@@ -2627,13 +3007,13 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateAccessRuleForZoneRequest" });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          allowedModes: __S(1024, __c64, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(32, __c2, 0),
+          allowedModes: __S(1152, __c72, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(112, __c7, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
           mode: S.String,
@@ -2643,94 +3023,17 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateAccessRuleForZoneResponse" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          configurations: __S(145, __c9, 1),
-          description: S.optional(S.String),
-          paused: S.optional(S.Boolean),
-          priority: S.optional(S.Number),
-          urls: __S(128, __c8, 0),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/firewall/lockdowns", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLockdownRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Union([__S(16, __c1, 0), __S(16, __c1, 0)]);
-    case 1:
-      return S.Array(__S(144, __c9, 0));
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          configurations: __S(145, __c9, 1),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          description: S.String,
-          id: S.String,
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          paused: S.Boolean,
-          urls: __S(128, __c8, 0),
-          priority: S.optional(S.NullOr(S.Number)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateLockdownResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          action: __S(193, __c12, 1),
-          filter: __S(194, __c12, 2),
-        })
-          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateRuleRequest" });
-  }
-}
 function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(S.String),
-          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
-        }),
-      ).annotate({ identifier: "FirewallCustomResponse" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.String),
-          response: S.optional(__S(192, __c12, 0)),
-          timeout: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "FirewallAction" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.String),
-          expression: S.optional(S.String),
-          paused: S.optional(S.Boolean),
-          ref: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FirewallFilterInput" });
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          body: __S(16, __c1, 0).pipe(T.HttpBody()),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/filters", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateFilterRequest" });
   }
 }
 function __c13(j: number): any {
@@ -2739,7 +3042,82 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          configuration: __S(256, __c16, 0),
+          configurations: __S(225, __c14, 1),
+          description: S.optional(S.String),
+          paused: S.optional(S.Boolean),
+          priority: S.optional(S.Number),
+          urls: __S(1104, __c69, 0),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/firewall/lockdowns", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLockdownRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(96, __c6, 0), __S(96, __c6, 0)]);
+    case 1:
+      return S.Array(__S(224, __c14, 0));
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          configurations: __S(225, __c14, 1),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          description: S.String,
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          paused: S.Boolean,
+          urls: __S(1104, __c69, 0),
+          priority: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateLockdownResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          action: __S(273, __c17, 1),
+          filter: __S(32, __c2, 0),
+        })
+          .pipe(T.Http({ method: "POST", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateRuleRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(S.String),
+          contentType: S.optional(S.String.pipe(T.Body("content_type"))),
+        }),
+      ).annotate({ identifier: "CustomResponse" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.String),
+          response: S.optional(__S(272, __c17, 0)),
+          timeout: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FirewallAction" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          configuration: __S(336, __c21, 0),
           description: S.optional(S.String),
           mode: S.String,
           paused: S.optional(S.Boolean),
@@ -2749,7 +3127,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateUaRuleRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2757,15 +3135,15 @@ function __c14(j: number): any {
           target: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "FirewallSchemasConfiguration" });
+      ).annotate({ identifier: "SchemasConfiguration" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          configuration: S.optional(S.NullOr(__S(224, __c14, 0))),
+          configuration: S.optional(S.NullOr(__S(304, __c19, 0))),
           description: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
           mode: S.optional(S.NullOr(S.String)),
@@ -2774,7 +3152,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateUaRuleResponse" });
   }
 }
-function __c16(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2782,16 +3160,16 @@ function __c16(j: number): any {
           target: S.optional(S.String),
           value: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FirewallUaConfiguration" });
+      ).annotate({ identifier: "UaConfiguration" });
   }
 }
-function __c17(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          urls: __S(128, __c8, 0),
+          urls: __S(1104, __c69, 0),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/zones/{zone_id}/firewall/waf/overrides", code: 200 }),
@@ -2800,7 +3178,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateWafOverrideRequest" });
   }
 }
-function __c18(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -2808,7 +3186,7 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2825,7 +3203,11 @@ function __c19(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteAccessRuleForAccountRequest" });
-    case 1:
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -2833,7 +3215,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteAccessRuleForAccountResponse" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2853,7 +3235,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteAccessRuleForZoneRequest" });
   }
 }
-function __c21(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2863,7 +3245,22 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteAccessRuleForZoneResponse" });
   }
 }
-function __c22(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+        })
+          .pipe(
+            T.Http({ method: "DELETE", uri: "/zones/{zone_id}/filters/{filter_id}", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteFilterRequest" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2882,7 +3279,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteLockdownRequest" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2902,7 +3299,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteRuleRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2912,14 +3309,14 @@ function __c24(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
           priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(1024, __c64, 0))),
+          products: S.optional(S.NullOr(__S(1152, __c72, 0))),
           ref: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(1042, __c65, 2))),
+          filter: S.optional(S.NullOr(__S(1169, __c73, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRuleResponse" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2938,7 +3335,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteUaRuleRequest" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2957,7 +3354,196 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteWafOverrideRequest" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          configuration: __S(112, __c7, 0),
+          mode: S.String,
+          notes: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/firewall/access_rules/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditAccessRuleForAccountRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          mode: S.optional(S.String),
+          notes: S.optional(S.String),
+          configuration: __S(112, __c7, 0),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/firewall/access_rules/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditAccessRuleForZoneRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/firewall/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditRuleRequest" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          packageId: S.String.pipe(T.Label("package_id")),
+          actionMode: S.optional(S.String.pipe(T.Body("action_mode"))),
+          sensitivity: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/firewall/waf/packages/{package_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditWafPackageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          detectionMode: S.String.pipe(T.Body("detection_mode")),
+          id: S.String,
+          name: S.String,
+          status: S.optional(S.NullOr(S.String)),
+          zoneId: S.String.pipe(T.Body("zone_id")),
+          actionMode: S.String.pipe(T.Body("action_mode")),
+          sensitivity: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditWafPackageResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          packageId: S.String.pipe(T.Label("package_id")),
+          groupId: S.String.pipe(T.Label("group_id")),
+          mode: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/firewall/waf/packages/{package_id}/groups/{group_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditWafPackageGroupRequest" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditWafPackageGroupResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          packageId: S.String.pipe(T.Label("package_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          mode: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/firewall/waf/packages/{package_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditWafPackageRuleRequest" });
+    case 1:
+      return S.suspend(() =>
+        __S(659, __c41, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditWafPackageRuleResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AnomalyRuleGroup" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          group: __S(656, __c41, 0),
+          id: S.String,
+          packageId: S.String.pipe(T.Body("package_id")),
+          priority: S.String,
+          allowedModes: __S(1152, __c72, 0).pipe(T.Body("allowed_modes")),
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "AnomalyRule" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.String,
+          group: __S(656, __c41, 0),
+          id: S.String,
+          packageId: S.String.pipe(T.Body("package_id")),
+          priority: S.String,
+          allowedModes: __S(1152, __c72, 0).pipe(T.Body("allowed_modes")),
+          defaultMode: S.String.pipe(T.Body("default_mode")),
+          mode: S.String,
+        }),
+      ).annotate({ identifier: "TraditionalDenyRule" });
+    case 3:
+      return S.Union([__S(657, __c41, 1), __S(658, __c41, 2), __S(657, __c41, 1)]);
+  }
+}
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2976,7 +3562,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetAccessRuleForAccountRequest" });
   }
 }
-function __c28(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3005,18 +3591,45 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          allowedModes: __S(1024, __c64, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(32, __c2, 0),
+          allowedModes: __S(1152, __c72, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(112, __c7, 0),
           mode: S.String,
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           notes: S.optional(S.NullOr(S.String)),
-          scope: S.optional(S.NullOr(__S(449, __c28, 1))),
+          scope: S.optional(S.NullOr(__S(689, __c43, 1))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetAccessRuleResponse" });
   }
 }
-function __c29(j: number): any {
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/filters/{filter_id}", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetFilterRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          expression: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          paused: S.optional(S.NullOr(S.Boolean)),
+          ref: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetFilterResponse" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3035,7 +3648,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetLockdownRequest" });
   }
 }
-function __c30(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3051,7 +3664,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetRuleRequest" });
   }
 }
-function __c31(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3070,7 +3683,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetUaRuleRequest" });
   }
 }
-function __c32(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3089,7 +3702,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetWafOverrideRequest" });
   }
 }
-function __c33(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3108,15 +3721,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetWafPackageRequest" });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetWafPackageResponse" });
-  }
-}
-function __c35(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3136,7 +3741,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetWafPackageGroupRequest" });
   }
 }
-function __c36(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3156,7 +3761,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetWafPackageRuleRequest" });
   }
 }
-function __c37(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3169,7 +3774,7 @@ function __c37(j: number): any {
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
-          configuration: S.optional(__S(256, __c16, 0).pipe(T.DeepQuery("configuration"))),
+          configuration: S.optional(__S(336, __c21, 0).pipe(T.DeepQuery("configuration"))),
         })
           .pipe(
             T.Http({
@@ -3183,28 +3788,28 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allowedModes: __S(1024, __c64, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(32, __c2, 0),
+          allowedModes: __S(1152, __c72, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(112, __c7, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
           mode: S.String,
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           notes: S.optional(S.NullOr(S.String)),
-          scope: __S(48, __c3, 0),
+          scope: __S(144, __c9, 0),
         }),
-      ).annotate({ identifier: "FirewallSchemasRule" });
+      ).annotate({ identifier: "SchemasRule" });
     case 2:
-      return S.Array(__S(593, __c37, 1));
+      return S.Array(__S(849, __c53, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(594, __c37, 2).pipe(T.EnvelopePayload()),
+          result: __S(850, __c53, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessRulesForAccountResponse" });
   }
 }
-function __c38(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3217,7 +3822,7 @@ function __c38(j: number): any {
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           order: S.optional(S.String.pipe(T.Query())),
           direction: S.optional(S.String.pipe(T.Query())),
-          configuration: S.optional(__S(256, __c16, 0).pipe(T.DeepQuery("configuration"))),
+          configuration: S.optional(__S(336, __c21, 0).pipe(T.DeepQuery("configuration"))),
         })
           .pipe(
             T.Http({
@@ -3231,8 +3836,8 @@ function __c38(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          allowedModes: __S(1024, __c64, 0).pipe(T.Body("allowed_modes")),
-          configuration: __S(32, __c2, 0),
+          allowedModes: __S(1152, __c72, 0).pipe(T.Body("allowed_modes")),
+          configuration: __S(112, __c7, 0),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           id: S.String,
           mode: S.String,
@@ -3241,17 +3846,36 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "FirewallRule" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(865, __c54, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(610, __c38, 2).pipe(T.EnvelopePayload()),
+          result: __S(866, __c54, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListAccessRulesForZoneResponse" });
   }
 }
-function __c39(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          paused: S.optional(S.Boolean.pipe(T.Query())),
+          expression: S.optional(S.String.pipe(T.Query())),
+          description: S.optional(S.String.pipe(T.Query())),
+          ref: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          id: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/filters", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListFiltersRequest" });
+  }
+}
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3275,28 +3899,28 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configurations: __S(145, __c9, 1),
+          configurations: __S(225, __c14, 1),
           createdOn: S.String.pipe(T.Body("created_on")),
           description: S.String,
           id: S.String,
           modifiedOn: S.String.pipe(T.Body("modified_on")),
           paused: S.Boolean,
-          urls: __S(128, __c8, 0),
+          urls: __S(1104, __c69, 0),
           priority: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "FirewallZonelockdown" });
     case 2:
-      return S.Array(__S(625, __c39, 1));
+      return S.Array(__S(897, __c56, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(626, __c39, 2).pipe(T.EnvelopePayload()),
+          result: __S(898, __c56, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListLockdownsResponse" });
   }
 }
-function __c40(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3314,7 +3938,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "ListRulesRequest" });
   }
 }
-function __c41(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3332,7 +3956,7 @@ function __c41(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          configuration: S.optional(S.NullOr(__S(224, __c14, 0))),
+          configuration: S.optional(S.NullOr(__S(304, __c19, 0))),
           description: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
           mode: S.optional(S.NullOr(S.String)),
@@ -3340,17 +3964,17 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "FirewallFirewalluablock" });
     case 2:
-      return S.Array(__S(657, __c41, 1));
+      return S.Array(__S(929, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(658, __c41, 2).pipe(T.EnvelopePayload()),
+          result: __S(930, __c58, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListUaRulesResponse" });
   }
 }
-function __c42(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3366,7 +3990,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "ListWafOverridesRequest" });
   }
 }
-function __c43(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3400,22 +4024,22 @@ function __c43(j: number): any {
           name: S.String,
           packageId: S.optional(S.NullOr(S.String).pipe(T.Body("package_id"))),
           rulesCount: S.Number.pipe(T.Body("rules_count")),
-          allowedModes: S.optional(S.NullOr(__S(1024, __c64, 0)).pipe(T.Body("allowed_modes"))),
+          allowedModes: S.optional(S.NullOr(__S(1152, __c72, 0)).pipe(T.Body("allowed_modes"))),
           mode: S.String,
         }),
-      ).annotate({ identifier: "WafManagedRulesSchemasGroup" });
+      ).annotate({ identifier: "SchemasGroup" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(961, __c60, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(690, __c43, 2).pipe(T.EnvelopePayload()),
+          result: __S(962, __c60, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWafPackageGroupsResponse" });
   }
 }
-function __c44(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3442,55 +4066,17 @@ function __c44(j: number): any {
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWafPackageRulesRequest" });
     case 1:
-      return S.Array(__S(723, __c45, 3));
+      return S.Array(__S(659, __c41, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(705, __c44, 1).pipe(T.EnvelopePayload()),
+          result: __S(977, __c61, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWafPackageRulesResponse" });
   }
 }
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "WafManagedRulesAnomalyRuleGroup" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          group: __S(720, __c45, 0),
-          id: S.String,
-          packageId: S.String.pipe(T.Body("package_id")),
-          priority: S.String,
-          allowedModes: __S(1024, __c64, 0).pipe(T.Body("allowed_modes")),
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "WafManagedRulesAnomalyRule" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.String,
-          group: __S(720, __c45, 0),
-          id: S.String,
-          packageId: S.String.pipe(T.Body("package_id")),
-          priority: S.String,
-          allowedModes: __S(1024, __c64, 0).pipe(T.Body("allowed_modes")),
-          defaultMode: S.String.pipe(T.Body("default_mode")),
-          mode: S.String,
-        }),
-      ).annotate({ identifier: "WafManagedRulesTraditionalDenyRule" });
-    case 3:
-      return S.Union([__S(721, __c45, 1), __S(722, __c45, 2), __S(721, __c45, 1)]);
-  }
-}
-function __c46(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3512,13 +4098,13 @@ function __c46(j: number): any {
           code: S.Number,
           message: S.String,
         }),
-      ).annotate({ identifier: "FirewallMessagesItem" });
+      ).annotate({ identifier: "FirewallMessage" });
     case 2:
-      return S.Array(__S(737, __c46, 1));
+      return S.Array(__S(993, __c62, 1));
     case 3:
       return S.Array(S.Unknown);
     case 4:
-      return S.Union([S.Unknown, __S(739, __c46, 3), S.String]);
+      return S.Union([S.Unknown, __S(995, __c62, 3), S.String]);
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3531,13 +4117,13 @@ function __c46(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          errors: __S(738, __c46, 2),
-          messages: __S(738, __c46, 2),
-          result: __S(740, __c46, 4),
+          errors: __S(994, __c62, 2),
+          messages: __S(994, __c62, 2),
+          result: __S(996, __c62, 4),
           success: S.Boolean,
-          resultInfo: S.optional(S.NullOr(__S(741, __c46, 5)).pipe(T.Body("result_info"))),
+          resultInfo: S.optional(S.NullOr(__S(997, __c62, 5)).pipe(T.Body("result_info"))),
         }),
-      ).annotate({ identifier: "FirewallApiResponseCollection" });
+      ).annotate({ identifier: "ApiResponseCollection" });
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3548,7 +4134,7 @@ function __c46(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           zoneId: S.String.pipe(T.Body("zone_id")),
         }),
-      ).annotate({ identifier: "FirewallPackageDefinition" });
+      ).annotate({ identifier: "PackageDefinition" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -3561,265 +4147,54 @@ function __c46(j: number): any {
           actionMode: S.String.pipe(T.Body("action_mode")),
           sensitivity: S.String,
         }),
-      ).annotate({ identifier: "FirewallAnomalyPackage" });
+      ).annotate({ identifier: "AnomalyPackage" });
     case 9:
-      return S.Union([__S(743, __c46, 7), __S(744, __c46, 8)]);
+      return S.Union([__S(999, __c62, 7), __S(1000, __c62, 8)]);
     case 10:
-      return S.Array(__S(745, __c46, 9));
+      return S.Array(__S(1001, __c62, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(S.NullOr(__S(746, __c46, 10))),
+          result: S.optional(S.NullOr(__S(1002, __c62, 10))),
         }),
-      ).annotate({ identifier: "FirewallPackageResponseCollectionCase1" });
+      ).annotate({ identifier: "PackageResponseCollectionObject" });
     case 12:
-      return S.Union([__S(742, __c46, 6), __S(747, __c46, 11)]);
+      return S.Union([__S(998, __c62, 6), __S(1003, __c62, 11)]);
     case 13:
       return S.suspend(() =>
         S.Struct({
-          result: __S(748, __c46, 12).pipe(T.EnvelopePayload()),
+          result: __S(1004, __c62, 12).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWafPackagesResponse" });
   }
 }
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          configuration: __S(32, __c2, 0),
-          mode: S.String,
-          notes: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/firewall/access_rules/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAccessRuleForAccountRequest" });
-  }
-}
-function __c48(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          mode: S.optional(S.String),
-          notes: S.optional(S.String),
+          filterId: S.String.pipe(T.Label("filter_id")),
+          description: S.optional(S.String),
+          expression: S.optional(S.String),
+          paused: S.optional(S.Boolean),
+          ref: S.optional(S.String),
         })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/firewall/access_rules/rules/{rule_id}",
-              code: 200,
-            }),
-          )
+          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/filters/{filter_id}", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAccessRuleForZoneRequest" });
+      ).annotate({ identifier: "UpdateFilterRequest" });
   }
 }
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/firewall/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRuleRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          packageId: S.String.pipe(T.Label("package_id")),
-          groupId: S.String.pipe(T.Label("group_id")),
-          mode: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/firewall/waf/packages/{package_id}/groups/{group_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchWafPackageGroupRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          packageId: S.String.pipe(T.Label("package_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          mode: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/firewall/waf/packages/{package_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchWafPackageRuleRequest" });
-    case 1:
-      return S.suspend(() =>
-        __S(723, __c45, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchWafPackageRuleResponse" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/firewall/payload_logging/key",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PayloadLoggingDeleteForAccountRequest" });
-  }
-}
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          publicKey: S.String.pipe(T.Body("public_key")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PayloadLoggingDeleteForAccountResponse" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/zones/{zone_id}/firewall/payload_logging/key",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PayloadLoggingDeleteForZoneRequest" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/firewall/payload_logging/key",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PayloadLoggingGetForAccountRequest" });
-  }
-}
-function __c56(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/firewall/payload_logging/key",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PayloadLoggingGetForZoneRequest" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          publicKey: S.String.pipe(T.Body("public_key")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/firewall/payload_logging/key",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PayloadLoggingUpdateForAccountRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          publicKey: S.String.pipe(T.Body("public_key")),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/zones/{zone_id}/firewall/payload_logging/key",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PayloadLoggingUpdateForZoneRequest" });
-  }
-}
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           lockDownsId: S.String.pipe(T.Label("lock_downs_id")),
-          configurations: __S(145, __c9, 1),
-          urls: __S(128, __c8, 0),
+          configurations: __S(225, __c14, 1),
+          urls: __S(1104, __c69, 0),
           description: S.optional(S.String),
           paused: S.optional(S.Boolean),
           priority: S.optional(S.Number),
@@ -3835,15 +4210,15 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateLockdownRequest" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           ruleId: S.String.pipe(T.Label("rule_id")),
-          action: __S(193, __c12, 1),
-          filter: __S(194, __c12, 2),
+          action: __S(273, __c17, 1),
+          filter: __S(32, __c2, 0),
         })
           .pipe(
             T.Http({ method: "PUT", uri: "/zones/{zone_id}/firewall/rules/{rule_id}", code: 200 }),
@@ -3852,14 +4227,14 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateRuleRequest" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           uaRuleId: S.String.pipe(T.Label("ua_rule_id")),
-          configuration: __S(32, __c2, 0),
+          configuration: __S(112, __c7, 0),
           description: S.optional(S.String),
           mode: S.String,
           paused: S.optional(S.Boolean),
@@ -3875,7 +4250,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateUaRuleRequest" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3886,7 +4261,7 @@ function __c62(j: number): any {
           disable: S.optional(S.String),
           simulate: S.optional(S.String),
         }),
-      ).annotate({ identifier: "FirewallRewriteAction" });
+      ).annotate({ identifier: "RewriteAction" });
     case 1:
       return S.Record(S.String, S.String);
     case 2:
@@ -3894,9 +4269,9 @@ function __c62(j: number): any {
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           overridesId: S.String.pipe(T.Label("overrides_id")),
-          rewriteAction: __S(992, __c62, 0).pipe(T.Body("rewrite_action")),
-          rules: __S(993, __c62, 1),
-          urls: __S(128, __c8, 0),
+          rewriteAction: __S(1072, __c67, 0).pipe(T.Body("rewrite_action")),
+          rules: __S(1073, __c67, 1),
+          urls: __S(1104, __c69, 0),
         })
           .pipe(
             T.Http({
@@ -3909,7 +4284,38 @@ function __c62(j: number): any {
       ).annotate({ identifier: "UpdateWafOverrideRequest" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          id: __S(1104, __c69, 0).pipe(T.Query()),
+        })
+          .pipe(T.Http({ method: "DELETE", uri: "/zones/{zone_id}/filters", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteFiltersRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BulkDeleteFiltersResponseResultItem" });
+    case 2:
+      return S.Array(__S(1089, __c68, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(1090, __c68, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteFiltersResponse" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3921,13 +4327,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "BulkDeleteRulesRequest" });
   }
 }
-function __c64(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c65(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3939,18 +4339,28 @@ function __c65(j: number): any {
           ref: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "FirewallFilter" });
-    case 1:
+  }
+}
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c73(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           deleted: S.Boolean,
           id: S.String,
         }),
-      ).annotate({ identifier: "FirewallDeletedFilter" });
-    case 2:
-      return S.Union([__S(1040, __c65, 0), __S(1041, __c65, 1)]);
+      ).annotate({ identifier: "DeletedFilter" });
+    case 1:
+      return S.Union([__S(1136, __c71, 0), __S(1168, __c73, 0)]);
   }
 }
-function __c66(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3960,23 +4370,23 @@ function __c66(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           paused: S.optional(S.NullOr(S.Boolean)),
           priority: S.optional(S.NullOr(S.Number)),
-          products: S.optional(S.NullOr(__S(1024, __c64, 0))),
+          products: S.optional(S.NullOr(__S(1152, __c72, 0))),
           ref: S.optional(S.NullOr(S.String)),
-          filter: S.optional(S.NullOr(__S(1042, __c65, 2))),
+          filter: S.optional(S.NullOr(__S(1169, __c73, 1))),
         }),
-      ).annotate({ identifier: "FirewallFilterRuleResponse" });
+      ).annotate({ identifier: "FilterRuleResponse" });
     case 1:
-      return S.Array(__S(1056, __c66, 0));
+      return S.Array(__S(1184, __c74, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1057, __c66, 1).pipe(T.EnvelopePayload()),
+          result: __S(1185, __c74, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "BulkDeleteRulesResponse" });
   }
 }
-function __c67(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3986,20 +4396,7 @@ function __c67(j: number): any {
         })
           .pipe(T.Http({ method: "PATCH", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPatchRulesRequest" });
-  }
-}
-function __c68(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          id: S.String,
-        })
-          .pipe(T.Http({ method: "PUT", uri: "/zones/{zone_id}/firewall/rules", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutRulesRequest" });
+      ).annotate({ identifier: "BulkEditRulesRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

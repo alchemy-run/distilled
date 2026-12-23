@@ -2,18 +2,8 @@
   "description": "Align zero_trust#AccessServiceTokensDeleteForZone with distilled cloudflare/zero-trust deleteAccessServiceTokenForZone",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessServiceTokenForZone/input/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessServiceTokenForZoneRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessServiceTokenForZone/output/target",
-      "value": "com.cloudflare.zero_trust#DeleteAccessServiceTokenForZoneResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessServiceTokenForZone/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensDeleteAServiceToken/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#AccessServiceTokenNotFound"

@@ -2,16 +2,6 @@
   "description": "Align alerting#PoliciesCreate with distilled cloudflare/alerting createPolicy",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#CreatePolicy/input/target",
-      "value": "com.cloudflare.alerting#CreatePolicyRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#CreatePolicy/output/target",
-      "value": "com.cloudflare.alerting#CreatePolicyResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#CreatePolicy/errors",
       "value": [

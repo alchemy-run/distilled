@@ -289,7 +289,7 @@ export interface KeyPair {
   ProjectId?: number | null | undefined;
   Description?: string | null | undefined;
   PublicKey?: string | null | undefined;
-  PrivateKey?: string | Redacted.Redacted<string> | null | undefined;
+  PrivateKey?: Redacted.Redacted<string> | null | undefined;
   AssociatedInstanceIds?: StringList | null | undefined;
   CreatedTime?: string | null | undefined;
 }
@@ -2168,7 +2168,7 @@ export interface EnhancedService {
 export interface ResetInstancesRequest {
   InstanceIdSet: StringList;
   ImageId?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   EnhancedService?: EnhancedService | undefined;
   KeepData?: string | undefined;
   KeepImageLogin?: string | undefined;
@@ -2190,7 +2190,7 @@ export interface ResetInstancesMaxBandwidthResponse {
 }
 export interface ResetInstancesPasswordRequest {
   InstanceIdSet: StringList;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   ForceStop?: boolean | undefined;
   UserName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -2222,7 +2222,7 @@ export interface ZoneInstanceCountISP {
 export type ZoneInstanceCountISPList = Array<ZoneInstanceCountISP>;
 export interface RunInstancesRequest {
   ZoneInstanceCountISPSet: ZoneInstanceCountISPList;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   InternetMaxBandwidthOut?: number | undefined;
   ModuleId?: string | undefined;
   ImageId?: string | undefined;

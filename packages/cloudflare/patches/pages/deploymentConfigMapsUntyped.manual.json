@@ -31,156 +31,6 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequestR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesKvNamespacesMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesR2BucketsMap/value/target",
-      "value": "smithy.api#Document"
-    },
-    {
-      "op": "replace",
       "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesD1DatabasesMap/value/target",
       "value": "smithy.api#Document"
     },
@@ -201,12 +51,7 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequest/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#CreateProjectResponseCanonicalDeployment/members/env_vars/target",
+      "path": "/shapes/com.cloudflare.pages#CreatePageResponseCanonicalDeployment/members/env_vars/target",
       "value": "com.cloudflare.pages#UntypedBindingMap"
     },
     {
@@ -216,47 +61,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValues/members/env_vars/target",
+      "path": "/shapes/com.cloudflare.pages#EditPageResponseCanonicalDeployment/members/env_vars/target",
       "value": "com.cloudflare.pages#UntypedBindingMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequest/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValuesRequest/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PatchProjectResponseCanonicalDeployment/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValues/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValues/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#GetProjectResponseCanonicalDeployment/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValues/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValues/members/env_vars/target",
+      "path": "/shapes/com.cloudflare.pages#GetPageResponseCanonicalDeployment/members/env_vars/target",
       "value": "com.cloudflare.pages#UntypedBindingMap"
     },
     {
@@ -266,22 +76,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValues/members/env_vars/target",
+      "path": "/shapes/com.cloudflare.pages#CreateDeploymentResponse/members/env_vars/target",
       "value": "com.cloudflare.pages#UntypedBindingMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#PagesDeploymentConfigValues/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#CreateProjectDeploymentResponse/members/env_vars/target",
-      "value": "com.cloudflare.pages#UntypedBindingMap"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#GetProjectDeploymentResponse/members/env_vars/target",
+      "path": "/shapes/com.cloudflare.pages#GetDeploymentResponse/members/env_vars/target",
       "value": "com.cloudflare.pages#UntypedBindingMap"
     },
     {
@@ -291,12 +91,12 @@
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#RetryProjectDeploymentResponse/members/env_vars/target",
+      "path": "/shapes/com.cloudflare.pages#RetryDeploymentResponse/members/env_vars/target",
       "value": "com.cloudflare.pages#UntypedBindingMap"
     },
     {
       "op": "replace",
-      "path": "/shapes/com.cloudflare.pages#RollbackProjectDeploymentResponse/members/env_vars/target",
+      "path": "/shapes/com.cloudflare.pages#RollbackDeploymentResponse/members/env_vars/target",
       "value": "com.cloudflare.pages#UntypedBindingMap"
     }
   ]

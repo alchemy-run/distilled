@@ -1,0 +1,10 @@
+{
+  "description": "CliCommandSuggest is public: Modal's CLI calls it before sign-in with `credentials=None` (https://github.com/modal-labs/modal-client/blob/3a738d67d61c83090cb07a07accea82a2dda3744/py/modal/cli/_help.py#L48-L55), and its test servicer lists it as a method that doesn't require authentication (https://github.com/modal-labs/modal-client/blob/3a738d67d61c83090cb07a07accea82a2dda3744/py/test/conftest.py#L1287-L1293).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.modal.cli#CliCommandSuggest/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

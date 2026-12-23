@@ -296,7 +296,7 @@ export interface Membership {
   /** The most recent variant change that created a proration payment, with its outcome. `null` if the membership has never had one. */
   latest_variant_change: LatestMembershipVariantChange | null;
   /** The software license key for this membership. Only present when the product includes a software licensing experience. */
-  license_key: string | Redacted.Redacted<string> | null;
+  license_key: Redacted.Redacted<string> | null;
   /** URL where the buyer can sign in to manage billing. `null` without a member record or unless the caller is the buyer or has `member:manage` on the account. */
   manage_url: string | null;
   /** The caller's member row on the account. Present only when the membership belongs to the caller; `null` on seller-side reads. */
@@ -327,6 +327,8 @@ export interface Membership {
   split_pay_required_payments: number | null;
   /** Billing state of the membership. `active` and `trialing` memberships grant access. `past_due` is the grace period after a failed payment. `completed` one-time purchases keep access. `scheduled` memberships wait for their variant's start date, when the first charge runs and access starts. `canceled` and `expired` memberships do not grant access. */
   status: MembershipStatus;
+  /** Whether the buyer can pay now to add another term to this membership. To do this, create a checkout session for its variant and set `top_up_membership` to this membership. Only memberships on an expiring one-time variant are eligible. */
+  top_up_eligible: boolean;
   /** When the membership was last changed, as an ISO 8601 timestamp. Reflects the most recent change to the membership itself, so you can reconcile against webhook retries, replays, and backfills. */
   updated_at: string;
   /** The buyer, prefixed `user_`. `null` when the buyer is another business or the membership is unclaimed. */
@@ -361,6 +363,8 @@ export interface CancelMembershipRequest {
   feedback_option_id?: string | undefined;
   /** Free-form note recording why the membership was canceled. */
   reason?: string | undefined;
+  /** Whether to email the customer about the cancellation. Defaults to `true`. `false` skips the email only for a free membership and a caller with `member:manage`. In other cases the customer gets the email. */
+  send_email?: boolean | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -372,6 +376,14 @@ export interface ChangeVariantMembershipRequest {
   /** Use charge_now to charge the upgrade price difference for the rest of the current period. This requires payment:charge. Clear any scheduled variant change before using charge_now. Use none to switch without charging proration. */
   proration_behavior?: ChangeVariantMembershipRequestProrationBehavior | (string & {}) | undefined;
   /** The ID of the new variant, prefixed `plan_`. */
+  variant_id: string;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
+export interface CreateMembershipRequest {
+  /** The ID of the user to add, prefixed `user_`. The user must already be a member of the variant's account. */
+  user_id: string;
+  /** The ID of the free variant to grant, prefixed `plan_`. Its initial and renewal prices must both be zero. */
   variant_id: string;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
@@ -576,8 +588,8 @@ export const applyPromoCodeMembership: API.OperationMethod<
   ApplyPromoCodeMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ApplyPromoCodeMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(160, __c10, 0) as any as S.Schema<ApplyPromoCodeMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -599,8 +611,8 @@ export const assignAffiliateMembership: API.OperationMethod<
   AssignAffiliateMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<AssignAffiliateMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(192, __c12, 0) as any as S.Schema<AssignAffiliateMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -617,8 +629,8 @@ export const cancelMembership: API.OperationMethod<
   CancelMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<CancelMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(208, __c13, 0) as any as S.Schema<CancelMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -628,21 +640,39 @@ export const cancelMembership: API.OperationMethod<
 }));
 
 export type ChangeVariantMembershipError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Change Membership Variant Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership. */
+/** Change Membership Variant Immediately switches an active or trialing membership to another recurring variant on the same account. The new variant must use the same currency and billing period. It must have no initial price and must have unlimited stock. The membership keeps its renewal date and affiliate. A request with charge_now requires payment:charge and a saved card that can be charged without an authentication challenge. Clear any scheduled variant change before using charge_now. For charge_now, an active discount must be a permanent percentage discount that applies to both variants. Whop prorates the difference between discounted prices and keeps the discount at renewal. A 202 response means a prorated payment was created. Poll the membership to track the outcome in `latest_variant_change`. A higher renewal price without a proration charge requires advance notice. An immediate change with none clears any scheduled change. To switch at renewal, update scheduled_variant_id on the membership. */
 export const changeVariantMembership: API.OperationMethod<
   ChangeVariantMembershipRequest,
   Membership,
   ChangeVariantMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ChangeVariantMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(224, __c14, 0) as any as S.Schema<ChangeVariantMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ChangeVariantMembership",
+}));
+
+export type CreateMembershipError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
+/** Create Membership Adds a member of the account to a free variant without checkout, and returns the new membership. The user must already be a member of the variant's account. Users banned from the account or the product cannot be added. */
+export const createMembership: API.OperationMethod<
+  CreateMembershipRequest,
+  Membership,
+  CreateMembershipError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<CreateMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateMembership",
 }));
 
 export type ExtendMembershipError = BadRequest | Forbidden | Conflict | WhopOpError;
@@ -653,8 +683,8 @@ export const extendMembership: API.OperationMethod<
   ExtendMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<ExtendMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(256, __c16, 0) as any as S.Schema<ExtendMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -671,8 +701,8 @@ export const getMembership: API.OperationMethod<
   GetMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -689,8 +719,8 @@ export const inviteMembership: API.OperationMethod<
   InviteMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<InviteMembershipRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<InviteMembershipResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<InviteMembershipRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<InviteMembershipResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -709,8 +739,8 @@ export const listMemberships: API.PaginatedOperationMethod<
   Membership
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(34, __c2, 2) as any as S.Schema<ListMembershipsRequest>,
-    output: __S(37, __c2, 5) as any as S.Schema<ListMembershipsResponse>,
+    input: __S(50, __c3, 2) as any as S.Schema<ListMembershipsRequest>,
+    output: __S(53, __c3, 5) as any as S.Schema<ListMembershipsResponse>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -737,8 +767,8 @@ export const pauseMembership: API.OperationMethod<
   PauseMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<PauseMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(64, __c4, 0) as any as S.Schema<PauseMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -755,8 +785,8 @@ export const reactivateMembership: API.OperationMethod<
   ReactivateMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ReactivateMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(80, __c5, 0) as any as S.Schema<ReactivateMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -773,8 +803,8 @@ export const resumeMembership: API.OperationMethod<
   ResumeMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ResumeMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(96, __c6, 0) as any as S.Schema<ResumeMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -791,8 +821,8 @@ export const resyncAccessMembership: API.OperationMethod<
   ResyncAccessMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<ResyncAccessMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(112, __c7, 0) as any as S.Schema<ResyncAccessMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -809,8 +839,8 @@ export const transferMembership: API.OperationMethod<
   TransferMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<TransferMembershipRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<TransferMembershipResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<TransferMembershipRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<TransferMembershipResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -827,8 +857,8 @@ export const updateMembership: API.OperationMethod<
   UpdateMembershipError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<UpdateMembershipRequest>,
-  output: __S(170, __c10, 10) as any as S.Schema<Membership>,
+  input: __S(144, __c9, 0) as any as S.Schema<UpdateMembershipRequest>,
+  output: __S(186, __c11, 10) as any as S.Schema<Membership>,
   errors: [BadRequest, Forbidden],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -861,6 +891,16 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/memberships/{id}", code: 200 })),
+      ).annotate({ identifier: "GetMembershipRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           email: S.optional(S.String),
           user_id: S.optional(S.String),
           variant_id: S.String,
@@ -877,7 +917,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "InviteMembershipResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -891,12 +931,12 @@ function __c2(j: number): any {
           member_id: S.optional(S.String.pipe(T.Query())),
           external_account: S.optional(S.String.pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
-          statuses: S.optional(__S(32, __c2, 0).pipe(T.Query())),
+          statuses: S.optional(__S(48, __c3, 0).pipe(T.Query())),
           product_id: S.optional(S.String.pipe(T.Query())),
-          product_ids: S.optional(__S(33, __c2, 1).pipe(T.Query())),
+          product_ids: S.optional(__S(49, __c3, 1).pipe(T.Query())),
           variant_id: S.optional(S.String.pipe(T.Query())),
-          variant_ids: S.optional(__S(33, __c2, 1).pipe(T.Query())),
-          promo_code_ids: S.optional(__S(33, __c2, 1).pipe(T.Query())),
+          variant_ids: S.optional(__S(49, __c3, 1).pipe(T.Query())),
+          promo_code_ids: S.optional(__S(49, __c3, 1).pipe(T.Query())),
           created_after: S.optional(S.String.pipe(T.Query())),
           created_before: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
@@ -909,7 +949,7 @@ function __c2(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/memberships", code: 200 })),
       ).annotate({ identifier: "ListMembershipsRequest" });
     case 3:
-      return S.Array(__S(170, __c10, 10));
+      return S.Array(__S(186, __c11, 10));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -924,13 +964,13 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(35, __c2, 3),
-          page_info: __S(36, __c2, 4),
+          data: __S(51, __c3, 3),
+          page_info: __S(52, __c3, 4),
         }),
       ).annotate({ identifier: "ListMembershipsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -944,7 +984,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "PauseMembershipRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -958,7 +998,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ReactivateMembershipRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -971,7 +1011,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ResumeMembershipRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -984,7 +1024,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ResyncAccessMembershipRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1003,7 +1043,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "TransferMembershipResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1021,7 +1061,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "UpdateMembershipRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1035,7 +1075,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ApplyPromoCodeMembershipRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1060,7 +1100,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           applies_to_payments: S.String,
-          commission_amount: S.NullOr(__S(161, __c10, 1)),
+          commission_amount: S.NullOr(__S(177, __c11, 1)),
           commission_percentage: S.NullOr(S.Number),
           commission_source: S.String,
           commission_type: S.String,
@@ -1074,10 +1114,10 @@ function __c10(j: number): any {
         S.Struct({
           code: S.String,
           discounted_payments: S.NullOr(S.Number),
-          discounted_renewal_price: __S(161, __c10, 1),
+          discounted_renewal_price: __S(177, __c11, 1),
           percentage: S.NullOr(S.Number),
           promo_code_id: S.String,
-          renewal_price: __S(161, __c10, 1),
+          renewal_price: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "MembershipCancelDiscount" });
     case 4:
@@ -1089,7 +1129,7 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "MembershipExternalAccount" });
     case 5:
-      return S.Array(__S(164, __c10, 4));
+      return S.Array(__S(180, __c11, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1124,11 +1164,11 @@ function __c10(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          account: __S(160, __c10, 0),
-          affiliate: S.NullOr(__S(162, __c10, 2)),
+          account: __S(176, __c11, 0),
+          affiliate: S.NullOr(__S(178, __c11, 2)),
           billing_period_days: S.NullOr(S.Number),
           cancel_at_period_end: S.Boolean,
-          cancel_discount: S.NullOr(__S(163, __c10, 3)),
+          cancel_discount: S.NullOr(__S(179, __c11, 3)),
           cancel_option: S.NullOr(S.String),
           canceled_at: S.NullOr(S.String),
           cancellation_reason: S.NullOr(S.String),
@@ -1138,27 +1178,28 @@ function __c10(j: number): any {
           current_period_end: S.NullOr(S.String),
           current_period_start: S.NullOr(S.String),
           expires_at: S.NullOr(S.String),
-          external_accounts: S.NullOr(__S(165, __c10, 5)),
-          feedback_option: S.NullOr(__S(166, __c10, 6)),
+          external_accounts: S.NullOr(__S(181, __c11, 5)),
+          feedback_option: S.NullOr(__S(182, __c11, 6)),
           id: S.String,
-          initial_price: __S(161, __c10, 1),
-          latest_variant_change: S.NullOr(__S(167, __c10, 7)),
+          initial_price: __S(177, __c11, 1),
+          latest_variant_change: S.NullOr(__S(183, __c11, 7)),
           license_key: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           manage_url: S.NullOr(S.String),
-          member: S.NullOr(__S(168, __c10, 8)),
+          member: S.NullOr(__S(184, __c11, 8)),
           member_id: S.NullOr(S.String),
           metadata: S.Unknown,
           most_recent_action: S.NullOr(S.String),
           most_recent_action_at: S.NullOr(S.String),
           phone_number: S.NullOr(S.String),
-          product: __S(169, __c10, 9),
+          product: __S(185, __c11, 9),
           product_id: S.String,
           promo_code_id: S.NullOr(S.String),
-          renewal_price: S.NullOr(__S(161, __c10, 1)),
+          renewal_price: S.NullOr(__S(177, __c11, 1)),
           scheduled_variant_id: S.NullOr(S.String),
           split_pay_current_payments: S.NullOr(S.Number),
           split_pay_required_payments: S.NullOr(S.Number),
           status: S.String,
+          top_up_eligible: S.Boolean,
           updated_at: S.String,
           user_id: S.NullOr(S.String),
           variant_id: S.String,
@@ -1166,7 +1207,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "Membership" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1184,7 +1225,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "AssignAffiliateMembershipRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1193,6 +1234,7 @@ function __c12(j: number): any {
           cancel_at_period_end: S.optional(S.Boolean),
           feedback_option_id: S.optional(S.String),
           reason: S.optional(S.String),
+          send_email: S.optional(S.Boolean),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -1200,7 +1242,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "CancelMembershipRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1215,7 +1257,21 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ChangeVariantMembershipRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String,
+          variant_id: S.String,
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/memberships", code: 200 })),
+      ).annotate({ identifier: "CreateMembershipRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1227,16 +1283,6 @@ function __c14(j: number): any {
           ),
         }).pipe(T.Http({ method: "POST", uri: "/memberships/{id}/extend", code: 200 })),
       ).annotate({ identifier: "ExtendMembershipRequest" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/memberships/{id}", code: 200 })),
-      ).annotate({ identifier: "GetMembershipRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

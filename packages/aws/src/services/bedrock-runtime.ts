@@ -358,17 +358,15 @@ export type GuardrailContextualGroundingFilters = GuardrailContextualGroundingFi
 export interface GuardrailContextualGroundingPolicyAssessment {
   filters?: GuardrailContextualGroundingFilter[] | undefined;
 }
-export type GuardrailAutomatedReasoningStatementLogicContent = string | redacted.Redacted<string>;
-export type GuardrailAutomatedReasoningStatementNaturalLanguageContent =
-  | string
-  | redacted.Redacted<string>;
+export type GuardrailAutomatedReasoningStatementLogicContent = redacted.Redacted<string>;
+export type GuardrailAutomatedReasoningStatementNaturalLanguageContent = redacted.Redacted<string>;
 export interface GuardrailAutomatedReasoningStatement {
-  logic?: string | redacted.Redacted<string> | undefined;
-  naturalLanguage?: string | redacted.Redacted<string> | undefined;
+  logic?: redacted.Redacted<string> | undefined;
+  naturalLanguage?: redacted.Redacted<string> | undefined;
 }
 export type GuardrailAutomatedReasoningStatementList = GuardrailAutomatedReasoningStatement[];
 export interface GuardrailAutomatedReasoningInputTextReference {
-  text?: string | redacted.Redacted<string> | undefined;
+  text?: redacted.Redacted<string> | undefined;
 }
 export type GuardrailAutomatedReasoningInputTextReferenceList =
   GuardrailAutomatedReasoningInputTextReference[];
@@ -1524,9 +1522,9 @@ export interface ConverseStreamResponse {
   stream?: stream.Stream<ConverseStreamOutput, Error, never> | undefined;
 }
 export type FoundationModelVersionIdentifier = string;
-export type Body = Uint8Array | redacted.Redacted<Uint8Array>;
+export type Body = redacted.Redacted<Uint8Array>;
 export interface InvokeModelTokensRequest {
-  body: Uint8Array | redacted.Redacted<Uint8Array>;
+  body: redacted.Redacted<Uint8Array>;
 }
 export interface ConverseTokensRequest {
   messages?: Message[] | undefined;
@@ -1551,7 +1549,7 @@ export interface GetAsyncInvokeRequest {
 export type AsyncInvokeArn = string;
 export type AsyncInvokeIdempotencyToken = string;
 export type AsyncInvokeStatus = "InProgress" | "Completed" | "Failed" | (string & {});
-export type AsyncInvokeMessage = string | redacted.Redacted<string>;
+export type AsyncInvokeMessage = redacted.Redacted<string>;
 export type KmsKeyId = string;
 export interface AsyncInvokeS3OutputDataConfig {
   s3Uri: string;
@@ -1564,15 +1562,15 @@ export interface GetAsyncInvokeResponse {
   modelArn: string;
   clientRequestToken?: string | undefined;
   status: AsyncInvokeStatus;
-  failureMessage?: string | redacted.Redacted<string> | undefined;
+  failureMessage?: redacted.Redacted<string> | undefined;
   submitTime: Date;
   lastModifiedTime?: Date | undefined;
   endTime?: Date | undefined;
   outputDataConfig: AsyncInvokeOutputDataConfig;
 }
 export type GuardrailChecksRole = "user" | "assistant" | "system" | (string & {});
-export type GuardrailChecksTextContent = string | redacted.Redacted<string>;
-export type GuardrailChecksContentBlock = { text: string | redacted.Redacted<string> };
+export type GuardrailChecksTextContent = redacted.Redacted<string>;
+export type GuardrailChecksContentBlock = { text: redacted.Redacted<string> };
 export type GuardrailChecksContentBlockList = GuardrailChecksContentBlock[];
 export interface GuardrailChecksMessage {
   role: GuardrailChecksRole;
@@ -1713,7 +1711,7 @@ export interface InvokeGuardrailChecksResponse {
 export type MimeType = string;
 export type InvokeModelIdentifier = string;
 export type Trace = "ENABLED" | "DISABLED" | "ENABLED_FULL" | (string & {});
-export type RequestMetadataJson = string | redacted.Redacted<string>;
+export type RequestMetadataJson = redacted.Redacted<string>;
 export interface InvokeModelRequest {
   body?: T.StreamingInputBody | undefined;
   contentType?: string | undefined;
@@ -1724,7 +1722,7 @@ export interface InvokeModelRequest {
   guardrailVersion?: string | undefined;
   performanceConfigLatency?: PerformanceConfigLatency | undefined;
   serviceTier?: ServiceTierType | undefined;
-  requestMetadata?: string | redacted.Redacted<string> | undefined;
+  requestMetadata?: redacted.Redacted<string> | undefined;
   projectIdentifier?: string | undefined;
 }
 export interface InvokeModelResponse {
@@ -1733,9 +1731,9 @@ export interface InvokeModelResponse {
   performanceConfigLatency?: PerformanceConfigLatency | undefined;
   serviceTier?: ServiceTierType | undefined;
 }
-export type PartBody = Uint8Array | redacted.Redacted<Uint8Array>;
+export type PartBody = redacted.Redacted<Uint8Array>;
 export interface BidirectionalInputPayloadPart {
-  bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type InvokeModelWithBidirectionalStreamInput = { chunk: BidirectionalInputPayloadPart };
 export interface InvokeModelWithBidirectionalStreamRequest {
@@ -1743,7 +1741,7 @@ export interface InvokeModelWithBidirectionalStreamRequest {
   body: stream.Stream<InvokeModelWithBidirectionalStreamInput, Error, never>;
 }
 export interface BidirectionalOutputPayloadPart {
-  bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type InvokeModelWithBidirectionalStreamOutput =
   | {
@@ -1822,11 +1820,11 @@ export interface InvokeModelWithResponseStreamRequest {
   guardrailVersion?: string | undefined;
   performanceConfigLatency?: PerformanceConfigLatency | undefined;
   serviceTier?: ServiceTierType | undefined;
-  requestMetadata?: string | redacted.Redacted<string> | undefined;
+  requestMetadata?: redacted.Redacted<string> | undefined;
   projectIdentifier?: string | undefined;
 }
 export interface PayloadPart {
-  bytes?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  bytes?: redacted.Redacted<Uint8Array> | undefined;
 }
 export type ResponseStream =
   | {
@@ -1916,7 +1914,7 @@ export interface AsyncInvokeSummary {
   modelArn: string;
   clientRequestToken?: string | undefined;
   status?: AsyncInvokeStatus | undefined;
-  failureMessage?: string | redacted.Redacted<string> | undefined;
+  failureMessage?: redacted.Redacted<string> | undefined;
   submitTime: Date;
   lastModifiedTime?: Date | undefined;
   endTime?: Date | undefined;

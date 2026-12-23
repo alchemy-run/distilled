@@ -30,7 +30,7 @@ const TELEMETRY = {
 
 export interface ValidateAppTokenRequest {
   /** App token to validate. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface ValidateAppTokenResponse {}
 export type ValidateAppTokenError = YandexCloudOpError;

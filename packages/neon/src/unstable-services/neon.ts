@@ -132,7 +132,7 @@ export interface AddBranchNeonAuthOauthProviderRequest {
   /** The client ID issued by the OAuth provider for your application. Used to identify the application during the OAuth flow. */
   client_id?: string | undefined;
   /** OAuth client secret for the provider. For `apple`, the contents of the Sign in with Apple `.p8` private key. For `microsoft`, the client secret value from Microsoft Entra ID. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Tenant ID for the Microsoft OAuth provider. Only relevant when the OAuth provider is Microsoft; omit or leave blank for other providers. */
   microsoft_tenant_id?: string | undefined;
   /** Apple Developer Team ID. Only relevant when the OAuth provider is Apple; omit for other providers. */
@@ -149,7 +149,7 @@ export interface NeonAuthOauthProvider {
   /** Public identifier for the OAuth application, issued by the provider when the application is registered. */
   client_id?: string | undefined;
   /** Masked OAuth client secret for the provider. For `apple`, a masked fingerprint of the Sign in with Apple `.p8` private key; the key itself is never returned. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Tenant ID of the Microsoft OAuth provider. Present only for the Microsoft OAuth provider when a tenant is configured. */
   microsoft_tenant_id?: string | undefined;
   /** Apple Developer Team ID. Present only for the Apple OAuth provider. */
@@ -229,9 +229,9 @@ export interface CreateCredentialResponse {
   /** Customer-supplied label, echoed back from the request. Absent when not provided. */
   name?: string | undefined;
   /** Bearer token; returned exactly once. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY, returned exactly once. */
-  s3_secret_access_key: string | Redacted.Redacted<string>;
+  s3_secret_access_key: Redacted.Redacted<string>;
   scopes: CreateCredentialResponseScopesList;
   branch_id: string;
   created_at: string;
@@ -306,7 +306,7 @@ export interface CreateNeonAuthOAuthClientResponse {
   /** When the client was created. */
   created_at?: string | undefined;
   /** The client secret. Returned only for confidential clients and only in this response. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** Access level for the bucket. Defaults to `private`. Set to `public_read` to allow anonymous `GetObject`/`HeadObject` on objects in this bucket. For organizations on the per-project role model, creating a `public_read` bucket requires the project Admin role or an organization API key. */
 export type CreateProjectBranchBucketRequestAccessLevel = "private" | "public_read";
@@ -332,7 +332,7 @@ export interface Bucket {
 export interface BucketResponse {
   bucket: Bucket;
 }
-/** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
+/** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403 with code `function_runtime_unavailable`. */
 export type CreateProjectBranchFunctionDeploymentRequestRuntime = "nodejs24" | "python314";
 export interface CreateProjectBranchFunctionDeploymentRequest {
   /** The Neon project ID */
@@ -343,12 +343,14 @@ export interface CreateProjectBranchFunctionDeploymentRequest {
   slug: string;
   /** Optional ZIP archive of the function source code. Omit to reuse the latest successful deployment's bundle (a config-only change). Required for the first deployment of a function. Place `index.mjs` or `index.js` at the archive root, without a containing directory. If both exist, `index.mjs` is loaded. Export a request handler function or an object with a `fetch` method. Use `export default` for ESM or `module.exports` for CommonJS; prefer `index.mjs` for ESM. Upload JavaScript ready to run on Node.js 24. Compile TypeScript before uploading. Bundle dependencies into the entry module, or include the required modules and assets in the archive with their relative paths preserved (including `node_modules` for external packages). Node.js built-in modules do not need to be bundled. The API does not transpile, bundle, or install dependencies. The ZIP is limited to 256 MiB compressed and 1 GiB extracted, with at most 262,144 entries and 262,144 directories (counting those its file paths imply). A single file may be as large as the whole 1 GiB. Archives with more than 65,535 entries need ZIP64, which standard zip tools write automatically. Bundle large dependency trees to keep the archive small. ZIPs larger than 256 MiB are rejected with HTTP 413 before creating a deployment. The extracted-size, entry and directory limits are enforced during the asynchronous build; an accepted upload that exceeds them fails the build. The build also repackages the files into a compressed image that must fit in the build's 256 MiB of scratch space, so a little under 256 MiB in practice. The image is usually no larger than the ZIP, but large, highly compressible files (such as big source maps or generated JavaScript) can make it a few percent larger, so a ZIP close to 256 MiB made mostly of such files can fail the build with an `image_too_large` error. Remove files the function does not need, or split the code across several functions. For example, a self-contained ESM bundle needs only `index.mjs` at the ZIP root. The Neon CLI bundles source into this layout by default; `neon function deploy --no-bundle` packages a prebuilt directory or an entry file named `index.mjs` or `index.js`. */
   zip?: Blob | Uint8Array | ArrayBuffer | undefined;
-  /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403. */
+  /** The function's runtime. Without it, a new function runs on `nodejs24` and an existing one keeps its runtime; a function's runtime never changes, so naming a different one is refused. `python314` runs a Python ASGI app from a bundle the Neon CLI builds. It is available only to accounts it is enabled for; others get HTTP 403 with code `function_runtime_unavailable`. */
   runtime?: CreateProjectBranchFunctionDeploymentRequestRuntime | (string & {}) | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's SECRET variables, e.g. {"KEY":"VALUE"}: a non-empty value upserts, an empty string deletes, and names absent from the patch are inherited from the latest successful deployment. Carried as a JSON-encoded string because multipart form data does not support typed object parts. Secret values are write-only: they are encrypted at rest, and responses carry only their names (the `secrets` array and the `environment` union), never the values. Setting a value here for a name that is currently config moves it to the secret set. A name given in both `environment` and `config` is rejected (400). */
-  environment?: string | Redacted.Redacted<string> | undefined;
+  environment?: Redacted.Redacted<string> | undefined;
   /** Optional JSON object (a string-to-string map) patching the deployment's CONFIG variables, with the same patch semantics as `environment`. Config values are encrypted at rest but ARE returned by the API (the `config` map), so use it only for values that may be read back. Setting a value for a name that is currently a secret is rejected (409, `secret_reclassified`): a secret never becomes readable. Delete the secret first, then set the config variable in a later deployment. While config variables are not yet available for the project, a deployment that supplies `config` is rejected (400, `function_config_variables_unavailable`). */
   config?: string | undefined;
+  /** Maximum number of WebSocket connections one instance of the function holds at the same time. A WebSocket stays on the instance that accepted it until it closes, so this bounds how many sessions share one instance's CPU, memory and failures. HTTP requests do not count toward it; Neon sets HTTP concurrency per instance. If you omit it, Neon keeps the value you last set on a successful deployment, or applies its default. Supplying it is rejected with 400 where it is not available for your project, and so are values above the limit currently allowed for your project. */
+  concurrency?: number | undefined;
 }
 /** Build lifecycle status of the deployment. */
 export type NeonFunctionDeploymentStatus = "pending" | "building" | "completed" | "failed";
@@ -364,6 +366,8 @@ export interface NeonFunctionDeployment {
   /** Build lifecycle status of the deployment. */
   status: NeonFunctionDeploymentStatus;
   memory_mib: number;
+  /** The ceiling set for this deployment, the most WebSocket connections one instance holds at once. Absent means Neon's default applies. */
+  concurrency?: number | undefined;
   runtime: string;
   created_at: string;
   /** The NAMES of ALL the deployment's environment variables, secrets and config alike, sorted. Omitted when there are none. `secrets` and `config` split the same names by class. */
@@ -604,6 +608,34 @@ export interface DisableNeonAuthRequest {
   delete_data?: boolean | undefined;
 }
 export interface DisableNeonAuthResponse {}
+export interface DisableOrganizationSpendingLimitRequest {
+  /** The Neon organization ID */
+  org_id: string;
+}
+/** off means suspension is disabled; pending awaits usable current-invoice usage. active means usage is below 80% of the limit, or a previous block can safely be released without fresh usage. approaching means usage is at least 80% and below the limit. reached means the observed limit was reached or an unexpired block is retained. Unavailable is a UI condition for failed or incomplete status reads, not a wire value. See the spending-limit runbook for recovery and state transitions. */
+export type SpendingLimitStatus = "off" | "pending" | "active" | "approaching" | "reached";
+/** off means suspension is disabled and no recovery acknowledgement is pending; pending means evaluation or target acknowledgement is outstanding, including recovery; applied means every known target acknowledged the current enabled decision. It does not confirm that every workload finished stopping. */
+export type SpendingLimitEnforcementStatus = "off" | "pending" | "applied";
+export interface SpendingLimitResponse {
+  /** Monthly spending notification threshold in cents. `null` indicates that no threshold is currently configured. */
+  spending_limit_cents: number | null;
+  /** Whether service suspension is enabled for the organization's spending limit. */
+  spending_limit_enabled?: boolean | undefined;
+  /** Latest observed cost of the current open invoice; null when unavailable. */
+  current_usage_cents?: number | null | undefined;
+  /** When the current invoice cost was last successfully observed. */
+  usage_observed_at?: string | null | undefined;
+  /** The current invoice's consumption-period identifier. */
+  invoice_period_id?: string | undefined;
+  status?: SpendingLimitStatus | undefined;
+  enforcement_status?: SpendingLimitEnforcementStatus | undefined;
+  /** Next UTC calendar-month boundary, when Console evaluates and explicitly clears or replaces the restriction. */
+  period_ends_at?: string | undefined;
+  /** Expected usage detection delay, currently 1-2 hours. */
+  monitoring_delay?: string | undefined;
+  /** Explains when observed usage already reaches the proposed enforced limit. */
+  warning?: string | undefined;
+}
 export interface DisableProjectBranchRealtimeRequest {
   /** The project ID */
   project_id: string;
@@ -715,10 +747,6 @@ export interface NeonAuthOAuthProviderConfig {
 export interface GetOrganizationSpendingLimitRequest {
   /** The Neon organization ID */
   org_id: string;
-}
-export interface SpendingLimitResponse {
-  /** Monthly spending notification threshold in cents. `null` indicates that no threshold is currently configured. */
-  spending_limit_cents: number | null;
 }
 /** Category of an advisor issue */
 export type AdvisorCategory = "SECURITY" | "PERFORMANCE";
@@ -844,7 +872,7 @@ export interface GetProjectBranchRealtimeSecretRequest {
 }
 export interface RealtimeSecret {
   /** The key the application backend issues Realtime tokens with, `nrt_live_1` followed by the unpadded base64url 32-byte AES-256-GCM key. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Whether a change is still being applied. After a rotation, the secret changes when this becomes false. */
   pending: boolean;
 }
@@ -1069,10 +1097,10 @@ export interface ListProjectBranchLogFieldsRequest {
   /** The Neon branch ID */
   branch_id: string;
 }
-/** Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint. Computed per branch rather than fixed by this specification, so clients should not assume a particular set. */
+/** The low-cardinality stream-label names currently returned for value discovery include `service_name`, `severity_text`, `scope_name`, and `entity_type`. Read this array to discover names available for value lookup; it does not enumerate every stored log attribute. */
 export type ProjectBranchLogFieldsResponseFieldsList = Array<string>;
 export interface ProjectBranchLogFieldsResponse {
-  /** Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint. Computed per branch rather than fixed by this specification, so clients should not assume a particular set. */
+  /** The low-cardinality stream-label names currently returned for value discovery include `service_name`, `severity_text`, `scope_name`, and `entity_type`. Read this array to discover names available for value lookup; it does not enumerate every stored log attribute. */
   fields: ProjectBranchLogFieldsResponseFieldsList;
 }
 /** The Neon service that emitted the log record. */
@@ -1087,7 +1115,7 @@ export interface ListProjectBranchLogFieldValuesRequest {
   project_id: string;
   /** The Neon branch ID */
   branch_id: string;
-  /** The log field whose distinct values should be returned. Must be one of the names returned by the log fields endpoint for this branch. */
+  /** The log field whose distinct values should be returned. Must be one of the names returned by the log fields endpoint. */
   field_name: string;
   /** Length of the lookup window, ending at `end_time` or at the current time when `end_time` is omitted. Mutually exclusive with `start_time`. Defaults to six hours. */
   since?: string | undefined;
@@ -1138,7 +1166,7 @@ export interface PresignProjectBranchBucketObjectRequest {
 export type PresignResponseHeadersMap = { [key: string]: string | undefined };
 export interface PresignResponse {
   /** The presigned URL. Transfer the object bytes by issuing `method url` with the returned `headers`. */
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   /** The HTTP method to use against `url`: `PUT` for an upload, `GET` for a download. */
   method: string;
   /** Headers the caller MUST send verbatim on the request (e.g. `Content-Type` when it was signed on an upload). May be empty. */
@@ -1179,7 +1207,7 @@ export interface QueryProjectBranchLogsRequest {
   body_contains?: string | undefined;
   /** Match records associated with this OpenTelemetry trace ID. W3C Trace Context defines a trace ID as 32 lowercase hex digits, and that is what is stored, so an uppercase value is rejected rather than silently matching nothing. */
   trace_id?: string | undefined;
-  /** Escape hatch for selections the structured filters cannot express: a raw LogQL expression, evaluated against this branch's log stream. Supported forms include one stream selector with `=`, `!=`, `=~`, and `!~` matchers, followed by optional line filters using `|=`, `!=`, `|~`, and `!~`. Matcher and filter values must be quoted strings. For example, `{service_name="postgres"} |= "ERROR"` selects matching log lines containing `ERROR`. Parser stages such as `| json` and `| logfmt`, aggregations, formatting stages such as `label_format`, `unwrap`, binary expressions, and multiple stream selectors are not supported. Unsupported expressions return `invalid_logql`. Supplying this alongside any structured filter is rejected with `conflicting_filters`. `limit`, `sort_order`, and the time window still apply. The supported query-language subset may evolve; prefer structured filters where they suffice. */
+  /** LogQL over this branch's logs: one selector with `=`, `!=`, `=~`, or `!~` matchers, optional string metadata predicates (`| name="value"`), and line filters (`|=`, `!=`, `|~`, `!~`). Quote matcher/filter values. Metadata uses normalized scalar attribute names, for example `{entity_type="pg_endpoint"} | log_source="postgres"`. Parser/formatting stages (`json`, `logfmt`, `label_format`, `unwrap`), aggregations, binary expressions and multiple selectors return `invalid_logql`. Combining LogQL with structured filters returns `conflicting_filters`; time, `limit`, and `sort_order` still apply. The subset may evolve; prefer structured filters when sufficient. */
   logql?: string | undefined;
 }
 /** Original OpenTelemetry log and resource attributes when available from the backend, preserving their keys and JSON types. Empty when no attributes are available. */
@@ -1613,7 +1641,19 @@ export type OperationAction =
   | "mark_migration_prepared"
   | "update_catalog"
   | "epc_sync"
-  | "epc_endpoint_intent";
+  | "epc_endpoint_intent"
+  | "upgrade_pg_version_precheck"
+  | "upgrade_pg_version_fence"
+  | "upgrade_pg_version_prepare"
+  | "upgrade_pg_version_run"
+  | "upgrade_pg_version_delete_worker"
+  | "upgrade_pg_version_create_target"
+  | "upgrade_pg_version_validate_target"
+  | "upgrade_pg_version_cutover"
+  | "upgrade_pg_version_restore"
+  | "upgrade_pg_version_restart_compute"
+  | "upgrade_pg_version_rollback"
+  | "upgrade_pg_version_cleanup";
 /** Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively executing. `finished`: completed successfully. `failed`: ended with a failure. `error`: ended with a terminal error. `cancelling`: cancellation requested but not yet complete. `cancelled`: stopped before completion. `skipped`: bypassed without executing. */
 export type OperationStatus =
   | "scheduling"
@@ -1671,9 +1711,9 @@ export interface CredentialSecret {
   /** Opaque credential id (e.g. nak_live_<32hex>). */
   token_id: string;
   /** Bearer token. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY. */
-  s3_secret_access_key: string | Redacted.Redacted<string>;
+  s3_secret_access_key: Redacted.Redacted<string>;
 }
 export interface RevokeCredentialRequest {
   /** The Neon project ID */
@@ -1704,9 +1744,9 @@ export interface RotateCredentialResponse {
   /** Customer-supplied label carried on the credential. Absent when none was set at issuance. */
   name?: string | undefined;
   /** The new Bearer token; returned exactly once. */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The new nsk_live_<64 hex> AWS_SECRET_ACCESS_KEY; returned exactly once. */
-  s3_secret_access_key: string | Redacted.Redacted<string>;
+  s3_secret_access_key: Redacted.Redacted<string>;
   scopes: RotateCredentialResponseScopesList;
   branch_id: string;
   /** Always `user`: only customer-managed credentials are rotatable through this endpoint. */
@@ -1728,7 +1768,7 @@ export interface NeonAuthOAuthClientSecret {
   /** The OAuth client ID. */
   client_id: string;
   /** The new client secret. Shown only once. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface RotateProjectBranchRealtimeSecretRequest {
   /** The project ID */
@@ -1754,8 +1794,10 @@ export interface SendNeonAuthTestEmailResponse {
 export interface SetOrganizationSpendingLimitRequest {
   /** The Neon organization ID */
   org_id: string;
-  /** Monthly spending notification threshold in cents. Must be positive. To remove a previously configured threshold, send a DELETE request to the spending_limit endpoint -- `0` and `null` are rejected here. The threshold is alert-only: notifications are sent at 80% and 100%, but computes are not suspended. Setting a threshold below the period's already-accrued spend is permitted and triggers the over-limit notification on the next worker run. */
+  /** Monthly spending limit in cents. Must be positive. To remove a previously configured limit, send a DELETE request to the spending_limit endpoint -- `0` and `null` are rejected here. Notifications fire at 80% and 100%. New limits default to suspension when service suspension is available for the organization. Amount-only updates to existing limits preserve the current enforcement setting. */
   spending_limit_cents: number;
+  /** Suspend eligible services when observed current-invoice usage reaches this amount. Omission defaults to true for new limits when service suspension is available, and preserves the saved setting for existing limits. False disables suspension while retaining spending notifications. Monitoring can lag usage by 1-2 hours and storage charges continue. */
+  spending_limit_enabled?: boolean | undefined;
 }
 export type UpdateBranchNeonAuthOauthProviderRequestOauthProviderId =
   | "google"
@@ -1774,7 +1816,7 @@ export interface UpdateBranchNeonAuthOauthProviderRequest {
   /** The OAuth client ID registered with the provider. Omit to keep the currently configured value. */
   client_id?: string | undefined;
   /** OAuth client secret for the provider. Omit to leave the existing secret unchanged. For `apple`, a new `.p8` private key must be sent together with its `apple_key_id` in the same request; omit both to keep the stored key. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** The tenant ID scoping the Microsoft OAuth provider. Supply this field when the provider type is microsoft; it has no effect for other provider types. */
   microsoft_tenant_id?: string | undefined;
   /** Apple Developer Team ID. Supply this field when the provider is apple; it has no effect for other providers. */
@@ -1853,6 +1895,45 @@ export interface UpdateProjectBranchFunctionRequest {
   /** New display name for the function. `null` clears the display name; the function's `name` then falls back to its slug. Leading and trailing whitespace is trimmed; a whitespace-only name is rejected. */
   name: string | null;
 }
+/** Use oidc for token authentication or password for a new password. */
+export type UpdateProjectBranchRoleRequestRoleType = "password" | "oidc";
+/** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
+export interface UpdateProjectBranchRoleRequestRole {
+  /** Use oidc for token authentication or password for a new password. */
+  type?: UpdateProjectBranchRoleRequestRoleType | (string & {}) | undefined;
+}
+export interface UpdateProjectBranchRoleRequest {
+  /** The Neon project ID */
+  project_id: string;
+  /** The branch ID */
+  branch_id: string;
+  /** The role name */
+  role_name: string;
+  /** Properties of the role to update. Omitted attributes and membership_roles remain unchanged. Attributes can only be set without neon_superuser membership; send membership_roles: [] to remove that membership in the same request. */
+  role: UpdateProjectBranchRoleRequestRole;
+}
+export interface Role {
+  /** The ID of the branch this role belongs to. */
+  branch_id: string;
+  /** Postgres role name within the branch. */
+  name: string;
+  /** The role password */
+  password?: Redacted.Redacted<string> | undefined;
+  /** Whether or not the role is system-protected */
+  protected?: boolean | undefined;
+  /** Authentication method configured for this role: `password`, `oauth`, `oidc`, or `no_login`. */
+  authentication_method?: string | undefined;
+  /** A timestamp indicating when the role was created */
+  created_at: string;
+  /** A timestamp indicating when the role was last updated */
+  updated_at: string;
+}
+export type UpdateProjectBranchRoleResponseOperationsList = Array<Operation>;
+export interface UpdateProjectBranchRoleResponse {
+  /** Role details for the requested database role. The `password` field is included in the response when a role is created or its password is reset, and is not returned in subsequent read requests. Store it securely at that time. */
+  role: Role;
+  operations: UpdateProjectBranchRoleResponseOperationsList;
+}
 /** Trigger type discriminator; it does not change the trigger type. */
 export type ScheduleTriggerUpdateRequestType = "schedule";
 export interface ScheduleTriggerUpdateRequest {
@@ -1892,7 +1973,7 @@ export interface UpdateProjectBranchTriggerRequest {
   trigger_id: string;
   body: TriggerUpdateRequest;
 }
-/** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
+/** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the names the log fields endpoint returns. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
 export type ProjectBranchLogsInvalidQueryReason =
   | "time_range_too_large"
   | "invalid_time_range"
@@ -1905,7 +1986,7 @@ export type ProjectBranchLogsInvalidQueryReason =
 export interface ProjectBranchLogsInvalidQuery {
   code: string;
   message: string;
-  /** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint reports for this branch. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
+  /** Machine-readable reason shared by the query and field-values endpoints. `invalid_cursor`, `invalid_logql`, `conflicting_filters`, and `response_too_large` apply only to the query endpoint. - `time_range_too_large`: the requested window spans more than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different query. - `unknown_field`: the requested `field_name` is not one of the names the log fields endpoint returns. - `invalid_logql`: the effective log query is malformed, uses an unsupported construct, or exceeds 16,384 bytes after structured filters are compiled, values are quoted, and source exclusions are applied. The size limit applies to both raw `logql` and structured requests, including `body_contains`. - `conflicting_filters`: `logql` was supplied alongside one or more structured filters. Use one or the other. - `response_too_large`: the first read used to construct the requested page exceeds a read budget. This applies to every page request, including a request with `cursor`. See the query response limits below. */
   reason: ProjectBranchLogsInvalidQueryReason;
 }
 export interface GeneralError {
@@ -1952,8 +2033,8 @@ export const addBranchNeonAuthOauthProvider: API.OperationMethod<
   AddBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Codec<AddBranchNeonAuthOauthProviderRequest>,
-  output: __S(720, __c45, 0) as any as S.Codec<NeonAuthOauthProvider>,
+  input: __S(704, __c44, 0) as any as S.Schema<AddBranchNeonAuthOauthProviderRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<NeonAuthOauthProvider>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -1970,8 +2051,8 @@ export const addBranchNeonAuthTrustedDomain: API.OperationMethod<
   AddBranchNeonAuthTrustedDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Codec<AddBranchNeonAuthTrustedDomainRequest>,
-  output: __S(944, __c59, 0) as any as S.Codec<AddBranchNeonAuthTrustedDomainResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<AddBranchNeonAuthTrustedDomainRequest>,
+  output: __S(944, __c59, 0) as any as S.Schema<AddBranchNeonAuthTrustedDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -1988,8 +2069,8 @@ export const countProjects: API.OperationMethod<
   CountProjectsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1136, __c71, 0) as any as S.Codec<CountProjectsRequest>,
-  output: __S(1137, __c71, 1) as any as S.Codec<ProjectsCountResponse>,
+  input: __S(1152, __c72, 0) as any as S.Schema<CountProjectsRequest>,
+  output: __S(1153, __c72, 1) as any as S.Schema<ProjectsCountResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2006,8 +2087,8 @@ export const createBranchNeonAuthNewUser: API.OperationMethod<
   CreateBranchNeonAuthNewUserError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1312, __c82, 0) as any as S.Codec<CreateBranchNeonAuthNewUserRequest>,
-  output: __S(1313, __c82, 1) as any as S.Codec<NeonAuthCreateNewUserResponse>,
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateBranchNeonAuthNewUserRequest>,
+  output: __S(1329, __c83, 1) as any as S.Schema<NeonAuthCreateNewUserResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2024,8 +2105,8 @@ export const createCredential: API.OperationMethod<
   CreateCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1328, __c83, 0) as any as S.Codec<CreateCredentialRequest>,
-  output: __S(1329, __c83, 1) as any as S.Codec<CreateCredentialResponse>,
+  input: __S(1376, __c86, 0) as any as S.Schema<CreateCredentialRequest>,
+  output: __S(1377, __c86, 1) as any as S.Schema<CreateCredentialResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2042,8 +2123,8 @@ export const createNeonAuth: API.OperationMethod<
   CreateNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1360, __c85, 0) as any as S.Codec<CreateNeonAuthRequest>,
-  output: __S(1361, __c85, 1) as any as S.Codec<NeonAuthCreateIntegrationResponse>,
+  input: __S(1408, __c88, 0) as any as S.Schema<CreateNeonAuthRequest>,
+  output: __S(1409, __c88, 1) as any as S.Schema<NeonAuthCreateIntegrationResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2060,8 +2141,8 @@ export const createNeonAuthOAuthClient: API.OperationMethod<
   CreateNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Codec<CreateNeonAuthOAuthClientRequest>,
-  output: __S(33, __c2, 1) as any as S.Codec<CreateNeonAuthOAuthClientResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<CreateNeonAuthOAuthClientRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<CreateNeonAuthOAuthClientResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2078,8 +2159,8 @@ export const createProjectBranchBucket: API.OperationMethod<
   CreateProjectBranchBucketError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Codec<CreateProjectBranchBucketRequest>,
-  output: __S(65, __c4, 1) as any as S.Codec<BucketResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateProjectBranchBucketRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<BucketResponse>,
   errors: [Forbidden],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2089,15 +2170,15 @@ export const createProjectBranchBucket: API.OperationMethod<
 }));
 
 export type CreateProjectBranchFunctionDeploymentError = NeonOpError;
-/** Deploy code to a function Creates a deployment for the function. Supply any subset of zip, environment, config, and runtime; omitted fields inherit the function's latest successful deployment. A deployment whose build failed is never inherited from, so resend its changes with the next deployment. At least one field must be supplied. The first deployment of a function must include zip. The newest deployment becomes active. Environment variables are classified per name as either a **secret** (write-only; set through `environment`) or **config** (readable; set through `config`). A name is in exactly one class. A secret can never be reclassified as config (`409`); a config variable can be made a secret by setting it through `environment`. **Note**: This endpoint is currently in Beta. */
+/** Deploy code to a function Creates a deployment for the function. Supply any subset of zip, environment, config, runtime, and concurrency; omitted fields inherit the function's latest successful deployment. A deployment whose build failed is never inherited from, so resend its changes with the next deployment. At least one field must be supplied. The first deployment of a function must include zip. The newest deployment becomes active. A deployment that changes only concurrency reuses the latest successful deployment's bundle. Environment variables are classified per name as either a **secret** (write-only; set through `environment`) or **config** (readable; set through `config`). A name is in exactly one class. A secret can never be reclassified as config (`409`); a config variable can be made a secret by setting it through `environment`. **Note**: This endpoint is currently in Beta. */
 export const createProjectBranchFunctionDeployment: API.OperationMethod<
   CreateProjectBranchFunctionDeploymentRequest,
   NeonFunctionDeploymentResponse,
   CreateProjectBranchFunctionDeploymentError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Codec<CreateProjectBranchFunctionDeploymentRequest>,
-  output: __S(97, __c6, 1) as any as S.Codec<NeonFunctionDeploymentResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateProjectBranchFunctionDeploymentRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<NeonFunctionDeploymentResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2114,8 +2195,8 @@ export const createProjectBranchTrigger: API.OperationMethod<
   CreateProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(147, __c9, 3) as any as S.Codec<CreateProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(147, __c9, 3) as any as S.Schema<CreateProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2132,7 +2213,7 @@ export const deleteBranchNeonAuthOauthProvider: API.OperationMethod<
   DeleteBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Codec<DeleteBranchNeonAuthOauthProviderRequest>,
+  input: __S(192, __c12, 0) as any as S.Schema<DeleteBranchNeonAuthOauthProviderRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthOauthProviderResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2150,7 +2231,7 @@ export const deleteBranchNeonAuthTrustedDomain: API.OperationMethod<
   DeleteBranchNeonAuthTrustedDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c13, 2) as any as S.Codec<DeleteBranchNeonAuthTrustedDomainRequest>,
+  input: __S(210, __c13, 2) as any as S.Schema<DeleteBranchNeonAuthTrustedDomainRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthTrustedDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2168,7 +2249,7 @@ export const deleteBranchNeonAuthUser: API.OperationMethod<
   DeleteBranchNeonAuthUserError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Codec<DeleteBranchNeonAuthUserRequest>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteBranchNeonAuthUserRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteBranchNeonAuthUserResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2186,7 +2267,7 @@ export const deleteNeonAuthOAuthClient: API.OperationMethod<
   DeleteNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Codec<DeleteNeonAuthOAuthClientRequest>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteNeonAuthOAuthClientRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteNeonAuthOAuthClientResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2197,15 +2278,15 @@ export const deleteNeonAuthOAuthClient: API.OperationMethod<
 }));
 
 export type DeleteOrganizationSpendingLimitError = NeonOpError;
-/** Remove organization spending notification threshold Removes the organization's monthly spending notification threshold, which stops the spending notification emails. Idempotent: removing an already-unset threshold still succeeds. Available to organization admins on Launch and Scale plans only. Other plans return `422`. */
+/** Remove organization spending notification threshold Removes the configured monthly spending limit for the specified organization. Idempotent -- removing an already-unset limit still succeeds. Available to organization admins on non-free plans, including during rollout rollback. Free plans return `422`. */
 export const deleteOrganizationSpendingLimit: API.OperationMethod<
   DeleteOrganizationSpendingLimitRequest,
   DeleteOrganizationSpendingLimitResponse,
   DeleteOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Codec<DeleteOrganizationSpendingLimitRequest>,
-  output: __S(257, __c16, 1) as any as S.Codec<DeleteOrganizationSpendingLimitResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<DeleteOrganizationSpendingLimitRequest>,
+  output: __S(257, __c16, 1) as any as S.Schema<DeleteOrganizationSpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2222,7 +2303,7 @@ export const deleteProjectBranchBucket: API.OperationMethod<
   DeleteProjectBranchBucketError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Codec<DeleteProjectBranchBucketRequest>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteProjectBranchBucketRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchBucketResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -2240,7 +2321,7 @@ export const deleteProjectBranchBucketObject: API.OperationMethod<
   DeleteProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Codec<DeleteProjectBranchBucketObjectRequest>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteProjectBranchBucketObjectRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchBucketObjectResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -2258,8 +2339,8 @@ export const deleteProjectBranchBucketObjectsByPrefix: API.OperationMethod<
   DeleteProjectBranchBucketObjectsByPrefixError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Codec<DeleteProjectBranchBucketObjectsByPrefixRequest>,
-  output: __S(305, __c19, 1) as any as S.Codec<BucketObjectsDeletePrefixResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<DeleteProjectBranchBucketObjectsByPrefixRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<BucketObjectsDeletePrefixResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2276,7 +2357,7 @@ export const deleteProjectBranchCustomDomain: API.OperationMethod<
   DeleteProjectBranchCustomDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Codec<DeleteProjectBranchCustomDomainRequest>,
+  input: __S(320, __c20, 0) as any as S.Schema<DeleteProjectBranchCustomDomainRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchCustomDomainResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2294,7 +2375,7 @@ export const deleteProjectBranchFunction: API.OperationMethod<
   DeleteProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Codec<DeleteProjectBranchFunctionRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<DeleteProjectBranchFunctionRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchFunctionResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2312,7 +2393,7 @@ export const deleteProjectBranchTrigger: API.OperationMethod<
   DeleteProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Codec<DeleteProjectBranchTriggerRequest>,
+  input: __S(352, __c22, 0) as any as S.Schema<DeleteProjectBranchTriggerRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DeleteProjectBranchTriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2330,7 +2411,7 @@ export const disableNeonAuth: API.OperationMethod<
   DisableNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Codec<DisableNeonAuthRequest>,
+  input: __S(368, __c23, 0) as any as S.Schema<DisableNeonAuthRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DisableNeonAuthResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2338,6 +2419,24 @@ export const disableNeonAuth: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DisableNeonAuth",
+}));
+
+export type DisableOrganizationSpendingLimitError = NeonOpError;
+/** Disable organization spending limit enforcement Disables service suspension without changing the spending notification threshold or emails. This operation takes no request body and changes only `spending_limit_enabled` to false. It preserves concurrent changes to the amount and does not recreate an unset or deleted limit. Idempotent: disabling an already-disabled or unset limit succeeds. No current-invoice observation is required, and recovery remains available when the organization's enforcement feature is disabled. Spending notifications must be available. A successful response acknowledges the configuration update; service recovery is asynchronous. Available to organization admins on non-free plans. Other plans return `422`. */
+export const disableOrganizationSpendingLimit: API.OperationMethod<
+  DisableOrganizationSpendingLimitRequest,
+  SpendingLimitResponse,
+  DisableOrganizationSpendingLimitError,
+  NeonOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<DisableOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
+  errors: [],
+  serviceErrors: NeonServiceErrors,
+  protocol: NeonProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DisableOrganizationSpendingLimit",
 }));
 
 export type DisableProjectBranchRealtimeError = NeonOpError;
@@ -2348,7 +2447,7 @@ export const disableProjectBranchRealtime: API.OperationMethod<
   DisableProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Codec<DisableProjectBranchRealtimeRequest>,
+  input: __S(416, __c26, 0) as any as S.Schema<DisableProjectBranchRealtimeRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<DisableProjectBranchRealtimeResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2366,7 +2465,7 @@ export const enableProjectBranchRealtime: API.OperationMethod<
   EnableProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Codec<EnableProjectBranchRealtimeRequest>,
+  input: __S(432, __c27, 0) as any as S.Schema<EnableProjectBranchRealtimeRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<EnableProjectBranchRealtimeResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -2384,8 +2483,8 @@ export const getNeonAuth: API.OperationMethod<
   GetNeonAuthError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Codec<GetNeonAuthRequest>,
-  output: __S(417, __c26, 1) as any as S.Codec<NeonAuthIntegration>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetNeonAuthRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<NeonAuthIntegration>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2402,8 +2501,8 @@ export const getNeonAuthOAuthClient: API.OperationMethod<
   GetNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Codec<GetNeonAuthOAuthClientRequest>,
-  output: __S(448, __c28, 0) as any as S.Codec<NeonAuthOAuthClient>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetNeonAuthOAuthClientRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<NeonAuthOAuthClient>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2420,8 +2519,8 @@ export const getNeonAuthOAuthProviderPlugin: API.OperationMethod<
   GetNeonAuthOAuthProviderPluginError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Codec<GetNeonAuthOAuthProviderPluginRequest>,
-  output: __S(483, __c30, 3) as any as S.Codec<NeonAuthOAuthProviderConfig>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetNeonAuthOAuthProviderPluginRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<NeonAuthOAuthProviderConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2431,15 +2530,15 @@ export const getNeonAuthOAuthProviderPlugin: API.OperationMethod<
 }));
 
 export type GetOrganizationSpendingLimitError = NeonOpError;
-/** Retrieve organization spending notification threshold Returns the organization's monthly spending notification threshold, in cents. Neon emails organization admins when monthly charges reach 80% and 100% of the threshold. The threshold is an alert only: it doesn't cap spending or suspend computes. `spending_limit_cents: null` indicates that no threshold is set. Available to organization members with read access on Launch and Scale plans only. Other plans return `422`. See [Spending notifications](https://neon.com/docs/introduction/spending-notifications). */
+/** Retrieve organization spending notification threshold Returns the organization's monthly spending notification threshold, in cents, and spending limit status. Neon emails organization admins when monthly charges reach 80% and 100% of the threshold. Service suspension follows the saved `spending_limit_enabled` setting. `spending_limit_cents: null` indicates that no limit is currently set. Available to organization members with read access on Launch V3 and Scale V3. Other paid plans require the organization spending-limit rollout. Free plans and paid plans outside their required rollout return `422`. */
 export const getOrganizationSpendingLimit: API.OperationMethod<
   GetOrganizationSpendingLimitRequest,
   SpendingLimitResponse,
   GetOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Codec<GetOrganizationSpendingLimitRequest>,
-  output: __S(512, __c32, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2456,8 +2555,8 @@ export const getProjectAdvisorSecurityIssues: API.OperationMethod<
   GetProjectAdvisorSecurityIssuesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Codec<GetProjectAdvisorSecurityIssuesRequest>,
-  output: __S(531, __c33, 3) as any as S.Codec<GetProjectAdvisorSecurityIssuesResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetProjectAdvisorSecurityIssuesRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<GetProjectAdvisorSecurityIssuesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2474,8 +2573,8 @@ export const getProjectBranchAiGateway: API.OperationMethod<
   GetProjectBranchAiGatewayError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Codec<GetProjectBranchAiGatewayRequest>,
-  output: __S(561, __c35, 1) as any as S.Codec<BranchAiGateway>,
+  input: __S(576, __c36, 0) as any as S.Schema<GetProjectBranchAiGatewayRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<BranchAiGateway>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2492,8 +2591,8 @@ export const getProjectBranchBucketObject: API.OperationMethod<
   GetProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Codec<GetProjectBranchBucketObjectRequest>,
-  output: __S(577, __c36, 1) as any as S.Codec<GetProjectBranchBucketObjectResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetProjectBranchBucketObjectRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<GetProjectBranchBucketObjectResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2510,8 +2609,8 @@ export const getProjectBranchFunction: API.OperationMethod<
   GetProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Codec<GetProjectBranchFunctionRequest>,
-  output: __S(624, __c39, 0) as any as S.Codec<NeonFunctionResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetProjectBranchFunctionRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<NeonFunctionResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2528,8 +2627,8 @@ export const getProjectBranchRealtime: API.OperationMethod<
   GetProjectBranchRealtimeError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Codec<GetProjectBranchRealtimeRequest>,
-  output: __S(641, __c40, 1) as any as S.Codec<Realtime>,
+  input: __S(656, __c41, 0) as any as S.Schema<GetProjectBranchRealtimeRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<Realtime>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2546,8 +2645,8 @@ export const getProjectBranchRealtimeSecret: API.OperationMethod<
   GetProjectBranchRealtimeSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Codec<GetProjectBranchRealtimeSecretRequest>,
-  output: __S(657, __c41, 1) as any as S.Codec<RealtimeSecret>,
+  input: __S(672, __c42, 0) as any as S.Schema<GetProjectBranchRealtimeSecretRequest>,
+  output: __S(673, __c42, 1) as any as S.Schema<RealtimeSecret>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2564,8 +2663,8 @@ export const getProjectBranchStorage: API.OperationMethod<
   GetProjectBranchStorageError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Codec<GetProjectBranchStorageRequest>,
-  output: __S(673, __c42, 1) as any as S.Codec<BranchStorage>,
+  input: __S(688, __c43, 0) as any as S.Schema<GetProjectBranchStorageRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<BranchStorage>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2582,8 +2681,8 @@ export const getProjectBranchTrigger: API.OperationMethod<
   GetProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Codec<GetProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2600,8 +2699,8 @@ export const getRegionVPCEndpointServices: API.OperationMethod<
   GetRegionVPCEndpointServicesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Codec<GetRegionVPCEndpointServicesRequest>,
-  output: __S(737, __c46, 1) as any as S.Codec<RegionVPCEndpointServicesResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<GetRegionVPCEndpointServicesRequest>,
+  output: __S(753, __c47, 1) as any as S.Schema<RegionVPCEndpointServicesResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2618,8 +2717,8 @@ export const listBranchNeonAuthOauthProviders: API.OperationMethod<
   ListBranchNeonAuthOauthProvidersError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Codec<ListBranchNeonAuthOauthProvidersRequest>,
-  output: __S(754, __c47, 2) as any as S.Codec<ListNeonAuthOauthProvidersResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<ListBranchNeonAuthOauthProvidersRequest>,
+  output: __S(770, __c48, 2) as any as S.Schema<ListNeonAuthOauthProvidersResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2636,8 +2735,8 @@ export const listBranchNeonAuthTrustedDomains: API.OperationMethod<
   ListBranchNeonAuthTrustedDomainsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Codec<ListBranchNeonAuthTrustedDomainsRequest>,
-  output: __S(771, __c48, 3) as any as S.Codec<NeonAuthRedirectURIWhitelistResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<ListBranchNeonAuthTrustedDomainsRequest>,
+  output: __S(787, __c49, 3) as any as S.Schema<NeonAuthRedirectURIWhitelistResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2654,8 +2753,8 @@ export const listCredentials: API.OperationMethod<
   ListCredentialsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Codec<ListCredentialsRequest>,
-  output: __S(787, __c49, 3) as any as S.Codec<ListCredentialsResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ListCredentialsRequest>,
+  output: __S(803, __c50, 3) as any as S.Schema<ListCredentialsResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2672,8 +2771,8 @@ export const listNeonAuthOAuthClients: API.OperationMethod<
   ListNeonAuthOAuthClientsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Codec<ListNeonAuthOAuthClientsRequest>,
-  output: __S(802, __c50, 2) as any as S.Codec<ListNeonAuthOAuthClientsResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<ListNeonAuthOAuthClientsRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<ListNeonAuthOAuthClientsResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2690,8 +2789,8 @@ export const listProjectBranchBucketObjects: API.OperationMethod<
   ListProjectBranchBucketObjectsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Codec<ListProjectBranchBucketObjectsRequest>,
-  output: __S(819, __c51, 3) as any as S.Codec<BucketObjectsListResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<ListProjectBranchBucketObjectsRequest>,
+  output: __S(835, __c52, 3) as any as S.Schema<BucketObjectsListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2708,8 +2807,8 @@ export const listProjectBranchBuckets: API.OperationMethod<
   ListProjectBranchBucketsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Codec<ListProjectBranchBucketsRequest>,
-  output: __S(834, __c52, 2) as any as S.Codec<BucketsListResponse>,
+  input: __S(848, __c53, 0) as any as S.Schema<ListProjectBranchBucketsRequest>,
+  output: __S(850, __c53, 2) as any as S.Schema<BucketsListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2728,8 +2827,8 @@ export const listProjectBranchCustomDomains: API.PaginatedOperationMethod<
   CustomDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(848, __c53, 0) as any as S.Codec<ListProjectBranchCustomDomainsRequest>,
-    output: __S(850, __c53, 2) as any as S.Codec<ListProjectBranchCustomDomainsResponse>,
+    input: __S(864, __c54, 0) as any as S.Schema<ListProjectBranchCustomDomainsRequest>,
+    output: __S(866, __c54, 2) as any as S.Schema<ListProjectBranchCustomDomainsResponse>,
     errors: [],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -2756,8 +2855,8 @@ export const listProjectBranchFunctions: API.PaginatedOperationMethod<
   NeonFunction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(896, __c56, 0) as any as S.Codec<ListProjectBranchFunctionsRequest>,
-    output: __S(898, __c56, 2) as any as S.Codec<ListProjectBranchFunctionsResponse>,
+    input: __S(912, __c57, 0) as any as S.Schema<ListProjectBranchFunctionsRequest>,
+    output: __S(914, __c57, 2) as any as S.Schema<ListProjectBranchFunctionsResponse>,
     errors: [],
     serviceErrors: NeonServiceErrors,
     protocol: NeonProtocol,
@@ -2775,15 +2874,15 @@ export const listProjectBranchFunctions: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListProjectBranchLogFieldsError = NotFound | NeonOpError;
-/** List branch log fields Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the log field-values endpoint. The set is computed per branch and grows as new fields are observed, so treat it as data rather than a fixed list: discover a field here, then pass it as `field_name` to the field-values endpoint. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log fields Read `fields` to discover names accepted for value lookup, such as `service_name` and `entity_type`; it does not list every stored attribute. Discover Loki names separately with `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/labels`. Its sibling `/label/{name}/values` returns `status`/`data`, with optional `warnings` when capped; API v2 returns `values`/`is_truncated`. Neither paginates. API v2 rejects unadvertised names with `unknown_field`; Loki returns empty `data` for unsupported names. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFields: API.OperationMethod<
   ListProjectBranchLogFieldsRequest,
   ProjectBranchLogFieldsResponse,
   ListProjectBranchLogFieldsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Codec<ListProjectBranchLogFieldsRequest>,
-  output: __S(913, __c57, 1) as any as S.Codec<ProjectBranchLogFieldsResponse>,
+  input: __S(960, __c60, 0) as any as S.Schema<ListProjectBranchLogFieldsRequest>,
+  output: __S(961, __c60, 1) as any as S.Schema<ProjectBranchLogFieldsResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2793,15 +2892,15 @@ export const listProjectBranchLogFields: API.OperationMethod<
 }));
 
 export type ListProjectBranchLogFieldValuesError = BadRequest | NotFound | NeonOpError;
-/** List branch log field values Lists the distinct values observed for a low-cardinality log field in the requested time range. Call the log fields endpoint first to learn which `field_name` values this branch supports; a field that branch has never emitted is rejected with `unknown_field`. Give the window either as `since` or as an explicit `start_time`; supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time range is seven days. **Note**: This endpoint is currently in Private Beta. */
+/** List branch log field values Lists distinct values of a field advertised by the log fields endpoint in the requested window. Other names return `unknown_field`; an advertised field with no values in the window returns an empty list. Choose `since` or `start_time`, never both. The default window is the previous six hours; the maximum is seven days. **Note**: This endpoint is currently in Private Beta. */
 export const listProjectBranchLogFieldValues: API.OperationMethod<
   ListProjectBranchLogFieldValuesRequest,
   ProjectBranchLogFieldValuesResponse,
   ListProjectBranchLogFieldValuesError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Codec<ListProjectBranchLogFieldValuesRequest>,
-  output: __S(961, __c60, 1) as any as S.Codec<ProjectBranchLogFieldValuesResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<ListProjectBranchLogFieldValuesRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<ProjectBranchLogFieldValuesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2818,8 +2917,8 @@ export const listProjectBranchTriggers: API.OperationMethod<
   ListProjectBranchTriggersError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Codec<ListProjectBranchTriggersRequest>,
-  output: __S(978, __c61, 2) as any as S.Codec<TriggersListResponse>,
+  input: __S(992, __c62, 0) as any as S.Schema<ListProjectBranchTriggersRequest>,
+  output: __S(994, __c62, 2) as any as S.Schema<TriggersListResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2836,8 +2935,8 @@ export const presignProjectBranchBucketObject: API.OperationMethod<
   PresignProjectBranchBucketObjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c62, 0) as any as S.Codec<PresignProjectBranchBucketObjectRequest>,
-  output: __S(993, __c62, 1) as any as S.Codec<PresignResponse>,
+  input: __S(1008, __c63, 0) as any as S.Schema<PresignProjectBranchBucketObjectRequest>,
+  output: __S(1009, __c63, 1) as any as S.Schema<PresignResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2847,15 +2946,15 @@ export const presignProjectBranchBucketObject: API.OperationMethod<
 }));
 
 export type QueryProjectBranchLogsError = BadRequest | NotFound | NeonOpError;
-/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A response can exceed the requested `limit` to keep a timestamp group whole, up to a maximum of 2,000 records. When `next_cursor` is present, pass it back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. A truncated response can have no `next_cursor` when a timestamp group exceeds 2,000 records or a read budget. That cursor sequence then cannot resume the remaining group or later records. A smaller page or time window cannot split records at the same timestamp. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. **Note**: This endpoint is currently in Private Beta. */
+/** Query branch logs Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw LogQL expression. Combining it with any structured filter is rejected rather than silently ignored; `limit`, `sort_order`, and the time window still apply, because those bound the query rather than form part of the expression. `source=neon_auth` returns a 404 `telemetry_not_enabled` response when Neon Auth logs are not enabled for this project. `source=ai_gateway` returns a 404 `telemetry_not_enabled` response when AI Gateway logs are not enabled for this project. Give the window either as `since` -- a duration ending at `end_time`, or at the current time when `end_time` is omitted -- or as an explicit `start_time`. Supplying both is rejected. A response can exceed the requested `limit` to keep a timestamp group whole, up to a maximum of 2,000 records. When `next_cursor` is present, pass it back as `cursor` to fetch the next page, repeating the time range and every filter unchanged. A truncated response can have no `next_cursor` when a timestamp group exceeds 2,000 records or a read budget. That cursor sequence then cannot resume the remaining group or later records. A smaller page or time window cannot split records at the same timestamp. If no time range is supplied, the query covers the previous hour. The maximum supported time range is seven days. `end_time` is exclusive. Use this operation when you want API v2's JSON `logs` records: it accepts structured filters or a `logql` expression and provides `next_cursor` when page continuation is safe. For example, a structured request body can be `{"since":"15m","service_name":"postgres","limit":100}`. If your client expects Loki's `streams` envelope, use the Console telemetry route `GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range` with a supported LogQL `query`, for example `{service_name="postgres"} |= "ERROR"`, and a time window such as `since=15m`. A row-capped result can include a `warnings` entry. This route has no cursor field; the two surfaces have different request and response contracts. **Note**: This endpoint is currently in Private Beta. */
 export const queryProjectBranchLogs: API.OperationMethod<
   QueryProjectBranchLogsRequest,
   ProjectBranchLogsQueryResponse,
   QueryProjectBranchLogsError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Codec<QueryProjectBranchLogsRequest>,
-  output: __S(1011, __c63, 3) as any as S.Codec<ProjectBranchLogsQueryResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<QueryProjectBranchLogsRequest>,
+  output: __S(1027, __c64, 3) as any as S.Schema<ProjectBranchLogsQueryResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2872,8 +2971,8 @@ export const recoverProject: API.OperationMethod<
   RecoverProjectError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Codec<RecoverProjectRequest>,
-  output: __S(1034, __c64, 10) as any as S.Codec<RecoverProjectResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<RecoverProjectRequest>,
+  output: __S(1050, __c65, 10) as any as S.Schema<RecoverProjectResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2883,15 +2982,15 @@ export const recoverProject: API.OperationMethod<
 }));
 
 export type RegisterProjectBranchCustomDomainError = NeonOpError;
-/** Register a custom domain on a branch Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported type is rejected with `400`), where `entity_id` is the function slug and the function must already exist on the branch (else `404`). The response includes the `cname_target` the customer must point their domain at with a CNAME record; the domain goes live only once that DNS resolves and a certificate is issued on the first request. A domain already registered to another resource is rejected with `409` and no detail about the owner. Re-registering the same domain for the same entity is idempotent. For organizations on the per-project role model, registering a custom domain requires the project Admin role. Other callers receive `403` with code `CUSTOM_DOMAIN_ADMIN_REQUIRED`. Organization API keys keep write-level access. **Note**: This endpoint is currently in Beta. */
+/** Register a custom domain on a branch Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported type is rejected with `400`), where `entity_id` is the function slug and the function must already exist on the branch (else `404`). Once transfer protection is enabled, new registrations require an organization-owned project. Personal projects receive `422`. When DNS verification is enforced, publish a TXT record at `_neon-custom-domain.<hostname>` with value `neon-custom-domain-verification=org:<org-id>` before registering. Publish the TXT record directly. TXT records at a CNAME target are ignored. A matching record authorizes any eligible project in that organization to claim the hostname when it is free. Remove the record to revoke future reuse. The response includes the `cname_target` the customer must point their domain at with a CNAME record; the domain goes live only once that DNS resolves and a certificate is issued on the first request. A domain already registered to another resource is rejected with `409` and no detail about the owner. Re-registering the same domain for the same entity is idempotent. For organizations on the per-project role model, registering a custom domain requires the project Admin role. Other callers receive `403` with code `CUSTOM_DOMAIN_ADMIN_REQUIRED`. Organization API keys keep write-level access. **Note**: This endpoint is currently in Beta. */
 export const registerProjectBranchCustomDomain: API.OperationMethod<
   RegisterProjectBranchCustomDomainRequest,
   CustomDomain,
   RegisterProjectBranchCustomDomainError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c66, 0) as any as S.Codec<RegisterProjectBranchCustomDomainRequest>,
-  output: __S(880, __c55, 0) as any as S.Codec<CustomDomain>,
+  input: __S(1072, __c67, 0) as any as S.Schema<RegisterProjectBranchCustomDomainRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<CustomDomain>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2908,8 +3007,8 @@ export const restoreSnapshot: API.OperationMethod<
   RestoreSnapshotError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1072, __c67, 0) as any as S.Codec<RestoreSnapshotRequest>,
-  output: __S(1078, __c67, 6) as any as S.Codec<RestoreSnapshotResponse>,
+  input: __S(1088, __c68, 0) as any as S.Schema<RestoreSnapshotRequest>,
+  output: __S(1092, __c68, 4) as any as S.Schema<RestoreSnapshotResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2926,8 +3025,8 @@ export const revealCredential: API.OperationMethod<
   RevealCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1088, __c68, 0) as any as S.Codec<RevealCredentialRequest>,
-  output: __S(1089, __c68, 1) as any as S.Codec<CredentialSecret>,
+  input: __S(1120, __c70, 0) as any as S.Schema<RevealCredentialRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<CredentialSecret>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2944,7 +3043,7 @@ export const revokeCredential: API.OperationMethod<
   RevokeCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1104, __c69, 0) as any as S.Codec<RevokeCredentialRequest>,
+  input: __S(1136, __c71, 0) as any as S.Schema<RevokeCredentialRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<RevokeCredentialResponse>,
   errors: [NotFound],
   serviceErrors: NeonServiceErrors,
@@ -2962,8 +3061,8 @@ export const rotateCredential: API.OperationMethod<
   RotateCredentialError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1120, __c70, 0) as any as S.Codec<RotateCredentialRequest>,
-  output: __S(1121, __c70, 1) as any as S.Codec<RotateCredentialResponse>,
+  input: __S(1168, __c73, 0) as any as S.Schema<RotateCredentialRequest>,
+  output: __S(1169, __c73, 1) as any as S.Schema<RotateCredentialResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2980,8 +3079,8 @@ export const rotateNeonAuthOAuthClientSecret: API.OperationMethod<
   RotateNeonAuthOAuthClientSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c72, 0) as any as S.Codec<RotateNeonAuthOAuthClientSecretRequest>,
-  output: __S(1153, __c72, 1) as any as S.Codec<NeonAuthOAuthClientSecret>,
+  input: __S(1184, __c74, 0) as any as S.Schema<RotateNeonAuthOAuthClientSecretRequest>,
+  output: __S(1185, __c74, 1) as any as S.Schema<NeonAuthOAuthClientSecret>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -2998,7 +3097,7 @@ export const rotateProjectBranchRealtimeSecret: API.OperationMethod<
   RotateProjectBranchRealtimeSecretError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1168, __c73, 0) as any as S.Codec<RotateProjectBranchRealtimeSecretRequest>,
+  input: __S(1200, __c75, 0) as any as S.Schema<RotateProjectBranchRealtimeSecretRequest>,
   output: __S(944, __c59, 0) as any as S.Schema<RotateProjectBranchRealtimeSecretResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
@@ -3016,8 +3115,8 @@ export const sendNeonAuthEmailProviderTest: API.OperationMethod<
   SendNeonAuthEmailProviderTestError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c74, 0) as any as S.Codec<SendNeonAuthEmailProviderTestRequest>,
-  output: __S(1185, __c74, 1) as any as S.Codec<SendNeonAuthTestEmailResponse>,
+  input: __S(1216, __c76, 0) as any as S.Schema<SendNeonAuthEmailProviderTestRequest>,
+  output: __S(1217, __c76, 1) as any as S.Schema<SendNeonAuthTestEmailResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3027,15 +3126,15 @@ export const sendNeonAuthEmailProviderTest: API.OperationMethod<
 }));
 
 export type SetOrganizationSpendingLimitError = NeonOpError;
-/** Set organization spending notification threshold Sets a monthly spending notification threshold for the organization, in cents. Neon emails organization admins when monthly charges reach 80% and 100% of the threshold. The threshold is an alert only: computes keep running when it's reached. To remove the threshold, send a DELETE request to this endpoint. Available to organization admins on Launch and Scale plans only. Other plans return `422`. See [Spending notifications](https://neon.com/docs/introduction/spending-notifications). */
+/** Set organization spending notification threshold Sets the monthly spending limit for the specified organization. To remove a previously configured limit, send a DELETE request to this endpoint. When a limit is configured, email notifications are sent at 80% and 100% of the limit. New limits default to suspension when service suspension is available for the organization. Set `spending_limit_enabled` to false to create a notification-only limit. When `spending_limit_enabled` is true, reaching the observed current-invoice limit suspends eligible services. Amount-only updates to existing limits preserve the current enforcement setting. Configuration is saved even before current-invoice usage is available. An enabled limit awaiting evaluation returns null usage and observation time, with status and enforcement_status pending. An existing unexpired restriction continues to report reached until a valid decision clears it or it expires; increases and disables can recover without a fresh observation. Available to organization admins on Launch V3 and Scale V3. Other paid plans require the organization spending-limit rollout. Free plans and paid plans outside their required rollout return `422`. See [Spending notifications](https://neon.com/docs/introduction/spending-notifications). */
 export const setOrganizationSpendingLimit: API.OperationMethod<
   SetOrganizationSpendingLimitRequest,
   SpendingLimitResponse,
   SetOrganizationSpendingLimitError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1200, __c75, 0) as any as S.Codec<SetOrganizationSpendingLimitRequest>,
-  output: __S(512, __c32, 0) as any as S.Codec<SpendingLimitResponse>,
+  input: __S(1232, __c77, 0) as any as S.Schema<SetOrganizationSpendingLimitRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<SpendingLimitResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3052,8 +3151,8 @@ export const updateBranchNeonAuthOauthProvider: API.OperationMethod<
   UpdateBranchNeonAuthOauthProviderError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1216, __c76, 0) as any as S.Codec<UpdateBranchNeonAuthOauthProviderRequest>,
-  output: __S(720, __c45, 0) as any as S.Codec<NeonAuthOauthProvider>,
+  input: __S(1248, __c78, 0) as any as S.Schema<UpdateBranchNeonAuthOauthProviderRequest>,
+  output: __S(720, __c45, 0) as any as S.Schema<NeonAuthOauthProvider>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3070,8 +3169,8 @@ export const updateNeonAuthLogsExport: API.OperationMethod<
   UpdateNeonAuthLogsExportError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1232, __c77, 0) as any as S.Codec<UpdateNeonAuthLogsExportRequest>,
-  output: __S(1233, __c77, 1) as any as S.Codec<NeonAuthLogsExportConfig>,
+  input: __S(1264, __c79, 0) as any as S.Schema<UpdateNeonAuthLogsExportRequest>,
+  output: __S(1265, __c79, 1) as any as S.Schema<NeonAuthLogsExportConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3088,8 +3187,8 @@ export const updateNeonAuthOAuthClient: API.OperationMethod<
   UpdateNeonAuthOAuthClientError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c78, 0) as any as S.Codec<UpdateNeonAuthOAuthClientRequest>,
-  output: __S(448, __c28, 0) as any as S.Codec<NeonAuthOAuthClient>,
+  input: __S(1280, __c80, 0) as any as S.Schema<UpdateNeonAuthOAuthClientRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<NeonAuthOAuthClient>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3106,8 +3205,8 @@ export const updateNeonAuthOAuthProviderPlugin: API.OperationMethod<
   UpdateNeonAuthOAuthProviderPluginError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1265, __c79, 1) as any as S.Codec<UpdateNeonAuthOAuthProviderPluginRequest>,
-  output: __S(483, __c30, 3) as any as S.Codec<NeonAuthOAuthProviderConfig>,
+  input: __S(1297, __c81, 1) as any as S.Schema<UpdateNeonAuthOAuthProviderPluginRequest>,
+  output: __S(515, __c32, 3) as any as S.Schema<NeonAuthOAuthProviderConfig>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3124,14 +3223,32 @@ export const updateProjectBranchFunction: API.OperationMethod<
   UpdateProjectBranchFunctionError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c80, 0) as any as S.Codec<UpdateProjectBranchFunctionRequest>,
-  output: __S(624, __c39, 0) as any as S.Codec<NeonFunctionResponse>,
+  input: __S(1312, __c82, 0) as any as S.Schema<UpdateProjectBranchFunctionRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<NeonFunctionResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateProjectBranchFunction",
+}));
+
+export type UpdateProjectBranchRoleError = NeonOpError;
+/** Switch role authentication Switches an existing role between password and OIDC authentication without changing its ownership or grants. Requires project write access. Authentication switching must be enabled for the owning organization and project cell; otherwise, this endpoint returns 404. Switching to OIDC removes the password. Switching to password returns a new password, not the old one. Wait for the returned operations to complete before reconnecting. Only password-to-OIDC and OIDC-to-password transitions are supported; same-mode requests, OAuth/no-login roles, and updates to existing OIDC configuration are rejected. OIDC is available only for projects linked to an active Vercel Marketplace installation. Console derives the issuer, signing-key endpoint, and audience; callers cannot supply OIDC trust configuration. Switching to an issuer already used by another OIDC role on the branch with a different provider or audience is also rejected. Vercel environment variables are not updated automatically. When switching back to password authentication, securely store the new password and update your application's credentials before reconnecting. */
+export const updateProjectBranchRole: API.OperationMethod<
+  UpdateProjectBranchRoleRequest,
+  UpdateProjectBranchRoleResponse,
+  UpdateProjectBranchRoleError,
+  NeonOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1345, __c84, 1) as any as S.Schema<UpdateProjectBranchRoleRequest>,
+  output: __S(1347, __c84, 3) as any as S.Schema<UpdateProjectBranchRoleResponse>,
+  errors: [],
+  serviceErrors: NeonServiceErrors,
+  protocol: NeonProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateProjectBranchRole",
 }));
 
 export type UpdateProjectBranchTriggerError = NeonOpError;
@@ -3142,8 +3259,8 @@ export const updateProjectBranchTrigger: API.OperationMethod<
   UpdateProjectBranchTriggerError,
   NeonOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1299, __c81, 3) as any as S.Codec<UpdateProjectBranchTriggerRequest>,
-  output: __S(176, __c11, 0) as any as S.Codec<TriggerResponse>,
+  input: __S(1363, __c85, 3) as any as S.Schema<UpdateProjectBranchTriggerRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<TriggerResponse>,
   errors: [],
   serviceErrors: NeonServiceErrors,
   protocol: NeonProtocol,
@@ -3278,6 +3395,7 @@ function __c6(j: number): any {
             ),
           ),
           config: S.optional(S.String),
+          concurrency: S.optional(S.Number),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3309,6 +3427,7 @@ function __c8(j: number): any {
           id: S.Number,
           status: S.String,
           memory_mib: S.Number,
+          concurrency: S.optional(S.Number),
           runtime: S.String,
           created_at: S.String,
           environment: S.optional(S.NullOr(__S(48, __c3, 0))),
@@ -3663,6 +3782,41 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          org_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/organizations/{org_id}/billing/spending_limit/disable",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DisableOrganizationSpendingLimitRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          spending_limit_cents: S.NullOr(S.Number),
+          spending_limit_enabled: S.optional(S.Boolean),
+          current_usage_cents: S.optional(S.NullOr(S.Number)),
+          usage_observed_at: S.optional(S.NullOr(S.String)),
+          invoice_period_id: S.optional(S.String),
+          status: S.optional(S.String),
+          enforcement_status: S.optional(S.String),
+          period_ends_at: S.optional(S.String),
+          monitoring_delay: S.optional(S.String),
+          warning: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SpendingLimitResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           project_id: S.String.pipe(T.Label()),
           branch_id: S.String.pipe(T.Label()),
         }).pipe(
@@ -3675,7 +3829,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DisableProjectBranchRealtimeRequest" });
   }
 }
-function __c25(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3693,7 +3847,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "EnableProjectBranchRealtimeRequest" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3725,7 +3879,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "NeonAuthIntegration" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3743,7 +3897,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetNeonAuthOAuthClientRequest" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3760,7 +3914,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "NeonAuthOAuthClient" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3777,7 +3931,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetNeonAuthOAuthProviderPluginRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3794,20 +3948,20 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "NeonAuthOAuthProviderResource" });
     case 2:
-      return S.Array(__S(481, __c30, 1));
+      return S.Array(__S(513, __c32, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           login_page: S.optional(S.String),
           consent_page: S.optional(S.String),
-          mcp: S.optional(__S(480, __c30, 0)),
-          resources: S.optional(__S(482, __c30, 2)),
+          mcp: S.optional(__S(512, __c32, 0)),
+          resources: S.optional(__S(514, __c32, 2)),
         }),
       ).annotate({ identifier: "NeonAuthOAuthProviderConfig" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3823,17 +3977,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetOrganizationSpendingLimitRequest" });
   }
 }
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          spending_limit_cents: S.NullOr(S.Number),
-        }),
-      ).annotate({ identifier: "SpendingLimitResponse" });
-  }
-}
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3852,31 +3996,31 @@ function __c33(j: number): any {
           title: S.String,
           level: S.String,
           facing: S.String,
-          categories: __S(1344, __c84, 0),
+          categories: __S(1392, __c87, 0),
           description: S.String,
           detail: S.String,
           remediation: S.String,
-          metadata: __S(544, __c34, 0),
+          metadata: __S(560, __c35, 0),
           cache_key: S.String,
         }),
       ).annotate({ identifier: "AdvisorIssue" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(545, __c34, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          issues: __S(530, __c33, 2),
+          issues: __S(546, __c34, 2),
         }),
       ).annotate({ identifier: "GetProjectAdvisorSecurityIssuesResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3900,7 +4044,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "BranchAiGateway" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3926,7 +4070,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "GetProjectBranchBucketObjectResponse" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3944,7 +4088,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetProjectBranchFunctionRequest" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3960,17 +4104,17 @@ function __c38(j: number): any {
       ).annotate({ identifier: "NeonFunction" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          function: __S(608, __c38, 0),
+          function: __S(624, __c39, 0),
         }),
       ).annotate({ identifier: "NeonFunctionResponse" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3997,7 +4141,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "Realtime" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4023,7 +4167,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "RealtimeSecret" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4047,24 +4191,6 @@ function __c42(j: number): any {
           force_path_style: S.Boolean,
         }),
       ).annotate({ identifier: "BranchStorage" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          branch_id: S.String.pipe(T.Label()),
-          trigger_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/branches/{branch_id}/triggers/{trigger_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetProjectBranchTriggerRequest" });
   }
 }
 function __c44(j: number): any {
@@ -4119,6 +4245,24 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          branch_id: S.String.pipe(T.Label()),
+          trigger_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/branches/{branch_id}/triggers/{trigger_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetProjectBranchTriggerRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           region_id: S.String.pipe(T.Label()),
           org_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -4134,7 +4278,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "RegionVPCEndpointServicesResponse" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4154,12 +4298,12 @@ function __c47(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          providers: __S(753, __c47, 1),
+          providers: __S(769, __c48, 1),
         }),
       ).annotate({ identifier: "ListNeonAuthOauthProvidersResponse" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4182,16 +4326,16 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "NeonAuthRedirectURIWhitelistDomain" });
     case 2:
-      return S.Array(__S(769, __c48, 1));
+      return S.Array(__S(785, __c49, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(770, __c48, 2),
+          domains: __S(786, __c49, 2),
         }),
       ).annotate({ identifier: "NeonAuthRedirectURIWhitelistResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4212,7 +4356,7 @@ function __c49(j: number): any {
           token_id: S.String,
           token_id_short: S.String,
           name: S.optional(S.String),
-          scopes: __S(1344, __c84, 0),
+          scopes: __S(1392, __c87, 0),
           branch_id: S.optional(S.String),
           principal_type: S.String,
           function_id: S.optional(S.String),
@@ -4223,16 +4367,16 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "CredentialMeta" });
     case 2:
-      return S.Array(__S(785, __c49, 1));
+      return S.Array(__S(801, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          credentials: __S(786, __c49, 2),
+          credentials: __S(802, __c50, 2),
         }),
       ).annotate({ identifier: "ListCredentialsResponse" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4248,16 +4392,16 @@ function __c50(j: number): any {
         ),
       ).annotate({ identifier: "ListNeonAuthOAuthClientsRequest" });
     case 1:
-      return S.Array(__S(448, __c28, 0));
+      return S.Array(__S(480, __c30, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clients: __S(801, __c50, 1),
+          clients: __S(817, __c51, 1),
         }),
       ).annotate({ identifier: "ListNeonAuthOAuthClientsResponse" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4287,12 +4431,12 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "BucketObject" });
     case 2:
-      return S.Array(__S(817, __c51, 1));
+      return S.Array(__S(833, __c52, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           folders: __S(48, __c3, 0),
-          objects: __S(818, __c51, 2),
+          objects: __S(834, __c52, 2),
           prefix: S.String,
           next_cursor: S.optional(S.String),
           is_truncated: S.Boolean,
@@ -4300,7 +4444,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "BucketObjectsListResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4320,12 +4464,12 @@ function __c52(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buckets: __S(833, __c52, 1),
+          buckets: __S(849, __c53, 1),
         }),
       ).annotate({ identifier: "BucketsListResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4343,17 +4487,17 @@ function __c53(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectBranchCustomDomainsRequest" });
     case 1:
-      return S.Array(__S(880, __c55, 0));
+      return S.Array(__S(896, __c56, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          custom_domains: __S(849, __c53, 1),
-          pagination: S.optional(__S(864, __c54, 0)),
+          custom_domains: __S(865, __c54, 1),
+          pagination: S.optional(__S(880, __c55, 0)),
         }),
       ).annotate({ identifier: "ListProjectBranchCustomDomainsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4365,7 +4509,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CursorPagination" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4382,7 +4526,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "CustomDomain" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4400,37 +4544,14 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectBranchFunctionsRequest" });
     case 1:
-      return S.Array(__S(608, __c38, 0));
+      return S.Array(__S(624, __c39, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          functions: __S(897, __c56, 1),
-          pagination: S.optional(__S(864, __c54, 0)),
+          functions: __S(913, __c57, 1),
+          pagination: S.optional(__S(880, __c55, 0)),
         }),
       ).annotate({ identifier: "ListProjectBranchFunctionsResponse" });
-  }
-}
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          branch_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/projects/{project_id}/branches/{branch_id}/logs/fields",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListProjectBranchLogFieldsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          fields: __S(48, __c3, 0),
-        }),
-      ).annotate({ identifier: "ProjectBranchLogFieldsResponse" });
   }
 }
 function __c58(j: number): any {
@@ -4467,6 +4588,29 @@ function __c60(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           branch_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/projects/{project_id}/branches/{branch_id}/logs/fields",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListProjectBranchLogFieldsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(48, __c3, 0),
+        }),
+      ).annotate({ identifier: "ProjectBranchLogFieldsResponse" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          branch_id: S.String.pipe(T.Label()),
           field_name: S.String.pipe(T.Label()),
           since: S.optional(S.String.pipe(T.Query())),
           start_time: S.optional(S.String.pipe(T.Query())),
@@ -4490,7 +4634,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ProjectBranchLogFieldValuesResponse" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4510,12 +4654,12 @@ function __c61(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          triggers: __S(977, __c61, 1),
+          triggers: __S(993, __c62, 1),
         }),
       ).annotate({ identifier: "TriggersListResponse" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4548,7 +4692,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "PresignResponse" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4590,22 +4734,22 @@ function __c63(j: number): any {
           severity_text: S.optional(S.String),
           trace_id: S.optional(S.String),
           span_id: S.optional(S.String),
-          attributes: __S(544, __c34, 0),
+          attributes: __S(560, __c35, 0),
         }),
       ).annotate({ identifier: "ProjectBranchLogRecord" });
     case 2:
-      return S.Array(__S(1009, __c63, 1));
+      return S.Array(__S(1025, __c64, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(1010, __c63, 2),
+          logs: __S(1026, __c64, 2),
           next_cursor: S.optional(S.String),
           is_truncated: S.Boolean,
         }),
       ).annotate({ identifier: "ProjectBranchLogsQueryResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4645,7 +4789,7 @@ function __c64(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          weekdays: __S(1028, __c64, 4),
+          weekdays: __S(1044, __c65, 4),
           start_time: S.String,
           end_time: S.String,
         }),
@@ -4654,15 +4798,15 @@ function __c64(j: number): any {
       return S.suspend(() =>
         S.Struct({
           postgres_telemetry_enabled: S.optional(S.Boolean),
-          quota: S.optional(__S(1026, __c64, 2)),
-          allowed_ips: S.optional(__S(1027, __c64, 3)),
+          quota: S.optional(__S(1042, __c65, 2)),
+          allowed_ips: S.optional(__S(1043, __c65, 3)),
           enable_logical_replication: S.optional(S.Boolean),
-          maintenance_window: S.optional(__S(1029, __c64, 5)),
+          maintenance_window: S.optional(__S(1045, __c65, 5)),
           block_public_connections: S.optional(S.Boolean),
           block_vpc_connections: S.optional(S.Boolean),
           audit_log_level: S.optional(S.String),
           hipaa: S.optional(S.Boolean),
-          preload_libraries: S.optional(__S(1040, __c65, 0)),
+          preload_libraries: S.optional(__S(1056, __c66, 0)),
         }),
       ).annotate({ identifier: "ProjectSettingsData" });
     case 7:
@@ -4688,8 +4832,8 @@ function __c64(j: number): any {
           region_id: S.String,
           name: S.String,
           provisioner: S.String,
-          default_endpoint_settings: S.optional(__S(1025, __c64, 1)),
-          settings: S.optional(__S(1030, __c64, 6)),
+          default_endpoint_settings: S.optional(__S(1041, __c65, 1)),
+          settings: S.optional(__S(1046, __c65, 6)),
           pg_version: S.Number,
           proxy_host: S.String,
           branch_logical_size_limit: S.Number,
@@ -4705,7 +4849,7 @@ function __c64(j: number): any {
           consumption_period_end: S.String,
           quota_reset_at: S.optional(S.String),
           owner_id: S.String,
-          owner: S.optional(__S(1031, __c64, 7)),
+          owner: S.optional(__S(1047, __c65, 7)),
           compute_last_active_at: S.optional(S.String),
           org_id: S.optional(S.String),
           maintenance_scheduled_for: S.optional(S.String),
@@ -4714,17 +4858,17 @@ function __c64(j: number): any {
         }),
       ).annotate({ identifier: "Project" });
     case 9:
-      return S.Array(__S(1045, __c65, 5));
+      return S.Array(__S(1061, __c66, 5));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          project: __S(1032, __c64, 8),
-          branches: __S(1033, __c64, 9),
+          project: __S(1048, __c65, 8),
+          branches: __S(1049, __c65, 9),
         }),
       ).annotate({ identifier: "RecoverProjectResponse" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4748,7 +4892,7 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "BranchRestrictedAction" });
     case 3:
-      return S.Array(__S(1042, __c65, 2));
+      return S.Array(__S(1058, __c66, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -4784,18 +4928,18 @@ function __c65(j: number): any {
           ttl_interval_seconds: S.optional(S.Number),
           expires_at: S.optional(S.String),
           last_reset_at: S.optional(S.String),
-          created_by: S.optional(__S(1041, __c65, 1)),
+          created_by: S.optional(__S(1057, __c66, 1)),
           init_source: S.optional(S.String),
           restore_status: S.optional(S.String),
           restored_from: S.optional(S.String),
           restored_as: S.optional(S.String),
-          restricted_actions: S.optional(__S(1043, __c65, 3)),
-          recovery: S.optional(__S(1044, __c65, 4)),
+          restricted_actions: S.optional(__S(1059, __c66, 3)),
+          recovery: S.optional(__S(1060, __c66, 4)),
         }),
       ).annotate({ identifier: "Branch" });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4815,7 +4959,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "RegisterProjectBranchCustomDomainRequest" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4838,7 +4982,7 @@ function __c67(j: number): any {
         S.Struct({
           pg_settings: S.optional(__S(112, __c7, 0)),
           pgbouncer_settings: S.optional(__S(112, __c7, 0)),
-          preload_libraries: S.optional(__S(1040, __c65, 0)),
+          preload_libraries: S.optional(__S(1056, __c66, 0)),
         }),
       ).annotate({ identifier: "EndpointSettingsData" });
     case 2:
@@ -4855,7 +4999,7 @@ function __c67(j: number): any {
           type: S.String,
           current_state: S.String,
           pending_state: S.optional(S.String),
-          settings: __S(1073, __c67, 1),
+          settings: __S(1089, __c68, 1),
           pooler_enabled: S.Boolean,
           pooler_mode: S.String,
           disabled: S.Boolean,
@@ -4873,8 +5017,20 @@ function __c67(j: number): any {
         }),
       ).annotate({ identifier: "Endpoint" });
     case 3:
-      return S.Array(__S(1074, __c67, 2));
+      return S.Array(__S(1090, __c68, 2));
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          branch: __S(1061, __c66, 5),
+          endpoints: S.optional(__S(1091, __c68, 3)),
+          operations: __S(1105, __c69, 1),
+        }),
+      ).annotate({ identifier: "RestoreSnapshotResponse" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -4891,19 +5047,11 @@ function __c67(j: number): any {
           total_duration_ms: S.Number,
         }),
       ).annotate({ identifier: "Operation" });
-    case 5:
-      return S.Array(__S(1076, __c67, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          branch: __S(1045, __c65, 5),
-          endpoints: S.optional(__S(1075, __c67, 3)),
-          operations: __S(1077, __c67, 5),
-        }),
-      ).annotate({ identifier: "RestoreSnapshotResponse" });
+    case 1:
+      return S.Array(__S(1104, __c69, 0));
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4934,7 +5082,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "CredentialSecret" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4952,7 +5100,23 @@ function __c69(j: number): any {
       ).annotate({ identifier: "RevokeCredentialRequest" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/projects/count", code: 200 })),
+      ).annotate({ identifier: "CountProjectsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "ProjectsCountResponse" });
+  }
+}
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4981,7 +5145,7 @@ function __c70(j: number): any {
             S.String,
             S.Redacted(S.String, { disallowJsonEncode: true }),
           ]).pipe(T.SensitiveValue({})),
-          scopes: __S(1344, __c84, 0),
+          scopes: __S(1392, __c87, 0),
           branch_id: S.String,
           principal_type: S.String,
           created_at: S.String,
@@ -4990,23 +5154,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "RotateCredentialResponse" });
   }
 }
-function __c71(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/projects/count", code: 200 })),
-      ).annotate({ identifier: "CountProjectsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-        }),
-      ).annotate({ identifier: "ProjectsCountResponse" });
-  }
-}
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5034,7 +5182,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "NeonAuthOAuthClientSecret" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5051,7 +5199,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "RotateProjectBranchRealtimeSecretRequest" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5076,13 +5224,14 @@ function __c74(j: number): any {
       ).annotate({ identifier: "SendNeonAuthTestEmailResponse" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           org_id: S.String.pipe(T.Label()),
           spending_limit_cents: S.Number,
+          spending_limit_enabled: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -5093,7 +5242,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "SetOrganizationSpendingLimitRequest" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5120,7 +5269,7 @@ function __c76(j: number): any {
       ).annotate({ identifier: "UpdateBranchNeonAuthOauthProviderRequest" });
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5144,7 +5293,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "NeonAuthLogsExportConfig" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5167,7 +5316,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "UpdateNeonAuthOAuthClientRequest" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5185,8 +5334,8 @@ function __c79(j: number): any {
           enabled: S.optional(S.Boolean),
           login_page: S.optional(S.String),
           consent_page: S.optional(S.String),
-          mcp: S.optional(__S(1264, __c79, 0)),
-          resources: S.optional(__S(482, __c30, 2)),
+          mcp: S.optional(__S(1296, __c81, 0)),
+          resources: S.optional(__S(514, __c32, 2)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -5197,7 +5346,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UpdateNeonAuthOAuthProviderPluginRequest" });
   }
 }
-function __c80(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5216,50 +5365,7 @@ function __c80(j: number): any {
       ).annotate({ identifier: "UpdateProjectBranchFunctionRequest" });
   }
 }
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: __S(160, __c10, 0),
-          function_slug: S.optional(S.String),
-          name: S.optional(S.String),
-          function_path: S.optional(S.String),
-          schedule: S.optional(__S(161, __c10, 1)),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "ScheduleTriggerUpdateRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: __S(162, __c10, 2),
-          function_slug: S.optional(S.String),
-          name: S.optional(S.String),
-          function_path: S.optional(S.String),
-          storage_object_created: S.optional(__S(163, __c10, 3)),
-          enabled: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "StorageObjectCreatedTriggerUpdateRequest" });
-    case 2:
-      return S.suspend(() => S.Union([__S(1296, __c81, 0), __S(1297, __c81, 1)]));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          branch_id: S.String.pipe(T.Label()),
-          trigger_id: S.String.pipe(T.Label()),
-          body: __S(1298, __c81, 2).pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/projects/{project_id}/branches/{branch_id}/triggers/{trigger_id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateProjectBranchTriggerRequest" });
-  }
-}
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5284,7 +5390,98 @@ function __c82(j: number): any {
       ).annotate({ identifier: "NeonAuthCreateNewUserResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "UpdateProjectBranchRoleRequestRole" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          branch_id: S.String.pipe(T.Label()),
+          role_name: S.String.pipe(T.Label()),
+          role: __S(1344, __c84, 0),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/projects/{project_id}/branches/{branch_id}/roles/{role_name}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateProjectBranchRoleRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          branch_id: S.String,
+          name: S.String,
+          password: S.optional(
+            S.Union([S.String, S.Redacted(S.String, { disallowJsonEncode: true })]).pipe(
+              T.SensitiveValue({}),
+            ),
+          ),
+          protected: S.optional(S.Boolean),
+          authentication_method: S.optional(S.String),
+          created_at: S.String,
+          updated_at: S.String,
+        }),
+      ).annotate({ identifier: "Role" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          role: __S(1346, __c84, 2),
+          operations: __S(1105, __c69, 1),
+        }),
+      ).annotate({ identifier: "UpdateProjectBranchRoleResponse" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: __S(160, __c10, 0),
+          function_slug: S.optional(S.String),
+          name: S.optional(S.String),
+          function_path: S.optional(S.String),
+          schedule: S.optional(__S(161, __c10, 1)),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "ScheduleTriggerUpdateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: __S(162, __c10, 2),
+          function_slug: S.optional(S.String),
+          name: S.optional(S.String),
+          function_path: S.optional(S.String),
+          storage_object_created: S.optional(__S(163, __c10, 3)),
+          enabled: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "StorageObjectCreatedTriggerUpdateRequest" });
+    case 2:
+      return S.suspend(() => S.Union([__S(1360, __c85, 0), __S(1361, __c85, 1)]));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          branch_id: S.String.pipe(T.Label()),
+          trigger_id: S.String.pipe(T.Label()),
+          body: __S(1362, __c85, 2).pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/projects/{project_id}/branches/{branch_id}/triggers/{trigger_id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateProjectBranchTriggerRequest" });
+  }
+}
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5292,7 +5489,7 @@ function __c83(j: number): any {
           project_id: S.String.pipe(T.Label()),
           branch_id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          scopes: __S(1344, __c84, 0),
+          scopes: __S(1392, __c87, 0),
           principal_type: S.String,
           expires_at: S.optional(S.String),
         }).pipe(
@@ -5316,7 +5513,7 @@ function __c83(j: number): any {
             S.String,
             S.Redacted(S.String, { disallowJsonEncode: true }),
           ]).pipe(T.SensitiveValue({})),
-          scopes: __S(1344, __c84, 0),
+          scopes: __S(1392, __c87, 0),
           branch_id: S.String,
           created_at: S.String,
           expires_at: S.optional(S.String),
@@ -5324,13 +5521,13 @@ function __c83(j: number): any {
       ).annotate({ identifier: "CreateCredentialResponse" });
   }
 }
-function __c84(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c85(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

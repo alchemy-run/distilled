@@ -2,16 +2,6 @@
   "description": "Align rules#ListsCreate with distilled cloudflare/rules createList",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#CreateList/input/target",
-      "value": "com.cloudflare.rules#CreateListRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.rules#CreateList/output/target",
-      "value": "com.cloudflare.rules#CreateListResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.rules#CreateList/errors",
       "value": [

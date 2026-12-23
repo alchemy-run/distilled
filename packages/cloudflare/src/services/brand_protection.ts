@@ -62,21 +62,80 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type BulkQueryRequestQueriesItemMap = { [key: string]: unknown | undefined };
-export type BulkQueryRequestQueriesList = Array<BulkQueryRequestQueriesItemMap>;
-export interface BulkQueryRequest {
+export type BulkCreateQueriesRequestQuery = { [key: string]: unknown | undefined };
+export type BulkCreateQueriesRequestQueries = Array<BulkCreateQueriesRequestQuery>;
+export interface BulkCreateQueriesRequest {
   accountId: string;
-  queries?: BulkQueryRequestQueriesList | undefined;
+  queries?: BulkCreateQueriesRequestQueries | undefined;
 }
-export interface BulkQueryResponse {}
+export interface BulkCreateQueriesResponse {}
+/** `dismiss` to dismiss the matches, or `undismiss` to restore them. */
+export type BulkDismissMatchesRequestAction = "dismiss" | "undismiss";
+/** Legacy format; prefer `matches`. Match IDs to update. Each ID changes the match for every query that shares it, not just one query. 1 to 100 items; duplicate IDs are rejected. */
+export type BulkDismissMatchesRequestMatchIds = Array<number>;
+export interface BulkDismissMatchesRequestMatch {
+  /** ID of the matched domain, as returned in `domain_id` by List domain matches with `include_domain_id=true`. */
+  domainId: number;
+  /** ID of the domain query. */
+  queryId: number;
+}
+/** Matches to update, as (`query_id`, `domain_id`) pairs. Each pair changes the match for that query only. 1 to 100 items; duplicate pairs are rejected. Send only one format. If both are supplied, `match_ids` takes precedence and `matches` is ignored. */
+export type BulkDismissMatchesRequestMatches = Array<BulkDismissMatchesRequestMatch>;
+export interface BulkDismissMatchesRequest {
+  accountId: string;
+  /** `dismiss` to dismiss the matches, or `undismiss` to restore them. */
+  action: BulkDismissMatchesRequestAction | (string & {});
+  /** Legacy format; prefer `matches`. Match IDs to update. Each ID changes the match for every query that shares it, not just one query. 1 to 100 items; duplicate IDs are rejected. */
+  matchIds?: BulkDismissMatchesRequestMatchIds | undefined;
+  /** Matches to update, as (`query_id`, `domain_id`) pairs. Each pair changes the match for that query only. 1 to 100 items; duplicate pairs are rejected. Send only one format. If both are supplied, `match_ids` takes precedence and `matches` is ignored. */
+  matches?: BulkDismissMatchesRequestMatches | undefined;
+}
+export interface BulkDismissMatchesResponseResultObjectResult {
+  domainId: number;
+  /** Why this item failed, such as `Query not found` or `Match not found`. */
+  error?: string | null | undefined;
+  queryId: number;
+  /** Whether this item succeeded. Items already in the requested state succeed. */
+  success: boolean;
+}
+export type BulkDismissMatchesResponseResultObjectResults =
+  Array<BulkDismissMatchesResponseResultObjectResult>;
+export interface BulkDismissMatchesResponseObjectResult {
+  results: BulkDismissMatchesResponseResultObjectResults;
+}
+export interface BulkDismissMatchesResponseResultObject {
+  result: BulkDismissMatchesResponseObjectResult;
+  success: boolean;
+}
+export interface BulkDismissMatchesResponseResult {
+  error?: string | null | undefined;
+  matchId: number;
+  success: boolean;
+}
+export type BulkDismissMatchesResponseObjectResults = Array<BulkDismissMatchesResponseResult>;
+export interface BulkDismissMatchesResultObjectResult {
+  results: BulkDismissMatchesResponseObjectResults;
+}
+export interface BulkDismissMatchesResponseObject {
+  result: BulkDismissMatchesResultObjectResult;
+  success: boolean;
+}
+export type BulkDismissMatchesResult =
+  | BulkDismissMatchesResponseResultObject
+  | BulkDismissMatchesResponseObject;
+export type BulkDismissMatchesResponse = BulkDismissMatchesResult;
+export interface ClearAlertsRequest {
+  accountId: string;
+}
+export interface ClearAlertsResponse {}
 export interface CreateBrandRequest {
   accountId: string;
 }
 export interface CreateBrandResponse {}
-export interface CreateBrandForAccountRequest {
+export interface CreateBrandPatternRequest {
   accountId: string;
 }
-export interface CreateBrandForAccountResponse {}
+export interface CreateBrandPatternResponse {}
 export interface CreateLogoRequest {
   accountId: string;
   tag?: string | undefined;
@@ -84,16 +143,33 @@ export interface CreateLogoRequest {
   threshold?: number | undefined;
   image?: string | File | Blob | undefined;
 }
-export interface BrandProtectionApiLogo {
+export interface CreateLogoResponse {
   id?: number | null | undefined;
   tag?: string | null | undefined;
   uploadPath?: string | null | undefined;
 }
-export interface CreateQueryRequestStringMatchesItem {
+export interface CreateLogoQueryRequest {
+  accountId: string;
+  /** Base64 encoded image data. Can include data URI prefix (e.g., 'data:image/png;base64,...') or just the base64 string. Supported formats: PNG, JPEG, GIF, WebP, BMP, and SVG. ICO is also accepted when the data includes a `data:image/x-icon;base64,` prefix. */
+  imageData: string;
+  /** If true, also search previously scanned images for matches above the similarity threshold. Defaults to `true`. */
+  searchLookback?: boolean | undefined;
+  /** Minimum similarity score (0-1) required for visual matches */
+  similarityThreshold: number;
+  /** Name of the logo query. Must be unique among the account's logo queries. */
+  tag: string;
+}
+export interface CreateLogoQueryResponse {
+  message: string;
+  /** ID of the created logo query. */
+  queryId?: number | null | undefined;
+  success: boolean;
+}
+export interface CreateQueryRequestStringMatch {
   maxEditDistance?: number | undefined;
   pattern: string;
 }
-export type CreateQueryRequestStringMatchesList = Array<CreateQueryRequestStringMatchesItem>;
+export type CreateQueryRequestStringMatches = Array<CreateQueryRequestStringMatch>;
 export interface CreateQueryRequest {
   accountId: string;
   id?: string | undefined;
@@ -101,7 +177,7 @@ export interface CreateQueryRequest {
   scan?: boolean | undefined;
   maxTime?: string | null | undefined;
   minTime?: string | null | undefined;
-  stringMatches?: CreateQueryRequestStringMatchesList | undefined;
+  stringMatches?: CreateQueryRequestStringMatches | undefined;
   bodyScan?: boolean | undefined;
   bodyTag?: string | undefined;
 }
@@ -114,54 +190,61 @@ export interface CreateScanPageRequest {
   accountId: string;
 }
 export interface CreateScanPageResponse {}
+export interface CreateSearchRequest {
+  accountId: string;
+}
+export interface CreateSearchResponse {}
+export interface CreateSubmitRequest {
+  accountId: string;
+}
+export type CreateSubmitResponseSkippedUrl = { [key: string]: unknown | undefined };
+export type CreateSubmitResponseSkippedUrls = Array<CreateSubmitResponseSkippedUrl>;
+export type CreateSubmitResponseSubmittedUrl = { [key: string]: unknown | undefined };
+export type CreateSubmitResponseSubmittedUrls = Array<CreateSubmitResponseSubmittedUrl>;
+export interface CreateSubmitResponse {
+  skippedUrls?: CreateSubmitResponseSkippedUrls | null | undefined;
+  submittedUrls?: CreateSubmitResponseSubmittedUrls | null | undefined;
+}
 export interface CreateTrialRequest {
   accountId: string;
   brand: string;
 }
-export interface CreateTrialResponseMatchesItem {
+export interface CreateTrialResponseMatch {
   confidence: number;
   domain: string;
   domainId: number;
   firstSeen: string;
   reason: string;
 }
-export type CreateTrialResponseMatchesList = Array<CreateTrialResponseMatchesItem>;
+export type CreateTrialResponseMatches = Array<CreateTrialResponseMatch>;
 export interface CreateTrialResponse {
-  matches: CreateTrialResponseMatchesList;
+  matches: CreateTrialResponseMatches;
   totalAnalyzed: number;
   totalMatches: number;
   truncated: boolean;
 }
-export interface CreateV2LogoRequest {
-  accountId: string;
-  /** Base64 encoded image data. Can include data URI prefix (e.g., 'data:image/png;base64,...') or just the base64 string. Supported formats: PNG, JPEG, GIF, WebP, BMP, and SVG. ICO is also accepted when the data includes a `data:image/x-icon;base64,` prefix. */
-  imageData: string;
-  /** If true, also search previously scanned images for matches above the similarity threshold. Defaults to `true`. */
-  searchLookback?: boolean | undefined;
-  /** Minimum similarity score (0-1) required for visual matches */
-  similarityThreshold: number;
-  /** Name of the logo query. Must be unique among the account's logo queries. */
-  tag: string;
-}
-export interface CreateV2LogoResponse {
-  message: string;
-  /** ID of the created logo query. */
-  queryId?: number | null | undefined;
-  success: boolean;
-}
-export interface DeleteBrandRequest {
+export interface DeleteBrandPatternsRequest {
   accountId: string;
 }
-export interface DeleteBrandResponse {}
-export interface DeleteBrandForAccountRequest {
+export interface DeleteBrandPatternsResponse {}
+export interface DeleteBrandsRequest {
   accountId: string;
 }
-export interface DeleteBrandForAccountResponse {}
+export interface DeleteBrandsResponse {}
 export interface DeleteLogoRequest {
   accountId: string;
   logoId: string;
 }
 export interface DeleteLogoResponse {}
+export interface DeleteLogoQueryRequest {
+  accountId: string;
+  /** ID of the logo query. */
+  queryId: string;
+}
+export interface DeleteLogoQueryResponse {
+  message: string;
+  success: boolean;
+}
 export interface DeleteQueryRequest {
   accountId: string;
   id?: string | undefined;
@@ -169,48 +252,38 @@ export interface DeleteQueryRequest {
   scan?: boolean | undefined;
 }
 export interface DeleteQueryResponse {}
-export interface DeleteV2LogoRequest {
-  accountId: string;
-  /** ID of the logo query. */
-  queryId: string;
-}
-export interface DeleteV2LogoResponse {
-  message: string;
-  success: boolean;
-}
-export interface DismissQueryRequest {
+export interface DismissQueryMatchRequest {
   accountId: string;
   queryId: number;
   domainId: number;
 }
-export interface DismissQueryResponse {}
-export interface DismissQueryForAccountRequest {
+export interface DismissQueryMatchResponse {}
+export interface DismissQueryMatchV2Request {
   accountId: string;
   /** ID of the domain query that the match belongs to. */
   queryId: number;
   /** ID of the matched domain, as returned in `domain_id` by List domain matches with `include_domain_id=true`. */
   domainId: number;
 }
-export interface DismissQueryForAccountResponse {
+export interface DismissQueryMatchV2Response {
   dismissed: boolean;
   domainId: number;
   queryId: number;
 }
-export type DownloadLogoMatchRequestLogoIdList = Array<string>;
-export interface DownloadLogoMatchRequest {
+export type DownloadLogoMatchesRequestLogoId = Array<string>;
+export interface DownloadLogoMatchesRequest {
   accountId: string;
-  logoId?: DownloadLogoMatchRequestLogoIdList | undefined;
+  logoId?: DownloadLogoMatchesRequestLogoId | undefined;
   offset?: string | undefined;
   limit?: string | undefined;
 }
-export type BrandProtectionApiLogoMatchMatchesItemMap = { [key: string]: unknown | undefined };
-export type BrandProtectionApiLogoMatchMatchesList =
-  Array<BrandProtectionApiLogoMatchMatchesItemMap>;
-export interface BrandProtectionApiLogoMatch {
-  matches?: BrandProtectionApiLogoMatchMatchesList | null | undefined;
+export type ListLogoMatchesResponseMatch = { [key: string]: unknown | undefined };
+export type ListLogoMatchesResponseMatches = Array<ListLogoMatchesResponseMatch>;
+export interface ListLogoMatchesResponse {
+  matches?: ListLogoMatchesResponseMatches | null | undefined;
   total?: number | null | undefined;
 }
-export interface DownloadMatchRequest {
+export interface DownloadMatchesRequest {
   accountId: string;
   id?: string | undefined;
   offset?: number | undefined;
@@ -218,41 +291,28 @@ export interface DownloadMatchRequest {
   includeDomainId?: boolean | undefined;
   includeDismissed?: boolean | undefined;
 }
-export type BrandProtectionApiQueryMatchMatchesItemMap = { [key: string]: unknown | undefined };
-export type BrandProtectionApiQueryMatchMatchesList =
-  Array<BrandProtectionApiQueryMatchMatchesItemMap>;
-export interface BrandProtectionApiQueryMatch {
-  matches?: BrandProtectionApiQueryMatchMatchesList | null | undefined;
+export type ListMatchesResponseMatch = { [key: string]: unknown | undefined };
+export type ListMatchesResponseMatches = Array<ListMatchesResponseMatch>;
+export interface ListMatchesResponse {
+  matches?: ListMatchesResponseMatches | null | undefined;
   total?: number | null | undefined;
 }
-export interface EditAlertRequest {
+export interface EditAlertsRequest {
   accountId: string;
 }
-export interface EditAlertResponse {}
-export interface EditAlert2Request {
-  accountId: string;
-}
-export interface EditAlert2Response {}
-export interface EditAlert3Request {
-  accountId: string;
-}
-export interface EditAlert3Response {}
-export interface EditAlertForAccountRequest {
-  accountId: string;
-}
-export interface EditAlertForAccountResponse {}
+export interface EditAlertsResponse {}
 export interface EditClearRequest {
   accountId: string;
 }
 export interface EditClearResponse {}
-export interface EditQueryRequestStringMatchesItem {
+export interface EditQueryRequestStringMatch {
   /** Maximum Levenshtein edit distance for fuzzy matching. */
   maxEditDistance?: number | undefined;
   /** The pattern to match against. */
   pattern: string;
 }
 /** Updated pattern match constraints. When provided, replaces the existing string_matches. */
-export type EditQueryRequestStringMatchesList = Array<EditQueryRequestStringMatchesItem>;
+export type EditQueryRequestStringMatches = Array<EditQueryRequestStringMatch>;
 export interface EditQueryRequest {
   accountId: string;
   /** The query ID to update (required when updating tag or scan). */
@@ -260,7 +320,7 @@ export interface EditQueryRequest {
   /** Whether to scan matches. */
   scan?: boolean | undefined;
   /** Updated pattern match constraints. When provided, replaces the existing string_matches. */
-  stringMatches?: EditQueryRequestStringMatchesList | undefined;
+  stringMatches?: EditQueryRequestStringMatches | undefined;
   /** Query tag. Required as identifier when updating string_matches. */
   tag?: string | undefined;
 }
@@ -269,52 +329,33 @@ export interface EditRefuteRequest {
   accountId: string;
 }
 export interface EditRefuteResponse {}
-export interface GetRequest {}
-export interface GetResponse {}
-export interface Get2Request {}
-export interface Get2Response {}
-export interface Get3Request {}
-export interface Get3Response {}
+export interface EditVerifyRequest {
+  accountId: string;
+}
+export interface EditVerifyResponse {}
 export interface GetAlertRequest {
   accountId: string;
 }
 export interface GetAlertResponse {}
-export interface GetBrandRequest {
+export interface GetBrandProtectionUrlInfoRequest {
   accountId: string;
 }
-export interface GetBrandResponse {}
-export interface GetBrandForAccountRequest {
-  accountId: string;
+export interface GetBrandProtectionUrlInfoResponseResultItem {
+  /** Number of saved domain and logo queries in the account. */
+  totalQueries: number;
 }
-export interface GetBrandForAccountResponse {}
+export type GetBrandProtectionUrlInfoResponseResult =
+  Array<GetBrandProtectionUrlInfoResponseResultItem>;
+export type GetBrandProtectionUrlInfoResponse = GetBrandProtectionUrlInfoResponseResult;
 export interface GetDomainInfoRequest {
   accountId: string;
 }
 export interface GetDomainInfoResponse {}
-export type GetLogoMatchRequestLogoIdList = Array<string>;
-export interface GetLogoMatchRequest {
-  accountId: string;
-  logoId?: GetLogoMatchRequestLogoIdList | undefined;
-  offset?: string | undefined;
-  limit?: string | undefined;
-}
-export interface GetLogosRequest {
+export interface GetLogoRequest {
   accountId: string;
   logoId: string;
 }
-export interface GetLogosResponse {}
-export interface GetMatchRequest {
-  accountId: string;
-  id?: string | undefined;
-  offset?: number | undefined;
-  limit?: number | undefined;
-  includeDomainId?: boolean | undefined;
-  includeDismissed?: boolean | undefined;
-}
-export interface GetQueryRequest {
-  accountId: string;
-}
-export interface GetQueryResponse {}
+export interface GetLogoResponse {}
 export interface GetRecentSubmissionRequest {
   accountId: string;
 }
@@ -331,35 +372,210 @@ export interface GetTrackedDomainRequest {
   accountId: string;
 }
 export interface GetTrackedDomainResponse {}
-export interface GetV2LogoRequest {
+export interface GetUrlRequest {
   accountId: string;
-  /** ID of a logo query. When set, `result` is that single query object instead of an array. */
+  /** An HTTP or HTTPS URL. */
+  url?: string | undefined;
+  urlId?: string | undefined;
+}
+export interface GetUrlResponseResultItem {
+  country?: string | null | undefined;
+  malicious?: boolean | null | undefined;
+  scanSuccess?: boolean | null | undefined;
+  scannedUrl?: string | null | undefined;
+  submittedAt: string;
+  url: string;
+  urlId: string;
+  visibility?: string | null | undefined;
+}
+export type GetUrlResponseResult = Array<GetUrlResponseResultItem>;
+export type GetUrlResponse = GetUrlResponseResult;
+export interface GetUrlInfoRequest {
+  accountId: string;
+}
+export type GetUrlInfoResponseResultItem = { [key: string]: unknown | undefined };
+export type GetUrlInfoResponseResult = Array<GetUrlInfoResponseResultItem>;
+export interface GetUrlInfoResponse {
+  result: GetUrlInfoResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListBrandPatternsRequest {
+  accountId: string;
+}
+export interface ListBrandPatternsResponse {}
+export interface ListBrandsRequest {
+  accountId: string;
+}
+export interface ListBrandsResponse {}
+/** ID of a domain query, or a comma-separated list of domain query IDs. When you pass several IDs, matches are deduplicated by domain and each match includes a `match_details` array with per-query metadata and dismissed state. */
+export type ListDomainMatchesRequestQueryId = Array<string>;
+/** Filter matches by quality. Options: 'high' or 'low' */
+export type ListDomainMatchesRequestQuality = "high" | "low";
+/** Field to sort by: `domain`, `first_seen`, or `registrar`. Defaults to `first_seen`. */
+export type ListDomainMatchesRequestOrderBy = "domain" | "first_seen" | "registrar";
+/** Sort direction: `asc` or `desc`. Defaults to `desc`. For single-query requests, `asc` applies only when `orderBy` is set. */
+export type ListDomainMatchesRequestOrder = "asc" | "desc";
+export interface ListDomainMatchesRequest {
+  accountId: string;
+  /** Number of matches to skip, for pagination. Defaults to 0. */
+  offset?: string | undefined;
+  /** Maximum number of matches to return. Defaults to 50. */
+  limit?: string | undefined;
+  /** ID of a domain query, or a comma-separated list of domain query IDs. When you pass several IDs, matches are deduplicated by domain and each match includes a `match_details` array with per-query metadata and dismissed state. */
+  queryId: ListDomainMatchesRequestQueryId;
+  /** Set to `true` to include `domain_id` on each match. Required to dismiss or undismiss a match. Defaults to `false`. */
+  includeDomainId?: string | undefined;
+  /** Set to `false` to exclude dismissed matches. Dismissed matches are included when this is omitted or `true`. */
+  includeDismissed?: string | undefined;
+  /** Return only matches whose domain contains this text (case-insensitive). */
+  domainSearch?: string | undefined;
+  /** Filter matches by quality. Options: 'high' or 'low' */
+  quality?: ListDomainMatchesRequestQuality | (string & {}) | undefined;
+  /** Field to sort by: `domain`, `first_seen`, or `registrar`. Defaults to `first_seen`. */
+  orderBy?: ListDomainMatchesRequestOrderBy | (string & {}) | undefined;
+  /** Sort direction: `asc` or `desc`. Defaults to `desc`. For single-query requests, `asc` applies only when `orderBy` is set. */
+  order?: ListDomainMatchesRequestOrder | (string & {}) | undefined;
+}
+/** The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited. */
+export interface ListDomainMatchesResponseDailyLimit {
+  /** New matches this account can store per UTC day. */
+  limit: number;
+  /** True once today's limit is reached; new matches are not stored until `resets_at`. */
+  reached: boolean;
+  /** New matches the account can still store today. */
+  remaining: number;
+  /** Next 00:00 UTC, when the daily count resets. */
+  resetsAt: string;
+  /** New matches stored so far today (UTC). */
+  used: number;
+}
+export type ListDomainMatchesResponseMatchAiVerdict =
+  | "confirmed"
+  | "rejected"
+  | "unavailable"
+  | "not_sent";
+export type ListDomainMatchesResponseMatchDetailAiVerdict =
+  | "confirmed"
+  | "rejected"
+  | "unavailable"
+  | "not_sent";
+export type ListDomainMatchesResponseMatchDetailQuality = "high" | "low";
+export interface ListDomainMatchesResponseMatchDetail {
+  aiVerdict: ListDomainMatchesResponseMatchDetailAiVerdict | null;
+  /** Individual dismissed state for this specific match. */
+  dismissed: boolean;
+  editDistance: number | null;
+  matchCategory: string | null;
+  /** ID of the match. Accepted by the legacy `match_ids` format. */
+  matchId: number;
+  quality: ListDomainMatchesResponseMatchDetailQuality;
+  /** ID of the domain query that produced this match. */
+  queryId: number;
+  /** Tag associated with the query, if one exists. */
+  queryTag: string | null;
+}
+/** Per-match detail objects with query metadata and individual dismissed state. Only present when multiple query_ids are requested. */
+export type ListDomainMatchesResponseMatchDetails = Array<ListDomainMatchesResponseMatchDetail>;
+export interface ListDomainMatchesResponseMatchPublicScans {
+  submissionId: string;
+}
+export type ListDomainMatchesResponseMatchQuality = "high" | "low";
+export interface ListDomainMatchesResponseMatch {
+  aiVerdict: ListDomainMatchesResponseMatchAiVerdict | null;
+  /** Whether the match is dismissed. Only present for single-query requests. For multi-query requests, use the dismissed field in each match_details entry. */
+  dismissed?: boolean | null | undefined;
+  /** The matched domain name. */
+  domain: string;
+  /** ID of the matched domain. Present only when `include_domain_id=true`. Use it with `query_id` to dismiss or undismiss the match. */
+  domainId?: number | null | undefined;
+  editDistance: number | null;
+  /** When the domain was matched. For multi-query requests, the most recent match time across the requested queries. */
+  firstSeen: string;
+  matchCategory: string | null;
+  /** Per-match detail objects with query metadata and individual dismissed state. Only present when multiple query_ids are requested. */
+  matchDetails?: ListDomainMatchesResponseMatchDetails | null | undefined;
+  publicScans: ListDomainMatchesResponseMatchPublicScans | null;
+  quality: ListDomainMatchesResponseMatchQuality;
+  /** Registrar of the matched domain, if known. */
+  registrar: string | null;
+  scanStatus: string;
+  scanSubmissionId: number | null;
+  source: string | null;
+}
+export type ListDomainMatchesResponseMatches = Array<ListDomainMatchesResponseMatch>;
+export interface ListDomainMatchesResponse {
+  /** The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited. */
+  dailyLimit: ListDomainMatchesResponseDailyLimit | null;
+  matches: ListDomainMatchesResponseMatches;
+  /** Number of matching domains available for pagination. For requests with several `query_id` values, matches are deduplicated from at most 5,000 query-domain rows, so `total` can be lower than the actual number of matches. */
+  total: number;
+}
+export interface ListDomainQueriesRequest {
+  accountId: string;
+  /** ID of a domain query. When set, `result` is that single query object instead of an array, and `page` and `per_page` are ignored. */
   id?: string | undefined;
-  /** Set to `true` to include each logo image as base64 data in `image_data`, with its MIME type in `content_type`. */
-  download?: string | undefined;
+  /** Page number for paginated list requests. Defaults to 1 when only per_page is supplied. Omit page and per_page to return every query. */
+  page?: number | undefined;
+  /** Number of queries per page for paginated list requests. Defaults to 100 when only page is supplied. Maximum 100. Omit page and per_page to return every query. */
+  perPage?: number | undefined;
 }
-export interface GetV2LogoResponseBodyItem {
-  /** MIME type of the image (only present when download=true) */
-  contentType?: string | null | undefined;
-  /** ID of the logo query. */
-  id: number;
-  /** Base64-encoded image data (only present when download=true) */
-  imageData?: string | null | undefined;
-  r2Path: string;
-  /** Minimum similarity score (0-1) required for a visual match. */
-  similarityThreshold: number;
-  /** Name of the logo query. */
-  tag: string;
-  /** When the logo was uploaded. */
-  uploadedAt: string | null;
+export interface ListDomainQueriesResponseResultListItemParametersStringMatch {
+  pattern: string;
 }
-export type GetV2LogoResponseBodyList = Array<GetV2LogoResponseBodyItem>;
-export type GetV2LogoResponse = GetV2LogoResponseBodyList;
+export type ListDomainQueriesResponseListItemParametersStringMatches =
+  Array<ListDomainQueriesResponseResultListItemParametersStringMatch>;
+export interface ListDomainQueriesResponseResultListItemParameters {
+  maxTime?: string | null | undefined;
+  minTime?: string | null | undefined;
+  stringMatches: ListDomainQueriesResponseListItemParametersStringMatches;
+}
+export interface ListDomainQueriesResponseResultListItem {
+  created: string;
+  parameters: ListDomainQueriesResponseResultListItemParameters | null;
+  queryId: number;
+  queryTag: string;
+  scan: boolean;
+  updated: string;
+}
+export type ListDomainQueriesResponseResultList = Array<ListDomainQueriesResponseResultListItem>;
+export type ListDomainQueriesResponseResultCreatedParametersStringMatch =
+  ListDomainQueriesResponseResultListItemParametersStringMatch;
+export type ListDomainQueriesResponseCreatedParametersStringMatches =
+  Array<ListDomainQueriesResponseResultListItemParametersStringMatch>;
+export interface ListDomainQueriesResponseResultCreatedParameters {
+  maxTime?: string | null | undefined;
+  minTime?: string | null | undefined;
+  stringMatches: ListDomainQueriesResponseCreatedParametersStringMatches;
+}
+export interface ListDomainQueriesResponseResultCreated {
+  created: string;
+  parameters: ListDomainQueriesResponseResultCreatedParameters | null;
+  queryId: number;
+  queryTag: string;
+  scan: boolean;
+  updated: string;
+}
+export type ListDomainQueriesResponseResult =
+  | ListDomainQueriesResponseResultList
+  | ListDomainQueriesResponseResultCreated;
+export type ListDomainQueriesResponse = ListDomainQueriesResponseResult;
+export type ListLogoMatchesRequestLogoId = Array<string>;
+export interface ListLogoMatchesRequest {
+  accountId: string;
+  logoId?: ListLogoMatchesRequestLogoId | undefined;
+  offset?: string | undefined;
+  limit?: string | undefined;
+}
 /** Field to sort by: `matchedAt`, `domain`, `similarityScore`, or `registrar`. Defaults to `matchedAt`. */
-export type GetV2LogoMatchRequestOrderBy = "matchedAt" | "domain" | "similarityScore" | "registrar";
+export type ListLogoMatchesV2RequestOrderBy =
+  | "matchedAt"
+  | "domain"
+  | "similarityScore"
+  | "registrar";
 /** Sort direction: `asc` or `desc`. Defaults to `desc`. */
-export type GetV2LogoMatchRequestOrder = "asc" | "desc";
-export interface GetV2LogoMatchRequest {
+export type ListLogoMatchesV2RequestOrder = "asc" | "desc";
+export interface ListLogoMatchesV2Request {
   accountId: string;
   /** Number of matches to skip, for pagination. Defaults to 0. */
   offset?: string | undefined;
@@ -370,11 +586,11 @@ export interface GetV2LogoMatchRequest {
   /** Set to `true` to include each matched image as base64 data in `image_data`, with its MIME type in `content_type`. */
   download?: string | undefined;
   /** Field to sort by: `matchedAt`, `domain`, `similarityScore`, or `registrar`. Defaults to `matchedAt`. */
-  orderBy?: GetV2LogoMatchRequestOrderBy | (string & {}) | undefined;
+  orderBy?: ListLogoMatchesV2RequestOrderBy | (string & {}) | undefined;
   /** Sort direction: `asc` or `desc`. Defaults to `desc`. */
-  order?: GetV2LogoMatchRequestOrder | (string & {}) | undefined;
+  order?: ListLogoMatchesV2RequestOrder | (string & {}) | undefined;
 }
-export interface GetV2LogoMatchResponseMatchesItem {
+export interface ListLogoMatchesV2ResponseMatch {
   /** MIME type of the matched image (only present when download=true) */
   contentType?: string | null | undefined;
   /** Domain where the matching image was found, if known. */
@@ -393,245 +609,56 @@ export interface GetV2LogoMatchResponseMatchesItem {
   similarityScore: number;
   urlScanId: string | null;
 }
-export type GetV2LogoMatchResponseMatchesList = Array<GetV2LogoMatchResponseMatchesItem>;
-export interface GetV2LogoMatchResponse {
-  matches: GetV2LogoMatchResponseMatchesList;
+export type ListLogoMatchesV2ResponseMatches = Array<ListLogoMatchesV2ResponseMatch>;
+export interface ListLogoMatchesV2Response {
+  matches: ListLogoMatchesV2ResponseMatches;
   total: number;
 }
-/** ID of a domain query, or a comma-separated list of domain query IDs. When you pass several IDs, matches are deduplicated by domain and each match includes a `match_details` array with per-query metadata and dismissed state. */
-export type GetV2MatchRequestQueryIdList = Array<string>;
-/** Filter matches by quality. Options: 'high' or 'low' */
-export type GetV2MatchRequestQuality = "high" | "low";
-/** Field to sort by: `domain`, `first_seen`, or `registrar`. Defaults to `first_seen`. */
-export type GetV2MatchRequestOrderBy = "domain" | "first_seen" | "registrar";
-/** Sort direction: `asc` or `desc`. Defaults to `desc`. For single-query requests, `asc` applies only when `orderBy` is set. */
-export type GetV2MatchRequestOrder = "asc" | "desc";
-export interface GetV2MatchRequest {
+export interface ListLogoQueriesRequest {
   accountId: string;
-  /** Number of matches to skip, for pagination. Defaults to 0. */
-  offset?: string | undefined;
-  /** Maximum number of matches to return. Defaults to 50. */
-  limit?: string | undefined;
-  /** ID of a domain query, or a comma-separated list of domain query IDs. When you pass several IDs, matches are deduplicated by domain and each match includes a `match_details` array with per-query metadata and dismissed state. */
-  queryId: GetV2MatchRequestQueryIdList;
-  /** Set to `true` to include `domain_id` on each match. Required to dismiss or undismiss a match. Defaults to `false`. */
-  includeDomainId?: string | undefined;
-  /** Set to `false` to exclude dismissed matches. Dismissed matches are included when this is omitted or `true`. */
-  includeDismissed?: string | undefined;
-  /** Return only matches whose domain contains this text (case-insensitive). */
-  domainSearch?: string | undefined;
-  /** Filter matches by quality. Options: 'high' or 'low' */
-  quality?: GetV2MatchRequestQuality | (string & {}) | undefined;
-  /** Field to sort by: `domain`, `first_seen`, or `registrar`. Defaults to `first_seen`. */
-  orderBy?: GetV2MatchRequestOrderBy | (string & {}) | undefined;
-  /** Sort direction: `asc` or `desc`. Defaults to `desc`. For single-query requests, `asc` applies only when `orderBy` is set. */
-  order?: GetV2MatchRequestOrder | (string & {}) | undefined;
-}
-/** The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited. */
-export interface GetV2MatchResponseDailyLimit {
-  /** New matches this account can store per UTC day. */
-  limit: number;
-  /** True once today's limit is reached; new matches are not stored until `resets_at`. */
-  reached: boolean;
-  /** New matches the account can still store today. */
-  remaining: number;
-  /** Next 00:00 UTC, when the daily count resets. */
-  resetsAt: string;
-  /** New matches stored so far today (UTC). */
-  used: number;
-}
-export type GetV2MatchResponseMatchesItemAiVerdict =
-  | "confirmed"
-  | "rejected"
-  | "unavailable"
-  | "not_sent";
-export type GetV2MatchResponseMatchesItemMatchDetailsItemAiVerdict =
-  | "confirmed"
-  | "rejected"
-  | "unavailable"
-  | "not_sent";
-export type GetV2MatchResponseMatchesItemMatchDetailsItemQuality = "high" | "low";
-export interface GetV2MatchResponseMatchesItemMatchDetailsItem {
-  aiVerdict: GetV2MatchResponseMatchesItemMatchDetailsItemAiVerdict | null;
-  /** Individual dismissed state for this specific match. */
-  dismissed: boolean;
-  editDistance: number | null;
-  matchCategory: string | null;
-  /** ID of the match. Accepted by the legacy `match_ids` format. */
-  matchId: number;
-  quality: GetV2MatchResponseMatchesItemMatchDetailsItemQuality;
-  /** ID of the domain query that produced this match. */
-  queryId: number;
-  /** Tag associated with the query, if one exists. */
-  queryTag: string | null;
-}
-/** Per-match detail objects with query metadata and individual dismissed state. Only present when multiple query_ids are requested. */
-export type GetV2MatchResponseMatchesItemMatchDetailsList =
-  Array<GetV2MatchResponseMatchesItemMatchDetailsItem>;
-export interface GetV2MatchResponseMatchesItemPublicScans {
-  submissionId: string;
-}
-export type GetV2MatchResponseMatchesItemQuality = "high" | "low";
-export interface GetV2MatchResponseMatchesItem {
-  aiVerdict: GetV2MatchResponseMatchesItemAiVerdict | null;
-  /** Whether the match is dismissed. Only present for single-query requests. For multi-query requests, use the dismissed field in each match_details entry. */
-  dismissed?: boolean | null | undefined;
-  /** The matched domain name. */
-  domain: string;
-  /** ID of the matched domain. Present only when `include_domain_id=true`. Use it with `query_id` to dismiss or undismiss the match. */
-  domainId?: number | null | undefined;
-  editDistance: number | null;
-  /** When the domain was matched. For multi-query requests, the most recent match time across the requested queries. */
-  firstSeen: string;
-  matchCategory: string | null;
-  /** Per-match detail objects with query metadata and individual dismissed state. Only present when multiple query_ids are requested. */
-  matchDetails?: GetV2MatchResponseMatchesItemMatchDetailsList | null | undefined;
-  publicScans: GetV2MatchResponseMatchesItemPublicScans | null;
-  quality: GetV2MatchResponseMatchesItemQuality;
-  /** Registrar of the matched domain, if known. */
-  registrar: string | null;
-  scanStatus: string;
-  scanSubmissionId: number | null;
-  source: string | null;
-}
-export type GetV2MatchResponseMatchesList = Array<GetV2MatchResponseMatchesItem>;
-export interface GetV2MatchResponse {
-  /** The account's daily new-match limit. `null` when no limit applies or it couldn't be read. Updates to matches already stored are never limited. */
-  dailyLimit: GetV2MatchResponseDailyLimit | null;
-  matches: GetV2MatchResponseMatchesList;
-  /** Number of matching domains available for pagination. For requests with several `query_id` values, matches are deduplicated from at most 5,000 query-domain rows, so `total` can be lower than the actual number of matches. */
-  total: number;
-}
-export interface GetV2QueryRequest {
-  accountId: string;
-  /** ID of a domain query. When set, `result` is that single query object instead of an array, and `page` and `per_page` are ignored. */
+  /** ID of a logo query. When set, `result` is that single query object instead of an array. */
   id?: string | undefined;
-  /** Page number for paginated list requests. Defaults to 1 when only per_page is supplied. Omit page and per_page to return every query. */
-  page?: number | undefined;
-  /** Number of queries per page for paginated list requests. Defaults to 100 when only page is supplied. Maximum 100. Omit page and per_page to return every query. */
-  perPage?: number | undefined;
+  /** Set to `true` to include each logo image as base64 data in `image_data`, with its MIME type in `content_type`. */
+  download?: string | undefined;
 }
-export interface GetV2QueryResponseBodyCase0ItemParametersStringMatchesItem {
-  pattern: string;
+export interface ListLogoQueriesResponseResultItem {
+  /** MIME type of the image (only present when download=true) */
+  contentType?: string | null | undefined;
+  /** ID of the logo query. */
+  id: number;
+  /** Base64-encoded image data (only present when download=true) */
+  imageData?: string | null | undefined;
+  r2Path: string;
+  /** Minimum similarity score (0-1) required for a visual match. */
+  similarityThreshold: number;
+  /** Name of the logo query. */
+  tag: string;
+  /** When the logo was uploaded. */
+  uploadedAt: string | null;
 }
-export type GetV2QueryResponseBodyCase0ItemParametersStringMatchesList =
-  Array<GetV2QueryResponseBodyCase0ItemParametersStringMatchesItem>;
-export interface GetV2QueryResponseBodyCase0ItemParameters {
-  maxTime?: string | null | undefined;
-  minTime?: string | null | undefined;
-  stringMatches: GetV2QueryResponseBodyCase0ItemParametersStringMatchesList;
-}
-export interface GetV2QueryResponseBodyCase0Item {
-  created: string;
-  parameters: GetV2QueryResponseBodyCase0ItemParameters | null;
-  queryId: number;
-  queryTag: string;
-  scan: boolean;
-  updated: string;
-}
-export type GetV2QueryResponseBodyCase0List = Array<GetV2QueryResponseBodyCase0Item>;
-export type GetV2QueryResponseBodyCase1ParametersStringMatchesItem =
-  GetV2QueryResponseBodyCase0ItemParametersStringMatchesItem;
-export type GetV2QueryResponseBodyCase1ParametersStringMatchesList =
-  Array<GetV2QueryResponseBodyCase0ItemParametersStringMatchesItem>;
-export interface GetV2QueryResponseBodyCase1Parameters {
-  maxTime?: string | null | undefined;
-  minTime?: string | null | undefined;
-  stringMatches: GetV2QueryResponseBodyCase1ParametersStringMatchesList;
-}
-export interface GetV2QueryResponseBodyCase1 {
-  created: string;
-  parameters: GetV2QueryResponseBodyCase1Parameters | null;
-  queryId: number;
-  queryTag: string;
-  scan: boolean;
-  updated: string;
-}
-export type GetV2QueryResponseBody = GetV2QueryResponseBodyCase0List | GetV2QueryResponseBodyCase1;
-export type GetV2QueryResponse = GetV2QueryResponseBody;
+export type ListLogoQueriesResponseResult = Array<ListLogoQueriesResponseResultItem>;
+export type ListLogoQueriesResponse = ListLogoQueriesResponseResult;
 export interface ListLogosRequest {
   accountId: string;
 }
 export interface ListLogosResponse {}
-/** `dismiss` to dismiss the matches, or `undismiss` to restore them. */
-export type MatchesBulkDismissRequestAction = "dismiss" | "undismiss";
-/** Legacy format; prefer `matches`. Match IDs to update. Each ID changes the match for every query that shares it, not just one query. 1 to 100 items; duplicate IDs are rejected. */
-export type MatchesBulkDismissRequestMatchIdsList = Array<number>;
-export interface MatchesBulkDismissRequestMatchesItem {
-  /** ID of the matched domain, as returned in `domain_id` by List domain matches with `include_domain_id=true`. */
-  domainId: number;
-  /** ID of the domain query. */
-  queryId: number;
-}
-/** Matches to update, as (`query_id`, `domain_id`) pairs. Each pair changes the match for that query only. 1 to 100 items; duplicate pairs are rejected. Send only one format. If both are supplied, `match_ids` takes precedence and `matches` is ignored. */
-export type MatchesBulkDismissRequestMatchesList = Array<MatchesBulkDismissRequestMatchesItem>;
-export interface MatchesBulkDismissRequest {
+export interface ListMatchesRequest {
   accountId: string;
-  /** `dismiss` to dismiss the matches, or `undismiss` to restore them. */
-  action: MatchesBulkDismissRequestAction | (string & {});
-  /** Legacy format; prefer `matches`. Match IDs to update. Each ID changes the match for every query that shares it, not just one query. 1 to 100 items; duplicate IDs are rejected. */
-  matchIds?: MatchesBulkDismissRequestMatchIdsList | undefined;
-  /** Matches to update, as (`query_id`, `domain_id`) pairs. Each pair changes the match for that query only. 1 to 100 items; duplicate pairs are rejected. Send only one format. If both are supplied, `match_ids` takes precedence and `matches` is ignored. */
-  matches?: MatchesBulkDismissRequestMatchesList | undefined;
+  id?: string | undefined;
+  offset?: number | undefined;
+  limit?: number | undefined;
+  includeDomainId?: boolean | undefined;
+  includeDismissed?: boolean | undefined;
 }
-export interface MatchesBulkDismissResponseBodyCase0ResultResultsItem {
-  domainId: number;
-  /** Why this item failed, such as `Query not found` or `Match not found`. */
-  error?: string | null | undefined;
-  queryId: number;
-  /** Whether this item succeeded. Items already in the requested state succeed. */
-  success: boolean;
-}
-export type MatchesBulkDismissResponseBodyCase0ResultResultsList =
-  Array<MatchesBulkDismissResponseBodyCase0ResultResultsItem>;
-export interface MatchesBulkDismissResponseBodyCase0Result {
-  results: MatchesBulkDismissResponseBodyCase0ResultResultsList;
-}
-export interface MatchesBulkDismissResponseBodyCase0 {
-  result: MatchesBulkDismissResponseBodyCase0Result;
-  success: boolean;
-}
-export interface MatchesBulkDismissResponseBodyCase1ResultResultsItem {
-  error?: string | null | undefined;
-  matchId: number;
-  success: boolean;
-}
-export type MatchesBulkDismissResponseBodyCase1ResultResultsList =
-  Array<MatchesBulkDismissResponseBodyCase1ResultResultsItem>;
-export interface MatchesBulkDismissResponseBodyCase1Result {
-  results: MatchesBulkDismissResponseBodyCase1ResultResultsList;
-}
-export interface MatchesBulkDismissResponseBodyCase1 {
-  result: MatchesBulkDismissResponseBodyCase1Result;
-  success: boolean;
-}
-export type MatchesBulkDismissResponseBody =
-  | MatchesBulkDismissResponseBodyCase0
-  | MatchesBulkDismissResponseBodyCase1;
-export type MatchesBulkDismissResponse = MatchesBulkDismissResponseBody;
-export interface QueriesUndismissRequest {
-  accountId: string;
-  queryId: number;
-  domainId: number;
-}
-export interface QueriesUndismissResponse {}
-export interface QueriesUndismissForAccountRequest {
-  accountId: string;
-  /** ID of the domain query that the match belongs to. */
-  queryId: number;
-  /** ID of the matched domain, as returned in `domain_id` by List domain matches with `include_domain_id=true`. */
-  domainId: number;
-}
-export interface QueriesUndismissForAccountResponse {
-  dismissed: boolean;
-  domainId: number;
-  queryId: number;
-}
-export interface SearchCreateRequest {
+export interface ListQueriesRequest {
   accountId: string;
 }
-export interface SearchCreateResponse {}
-export interface SubmitRequest {
+export interface ListQueriesResponse {}
+export interface RefuteAlertsRequest {
+  accountId: string;
+}
+export interface RefuteAlertsResponse {}
+export interface SubmitBrandProtectionRequest {
   accountId: string;
   /** Include scanned images without domain metadata (historic data). Default: false (only show images with domain) */
   showHistoric?: string | undefined;
@@ -644,7 +671,7 @@ export interface SubmitRequest {
   /** Number of closest matches to return. Defaults to 10. Accepts 1 to 100, but values above 50 are treated as 50. */
   topK?: number | undefined;
 }
-export interface SubmitResponseMatchesItem {
+export interface SubmitBrandProtectionResponseMatch {
   accountId?: string | null | undefined;
   /** MIME type of the image (only present when download=true) */
   contentType?: string | null | undefined;
@@ -660,67 +687,102 @@ export interface SubmitResponseMatchesItem {
   urlScanId?: string | null | undefined;
   vectorId?: string | null | undefined;
 }
-export type SubmitResponseMatchesList = Array<SubmitResponseMatchesItem>;
-export interface SubmitResponse {
-  matches: SubmitResponseMatchesList;
+export type SubmitBrandProtectionResponseMatches = Array<SubmitBrandProtectionResponseMatch>;
+export interface SubmitBrandProtectionResponse {
+  matches: SubmitBrandProtectionResponseMatches;
 }
-export interface SubmitBrandProtectionRequest {
+export interface SubmitUrlRequest {
+  accountId: string;
+  /** An HTTP or HTTPS URL. */
+  url: string;
+}
+export interface SubmitUrlResponseResultItemSkippedUrl {
+  url: string;
+  urlId: string;
+}
+export type SubmitUrlResponseResultItemSkippedUrls = Array<SubmitUrlResponseResultItemSkippedUrl>;
+export type SubmitUrlResponseResultItemSubmittedUrl = SubmitUrlResponseResultItemSkippedUrl;
+export type SubmitUrlResponseResultItemSubmittedUrls = Array<SubmitUrlResponseResultItemSkippedUrl>;
+export interface SubmitUrlResponseResultItem {
+  skippedUrls: SubmitUrlResponseResultItemSkippedUrls;
+  submittedUrls: SubmitUrlResponseResultItemSubmittedUrls;
+}
+export type SubmitUrlResponseResult = Array<SubmitUrlResponseResultItem>;
+export type SubmitUrlResponse = SubmitUrlResponseResult;
+export interface UndismissQueryMatchRequest {
+  accountId: string;
+  queryId: number;
+  domainId: number;
+}
+export interface UndismissQueryMatchResponse {}
+export interface UndismissQueryMatchV2Request {
+  accountId: string;
+  /** ID of the domain query that the match belongs to. */
+  queryId: number;
+  /** ID of the matched domain, as returned in `domain_id` by List domain matches with `include_domain_id=true`. */
+  domainId: number;
+}
+export interface UndismissQueryMatchV2Response {
+  dismissed: boolean;
+  domainId: number;
+  queryId: number;
+}
+export interface VerifyAlertsRequest {
   accountId: string;
 }
-export type BrandProtectionApiURLSubmitSkippedUrlsItemMap = { [key: string]: unknown | undefined };
-export type BrandProtectionApiURLSubmitSkippedUrlsList =
-  Array<BrandProtectionApiURLSubmitSkippedUrlsItemMap>;
-export type BrandProtectionApiURLSubmitSubmittedUrlsItemMap = {
-  [key: string]: unknown | undefined;
-};
-export type BrandProtectionApiURLSubmitSubmittedUrlsList =
-  Array<BrandProtectionApiURLSubmitSubmittedUrlsItemMap>;
-export interface BrandProtectionApiURLSubmit {
-  skippedUrls?: BrandProtectionApiURLSubmitSkippedUrlsList | null | undefined;
-  submittedUrls?: BrandProtectionApiURLSubmitSubmittedUrlsList | null | undefined;
-}
-export interface SubmitCreateRequest {}
-export interface SubmitCreateResponse {}
-export interface UrlInfoRequest {
-  accountId: string;
-}
-export interface UrlInfoResponseBodyItem {
-  /** Number of saved domain and logo queries in the account. */
-  totalQueries: number;
-}
-export type UrlInfoResponseBodyList = Array<UrlInfoResponseBodyItem>;
-export type UrlInfoResponse = UrlInfoResponseBodyList;
-export interface UrlInfoBrandProtectionRequest {
-  accountId: string;
-}
-export type UrlInfoBrandProtectionResponseBodyItemMap = { [key: string]: unknown | undefined };
-export type UrlInfoBrandProtectionResponseBodyList =
-  Array<UrlInfoBrandProtectionResponseBodyItemMap>;
-export interface UrlInfoBrandProtectionResponse {
-  result: UrlInfoBrandProtectionResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface VerifyEditRequest {
-  accountId: string;
-}
-export interface VerifyEditResponse {}
-export type BulkQueryError = CloudflareOpError;
+export interface VerifyAlertsResponse {}
+export type BulkCreateQueriesError = CloudflareOpError;
 /** Create new saved string queries in bulk Return a success message after creating new saved string queries in bulk. */
-export const bulkQuery: API.OperationMethod<
-  BulkQueryRequest,
-  BulkQueryResponse,
-  BulkQueryError,
+export const bulkCreateQueries: API.OperationMethod<
+  BulkCreateQueriesRequest,
+  BulkCreateQueriesResponse,
+  BulkCreateQueriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BulkQueryRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<BulkQueryResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<BulkCreateQueriesRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<BulkCreateQueriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BulkQuery",
+  span: "BulkCreateQueries",
+}));
+
+export type BulkDismissMatchesError = CloudflareOpError;
+/** Bulk dismiss or undismiss matches Dismisses or undismisses up to 100 domain matches in one request and returns a result for each item. Send `matches` as (`query_id`, `domain_id`) pairs to change each match for one query. The legacy `match_ids` format is still accepted, but it changes each match for every query that shares it; prefer `matches`. */
+export const bulkDismissMatches: API.OperationMethod<
+  BulkDismissMatchesRequest,
+  BulkDismissMatchesResponse,
+  BulkDismissMatchesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(51, __c3, 3) as any as S.Schema<BulkDismissMatchesRequest>,
+  output: __S(61, __c3, 13) as any as S.Schema<BulkDismissMatchesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDismissMatches",
+}));
+
+export type ClearAlertsError = CloudflareOpError;
+/** Update verification statuses of tracked URLs to awaiting by ID Return a success message after updating verification statuses of tracked URLs to awaiting by ID. */
+export const clearAlerts: API.OperationMethod<
+  ClearAlertsRequest,
+  ClearAlertsResponse,
+  ClearAlertsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c15, 0) as any as S.Schema<ClearAlertsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ClearAlertsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ClearAlerts",
 }));
 
 export type CreateBrandError = CloudflareOpError;
@@ -731,8 +793,8 @@ export const createBrand: API.OperationMethod<
   CreateBrandError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateBrandRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreateBrandResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<CreateBrandRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateBrandResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -741,40 +803,58 @@ export const createBrand: API.OperationMethod<
   span: "CreateBrand",
 }));
 
-export type CreateBrandForAccountError = CloudflareOpError;
+export type CreateBrandPatternError = CloudflareOpError;
 /** Create new patterns for brands by ID Return a success message after creating new patterns for brands by ID. */
-export const createBrandForAccount: API.OperationMethod<
-  CreateBrandForAccountRequest,
-  CreateBrandForAccountResponse,
-  CreateBrandForAccountError,
+export const createBrandPattern: API.OperationMethod<
+  CreateBrandPatternRequest,
+  CreateBrandPatternResponse,
+  CreateBrandPatternError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<CreateBrandForAccountRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreateBrandForAccountResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<CreateBrandPatternRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateBrandPatternResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateBrandForAccount",
+  span: "CreateBrandPattern",
 }));
 
 export type CreateLogoError = CloudflareOpError;
 /** Create new saved logo queries from image files Return new saved logo queries created from image files. */
 export const createLogo: API.OperationMethod<
   CreateLogoRequest,
-  BrandProtectionApiLogo,
+  CreateLogoResponse,
   CreateLogoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<CreateLogoRequest>,
-  output: __S(449, __c28, 1) as any as S.Schema<BrandProtectionApiLogo>,
+  input: __S(800, __c50, 0) as any as S.Schema<CreateLogoRequest>,
+  output: __S(801, __c50, 1) as any as S.Schema<CreateLogoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateLogo",
+}));
+
+export type CreateLogoQueryError = CloudflareOpError;
+/** Create logo query Uploads a logo and creates a saved logo query that finds visually similar images on scanned websites. The tag must be unique among the account's logo queries. By default, the new query also searches previously scanned images (see `search_lookback`). Creation fails when the account has reached its Brand Protection query limit, which counts domain and logo queries together. */
+export const createLogoQuery: API.OperationMethod<
+  CreateLogoQueryRequest,
+  CreateLogoQueryResponse,
+  CreateLogoQueryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c54, 0) as any as S.Schema<CreateLogoQueryRequest>,
+  output: __S(865, __c54, 1) as any as S.Schema<CreateLogoQueryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateLogoQuery",
 }));
 
 export type CreateQueryError = CloudflareOpError;
@@ -785,8 +865,8 @@ export const createQuery: API.OperationMethod<
   CreateQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<CreateQueryRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreateQueryResponse>,
+  input: __S(880, __c55, 0) as any as S.Schema<CreateQueryRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -803,8 +883,8 @@ export const createScanLogo: API.OperationMethod<
   CreateScanLogoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<CreateScanLogoRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreateScanLogoResponse>,
+  input: __S(912, __c57, 0) as any as S.Schema<CreateScanLogoRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateScanLogoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -821,14 +901,50 @@ export const createScanPage: API.OperationMethod<
   CreateScanPageError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c57, 0) as any as S.Schema<CreateScanPageRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<CreateScanPageResponse>,
+  input: __S(928, __c58, 0) as any as S.Schema<CreateScanPageRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateScanPageResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateScanPage",
+}));
+
+export type CreateSearchError = CloudflareOpError;
+/** Create new string queries Return new string queries. */
+export const createSearch: API.OperationMethod<
+  CreateSearchRequest,
+  CreateSearchResponse,
+  CreateSearchError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c4, 0) as any as S.Schema<CreateSearchRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<CreateSearchResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSearch",
+}));
+
+export type CreateSubmitError = CloudflareOpError;
+/** Create new URL submissions Return new URL submissions. */
+export const createSubmit: API.OperationMethod<
+  CreateSubmitRequest,
+  CreateSubmitResponse,
+  CreateSubmitError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c5, 0) as any as S.Schema<CreateSubmitRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<CreateSubmitResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSubmit",
 }));
 
 export type CreateTrialError = CloudflareOpError;
@@ -839,8 +955,8 @@ export const createTrial: API.OperationMethod<
   CreateTrialError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<CreateTrialRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<CreateTrialResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateTrialRequest>,
+  output: __S(99, __c6, 3) as any as S.Schema<CreateTrialResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -849,58 +965,40 @@ export const createTrial: API.OperationMethod<
   span: "CreateTrial",
 }));
 
-export type CreateV2LogoError = CloudflareOpError;
-/** Create logo query Uploads a logo and creates a saved logo query that finds visually similar images on scanned websites. The tag must be unique among the account's logo queries. By default, the new query also searches previously scanned images (see `search_lookback`). Creation fails when the account has reached its Brand Protection query limit, which counts domain and logo queries together. */
-export const createV2Logo: API.OperationMethod<
-  CreateV2LogoRequest,
-  CreateV2LogoResponse,
-  CreateV2LogoError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<CreateV2LogoRequest>,
-  output: __S(945, __c59, 1) as any as S.Schema<CreateV2LogoResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateV2Logo",
-}));
-
-export type DeleteBrandError = CloudflareOpError;
-/** Delete brands by ID Return a success message after deleting brands by ID. */
-export const deleteBrand: API.OperationMethod<
-  DeleteBrandRequest,
-  DeleteBrandResponse,
-  DeleteBrandError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<DeleteBrandRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeleteBrandResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteBrand",
-}));
-
-export type DeleteBrandForAccountError = CloudflareOpError;
+export type DeleteBrandPatternsError = CloudflareOpError;
 /** Delete patterns for brands by ID Return a success message after deleting patterns for brands by ID. */
-export const deleteBrandForAccount: API.OperationMethod<
-  DeleteBrandForAccountRequest,
-  DeleteBrandForAccountResponse,
-  DeleteBrandForAccountError,
+export const deleteBrandPatterns: API.OperationMethod<
+  DeleteBrandPatternsRequest,
+  DeleteBrandPatternsResponse,
+  DeleteBrandPatternsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DeleteBrandForAccountRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeleteBrandForAccountResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteBrandPatternsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DeleteBrandPatternsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteBrandForAccount",
+  span: "DeleteBrandPatterns",
+}));
+
+export type DeleteBrandsError = CloudflareOpError;
+/** Delete brands by ID Return a success message after deleting brands by ID. */
+export const deleteBrands: API.OperationMethod<
+  DeleteBrandsRequest,
+  DeleteBrandsResponse,
+  DeleteBrandsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<DeleteBrandsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DeleteBrandsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBrands",
 }));
 
 export type DeleteLogoError = CloudflareOpError;
@@ -911,14 +1009,32 @@ export const deleteLogo: API.OperationMethod<
   DeleteLogoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DeleteLogoRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeleteLogoResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DeleteLogoRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DeleteLogoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteLogo",
+}));
+
+export type DeleteLogoQueryError = CloudflareOpError;
+/** Delete logo query Permanently deletes a saved logo query and all of its matches. If the query does not exist in this account, the request fails with error code 404. */
+export const deleteLogoQuery: API.OperationMethod<
+  DeleteLogoQueryRequest,
+  DeleteLogoQueryResponse,
+  DeleteLogoQueryError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<DeleteLogoQueryRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<DeleteLogoQueryResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteLogoQuery",
 }));
 
 export type DeleteQueryError = CloudflareOpError;
@@ -929,8 +1045,8 @@ export const deleteQuery: API.OperationMethod<
   DeleteQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteQueryRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DeleteQueryResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteQueryRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DeleteQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -939,166 +1055,94 @@ export const deleteQuery: API.OperationMethod<
   span: "DeleteQuery",
 }));
 
-export type DeleteV2LogoError = CloudflareOpError;
-/** Delete logo query Permanently deletes a saved logo query and all of its matches. If the query does not exist in this account, the request fails with error code 404. */
-export const deleteV2Logo: API.OperationMethod<
-  DeleteV2LogoRequest,
-  DeleteV2LogoResponse,
-  DeleteV2LogoError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DeleteV2LogoRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<DeleteV2LogoResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteV2Logo",
-}));
-
-export type DismissQueryError = CloudflareOpError;
+export type DismissQueryMatchError = CloudflareOpError;
 /** Dismiss a match for a saved string query Hide a matched domain from the default view of a saved query's results. Dismissal is scoped to the calling account. */
-export const dismissQuery: API.OperationMethod<
-  DismissQueryRequest,
-  DismissQueryResponse,
-  DismissQueryError,
+export const dismissQueryMatch: API.OperationMethod<
+  DismissQueryMatchRequest,
+  DismissQueryMatchResponse,
+  DismissQueryMatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<DismissQueryRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<DismissQueryResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<DismissQueryMatchRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DismissQueryMatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DismissQuery",
+  span: "DismissQueryMatch",
 }));
 
-export type DismissQueryForAccountError = CloudflareOpError;
+export type DismissQueryMatchV2Error = CloudflareOpError;
 /** Dismiss a domain match Marks a matched domain as dismissed for one domain query. Dismissals are per query: dismissing a domain in one query does not affect other queries. Get `domain_id` from List domain matches with `include_domain_id=true`. Dismissing an already dismissed match succeeds. If the query or match does not exist, the request fails with error code 404. */
-export const dismissQueryForAccount: API.OperationMethod<
-  DismissQueryForAccountRequest,
-  DismissQueryForAccountResponse,
-  DismissQueryForAccountError,
+export const dismissQueryMatchV2: API.OperationMethod<
+  DismissQueryMatchV2Request,
+  DismissQueryMatchV2Response,
+  DismissQueryMatchV2Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DismissQueryForAccountRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<DismissQueryForAccountResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<DismissQueryMatchV2Request>,
+  output: __S(224, __c14, 0) as any as S.Schema<DismissQueryMatchV2Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DismissQueryForAccount",
+  span: "DismissQueryMatchV2",
 }));
 
-export type DownloadLogoMatchError = CloudflareOpError;
+export type DownloadLogoMatchesError = CloudflareOpError;
 /** Download matches for logo queries by ID Return matches as CSV for logo queries based on ID. */
-export const downloadLogoMatch: API.OperationMethod<
-  DownloadLogoMatchRequest,
-  BrandProtectionApiLogoMatch,
-  DownloadLogoMatchError,
+export const downloadLogoMatches: API.OperationMethod<
+  DownloadLogoMatchesRequest,
+  ListLogoMatchesResponse,
+  DownloadLogoMatchesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DownloadLogoMatchRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<BrandProtectionApiLogoMatch>,
+  input: __S(256, __c16, 0) as any as S.Schema<DownloadLogoMatchesRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<ListLogoMatchesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DownloadLogoMatch",
+  span: "DownloadLogoMatches",
 }));
 
-export type DownloadMatchError = CloudflareOpError;
+export type DownloadMatchesError = CloudflareOpError;
 /** Download matches for string queries by ID Return matches as CSV for string queries based on ID. */
-export const downloadMatch: API.OperationMethod<
-  DownloadMatchRequest,
-  BrandProtectionApiQueryMatch,
-  DownloadMatchError,
+export const downloadMatches: API.OperationMethod<
+  DownloadMatchesRequest,
+  ListMatchesResponse,
+  DownloadMatchesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<DownloadMatchRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<BrandProtectionApiQueryMatch>,
+  input: __S(304, __c19, 0) as any as S.Schema<DownloadMatchesRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<ListMatchesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DownloadMatch",
+  span: "DownloadMatches",
 }));
 
-export type EditAlertError = CloudflareOpError;
+export type EditAlertsError = CloudflareOpError;
 /** Update alerts on submitted domains by ID Return a success message after updating alerts on submitted domains by ID. */
-export const editAlert: API.OperationMethod<
-  EditAlertRequest,
-  EditAlertResponse,
-  EditAlertError,
+export const editAlerts: API.OperationMethod<
+  EditAlertsRequest,
+  EditAlertsResponse,
+  EditAlertsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<EditAlertRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<EditAlertResponse>,
+  input: __S(320, __c20, 0) as any as S.Schema<EditAlertsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<EditAlertsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "EditAlert",
-}));
-
-export type EditAlert2Error = CloudflareOpError;
-/** Update verification statuses of tracked URLs to disproven by ID Return a success message after updating verification statuses of tracked URLs to disproven by ID. */
-export const editAlert2: API.OperationMethod<
-  EditAlert2Request,
-  EditAlert2Response,
-  EditAlert2Error,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<EditAlert2Request>,
-  output: __S(16, __c1, 0) as any as S.Schema<EditAlert2Response>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "EditAlert2",
-}));
-
-export type EditAlert3Error = CloudflareOpError;
-/** Update verification statuses of tracked URLs to confirmed by ID Return a success message after updating verification statuses of tracked URLs to confirmed by ID. */
-export const editAlert3: API.OperationMethod<
-  EditAlert3Request,
-  EditAlert3Response,
-  EditAlert3Error,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<EditAlert3Request>,
-  output: __S(16, __c1, 0) as any as S.Schema<EditAlert3Response>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "EditAlert3",
-}));
-
-export type EditAlertForAccountError = CloudflareOpError;
-/** Update verification statuses of tracked URLs to awaiting by ID Return a success message after updating verification statuses of tracked URLs to awaiting by ID. */
-export const editAlertForAccount: API.OperationMethod<
-  EditAlertForAccountRequest,
-  EditAlertForAccountResponse,
-  EditAlertForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<EditAlertForAccountRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<EditAlertForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "EditAlertForAccount",
+  span: "EditAlerts",
 }));
 
 export type EditClearError = CloudflareOpError;
@@ -1109,8 +1153,8 @@ export const editClear: API.OperationMethod<
   EditClearError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<EditClearRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<EditClearResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<EditClearRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<EditClearResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1127,8 +1171,8 @@ export const editQuery: API.OperationMethod<
   EditQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<EditQueryRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<EditQueryResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<EditQueryRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<EditQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1145,8 +1189,8 @@ export const editRefute: API.OperationMethod<
   EditRefuteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<EditRefuteRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<EditRefuteResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<EditRefuteRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<EditRefuteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1155,47 +1199,23 @@ export const editRefute: API.OperationMethod<
   span: "EditRefute",
 }));
 
-export type GetError = CloudflareOpError;
-/** Run liveness checks Return a success message after running liveness checks. */
-export const get: API.OperationMethod<GetRequest, GetResponse, GetError, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(368, __c23, 0) as any as S.Schema<GetRequest>,
-    output: __S(16, __c1, 0) as any as S.Schema<GetResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Get",
-  }));
-
-export type Get2Error = CloudflareOpError;
-/** Run readiness checks Return a success message after running readiness checks. */
-export const get2: API.OperationMethod<Get2Request, Get2Response, Get2Error, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(384, __c24, 0) as any as S.Schema<Get2Request>,
-    output: __S(16, __c1, 0) as any as S.Schema<Get2Response>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Get2",
-  }));
-
-export type Get3Error = CloudflareOpError;
-/** Internal route for testing signed URLs Internal route for testing signed URLs. */
-export const get3: API.OperationMethod<Get3Request, Get3Response, Get3Error, CloudflareOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(400, __c25, 0) as any as S.Schema<Get3Request>,
-    output: __S(16, __c1, 0) as any as S.Schema<Get3Response>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflareProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "Get3",
-  }));
+export type EditVerifyError = CloudflareOpError;
+/** Update verification statuses of submitted URLs to confirmed by ID Return a success message after updating verification statuses of submitted URLs to confirmed by ID. */
+export const editVerify: API.OperationMethod<
+  EditVerifyRequest,
+  EditVerifyResponse,
+  EditVerifyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<EditVerifyRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<EditVerifyResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditVerify",
+}));
 
 export type GetAlertError = CloudflareOpError;
 /** Read all alerts on submitted domains Return all alerts on submitted domains. */
@@ -1205,8 +1225,8 @@ export const getAlert: API.OperationMethod<
   GetAlertError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetAlertRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetAlertResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetAlertRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetAlertResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1215,40 +1235,22 @@ export const getAlert: API.OperationMethod<
   span: "GetAlert",
 }));
 
-export type GetBrandError = CloudflareOpError;
-/** Read all brands Return all brands. */
-export const getBrand: API.OperationMethod<
-  GetBrandRequest,
-  GetBrandResponse,
-  GetBrandError,
+export type GetBrandProtectionUrlInfoError = CloudflareOpError;
+/** Get total query count Returns the number of saved domain and logo queries in the account. This is the count checked against the account's Brand Protection query limit. */
+export const getBrandProtectionUrlInfo: API.OperationMethod<
+  GetBrandProtectionUrlInfoRequest,
+  GetBrandProtectionUrlInfoResponse,
+  GetBrandProtectionUrlInfoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<GetBrandRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetBrandResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<GetBrandProtectionUrlInfoRequest>,
+  output: __S(419, __c26, 3) as any as S.Schema<GetBrandProtectionUrlInfoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetBrand",
-}));
-
-export type GetBrandForAccountError = CloudflareOpError;
-/** Read patterns for brands by ID Return patterns for brands based on ID. */
-export const getBrandForAccount: API.OperationMethod<
-  GetBrandForAccountRequest,
-  GetBrandForAccountResponse,
-  GetBrandForAccountError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetBrandForAccountRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetBrandForAccountResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetBrandForAccount",
+  span: "GetBrandProtectionUrlInfo",
 }));
 
 export type GetDomainInfoError = CloudflareOpError;
@@ -1259,8 +1261,8 @@ export const getDomainInfo: API.OperationMethod<
   GetDomainInfoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetDomainInfoRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetDomainInfoResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetDomainInfoRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetDomainInfoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1269,76 +1271,22 @@ export const getDomainInfo: API.OperationMethod<
   span: "GetDomainInfo",
 }));
 
-export type GetLogoMatchError = CloudflareOpError;
-/** Read matches for logo queries by ID Return matches for logo queries based on ID. */
-export const getLogoMatch: API.OperationMethod<
-  GetLogoMatchRequest,
-  BrandProtectionApiLogoMatch,
-  GetLogoMatchError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetLogoMatchRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<BrandProtectionApiLogoMatch>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetLogoMatch",
-}));
-
-export type GetLogosError = CloudflareOpError;
+export type GetLogoError = CloudflareOpError;
 /** Read saved logo queries by ID Return saved logo queries based on ID. */
-export const getLogos: API.OperationMethod<
-  GetLogosRequest,
-  GetLogosResponse,
-  GetLogosError,
+export const getLogo: API.OperationMethod<
+  GetLogoRequest,
+  GetLogoResponse,
+  GetLogoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetLogosRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetLogosResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetLogoRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetLogoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetLogos",
-}));
-
-export type GetMatchError = CloudflareOpError;
-/** Read matches for string queries by ID Return matches for string queries based on ID. */
-export const getMatch: API.OperationMethod<
-  GetMatchRequest,
-  BrandProtectionApiQueryMatch,
-  GetMatchError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetMatchRequest>,
-  output: __S(192, __c12, 0) as any as S.Schema<BrandProtectionApiQueryMatch>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetMatch",
-}));
-
-export type GetQueryError = CloudflareOpError;
-/** Read string queries by ID Return string queries based on ID. */
-export const getQuery: API.OperationMethod<
-  GetQueryRequest,
-  GetQueryResponse,
-  GetQueryError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<GetQueryRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetQueryResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetQuery",
+  span: "GetLogo",
 }));
 
 export type GetRecentSubmissionError = CloudflareOpError;
@@ -1349,8 +1297,8 @@ export const getRecentSubmission: API.OperationMethod<
   GetRecentSubmissionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<GetRecentSubmissionRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetRecentSubmissionResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetRecentSubmissionRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetRecentSubmissionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1367,8 +1315,8 @@ export const getSubmissionInfo: API.OperationMethod<
   GetSubmissionInfoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetSubmissionInfoRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetSubmissionInfoResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetSubmissionInfoRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetSubmissionInfoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1385,8 +1333,8 @@ export const getTotalQuery: API.OperationMethod<
   GetTotalQueryError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetTotalQueryRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetTotalQueryResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetTotalQueryRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetTotalQueryResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1403,8 +1351,8 @@ export const getTrackedDomain: API.OperationMethod<
   GetTrackedDomainError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetTrackedDomainRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<GetTrackedDomainResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetTrackedDomainRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<GetTrackedDomainResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1413,76 +1361,171 @@ export const getTrackedDomain: API.OperationMethod<
   span: "GetTrackedDomain",
 }));
 
-export type GetV2LogoError = CloudflareOpError;
-/** List logo queries Lists the account's saved logo queries. Set `id` to return a single query object instead of an array. Set `download=true` to include each logo image as base64 data. */
-export const getV2Logo: API.OperationMethod<
-  GetV2LogoRequest,
-  GetV2LogoResponse,
-  GetV2LogoError,
+export type GetUrlError = CloudflareOpError;
+/** [Deprecated] Get URL scan information DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL info remains the supported path. Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape. */
+export const getUrl: API.OperationMethod<
+  GetUrlRequest,
+  GetUrlResponse,
+  GetUrlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<GetV2LogoRequest>,
-  output: __S(659, __c41, 3) as any as S.Schema<GetV2LogoResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetUrlRequest>,
+  output: __S(547, __c34, 3) as any as S.Schema<GetUrlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetV2Logo",
+  span: "GetUrl",
 }));
 
-export type GetV2LogoMatchError = CloudflareOpError;
-/** List logo matches Lists images that matched a saved logo query, most recently matched first by default. Set `download=true` to include each matched image as base64 data. */
-export const getV2LogoMatch: API.OperationMethod<
-  GetV2LogoMatchRequest,
-  GetV2LogoMatchResponse,
-  GetV2LogoMatchError,
+export type GetUrlInfoError = CloudflareOpError;
+/** Read submitted URLs by ID Return submitted URLs based on ID. */
+export const getUrlInfo: API.PaginatedOperationMethod<
+  GetUrlInfoRequest,
+  GetUrlInfoResponse,
+  GetUrlInfoError,
+  CloudflareOpContext,
+  GetUrlInfoResponseResultItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(560, __c35, 0) as any as S.Schema<GetUrlInfoRequest>,
+    output: __S(561, __c35, 1) as any as S.Schema<GetUrlInfoResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "GetUrlInfo",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListBrandPatternsError = CloudflareOpError;
+/** Read patterns for brands by ID Return patterns for brands based on ID. */
+export const listBrandPatterns: API.OperationMethod<
+  ListBrandPatternsRequest,
+  ListBrandPatternsResponse,
+  ListBrandPatternsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetV2LogoMatchRequest>,
-  output: __S(675, __c42, 3) as any as S.Schema<GetV2LogoMatchResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<ListBrandPatternsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ListBrandPatternsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetV2LogoMatch",
+  span: "ListBrandPatterns",
 }));
 
-export type GetV2MatchError = CloudflareOpError;
+export type ListBrandsError = CloudflareOpError;
+/** Read all brands Return all brands. */
+export const listBrands: API.OperationMethod<
+  ListBrandsRequest,
+  ListBrandsResponse,
+  ListBrandsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(592, __c37, 0) as any as S.Schema<ListBrandsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ListBrandsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListBrands",
+}));
+
+export type ListDomainMatchesError = CloudflareOpError;
 /** List domain matches Lists domains that matched one or more saved domain queries, most recently matched first by default. When you pass several comma-separated `query_id` values, matches are deduplicated by domain and each match includes a `match_details` array with per-query dismissed state. Set `include_domain_id=true` to get the `domain_id` needed to dismiss or undismiss a match. */
-export const getV2Match: API.OperationMethod<
-  GetV2MatchRequest,
-  GetV2MatchResponse,
-  GetV2MatchError,
+export const listDomainMatches: API.OperationMethod<
+  ListDomainMatchesRequest,
+  ListDomainMatchesResponse,
+  ListDomainMatchesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<GetV2MatchRequest>,
-  output: __S(695, __c43, 7) as any as S.Schema<GetV2MatchResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<ListDomainMatchesRequest>,
+  output: __S(615, __c38, 7) as any as S.Schema<ListDomainMatchesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetV2Match",
+  span: "ListDomainMatches",
 }));
 
-export type GetV2QueryError = CloudflareOpError;
+export type ListDomainQueriesError = CloudflareOpError;
 /** List domain queries Lists the account's saved domain queries, most recently updated first. Set `id` to return a single query object instead of an array. Set `page` or `per_page` to paginate the list; the response then includes `result_info`. Without them, every query is returned. */
-export const getV2Query: API.OperationMethod<
-  GetV2QueryRequest,
-  GetV2QueryResponse,
-  GetV2QueryError,
+export const listDomainQueries: API.OperationMethod<
+  ListDomainQueriesRequest,
+  ListDomainQueriesResponse,
+  ListDomainQueriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetV2QueryRequest>,
-  output: __S(711, __c44, 7) as any as S.Schema<GetV2QueryResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<ListDomainQueriesRequest>,
+  output: __S(647, __c40, 7) as any as S.Schema<ListDomainQueriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetV2Query",
+  span: "ListDomainQueries",
+}));
+
+export type ListLogoMatchesError = CloudflareOpError;
+/** Read matches for logo queries by ID Return matches for logo queries based on ID. */
+export const listLogoMatches: API.OperationMethod<
+  ListLogoMatchesRequest,
+  ListLogoMatchesResponse,
+  ListLogoMatchesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(656, __c41, 0) as any as S.Schema<ListLogoMatchesRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<ListLogoMatchesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLogoMatches",
+}));
+
+export type ListLogoMatchesV2Error = CloudflareOpError;
+/** List logo matches Lists images that matched a saved logo query, most recently matched first by default. Set `download=true` to include each matched image as base64 data. */
+export const listLogoMatchesV2: API.OperationMethod<
+  ListLogoMatchesV2Request,
+  ListLogoMatchesV2Response,
+  ListLogoMatchesV2Error,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(672, __c42, 0) as any as S.Schema<ListLogoMatchesV2Request>,
+  output: __S(675, __c42, 3) as any as S.Schema<ListLogoMatchesV2Response>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLogoMatchesV2",
+}));
+
+export type ListLogoQueriesError = CloudflareOpError;
+/** List logo queries Lists the account's saved logo queries. Set `id` to return a single query object instead of an array. Set `download=true` to include each logo image as base64 data. */
+export const listLogoQueries: API.OperationMethod<
+  ListLogoQueriesRequest,
+  ListLogoQueriesResponse,
+  ListLogoQueriesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(688, __c43, 0) as any as S.Schema<ListLogoQueriesRequest>,
+  output: __S(691, __c43, 3) as any as S.Schema<ListLogoQueriesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListLogoQueries",
 }));
 
 export type ListLogosError = CloudflareOpError;
@@ -1493,8 +1536,8 @@ export const listLogos: API.OperationMethod<
   ListLogosError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<ListLogosRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<ListLogosResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<ListLogosRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ListLogosResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1503,106 +1546,70 @@ export const listLogos: API.OperationMethod<
   span: "ListLogos",
 }));
 
-export type MatchesBulkDismissError = CloudflareOpError;
-/** Bulk dismiss or undismiss matches Dismisses or undismisses up to 100 domain matches in one request and returns a result for each item. Send `matches` as (`query_id`, `domain_id`) pairs to change each match for one query. The legacy `match_ids` format is still accepted, but it changes each match for every query that shares it; prefer `matches`. */
-export const matchesBulkDismiss: API.OperationMethod<
-  MatchesBulkDismissRequest,
-  MatchesBulkDismissResponse,
-  MatchesBulkDismissError,
+export type ListMatchesError = CloudflareOpError;
+/** Read matches for string queries by ID Return matches for string queries based on ID. */
+export const listMatches: API.OperationMethod<
+  ListMatchesRequest,
+  ListMatchesResponse,
+  ListMatchesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(739, __c46, 3) as any as S.Schema<MatchesBulkDismissRequest>,
-  output: __S(749, __c46, 13) as any as S.Schema<MatchesBulkDismissResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<ListMatchesRequest>,
+  output: __S(272, __c17, 0) as any as S.Schema<ListMatchesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "MatchesBulkDismiss",
+  span: "ListMatches",
 }));
 
-export type QueriesUndismissError = CloudflareOpError;
-/** Undismiss a match for a saved string query Restore a previously dismissed matched domain to the default view. Dismissal is scoped to the calling account. */
-export const queriesUndismiss: API.OperationMethod<
-  QueriesUndismissRequest,
-  QueriesUndismissResponse,
-  QueriesUndismissError,
+export type ListQueriesError = CloudflareOpError;
+/** Read string queries by ID Return string queries based on ID. */
+export const listQueries: API.OperationMethod<
+  ListQueriesRequest,
+  ListQueriesResponse,
+  ListQueriesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<QueriesUndismissRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<QueriesUndismissResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<ListQueriesRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<ListQueriesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "QueriesUndismiss",
+  span: "ListQueries",
 }));
 
-export type QueriesUndismissForAccountError = CloudflareOpError;
-/** Undismiss a domain match Removes the dismissed status from a matched domain for one domain query. Undismissing a domain in one query does not affect other queries. Get `domain_id` from List domain matches with `include_domain_id=true`. Undismissing a match that is not dismissed succeeds. If the query or match does not exist, the request fails with error code 404. */
-export const queriesUndismissForAccount: API.OperationMethod<
-  QueriesUndismissForAccountRequest,
-  QueriesUndismissForAccountResponse,
-  QueriesUndismissForAccountError,
+export type RefuteAlertsError = CloudflareOpError;
+/** Update verification statuses of tracked URLs to disproven by ID Return a success message after updating verification statuses of tracked URLs to disproven by ID. */
+export const refuteAlerts: API.OperationMethod<
+  RefuteAlertsRequest,
+  RefuteAlertsResponse,
+  RefuteAlertsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<QueriesUndismissForAccountRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<QueriesUndismissForAccountResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<RefuteAlertsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<RefuteAlertsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "QueriesUndismissForAccount",
-}));
-
-export type SearchCreateError = CloudflareOpError;
-/** Create new string queries Return new string queries. */
-export const searchCreate: API.OperationMethod<
-  SearchCreateRequest,
-  SearchCreateResponse,
-  SearchCreateError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<SearchCreateRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<SearchCreateResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "SearchCreate",
-}));
-
-export type SubmitError = CloudflareOpError;
-/** Search scanned images Submit an image and find the n closest matches from the scanned images index without creating any match records. Returns similarity scores and metadata for each match. */
-export const submit: API.OperationMethod<
-  SubmitRequest,
-  SubmitResponse,
-  SubmitError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<SubmitRequest>,
-  output: __S(803, __c50, 3) as any as S.Schema<SubmitResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "Submit",
+  span: "RefuteAlerts",
 }));
 
 export type SubmitBrandProtectionError = CloudflareOpError;
-/** Create new URL submissions Return new URL submissions. */
+/** Search scanned images Submit an image and find the n closest matches from the scanned images index without creating any match records. Returns similarity scores and metadata for each match. */
 export const submitBrandProtection: API.OperationMethod<
   SubmitBrandProtectionRequest,
-  BrandProtectionApiURLSubmit,
+  SubmitBrandProtectionResponse,
   SubmitBrandProtectionError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<SubmitBrandProtectionRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<BrandProtectionApiURLSubmit>,
+  input: __S(768, __c48, 0) as any as S.Schema<SubmitBrandProtectionRequest>,
+  output: __S(771, __c48, 3) as any as S.Schema<SubmitBrandProtectionResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1611,81 +1618,76 @@ export const submitBrandProtection: API.OperationMethod<
   span: "SubmitBrandProtection",
 }));
 
-export type SubmitCreateError = CloudflareOpError;
-/** Internal route for testing URL submissions Internal route for testing URL submissions. */
-export const submitCreate: API.OperationMethod<
-  SubmitCreateRequest,
-  SubmitCreateResponse,
-  SubmitCreateError,
+export type SubmitUrlError = CloudflareOpError;
+/** [Deprecated] Submit a URL for scanning DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID. */
+export const submitUrl: API.OperationMethod<
+  SubmitUrlRequest,
+  SubmitUrlResponse,
+  SubmitUrlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<SubmitCreateRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<SubmitCreateResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<SubmitUrlRequest>,
+  output: __S(789, __c49, 5) as any as S.Schema<SubmitUrlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "SubmitCreate",
+  span: "SubmitUrl",
 }));
 
-export type UrlInfoError = CloudflareOpError;
-/** Get total query count Returns the number of saved domain and logo queries in the account. This is the count checked against the account's Brand Protection query limit. */
-export const urlInfo: API.OperationMethod<
-  UrlInfoRequest,
-  UrlInfoResponse,
-  UrlInfoError,
+export type UndismissQueryMatchError = CloudflareOpError;
+/** Undismiss a match for a saved string query Restore a previously dismissed matched domain to the default view. Dismissal is scoped to the calling account. */
+export const undismissQueryMatch: API.OperationMethod<
+  UndismissQueryMatchRequest,
+  UndismissQueryMatchResponse,
+  UndismissQueryMatchError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<UrlInfoRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<UrlInfoResponse>,
+  input: __S(816, __c51, 0) as any as S.Schema<UndismissQueryMatchRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<UndismissQueryMatchResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UrlInfo",
+  span: "UndismissQueryMatch",
 }));
 
-export type UrlInfoBrandProtectionError = CloudflareOpError;
-/** Read submitted URLs by ID Return submitted URLs based on ID. */
-export const urlInfoBrandProtection: API.PaginatedOperationMethod<
-  UrlInfoBrandProtectionRequest,
-  UrlInfoBrandProtectionResponse,
-  UrlInfoBrandProtectionError,
-  CloudflareOpContext,
-  UrlInfoBrandProtectionResponseBodyItemMap
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(880, __c55, 0) as any as S.Schema<UrlInfoBrandProtectionRequest>,
-    output: __S(881, __c55, 1) as any as S.Schema<UrlInfoBrandProtectionResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "UrlInfoBrandProtection",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type VerifyEditError = CloudflareOpError;
-/** Update verification statuses of submitted URLs to confirmed by ID Return a success message after updating verification statuses of submitted URLs to confirmed by ID. */
-export const verifyEdit: API.OperationMethod<
-  VerifyEditRequest,
-  VerifyEditResponse,
-  VerifyEditError,
+export type UndismissQueryMatchV2Error = CloudflareOpError;
+/** Undismiss a domain match Removes the dismissed status from a matched domain for one domain query. Undismissing a domain in one query does not affect other queries. Get `domain_id` from List domain matches with `include_domain_id=true`. Undismissing a match that is not dismissed succeeds. If the query or match does not exist, the request fails with error code 404. */
+export const undismissQueryMatchV2: API.OperationMethod<
+  UndismissQueryMatchV2Request,
+  UndismissQueryMatchV2Response,
+  UndismissQueryMatchV2Error,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<VerifyEditRequest>,
-  output: __S(16, __c1, 0) as any as S.Schema<VerifyEditResponse>,
+  input: __S(832, __c52, 0) as any as S.Schema<UndismissQueryMatchV2Request>,
+  output: __S(224, __c14, 0) as any as S.Schema<UndismissQueryMatchV2Response>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "VerifyEdit",
+  span: "UndismissQueryMatchV2",
+}));
+
+export type VerifyAlertsError = CloudflareOpError;
+/** Update verification statuses of tracked URLs to confirmed by ID Return a success message after updating verification statuses of tracked URLs to confirmed by ID. */
+export const verifyAlerts: API.OperationMethod<
+  VerifyAlertsRequest,
+  VerifyAlertsResponse,
+  VerifyAlertsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(848, __c53, 0) as any as S.Schema<VerifyAlertsRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<VerifyAlertsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "VerifyAlerts",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1695,7 +1697,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          queries: S.optional(__S(33, __c2, 1)),
+          queries: S.optional(__S(17, __c1, 1)),
         })
           .pipe(
             T.Http({
@@ -1705,26 +1707,111 @@ function __c0(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkQueryRequest" });
+      ).annotate({ identifier: "BulkCreateQueriesRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "BulkQueryResponse",
-      });
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Array(__S(16, __c1, 0));
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "BulkCreateQueriesResponse",
+      });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          domainId: S.Number.pipe(T.Body("domain_id")),
+          queryId: S.Number.pipe(T.Body("query_id")),
+        }),
+      ).annotate({ identifier: "BulkDismissMatchesRequestMatch" });
+    case 2:
+      return S.Array(__S(49, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          action: S.String,
+          matchIds: S.optional(__S(48, __c3, 0).pipe(T.Body("match_ids"))),
+          matches: S.optional(__S(50, __c3, 2)),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches/bulk-dismiss",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDismissMatchesRequest" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          domainId: S.Number.pipe(T.Body("domain_id")),
+          error: S.optional(S.NullOr(S.String)),
+          queryId: S.Number.pipe(T.Body("query_id")),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "BulkDismissMatchesResponseResultObjectResult" });
+    case 5:
+      return S.Array(__S(52, __c3, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(53, __c3, 5),
+        }),
+      ).annotate({ identifier: "BulkDismissMatchesResponseObjectResult" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(54, __c3, 6),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "BulkDismissMatchesResponseResultObject" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          error: S.optional(S.NullOr(S.String)),
+          matchId: S.Number.pipe(T.Body("match_id")),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "BulkDismissMatchesResponseResult" });
+    case 9:
+      return S.Array(__S(56, __c3, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(57, __c3, 9),
+        }),
+      ).annotate({ identifier: "BulkDismissMatchesResultObjectResult" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(58, __c3, 10),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "BulkDismissMatchesResponseObject" });
+    case 12:
+      return S.Union([__S(55, __c3, 7), __S(59, __c3, 11)]);
+    case 13:
+      return S.suspend(() =>
+        __S(60, __c3, 12).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDismissMatchesResponse" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1734,15 +1821,80 @@ function __c3(j: number): any {
           .pipe(
             T.Http({
               method: "POST",
-              uri: "/accounts/{account_id}/brand-protection/brands",
+              uri: "/accounts/{account_id}/brand-protection/search",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBrandRequest" });
+      ).annotate({ identifier: "CreateSearchRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/brand-protection/submit",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubmitRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          skippedUrls: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("skipped_urls"))),
+          submittedUrls: S.optional(S.NullOr(__S(17, __c1, 1)).pipe(T.Body("submitted_urls"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSubmitResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          brand: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/trial",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateTrialRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          confidence: S.Number,
+          domain: S.String,
+          domainId: S.Number.pipe(T.Body("domain_id")),
+          firstSeen: S.String.pipe(T.Body("first_seen")),
+          reason: S.String,
+        }),
+      ).annotate({ identifier: "CreateTrialResponseMatch" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          matches: __S(98, __c6, 2),
+          totalAnalyzed: S.Number.pipe(T.Body("total_analyzed")),
+          totalMatches: S.Number.pipe(T.Body("total_matches")),
+          truncated: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateTrialResponse" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1757,10 +1909,28 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteBrandForAccountRequest" });
+      ).annotate({ identifier: "DeleteBrandPatternsRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/brand-protection/brands",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteBrandsRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1779,7 +1949,33 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteLogoRequest" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          queryId: S.String.pipe(T.Label("query_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries/{query_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteLogoQueryRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.String,
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteLogoQueryResponse" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1800,33 +1996,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteQueryRequest" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          queryId: S.String.pipe(T.Label("query_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries/{query_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV2LogoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.String,
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteV2LogoResponse" });
-  }
-}
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1843,10 +2013,10 @@ function __c8(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DismissQueryRequest" });
+      ).annotate({ identifier: "DismissQueryMatchRequest" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1863,10 +2033,10 @@ function __c9(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DismissQueryForAccountRequest" });
+      ).annotate({ identifier: "DismissQueryMatchV2Request" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1875,16 +2045,34 @@ function __c10(j: number): any {
           domainId: S.Number.pipe(T.Body("domain_id")),
           queryId: S.Number.pipe(T.Body("query_id")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DismissQueryForAccountResponse" });
+      ).annotate({ identifier: "DismissQueryMatchV2Response" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          logoId: S.optional(__S(208, __c13, 0).pipe(T.Query("logo_id"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/brand-protection/alerts/clear",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ClearAlertsRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          logoId: S.optional(__S(288, __c18, 0).pipe(T.Query("logo_id"))),
           offset: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.String.pipe(T.Query())),
         })
@@ -1896,27 +2084,27 @@ function __c11(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DownloadLogoMatchRequest" });
+      ).annotate({ identifier: "DownloadLogoMatchesRequest" });
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          matches: S.optional(S.NullOr(__S(33, __c2, 1))),
+          matches: S.optional(S.NullOr(__S(17, __c1, 1))),
           total: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BrandProtectionApiLogoMatch" });
+      ).annotate({ identifier: "ListLogoMatchesResponse" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1936,10 +2124,10 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DownloadMatchRequest" });
+      ).annotate({ identifier: "DownloadMatchesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1954,82 +2142,10 @@ function __c15(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditAlertRequest" });
+      ).annotate({ identifier: "EditAlertsRequest" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/brand-protection/alerts/refute",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditAlert2Request" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/brand-protection/brands/patterns",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBrandForAccountRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/brand-protection/alerts/verify",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditAlert3Request" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/brand-protection/alerts/clear",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditAlertForAccountRequest" });
-  }
-}
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2047,7 +2163,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "EditClearRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2055,7 +2171,7 @@ function __c21(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           id: S.optional(S.Number),
           scan: S.optional(S.Boolean),
-          stringMatches: S.optional(__S(641, __c40, 1).pipe(T.Body("string_matches"))),
+          stringMatches: S.optional(__S(897, __c56, 1).pipe(T.Body("string_matches"))),
           tag: S.optional(S.String),
         })
           .pipe(
@@ -2069,7 +2185,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "EditQueryRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2087,37 +2203,25 @@ function __c22(j: number): any {
       ).annotate({ identifier: "EditRefuteRequest" });
   }
 }
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({})
-          .pipe(T.Http({ method: "GET", uri: "/live", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRequest" });
-  }
-}
 function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({})
-          .pipe(T.Http({ method: "GET", uri: "/ready", code: 200 }))
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/brand-protection/verify",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "Get2Request" });
+      ).annotate({ identifier: "EditVerifyRequest" });
   }
 }
 function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({})
-          .pipe(T.Http({ method: "GET", uri: "/signed-url", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "Get3Request" });
-  }
-}
-function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2135,7 +2239,246 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetAlertRequest" });
   }
 }
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/total-queries",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBrandProtectionUrlInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          totalQueries: S.Number.pipe(T.Body("total_queries")),
+        }),
+      ).annotate({ identifier: "GetBrandProtectionUrlInfoResponseResultItem" });
+    case 2:
+      return S.Array(__S(417, __c26, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(418, __c26, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetBrandProtectionUrlInfoResponse" });
+  }
+}
 function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/domain-info",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDomainInfoRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/brand-protection/brands",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBrandRequest" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          logoId: S.String.pipe(T.Label("logo_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/logos/{logo_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetLogoRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/recent-submissions",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRecentSubmissionRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/submission-info",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSubmissionInfoRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/total-queries",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTotalQueryRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/tracked-domains",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetTrackedDomainRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          url: S.optional(S.String.pipe(T.Query())),
+          urlId: S.optional(S.String.pipe(T.Query("url_id"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/info",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          country: S.optional(S.NullOr(S.String)),
+          malicious: S.optional(S.NullOr(S.Boolean)),
+          scanSuccess: S.optional(S.NullOr(S.Boolean).pipe(T.Body("scan_success"))),
+          scannedUrl: S.optional(S.NullOr(S.String).pipe(T.Body("scanned_url"))),
+          submittedAt: S.String.pipe(T.Body("submitted_at")),
+          url: S.String,
+          urlId: S.String.pipe(T.Body("url_id")),
+          visibility: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GetUrlResponseResultItem" });
+    case 2:
+      return S.Array(__S(545, __c34, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(546, __c34, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUrlResponse" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/url-info",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUrlInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(17, __c1, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetUrlInfoResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/brands/patterns",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListBrandPatternsRequest" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2150,10 +2493,443 @@ function __c27(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBrandRequest" });
+      ).annotate({ identifier: "ListBrandsRequest" });
   }
 }
-function __c28(j: number): any {
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          offset: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.String.pipe(T.Query())),
+          queryId: __S(288, __c18, 0).pipe(T.Query("query_id")),
+          includeDomainId: S.optional(S.String.pipe(T.Query("include_domain_id"))),
+          includeDismissed: S.optional(S.String.pipe(T.Query("include_dismissed"))),
+          domainSearch: S.optional(S.String.pipe(T.Query("domain_search"))),
+          quality: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDomainMatchesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          limit: S.Number,
+          reached: S.Boolean,
+          remaining: S.Number,
+          resetsAt: S.String.pipe(T.Body("resets_at")),
+          used: S.Number,
+        }),
+      ).annotate({ identifier: "ListDomainMatchesResponseDailyLimit" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          aiVerdict: S.NullOr(S.String).pipe(T.Body("ai_verdict")),
+          dismissed: S.Boolean,
+          editDistance: S.NullOr(S.Number).pipe(T.Body("edit_distance")),
+          matchCategory: S.NullOr(S.String).pipe(T.Body("match_category")),
+          matchId: S.Number.pipe(T.Body("match_id")),
+          quality: S.String,
+          queryId: S.Number.pipe(T.Body("query_id")),
+          queryTag: S.NullOr(S.String).pipe(T.Body("query_tag")),
+        }),
+      ).annotate({ identifier: "ListDomainMatchesResponseMatchDetail" });
+    case 3:
+      return S.Array(__S(610, __c38, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          submissionId: S.String.pipe(T.Body("submission_id")),
+        }),
+      ).annotate({ identifier: "ListDomainMatchesResponseMatchPublicScans" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          aiVerdict: S.NullOr(S.String).pipe(T.Body("ai_verdict")),
+          dismissed: S.optional(S.NullOr(S.Boolean)),
+          domain: S.String,
+          domainId: S.optional(S.NullOr(S.Number).pipe(T.Body("domain_id"))),
+          editDistance: S.NullOr(S.Number).pipe(T.Body("edit_distance")),
+          firstSeen: S.String.pipe(T.Body("first_seen")),
+          matchCategory: S.NullOr(S.String).pipe(T.Body("match_category")),
+          matchDetails: S.optional(S.NullOr(__S(611, __c38, 3)).pipe(T.Body("match_details"))),
+          publicScans: S.NullOr(__S(612, __c38, 4)).pipe(T.Body("public_scans")),
+          quality: S.String,
+          registrar: S.NullOr(S.String),
+          scanStatus: S.String.pipe(T.Body("scan_status")),
+          scanSubmissionId: S.NullOr(S.Number).pipe(T.Body("scan_submission_id")),
+          source: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListDomainMatchesResponseMatch" });
+    case 6:
+      return S.Array(__S(613, __c38, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          dailyLimit: S.NullOr(__S(609, __c38, 1)).pipe(T.Body("daily_limit")),
+          matches: __S(614, __c38, 6),
+          total: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDomainMatchesResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/brand-protection/brands/patterns",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateBrandPatternRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDomainQueriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.String,
+        }),
+      ).annotate({ identifier: "ListDomainQueriesResponseResultListItemParametersStringMatch" });
+    case 2:
+      return S.Array(__S(641, __c40, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          maxTime: S.optional(S.NullOr(S.String).pipe(T.Body("max_time"))),
+          minTime: S.optional(S.NullOr(S.String).pipe(T.Body("min_time"))),
+          stringMatches: __S(642, __c40, 2).pipe(T.Body("string_matches")),
+        }),
+      ).annotate({ identifier: "ListDomainQueriesResponseResultListItemParameters" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          created: S.String,
+          parameters: S.NullOr(__S(643, __c40, 3)),
+          queryId: S.Number.pipe(T.Body("query_id")),
+          queryTag: S.String.pipe(T.Body("query_tag")),
+          scan: S.Boolean,
+          updated: S.String,
+        }),
+      ).annotate({ identifier: "ListDomainQueriesResponseResultListItem" });
+    case 5:
+      return S.Array(__S(644, __c40, 4));
+    case 6:
+      return S.Union([__S(645, __c40, 5), __S(644, __c40, 4)]);
+    case 7:
+      return S.suspend(() =>
+        __S(646, __c40, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListDomainQueriesResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          logoId: S.optional(__S(288, __c18, 0).pipe(T.Query("logo_id"))),
+          offset: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/logo-matches",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLogoMatchesRequest" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          offset: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.String.pipe(T.Query())),
+          queryId: S.String.pipe(T.Query("query_id")),
+          download: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/matches",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLogoMatchesV2Request" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
+          domain: S.NullOr(S.String),
+          id: S.Number,
+          imageData: S.optional(S.NullOr(S.String).pipe(T.Body("image_data"))),
+          matchedAt: S.NullOr(S.String).pipe(T.Body("matched_at")),
+          queryId: S.Number.pipe(T.Body("query_id")),
+          registrar: S.NullOr(S.String),
+          similarityScore: S.Number.pipe(T.Body("similarity_score")),
+          urlScanId: S.NullOr(S.String).pipe(T.Body("url_scan_id")),
+        }),
+      ).annotate({ identifier: "ListLogoMatchesV2ResponseMatch" });
+    case 2:
+      return S.Array(__S(673, __c42, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          matches: __S(674, __c42, 2),
+          total: S.Number,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLogoMatchesV2Response" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.optional(S.String.pipe(T.Query())),
+          download: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLogoQueriesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
+          id: S.Number,
+          imageData: S.optional(S.NullOr(S.String).pipe(T.Body("image_data"))),
+          r2Path: S.String.pipe(T.Body("r2_path")),
+          similarityThreshold: S.Number.pipe(T.Body("similarity_threshold")),
+          tag: S.String,
+          uploadedAt: S.NullOr(S.String).pipe(T.Body("uploaded_at")),
+        }),
+      ).annotate({ identifier: "ListLogoQueriesResponseResultItem" });
+    case 2:
+      return S.Array(__S(689, __c43, 1));
+    case 3:
+      return S.suspend(() =>
+        __S(690, __c43, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLogoQueriesResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/logos",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListLogosRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          includeDomainId: S.optional(S.Boolean.pipe(T.Query("include_domain_id"))),
+          includeDismissed: S.optional(S.Boolean.pipe(T.Query("include_dismissed"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/matches",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListMatchesRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/brand-protection/queries",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListQueriesRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/brand-protection/alerts/refute",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "RefuteAlertsRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          showHistoric: S.optional(S.String.pipe(T.Query())),
+          download: S.optional(S.String.pipe(T.Query())),
+          imageData: S.String.pipe(T.Body("image_data")),
+          scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
+          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/search",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubmitBrandProtectionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
+          domain: S.optional(S.NullOr(S.String)),
+          imageData: S.optional(S.NullOr(S.String).pipe(T.Body("image_data"))),
+          queryId: S.optional(S.NullOr(S.Number).pipe(T.Body("query_id"))),
+          r2Path: S.optional(S.NullOr(S.String).pipe(T.Body("r2_path"))),
+          similarityScore: S.Number.pipe(T.Body("similarity_score")),
+          similarityThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("similarity_threshold"))),
+          tag: S.optional(S.NullOr(S.String)),
+          timestamp: S.optional(S.NullOr(S.Number)),
+          urlScanId: S.optional(S.NullOr(S.String).pipe(T.Body("url_scan_id"))),
+          vectorId: S.optional(S.NullOr(S.String).pipe(T.Body("vector_id"))),
+        }),
+      ).annotate({ identifier: "SubmitBrandProtectionResponseMatch" });
+    case 2:
+      return S.Array(__S(769, __c48, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          matches: __S(770, __c48, 2),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubmitBrandProtectionResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          url: S.String.pipe(T.Query()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubmitUrlRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.String,
+          urlId: S.String.pipe(T.Body("url_id")),
+        }),
+      ).annotate({ identifier: "SubmitUrlResponseResultItemSkippedUrl" });
+    case 2:
+      return S.Array(__S(785, __c49, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          skippedUrls: __S(786, __c49, 2).pipe(T.Body("skipped_urls")),
+          submittedUrls: __S(786, __c49, 2).pipe(T.Body("submitted_urls")),
+        }),
+      ).annotate({ identifier: "SubmitUrlResponseResultItem" });
+    case 4:
+      return S.Array(__S(787, __c49, 3));
+    case 5:
+      return S.suspend(() =>
+        __S(788, __c49, 4).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "SubmitUrlResponse" });
+  }
+}
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2180,569 +2956,10 @@ function __c28(j: number): any {
           tag: S.optional(S.NullOr(S.String)),
           uploadPath: S.optional(S.NullOr(S.String).pipe(T.Body("upload_path"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BrandProtectionApiLogo" });
+      ).annotate({ identifier: "CreateLogoResponse" });
   }
 }
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/brands/patterns",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBrandForAccountRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/domain-info",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDomainInfoRequest" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          logoId: S.optional(__S(208, __c13, 0).pipe(T.Query("logo_id"))),
-          offset: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/logo-matches",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetLogoMatchRequest" });
-  }
-}
-function __c32(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          logoId: S.String.pipe(T.Label("logo_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/logos/{logo_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetLogosRequest" });
-  }
-}
-function __c33(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(S.String.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          includeDomainId: S.optional(S.Boolean.pipe(T.Query("include_domain_id"))),
-          includeDismissed: S.optional(S.Boolean.pipe(T.Query("include_dismissed"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/matches",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetMatchRequest" });
-  }
-}
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/queries",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetQueryRequest" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/recent-submissions",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRecentSubmissionRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/submission-info",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSubmissionInfoRequest" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/total-queries",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTotalQueryRequest" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/tracked-domains",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetTrackedDomainRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(S.String.pipe(T.Query())),
-          tag: S.optional(S.String.pipe(T.Query())),
-          scan: S.optional(S.Boolean.pipe(T.Query())),
-          maxTime: S.optional(S.NullOr(S.String).pipe(T.Body("max_time"))),
-          minTime: S.optional(S.NullOr(S.String).pipe(T.Body("min_time"))),
-          stringMatches: S.optional(__S(641, __c40, 1).pipe(T.Body("string_matches"))),
-          bodyScan: S.optional(S.Boolean.pipe(T.Body("scan"))),
-          bodyTag: S.optional(S.String.pipe(T.Body("tag"))),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/brand-protection/queries",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateQueryRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          maxEditDistance: S.optional(S.Number.pipe(T.Body("max_edit_distance"))),
-          pattern: S.String,
-        }),
-      ).annotate({ identifier: "CreateQueryRequestStringMatchesItem" });
-    case 1:
-      return S.Array(__S(640, __c40, 0));
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(S.String.pipe(T.Query())),
-          download: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2LogoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
-          id: S.Number,
-          imageData: S.optional(S.NullOr(S.String).pipe(T.Body("image_data"))),
-          r2Path: S.String.pipe(T.Body("r2_path")),
-          similarityThreshold: S.Number.pipe(T.Body("similarity_threshold")),
-          tag: S.String,
-          uploadedAt: S.NullOr(S.String).pipe(T.Body("uploaded_at")),
-        }),
-      ).annotate({ identifier: "GetV2LogoResponseBodyItem" });
-    case 2:
-      return S.Array(__S(657, __c41, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(658, __c41, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2LogoResponse" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          offset: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.String.pipe(T.Query())),
-          queryId: S.String.pipe(T.Query("query_id")),
-          download: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/matches",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2LogoMatchRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
-          domain: S.NullOr(S.String),
-          id: S.Number,
-          imageData: S.optional(S.NullOr(S.String).pipe(T.Body("image_data"))),
-          matchedAt: S.NullOr(S.String).pipe(T.Body("matched_at")),
-          queryId: S.Number.pipe(T.Body("query_id")),
-          registrar: S.NullOr(S.String),
-          similarityScore: S.Number.pipe(T.Body("similarity_score")),
-          urlScanId: S.NullOr(S.String).pipe(T.Body("url_scan_id")),
-        }),
-      ).annotate({ identifier: "GetV2LogoMatchResponseMatchesItem" });
-    case 2:
-      return S.Array(__S(673, __c42, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          matches: __S(674, __c42, 2),
-          total: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2LogoMatchResponse" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          offset: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.String.pipe(T.Query())),
-          queryId: __S(208, __c13, 0).pipe(T.Query("query_id")),
-          includeDomainId: S.optional(S.String.pipe(T.Query("include_domain_id"))),
-          includeDismissed: S.optional(S.String.pipe(T.Query("include_dismissed"))),
-          domainSearch: S.optional(S.String.pipe(T.Query("domain_search"))),
-          quality: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2MatchRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          limit: S.Number,
-          reached: S.Boolean,
-          remaining: S.Number,
-          resetsAt: S.String.pipe(T.Body("resets_at")),
-          used: S.Number,
-        }),
-      ).annotate({ identifier: "GetV2MatchResponseDailyLimit" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          aiVerdict: S.NullOr(S.String).pipe(T.Body("ai_verdict")),
-          dismissed: S.Boolean,
-          editDistance: S.NullOr(S.Number).pipe(T.Body("edit_distance")),
-          matchCategory: S.NullOr(S.String).pipe(T.Body("match_category")),
-          matchId: S.Number.pipe(T.Body("match_id")),
-          quality: S.String,
-          queryId: S.Number.pipe(T.Body("query_id")),
-          queryTag: S.NullOr(S.String).pipe(T.Body("query_tag")),
-        }),
-      ).annotate({ identifier: "GetV2MatchResponseMatchesItemMatchDetailsItem" });
-    case 3:
-      return S.Array(__S(690, __c43, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          submissionId: S.String.pipe(T.Body("submission_id")),
-        }),
-      ).annotate({ identifier: "GetV2MatchResponseMatchesItemPublicScans" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          aiVerdict: S.NullOr(S.String).pipe(T.Body("ai_verdict")),
-          dismissed: S.optional(S.NullOr(S.Boolean)),
-          domain: S.String,
-          domainId: S.optional(S.NullOr(S.Number).pipe(T.Body("domain_id"))),
-          editDistance: S.NullOr(S.Number).pipe(T.Body("edit_distance")),
-          firstSeen: S.String.pipe(T.Body("first_seen")),
-          matchCategory: S.NullOr(S.String).pipe(T.Body("match_category")),
-          matchDetails: S.optional(S.NullOr(__S(691, __c43, 3)).pipe(T.Body("match_details"))),
-          publicScans: S.NullOr(__S(692, __c43, 4)).pipe(T.Body("public_scans")),
-          quality: S.String,
-          registrar: S.NullOr(S.String),
-          scanStatus: S.String.pipe(T.Body("scan_status")),
-          scanSubmissionId: S.NullOr(S.Number).pipe(T.Body("scan_submission_id")),
-          source: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetV2MatchResponseMatchesItem" });
-    case 6:
-      return S.Array(__S(693, __c43, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          dailyLimit: S.NullOr(__S(689, __c43, 1)).pipe(T.Body("daily_limit")),
-          matches: __S(694, __c43, 6),
-          total: S.Number,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2MatchResponse" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          id: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2QueryRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          pattern: S.String,
-        }),
-      ).annotate({ identifier: "GetV2QueryResponseBodyCase0ItemParametersStringMatchesItem" });
-    case 2:
-      return S.Array(__S(705, __c44, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          maxTime: S.optional(S.NullOr(S.String).pipe(T.Body("max_time"))),
-          minTime: S.optional(S.NullOr(S.String).pipe(T.Body("min_time"))),
-          stringMatches: __S(706, __c44, 2).pipe(T.Body("string_matches")),
-        }),
-      ).annotate({ identifier: "GetV2QueryResponseBodyCase0ItemParameters" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          created: S.String,
-          parameters: S.NullOr(__S(707, __c44, 3)),
-          queryId: S.Number.pipe(T.Body("query_id")),
-          queryTag: S.String.pipe(T.Body("query_tag")),
-          scan: S.Boolean,
-          updated: S.String,
-        }),
-      ).annotate({ identifier: "GetV2QueryResponseBodyCase0Item" });
-    case 5:
-      return S.Array(__S(708, __c44, 4));
-    case 6:
-      return S.Union([__S(709, __c44, 5), __S(708, __c44, 4)]);
-    case 7:
-      return S.suspend(() =>
-        __S(710, __c44, 6).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetV2QueryResponse" });
-  }
-}
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/logos",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListLogosRequest" });
-  }
-}
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Number);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          domainId: S.Number.pipe(T.Body("domain_id")),
-          queryId: S.Number.pipe(T.Body("query_id")),
-        }),
-      ).annotate({ identifier: "MatchesBulkDismissRequestMatchesItem" });
-    case 2:
-      return S.Array(__S(737, __c46, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          action: S.String,
-          matchIds: S.optional(__S(736, __c46, 0).pipe(T.Body("match_ids"))),
-          matches: S.optional(__S(738, __c46, 2)),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches/bulk-dismiss",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MatchesBulkDismissRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          domainId: S.Number.pipe(T.Body("domain_id")),
-          error: S.optional(S.NullOr(S.String)),
-          queryId: S.Number.pipe(T.Body("query_id")),
-          success: S.Boolean,
-        }),
-      ).annotate({ identifier: "MatchesBulkDismissResponseBodyCase0ResultResultsItem" });
-    case 5:
-      return S.Array(__S(740, __c46, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          results: __S(741, __c46, 5),
-        }),
-      ).annotate({ identifier: "MatchesBulkDismissResponseBodyCase0Result" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(742, __c46, 6),
-          success: S.Boolean,
-        }),
-      ).annotate({ identifier: "MatchesBulkDismissResponseBodyCase0" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          error: S.optional(S.NullOr(S.String)),
-          matchId: S.Number.pipe(T.Body("match_id")),
-          success: S.Boolean,
-        }),
-      ).annotate({ identifier: "MatchesBulkDismissResponseBodyCase1ResultResultsItem" });
-    case 9:
-      return S.Array(__S(744, __c46, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          results: __S(745, __c46, 9),
-        }),
-      ).annotate({ identifier: "MatchesBulkDismissResponseBodyCase1Result" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(746, __c46, 10),
-          success: S.Boolean,
-        }),
-      ).annotate({ identifier: "MatchesBulkDismissResponseBodyCase1" });
-    case 12:
-      return S.Union([__S(743, __c46, 7), __S(747, __c46, 11)]);
-    case 13:
-      return S.suspend(() =>
-        __S(748, __c46, 12).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "MatchesBulkDismissResponse" });
-  }
-}
-function __c47(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2759,10 +2976,10 @@ function __c47(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "QueriesUndismissRequest" });
+      ).annotate({ identifier: "UndismissQueryMatchRequest" });
   }
 }
-function __c48(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2779,184 +2996,10 @@ function __c48(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "QueriesUndismissForAccountRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/brand-protection/search",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SearchCreateRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          showHistoric: S.optional(S.String.pipe(T.Query())),
-          download: S.optional(S.String.pipe(T.Query())),
-          imageData: S.String.pipe(T.Body("image_data")),
-          scoreThreshold: S.optional(S.Number.pipe(T.Body("score_threshold"))),
-          topK: S.optional(S.Number.pipe(T.Body("top_k"))),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/search",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SubmitRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
-          contentType: S.optional(S.NullOr(S.String).pipe(T.Body("content_type"))),
-          domain: S.optional(S.NullOr(S.String)),
-          imageData: S.optional(S.NullOr(S.String).pipe(T.Body("image_data"))),
-          queryId: S.optional(S.NullOr(S.Number).pipe(T.Body("query_id"))),
-          r2Path: S.optional(S.NullOr(S.String).pipe(T.Body("r2_path"))),
-          similarityScore: S.Number.pipe(T.Body("similarity_score")),
-          similarityThreshold: S.optional(S.NullOr(S.Number).pipe(T.Body("similarity_threshold"))),
-          tag: S.optional(S.NullOr(S.String)),
-          timestamp: S.optional(S.NullOr(S.Number)),
-          urlScanId: S.optional(S.NullOr(S.String).pipe(T.Body("url_scan_id"))),
-          vectorId: S.optional(S.NullOr(S.String).pipe(T.Body("vector_id"))),
-        }),
-      ).annotate({ identifier: "SubmitResponseMatchesItem" });
-    case 2:
-      return S.Array(__S(801, __c50, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          matches: __S(802, __c50, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SubmitResponse" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/brand-protection/scan-logo",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateScanLogoRequest" });
-  }
-}
-function __c52(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/brand-protection/submit",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SubmitBrandProtectionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          skippedUrls: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("skipped_urls"))),
-          submittedUrls: S.optional(S.NullOr(__S(33, __c2, 1)).pipe(T.Body("submitted_urls"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BrandProtectionApiURLSubmit" });
+      ).annotate({ identifier: "UndismissQueryMatchV2Request" });
   }
 }
 function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({})
-          .pipe(T.Http({ method: "POST", uri: "/internal/submit", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "SubmitCreateRequest" });
-  }
-}
-function __c54(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/total-queries",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UrlInfoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          totalQueries: S.Number.pipe(T.Body("total_queries")),
-        }),
-      ).annotate({ identifier: "UrlInfoResponseBodyItem" });
-    case 2:
-      return S.Array(__S(865, __c54, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(866, __c54, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UrlInfoResponse" });
-  }
-}
-function __c55(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/brand-protection/url-info",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UrlInfoBrandProtectionRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(33, __c2, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UrlInfoBrandProtectionResponse" });
-  }
-}
-function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2966,73 +3009,15 @@ function __c56(j: number): any {
           .pipe(
             T.Http({
               method: "PATCH",
-              uri: "/accounts/{account_id}/brand-protection/verify",
+              uri: "/accounts/{account_id}/brand-protection/alerts/verify",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "VerifyEditRequest" });
+      ).annotate({ identifier: "VerifyAlertsRequest" });
   }
 }
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/brand-protection/scan-page",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateScanPageRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          brand: S.String,
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/trial",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateTrialRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          confidence: S.Number,
-          domain: S.String,
-          domainId: S.Number.pipe(T.Body("domain_id")),
-          firstSeen: S.String.pipe(T.Body("first_seen")),
-          reason: S.String,
-        }),
-      ).annotate({ identifier: "CreateTrialResponseMatchesItem" });
-    case 2:
-      return S.Array(__S(929, __c58, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          matches: __S(930, __c58, 2),
-          totalAnalyzed: S.Number.pipe(T.Body("total_analyzed")),
-          totalMatches: S.Number.pipe(T.Body("total_matches")),
-          truncated: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateTrialResponse" });
-  }
-}
-function __c59(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3051,7 +3036,7 @@ function __c59(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV2LogoRequest" });
+      ).annotate({ identifier: "CreateLogoQueryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -3059,10 +3044,49 @@ function __c59(j: number): any {
           queryId: S.optional(S.NullOr(S.Number).pipe(T.Body("query_id"))),
           success: S.Boolean,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateV2LogoResponse" });
+      ).annotate({ identifier: "CreateLogoQueryResponse" });
   }
 }
-function __c60(j: number): any {
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          id: S.optional(S.String.pipe(T.Query())),
+          tag: S.optional(S.String.pipe(T.Query())),
+          scan: S.optional(S.Boolean.pipe(T.Query())),
+          maxTime: S.optional(S.NullOr(S.String).pipe(T.Body("max_time"))),
+          minTime: S.optional(S.NullOr(S.String).pipe(T.Body("min_time"))),
+          stringMatches: S.optional(__S(897, __c56, 1).pipe(T.Body("string_matches"))),
+          bodyScan: S.optional(S.Boolean.pipe(T.Body("scan"))),
+          bodyTag: S.optional(S.String.pipe(T.Body("tag"))),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/brand-protection/queries",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateQueryRequest" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          maxEditDistance: S.optional(S.Number.pipe(T.Body("max_edit_distance"))),
+          pattern: S.String,
+        }),
+      ).annotate({ identifier: "CreateQueryRequestStringMatch" });
+    case 1:
+      return S.Array(__S(896, __c56, 0));
+  }
+}
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3071,13 +3095,31 @@ function __c60(j: number): any {
         })
           .pipe(
             T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/brand-protection/brands",
+              method: "POST",
+              uri: "/accounts/{account_id}/brand-protection/scan-logo",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteBrandRequest" });
+      ).annotate({ identifier: "CreateScanLogoRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/brand-protection/scan-page",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateScanPageRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

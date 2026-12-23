@@ -2,16 +2,6 @@
   "description": "Align queues#SubscriptionsGet with distilled cloudflare/queues getSubscription",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#GetSubscription/input/target",
-      "value": "com.cloudflare.queues#GetSubscriptionRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.queues#GetSubscription/output/target",
-      "value": "com.cloudflare.queues#GetSubscriptionResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.queues#GetSubscription/errors",
       "value": [

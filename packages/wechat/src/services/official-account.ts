@@ -76,7 +76,7 @@ export interface AddConditionalMenuRequestMatchrule {
 }
 export interface AddConditionalMenuRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** First-level menu array (1-3 items) */
   button: AddConditionalMenuRequestButtonList;
   /** Menu matching rules (at least one non-empty field) */
@@ -162,7 +162,7 @@ export interface AddDraftRequestArticlesItem {
 export type AddDraftRequestArticlesList = Array<AddDraftRequestArticlesItem>;
 export interface AddDraftRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Collection of rich media articles */
   articles: AddDraftRequestArticlesList;
 }
@@ -174,7 +174,7 @@ export interface AddDraftResponse {
 export type AddentityshopRequestQualificationListList = Array<string>;
 export interface AddentityshopRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The location point ID obtained from Tencent Maps, which is the `...` field returned by the `...` API. */
   map_poi_id: string;
   /** Store images. Multiple images can be provided. The field value is a JSON string. */
@@ -184,7 +184,7 @@ export interface AddentityshopRequest {
   /** Business hours. Format: 11:11-12:12. */
   hour: string;
   /** Business qualification certificate number. */
-  credential: string | Redacted.Redacted<string>;
+  credential: Redacted.Redacted<string>;
   /** Entity name. If reusing the official account entity, `...` should be left empty. If not reusing the official account entity, `...` should be the specific entity name. */
   company_name?: string | undefined;
   /** Card and coupon ID. This parameter can be left empty if no card or coupon is added. Currently, only membership cards, payment coupons, and card payment coupons are supported. Custom codes are not supported. You must first create the card ID in the card and coupon backend of the Official Platform. */
@@ -209,7 +209,7 @@ export interface AddentityshopResponse {
 }
 export interface AddkfaccountRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Complete customer service account. Format: Account Prefix@Official Account WeChat ID. The account prefix allows up to 10 characters and must consist of English letters, digits, or underscores. The suffix is the Official Account WeChat ID, which must not exceed 30 characters. */
   kf_account: string;
   /** Customer service nickname. Maximum length is 16 characters. */
@@ -232,7 +232,7 @@ export interface AddMaterialRequestDescription {
 }
 export interface AddMaterialRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Media type: image (image), audio (voice), video (video), and thumbnail (thumb) */
   type: string;
   /** Media file identifier */
@@ -250,7 +250,7 @@ export interface AddMaterialResponse {
 export type AddQrcodeJumpRequestDebugUrlList = Array<string>;
 export interface AddQrcodeJumpRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** QR code rule. */
   prefix: string;
   /** The `...` of the Mini Program to jump to after scanning the Service Account QR code. This parameter is only required when adding or modifying a rule for "Opening Mini Program by scanning a Service Account QR code." */
@@ -276,7 +276,7 @@ export interface AddQrcodeJumpResponse {
 export type AddTemplateRequestKeywordNameListList = Array<string>;
 export interface AddTemplateRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The ID of the template in the template library. Formats include "TM**" and "OPENTMTM**". For category templates, it is a pure numeric ID. */
   template_id_short: string;
   /** The keywords of the selected category template. Pass them in order. If it is empty, or if the keywords are not in the template library, the error code 40246 will be returned. */
@@ -292,7 +292,7 @@ export interface AddTemplateResponse {
 }
 export interface AddVoiceTorecoForTextRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** File format (supports only mp3, 16k, mono, max 1MB) */
   format: string;
   /** Unique identifier of the audio */
@@ -312,7 +312,7 @@ export interface AddVoiceTorecoForTextResponse {
 export type AddwxanewtemplateRequestKidListList = Array<number>;
 export interface AddwxanewtemplateRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Template title ID, which can be obtained via the API or by logging into the Mini Program admin console */
   tid: string;
   /** A list of template keywords combined by the developer. The order of keywords is flexible (e.g., [3,5,4] or [4,5,3]). A maximum of 5 keywords and a minimum of 2 keywords are supported in a combination */
@@ -330,7 +330,7 @@ export interface AddwxanewtemplateResponse {
 }
 export interface ApplywxastoreRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Primary category ID */
   first_catid: number;
   /** Secondary category ID */
@@ -356,7 +356,7 @@ export interface ApplywxastoreResponse {
 }
 export interface BankcardOcrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The URL of the image to be detected. If this is provided, the `...` parameter is not required. */
   img_url?: string | undefined;
   /** The media file identifier in form-data, which includes information such as filename, filelength, and content-type. If this is provided, the `...` parameter is not required. */
@@ -374,7 +374,7 @@ export interface BankcardOcrResponse {
 export type BatchBlacklistRequestOpenidListList = Array<string>;
 export interface BatchBlacklistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** List of OpenIDs to be blacklisted */
   openid_list: BatchBlacklistRequestOpenidListList;
 }
@@ -386,7 +386,7 @@ export interface BatchBlacklistResponse {
 }
 export interface BatchGetMaterialRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The type of media: image, video, voice, or news (image-text). */
   type: string;
   /** The offset index from which to start returning media from the full list. 0 indicates starting from the first media item. */
@@ -448,7 +448,7 @@ export interface BatchGetMaterialResponse {
 export type BatchTaggingRequestOpenidListList = Array<string>;
 export interface BatchTaggingRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** List of fans' OpenIDs, up to 50. */
   openid_list: BatchTaggingRequestOpenidListList;
   /** Tag ID */
@@ -464,7 +464,7 @@ export interface BatchTaggingResponse {
 export type BatchUnblacklistRequestOpenidListList = Array<string>;
 export interface BatchUnblacklistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** List of OpenIDs to be unblocked. */
   openid_list: BatchUnblacklistRequestOpenidListList;
 }
@@ -478,7 +478,7 @@ export interface BatchUnblacklistResponse {
 export type BatchUntaggingRequestOpenidListList = Array<string>;
 export interface BatchUntaggingRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** List of follower OpenIDs */
   openid_list: BatchUntaggingRequestOpenidListList;
   /** Tag ID */
@@ -500,7 +500,7 @@ export interface BatchUserinfoRequestUserListItem {
 export type BatchUserinfoRequestUserListList = Array<BatchUserinfoRequestUserListItem>;
 export interface BatchUserinfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** User list */
   user_list: BatchUserinfoRequestUserListList;
 }
@@ -548,7 +548,7 @@ export interface BatchUserinfoResponse {
 }
 export interface BizlicenseOcrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The URL of the image to be detected. If this parameter is provided, the `...` parameter is not required. */
   img_url?: string | undefined;
   /** The media file identifier in the `...`, including information such as `...`, `...`, and `...`. If this parameter is provided, the `...` parameter is not required. */
@@ -631,7 +631,7 @@ export interface BizlicenseOcrResponse {
 export type ChangeopenidRequestOpenidListList = Array<string>;
 export interface ChangeopenidRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The original ID (original_id) of the original account, not the appid. */
   from_appid: string;
   /** The user list of the original account retrieved in Step 1. These users must currently follow the old account, otherwise an error will occur. A maximum of 100 users per request. */
@@ -657,7 +657,7 @@ export interface ChangeopenidResponse {
 }
 export interface CheckCallbackRequest {
   /** API call credential, you can use [access_token](api_getaccesstoken), [component_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getcomponentaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Detection actions: dns (domain name resolution)/ping (ping detection)/all (all) */
   action: string;
   /** Detection operators: CHINANET (China Telecom)/UNICOM (China Unicom)/CAP (Tencent)/DEFAULT (automatic) */
@@ -727,7 +727,7 @@ export interface CityserviceSendchannelmsgRequestBusinessInfo {
 }
 export interface CityserviceSendchannelmsgRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Message sub-status (e.g., 1501001 - Successful Appointment Notification) */
   status: number;
   /** User's openid (Official Account/ Mini Program) */
@@ -751,7 +751,7 @@ export interface CityserviceSendchannelmsgResponse {
 }
 export interface ClearApiQuotaRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [component_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getcomponentaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The request address for the API. The cgi_path must start with "/channels/ec/", without the prefix "https://api.weixin.qq.com" or missing the "/". */
   cgi_path: string;
 }
@@ -763,7 +763,7 @@ export interface ClearApiQuotaResponse {
 }
 export interface ClearQuotaRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [component_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getcomponentaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The appid of the account for which the quota is to be cleared. */
   appid: string;
 }
@@ -787,7 +787,7 @@ export interface ClearQuotaByAppSecretResponse {
 }
 export interface ClosecommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The msg_data_id returned by the mass send operation. */
   msg_data_id: number;
   /** For articles with multiple media items, use this parameter to specify which article to modify (starting from 0). If omitted, the operation applies to the first article associated with the msg_data_id. */
@@ -801,7 +801,7 @@ export interface ClosecommentResponse {
 }
 export interface CloseSessionRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Complete customer service account, in the format: account_prefix@official_account_wechat_id. */
   kf_account: string;
   /** The fan's openid. */
@@ -815,7 +815,7 @@ export interface CloseSessionResponse {
 }
 export interface CommocrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The URL of the image to be detected. If this parameter is provided, the `...` parameter is not required. */
   img_url?: string | undefined;
   /** The media file identifier in form-data, containing information such as filename, filelength, and content-type. If this parameter is provided, the `...` parameter is not required. */
@@ -903,7 +903,7 @@ export interface CreateCustomMenuRequestButtonItem {
 export type CreateCustomMenuRequestButtonList = Array<CreateCustomMenuRequestButtonItem>;
 export interface CreateCustomMenuRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Array of first-level menu structs */
   button: CreateCustomMenuRequestButtonList;
 }
@@ -915,7 +915,7 @@ export interface CreateCustomMenuResponse {
 }
 export interface CreatekfsessionRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The full customer service account, in the format: Account Prefix@Official Account WeChat ID. */
   kf_account: string;
   /** The openid of the follower. */
@@ -929,7 +929,7 @@ export interface CreatekfsessionResponse {
 }
 export interface CreatenewpoidRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Name */
   name: string;
   /** Longitude */
@@ -988,7 +988,7 @@ export interface CreateQRCodeRequestActionInfo {
 }
 export interface CreateQRCodeRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** QR code validity duration (in seconds), maximum 2,592,000. Required only for temporary QR codes. */
   expire_seconds?: number | undefined;
   /** QR code type: QR_SCENE (Temporary Integer) / QR_STR_SCENE (Temporary String) / QR_LIMIT_SCENE (Permanent Integer) / QR_LIMIT_STR_SCENE (Permanent String) */
@@ -1011,7 +1011,7 @@ export interface CreateTagRequestTag {
 }
 export interface CreateTagRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Tag information */
   tag: CreateTagRequestTag;
 }
@@ -1028,7 +1028,7 @@ export interface CreateTagResponse {
 }
 export interface DelcommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` returned by the mass send operation. */
   msg_data_id: number;
   /** For multiple images and text, used to specify which image and text to target, starting from 0. If omitted, the first image and text associated with this `...` will be targeted by default. */
@@ -1044,7 +1044,7 @@ export interface DelcommentResponse {
 }
 export interface DeleteConditionalMenuRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Menu ID */
   menuid: string;
 }
@@ -1056,7 +1056,7 @@ export interface DeleteConditionalMenuResponse {
 }
 export interface DeleteDraftRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The media_id of the draft to be deleted */
   media_id: string;
 }
@@ -1068,7 +1068,7 @@ export interface DeleteDraftResponse {
 }
 export interface DeleteFreepublishRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` returned upon successful publication. */
   article_id: string;
   /** The position of the article to be deleted within the graphical message. The first article has the index 1. If this field is left empty or set to 0, all articles will be deleted. */
@@ -1082,7 +1082,7 @@ export interface DeleteFreepublishResponse {
 }
 export interface DeleteMassMsgRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The ID of the sent message. */
   msg_id?: number | undefined;
   /** The position of the content to be deleted within the message. The first article is indexed as 1. If this field is left empty or set to 0, all content will be deleted. */
@@ -1098,7 +1098,7 @@ export interface DeleteMassMsgResponse {
 }
 export interface DeleteMenuRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteMenuResponse {
   /** Error Code */
@@ -1108,7 +1108,7 @@ export interface DeleteMenuResponse {
 }
 export interface DeleteQrcodeJumpRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** QR Code Rule */
   prefix: string;
   /** Mini Program appid. This parameter is required only when deleting the QR code rule for "Scan Official Account QR code to open a Mini Program ". */
@@ -1127,7 +1127,7 @@ export interface DeleteTagRequestTag {
 }
 export interface DeleteTagRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Tag Information */
   tag?: DeleteTagRequestTag | undefined;
 }
@@ -1139,7 +1139,7 @@ export interface DeleteTagResponse {
 }
 export interface DeleteTemplateRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Template message ID under the Official Account, including category template IDs. */
   template_id: string;
 }
@@ -1151,7 +1151,7 @@ export interface DeleteTemplateResponse {
 }
 export interface DelkfaccountRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The full customer service account, formatted as: account prefix@Official Account WeChat ID */
   kf_account: string;
   /** The `...` of the customer service sub- Merchant. `...` is not required for standard customer service accounts. */
@@ -1165,7 +1165,7 @@ export interface DelkfaccountResponse {
 }
 export interface DelMaterialRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` of the material to be deleted. */
   media_id: string;
 }
@@ -1177,7 +1177,7 @@ export interface DelMaterialResponse {
 }
 export interface DelreplycommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` returned by the mass sending API. */
   msg_data_id: number;
   /** When there are multiple articles, this parameter specifies which article to target. Indexing starts from 0. If omitted, the first article associated with the `...` is used by default. */
@@ -1193,7 +1193,7 @@ export interface DelreplycommentResponse {
 }
 export interface DelwxanewtemplateRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The ID of the template to be deleted */
   priTmplId: string;
 }
@@ -1205,7 +1205,7 @@ export interface DelwxanewtemplateResponse {
 }
 export interface DraftBatchgetRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The offset position from which to return the full material list. 0 indicates returning from the first material. */
   offset: number;
   /** The number of materials to return. The value must be between 1 and 20. */
@@ -1315,7 +1315,7 @@ export interface DraftBatchgetResponse {
 }
 export interface DraftCountRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface DraftCountResponse {
   /** The total number of drafts */
@@ -1323,7 +1323,7 @@ export interface DraftCountResponse {
 }
 export interface DraftSwitchRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Pass 1 when only checking the status */
   checkonly?: number | undefined;
 }
@@ -1337,7 +1337,7 @@ export interface DraftSwitchResponse {
 }
 export interface DrivinglicenseocrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The URL of the image to be detected. If this is provided, the `...` parameter is not required. */
   img_url?: string | undefined;
   /** The media file identifier in form-data, including filename, filelength, content-type, etc. If this is provided, the `...` is not required. */
@@ -1371,7 +1371,7 @@ export interface DrivinglicenseocrResponse {
 }
 export interface DrivingocrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The URL of the image to be detected. If this is provided, the img parameter is not required. */
   img_url?: string | undefined;
   /** The media file identifier in form-data, including filename, filelength, content-type, etc. If this is provided, the img_url parameter is not required. */
@@ -1415,7 +1415,7 @@ export interface DrivingocrResponse {
 }
 export interface EcsgetproductcardinfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Product ID. */
   product_id: string;
   /** Article type. Currently supported: Image message (newspic) and Rich media message (news). */
@@ -1435,7 +1435,7 @@ export interface EcsgetproductcardinfoResponse {
 }
 export interface ElectcommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The msg_data_id returned by mass sending. */
   msg_data_id: number;
   /** For multiple articles, specifies the index of the article, starting from 0. If not specified, the first article under this msg_data_id is operated on by default. */
@@ -1451,7 +1451,7 @@ export interface ElectcommentResponse {
 }
 export interface FetchShortenRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Short key */
   short_key: string;
 }
@@ -1469,7 +1469,7 @@ export interface FetchShortenResponse {
 }
 export interface FreepublishBatchgetRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start returning from this offset position in all assets. 0 indicates returning from the first asset. */
   offset: number;
   /** The number of assets to return. The value ranges from 1 to 20. */
@@ -1529,7 +1529,7 @@ export interface FreepublishBatchgetResponse {
 }
 export interface FreepublishGetarticleRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The article_id of the draft to retrieve. */
   article_id: string;
 }
@@ -1570,7 +1570,7 @@ export interface FreepublishGetarticleResponse {
 }
 export interface GenShortKeyRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The long data to be converted, not exceeding 4KB. */
   long_data: string;
   /** Expiration duration in seconds. The maximum value is 2592000 (i.e., 30 days). The default value is 2592000. */
@@ -1588,19 +1588,19 @@ export interface GetAccessTokenRequest {
   /** The unique credential of the account, which is the AppID. Click here to view [how to obtain the AppID](https://developers.weixin.qq.com/doc/oplatform/developers/dev/appid.html) */
   appid: string;
   /** The unique credential key, which is the AppSecret. Click here to view [how to obtain the AppSecret](https://developers.weixin.qq.com/doc/oplatform/developers/dev/appid.html) */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Enter client_credential */
   grant_type: string;
 }
 export interface GetAccessTokenResponse {
   /** The obtained credentials */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Credential validity period, in seconds. Currently, it must be within 7,200 seconds. */
   expires_in?: number | undefined;
 }
 export interface GetAllTemplatesRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetAllTemplatesResponseTemplateListItem {
   /** Template ID */
@@ -1625,7 +1625,7 @@ export interface GetAllTemplatesResponse {
 }
 export interface GetApiDomainIpRequest {
   /** API call credential, you can use [access_token](api_getaccesstoken), [component_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getcomponentaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 /** List of WeChat server IP addresses */
 export type GetApiDomainIpResponseIpListList = Array<string>;
@@ -1639,7 +1639,7 @@ export interface GetApiDomainIpResponse {
 }
 export interface GetApiQuotaRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [component_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getcomponentaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The request URL for the API, such as "/cgi-bin/message/custom/send". Do not include the "https://api.weixin.qq.com" prefix, and ensure the "/" is present; otherwise, error code 76003 will occur. */
   cgi_path: string;
 }
@@ -1675,7 +1675,7 @@ export interface GetApiQuotaResponse {
 }
 export interface GetarticlereadRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (maximum value is yesterday) */
@@ -1715,7 +1715,7 @@ export interface GetarticlereadResponse {
 }
 export interface GetarticleshareRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (maximum value is yesterday) */
@@ -1744,7 +1744,7 @@ export interface GetarticleshareResponse {
 }
 export interface GetarticlesummaryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (Maximum value is yesterday) */
@@ -1782,7 +1782,7 @@ export interface GetarticlesummaryResponse {
 }
 export interface GetarticletotalRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (maximum value is yesterday) */
@@ -1858,7 +1858,7 @@ export interface GetarticletotalResponse {
 }
 export interface GetarticletotaldetailRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (maximum value is yesterday) */
@@ -1943,7 +1943,7 @@ export interface GetarticletotaldetailResponse {
 }
 export interface GetbizsummaryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (maximum: yesterday) */
@@ -1995,7 +1995,7 @@ export interface GetbizsummaryResponse {
 }
 export interface GetBlacklistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Starting OpenID. If empty, retrieval starts from the beginning. */
   begin_openid?: string | undefined;
 }
@@ -2018,7 +2018,7 @@ export interface GetBlacklistResponse {
 }
 export interface GetCallbackIpRequest {
   /** API call credential, you can use [access_token](api_getaccesstoken), [component_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getcomponentaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCallbackIpResponse {
   /** List of WeChat server IP addresses */
@@ -2030,7 +2030,7 @@ export interface GetCallbackIpResponse {
 }
 export interface GetCategoryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCategoryResponseDataItem {
   /** Category ID, required for querying the public template library. */
@@ -2050,7 +2050,7 @@ export interface GetCategoryResponse {
 }
 export interface GetCurrentAutoreplyInfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 /** Information for the auto-reply after follow-up */
 export interface GetCurrentAutoreplyInfoResponseAddFriendAutoreplyInfo {
@@ -2152,7 +2152,7 @@ export interface GetCurrentAutoreplyInfoResponse {
 }
 export interface GetCurrentSelfmenuInfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetCurrentSelfmenuInfoResponseSelfmenuInfoButtonItemNewsInfoListItem {
   /** Title */
@@ -2208,7 +2208,7 @@ export interface GetCurrentSelfmenuInfoResponse {
 }
 export interface GetdistrictlistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 /** Pinyin list for the province, city, or district. */
 export type GetdistrictlistResponseResultItemPinyinList = Array<string>;
@@ -2249,7 +2249,7 @@ export interface GetdistrictlistResponse {
 }
 export interface GetDraftRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The **media_id** of the draft to be retrieved. */
   media_id: string;
 }
@@ -2326,7 +2326,7 @@ export interface GetDraftResponse {
 }
 export interface GetFansRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The last OpenID of the previous batch. If left empty, retrieval starts from the beginning. */
   next_openid?: string | undefined;
 }
@@ -2349,7 +2349,7 @@ export interface GetFansResponse {
 }
 export interface GetFreepublishRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Publishing task ID */
   publish_id: string;
 }
@@ -2385,7 +2385,7 @@ export interface GetFreepublishResponse {
 }
 export interface GetHDVoiceRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** `...` returned by the `...` API */
   media_id: string;
 }
@@ -2397,7 +2397,7 @@ export interface GetHDVoiceResponse {
 }
 export interface GetIndustryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 /** The primary industry configured for the account. */
 export interface GetIndustryResponsePrimaryIndustry {
@@ -2416,7 +2416,7 @@ export interface GetIndustryResponse {
 }
 export interface GetinterfacesummaryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (in YYYY-MM-DD format) */
   begin_date: string;
   /** End date (maximum time span of 30 days) */
@@ -2441,7 +2441,7 @@ export interface GetinterfacesummaryResponse {
 }
 export interface GetinterfacesummaryhourRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 /** Data list */
 export interface GetinterfacesummaryhourResponseList {
@@ -2464,7 +2464,7 @@ export interface GetinterfacesummaryhourResponse {
 }
 export interface GetkflistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` of the customer service sub-account. For standard accounts (Official Accounts, Service Accounts), the `...` is not required. */
   business_id?: string | undefined;
 }
@@ -2496,7 +2496,7 @@ export interface GetkflistResponse {
 }
 export interface GetkfsessionRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The openid of the fan. */
   openid: string;
 }
@@ -2508,7 +2508,7 @@ export interface GetkfsessionResponse {
 }
 export interface GetkfsessionlistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Complete customer service account identifier */
   kf_account: string;
 }
@@ -2527,7 +2527,7 @@ export interface GetkfsessionlistResponse {
 }
 export interface GetMaterialRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The media_id of the material to be retrieved. */
   media_id: string;
 }
@@ -2563,7 +2563,7 @@ export interface GetMaterialResponse {
 }
 export interface GetMaterialCountRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetMaterialCountResponse {
   /** Total number of voice materials */
@@ -2581,7 +2581,7 @@ export interface GetMaterialCountResponse {
 }
 export interface GetMediaRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Media file ID */
   media_id: string;
 }
@@ -2595,7 +2595,7 @@ export interface GetMediaResponse {
 }
 export interface GetMenuRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetMenuResponseMenuButtonItemSubButtonItem {
   /** Menu response action type (same as the first-level menu's `...`) */
@@ -2696,7 +2696,7 @@ export interface GetMenuResponse {
 }
 export interface GetMsgListRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetMsgListResponseRecordlistItem {
   /** User OpenID. */
@@ -2722,7 +2722,7 @@ export interface GetMsgListResponse {
 }
 export interface GetonlinekflistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The business_id of the customer service sub- Merchant. business_id is not required for standard Mini Program customer service. */
   business_id?: string | undefined;
 }
@@ -2747,7 +2747,7 @@ export interface GetonlinekflistResponse {
 }
 export interface GetpubnewtemplatekeywordsRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Template title ID, which can be obtained via the API. */
   tid: string;
 }
@@ -2776,7 +2776,7 @@ export interface GetpubnewtemplatekeywordsResponse {
 }
 export interface GetPubNewTemplatetitlesRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Category IDs. Separate multiple IDs with commas. */
   ids: string;
   /** Pagination parameter. Specifies the starting index. Counting starts from 0. */
@@ -2811,7 +2811,7 @@ export interface GetPubNewTemplatetitlesResponse {
 export type GetQrcodeJumpRequestPrefixListList = Array<string>;
 export interface GetQrcodeJumpRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` of Mini Program. This parameter is required only when retrieving rules for "Open Mini Program by Scanning a Service Account QR Code". */
   appid: string;
   /** Default value is 0. 0: Query the latest 10,000 entries (values 1 or 2 are recommended for large datasets); 1: Query by prefix; 2: Paginated query, returned in order of creation. This parameter is required only when retrieving rules for "Open Mini Program by Scanning a Service Account QR Code". */
@@ -2857,7 +2857,7 @@ export interface GetQrcodeJumpResponse {
 }
 export interface GetRidInfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [component_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getcomponentaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The RID returned due to an error when calling the interface. */
   rid: string;
 }
@@ -2886,7 +2886,7 @@ export interface GetRidInfoResponse {
 }
 export interface GetSpeedRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetSpeedResponse {
   /** The level of mass messaging speed. */
@@ -2900,19 +2900,19 @@ export interface GetStableAccessTokenRequest {
   /** The unique credential for the account, namely AppID. Click here to view [how to obtain an AppID](https://developers.weixin.qq.com/doc/oplatform/developers/dev/appid.html). */
   appid: string;
   /** The unique credential key, namely AppSecret. Click here to view [how to obtain an AppSecret](https://developers.weixin.qq.com/doc/oplatform/developers/dev/appid.html). */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The default value is false. 1. When force_refresh = false, it is in normal call mode, and repeated calls to this interface within the validity period of the `...` will not update the `...`. 2. When force_refresh = true, it is in forced refresh mode, which will invalidate the previously obtained `...` and return a new one. */
   force_refresh?: boolean | undefined;
 }
 export interface GetStableAccessTokenResponse {
   /** The obtained credentials */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Credential validity period, in seconds. Currently, it is within 7,200 seconds. */
   expires_in?: number | undefined;
 }
 export interface GetTagFansRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Tag ID */
   tagid?: number | undefined;
   /** The OPENID from which to start retrieval. If not specified, retrieval starts from the beginning. */
@@ -2935,7 +2935,7 @@ export interface GetTagFansResponse {
 }
 export interface GetTagidListRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The user's openid */
   openid: string;
 }
@@ -2951,7 +2951,7 @@ export interface GetTagidListResponse {
 }
 export interface GetTagsRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetTagsResponseTagsItem {
   /** Tag ID, assigned by WeChat */
@@ -2969,7 +2969,7 @@ export interface GetTagsResponse {
 }
 export interface GetTicketRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Ticket type. jsapi indicates a js-sdk credential; wx_card indicates a WeChat card and coupon credential. */
   type: string;
 }
@@ -2985,7 +2985,7 @@ export interface GetTicketResponse {
 }
 export interface GetupstreammsgRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (format: yyyy-MM-dd). The difference between this date and end_date must be less than 7 days. */
   begin_date: string;
   /** End date (maximum value is yesterday) */
@@ -3009,7 +3009,7 @@ export interface GetupstreammsgResponse {
 }
 export interface GetupstreammsgdistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (Format: yyyy-MM-dd). The range must not exceed 15 days. */
   begin_date: string;
   /** End date */
@@ -3030,7 +3030,7 @@ export interface GetupstreammsgdistResponse {
 }
 export interface GetupstreammsgdistmonthRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (format: yyyy-MM-dd). The time span must not exceed 15 days. */
   begin_date: string;
   /** End date */
@@ -3051,7 +3051,7 @@ export interface GetupstreammsgdistmonthResponse {
 }
 export interface GetupstreammsgdistweekRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (Format: yyyy-MM-dd). The time span must not exceed 15 days. */
   begin_date: string;
   /** End date */
@@ -3072,7 +3072,7 @@ export interface GetupstreammsgdistweekResponse {
 }
 export interface GetupstreammsghourRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (Format: yyyy-MM-dd) */
   begin_date: string;
   /** End date (Must be the same day) */
@@ -3096,7 +3096,7 @@ export interface GetupstreammsghourResponse {
 }
 export interface GetupstreammsgmonthRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (format: yyyy-MM-dd) */
   begin_date: string;
   /** End date (must be the same day) */
@@ -3120,7 +3120,7 @@ export interface GetupstreammsgmonthResponse {
 }
 export interface GetupstreammsgweekRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (Format: yyyy-MM-dd) */
   begin_date: string;
   /** End date (Must be the same day as the start date) */
@@ -3144,7 +3144,7 @@ export interface GetupstreammsgweekResponse {
 }
 export interface GetusercumulateRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (format: yyyy-MM-dd) */
   begin_date: string;
   /** End date (maximum span: 7 days) */
@@ -3163,7 +3163,7 @@ export interface GetusercumulateResponse {
 }
 export interface GetuserreadRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (the maximum value is yesterday) */
@@ -3199,7 +3199,7 @@ export interface GetuserreadResponse {
 }
 export interface GetuserreadhourRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (Maximum value is yesterday) */
@@ -3237,7 +3237,7 @@ export interface GetuserreadhourResponse {
 }
 export interface GetusershareRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (maximum value is yesterday) */
@@ -3261,7 +3261,7 @@ export interface GetusershareResponse {
 }
 export interface GetusersharehourRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (YYYY-MM-DD) */
   begin_date: string;
   /** End date (maximum value is yesterday) */
@@ -3287,7 +3287,7 @@ export interface GetusersharehourResponse {
 }
 export interface GetusersummaryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Start date (format: yyyy-MM-dd). */
   begin_date: string;
   /** End date (maximum span: 7 days). */
@@ -3311,7 +3311,7 @@ export interface GetusersummaryResponse {
 }
 export interface GetwaitcaseRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetwaitcaseResponseWaitcaselistItem {
   /** The timestamp of the user's last message. */
@@ -3329,7 +3329,7 @@ export interface GetwaitcaseResponse {
 }
 export interface GetwxapubnewtemplateRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 /** List of enumeration parameter value ranges */
 export type GetwxapubnewtemplateResponseDataItemKeywordEnumValueListItemEnumValueListList =
@@ -3371,7 +3371,7 @@ export interface GetwxapubnewtemplateResponse {
 }
 export interface GetwxastoreauditinfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 /** Review result. */
 export interface GetwxastoreauditinfoResponseData {
@@ -3392,7 +3392,7 @@ export interface GetwxastoreauditinfoResponse {
 }
 export interface GetwxastorecatelistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetwxastorecatelistResponseDataAllCategoryInfoCategoriesItem {
   /** Category ID */
@@ -3425,7 +3425,7 @@ export interface GetwxastorecatelistResponse {
 }
 export interface IdcardOcrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** URL of the image to be detected. If this is provided, the `...` parameter is not required. */
   img_url?: string | undefined;
   /** Media file identifier in form-data, including information such as filename, filelength, and content-type. If this is provided, `...` is not required. */
@@ -3453,7 +3453,7 @@ export interface IdcardOcrResponse {
 }
 export interface ImgAiCropRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The URL of the image to detect. If this is provided, the `...` parameter is not required. */
   img_url?: string | undefined;
   /** Image file, smaller than 2 MB. */
@@ -3487,7 +3487,7 @@ export interface ImgAiCropResponse {
 }
 export interface ImgQrcodeRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Image URL */
   img_url?: string | undefined;
   img?: Blob | Uint8Array | ArrayBuffer | undefined;
@@ -3594,7 +3594,7 @@ export interface InsertinvoiceRequestCardExt {
 }
 export interface InsertinvoiceRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Invoice `...`, which is the order number for the user's authorization to issue the invoice from Merchant. */
   order_id: string;
   /** Invoice `...`. */
@@ -3618,7 +3618,7 @@ export interface InsertinvoiceResponse {
 }
 export interface IntpMarketcodeApplycodeRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The number of codes to apply for. Must be >=10,000, <=20,000,000, and an integer multiple of 10,000. */
   code_count: number;
   /** The external order number. The same isv_application_id is considered the same application order. */
@@ -3634,7 +3634,7 @@ export interface IntpMarketcodeApplycodeResponse {
 }
 export interface IntpMarketcodeApplycodedownloadRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Application ID */
   application_id: number;
   /** Start position, obtained from the Query QR Code Application API */
@@ -3652,7 +3652,7 @@ export interface IntpMarketcodeApplycodedownloadResponse {
 }
 export interface IntpMarketcodeApplycodequeryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Application ID */
   application_id: number;
   /** External ID. The same isv_application_id is considered the same application. */
@@ -3687,7 +3687,7 @@ export interface IntpMarketcodeApplycodequeryResponse {
 }
 export interface IntpMarketcodeCodeactiveRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Application Order Number */
   application_id: number;
   /** Activity Name. Used for distinguishing activities in data analysis. Please name it properly. */
@@ -3717,7 +3717,7 @@ export interface IntpMarketcodeCodeactiveResponse {
 }
 export interface IntpMarketcodeCodeactivequeryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Application Number */
   application_id?: number | undefined;
   /** Offset of the code within the batch. Required when application_id is provided */
@@ -3789,7 +3789,7 @@ export interface IntpMarketcodeTickettocodeResponse {
 }
 export interface InvitekfworkerRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Full customer service account. Format: Account prefix@Official Account WeChat ID. */
   kf_account: string;
   /** WeChat ID of the customer service representative receiving the binding invitation. */
@@ -3803,7 +3803,7 @@ export interface InvitekfworkerResponse {
 }
 export interface InvoiceBizGetAuthDataRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Order order_id */
   order_id: string;
   /** Finance bureau ID */
@@ -3821,7 +3821,7 @@ export interface InvoiceBizGetAuthDataResponse {
 }
 export interface InvoicebizgetauthurlRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The identifier of the invoice platform in WeChat. Merchant needs to obtain this from the invoice platform. */
   s_pappid: string;
   /** Order ID. The unique identifier for a single invoicing request within Merchant. */
@@ -3851,7 +3851,7 @@ export interface InvoicebizgetauthurlResponse {
 }
 export interface InvoicebizgetselecttitleurlRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Additional field sent to Merchant when the user submits the invoice. */
   attach?: string | undefined;
   /** Display the name of Merchant to the user. */
@@ -3867,7 +3867,7 @@ export interface InvoicebizgetselecttitleurlResponse {
 }
 export interface InvoicebizgetusertitleurlRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Invoice title. Required when user_fill is 0. */
   title?: string | undefined;
   /** Contact number. Must consist of digits or "-". */
@@ -3895,7 +3895,7 @@ export interface InvoicebizgetusertitleurlResponse {
 }
 export interface InvoicebizrejectinsertRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The identifier of the invoicing platform on WeChat, provided by the invoicing platform to Merchant */
   s_pappid: string;
   /** Order ID */
@@ -3992,7 +3992,7 @@ export interface InvoicebizsetattrRequestContact {
 }
 export interface InvoicebizsetattrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Interface function type. The allowed action must be filled in. When it is get_auth_field or get_pay_mch, the request body is empty (pass JSON format {}). */
   action: string;
   /** Authorization page fields (used for set_auth_field) */
@@ -4095,7 +4095,7 @@ export interface InvoicebizsetattrResponse {
 }
 export interface InvoicebxgetinvoiceRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface InvoicebxgetinvoiceResponseUserInfoInfoItem {
   /** The name of the item */
@@ -4175,7 +4175,7 @@ export interface InvoicebxgetinvoiceResponse {
 }
 export interface InvoicebxupdatainvoicestatusRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface InvoicebxupdatainvoicestatusResponse {
   /** Error code */
@@ -4185,7 +4185,7 @@ export interface InvoicebxupdatainvoicestatusResponse {
 }
 export interface InvoicekpupdatainvoicestatusRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Invoice ID */
   card_id: string;
   /** Invoice Code */
@@ -4229,7 +4229,7 @@ export interface InvoiceplatformcreatecardRequestInvoiceInfo {
 }
 export interface InvoiceplatformcreatecardRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Invoice template object */
   invoice_info: InvoiceplatformcreatecardRequestInvoiceInfo;
 }
@@ -4243,7 +4243,7 @@ export interface InvoiceplatformcreatecardResponse {
 }
 export interface InvoiceplatformgetpdfRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Set to "get_url". */
   action: string;
   /** The s_media_id of the invoice. */
@@ -4261,7 +4261,7 @@ export interface InvoiceplatformgetpdfResponse {
 }
 export interface InvoiceplatformsetpdfRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Media file identifier in form-data, including filename, filelength, content-type, and other information. */
   pdf: Blob | Uint8Array | ArrayBuffer;
 }
@@ -4281,7 +4281,7 @@ export type InvoicereimbursegetinvoicebatchRequestItemListList =
   Array<InvoicereimbursegetinvoicebatchRequestItemListItemMap>;
 export interface InvoicereimbursegetinvoicebatchRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Invoice list */
   item_list: InvoicereimbursegetinvoicebatchRequestItemListList;
 }
@@ -4383,7 +4383,7 @@ export type InvoicereimburseupdatestatusbatchRequestInvoiceListList =
   Array<InvoicereimburseupdatestatusbatchRequestInvoiceListItem>;
 export interface InvoicereimburseupdatestatusbatchRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** User OpenID */
   openid: string;
   /** Invoice reimbursement status */
@@ -4399,7 +4399,7 @@ export interface InvoicereimburseupdatestatusbatchResponse {
 }
 export interface InvoicescantitleRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Raw data obtained from scanning the code */
   scan_text: string;
 }
@@ -4425,7 +4425,7 @@ export interface InvoicescantitleResponse {
 }
 export interface ListCommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The msg_data_id returned by the mass message. */
   msg_data_id: number;
   /** For multiple articles, use this parameter to specify the index of the article, starting from 0. If omitted, it defaults to returning the first article for this msg_data_id. */
@@ -4472,7 +4472,7 @@ export interface ListCommentResponse {
 }
 export interface MassmsggetRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The message ID returned after mass sending */
   msg_id: string;
 }
@@ -4484,7 +4484,7 @@ export interface MassmsggetResponse {
 }
 export interface MenuOcrRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** URL of the image to be detected. If this parameter is provided, the img parameter is not required. */
   img_url?: string | undefined;
   /** Image file. File size limit: less than 2MB. */
@@ -4513,7 +4513,7 @@ export interface MenuOcrResponse {
 }
 export interface ModifywxastoreRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The temporary media ID of the store avatar. You may pass an empty value if you do not want to modify it. */
   headimg_mediaid: string;
   /** The introduction of the store Mini Program. You may pass an empty value if you do not want to modify it. */
@@ -4527,7 +4527,7 @@ export interface ModifywxastoreResponse {
 }
 export interface NewdelpoiRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The store ID returned after the audit is successful for the store added to Mini Program. */
   poi_id: string;
 }
@@ -4539,7 +4539,7 @@ export interface NewdelpoiResponse {
 }
 export interface NewgetpoiRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The store ID returned after successfully adding a store to Mini Program. */
   poi_id: string;
 }
@@ -4551,7 +4551,7 @@ export interface NewgetpoiResponse {
 }
 export interface NewgetpoilistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The initial offset position for retrieving the store list, starting from 0 */
   offset: number;
   /** Number of stores to retrieve */
@@ -4608,7 +4608,7 @@ export interface NewgetpoilistResponse {
 }
 export interface NewupdatepoiRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The store ID returned after the review for adding a store to Mini Program is successful. */
   poi_id: string;
   /** Store images. Multiple images can be passed. This field is a JSON string. */
@@ -4637,7 +4637,7 @@ export interface NewupdatepoiResponse {
 }
 export interface NontaxdownloadbillRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Merchant ID */
@@ -4655,7 +4655,7 @@ export interface NontaxdownloadbillResponse {
 }
 export interface NontaxgetorderRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Service ID */
@@ -4797,7 +4797,7 @@ export interface NontaxgetorderResponse {
 }
 export interface NontaxgetorderlistRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Administrative division code */
@@ -4836,7 +4836,7 @@ export interface NontaxmicropayRequestItems {
 }
 export interface NontaxmicropayRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Bank ID (the globally unique ID assigned by the WeChat Non-Tax Platform). If not specified, a random bank will be selected from the configured bank list. If not filled, the production environment is used by default; it must be specified for the testing environment. */
@@ -4884,7 +4884,7 @@ export interface NontaxmicropayResponse {
 }
 export interface NontaxmocknotificationRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** The URL that receives the notifications. */
@@ -4900,7 +4900,7 @@ export interface NontaxmocknotificationResponse {
 }
 export interface NontaxmockqueryfeeRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** URL to receive notifications */
@@ -4916,7 +4916,7 @@ export interface NontaxmockqueryfeeResponse {
 }
 export interface NontaxnotifyinconsistentorderRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Order ID */
@@ -4930,7 +4930,7 @@ export interface NontaxnotifyinconsistentorderResponse {
 }
 export interface NontaxqueryfeeRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Service ID */
@@ -4989,7 +4989,7 @@ export interface NontaxqueryfeeResponse {
 }
 export interface NontaxrefundRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Order number */
@@ -5026,7 +5026,7 @@ export interface NontaxunifiedorderRequestItems {
 }
 export interface NontaxunifiedorderRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** appid */
   appid: string;
   /** Service ID */
@@ -5124,7 +5124,7 @@ export interface NotaxinvoicecreatecardRequestBaseInfo {
 }
 export interface NotaxinvoicecreatecardRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Fiscal e-ticket information */
   base_info: NotaxinvoicecreatecardRequestBaseInfo;
   /** Full name of the payee (issuer), displayed in the fiscal e-ticket details. */
@@ -5140,7 +5140,7 @@ export interface NotaxinvoicecreatecardResponse {
 }
 export interface NotaxinvoicegetauthurlRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Finance Bureau ID. This must be provided by the Finance Bureau. */
   s_pappid: string;
   /** Order ID */
@@ -5188,7 +5188,7 @@ export interface NotaxinvoiceinsertRequestCardExt {
 }
 export interface NotaxinvoiceinsertRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Fiscal electronic voucher order_id */
   order_id: string;
   /** Fiscal electronic voucher card_id */
@@ -5210,7 +5210,7 @@ export interface NotaxinvoiceinsertResponse {
 }
 export interface OpenArticleCommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The msg_data_id returned by the mass-send operation. */
   msg_data_id: number;
   /** For multiple articles, this specifies the index of the target article (starting from 0). If not provided, the first article associated with the msg_data_id is the default target. */
@@ -5224,7 +5224,7 @@ export interface OpenArticleCommentResponse {
 }
 export interface PoilistsearchRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Corresponds to the **id** field in the [Fetch Province, City, and District Information API]. */
   districtid: number;
   /** Search keyword. */
@@ -5309,7 +5309,7 @@ export interface PreviewRequestWxcard {
 }
 export interface PreviewRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OpenID of the user receiving the message, corresponding to the official account (choose either touser or towxname). */
   touser?: string | undefined;
   /** The WeChat ID of the user receiving the message, used for previewing by WeChat ID (choose either touser or towxname). */
@@ -5339,7 +5339,7 @@ export interface PreviewResponse {
 }
 export interface PublishQrcodeJumpRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** QR code rule. If for an Official Account, this is the QR code URL with parameters for the Official Account. */
   prefix: string;
 }
@@ -5351,7 +5351,7 @@ export interface PublishQrcodeJumpResponse {
 }
 export interface QueryBlockTmplMsgRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The ID of the intercepted template message. */
   tmpl_msg_id: string;
   /** The largest ID from the previous page's query results, used for pagination. Pass 0 for the first query. */
@@ -5384,7 +5384,7 @@ export interface QueryBlockTmplMsgResponse {
 }
 export interface QueryRecoResultForTextRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Unique identifier for the audio file */
   voice_id: string;
   /** Language, either zh_CN or en_US. Default is Chinese. */
@@ -5396,7 +5396,7 @@ export interface QueryRecoResultForTextResponse {
 }
 export interface ReplycommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` returned by the mass sending operation. */
   msg_data_id: number;
   /** If there are multiple graphic articles, use this parameter to specify which one to target (starting from 0). If omitted, the operation defaults to the first graphic article associated with this `...`. */
@@ -5455,7 +5455,7 @@ export interface SendAllRequestWxcard {
 }
 export interface SendAllRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Used to set the recipients of the article message. */
   filter: SendAllRequestFilter;
   /** Type of the mass-sent message. For article messages, use mpnews; for text messages, use text; for voice messages, use voice; for music, use music; for images, use image; for videos, use mpvideo; and for coupons, use wxcard. */
@@ -5597,7 +5597,7 @@ export interface SendCustomMessageRequestAimsgcontext {
 }
 export interface SendCustomMessageRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The user's OpenID */
   touser: string;
   /** Message type. `...` indicates a text message; `...` indicates an image message; `...` indicates a rich media link; `...` indicates a Mini Program card. */
@@ -5679,7 +5679,7 @@ export interface SendMassRequestWxcard {
 }
 export interface SendMassRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Specify the recipients of the rich media message, which is a list of OpenIDs. There must be at least 2 and up to 10,000 OpenIDs. */
   touser: SendMassRequestTouserList;
   /** The message type for mass sending. Rich media message is mpnews, text message is text, voice is voice, music is music, image is image, video is video, and card/voucher is wxcard. */
@@ -5742,7 +5742,7 @@ export interface SendNewSubscribeMsgRequestData {
 }
 export interface SendNewSubscribeMsgRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The ID of the subscription template to be distributed. */
   template_id: string;
   /** The page to navigate to after clicking the template card. This field is restricted to pages within the Mini Program. Parameters are supported (example: index?foo=bar). If this field is left blank, the template will not navigate to any page. */
@@ -5788,7 +5788,7 @@ export interface SendTemplateMessageRequestData {
 }
 export interface SendTemplateMessageRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The OpenID of the recipient (user). */
   touser: string;
   /** The ID of the subscription template to be sent. */
@@ -5812,7 +5812,7 @@ export interface SendTemplateMessageResponse {
 }
 export interface SetIndustryRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The industry category code for the Official Account template message. */
   industry_id1: string;
   /** The industry category code for the Official Account template message. */
@@ -5826,7 +5826,7 @@ export interface SetIndustryResponse {
 }
 export interface SetinvoiceurlRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
 }
 export interface SetinvoiceurlResponse {
   /** Error Code */
@@ -5838,7 +5838,7 @@ export interface SetinvoiceurlResponse {
 }
 export interface SetSpeedRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Mass sending speed level (0: 800k/min, 1: 600k/min, 2: 450k/min, 3: 300k/min, 4: 100k/min) */
   speed: number;
 }
@@ -5852,7 +5852,7 @@ export interface SnsAccessTokenRequest {
   /** The unique identifier of the Official Account */
   appid: string;
   /** The appsecret of the Official Account */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Enter the code parameter obtained in Step 1 */
   code: string;
   /** Set to authorization_code */
@@ -5860,11 +5860,11 @@ export interface SnsAccessTokenRequest {
 }
 export interface SnsAccessTokenResponse {
   /** Web Authorization interface call credential. Note: This access_token is different from the regular access_token in Basic Support. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Timeout period for the access_token interface call credential, in seconds */
   expires_in?: number | undefined;
   /** User refreshes access_token */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** Unique user identifier. Note: Even if a user has not followed the Official Account, visiting the Official Account's webpage will generate a unique OpenID for the user-Official Account pair. */
   openid?: string | undefined;
   /** Unified user identifier (for applications under a single WeChat Open Platform account, the unionid for the same user is unique). Returned only when the scope is "snsapi_userinfo" */
@@ -5874,7 +5874,7 @@ export interface SnsAccessTokenResponse {
 }
 export interface SnsAuthRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Unique identifier of the user */
   openid: string;
 }
@@ -5890,15 +5890,15 @@ export interface SnsRefreshTokenRequest {
   /** Must be set to "refresh_token". */
   grant_type: string;
   /** Fill in the refresh_token parameter obtained from the access_token response. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
 }
 export interface SnsRefreshTokenResponse {
   /** The credential for calling the Web authorization API. Note: This access_token is different from the access_token in the basic support. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The expiration time of the access_token credential, in seconds. */
   expires_in?: number | undefined;
   /** User refresh access_token. */
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   /** The unique user identifier. */
   openid?: string | undefined;
   /** The scopes of user authorization, separated by commas (,). */
@@ -5906,7 +5906,7 @@ export interface SnsRefreshTokenResponse {
 }
 export interface SnsUserInfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The unique identifier of the user. */
   openid: string;
   /** Returns the country, region, and language version: `...` for Simplified Chinese, `...` for Traditional Chinese, and `...` for English. */
@@ -5936,7 +5936,7 @@ export interface SnsUserInfoResponse {
 }
 export interface SubmitFreepublishRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` of the draft to be published. */
   media_id: string;
 }
@@ -5971,7 +5971,7 @@ export interface SubscribeTemplateRequestData {
 }
 export interface SubscribeTemplateRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** OpenID of the user receiving the message */
   touser: string;
   /** Subscription message template ID */
@@ -5995,7 +5995,7 @@ export interface SubscribeTemplateResponse {
 }
 export interface TranslateContentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Source language, zh_CN or en_US */
   lfrom: string;
   /** Target language, zh_CN or en_US */
@@ -6011,7 +6011,7 @@ export interface TranslateContentResponse {
 }
 export interface TryMatchMenuRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** User's OpenID or WeChat ID */
   user_id: string;
 }
@@ -6044,7 +6044,7 @@ export interface TryMatchMenuResponse {
 }
 export interface TypingRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** User's OpenID */
   touser: string;
   /** Command. Typing indicates setting the "typing" status for the user; CancelTyping indicates canceling the "typing" status for the user. */
@@ -6060,7 +6060,7 @@ export interface TypingResponse {
 }
 export interface UnelectcommentRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The `...` returned by the mass send operation. */
   msg_data_id: number;
   /** When there are multiple articles, specifies the index of the target article (starting from 0). If omitted, the operation applies to the first article associated with this `...`. */
@@ -6143,7 +6143,7 @@ export interface UpdateDraftRequestArticles {
 }
 export interface UpdateDraftRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The ID of the image-text message to be modified */
   media_id: string;
   /** The position of the article to be updated within the image-text message (this field is only meaningful for messages with multiple articles). The first article is indexed as 0. */
@@ -6159,7 +6159,7 @@ export interface UpdateDraftResponse {
 }
 export interface UpdatekfaccountRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Full customer service account. Format: `...`. The account prefix is up to 10 characters long and must consist of English letters, digits, or underscores. The suffix is the Official Account's WeChat ID, which must not exceed 30 characters. */
   kf_account: string;
   /** Customer service nickname. Maximum length is 16 characters. */
@@ -6173,7 +6173,7 @@ export interface UpdatekfaccountResponse {
 }
 export interface UpdateRemarkRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** User identifier */
   openid: string;
   /** New remark. The length must be less than 30 bytes. */
@@ -6194,7 +6194,7 @@ export interface UpdateTagRequestTag {
 }
 export interface UpdateTagRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Tag information */
   tag: UpdateTagRequestTag;
 }
@@ -6206,7 +6206,7 @@ export interface UpdateTagResponse {
 }
 export interface UploadImageRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Image file */
   media: Blob | Uint8Array | ArrayBuffer;
 }
@@ -6220,7 +6220,7 @@ export interface UploadImageResponse {
 }
 export interface UploadkfheadimgRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Complete customer service account ID, formatted as: account prefix@Official Account WeChat ID. */
   kf_account: string;
   /** Media file identifier in form-data, containing information such as filename, filelength, and content-type. File size must be within 5M. */
@@ -6256,7 +6256,7 @@ export interface UploadnewsmsgRequestArticlesItem {
 export type UploadnewsmsgRequestArticlesList = Array<UploadnewsmsgRequestArticlesItem>;
 export interface UploadnewsmsgRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Image and text message. One image and text message supports 1 to 8 articles. */
   articles: UploadnewsmsgRequestArticlesList;
 }
@@ -6270,7 +6270,7 @@ export interface UploadnewsmsgResponse {
 }
 export interface UploadTempMediaRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Media file type: image, voice, video, or thumb */
   type: string;
   /** Media file identifier in form-data, including information such as filename, filelength, and content-type */
@@ -6286,7 +6286,7 @@ export interface UploadTempMediaResponse {
 }
 export interface UserInfoRequest {
   /** API call credential, you can use [access_token](https://developers.weixin.qq.com/doc/service/api/base/api_getaccesstoken.html), [authorizer_access_token](https://developers.weixin.qq.com/doc/oplatform/openApi/ticket-token/api_getauthorizeraccesstoken.html). Filled in from the credentials when the call leaves it out. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** Identifier for a regular user, unique to the current Official Account */
   openid: string;
   /** Returns the country/region language version */

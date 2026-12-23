@@ -2,16 +2,6 @@
   "description": "Align firewall#LockdownsUpdate with distilled cloudflare/firewall updateLockdown",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#UpdateLockdown/input/target",
-      "value": "com.cloudflare.firewall#UpdateLockdownRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#UpdateLockdown/output/target",
-      "value": "com.cloudflare.firewall#UpdateLockdownResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.firewall#UpdateLockdown/errors",
       "value": [

@@ -10,8 +10,8 @@ import { describe, expect, test } from "vitest";
 
 const PACKAGES = join(import.meta.dirname, "..", "..");
 
-/** Library packages: no generated SDK, so none of the checks apply. */
-const LIBRARIES = new Set(["core", "aws4signer", "upload", "dev"]);
+/** Library packages: no generated SDK, so none of the checks apply. `gcp` only re-exports `google`. */
+const LIBRARIES = new Set(["core", "aws4signer", "upload", "dev", "gcp"]);
 
 const sdks = readdirSync(PACKAGES)
   .filter((name) => !LIBRARIES.has(name) && existsSync(join(PACKAGES, name, "package.json")))
@@ -20,7 +20,7 @@ const sdks = readdirSync(PACKAGES)
 /** Packages without a `<Sdk>OpError` union over a REST/RPC protocol, and why. */
 const NO_OP_ERROR: Record<string, string> = {
   aws: "re-exports @distilled.cloud/s3's errors, whose CommonErrors include ParseError",
-  "expo-eas": "GraphQL Query SDK; errors are typed per root by core/graphql",
+  expo: "GraphQL Query SDK; errors are typed per root by core/graphql",
   hashnode: "GraphQL Query SDK; errors are typed per root by core/graphql",
   linear: "GraphQL Query SDK; errors are typed per root by core/graphql",
   s3: "hand-written protocols; CommonErrors (src/errors.ts) reads ParseError from AwsProtocol's type",

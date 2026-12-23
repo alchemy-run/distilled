@@ -2,16 +2,6 @@
   "description": "Align flagship#AppsFlagsList with distilled cloudflare/flagship listAppFlags",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#ListAppFlags/input/target",
-      "value": "com.cloudflare.flagship#ListAppFlagsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.flagship#ListAppFlags/output/target",
-      "value": "com.cloudflare.flagship#ListAppFlagsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.flagship#ListAppFlags/traits/smithy.api#paginated",
       "value": {

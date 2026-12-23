@@ -2,16 +2,6 @@
   "description": "Align magic_transit#RoutesGet with distilled cloudflare/magic-transit getRoute",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#GetRoute/input/target",
-      "value": "com.cloudflare.magic_transit#GetRouteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#GetRoute/output/target",
-      "value": "com.cloudflare.magic_transit#GetRouteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#GetRoute/errors",
       "value": [

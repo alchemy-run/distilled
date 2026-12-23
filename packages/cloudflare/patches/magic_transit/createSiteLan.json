@@ -2,16 +2,6 @@
   "description": "Align magic_transit#SitesLansCreate with distilled cloudflare/magic-transit createSiteLan",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateSiteLan/input/target",
-      "value": "com.cloudflare.magic_transit#CreateSiteLanRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#CreateSiteLan/output/target",
-      "value": "com.cloudflare.magic_transit#CreateSiteLanResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#CreateSiteLan/traits/smithy.api#paginated",
       "value": {

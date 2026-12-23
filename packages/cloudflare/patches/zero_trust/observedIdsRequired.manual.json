@@ -18,33 +18,12 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#CreateTunnelWarpConnectorResponse/members/id/traits",
-      "value": {
-        "smithy.api#required": {}
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#PatchTunnelWarpConnectorResponse/members/id/traits",
-      "value": {
-        "smithy.api#required": {}
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetTunnelWarpConnectorResponse/members/id/traits",
-      "value": {
-        "smithy.api#required": {}
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForAccountResponse/members/id/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessServiceTokensGetAServiceTokenResponse/members/id/traits/smithy.api#required",
       "value": {}
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessServiceTokenForZoneResponse/members/id/traits/smithy.api#required",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelAccessServiceTokensGetAServiceTokenResponse/members/id/traits/smithy.api#required",
       "value": {}
     }
   ]

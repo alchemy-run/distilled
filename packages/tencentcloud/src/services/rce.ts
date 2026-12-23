@@ -30,7 +30,7 @@ const TELEMETRY = {
 } as const;
 
 export interface AssessDeviceRiskPremiumProRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -60,7 +60,7 @@ export interface Device {
   Platform?: string | undefined;
   SystemVersion?: string | undefined;
   SdkBuildVersion?: string | undefined;
-  SignToken?: string | Redacted.Redacted<string> | undefined;
+  SignToken?: Redacted.Redacted<string> | undefined;
   TokenTime?: string | undefined;
   PrivacyBrowser?: string | undefined;
 }
@@ -108,7 +108,7 @@ export interface AssessDeviceRiskPremiumProResponse {
   RequestId?: string | undefined;
 }
 export interface AssessDeviceRiskProRequest {
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -547,6 +547,21 @@ export interface BookingEvent {
   Cust?: CustList | undefined;
 }
 export type AccountSecurityEvent = CustEvent;
+export interface Activate {
+  ActivationType?: string | undefined;
+  AdvertiserId?: string | undefined;
+  AdvertisingId?: string | undefined;
+  AdvertisingType?: string | undefined;
+  BillingType?: string | undefined;
+  CampaignId?: string | undefined;
+  ChannelId?: string | undefined;
+  ChannelType?: string | undefined;
+  ClickId?: string | undefined;
+  ClickTimestamp?: number | undefined;
+  Cust?: CustList | undefined;
+  InstallTimestamp?: number | undefined;
+  SubChannelId?: string | undefined;
+}
 export interface EventDetail {
   Login?: LoginEvent | undefined;
   Register?: RegisterEvent | undefined;
@@ -575,6 +590,7 @@ export interface EventDetail {
   Search?: SearchEvent | undefined;
   Booking?: BookingEvent | undefined;
   AccountSecurity?: CustEvent | undefined;
+  Activate?: Activate | undefined;
 }
 export interface Browser {
   UserAgent?: string | undefined;
@@ -605,7 +621,7 @@ export interface AssessRiskRequest {
   EventCode: string;
   EventTime: string;
   SessionId: string;
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp: string;
   EventDetail?: EventDetail | undefined;
   UserId?: string | undefined;
@@ -639,7 +655,7 @@ export interface ReportEventRequest {
   EventCode: string;
   EventTime: string;
   SessionId: string;
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   UserIp: string;
   EventDetail?: EventDetail | undefined;
   UserId?: string | undefined;
@@ -939,13 +955,13 @@ function __c7(j: number): any {
           SessionId: S.String,
           DeviceToken: S.String.pipe(T.SensitiveValue({})),
           UserIp: S.String,
-          EventDetail: S.optional(__S(313, __c9, 25)),
+          EventDetail: S.optional(__S(314, __c9, 26)),
           UserId: S.optional(S.String),
           UserEmail: S.optional(S.String),
           UserPhone: S.optional(S.String),
-          Browser: S.optional(__S(314, __c9, 26)),
-          App: S.optional(__S(315, __c9, 27)),
-          DataAuthorization: S.optional(__S(317, __c9, 29)),
+          Browser: S.optional(__S(315, __c9, 27)),
+          App: S.optional(__S(316, __c9, 28)),
+          DataAuthorization: S.optional(__S(318, __c9, 30)),
           UserPhoneEncrypt: S.optional(S.String),
           WeChatOpenId: S.optional(S.String),
           QQOpenId: S.optional(S.String),
@@ -1559,6 +1575,24 @@ function __c9(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
+          ActivationType: S.optional(S.String),
+          AdvertiserId: S.optional(S.String),
+          AdvertisingId: S.optional(S.String),
+          AdvertisingType: S.optional(S.String),
+          BillingType: S.optional(S.String),
+          CampaignId: S.optional(S.String),
+          ChannelId: S.optional(S.String),
+          ChannelType: S.optional(S.String),
+          ClickId: S.optional(S.String),
+          ClickTimestamp: S.optional(S.Number),
+          Cust: S.optional(__S(260, __c8, 4)),
+          InstallTimestamp: S.optional(S.Number),
+          SubChannelId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Activate" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
           Login: S.optional(__S(261, __c8, 5)),
           Register: S.optional(__S(265, __c8, 9)),
           CreateOrder: S.optional(__S(275, __c8, 19)),
@@ -1586,9 +1620,10 @@ function __c9(j: number): any {
           Search: S.optional(__S(311, __c9, 23)),
           Booking: S.optional(__S(312, __c9, 24)),
           AccountSecurity: S.optional(__S(294, __c9, 6)),
+          Activate: S.optional(__S(313, __c9, 25)),
         }),
       ).annotate({ identifier: "EventDetail" });
-    case 26:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           UserAgent: S.optional(S.String),
@@ -1596,7 +1631,7 @@ function __c9(j: number): any {
           ContentLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "Browser" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           OS: S.optional(S.String),
@@ -1609,14 +1644,14 @@ function __c9(j: number): any {
           ClientLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "App" });
-    case 28:
-      return S.Array(S.Number);
     case 29:
+      return S.Array(S.Number);
+    case 30:
       return S.suspend(() =>
         S.Struct({
           DataProviderName: S.optional(S.String),
           DataRecipientName: S.optional(S.String),
-          UserDataType: S.optional(__S(316, __c9, 28)),
+          UserDataType: S.optional(__S(317, __c9, 29)),
           IsAuthorized: S.optional(S.Boolean),
           IsOrderHanding: S.optional(S.Boolean),
           AuthorizationDeadline: S.optional(S.Number),
@@ -1635,13 +1670,13 @@ function __c10(j: number): any {
           SessionId: S.String,
           DeviceToken: S.String.pipe(T.SensitiveValue({})),
           UserIp: S.String,
-          EventDetail: S.optional(__S(313, __c9, 25)),
+          EventDetail: S.optional(__S(314, __c9, 26)),
           UserId: S.optional(S.String),
           UserEmail: S.optional(S.String),
           UserPhone: S.optional(S.String),
-          Browser: S.optional(__S(314, __c9, 26)),
-          App: S.optional(__S(315, __c9, 27)),
-          DataAuthorization: S.optional(__S(317, __c9, 29)),
+          Browser: S.optional(__S(315, __c9, 27)),
+          App: S.optional(__S(316, __c9, 28)),
+          DataAuthorization: S.optional(__S(318, __c9, 30)),
           UserPhoneEncrypt: S.optional(S.String),
           WeChatOpenId: S.optional(S.String),
           QQOpenId: S.optional(S.String),

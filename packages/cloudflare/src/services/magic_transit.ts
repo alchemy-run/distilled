@@ -20,6 +20,15 @@ export type { CloudflareOpError, CloudflareOpContext };
 
 /** Fallback camelCase->wire mapping for opaque content (mined from the distilled SDK). */
 const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
+  burstSensitivity: "burst_sensitivity",
+  createdOn: "created_on",
+  documentationUrl: "documentation_url",
+  mitigationType: "mitigation_type",
+  modifiedOn: "modified_on",
+  perPage: "per_page",
+  rateSensitivity: "rate_sensitivity",
+  resultInfo: "result_info",
+  totalCount: "total_count",
   accountAppId: "account_app_id",
   allowNullCipher: "allow_null_cipher",
   automaticReturnRouting: "automatic_return_routing",
@@ -57,7 +66,6 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   cpuTimeStealMs: "cpu_time_steal_ms",
   cpuTimeSystemMs: "cpu_time_system_ms",
   cpuTimeUserMs: "cpu_time_user_ms",
-  createdOn: "created_on",
   criticalCelcius: "critical_celcius",
   currentCelcius: "current_celcius",
   customRemoteIdentities: "custom_remote_identities",
@@ -211,7 +219,6 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   modifiedInterconnects: "modified_interconnects",
   modifiedIpsecTunnel: "modified_ipsec_tunnel",
   modifiedIpsecTunnels: "modified_ipsec_tunnels",
-  modifiedOn: "modified_on",
   modifiedRoute: "modified_route",
   modifiedRoutes: "modified_routes",
   mountPoint: "mount_point",
@@ -360,6 +367,43 @@ const TELEMETRY = {
   labels: "cloudflare",
   propagate: "w3c",
 } as const;
+
+export class AdvancedTcpProtectionNotEntitled
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AdvancedTcpProtectionNotEntitled>()(
+      "AdvancedTcpProtectionNotEntitled",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ code: 8888 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class AllowlistEntryNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<AllowlistEntryNotFound>()("AllowlistEntryNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class AppNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -565,35 +609,216 @@ export class SiteWanNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest {
+export class SynProtectionFilterNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SynProtectionFilterNotFound>()("SynProtectionFilterNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class SynProtectionRuleNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<SynProtectionRuleNotFound>()("SynProtectionRuleNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class TcpFlowProtectionFilterNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<TcpFlowProtectionFilterNotFound>()(
+      "TcpFlowProtectionFilterNotFound",
+      {
+        code: S.Number,
+        message: S.String,
+        body: /*@__PURE__*/ S.optional(S.Unknown),
+        headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+      },
+    ),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class TcpFlowProtectionRuleNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<TcpFlowProtectionRuleNotFound>()("TcpFlowProtectionRuleNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export interface BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesRequest {
   /** The ID of the account. */
   accountId: string;
 }
-export interface AdvancedDdosProtectionMessagesItemSource {
+export interface AdvancedDdosProtectionMessageSource {
   pointer?: string | null | undefined;
 }
-export interface AdvancedDdosProtectionMessagesItem {
+export interface AdvancedDdosProtectionMessage {
   code: number;
   documentationUrl?: string | null | undefined;
   message: string;
-  source?: AdvancedDdosProtectionMessagesItemSource | null | undefined;
+  source?: AdvancedDdosProtectionMessageSource | null | undefined;
 }
-export type AdvancedDdosProtectionMessages = Array<AdvancedDdosProtectionMessagesItem>;
-export interface AdvancedDdosProtectionApiResponseCommon {
+export type AdvancedDdosProtectionMessages = Array<AdvancedDdosProtectionMessage>;
+export interface BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse {
   errors: AdvancedDdosProtectionMessages;
   messages: AdvancedDdosProtectionMessages;
   /** Whether the API call was successful. */
   success: boolean;
 }
-export interface BulkPutCfInterconnectsRequest {
+export interface BulkDeleteAdvancedTcpProtectionConfigAllowlistRequest {
+  /** The ID of the account. */
+  accountId: string;
+}
+export interface BulkDeleteAdvancedTcpProtectionConfigPrefixesRequest {
+  /** The ID of the account. */
+  accountId: string;
+}
+export interface BulkDeleteAdvancedTcpProtectionConfigSynProtectionFiltersRequest {
+  /** The ID of the account. */
+  accountId: string;
+}
+export interface BulkDeleteAdvancedTcpProtectionConfigSynProtectionRulesRequest {
+  /** The ID of the account. */
+  accountId: string;
+}
+export interface BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest {
+  /** The ID of the account. */
+  accountId: string;
+}
+export interface BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest {
+  /** The ID of the account. */
+  accountId: string;
+}
+export interface RouteDeleteIdInput {}
+export type BulkDeleteRoutesRequestRoutes = Array<RouteDeleteIdInput>;
+export interface BulkDeleteRoutesRequest {
+  /** Identifier */
+  accountId: string;
+  routes: BulkDeleteRoutesRequestRoutes;
+}
+/** List of colo names for the ECMP scope. */
+export type ColoNames = Array<string>;
+/** List of colo regions for the ECMP scope. */
+export type ColoRegions = Array<string>;
+/** Used only for ECMP routes. */
+export interface MagicScope {
+  /** List of colo names for the ECMP scope. */
+  coloNames?: ColoNames | null | undefined;
+  /** List of colo regions for the ECMP scope. */
+  coloRegions?: ColoRegions | null | undefined;
+}
+export interface MagicRoute {
+  /** When the route was created. */
+  createdOn?: string | null | undefined;
+  /** An optional human provided description of the static route. */
+  description?: string | null | undefined;
+  /** Identifier */
+  id: string;
+  /** When the route was last modified. */
+  modifiedOn?: string | null | undefined;
+  /** The next-hop IP Address for the static route. */
+  nexthop: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
+  prefix: string;
+  /** Priority of the static route. */
+  priority: number;
+  /** Used only for ECMP routes. */
+  scope?: MagicScope | null | undefined;
+  /** Optional weight of the ECMP scope - if provided. */
+  weight?: number | null | undefined;
+}
+export type BulkDeleteRoutesResponseDeletedRoutes = Array<MagicRoute>;
+export interface BulkDeleteRoutesResponse {
+  deleted?: boolean | null | undefined;
+  deletedRoutes?: BulkDeleteRoutesResponseDeletedRoutes | null | undefined;
+}
+/** A PSK entry for a specific IPsec tunnel. */
+export interface IpsecTunnelPskEntryInput {
+  /** A randomly generated or provided string for use in the IPsec tunnel. */
+  psk: Redacted.Redacted<string>;
+}
+/** List of tunnel ID and PSK pairs. */
+export type BulkSetIpsecTunnelPskRequestPsks = Array<IpsecTunnelPskEntryInput>;
+export interface BulkSetIpsecTunnelPskRequest {
+  /** Identifier */
+  accountId: string;
+  /** If `true`, only run validation without persisting changes. */
+  validateOnly?: boolean | undefined;
+  /** List of tunnel ID and PSK pairs. */
+  psks: BulkSetIpsecTunnelPskRequestPsks;
+}
+/** The PSK metadata that includes when the PSK was generated. */
+export interface PskMetadata {
+  /** The date and time the tunnel was last modified. */
+  lastGeneratedOn?: string | null | undefined;
+}
+/** A successfully applied PSK for an IPsec tunnel. */
+export interface IpsecTunnelAppliedPsk {
+  /** The IKE identifier used for this tunnel on the Cloudflare edge. */
+  ipsecId: string;
+  /** Identifier */
+  ipsecTunnelId: string;
+  /** A randomly generated or provided string for use in the IPsec tunnel. */
+  psk: Redacted.Redacted<string>;
+  /** The PSK metadata that includes when the PSK was generated. */
+  pskMetadata: PskMetadata;
+}
+/** Map of tunnel IDs to successfully applied PSK details. */
+export type BulkSetIpsecTunnelPskResponseSuccessfullyAppliedPsks = {
+  [key: string]: IpsecTunnelAppliedPsk | undefined;
+};
+/** Map of tunnel IDs to failure reasons for PSKs that could not be applied. */
+export type BulkSetIpsecTunnelPskResponseUnappliedPsks = { [key: string]: string | undefined };
+export interface BulkSetIpsecTunnelPskResponse {
+  /** Map of tunnel IDs to successfully applied PSK details. */
+  successfullyAppliedPsks?: BulkSetIpsecTunnelPskResponseSuccessfullyAppliedPsks | null | undefined;
+  /** Map of tunnel IDs to failure reasons for PSKs that could not be applied. */
+  unappliedPsks?: BulkSetIpsecTunnelPskResponseUnappliedPsks | null | undefined;
+}
+export interface BulkUpdateCfInterconnectsRequest {
   /** Identifier */
   accountId: string;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
 /** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
-export type MagicInterconnectBgpConfigExtraPrefixesList = Array<string>;
-export interface MagicInterconnectBgpConfig {
+export type InterconnectBgpConfigExtraPrefixes = Array<string>;
+export interface InterconnectBgpConfig {
   /** Deprecated. Use customer_asn. */
   asNo?: number | null | undefined;
   /** Read-only for v1.5; derived from interface_address. */
@@ -605,223 +830,239 @@ export interface MagicInterconnectBgpConfig {
   /** ID of the BGP filter profile applied to routes advertised to the customer. */
   exportFilterId?: string | null | undefined;
   /** IPv4 prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. */
-  extraPrefixes?: MagicInterconnectBgpConfigExtraPrefixesList | null | undefined;
+  extraPrefixes?: InterconnectBgpConfigExtraPrefixes | null | undefined;
   /** ID of the BGP filter profile applied to routes received from the customer. */
   importFilterId?: string | null | undefined;
   /** MD5 key to use for session authentication. Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the key is not treated as a secret value. This is *only* supported for preventing misconfiguration, not for defending against malicious attacks. The MD5 key, if set, must be of non-zero length and consist only of the following types of character: * ASCII alphanumerics: `[a-zA-Z0-9]` * Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|` In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of these disallowed characters will be rejected. */
   md5Key?: string | null | undefined;
 }
+/** The configuration specific to GRE interconnects. Omitted in responses for version 1.5 interconnects. */
 export interface MagicInterconnectGre {
   /** The IP address assigned to the Cloudflare side of the GRE tunnel created as part of the Interconnect. */
   cloudflareEndpoint?: string | null | undefined;
 }
 /** How frequent the health check is run. The default value is `mid`. */
-export type MagicInterconnectHealthCheckRate = "low" | "mid" | "high";
+export type InterconnectHealthCheckRate = "low" | "mid" | "high";
 /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. */
-export interface MagicHealthCheckTarget {
+export interface HealthCheckTarget {
   /** The effective health check target. If 'saved' is empty, then this field will be populated with the calculated default value on GET requests. Ignored in POST, PUT, and PATCH requests. */
   effective?: string | null | undefined;
   /** The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used. */
   saved?: string | null | undefined;
 }
 /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-export type MagicInterconnectHealthCheckTarget = MagicHealthCheckTarget | string;
+export type InterconnectHealthCheckTarget = HealthCheckTarget | string;
 /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-export type MagicInterconnectHealthCheckType = "reply" | "request";
+export type InterconnectHealthCheckType = "reply" | "request";
 /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-export type MagicInterconnectHealthCheckDirection = "unidirectional" | "bidirectional";
-export interface MagicInterconnectHealthCheck {
+export type InterconnectHealthCheckDirection = "unidirectional" | "bidirectional";
+export interface InterconnectHealthCheck {
   /** Determines whether to run healthchecks for a tunnel. */
   enabled?: boolean | null | undefined;
   /** How frequent the health check is run. The default value is `mid`. */
-  rate?: MagicInterconnectHealthCheckRate | null | undefined;
+  rate?: InterconnectHealthCheckRate | null | undefined;
   /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: MagicInterconnectHealthCheckTarget | null | undefined;
+  target?: InterconnectHealthCheckTarget | null | undefined;
   /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: MagicInterconnectHealthCheckType | null | undefined;
+  type?: InterconnectHealthCheckType | null | undefined;
   /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-  direction?: MagicInterconnectHealthCheckDirection | null | undefined;
+  direction?: InterconnectHealthCheckDirection | null | undefined;
   /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
   source?: string | null | undefined;
 }
 export interface MagicInterconnect {
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: MagicInterconnectBgpConfig | null | undefined;
+  bgp?: InterconnectBgpConfig | null | undefined;
+  /** The name of the interconnect. The name cannot share a name with other tunnels. */
   coloName?: string | null | undefined;
+  /** The date and time the tunnel was created. */
   createdOn?: string | null | undefined;
+  /** An optional description of the interconnect. */
   description?: string | null | undefined;
+  /** The configuration specific to GRE interconnects. Omitted in responses for version 1.5 interconnects. */
   gre?: MagicInterconnectGre | null | undefined;
-  healthCheck?: MagicInterconnectHealthCheck | null | undefined;
+  healthCheck?: InterconnectHealthCheck | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
+  /** The IPv4 interface address for the interconnect. For MPLS Interconnects, use a /30 or /31 prefix. For GRE Interconnects, a /30 or /31 prefix may be used. Version 1.5 interconnects require a /31 prefix and may also use a prefix from the account's authorized prefixes; otherwise, select the subnet from RFC 1918 or the approved link-local ranges. */
   interfaceAddress?: string | null | undefined;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | null | undefined;
+  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
+  /** The Maximum Transmission Unit (MTU) in bytes for the interconnect. The minimum value is 576. */
   mtu?: number | null | undefined;
+  /** The name of the interconnect. The name cannot share a name with other tunnels. */
   name?: string | null | undefined;
   /** Immutable interconnect version configured at creation time. One of: - "1" - "1.5" - "2" */
   version?: string | null | undefined;
   /** An identifier that correlates this interconnect with the corresponding V2 CNI interconnect resource. */
   virtualPortReservationId?: string | null | undefined;
 }
-export type BulkPutCfInterconnectsResponseModifiedInterconnectsList = Array<MagicInterconnect>;
-export interface BulkPutCfInterconnectsResponse {
+export type BulkUpdateCfInterconnectsResponseModifiedInterconnects = Array<MagicInterconnect>;
+export interface BulkUpdateCfInterconnectsResponse {
   modified?: boolean | null | undefined;
-  modifiedInterconnects?:
-    | BulkPutCfInterconnectsResponseModifiedInterconnectsList
-    | null
-    | undefined;
+  modifiedInterconnects?: BulkUpdateCfInterconnectsResponseModifiedInterconnects | null | undefined;
 }
-export interface BulkPutGreTunnelsRequest {
+export interface BulkUpdateGreTunnelsRequest {
   /** Identifier */
   accountId: string;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
 /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-export type MagicBgpConfigExtraPrefixesList = Array<string>;
-export interface MagicBgpConfig {
+export type BgpConfigExtraPrefixes = Array<string>;
+export interface BgpConfig {
   /** ASN used on the customer end of the BGP session */
   customerAsn: number;
   /** ID of the BGP filter profile applied to routes advertised to the customer. */
   exportFilterId?: string | null | undefined;
   /** Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table. Each entry must be a network address in CIDR notation with no host bits set (for example `192.0.2.0/24`, not `192.0.2.1/24`) and must not repeat another entry. IPv6 prefixes are accepted only when the tunnel has an `interface_address6`. */
-  extraPrefixes?: MagicBgpConfigExtraPrefixesList | null | undefined;
+  extraPrefixes?: BgpConfigExtraPrefixes | null | undefined;
   /** ID of the BGP filter profile applied to routes received from the customer. */
   importFilterId?: string | null | undefined;
   /** MD5 key to use for session authentication. Note that *this is not a security measure*. MD5 is not a valid security mechanism, and the key is not treated as a secret value. This is *only* supported for preventing misconfiguration, not for defending against malicious attacks. The MD5 key, if set, must be of non-zero length and consist only of the following types of character: * ASCII alphanumerics: `[a-zA-Z0-9]` * Special characters in the set `'!@#$%^&*()+[]{}<>/.,;:_-~`= \|` In other words, MD5 keys may contain any printable ASCII character aside from newline (0x0A), quotation mark (`"`), vertical tab (0x0B), carriage return (0x0D), tab (0x09), form feed (0x0C), and the question mark (`?`). Requests specifying an MD5 key with one or more of these disallowed characters will be rejected. */
   md5Key?: string | null | undefined;
 }
-export type MagicBgpStatusWithStateState = "BGP_DOWN" | "BGP_UP" | "BGP_ESTABLISHING";
-export interface MagicBgpStatusWithState {
+export type BgpStatusWithState2 = "BGP_DOWN" | "BGP_UP" | "BGP_ESTABLISHING";
+export interface BgpStatusWithState {
   bgpState?: string | null | undefined;
   cfSpeakerIp?: string | null | undefined;
   cfSpeakerPort?: number | null | undefined;
   customerSpeakerIp?: string | null | undefined;
   customerSpeakerPort?: number | null | undefined;
-  state: MagicBgpStatusWithStateState;
+  state: BgpStatusWithState2;
   tcpEstablished: boolean;
   updatedAt: string;
 }
 /** How frequent the health check is run. The default value is `mid`. */
-export type MagicTunnelHealthCheckRate = "low" | "mid" | "high";
+export type TunnelHealthCheckRate = "low" | "mid" | "high";
 /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-export type MagicTunnelHealthCheckTarget = MagicHealthCheckTarget | string;
+export type TunnelHealthCheckTarget = HealthCheckTarget | string;
 /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-export type MagicTunnelHealthCheckType = "reply" | "request";
+export type TunnelHealthCheckType = "reply" | "request";
 /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-export type MagicTunnelHealthCheckDirection = "unidirectional" | "bidirectional";
-export interface MagicTunnelHealthCheck {
+export type TunnelHealthCheckDirection = "unidirectional" | "bidirectional";
+export interface TunnelHealthCheck {
   /** Determines whether to run healthchecks for a tunnel. */
   enabled?: boolean | null | undefined;
   /** How frequent the health check is run. The default value is `mid`. */
-  rate?: MagicTunnelHealthCheckRate | null | undefined;
+  rate?: TunnelHealthCheckRate | null | undefined;
   /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: MagicTunnelHealthCheckTarget | null | undefined;
+  target?: TunnelHealthCheckTarget | null | undefined;
   /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: MagicTunnelHealthCheckType | null | undefined;
+  type?: TunnelHealthCheckType | null | undefined;
   /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: MagicTunnelHealthCheckDirection | null | undefined;
+  direction?: TunnelHealthCheckDirection | null | undefined;
 }
-export interface MagicGreTunnel {
+export interface GreTunnel {
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: MagicBgpConfig | null | undefined;
-  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  bgp?: BgpConfig | null | undefined;
+  bgpStatus?: BgpStatusWithState | null | undefined;
+  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
   cloudflareGreEndpoint: string;
+  /** The date and time the tunnel was created. */
   createdOn?: string | null | undefined;
+  /** The IP address assigned to the customer side of the GRE tunnel. */
   customerGreEndpoint: string;
+  /** An optional description of the GRE tunnel. */
   description?: string | null | undefined;
-  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  healthCheck?: TunnelHealthCheck | null | undefined;
+  /** Identifier */
   id: string;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | null | undefined;
+  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
+  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | null | undefined;
+  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
   name: string;
+  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
   ttl?: number | null | undefined;
 }
-export type BulkPutGreTunnelsResponseModifiedGreTunnelsList = Array<MagicGreTunnel>;
-export interface BulkPutGreTunnelsResponse {
+export type BulkUpdateGreTunnelsResponseModifiedGreTunnels = Array<GreTunnel>;
+export interface BulkUpdateGreTunnelsResponse {
   modified?: boolean | null | undefined;
-  modifiedGreTunnels?: BulkPutGreTunnelsResponseModifiedGreTunnelsList | null | undefined;
+  modifiedGreTunnels?: BulkUpdateGreTunnelsResponseModifiedGreTunnels | null | undefined;
 }
-export interface BulkPutIpsecTunnelsRequest {
+export interface BulkUpdateIpsecTunnelsRequest {
   /** Identifier */
   accountId: string;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export interface MagicCustomRemoteIdentities {
+export interface CustomRemoteIdentities {
   /** A custom IKE ID of type FQDN that may be used to identity the IPsec tunnel. The generated IKE IDs can still be used even if this custom value is specified. Must be of the form `<custom label>.<account ID>.custom.ipsec.cloudflare.com`. This custom ID does not need to be unique. Two IPsec tunnels may have the same custom fqdn_id. However, if another IPsec tunnel has the same value then the two tunnels cannot have the same cloudflare_endpoint. */
   fqdnId?: string | null | undefined;
 }
-/** The PSK metadata that includes when the PSK was generated. */
-export interface MagicPskMetadata {
-  lastGeneratedOn?: string | null | undefined;
-}
-export interface MagicIpsecTunnel {
+export interface IpsecTunnel {
+  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
   allowNullCipher?: boolean | null | undefined;
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: MagicBgpConfig | null | undefined;
-  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  bgp?: BgpConfig | null | undefined;
+  bgpStatus?: BgpStatusWithState | null | undefined;
+  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
   cloudflareEndpoint: string;
+  /** The date and time the tunnel was created. */
   createdOn?: string | null | undefined;
-  customRemoteIdentities?: MagicCustomRemoteIdentities | null | undefined;
+  customRemoteIdentities?: CustomRemoteIdentities | null | undefined;
+  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
   customerEndpoint?: string | null | undefined;
+  /** An optional description forthe IPsec tunnel. */
   description?: string | null | undefined;
-  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  healthCheck?: TunnelHealthCheck | null | undefined;
+  /** Identifier */
   id: string;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | null | undefined;
+  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
+  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
   name: string;
-  pskMetadata?: MagicPskMetadata | null | undefined;
+  /** The PSK metadata that includes when the PSK was generated. */
+  pskMetadata?: PskMetadata | null | undefined;
+  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
   replayProtection?: boolean | null | undefined;
 }
-export type BulkPutIpsecTunnelsResponseModifiedIpsecTunnelsList = Array<MagicIpsecTunnel>;
-export interface BulkPutIpsecTunnelsResponse {
+export type BulkUpdateIpsecTunnelsResponseModifiedIpsecTunnels = Array<IpsecTunnel>;
+export interface BulkUpdateIpsecTunnelsResponse {
   modified?: boolean | null | undefined;
-  modifiedIpsecTunnels?: BulkPutIpsecTunnelsResponseModifiedIpsecTunnelsList | null | undefined;
+  modifiedIpsecTunnels?: BulkUpdateIpsecTunnelsResponseModifiedIpsecTunnels | null | undefined;
 }
-/** List of colo names for the ECMP scope. */
-export type MagicColoNames = Array<string>;
-/** List of colo regions for the ECMP scope. */
-export type MagicColoRegions = Array<string>;
-/** Used only for ECMP routes. */
-export interface MagicScope {
-  coloNames?: MagicColoNames | null | undefined;
-  coloRegions?: MagicColoRegions | null | undefined;
-}
-export interface MagicRouteUpdateSingleRequestInput {
+export interface RouteUpdateSingleRequestInput {
+  /** An optional human provided description of the static route. */
   description?: string | undefined;
+  /** The next-hop IP Address for the static route. */
   nexthop: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   prefix: string;
+  /** Priority of the static route. */
   priority: number;
+  /** Used only for ECMP routes. */
   scope?: MagicScope | undefined;
+  /** Optional weight of the ECMP scope - if provided. */
   weight?: number | undefined;
 }
-export type BulkPutRoutesRequestRoutesList = Array<MagicRouteUpdateSingleRequestInput>;
-export interface BulkPutRoutesRequest {
+export type BulkUpdateRoutesRequestRoutes = Array<RouteUpdateSingleRequestInput>;
+export interface BulkUpdateRoutesRequest {
   /** Identifier */
   accountId: string;
-  routes: BulkPutRoutesRequestRoutesList;
+  routes: BulkUpdateRoutesRequestRoutes;
 }
-export interface MagicRoute {
-  createdOn?: string | null | undefined;
-  description?: string | null | undefined;
-  id: string;
-  modifiedOn?: string | null | undefined;
-  nexthop: string;
-  prefix: string;
-  priority: number;
-  scope?: MagicScope | null | undefined;
-  weight?: number | null | undefined;
-}
-export type BulkPutRoutesResponseModifiedRoutesList = Array<MagicRoute>;
-export interface BulkPutRoutesResponse {
+export type BulkUpdateRoutesResponseModifiedRoutes = Array<MagicRoute>;
+export interface BulkUpdateRoutesResponse {
   modified?: boolean | null | undefined;
-  modifiedRoutes?: BulkPutRoutesResponseModifiedRoutesList | null | undefined;
+  modifiedRoutes?: BulkUpdateRoutesResponseModifiedRoutes | null | undefined;
 }
-export interface CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+export interface CreateAdvancedDnsProtectionConfigDnsProtectionRuleRequest {
   /** The ID of the account. */
   accountId: string;
   /** Whether to block DNS ANY queries. Optional. Defaults to true. */
@@ -839,7 +1080,7 @@ export interface CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
   /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
 }
-export interface CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
+export interface CreateAdvancedDnsProtectionConfigDnsProtectionRuleResponse {
   /** Whether to block DNS ANY queries. Defaults to true. */
   blockAnyQueries: boolean;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
@@ -861,59 +1102,232 @@ export interface CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
   /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
 }
+export interface CreateAdvancedTcpProtectionConfigAllowlistRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** An comment describing the allowlist prefix. */
+  comment: string;
+  /** Whether to enable the allowlist prefix into effect. */
+  enabled: boolean;
+  /** The allowlist prefix to add in CIDR format. */
+  prefix: string;
+}
+export interface CreateAdvancedTcpProtectionConfigAllowlistResponse {
+  /** An optional comment describing the allowlist prefix. */
+  comment: string;
+  /** The creation timestamp of the allowlist prefix. */
+  createdOn: string;
+  /** Whether to enable the allowlist prefix into effect. Defaults to false. */
+  enabled: boolean;
+  /** The unique ID of the allowlist prefix. */
+  id: string;
+  /** The last modification timestamp of the allowlist prefix. */
+  modifiedOn: string;
+  /** The allowlist prefix in CIDR format. */
+  prefix: string;
+}
+export interface CreateAdvancedTcpProtectionConfigPrefixRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** A comment describing the prefix. */
+  comment: string;
+  /** Whether to exclude the prefix from protection. */
+  excluded: boolean;
+  /** The prefix to add in CIDR format. */
+  prefix: string;
+}
+export interface CreateAdvancedTcpProtectionConfigPrefixResponse {
+  /** A comment describing the prefix. */
+  comment: string;
+  /** The creation timestamp of the prefix. */
+  createdOn: string;
+  /** Whether to exclude the prefix from protection. */
+  excluded: boolean;
+  /** The unique ID of the prefix. */
+  id: string;
+  /** The last modification timestamp of the prefix. */
+  modifiedOn: string;
+  /** The prefix in CIDR format. */
+  prefix: string;
+}
+export interface NewPrefix {
+  /** A comment describing the prefix. */
+  comment: string;
+  /** Whether to exclude the prefix from protection. */
+  excluded: boolean;
+  /** The prefix to add in CIDR format. */
+  prefix: string;
+}
+export type CreateAdvancedTcpProtectionConfigPrefixBulkRequestBody = Array<NewPrefix>;
+export interface CreateAdvancedTcpProtectionConfigPrefixBulkRequest {
+  /** The ID of the account. */
+  accountId: string;
+  body: CreateAdvancedTcpProtectionConfigPrefixBulkRequestBody;
+}
+export interface AdvancedDdosProtectionPrefix {
+  /** A comment describing the prefix. */
+  comment: string;
+  /** The creation timestamp of the prefix. */
+  createdOn: string;
+  /** Whether to exclude the prefix from protection. */
+  excluded: boolean;
+  /** The unique ID of the prefix. */
+  id: string;
+  /** The last modification timestamp of the prefix. */
+  modifiedOn: string;
+  /** The prefix in CIDR format. */
+  prefix: string;
+}
+export type CreateAdvancedTcpProtectionConfigPrefixBulkResponseResult =
+  Array<AdvancedDdosProtectionPrefix>;
+export interface CreateAdvancedTcpProtectionConfigPrefixBulkResponse {
+  result: CreateAdvancedTcpProtectionConfigPrefixBulkResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface CreateAdvancedTcpProtectionConfigSynProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The filter expression. */
+  expression: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+}
+export interface CreateAdvancedTcpProtectionConfigSynProtectionFilterResponse {
+  /** The creation timestamp of the expression filter. */
+  createdOn: string;
+  /** The filter expression. */
+  expression: string;
+  /** The unique ID of the expression filter. */
+  id: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the expression filter. */
+  modifiedOn: string;
+}
+export interface CreateAdvancedTcpProtectionConfigSynProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The type of mitigation. Must be one of 'challenge' or 'retransmit'. Optional. Defaults to 'challenge'. */
+  mitigationType?: string | undefined;
+  /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The name of the SYN Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the SYN Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export interface CreateAdvancedTcpProtectionConfigSynProtectionRuleResponse {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the SYN Protection rule. */
+  createdOn: string;
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
+  /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
+  mitigationType: string;
+  /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the SYN Protection rule. */
+  modifiedOn: string;
+  /** The name of the SYN Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the SYN Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export interface CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The filter expression. */
+  expression: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+}
+export interface CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse {
+  /** The creation timestamp of the expression filter. */
+  createdOn: string;
+  /** The filter expression. */
+  expression: string;
+  /** The unique ID of the expression filter. */
+  id: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the expression filter. */
+  modifiedOn: string;
+}
+export interface CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The mode for the TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The name of the TCP Flow Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the TCP Flow Protection rule. */
+  scope: string;
+}
+export interface CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the TCP Flow Protection rule. */
+  createdOn: string;
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
+  /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the TCP Flow Protection rule. */
+  modifiedOn: string;
+  /** The name of the TCP Flow Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the TCP Flow Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
 /** FQDNs to associate with traffic decisions. */
-export type MagicAppHostnames = Array<string>;
+export type AppHostnames = Array<string>;
 /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-export type MagicAppSubnets = Array<string>;
+export type AppSubnets = Array<string>;
 /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
-export type MagicAppSourceSubnets = Array<string>;
+export type AppSourceSubnets = Array<string>;
 export interface CreateAppRequest {
   /** Identifier */
   accountId: string;
-  hostnames?: MagicAppHostnames | undefined;
-  ipSubnets?: MagicAppSubnets | undefined;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | undefined;
+  /** Display name for the app. */
   name: string;
-  sourceSubnets?: MagicAppSourceSubnets | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | undefined;
+  /** Category of the app. */
   type: string;
 }
 export interface CreateAppResponse {
+  /** Magic account app ID. */
   accountAppId: string;
-  hostnames?: MagicAppHostnames | null | undefined;
-  ipSubnets?: MagicAppSubnets | null | undefined;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | null | undefined;
+  /** Display name for the app. */
   name?: string | null | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | null | undefined;
+  /** Category of the app. */
   type?: string | null | undefined;
 }
-/** Action to take when a route matches one of the targets in this profile */
-export type MagicBgpFilterMatchAction = "allow" | "deny";
-/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-export type CreateBgpFilterProfileRequestTargetsList = Array<string>;
-export interface CreateBgpFilterProfileRequest {
-  /** Identifier */
-  accountId: string;
-  /** Description of the filter profile */
-  description?: string | undefined;
-  matchAction: MagicBgpFilterMatchAction | (string & {});
-  /** Friendly name for the filter profile */
-  name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets: CreateBgpFilterProfileRequestTargetsList;
-}
-/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-export type CreateBgpFilterProfileResponseTargetsList = Array<string>;
-export interface CreateBgpFilterProfileResponse {
-  createdOn?: string | null | undefined;
-  /** Description of the filter profile */
-  description: string;
-  id: string;
-  matchAction: MagicBgpFilterMatchAction;
-  modifiedOn?: string | null | undefined;
-  /** Friendly name for the filter profile */
-  name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets: CreateBgpFilterProfileResponseTargetsList;
-}
-export interface MagicCf1SiteLocation {
+export interface Cf1SiteLocation {
   /** Latitude of the CF1 Site. */
   lat?: number | null | undefined;
   /** Longitude of the CF1 Site. */
@@ -921,245 +1335,225 @@ export interface MagicCf1SiteLocation {
   /** Name of nearest town, city, or village. */
   name?: string | null | undefined;
 }
-export interface MagicCf1SiteInput {
+export interface Cf1SiteInput {
   /** A human-provided description of the CF1 Site. */
   description?: string | undefined;
-  location?: MagicCf1SiteLocation | undefined;
+  location?: Cf1SiteLocation | undefined;
   /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name: string;
 }
-export type CreateCf1SiteRequestBodyList = Array<MagicCf1SiteInput>;
+export type CreateCf1SiteRequestBody = Array<Cf1SiteInput>;
 export interface CreateCf1SiteRequest {
   /** Identifier */
   accountId: string;
-  body: CreateCf1SiteRequestBodyList;
+  body: CreateCf1SiteRequestBody;
 }
-export interface MagicCf1Site {
+export interface Cf1Site {
   createdOn?: string | null | undefined;
   /** A human-provided description of the CF1 Site. */
   description?: string | null | undefined;
   /** Identifier */
   id?: string | null | undefined;
-  location?: MagicCf1SiteLocation | null | undefined;
+  location?: Cf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
   /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name: string;
 }
-export type CreateCf1SiteResponseBodyList = Array<MagicCf1Site>;
+export type CreateCf1SiteResponseResult = Array<Cf1Site>;
 export interface CreateCf1SiteResponse {
-  result: CreateCf1SiteResponseBodyList;
+  result: CreateCf1SiteResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
-export type MagicCf1SiteRampType =
+export type Cf1SiteRampBodyInputType =
   | "gre"
   | "gre_interconnect"
   | "mpls_interconnect"
   | "mconn"
   | "ipsec";
-export interface MagicCf1SiteRampBodyInput {
-  type: MagicCf1SiteRampType | (string & {});
+export interface Cf1SiteRampBodyInput {
+  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+  type: Cf1SiteRampBodyInputType | (string & {});
 }
-export type CreateCf1SiteRampRequestBodyList = Array<MagicCf1SiteRampBodyInput>;
+export type CreateCf1SiteRampRequestBody = Array<Cf1SiteRampBodyInput>;
 export interface CreateCf1SiteRampRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   cf1SiteId: string;
-  body: CreateCf1SiteRampRequestBodyList;
+  body: CreateCf1SiteRampRequestBody;
 }
-export type CreateCf1SiteRampResponseBodyList = Array<unknown>;
+export interface Cf1SiteManagedRamp {
+  /** URL reference to the source network resource that this ramp is managed by. */
+  managedBy?: string | null | undefined;
+}
+/** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+export type Cf1SiteRampType = "gre" | "gre_interconnect" | "mpls_interconnect" | "mconn" | "ipsec";
+export interface Cf1SiteRamp {
+  createdOn: string;
+  /** A human-provided description of the ramp. */
+  description?: string | null | undefined;
+  gre?: Cf1SiteManagedRamp | null | undefined;
+  greInterconnect?: Cf1SiteManagedRamp | null | undefined;
+  /** Identifier */
+  id: string;
+  ipsec?: Cf1SiteManagedRamp | null | undefined;
+  mconn?: Cf1SiteManagedRamp | null | undefined;
+  modifiedOn: string;
+  mplsInterconnect?: Cf1SiteManagedRamp | null | undefined;
+  /** A human-provided name describing the ramp that should be unique within the CF1 Site. */
+  name: string;
+  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+  type: Cf1SiteRampType;
+}
+export type CreateCf1SiteRampResponseResult = Array<Cf1SiteRamp>;
 export interface CreateCf1SiteRampResponse {
-  result: CreateCf1SiteRampResponseBodyList;
+  result: CreateCf1SiteRampResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** Exactly one of id, serial_number, or provision_license must be provided. */
-export interface MconnCustomerDeviceOptions {
-  id?: string | undefined;
-  /** When true, create and provision a new licence key for the connector. */
-  provisionLicense?: boolean | undefined;
-  serialNumber?: string | undefined;
-}
-export type MconnDayOfWeek =
-  | "Sunday"
-  | "Monday"
-  | "Tuesday"
-  | "Wednesday"
-  | "Thursday"
-  | "Friday"
-  | "Saturday";
-/** Allowed days of the week for upgrades. Default is all days. */
-export type CreateConnectorRequestInterruptWindowDaysOfWeekList = Array<
-  MconnDayOfWeek | (string & {})
->;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type CreateConnectorRequestInterruptWindowEmbargoDatesList = Array<string>;
-export interface CreateConnectorRequest {
-  accountId: string;
-  device: MconnCustomerDeviceOptions;
-  activated?: boolean | undefined;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek?: CreateConnectorRequestInterruptWindowDaysOfWeekList | undefined;
-  interruptWindowDurationHours?: number | undefined;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates?: CreateConnectorRequestInterruptWindowEmbargoDatesList | undefined;
-  interruptWindowHourOfDay?: number | undefined;
-  notes?: string | undefined;
-  timezone?: string | undefined;
-}
-export type MconnCustomerDeviceType = "MANAGED" | "LICENSED";
-export interface MconnCustomerDevice {
-  id: string;
-  serialNumber?: string | null | undefined;
-  type?: MconnCustomerDeviceType | null | undefined;
-}
-/** Allowed days of the week for upgrades. Default is all days. */
-export type CreateConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type CreateConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
-export interface CreateConnectorResponse {
-  activated: boolean;
-  device?: MconnCustomerDevice | null | undefined;
-  id: string;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: CreateConnectorResponseInterruptWindowDaysOfWeekList;
-  interruptWindowDurationHours: number;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: CreateConnectorResponseInterruptWindowEmbargoDatesList;
-  interruptWindowHourOfDay: number;
-  lastHeartbeat?: string | null | undefined;
-  lastSeenVersion?: string | null | undefined;
-  lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
-  notes: string;
-  timezone: string;
-}
-export interface CreateConnectorsInterruptRequestReboot {
-  /** Purge connector state. */
-  purge?: boolean | undefined;
-}
-export type CreateConnectorsInterruptRequestRestart = CreateConnectorsInterruptRequestReboot;
-export type CreateConnectorsInterruptRequestShutdown = CreateConnectorsInterruptRequestReboot;
-export interface CreateConnectorsInterruptRequest {
-  accountId: string;
-  connectorId: string;
-  reboot?: CreateConnectorsInterruptRequestReboot | undefined;
-  restart?: CreateConnectorsInterruptRequestReboot | undefined;
-  shutdown?: CreateConnectorsInterruptRequestReboot | undefined;
-}
-export interface CreateConnectorsInterruptResponseReboot {
-  /** Purge connector state. */
-  purge?: boolean | null | undefined;
-}
-export type CreateConnectorsInterruptResponseRestart = CreateConnectorsInterruptResponseReboot;
-export type CreateConnectorsInterruptResponseShutdown = CreateConnectorsInterruptResponseReboot;
-export interface CreateConnectorsInterruptResponse {
-  reboot?: CreateConnectorsInterruptResponseReboot | null | undefined;
-  restart?: CreateConnectorsInterruptResponseReboot | null | undefined;
-  shutdown?: CreateConnectorsInterruptResponseReboot | null | undefined;
-  submittedAt: string;
-  triggeredAt?: string | null | undefined;
-}
 /** How frequent the health check is run. The default value is `mid`. */
-export type MagicTunnelHealthCheckInputRate = "low" | "mid" | "high";
+export type TunnelHealthCheckInputRate = "low" | "mid" | "high";
 /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. */
-export interface MagicHealthCheckTargetInput {
+export interface HealthCheckTargetInput {
   /** The saved health check target. Setting the value to the empty string indicates that the calculated default value will be used. */
   saved?: string | undefined;
 }
 /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-export type MagicTunnelHealthCheckInputTarget = MagicHealthCheckTargetInput | string;
+export type TunnelHealthCheckInputTarget = HealthCheckTargetInput | string;
 /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-export type MagicTunnelHealthCheckInputType = "reply" | "request";
+export type TunnelHealthCheckInputType = "reply" | "request";
 /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-export type MagicTunnelHealthCheckInputDirection = "unidirectional" | "bidirectional";
-export interface MagicTunnelHealthCheckInput {
+export type TunnelHealthCheckInputDirection = "unidirectional" | "bidirectional";
+export interface TunnelHealthCheckInput {
   /** Determines whether to run healthchecks for a tunnel. */
   enabled?: boolean | undefined;
   /** How frequent the health check is run. The default value is `mid`. */
-  rate?: MagicTunnelHealthCheckInputRate | (string & {}) | undefined;
+  rate?: TunnelHealthCheckInputRate | (string & {}) | undefined;
   /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: MagicTunnelHealthCheckInputTarget | undefined;
+  target?: TunnelHealthCheckInputTarget | undefined;
   /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: MagicTunnelHealthCheckInputType | (string & {}) | undefined;
+  type?: TunnelHealthCheckInputType | (string & {}) | undefined;
   /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the tunnel and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the tunnel. */
-  direction?: MagicTunnelHealthCheckInputDirection | (string & {}) | undefined;
+  direction?: TunnelHealthCheckInputDirection | (string & {}) | undefined;
 }
 export interface CreateGreTunnelRequest {
   /** Identifier */
   accountId: string;
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
-  bgp?: MagicBgpConfig | undefined;
+  bgp?: BgpConfig | undefined;
+  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
   cloudflareGreEndpoint: string;
+  /** The IP address assigned to the customer side of the GRE tunnel. */
   customerGreEndpoint: string;
+  /** An optional description of the GRE tunnel. */
   description?: string | undefined;
-  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  healthCheck?: TunnelHealthCheckInput | undefined;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | undefined;
+  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | undefined;
+  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
   name: string;
+  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
   ttl?: number | undefined;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
 export interface CreateGreTunnelResponse {
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: MagicBgpConfig | null | undefined;
-  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  bgp?: BgpConfig | null | undefined;
+  bgpStatus?: BgpStatusWithState | null | undefined;
+  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
   cloudflareGreEndpoint: string;
+  /** The date and time the tunnel was created. */
   createdOn?: string | null | undefined;
+  /** The IP address assigned to the customer side of the GRE tunnel. */
   customerGreEndpoint: string;
+  /** An optional description of the GRE tunnel. */
   description?: string | null | undefined;
-  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  healthCheck?: TunnelHealthCheck | null | undefined;
+  /** Identifier */
   id: string;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | null | undefined;
+  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
+  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | null | undefined;
+  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
   name: string;
+  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
   ttl?: number | null | undefined;
 }
 export interface CreateIpsecTunnelRequest {
   /** Identifier */
   accountId: string;
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
-  bgp?: MagicBgpConfig | undefined;
+  bgp?: BgpConfig | undefined;
+  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
   cloudflareEndpoint: string;
-  customRemoteIdentities?: MagicCustomRemoteIdentities | undefined;
+  customRemoteIdentities?: CustomRemoteIdentities | undefined;
+  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
   customerEndpoint?: string | undefined;
+  /** An optional description forthe IPsec tunnel. */
   description?: string | undefined;
-  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  healthCheck?: TunnelHealthCheckInput | undefined;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | undefined;
+  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
   name: string;
-  psk?: string | Redacted.Redacted<string> | undefined;
+  /** A randomly generated or provided string for use in the IPsec tunnel. */
+  psk?: Redacted.Redacted<string> | undefined;
+  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
   replayProtection?: boolean | undefined;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
 export interface CreateIpsecTunnelResponse {
+  /** When `true`, the tunnel can use a null-cipher (`ENCR_NULL`) in the ESP tunnel (Phase 2). */
   allowNullCipher?: boolean | null | undefined;
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | null | undefined;
-  bgp?: MagicBgpConfig | null | undefined;
-  bgpStatus?: MagicBgpStatusWithState | null | undefined;
+  bgp?: BgpConfig | null | undefined;
+  bgpStatus?: BgpStatusWithState | null | undefined;
+  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
   cloudflareEndpoint: string;
+  /** The date and time the tunnel was created. */
   createdOn?: string | null | undefined;
-  customRemoteIdentities?: MagicCustomRemoteIdentities | null | undefined;
+  customRemoteIdentities?: CustomRemoteIdentities | null | undefined;
+  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
   customerEndpoint?: string | null | undefined;
+  /** An optional description forthe IPsec tunnel. */
   description?: string | null | undefined;
-  healthCheck?: MagicTunnelHealthCheck | null | undefined;
+  healthCheck?: TunnelHealthCheck | null | undefined;
+  /** Identifier */
   id: string;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | null | undefined;
+  /** The date and time the tunnel was last modified. */
   modifiedOn?: string | null | undefined;
+  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
   name: string;
-  pskMetadata?: MagicPskMetadata | null | undefined;
+  /** The PSK metadata that includes when the PSK was generated. */
+  pskMetadata?: PskMetadata | null | undefined;
+  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
   replayProtection?: boolean | null | undefined;
 }
 /** The packet capture filter. When this field is empty, all packets are captured. */
-export interface MagicVisibilityPcapsPcapsFilterV1 {
+export interface PcapsFilterV1 {
   /** The destination IP address of the packet. */
   destinationAddress?: string | null | undefined;
   /** The destination port of the packet. */
@@ -1178,20 +1572,27 @@ export type CreatePcapRequestType = "simple" | "full";
 export interface CreatePcapRequest {
   /** Identifier. */
   accountId: string;
-  filterV1?: MagicVisibilityPcapsPcapsFilterV1 | undefined;
+  /** The packet capture filter. When this field is empty, all packets are captured. */
+  filterV1?: PcapsFilterV1 | undefined;
+  /** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request. */
   offsetTime?: string | undefined;
+  /** The limit of packets contained in a packet capture. */
   packetLimit?: number | undefined;
   /** The system used to collect packet captures. */
   system?: CreatePcapRequestSystem | (string & {}) | undefined;
+  /** The packet capture duration in seconds. */
   timeLimit?: number | undefined;
   /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
   type?: CreatePcapRequestType | (string & {}) | undefined;
+  /** The maximum number of bytes to capture. This field only applies to `full` packet captures. */
   byteLimit?: number | undefined;
+  /** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to `full` packet captures. */
   coloName?: string | undefined;
+  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf?: string | undefined;
 }
 /** The status of the packet capture request. */
-export type MagicVisibilityPcapsPcapsStatus =
+export type PcapsStatus =
   | "unknown"
   | "success"
   | "pending"
@@ -1201,47 +1602,69 @@ export type MagicVisibilityPcapsPcapsStatus =
   | "complete"
   | "failed";
 /** The system used to collect packet captures. */
-export type MagicVisibilityPcapsPcapsSystem = "magic-transit";
+export type PcapsSystem = "magic-transit";
 /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
-export type MagicVisibilityPcapsPcapsType = "simple" | "full";
-export interface MagicVisibilityPcapsPcapsResponseSimple {
-  filterV1?: MagicVisibilityPcapsPcapsFilterV1 | null | undefined;
+export type PcapsType = "simple" | "full";
+export interface PcapsResponseSimple {
+  /** The packet capture filter. When this field is empty, all packets are captured. */
+  filterV1?: PcapsFilterV1 | null | undefined;
+  /** The ID for the packet capture. */
   id?: string | null | undefined;
+  /** The RFC 3339 offset timestamp from which to query backwards for packets. Must be within the last 24h. When this field is empty, defaults to time of request. */
   offsetTime?: string | null | undefined;
-  status?: MagicVisibilityPcapsPcapsStatus | null | undefined;
+  /** The status of the packet capture request. */
+  status?: PcapsStatus | null | undefined;
+  /** The RFC 3339 timestamp when the packet capture was created. */
   submitted?: string | null | undefined;
-  system?: MagicVisibilityPcapsPcapsSystem | null | undefined;
+  /** The system used to collect packet captures. */
+  system?: PcapsSystem | null | undefined;
+  /** The packet capture duration in seconds. */
   timeLimit?: number | null | undefined;
-  type?: MagicVisibilityPcapsPcapsType | null | undefined;
+  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
+  type?: PcapsType | null | undefined;
 }
-export interface MagicVisibilityPcapsPcapsResponseFull {
+export interface PcapsResponseFull {
+  /** The maximum number of bytes to capture. This field only applies to `full` packet captures. */
   byteLimit?: number | null | undefined;
+  /** The name of the data center used for the packet capture. This can be a specific colo (ord02) or a multi-colo name (ORD). This field only applies to `full` packet captures. */
   coloName?: string | null | undefined;
+  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf?: string | null | undefined;
+  /** An error message that describes why the packet capture failed. This field only applies to `full` packet captures. */
   errorMessage?: string | null | undefined;
-  filterV1?: MagicVisibilityPcapsPcapsFilterV1 | null | undefined;
+  /** The packet capture filter. When this field is empty, all packets are captured. */
+  filterV1?: PcapsFilterV1 | null | undefined;
+  /** The ID for the packet capture. */
   id?: string | null | undefined;
+  /** The number of packets captured. */
   packetsCaptured?: number | null | undefined;
-  status?: MagicVisibilityPcapsPcapsStatus | null | undefined;
+  /** The status of the packet capture request. */
+  status?: PcapsStatus | null | undefined;
+  /** The RFC 3339 timestamp when stopping the packet capture was requested. This field only applies to `full` packet captures. */
   stopRequested?: string | null | undefined;
+  /** The RFC 3339 timestamp when the packet capture was created. */
   submitted?: string | null | undefined;
-  system?: MagicVisibilityPcapsPcapsSystem | null | undefined;
+  /** The system used to collect packet captures. */
+  system?: PcapsSystem | null | undefined;
+  /** The packet capture duration in seconds. */
   timeLimit?: number | null | undefined;
-  type?: MagicVisibilityPcapsPcapsType | null | undefined;
+  /** The type of packet capture. `Simple` captures sampled packets, and `full` captures entire payloads and non-sampled packets. */
+  type?: PcapsType | null | undefined;
 }
-export type CreatePcapResponseBody =
-  | MagicVisibilityPcapsPcapsResponseSimple
-  | MagicVisibilityPcapsPcapsResponseFull;
-export type CreatePcapResponse = CreatePcapResponseBody;
+export type CreatePcapResponseResult = PcapsResponseSimple | PcapsResponseFull;
+export type CreatePcapResponse = CreatePcapResponseResult;
 export interface CreatePcapOwnershipRequest {
   /** Identifier. */
   accountId: string;
+  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf: string;
 }
 /** The status of the ownership challenge. Can be pending, success or failed. */
 export type CreatePcapOwnershipResponseStatus = "pending" | "success" | "failed";
 export interface CreatePcapOwnershipResponse {
+  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf: string;
+  /** The ownership challenge filename stored in the bucket. */
   filename: string;
   /** The bucket ID associated with the packet captures API. */
   id: string;
@@ -1253,22 +1676,22 @@ export interface CreatePcapOwnershipResponse {
   validated?: string | null | undefined;
 }
 /** Tunnel type: gre, ipsec, or cni */
-export type MagicRedundancyMemberRequestType = "gre" | "ipsec" | "cni";
-export interface MagicRedundancyMemberRequest {
+export type RedundancyMemberRequestType = "gre" | "ipsec" | "cni";
+export interface RedundancyMemberRequest {
   /** UUID of the tunnel or interconnect */
   id: string;
   /** Tunnel type: gre, ipsec, or cni */
-  type: MagicRedundancyMemberRequestType | (string & {});
+  type: RedundancyMemberRequestType | (string & {});
 }
 /** Tunnels to add to the group */
-export type CreateRedundancyGroupRequestMembersList = Array<MagicRedundancyMemberRequest>;
+export type CreateRedundancyGroupRequestMembers = Array<RedundancyMemberRequest>;
 export interface CreateRedundancyGroupRequest {
   /** Identifier */
   accountId: string;
   /** Optional description */
   description?: string | undefined;
   /** Tunnels to add to the group */
-  members?: CreateRedundancyGroupRequestMembersList | undefined;
+  members?: CreateRedundancyGroupRequestMembers | undefined;
   /** Human-readable name for the redundancy group */
   name: string;
 }
@@ -1285,26 +1708,41 @@ export interface CreateRedundancyGroupResponse {
 export interface CreateRouteRequest {
   /** Identifier */
   accountId: string;
+  /** An optional human provided description of the static route. */
   description?: string | undefined;
+  /** The next-hop IP Address for the static route. */
   nexthop: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   prefix: string;
+  /** Priority of the static route. */
   priority: number;
+  /** Used only for ECMP routes. */
   scope?: MagicScope | undefined;
+  /** Optional weight of the ECMP scope - if provided. */
   weight?: number | undefined;
 }
 export interface CreateRouteResponse {
+  /** When the route was created. */
   createdOn?: string | null | undefined;
+  /** An optional human provided description of the static route. */
   description?: string | null | undefined;
+  /** Identifier */
   id: string;
+  /** When the route was last modified. */
   modifiedOn?: string | null | undefined;
+  /** The next-hop IP Address for the static route. */
   nexthop: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   prefix: string;
+  /** Priority of the static route. */
   priority: number;
+  /** Used only for ECMP routes. */
   scope?: MagicScope | null | undefined;
+  /** Optional weight of the ECMP scope - if provided. */
   weight?: number | null | undefined;
 }
 /** Location of site in latitude and longitude. */
-export interface MagicSiteLocation {
+export interface SiteLocation {
   /** Latitude */
   lat?: string | null | undefined;
   /** Longitude */
@@ -1313,47 +1751,54 @@ export interface MagicSiteLocation {
 export interface CreateSiteRequest {
   /** Identifier */
   accountId: string;
+  /** Magic Connector identifier tag. */
   connectorId?: string | undefined;
   description?: string | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | undefined;
-  location?: MagicSiteLocation | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | undefined;
+  /** The name of the site. */
   name: string;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | undefined;
 }
 export interface CreateSiteResponse {
+  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  location?: MagicSiteLocation | null | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | null | undefined;
+  /** The name of the site. */
   name?: string | null | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
 /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-export type MagicLanAclConfigurationPortRangesList = Array<string>;
+export type LanAclConfigurationPortRanges = Array<string>;
 /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-export type MagicLanAclConfigurationPortsList = Array<number>;
+export type LanAclConfigurationPorts = Array<number>;
 /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-export type MagicLanAclConfigurationSubnetsList = Array<string>;
-export interface MagicLanAclConfiguration {
+export type LanAclConfigurationSubnets = Array<string>;
+export interface LanAclConfiguration {
   /** The identifier for the LAN you want to create an ACL policy with. */
   lanId: string;
   /** The name of the LAN based on the provided lan_id. */
   lanName?: string | null | undefined;
   /** Array of port ranges on the provided LAN that will be included in the ACL. If no ports or port rangess are provided, communication on any port on this LAN is allowed. */
-  portRanges?: MagicLanAclConfigurationPortRangesList | null | undefined;
+  portRanges?: LanAclConfigurationPortRanges | null | undefined;
   /** Array of ports on the provided LAN that will be included in the ACL. If no ports or port ranges are provided, communication on any port on this LAN is allowed. */
-  ports?: MagicLanAclConfigurationPortsList | null | undefined;
+  ports?: LanAclConfigurationPorts | null | undefined;
   /** Array of subnet IPs within the LAN that will be included in the ACL. If no subnets are provided, communication on any subnets on this LAN are allowed. */
-  subnets?: MagicLanAclConfigurationSubnetsList | null | undefined;
+  subnets?: LanAclConfigurationSubnets | null | undefined;
 }
 /** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type CreateSiteAclRequestProtocolsItem = "tcp" | "udp" | "icmp";
-export type CreateSiteAclRequestProtocolsList = Array<
-  CreateSiteAclRequestProtocolsItem | (string & {})
->;
+export type CreateSiteAclRequestProtocol = "tcp" | "udp" | "icmp";
+export type CreateSiteAclRequestProtocols = Array<CreateSiteAclRequestProtocol | (string & {})>;
 export interface CreateSiteAclRequest {
   /** Identifier */
   accountId: string;
@@ -1361,83 +1806,149 @@ export interface CreateSiteAclRequest {
   siteId: string;
   /** Description for the ACL. */
   description?: string | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | undefined;
-  lan_1: MagicLanAclConfiguration;
-  lan_2: MagicLanAclConfiguration;
+  lan_1: LanAclConfiguration;
+  lan_2: LanAclConfiguration;
   /** The name of the ACL. */
   name: string;
-  protocols?: CreateSiteAclRequestProtocolsList | undefined;
+  protocols?: CreateSiteAclRequestProtocols | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
   unidirectional?: boolean | undefined;
 }
 /** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type CreateSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type CreateSiteAclResponseProtocolsList = Array<CreateSiteAclResponseProtocolsItem>;
+export type CreateSiteAclResponseProtocol = "tcp" | "udp" | "icmp";
+export type CreateSiteAclResponseProtocols = Array<CreateSiteAclResponseProtocol>;
 export interface CreateSiteAclResponse {
   /** Description for the ACL. */
   description?: string | null | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  lan_1?: MagicLanAclConfiguration | null | undefined;
-  lan_2?: MagicLanAclConfiguration | null | undefined;
+  lan_1?: LanAclConfiguration | null | undefined;
+  lan_2?: LanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: CreateSiteAclResponseProtocolsList | null | undefined;
+  protocols?: CreateSiteAclResponseProtocols | null | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
   unidirectional?: boolean | null | undefined;
 }
+/** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+export type AppBreakoutPreferredWansInput = Array<string>;
+export interface CreateSiteAppConfigurationRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+  /** Magic account app ID. */
+  accountAppId?: string | undefined;
+  /** Managed app ID. */
+  managedAppId?: string | undefined;
+  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
+  breakout?: boolean | undefined;
+  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+  preferredWans?: AppBreakoutPreferredWansInput | undefined;
+  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  priority?: number | undefined;
+}
+/** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+export type AppBreakoutPreferredWans = Array<string>;
+export interface AppConfigAccountApp {
+  /** Magic account app ID. */
+  accountAppId: string;
+  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
+  breakout?: boolean | null | undefined;
+  /** Identifier */
+  id: string;
+  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+  preferredWans?: AppBreakoutPreferredWans | null | undefined;
+  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  priority?: number | null | undefined;
+  /** Identifier */
+  siteId: string;
+}
+export interface AppConfigManagedApp {
+  /** Managed app ID. */
+  managedAppId: string;
+  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
+  breakout?: boolean | null | undefined;
+  /** Identifier */
+  id: string;
+  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+  preferredWans?: AppBreakoutPreferredWans | null | undefined;
+  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  priority?: number | null | undefined;
+  /** Identifier */
+  siteId: string;
+}
+/** Traffic decision configuration for an app. */
+export type AppConfig = AppConfigAccountApp | AppConfigManagedApp;
+export type CreateSiteAppConfigurationResponse = AppConfig;
 export interface MagicNat {
+  /** A valid CIDR notation representing an IP range. */
   staticPrefix?: string | null | undefined;
 }
 /** A remote subnet reachable through Cloudflare that is addressed from this LAN by a local alias prefix of the same size. The local alias prefix must not overlap other subnets on the LAN, and the remote prefix must not overlap other remote prefixes on the LAN. */
-export interface MagicRemoteSubnet {
+export interface RemoteSubnet {
+  /** A valid CIDR notation representing an IP range. */
   localAliasPrefix: string;
+  /** A valid CIDR notation representing an IP range. */
   remotePrefix: string;
 }
-export type CreateSiteLanRequestRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export interface MagicRoutedSubnet {
+export type CreateSiteLanRequestRemoteSubnets = Array<RemoteSubnet>;
+export interface RoutedSubnet {
   nat?: MagicNat | null | undefined;
+  /** A valid IPv4 address. */
   nextHop: string;
+  /** A valid CIDR notation representing an IP range. */
   prefix: string;
 }
-export type CreateSiteLanRequestRoutedSubnetsList = Array<MagicRoutedSubnet>;
+export type CreateSiteLanRequestRoutedSubnets = Array<RoutedSubnet>;
 /** List of DHCP server IPs. */
-export type MagicLanDhcpRelayServerAddressesList = Array<string>;
-export interface MagicLanDhcpRelay {
+export type LanDhcpRelayServerAddresses = Array<string>;
+export interface LanDhcpRelay {
   /** List of DHCP server IPs. */
-  serverAddresses?: MagicLanDhcpRelayServerAddressesList | null | undefined;
+  serverAddresses?: LanDhcpRelayServerAddresses | null | undefined;
 }
 /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-export type MagicDhcpOptionType = "text" | "hex" | "ip" | "byte" | "short" | "integer";
+export type DhcpOptionType = "text" | "hex" | "ip" | "byte" | "short" | "integer";
 /** A custom DHCP option to include in DHCP responses. */
-export interface MagicDhcpOption {
+export interface DhcpOption {
   /** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. */
   code: number;
   /** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). */
-  type: MagicDhcpOptionType | (string & {});
+  type: DhcpOptionType | (string & {});
   /** The option value, interpreted according to the type field. */
   value: string;
 }
 /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-export type MagicLanDhcpServerDhcpOptionsList = Array<MagicDhcpOption>;
-export type MagicLanDhcpServerDnsServersList = Array<string>;
+export type LanDhcpServerDhcpOptions = Array<DhcpOption>;
+export type LanDhcpServerDnsServers = Array<string>;
 /** Mapping of MAC addresses to IP addresses */
-export type MagicLanDhcpServerReservationsMap = { [key: string]: unknown | undefined };
-export interface MagicLanDhcpServer {
+export type LanDhcpServerReservations = { [key: string]: unknown | undefined };
+export interface LanDhcpServer {
   /** Optional list of custom DHCP options to include in DHCP responses. Only valid when DHCP server is enabled. */
-  dhcpOptions?: MagicLanDhcpServerDhcpOptionsList | null | undefined;
+  dhcpOptions?: LanDhcpServerDhcpOptions | null | undefined;
+  /** A valid IPv4 address. */
   dhcpPoolEnd?: string | null | undefined;
+  /** A valid IPv4 address. */
   dhcpPoolStart?: string | null | undefined;
   /** A valid IPv4 address. */
   dnsServer?: string | null | undefined;
-  dnsServers?: MagicLanDhcpServerDnsServersList | null | undefined;
+  dnsServers?: LanDhcpServerDnsServers | null | undefined;
   /** Mapping of MAC addresses to IP addresses */
-  reservations?: MagicLanDhcpServerReservationsMap | null | undefined;
+  reservations?: LanDhcpServerReservations | null | undefined;
 }
 /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
-export interface MagicLanStaticAddressing {
+export interface LanStaticAddressing {
+  /** A valid CIDR notation representing an IP range. */
   address: string;
-  dhcpRelay?: MagicLanDhcpRelay | null | undefined;
-  dhcpServer?: MagicLanDhcpServer | null | undefined;
+  dhcpRelay?: LanDhcpRelay | null | undefined;
+  dhcpServer?: LanDhcpServer | null | undefined;
+  /** A valid CIDR notation representing an IP range. */
   secondaryAddress?: string | null | undefined;
+  /** A valid CIDR notation representing an IP range. */
   virtualAddress?: string | null | undefined;
 }
 export interface CreateSiteLanRequest {
@@ -1455,17 +1966,20 @@ export interface CreateSiteLanRequest {
   name?: string | undefined;
   nat?: MagicNat | undefined;
   physport?: number | undefined;
-  remoteSubnets?: CreateSiteLanRequestRemoteSubnetsList | undefined;
-  routedSubnets?: CreateSiteLanRequestRoutedSubnetsList | undefined;
-  staticAddressing?: MagicLanStaticAddressing | undefined;
+  remoteSubnets?: CreateSiteLanRequestRemoteSubnets | undefined;
+  routedSubnets?: CreateSiteLanRequestRoutedSubnets | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | undefined;
 }
-export type MagicLanRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export type MagicLanRoutedSubnetsList = Array<MagicRoutedSubnet>;
+export type MagicLanRemoteSubnets = Array<RemoteSubnet>;
+export type MagicLanRoutedSubnets = Array<RoutedSubnet>;
 export interface MagicLan {
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
@@ -1474,55 +1988,22 @@ export interface MagicLan {
   name?: string | null | undefined;
   nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: MagicLanRemoteSubnetsList | null | undefined;
-  routedSubnets?: MagicLanRoutedSubnetsList | null | undefined;
+  remoteSubnets?: MagicLanRemoteSubnets | null | undefined;
+  routedSubnets?: MagicLanRoutedSubnets | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicLanStaticAddressing | null | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
-export type CreateSiteLanResponseBodyList = Array<MagicLan>;
+export type CreateSiteLanResponseResult = Array<MagicLan>;
 export interface CreateSiteLanResponse {
-  result: CreateSiteLanResponseBodyList;
+  result: CreateSiteLanResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-/** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-export type MagicAppBreakoutPreferredWansInput = Array<string>;
-export interface CreateSitesAppConfigurationRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-  accountAppId?: string | undefined;
-  managedAppId?: string | undefined;
-  breakout?: boolean | undefined;
-  preferredWans?: MagicAppBreakoutPreferredWansInput | undefined;
-  priority?: number | undefined;
-}
-/** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
-export type MagicAppBreakoutPreferredWans = Array<string>;
-export interface MagicAppConfigMagicAppConfigAccountApp {
-  accountAppId: string;
-  breakout?: boolean | null | undefined;
-  id: string;
-  preferredWans?: MagicAppBreakoutPreferredWans | null | undefined;
-  priority?: number | null | undefined;
-  siteId: string;
-}
-export interface MagicAppConfigMagicAppConfigManagedApp {
-  managedAppId: string;
-  breakout?: boolean | null | undefined;
-  id: string;
-  preferredWans?: MagicAppBreakoutPreferredWans | null | undefined;
-  priority?: number | null | undefined;
-  siteId: string;
-}
-/** Traffic decision configuration for an app. */
-export type MagicAppConfig =
-  | MagicAppConfigMagicAppConfigAccountApp
-  | MagicAppConfigMagicAppConfigManagedApp;
-export type CreateSitesAppConfigurationResponse = MagicAppConfig;
-export interface CreateSitesNetflowConfigRequest {
+export interface CreateSiteNetflowConfigRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
@@ -1538,7 +2019,7 @@ export interface CreateSitesNetflowConfigRequest {
   /** Sampling rate for NetFlow records (1 = every packet). */
   samplingRate?: number | undefined;
 }
-export interface CreateSitesNetflowConfigResponse {
+export interface CreateSiteNetflowConfigResponse {
   /** Timeout in seconds for active flows (defaults to 30). */
   activeTimeout?: number | null | undefined;
   /** IPv4 address of the NetFlow collector. */
@@ -1553,9 +2034,12 @@ export interface CreateSitesNetflowConfigResponse {
 /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
 export type CreateSiteWanRequestHealthCheckRate = "low" | "mid" | "high";
 /** Static addressing configuration for a WAN. Omit to use DHCP. Submit secondary_address when the site is in high availability mode. */
-export interface MagicWanStaticAddressingCreateRequest {
+export interface WanStaticAddressingCreateRequest {
+  /** A valid CIDR notation representing an IP range. */
   address: string;
+  /** A valid IPv4 address. */
   gatewayAddress: string;
+  /** A valid CIDR notation representing an IP range. */
   secondaryAddress?: string | undefined;
   /** Gateway address for the secondary connector of a high availability site. */
   secondaryGatewayAddress?: string | undefined;
@@ -1575,15 +2059,20 @@ export interface CreateSiteWanRequest {
   provisionedDownloadKbps?: number | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | undefined;
-  staticAddressing?: MagicWanStaticAddressingCreateRequest | undefined;
+  /** Static addressing configuration for a WAN. Omit to use DHCP. Submit secondary_address when the site is in high availability mode. */
+  staticAddressing?: WanStaticAddressingCreateRequest | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | undefined;
 }
 /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
 export type MagicWanHealthCheckRate = "low" | "mid" | "high";
 /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
-export interface MagicWanStaticAddressing {
+export interface WanStaticAddressing {
+  /** A valid CIDR notation representing an IP range. */
   address: string;
+  /** A valid IPv4 address. */
   gatewayAddress: string;
+  /** A valid CIDR notation representing an IP range. */
   secondaryAddress?: string | null | undefined;
   /** Gateway address for the secondary connector of a high availability site. */
   secondaryGatewayAddress?: string | null | undefined;
@@ -1591,6 +2080,7 @@ export interface MagicWanStaticAddressing {
 export interface MagicWan {
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
   healthCheckRate?: MagicWanHealthCheckRate | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
@@ -1601,20 +2091,59 @@ export interface MagicWan {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicWanStaticAddressing | null | undefined;
+  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
+  staticAddressing?: WanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
-export type CreateSiteWanResponseBodyList = Array<MagicWan>;
+export type CreateSiteWanResponseResult = Array<MagicWan>;
 export interface CreateSiteWanResponse {
-  result: CreateSiteWanResponseBodyList;
+  result: CreateSiteWanResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+export interface DeleteAdvancedDnsProtectionConfigDnsProtectionRuleRequest {
   /** The ID of the account. */
   accountId: string;
   /** The UUID of the DNS Protection rule to delete. */
+  ruleId: string;
+}
+export interface DeleteAdvancedTcpProtectionConfigAllowlistPrefixRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the allowlist prefix to delete. */
+  prefixId: string;
+}
+export interface DeleteAdvancedTcpProtectionConfigPrefixRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the prefix to delete. */
+  prefixId: string;
+}
+export interface DeleteAdvancedTcpProtectionConfigSynProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the filter to delete. */
+  filterId: string;
+}
+export interface DeleteAdvancedTcpProtectionConfigSynProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the SYN Protection rule to delete. */
+  ruleId: string;
+}
+export interface DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the filter to delete. */
+  filterId: string;
+}
+export interface DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the TCP Flow Protection rule to delete. */
   ruleId: string;
 }
 export interface DeleteAppRequest {
@@ -1624,32 +2153,18 @@ export interface DeleteAppRequest {
   accountAppId: string;
 }
 export interface DeleteAppResponse {
+  /** Magic account app ID. */
   accountAppId: string;
-  hostnames?: MagicAppHostnames | null | undefined;
-  ipSubnets?: MagicAppSubnets | null | undefined;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | null | undefined;
+  /** Display name for the app. */
   name?: string | null | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | null | undefined;
+  /** Category of the app. */
   type?: string | null | undefined;
-}
-export interface DeleteBgpFilterProfileRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  profileId: string;
-}
-/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-export type DeleteBgpFilterProfileResponseTargetsList = Array<string>;
-export interface DeleteBgpFilterProfileResponse {
-  createdOn?: string | null | undefined;
-  /** Description of the filter profile */
-  description: string;
-  id: string;
-  matchAction: MagicBgpFilterMatchAction;
-  modifiedOn?: string | null | undefined;
-  /** Friendly name for the filter profile */
-  name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets: DeleteBgpFilterProfileResponseTargetsList;
 }
 export interface DeleteCf1SiteRequest {
   /** Identifier */
@@ -1663,7 +2178,7 @@ export interface DeleteCf1SiteResponse {
   description?: string | null | undefined;
   /** Identifier */
   id?: string | null | undefined;
-  location?: MagicCf1SiteLocation | null | undefined;
+  location?: Cf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
   /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name: string;
@@ -1676,30 +2191,29 @@ export interface DeleteCf1SiteRampRequest {
   /** Identifier */
   rampId: string;
 }
-export interface DeleteConnectorRequest {
-  accountId: string;
-  connectorId: string;
-}
-/** Allowed days of the week for upgrades. Default is all days. */
-export type DeleteConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type DeleteConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
-export interface DeleteConnectorResponse {
-  activated: boolean;
-  device?: MconnCustomerDevice | null | undefined;
+/** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+export type DeleteCf1SiteRampResponseType =
+  | "gre"
+  | "gre_interconnect"
+  | "mpls_interconnect"
+  | "mconn"
+  | "ipsec";
+export interface DeleteCf1SiteRampResponse {
+  createdOn: string;
+  /** A human-provided description of the ramp. */
+  description?: string | null | undefined;
+  gre?: Cf1SiteManagedRamp | null | undefined;
+  greInterconnect?: Cf1SiteManagedRamp | null | undefined;
+  /** Identifier */
   id: string;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: DeleteConnectorResponseInterruptWindowDaysOfWeekList;
-  interruptWindowDurationHours: number;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: DeleteConnectorResponseInterruptWindowEmbargoDatesList;
-  interruptWindowHourOfDay: number;
-  lastHeartbeat?: string | null | undefined;
-  lastSeenVersion?: string | null | undefined;
-  lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
-  notes: string;
-  timezone: string;
+  ipsec?: Cf1SiteManagedRamp | null | undefined;
+  mconn?: Cf1SiteManagedRamp | null | undefined;
+  modifiedOn: string;
+  mplsInterconnect?: Cf1SiteManagedRamp | null | undefined;
+  /** A human-provided name describing the ramp that should be unique within the CF1 Site. */
+  name: string;
+  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+  type: DeleteCf1SiteRampResponseType;
 }
 export interface DeleteGreTunnelRequest {
   /** Identifier */
@@ -1711,7 +2225,7 @@ export interface DeleteGreTunnelRequest {
 }
 export interface DeleteGreTunnelResponse {
   deleted?: boolean | null | undefined;
-  deletedGreTunnel?: MagicGreTunnel | null | undefined;
+  deletedGreTunnel?: GreTunnel | null | undefined;
 }
 export interface DeleteIpsecTunnelRequest {
   /** Identifier */
@@ -1723,7 +2237,7 @@ export interface DeleteIpsecTunnelRequest {
 }
 export interface DeleteIpsecTunnelResponse {
   deleted?: boolean | null | undefined;
-  deletedIpsecTunnel?: MagicIpsecTunnel | null | undefined;
+  deletedIpsecTunnel?: IpsecTunnel | null | undefined;
 }
 export interface DeletePcapOwnershipRequest {
   /** Identifier. */
@@ -1738,7 +2252,7 @@ export interface DeleteRedundancyGroupRequest {
   /** Identifier */
   redundancyGroupId: string;
 }
-export interface MagicRedundancyGroup {
+export interface RedundancyGroup {
   createdOn?: string | null | undefined;
   /** Optional description */
   description?: string | null | undefined;
@@ -1750,7 +2264,7 @@ export interface MagicRedundancyGroup {
 }
 export interface DeleteRedundancyGroupResponse {
   deleted: boolean;
-  deletedRedundancyGroup: MagicRedundancyGroup;
+  deletedRedundancyGroup: RedundancyGroup;
 }
 export interface DeleteRouteRequest {
   /** Identifier */
@@ -1769,13 +2283,18 @@ export interface DeleteSiteRequest {
   siteId: string;
 }
 export interface DeleteSiteResponse {
+  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  location?: MagicSiteLocation | null | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | null | undefined;
+  /** The name of the site. */
   name?: string | null | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
 export interface DeleteSiteAclRequest {
@@ -1787,20 +2306,32 @@ export interface DeleteSiteAclRequest {
   aclId: string;
 }
 /** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type DeleteSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type DeleteSiteAclResponseProtocolsList = Array<DeleteSiteAclResponseProtocolsItem>;
+export type DeleteSiteAclResponseProtocol = "tcp" | "udp" | "icmp";
+export type DeleteSiteAclResponseProtocols = Array<DeleteSiteAclResponseProtocol>;
 export interface DeleteSiteAclResponse {
   /** Description for the ACL. */
   description?: string | null | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  lan_1?: MagicLanAclConfiguration | null | undefined;
-  lan_2?: MagicLanAclConfiguration | null | undefined;
+  lan_1?: LanAclConfiguration | null | undefined;
+  lan_2?: LanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: DeleteSiteAclResponseProtocolsList | null | undefined;
+  protocols?: DeleteSiteAclResponseProtocols | null | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
   unidirectional?: boolean | null | undefined;
 }
+export interface DeleteSiteAppConfigurationRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+  /** Identifier */
+  appConfigId: string;
+}
+export type DeleteSiteAppConfigurationResponse = AppConfig;
 export interface DeleteSiteLanRequest {
   /** Identifier */
   accountId: string;
@@ -1809,12 +2340,13 @@ export interface DeleteSiteLanRequest {
   /** Identifier */
   lanId: string;
 }
-export type DeleteSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export type DeleteSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
+export type DeleteSiteLanResponseRemoteSubnets = Array<RemoteSubnet>;
+export type DeleteSiteLanResponseRoutedSubnets = Array<RoutedSubnet>;
 export interface DeleteSiteLanResponse {
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
@@ -1823,28 +2355,22 @@ export interface DeleteSiteLanResponse {
   name?: string | null | undefined;
   nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: DeleteSiteLanResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: DeleteSiteLanResponseRoutedSubnetsList | null | undefined;
+  remoteSubnets?: DeleteSiteLanResponseRemoteSubnets | null | undefined;
+  routedSubnets?: DeleteSiteLanResponseRoutedSubnets | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicLanStaticAddressing | null | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
-export interface DeleteSitesAppConfigurationRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-  /** Identifier */
-  appConfigId: string;
-}
-export type DeleteSitesAppConfigurationResponse = MagicAppConfig;
-export interface DeleteSitesNetflowConfigRequest {
+export interface DeleteSiteNetflowConfigRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
 }
-export interface DeleteSitesNetflowConfigResponse {
+export interface DeleteSiteNetflowConfigResponse {
   /** Timeout in seconds for active flows (defaults to 30). */
   activeTimeout?: number | null | undefined;
   /** IPv4 address of the NetFlow collector. */
@@ -1869,6 +2395,7 @@ export type DeleteSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
 export interface DeleteSiteWanResponse {
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
   healthCheckRate?: DeleteSiteWanResponseHealthCheckRate | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
@@ -1879,25 +2406,185 @@ export interface DeleteSiteWanResponse {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicWanStaticAddressing | null | undefined;
+  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
+  staticAddressing?: WanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
-export interface EditSitesAppConfigurationRequest {
+export interface EditAppRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  accountAppId: string;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | undefined;
+  /** Display name for the app. */
+  name?: string | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | undefined;
+  /** Category of the app. */
+  type?: string | undefined;
+}
+export interface EditAppResponse {
+  /** Magic account app ID. */
+  accountAppId: string;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | null | undefined;
+  /** Display name for the app. */
+  name?: string | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | null | undefined;
+  /** Category of the app. */
+  type?: string | null | undefined;
+}
+export interface EditSiteRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+  /** Magic Connector identifier tag. */
+  connectorId?: string | undefined;
+  description?: string | undefined;
+  /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
+  haMode?: boolean | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | undefined;
+  /** The name of the site. */
+  name?: string | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
+  secondaryConnectorId?: string | undefined;
+}
+export interface EditSiteResponse {
+  /** Magic Connector identifier tag. */
+  connectorId?: string | null | undefined;
+  description?: string | null | undefined;
+  /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
+  haMode?: boolean | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | null | undefined;
+  /** The name of the site. */
+  name?: string | null | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
+  secondaryConnectorId?: string | null | undefined;
+}
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type EditSiteAclRequestProtocol = "tcp" | "udp" | "icmp";
+export type EditSiteAclRequestProtocols = Array<EditSiteAclRequestProtocol | (string & {})>;
+export interface EditSiteAclRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+  /** Identifier */
+  aclId: string;
+  /** Description for the ACL. */
+  description?: string | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
+  forwardLocally?: boolean | undefined;
+  lan_1?: LanAclConfiguration | undefined;
+  lan_2?: LanAclConfiguration | undefined;
+  /** The name of the ACL. */
+  name?: string | undefined;
+  protocols?: EditSiteAclRequestProtocols | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  unidirectional?: boolean | undefined;
+}
+/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
+export type EditSiteAclResponseProtocol = "tcp" | "udp" | "icmp";
+export type EditSiteAclResponseProtocols = Array<EditSiteAclResponseProtocol>;
+export interface EditSiteAclResponse {
+  /** Description for the ACL. */
+  description?: string | null | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
+  forwardLocally?: boolean | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  lan_1?: LanAclConfiguration | null | undefined;
+  lan_2?: LanAclConfiguration | null | undefined;
+  /** The name of the ACL. */
+  name?: string | null | undefined;
+  protocols?: EditSiteAclResponseProtocols | null | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
+  unidirectional?: boolean | null | undefined;
+}
+export interface EditSiteAppConfigurationRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
   /** Identifier */
   appConfigId: string;
+  /** Magic account app ID. */
   accountAppId?: string | undefined;
+  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
   breakout?: boolean | undefined;
+  /** Managed app ID. */
   managedAppId?: string | undefined;
-  preferredWans?: MagicAppBreakoutPreferredWansInput | undefined;
+  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+  preferredWans?: AppBreakoutPreferredWansInput | undefined;
+  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
   priority?: number | undefined;
 }
-export type EditSitesAppConfigurationResponse = MagicAppConfig;
-export interface EditSitesNetflowConfigRequest {
+export type EditSiteAppConfigurationResponse = AppConfig;
+export type EditSiteLanRequestRemoteSubnets = Array<RemoteSubnet>;
+export type EditSiteLanRequestRoutedSubnets = Array<RoutedSubnet>;
+export interface EditSiteLanRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+  /** Identifier */
+  lanId: string;
+  bondId?: number | undefined;
+  /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
+  haLink?: boolean | undefined;
+  /** mark true to use this LAN for source-based breakout traffic */
+  isBreakout?: boolean | undefined;
+  /** mark true to use this LAN for source-based prioritized traffic */
+  isPrioritized?: boolean | undefined;
+  name?: string | undefined;
+  nat?: MagicNat | undefined;
+  physport?: number | undefined;
+  remoteSubnets?: EditSiteLanRequestRemoteSubnets | undefined;
+  routedSubnets?: EditSiteLanRequestRoutedSubnets | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | undefined;
+  /** VLAN ID. Use zero for untagged. */
+  vlanTag?: number | undefined;
+}
+export type EditSiteLanResponseRemoteSubnets = Array<RemoteSubnet>;
+export type EditSiteLanResponseRoutedSubnets = Array<RoutedSubnet>;
+export interface EditSiteLanResponse {
+  bondId?: number | null | undefined;
+  /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
+  haLink?: boolean | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  /** mark true to use this LAN for source-based breakout traffic */
+  isBreakout?: boolean | null | undefined;
+  /** mark true to use this LAN for source-based prioritized traffic */
+  isPrioritized?: boolean | null | undefined;
+  name?: string | null | undefined;
+  nat?: MagicNat | null | undefined;
+  physport?: number | null | undefined;
+  remoteSubnets?: EditSiteLanResponseRemoteSubnets | null | undefined;
+  routedSubnets?: EditSiteLanResponseRoutedSubnets | null | undefined;
+  /** Identifier */
+  siteId?: string | null | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
+  vlanTag?: number | null | undefined;
+}
+export interface EditSiteNetflowConfigRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
@@ -1913,7 +2600,7 @@ export interface EditSitesNetflowConfigRequest {
   /** Sampling rate for NetFlow records (1 = every packet). */
   samplingRate?: number | undefined;
 }
-export interface EditSitesNetflowConfigResponse {
+export interface EditSiteNetflowConfigResponse {
   /** Timeout in seconds for active flows (defaults to 30). */
   activeTimeout?: number | null | undefined;
   /** IPv4 address of the NetFlow collector. */
@@ -1925,25 +2612,85 @@ export interface EditSitesNetflowConfigResponse {
   /** Sampling rate for NetFlow records (1 = every packet, 1000 = 1 in 1000 packets). Defaults to 1. */
   samplingRate?: number | null | undefined;
 }
-export interface MagicRouteDeleteIdInput {}
-export type EmptyRouteRequestRoutesList = Array<MagicRouteDeleteIdInput>;
-export interface EmptyRouteRequest {
+/** Magic WAN health check rate for tunnels created on this link. */
+export type EditSiteWanRequestHealthCheckRate = "low" | "mid" | "high";
+/** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. */
+export interface WanStaticAddressingUpdate {
+  /** A valid CIDR notation representing an IP range. */
+  address?: string | undefined;
+  /** A valid IPv4 address. */
+  gatewayAddress?: string | undefined;
+  /** A valid CIDR notation representing an IP range. */
+  secondaryAddress?: string | undefined;
+  /** Gateway address for the secondary connector of a high availability site. Set to null to remove it. */
+  secondaryGatewayAddress?: string | null | undefined;
+}
+export interface EditSiteWanRequest {
   /** Identifier */
   accountId: string;
-  routes: EmptyRouteRequestRoutesList;
+  /** Identifier */
+  siteId: string;
+  /** Identifier */
+  wanId: string;
+  /** Magic WAN health check rate for tunnels created on this link. */
+  healthCheckRate?: EditSiteWanRequestHealthCheckRate | (string & {}) | undefined;
+  loadBalanceInnerFlows?: boolean | null | undefined;
+  name?: string | undefined;
+  physport?: number | undefined;
+  priority?: number | undefined;
+  /** Provisioned download rate of the WAN circuit in kilobits per second. Set to null to remove it. */
+  provisionedDownloadKbps?: number | null | undefined;
+  /** Provisioned upload rate of the WAN circuit in kilobits per second. Set to null to remove it. */
+  provisionedUploadKbps?: number | null | undefined;
+  /** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. */
+  staticAddressing?: WanStaticAddressingUpdate | undefined;
+  /** VLAN ID. Use zero for untagged. */
+  vlanTag?: number | undefined;
 }
-export type EmptyRouteResponseDeletedRoutesList = Array<MagicRoute>;
-export interface EmptyRouteResponse {
-  deleted?: boolean | null | undefined;
-  deletedRoutes?: EmptyRouteResponseDeletedRoutesList | null | undefined;
+/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+export type EditSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
+export interface EditSiteWanResponse {
+  /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
+  healthCheckRate?: EditSiteWanResponseHealthCheckRate | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  loadBalanceInnerFlows?: boolean | null | undefined;
+  name?: string | null | undefined;
+  physport?: number | null | undefined;
+  /** Priority of WAN for traffic loadbalancing. */
+  priority?: number | null | undefined;
+  /** Provisioned download rate of the WAN circuit in kilobits per second. */
+  provisionedDownloadKbps?: number | null | undefined;
+  /** Provisioned upload rate of the WAN circuit in kilobits per second. */
+  provisionedUploadKbps?: number | null | undefined;
+  /** Identifier */
+  siteId?: string | null | undefined;
+  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
+  staticAddressing?: WanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
+  vlanTag?: number | null | undefined;
 }
-export interface GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+export interface GenerateIpsecTunnelPskRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  ipsecTunnelId: string;
+}
+export interface GenerateIpsecTunnelPskResponse {
+  /** Identifier */
+  ipsecTunnelId?: string | null | undefined;
+  /** A randomly generated or provided string for use in the IPsec tunnel. */
+  psk?: Redacted.Redacted<string> | null | undefined;
+  /** The PSK metadata that includes when the PSK was generated. */
+  pskMetadata?: PskMetadata | null | undefined;
+}
+export interface GetAdvancedDnsProtectionConfigDnsProtectionRuleRequest {
   /** The ID of the account. */
   accountId: string;
   /** The UUID of the DNS Protection rule. */
   ruleId: string;
 }
-export interface GetAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
+export interface GetAdvancedDnsProtectionConfigDnsProtectionRuleResponse {
   /** Whether to block DNS ANY queries. Defaults to true. */
   blockAnyQueries: boolean;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
@@ -1965,25 +2712,138 @@ export interface GetAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
   /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
 }
-export interface GetBgpFilterProfileRequest {
-  /** Identifier */
+export interface GetAdvancedTcpProtectionConfigAllowlistPrefixRequest {
+  /** The ID of the account. */
   accountId: string;
-  /** Identifier */
-  profileId: string;
+  /** The UUID of the allowlist prefix. */
+  prefixId: string;
 }
-/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-export type GetBgpFilterProfileResponseTargetsList = Array<string>;
-export interface GetBgpFilterProfileResponse {
-  createdOn?: string | null | undefined;
-  /** Description of the filter profile */
-  description: string;
+export interface GetAdvancedTcpProtectionConfigAllowlistPrefixResponse {
+  /** An optional comment describing the allowlist prefix. */
+  comment: string;
+  /** The creation timestamp of the allowlist prefix. */
+  createdOn: string;
+  /** Whether to enable the allowlist prefix into effect. Defaults to false. */
+  enabled: boolean;
+  /** The unique ID of the allowlist prefix. */
   id: string;
-  matchAction: MagicBgpFilterMatchAction;
-  modifiedOn?: string | null | undefined;
-  /** Friendly name for the filter profile */
+  /** The last modification timestamp of the allowlist prefix. */
+  modifiedOn: string;
+  /** The allowlist prefix in CIDR format. */
+  prefix: string;
+}
+export interface GetAdvancedTcpProtectionConfigPrefixRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the prefix. */
+  prefixId: string;
+}
+export interface GetAdvancedTcpProtectionConfigPrefixResponse {
+  /** A comment describing the prefix. */
+  comment: string;
+  /** The creation timestamp of the prefix. */
+  createdOn: string;
+  /** Whether to exclude the prefix from protection. */
+  excluded: boolean;
+  /** The unique ID of the prefix. */
+  id: string;
+  /** The last modification timestamp of the prefix. */
+  modifiedOn: string;
+  /** The prefix in CIDR format. */
+  prefix: string;
+}
+export interface GetAdvancedTcpProtectionConfigSynProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the filter to retrieve. */
+  filterId: string;
+}
+export interface GetAdvancedTcpProtectionConfigSynProtectionFilterResponse {
+  /** The creation timestamp of the expression filter. */
+  createdOn: string;
+  /** The filter expression. */
+  expression: string;
+  /** The unique ID of the expression filter. */
+  id: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the expression filter. */
+  modifiedOn: string;
+}
+export interface GetAdvancedTcpProtectionConfigSynProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the SYN Protection rule. */
+  ruleId: string;
+}
+export interface GetAdvancedTcpProtectionConfigSynProtectionRuleResponse {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the SYN Protection rule. */
+  createdOn: string;
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
+  /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
+  mitigationType: string;
+  /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the SYN Protection rule. */
+  modifiedOn: string;
+  /** The name of the SYN Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
   name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets: GetBgpFilterProfileResponseTargetsList;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the SYN Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export interface GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the filter to retrieve. */
+  filterId: string;
+}
+export interface GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse {
+  /** The creation timestamp of the expression filter. */
+  createdOn: string;
+  /** The filter expression. */
+  expression: string;
+  /** The unique ID of the expression filter. */
+  id: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the expression filter. */
+  modifiedOn: string;
+}
+export interface GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the TCP Flow Protection rule. */
+  ruleId: string;
+}
+export interface GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the TCP Flow Protection rule. */
+  createdOn: string;
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
+  /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the TCP Flow Protection rule. */
+  modifiedOn: string;
+  /** The name of the TCP Flow Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the TCP Flow Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export interface GetAdvancedTcpProtectionConfigTcpProtectionStatusRequest {
+  /** The account ID. */
+  accountId: string;
+}
+export interface GetAdvancedTcpProtectionConfigTcpProtectionStatusResponse {
+  enabled: boolean;
 }
 export interface GetCf1SiteRequest {
   /** Identifier */
@@ -1997,7 +2857,7 @@ export interface GetCf1SiteResponse {
   description?: string | null | undefined;
   /** Identifier */
   id?: string | null | undefined;
-  location?: MagicCf1SiteLocation | null | undefined;
+  location?: Cf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
   /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name: string;
@@ -2010,6 +2870,30 @@ export interface GetCf1SiteRampRequest {
   /** Identifier */
   rampId: string;
 }
+/** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+export type GetCf1SiteRampResponseType =
+  | "gre"
+  | "gre_interconnect"
+  | "mpls_interconnect"
+  | "mconn"
+  | "ipsec";
+export interface GetCf1SiteRampResponse {
+  createdOn: string;
+  /** A human-provided description of the ramp. */
+  description?: string | null | undefined;
+  gre?: Cf1SiteManagedRamp | null | undefined;
+  greInterconnect?: Cf1SiteManagedRamp | null | undefined;
+  /** Identifier */
+  id: string;
+  ipsec?: Cf1SiteManagedRamp | null | undefined;
+  mconn?: Cf1SiteManagedRamp | null | undefined;
+  modifiedOn: string;
+  mplsInterconnect?: Cf1SiteManagedRamp | null | undefined;
+  /** A human-provided name describing the ramp that should be unique within the CF1 Site. */
+  name: string;
+  /** The type of network connection (ramp) linking a CF1 Site to Cloudflare's network. */
+  type: GetCf1SiteRampResponseType;
+}
 export interface GetCfInterconnectRequest {
   /** Identifier */
   accountId: string;
@@ -2021,773 +2905,6 @@ export interface GetCfInterconnectRequest {
 export interface GetCfInterconnectResponse {
   interconnect?: MagicInterconnect | null | undefined;
 }
-export interface GetConnectorRequest {
-  accountId: string;
-  connectorId: string;
-}
-/** Allowed days of the week for upgrades. Default is all days. */
-export type GetConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type GetConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
-export interface GetConnectorResponse {
-  activated: boolean;
-  device?: MconnCustomerDevice | null | undefined;
-  id: string;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: GetConnectorResponseInterruptWindowDaysOfWeekList;
-  interruptWindowDurationHours: number;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: GetConnectorResponseInterruptWindowEmbargoDatesList;
-  interruptWindowHourOfDay: number;
-  lastHeartbeat?: string | null | undefined;
-  lastSeenVersion?: string | null | undefined;
-  lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
-  notes: string;
-  timezone: string;
-}
-export interface GetConnectorEventRequest {
-  /** Account identifier */
-  accountId: string;
-  connectorId: string;
-  eventT: number;
-  eventN: number;
-}
-/** Event kind */
-export type MconnTelemetryEventK =
-  | "Init"
-  | "Leave"
-  | "StartAttestation"
-  | "FinishAttestationSuccess"
-  | "FinishAttestationFailure"
-  | "StartRotateCryptKey"
-  | "FinishRotateCryptKeySuccess"
-  | "FinishRotateCryptKeyFailure"
-  | "StartRotatePki"
-  | "FinishRotatePkiSuccess"
-  | "FinishRotatePkiFailure"
-  | "StartUpgrade"
-  | "FinishUpgradeSuccess"
-  | "FinishUpgradeFailure"
-  | "BlessSlotSuccess"
-  | "BlessSlotPending"
-  | "BlessSlotFailure"
-  | "Reconcile"
-  | "ConfigureCloudflaredTunnel"
-  | "RekeyInstallBoth"
-  | "RekeyStart"
-  | "RekeyRestart"
-  | "RekeyAdvance"
-  | "RekeyComplete"
-  | "RekeyReset"
-  | "HaTransition"
-  | "HaError"
-  | "HaInit"
-  | "HaLeave";
-/** Event kind plus event-specific payload fields. Event kinds: - `Init`: Initialized process - `Leave`: Stopped process - `StartAttestation`: Started attestation - `FinishAttestationSuccess`: Finished attestation - `FinishAttestationFailure`: Failed attestation - `StartRotateCryptKey`: Started crypt key rotation - `FinishRotateCryptKeySuccess`: Finished crypt key rotation - `FinishRotateCryptKeyFailure`: Failed crypt key rotation - `StartRotatePki`: Started PKI rotation - `FinishRotatePkiSuccess`: Finished PKI rotation - `FinishRotatePkiFailure`: Failed PKI rotation - `StartUpgrade`: Started upgrade - `FinishUpgradeSuccess`: Finished upgrade - `FinishUpgradeFailure`: Failed upgrade - `BlessSlotSuccess`: Blessed boot entry slot - `BlessSlotPending`: Boot entry slot is not yet blessed - `BlessSlotFailure`: Failed to bless boot entry slot - `Reconcile`: Reconciled - `ConfigureCloudflaredTunnel`: Configured Cloudflared tunnel - `RekeyInstallBoth`: Installed initial inbound and outbound keys - `RekeyStart`: Installed new inbound key, kept old outbound - `RekeyRestart`: Restarted in-progress rekey with newer key material - `RekeyAdvance`: Confirmed traffic on new inbound key, swapped outbound to new - `RekeyComplete`: Deleted old keys - `RekeyReset`: Deleted all keys after receiving an unexpected key - `HaTransition`: Completed HA state transition - `HaError`: Received unexpected HA error - `HaInit`: Initialized HA subsystem - `HaLeave`: Stopped HA subsystem */
-export interface MconnTelemetryEvent {
-  /** Event kind */
-  k: MconnTelemetryEventK;
-  [key: string]: unknown;
-}
-export interface GetConnectorEventResponse {
-  e: MconnTelemetryEvent;
-  /** Sequence number, used to order events with the same timestamp */
-  n: number;
-  /** Time the Event was recorded (seconds since the Unix epoch) */
-  t: number;
-  /** Version */
-  v?: string | null | undefined;
-}
-export interface GetConnectorSnapshotRequest {
-  /** Account identifier */
-  accountId: string;
-  connectorId: string;
-  snapshotT: number;
-}
-/** Snapshot Bond */
-export interface MconnTelemetrySnapshotBond {
-  /** Name of the network interface */
-  name: string;
-  /** Current status of the network interface */
-  status: string;
-}
-export type GetConnectorSnapshotResponseBondsList = Array<MconnTelemetrySnapshotBond>;
-/** Snapshot DHCP lease */
-export interface MconnTelemetrySnapshotDhcpLease {
-  /** Client ID of the device the IP Address was leased to */
-  clientId: string;
-  /** Expiry time of the DHCP lease (seconds since the Unix epoch) */
-  expiryTime: number;
-  /** Hostname of the device the IP Address was leased to */
-  hostname: string;
-  /** Name of the network interface */
-  interfaceName: string;
-  /** IP Address that was leased */
-  ipAddress: string;
-  /** MAC Address of the device the IP Address was leased to */
-  macAddress: string;
-}
-export type GetConnectorSnapshotResponseDhcpLeasesList = Array<MconnTelemetrySnapshotDhcpLease>;
-/** Snapshot Disk */
-export interface MconnTelemetrySnapshotDisk {
-  /** Discards completed successfully */
-  discards?: number | null | undefined;
-  /** Discards merged */
-  discardsMerged?: number | null | undefined;
-  /** Flushes completed successfully */
-  flushes?: number | null | undefined;
-  /** I/Os currently in progress */
-  inProgress: number;
-  /** Device major number */
-  major: number;
-  /** Reads merged */
-  merged: number;
-  /** Device minor number */
-  minor: number;
-  /** Device name */
-  name: string;
-  /** Reads completed successfully */
-  reads: number;
-  /** Sectors discarded */
-  sectorsDiscarded?: number | null | undefined;
-  /** Sectors read successfully */
-  sectorsRead: number;
-  /** Sectors written successfully */
-  sectorsWritten: number;
-  /** Time spent discarding (milliseconds) */
-  timeDiscardingMs?: number | null | undefined;
-  /** Time spent flushing (milliseconds) */
-  timeFlushingMs?: number | null | undefined;
-  /** Time spent doing I/Os (milliseconds) */
-  timeInProgressMs: number;
-  /** Time spent reading (milliseconds) */
-  timeReadingMs: number;
-  /** Time spent writing (milliseconds) */
-  timeWritingMs: number;
-  /** Weighted time spent doing I/Os (milliseconds) */
-  weightedTimeInProgressMs: number;
-  /** Writes completed */
-  writes: number;
-  /** Writes merged */
-  writesMerged: number;
-}
-export type GetConnectorSnapshotResponseDisksList = Array<MconnTelemetrySnapshotDisk>;
-/** Snapshot Interface Address */
-export interface MconnTelemetrySnapshotInterfaceAddress {
-  /** Name of the network interface */
-  interfaceName: string;
-  /** IP address of the network interface */
-  ipAddress: string;
-}
-export type MconnTelemetrySnapshotInterfaceIpAddressesList =
-  Array<MconnTelemetrySnapshotInterfaceAddress>;
-/** Snapshot Interface */
-export interface MconnTelemetrySnapshotInterface {
-  /** Comma-separated list of reasons for health score */
-  healthReason?: string | null | undefined;
-  /** Aggregate health score (0-100) */
-  healthScore?: number | null | undefined;
-  ipAddresses?: MconnTelemetrySnapshotInterfaceIpAddressesList | null | undefined;
-  /** Name of the network interface */
-  name: string;
-  /** UP/DOWN state of the network interface */
-  operstate: string;
-  /** Speed of the network interface (bits per second) */
-  speed?: number | null | undefined;
-}
-export type GetConnectorSnapshotResponseInterfacesList = Array<MconnTelemetrySnapshotInterface>;
-/** Snapshot Mount */
-export interface MconnTelemetrySnapshotMount {
-  /** Available disk size (bytes) */
-  availableBytes?: number | null | undefined;
-  /** Available inodes on filesystem */
-  availableInodes?: number | null | undefined;
-  /** File system on disk (EXT4, NTFS, etc.) */
-  fileSystem: string;
-  /** Determines whether the disk is read-only */
-  isReadOnly?: boolean | null | undefined;
-  /** Determines whether the disk is removable */
-  isRemovable?: boolean | null | undefined;
-  /** Kind of disk (HDD, SSD, etc.) */
-  kind: string;
-  /** Path where disk is mounted */
-  mountPoint: string;
-  /** Name of the disk mount */
-  name: string;
-  /** Total disk size (bytes) */
-  totalBytes?: number | null | undefined;
-  /** Total inodes on filesystem */
-  totalInodes?: number | null | undefined;
-}
-export type GetConnectorSnapshotResponseMountsList = Array<MconnTelemetrySnapshotMount>;
-/** Snapshot Netdev */
-export interface MconnTelemetrySnapshotNetdev {
-  /** Name of the network device */
-  name: string;
-  /** Total bytes received */
-  recvBytes: number;
-  /** Compressed packets received */
-  recvCompressed: number;
-  /** Packets dropped */
-  recvDrop: number;
-  /** Bad packets received */
-  recvErrs: number;
-  /** FIFO overruns */
-  recvFifo: number;
-  /** Frame alignment errors */
-  recvFrame: number;
-  /** Multicast packets received */
-  recvMulticast: number;
-  /** Total packets received */
-  recvPackets: number;
-  /** Total bytes transmitted */
-  sentBytes: number;
-  /** Number of packets not sent due to carrier errors */
-  sentCarrier: number;
-  /** Number of collisions */
-  sentColls: number;
-  /** Number of compressed packets transmitted */
-  sentCompressed: number;
-  /** Number of packets dropped during transmission */
-  sentDrop: number;
-  /** Number of transmission errors */
-  sentErrs: number;
-  /** FIFO overruns */
-  sentFifo: number;
-  /** Total packets transmitted */
-  sentPackets: number;
-}
-export type GetConnectorSnapshotResponseNetdevsList = Array<MconnTelemetrySnapshotNetdev>;
-/** Snapshot Qdisc CAKE Options */
-export interface MconnTelemetrySnapshotQdiscCakeOptions {
-  /** ACK filter mode */
-  ackFilter: string;
-  /** ATM cell compensation mode (absent when raw without ATM or PTM compensation) */
-  atm?: string | null | undefined;
-  /** Automatic rate estimation mode (absent when disabled) */
-  autorate?: string | null | undefined;
-  /** Shaped rate (bytes per second, 0 when unlimited) */
-  bandwidth: number;
-  /** Diffserv mode */
-  diffserv: string;
-  /** Flow isolation mode */
-  flowmode: string;
-  /** Firewall mark mask used to select a tin */
-  fwmark: string;
-  /** Set when shaping in ingress mode */
-  ingress: boolean;
-  /** Configured memory limit for queued packets (bytes, absent when unset) */
-  memlimit?: number | null | undefined;
-  /** Minimum packet size (bytes, absent when unset) */
-  mpu?: number | null | undefined;
-  /** Set when flow isolation uses post-NAT addresses */
-  nat: boolean;
-  /** Per-packet overhead compensation (bytes) */
-  overhead: number;
-  /** Set when no overhead compensation is applied */
-  raw: boolean;
-  /** Expected round-trip time (microseconds) */
-  rtt: number;
-  /** Set when GSO super-packets are split */
-  splitGso: boolean;
-  /** Set when DSCP markings are cleared on egress */
-  wash: boolean;
-}
-/** Snapshot Qdisc CAKE Tin */
-export interface MconnTelemetrySnapshotQdiscCakeTin {
-  /** Total ACKs dropped by the ACK filter */
-  ackDrops: number;
-  /** Average queueing delay (microseconds) */
-  avgDelayUs: number;
-  /** Bytes currently queued */
-  backlogBytes: number;
-  /** Minimum queueing delay (microseconds) */
-  baseDelayUs: number;
-  /** Current number of bulk flows */
-  bulkFlows: number;
-  /** Total packets dropped */
-  drops: number;
-  /** Total packets marked with ECN Congestion Experienced */
-  ecnMark: number;
-  /** Bytes each flow may send per scheduling round */
-  flowQuantum: number;
-  /** AQM interval (microseconds) */
-  intervalUs: number;
-  /** Largest packet seen (bytes) */
-  maxPktLen: number;
-  /** Peak queueing delay (microseconds) */
-  peakDelayUs: number;
-  /** Total bytes sent */
-  sentBytes: number;
-  /** Total packets sent */
-  sentPackets: number;
-  /** Current number of sparse flows */
-  sparseFlows: number;
-  /** Target queueing delay (microseconds) */
-  targetUs: number;
-  /** Rate above which the tin yields to lower-priority tins (bytes per second) */
-  thresholdRate: number;
-  /** Current number of unresponsive flows */
-  unresponsiveFlows: number;
-  /** Total flow hash collisions */
-  wayCollisions: number;
-  /** Total flow hash lookups resolved by set-associative probing */
-  wayIndirectHits: number;
-  /** Total flow hash lookups that allocated a new queue */
-  wayMisses: number;
-}
-export type MconnTelemetrySnapshotQdiscCakeTinsList = Array<MconnTelemetrySnapshotQdiscCakeTin>;
-/** Snapshot Qdisc CAKE */
-export interface MconnTelemetrySnapshotQdiscCake {
-  /** Average offset of the network header within packets (bytes) */
-  avgHdrOffset: number;
-  /** Estimated link capacity (bytes per second) */
-  capacityEstimate: number;
-  /** Largest overhead-adjusted packet seen (bytes) */
-  maxAdjSize: number;
-  /** Largest network-layer packet seen (bytes) */
-  maxNetworkSize: number;
-  /** Memory limit for queued packets (bytes) */
-  memoryLimit: number;
-  /** Peak memory used by queued packets (bytes) */
-  memoryUsed: number;
-  /** Smallest overhead-adjusted packet seen (bytes, 65535 until the first packet after creation or an overhead change) */
-  minAdjSize: number;
-  /** Smallest network-layer packet seen (bytes, 65535 until the first packet after creation or an overhead change) */
-  minNetworkSize: number;
-  options: MconnTelemetrySnapshotQdiscCakeOptions;
-  tins: MconnTelemetrySnapshotQdiscCakeTinsList;
-}
-/** Snapshot Qdisc */
-export interface MconnTelemetrySnapshotQdisc {
-  /** Bytes currently queued */
-  backlog: number;
-  /** Total bytes sent */
-  bytes: number;
-  cakeStats?: MconnTelemetrySnapshotQdiscCake | null | undefined;
-  /** Interface the qdisc is attached to */
-  dev: string;
-  /** Total packets dropped */
-  drops: number;
-  /** Qdisc handle */
-  handle: string;
-  /** Kind of qdisc */
-  kind: string;
-  /** Total times the qdisc was over its limit */
-  overlimits: number;
-  /** Total packets sent */
-  packets: number;
-  /** Parent class handle (absent when root) */
-  parent?: string | null | undefined;
-  /** Packets currently queued */
-  qlen: number;
-  /** Total packets requeued */
-  requeues: number;
-  /** Set when attached at the root of the interface */
-  root?: boolean | null | undefined;
-}
-export type GetConnectorSnapshotResponseQdiscsList = Array<MconnTelemetrySnapshotQdisc>;
-/** Snapshot Route */
-export interface MconnTelemetrySnapshotRoute {
-  /** Route destination as default or an IPv4 CIDR */
-  destination: string;
-  /** Gateway address for the next hop */
-  gateway?: string | null | undefined;
-  /** Interface used by the next hop */
-  interfaceName: string;
-  /** Routing decision type: tunnel, breakout, or lan */
-  kind: string;
-  /** Route metric; lower metrics are preferred */
-  metric: number;
-  /** Relative weight within an equal-cost route */
-  weight?: number | null | undefined;
-}
-export type GetConnectorSnapshotResponseRoutesList = Array<MconnTelemetrySnapshotRoute>;
-/** Snapshot Thermal */
-export interface MconnTelemetrySnapshotThermal {
-  /** Critical failure temperature of the component (degrees Celsius) */
-  criticalCelcius?: number | null | undefined;
-  /** Current temperature of the component (degrees Celsius) */
-  currentCelcius?: number | null | undefined;
-  /** Sensor identifier for the component */
-  label: string;
-  /** Maximum temperature of the component (degrees Celsius) */
-  maxCelcius?: number | null | undefined;
-}
-export type GetConnectorSnapshotResponseThermalsList = Array<MconnTelemetrySnapshotThermal>;
-/** Snapshot Tunnels */
-export interface MconnTelemetrySnapshotTunnel {
-  /** Name of tunnel health state (unknown, healthy, degraded, down) */
-  healthState: string;
-  /** Numeric value associated with tunnel state (0 = unknown, 1 = healthy, 2 = degraded, 3 = down) */
-  healthValue: number;
-  /** The tunnel interface name (i.e. xfrm1, xfrm3.99, etc.) */
-  interfaceName: string;
-  /** Tunnel round-trip latency variation in milliseconds */
-  jitterMs?: number | null | undefined;
-  /** 50th percentile tunnel round-trip latency in milliseconds */
-  latencyMs?: number | null | undefined;
-  /** Public socket address returned by the NAT detector */
-  natdResult?: string | null | undefined;
-  /** Numeric NAT detector state (0 = detected, 1 = missing result, 2 = stale result) */
-  natdState?: number | null | undefined;
-  /** Target socket address probed by the NAT detector, using the detector source port */
-  natdTarget?: string | null | undefined;
-  /** MTU as measured between the two ends of the tunnel */
-  probedMtu?: number | null | undefined;
-  /** Number of recent healthy pings for this tunnel */
-  recentHealthyPings?: number | null | undefined;
-  /** Number of recent unhealthy pings for this tunnel */
-  recentUnhealthyPings?: number | null | undefined;
-  /** Tunnel identifier */
-  tunnelId: string;
-}
-export type GetConnectorSnapshotResponseTunnelsList = Array<MconnTelemetrySnapshotTunnel>;
-export interface GetConnectorSnapshotResponse {
-  bonds?: GetConnectorSnapshotResponseBondsList | null | undefined;
-  /** Count of failures to reclaim space */
-  countReclaimFailures: number;
-  /** Count of reclaimed paths */
-  countReclaimedPaths: number;
-  /** Count of failed snapshot recordings */
-  countRecordFailed: number;
-  /** Count of failed snapshot transmissions */
-  countTransmitFailures: number;
-  /** Count of processors/cores */
-  cpuCount?: number | null | undefined;
-  /** Percentage of time over a 10 second window that tasks were stalled */
-  cpu_pressure_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that tasks were stalled */
-  cpu_pressure_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that tasks were stalled */
-  cpu_pressure_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  cpuPressureTotalUs?: number | null | undefined;
-  /** Time spent running a virtual CPU or guest OS (milliseconds) */
-  cpuTimeGuestMs?: number | null | undefined;
-  /** Time spent running a niced guest (milliseconds) */
-  cpuTimeGuestNiceMs?: number | null | undefined;
-  /** Time spent in idle state (milliseconds) */
-  cpuTimeIdleMs?: number | null | undefined;
-  /** Time spent wait for I/O to complete (milliseconds) */
-  cpuTimeIowaitMs?: number | null | undefined;
-  /** Time spent servicing interrupts (milliseconds) */
-  cpuTimeIrqMs?: number | null | undefined;
-  /** Time spent in low-priority user mode (milliseconds) */
-  cpuTimeNiceMs?: number | null | undefined;
-  /** Time spent servicing softirqs (milliseconds) */
-  cpuTimeSoftirqMs?: number | null | undefined;
-  /** Time stolen (milliseconds) */
-  cpuTimeStealMs?: number | null | undefined;
-  /** Time spent in system mode (milliseconds) */
-  cpuTimeSystemMs?: number | null | undefined;
-  /** Time spent in user mode (milliseconds) */
-  cpuTimeUserMs?: number | null | undefined;
-  /** Number of network operations applied during state transition */
-  delta?: number | null | undefined;
-  dhcpLeases?: GetConnectorSnapshotResponseDhcpLeasesList | null | undefined;
-  disks?: GetConnectorSnapshotResponseDisksList | null | undefined;
-  /** Simulated number of network operations applied during state transition */
-  epsilon?: number | null | undefined;
-  /** Name of high availability state */
-  haState?: string | null | undefined;
-  /** Numeric value associated with high availability state (0 = disabled, 1 = active, 2 = standby, 3 = stopped, 4 = fault) */
-  haValue?: number | null | undefined;
-  interfaces?: GetConnectorSnapshotResponseInterfacesList | null | undefined;
-  /** Percentage of time over a 10 second window that all tasks were stalled */
-  io_pressure_full_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that all tasks were stalled */
-  io_pressure_full_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that all tasks were stalled */
-  io_pressure_full_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  ioPressureFullTotalUs?: number | null | undefined;
-  /** Percentage of time over a 10 second window that some tasks were stalled */
-  io_pressure_some_10s?: number | null | undefined;
-  /** Percentage of time over a 3 minute window that some tasks were stalled */
-  io_pressure_some_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that some tasks were stalled */
-  io_pressure_some_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  ioPressureSomeTotalUs?: number | null | undefined;
-  /** Boot time (seconds since Unix epoch) */
-  kernelBtime?: number | null | undefined;
-  /** Number of context switches that the system underwent */
-  kernelCtxt?: number | null | undefined;
-  /** Number of forks since boot */
-  kernelProcesses?: number | null | undefined;
-  /** Number of processes blocked waiting for I/O */
-  kernelProcessesBlocked?: number | null | undefined;
-  /** Number of processes in runnable state */
-  kernelProcessesRunning?: number | null | undefined;
-  /** The fifteen-minute load average */
-  load_average_15m?: number | null | undefined;
-  /** The one-minute load average */
-  load_average_1m?: number | null | undefined;
-  /** The five-minute load average */
-  load_average_5m?: number | null | undefined;
-  /** Number of currently runnable kernel scheduling entities */
-  loadAverageCur?: number | null | undefined;
-  /** Number of kernel scheduling entities that currently exist on the system */
-  loadAverageMax?: number | null | undefined;
-  /** Memory that has been used more recently */
-  memoryActiveBytes?: number | null | undefined;
-  /** Non-file backed huge pages mapped into user-space page tables */
-  memoryAnonHugepagesBytes?: number | null | undefined;
-  /** Non-file backed pages mapped into user-space page tables */
-  memoryAnonPagesBytes?: number | null | undefined;
-  /** Estimate of how much memory is available for starting new applications */
-  memoryAvailableBytes?: number | null | undefined;
-  /** Memory used for block device bounce buffers */
-  memoryBounceBytes?: number | null | undefined;
-  /** Relatively temporary storage for raw disk blocks */
-  memoryBuffersBytes?: number | null | undefined;
-  /** In-memory cache for files read from the disk */
-  memoryCachedBytes?: number | null | undefined;
-  /** Free CMA (Contiguous Memory Allocator) pages */
-  memoryCmaFreeBytes?: number | null | undefined;
-  /** Total CMA (Contiguous Memory Allocator) pages */
-  memoryCmaTotalBytes?: number | null | undefined;
-  /** Total amount of memory currently available to be allocated on the system */
-  memoryCommitLimitBytes?: number | null | undefined;
-  /** Amount of memory presently allocated on the system */
-  memoryCommittedAsBytes?: number | null | undefined;
-  /** Memory which is waiting to get written back to the disk */
-  memoryDirtyBytes?: number | null | undefined;
-  /** The sum of LowFree and HighFree */
-  memoryFreeBytes?: number | null | undefined;
-  /** Amount of free highmem */
-  memoryHighFreeBytes?: number | null | undefined;
-  /** Total amount of highmem */
-  memoryHighTotalBytes?: number | null | undefined;
-  /** The number of huge pages in the pool that are not yet allocated */
-  memoryHugepagesFree?: number | null | undefined;
-  /** Number of huge pages for which a commitment has been made, but no allocation has yet been made */
-  memoryHugepagesRsvd?: number | null | undefined;
-  /** Number of huge pages in the pool above the threshold */
-  memoryHugepagesSurp?: number | null | undefined;
-  /** The size of the pool of huge pages */
-  memoryHugepagesTotal?: number | null | undefined;
-  /** The size of huge pages */
-  memoryHugepagesizeBytes?: number | null | undefined;
-  /** Memory which has been less recently used */
-  memoryInactiveBytes?: number | null | undefined;
-  /** Kernel allocations that the kernel will attempt to reclaim under memory pressure */
-  memoryKReclaimableBytes?: number | null | undefined;
-  /** Amount of memory allocated to kernel stacks */
-  memoryKernelStackBytes?: number | null | undefined;
-  /** Amount of free lowmem */
-  memoryLowFreeBytes?: number | null | undefined;
-  /** Total amount of lowmem */
-  memoryLowTotalBytes?: number | null | undefined;
-  /** Files which have been mapped into memory */
-  memoryMappedBytes?: number | null | undefined;
-  /** Amount of memory dedicated to the lowest level of page tables */
-  memoryPageTablesBytes?: number | null | undefined;
-  /** Memory allocated to the per-cpu alloctor used to back per-cpu allocations */
-  memoryPerCpuBytes?: number | null | undefined;
-  /** Percentage of time over a 10 second window that all tasks were stalled */
-  memory_pressure_full_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that all tasks were stalled */
-  memory_pressure_full_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that all tasks were stalled */
-  memory_pressure_full_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  memoryPressureFullTotalUs?: number | null | undefined;
-  /** Percentage of time over a 10 second window that some tasks were stalled */
-  memory_pressure_some_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that some tasks were stalled */
-  memory_pressure_some_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that some tasks were stalled */
-  memory_pressure_some_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  memoryPressureSomeTotalUs?: number | null | undefined;
-  /** Part of slab that can be reclaimed on memory pressure */
-  memorySReclaimableBytes?: number | null | undefined;
-  /** Part of slab that cannot be reclaimed on memory pressure */
-  memorySUnreclaimBytes?: number | null | undefined;
-  /** Amount of memory dedicated to the lowest level of page tables */
-  memorySecondaryPageTablesBytes?: number | null | undefined;
-  /** Amount of memory consumed by tmpfs */
-  memoryShmemBytes?: number | null | undefined;
-  /** Memory used by shmem and tmpfs, allocated with huge pages */
-  memoryShmemHugepagesBytes?: number | null | undefined;
-  /** Shared memory mapped into user space with huge pages */
-  memoryShmemPmdMappedBytes?: number | null | undefined;
-  /** In-kernel data structures cache */
-  memorySlabBytes?: number | null | undefined;
-  /** Memory swapped out and back in while still in swap file */
-  memorySwapCachedBytes?: number | null | undefined;
-  /** Amount of swap space that is currently unused */
-  memorySwapFreeBytes?: number | null | undefined;
-  /** Total amount of swap space available */
-  memorySwapTotalBytes?: number | null | undefined;
-  /** Total usable RAM */
-  memoryTotalBytes?: number | null | undefined;
-  /** Largest contiguous block of vmalloc area which is free */
-  memoryVmallocChunkBytes?: number | null | undefined;
-  /** Total size of vmalloc memory area */
-  memoryVmallocTotalBytes?: number | null | undefined;
-  /** Amount of vmalloc area which is used */
-  memoryVmallocUsedBytes?: number | null | undefined;
-  /** Memory which is actively being written back to the disk */
-  memoryWritebackBytes?: number | null | undefined;
-  /** Memory used by FUSE for temporary writeback buffers */
-  memoryWritebackTmpBytes?: number | null | undefined;
-  /** Memory consumed by the zswap backend, compressed */
-  memoryZSwapBytes?: number | null | undefined;
-  /** Amount of anonymous memory stored in zswap, uncompressed */
-  memoryZSwappedBytes?: number | null | undefined;
-  mounts?: GetConnectorSnapshotResponseMountsList | null | undefined;
-  netdevs?: GetConnectorSnapshotResponseNetdevsList | null | undefined;
-  /** Platform identifier */
-  platform?: string | null | undefined;
-  qdiscs?: GetConnectorSnapshotResponseQdiscsList | null | undefined;
-  routes?: GetConnectorSnapshotResponseRoutesList | null | undefined;
-  /** Site identifier */
-  siteId?: string | null | undefined;
-  /** Number of ICMP Address Mask Reply messages received */
-  snmpIcmpInAddrMaskReps?: number | null | undefined;
-  /** Number of ICMP Address Mask Request messages received */
-  snmpIcmpInAddrMasks?: number | null | undefined;
-  /** Number of ICMP messages received with bad checksums */
-  snmpIcmpInCsumErrors?: number | null | undefined;
-  /** Number of ICMP Destination Unreachable messages received */
-  snmpIcmpInDestUnreachs?: number | null | undefined;
-  /** Number of ICMP Echo Reply messages received */
-  snmpIcmpInEchoReps?: number | null | undefined;
-  /** Number of ICMP Echo (request) messages received */
-  snmpIcmpInEchos?: number | null | undefined;
-  /** Number of ICMP messages received with ICMP-specific errors */
-  snmpIcmpInErrors?: number | null | undefined;
-  /** Number of ICMP messages received */
-  snmpIcmpInMsgs?: number | null | undefined;
-  /** Number of ICMP Parameter Problem messages received */
-  snmpIcmpInParmProbs?: number | null | undefined;
-  /** Number of ICMP Redirect messages received */
-  snmpIcmpInRedirects?: number | null | undefined;
-  /** Number of ICMP Source Quench messages received */
-  snmpIcmpInSrcQuenchs?: number | null | undefined;
-  /** Number of ICMP Time Exceeded messages received */
-  snmpIcmpInTimeExcds?: number | null | undefined;
-  /** Number of ICMP Address Mask Request messages received */
-  snmpIcmpInTimestampReps?: number | null | undefined;
-  /** Number of ICMP Timestamp (request) messages received */
-  snmpIcmpInTimestamps?: number | null | undefined;
-  /** Number of ICMP Address Mask Reply messages sent */
-  snmpIcmpOutAddrMaskReps?: number | null | undefined;
-  /** Number of ICMP Address Mask Request messages sent */
-  snmpIcmpOutAddrMasks?: number | null | undefined;
-  /** Number of ICMP Destination Unreachable messages sent */
-  snmpIcmpOutDestUnreachs?: number | null | undefined;
-  /** Number of ICMP Echo Reply messages sent */
-  snmpIcmpOutEchoReps?: number | null | undefined;
-  /** Number of ICMP Echo (request) messages sent */
-  snmpIcmpOutEchos?: number | null | undefined;
-  /** Number of ICMP messages which this entity did not send due to ICMP-specific errors */
-  snmpIcmpOutErrors?: number | null | undefined;
-  /** Number of ICMP messages attempted to send */
-  snmpIcmpOutMsgs?: number | null | undefined;
-  /** Number of ICMP Parameter Problem messages sent */
-  snmpIcmpOutParmProbs?: number | null | undefined;
-  /** Number of ICMP Redirect messages sent */
-  snmpIcmpOutRedirects?: number | null | undefined;
-  /** Number of ICMP Source Quench messages sent */
-  snmpIcmpOutSrcQuenchs?: number | null | undefined;
-  /** Number of ICMP Time Exceeded messages sent */
-  snmpIcmpOutTimeExcds?: number | null | undefined;
-  /** Number of ICMP Timestamp Reply messages sent */
-  snmpIcmpOutTimestampReps?: number | null | undefined;
-  /** Number of ICMP Timestamp (request) messages sent */
-  snmpIcmpOutTimestamps?: number | null | undefined;
-  /** Default value of the Time-To-Live field of the IP header */
-  snmpIpDefaultTtl?: number | null | undefined;
-  /** Number of datagrams forwarded to their final destination */
-  snmpIpForwDatagrams?: number | null | undefined;
-  /** Set when acting as an IP gateway */
-  snmpIpForwardingEnabled?: boolean | null | undefined;
-  /** Number of datagrams generated by fragmentation */
-  snmpIpFragCreates?: number | null | undefined;
-  /** Number of datagrams discarded because fragmentation failed */
-  snmpIpFragFails?: number | null | undefined;
-  /** Number of datagrams successfully fragmented */
-  snmpIpFragOks?: number | null | undefined;
-  /** Number of input datagrams discarded due to errors in the IP address */
-  snmpIpInAddrErrors?: number | null | undefined;
-  /** Number of input datagrams successfully delivered to IP user-protocols */
-  snmpIpInDelivers?: number | null | undefined;
-  /** Number of input datagrams otherwise discarded */
-  snmpIpInDiscards?: number | null | undefined;
-  /** Number of input datagrams discarded due to errors in the IP header */
-  snmpIpInHdrErrors?: number | null | undefined;
-  /** Number of input datagrams received from interfaces */
-  snmpIpInReceives?: number | null | undefined;
-  /** Number of input datagrams discarded due unknown or unsupported protocol */
-  snmpIpInUnknownProtos?: number | null | undefined;
-  /** Number of output datagrams otherwise discarded */
-  snmpIpOutDiscards?: number | null | undefined;
-  /** Number of output datagrams discarded because no route matched */
-  snmpIpOutNoRoutes?: number | null | undefined;
-  /** Number of datagrams supplied for transmission */
-  snmpIpOutRequests?: number | null | undefined;
-  /** Number of failures detected by the reassembly algorithm */
-  snmpIpReasmFails?: number | null | undefined;
-  /** Number of datagrams successfully reassembled */
-  snmpIpReasmOks?: number | null | undefined;
-  /** Number of fragments received which needed to be reassembled */
-  snmpIpReasmReqds?: number | null | undefined;
-  /** Number of seconds fragments are held while awaiting reassembly */
-  snmpIpReasmTimeout?: number | null | undefined;
-  /** Number of times TCP transitions to SYN-SENT from CLOSED */
-  snmpTcpActiveOpens?: number | null | undefined;
-  /** Number of times TCP transitions to CLOSED from SYN-SENT or SYN-RCVD, plus transitions to LISTEN from SYN-RCVD */
-  snmpTcpAttemptFails?: number | null | undefined;
-  /** Number of TCP connections in ESTABLISHED or CLOSE-WAIT */
-  snmpTcpCurrEstab?: number | null | undefined;
-  /** Number of times TCP transitions to CLOSED from ESTABLISHED or CLOSE-WAIT */
-  snmpTcpEstabResets?: number | null | undefined;
-  /** Number of TCP segments received with checksum errors */
-  snmpTcpInCsumErrors?: number | null | undefined;
-  /** Number of TCP segments received in error */
-  snmpTcpInErrs?: number | null | undefined;
-  /** Number of TCP segments received */
-  snmpTcpInSegs?: number | null | undefined;
-  /** Limit on the total number of TCP connections */
-  snmpTcpMaxConn?: number | null | undefined;
-  /** Number of TCP segments sent with RST flag */
-  snmpTcpOutRsts?: number | null | undefined;
-  /** Number of TCP segments sent */
-  snmpTcpOutSegs?: number | null | undefined;
-  /** Number of times TCP transitions to SYN-RCVD from LISTEN */
-  snmpTcpPassiveOpens?: number | null | undefined;
-  /** Number of TCP segments retransmitted */
-  snmpTcpRetransSegs?: number | null | undefined;
-  /** Maximum value permitted by a TCP implementation for the retransmission timeout (milliseconds) */
-  snmpTcpRtoMax?: number | null | undefined;
-  /** Minimum value permitted by a TCP implementation for the retransmission timeout (milliseconds) */
-  snmpTcpRtoMin?: number | null | undefined;
-  /** Number of UDP datagrams delivered to UDP applications */
-  snmpUdpInDatagrams?: number | null | undefined;
-  /** Number of UDP datagrams failed to be delivered for reasons other than lack of application at the destination port */
-  snmpUdpInErrors?: number | null | undefined;
-  /** Number of UDP datagrams received for which there was not application at the destination port */
-  snmpUdpNoPorts?: number | null | undefined;
-  /** Number of UDP datagrams sent */
-  snmpUdpOutDatagrams?: number | null | undefined;
-  /** Boottime of the system (seconds since the Unix epoch) */
-  systemBootTimeS?: number | null | undefined;
-  /** Time the Snapshot was recorded (seconds since the Unix epoch) */
-  t: number;
-  thermals?: GetConnectorSnapshotResponseThermalsList | null | undefined;
-  tunnels?: GetConnectorSnapshotResponseTunnelsList | null | undefined;
-  /** Sum of how much time each core has spent idle */
-  uptimeIdleMs?: number | null | undefined;
-  /** Uptime of the system, including time spent in suspend */
-  uptimeTotalMs?: number | null | undefined;
-  /** Version */
-  v: string;
-}
 export interface GetGreTunnelRequest {
   /** Identifier */
   accountId: string;
@@ -2797,7 +2914,7 @@ export interface GetGreTunnelRequest {
   xMagicNewHcTarget?: boolean | undefined;
 }
 export interface GetGreTunnelResponse {
-  greTunnel?: MagicGreTunnel | null | undefined;
+  greTunnel?: GreTunnel | null | undefined;
 }
 export interface GetIpsecTunnelRequest {
   /** Identifier */
@@ -2808,7 +2925,7 @@ export interface GetIpsecTunnelRequest {
   xMagicNewHcTarget?: boolean | undefined;
 }
 export interface GetIpsecTunnelResponse {
-  ipsecTunnel?: MagicIpsecTunnel | null | undefined;
+  ipsecTunnel?: IpsecTunnel | null | undefined;
 }
 export interface GetPcapRequest {
   /** Identifier. */
@@ -2816,10 +2933,8 @@ export interface GetPcapRequest {
   /** Identifier. */
   pcapId: string;
 }
-export type GetPcapResponseBody =
-  | MagicVisibilityPcapsPcapsResponseSimple
-  | MagicVisibilityPcapsPcapsResponseFull;
-export type GetPcapResponse = GetPcapResponseBody;
+export type GetPcapResponseResult = PcapsResponseSimple | PcapsResponseFull;
+export type GetPcapResponse = GetPcapResponseResult;
 export interface GetPcapDownloadRequest {
   /** Identifier. */
   accountId: string;
@@ -2832,22 +2947,24 @@ export interface GetPcapOwnershipRequest {
   accountId: string;
 }
 /** The status of the ownership challenge. Can be pending, success or failed. */
-export type MagicVisibilityPcapsPcapsOwnershipResponseStatus = "pending" | "success" | "failed";
-export interface MagicVisibilityPcapsPcapsOwnershipResponse {
+export type PcapsOwnershipResponseStatus = "pending" | "success" | "failed";
+export interface PcapsOwnershipResponse {
+  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf: string;
+  /** The ownership challenge filename stored in the bucket. */
   filename: string;
   /** The bucket ID associated with the packet captures API. */
   id: string;
   /** The status of the ownership challenge. Can be pending, success or failed. */
-  status: MagicVisibilityPcapsPcapsOwnershipResponseStatus;
+  status: PcapsOwnershipResponseStatus;
   /** The RFC 3339 timestamp when the bucket was added to packet captures API. */
   submitted: string;
   /** The RFC 3339 timestamp when the bucket was validated. */
   validated?: string | null | undefined;
 }
-export type GetPcapOwnershipResponseBodyList = Array<MagicVisibilityPcapsPcapsOwnershipResponse>;
+export type GetPcapOwnershipResponseResult = Array<PcapsOwnershipResponse>;
 export interface GetPcapOwnershipResponse {
-  result: GetPcapOwnershipResponseBodyList | null;
+  result: GetPcapOwnershipResponseResult | null;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -2858,14 +2975,14 @@ export interface GetRedundancyGroupRequest {
   redundancyGroupId: string;
 }
 /** Tunnel type */
-export type MagicRedundancyMemberDataType = "gre" | "ipsec" | "cni";
-export interface MagicRedundancyMemberData {
+export type RedundancyMemberDataType = "gre" | "ipsec" | "cni";
+export interface RedundancyMemberData {
   /** Full tunnel object as returned by the corresponding endpoint */
   data: unknown;
   /** Tunnel type */
-  type: MagicRedundancyMemberDataType;
+  type: RedundancyMemberDataType;
 }
-export type GetRedundancyGroupResponseMemberDataList = Array<MagicRedundancyMemberData>;
+export type GetRedundancyGroupResponseMemberData = Array<RedundancyMemberData>;
 export interface GetRedundancyGroupResponse {
   createdOn?: string | null | undefined;
   /** Optional description */
@@ -2875,7 +2992,7 @@ export interface GetRedundancyGroupResponse {
   modifiedOn?: string | null | undefined;
   /** Human-readable name */
   name?: string | null | undefined;
-  memberData?: GetRedundancyGroupResponseMemberDataList | null | undefined;
+  memberData?: GetRedundancyGroupResponseMemberData | null | undefined;
 }
 export interface GetRouteRequest {
   /** Identifier */
@@ -2895,13 +3012,18 @@ export interface GetSiteRequest {
   xMagicNewHcTarget?: boolean | undefined;
 }
 export interface GetSiteResponse {
+  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  location?: MagicSiteLocation | null | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | null | undefined;
+  /** The name of the site. */
   name?: string | null | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
 export interface GetSiteAclRequest {
@@ -2913,18 +3035,21 @@ export interface GetSiteAclRequest {
   aclId: string;
 }
 /** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type GetSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type GetSiteAclResponseProtocolsList = Array<GetSiteAclResponseProtocolsItem>;
+export type GetSiteAclResponseProtocol = "tcp" | "udp" | "icmp";
+export type GetSiteAclResponseProtocols = Array<GetSiteAclResponseProtocol>;
 export interface GetSiteAclResponse {
   /** Description for the ACL. */
   description?: string | null | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  lan_1?: MagicLanAclConfiguration | null | undefined;
-  lan_2?: MagicLanAclConfiguration | null | undefined;
+  lan_1?: LanAclConfiguration | null | undefined;
+  lan_2?: LanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: GetSiteAclResponseProtocolsList | null | undefined;
+  protocols?: GetSiteAclResponseProtocols | null | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
   unidirectional?: boolean | null | undefined;
 }
 export interface GetSiteLanRequest {
@@ -2935,12 +3060,13 @@ export interface GetSiteLanRequest {
   /** Identifier */
   lanId: string;
 }
-export type GetSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export type GetSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
+export type GetSiteLanResponseRemoteSubnets = Array<RemoteSubnet>;
+export type GetSiteLanResponseRoutedSubnets = Array<RoutedSubnet>;
 export interface GetSiteLanResponse {
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
@@ -2949,19 +3075,22 @@ export interface GetSiteLanResponse {
   name?: string | null | undefined;
   nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: GetSiteLanResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: GetSiteLanResponseRoutedSubnetsList | null | undefined;
+  remoteSubnets?: GetSiteLanResponseRemoteSubnets | null | undefined;
+  routedSubnets?: GetSiteLanResponseRoutedSubnets | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicLanStaticAddressing | null | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
-export interface GetSitesNetflowConfigRequest {
+export interface GetSiteNetflowConfigRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
 }
-export interface GetSitesNetflowConfigResponse {
+export interface GetSiteNetflowConfigResponse {
   /** Timeout in seconds for active flows (defaults to 30). */
   activeTimeout?: number | null | undefined;
   /** IPv4 address of the NetFlow collector. */
@@ -2986,6 +3115,7 @@ export type GetSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
 export interface GetSiteWanResponse {
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
   healthCheckRate?: GetSiteWanResponseHealthCheckRate | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
@@ -2996,11 +3126,14 @@ export interface GetSiteWanResponse {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicWanStaticAddressing | null | undefined;
+  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
+  staticAddressing?: WanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
-export interface ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest {
+export interface ListAdvancedDnsProtectionConfigDnsProtectionRulesRequest {
   /** The ID of the account. */
   accountId: string;
   /** The page number for pagination. Defaults to 1. */
@@ -3012,7 +3145,7 @@ export interface ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest {
   /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
   direction?: string | undefined;
 }
-export interface AdvancedDdosProtectionDnsProtectionRule {
+export interface DnsProtectionRule {
   /** Whether to block DNS ANY queries. Defaults to true. */
   blockAnyQueries: boolean;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
@@ -3034,10 +3167,188 @@ export interface AdvancedDdosProtectionDnsProtectionRule {
   /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
 }
-export type ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponseBodyList =
-  Array<AdvancedDdosProtectionDnsProtectionRule>;
-export interface ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse {
-  result: ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponseBodyList;
+export type ListAdvancedDnsProtectionConfigDnsProtectionRulesResult = Array<DnsProtectionRule>;
+export interface ListAdvancedDnsProtectionConfigDnsProtectionRulesResponse {
+  result: ListAdvancedDnsProtectionConfigDnsProtectionRulesResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAdvancedTcpProtectionConfigAllowlistRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The page number for pagination. Defaults to 1. */
+  page?: number | undefined;
+  /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
+  perPage?: number | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+}
+export interface InfraPrefix {
+  /** An optional comment describing the allowlist prefix. */
+  comment: string;
+  /** The creation timestamp of the allowlist prefix. */
+  createdOn: string;
+  /** Whether to enable the allowlist prefix into effect. Defaults to false. */
+  enabled: boolean;
+  /** The unique ID of the allowlist prefix. */
+  id: string;
+  /** The last modification timestamp of the allowlist prefix. */
+  modifiedOn: string;
+  /** The allowlist prefix in CIDR format. */
+  prefix: string;
+}
+export type ListAdvancedTcpProtectionConfigAllowlistResponseResult = Array<InfraPrefix>;
+export interface ListAdvancedTcpProtectionConfigAllowlistResponse {
+  result: ListAdvancedTcpProtectionConfigAllowlistResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAdvancedTcpProtectionConfigPrefixesRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The page number for pagination. Defaults to 1. */
+  page?: number | undefined;
+  /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
+  perPage?: number | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+}
+export type ListAdvancedTcpProtectionConfigPrefixesResponseResult =
+  Array<AdvancedDdosProtectionPrefix>;
+export interface ListAdvancedTcpProtectionConfigPrefixesResponse {
+  result: ListAdvancedTcpProtectionConfigPrefixesResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAdvancedTcpProtectionConfigSynProtectionFiltersRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The mode of the filters to get. Optional. Valid values: 'enabled', 'disabled', 'monitoring'. */
+  mode?: string | undefined;
+  /** The page number for pagination. Defaults to 1. */
+  page?: number | undefined;
+  /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
+  perPage?: number | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+}
+export interface ExpressionFilter {
+  /** The creation timestamp of the expression filter. */
+  createdOn: string;
+  /** The filter expression. */
+  expression: string;
+  /** The unique ID of the expression filter. */
+  id: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the expression filter. */
+  modifiedOn: string;
+}
+export type ListAdvancedTcpProtectionConfigSynProtectionFiltersResult = Array<ExpressionFilter>;
+export interface ListAdvancedTcpProtectionConfigSynProtectionFiltersResponse {
+  result: ListAdvancedTcpProtectionConfigSynProtectionFiltersResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAdvancedTcpProtectionConfigSynProtectionRulesRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The page number for pagination. Defaults to 1. */
+  page?: number | undefined;
+  /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
+  perPage?: number | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+}
+export interface SynProtectionRule {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the SYN Protection rule. */
+  createdOn: string;
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
+  /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
+  mitigationType: string;
+  /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the SYN Protection rule. */
+  modifiedOn: string;
+  /** The name of the SYN Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the SYN Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export type ListAdvancedTcpProtectionConfigSynProtectionRulesResult = Array<SynProtectionRule>;
+export interface ListAdvancedTcpProtectionConfigSynProtectionRulesResponse {
+  result: ListAdvancedTcpProtectionConfigSynProtectionRulesResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The mode of the filters to get. Optional. Valid values: 'enabled', 'disabled', 'monitoring'. */
+  mode?: string | undefined;
+  /** The page number for pagination. Defaults to 1. */
+  page?: number | undefined;
+  /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
+  perPage?: number | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+}
+export type ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersResponseResult =
+  Array<ExpressionFilter>;
+export interface ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersResponse {
+  result: ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The page number for pagination. Defaults to 1. */
+  page?: number | undefined;
+  /** The number of items per page. Must be between 10 and 1000. Defaults to 25. */
+  perPage?: number | undefined;
+  /** The field to order by. Defaults to 'prefix'. */
+  order?: string | undefined;
+  /** The direction of ordering (ASC or DESC). Defaults to 'ASC'. */
+  direction?: string | undefined;
+}
+export interface TcpFlowProtectionRule {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the TCP Flow Protection rule. */
+  createdOn: string;
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
+  /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the TCP Flow Protection rule. */
+  modifiedOn: string;
+  /** The name of the TCP Flow Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the TCP Flow Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export type ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesResult =
+  Array<TcpFlowProtectionRule>;
+export interface ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesResponse {
+  result: ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3046,60 +3357,52 @@ export interface ListAppsRequest {
   accountId: string;
 }
 /** Custom app defined for an account. */
-export interface MagicAccountApp {
+export interface AccountApp {
+  /** Magic account app ID. */
   accountAppId: string;
-  hostnames?: MagicAppHostnames | null | undefined;
-  ipSubnets?: MagicAppSubnets | null | undefined;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | null | undefined;
+  /** Display name for the app. */
   name?: string | null | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | null | undefined;
+  /** Category of the app. */
   type?: string | null | undefined;
 }
 /** Managed app defined by Cloudflare. */
-export interface MagicManagedApp {
-  hostnames?: MagicAppHostnames | null | undefined;
-  ipSubnets?: MagicAppSubnets | null | undefined;
+export interface ManagedApp {
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | null | undefined;
+  /** Managed app ID. */
   managedAppId: string;
+  /** Display name for the app. */
   name?: string | null | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | null | undefined;
+  /** Category of the app. */
   type?: string | null | undefined;
 }
 /** Collection of Hostnames and/or IP Subnets to associate with traffic decisions. */
-export type MagicApp = MagicAccountApp | MagicManagedApp;
-export type ListAppsResponseBodyList = Array<MagicApp>;
+export type MagicApp = AccountApp | ManagedApp;
+export type ListAppsResponseResult = Array<MagicApp>;
 export interface ListAppsResponse {
-  result: ListAppsResponseBodyList;
+  result: ListAppsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListBgpFilterProfilesRequest {
-  /** Identifier */
-  accountId: string;
-}
-/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-export type MagicBgpFilterProfileTargetsList = Array<string>;
-export interface MagicBgpFilterProfile {
-  createdOn?: string | null | undefined;
-  /** Description of the filter profile */
-  description: string;
-  id: string;
-  matchAction: MagicBgpFilterMatchAction;
-  modifiedOn?: string | null | undefined;
-  /** Friendly name for the filter profile */
-  name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets: MagicBgpFilterProfileTargetsList;
-}
-export type ListBgpFilterProfilesResponseBodyList = Array<MagicBgpFilterProfile>;
-export type ListBgpFilterProfilesResponse = ListBgpFilterProfilesResponseBodyList;
 export interface ListCf1SiteRampsRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   cf1SiteId: string;
 }
-export type ListCf1SiteRampsResponseBodyList = Array<unknown>;
+export type ListCf1SiteRampsResponseResult = Array<Cf1SiteRamp>;
 export interface ListCf1SiteRampsResponse {
-  result: ListCf1SiteRampsResponseBodyList;
+  result: ListCf1SiteRampsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3107,9 +3410,9 @@ export interface ListCf1SitesRequest {
   /** Identifier */
   accountId: string;
 }
-export type ListCf1SitesResponseBodyList = Array<MagicCf1Site>;
+export type ListCf1SitesResponseResult = Array<Cf1Site>;
 export interface ListCf1SitesResponse {
-  result: ListCf1SitesResponseBodyList;
+  result: ListCf1SitesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3119,491 +3422,9 @@ export interface ListCfInterconnectsRequest {
   /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type ListCfInterconnectsResponseInterconnectsList = Array<MagicInterconnect>;
+export type ListCfInterconnectsResponseInterconnects = Array<MagicInterconnect>;
 export interface ListCfInterconnectsResponse {
-  interconnects?: ListCfInterconnectsResponseInterconnectsList | null | undefined;
-}
-export interface ListConnectorEventLatestsRequest {
-  /** Account identifier */
-  accountId: string;
-  connectorId: string;
-}
-/** Recorded Event */
-export interface MconnTelemetryRecordedEvent {
-  e: MconnTelemetryEvent;
-  /** Sequence number, used to order events with the same timestamp */
-  n: number;
-  /** Time the Event was recorded (seconds since the Unix epoch) */
-  t: number;
-  /** Version */
-  v?: string | null | undefined;
-}
-export type ListConnectorEventLatestsResponseItemsList = Array<MconnTelemetryRecordedEvent>;
-export interface ListConnectorEventLatestsResponse {
-  count: number;
-  items: ListConnectorEventLatestsResponseItemsList;
-}
-export interface ListConnectorEventsRequest {
-  /** Account identifier */
-  accountId: string;
-  connectorId: string;
-  from: number;
-  to: number;
-  limit?: number | undefined;
-  cursor?: string | undefined;
-  /** Filter by event kind */
-  k?: string | undefined;
-}
-export interface MconnTelemetryEventMetadata {
-  /** Time the Event was collected (seconds since the Unix epoch) */
-  a: number;
-  /** Kind */
-  k: string;
-  /** Sequence number, used to order events with the same timestamp */
-  n: number;
-  /** Time the Event was recorded (seconds since the Unix epoch) */
-  t: number;
-}
-export type ListConnectorEventsResponseItemsList = Array<MconnTelemetryEventMetadata>;
-export interface ListConnectorEventsResponse {
-  count: number;
-  cursor?: string | null | undefined;
-  items: ListConnectorEventsResponseItemsList;
-}
-export type ListConnectorsRequestDeviceType = "MANAGED" | "LICENSED";
-export interface ListConnectorsRequest {
-  accountId: string;
-  /** Filter connectors by device type. */
-  deviceType?: ListConnectorsRequestDeviceType | (string & {}) | undefined;
-}
-/** Allowed days of the week for upgrades. Default is all days. */
-export type MconnCustomerConnectorInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type MconnCustomerConnectorInterruptWindowEmbargoDatesList = Array<string>;
-export interface MconnCustomerConnector {
-  activated: boolean;
-  device?: MconnCustomerDevice | null | undefined;
-  id: string;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: MconnCustomerConnectorInterruptWindowDaysOfWeekList;
-  interruptWindowDurationHours: number;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: MconnCustomerConnectorInterruptWindowEmbargoDatesList;
-  interruptWindowHourOfDay: number;
-  lastHeartbeat?: string | null | undefined;
-  lastSeenVersion?: string | null | undefined;
-  lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
-  notes: string;
-  timezone: string;
-}
-export type ListConnectorsResponseBodyList = Array<MconnCustomerConnector>;
-export interface ListConnectorsResponse {
-  result: ListConnectorsResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface ListConnectorsInterruptsRequest {
-  accountId: string;
-  connectorId: string;
-}
-export type MconnConnectorInterruptsResultReboot = CreateConnectorsInterruptResponseReboot;
-export type MconnConnectorInterruptsResultRestart = CreateConnectorsInterruptResponseReboot;
-export type MconnConnectorInterruptsResultShutdown = CreateConnectorsInterruptResponseReboot;
-export interface MconnConnectorInterruptsResult {
-  reboot?: CreateConnectorsInterruptResponseReboot | null | undefined;
-  restart?: CreateConnectorsInterruptResponseReboot | null | undefined;
-  shutdown?: CreateConnectorsInterruptResponseReboot | null | undefined;
-  submittedAt: string;
-  triggeredAt?: string | null | undefined;
-}
-export type ListConnectorsInterruptsResponseBodyList = Array<MconnConnectorInterruptsResult>;
-export type ListConnectorsInterruptsResponse = ListConnectorsInterruptsResponseBodyList;
-export interface ListConnectorSnapshotLatestsRequest {
-  /** Account identifier */
-  accountId: string;
-  connectorId: string;
-}
-export type MconnTelemetrySnapshotBondsList = Array<MconnTelemetrySnapshotBond>;
-export type MconnTelemetrySnapshotDhcpLeasesList = Array<MconnTelemetrySnapshotDhcpLease>;
-export type MconnTelemetrySnapshotDisksList = Array<MconnTelemetrySnapshotDisk>;
-export type MconnTelemetrySnapshotInterfacesList = Array<MconnTelemetrySnapshotInterface>;
-export type MconnTelemetrySnapshotMountsList = Array<MconnTelemetrySnapshotMount>;
-export type MconnTelemetrySnapshotNetdevsList = Array<MconnTelemetrySnapshotNetdev>;
-export type MconnTelemetrySnapshotQdiscsList = Array<MconnTelemetrySnapshotQdisc>;
-export type MconnTelemetrySnapshotRoutesList = Array<MconnTelemetrySnapshotRoute>;
-export type MconnTelemetrySnapshotThermalsList = Array<MconnTelemetrySnapshotThermal>;
-export type MconnTelemetrySnapshotTunnelsList = Array<MconnTelemetrySnapshotTunnel>;
-/** Snapshot */
-export interface MconnTelemetrySnapshot {
-  bonds?: MconnTelemetrySnapshotBondsList | null | undefined;
-  /** Count of failures to reclaim space */
-  countReclaimFailures: number;
-  /** Count of reclaimed paths */
-  countReclaimedPaths: number;
-  /** Count of failed snapshot recordings */
-  countRecordFailed: number;
-  /** Count of failed snapshot transmissions */
-  countTransmitFailures: number;
-  /** Count of processors/cores */
-  cpuCount?: number | null | undefined;
-  /** Percentage of time over a 10 second window that tasks were stalled */
-  cpu_pressure_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that tasks were stalled */
-  cpu_pressure_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that tasks were stalled */
-  cpu_pressure_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  cpuPressureTotalUs?: number | null | undefined;
-  /** Time spent running a virtual CPU or guest OS (milliseconds) */
-  cpuTimeGuestMs?: number | null | undefined;
-  /** Time spent running a niced guest (milliseconds) */
-  cpuTimeGuestNiceMs?: number | null | undefined;
-  /** Time spent in idle state (milliseconds) */
-  cpuTimeIdleMs?: number | null | undefined;
-  /** Time spent wait for I/O to complete (milliseconds) */
-  cpuTimeIowaitMs?: number | null | undefined;
-  /** Time spent servicing interrupts (milliseconds) */
-  cpuTimeIrqMs?: number | null | undefined;
-  /** Time spent in low-priority user mode (milliseconds) */
-  cpuTimeNiceMs?: number | null | undefined;
-  /** Time spent servicing softirqs (milliseconds) */
-  cpuTimeSoftirqMs?: number | null | undefined;
-  /** Time stolen (milliseconds) */
-  cpuTimeStealMs?: number | null | undefined;
-  /** Time spent in system mode (milliseconds) */
-  cpuTimeSystemMs?: number | null | undefined;
-  /** Time spent in user mode (milliseconds) */
-  cpuTimeUserMs?: number | null | undefined;
-  /** Number of network operations applied during state transition */
-  delta?: number | null | undefined;
-  dhcpLeases?: MconnTelemetrySnapshotDhcpLeasesList | null | undefined;
-  disks?: MconnTelemetrySnapshotDisksList | null | undefined;
-  /** Simulated number of network operations applied during state transition */
-  epsilon?: number | null | undefined;
-  /** Name of high availability state */
-  haState?: string | null | undefined;
-  /** Numeric value associated with high availability state (0 = disabled, 1 = active, 2 = standby, 3 = stopped, 4 = fault) */
-  haValue?: number | null | undefined;
-  interfaces?: MconnTelemetrySnapshotInterfacesList | null | undefined;
-  /** Percentage of time over a 10 second window that all tasks were stalled */
-  io_pressure_full_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that all tasks were stalled */
-  io_pressure_full_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that all tasks were stalled */
-  io_pressure_full_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  ioPressureFullTotalUs?: number | null | undefined;
-  /** Percentage of time over a 10 second window that some tasks were stalled */
-  io_pressure_some_10s?: number | null | undefined;
-  /** Percentage of time over a 3 minute window that some tasks were stalled */
-  io_pressure_some_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that some tasks were stalled */
-  io_pressure_some_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  ioPressureSomeTotalUs?: number | null | undefined;
-  /** Boot time (seconds since Unix epoch) */
-  kernelBtime?: number | null | undefined;
-  /** Number of context switches that the system underwent */
-  kernelCtxt?: number | null | undefined;
-  /** Number of forks since boot */
-  kernelProcesses?: number | null | undefined;
-  /** Number of processes blocked waiting for I/O */
-  kernelProcessesBlocked?: number | null | undefined;
-  /** Number of processes in runnable state */
-  kernelProcessesRunning?: number | null | undefined;
-  /** The fifteen-minute load average */
-  load_average_15m?: number | null | undefined;
-  /** The one-minute load average */
-  load_average_1m?: number | null | undefined;
-  /** The five-minute load average */
-  load_average_5m?: number | null | undefined;
-  /** Number of currently runnable kernel scheduling entities */
-  loadAverageCur?: number | null | undefined;
-  /** Number of kernel scheduling entities that currently exist on the system */
-  loadAverageMax?: number | null | undefined;
-  /** Memory that has been used more recently */
-  memoryActiveBytes?: number | null | undefined;
-  /** Non-file backed huge pages mapped into user-space page tables */
-  memoryAnonHugepagesBytes?: number | null | undefined;
-  /** Non-file backed pages mapped into user-space page tables */
-  memoryAnonPagesBytes?: number | null | undefined;
-  /** Estimate of how much memory is available for starting new applications */
-  memoryAvailableBytes?: number | null | undefined;
-  /** Memory used for block device bounce buffers */
-  memoryBounceBytes?: number | null | undefined;
-  /** Relatively temporary storage for raw disk blocks */
-  memoryBuffersBytes?: number | null | undefined;
-  /** In-memory cache for files read from the disk */
-  memoryCachedBytes?: number | null | undefined;
-  /** Free CMA (Contiguous Memory Allocator) pages */
-  memoryCmaFreeBytes?: number | null | undefined;
-  /** Total CMA (Contiguous Memory Allocator) pages */
-  memoryCmaTotalBytes?: number | null | undefined;
-  /** Total amount of memory currently available to be allocated on the system */
-  memoryCommitLimitBytes?: number | null | undefined;
-  /** Amount of memory presently allocated on the system */
-  memoryCommittedAsBytes?: number | null | undefined;
-  /** Memory which is waiting to get written back to the disk */
-  memoryDirtyBytes?: number | null | undefined;
-  /** The sum of LowFree and HighFree */
-  memoryFreeBytes?: number | null | undefined;
-  /** Amount of free highmem */
-  memoryHighFreeBytes?: number | null | undefined;
-  /** Total amount of highmem */
-  memoryHighTotalBytes?: number | null | undefined;
-  /** The number of huge pages in the pool that are not yet allocated */
-  memoryHugepagesFree?: number | null | undefined;
-  /** Number of huge pages for which a commitment has been made, but no allocation has yet been made */
-  memoryHugepagesRsvd?: number | null | undefined;
-  /** Number of huge pages in the pool above the threshold */
-  memoryHugepagesSurp?: number | null | undefined;
-  /** The size of the pool of huge pages */
-  memoryHugepagesTotal?: number | null | undefined;
-  /** The size of huge pages */
-  memoryHugepagesizeBytes?: number | null | undefined;
-  /** Memory which has been less recently used */
-  memoryInactiveBytes?: number | null | undefined;
-  /** Kernel allocations that the kernel will attempt to reclaim under memory pressure */
-  memoryKReclaimableBytes?: number | null | undefined;
-  /** Amount of memory allocated to kernel stacks */
-  memoryKernelStackBytes?: number | null | undefined;
-  /** Amount of free lowmem */
-  memoryLowFreeBytes?: number | null | undefined;
-  /** Total amount of lowmem */
-  memoryLowTotalBytes?: number | null | undefined;
-  /** Files which have been mapped into memory */
-  memoryMappedBytes?: number | null | undefined;
-  /** Amount of memory dedicated to the lowest level of page tables */
-  memoryPageTablesBytes?: number | null | undefined;
-  /** Memory allocated to the per-cpu alloctor used to back per-cpu allocations */
-  memoryPerCpuBytes?: number | null | undefined;
-  /** Percentage of time over a 10 second window that all tasks were stalled */
-  memory_pressure_full_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that all tasks were stalled */
-  memory_pressure_full_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that all tasks were stalled */
-  memory_pressure_full_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  memoryPressureFullTotalUs?: number | null | undefined;
-  /** Percentage of time over a 10 second window that some tasks were stalled */
-  memory_pressure_some_10s?: number | null | undefined;
-  /** Percentage of time over a 5 minute window that some tasks were stalled */
-  memory_pressure_some_300s?: number | null | undefined;
-  /** Percentage of time over a 1 minute window that some tasks were stalled */
-  memory_pressure_some_60s?: number | null | undefined;
-  /** Total stall time (microseconds) */
-  memoryPressureSomeTotalUs?: number | null | undefined;
-  /** Part of slab that can be reclaimed on memory pressure */
-  memorySReclaimableBytes?: number | null | undefined;
-  /** Part of slab that cannot be reclaimed on memory pressure */
-  memorySUnreclaimBytes?: number | null | undefined;
-  /** Amount of memory dedicated to the lowest level of page tables */
-  memorySecondaryPageTablesBytes?: number | null | undefined;
-  /** Amount of memory consumed by tmpfs */
-  memoryShmemBytes?: number | null | undefined;
-  /** Memory used by shmem and tmpfs, allocated with huge pages */
-  memoryShmemHugepagesBytes?: number | null | undefined;
-  /** Shared memory mapped into user space with huge pages */
-  memoryShmemPmdMappedBytes?: number | null | undefined;
-  /** In-kernel data structures cache */
-  memorySlabBytes?: number | null | undefined;
-  /** Memory swapped out and back in while still in swap file */
-  memorySwapCachedBytes?: number | null | undefined;
-  /** Amount of swap space that is currently unused */
-  memorySwapFreeBytes?: number | null | undefined;
-  /** Total amount of swap space available */
-  memorySwapTotalBytes?: number | null | undefined;
-  /** Total usable RAM */
-  memoryTotalBytes?: number | null | undefined;
-  /** Largest contiguous block of vmalloc area which is free */
-  memoryVmallocChunkBytes?: number | null | undefined;
-  /** Total size of vmalloc memory area */
-  memoryVmallocTotalBytes?: number | null | undefined;
-  /** Amount of vmalloc area which is used */
-  memoryVmallocUsedBytes?: number | null | undefined;
-  /** Memory which is actively being written back to the disk */
-  memoryWritebackBytes?: number | null | undefined;
-  /** Memory used by FUSE for temporary writeback buffers */
-  memoryWritebackTmpBytes?: number | null | undefined;
-  /** Memory consumed by the zswap backend, compressed */
-  memoryZSwapBytes?: number | null | undefined;
-  /** Amount of anonymous memory stored in zswap, uncompressed */
-  memoryZSwappedBytes?: number | null | undefined;
-  mounts?: MconnTelemetrySnapshotMountsList | null | undefined;
-  netdevs?: MconnTelemetrySnapshotNetdevsList | null | undefined;
-  /** Platform identifier */
-  platform?: string | null | undefined;
-  qdiscs?: MconnTelemetrySnapshotQdiscsList | null | undefined;
-  routes?: MconnTelemetrySnapshotRoutesList | null | undefined;
-  /** Site identifier */
-  siteId?: string | null | undefined;
-  /** Number of ICMP Address Mask Reply messages received */
-  snmpIcmpInAddrMaskReps?: number | null | undefined;
-  /** Number of ICMP Address Mask Request messages received */
-  snmpIcmpInAddrMasks?: number | null | undefined;
-  /** Number of ICMP messages received with bad checksums */
-  snmpIcmpInCsumErrors?: number | null | undefined;
-  /** Number of ICMP Destination Unreachable messages received */
-  snmpIcmpInDestUnreachs?: number | null | undefined;
-  /** Number of ICMP Echo Reply messages received */
-  snmpIcmpInEchoReps?: number | null | undefined;
-  /** Number of ICMP Echo (request) messages received */
-  snmpIcmpInEchos?: number | null | undefined;
-  /** Number of ICMP messages received with ICMP-specific errors */
-  snmpIcmpInErrors?: number | null | undefined;
-  /** Number of ICMP messages received */
-  snmpIcmpInMsgs?: number | null | undefined;
-  /** Number of ICMP Parameter Problem messages received */
-  snmpIcmpInParmProbs?: number | null | undefined;
-  /** Number of ICMP Redirect messages received */
-  snmpIcmpInRedirects?: number | null | undefined;
-  /** Number of ICMP Source Quench messages received */
-  snmpIcmpInSrcQuenchs?: number | null | undefined;
-  /** Number of ICMP Time Exceeded messages received */
-  snmpIcmpInTimeExcds?: number | null | undefined;
-  /** Number of ICMP Address Mask Request messages received */
-  snmpIcmpInTimestampReps?: number | null | undefined;
-  /** Number of ICMP Timestamp (request) messages received */
-  snmpIcmpInTimestamps?: number | null | undefined;
-  /** Number of ICMP Address Mask Reply messages sent */
-  snmpIcmpOutAddrMaskReps?: number | null | undefined;
-  /** Number of ICMP Address Mask Request messages sent */
-  snmpIcmpOutAddrMasks?: number | null | undefined;
-  /** Number of ICMP Destination Unreachable messages sent */
-  snmpIcmpOutDestUnreachs?: number | null | undefined;
-  /** Number of ICMP Echo Reply messages sent */
-  snmpIcmpOutEchoReps?: number | null | undefined;
-  /** Number of ICMP Echo (request) messages sent */
-  snmpIcmpOutEchos?: number | null | undefined;
-  /** Number of ICMP messages which this entity did not send due to ICMP-specific errors */
-  snmpIcmpOutErrors?: number | null | undefined;
-  /** Number of ICMP messages attempted to send */
-  snmpIcmpOutMsgs?: number | null | undefined;
-  /** Number of ICMP Parameter Problem messages sent */
-  snmpIcmpOutParmProbs?: number | null | undefined;
-  /** Number of ICMP Redirect messages sent */
-  snmpIcmpOutRedirects?: number | null | undefined;
-  /** Number of ICMP Source Quench messages sent */
-  snmpIcmpOutSrcQuenchs?: number | null | undefined;
-  /** Number of ICMP Time Exceeded messages sent */
-  snmpIcmpOutTimeExcds?: number | null | undefined;
-  /** Number of ICMP Timestamp Reply messages sent */
-  snmpIcmpOutTimestampReps?: number | null | undefined;
-  /** Number of ICMP Timestamp (request) messages sent */
-  snmpIcmpOutTimestamps?: number | null | undefined;
-  /** Default value of the Time-To-Live field of the IP header */
-  snmpIpDefaultTtl?: number | null | undefined;
-  /** Number of datagrams forwarded to their final destination */
-  snmpIpForwDatagrams?: number | null | undefined;
-  /** Set when acting as an IP gateway */
-  snmpIpForwardingEnabled?: boolean | null | undefined;
-  /** Number of datagrams generated by fragmentation */
-  snmpIpFragCreates?: number | null | undefined;
-  /** Number of datagrams discarded because fragmentation failed */
-  snmpIpFragFails?: number | null | undefined;
-  /** Number of datagrams successfully fragmented */
-  snmpIpFragOks?: number | null | undefined;
-  /** Number of input datagrams discarded due to errors in the IP address */
-  snmpIpInAddrErrors?: number | null | undefined;
-  /** Number of input datagrams successfully delivered to IP user-protocols */
-  snmpIpInDelivers?: number | null | undefined;
-  /** Number of input datagrams otherwise discarded */
-  snmpIpInDiscards?: number | null | undefined;
-  /** Number of input datagrams discarded due to errors in the IP header */
-  snmpIpInHdrErrors?: number | null | undefined;
-  /** Number of input datagrams received from interfaces */
-  snmpIpInReceives?: number | null | undefined;
-  /** Number of input datagrams discarded due unknown or unsupported protocol */
-  snmpIpInUnknownProtos?: number | null | undefined;
-  /** Number of output datagrams otherwise discarded */
-  snmpIpOutDiscards?: number | null | undefined;
-  /** Number of output datagrams discarded because no route matched */
-  snmpIpOutNoRoutes?: number | null | undefined;
-  /** Number of datagrams supplied for transmission */
-  snmpIpOutRequests?: number | null | undefined;
-  /** Number of failures detected by the reassembly algorithm */
-  snmpIpReasmFails?: number | null | undefined;
-  /** Number of datagrams successfully reassembled */
-  snmpIpReasmOks?: number | null | undefined;
-  /** Number of fragments received which needed to be reassembled */
-  snmpIpReasmReqds?: number | null | undefined;
-  /** Number of seconds fragments are held while awaiting reassembly */
-  snmpIpReasmTimeout?: number | null | undefined;
-  /** Number of times TCP transitions to SYN-SENT from CLOSED */
-  snmpTcpActiveOpens?: number | null | undefined;
-  /** Number of times TCP transitions to CLOSED from SYN-SENT or SYN-RCVD, plus transitions to LISTEN from SYN-RCVD */
-  snmpTcpAttemptFails?: number | null | undefined;
-  /** Number of TCP connections in ESTABLISHED or CLOSE-WAIT */
-  snmpTcpCurrEstab?: number | null | undefined;
-  /** Number of times TCP transitions to CLOSED from ESTABLISHED or CLOSE-WAIT */
-  snmpTcpEstabResets?: number | null | undefined;
-  /** Number of TCP segments received with checksum errors */
-  snmpTcpInCsumErrors?: number | null | undefined;
-  /** Number of TCP segments received in error */
-  snmpTcpInErrs?: number | null | undefined;
-  /** Number of TCP segments received */
-  snmpTcpInSegs?: number | null | undefined;
-  /** Limit on the total number of TCP connections */
-  snmpTcpMaxConn?: number | null | undefined;
-  /** Number of TCP segments sent with RST flag */
-  snmpTcpOutRsts?: number | null | undefined;
-  /** Number of TCP segments sent */
-  snmpTcpOutSegs?: number | null | undefined;
-  /** Number of times TCP transitions to SYN-RCVD from LISTEN */
-  snmpTcpPassiveOpens?: number | null | undefined;
-  /** Number of TCP segments retransmitted */
-  snmpTcpRetransSegs?: number | null | undefined;
-  /** Maximum value permitted by a TCP implementation for the retransmission timeout (milliseconds) */
-  snmpTcpRtoMax?: number | null | undefined;
-  /** Minimum value permitted by a TCP implementation for the retransmission timeout (milliseconds) */
-  snmpTcpRtoMin?: number | null | undefined;
-  /** Number of UDP datagrams delivered to UDP applications */
-  snmpUdpInDatagrams?: number | null | undefined;
-  /** Number of UDP datagrams failed to be delivered for reasons other than lack of application at the destination port */
-  snmpUdpInErrors?: number | null | undefined;
-  /** Number of UDP datagrams received for which there was not application at the destination port */
-  snmpUdpNoPorts?: number | null | undefined;
-  /** Number of UDP datagrams sent */
-  snmpUdpOutDatagrams?: number | null | undefined;
-  /** Boottime of the system (seconds since the Unix epoch) */
-  systemBootTimeS?: number | null | undefined;
-  /** Time the Snapshot was recorded (seconds since the Unix epoch) */
-  t: number;
-  thermals?: MconnTelemetrySnapshotThermalsList | null | undefined;
-  tunnels?: MconnTelemetrySnapshotTunnelsList | null | undefined;
-  /** Sum of how much time each core has spent idle */
-  uptimeIdleMs?: number | null | undefined;
-  /** Uptime of the system, including time spent in suspend */
-  uptimeTotalMs?: number | null | undefined;
-  /** Version */
-  v: string;
-}
-export type ListConnectorSnapshotLatestsResponseItemsList = Array<MconnTelemetrySnapshot>;
-export interface ListConnectorSnapshotLatestsResponse {
-  count: number;
-  items: ListConnectorSnapshotLatestsResponseItemsList;
-}
-export interface ListConnectorSnapshotsRequest {
-  /** Account identifier */
-  accountId: string;
-  connectorId: string;
-  from: number;
-  to: number;
-  limit?: number | undefined;
-  cursor?: string | undefined;
-}
-export interface MconnTelemetrySnapshotMetadata {
-  /** Time the Snapshot was collected (seconds since the Unix epoch) */
-  a: number;
-  /** Time the Snapshot was recorded (seconds since the Unix epoch) */
-  t: number;
-}
-export type ListConnectorSnapshotsResponseItemsList = Array<MconnTelemetrySnapshotMetadata>;
-export interface ListConnectorSnapshotsResponse {
-  count: number;
-  cursor?: string | null | undefined;
-  items: ListConnectorSnapshotsResponseItemsList;
+  interconnects?: ListCfInterconnectsResponseInterconnects | null | undefined;
 }
 export interface ListGreTunnelsRequest {
   /** Identifier */
@@ -3611,9 +3432,9 @@ export interface ListGreTunnelsRequest {
   /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type ListGreTunnelsResponseGreTunnelsList = Array<MagicGreTunnel>;
+export type ListGreTunnelsResponseGreTunnels = Array<GreTunnel>;
 export interface ListGreTunnelsResponse {
-  greTunnels?: ListGreTunnelsResponseGreTunnelsList | null | undefined;
+  greTunnels?: ListGreTunnelsResponseGreTunnels | null | undefined;
 }
 export interface ListIpsecTunnelsRequest {
   /** Identifier */
@@ -3621,20 +3442,18 @@ export interface ListIpsecTunnelsRequest {
   /** If true, the health check target in the response body will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
-export type ListIpsecTunnelsResponseIpsecTunnelsList = Array<MagicIpsecTunnel>;
+export type ListIpsecTunnelsResponseIpsecTunnels = Array<IpsecTunnel>;
 export interface ListIpsecTunnelsResponse {
-  ipsecTunnels?: ListIpsecTunnelsResponseIpsecTunnelsList | null | undefined;
+  ipsecTunnels?: ListIpsecTunnelsResponseIpsecTunnels | null | undefined;
 }
 export interface ListPcapsRequest {
   /** Identifier. */
   accountId: string;
 }
-export type ListPcapsResponseBodyItem =
-  | MagicVisibilityPcapsPcapsResponseSimple
-  | MagicVisibilityPcapsPcapsResponseFull;
-export type ListPcapsResponseBodyList = Array<ListPcapsResponseBodyItem>;
+export type ListPcapsResponseResultItem = PcapsResponseSimple | PcapsResponseFull;
+export type ListPcapsResponseResult = Array<ListPcapsResponseResultItem>;
 export interface ListPcapsResponse {
-  result: ListPcapsResponseBodyList;
+  result: ListPcapsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3642,8 +3461,8 @@ export interface ListRedundancyGroupsRequest {
   /** Identifier */
   accountId: string;
 }
-export type MagicRedundancyGroupWithMembersMemberDataList = Array<MagicRedundancyMemberData>;
-export interface MagicRedundancyGroupWithMembers {
+export type RedundancyGroupWithMemberData = Array<RedundancyMemberData>;
+export interface RedundancyGroupWithMembers {
   createdOn?: string | null | undefined;
   /** Optional description */
   description?: string | null | undefined;
@@ -3652,20 +3471,19 @@ export interface MagicRedundancyGroupWithMembers {
   modifiedOn?: string | null | undefined;
   /** Human-readable name */
   name?: string | null | undefined;
-  memberData?: MagicRedundancyGroupWithMembersMemberDataList | null | undefined;
+  memberData?: RedundancyGroupWithMemberData | null | undefined;
 }
-export type ListRedundancyGroupsResponseRedundancyGroupsList =
-  Array<MagicRedundancyGroupWithMembers>;
+export type ListRedundancyGroupsResponseRedundancyGroups = Array<RedundancyGroupWithMembers>;
 export interface ListRedundancyGroupsResponse {
-  redundancyGroups?: ListRedundancyGroupsResponseRedundancyGroupsList | null | undefined;
+  redundancyGroups?: ListRedundancyGroupsResponseRedundancyGroups | null | undefined;
 }
 export interface ListRoutesRequest {
   /** Identifier */
   accountId: string;
 }
-export type ListRoutesResponseRoutesList = Array<MagicRoute>;
+export type ListRoutesResponseRoutes = Array<MagicRoute>;
 export interface ListRoutesResponse {
-  routes?: ListRoutesResponseRoutesList | null | undefined;
+  routes?: ListRoutesResponseRoutes | null | undefined;
 }
 export interface ListSiteAclsRequest {
   /** Identifier */
@@ -3674,36 +3492,47 @@ export interface ListSiteAclsRequest {
   siteId: string;
 }
 /** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type MagicAclProtocolsItem = "tcp" | "udp" | "icmp";
-export type MagicAclProtocolsList = Array<MagicAclProtocolsItem>;
+export type MagicAclProtocol = "tcp" | "udp" | "icmp";
+export type MagicAclProtocols = Array<MagicAclProtocol>;
 /** Bidirectional ACL policy for network traffic within a site. */
 export interface MagicAcl {
   /** Description for the ACL. */
   description?: string | null | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  lan_1?: MagicLanAclConfiguration | null | undefined;
-  lan_2?: MagicLanAclConfiguration | null | undefined;
+  lan_1?: LanAclConfiguration | null | undefined;
+  lan_2?: LanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: MagicAclProtocolsList | null | undefined;
+  protocols?: MagicAclProtocols | null | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
   unidirectional?: boolean | null | undefined;
 }
-export type ListSiteAclsResponseBodyList = Array<MagicAcl>;
+export type ListSiteAclsResponseResult = Array<MagicAcl>;
 export interface ListSiteAclsResponse {
-  result: ListSiteAclsResponseBodyList;
+  result: ListSiteAclsResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
+export interface ListSiteAppConfigurationRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+}
+export type ListSiteAppConfigurationResponseResult = Array<AppConfig>;
+export type ListSiteAppConfigurationResponse = ListSiteAppConfigurationResponseResult;
 export interface ListSiteLansRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
 }
-export type ListSiteLansResponseBodyList = Array<MagicLan>;
+export type ListSiteLansResponseResult = Array<MagicLan>;
 export interface ListSiteLansResponse {
-  result: ListSiteLansResponseBodyList;
+  result: ListSiteLansResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -3714,368 +3543,37 @@ export interface ListSitesRequest {
   connectorid?: string | undefined;
 }
 export interface MagicSite {
+  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  location?: MagicSiteLocation | null | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | null | undefined;
+  /** The name of the site. */
   name?: string | null | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
-export type ListSitesResponseBodyList = Array<MagicSite>;
+export type ListSitesResponseResult = Array<MagicSite>;
 export interface ListSitesResponse {
-  result: ListSitesResponseBodyList;
+  result: ListSitesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListSitesAppConfigurationRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-}
-export type ListSitesAppConfigurationResponseBodyList = Array<MagicAppConfig>;
-export type ListSitesAppConfigurationResponse = ListSitesAppConfigurationResponseBodyList;
 export interface ListSiteWansRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   siteId: string;
 }
-export type ListSiteWansResponseBodyList = Array<MagicWan>;
+export type ListSiteWansResponseResult = Array<MagicWan>;
 export interface ListSiteWansResponse {
-  result: ListSiteWansResponseBodyList;
+  result: ListSiteWansResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export interface PatchAppRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  accountAppId: string;
-  hostnames?: MagicAppHostnames | undefined;
-  ipSubnets?: MagicAppSubnets | undefined;
-  name?: string | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | undefined;
-  type?: string | undefined;
-}
-export interface PatchAppResponse {
-  accountAppId: string;
-  hostnames?: MagicAppHostnames | null | undefined;
-  ipSubnets?: MagicAppSubnets | null | undefined;
-  name?: string | null | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
-  type?: string | null | undefined;
-}
-export interface PatchCf1SiteRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  cf1SiteId: string;
-  /** A human-provided description of the CF1 Site. */
-  description?: string | undefined;
-  location?: MagicCf1SiteLocation | undefined;
-  /** A human-provided name describing the CF1 Site that should be unique within the account. */
-  name?: string | undefined;
-}
-export interface PatchCf1SiteResponse {
-  createdOn?: string | null | undefined;
-  /** A human-provided description of the CF1 Site. */
-  description?: string | null | undefined;
-  /** Identifier */
-  id?: string | null | undefined;
-  location?: MagicCf1SiteLocation | null | undefined;
-  modifiedOn?: string | null | undefined;
-  /** A human-provided name describing the CF1 Site that should be unique within the account. */
-  name: string;
-}
-/** Allowed days of the week for upgrades. Default is all days. */
-export type PatchConnectorRequestInterruptWindowDaysOfWeekList = Array<
-  MconnDayOfWeek | (string & {})
->;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type PatchConnectorRequestInterruptWindowEmbargoDatesList = Array<string>;
-export interface PatchConnectorRequest {
-  accountId: string;
-  connectorId: string;
-  activated?: boolean | undefined;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek?: PatchConnectorRequestInterruptWindowDaysOfWeekList | undefined;
-  interruptWindowDurationHours?: number | undefined;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates?: PatchConnectorRequestInterruptWindowEmbargoDatesList | undefined;
-  interruptWindowHourOfDay?: number | undefined;
-  notes?: string | undefined;
-  timezone?: string | undefined;
-  /** When true, regenerate license key for the connector. */
-  provisionLicense?: boolean | undefined;
-}
-/** Allowed days of the week for upgrades. Default is all days. */
-export type PatchConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type PatchConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
-export interface PatchConnectorResponse {
-  activated: boolean;
-  device?: MconnCustomerDevice | null | undefined;
-  id: string;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: PatchConnectorResponseInterruptWindowDaysOfWeekList;
-  interruptWindowDurationHours: number;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: PatchConnectorResponseInterruptWindowEmbargoDatesList;
-  interruptWindowHourOfDay: number;
-  lastHeartbeat?: string | null | undefined;
-  lastSeenVersion?: string | null | undefined;
-  lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
-  notes: string;
-  timezone: string;
-}
-export interface PatchSiteRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-  connectorId?: string | undefined;
-  description?: string | undefined;
-  /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
-  haMode?: boolean | undefined;
-  location?: MagicSiteLocation | undefined;
-  name?: string | undefined;
-  secondaryConnectorId?: string | undefined;
-}
-export interface PatchSiteResponse {
-  connectorId?: string | null | undefined;
-  description?: string | null | undefined;
-  /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
-  haMode?: boolean | null | undefined;
-  id?: string | null | undefined;
-  location?: MagicSiteLocation | null | undefined;
-  name?: string | null | undefined;
-  secondaryConnectorId?: string | null | undefined;
-}
-/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type PatchSiteAclRequestProtocolsItem = "tcp" | "udp" | "icmp";
-export type PatchSiteAclRequestProtocolsList = Array<
-  PatchSiteAclRequestProtocolsItem | (string & {})
->;
-export interface PatchSiteAclRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-  /** Identifier */
-  aclId: string;
-  /** Description for the ACL. */
-  description?: string | undefined;
-  forwardLocally?: boolean | undefined;
-  lan_1?: MagicLanAclConfiguration | undefined;
-  lan_2?: MagicLanAclConfiguration | undefined;
-  /** The name of the ACL. */
-  name?: string | undefined;
-  protocols?: PatchSiteAclRequestProtocolsList | undefined;
-  unidirectional?: boolean | undefined;
-}
-/** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type PatchSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type PatchSiteAclResponseProtocolsList = Array<PatchSiteAclResponseProtocolsItem>;
-export interface PatchSiteAclResponse {
-  /** Description for the ACL. */
-  description?: string | null | undefined;
-  forwardLocally?: boolean | null | undefined;
-  id?: string | null | undefined;
-  lan_1?: MagicLanAclConfiguration | null | undefined;
-  lan_2?: MagicLanAclConfiguration | null | undefined;
-  /** The name of the ACL. */
-  name?: string | null | undefined;
-  protocols?: PatchSiteAclResponseProtocolsList | null | undefined;
-  unidirectional?: boolean | null | undefined;
-}
-export type PatchSiteLanRequestRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export type PatchSiteLanRequestRoutedSubnetsList = Array<MagicRoutedSubnet>;
-export interface PatchSiteLanRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-  /** Identifier */
-  lanId: string;
-  bondId?: number | undefined;
-  /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
-  haLink?: boolean | undefined;
-  /** mark true to use this LAN for source-based breakout traffic */
-  isBreakout?: boolean | undefined;
-  /** mark true to use this LAN for source-based prioritized traffic */
-  isPrioritized?: boolean | undefined;
-  name?: string | undefined;
-  nat?: MagicNat | undefined;
-  physport?: number | undefined;
-  remoteSubnets?: PatchSiteLanRequestRemoteSubnetsList | undefined;
-  routedSubnets?: PatchSiteLanRequestRoutedSubnetsList | undefined;
-  staticAddressing?: MagicLanStaticAddressing | undefined;
-  vlanTag?: number | undefined;
-}
-export type PatchSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export type PatchSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
-export interface PatchSiteLanResponse {
-  bondId?: number | null | undefined;
-  /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
-  haLink?: boolean | null | undefined;
-  id?: string | null | undefined;
-  /** mark true to use this LAN for source-based breakout traffic */
-  isBreakout?: boolean | null | undefined;
-  /** mark true to use this LAN for source-based prioritized traffic */
-  isPrioritized?: boolean | null | undefined;
-  name?: string | null | undefined;
-  nat?: MagicNat | null | undefined;
-  physport?: number | null | undefined;
-  remoteSubnets?: PatchSiteLanResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: PatchSiteLanResponseRoutedSubnetsList | null | undefined;
-  siteId?: string | null | undefined;
-  staticAddressing?: MagicLanStaticAddressing | null | undefined;
-  vlanTag?: number | null | undefined;
-}
-/** Magic WAN health check rate for tunnels created on this link. */
-export type PatchSiteWanRequestHealthCheckRate = "low" | "mid" | "high";
-/** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. */
-export interface MagicWanStaticAddressingUpdate {
-  address?: string | undefined;
-  gatewayAddress?: string | undefined;
-  secondaryAddress?: string | undefined;
-  /** Gateway address for the secondary connector of a high availability site. Set to null to remove it. */
-  secondaryGatewayAddress?: string | null | undefined;
-}
-export interface PatchSiteWanRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-  /** Identifier */
-  wanId: string;
-  /** Magic WAN health check rate for tunnels created on this link. */
-  healthCheckRate?: PatchSiteWanRequestHealthCheckRate | (string & {}) | undefined;
-  loadBalanceInnerFlows?: boolean | null | undefined;
-  name?: string | undefined;
-  physport?: number | undefined;
-  priority?: number | undefined;
-  /** Provisioned download rate of the WAN circuit in kilobits per second. Set to null to remove it. */
-  provisionedDownloadKbps?: number | null | undefined;
-  /** Provisioned upload rate of the WAN circuit in kilobits per second. Set to null to remove it. */
-  provisionedUploadKbps?: number | null | undefined;
-  staticAddressing?: MagicWanStaticAddressingUpdate | undefined;
-  vlanTag?: number | undefined;
-}
-/** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-export type PatchSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
-export interface PatchSiteWanResponse {
-  /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
-  healthCheckRate?: PatchSiteWanResponseHealthCheckRate | null | undefined;
-  id?: string | null | undefined;
-  loadBalanceInnerFlows?: boolean | null | undefined;
-  name?: string | null | undefined;
-  physport?: number | null | undefined;
-  /** Priority of WAN for traffic loadbalancing. */
-  priority?: number | null | undefined;
-  /** Provisioned download rate of the WAN circuit in kilobits per second. */
-  provisionedDownloadKbps?: number | null | undefined;
-  /** Provisioned upload rate of the WAN circuit in kilobits per second. */
-  provisionedUploadKbps?: number | null | undefined;
-  siteId?: string | null | undefined;
-  staticAddressing?: MagicWanStaticAddressing | null | undefined;
-  vlanTag?: number | null | undefined;
-}
-export interface PskGenerateIpsecTunnelRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  ipsecTunnelId: string;
-}
-export interface PskGenerateIpsecTunnelResponse {
-  ipsecTunnelId?: string | null | undefined;
-  psk?: string | Redacted.Redacted<string> | null | undefined;
-  pskMetadata?: MagicPskMetadata | null | undefined;
-}
-/** A PSK entry for a specific IPsec tunnel. */
-export interface MagicIpsecTunnelPskEntryInput {
-  psk: string | Redacted.Redacted<string>;
-}
-/** List of tunnel ID and PSK pairs. */
-export type PskSetIpsecTunnelRequestPsksList = Array<MagicIpsecTunnelPskEntryInput>;
-export interface PskSetIpsecTunnelRequest {
-  /** Identifier */
-  accountId: string;
-  /** If `true`, only run validation without persisting changes. */
-  validateOnly?: boolean | undefined;
-  /** List of tunnel ID and PSK pairs. */
-  psks: PskSetIpsecTunnelRequestPsksList;
-}
-/** A successfully applied PSK for an IPsec tunnel. */
-export interface MagicIpsecTunnelAppliedPsk {
-  /** The IKE identifier used for this tunnel on the Cloudflare edge. */
-  ipsecId: string;
-  ipsecTunnelId: string;
-  psk: string | Redacted.Redacted<string>;
-  pskMetadata: MagicPskMetadata;
-}
-/** Map of tunnel IDs to successfully applied PSK details. */
-export type PskSetIpsecTunnelResponseSuccessfullyAppliedPsksMap = {
-  [key: string]: MagicIpsecTunnelAppliedPsk | undefined;
-};
-/** Map of tunnel IDs to failure reasons for PSKs that could not be applied. */
-export type PskSetIpsecTunnelResponseUnappliedPsksMap = { [key: string]: string | undefined };
-export interface PskSetIpsecTunnelResponse {
-  /** Map of tunnel IDs to successfully applied PSK details. */
-  successfullyAppliedPsks?: PskSetIpsecTunnelResponseSuccessfullyAppliedPsksMap | null | undefined;
-  /** Map of tunnel IDs to failure reasons for PSKs that could not be applied. */
-  unappliedPsks?: PskSetIpsecTunnelResponseUnappliedPsksMap | null | undefined;
-}
-export interface PutCfInterconnectRequestGre {
-  /** The IP address assigned to the Cloudflare side of the GRE tunnel created as part of the Interconnect. */
-  cloudflareEndpoint?: string | undefined;
-}
-/** How frequent the health check is run. The default value is `mid`. */
-export type MagicInterconnectHealthCheckInputRate = "low" | "mid" | "high";
-/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-export type MagicInterconnectHealthCheckInputTarget = MagicHealthCheckTargetInput | string;
-/** The type of healthcheck to run, reply or request. The default value is `reply`. */
-export type MagicInterconnectHealthCheckInputType = "reply" | "request";
-/** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-export type MagicInterconnectHealthCheckInputDirection = "unidirectional" | "bidirectional";
-export interface MagicInterconnectHealthCheckInput {
-  /** Determines whether to run healthchecks for a tunnel. */
-  enabled?: boolean | undefined;
-  /** How frequent the health check is run. The default value is `mid`. */
-  rate?: MagicInterconnectHealthCheckInputRate | (string & {}) | undefined;
-  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
-  target?: MagicInterconnectHealthCheckInputTarget | undefined;
-  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
-  type?: MagicInterconnectHealthCheckInputType | (string & {}) | undefined;
-  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
-  direction?: MagicInterconnectHealthCheckInputDirection | (string & {}) | undefined;
-  /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
-  source?: string | undefined;
-}
-export interface PutCfInterconnectRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  cfInterconnectId: string;
-  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
-  xMagicNewHcTarget?: boolean | undefined;
-  automaticReturnRouting?: boolean | undefined;
-  bgp?: MagicInterconnectBgpConfig | undefined;
-  description?: string | undefined;
-  gre?: PutCfInterconnectRequestGre | undefined;
-  healthCheck?: MagicInterconnectHealthCheckInput | undefined;
-  interfaceAddress?: string | undefined;
-  interfaceAddress6?: string | undefined;
-  mtu?: number | undefined;
-  name?: string | undefined;
-}
-export interface PutCfInterconnectResponse {
-  modified?: boolean | null | undefined;
-  modifiedInterconnect?: MagicInterconnect | null | undefined;
 }
 export interface StopPcapRequest {
   /** Identifier. */
@@ -4084,7 +3582,7 @@ export interface StopPcapRequest {
   pcapId: string;
 }
 export interface StopPcapResponse {}
-export interface UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
+export interface UpdateAdvancedDnsProtectionConfigDnsProtectionRuleRequest {
   /** The ID of the account. */
   accountId: string;
   /** The UUID of the DNS Protection rule to update. */
@@ -4100,7 +3598,7 @@ export interface UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest {
   /** The new rate sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
   rateSensitivity?: string | undefined;
 }
-export interface UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
+export interface UpdateAdvancedDnsProtectionConfigDnsProtectionRuleResponse {
   /** Whether to block DNS ANY queries. Defaults to true. */
   blockAnyQueries: boolean;
   /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
@@ -4122,144 +3620,344 @@ export interface UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse {
   /** The scope for the DNS Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
   scope: string;
 }
+export interface UpdateAdvancedTcpProtectionConfigAllowlistPrefixRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the allowlist prefix to update. */
+  prefixId: string;
+  /** A comment describing the allowlist prefix. Optional. */
+  comment?: string | undefined;
+  /** Whether to enable the allowlist prefix into effect. Optional. */
+  enabled?: boolean | undefined;
+}
+export interface UpdateAdvancedTcpProtectionConfigAllowlistPrefixResponse {
+  /** An optional comment describing the allowlist prefix. */
+  comment: string;
+  /** The creation timestamp of the allowlist prefix. */
+  createdOn: string;
+  /** Whether to enable the allowlist prefix into effect. Defaults to false. */
+  enabled: boolean;
+  /** The unique ID of the allowlist prefix. */
+  id: string;
+  /** The last modification timestamp of the allowlist prefix. */
+  modifiedOn: string;
+  /** The allowlist prefix in CIDR format. */
+  prefix: string;
+}
+export interface UpdateAdvancedTcpProtectionConfigPrefixRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the prefix to update. */
+  prefixId: string;
+  /** A new comment for the prefix. Optional. */
+  comment?: string | undefined;
+  /** Whether to exclude the prefix from protection. Optional. */
+  excluded?: boolean | undefined;
+}
+export interface UpdateAdvancedTcpProtectionConfigPrefixResponse {
+  /** A comment describing the prefix. */
+  comment: string;
+  /** The creation timestamp of the prefix. */
+  createdOn: string;
+  /** Whether to exclude the prefix from protection. */
+  excluded: boolean;
+  /** The unique ID of the prefix. */
+  id: string;
+  /** The last modification timestamp of the prefix. */
+  modifiedOn: string;
+  /** The prefix in CIDR format. */
+  prefix: string;
+}
+export interface UpdateAdvancedTcpProtectionConfigSynProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the filter to update. */
+  filterId: string;
+  /** The new filter expression. Optional. */
+  expression?: string | undefined;
+  /** The new mode for the filter. Optional. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode?: string | undefined;
+}
+export interface UpdateAdvancedTcpProtectionConfigSynProtectionFilterResponse {
+  /** The creation timestamp of the expression filter. */
+  createdOn: string;
+  /** The filter expression. */
+  expression: string;
+  /** The unique ID of the expression filter. */
+  id: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the expression filter. */
+  modifiedOn: string;
+}
+export interface UpdateAdvancedTcpProtectionConfigSynProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the SYN Protection rule to update. */
+  ruleId: string;
+  /** The new burst sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity?: string | undefined;
+  /** The new mitigation type. Optional. Must be one of 'challenge' or 'retransmit'. */
+  mitigationType?: string | undefined;
+  /** The new mode for SYN Protection. Optional. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode?: string | undefined;
+  /** The new rate sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity?: string | undefined;
+}
+export interface UpdateAdvancedTcpProtectionConfigSynProtectionRuleResponse {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the SYN Protection rule. */
+  createdOn: string;
+  /** The unique ID of the SYN Protection rule. */
+  id: string;
+  /** The type of mitigation for SYN Protection. Must be one of 'challenge' or 'retransmit'. */
+  mitigationType: string;
+  /** The mode for SYN Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the SYN Protection rule. */
+  modifiedOn: string;
+  /** The name of the SYN Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the SYN Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export interface UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the filter to update. */
+  filterId: string;
+  /** The new filter expression. Optional. */
+  expression?: string | undefined;
+  /** The new mode for the filter. Optional. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode?: string | undefined;
+}
+export interface UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse {
+  /** The creation timestamp of the expression filter. */
+  createdOn: string;
+  /** The filter expression. */
+  expression: string;
+  /** The unique ID of the expression filter. */
+  id: string;
+  /** The filter's mode. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the expression filter. */
+  modifiedOn: string;
+}
+export interface UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest {
+  /** The ID of the account. */
+  accountId: string;
+  /** The UUID of the TCP Flow Protection rule to update. */
+  ruleId: string;
+  /** The new burst sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity?: string | undefined;
+  /** The new mode for TCP Flow Protection. Optional. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode?: string | undefined;
+  /** The new rate sensitivity. Optional. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity?: string | undefined;
+}
+export interface UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse {
+  /** The burst sensitivity. Must be one of 'low', 'medium', 'high'. */
+  burstSensitivity: string;
+  /** The creation timestamp of the TCP Flow Protection rule. */
+  createdOn: string;
+  /** The unique ID of the TCP Flow Protection rule. */
+  id: string;
+  /** The mode for TCP Flow Protection. Must be one of 'enabled', 'disabled', 'monitoring'. */
+  mode: string;
+  /** The last modification timestamp of the TCP Flow Protection rule. */
+  modifiedOn: string;
+  /** The name of the TCP Flow Protection rule. Value is relative to the 'scope' setting. For 'global' scope, name should be 'global'. For either the 'region' or 'datacenter' scope, name should be the actual name of the region or datacenter, e.g., 'wnam' or 'lax'. */
+  name: string;
+  /** The rate sensitivity. Must be one of 'low', 'medium', 'high'. */
+  rateSensitivity: string;
+  /** The scope for the TCP Flow Protection rule. Must be one of 'global', 'region', or 'datacenter'. */
+  scope: string;
+}
+export interface UpdateAdvancedTcpProtectionConfigTcpProtectionStatusRequest {
+  /** The account ID. */
+  accountId: string;
+  /** Enables or disables protection. */
+  enabled: boolean;
+}
+export interface UpdateAdvancedTcpProtectionConfigTcpProtectionStatusResponse {
+  enabled: boolean;
+}
 export interface UpdateAppRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   accountAppId: string;
-  hostnames?: MagicAppHostnames | undefined;
-  ipSubnets?: MagicAppSubnets | undefined;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | undefined;
+  /** Display name for the app. */
   name?: string | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | undefined;
+  /** Category of the app. */
   type?: string | undefined;
 }
 export interface UpdateAppResponse {
+  /** Magic account app ID. */
   accountAppId: string;
-  hostnames?: MagicAppHostnames | null | undefined;
-  ipSubnets?: MagicAppSubnets | null | undefined;
+  /** FQDNs to associate with traffic decisions. */
+  hostnames?: AppHostnames | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  ipSubnets?: AppSubnets | null | undefined;
+  /** Display name for the app. */
   name?: string | null | undefined;
-  sourceSubnets?: MagicAppSourceSubnets | null | undefined;
+  /** IPv4 CIDRs to associate with traffic decisions. (IPv6 CIDRs are currently unsupported) */
+  sourceSubnets?: AppSourceSubnets | null | undefined;
+  /** Category of the app. */
   type?: string | null | undefined;
 }
-/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-export type UpdateBgpFilterProfileRequestTargetsList = Array<string>;
-export interface UpdateBgpFilterProfileRequest {
+export interface UpdateCf1SiteRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
-  profileId: string;
-  /** Description of the filter profile */
+  cf1SiteId: string;
+  /** A human-provided description of the CF1 Site. */
   description?: string | undefined;
-  matchAction?: MagicBgpFilterMatchAction | (string & {}) | undefined;
-  /** Friendly name for the filter profile */
+  location?: Cf1SiteLocation | undefined;
+  /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name?: string | undefined;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets?: UpdateBgpFilterProfileRequestTargetsList | undefined;
 }
-/** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-export type UpdateBgpFilterProfileResponseTargetsList = Array<string>;
-export interface UpdateBgpFilterProfileResponse {
+export interface UpdateCf1SiteResponse {
   createdOn?: string | null | undefined;
-  /** Description of the filter profile */
-  description: string;
-  id: string;
-  matchAction: MagicBgpFilterMatchAction;
+  /** A human-provided description of the CF1 Site. */
+  description?: string | null | undefined;
+  /** Identifier */
+  id?: string | null | undefined;
+  location?: Cf1SiteLocation | null | undefined;
   modifiedOn?: string | null | undefined;
-  /** Friendly name for the filter profile */
+  /** A human-provided name describing the CF1 Site that should be unique within the account. */
   name: string;
-  /** List of CIDR prefixes. Each entry may carry an optional suffix that specifies which prefix lengths to match relative to the prefix length N: '{X,Y}' matches prefix lengths in the inclusive range [X, Y] where N <= X <= Y <= max (max is 32 for IPv4, 128 for IPv6), '{X}' matches exactly length X (equivalent to {X,X}), '+' is shorthand for {N, max} (the prefix and all more-specific subnets, including at length N itself; valid even when N is the maximum length). Omit the suffix to match the prefix exactly at length N. */
-  targets: UpdateBgpFilterProfileResponseTargetsList;
 }
-/** Allowed days of the week for upgrades. Default is all days. */
-export type UpdateConnectorRequestInterruptWindowDaysOfWeekList = Array<
-  MconnDayOfWeek | (string & {})
->;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type UpdateConnectorRequestInterruptWindowEmbargoDatesList = Array<string>;
-export interface UpdateConnectorRequest {
+/** The configuration specific to GRE interconnects. Omitted in responses for version 1.5 interconnects. */
+export interface UpdateCfInterconnectRequestGre {
+  /** The IP address assigned to the Cloudflare side of the GRE tunnel created as part of the Interconnect. */
+  cloudflareEndpoint?: string | undefined;
+}
+/** How frequent the health check is run. The default value is `mid`. */
+export type InterconnectHealthCheckInputRate = "low" | "mid" | "high";
+/** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+export type InterconnectHealthCheckInputTarget = HealthCheckTargetInput | string;
+/** The type of healthcheck to run, reply or request. The default value is `reply`. */
+export type InterconnectHealthCheckInputType = "reply" | "request";
+/** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
+export type InterconnectHealthCheckInputDirection = "unidirectional" | "bidirectional";
+export interface InterconnectHealthCheckInput {
+  /** Determines whether to run healthchecks for a tunnel. */
+  enabled?: boolean | undefined;
+  /** How frequent the health check is run. The default value is `mid`. */
+  rate?: InterconnectHealthCheckInputRate | (string & {}) | undefined;
+  /** The destination address in a request type health check. After the healthcheck is decapsulated at the customer end of the tunnel, the ICMP echo will be forwarded to this address. This field defaults to `customer_gre_endpoint address`. This field is ignored for bidirectional healthchecks as the interface_address (not assigned to the Cloudflare side of the tunnel) is used as the target. Must be in object form if the x-magic-new-hc-target header is set to true and string form if x-magic-new-hc-target is absent or set to false. */
+  target?: InterconnectHealthCheckInputTarget | undefined;
+  /** The type of healthcheck to run, reply or request. The default value is `reply`. */
+  type?: InterconnectHealthCheckInputType | (string & {}) | undefined;
+  /** The direction of the flow of the healthcheck. Either unidirectional, where the probe comes to you via the interconnect and the result comes back to Cloudflare via the open Internet, or bidirectional where both the probe and result come and go via the interconnect. */
+  direction?: InterconnectHealthCheckInputDirection | (string & {}) | undefined;
+  /** The source IPv4 address used for bidirectional health checks. Supported only for version 1.5 interconnects. It is required when `direction` is `bidirectional` and must be omitted (and is cleared) when `direction` is `unidirectional`. The address must be within RFC1918 space, the approved link-local range 169.254.240.0/20, or the Cloudflare reserved range 198.41.199.224/27. */
+  source?: string | undefined;
+}
+export interface UpdateCfInterconnectRequest {
+  /** Identifier */
   accountId: string;
-  connectorId: string;
-  activated?: boolean | undefined;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek?: UpdateConnectorRequestInterruptWindowDaysOfWeekList | undefined;
-  interruptWindowDurationHours?: number | undefined;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates?: UpdateConnectorRequestInterruptWindowEmbargoDatesList | undefined;
-  interruptWindowHourOfDay?: number | undefined;
-  notes?: string | undefined;
-  timezone?: string | undefined;
-  /** When true, regenerate license key for the connector. */
-  provisionLicense?: boolean | undefined;
+  /** Identifier */
+  cfInterconnectId: string;
+  /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
+  xMagicNewHcTarget?: boolean | undefined;
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
+  automaticReturnRouting?: boolean | undefined;
+  bgp?: InterconnectBgpConfig | undefined;
+  /** An optional description of the interconnect. */
+  description?: string | undefined;
+  /** The configuration specific to GRE interconnects. Omitted in responses for version 1.5 interconnects. */
+  gre?: UpdateCfInterconnectRequestGre | undefined;
+  healthCheck?: InterconnectHealthCheckInput | undefined;
+  /** The IPv4 interface address for the interconnect. For MPLS Interconnects, use a /30 or /31 prefix. For GRE Interconnects, a /30 or /31 prefix may be used. Version 1.5 interconnects require a /31 prefix and may also use a prefix from the account's authorized prefixes; otherwise, select the subnet from RFC 1918 or the approved link-local ranges. */
+  interfaceAddress?: string | undefined;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
+  interfaceAddress6?: string | undefined;
+  /** The Maximum Transmission Unit (MTU) in bytes for the interconnect. The minimum value is 576. */
+  mtu?: number | undefined;
+  /** The name of the interconnect. The name cannot share a name with other tunnels. */
+  name?: string | undefined;
 }
-/** Allowed days of the week for upgrades. Default is all days. */
-export type UpdateConnectorResponseInterruptWindowDaysOfWeekList = Array<MconnDayOfWeek>;
-/** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-export type UpdateConnectorResponseInterruptWindowEmbargoDatesList = Array<string>;
-export interface UpdateConnectorResponse {
-  activated: boolean;
-  device?: MconnCustomerDevice | null | undefined;
-  id: string;
-  /** Allowed days of the week for upgrades. Default is all days. */
-  interruptWindowDaysOfWeek: UpdateConnectorResponseInterruptWindowDaysOfWeekList;
-  interruptWindowDurationHours: number;
-  /** List of dates (YYYY-MM-DD) when upgrades are blocked. */
-  interruptWindowEmbargoDates: UpdateConnectorResponseInterruptWindowEmbargoDatesList;
-  interruptWindowHourOfDay: number;
-  lastHeartbeat?: string | null | undefined;
-  lastSeenVersion?: string | null | undefined;
-  lastUpdated: string;
-  licenseKey?: string | Redacted.Redacted<string> | null | undefined;
-  notes: string;
-  timezone: string;
+export interface UpdateCfInterconnectResponse {
+  modified?: boolean | null | undefined;
+  modifiedInterconnect?: MagicInterconnect | null | undefined;
 }
 export interface UpdateGreTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   greTunnelId: string;
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
+  /** The IP address assigned to the Cloudflare side of the GRE tunnel. */
   cloudflareGreEndpoint: string;
+  /** The IP address assigned to the customer side of the GRE tunnel. */
   customerGreEndpoint: string;
+  /** An optional description of the GRE tunnel. */
   description?: string | undefined;
-  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  healthCheck?: TunnelHealthCheckInput | undefined;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | undefined;
+  /** Maximum Transmission Unit (MTU) in bytes for the GRE tunnel. The minimum value is 576. */
   mtu?: number | undefined;
+  /** The name of the tunnel. The name cannot contain spaces or special characters, must be 15 characters or less, and cannot share a name with another GRE tunnel. */
   name: string;
+  /** Time To Live (TTL) in number of hops of the GRE tunnel. */
   ttl?: number | undefined;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
 export interface UpdateGreTunnelResponse {
   modified?: boolean | null | undefined;
-  modifiedGreTunnel?: MagicGreTunnel | null | undefined;
+  modifiedGreTunnel?: GreTunnel | null | undefined;
 }
 export interface UpdateIpsecTunnelRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
   ipsecTunnelId: string;
+  /** True if automatic stateful return routing should be enabled for a tunnel, false otherwise. Requires the `coupler_integration` account flag to be enabled; requests setting this to `true` without that flag will be rejected. */
   automaticReturnRouting?: boolean | undefined;
-  bgp?: MagicBgpConfig | undefined;
+  bgp?: BgpConfig | undefined;
+  /** The IP address assigned to the Cloudflare side of the IPsec tunnel. */
   cloudflareEndpoint: string;
-  customRemoteIdentities?: MagicCustomRemoteIdentities | undefined;
+  customRemoteIdentities?: CustomRemoteIdentities | undefined;
+  /** The IP address assigned to the customer side of the IPsec tunnel. Not required, but must be set for proactive traceroutes to work. */
   customerEndpoint?: string | undefined;
+  /** An optional description forthe IPsec tunnel. */
   description?: string | undefined;
-  healthCheck?: MagicTunnelHealthCheckInput | undefined;
+  healthCheck?: TunnelHealthCheckInput | undefined;
+  /** A 31-bit prefix (/31 in CIDR notation) supporting two hosts, one for each side of the tunnel. Select the subnet from the following private IP space: 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255, 192.168.0.0-192.168.255.255. */
   interfaceAddress: string;
+  /** A 127 bit IPV6 prefix from within the virtual_subnet6 prefix space with the address being the first IP of the subnet and not same as the address of virtual_subnet6. Eg if virtual_subnet6 is 2606:54c1:7:0:a9fe:12d2::/127 , interface_address6 could be 2606:54c1:7:0:a9fe:12d2:1:200/127 */
   interfaceAddress6?: string | undefined;
+  /** The name of the IPsec tunnel. The name cannot share a name with other tunnels. */
   name: string;
-  psk?: string | Redacted.Redacted<string> | undefined;
+  /** A randomly generated or provided string for use in the IPsec tunnel. */
+  psk?: Redacted.Redacted<string> | undefined;
+  /** If `true`, then IPsec replay protection will be supported in the Cloudflare-to-customer direction. */
   replayProtection?: boolean | undefined;
   /** If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. */
   xMagicNewHcTarget?: boolean | undefined;
 }
 export interface UpdateIpsecTunnelResponse {
   modified?: boolean | null | undefined;
-  modifiedIpsecTunnel?: MagicIpsecTunnel | null | undefined;
+  modifiedIpsecTunnel?: IpsecTunnel | null | undefined;
 }
 /** Tunnels to add to the group */
-export type UpdateRedundancyGroupRequestMembersList = Array<MagicRedundancyMemberRequest>;
+export type UpdateRedundancyGroupRequestMembers = Array<RedundancyMemberRequest>;
 export interface UpdateRedundancyGroupRequest {
   /** Identifier */
   accountId: string;
@@ -4268,7 +3966,7 @@ export interface UpdateRedundancyGroupRequest {
   /** Optional description */
   description?: string | undefined;
   /** Tunnels to add to the group */
-  members?: UpdateRedundancyGroupRequestMembersList | undefined;
+  members?: UpdateRedundancyGroupRequestMembers | undefined;
   /** Human-readable name for the redundancy group */
   name: string;
 }
@@ -4287,11 +3985,17 @@ export interface UpdateRouteRequest {
   accountId: string;
   /** Identifier */
   routeId: string;
+  /** An optional human provided description of the static route. */
   description?: string | undefined;
+  /** The next-hop IP Address for the static route. */
   nexthop: string;
+  /** IP Prefix in Classless Inter-Domain Routing format. */
   prefix: string;
+  /** Priority of the static route. */
   priority: number;
+  /** Used only for ECMP routes. */
   scope?: MagicScope | undefined;
+  /** Optional weight of the ECMP scope - if provided. */
   weight?: number | undefined;
 }
 export interface UpdateRouteResponse {
@@ -4303,29 +4007,36 @@ export interface UpdateSiteRequest {
   accountId: string;
   /** Identifier */
   siteId: string;
+  /** Magic Connector identifier tag. */
   connectorId?: string | undefined;
   description?: string | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | undefined;
-  location?: MagicSiteLocation | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | undefined;
+  /** The name of the site. */
   name?: string | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | undefined;
 }
 export interface UpdateSiteResponse {
+  /** Magic Connector identifier tag. */
   connectorId?: string | null | undefined;
   description?: string | null | undefined;
   /** Site high availability mode. If set to true, the site can have two connectors and runs in high availability mode. */
   haMode?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  location?: MagicSiteLocation | null | undefined;
+  /** Location of site in latitude and longitude. */
+  location?: SiteLocation | null | undefined;
+  /** The name of the site. */
   name?: string | null | undefined;
+  /** Magic Connector identifier tag. Used when high availability mode is on. */
   secondaryConnectorId?: string | null | undefined;
 }
 /** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type UpdateSiteAclRequestProtocolsItem = "tcp" | "udp" | "icmp";
-export type UpdateSiteAclRequestProtocolsList = Array<
-  UpdateSiteAclRequestProtocolsItem | (string & {})
->;
+export type UpdateSiteAclRequestProtocol = "tcp" | "udp" | "icmp";
+export type UpdateSiteAclRequestProtocols = Array<UpdateSiteAclRequestProtocol | (string & {})>;
 export interface UpdateSiteAclRequest {
   /** Identifier */
   accountId: string;
@@ -4335,31 +4046,55 @@ export interface UpdateSiteAclRequest {
   aclId: string;
   /** Description for the ACL. */
   description?: string | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | undefined;
-  lan_1?: MagicLanAclConfiguration | undefined;
-  lan_2?: MagicLanAclConfiguration | undefined;
+  lan_1?: LanAclConfiguration | undefined;
+  lan_2?: LanAclConfiguration | undefined;
   /** The name of the ACL. */
   name?: string | undefined;
-  protocols?: UpdateSiteAclRequestProtocolsList | undefined;
+  protocols?: UpdateSiteAclRequestProtocols | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
   unidirectional?: boolean | undefined;
 }
 /** Array of allowed communication protocols between configured LANs. If no protocols are provided, all protocols are allowed. */
-export type UpdateSiteAclResponseProtocolsItem = "tcp" | "udp" | "icmp";
-export type UpdateSiteAclResponseProtocolsList = Array<UpdateSiteAclResponseProtocolsItem>;
+export type UpdateSiteAclResponseProtocol = "tcp" | "udp" | "icmp";
+export type UpdateSiteAclResponseProtocols = Array<UpdateSiteAclResponseProtocol>;
 export interface UpdateSiteAclResponse {
   /** Description for the ACL. */
   description?: string | null | undefined;
+  /** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. */
   forwardLocally?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
-  lan_1?: MagicLanAclConfiguration | null | undefined;
-  lan_2?: MagicLanAclConfiguration | null | undefined;
+  lan_1?: LanAclConfiguration | null | undefined;
+  lan_2?: LanAclConfiguration | null | undefined;
   /** The name of the ACL. */
   name?: string | null | undefined;
-  protocols?: UpdateSiteAclResponseProtocolsList | null | undefined;
+  protocols?: UpdateSiteAclResponseProtocols | null | undefined;
+  /** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. */
   unidirectional?: boolean | null | undefined;
 }
-export type UpdateSiteLanRequestRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export type UpdateSiteLanRequestRoutedSubnetsList = Array<MagicRoutedSubnet>;
+export interface UpdateSiteAppConfigurationRequest {
+  /** Identifier */
+  accountId: string;
+  /** Identifier */
+  siteId: string;
+  /** Identifier */
+  appConfigId: string;
+  /** Magic account app ID. */
+  accountAppId?: string | undefined;
+  /** Whether to breakout traffic to the app's endpoints directly. Null preserves default behavior. */
+  breakout?: boolean | undefined;
+  /** Managed app ID. */
+  managedAppId?: string | undefined;
+  /** WAN interfaces to prefer over default WANs, highest-priority first. Can only be specified for breakout rules (breakout must be true). */
+  preferredWans?: AppBreakoutPreferredWansInput | undefined;
+  /** Priority of traffic. 0 is default, anything greater is prioritized. (Currently only 0 and 1 are supported) */
+  priority?: number | undefined;
+}
+export type UpdateSiteAppConfigurationResponse = AppConfig;
+export type UpdateSiteLanRequestRemoteSubnets = Array<RemoteSubnet>;
+export type UpdateSiteLanRequestRoutedSubnets = Array<RoutedSubnet>;
 export interface UpdateSiteLanRequest {
   /** Identifier */
   accountId: string;
@@ -4377,17 +4112,20 @@ export interface UpdateSiteLanRequest {
   name?: string | undefined;
   nat?: MagicNat | undefined;
   physport?: number | undefined;
-  remoteSubnets?: UpdateSiteLanRequestRemoteSubnetsList | undefined;
-  routedSubnets?: UpdateSiteLanRequestRoutedSubnetsList | undefined;
-  staticAddressing?: MagicLanStaticAddressing | undefined;
+  remoteSubnets?: UpdateSiteLanRequestRemoteSubnets | undefined;
+  routedSubnets?: UpdateSiteLanRequestRoutedSubnets | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | undefined;
 }
-export type UpdateSiteLanResponseRemoteSubnetsList = Array<MagicRemoteSubnet>;
-export type UpdateSiteLanResponseRoutedSubnetsList = Array<MagicRoutedSubnet>;
+export type UpdateSiteLanResponseRemoteSubnets = Array<RemoteSubnet>;
+export type UpdateSiteLanResponseRoutedSubnets = Array<RoutedSubnet>;
 export interface UpdateSiteLanResponse {
   bondId?: number | null | undefined;
   /** mark true to use this LAN for HA probing. only works for site with HA turned on. only one LAN can be set as the ha_link. */
   haLink?: boolean | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   /** mark true to use this LAN for source-based breakout traffic */
   isBreakout?: boolean | null | undefined;
@@ -4396,27 +4134,16 @@ export interface UpdateSiteLanResponse {
   name?: string | null | undefined;
   nat?: MagicNat | null | undefined;
   physport?: number | null | undefined;
-  remoteSubnets?: UpdateSiteLanResponseRemoteSubnetsList | null | undefined;
-  routedSubnets?: UpdateSiteLanResponseRoutedSubnetsList | null | undefined;
+  remoteSubnets?: UpdateSiteLanResponseRemoteSubnets | null | undefined;
+  routedSubnets?: UpdateSiteLanResponseRoutedSubnets | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicLanStaticAddressing | null | undefined;
+  /** If the site is not configured in high availability mode, this configuration is optional (if omitted, use DHCP). However, if in high availability mode, static_address is required along with secondary and virtual address. */
+  staticAddressing?: LanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
-export interface UpdateSitesAppConfigurationRequest {
-  /** Identifier */
-  accountId: string;
-  /** Identifier */
-  siteId: string;
-  /** Identifier */
-  appConfigId: string;
-  accountAppId?: string | undefined;
-  breakout?: boolean | undefined;
-  managedAppId?: string | undefined;
-  preferredWans?: MagicAppBreakoutPreferredWansInput | undefined;
-  priority?: number | undefined;
-}
-export type UpdateSitesAppConfigurationResponse = MagicAppConfig;
-export interface UpdateSitesNetflowConfigRequest {
+export interface UpdateSiteNetflowConfigRequest {
   /** Identifier */
   accountId: string;
   /** Identifier */
@@ -4432,7 +4159,7 @@ export interface UpdateSitesNetflowConfigRequest {
   /** Sampling rate for NetFlow records (1 = every packet). */
   samplingRate?: number | undefined;
 }
-export interface UpdateSitesNetflowConfigResponse {
+export interface UpdateSiteNetflowConfigResponse {
   /** Timeout in seconds for active flows (defaults to 30). */
   activeTimeout?: number | null | undefined;
   /** IPv4 address of the NetFlow collector. */
@@ -4463,7 +4190,9 @@ export interface UpdateSiteWanRequest {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. Set to null to remove it. */
   provisionedUploadKbps?: number | null | undefined;
-  staticAddressing?: MagicWanStaticAddressingUpdate | undefined;
+  /** Static addressing configuration. PATCH updates only the fields provided, and PUT replaces the configuration. */
+  staticAddressing?: WanStaticAddressingUpdate | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | undefined;
 }
 /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
@@ -4471,6 +4200,7 @@ export type UpdateSiteWanResponseHealthCheckRate = "low" | "mid" | "high";
 export interface UpdateSiteWanResponse {
   /** Magic WAN health check rate for tunnels created on this link. The default value is `mid`. */
   healthCheckRate?: UpdateSiteWanResponseHealthCheckRate | null | undefined;
+  /** Identifier */
   id?: string | null | undefined;
   loadBalanceInnerFlows?: boolean | null | undefined;
   name?: string | null | undefined;
@@ -4481,20 +4211,27 @@ export interface UpdateSiteWanResponse {
   provisionedDownloadKbps?: number | null | undefined;
   /** Provisioned upload rate of the WAN circuit in kilobits per second. */
   provisionedUploadKbps?: number | null | undefined;
+  /** Identifier */
   siteId?: string | null | undefined;
-  staticAddressing?: MagicWanStaticAddressing | null | undefined;
+  /** (optional) if omitted, use DHCP. Submit secondary_address when site is in high availability mode. */
+  staticAddressing?: WanStaticAddressing | null | undefined;
+  /** VLAN ID. Use zero for untagged. */
   vlanTag?: number | null | undefined;
 }
 export interface ValidatePcapOwnershipRequest {
   /** Identifier. */
   accountId: string;
+  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf: string;
+  /** The ownership challenge filename stored in the bucket. */
   ownershipChallenge: string;
 }
 /** The status of the ownership challenge. Can be pending, success or failed. */
 export type ValidatePcapOwnershipResponseStatus = "pending" | "success" | "failed";
 export interface ValidatePcapOwnershipResponse {
+  /** The full URI for the bucket. This field only applies to `full` packet captures. */
   destinationConf: string;
+  /** The ownership challenge filename stored in the bucket. */
   filename: string;
   /** The bucket ID associated with the packet captures API. */
   id: string;
@@ -4505,124 +4242,510 @@ export interface ValidatePcapOwnershipResponse {
   /** The RFC 3339 timestamp when the bucket was validated. */
   validated?: string | null | undefined;
 }
-export type AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteError = CloudflareOpError;
+export type BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesError = CloudflareOpError;
 /** Delete all DNS Protection rules. Delete all DNS Protection rules for an account. */
-export const advancedDnsProtectionConfigsDnsProtectionRulesBulkDelete: API.OperationMethod<
-  AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest,
-  AdvancedDdosProtectionApiResponseCommon,
-  AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteError,
+export const bulkDeleteAdvancedDnsProtectionConfigDnsProtectionRules: API.OperationMethod<
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    672,
-    __c21,
+    816,
+    __c51,
     0,
-  ) as any as S.Schema<AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDelete",
-}));
-
-export type BulkPutCfInterconnectsError = CloudflareOpError;
-/** Update multiple interconnects Updates multiple interconnects associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
-export const bulkPutCfInterconnects: API.OperationMethod<
-  BulkPutCfInterconnectsRequest,
-  BulkPutCfInterconnectsResponse,
-  BulkPutCfInterconnectsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c27, 0) as any as S.Schema<BulkPutCfInterconnectsRequest>,
-  output: __S(865, __c27, 1) as any as S.Schema<BulkPutCfInterconnectsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "BulkPutCfInterconnects",
-}));
-
-export type BulkPutGreTunnelsError = CloudflareOpError;
-/** Update multiple GRE tunnels Updates multiple GRE tunnels. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
-export const bulkPutGreTunnels: API.OperationMethod<
-  BulkPutGreTunnelsRequest,
-  BulkPutGreTunnelsResponse,
-  BulkPutGreTunnelsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c32, 0) as any as S.Schema<BulkPutGreTunnelsRequest>,
-  output: __S(1025, __c32, 1) as any as S.Schema<BulkPutGreTunnelsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "BulkPutGreTunnels",
-}));
-
-export type BulkPutIpsecTunnelsError = CloudflareOpError;
-/** Update multiple IPsec tunnels Update multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
-export const bulkPutIpsecTunnels: API.OperationMethod<
-  BulkPutIpsecTunnelsRequest,
-  BulkPutIpsecTunnelsResponse,
-  BulkPutIpsecTunnelsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1152, __c36, 0) as any as S.Schema<BulkPutIpsecTunnelsRequest>,
-  output: __S(1153, __c36, 1) as any as S.Schema<BulkPutIpsecTunnelsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "BulkPutIpsecTunnels",
-}));
-
-export type BulkPutRoutesError = CloudflareOpError;
-/** Update Many Routes Update multiple Magic static routes. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. Only fields for a route that need to be changed need be provided. */
-export const bulkPutRoutes: API.OperationMethod<
-  BulkPutRoutesRequest,
-  BulkPutRoutesResponse,
-  BulkPutRoutesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1314, __c41, 2) as any as S.Schema<BulkPutRoutesRequest>,
-  output: __S(1315, __c41, 3) as any as S.Schema<BulkPutRoutesResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "BulkPutRoutes",
-}));
-
-export type CreateAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
-/** Create DNS Protection rule. Create a DNS Protection rule for an account. */
-export const createAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
-  CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
-  CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse,
-  CreateAdvancedDnsProtectionConfigsDnsProtectionRuleError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(
-    1440,
-    __c45,
-    0,
-  ) as any as S.Schema<CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesRequest>,
   output: __S(
-    1472,
-    __c46,
-    0,
-  ) as any as S.Schema<CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse>,
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateAdvancedDnsProtectionConfigsDnsProtectionRule",
+  span: "BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRules",
+}));
+
+export type BulkDeleteAdvancedTcpProtectionConfigAllowlistError = CloudflareOpError;
+/** Delete all allowlist prefixes. Delete all allowlist prefixes for an account. */
+export const bulkDeleteAdvancedTcpProtectionConfigAllowlist: API.OperationMethod<
+  BulkDeleteAdvancedTcpProtectionConfigAllowlistRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  BulkDeleteAdvancedTcpProtectionConfigAllowlistError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    848,
+    __c53,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionConfigAllowlistRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteAdvancedTcpProtectionConfigAllowlist",
+}));
+
+export type BulkDeleteAdvancedTcpProtectionConfigPrefixesError = CloudflareOpError;
+/** Delete all prefixes. Delete all prefixes for an account. */
+export const bulkDeleteAdvancedTcpProtectionConfigPrefixes: API.OperationMethod<
+  BulkDeleteAdvancedTcpProtectionConfigPrefixesRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  BulkDeleteAdvancedTcpProtectionConfigPrefixesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    864,
+    __c54,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionConfigPrefixesRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteAdvancedTcpProtectionConfigPrefixes",
+}));
+
+export type BulkDeleteAdvancedTcpProtectionConfigSynProtectionFiltersError = CloudflareOpError;
+/** Delete all SYN Protection filters. Delete all SYN Protection filters for an account. */
+export const bulkDeleteAdvancedTcpProtectionConfigSynProtectionFilters: API.OperationMethod<
+  BulkDeleteAdvancedTcpProtectionConfigSynProtectionFiltersRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  BulkDeleteAdvancedTcpProtectionConfigSynProtectionFiltersError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    880,
+    __c55,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionConfigSynProtectionFiltersRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteAdvancedTcpProtectionConfigSynProtectionFilters",
+}));
+
+export type BulkDeleteAdvancedTcpProtectionConfigSynProtectionRulesError = CloudflareOpError;
+/** Delete all SYN Protection rules. Delete all SYN Protection rules for an account. */
+export const bulkDeleteAdvancedTcpProtectionConfigSynProtectionRules: API.OperationMethod<
+  BulkDeleteAdvancedTcpProtectionConfigSynProtectionRulesRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  BulkDeleteAdvancedTcpProtectionConfigSynProtectionRulesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    896,
+    __c56,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionConfigSynProtectionRulesRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteAdvancedTcpProtectionConfigSynProtectionRules",
+}));
+
+export type BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFiltersError = CloudflareOpError;
+/** Delete all TCP Flow Protection filters. Delete all TCP Flow Protection filters for an account. */
+export const bulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilters: API.OperationMethod<
+  BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFiltersError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    912,
+    __c57,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilters",
+}));
+
+export type BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRulesError = CloudflareOpError;
+/** Delete all TCP Flow Protection rules. Delete all TCP Flow Protection rules for an account. */
+export const bulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRules: API.OperationMethod<
+  BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRulesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    928,
+    __c58,
+    0,
+  ) as any as S.Schema<BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRules",
+}));
+
+export type BulkDeleteRoutesError = CloudflareOpError;
+/** Delete Many Routes Delete multiple Magic static routes. */
+export const bulkDeleteRoutes: API.OperationMethod<
+  BulkDeleteRoutesRequest,
+  BulkDeleteRoutesResponse,
+  BulkDeleteRoutesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(946, __c59, 2) as any as S.Schema<BulkDeleteRoutesRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<BulkDeleteRoutesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkDeleteRoutes",
+}));
+
+export type BulkSetIpsecTunnelPskError = CloudflareOpError;
+/** Set Pre-Shared Keys (PSK) for IPsec tunnels Sets Pre-Shared Keys for multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After PSKs are applied, they are immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSKs in a safe place. */
+export const bulkSetIpsecTunnelPsk: API.OperationMethod<
+  BulkSetIpsecTunnelPskRequest,
+  BulkSetIpsecTunnelPskResponse,
+  BulkSetIpsecTunnelPskError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1026, __c64, 2) as any as S.Schema<BulkSetIpsecTunnelPskRequest>,
+  output: __S(1030, __c64, 6) as any as S.Schema<BulkSetIpsecTunnelPskResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkSetIpsecTunnelPsk",
+}));
+
+export type BulkUpdateCfInterconnectsError = CloudflareOpError;
+/** Update multiple interconnects Updates multiple interconnects associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+export const bulkUpdateCfInterconnects: API.OperationMethod<
+  BulkUpdateCfInterconnectsRequest,
+  BulkUpdateCfInterconnectsResponse,
+  BulkUpdateCfInterconnectsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1056, __c66, 0) as any as S.Schema<BulkUpdateCfInterconnectsRequest>,
+  output: __S(1057, __c66, 1) as any as S.Schema<BulkUpdateCfInterconnectsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkUpdateCfInterconnects",
+}));
+
+export type BulkUpdateGreTunnelsError = CloudflareOpError;
+/** Update multiple GRE tunnels Updates multiple GRE tunnels. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+export const bulkUpdateGreTunnels: API.OperationMethod<
+  BulkUpdateGreTunnelsRequest,
+  BulkUpdateGreTunnelsResponse,
+  BulkUpdateGreTunnelsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1120, __c70, 0) as any as S.Schema<BulkUpdateGreTunnelsRequest>,
+  output: __S(1121, __c70, 1) as any as S.Schema<BulkUpdateGreTunnelsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkUpdateGreTunnels",
+}));
+
+export type BulkUpdateIpsecTunnelsError = CloudflareOpError;
+/** Update multiple IPsec tunnels Update multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+export const bulkUpdateIpsecTunnels: API.OperationMethod<
+  BulkUpdateIpsecTunnelsRequest,
+  BulkUpdateIpsecTunnelsResponse,
+  BulkUpdateIpsecTunnelsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1184, __c74, 0) as any as S.Schema<BulkUpdateIpsecTunnelsRequest>,
+  output: __S(1185, __c74, 1) as any as S.Schema<BulkUpdateIpsecTunnelsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkUpdateIpsecTunnels",
+}));
+
+export type BulkUpdateRoutesError = CloudflareOpError;
+/** Update Many Routes Update multiple Magic static routes. Use `?validate_only=true` as an optional query parameter to run validation only without persisting changes. Only fields for a route that need to be changed need be provided. */
+export const bulkUpdateRoutes: API.OperationMethod<
+  BulkUpdateRoutesRequest,
+  BulkUpdateRoutesResponse,
+  BulkUpdateRoutesError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1250, __c78, 2) as any as S.Schema<BulkUpdateRoutesRequest>,
+  output: __S(1251, __c78, 3) as any as S.Schema<BulkUpdateRoutesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BulkUpdateRoutes",
+}));
+
+export type CreateAdvancedDnsProtectionConfigDnsProtectionRuleError = CloudflareOpError;
+/** Create DNS Protection rule. Create a DNS Protection rule for an account. */
+export const createAdvancedDnsProtectionConfigDnsProtectionRule: API.OperationMethod<
+  CreateAdvancedDnsProtectionConfigDnsProtectionRuleRequest,
+  CreateAdvancedDnsProtectionConfigDnsProtectionRuleResponse,
+  CreateAdvancedDnsProtectionConfigDnsProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1264,
+    __c79,
+    0,
+  ) as any as S.Schema<CreateAdvancedDnsProtectionConfigDnsProtectionRuleRequest>,
+  output: __S(
+    1280,
+    __c80,
+    0,
+  ) as any as S.Schema<CreateAdvancedDnsProtectionConfigDnsProtectionRuleResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedDnsProtectionConfigDnsProtectionRule",
+}));
+
+export type CreateAdvancedTcpProtectionConfigAllowlistError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Create allowlist prefix. Create an allowlist prefix for an account. */
+export const createAdvancedTcpProtectionConfigAllowlist: API.OperationMethod<
+  CreateAdvancedTcpProtectionConfigAllowlistRequest,
+  CreateAdvancedTcpProtectionConfigAllowlistResponse,
+  CreateAdvancedTcpProtectionConfigAllowlistError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1296, __c81, 0) as any as S.Schema<CreateAdvancedTcpProtectionConfigAllowlistRequest>,
+  output: __S(
+    1312,
+    __c82,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigAllowlistResponse>,
+  errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedTcpProtectionConfigAllowlist",
+}));
+
+export type CreateAdvancedTcpProtectionConfigPrefixError = CloudflareOpError;
+/** Create prefix. Create a prefix for an account. */
+export const createAdvancedTcpProtectionConfigPrefix: API.OperationMethod<
+  CreateAdvancedTcpProtectionConfigPrefixRequest,
+  CreateAdvancedTcpProtectionConfigPrefixResponse,
+  CreateAdvancedTcpProtectionConfigPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1328, __c83, 0) as any as S.Schema<CreateAdvancedTcpProtectionConfigPrefixRequest>,
+  output: __S(1344, __c84, 0) as any as S.Schema<CreateAdvancedTcpProtectionConfigPrefixResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedTcpProtectionConfigPrefix",
+}));
+
+export type CreateAdvancedTcpProtectionConfigPrefixBulkError = CloudflareOpError;
+/** Create multiple prefixes. Create multiple prefixes for an account. */
+export const createAdvancedTcpProtectionConfigPrefixBulk: API.PaginatedOperationMethod<
+  CreateAdvancedTcpProtectionConfigPrefixBulkRequest,
+  CreateAdvancedTcpProtectionConfigPrefixBulkResponse,
+  CreateAdvancedTcpProtectionConfigPrefixBulkError,
+  CloudflareOpContext,
+  AdvancedDdosProtectionPrefix
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(
+      1362,
+      __c85,
+      2,
+    ) as any as S.Schema<CreateAdvancedTcpProtectionConfigPrefixBulkRequest>,
+    output: __S(
+      1378,
+      __c86,
+      2,
+    ) as any as S.Schema<CreateAdvancedTcpProtectionConfigPrefixBulkResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "CreateAdvancedTcpProtectionConfigPrefixBulk",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type CreateAdvancedTcpProtectionConfigSynProtectionFilterError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Create a SYN Protection filter. Create a SYN Protection filter for an account. */
+export const createAdvancedTcpProtectionConfigSynProtectionFilter: API.OperationMethod<
+  CreateAdvancedTcpProtectionConfigSynProtectionFilterRequest,
+  CreateAdvancedTcpProtectionConfigSynProtectionFilterResponse,
+  CreateAdvancedTcpProtectionConfigSynProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1392,
+    __c87,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigSynProtectionFilterRequest>,
+  output: __S(
+    1408,
+    __c88,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigSynProtectionFilterResponse>,
+  errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedTcpProtectionConfigSynProtectionFilter",
+}));
+
+export type CreateAdvancedTcpProtectionConfigSynProtectionRuleError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Create SYN Protection rule. Create a SYN Protection rule for an account. */
+export const createAdvancedTcpProtectionConfigSynProtectionRule: API.OperationMethod<
+  CreateAdvancedTcpProtectionConfigSynProtectionRuleRequest,
+  CreateAdvancedTcpProtectionConfigSynProtectionRuleResponse,
+  CreateAdvancedTcpProtectionConfigSynProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1424,
+    __c89,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigSynProtectionRuleRequest>,
+  output: __S(
+    1440,
+    __c90,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigSynProtectionRuleResponse>,
+  errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedTcpProtectionConfigSynProtectionRule",
+}));
+
+export type CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Create a TCP Flow Protection filter. Create a TCP Flow Protection filter for an account. */
+export const createAdvancedTcpProtectionConfigTcpFlowProtectionFilter: API.OperationMethod<
+  CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest,
+  CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse,
+  CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1456,
+    __c91,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest>,
+  output: __S(
+    1408,
+    __c88,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse>,
+  errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilter",
+}));
+
+export type CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Create TCP Flow Protection rule. Create a TCP Flow Protection rule for an account. */
+export const createAdvancedTcpProtectionConfigTcpFlowProtectionRule: API.OperationMethod<
+  CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest,
+  CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse,
+  CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    1472,
+    __c92,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest>,
+  output: __S(
+    1488,
+    __c93,
+    0,
+  ) as any as S.Schema<CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse>,
+  errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAdvancedTcpProtectionConfigTcpFlowProtectionRule",
 }));
 
 export type CreateAppError =
@@ -4637,32 +4760,14 @@ export const createApp: API.OperationMethod<
   CreateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1504, __c47, 0) as any as S.Schema<CreateAppRequest>,
-  output: __S(1536, __c48, 0) as any as S.Schema<CreateAppResponse>,
+  input: __S(1504, __c94, 0) as any as S.Schema<CreateAppRequest>,
+  output: __S(1520, __c95, 0) as any as S.Schema<CreateAppResponse>,
   errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateApp",
-}));
-
-export type CreateBgpFilterProfileError = CloudflareOpError;
-/** Create BGP Filter Profile Creates a new BGP filter profile for an account. */
-export const createBgpFilterProfile: API.OperationMethod<
-  CreateBgpFilterProfileRequest,
-  CreateBgpFilterProfileResponse,
-  CreateBgpFilterProfileError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1568, __c49, 0) as any as S.Schema<CreateBgpFilterProfileRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<CreateBgpFilterProfileResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateBgpFilterProfile",
 }));
 
 export type CreateCf1SiteError = CloudflareOpError;
@@ -4672,11 +4777,11 @@ export const createCf1Site: API.PaginatedOperationMethod<
   CreateCf1SiteResponse,
   CreateCf1SiteError,
   CloudflareOpContext,
-  MagicCf1Site
+  Cf1Site
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1634, __c51, 2) as any as S.Schema<CreateCf1SiteRequest>,
-    output: __S(1698, __c53, 2) as any as S.Schema<CreateCf1SiteResponse>,
+    input: __S(1538, __c96, 2) as any as S.Schema<CreateCf1SiteRequest>,
+    output: __S(1554, __c97, 2) as any as S.Schema<CreateCf1SiteResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4695,11 +4800,11 @@ export const createCf1SiteRamp: API.PaginatedOperationMethod<
   CreateCf1SiteRampResponse,
   CreateCf1SiteRampError,
   CloudflareOpContext,
-  unknown
+  Cf1SiteRamp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(1730, __c54, 2) as any as S.Schema<CreateCf1SiteRampRequest>,
-    output: __S(1761, __c55, 1) as any as S.Schema<CreateCf1SiteRampResponse>,
+    input: __S(1586, __c99, 2) as any as S.Schema<CreateCf1SiteRampRequest>,
+    output: __S(1602, __c100, 2) as any as S.Schema<CreateCf1SiteRampResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4711,42 +4816,6 @@ export const createCf1SiteRamp: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type CreateConnectorError = CloudflareOpError;
-/** Create Connector Creates a Magic WAN Connector. */
-export const createConnector: API.OperationMethod<
-  CreateConnectorRequest,
-  CreateConnectorResponse,
-  CreateConnectorError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1793, __c56, 1) as any as S.Schema<CreateConnectorRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<CreateConnectorResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateConnector",
-}));
-
-export type CreateConnectorsInterruptError = CloudflareOpError;
-/** Create Interrupt Creates an interrupt for a Magic WAN Connector. */
-export const createConnectorsInterrupt: API.OperationMethod<
-  CreateConnectorsInterruptRequest,
-  CreateConnectorsInterruptResponse,
-  CreateConnectorsInterruptError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1921, __c60, 1) as any as S.Schema<CreateConnectorsInterruptRequest>,
-  output: __S(1922, __c60, 2) as any as S.Schema<CreateConnectorsInterruptResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateConnectorsInterrupt",
-}));
-
 export type CreateGreTunnelError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
 /** Create a GRE tunnel Creates a new GRE tunnel. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
 export const createGreTunnel: API.OperationMethod<
@@ -4755,8 +4824,8 @@ export const createGreTunnel: API.OperationMethod<
   CreateGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<CreateGreTunnelRequest>,
-  output: __S(1985, __c62, 1) as any as S.Schema<CreateGreTunnelResponse>,
+  input: __S(1632, __c102, 0) as any as S.Schema<CreateGreTunnelRequest>,
+  output: __S(1633, __c102, 1) as any as S.Schema<CreateGreTunnelResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4773,8 +4842,8 @@ export const createIpsecTunnel: API.OperationMethod<
   CreateIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<CreateIpsecTunnelRequest>,
-  output: __S(2081, __c65, 1) as any as S.Schema<CreateIpsecTunnelResponse>,
+  input: __S(1680, __c105, 0) as any as S.Schema<CreateIpsecTunnelRequest>,
+  output: __S(1681, __c105, 1) as any as S.Schema<CreateIpsecTunnelResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4791,8 +4860,8 @@ export const createPcap: API.OperationMethod<
   CreatePcapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<CreatePcapRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<CreatePcapResponse>,
+  input: __S(1696, __c106, 0) as any as S.Schema<CreatePcapRequest>,
+  output: __S(1712, __c107, 0) as any as S.Schema<CreatePcapResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4809,8 +4878,8 @@ export const createPcapOwnership: API.OperationMethod<
   CreatePcapOwnershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<CreatePcapOwnershipRequest>,
-  output: __S(2240, __c70, 0) as any as S.Schema<CreatePcapOwnershipResponse>,
+  input: __S(1744, __c109, 0) as any as S.Schema<CreatePcapOwnershipRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<CreatePcapOwnershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4827,8 +4896,8 @@ export const createRedundancyGroup: API.OperationMethod<
   CreateRedundancyGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<CreateRedundancyGroupRequest>,
-  output: __S(2306, __c72, 2) as any as S.Schema<CreateRedundancyGroupResponse>,
+  input: __S(1776, __c111, 0) as any as S.Schema<CreateRedundancyGroupRequest>,
+  output: __S(1794, __c112, 2) as any as S.Schema<CreateRedundancyGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4845,8 +4914,8 @@ export const createRoute: API.OperationMethod<
   CreateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<CreateRouteRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<CreateRouteResponse>,
+  input: __S(1808, __c113, 0) as any as S.Schema<CreateRouteRequest>,
+  output: __S(1809, __c113, 1) as any as S.Schema<CreateRouteResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4867,8 +4936,8 @@ export const createSite: API.OperationMethod<
   CreateSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<CreateSiteRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<CreateSiteResponse>,
+  input: __S(1824, __c114, 0) as any as S.Schema<CreateSiteRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<CreateSiteResponse>,
   errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -4889,14 +4958,32 @@ export const createSiteAcl: API.OperationMethod<
   CreateSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<CreateSiteAclRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<CreateSiteAclResponse>,
+  input: __S(1872, __c117, 0) as any as S.Schema<CreateSiteAclRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<CreateSiteAclResponse>,
   errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSiteAcl",
+}));
+
+export type CreateSiteAppConfigurationError = CloudflareOpError;
+/** Create a new App Config Creates a new App Config for a site */
+export const createSiteAppConfiguration: API.OperationMethod<
+  CreateSiteAppConfigurationRequest,
+  CreateSiteAppConfigurationResponse,
+  CreateSiteAppConfigurationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1920, __c120, 0) as any as S.Schema<CreateSiteAppConfigurationRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<CreateSiteAppConfigurationResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateSiteAppConfiguration",
 }));
 
 export type CreateSiteLanError =
@@ -4913,8 +5000,8 @@ export const createSiteLan: API.PaginatedOperationMethod<
   MagicLan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2560, __c80, 0) as any as S.Schema<CreateSiteLanRequest>,
-    output: __S(2626, __c82, 2) as any as S.Schema<CreateSiteLanResponse>,
+    input: __S(1968, __c123, 0) as any as S.Schema<CreateSiteLanRequest>,
+    output: __S(1986, __c124, 2) as any as S.Schema<CreateSiteLanResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4926,40 +5013,22 @@ export const createSiteLan: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type CreateSitesAppConfigurationError = CloudflareOpError;
-/** Create a new App Config Creates a new App Config for a site */
-export const createSitesAppConfiguration: API.OperationMethod<
-  CreateSitesAppConfigurationRequest,
-  CreateSitesAppConfigurationResponse,
-  CreateSitesAppConfigurationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<CreateSitesAppConfigurationRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<CreateSitesAppConfigurationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateSitesAppConfiguration",
-}));
-
-export type CreateSitesNetflowConfigError = CloudflareOpError;
+export type CreateSiteNetflowConfigError = CloudflareOpError;
 /** Create NetFlow Configuration Creates a NetFlow configuration for a site. */
-export const createSitesNetflowConfig: API.OperationMethod<
-  CreateSitesNetflowConfigRequest,
-  CreateSitesNetflowConfigResponse,
-  CreateSitesNetflowConfigError,
+export const createSiteNetflowConfig: API.OperationMethod<
+  CreateSiteNetflowConfigRequest,
+  CreateSiteNetflowConfigResponse,
+  CreateSiteNetflowConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<CreateSitesNetflowConfigRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<CreateSitesNetflowConfigResponse>,
+  input: __S(2016, __c126, 0) as any as S.Schema<CreateSiteNetflowConfigRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<CreateSiteNetflowConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "CreateSitesNetflowConfig",
+  span: "CreateSiteNetflowConfig",
 }));
 
 export type CreateSiteWanError =
@@ -4976,8 +5045,8 @@ export const createSiteWan: API.PaginatedOperationMethod<
   MagicWan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(2817, __c88, 1) as any as S.Schema<CreateSiteWanRequest>,
-    output: __S(2882, __c90, 2) as any as S.Schema<CreateSiteWanResponse>,
+    input: __S(2049, __c128, 1) as any as S.Schema<CreateSiteWanRequest>,
+    output: __S(2066, __c129, 2) as any as S.Schema<CreateSiteWanResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -4989,26 +5058,202 @@ export const createSiteWan: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
+export type DeleteAdvancedDnsProtectionConfigDnsProtectionRuleError = CloudflareOpError;
 /** Delete DNS Protection rule. Delete a DNS Protection rule specified by the given UUID. */
-export const deleteAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
-  DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
-  AdvancedDdosProtectionApiResponseCommon,
-  DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleError,
+export const deleteAdvancedDnsProtectionConfigDnsProtectionRule: API.OperationMethod<
+  DeleteAdvancedDnsProtectionConfigDnsProtectionRuleRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  DeleteAdvancedDnsProtectionConfigDnsProtectionRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    2912,
-    __c91,
+    2096,
+    __c131,
     0,
-  ) as any as S.Schema<DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
-  output: __S(707, __c22, 3) as any as S.Schema<AdvancedDdosProtectionApiResponseCommon>,
+  ) as any as S.Schema<DeleteAdvancedDnsProtectionConfigDnsProtectionRuleRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteAdvancedDnsProtectionConfigsDnsProtectionRule",
+  span: "DeleteAdvancedDnsProtectionConfigDnsProtectionRule",
+}));
+
+export type DeleteAdvancedTcpProtectionConfigAllowlistPrefixError =
+  | AllowlistEntryNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Delete allowlist prefix. Delete the allowlist prefix for an account given a UUID. */
+export const deleteAdvancedTcpProtectionConfigAllowlistPrefix: API.OperationMethod<
+  DeleteAdvancedTcpProtectionConfigAllowlistPrefixRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  DeleteAdvancedTcpProtectionConfigAllowlistPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2112,
+    __c132,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionConfigAllowlistPrefixRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [AllowlistEntryNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAdvancedTcpProtectionConfigAllowlistPrefix",
+}));
+
+export type DeleteAdvancedTcpProtectionConfigPrefixError = CloudflareOpError;
+/** Delete prefix. Delete the prefix for an account given a UUID. */
+export const deleteAdvancedTcpProtectionConfigPrefix: API.OperationMethod<
+  DeleteAdvancedTcpProtectionConfigPrefixRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  DeleteAdvancedTcpProtectionConfigPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2128, __c133, 0) as any as S.Schema<DeleteAdvancedTcpProtectionConfigPrefixRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAdvancedTcpProtectionConfigPrefix",
+}));
+
+export type DeleteAdvancedTcpProtectionConfigSynProtectionFilterError =
+  | SynProtectionFilterNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Delete SYN Protection filter. Delete a SYN Protection filter specified by the given UUID. */
+export const deleteAdvancedTcpProtectionConfigSynProtectionFilter: API.OperationMethod<
+  DeleteAdvancedTcpProtectionConfigSynProtectionFilterRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  DeleteAdvancedTcpProtectionConfigSynProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2144,
+    __c134,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionConfigSynProtectionFilterRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [SynProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAdvancedTcpProtectionConfigSynProtectionFilter",
+}));
+
+export type DeleteAdvancedTcpProtectionConfigSynProtectionRuleError =
+  | SynProtectionRuleNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Delete SYN Protection rule. Delete a SYN Protection rule specified by the given UUID. */
+export const deleteAdvancedTcpProtectionConfigSynProtectionRule: API.OperationMethod<
+  DeleteAdvancedTcpProtectionConfigSynProtectionRuleRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  DeleteAdvancedTcpProtectionConfigSynProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2160,
+    __c135,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionConfigSynProtectionRuleRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [SynProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAdvancedTcpProtectionConfigSynProtectionRule",
+}));
+
+export type DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilterError =
+  | TcpFlowProtectionFilterNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Delete TCP Flow Protection filter. Delete a TCP Flow Protection filter specified by the given UUID. */
+export const deleteAdvancedTcpProtectionConfigTcpFlowProtectionFilter: API.OperationMethod<
+  DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2176,
+    __c136,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [TcpFlowProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilter",
+}));
+
+export type DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRuleError =
+  | TcpFlowProtectionRuleNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Delete TCP Flow Protection rule. Delete a TCP Flow Protection rule specified by the given UUID. */
+export const deleteAdvancedTcpProtectionConfigTcpFlowProtectionRule: API.OperationMethod<
+  DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest,
+  BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2192,
+    __c137,
+    0,
+  ) as any as S.Schema<DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest>,
+  output: __S(
+    835,
+    __c52,
+    3,
+  ) as any as S.Schema<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
+  errors: [TcpFlowProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRule",
 }));
 
 export type DeleteAppError =
@@ -5024,32 +5269,14 @@ export const deleteApp: API.OperationMethod<
   DeleteAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<DeleteAppRequest>,
-  output: __S(1536, __c48, 0) as any as S.Schema<DeleteAppResponse>,
+  input: __S(2208, __c138, 0) as any as S.Schema<DeleteAppRequest>,
+  output: __S(1520, __c95, 0) as any as S.Schema<DeleteAppResponse>,
   errors: [AppNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteApp",
-}));
-
-export type DeleteBgpFilterProfileError = CloudflareOpError;
-/** Delete BGP Filter Profile Deletes a BGP filter profile. */
-export const deleteBgpFilterProfile: API.OperationMethod<
-  DeleteBgpFilterProfileRequest,
-  DeleteBgpFilterProfileResponse,
-  DeleteBgpFilterProfileError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<DeleteBgpFilterProfileRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<DeleteBgpFilterProfileResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteBgpFilterProfile",
 }));
 
 export type DeleteCf1SiteError = CloudflareOpError;
@@ -5060,8 +5287,8 @@ export const deleteCf1Site: API.OperationMethod<
   DeleteCf1SiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<DeleteCf1SiteRequest>,
-  output: __S(3040, __c95, 0) as any as S.Schema<DeleteCf1SiteResponse>,
+  input: __S(2224, __c139, 0) as any as S.Schema<DeleteCf1SiteRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<DeleteCf1SiteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5074,36 +5301,18 @@ export type DeleteCf1SiteRampError = CloudflareOpError;
 /** Delete CF1 Site Ramp Deletes a specific ramp from a CF1 Site. */
 export const deleteCf1SiteRamp: API.OperationMethod<
   DeleteCf1SiteRampRequest,
-  unknown,
+  DeleteCf1SiteRampResponse,
   DeleteCf1SiteRampError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<DeleteCf1SiteRampRequest>,
-  output: S.Unknown,
+  input: __S(2256, __c141, 0) as any as S.Schema<DeleteCf1SiteRampRequest>,
+  output: __S(2272, __c142, 0) as any as S.Schema<DeleteCf1SiteRampResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteCf1SiteRamp",
-}));
-
-export type DeleteConnectorError = CloudflareOpError;
-/** Delete Connector Deletes a Magic WAN Connector. */
-export const deleteConnector: API.OperationMethod<
-  DeleteConnectorRequest,
-  DeleteConnectorResponse,
-  DeleteConnectorError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<DeleteConnectorRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<DeleteConnectorResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteConnector",
 }));
 
 export type DeleteGreTunnelError =
@@ -5118,8 +5327,8 @@ export const deleteGreTunnel: API.OperationMethod<
   DeleteGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3136, __c98, 0) as any as S.Schema<DeleteGreTunnelRequest>,
-  output: __S(3137, __c98, 1) as any as S.Schema<DeleteGreTunnelResponse>,
+  input: __S(2288, __c143, 0) as any as S.Schema<DeleteGreTunnelRequest>,
+  output: __S(2289, __c143, 1) as any as S.Schema<DeleteGreTunnelResponse>,
   errors: [GreTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5140,8 +5349,8 @@ export const deleteIpsecTunnel: API.OperationMethod<
   DeleteIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3168, __c99, 0) as any as S.Schema<DeleteIpsecTunnelRequest>,
-  output: __S(3169, __c99, 1) as any as S.Schema<DeleteIpsecTunnelResponse>,
+  input: __S(2304, __c144, 0) as any as S.Schema<DeleteIpsecTunnelRequest>,
+  output: __S(2305, __c144, 1) as any as S.Schema<DeleteIpsecTunnelResponse>,
   errors: [IpsecTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5158,8 +5367,8 @@ export const deletePcapOwnership: API.OperationMethod<
   DeletePcapOwnershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3200, __c100, 0) as any as S.Schema<DeletePcapOwnershipRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<DeletePcapOwnershipResponse>,
+  input: __S(2320, __c145, 0) as any as S.Schema<DeletePcapOwnershipRequest>,
+  output: __S(2336, __c146, 0) as any as S.Schema<DeletePcapOwnershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5176,8 +5385,8 @@ export const deleteRedundancyGroup: API.OperationMethod<
   DeleteRedundancyGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3264, __c102, 0) as any as S.Schema<DeleteRedundancyGroupRequest>,
-  output: __S(3266, __c102, 2) as any as S.Schema<DeleteRedundancyGroupResponse>,
+  input: __S(2352, __c147, 0) as any as S.Schema<DeleteRedundancyGroupRequest>,
+  output: __S(2354, __c147, 2) as any as S.Schema<DeleteRedundancyGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5198,8 +5407,8 @@ export const deleteRoute: API.OperationMethod<
   DeleteRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3296, __c103, 0) as any as S.Schema<DeleteRouteRequest>,
-  output: __S(3297, __c103, 1) as any as S.Schema<DeleteRouteResponse>,
+  input: __S(2368, __c148, 0) as any as S.Schema<DeleteRouteRequest>,
+  output: __S(2369, __c148, 1) as any as S.Schema<DeleteRouteResponse>,
   errors: [RouteNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5221,8 +5430,8 @@ export const deleteSite: API.OperationMethod<
   DeleteSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<DeleteSiteRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<DeleteSiteResponse>,
+  input: __S(2384, __c149, 0) as any as S.Schema<DeleteSiteRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<DeleteSiteResponse>,
   errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5244,14 +5453,32 @@ export const deleteSiteAcl: API.OperationMethod<
   DeleteSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3360, __c105, 0) as any as S.Schema<DeleteSiteAclRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<DeleteSiteAclResponse>,
+  input: __S(2400, __c150, 0) as any as S.Schema<DeleteSiteAclRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<DeleteSiteAclResponse>,
   errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteSiteAcl",
+}));
+
+export type DeleteSiteAppConfigurationError = CloudflareOpError;
+/** Delete App Config Deletes specific App Config associated with a site. */
+export const deleteSiteAppConfiguration: API.OperationMethod<
+  DeleteSiteAppConfigurationRequest,
+  DeleteSiteAppConfigurationResponse,
+  DeleteSiteAppConfigurationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2416, __c151, 0) as any as S.Schema<DeleteSiteAppConfigurationRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<DeleteSiteAppConfigurationResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteSiteAppConfiguration",
 }));
 
 export type DeleteSiteLanError =
@@ -5267,8 +5494,8 @@ export const deleteSiteLan: API.OperationMethod<
   DeleteSiteLanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<DeleteSiteLanRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<DeleteSiteLanResponse>,
+  input: __S(2432, __c152, 0) as any as S.Schema<DeleteSiteLanRequest>,
+  output: __S(2448, __c153, 0) as any as S.Schema<DeleteSiteLanResponse>,
   errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5277,40 +5504,22 @@ export const deleteSiteLan: API.OperationMethod<
   span: "DeleteSiteLan",
 }));
 
-export type DeleteSitesAppConfigurationError = CloudflareOpError;
-/** Delete App Config Deletes specific App Config associated with a site. */
-export const deleteSitesAppConfiguration: API.OperationMethod<
-  DeleteSitesAppConfigurationRequest,
-  DeleteSitesAppConfigurationResponse,
-  DeleteSitesAppConfigurationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<DeleteSitesAppConfigurationRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<DeleteSitesAppConfigurationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "DeleteSitesAppConfiguration",
-}));
-
-export type DeleteSitesNetflowConfigError = CloudflareOpError;
+export type DeleteSiteNetflowConfigError = CloudflareOpError;
 /** Delete NetFlow Configuration Remove NetFlow configuration for a site. */
-export const deleteSitesNetflowConfig: API.OperationMethod<
-  DeleteSitesNetflowConfigRequest,
-  DeleteSitesNetflowConfigResponse,
-  DeleteSitesNetflowConfigError,
+export const deleteSiteNetflowConfig: API.OperationMethod<
+  DeleteSiteNetflowConfigRequest,
+  DeleteSiteNetflowConfigResponse,
+  DeleteSiteNetflowConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<DeleteSitesNetflowConfigRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<DeleteSitesNetflowConfigResponse>,
+  input: __S(2464, __c154, 0) as any as S.Schema<DeleteSiteNetflowConfigRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<DeleteSiteNetflowConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteSitesNetflowConfig",
+  span: "DeleteSiteNetflowConfig",
 }));
 
 export type DeleteSiteWanError =
@@ -5326,8 +5535,8 @@ export const deleteSiteWan: API.OperationMethod<
   DeleteSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3520, __c110, 0) as any as S.Schema<DeleteSiteWanRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<DeleteSiteWanResponse>,
+  input: __S(2480, __c155, 0) as any as S.Schema<DeleteSiteWanRequest>,
+  output: __S(2496, __c156, 0) as any as S.Schema<DeleteSiteWanResponse>,
   errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5336,102 +5545,393 @@ export const deleteSiteWan: API.OperationMethod<
   span: "DeleteSiteWan",
 }));
 
-export type EditSitesAppConfigurationError = CloudflareOpError;
+export type EditAppError =
+  | AppNotFound
+  | MagicWanUnauthorized
+  | Forbidden
+  | MagicWanNotEnabled
+  | CloudflareOpError;
+/** Update an App Updates an Account App */
+export const editApp: API.OperationMethod<
+  EditAppRequest,
+  EditAppResponse,
+  EditAppError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2512, __c157, 0) as any as S.Schema<EditAppRequest>,
+  output: __S(1520, __c95, 0) as any as S.Schema<EditAppResponse>,
+  errors: [AppNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditApp",
+}));
+
+export type EditSiteError =
+  | SiteNotFound
+  | MagicWanUnauthorized
+  | Forbidden
+  | MagicWanNotEnabled
+  | CloudflareOpError;
+/** Patch Site Patch a specific Site. */
+export const editSite: API.OperationMethod<
+  EditSiteRequest,
+  EditSiteResponse,
+  EditSiteError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2528, __c158, 0) as any as S.Schema<EditSiteRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<EditSiteResponse>,
+  errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSite",
+}));
+
+export type EditSiteAclError =
+  | SiteAclNotFound
+  | MagicWanUnauthorized
+  | Forbidden
+  | MagicWanNotEnabled
+  | CloudflareOpError;
+/** Patch Site ACL Patch a specific Site ACL. */
+export const editSiteAcl: API.OperationMethod<
+  EditSiteAclRequest,
+  EditSiteAclResponse,
+  EditSiteAclError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2544, __c159, 0) as any as S.Schema<EditSiteAclRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<EditSiteAclResponse>,
+  errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSiteAcl",
+}));
+
+export type EditSiteAppConfigurationError = CloudflareOpError;
 /** Update an App Config Updates an App Config for a site */
-export const editSitesAppConfiguration: API.OperationMethod<
-  EditSitesAppConfigurationRequest,
-  EditSitesAppConfigurationResponse,
-  EditSitesAppConfigurationError,
+export const editSiteAppConfiguration: API.OperationMethod<
+  EditSiteAppConfigurationRequest,
+  EditSiteAppConfigurationResponse,
+  EditSiteAppConfigurationError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<EditSitesAppConfigurationRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<EditSitesAppConfigurationResponse>,
+  input: __S(2560, __c160, 0) as any as S.Schema<EditSiteAppConfigurationRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<EditSiteAppConfigurationResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "EditSitesAppConfiguration",
+  span: "EditSiteAppConfiguration",
 }));
 
-export type EditSitesNetflowConfigError = CloudflareOpError;
+export type EditSiteLanError =
+  | SiteLanNotFound
+  | MagicWanUnauthorized
+  | Forbidden
+  | MagicWanNotEnabled
+  | CloudflareOpError;
+/** Patch Site LAN Patch a specific Site LAN. */
+export const editSiteLan: API.OperationMethod<
+  EditSiteLanRequest,
+  EditSiteLanResponse,
+  EditSiteLanError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2576, __c161, 0) as any as S.Schema<EditSiteLanRequest>,
+  output: __S(2448, __c153, 0) as any as S.Schema<EditSiteLanResponse>,
+  errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSiteLan",
+}));
+
+export type EditSiteNetflowConfigError = CloudflareOpError;
 /** Update NetFlow Configuration Updates NetFlow configuration for a site. */
-export const editSitesNetflowConfig: API.OperationMethod<
-  EditSitesNetflowConfigRequest,
-  EditSitesNetflowConfigResponse,
-  EditSitesNetflowConfigError,
+export const editSiteNetflowConfig: API.OperationMethod<
+  EditSiteNetflowConfigRequest,
+  EditSiteNetflowConfigResponse,
+  EditSiteNetflowConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<EditSitesNetflowConfigRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<EditSitesNetflowConfigResponse>,
+  input: __S(2592, __c162, 0) as any as S.Schema<EditSiteNetflowConfigRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<EditSiteNetflowConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "EditSitesNetflowConfig",
+  span: "EditSiteNetflowConfig",
 }));
 
-export type EmptyRouteError = CloudflareOpError;
-/** Delete Many Routes Delete multiple Magic static routes. */
-export const emptyRoute: API.OperationMethod<
-  EmptyRouteRequest,
-  EmptyRouteResponse,
-  EmptyRouteError,
+export type EditSiteWanError =
+  | SiteWanNotFound
+  | MagicWanUnauthorized
+  | Forbidden
+  | MagicWanNotEnabled
+  | CloudflareOpError;
+/** Patch Site WAN Patch a specific Site WAN. */
+export const editSiteWan: API.OperationMethod<
+  EditSiteWanRequest,
+  EditSiteWanResponse,
+  EditSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3650, __c114, 2) as any as S.Schema<EmptyRouteRequest>,
-  output: __S(3651, __c114, 3) as any as S.Schema<EmptyRouteResponse>,
+  input: __S(2608, __c163, 0) as any as S.Schema<EditSiteWanRequest>,
+  output: __S(2496, __c156, 0) as any as S.Schema<EditSiteWanResponse>,
+  errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSiteWan",
+}));
+
+export type GenerateIpsecTunnelPskError = CloudflareOpError;
+/** Generate Pre-Shared Key (PSK) for IPsec tunnels Generates a Pre-Shared Key for a specific IPsec tunnel used in the IKE session. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After a PSK is generated, the PSK is immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSK in a safe place. */
+export const generateIpsecTunnelPsk: API.OperationMethod<
+  GenerateIpsecTunnelPskRequest,
+  GenerateIpsecTunnelPskResponse,
+  GenerateIpsecTunnelPskError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2640, __c165, 0) as any as S.Schema<GenerateIpsecTunnelPskRequest>,
+  output: __S(2641, __c165, 1) as any as S.Schema<GenerateIpsecTunnelPskResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "EmptyRoute",
+  span: "GenerateIpsecTunnelPsk",
 }));
 
-export type GetAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
+export type GetAdvancedDnsProtectionConfigDnsProtectionRuleError = CloudflareOpError;
 /** Get DNS Protection rule. Get a DNS Protection rule specified by the given UUID. */
-export const getAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
-  GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
-  GetAdvancedDnsProtectionConfigsDnsProtectionRuleResponse,
-  GetAdvancedDnsProtectionConfigsDnsProtectionRuleError,
+export const getAdvancedDnsProtectionConfigDnsProtectionRule: API.OperationMethod<
+  GetAdvancedDnsProtectionConfigDnsProtectionRuleRequest,
+  GetAdvancedDnsProtectionConfigDnsProtectionRuleResponse,
+  GetAdvancedDnsProtectionConfigDnsProtectionRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    3680,
-    __c115,
+    2656,
+    __c166,
     0,
-  ) as any as S.Schema<GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
+  ) as any as S.Schema<GetAdvancedDnsProtectionConfigDnsProtectionRuleRequest>,
   output: __S(
-    1472,
-    __c46,
+    1280,
+    __c80,
     0,
-  ) as any as S.Schema<GetAdvancedDnsProtectionConfigsDnsProtectionRuleResponse>,
+  ) as any as S.Schema<GetAdvancedDnsProtectionConfigDnsProtectionRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetAdvancedDnsProtectionConfigsDnsProtectionRule",
+  span: "GetAdvancedDnsProtectionConfigDnsProtectionRule",
 }));
 
-export type GetBgpFilterProfileError = CloudflareOpError;
-/** Get BGP Filter Profile Gets a specific BGP filter profile for an account. */
-export const getBgpFilterProfile: API.OperationMethod<
-  GetBgpFilterProfileRequest,
-  GetBgpFilterProfileResponse,
-  GetBgpFilterProfileError,
+export type GetAdvancedTcpProtectionConfigAllowlistPrefixError =
+  | AllowlistEntryNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Get allowlist prefix. Get an allowlist prefix specified by the given UUID. */
+export const getAdvancedTcpProtectionConfigAllowlistPrefix: API.OperationMethod<
+  GetAdvancedTcpProtectionConfigAllowlistPrefixRequest,
+  GetAdvancedTcpProtectionConfigAllowlistPrefixResponse,
+  GetAdvancedTcpProtectionConfigAllowlistPrefixError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3712, __c116, 0) as any as S.Schema<GetBgpFilterProfileRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<GetBgpFilterProfileResponse>,
+  input: __S(
+    2672,
+    __c167,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigAllowlistPrefixRequest>,
+  output: __S(
+    1312,
+    __c82,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigAllowlistPrefixResponse>,
+  errors: [AllowlistEntryNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdvancedTcpProtectionConfigAllowlistPrefix",
+}));
+
+export type GetAdvancedTcpProtectionConfigPrefixError = CloudflareOpError;
+/** Get prefix. Get a prefix specified by the given UUID. */
+export const getAdvancedTcpProtectionConfigPrefix: API.OperationMethod<
+  GetAdvancedTcpProtectionConfigPrefixRequest,
+  GetAdvancedTcpProtectionConfigPrefixResponse,
+  GetAdvancedTcpProtectionConfigPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(2688, __c168, 0) as any as S.Schema<GetAdvancedTcpProtectionConfigPrefixRequest>,
+  output: __S(1344, __c84, 0) as any as S.Schema<GetAdvancedTcpProtectionConfigPrefixResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetBgpFilterProfile",
+  span: "GetAdvancedTcpProtectionConfigPrefix",
+}));
+
+export type GetAdvancedTcpProtectionConfigSynProtectionFilterError =
+  | SynProtectionFilterNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Get SYN Protection filter. Get a SYN Protection filter specified by the given UUID. */
+export const getAdvancedTcpProtectionConfigSynProtectionFilter: API.OperationMethod<
+  GetAdvancedTcpProtectionConfigSynProtectionFilterRequest,
+  GetAdvancedTcpProtectionConfigSynProtectionFilterResponse,
+  GetAdvancedTcpProtectionConfigSynProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2704,
+    __c169,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigSynProtectionFilterRequest>,
+  output: __S(
+    1408,
+    __c88,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigSynProtectionFilterResponse>,
+  errors: [SynProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdvancedTcpProtectionConfigSynProtectionFilter",
+}));
+
+export type GetAdvancedTcpProtectionConfigSynProtectionRuleError =
+  | SynProtectionRuleNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Get SYN Protection rule. Get a SYN Protection rule specified by the given UUID. */
+export const getAdvancedTcpProtectionConfigSynProtectionRule: API.OperationMethod<
+  GetAdvancedTcpProtectionConfigSynProtectionRuleRequest,
+  GetAdvancedTcpProtectionConfigSynProtectionRuleResponse,
+  GetAdvancedTcpProtectionConfigSynProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2720,
+    __c170,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigSynProtectionRuleRequest>,
+  output: __S(
+    1440,
+    __c90,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigSynProtectionRuleResponse>,
+  errors: [SynProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdvancedTcpProtectionConfigSynProtectionRule",
+}));
+
+export type GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterError =
+  | TcpFlowProtectionFilterNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Get TCP Flow Protection filter. Get a TCP Flow Protection filter specified by the given UUID. */
+export const getAdvancedTcpProtectionConfigTcpFlowProtectionFilter: API.OperationMethod<
+  GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest,
+  GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse,
+  GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2736,
+    __c171,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest>,
+  output: __S(
+    1408,
+    __c88,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse>,
+  errors: [TcpFlowProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdvancedTcpProtectionConfigTcpFlowProtectionFilter",
+}));
+
+export type GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleError =
+  | TcpFlowProtectionRuleNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Get TCP Flow Protection rule. Get a TCP Flow Protection rule specified by the given UUID. */
+export const getAdvancedTcpProtectionConfigTcpFlowProtectionRule: API.OperationMethod<
+  GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest,
+  GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse,
+  GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2752,
+    __c172,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest>,
+  output: __S(
+    1488,
+    __c93,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse>,
+  errors: [TcpFlowProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdvancedTcpProtectionConfigTcpFlowProtectionRule",
+}));
+
+export type GetAdvancedTcpProtectionConfigTcpProtectionStatusError = CloudflareOpError;
+/** Get protection status. Get the protection status of the account. */
+export const getAdvancedTcpProtectionConfigTcpProtectionStatus: API.OperationMethod<
+  GetAdvancedTcpProtectionConfigTcpProtectionStatusRequest,
+  GetAdvancedTcpProtectionConfigTcpProtectionStatusResponse,
+  GetAdvancedTcpProtectionConfigTcpProtectionStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    2768,
+    __c173,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigTcpProtectionStatusRequest>,
+  output: __S(
+    2784,
+    __c174,
+    0,
+  ) as any as S.Schema<GetAdvancedTcpProtectionConfigTcpProtectionStatusResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdvancedTcpProtectionConfigTcpProtectionStatus",
 }));
 
 export type GetCf1SiteError = CloudflareOpError;
@@ -5442,8 +5942,8 @@ export const getCf1Site: API.OperationMethod<
   GetCf1SiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3744, __c117, 0) as any as S.Schema<GetCf1SiteRequest>,
-  output: __S(3040, __c95, 0) as any as S.Schema<GetCf1SiteResponse>,
+  input: __S(2800, __c175, 0) as any as S.Schema<GetCf1SiteRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<GetCf1SiteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5456,12 +5956,12 @@ export type GetCf1SiteRampError = CloudflareOpError;
 /** Get CF1 Site Ramp Gets a specific ramp for a CF1 Site. */
 export const getCf1SiteRamp: API.OperationMethod<
   GetCf1SiteRampRequest,
-  unknown,
+  GetCf1SiteRampResponse,
   GetCf1SiteRampError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3776, __c118, 0) as any as S.Schema<GetCf1SiteRampRequest>,
-  output: S.Unknown,
+  input: __S(2816, __c176, 0) as any as S.Schema<GetCf1SiteRampRequest>,
+  output: __S(2272, __c142, 0) as any as S.Schema<GetCf1SiteRampResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5478,68 +5978,14 @@ export const getCfInterconnect: API.OperationMethod<
   GetCfInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3808, __c119, 0) as any as S.Schema<GetCfInterconnectRequest>,
-  output: __S(3809, __c119, 1) as any as S.Schema<GetCfInterconnectResponse>,
+  input: __S(2832, __c177, 0) as any as S.Schema<GetCfInterconnectRequest>,
+  output: __S(2833, __c177, 1) as any as S.Schema<GetCfInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCfInterconnect",
-}));
-
-export type GetConnectorError = CloudflareOpError;
-/** Get Connector Gets a Magic WAN Connector. */
-export const getConnector: API.OperationMethod<
-  GetConnectorRequest,
-  GetConnectorResponse,
-  GetConnectorError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3840, __c120, 0) as any as S.Schema<GetConnectorRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<GetConnectorResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetConnector",
-}));
-
-export type GetConnectorEventError = CloudflareOpError;
-/** Get Event Gets Magic WAN Connector Telemetry Event */
-export const getConnectorEvent: API.OperationMethod<
-  GetConnectorEventRequest,
-  GetConnectorEventResponse,
-  GetConnectorEventError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3872, __c121, 0) as any as S.Schema<GetConnectorEventRequest>,
-  output: __S(3873, __c121, 1) as any as S.Schema<GetConnectorEventResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetConnectorEvent",
-}));
-
-export type GetConnectorSnapshotError = CloudflareOpError;
-/** Get Snapshot Gets Magic WAN Connector Telemetry Snapshot */
-export const getConnectorSnapshot: API.OperationMethod<
-  GetConnectorSnapshotRequest,
-  GetConnectorSnapshotResponse,
-  GetConnectorSnapshotError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(3936, __c123, 0) as any as S.Schema<GetConnectorSnapshotRequest>,
-  output: __S(3937, __c123, 1) as any as S.Schema<GetConnectorSnapshotResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetConnectorSnapshot",
 }));
 
 export type GetGreTunnelError =
@@ -5554,8 +6000,8 @@ export const getGreTunnel: API.OperationMethod<
   GetGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4000, __c125, 0) as any as S.Schema<GetGreTunnelRequest>,
-  output: __S(4001, __c125, 1) as any as S.Schema<GetGreTunnelResponse>,
+  input: __S(2848, __c178, 0) as any as S.Schema<GetGreTunnelRequest>,
+  output: __S(2849, __c178, 1) as any as S.Schema<GetGreTunnelResponse>,
   errors: [GreTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5576,8 +6022,8 @@ export const getIpsecTunnel: API.OperationMethod<
   GetIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4032, __c126, 0) as any as S.Schema<GetIpsecTunnelRequest>,
-  output: __S(4033, __c126, 1) as any as S.Schema<GetIpsecTunnelResponse>,
+  input: __S(2864, __c179, 0) as any as S.Schema<GetIpsecTunnelRequest>,
+  output: __S(2865, __c179, 1) as any as S.Schema<GetIpsecTunnelResponse>,
   errors: [IpsecTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5594,8 +6040,8 @@ export const getPcap: API.OperationMethod<
   GetPcapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<GetPcapRequest>,
-  output: __S(2144, __c67, 0) as any as S.Schema<GetPcapResponse>,
+  input: __S(2880, __c180, 0) as any as S.Schema<GetPcapRequest>,
+  output: __S(1712, __c107, 0) as any as S.Schema<GetPcapResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5612,8 +6058,8 @@ export const getPcapDownload: API.OperationMethod<
   GetPcapDownloadError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<GetPcapDownloadRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<GetPcapDownloadResponse>,
+  input: __S(2896, __c181, 0) as any as S.Schema<GetPcapDownloadRequest>,
+  output: __S(2336, __c146, 0) as any as S.Schema<GetPcapDownloadResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5629,11 +6075,11 @@ export const getPcapOwnership: API.PaginatedOperationMethod<
   GetPcapOwnershipResponse,
   GetPcapOwnershipError,
   CloudflareOpContext,
-  MagicVisibilityPcapsPcapsOwnershipResponse
+  PcapsOwnershipResponse
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4128, __c129, 0) as any as S.Schema<GetPcapOwnershipRequest>,
-    output: __S(4131, __c129, 3) as any as S.Schema<GetPcapOwnershipResponse>,
+    input: __S(2912, __c182, 0) as any as S.Schema<GetPcapOwnershipRequest>,
+    output: __S(2915, __c182, 3) as any as S.Schema<GetPcapOwnershipResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5653,8 +6099,8 @@ export const getRedundancyGroup: API.OperationMethod<
   GetRedundancyGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<GetRedundancyGroupRequest>,
-  output: __S(4161, __c130, 1) as any as S.Schema<GetRedundancyGroupResponse>,
+  input: __S(2928, __c183, 0) as any as S.Schema<GetRedundancyGroupRequest>,
+  output: __S(2929, __c183, 1) as any as S.Schema<GetRedundancyGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5675,8 +6121,8 @@ export const getRoute: API.OperationMethod<
   GetRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<GetRouteRequest>,
-  output: __S(4225, __c132, 1) as any as S.Schema<GetRouteResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetRouteRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<GetRouteResponse>,
   errors: [RouteNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5698,8 +6144,8 @@ export const getSite: API.OperationMethod<
   GetSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<GetSiteRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<GetSiteResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetSiteRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<GetSiteResponse>,
   errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5721,8 +6167,8 @@ export const getSiteAcl: API.OperationMethod<
   GetSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<GetSiteAclRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<GetSiteAclResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetSiteAclRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<GetSiteAclResponse>,
   errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5744,8 +6190,8 @@ export const getSiteLan: API.OperationMethod<
   GetSiteLanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<GetSiteLanRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<GetSiteLanResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetSiteLanRequest>,
+  output: __S(2448, __c153, 0) as any as S.Schema<GetSiteLanResponse>,
   errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5754,22 +6200,22 @@ export const getSiteLan: API.OperationMethod<
   span: "GetSiteLan",
 }));
 
-export type GetSitesNetflowConfigError = CloudflareOpError;
+export type GetSiteNetflowConfigError = CloudflareOpError;
 /** NetFlow Configuration Details Get NetFlow configuration for a site. */
-export const getSitesNetflowConfig: API.OperationMethod<
-  GetSitesNetflowConfigRequest,
-  GetSitesNetflowConfigResponse,
-  GetSitesNetflowConfigError,
+export const getSiteNetflowConfig: API.OperationMethod<
+  GetSiteNetflowConfigRequest,
+  GetSiteNetflowConfigResponse,
+  GetSiteNetflowConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<GetSitesNetflowConfigRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<GetSitesNetflowConfigResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetSiteNetflowConfigRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<GetSiteNetflowConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSitesNetflowConfig",
+  span: "GetSiteNetflowConfig",
 }));
 
 export type GetSiteWanError =
@@ -5785,8 +6231,8 @@ export const getSiteWan: API.OperationMethod<
   GetSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<GetSiteWanRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<GetSiteWanResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetSiteWanRequest>,
+  output: __S(2496, __c156, 0) as any as S.Schema<GetSiteWanResponse>,
   errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -5795,32 +6241,253 @@ export const getSiteWan: API.OperationMethod<
   span: "GetSiteWan",
 }));
 
-export type ListAdvancedDnsProtectionConfigsDnsProtectionRulesError = CloudflareOpError;
+export type ListAdvancedDnsProtectionConfigDnsProtectionRulesError = CloudflareOpError;
 /** List all DNS Protection rules. List all DNS Protection rules for an account. */
-export const listAdvancedDnsProtectionConfigsDnsProtectionRules: API.PaginatedOperationMethod<
-  ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest,
-  ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse,
-  ListAdvancedDnsProtectionConfigsDnsProtectionRulesError,
+export const listAdvancedDnsProtectionConfigDnsProtectionRules: API.PaginatedOperationMethod<
+  ListAdvancedDnsProtectionConfigDnsProtectionRulesRequest,
+  ListAdvancedDnsProtectionConfigDnsProtectionRulesResponse,
+  ListAdvancedDnsProtectionConfigDnsProtectionRulesError,
   CloudflareOpContext,
-  AdvancedDdosProtectionDnsProtectionRule
+  DnsProtectionRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      4416,
-      __c138,
+      96,
+      __c6,
       0,
-    ) as any as S.Schema<ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest>,
+    ) as any as S.Schema<ListAdvancedDnsProtectionConfigDnsProtectionRulesRequest>,
     output: __S(
-      4419,
-      __c138,
+      99,
+      __c6,
       3,
-    ) as any as S.Schema<ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse>,
+    ) as any as S.Schema<ListAdvancedDnsProtectionConfigDnsProtectionRulesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListAdvancedDnsProtectionConfigsDnsProtectionRules",
+    span: "ListAdvancedDnsProtectionConfigDnsProtectionRules",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAdvancedTcpProtectionConfigAllowlistError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** List all allowlist prefixes. List all allowlist prefixes for an account. */
+export const listAdvancedTcpProtectionConfigAllowlist: API.PaginatedOperationMethod<
+  ListAdvancedTcpProtectionConfigAllowlistRequest,
+  ListAdvancedTcpProtectionConfigAllowlistResponse,
+  ListAdvancedTcpProtectionConfigAllowlistError,
+  CloudflareOpContext,
+  InfraPrefix
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(112, __c7, 0) as any as S.Schema<ListAdvancedTcpProtectionConfigAllowlistRequest>,
+    output: __S(115, __c7, 3) as any as S.Schema<ListAdvancedTcpProtectionConfigAllowlistResponse>,
+    errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAdvancedTcpProtectionConfigAllowlist",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAdvancedTcpProtectionConfigPrefixesError = CloudflareOpError;
+/** List all prefixes. List all prefixes for an account. */
+export const listAdvancedTcpProtectionConfigPrefixes: API.PaginatedOperationMethod<
+  ListAdvancedTcpProtectionConfigPrefixesRequest,
+  ListAdvancedTcpProtectionConfigPrefixesResponse,
+  ListAdvancedTcpProtectionConfigPrefixesError,
+  CloudflareOpContext,
+  AdvancedDdosProtectionPrefix
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(128, __c8, 0) as any as S.Schema<ListAdvancedTcpProtectionConfigPrefixesRequest>,
+    output: __S(1378, __c86, 2) as any as S.Schema<ListAdvancedTcpProtectionConfigPrefixesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAdvancedTcpProtectionConfigPrefixes",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAdvancedTcpProtectionConfigSynProtectionFiltersError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** List all SYN Protection filters. List all SYN Protection filters for an account. */
+export const listAdvancedTcpProtectionConfigSynProtectionFilters: API.PaginatedOperationMethod<
+  ListAdvancedTcpProtectionConfigSynProtectionFiltersRequest,
+  ListAdvancedTcpProtectionConfigSynProtectionFiltersResponse,
+  ListAdvancedTcpProtectionConfigSynProtectionFiltersError,
+  CloudflareOpContext,
+  ExpressionFilter
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(
+      144,
+      __c9,
+      0,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigSynProtectionFiltersRequest>,
+    output: __S(
+      162,
+      __c10,
+      2,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigSynProtectionFiltersResponse>,
+    errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAdvancedTcpProtectionConfigSynProtectionFilters",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAdvancedTcpProtectionConfigSynProtectionRulesError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** List all SYN Protection rules. List all SYN Protection rules for an account. */
+export const listAdvancedTcpProtectionConfigSynProtectionRules: API.PaginatedOperationMethod<
+  ListAdvancedTcpProtectionConfigSynProtectionRulesRequest,
+  ListAdvancedTcpProtectionConfigSynProtectionRulesResponse,
+  ListAdvancedTcpProtectionConfigSynProtectionRulesError,
+  CloudflareOpContext,
+  SynProtectionRule
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(
+      176,
+      __c11,
+      0,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigSynProtectionRulesRequest>,
+    output: __S(
+      179,
+      __c11,
+      3,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigSynProtectionRulesResponse>,
+    errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAdvancedTcpProtectionConfigSynProtectionRules",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** List all TCP Flow Protection filters. List all TCP Flow Protection filters for an account. */
+export const listAdvancedTcpProtectionConfigTcpFlowProtectionFilters: API.PaginatedOperationMethod<
+  ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest,
+  ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersResponse,
+  ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersError,
+  CloudflareOpContext,
+  ExpressionFilter
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(
+      192,
+      __c12,
+      0,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest>,
+    output: __S(
+      162,
+      __c10,
+      2,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersResponse>,
+    errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAdvancedTcpProtectionConfigTcpFlowProtectionFilters",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "resultInfo.page",
+      items: "result",
+      pageSize: "perPage",
+    } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesError =
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** List all TCP Flow Protection rules. List all TCP Flow Protection rules for an account. */
+export const listAdvancedTcpProtectionConfigTcpFlowProtectionRules: API.PaginatedOperationMethod<
+  ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest,
+  ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesResponse,
+  ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesError,
+  CloudflareOpContext,
+  TcpFlowProtectionRule
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(
+      208,
+      __c13,
+      0,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest>,
+    output: __S(
+      211,
+      __c13,
+      3,
+    ) as any as S.Schema<ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesResponse>,
+    errors: [AdvancedTcpProtectionNotEntitled, Forbidden],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListAdvancedTcpProtectionConfigTcpFlowProtectionRules",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -5846,8 +6513,8 @@ export const listApps: API.PaginatedOperationMethod<
   MagicApp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4448, __c139, 0) as any as S.Schema<ListAppsRequest>,
-    output: __S(4453, __c139, 5) as any as S.Schema<ListAppsResponse>,
+    input: __S(224, __c14, 0) as any as S.Schema<ListAppsRequest>,
+    output: __S(229, __c14, 5) as any as S.Schema<ListAppsResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5859,24 +6526,6 @@ export const listApps: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListBgpFilterProfilesError = CloudflareOpError;
-/** List BGP Filter Profiles Lists all BGP filter profiles for an account. */
-export const listBgpFilterProfiles: API.OperationMethod<
-  ListBgpFilterProfilesRequest,
-  ListBgpFilterProfilesResponse,
-  ListBgpFilterProfilesError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<ListBgpFilterProfilesRequest>,
-  output: __S(4483, __c140, 3) as any as S.Schema<ListBgpFilterProfilesResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListBgpFilterProfiles",
-}));
-
 export type ListCf1SiteRampsError = CloudflareOpError;
 /** List CF1 Site Ramps Lists ramps (network connections) associated with a CF1 Site. Ramps represent GRE tunnels, IPsec tunnels, interconnects, or MCONN links. */
 export const listCf1SiteRamps: API.PaginatedOperationMethod<
@@ -5884,11 +6533,11 @@ export const listCf1SiteRamps: API.PaginatedOperationMethod<
   ListCf1SiteRampsResponse,
   ListCf1SiteRampsError,
   CloudflareOpContext,
-  unknown
+  Cf1SiteRamp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4512, __c141, 0) as any as S.Schema<ListCf1SiteRampsRequest>,
-    output: __S(1761, __c55, 1) as any as S.Schema<ListCf1SiteRampsResponse>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListCf1SiteRampsRequest>,
+    output: __S(1602, __c100, 2) as any as S.Schema<ListCf1SiteRampsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5907,11 +6556,11 @@ export const listCf1Sites: API.PaginatedOperationMethod<
   ListCf1SitesResponse,
   ListCf1SitesError,
   CloudflareOpContext,
-  MagicCf1Site
+  Cf1Site
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4544, __c142, 0) as any as S.Schema<ListCf1SitesRequest>,
-    output: __S(1698, __c53, 2) as any as S.Schema<ListCf1SitesResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListCf1SitesRequest>,
+    output: __S(1554, __c97, 2) as any as S.Schema<ListCf1SitesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -5931,127 +6580,14 @@ export const listCfInterconnects: API.OperationMethod<
   ListCfInterconnectsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<ListCfInterconnectsRequest>,
-  output: __S(4577, __c143, 1) as any as S.Schema<ListCfInterconnectsResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<ListCfInterconnectsRequest>,
+  output: __S(273, __c17, 1) as any as S.Schema<ListCfInterconnectsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCfInterconnects",
-}));
-
-export type ListConnectorEventLatestsError = CloudflareOpError;
-/** Get latest Events Gets latest Magic WAN Connector Telemetry Events */
-export const listConnectorEventLatests: API.OperationMethod<
-  ListConnectorEventLatestsRequest,
-  ListConnectorEventLatestsResponse,
-  ListConnectorEventLatestsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<ListConnectorEventLatestsRequest>,
-  output: __S(4611, __c144, 3) as any as S.Schema<ListConnectorEventLatestsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListConnectorEventLatests",
-}));
-
-export type ListConnectorEventsError = CloudflareOpError;
-/** List Events Lists Magic WAN Connector Telemetry Events */
-export const listConnectorEvents: API.OperationMethod<
-  ListConnectorEventsRequest,
-  ListConnectorEventsResponse,
-  ListConnectorEventsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<ListConnectorEventsRequest>,
-  output: __S(4643, __c145, 3) as any as S.Schema<ListConnectorEventsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListConnectorEvents",
-}));
-
-export type ListConnectorsError = CloudflareOpError;
-/** List Connectors Lists Magic WAN Connectors. */
-export const listConnectors: API.PaginatedOperationMethod<
-  ListConnectorsRequest,
-  ListConnectorsResponse,
-  ListConnectorsError,
-  CloudflareOpContext,
-  MconnCustomerConnector
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(4672, __c146, 0) as any as S.Schema<ListConnectorsRequest>,
-    output: __S(4675, __c146, 3) as any as S.Schema<ListConnectorsResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "ListConnectors",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type ListConnectorsInterruptsError = CloudflareOpError;
-/** List Interrupts Lists interrupts for a Magic WAN Connector. */
-export const listConnectorsInterrupts: API.OperationMethod<
-  ListConnectorsInterruptsRequest,
-  ListConnectorsInterruptsResponse,
-  ListConnectorsInterruptsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4704, __c147, 0) as any as S.Schema<ListConnectorsInterruptsRequest>,
-  output: __S(4707, __c147, 3) as any as S.Schema<ListConnectorsInterruptsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListConnectorsInterrupts",
-}));
-
-export type ListConnectorSnapshotLatestsError = CloudflareOpError;
-/** Get latest Snapshots Gets latest Magic WAN Connector Telemetry Snapshots */
-export const listConnectorSnapshotLatests: API.OperationMethod<
-  ListConnectorSnapshotLatestsRequest,
-  ListConnectorSnapshotLatestsResponse,
-  ListConnectorSnapshotLatestsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4736, __c148, 0) as any as S.Schema<ListConnectorSnapshotLatestsRequest>,
-  output: __S(4739, __c148, 3) as any as S.Schema<ListConnectorSnapshotLatestsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListConnectorSnapshotLatests",
-}));
-
-export type ListConnectorSnapshotsError = CloudflareOpError;
-/** List Snapshots Lists Magic WAN Connector Telemetry Snapshots */
-export const listConnectorSnapshots: API.OperationMethod<
-  ListConnectorSnapshotsRequest,
-  ListConnectorSnapshotsResponse,
-  ListConnectorSnapshotsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ListConnectorSnapshotsRequest>,
-  output: __S(4771, __c149, 3) as any as S.Schema<ListConnectorSnapshotsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListConnectorSnapshots",
 }));
 
 export type ListGreTunnelsError = MagicTransitNotOnboarded | Forbidden | CloudflareOpError;
@@ -6062,8 +6598,8 @@ export const listGreTunnels: API.OperationMethod<
   ListGreTunnelsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ListGreTunnelsRequest>,
-  output: __S(4801, __c150, 1) as any as S.Schema<ListGreTunnelsResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<ListGreTunnelsRequest>,
+  output: __S(289, __c18, 1) as any as S.Schema<ListGreTunnelsResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6080,8 +6616,8 @@ export const listIpsecTunnels: API.OperationMethod<
   ListIpsecTunnelsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ListIpsecTunnelsRequest>,
-  output: __S(4833, __c151, 1) as any as S.Schema<ListIpsecTunnelsResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<ListIpsecTunnelsRequest>,
+  output: __S(305, __c19, 1) as any as S.Schema<ListIpsecTunnelsResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6097,11 +6633,11 @@ export const listPcaps: API.PaginatedOperationMethod<
   ListPcapsResponse,
   ListPcapsError,
   CloudflareOpContext,
-  ListPcapsResponseBodyItem
+  ListPcapsResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4864, __c152, 0) as any as S.Schema<ListPcapsRequest>,
-    output: __S(4866, __c152, 2) as any as S.Schema<ListPcapsResponse>,
+    input: __S(320, __c20, 0) as any as S.Schema<ListPcapsRequest>,
+    output: __S(322, __c20, 2) as any as S.Schema<ListPcapsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6121,8 +6657,8 @@ export const listRedundancyGroups: API.OperationMethod<
   ListRedundancyGroupsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<ListRedundancyGroupsRequest>,
-  output: __S(4899, __c153, 3) as any as S.Schema<ListRedundancyGroupsResponse>,
+  input: __S(336, __c21, 0) as any as S.Schema<ListRedundancyGroupsRequest>,
+  output: __S(339, __c21, 3) as any as S.Schema<ListRedundancyGroupsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6139,8 +6675,8 @@ export const listRoutes: API.OperationMethod<
   ListRoutesError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<ListRoutesRequest>,
-  output: __S(4929, __c154, 1) as any as S.Schema<ListRoutesResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<ListRoutesRequest>,
+  output: __S(353, __c22, 1) as any as S.Schema<ListRoutesResponse>,
   errors: [MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6163,8 +6699,8 @@ export const listSiteAcls: API.PaginatedOperationMethod<
   MagicAcl
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4960, __c155, 0) as any as S.Schema<ListSiteAclsRequest>,
-    output: __S(4963, __c155, 3) as any as S.Schema<ListSiteAclsResponse>,
+    input: __S(368, __c23, 0) as any as S.Schema<ListSiteAclsRequest>,
+    output: __S(371, __c23, 3) as any as S.Schema<ListSiteAclsResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6175,6 +6711,24 @@ export const listSiteAcls: API.PaginatedOperationMethod<
   }),
   cloudflarePaginate,
 ) as any;
+
+export type ListSiteAppConfigurationError = CloudflareOpError;
+/** List App Configs Lists App Configs associated with a site. */
+export const listSiteAppConfiguration: API.OperationMethod<
+  ListSiteAppConfigurationRequest,
+  ListSiteAppConfigurationResponse,
+  ListSiteAppConfigurationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(384, __c24, 0) as any as S.Schema<ListSiteAppConfigurationRequest>,
+  output: __S(386, __c24, 2) as any as S.Schema<ListSiteAppConfigurationResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSiteAppConfiguration",
+}));
 
 export type ListSiteLansError =
   | MagicWanUnauthorized
@@ -6190,8 +6744,8 @@ export const listSiteLans: API.PaginatedOperationMethod<
   MagicLan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(4992, __c156, 0) as any as S.Schema<ListSiteLansRequest>,
-    output: __S(2626, __c82, 2) as any as S.Schema<ListSiteLansResponse>,
+    input: __S(400, __c25, 0) as any as S.Schema<ListSiteLansRequest>,
+    output: __S(1986, __c124, 2) as any as S.Schema<ListSiteLansResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6217,8 +6771,8 @@ export const listSites: API.PaginatedOperationMethod<
   MagicSite
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5024, __c157, 0) as any as S.Schema<ListSitesRequest>,
-    output: __S(5027, __c157, 3) as any as S.Schema<ListSitesResponse>,
+    input: __S(416, __c26, 0) as any as S.Schema<ListSitesRequest>,
+    output: __S(419, __c26, 3) as any as S.Schema<ListSitesResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6229,24 +6783,6 @@ export const listSites: API.PaginatedOperationMethod<
   }),
   cloudflarePaginate,
 ) as any;
-
-export type ListSitesAppConfigurationError = CloudflareOpError;
-/** List App Configs Lists App Configs associated with a site. */
-export const listSitesAppConfiguration: API.OperationMethod<
-  ListSitesAppConfigurationRequest,
-  ListSitesAppConfigurationResponse,
-  ListSitesAppConfigurationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<ListSitesAppConfigurationRequest>,
-  output: __S(5058, __c158, 2) as any as S.Schema<ListSitesAppConfigurationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ListSitesAppConfiguration",
-}));
 
 export type ListSiteWansError =
   | MagicWanUnauthorized
@@ -6262,8 +6798,8 @@ export const listSiteWans: API.PaginatedOperationMethod<
   MagicWan
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(5088, __c159, 0) as any as S.Schema<ListSiteWansRequest>,
-    output: __S(2882, __c90, 2) as any as S.Schema<ListSiteWansResponse>,
+    input: __S(432, __c27, 0) as any as S.Schema<ListSiteWansRequest>,
+    output: __S(2066, __c129, 2) as any as S.Schema<ListSiteWansResponse>,
     errors: [MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -6275,211 +6811,6 @@ export const listSiteWans: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PatchAppError =
-  | AppNotFound
-  | MagicWanUnauthorized
-  | Forbidden
-  | MagicWanNotEnabled
-  | CloudflareOpError;
-/** Update an App Updates an Account App */
-export const patchApp: API.OperationMethod<
-  PatchAppRequest,
-  PatchAppResponse,
-  PatchAppError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<PatchAppRequest>,
-  output: __S(1536, __c48, 0) as any as S.Schema<PatchAppResponse>,
-  errors: [AppNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchApp",
-}));
-
-export type PatchCf1SiteError = CloudflareOpError;
-/** Update CF1 Site Partially updates a specific CF1 Site for an account. Only the fields included in the request body are modified; omitted fields retain their existing values. */
-export const patchCf1Site: API.OperationMethod<
-  PatchCf1SiteRequest,
-  PatchCf1SiteResponse,
-  PatchCf1SiteError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<PatchCf1SiteRequest>,
-  output: __S(3040, __c95, 0) as any as S.Schema<PatchCf1SiteResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchCf1Site",
-}));
-
-export type PatchConnectorError = CloudflareOpError;
-/** Edit Connector Edits properties of a Magic WAN Connector. May be used to re-provision a license key. */
-export const patchConnector: API.OperationMethod<
-  PatchConnectorRequest,
-  PatchConnectorResponse,
-  PatchConnectorError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<PatchConnectorRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<PatchConnectorResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchConnector",
-}));
-
-export type PatchSiteError =
-  | SiteNotFound
-  | MagicWanUnauthorized
-  | Forbidden
-  | MagicWanNotEnabled
-  | CloudflareOpError;
-/** Patch Site Patch a specific Site. */
-export const patchSite: API.OperationMethod<
-  PatchSiteRequest,
-  PatchSiteResponse,
-  PatchSiteError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<PatchSiteRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<PatchSiteResponse>,
-  errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSite",
-}));
-
-export type PatchSiteAclError =
-  | SiteAclNotFound
-  | MagicWanUnauthorized
-  | Forbidden
-  | MagicWanNotEnabled
-  | CloudflareOpError;
-/** Patch Site ACL Patch a specific Site ACL. */
-export const patchSiteAcl: API.OperationMethod<
-  PatchSiteAclRequest,
-  PatchSiteAclResponse,
-  PatchSiteAclError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c2, 0) as any as S.Schema<PatchSiteAclRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<PatchSiteAclResponse>,
-  errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSiteAcl",
-}));
-
-export type PatchSiteLanError =
-  | SiteLanNotFound
-  | MagicWanUnauthorized
-  | Forbidden
-  | MagicWanNotEnabled
-  | CloudflareOpError;
-/** Patch Site LAN Patch a specific Site LAN. */
-export const patchSiteLan: API.OperationMethod<
-  PatchSiteLanRequest,
-  PatchSiteLanResponse,
-  PatchSiteLanError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<PatchSiteLanRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<PatchSiteLanResponse>,
-  errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSiteLan",
-}));
-
-export type PatchSiteWanError =
-  | SiteWanNotFound
-  | MagicWanUnauthorized
-  | Forbidden
-  | MagicWanNotEnabled
-  | CloudflareOpError;
-/** Patch Site WAN Patch a specific Site WAN. */
-export const patchSiteWan: API.OperationMethod<
-  PatchSiteWanRequest,
-  PatchSiteWanResponse,
-  PatchSiteWanError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<PatchSiteWanRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<PatchSiteWanResponse>,
-  errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSiteWan",
-}));
-
-export type PskGenerateIpsecTunnelError = CloudflareOpError;
-/** Generate Pre-Shared Key (PSK) for IPsec tunnels Generates a Pre-Shared Key for a specific IPsec tunnel used in the IKE session. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After a PSK is generated, the PSK is immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSK in a safe place. */
-export const pskGenerateIpsecTunnel: API.OperationMethod<
-  PskGenerateIpsecTunnelRequest,
-  PskGenerateIpsecTunnelResponse,
-  PskGenerateIpsecTunnelError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<PskGenerateIpsecTunnelRequest>,
-  output: __S(193, __c6, 1) as any as S.Schema<PskGenerateIpsecTunnelResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PskGenerateIpsecTunnel",
-}));
-
-export type PskSetIpsecTunnelError = CloudflareOpError;
-/** Set Pre-Shared Keys (PSK) for IPsec tunnels Sets Pre-Shared Keys for multiple IPsec tunnels associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. After PSKs are applied, they are immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSKs in a safe place. */
-export const pskSetIpsecTunnel: API.OperationMethod<
-  PskSetIpsecTunnelRequest,
-  PskSetIpsecTunnelResponse,
-  PskSetIpsecTunnelError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(226, __c7, 2) as any as S.Schema<PskSetIpsecTunnelRequest>,
-  output: __S(230, __c7, 6) as any as S.Schema<PskSetIpsecTunnelResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PskSetIpsecTunnel",
-}));
-
-export type PutCfInterconnectError = CloudflareOpError;
-/** Update interconnect Updates a specific interconnect associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
-export const putCfInterconnect: API.OperationMethod<
-  PutCfInterconnectRequest,
-  PutCfInterconnectResponse,
-  PutCfInterconnectError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(258, __c8, 2) as any as S.Schema<PutCfInterconnectRequest>,
-  output: __S(259, __c8, 3) as any as S.Schema<PutCfInterconnectResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutCfInterconnect",
-}));
-
 export type StopPcapError = CloudflareOpError;
 /** Stop full PCAP Stop full PCAP. */
 export const stopPcap: API.OperationMethod<
@@ -6488,8 +6819,8 @@ export const stopPcap: API.OperationMethod<
   StopPcapError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<StopPcapRequest>,
-  output: __S(3232, __c101, 0) as any as S.Schema<StopPcapResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<StopPcapRequest>,
+  output: __S(2336, __c146, 0) as any as S.Schema<StopPcapResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6498,30 +6829,224 @@ export const stopPcap: API.OperationMethod<
   span: "StopPcap",
 }));
 
-export type UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleError = CloudflareOpError;
+export type UpdateAdvancedDnsProtectionConfigDnsProtectionRuleError = CloudflareOpError;
 /** Update DNS Protection rule. Update a DNS Protection rule specified by the given UUID. */
-export const updateAdvancedDnsProtectionConfigsDnsProtectionRule: API.OperationMethod<
-  UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest,
-  UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse,
-  UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleError,
+export const updateAdvancedDnsProtectionConfigDnsProtectionRule: API.OperationMethod<
+  UpdateAdvancedDnsProtectionConfigDnsProtectionRuleRequest,
+  UpdateAdvancedDnsProtectionConfigDnsProtectionRuleResponse,
+  UpdateAdvancedDnsProtectionConfigDnsProtectionRuleError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c10,
+    464,
+    __c29,
     0,
-  ) as any as S.Schema<UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest>,
+  ) as any as S.Schema<UpdateAdvancedDnsProtectionConfigDnsProtectionRuleRequest>,
   output: __S(
-    1472,
-    __c46,
+    1280,
+    __c80,
     0,
-  ) as any as S.Schema<UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse>,
+  ) as any as S.Schema<UpdateAdvancedDnsProtectionConfigDnsProtectionRuleResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateAdvancedDnsProtectionConfigsDnsProtectionRule",
+  span: "UpdateAdvancedDnsProtectionConfigDnsProtectionRule",
+}));
+
+export type UpdateAdvancedTcpProtectionConfigAllowlistPrefixError =
+  | AllowlistEntryNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Update allowlist prefix. Update an allowlist prefix specified by the given UUID. */
+export const updateAdvancedTcpProtectionConfigAllowlistPrefix: API.OperationMethod<
+  UpdateAdvancedTcpProtectionConfigAllowlistPrefixRequest,
+  UpdateAdvancedTcpProtectionConfigAllowlistPrefixResponse,
+  UpdateAdvancedTcpProtectionConfigAllowlistPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    480,
+    __c30,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigAllowlistPrefixRequest>,
+  output: __S(
+    1312,
+    __c82,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigAllowlistPrefixResponse>,
+  errors: [AllowlistEntryNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedTcpProtectionConfigAllowlistPrefix",
+}));
+
+export type UpdateAdvancedTcpProtectionConfigPrefixError = CloudflareOpError;
+/** Update prefix. Update a prefix specified by the given UUID. */
+export const updateAdvancedTcpProtectionConfigPrefix: API.OperationMethod<
+  UpdateAdvancedTcpProtectionConfigPrefixRequest,
+  UpdateAdvancedTcpProtectionConfigPrefixResponse,
+  UpdateAdvancedTcpProtectionConfigPrefixError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(496, __c31, 0) as any as S.Schema<UpdateAdvancedTcpProtectionConfigPrefixRequest>,
+  output: __S(1344, __c84, 0) as any as S.Schema<UpdateAdvancedTcpProtectionConfigPrefixResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedTcpProtectionConfigPrefix",
+}));
+
+export type UpdateAdvancedTcpProtectionConfigSynProtectionFilterError =
+  | SynProtectionFilterNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Update SYN Protection filter. Update a SYN Protection filter specified by the given UUID. */
+export const updateAdvancedTcpProtectionConfigSynProtectionFilter: API.OperationMethod<
+  UpdateAdvancedTcpProtectionConfigSynProtectionFilterRequest,
+  UpdateAdvancedTcpProtectionConfigSynProtectionFilterResponse,
+  UpdateAdvancedTcpProtectionConfigSynProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    512,
+    __c32,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigSynProtectionFilterRequest>,
+  output: __S(
+    1408,
+    __c88,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigSynProtectionFilterResponse>,
+  errors: [SynProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedTcpProtectionConfigSynProtectionFilter",
+}));
+
+export type UpdateAdvancedTcpProtectionConfigSynProtectionRuleError =
+  | SynProtectionRuleNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Update SYN Protection rule. Update a SYN Protection rule specified by the given UUID. */
+export const updateAdvancedTcpProtectionConfigSynProtectionRule: API.OperationMethod<
+  UpdateAdvancedTcpProtectionConfigSynProtectionRuleRequest,
+  UpdateAdvancedTcpProtectionConfigSynProtectionRuleResponse,
+  UpdateAdvancedTcpProtectionConfigSynProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    528,
+    __c33,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigSynProtectionRuleRequest>,
+  output: __S(
+    1440,
+    __c90,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigSynProtectionRuleResponse>,
+  errors: [SynProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedTcpProtectionConfigSynProtectionRule",
+}));
+
+export type UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterError =
+  | TcpFlowProtectionFilterNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Update TCP Flow Protection filter. Update a TCP Flow Protection filter specified by the given UUID. */
+export const updateAdvancedTcpProtectionConfigTcpFlowProtectionFilter: API.OperationMethod<
+  UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest,
+  UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse,
+  UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    544,
+    __c34,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest>,
+  output: __S(
+    1408,
+    __c88,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse>,
+  errors: [TcpFlowProtectionFilterNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilter",
+}));
+
+export type UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleError =
+  | TcpFlowProtectionRuleNotFound
+  | AdvancedTcpProtectionNotEntitled
+  | Forbidden
+  | CloudflareOpError;
+/** Update TCP Flow Protection rule. Update a TCP Flow Protection rule specified by the given UUID. */
+export const updateAdvancedTcpProtectionConfigTcpFlowProtectionRule: API.OperationMethod<
+  UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest,
+  UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse,
+  UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    560,
+    __c35,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest>,
+  output: __S(
+    1488,
+    __c93,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse>,
+  errors: [TcpFlowProtectionRuleNotFound, AdvancedTcpProtectionNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRule",
+}));
+
+export type UpdateAdvancedTcpProtectionConfigTcpProtectionStatusError = CloudflareOpError;
+/** Update protection status. Update the protection status of the account. */
+export const updateAdvancedTcpProtectionConfigTcpProtectionStatus: API.OperationMethod<
+  UpdateAdvancedTcpProtectionConfigTcpProtectionStatusRequest,
+  UpdateAdvancedTcpProtectionConfigTcpProtectionStatusResponse,
+  UpdateAdvancedTcpProtectionConfigTcpProtectionStatusError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(
+    576,
+    __c36,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigTcpProtectionStatusRequest>,
+  output: __S(
+    2784,
+    __c174,
+    0,
+  ) as any as S.Schema<UpdateAdvancedTcpProtectionConfigTcpProtectionStatusResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateAdvancedTcpProtectionConfigTcpProtectionStatus",
 }));
 
 export type UpdateAppError =
@@ -6537,8 +7062,8 @@ export const updateApp: API.OperationMethod<
   UpdateAppError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<UpdateAppRequest>,
-  output: __S(1536, __c48, 0) as any as S.Schema<UpdateAppResponse>,
+  input: __S(592, __c37, 0) as any as S.Schema<UpdateAppRequest>,
+  output: __S(1520, __c95, 0) as any as S.Schema<UpdateAppResponse>,
   errors: [AppNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6547,40 +7072,40 @@ export const updateApp: API.OperationMethod<
   span: "UpdateApp",
 }));
 
-export type UpdateBgpFilterProfileError = CloudflareOpError;
-/** Update BGP Filter Profile Updates a BGP filter profile. Omitted properties are left unchanged. To clear an existing description send `description: ""`. */
-export const updateBgpFilterProfile: API.OperationMethod<
-  UpdateBgpFilterProfileRequest,
-  UpdateBgpFilterProfileResponse,
-  UpdateBgpFilterProfileError,
+export type UpdateCf1SiteError = CloudflareOpError;
+/** Update CF1 Site Partially updates a specific CF1 Site for an account. Only the fields included in the request body are modified; omitted fields retain their existing values. */
+export const updateCf1Site: API.OperationMethod<
+  UpdateCf1SiteRequest,
+  UpdateCf1SiteResponse,
+  UpdateCf1SiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<UpdateBgpFilterProfileRequest>,
-  output: __S(1600, __c50, 0) as any as S.Schema<UpdateBgpFilterProfileResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<UpdateCf1SiteRequest>,
+  output: __S(2240, __c140, 0) as any as S.Schema<UpdateCf1SiteResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateBgpFilterProfile",
+  span: "UpdateCf1Site",
 }));
 
-export type UpdateConnectorError = CloudflareOpError;
-/** Update Connector Updates properties of a Magic WAN Connector. May be used to re-provision a license key. */
-export const updateConnector: API.OperationMethod<
-  UpdateConnectorRequest,
-  UpdateConnectorResponse,
-  UpdateConnectorError,
+export type UpdateCfInterconnectError = CloudflareOpError;
+/** Update interconnect Updates a specific interconnect associated with an account. Use `?validate_only=true` as an optional query parameter to only run validation without persisting changes. */
+export const updateCfInterconnect: API.OperationMethod<
+  UpdateCfInterconnectRequest,
+  UpdateCfInterconnectResponse,
+  UpdateCfInterconnectError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<UpdateConnectorRequest>,
-  output: __S(1856, __c58, 0) as any as S.Schema<UpdateConnectorResponse>,
+  input: __S(626, __c39, 2) as any as S.Schema<UpdateCfInterconnectRequest>,
+  output: __S(627, __c39, 3) as any as S.Schema<UpdateCfInterconnectResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateConnector",
+  span: "UpdateCfInterconnect",
 }));
 
 export type UpdateGreTunnelError =
@@ -6595,8 +7120,8 @@ export const updateGreTunnel: API.OperationMethod<
   UpdateGreTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<UpdateGreTunnelRequest>,
-  output: __S(449, __c14, 1) as any as S.Schema<UpdateGreTunnelResponse>,
+  input: __S(640, __c40, 0) as any as S.Schema<UpdateGreTunnelRequest>,
+  output: __S(641, __c40, 1) as any as S.Schema<UpdateGreTunnelResponse>,
   errors: [GreTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6617,8 +7142,8 @@ export const updateIpsecTunnel: API.OperationMethod<
   UpdateIpsecTunnelError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<UpdateIpsecTunnelRequest>,
-  output: __S(481, __c15, 1) as any as S.Schema<UpdateIpsecTunnelResponse>,
+  input: __S(656, __c41, 0) as any as S.Schema<UpdateIpsecTunnelRequest>,
+  output: __S(657, __c41, 1) as any as S.Schema<UpdateIpsecTunnelResponse>,
   errors: [IpsecTunnelNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6635,8 +7160,8 @@ export const updateRedundancyGroup: API.OperationMethod<
   UpdateRedundancyGroupError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<UpdateRedundancyGroupRequest>,
-  output: __S(2306, __c72, 2) as any as S.Schema<UpdateRedundancyGroupResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<UpdateRedundancyGroupRequest>,
+  output: __S(1794, __c112, 2) as any as S.Schema<UpdateRedundancyGroupResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6657,8 +7182,8 @@ export const updateRoute: API.OperationMethod<
   UpdateRouteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<UpdateRouteRequest>,
-  output: __S(545, __c17, 1) as any as S.Schema<UpdateRouteResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<UpdateRouteRequest>,
+  output: __S(689, __c43, 1) as any as S.Schema<UpdateRouteResponse>,
   errors: [RouteNotFound, MagicTransitNotOnboarded, Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6680,8 +7205,8 @@ export const updateSite: API.OperationMethod<
   UpdateSiteError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<UpdateSiteRequest>,
-  output: __S(2400, __c75, 0) as any as S.Schema<UpdateSiteResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<UpdateSiteRequest>,
+  output: __S(1856, __c116, 0) as any as S.Schema<UpdateSiteResponse>,
   errors: [SiteNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6703,14 +7228,32 @@ export const updateSiteAcl: API.OperationMethod<
   UpdateSiteAclError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c19, 0) as any as S.Schema<UpdateSiteAclRequest>,
-  output: __S(2496, __c78, 0) as any as S.Schema<UpdateSiteAclResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<UpdateSiteAclRequest>,
+  output: __S(1904, __c119, 0) as any as S.Schema<UpdateSiteAclResponse>,
   errors: [SiteAclNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateSiteAcl",
+}));
+
+export type UpdateSiteAppConfigurationError = CloudflareOpError;
+/** Update an App Config Updates an App Config for a site */
+export const updateSiteAppConfiguration: API.OperationMethod<
+  UpdateSiteAppConfigurationRequest,
+  UpdateSiteAppConfigurationResponse,
+  UpdateSiteAppConfigurationError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(736, __c46, 0) as any as S.Schema<UpdateSiteAppConfigurationRequest>,
+  output: __S(1952, __c122, 0) as any as S.Schema<UpdateSiteAppConfigurationResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSiteAppConfiguration",
 }));
 
 export type UpdateSiteLanError =
@@ -6726,8 +7269,8 @@ export const updateSiteLan: API.OperationMethod<
   UpdateSiteLanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<UpdateSiteLanRequest>,
-  output: __S(3424, __c107, 0) as any as S.Schema<UpdateSiteLanResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<UpdateSiteLanRequest>,
+  output: __S(2448, __c153, 0) as any as S.Schema<UpdateSiteLanResponse>,
   errors: [SiteLanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6736,40 +7279,22 @@ export const updateSiteLan: API.OperationMethod<
   span: "UpdateSiteLan",
 }));
 
-export type UpdateSitesAppConfigurationError = CloudflareOpError;
-/** Update an App Config Updates an App Config for a site */
-export const updateSitesAppConfiguration: API.OperationMethod<
-  UpdateSitesAppConfigurationRequest,
-  UpdateSitesAppConfigurationResponse,
-  UpdateSitesAppConfigurationError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<UpdateSitesAppConfigurationRequest>,
-  output: __S(2688, __c84, 0) as any as S.Schema<UpdateSitesAppConfigurationResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "UpdateSitesAppConfiguration",
-}));
-
-export type UpdateSitesNetflowConfigError = CloudflareOpError;
+export type UpdateSiteNetflowConfigError = CloudflareOpError;
 /** Update NetFlow Configuration Updates NetFlow configuration for a site (partial update). */
-export const updateSitesNetflowConfig: API.OperationMethod<
-  UpdateSitesNetflowConfigRequest,
-  UpdateSitesNetflowConfigResponse,
-  UpdateSitesNetflowConfigError,
+export const updateSiteNetflowConfig: API.OperationMethod<
+  UpdateSiteNetflowConfigRequest,
+  UpdateSiteNetflowConfigResponse,
+  UpdateSiteNetflowConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<UpdateSitesNetflowConfigRequest>,
-  output: __S(2784, __c87, 0) as any as S.Schema<UpdateSitesNetflowConfigResponse>,
+  input: __S(768, __c48, 0) as any as S.Schema<UpdateSiteNetflowConfigRequest>,
+  output: __S(2032, __c127, 0) as any as S.Schema<UpdateSiteNetflowConfigResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateSitesNetflowConfig",
+  span: "UpdateSiteNetflowConfig",
 }));
 
 export type UpdateSiteWanError =
@@ -6785,8 +7310,8 @@ export const updateSiteWan: API.OperationMethod<
   UpdateSiteWanError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<UpdateSiteWanRequest>,
-  output: __S(3552, __c111, 0) as any as S.Schema<UpdateSiteWanResponse>,
+  input: __S(784, __c49, 0) as any as S.Schema<UpdateSiteWanRequest>,
+  output: __S(2496, __c156, 0) as any as S.Schema<UpdateSiteWanResponse>,
   errors: [SiteWanNotFound, MagicWanUnauthorized, Forbidden, MagicWanNotEnabled],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6803,8 +7328,8 @@ export const validatePcapOwnership: API.OperationMethod<
   ValidatePcapOwnershipError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<ValidatePcapOwnershipRequest>,
-  output: __S(2240, __c70, 0) as any as S.Schema<ValidatePcapOwnershipResponse>,
+  input: __S(800, __c50, 0) as any as S.Schema<ValidatePcapOwnershipRequest>,
+  output: __S(1760, __c110, 0) as any as S.Schema<ValidatePcapOwnershipResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -6820,33 +7345,23 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          activated: S.optional(S.Boolean),
-          interruptWindowDaysOfWeek: S.optional(
-            __S(1824, __c57, 0).pipe(T.Body("interrupt_window_days_of_week")),
-          ),
-          interruptWindowDurationHours: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          ),
-          interruptWindowEmbargoDates: S.optional(
-            __S(896, __c28, 0).pipe(T.Body("interrupt_window_embargo_dates")),
-          ),
-          interruptWindowHourOfDay: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          ),
-          notes: S.optional(S.String),
-          timezone: S.optional(S.String),
-          provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
+          routeId: S.String.pipe(T.Label("route_id")),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/routes/{route_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchConnectorRequest" });
+      ).annotate({ identifier: "GetRouteRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          route: S.optional(S.NullOr(__S(1008, __c63, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetRouteResponse" });
   }
 }
 function __c1(j: number): any {
@@ -6856,22 +7371,17 @@ function __c1(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           siteId: S.String.pipe(T.Label("site_id")),
-          connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
-          description: S.optional(S.String),
-          haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
-          location: S.optional(__S(2432, __c76, 0)),
-          name: S.optional(S.String),
-          secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
+          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
+              method: "GET",
               uri: "/accounts/{account_id}/magic/sites/{site_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteRequest" });
+      ).annotate({ identifier: "GetSiteRequest" });
   }
 }
 function __c2(j: number): any {
@@ -6882,23 +7392,16 @@ function __c2(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           siteId: S.String.pipe(T.Label("site_id")),
           aclId: S.String.pipe(T.Label("acl_id")),
-          description: S.optional(S.String),
-          forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
-          lan_1: S.optional(__S(2529, __c79, 1)),
-          lan_2: S.optional(__S(2529, __c79, 1)),
-          name: S.optional(S.String),
-          protocols: S.optional(__S(1824, __c57, 0)),
-          unidirectional: S.optional(S.Boolean),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
+              method: "GET",
               uri: "/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteAclRequest" });
+      ).annotate({ identifier: "GetSiteAclRequest" });
   }
 }
 function __c3(j: number): any {
@@ -6909,27 +7412,16 @@ function __c3(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           siteId: S.String.pipe(T.Label("site_id")),
           lanId: S.String.pipe(T.Label("lan_id")),
-          bondId: S.optional(S.Number.pipe(T.Body("bond_id"))),
-          haLink: S.optional(S.Boolean.pipe(T.Body("ha_link"))),
-          isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
-          isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
-          name: S.optional(S.String),
-          nat: S.optional(__S(2592, __c81, 0)),
-          physport: S.optional(S.Number),
-          remoteSubnets: S.optional(__S(2594, __c81, 2).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(__S(2596, __c81, 4).pipe(T.Body("routed_subnets"))),
-          staticAddressing: S.optional(__S(2602, __c81, 10).pipe(T.Body("static_addressing"))),
-          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
+              method: "GET",
               uri: "/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteLanRequest" });
+      ).annotate({ identifier: "GetSiteLanRequest" });
   }
 }
 function __c4(j: number): any {
@@ -6939,32 +7431,16 @@ function __c4(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           siteId: S.String.pipe(T.Label("site_id")),
-          wanId: S.String.pipe(T.Label("wan_id")),
-          healthCheckRate: S.optional(S.String.pipe(T.Body("health_check_rate"))),
-          loadBalanceInnerFlows: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("load_balance_inner_flows")),
-          ),
-          name: S.optional(S.String),
-          physport: S.optional(S.Number),
-          priority: S.optional(S.Number),
-          provisionedDownloadKbps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("provisioned_download_kbps")),
-          ),
-          provisionedUploadKbps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("provisioned_upload_kbps")),
-          ),
-          staticAddressing: S.optional(__S(160, __c5, 0).pipe(T.Body("static_addressing"))),
-          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
             T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}",
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/netflow_config",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSiteWanRequest" });
+      ).annotate({ identifier: "GetSiteNetflowConfigRequest" });
   }
 }
 function __c5(j: number): any {
@@ -6972,14 +7448,19 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          address: S.optional(S.String),
-          gatewayAddress: S.optional(S.String.pipe(T.Body("gateway_address"))),
-          secondaryAddress: S.optional(S.String.pipe(T.Body("secondary_address"))),
-          secondaryGatewayAddress: S.optional(
-            S.NullOr(S.String).pipe(T.Body("secondary_gateway_address")),
-          ),
-        }),
-      ).annotate({ identifier: "MagicWanStaticAddressingUpdate" });
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          wanId: S.String.pipe(T.Label("wan_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetSiteWanRequest" });
   }
 }
 function __c6(j: number): any {
@@ -6988,25 +7469,44 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          ipsecTunnelId: S.String.pipe(T.Label("ipsec_tunnel_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate",
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskGenerateIpsecTunnelRequest" });
+      ).annotate({ identifier: "ListAdvancedDnsProtectionConfigDnsProtectionRulesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ipsecTunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("ipsec_tunnel_id"))),
-          psk: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          pskMetadata: S.optional(S.NullOr(__S(1184, __c37, 0)).pipe(T.Body("psk_metadata"))),
+          blockAnyQueries: S.Boolean.pipe(T.Body("block_any_queries")),
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          profileSensitivity: S.String.pipe(T.Body("profile_sensitivity")),
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "DnsProtectionRule" });
+    case 2:
+      return S.Array(__S(97, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(98, __c6, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskGenerateIpsecTunnelResponse" });
+      ).annotate({ identifier: "ListAdvancedDnsProtectionConfigDnsProtectionRulesResponse" });
   }
 }
 function __c7(j: number): any {
@@ -7014,49 +7514,41 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          psk: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "MagicIpsecTunnelPskEntryInput" });
-    case 1:
-      return S.Array(__S(224, __c7, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          validateOnly: S.optional(S.Boolean.pipe(T.Query("validate_only"))),
-          psks: __S(225, __c7, 1),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/magic/ipsec_tunnels/psk",
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskSetIpsecTunnelRequest" });
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigAllowlistRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          enabled: S.Boolean,
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          prefix: S.String,
+        }),
+      ).annotate({ identifier: "InfraPrefix" });
+    case 2:
+      return S.Array(__S(113, __c7, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ipsecId: S.String.pipe(T.Body("ipsec_id")),
-          ipsecTunnelId: S.String.pipe(T.Body("ipsec_tunnel_id")),
-          psk: S.String.pipe(T.SensitiveValue({})),
-          pskMetadata: __S(1184, __c37, 0).pipe(T.Body("psk_metadata")),
-        }),
-      ).annotate({ identifier: "MagicIpsecTunnelAppliedPsk" });
-    case 4:
-      return S.Record(S.String, __S(227, __c7, 3));
-    case 5:
-      return S.Record(S.String, S.String);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          successfullyAppliedPsks: S.optional(
-            S.NullOr(__S(228, __c7, 4)).pipe(T.Body("successfully_applied_psks")),
-          ),
-          unappliedPsks: S.optional(S.NullOr(__S(229, __c7, 5)).pipe(T.Body("unapplied_psks"))),
+          result: __S(114, __c7, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PskSetIpsecTunnelResponse" });
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigAllowlistResponse" });
   }
 }
 function __c8(j: number): any {
@@ -7064,57 +7556,543 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cloudflareEndpoint: S.optional(S.String.pipe(T.Body("cloudflare_endpoint"))),
-        }),
-      ).annotate({ identifier: "PutCfInterconnectRequestGre" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          enabled: S.optional(S.Boolean),
-          rate: S.optional(S.String),
-          target: S.optional(__S(2017, __c63, 1)),
-          type: S.optional(S.String),
-          direction: S.optional(S.String),
-          source: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MagicInterconnectHealthCheckInput" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          cfInterconnectId: S.String.pipe(T.Label("cf_interconnect_id")),
-          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
-          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(960, __c30, 0)),
-          description: S.optional(S.String),
-          gre: S.optional(__S(256, __c8, 0)),
-          healthCheck: S.optional(__S(257, __c8, 1).pipe(T.Body("health_check"))),
-          interfaceAddress: S.optional(S.String.pipe(T.Body("interface_address"))),
-          interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
-          mtu: S.optional(S.Number),
-          name: S.optional(S.String),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}",
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutCfInterconnectRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          modified: S.optional(S.NullOr(S.Boolean)),
-          modifiedInterconnect: S.optional(
-            S.NullOr(__S(963, __c30, 3)).pipe(T.Body("modified_interconnect")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutCfInterconnectResponse" });
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigPrefixesRequest" });
   }
 }
 function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          mode: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigSynProtectionFiltersRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.String.pipe(T.Body("created_on")),
+          expression: S.String,
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+        }),
+      ).annotate({ identifier: "ExpressionFilter" });
+    case 1:
+      return S.Array(__S(160, __c10, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(161, __c10, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigSynProtectionFiltersResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigSynProtectionRulesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          mitigationType: S.String.pipe(T.Body("mitigation_type")),
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "SynProtectionRule" });
+    case 2:
+      return S.Array(__S(177, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(178, __c11, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigSynProtectionRulesResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          mode: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "TcpFlowProtectionRule" });
+    case 2:
+      return S.Array(__S(209, __c13, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(210, __c13, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAdvancedTcpProtectionConfigTcpFlowProtectionRulesResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/apps", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountAppId: S.String.pipe(T.Body("account_app_id")),
+          hostnames: S.optional(S.NullOr(__S(960, __c60, 0))),
+          ipSubnets: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("ip_subnets"))),
+          name: S.optional(S.NullOr(S.String)),
+          sourceSubnets: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("source_subnets"))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AccountApp" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          hostnames: S.optional(S.NullOr(__S(960, __c60, 0))),
+          ipSubnets: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("ip_subnets"))),
+          managedAppId: S.String.pipe(T.Body("managed_app_id")),
+          name: S.optional(S.NullOr(S.String)),
+          sourceSubnets: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("source_subnets"))),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ManagedApp" });
+    case 3:
+      return S.Union([__S(225, __c14, 1), __S(226, __c14, 2)]);
+    case 4:
+      return S.Array(__S(227, __c14, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(228, __c14, 4).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListAppsResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          cf1SiteId: S.String.pipe(T.Label("cf1_site_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCf1SiteRampsRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/cf1_sites", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCf1SitesRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/cf_interconnects",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCfInterconnectsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          interconnects: S.optional(S.NullOr(__S(1072, __c67, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListCfInterconnectsResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/gre_tunnels", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListGreTunnelsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          greTunnels: S.optional(S.NullOr(__S(1136, __c71, 0)).pipe(T.Body("gre_tunnels"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListGreTunnelsResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
+        })
+          .pipe(
+            T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/ipsec_tunnels", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListIpsecTunnelsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ipsecTunnels: S.optional(S.NullOr(__S(1200, __c75, 0)).pipe(T.Body("ipsec_tunnels"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListIpsecTunnelsResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/pcaps", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPcapsRequest" });
+    case 1:
+      return S.Array(__S(1731, __c108, 3));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(321, __c20, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListPcapsResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/redundancy_groups",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRedundancyGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.optional(S.NullOr(S.String)),
+          memberData: S.optional(S.NullOr(__S(2945, __c184, 1)).pipe(T.Body("member_data"))),
+        }),
+      ).annotate({ identifier: "RedundancyGroupWithMembers" });
+    case 2:
+      return S.Array(__S(337, __c21, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          redundancyGroups: S.optional(
+            S.NullOr(__S(338, __c21, 2)).pipe(T.Body("redundancy_groups")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRedundancyGroupsResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRoutesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          routes: S.optional(S.NullOr(__S(976, __c61, 0))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRoutesResponse" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/acls",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSiteAclsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          forwardLocally: S.optional(S.NullOr(S.Boolean).pipe(T.Body("forward_locally"))),
+          id: S.optional(S.NullOr(S.String)),
+          lan_1: S.optional(S.NullOr(__S(1889, __c118, 1))),
+          lan_2: S.optional(S.NullOr(__S(1889, __c118, 1))),
+          name: S.optional(S.NullOr(S.String)),
+          protocols: S.optional(S.NullOr(__S(1890, __c118, 2))),
+          unidirectional: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "MagicAcl" });
+    case 2:
+      return S.Array(__S(369, __c23, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(370, __c23, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSiteAclsResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSiteAppConfigurationRequest" });
+    case 1:
+      return S.Array(__S(1938, __c121, 2));
+    case 2:
+      return S.suspend(() =>
+        __S(385, __c24, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSiteAppConfigurationResponse" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/lans",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSiteLansRequest" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          connectorid: S.optional(S.String.pipe(T.Query())),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/sites", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSitesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          connectorId: S.optional(S.NullOr(S.String).pipe(T.Body("connector_id"))),
+          description: S.optional(S.NullOr(S.String)),
+          haMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_mode"))),
+          id: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(__S(1840, __c115, 0))),
+          name: S.optional(S.NullOr(S.String)),
+          secondaryConnectorId: S.optional(
+            S.NullOr(S.String).pipe(T.Body("secondary_connector_id")),
+          ),
+        }),
+      ).annotate({ identifier: "MagicSite" });
+    case 2:
+      return S.Array(__S(417, __c26, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(418, __c26, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSitesResponse" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListSiteWansRequest" });
+  }
+}
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7133,7 +8111,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "StopPcapRequest" });
   }
 }
-function __c10(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7154,20 +8132,168 @@ function __c10(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+      ).annotate({ identifier: "UpdateAdvancedDnsProtectionConfigDnsProtectionRuleRequest" });
   }
 }
-function __c11(j: number): any {
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+          comment: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedTcpProtectionConfigAllowlistPrefixRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+          comment: S.optional(S.String),
+          excluded: S.optional(S.Boolean),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedTcpProtectionConfigPrefixRequest" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+          expression: S.optional(S.String),
+          mode: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedTcpProtectionConfigSynProtectionFilterRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          burstSensitivity: S.optional(S.String.pipe(T.Body("burst_sensitivity"))),
+          mitigationType: S.optional(S.String.pipe(T.Body("mitigation_type"))),
+          mode: S.optional(S.String),
+          rateSensitivity: S.optional(S.String.pipe(T.Body("rate_sensitivity"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedTcpProtectionConfigSynProtectionRuleRequest" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+          expression: S.optional(S.String),
+          mode: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          burstSensitivity: S.optional(S.String.pipe(T.Body("burst_sensitivity"))),
+          mode: S.optional(S.String),
+          rateSensitivity: S.optional(S.String.pipe(T.Body("rate_sensitivity"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          enabled: S.Boolean,
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateAdvancedTcpProtectionConfigTcpProtectionStatusRequest" });
+  }
+}
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           accountAppId: S.String.pipe(T.Label("account_app_id")),
-          hostnames: S.optional(__S(896, __c28, 0)),
-          ipSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("ip_subnets"))),
+          hostnames: S.optional(__S(960, __c60, 0)),
+          ipSubnets: S.optional(__S(960, __c60, 0).pipe(T.Body("ip_subnets"))),
           name: S.optional(S.String),
-          sourceSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("source_subnets"))),
+          sourceSubnets: S.optional(__S(960, __c60, 0).pipe(T.Body("source_subnets"))),
           type: S.optional(S.String),
         })
           .pipe(
@@ -7181,65 +8307,84 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdateAppRequest" });
   }
 }
-function __c12(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          profileId: S.String.pipe(T.Label("profile_id")),
+          cf1SiteId: S.String.pipe(T.Label("cf1_site_id")),
           description: S.optional(S.String),
-          matchAction: S.optional(S.String.pipe(T.Body("match_action"))),
+          location: S.optional(__S(1568, __c98, 0)),
           name: S.optional(S.String),
-          targets: S.optional(__S(896, __c28, 0)),
         })
           .pipe(
             T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateBgpFilterProfileRequest" });
+      ).annotate({ identifier: "UpdateCf1SiteRequest" });
   }
 }
-function __c13(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          cloudflareEndpoint: S.optional(S.String.pipe(T.Body("cloudflare_endpoint"))),
+        }),
+      ).annotate({ identifier: "UpdateCfInterconnectRequestGre" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          rate: S.optional(S.String),
+          target: S.optional(__S(1649, __c103, 1)),
+          type: S.optional(S.String),
+          direction: S.optional(S.String),
+          source: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "InterconnectHealthCheckInput" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          activated: S.optional(S.Boolean),
-          interruptWindowDaysOfWeek: S.optional(
-            __S(1824, __c57, 0).pipe(T.Body("interrupt_window_days_of_week")),
-          ),
-          interruptWindowDurationHours: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          ),
-          interruptWindowEmbargoDates: S.optional(
-            __S(896, __c28, 0).pipe(T.Body("interrupt_window_embargo_dates")),
-          ),
-          interruptWindowHourOfDay: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          ),
-          notes: S.optional(S.String),
-          timezone: S.optional(S.String),
-          provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
+          cfInterconnectId: S.String.pipe(T.Label("cf_interconnect_id")),
+          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
+          automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
+          bgp: S.optional(__S(1104, __c69, 0)),
+          description: S.optional(S.String),
+          gre: S.optional(__S(624, __c39, 0)),
+          healthCheck: S.optional(__S(625, __c39, 1).pipe(T.Body("health_check"))),
+          interfaceAddress: S.optional(S.String.pipe(T.Body("interface_address"))),
+          interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
+          mtu: S.optional(S.Number),
+          name: S.optional(S.String),
         })
           .pipe(
             T.Http({
               method: "PUT",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
+              uri: "/accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateConnectorRequest" });
+      ).annotate({ identifier: "UpdateCfInterconnectRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          modified: S.optional(S.NullOr(S.Boolean)),
+          modifiedInterconnect: S.optional(
+            S.NullOr(__S(1107, __c69, 3)).pipe(T.Body("modified_interconnect")),
+          ),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateCfInterconnectResponse" });
   }
 }
-function __c14(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7250,7 +8395,7 @@ function __c14(j: number): any {
           cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
           customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
           description: S.optional(S.String),
-          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(__S(1664, __c104, 0).pipe(T.Body("health_check"))),
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
           mtu: S.optional(S.Number),
@@ -7272,13 +8417,13 @@ function __c14(j: number): any {
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedGreTunnel: S.optional(
-            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("modified_gre_tunnel")),
+            S.NullOr(__S(1168, __c73, 0)).pipe(T.Body("modified_gre_tunnel")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateGreTunnelResponse" });
   }
 }
-function __c15(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7286,14 +8431,14 @@ function __c15(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           ipsecTunnelId: S.String.pipe(T.Label("ipsec_tunnel_id")),
           automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(1056, __c33, 0)),
+          bgp: S.optional(__S(1152, __c72, 0)),
           cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           customRemoteIdentities: S.optional(
-            __S(1216, __c38, 0).pipe(T.Body("custom_remote_identities")),
+            __S(1216, __c76, 0).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.String.pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.String),
-          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(__S(1664, __c104, 0).pipe(T.Body("health_check"))),
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
           name: S.String,
@@ -7315,13 +8460,13 @@ function __c15(j: number): any {
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedIpsecTunnel: S.optional(
-            S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("modified_ipsec_tunnel")),
+            S.NullOr(__S(1232, __c77, 0)).pipe(T.Body("modified_ipsec_tunnel")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateIpsecTunnelResponse" });
   }
 }
-function __c16(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7329,7 +8474,7 @@ function __c16(j: number): any {
           accountId: S.String.pipe(T.Label("account_id")),
           redundancyGroupId: S.String.pipe(T.Label("redundancy_group_id")),
           description: S.optional(S.String),
-          members: S.optional(__S(2305, __c72, 1)),
+          members: S.optional(__S(1793, __c112, 1)),
           name: S.String,
         })
           .pipe(
@@ -7343,7 +8488,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpdateRedundancyGroupRequest" });
   }
 }
-function __c17(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7354,7 +8499,7 @@ function __c17(j: number): any {
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          scope: S.optional(__S(1344, __c42, 0)),
+          scope: S.optional(__S(992, __c62, 0)),
           weight: S.optional(S.Number),
         })
           .pipe(
@@ -7370,12 +8515,12 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
-          modifiedRoute: S.optional(S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("modified_route"))),
+          modifiedRoute: S.optional(S.NullOr(__S(1008, __c63, 0)).pipe(T.Body("modified_route"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRouteResponse" });
   }
 }
-function __c18(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7385,7 +8530,7 @@ function __c18(j: number): any {
           connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
           description: S.optional(S.String),
           haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
-          location: S.optional(__S(2432, __c76, 0)),
+          location: S.optional(__S(1840, __c115, 0)),
           name: S.optional(S.String),
           secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
         })
@@ -7400,7 +8545,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UpdateSiteRequest" });
   }
 }
-function __c19(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7410,10 +8555,10 @@ function __c19(j: number): any {
           aclId: S.String.pipe(T.Label("acl_id")),
           description: S.optional(S.String),
           forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
-          lan_1: S.optional(__S(2529, __c79, 1)),
-          lan_2: S.optional(__S(2529, __c79, 1)),
+          lan_1: S.optional(__S(1889, __c118, 1)),
+          lan_2: S.optional(__S(1889, __c118, 1)),
           name: S.optional(S.String),
-          protocols: S.optional(__S(1824, __c57, 0)),
+          protocols: S.optional(__S(1890, __c118, 2)),
           unidirectional: S.optional(S.Boolean),
         })
           .pipe(
@@ -7427,7 +8572,32 @@ function __c19(j: number): any {
       ).annotate({ identifier: "UpdateSiteAclRequest" });
   }
 }
-function __c20(j: number): any {
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          appConfigId: S.String.pipe(T.Label("app_config_id")),
+          accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
+          breakout: S.optional(S.Boolean),
+          managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
+          preferredWans: S.optional(__S(960, __c60, 0).pipe(T.Body("preferred_wans"))),
+          priority: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "PUT",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs/{app_config_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSiteAppConfigurationRequest" });
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7440,11 +8610,11 @@ function __c20(j: number): any {
           isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
           isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
           name: S.optional(S.String),
-          nat: S.optional(__S(2592, __c81, 0)),
+          nat: S.optional(__S(2000, __c125, 0)),
           physport: S.optional(S.Number),
-          remoteSubnets: S.optional(__S(2594, __c81, 2).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(__S(2596, __c81, 4).pipe(T.Body("routed_subnets"))),
-          staticAddressing: S.optional(__S(2602, __c81, 10).pipe(T.Body("static_addressing"))),
+          remoteSubnets: S.optional(__S(2002, __c125, 2).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(__S(2004, __c125, 4).pipe(T.Body("routed_subnets"))),
+          staticAddressing: S.optional(__S(2010, __c125, 10).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -7458,79 +8628,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UpdateSiteLanRequest" });
   }
 }
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AdvancedDnsProtectionConfigsDnsProtectionRulesBulkDeleteRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          pointer: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AdvancedDdosProtectionMessagesItemSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.Number,
-          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
-          message: S.String,
-          source: S.optional(S.NullOr(__S(704, __c22, 0))),
-        }),
-      ).annotate({ identifier: "AdvancedDdosProtectionMessagesItem" });
-    case 2:
-      return S.Array(__S(705, __c22, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          errors: __S(706, __c22, 2),
-          messages: __S(706, __c22, 2),
-          success: S.Boolean,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "AdvancedDdosProtectionApiResponseCommon" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          appConfigId: S.String.pipe(T.Label("app_config_id")),
-          accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
-          breakout: S.optional(S.Boolean),
-          managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
-          preferredWans: S.optional(__S(896, __c28, 0).pipe(T.Body("preferred_wans"))),
-          priority: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs/{app_config_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateSitesAppConfigurationRequest" });
-  }
-}
-function __c24(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7551,10 +8649,10 @@ function __c24(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UpdateSitesNetflowConfigRequest" });
+      ).annotate({ identifier: "UpdateSiteNetflowConfigRequest" });
   }
 }
-function __c25(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7575,7 +8673,7 @@ function __c25(j: number): any {
           provisionedUploadKbps: S.optional(
             S.NullOr(S.Number).pipe(T.Body("provisioned_upload_kbps")),
           ),
-          staticAddressing: S.optional(__S(160, __c5, 0).pipe(T.Body("static_addressing"))),
+          staticAddressing: S.optional(__S(2624, __c164, 0).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -7589,7 +8687,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "UpdateSiteWanRequest" });
   }
 }
-function __c26(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7609,7 +8707,293 @@ function __c26(j: number): any {
       ).annotate({ identifier: "ValidatePcapOwnershipRequest" });
   }
 }
-function __c27(j: number): any {
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesRequest" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AdvancedDdosProtectionMessageSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(832, __c52, 0))),
+        }),
+      ).annotate({ identifier: "AdvancedDdosProtectionMessage" });
+    case 2:
+      return S.Array(__S(833, __c52, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(834, __c52, 2),
+          messages: __S(834, __c52, 2),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteAdvancedTcpProtectionConfigAllowlistRequest" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteAdvancedTcpProtectionConfigPrefixesRequest" });
+  }
+}
+function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({
+        identifier: "BulkDeleteAdvancedTcpProtectionConfigSynProtectionFiltersRequest",
+      });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteAdvancedTcpProtectionConfigSynProtectionRulesRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({
+        identifier: "BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFiltersRequest",
+      });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({
+        identifier: "BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRulesRequest",
+      });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "RouteDeleteIdInput" });
+    case 1:
+      return S.Array(__S(944, __c59, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          routes: __S(945, __c59, 1),
+        })
+          .pipe(T.Http({ method: "DELETE", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteRoutesRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          deleted: S.optional(S.NullOr(S.Boolean)),
+          deletedRoutes: S.optional(S.NullOr(__S(976, __c61, 0)).pipe(T.Body("deleted_routes"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkDeleteRoutesResponse" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1008, __c63, 0));
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          coloNames: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("colo_names"))),
+          coloRegions: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("colo_regions"))),
+        }),
+      ).annotate({ identifier: "MagicScope" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.String,
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          nexthop: S.String,
+          prefix: S.String,
+          priority: S.Number,
+          scope: S.optional(S.NullOr(__S(992, __c62, 0))),
+          weight: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "MagicRoute" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          psk: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "IpsecTunnelPskEntryInput" });
+    case 1:
+      return S.Array(__S(1024, __c64, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          validateOnly: S.optional(S.Boolean.pipe(T.Query("validate_only"))),
+          psks: __S(1025, __c64, 1),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/ipsec_tunnels/psk",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkSetIpsecTunnelPskRequest" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ipsecId: S.String.pipe(T.Body("ipsec_id")),
+          ipsecTunnelId: S.String.pipe(T.Body("ipsec_tunnel_id")),
+          psk: S.String.pipe(T.SensitiveValue({})),
+          pskMetadata: __S(1040, __c65, 0).pipe(T.Body("psk_metadata")),
+        }),
+      ).annotate({ identifier: "IpsecTunnelAppliedPsk" });
+    case 4:
+      return S.Record(S.String, __S(1027, __c64, 3));
+    case 5:
+      return S.Record(S.String, S.String);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          successfullyAppliedPsks: S.optional(
+            S.NullOr(__S(1028, __c64, 4)).pipe(T.Body("successfully_applied_psks")),
+          ),
+          unappliedPsks: S.optional(S.NullOr(__S(1029, __c64, 5)).pipe(T.Body("unapplied_psks"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkSetIpsecTunnelPskResponse" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          lastGeneratedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_generated_on"))),
+        }),
+      ).annotate({ identifier: "PskMetadata" });
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7625,25 +9009,25 @@ function __c27(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutCfInterconnectsRequest" });
+      ).annotate({ identifier: "BulkUpdateCfInterconnectsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedInterconnects: S.optional(
-            S.NullOr(__S(992, __c31, 0)).pipe(T.Body("modified_interconnects")),
+            S.NullOr(__S(1072, __c67, 0)).pipe(T.Body("modified_interconnects")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutCfInterconnectsResponse" });
+      ).annotate({ identifier: "BulkUpdateCfInterconnectsResponse" });
   }
 }
-function __c28(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Array(__S(1107, __c69, 3));
   }
 }
-function __c29(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7651,12 +9035,12 @@ function __c29(j: number): any {
           effective: S.optional(S.NullOr(S.String)),
           saved: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicHealthCheckTarget" });
+      ).annotate({ identifier: "HealthCheckTarget" });
     case 1:
-      return S.Union([__S(928, __c29, 0), S.String]);
+      return S.Union([__S(1088, __c68, 0), S.String]);
   }
 }
-function __c30(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7666,11 +9050,11 @@ function __c30(j: number): any {
           customerAsn: S.optional(S.NullOr(S.Number).pipe(T.Body("customer_asn"))),
           customerEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("customer_endpoint"))),
           exportFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("export_filter_id"))),
-          extraPrefixes: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("extra_prefixes"))),
+          extraPrefixes: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("extra_prefixes"))),
           importFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("import_filter_id"))),
           md5Key: S.optional(S.NullOr(S.String).pipe(T.Body("md5_key"))),
         }),
-      ).annotate({ identifier: "MagicInterconnectBgpConfig" });
+      ).annotate({ identifier: "InterconnectBgpConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7682,24 +9066,24 @@ function __c30(j: number): any {
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
           rate: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(929, __c29, 1))),
+          target: S.optional(S.NullOr(__S(1089, __c68, 1))),
           type: S.optional(S.NullOr(S.String)),
           direction: S.optional(S.NullOr(S.String)),
           source: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicInterconnectHealthCheck" });
+      ).annotate({ identifier: "InterconnectHealthCheck" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(960, __c30, 0))),
+          bgp: S.optional(S.NullOr(__S(1104, __c69, 0))),
           coloName: S.optional(S.NullOr(S.String).pipe(T.Body("colo_name"))),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
-          gre: S.optional(S.NullOr(__S(961, __c30, 1))),
-          healthCheck: S.optional(S.NullOr(__S(962, __c30, 2)).pipe(T.Body("health_check"))),
+          gre: S.optional(S.NullOr(__S(1105, __c69, 1))),
+          healthCheck: S.optional(S.NullOr(__S(1106, __c69, 2)).pipe(T.Body("health_check"))),
           id: S.optional(S.NullOr(S.String)),
           interfaceAddress: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address"))),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
@@ -7714,13 +9098,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "MagicInterconnect" });
   }
 }
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(963, __c30, 3));
-  }
-}
-function __c32(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7732,30 +9110,36 @@ function __c32(j: number): any {
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/magic/gre_tunnels", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutGreTunnelsRequest" });
+      ).annotate({ identifier: "BulkUpdateGreTunnelsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedGreTunnels: S.optional(
-            S.NullOr(__S(1120, __c35, 0)).pipe(T.Body("modified_gre_tunnels")),
+            S.NullOr(__S(1136, __c71, 0)).pipe(T.Body("modified_gre_tunnels")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutGreTunnelsResponse" });
+      ).annotate({ identifier: "BulkUpdateGreTunnelsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1168, __c73, 0));
+  }
+}
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           customerAsn: S.Number.pipe(T.Body("customer_asn")),
           exportFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("export_filter_id"))),
-          extraPrefixes: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("extra_prefixes"))),
+          extraPrefixes: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("extra_prefixes"))),
           importFilterId: S.optional(S.NullOr(S.String).pipe(T.Body("import_filter_id"))),
           md5Key: S.optional(S.NullOr(S.String).pipe(T.Body("md5_key"))),
         }),
-      ).annotate({ identifier: "MagicBgpConfig" });
+      ).annotate({ identifier: "BgpConfig" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -7768,20 +9152,20 @@ function __c33(j: number): any {
           tcpEstablished: S.Boolean.pipe(T.Body("tcp_established")),
           updatedAt: S.String.pipe(T.Body("updated_at")),
         }),
-      ).annotate({ identifier: "MagicBgpStatusWithState" });
+      ).annotate({ identifier: "BgpStatusWithState" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
           rate: S.optional(S.NullOr(S.String)),
-          target: S.optional(S.NullOr(__S(929, __c29, 1))),
+          target: S.optional(S.NullOr(__S(1089, __c68, 1))),
           type: S.optional(S.NullOr(S.String)),
           direction: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicTunnelHealthCheck" });
+      ).annotate({ identifier: "TunnelHealthCheck" });
   }
 }
-function __c34(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7789,13 +9173,13 @@ function __c34(j: number): any {
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1152, __c72, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1153, __c72, 1)).pipe(T.Body("bgp_status"))),
           cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1154, __c72, 2)).pipe(T.Body("health_check"))),
           id: S.String,
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
@@ -7804,16 +9188,10 @@ function __c34(j: number): any {
           name: S.String,
           ttl: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "MagicGreTunnel" });
+      ).annotate({ identifier: "GreTunnel" });
   }
 }
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1088, __c34, 0));
-  }
-}
-function __c36(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7825,39 +9203,35 @@ function __c36(j: number): any {
             T.Http({ method: "PUT", uri: "/accounts/{account_id}/magic/ipsec_tunnels", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutIpsecTunnelsRequest" });
+      ).annotate({ identifier: "BulkUpdateIpsecTunnelsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
           modifiedIpsecTunnels: S.optional(
-            S.NullOr(__S(1280, __c40, 0)).pipe(T.Body("modified_ipsec_tunnels")),
+            S.NullOr(__S(1200, __c75, 0)).pipe(T.Body("modified_ipsec_tunnels")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutIpsecTunnelsResponse" });
+      ).annotate({ identifier: "BulkUpdateIpsecTunnelsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lastGeneratedOn: S.optional(S.NullOr(S.String).pipe(T.Body("last_generated_on"))),
-        }),
-      ).annotate({ identifier: "MagicPskMetadata" });
+      return S.Array(__S(1232, __c77, 0));
   }
 }
-function __c38(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fqdnId: S.optional(S.NullOr(S.String).pipe(T.Body("fqdn_id"))),
         }),
-      ).annotate({ identifier: "MagicCustomRemoteIdentities" });
+      ).annotate({ identifier: "CustomRemoteIdentities" });
   }
 }
-function __c39(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7866,34 +9240,28 @@ function __c39(j: number): any {
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1152, __c72, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1153, __c72, 1)).pipe(T.Body("bgp_status"))),
           cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           customRemoteIdentities: S.optional(
-            S.NullOr(__S(1216, __c38, 0)).pipe(T.Body("custom_remote_identities")),
+            S.NullOr(__S(1216, __c76, 0)).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1154, __c72, 2)).pipe(T.Body("health_check"))),
           id: S.String,
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.String,
-          pskMetadata: S.optional(S.NullOr(__S(1184, __c37, 0)).pipe(T.Body("psk_metadata"))),
+          pskMetadata: S.optional(S.NullOr(__S(1040, __c65, 0)).pipe(T.Body("psk_metadata"))),
           replayProtection: S.optional(S.NullOr(S.Boolean).pipe(T.Body("replay_protection"))),
         }),
-      ).annotate({ identifier: "MagicIpsecTunnel" });
+      ).annotate({ identifier: "IpsecTunnel" });
   }
 }
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1248, __c39, 0));
-  }
-}
-function __c41(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7902,66 +9270,31 @@ function __c41(j: number): any {
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          scope: S.optional(__S(1344, __c42, 0)),
+          scope: S.optional(__S(992, __c62, 0)),
           weight: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "MagicRouteUpdateSingleRequestInput" });
+      ).annotate({ identifier: "RouteUpdateSingleRequestInput" });
     case 1:
-      return S.Array(__S(1312, __c41, 0));
+      return S.Array(__S(1248, __c78, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          routes: __S(1313, __c41, 1),
+          routes: __S(1249, __c78, 1),
         })
           .pipe(T.Http({ method: "PUT", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutRoutesRequest" });
+      ).annotate({ identifier: "BulkUpdateRoutesRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           modified: S.optional(S.NullOr(S.Boolean)),
-          modifiedRoutes: S.optional(S.NullOr(__S(1408, __c44, 0)).pipe(T.Body("modified_routes"))),
+          modifiedRoutes: S.optional(S.NullOr(__S(976, __c61, 0)).pipe(T.Body("modified_routes"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutRoutesResponse" });
+      ).annotate({ identifier: "BulkUpdateRoutesResponse" });
   }
 }
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          coloNames: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("colo_names"))),
-          coloRegions: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("colo_regions"))),
-        }),
-      ).annotate({ identifier: "MagicScope" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.String,
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          nexthop: S.String,
-          prefix: S.String,
-          priority: S.Number,
-          scope: S.optional(S.NullOr(__S(1344, __c42, 0))),
-          weight: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "MagicRoute" });
-  }
-}
-function __c44(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(1376, __c43, 0));
-  }
-}
-function __c45(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7983,10 +9316,10 @@ function __c45(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+      ).annotate({ identifier: "CreateAdvancedDnsProtectionConfigDnsProtectionRuleRequest" });
   }
 }
-function __c46(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8002,19 +9335,280 @@ function __c46(j: number): any {
           rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
           scope: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateAdvancedDnsProtectionConfigsDnsProtectionRuleResponse" });
+      ).annotate({ identifier: "CreateAdvancedDnsProtectionConfigDnsProtectionRuleResponse" });
   }
 }
-function __c47(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          hostnames: S.optional(__S(896, __c28, 0)),
-          ipSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("ip_subnets"))),
+          comment: S.String,
+          enabled: S.Boolean,
+          prefix: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigAllowlistRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          enabled: S.Boolean,
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          prefix: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigAllowlistResponse" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          comment: S.String,
+          excluded: S.Boolean,
+          prefix: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigPrefixRequest" });
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          excluded: S.Boolean,
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          prefix: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigPrefixResponse" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.String,
+          excluded: S.Boolean,
+          prefix: S.String,
+        }),
+      ).annotate({ identifier: "NewPrefix" });
+    case 1:
+      return S.Array(__S(1360, __c85, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          body: __S(1361, __c85, 1).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/bulk",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigPrefixBulkRequest" });
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          comment: S.String,
+          createdOn: S.String.pipe(T.Body("created_on")),
+          excluded: S.Boolean,
+          id: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          prefix: S.String,
+        }),
+      ).annotate({ identifier: "AdvancedDdosProtectionPrefix" });
+    case 1:
+      return S.Array(__S(1376, __c86, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1377, __c86, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigPrefixBulkResponse" });
+  }
+}
+function __c87(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          expression: S.String,
+          mode: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigSynProtectionFilterRequest" });
+  }
+}
+function __c88(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.String.pipe(T.Body("created_on")),
+          expression: S.String,
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigSynProtectionFilterResponse" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          mitigationType: S.optional(S.String.pipe(T.Body("mitigation_type"))),
+          mode: S.String,
           name: S.String,
-          sourceSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("source_subnets"))),
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigSynProtectionRuleRequest" });
+  }
+}
+function __c90(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          mitigationType: S.String.pipe(T.Body("mitigation_type")),
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigSynProtectionRuleResponse" });
+  }
+}
+function __c91(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          expression: S.String,
+          mode: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest" });
+  }
+}
+function __c92(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          mode: S.String,
+          name: S.String,
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest" });
+  }
+}
+function __c93(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          id: S.String,
+          mode: S.String,
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          name: S.String,
+          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
+          scope: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse" });
+  }
+}
+function __c94(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          hostnames: S.optional(__S(960, __c60, 0)),
+          ipSubnets: S.optional(__S(960, __c60, 0).pipe(T.Body("ip_subnets"))),
+          name: S.String,
+          sourceSubnets: S.optional(__S(960, __c60, 0).pipe(T.Body("source_subnets"))),
           type: S.String,
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/apps", code: 200 }))
@@ -8022,76 +9616,38 @@ function __c47(j: number): any {
       ).annotate({ identifier: "CreateAppRequest" });
   }
 }
-function __c48(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountAppId: S.String.pipe(T.Body("account_app_id")),
-          hostnames: S.optional(S.NullOr(__S(896, __c28, 0))),
-          ipSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("ip_subnets"))),
+          hostnames: S.optional(S.NullOr(__S(960, __c60, 0))),
+          ipSubnets: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("ip_subnets"))),
           name: S.optional(S.NullOr(S.String)),
-          sourceSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("source_subnets"))),
+          sourceSubnets: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("source_subnets"))),
           type: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateAppResponse" });
   }
 }
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          description: S.optional(S.String),
-          matchAction: S.String.pipe(T.Body("match_action")),
-          name: S.String,
-          targets: __S(896, __c28, 0),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/magic/bgp/filter_profiles",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBgpFilterProfileRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.String,
-          id: S.String,
-          matchAction: S.String.pipe(T.Body("match_action")),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          name: S.String,
-          targets: __S(896, __c28, 0),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateBgpFilterProfileResponse" });
-  }
-}
-function __c51(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
-          location: S.optional(__S(1664, __c52, 0)),
+          location: S.optional(__S(1568, __c98, 0)),
           name: S.String,
         }),
-      ).annotate({ identifier: "MagicCf1SiteInput" });
+      ).annotate({ identifier: "Cf1SiteInput" });
     case 1:
-      return S.Array(__S(1632, __c51, 0));
+      return S.Array(__S(1536, __c96, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(1633, __c51, 1).pipe(T.HttpBody()),
+          body: __S(1537, __c96, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/cf1_sites", code: 200 }),
@@ -8100,7 +9656,31 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CreateCf1SiteRequest" });
   }
 }
-function __c52(j: number): any {
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
+          description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(__S(1568, __c98, 0))),
+          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
+          name: S.String,
+        }),
+      ).annotate({ identifier: "Cf1Site" });
+    case 1:
+      return S.Array(__S(1552, __c97, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1553, __c97, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateCf1SiteResponse" });
+  }
+}
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8109,49 +9689,25 @@ function __c52(j: number): any {
           long: S.optional(S.NullOr(S.Number)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicCf1SiteLocation" });
+      ).annotate({ identifier: "Cf1SiteLocation" });
   }
 }
-function __c53(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          location: S.optional(S.NullOr(__S(1664, __c52, 0))),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          name: S.String,
-        }),
-      ).annotate({ identifier: "MagicCf1Site" });
-    case 1:
-      return S.Array(__S(1696, __c53, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(1697, __c53, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateCf1SiteResponse" });
-  }
-}
-function __c54(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
         }),
-      ).annotate({ identifier: "MagicCf1SiteRampBodyInput" });
+      ).annotate({ identifier: "Cf1SiteRampBodyInput" });
     case 1:
-      return S.Array(__S(1728, __c54, 0));
+      return S.Array(__S(1584, __c99, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           cf1SiteId: S.String.pipe(T.Label("cf1_site_id")),
-          body: __S(1729, __c54, 1).pipe(T.HttpBody()),
+          body: __S(1585, __c99, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -8164,163 +9720,61 @@ function __c54(j: number): any {
       ).annotate({ identifier: "CreateCf1SiteRampRequest" });
   }
 }
-function __c55(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          result: __S(1760, __c55, 0).pipe(T.EnvelopePayload()),
+          createdOn: S.String.pipe(T.Body("created_on")),
+          description: S.optional(S.NullOr(S.String)),
+          gre: S.optional(S.NullOr(__S(1616, __c101, 0))),
+          greInterconnect: S.optional(
+            S.NullOr(__S(1616, __c101, 0)).pipe(T.Body("gre_interconnect")),
+          ),
+          id: S.String,
+          ipsec: S.optional(S.NullOr(__S(1616, __c101, 0))),
+          mconn: S.optional(S.NullOr(__S(1616, __c101, 0))),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          mplsInterconnect: S.optional(
+            S.NullOr(__S(1616, __c101, 0)).pipe(T.Body("mpls_interconnect")),
+          ),
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "Cf1SiteRamp" });
+    case 1:
+      return S.Array(__S(1600, __c100, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1601, __c100, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCf1SiteRampResponse" });
   }
 }
-function __c56(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          provisionLicense: S.optional(S.Boolean.pipe(T.Body("provision_license"))),
-          serialNumber: S.optional(S.String.pipe(T.Body("serial_number"))),
+          managedBy: S.optional(S.NullOr(S.String).pipe(T.Body("managed_by"))),
         }),
-      ).annotate({ identifier: "MconnCustomerDeviceOptions" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          device: __S(1792, __c56, 0),
-          activated: S.optional(S.Boolean),
-          interruptWindowDaysOfWeek: S.optional(
-            __S(1824, __c57, 0).pipe(T.Body("interrupt_window_days_of_week")),
-          ),
-          interruptWindowDurationHours: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          ),
-          interruptWindowEmbargoDates: S.optional(
-            __S(896, __c28, 0).pipe(T.Body("interrupt_window_embargo_dates")),
-          ),
-          interruptWindowHourOfDay: S.optional(
-            S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          ),
-          notes: S.optional(S.String),
-          timezone: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/connectors", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConnectorRequest" });
+      ).annotate({ identifier: "Cf1SiteManagedRamp" });
   }
 }
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          activated: S.Boolean,
-          device: S.optional(S.NullOr(__S(1888, __c59, 0))),
-          id: S.String,
-          interruptWindowDaysOfWeek: __S(1824, __c57, 0).pipe(
-            T.Body("interrupt_window_days_of_week"),
-          ),
-          interruptWindowDurationHours: S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          interruptWindowEmbargoDates: __S(896, __c28, 0).pipe(
-            T.Body("interrupt_window_embargo_dates"),
-          ),
-          interruptWindowHourOfDay: S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          lastHeartbeat: S.optional(S.NullOr(S.String).pipe(T.Body("last_heartbeat"))),
-          lastSeenVersion: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_version"))),
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          licenseKey: S.optional(
-            S.NullOr(S.String).pipe(T.Body("license_key"), T.SensitiveValue({})),
-          ),
-          notes: S.String,
-          timezone: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConnectorResponse" });
-  }
-}
-function __c59(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          serialNumber: S.optional(S.NullOr(S.String).pipe(T.Body("serial_number"))),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MconnCustomerDevice" });
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          purge: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateConnectorsInterruptRequestReboot" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          reboot: S.optional(__S(1920, __c60, 0)),
-          restart: S.optional(__S(1920, __c60, 0)),
-          shutdown: S.optional(__S(1920, __c60, 0)),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/interrupts",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConnectorsInterruptRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          reboot: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          restart: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          shutdown: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          submittedAt: S.String.pipe(T.Body("submitted_at")),
-          triggeredAt: S.optional(S.NullOr(S.String).pipe(T.Body("triggered_at"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateConnectorsInterruptResponse" });
-  }
-}
-function __c61(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          purge: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "CreateConnectorsInterruptResponseReboot" });
-  }
-}
-function __c62(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(1056, __c33, 0)),
+          bgp: S.optional(__S(1152, __c72, 0)),
           cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
           customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
           description: S.optional(S.String),
-          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(__S(1664, __c104, 0).pipe(T.Body("health_check"))),
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
           mtu: S.optional(S.Number),
@@ -8339,13 +9793,13 @@ function __c62(j: number): any {
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1152, __c72, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1153, __c72, 1)).pipe(T.Body("bgp_status"))),
           cloudflareGreEndpoint: S.String.pipe(T.Body("cloudflare_gre_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           customerGreEndpoint: S.String.pipe(T.Body("customer_gre_endpoint")),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1154, __c72, 2)).pipe(T.Body("health_check"))),
           id: S.String,
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
@@ -8357,47 +9811,47 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CreateGreTunnelResponse" });
   }
 }
-function __c63(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           saved: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MagicHealthCheckTargetInput" });
+      ).annotate({ identifier: "HealthCheckTargetInput" });
     case 1:
-      return S.Union([__S(2016, __c63, 0), S.String]);
+      return S.Union([__S(1648, __c103, 0), S.String]);
   }
 }
-function __c64(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
           rate: S.optional(S.String),
-          target: S.optional(__S(2017, __c63, 1)),
+          target: S.optional(__S(1649, __c103, 1)),
           type: S.optional(S.String),
           direction: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MagicTunnelHealthCheckInput" });
+      ).annotate({ identifier: "TunnelHealthCheckInput" });
   }
 }
-function __c65(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           automaticReturnRouting: S.optional(S.Boolean.pipe(T.Body("automatic_return_routing"))),
-          bgp: S.optional(__S(1056, __c33, 0)),
+          bgp: S.optional(__S(1152, __c72, 0)),
           cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           customRemoteIdentities: S.optional(
-            __S(1216, __c38, 0).pipe(T.Body("custom_remote_identities")),
+            __S(1216, __c76, 0).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.String.pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.String),
-          healthCheck: S.optional(__S(2048, __c64, 0).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(__S(1664, __c104, 0).pipe(T.Body("health_check"))),
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.String.pipe(T.Body("interface_address6"))),
           name: S.String,
@@ -8421,34 +9875,34 @@ function __c65(j: number): any {
           automaticReturnRouting: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("automatic_return_routing")),
           ),
-          bgp: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          bgpStatus: S.optional(S.NullOr(__S(1057, __c33, 1)).pipe(T.Body("bgp_status"))),
+          bgp: S.optional(S.NullOr(__S(1152, __c72, 0))),
+          bgpStatus: S.optional(S.NullOr(__S(1153, __c72, 1)).pipe(T.Body("bgp_status"))),
           cloudflareEndpoint: S.String.pipe(T.Body("cloudflare_endpoint")),
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           customRemoteIdentities: S.optional(
-            S.NullOr(__S(1216, __c38, 0)).pipe(T.Body("custom_remote_identities")),
+            S.NullOr(__S(1216, __c76, 0)).pipe(T.Body("custom_remote_identities")),
           ),
           customerEndpoint: S.optional(S.NullOr(S.String).pipe(T.Body("customer_endpoint"))),
           description: S.optional(S.NullOr(S.String)),
-          healthCheck: S.optional(S.NullOr(__S(1058, __c33, 2)).pipe(T.Body("health_check"))),
+          healthCheck: S.optional(S.NullOr(__S(1154, __c72, 2)).pipe(T.Body("health_check"))),
           id: S.String,
           interfaceAddress: S.String.pipe(T.Body("interface_address")),
           interfaceAddress6: S.optional(S.NullOr(S.String).pipe(T.Body("interface_address6"))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.String,
-          pskMetadata: S.optional(S.NullOr(__S(1184, __c37, 0)).pipe(T.Body("psk_metadata"))),
+          pskMetadata: S.optional(S.NullOr(__S(1040, __c65, 0)).pipe(T.Body("psk_metadata"))),
           replayProtection: S.optional(S.NullOr(S.Boolean).pipe(T.Body("replay_protection"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateIpsecTunnelResponse" });
   }
 }
-function __c66(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          filterV1: S.optional(__S(2176, __c68, 0).pipe(T.Body("filter_v1"))),
+          filterV1: S.optional(__S(1728, __c108, 0).pipe(T.Body("filter_v1"))),
           offsetTime: S.optional(S.String.pipe(T.Body("offset_time"))),
           packetLimit: S.optional(S.Number.pipe(T.Body("packet_limit"))),
           system: S.optional(S.String),
@@ -8463,15 +9917,15 @@ function __c66(j: number): any {
       ).annotate({ identifier: "CreatePcapRequest" });
   }
 }
-function __c67(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        __S(2179, __c68, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+        __S(1731, __c108, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreatePcapResponse" });
   }
 }
-function __c68(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8482,11 +9936,11 @@ function __c68(j: number): any {
           sourceAddress: S.optional(S.NullOr(S.String).pipe(T.Body("source_address"))),
           sourcePort: S.optional(S.NullOr(S.Number).pipe(T.Body("source_port"))),
         }),
-      ).annotate({ identifier: "MagicVisibilityPcapsPcapsFilterV1" });
+      ).annotate({ identifier: "PcapsFilterV1" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          filterV1: S.optional(S.NullOr(__S(2176, __c68, 0)).pipe(T.Body("filter_v1"))),
+          filterV1: S.optional(S.NullOr(__S(1728, __c108, 0)).pipe(T.Body("filter_v1"))),
           id: S.optional(S.NullOr(S.String)),
           offsetTime: S.optional(S.NullOr(S.String).pipe(T.Body("offset_time"))),
           status: S.optional(S.NullOr(S.String)),
@@ -8495,7 +9949,7 @@ function __c68(j: number): any {
           timeLimit: S.optional(S.NullOr(S.Number).pipe(T.Body("time_limit"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicVisibilityPcapsPcapsResponseSimple" });
+      ).annotate({ identifier: "PcapsResponseSimple" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8503,7 +9957,7 @@ function __c68(j: number): any {
           coloName: S.optional(S.NullOr(S.String).pipe(T.Body("colo_name"))),
           destinationConf: S.optional(S.NullOr(S.String).pipe(T.Body("destination_conf"))),
           errorMessage: S.optional(S.NullOr(S.String).pipe(T.Body("error_message"))),
-          filterV1: S.optional(S.NullOr(__S(2176, __c68, 0)).pipe(T.Body("filter_v1"))),
+          filterV1: S.optional(S.NullOr(__S(1728, __c108, 0)).pipe(T.Body("filter_v1"))),
           id: S.optional(S.NullOr(S.String)),
           packetsCaptured: S.optional(S.NullOr(S.Number).pipe(T.Body("packets_captured"))),
           status: S.optional(S.NullOr(S.String)),
@@ -8513,12 +9967,12 @@ function __c68(j: number): any {
           timeLimit: S.optional(S.NullOr(S.Number).pipe(T.Body("time_limit"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicVisibilityPcapsPcapsResponseFull" });
+      ).annotate({ identifier: "PcapsResponseFull" });
     case 3:
-      return S.Union([__S(2177, __c68, 1), __S(2178, __c68, 2)]);
+      return S.Union([__S(1729, __c108, 1), __S(1730, __c108, 2)]);
   }
 }
-function __c69(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8533,7 +9987,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "CreatePcapOwnershipRequest" });
   }
 }
-function __c70(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8548,14 +10002,14 @@ function __c70(j: number): any {
       ).annotate({ identifier: "CreatePcapOwnershipResponse" });
   }
 }
-function __c71(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           description: S.optional(S.String),
-          members: S.optional(__S(2305, __c72, 1)),
+          members: S.optional(__S(1793, __c112, 1)),
           name: S.String,
         })
           .pipe(
@@ -8569,7 +10023,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "CreateRedundancyGroupRequest" });
   }
 }
-function __c72(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8577,9 +10031,9 @@ function __c72(j: number): any {
           id: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "MagicRedundancyMemberRequest" });
+      ).annotate({ identifier: "RedundancyMemberRequest" });
     case 1:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(1792, __c112, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8592,7 +10046,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "CreateRedundancyGroupResponse" });
   }
 }
-function __c73(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8602,7 +10056,7 @@ function __c73(j: number): any {
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          scope: S.optional(__S(1344, __c42, 0)),
+          scope: S.optional(__S(992, __c62, 0)),
           weight: S.optional(S.Number),
         })
           .pipe(T.Http({ method: "POST", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
@@ -8618,13 +10072,13 @@ function __c73(j: number): any {
           nexthop: S.String,
           prefix: S.String,
           priority: S.Number,
-          scope: S.optional(S.NullOr(__S(1344, __c42, 0))),
+          scope: S.optional(S.NullOr(__S(992, __c62, 0))),
           weight: S.optional(S.NullOr(S.Number)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateRouteResponse" });
   }
 }
-function __c74(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8633,7 +10087,7 @@ function __c74(j: number): any {
           connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
           description: S.optional(S.String),
           haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
-          location: S.optional(__S(2432, __c76, 0)),
+          location: S.optional(__S(1840, __c115, 0)),
           name: S.String,
           secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
         })
@@ -8642,7 +10096,18 @@ function __c74(j: number): any {
       ).annotate({ identifier: "CreateSiteRequest" });
   }
 }
-function __c75(j: number): any {
+function __c115(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          lat: S.optional(S.NullOr(S.String)),
+          lon: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SiteLocation" });
+  }
+}
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8651,7 +10116,7 @@ function __c75(j: number): any {
           description: S.optional(S.NullOr(S.String)),
           haMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_mode"))),
           id: S.optional(S.NullOr(S.String)),
-          location: S.optional(S.NullOr(__S(2432, __c76, 0))),
+          location: S.optional(S.NullOr(__S(1840, __c115, 0))),
           name: S.optional(S.NullOr(S.String)),
           secondaryConnectorId: S.optional(
             S.NullOr(S.String).pipe(T.Body("secondary_connector_id")),
@@ -8660,18 +10125,7 @@ function __c75(j: number): any {
       ).annotate({ identifier: "CreateSiteResponse" });
   }
 }
-function __c76(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          lat: S.optional(S.NullOr(S.String)),
-          lon: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MagicSiteLocation" });
-  }
-}
-function __c77(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8680,10 +10134,10 @@ function __c77(j: number): any {
           siteId: S.String.pipe(T.Label("site_id")),
           description: S.optional(S.String),
           forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
-          lan_1: __S(2529, __c79, 1),
-          lan_2: __S(2529, __c79, 1),
+          lan_1: __S(1889, __c118, 1),
+          lan_2: __S(1889, __c118, 1),
           name: S.String,
-          protocols: S.optional(__S(1824, __c57, 0)),
+          protocols: S.optional(__S(1890, __c118, 2)),
           unidirectional: S.optional(S.Boolean),
         })
           .pipe(
@@ -8697,24 +10151,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "CreateSiteAclRequest" });
   }
 }
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-          forwardLocally: S.optional(S.NullOr(S.Boolean).pipe(T.Body("forward_locally"))),
-          id: S.optional(S.NullOr(S.String)),
-          lan_1: S.optional(S.NullOr(__S(2529, __c79, 1))),
-          lan_2: S.optional(S.NullOr(__S(2529, __c79, 1))),
-          name: S.optional(S.NullOr(S.String)),
-          protocols: S.optional(S.NullOr(__S(1824, __c57, 0))),
-          unidirectional: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSiteAclResponse" });
-  }
-}
-function __c79(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
@@ -8723,14 +10160,93 @@ function __c79(j: number): any {
         S.Struct({
           lanId: S.String.pipe(T.Body("lan_id")),
           lanName: S.optional(S.NullOr(S.String).pipe(T.Body("lan_name"))),
-          portRanges: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("port_ranges"))),
-          ports: S.optional(S.NullOr(__S(2528, __c79, 0))),
-          subnets: S.optional(S.NullOr(__S(896, __c28, 0))),
+          portRanges: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("port_ranges"))),
+          ports: S.optional(S.NullOr(__S(1888, __c118, 0))),
+          subnets: S.optional(S.NullOr(__S(960, __c60, 0))),
         }),
-      ).annotate({ identifier: "MagicLanAclConfiguration" });
+      ).annotate({ identifier: "LanAclConfiguration" });
+    case 2:
+      return S.Array(S.String);
   }
 }
-function __c80(j: number): any {
+function __c119(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          forwardLocally: S.optional(S.NullOr(S.Boolean).pipe(T.Body("forward_locally"))),
+          id: S.optional(S.NullOr(S.String)),
+          lan_1: S.optional(S.NullOr(__S(1889, __c118, 1))),
+          lan_2: S.optional(S.NullOr(__S(1889, __c118, 1))),
+          name: S.optional(S.NullOr(S.String)),
+          protocols: S.optional(S.NullOr(__S(1890, __c118, 2))),
+          unidirectional: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSiteAclResponse" });
+  }
+}
+function __c120(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
+          managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
+          breakout: S.optional(S.Boolean),
+          preferredWans: S.optional(__S(960, __c60, 0).pipe(T.Body("preferred_wans"))),
+          priority: S.optional(S.Number),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSiteAppConfigurationRequest" });
+  }
+}
+function __c121(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountAppId: S.String.pipe(T.Body("account_app_id")),
+          breakout: S.optional(S.NullOr(S.Boolean)),
+          id: S.String,
+          preferredWans: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("preferred_wans"))),
+          priority: S.optional(S.NullOr(S.Number)),
+          siteId: S.String.pipe(T.Body("site_id")),
+        }),
+      ).annotate({ identifier: "AppConfigAccountApp" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          managedAppId: S.String.pipe(T.Body("managed_app_id")),
+          breakout: S.optional(S.NullOr(S.Boolean)),
+          id: S.String,
+          preferredWans: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("preferred_wans"))),
+          priority: S.optional(S.NullOr(S.Number)),
+          siteId: S.String.pipe(T.Body("site_id")),
+        }),
+      ).annotate({ identifier: "AppConfigManagedApp" });
+    case 2:
+      return S.Union([__S(1936, __c121, 0), __S(1937, __c121, 1)]);
+  }
+}
+function __c122(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        __S(1938, __c121, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSiteAppConfigurationResponse" });
+  }
+}
+function __c123(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8742,11 +10258,11 @@ function __c80(j: number): any {
           isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
           isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
           name: S.optional(S.String),
-          nat: S.optional(__S(2592, __c81, 0)),
+          nat: S.optional(__S(2000, __c125, 0)),
           physport: S.optional(S.Number),
-          remoteSubnets: S.optional(__S(2594, __c81, 2).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(__S(2596, __c81, 4).pipe(T.Body("routed_subnets"))),
-          staticAddressing: S.optional(__S(2602, __c81, 10).pipe(T.Body("static_addressing"))),
+          remoteSubnets: S.optional(__S(2002, __c125, 2).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(__S(2004, __c125, 4).pipe(T.Body("routed_subnets"))),
+          staticAddressing: S.optional(__S(2010, __c125, 10).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -8760,7 +10276,40 @@ function __c80(j: number): any {
       ).annotate({ identifier: "CreateSiteLanRequest" });
   }
 }
-function __c81(j: number): any {
+function __c124(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          bondId: S.optional(S.NullOr(S.Number).pipe(T.Body("bond_id"))),
+          haLink: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_link"))),
+          id: S.optional(S.NullOr(S.String)),
+          isBreakout: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_breakout"))),
+          isPrioritized: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_prioritized"))),
+          name: S.optional(S.NullOr(S.String)),
+          nat: S.optional(S.NullOr(__S(2000, __c125, 0))),
+          physport: S.optional(S.NullOr(S.Number)),
+          remoteSubnets: S.optional(S.NullOr(__S(2002, __c125, 2)).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(S.NullOr(__S(2004, __c125, 4)).pipe(T.Body("routed_subnets"))),
+          siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
+          staticAddressing: S.optional(
+            S.NullOr(__S(2010, __c125, 10)).pipe(T.Body("static_addressing")),
+          ),
+          vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
+        }),
+      ).annotate({ identifier: "MagicLan" });
+    case 1:
+      return S.Array(__S(1984, __c124, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(1985, __c124, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSiteLanResponse" });
+  }
+}
+function __c125(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8774,27 +10323,27 @@ function __c81(j: number): any {
           localAliasPrefix: S.String.pipe(T.Body("local_alias_prefix")),
           remotePrefix: S.String.pipe(T.Body("remote_prefix")),
         }),
-      ).annotate({ identifier: "MagicRemoteSubnet" });
+      ).annotate({ identifier: "RemoteSubnet" });
     case 2:
-      return S.Array(__S(2593, __c81, 1));
+      return S.Array(__S(2001, __c125, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nat: S.optional(S.NullOr(__S(2592, __c81, 0))),
+          nat: S.optional(S.NullOr(__S(2000, __c125, 0))),
           nextHop: S.String.pipe(T.Body("next_hop")),
           prefix: S.String,
         }),
-      ).annotate({ identifier: "MagicRoutedSubnet" });
+      ).annotate({ identifier: "RoutedSubnet" });
     case 4:
-      return S.Array(__S(2595, __c81, 3));
+      return S.Array(__S(2003, __c125, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           serverAddresses: S.optional(
-            S.NullOr(__S(896, __c28, 0)).pipe(T.Body("server_addresses")),
+            S.NullOr(__S(960, __c60, 0)).pipe(T.Body("server_addresses")),
           ),
         }),
-      ).annotate({ identifier: "MagicLanDhcpRelay" });
+      ).annotate({ identifier: "LanDhcpRelay" });
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -8802,128 +10351,35 @@ function __c81(j: number): any {
           type: S.String,
           value: S.String,
         }),
-      ).annotate({ identifier: "MagicDhcpOption" });
+      ).annotate({ identifier: "DhcpOption" });
     case 7:
-      return S.Array(__S(2598, __c81, 6));
+      return S.Array(__S(2006, __c125, 6));
     case 8:
       return S.Record(S.String, S.Unknown);
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dhcpOptions: S.optional(S.NullOr(__S(2599, __c81, 7)).pipe(T.Body("dhcp_options"))),
+          dhcpOptions: S.optional(S.NullOr(__S(2007, __c125, 7)).pipe(T.Body("dhcp_options"))),
           dhcpPoolEnd: S.optional(S.NullOr(S.String).pipe(T.Body("dhcp_pool_end"))),
           dhcpPoolStart: S.optional(S.NullOr(S.String).pipe(T.Body("dhcp_pool_start"))),
           dnsServer: S.optional(S.NullOr(S.String).pipe(T.Body("dns_server"))),
-          dnsServers: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("dns_servers"))),
-          reservations: S.optional(S.NullOr(__S(2600, __c81, 8))),
+          dnsServers: S.optional(S.NullOr(__S(960, __c60, 0)).pipe(T.Body("dns_servers"))),
+          reservations: S.optional(S.NullOr(__S(2008, __c125, 8))),
         }),
-      ).annotate({ identifier: "MagicLanDhcpServer" });
+      ).annotate({ identifier: "LanDhcpServer" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
-          dhcpRelay: S.optional(S.NullOr(__S(2597, __c81, 5)).pipe(T.Body("dhcp_relay"))),
-          dhcpServer: S.optional(S.NullOr(__S(2601, __c81, 9)).pipe(T.Body("dhcp_server"))),
+          dhcpRelay: S.optional(S.NullOr(__S(2005, __c125, 5)).pipe(T.Body("dhcp_relay"))),
+          dhcpServer: S.optional(S.NullOr(__S(2009, __c125, 9)).pipe(T.Body("dhcp_server"))),
           secondaryAddress: S.optional(S.NullOr(S.String).pipe(T.Body("secondary_address"))),
           virtualAddress: S.optional(S.NullOr(S.String).pipe(T.Body("virtual_address"))),
         }),
-      ).annotate({ identifier: "MagicLanStaticAddressing" });
+      ).annotate({ identifier: "LanStaticAddressing" });
   }
 }
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          bondId: S.optional(S.NullOr(S.Number).pipe(T.Body("bond_id"))),
-          haLink: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_link"))),
-          id: S.optional(S.NullOr(S.String)),
-          isBreakout: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_breakout"))),
-          isPrioritized: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_prioritized"))),
-          name: S.optional(S.NullOr(S.String)),
-          nat: S.optional(S.NullOr(__S(2592, __c81, 0))),
-          physport: S.optional(S.NullOr(S.Number)),
-          remoteSubnets: S.optional(S.NullOr(__S(2594, __c81, 2)).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(S.NullOr(__S(2596, __c81, 4)).pipe(T.Body("routed_subnets"))),
-          siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
-          staticAddressing: S.optional(
-            S.NullOr(__S(2602, __c81, 10)).pipe(T.Body("static_addressing")),
-          ),
-          vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
-        }),
-      ).annotate({ identifier: "MagicLan" });
-    case 1:
-      return S.Array(__S(2624, __c82, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(2625, __c82, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSiteLanResponse" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
-          managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
-          breakout: S.optional(S.Boolean),
-          preferredWans: S.optional(__S(896, __c28, 0).pipe(T.Body("preferred_wans"))),
-          priority: S.optional(S.Number),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSitesAppConfigurationRequest" });
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        __S(2722, __c85, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSitesAppConfigurationResponse" });
-  }
-}
-function __c85(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountAppId: S.String.pipe(T.Body("account_app_id")),
-          breakout: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          preferredWans: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("preferred_wans"))),
-          priority: S.optional(S.NullOr(S.Number)),
-          siteId: S.String.pipe(T.Body("site_id")),
-        }),
-      ).annotate({ identifier: "MagicAppConfigMagicAppConfigAccountApp" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          managedAppId: S.String.pipe(T.Body("managed_app_id")),
-          breakout: S.optional(S.NullOr(S.Boolean)),
-          id: S.String,
-          preferredWans: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("preferred_wans"))),
-          priority: S.optional(S.NullOr(S.Number)),
-          siteId: S.String.pipe(T.Body("site_id")),
-        }),
-      ).annotate({ identifier: "MagicAppConfigMagicAppConfigManagedApp" });
-    case 2:
-      return S.Union([__S(2720, __c85, 0), __S(2721, __c85, 1)]);
-  }
-}
-function __c86(j: number): any {
+function __c126(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8944,10 +10400,10 @@ function __c86(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSitesNetflowConfigRequest" });
+      ).annotate({ identifier: "CreateSiteNetflowConfigRequest" });
   }
 }
-function __c87(j: number): any {
+function __c127(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8958,10 +10414,10 @@ function __c87(j: number): any {
           inactiveTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("inactive_timeout"))),
           samplingRate: S.optional(S.NullOr(S.Number).pipe(T.Body("sampling_rate"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSitesNetflowConfigResponse" });
+      ).annotate({ identifier: "CreateSiteNetflowConfigResponse" });
   }
 }
-function __c88(j: number): any {
+function __c128(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8971,7 +10427,7 @@ function __c88(j: number): any {
           secondaryAddress: S.optional(S.String.pipe(T.Body("secondary_address"))),
           secondaryGatewayAddress: S.optional(S.String.pipe(T.Body("secondary_gateway_address"))),
         }),
-      ).annotate({ identifier: "MagicWanStaticAddressingCreateRequest" });
+      ).annotate({ identifier: "WanStaticAddressingCreateRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -8984,7 +10440,7 @@ function __c88(j: number): any {
           priority: S.optional(S.Number),
           provisionedDownloadKbps: S.optional(S.Number.pipe(T.Body("provisioned_download_kbps"))),
           provisionedUploadKbps: S.optional(S.Number.pipe(T.Body("provisioned_upload_kbps"))),
-          staticAddressing: S.optional(__S(2816, __c88, 0).pipe(T.Body("static_addressing"))),
+          staticAddressing: S.optional(__S(2048, __c128, 0).pipe(T.Body("static_addressing"))),
           vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
           .pipe(
@@ -8998,22 +10454,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "CreateSiteWanRequest" });
   }
 }
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          address: S.String,
-          gatewayAddress: S.String.pipe(T.Body("gateway_address")),
-          secondaryAddress: S.optional(S.NullOr(S.String).pipe(T.Body("secondary_address"))),
-          secondaryGatewayAddress: S.optional(
-            S.NullOr(S.String).pipe(T.Body("secondary_gateway_address")),
-          ),
-        }),
-      ).annotate({ identifier: "MagicWanStaticAddressing" });
-  }
-}
-function __c90(j: number): any {
+function __c129(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9034,23 +10475,38 @@ function __c90(j: number): any {
           ),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           staticAddressing: S.optional(
-            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("static_addressing")),
+            S.NullOr(__S(2080, __c130, 0)).pipe(T.Body("static_addressing")),
           ),
           vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
         }),
       ).annotate({ identifier: "MagicWan" });
     case 1:
-      return S.Array(__S(2880, __c90, 0));
+      return S.Array(__S(2064, __c129, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(2881, __c90, 1).pipe(T.EnvelopePayload()),
+          result: __S(2065, __c129, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateSiteWanResponse" });
   }
 }
-function __c91(j: number): any {
+function __c130(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.String,
+          gatewayAddress: S.String.pipe(T.Body("gateway_address")),
+          secondaryAddress: S.optional(S.NullOr(S.String).pipe(T.Body("secondary_address"))),
+          secondaryGatewayAddress: S.optional(
+            S.NullOr(S.String).pipe(T.Body("secondary_gateway_address")),
+          ),
+        }),
+      ).annotate({ identifier: "WanStaticAddressing" });
+  }
+}
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9066,10 +10522,124 @@ function __c91(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+      ).annotate({ identifier: "DeleteAdvancedDnsProtectionConfigDnsProtectionRuleRequest" });
   }
 }
-function __c92(j: number): any {
+function __c132(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAdvancedTcpProtectionConfigAllowlistPrefixRequest" });
+  }
+}
+function __c133(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAdvancedTcpProtectionConfigPrefixRequest" });
+  }
+}
+function __c134(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAdvancedTcpProtectionConfigSynProtectionFilterRequest" });
+  }
+}
+function __c135(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAdvancedTcpProtectionConfigSynProtectionRuleRequest" });
+  }
+}
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest" });
+  }
+}
+function __c137(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest" });
+  }
+}
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9088,26 +10658,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "DeleteAppRequest" });
   }
 }
-function __c93(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          profileId: S.String.pipe(T.Label("profile_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteBgpFilterProfileRequest" });
-  }
-}
-function __c94(j: number): any {
+function __c139(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9126,7 +10677,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "DeleteCf1SiteRequest" });
   }
 }
-function __c95(j: number): any {
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9134,14 +10685,14 @@ function __c95(j: number): any {
           createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
           description: S.optional(S.NullOr(S.String)),
           id: S.optional(S.NullOr(S.String)),
-          location: S.optional(S.NullOr(__S(1664, __c52, 0))),
+          location: S.optional(S.NullOr(__S(1568, __c98, 0))),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteCf1SiteResponse" });
   }
 }
-function __c96(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9161,26 +10712,31 @@ function __c96(j: number): any {
       ).annotate({ identifier: "DeleteCf1SiteRampRequest" });
   }
 }
-function __c97(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteConnectorRequest" });
+          createdOn: S.String.pipe(T.Body("created_on")),
+          description: S.optional(S.NullOr(S.String)),
+          gre: S.optional(S.NullOr(__S(1616, __c101, 0))),
+          greInterconnect: S.optional(
+            S.NullOr(__S(1616, __c101, 0)).pipe(T.Body("gre_interconnect")),
+          ),
+          id: S.String,
+          ipsec: S.optional(S.NullOr(__S(1616, __c101, 0))),
+          mconn: S.optional(S.NullOr(__S(1616, __c101, 0))),
+          modifiedOn: S.String.pipe(T.Body("modified_on")),
+          mplsInterconnect: S.optional(
+            S.NullOr(__S(1616, __c101, 0)).pipe(T.Body("mpls_interconnect")),
+          ),
+          name: S.String,
+          type: S.String,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteCf1SiteRampResponse" });
   }
 }
-function __c98(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9203,13 +10759,13 @@ function __c98(j: number): any {
         S.Struct({
           deleted: S.optional(S.NullOr(S.Boolean)),
           deletedGreTunnel: S.optional(
-            S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("deleted_gre_tunnel")),
+            S.NullOr(__S(1168, __c73, 0)).pipe(T.Body("deleted_gre_tunnel")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteGreTunnelResponse" });
   }
 }
-function __c99(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9232,13 +10788,13 @@ function __c99(j: number): any {
         S.Struct({
           deleted: S.optional(S.NullOr(S.Boolean)),
           deletedIpsecTunnel: S.optional(
-            S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("deleted_ipsec_tunnel")),
+            S.NullOr(__S(1232, __c77, 0)).pipe(T.Body("deleted_ipsec_tunnel")),
           ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteIpsecTunnelResponse" });
   }
 }
-function __c100(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9257,7 +10813,7 @@ function __c100(j: number): any {
       ).annotate({ identifier: "DeletePcapOwnershipRequest" });
   }
 }
-function __c101(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
@@ -9265,7 +10821,7 @@ function __c101(j: number): any {
       });
   }
 }
-function __c102(j: number): any {
+function __c147(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9291,17 +10847,17 @@ function __c102(j: number): any {
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicRedundancyGroup" });
+      ).annotate({ identifier: "RedundancyGroup" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           deleted: S.Boolean,
-          deletedRedundancyGroup: __S(3265, __c102, 1).pipe(T.Body("deleted_redundancy_group")),
+          deletedRedundancyGroup: __S(2353, __c147, 1).pipe(T.Body("deleted_redundancy_group")),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRedundancyGroupResponse" });
   }
 }
-function __c103(j: number): any {
+function __c148(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9322,12 +10878,12 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deleted: S.optional(S.NullOr(S.Boolean)),
-          deletedRoute: S.optional(S.NullOr(__S(1376, __c43, 0)).pipe(T.Body("deleted_route"))),
+          deletedRoute: S.optional(S.NullOr(__S(1008, __c63, 0)).pipe(T.Body("deleted_route"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteRouteResponse" });
   }
 }
-function __c104(j: number): any {
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9346,7 +10902,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "DeleteSiteRequest" });
   }
 }
-function __c105(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9366,7 +10922,27 @@ function __c105(j: number): any {
       ).annotate({ identifier: "DeleteSiteAclRequest" });
   }
 }
-function __c106(j: number): any {
+function __c151(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          appConfigId: S.String.pipe(T.Label("app_config_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs/{app_config_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSiteAppConfigurationRequest" });
+  }
+}
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9386,7 +10962,7 @@ function __c106(j: number): any {
       ).annotate({ identifier: "DeleteSiteLanRequest" });
   }
 }
-function __c107(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9397,40 +10973,20 @@ function __c107(j: number): any {
           isBreakout: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_breakout"))),
           isPrioritized: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_prioritized"))),
           name: S.optional(S.NullOr(S.String)),
-          nat: S.optional(S.NullOr(__S(2592, __c81, 0))),
+          nat: S.optional(S.NullOr(__S(2000, __c125, 0))),
           physport: S.optional(S.NullOr(S.Number)),
-          remoteSubnets: S.optional(S.NullOr(__S(2594, __c81, 2)).pipe(T.Body("remote_subnets"))),
-          routedSubnets: S.optional(S.NullOr(__S(2596, __c81, 4)).pipe(T.Body("routed_subnets"))),
+          remoteSubnets: S.optional(S.NullOr(__S(2002, __c125, 2)).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(S.NullOr(__S(2004, __c125, 4)).pipe(T.Body("routed_subnets"))),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           staticAddressing: S.optional(
-            S.NullOr(__S(2602, __c81, 10)).pipe(T.Body("static_addressing")),
+            S.NullOr(__S(2010, __c125, 10)).pipe(T.Body("static_addressing")),
           ),
           vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSiteLanResponse" });
   }
 }
-function __c108(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          appConfigId: S.String.pipe(T.Label("app_config_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs/{app_config_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSitesAppConfigurationRequest" });
-  }
-}
-function __c109(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9446,10 +11002,10 @@ function __c109(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSitesNetflowConfigRequest" });
+      ).annotate({ identifier: "DeleteSiteNetflowConfigRequest" });
   }
 }
-function __c110(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9469,7 +11025,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "DeleteSiteWanRequest" });
   }
 }
-function __c111(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9490,14 +11046,90 @@ function __c111(j: number): any {
           ),
           siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
           staticAddressing: S.optional(
-            S.NullOr(__S(2848, __c89, 0)).pipe(T.Body("static_addressing")),
+            S.NullOr(__S(2080, __c130, 0)).pipe(T.Body("static_addressing")),
           ),
           vlanTag: S.optional(S.NullOr(S.Number).pipe(T.Body("vlan_tag"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteSiteWanResponse" });
   }
 }
-function __c112(j: number): any {
+function __c157(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          accountAppId: S.String.pipe(T.Label("account_app_id")),
+          hostnames: S.optional(__S(960, __c60, 0)),
+          ipSubnets: S.optional(__S(960, __c60, 0).pipe(T.Body("ip_subnets"))),
+          name: S.optional(S.String),
+          sourceSubnets: S.optional(__S(960, __c60, 0).pipe(T.Body("source_subnets"))),
+          type: S.optional(S.String),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/apps/{account_app_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditAppRequest" });
+  }
+}
+function __c158(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          connectorId: S.optional(S.String.pipe(T.Body("connector_id"))),
+          description: S.optional(S.String),
+          haMode: S.optional(S.Boolean.pipe(T.Body("ha_mode"))),
+          location: S.optional(__S(1840, __c115, 0)),
+          name: S.optional(S.String),
+          secondaryConnectorId: S.optional(S.String.pipe(T.Body("secondary_connector_id"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSiteRequest" });
+  }
+}
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          aclId: S.String.pipe(T.Label("acl_id")),
+          description: S.optional(S.String),
+          forwardLocally: S.optional(S.Boolean.pipe(T.Body("forward_locally"))),
+          lan_1: S.optional(__S(1889, __c118, 1)),
+          lan_2: S.optional(__S(1889, __c118, 1)),
+          name: S.optional(S.String),
+          protocols: S.optional(__S(1890, __c118, 2)),
+          unidirectional: S.optional(S.Boolean),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSiteAclRequest" });
+  }
+}
+function __c160(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9508,7 +11140,7 @@ function __c112(j: number): any {
           accountAppId: S.optional(S.String.pipe(T.Body("account_app_id"))),
           breakout: S.optional(S.Boolean),
           managedAppId: S.optional(S.String.pipe(T.Body("managed_app_id"))),
-          preferredWans: S.optional(__S(896, __c28, 0).pipe(T.Body("preferred_wans"))),
+          preferredWans: S.optional(__S(960, __c60, 0).pipe(T.Body("preferred_wans"))),
           priority: S.optional(S.Number),
         })
           .pipe(
@@ -9519,10 +11151,41 @@ function __c112(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditSitesAppConfigurationRequest" });
+      ).annotate({ identifier: "EditSiteAppConfigurationRequest" });
   }
 }
-function __c113(j: number): any {
+function __c161(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          siteId: S.String.pipe(T.Label("site_id")),
+          lanId: S.String.pipe(T.Label("lan_id")),
+          bondId: S.optional(S.Number.pipe(T.Body("bond_id"))),
+          haLink: S.optional(S.Boolean.pipe(T.Body("ha_link"))),
+          isBreakout: S.optional(S.Boolean.pipe(T.Body("is_breakout"))),
+          isPrioritized: S.optional(S.Boolean.pipe(T.Body("is_prioritized"))),
+          name: S.optional(S.String),
+          nat: S.optional(__S(2000, __c125, 0)),
+          physport: S.optional(S.Number),
+          remoteSubnets: S.optional(__S(2002, __c125, 2).pipe(T.Body("remote_subnets"))),
+          routedSubnets: S.optional(__S(2004, __c125, 4).pipe(T.Body("routed_subnets"))),
+          staticAddressing: S.optional(__S(2010, __c125, 10).pipe(T.Body("static_addressing"))),
+          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSiteLanRequest" });
+  }
+}
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9543,34 +11206,87 @@ function __c113(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EditSitesNetflowConfigRequest" });
+      ).annotate({ identifier: "EditSiteNetflowConfigRequest" });
   }
 }
-function __c114(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "MagicRouteDeleteIdInput" });
-    case 1:
-      return S.Array(__S(3648, __c114, 0));
-    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          routes: __S(3649, __c114, 1),
+          siteId: S.String.pipe(T.Label("site_id")),
+          wanId: S.String.pipe(T.Label("wan_id")),
+          healthCheckRate: S.optional(S.String.pipe(T.Body("health_check_rate"))),
+          loadBalanceInnerFlows: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("load_balance_inner_flows")),
+          ),
+          name: S.optional(S.String),
+          physport: S.optional(S.Number),
+          priority: S.optional(S.Number),
+          provisionedDownloadKbps: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("provisioned_download_kbps")),
+          ),
+          provisionedUploadKbps: S.optional(
+            S.NullOr(S.Number).pipe(T.Body("provisioned_upload_kbps")),
+          ),
+          staticAddressing: S.optional(__S(2624, __c164, 0).pipe(T.Body("static_addressing"))),
+          vlanTag: S.optional(S.Number.pipe(T.Body("vlan_tag"))),
         })
-          .pipe(T.Http({ method: "DELETE", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}",
+              code: 200,
+            }),
+          )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EmptyRouteRequest" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          deleted: S.optional(S.NullOr(S.Boolean)),
-          deletedRoutes: S.optional(S.NullOr(__S(1408, __c44, 0)).pipe(T.Body("deleted_routes"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "EmptyRouteResponse" });
+      ).annotate({ identifier: "EditSiteWanRequest" });
   }
 }
-function __c115(j: number): any {
+function __c164(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          address: S.optional(S.String),
+          gatewayAddress: S.optional(S.String.pipe(T.Body("gateway_address"))),
+          secondaryAddress: S.optional(S.String.pipe(T.Body("secondary_address"))),
+          secondaryGatewayAddress: S.optional(
+            S.NullOr(S.String).pipe(T.Body("secondary_gateway_address")),
+          ),
+        }),
+      ).annotate({ identifier: "WanStaticAddressingUpdate" });
+  }
+}
+function __c165(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ipsecTunnelId: S.String.pipe(T.Label("ipsec_tunnel_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GenerateIpsecTunnelPskRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ipsecTunnelId: S.optional(S.NullOr(S.String).pipe(T.Body("ipsec_tunnel_id"))),
+          psk: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          pskMetadata: S.optional(S.NullOr(__S(1040, __c65, 0)).pipe(T.Body("psk_metadata"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GenerateIpsecTunnelPskResponse" });
+  }
+}
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9586,29 +11302,152 @@ function __c115(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetAdvancedDnsProtectionConfigsDnsProtectionRuleRequest" });
+      ).annotate({ identifier: "GetAdvancedDnsProtectionConfigDnsProtectionRuleRequest" });
   }
 }
-function __c116(j: number): any {
+function __c167(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          profileId: S.String.pipe(T.Label("profile_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
         })
           .pipe(
             T.Http({
               method: "GET",
-              uri: "/accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetBgpFilterProfileRequest" });
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigAllowlistPrefixRequest" });
   }
 }
-function __c117(j: number): any {
+function __c168(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          prefixId: S.String.pipe(T.Label("prefix_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigPrefixRequest" });
+  }
+}
+function __c169(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigSynProtectionFilterRequest" });
+  }
+}
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigSynProtectionRuleRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          filterId: S.String.pipe(T.Label("filter_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterRequest" });
+  }
+}
+function __c172(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleRequest" });
+  }
+}
+function __c173(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigTcpProtectionStatusRequest" });
+  }
+}
+function __c174(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetAdvancedTcpProtectionConfigTcpProtectionStatusResponse" });
+  }
+}
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9627,7 +11466,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "GetCf1SiteRequest" });
   }
 }
-function __c118(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9647,7 +11486,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "GetCf1SiteRampRequest" });
   }
 }
-function __c119(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9668,641 +11507,12 @@ function __c119(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          interconnect: S.optional(S.NullOr(__S(963, __c30, 3))),
+          interconnect: S.optional(S.NullOr(__S(1107, __c69, 3))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetCfInterconnectResponse" });
   }
 }
-function __c120(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetConnectorRequest" });
-  }
-}
-function __c121(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          eventT: S.Number.pipe(T.Label("event_t")),
-          eventN: S.Number.pipe(T.Label("event_n")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/telemetry/events/{event_t}.{event_n}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetConnectorEventRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          e: __S(3904, __c122, 0),
-          n: S.Number,
-          t: S.Number,
-          v: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetConnectorEventResponse" });
-  }
-}
-function __c122(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            k: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "MconnTelemetryEvent" });
-  }
-}
-function __c123(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          snapshotT: S.Number.pipe(T.Label("snapshot_t")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots/{snapshot_t}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetConnectorSnapshotRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          bonds: S.optional(S.NullOr(__S(3969, __c124, 1))),
-          countReclaimFailures: S.Number.pipe(T.Body("count_reclaim_failures")),
-          countReclaimedPaths: S.Number.pipe(T.Body("count_reclaimed_paths")),
-          countRecordFailed: S.Number.pipe(T.Body("count_record_failed")),
-          countTransmitFailures: S.Number.pipe(T.Body("count_transmit_failures")),
-          cpuCount: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_count"))),
-          cpu_pressure_10s: S.optional(S.NullOr(S.Number)),
-          cpu_pressure_300s: S.optional(S.NullOr(S.Number)),
-          cpu_pressure_60s: S.optional(S.NullOr(S.Number)),
-          cpuPressureTotalUs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_pressure_total_us"))),
-          cpuTimeGuestMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_guest_ms"))),
-          cpuTimeGuestNiceMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_guest_nice_ms"))),
-          cpuTimeIdleMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_idle_ms"))),
-          cpuTimeIowaitMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_iowait_ms"))),
-          cpuTimeIrqMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_irq_ms"))),
-          cpuTimeNiceMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_nice_ms"))),
-          cpuTimeSoftirqMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_softirq_ms"))),
-          cpuTimeStealMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_steal_ms"))),
-          cpuTimeSystemMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_system_ms"))),
-          cpuTimeUserMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_user_ms"))),
-          delta: S.optional(S.NullOr(S.Number)),
-          dhcpLeases: S.optional(S.NullOr(__S(3971, __c124, 3)).pipe(T.Body("dhcp_leases"))),
-          disks: S.optional(S.NullOr(__S(3973, __c124, 5))),
-          epsilon: S.optional(S.NullOr(S.Number)),
-          haState: S.optional(S.NullOr(S.String).pipe(T.Body("ha_state"))),
-          haValue: S.optional(S.NullOr(S.Number).pipe(T.Body("ha_value"))),
-          interfaces: S.optional(S.NullOr(__S(3977, __c124, 9))),
-          io_pressure_full_10s: S.optional(S.NullOr(S.Number)),
-          io_pressure_full_300s: S.optional(S.NullOr(S.Number)),
-          io_pressure_full_60s: S.optional(S.NullOr(S.Number)),
-          ioPressureFullTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("io_pressure_full_total_us")),
-          ),
-          io_pressure_some_10s: S.optional(S.NullOr(S.Number)),
-          io_pressure_some_300s: S.optional(S.NullOr(S.Number)),
-          io_pressure_some_60s: S.optional(S.NullOr(S.Number)),
-          ioPressureSomeTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("io_pressure_some_total_us")),
-          ),
-          kernelBtime: S.optional(S.NullOr(S.Number).pipe(T.Body("kernel_btime"))),
-          kernelCtxt: S.optional(S.NullOr(S.Number).pipe(T.Body("kernel_ctxt"))),
-          kernelProcesses: S.optional(S.NullOr(S.Number).pipe(T.Body("kernel_processes"))),
-          kernelProcessesBlocked: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("kernel_processes_blocked")),
-          ),
-          kernelProcessesRunning: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("kernel_processes_running")),
-          ),
-          load_average_15m: S.optional(S.NullOr(S.Number)),
-          load_average_1m: S.optional(S.NullOr(S.Number)),
-          load_average_5m: S.optional(S.NullOr(S.Number)),
-          loadAverageCur: S.optional(S.NullOr(S.Number).pipe(T.Body("load_average_cur"))),
-          loadAverageMax: S.optional(S.NullOr(S.Number).pipe(T.Body("load_average_max"))),
-          memoryActiveBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_active_bytes"))),
-          memoryAnonHugepagesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_anon_hugepages_bytes")),
-          ),
-          memoryAnonPagesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_anon_pages_bytes")),
-          ),
-          memoryAvailableBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_available_bytes")),
-          ),
-          memoryBounceBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_bounce_bytes"))),
-          memoryBuffersBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_buffers_bytes"))),
-          memoryCachedBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_cached_bytes"))),
-          memoryCmaFreeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_cma_free_bytes"))),
-          memoryCmaTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_cma_total_bytes")),
-          ),
-          memoryCommitLimitBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_commit_limit_bytes")),
-          ),
-          memoryCommittedAsBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_committed_as_bytes")),
-          ),
-          memoryDirtyBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_dirty_bytes"))),
-          memoryFreeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_free_bytes"))),
-          memoryHighFreeBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_high_free_bytes")),
-          ),
-          memoryHighTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_high_total_bytes")),
-          ),
-          memoryHugepagesFree: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_hugepages_free"))),
-          memoryHugepagesRsvd: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_hugepages_rsvd"))),
-          memoryHugepagesSurp: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_hugepages_surp"))),
-          memoryHugepagesTotal: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_hugepages_total")),
-          ),
-          memoryHugepagesizeBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_hugepagesize_bytes")),
-          ),
-          memoryInactiveBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_inactive_bytes"))),
-          memoryKReclaimableBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_k_reclaimable_bytes")),
-          ),
-          memoryKernelStackBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_kernel_stack_bytes")),
-          ),
-          memoryLowFreeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_low_free_bytes"))),
-          memoryLowTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_low_total_bytes")),
-          ),
-          memoryMappedBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mapped_bytes"))),
-          memoryPageTablesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_page_tables_bytes")),
-          ),
-          memoryPerCpuBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_per_cpu_bytes"))),
-          memory_pressure_full_10s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_full_300s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_full_60s: S.optional(S.NullOr(S.Number)),
-          memoryPressureFullTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_pressure_full_total_us")),
-          ),
-          memory_pressure_some_10s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_some_300s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_some_60s: S.optional(S.NullOr(S.Number)),
-          memoryPressureSomeTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_pressure_some_total_us")),
-          ),
-          memorySReclaimableBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_s_reclaimable_bytes")),
-          ),
-          memorySUnreclaimBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_s_unreclaim_bytes")),
-          ),
-          memorySecondaryPageTablesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_secondary_page_tables_bytes")),
-          ),
-          memoryShmemBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_shmem_bytes"))),
-          memoryShmemHugepagesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_shmem_hugepages_bytes")),
-          ),
-          memoryShmemPmdMappedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_shmem_pmd_mapped_bytes")),
-          ),
-          memorySlabBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_slab_bytes"))),
-          memorySwapCachedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_swap_cached_bytes")),
-          ),
-          memorySwapFreeBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_swap_free_bytes")),
-          ),
-          memorySwapTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_swap_total_bytes")),
-          ),
-          memoryTotalBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_total_bytes"))),
-          memoryVmallocChunkBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_vmalloc_chunk_bytes")),
-          ),
-          memoryVmallocTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_vmalloc_total_bytes")),
-          ),
-          memoryVmallocUsedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_vmalloc_used_bytes")),
-          ),
-          memoryWritebackBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_writeback_bytes")),
-          ),
-          memoryWritebackTmpBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_writeback_tmp_bytes")),
-          ),
-          memoryZSwapBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_z_swap_bytes"))),
-          memoryZSwappedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_z_swapped_bytes")),
-          ),
-          mounts: S.optional(S.NullOr(__S(3979, __c124, 11))),
-          netdevs: S.optional(S.NullOr(__S(3981, __c124, 13))),
-          platform: S.optional(S.NullOr(S.String)),
-          qdiscs: S.optional(S.NullOr(__S(3987, __c124, 19))),
-          routes: S.optional(S.NullOr(__S(3989, __c124, 21))),
-          siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
-          snmpIcmpInAddrMaskReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_addr_mask_reps")),
-          ),
-          snmpIcmpInAddrMasks: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_addr_masks")),
-          ),
-          snmpIcmpInCsumErrors: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_csum_errors")),
-          ),
-          snmpIcmpInDestUnreachs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_dest_unreachs")),
-          ),
-          snmpIcmpInEchoReps: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_echo_reps"))),
-          snmpIcmpInEchos: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_echos"))),
-          snmpIcmpInErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_errors"))),
-          snmpIcmpInMsgs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_msgs"))),
-          snmpIcmpInParmProbs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_parm_probs")),
-          ),
-          snmpIcmpInRedirects: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_redirects")),
-          ),
-          snmpIcmpInSrcQuenchs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_src_quenchs")),
-          ),
-          snmpIcmpInTimeExcds: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_time_excds")),
-          ),
-          snmpIcmpInTimestampReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_timestamp_reps")),
-          ),
-          snmpIcmpInTimestamps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_timestamps")),
-          ),
-          snmpIcmpOutAddrMaskReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_addr_mask_reps")),
-          ),
-          snmpIcmpOutAddrMasks: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_addr_masks")),
-          ),
-          snmpIcmpOutDestUnreachs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_dest_unreachs")),
-          ),
-          snmpIcmpOutEchoReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_echo_reps")),
-          ),
-          snmpIcmpOutEchos: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_echos"))),
-          snmpIcmpOutErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_errors"))),
-          snmpIcmpOutMsgs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_msgs"))),
-          snmpIcmpOutParmProbs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_parm_probs")),
-          ),
-          snmpIcmpOutRedirects: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_redirects")),
-          ),
-          snmpIcmpOutSrcQuenchs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_src_quenchs")),
-          ),
-          snmpIcmpOutTimeExcds: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_time_excds")),
-          ),
-          snmpIcmpOutTimestampReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_timestamp_reps")),
-          ),
-          snmpIcmpOutTimestamps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_timestamps")),
-          ),
-          snmpIpDefaultTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_default_ttl"))),
-          snmpIpForwDatagrams: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_ip_forw_datagrams")),
-          ),
-          snmpIpForwardingEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("snmp_ip_forwarding_enabled")),
-          ),
-          snmpIpFragCreates: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_frag_creates"))),
-          snmpIpFragFails: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_frag_fails"))),
-          snmpIpFragOks: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_frag_oks"))),
-          snmpIpInAddrErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_addr_errors"))),
-          snmpIpInDelivers: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_delivers"))),
-          snmpIpInDiscards: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_discards"))),
-          snmpIpInHdrErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_hdr_errors"))),
-          snmpIpInReceives: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_receives"))),
-          snmpIpInUnknownProtos: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_unknown_protos")),
-          ),
-          snmpIpOutDiscards: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_out_discards"))),
-          snmpIpOutNoRoutes: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_out_no_routes"))),
-          snmpIpOutRequests: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_out_requests"))),
-          snmpIpReasmFails: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_fails"))),
-          snmpIpReasmOks: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_oks"))),
-          snmpIpReasmReqds: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_reqds"))),
-          snmpIpReasmTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_timeout"))),
-          snmpTcpActiveOpens: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_active_opens"))),
-          snmpTcpAttemptFails: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_tcp_attempt_fails")),
-          ),
-          snmpTcpCurrEstab: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_curr_estab"))),
-          snmpTcpEstabResets: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_estab_resets"))),
-          snmpTcpInCsumErrors: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_tcp_in_csum_errors")),
-          ),
-          snmpTcpInErrs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_in_errs"))),
-          snmpTcpInSegs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_in_segs"))),
-          snmpTcpMaxConn: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_max_conn"))),
-          snmpTcpOutRsts: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_out_rsts"))),
-          snmpTcpOutSegs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_out_segs"))),
-          snmpTcpPassiveOpens: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_tcp_passive_opens")),
-          ),
-          snmpTcpRetransSegs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_retrans_segs"))),
-          snmpTcpRtoMax: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_rto_max"))),
-          snmpTcpRtoMin: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_rto_min"))),
-          snmpUdpInDatagrams: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_udp_in_datagrams"))),
-          snmpUdpInErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_udp_in_errors"))),
-          snmpUdpNoPorts: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_udp_no_ports"))),
-          snmpUdpOutDatagrams: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_udp_out_datagrams")),
-          ),
-          systemBootTimeS: S.optional(S.NullOr(S.Number).pipe(T.Body("system_boot_time_s"))),
-          t: S.Number,
-          thermals: S.optional(S.NullOr(__S(3991, __c124, 23))),
-          tunnels: S.optional(S.NullOr(__S(3993, __c124, 25))),
-          uptimeIdleMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_idle_ms"))),
-          uptimeTotalMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_total_ms"))),
-          v: S.String,
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetConnectorSnapshotResponse" });
-  }
-}
-function __c124(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          status: S.String,
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotBond" });
-    case 1:
-      return S.Array(__S(3968, __c124, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          clientId: S.String.pipe(T.Body("client_id")),
-          expiryTime: S.Number.pipe(T.Body("expiry_time")),
-          hostname: S.String,
-          interfaceName: S.String.pipe(T.Body("interface_name")),
-          ipAddress: S.String.pipe(T.Body("ip_address")),
-          macAddress: S.String.pipe(T.Body("mac_address")),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotDhcpLease" });
-    case 3:
-      return S.Array(__S(3970, __c124, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          discards: S.optional(S.NullOr(S.Number)),
-          discardsMerged: S.optional(S.NullOr(S.Number).pipe(T.Body("discards_merged"))),
-          flushes: S.optional(S.NullOr(S.Number)),
-          inProgress: S.Number.pipe(T.Body("in_progress")),
-          major: S.Number,
-          merged: S.Number,
-          minor: S.Number,
-          name: S.String,
-          reads: S.Number,
-          sectorsDiscarded: S.optional(S.NullOr(S.Number).pipe(T.Body("sectors_discarded"))),
-          sectorsRead: S.Number.pipe(T.Body("sectors_read")),
-          sectorsWritten: S.Number.pipe(T.Body("sectors_written")),
-          timeDiscardingMs: S.optional(S.NullOr(S.Number).pipe(T.Body("time_discarding_ms"))),
-          timeFlushingMs: S.optional(S.NullOr(S.Number).pipe(T.Body("time_flushing_ms"))),
-          timeInProgressMs: S.Number.pipe(T.Body("time_in_progress_ms")),
-          timeReadingMs: S.Number.pipe(T.Body("time_reading_ms")),
-          timeWritingMs: S.Number.pipe(T.Body("time_writing_ms")),
-          weightedTimeInProgressMs: S.Number.pipe(T.Body("weighted_time_in_progress_ms")),
-          writes: S.Number,
-          writesMerged: S.Number.pipe(T.Body("writes_merged")),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotDisk" });
-    case 5:
-      return S.Array(__S(3972, __c124, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          interfaceName: S.String.pipe(T.Body("interface_name")),
-          ipAddress: S.String.pipe(T.Body("ip_address")),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotInterfaceAddress" });
-    case 7:
-      return S.Array(__S(3974, __c124, 6));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          healthReason: S.optional(S.NullOr(S.String).pipe(T.Body("health_reason"))),
-          healthScore: S.optional(S.NullOr(S.Number).pipe(T.Body("health_score"))),
-          ipAddresses: S.optional(S.NullOr(__S(3975, __c124, 7)).pipe(T.Body("ip_addresses"))),
-          name: S.String,
-          operstate: S.String,
-          speed: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotInterface" });
-    case 9:
-      return S.Array(__S(3976, __c124, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          availableBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("available_bytes"))),
-          availableInodes: S.optional(S.NullOr(S.Number).pipe(T.Body("available_inodes"))),
-          fileSystem: S.String.pipe(T.Body("file_system")),
-          isReadOnly: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_read_only"))),
-          isRemovable: S.optional(S.NullOr(S.Boolean).pipe(T.Body("is_removable"))),
-          kind: S.String,
-          mountPoint: S.String.pipe(T.Body("mount_point")),
-          name: S.String,
-          totalBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("total_bytes"))),
-          totalInodes: S.optional(S.NullOr(S.Number).pipe(T.Body("total_inodes"))),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotMount" });
-    case 11:
-      return S.Array(__S(3978, __c124, 10));
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          recvBytes: S.Number.pipe(T.Body("recv_bytes")),
-          recvCompressed: S.Number.pipe(T.Body("recv_compressed")),
-          recvDrop: S.Number.pipe(T.Body("recv_drop")),
-          recvErrs: S.Number.pipe(T.Body("recv_errs")),
-          recvFifo: S.Number.pipe(T.Body("recv_fifo")),
-          recvFrame: S.Number.pipe(T.Body("recv_frame")),
-          recvMulticast: S.Number.pipe(T.Body("recv_multicast")),
-          recvPackets: S.Number.pipe(T.Body("recv_packets")),
-          sentBytes: S.Number.pipe(T.Body("sent_bytes")),
-          sentCarrier: S.Number.pipe(T.Body("sent_carrier")),
-          sentColls: S.Number.pipe(T.Body("sent_colls")),
-          sentCompressed: S.Number.pipe(T.Body("sent_compressed")),
-          sentDrop: S.Number.pipe(T.Body("sent_drop")),
-          sentErrs: S.Number.pipe(T.Body("sent_errs")),
-          sentFifo: S.Number.pipe(T.Body("sent_fifo")),
-          sentPackets: S.Number.pipe(T.Body("sent_packets")),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotNetdev" });
-    case 13:
-      return S.Array(__S(3980, __c124, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          ackFilter: S.String.pipe(T.Body("ack_filter")),
-          atm: S.optional(S.NullOr(S.String)),
-          autorate: S.optional(S.NullOr(S.String)),
-          bandwidth: S.Number,
-          diffserv: S.String,
-          flowmode: S.String,
-          fwmark: S.String,
-          ingress: S.Boolean,
-          memlimit: S.optional(S.NullOr(S.Number)),
-          mpu: S.optional(S.NullOr(S.Number)),
-          nat: S.Boolean,
-          overhead: S.Number,
-          raw: S.Boolean,
-          rtt: S.Number,
-          splitGso: S.Boolean.pipe(T.Body("split_gso")),
-          wash: S.Boolean,
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotQdiscCakeOptions" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          ackDrops: S.Number.pipe(T.Body("ack_drops")),
-          avgDelayUs: S.Number.pipe(T.Body("avg_delay_us")),
-          backlogBytes: S.Number.pipe(T.Body("backlog_bytes")),
-          baseDelayUs: S.Number.pipe(T.Body("base_delay_us")),
-          bulkFlows: S.Number.pipe(T.Body("bulk_flows")),
-          drops: S.Number,
-          ecnMark: S.Number.pipe(T.Body("ecn_mark")),
-          flowQuantum: S.Number.pipe(T.Body("flow_quantum")),
-          intervalUs: S.Number.pipe(T.Body("interval_us")),
-          maxPktLen: S.Number.pipe(T.Body("max_pkt_len")),
-          peakDelayUs: S.Number.pipe(T.Body("peak_delay_us")),
-          sentBytes: S.Number.pipe(T.Body("sent_bytes")),
-          sentPackets: S.Number.pipe(T.Body("sent_packets")),
-          sparseFlows: S.Number.pipe(T.Body("sparse_flows")),
-          targetUs: S.Number.pipe(T.Body("target_us")),
-          thresholdRate: S.Number.pipe(T.Body("threshold_rate")),
-          unresponsiveFlows: S.Number.pipe(T.Body("unresponsive_flows")),
-          wayCollisions: S.Number.pipe(T.Body("way_collisions")),
-          wayIndirectHits: S.Number.pipe(T.Body("way_indirect_hits")),
-          wayMisses: S.Number.pipe(T.Body("way_misses")),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotQdiscCakeTin" });
-    case 16:
-      return S.Array(__S(3983, __c124, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          avgHdrOffset: S.Number.pipe(T.Body("avg_hdr_offset")),
-          capacityEstimate: S.Number.pipe(T.Body("capacity_estimate")),
-          maxAdjSize: S.Number.pipe(T.Body("max_adj_size")),
-          maxNetworkSize: S.Number.pipe(T.Body("max_network_size")),
-          memoryLimit: S.Number.pipe(T.Body("memory_limit")),
-          memoryUsed: S.Number.pipe(T.Body("memory_used")),
-          minAdjSize: S.Number.pipe(T.Body("min_adj_size")),
-          minNetworkSize: S.Number.pipe(T.Body("min_network_size")),
-          options: __S(3982, __c124, 14),
-          tins: __S(3984, __c124, 16),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotQdiscCake" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          backlog: S.Number,
-          bytes: S.Number,
-          cakeStats: S.optional(S.NullOr(__S(3985, __c124, 17)).pipe(T.Body("cake_stats"))),
-          dev: S.String,
-          drops: S.Number,
-          handle: S.String,
-          kind: S.String,
-          overlimits: S.Number,
-          packets: S.Number,
-          parent: S.optional(S.NullOr(S.String)),
-          qlen: S.Number,
-          requeues: S.Number,
-          root: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotQdisc" });
-    case 19:
-      return S.Array(__S(3986, __c124, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          destination: S.String,
-          gateway: S.optional(S.NullOr(S.String)),
-          interfaceName: S.String.pipe(T.Body("interface_name")),
-          kind: S.String,
-          metric: S.Number,
-          weight: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotRoute" });
-    case 21:
-      return S.Array(__S(3988, __c124, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          criticalCelcius: S.optional(S.NullOr(S.Number).pipe(T.Body("critical_celcius"))),
-          currentCelcius: S.optional(S.NullOr(S.Number).pipe(T.Body("current_celcius"))),
-          label: S.String,
-          maxCelcius: S.optional(S.NullOr(S.Number).pipe(T.Body("max_celcius"))),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotThermal" });
-    case 23:
-      return S.Array(__S(3990, __c124, 22));
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          healthState: S.String.pipe(T.Body("health_state")),
-          healthValue: S.Number.pipe(T.Body("health_value")),
-          interfaceName: S.String.pipe(T.Body("interface_name")),
-          jitterMs: S.optional(S.NullOr(S.Number).pipe(T.Body("jitter_ms"))),
-          latencyMs: S.optional(S.NullOr(S.Number).pipe(T.Body("latency_ms"))),
-          natdResult: S.optional(S.NullOr(S.String).pipe(T.Body("natd_result"))),
-          natdState: S.optional(S.NullOr(S.Number).pipe(T.Body("natd_state"))),
-          natdTarget: S.optional(S.NullOr(S.String).pipe(T.Body("natd_target"))),
-          probedMtu: S.optional(S.NullOr(S.Number).pipe(T.Body("probed_mtu"))),
-          recentHealthyPings: S.optional(S.NullOr(S.Number).pipe(T.Body("recent_healthy_pings"))),
-          recentUnhealthyPings: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("recent_unhealthy_pings")),
-          ),
-          tunnelId: S.String.pipe(T.Body("tunnel_id")),
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotTunnel" });
-    case 25:
-      return S.Array(__S(3992, __c124, 24));
-  }
-}
-function __c125(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10323,12 +11533,12 @@ function __c125(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          greTunnel: S.optional(S.NullOr(__S(1088, __c34, 0)).pipe(T.Body("gre_tunnel"))),
+          greTunnel: S.optional(S.NullOr(__S(1168, __c73, 0)).pipe(T.Body("gre_tunnel"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetGreTunnelResponse" });
   }
 }
-function __c126(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10349,12 +11559,12 @@ function __c126(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          ipsecTunnel: S.optional(S.NullOr(__S(1248, __c39, 0)).pipe(T.Body("ipsec_tunnel"))),
+          ipsecTunnel: S.optional(S.NullOr(__S(1232, __c77, 0)).pipe(T.Body("ipsec_tunnel"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetIpsecTunnelResponse" });
   }
 }
-function __c127(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10367,7 +11577,7 @@ function __c127(j: number): any {
       ).annotate({ identifier: "GetPcapRequest" });
   }
 }
-function __c128(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10386,7 +11596,7 @@ function __c128(j: number): any {
       ).annotate({ identifier: "GetPcapDownloadRequest" });
   }
 }
-function __c129(j: number): any {
+function __c182(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10406,19 +11616,19 @@ function __c129(j: number): any {
           submitted: S.String,
           validated: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "MagicVisibilityPcapsPcapsOwnershipResponse" });
+      ).annotate({ identifier: "PcapsOwnershipResponse" });
     case 2:
-      return S.Array(__S(4129, __c129, 1));
+      return S.Array(__S(2913, __c182, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.NullOr(__S(4130, __c129, 2)).pipe(T.EnvelopePayload()),
+          result: S.NullOr(__S(2914, __c182, 2)).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetPcapOwnershipResponse" });
   }
 }
-function __c130(j: number): any {
+function __c183(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10443,12 +11653,12 @@ function __c130(j: number): any {
           id: S.optional(S.NullOr(S.String)),
           modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
           name: S.optional(S.NullOr(S.String)),
-          memberData: S.optional(S.NullOr(__S(4193, __c131, 1)).pipe(T.Body("member_data"))),
+          memberData: S.optional(S.NullOr(__S(2945, __c184, 1)).pipe(T.Body("member_data"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "GetRedundancyGroupResponse" });
   }
 }
-function __c131(j: number): any {
+function __c184(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -10456,1156 +11666,9 @@ function __c131(j: number): any {
           data: S.Unknown,
           type: S.String,
         }),
-      ).annotate({ identifier: "MagicRedundancyMemberData" });
+      ).annotate({ identifier: "RedundancyMemberData" });
     case 1:
-      return S.Array(__S(4192, __c131, 0));
-  }
-}
-function __c132(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          routeId: S.String.pipe(T.Label("route_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/routes/{route_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRouteRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          route: S.optional(S.NullOr(__S(1376, __c43, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRouteResponse" });
-  }
-}
-function __c133(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSiteRequest" });
-  }
-}
-function __c134(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          aclId: S.String.pipe(T.Label("acl_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSiteAclRequest" });
-  }
-}
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          lanId: S.String.pipe(T.Label("lan_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSiteLanRequest" });
-  }
-}
-function __c136(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/netflow_config",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSitesNetflowConfigRequest" });
-  }
-}
-function __c137(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-          wanId: S.String.pipe(T.Label("wan_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSiteWanRequest" });
-  }
-}
-function __c138(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-          order: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAdvancedDnsProtectionConfigsDnsProtectionRulesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          blockAnyQueries: S.Boolean.pipe(T.Body("block_any_queries")),
-          burstSensitivity: S.String.pipe(T.Body("burst_sensitivity")),
-          createdOn: S.String.pipe(T.Body("created_on")),
-          id: S.String,
-          mode: S.String,
-          modifiedOn: S.String.pipe(T.Body("modified_on")),
-          name: S.String,
-          profileSensitivity: S.String.pipe(T.Body("profile_sensitivity")),
-          rateSensitivity: S.String.pipe(T.Body("rate_sensitivity")),
-          scope: S.String,
-        }),
-      ).annotate({ identifier: "AdvancedDdosProtectionDnsProtectionRule" });
-    case 2:
-      return S.Array(__S(4417, __c138, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(4418, __c138, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAdvancedDnsProtectionConfigsDnsProtectionRulesResponse" });
-  }
-}
-function __c139(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/apps", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAppsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountAppId: S.String.pipe(T.Body("account_app_id")),
-          hostnames: S.optional(S.NullOr(__S(896, __c28, 0))),
-          ipSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("ip_subnets"))),
-          name: S.optional(S.NullOr(S.String)),
-          sourceSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("source_subnets"))),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MagicAccountApp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          hostnames: S.optional(S.NullOr(__S(896, __c28, 0))),
-          ipSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("ip_subnets"))),
-          managedAppId: S.String.pipe(T.Body("managed_app_id")),
-          name: S.optional(S.NullOr(S.String)),
-          sourceSubnets: S.optional(S.NullOr(__S(896, __c28, 0)).pipe(T.Body("source_subnets"))),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MagicManagedApp" });
-    case 3:
-      return S.Union([__S(4449, __c139, 1), __S(4450, __c139, 2)]);
-    case 4:
-      return S.Array(__S(4451, __c139, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(4452, __c139, 4).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListAppsResponse" });
-  }
-}
-function __c140(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/bgp/filter_profiles",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBgpFilterProfilesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.String,
-          id: S.String,
-          matchAction: S.String.pipe(T.Body("match_action")),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          name: S.String,
-          targets: __S(896, __c28, 0),
-        }),
-      ).annotate({ identifier: "MagicBgpFilterProfile" });
-    case 2:
-      return S.Array(__S(4481, __c140, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(4482, __c140, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListBgpFilterProfilesResponse" });
-  }
-}
-function __c141(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cf1SiteId: S.String.pipe(T.Label("cf1_site_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCf1SiteRampsRequest" });
-  }
-}
-function __c142(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/cf1_sites", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCf1SitesRequest" });
-  }
-}
-function __c143(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/cf_interconnects",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCfInterconnectsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          interconnects: S.optional(S.NullOr(__S(992, __c31, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListCfInterconnectsResponse" });
-  }
-}
-function __c144(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/telemetry/events/latest",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorEventLatestsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          e: __S(3904, __c122, 0),
-          n: S.Number,
-          t: S.Number,
-          v: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "MconnTelemetryRecordedEvent" });
-    case 2:
-      return S.Array(__S(4609, __c144, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          items: __S(4610, __c144, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorEventLatestsResponse" });
-  }
-}
-function __c145(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          from: S.Number.pipe(T.Query()),
-          to: S.Number.pipe(T.Query()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          k: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/telemetry/events",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorEventsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          a: S.Number,
-          k: S.String,
-          n: S.Number,
-          t: S.Number,
-        }),
-      ).annotate({ identifier: "MconnTelemetryEventMetadata" });
-    case 2:
-      return S.Array(__S(4641, __c145, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          cursor: S.optional(S.NullOr(S.String)),
-          items: __S(4642, __c145, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorEventsResponse" });
-  }
-}
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          deviceType: S.optional(S.String.pipe(T.Query("device_type"))),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/connectors", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          activated: S.Boolean,
-          device: S.optional(S.NullOr(__S(1888, __c59, 0))),
-          id: S.String,
-          interruptWindowDaysOfWeek: __S(1824, __c57, 0).pipe(
-            T.Body("interrupt_window_days_of_week"),
-          ),
-          interruptWindowDurationHours: S.Number.pipe(T.Body("interrupt_window_duration_hours")),
-          interruptWindowEmbargoDates: __S(896, __c28, 0).pipe(
-            T.Body("interrupt_window_embargo_dates"),
-          ),
-          interruptWindowHourOfDay: S.Number.pipe(T.Body("interrupt_window_hour_of_day")),
-          lastHeartbeat: S.optional(S.NullOr(S.String).pipe(T.Body("last_heartbeat"))),
-          lastSeenVersion: S.optional(S.NullOr(S.String).pipe(T.Body("last_seen_version"))),
-          lastUpdated: S.String.pipe(T.Body("last_updated")),
-          licenseKey: S.optional(
-            S.NullOr(S.String).pipe(T.Body("license_key"), T.SensitiveValue({})),
-          ),
-          notes: S.String,
-          timezone: S.String,
-        }),
-      ).annotate({ identifier: "MconnCustomerConnector" });
-    case 2:
-      return S.Array(__S(4673, __c146, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(4674, __c146, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorsResponse" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/interrupts",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorsInterruptsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          reboot: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          restart: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          shutdown: S.optional(S.NullOr(__S(1952, __c61, 0))),
-          submittedAt: S.String.pipe(T.Body("submitted_at")),
-          triggeredAt: S.optional(S.NullOr(S.String).pipe(T.Body("triggered_at"))),
-        }),
-      ).annotate({ identifier: "MconnConnectorInterruptsResult" });
-    case 2:
-      return S.Array(__S(4705, __c147, 1));
-    case 3:
-      return S.suspend(() =>
-        __S(4706, __c147, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorsInterruptsResponse" });
-  }
-}
-function __c148(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots/latest",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorSnapshotLatestsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          bonds: S.optional(S.NullOr(__S(3969, __c124, 1))),
-          countReclaimFailures: S.Number.pipe(T.Body("count_reclaim_failures")),
-          countReclaimedPaths: S.Number.pipe(T.Body("count_reclaimed_paths")),
-          countRecordFailed: S.Number.pipe(T.Body("count_record_failed")),
-          countTransmitFailures: S.Number.pipe(T.Body("count_transmit_failures")),
-          cpuCount: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_count"))),
-          cpu_pressure_10s: S.optional(S.NullOr(S.Number)),
-          cpu_pressure_300s: S.optional(S.NullOr(S.Number)),
-          cpu_pressure_60s: S.optional(S.NullOr(S.Number)),
-          cpuPressureTotalUs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_pressure_total_us"))),
-          cpuTimeGuestMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_guest_ms"))),
-          cpuTimeGuestNiceMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_guest_nice_ms"))),
-          cpuTimeIdleMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_idle_ms"))),
-          cpuTimeIowaitMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_iowait_ms"))),
-          cpuTimeIrqMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_irq_ms"))),
-          cpuTimeNiceMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_nice_ms"))),
-          cpuTimeSoftirqMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_softirq_ms"))),
-          cpuTimeStealMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_steal_ms"))),
-          cpuTimeSystemMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_system_ms"))),
-          cpuTimeUserMs: S.optional(S.NullOr(S.Number).pipe(T.Body("cpu_time_user_ms"))),
-          delta: S.optional(S.NullOr(S.Number)),
-          dhcpLeases: S.optional(S.NullOr(__S(3971, __c124, 3)).pipe(T.Body("dhcp_leases"))),
-          disks: S.optional(S.NullOr(__S(3973, __c124, 5))),
-          epsilon: S.optional(S.NullOr(S.Number)),
-          haState: S.optional(S.NullOr(S.String).pipe(T.Body("ha_state"))),
-          haValue: S.optional(S.NullOr(S.Number).pipe(T.Body("ha_value"))),
-          interfaces: S.optional(S.NullOr(__S(3977, __c124, 9))),
-          io_pressure_full_10s: S.optional(S.NullOr(S.Number)),
-          io_pressure_full_300s: S.optional(S.NullOr(S.Number)),
-          io_pressure_full_60s: S.optional(S.NullOr(S.Number)),
-          ioPressureFullTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("io_pressure_full_total_us")),
-          ),
-          io_pressure_some_10s: S.optional(S.NullOr(S.Number)),
-          io_pressure_some_300s: S.optional(S.NullOr(S.Number)),
-          io_pressure_some_60s: S.optional(S.NullOr(S.Number)),
-          ioPressureSomeTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("io_pressure_some_total_us")),
-          ),
-          kernelBtime: S.optional(S.NullOr(S.Number).pipe(T.Body("kernel_btime"))),
-          kernelCtxt: S.optional(S.NullOr(S.Number).pipe(T.Body("kernel_ctxt"))),
-          kernelProcesses: S.optional(S.NullOr(S.Number).pipe(T.Body("kernel_processes"))),
-          kernelProcessesBlocked: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("kernel_processes_blocked")),
-          ),
-          kernelProcessesRunning: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("kernel_processes_running")),
-          ),
-          load_average_15m: S.optional(S.NullOr(S.Number)),
-          load_average_1m: S.optional(S.NullOr(S.Number)),
-          load_average_5m: S.optional(S.NullOr(S.Number)),
-          loadAverageCur: S.optional(S.NullOr(S.Number).pipe(T.Body("load_average_cur"))),
-          loadAverageMax: S.optional(S.NullOr(S.Number).pipe(T.Body("load_average_max"))),
-          memoryActiveBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_active_bytes"))),
-          memoryAnonHugepagesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_anon_hugepages_bytes")),
-          ),
-          memoryAnonPagesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_anon_pages_bytes")),
-          ),
-          memoryAvailableBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_available_bytes")),
-          ),
-          memoryBounceBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_bounce_bytes"))),
-          memoryBuffersBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_buffers_bytes"))),
-          memoryCachedBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_cached_bytes"))),
-          memoryCmaFreeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_cma_free_bytes"))),
-          memoryCmaTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_cma_total_bytes")),
-          ),
-          memoryCommitLimitBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_commit_limit_bytes")),
-          ),
-          memoryCommittedAsBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_committed_as_bytes")),
-          ),
-          memoryDirtyBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_dirty_bytes"))),
-          memoryFreeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_free_bytes"))),
-          memoryHighFreeBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_high_free_bytes")),
-          ),
-          memoryHighTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_high_total_bytes")),
-          ),
-          memoryHugepagesFree: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_hugepages_free"))),
-          memoryHugepagesRsvd: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_hugepages_rsvd"))),
-          memoryHugepagesSurp: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_hugepages_surp"))),
-          memoryHugepagesTotal: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_hugepages_total")),
-          ),
-          memoryHugepagesizeBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_hugepagesize_bytes")),
-          ),
-          memoryInactiveBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_inactive_bytes"))),
-          memoryKReclaimableBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_k_reclaimable_bytes")),
-          ),
-          memoryKernelStackBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_kernel_stack_bytes")),
-          ),
-          memoryLowFreeBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_low_free_bytes"))),
-          memoryLowTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_low_total_bytes")),
-          ),
-          memoryMappedBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_mapped_bytes"))),
-          memoryPageTablesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_page_tables_bytes")),
-          ),
-          memoryPerCpuBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_per_cpu_bytes"))),
-          memory_pressure_full_10s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_full_300s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_full_60s: S.optional(S.NullOr(S.Number)),
-          memoryPressureFullTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_pressure_full_total_us")),
-          ),
-          memory_pressure_some_10s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_some_300s: S.optional(S.NullOr(S.Number)),
-          memory_pressure_some_60s: S.optional(S.NullOr(S.Number)),
-          memoryPressureSomeTotalUs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_pressure_some_total_us")),
-          ),
-          memorySReclaimableBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_s_reclaimable_bytes")),
-          ),
-          memorySUnreclaimBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_s_unreclaim_bytes")),
-          ),
-          memorySecondaryPageTablesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_secondary_page_tables_bytes")),
-          ),
-          memoryShmemBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_shmem_bytes"))),
-          memoryShmemHugepagesBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_shmem_hugepages_bytes")),
-          ),
-          memoryShmemPmdMappedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_shmem_pmd_mapped_bytes")),
-          ),
-          memorySlabBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_slab_bytes"))),
-          memorySwapCachedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_swap_cached_bytes")),
-          ),
-          memorySwapFreeBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_swap_free_bytes")),
-          ),
-          memorySwapTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_swap_total_bytes")),
-          ),
-          memoryTotalBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_total_bytes"))),
-          memoryVmallocChunkBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_vmalloc_chunk_bytes")),
-          ),
-          memoryVmallocTotalBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_vmalloc_total_bytes")),
-          ),
-          memoryVmallocUsedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_vmalloc_used_bytes")),
-          ),
-          memoryWritebackBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_writeback_bytes")),
-          ),
-          memoryWritebackTmpBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_writeback_tmp_bytes")),
-          ),
-          memoryZSwapBytes: S.optional(S.NullOr(S.Number).pipe(T.Body("memory_z_swap_bytes"))),
-          memoryZSwappedBytes: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("memory_z_swapped_bytes")),
-          ),
-          mounts: S.optional(S.NullOr(__S(3979, __c124, 11))),
-          netdevs: S.optional(S.NullOr(__S(3981, __c124, 13))),
-          platform: S.optional(S.NullOr(S.String)),
-          qdiscs: S.optional(S.NullOr(__S(3987, __c124, 19))),
-          routes: S.optional(S.NullOr(__S(3989, __c124, 21))),
-          siteId: S.optional(S.NullOr(S.String).pipe(T.Body("site_id"))),
-          snmpIcmpInAddrMaskReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_addr_mask_reps")),
-          ),
-          snmpIcmpInAddrMasks: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_addr_masks")),
-          ),
-          snmpIcmpInCsumErrors: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_csum_errors")),
-          ),
-          snmpIcmpInDestUnreachs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_dest_unreachs")),
-          ),
-          snmpIcmpInEchoReps: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_echo_reps"))),
-          snmpIcmpInEchos: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_echos"))),
-          snmpIcmpInErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_errors"))),
-          snmpIcmpInMsgs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_msgs"))),
-          snmpIcmpInParmProbs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_parm_probs")),
-          ),
-          snmpIcmpInRedirects: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_redirects")),
-          ),
-          snmpIcmpInSrcQuenchs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_src_quenchs")),
-          ),
-          snmpIcmpInTimeExcds: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_time_excds")),
-          ),
-          snmpIcmpInTimestampReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_timestamp_reps")),
-          ),
-          snmpIcmpInTimestamps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_in_timestamps")),
-          ),
-          snmpIcmpOutAddrMaskReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_addr_mask_reps")),
-          ),
-          snmpIcmpOutAddrMasks: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_addr_masks")),
-          ),
-          snmpIcmpOutDestUnreachs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_dest_unreachs")),
-          ),
-          snmpIcmpOutEchoReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_echo_reps")),
-          ),
-          snmpIcmpOutEchos: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_echos"))),
-          snmpIcmpOutErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_errors"))),
-          snmpIcmpOutMsgs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_msgs"))),
-          snmpIcmpOutParmProbs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_parm_probs")),
-          ),
-          snmpIcmpOutRedirects: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_redirects")),
-          ),
-          snmpIcmpOutSrcQuenchs: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_src_quenchs")),
-          ),
-          snmpIcmpOutTimeExcds: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_time_excds")),
-          ),
-          snmpIcmpOutTimestampReps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_timestamp_reps")),
-          ),
-          snmpIcmpOutTimestamps: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_icmp_out_timestamps")),
-          ),
-          snmpIpDefaultTtl: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_default_ttl"))),
-          snmpIpForwDatagrams: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_ip_forw_datagrams")),
-          ),
-          snmpIpForwardingEnabled: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("snmp_ip_forwarding_enabled")),
-          ),
-          snmpIpFragCreates: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_frag_creates"))),
-          snmpIpFragFails: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_frag_fails"))),
-          snmpIpFragOks: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_frag_oks"))),
-          snmpIpInAddrErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_addr_errors"))),
-          snmpIpInDelivers: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_delivers"))),
-          snmpIpInDiscards: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_discards"))),
-          snmpIpInHdrErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_hdr_errors"))),
-          snmpIpInReceives: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_receives"))),
-          snmpIpInUnknownProtos: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_ip_in_unknown_protos")),
-          ),
-          snmpIpOutDiscards: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_out_discards"))),
-          snmpIpOutNoRoutes: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_out_no_routes"))),
-          snmpIpOutRequests: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_out_requests"))),
-          snmpIpReasmFails: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_fails"))),
-          snmpIpReasmOks: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_oks"))),
-          snmpIpReasmReqds: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_reqds"))),
-          snmpIpReasmTimeout: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_ip_reasm_timeout"))),
-          snmpTcpActiveOpens: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_active_opens"))),
-          snmpTcpAttemptFails: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_tcp_attempt_fails")),
-          ),
-          snmpTcpCurrEstab: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_curr_estab"))),
-          snmpTcpEstabResets: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_estab_resets"))),
-          snmpTcpInCsumErrors: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_tcp_in_csum_errors")),
-          ),
-          snmpTcpInErrs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_in_errs"))),
-          snmpTcpInSegs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_in_segs"))),
-          snmpTcpMaxConn: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_max_conn"))),
-          snmpTcpOutRsts: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_out_rsts"))),
-          snmpTcpOutSegs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_out_segs"))),
-          snmpTcpPassiveOpens: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_tcp_passive_opens")),
-          ),
-          snmpTcpRetransSegs: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_retrans_segs"))),
-          snmpTcpRtoMax: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_rto_max"))),
-          snmpTcpRtoMin: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_tcp_rto_min"))),
-          snmpUdpInDatagrams: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_udp_in_datagrams"))),
-          snmpUdpInErrors: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_udp_in_errors"))),
-          snmpUdpNoPorts: S.optional(S.NullOr(S.Number).pipe(T.Body("snmp_udp_no_ports"))),
-          snmpUdpOutDatagrams: S.optional(
-            S.NullOr(S.Number).pipe(T.Body("snmp_udp_out_datagrams")),
-          ),
-          systemBootTimeS: S.optional(S.NullOr(S.Number).pipe(T.Body("system_boot_time_s"))),
-          t: S.Number,
-          thermals: S.optional(S.NullOr(__S(3991, __c124, 23))),
-          tunnels: S.optional(S.NullOr(__S(3993, __c124, 25))),
-          uptimeIdleMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_idle_ms"))),
-          uptimeTotalMs: S.optional(S.NullOr(S.Number).pipe(T.Body("uptime_total_ms"))),
-          v: S.String,
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshot" });
-    case 2:
-      return S.Array(__S(4737, __c148, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          items: __S(4738, __c148, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorSnapshotLatestsResponse" });
-  }
-}
-function __c149(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorId: S.String.pipe(T.Label("connector_id")),
-          from: S.Number.pipe(T.Query()),
-          to: S.Number.pipe(T.Query()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/connectors/{connector_id}/telemetry/snapshots",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorSnapshotsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          a: S.Number,
-          t: S.Number,
-        }),
-      ).annotate({ identifier: "MconnTelemetrySnapshotMetadata" });
-    case 2:
-      return S.Array(__S(4769, __c149, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          cursor: S.optional(S.NullOr(S.String)),
-          items: __S(4770, __c149, 2),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListConnectorSnapshotsResponse" });
-  }
-}
-function __c150(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/gre_tunnels", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListGreTunnelsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          greTunnels: S.optional(S.NullOr(__S(1120, __c35, 0)).pipe(T.Body("gre_tunnels"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListGreTunnelsResponse" });
-  }
-}
-function __c151(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          xMagicNewHcTarget: S.optional(S.Boolean.pipe(T.Header("x-magic-new-hc-target"))),
-        })
-          .pipe(
-            T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/ipsec_tunnels", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIpsecTunnelsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ipsecTunnels: S.optional(S.NullOr(__S(1280, __c40, 0)).pipe(T.Body("ipsec_tunnels"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListIpsecTunnelsResponse" });
-  }
-}
-function __c152(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/pcaps", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPcapsRequest" });
-    case 1:
-      return S.Array(__S(2179, __c68, 3));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(4865, __c152, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListPcapsResponse" });
-  }
-}
-function __c153(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/redundancy_groups",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListRedundancyGroupsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdOn: S.optional(S.NullOr(S.String).pipe(T.Body("created_on"))),
-          description: S.optional(S.NullOr(S.String)),
-          id: S.optional(S.NullOr(S.String)),
-          modifiedOn: S.optional(S.NullOr(S.String).pipe(T.Body("modified_on"))),
-          name: S.optional(S.NullOr(S.String)),
-          memberData: S.optional(S.NullOr(__S(4193, __c131, 1)).pipe(T.Body("member_data"))),
-        }),
-      ).annotate({ identifier: "MagicRedundancyGroupWithMembers" });
-    case 2:
-      return S.Array(__S(4897, __c153, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          redundancyGroups: S.optional(
-            S.NullOr(__S(4898, __c153, 2)).pipe(T.Body("redundancy_groups")),
-          ),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListRedundancyGroupsResponse" });
-  }
-}
-function __c154(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/routes", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListRoutesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          routes: S.optional(S.NullOr(__S(1408, __c44, 0))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListRoutesResponse" });
-  }
-}
-function __c155(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/acls",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSiteAclsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          description: S.optional(S.NullOr(S.String)),
-          forwardLocally: S.optional(S.NullOr(S.Boolean).pipe(T.Body("forward_locally"))),
-          id: S.optional(S.NullOr(S.String)),
-          lan_1: S.optional(S.NullOr(__S(2529, __c79, 1))),
-          lan_2: S.optional(S.NullOr(__S(2529, __c79, 1))),
-          name: S.optional(S.NullOr(S.String)),
-          protocols: S.optional(S.NullOr(__S(1824, __c57, 0))),
-          unidirectional: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "MagicAcl" });
-    case 2:
-      return S.Array(__S(4961, __c155, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(4962, __c155, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSiteAclsResponse" });
-  }
-}
-function __c156(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/lans",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSiteLansRequest" });
-  }
-}
-function __c157(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          connectorid: S.optional(S.String.pipe(T.Query())),
-        })
-          .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/magic/sites", code: 200 }))
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSitesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          connectorId: S.optional(S.NullOr(S.String).pipe(T.Body("connector_id"))),
-          description: S.optional(S.NullOr(S.String)),
-          haMode: S.optional(S.NullOr(S.Boolean).pipe(T.Body("ha_mode"))),
-          id: S.optional(S.NullOr(S.String)),
-          location: S.optional(S.NullOr(__S(2432, __c76, 0))),
-          name: S.optional(S.NullOr(S.String)),
-          secondaryConnectorId: S.optional(
-            S.NullOr(S.String).pipe(T.Body("secondary_connector_id")),
-          ),
-        }),
-      ).annotate({ identifier: "MagicSite" });
-    case 2:
-      return S.Array(__S(5025, __c157, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(5026, __c157, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSitesResponse" });
-  }
-}
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/app_configs",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSitesAppConfigurationRequest" });
-    case 1:
-      return S.Array(__S(2722, __c85, 2));
-    case 2:
-      return S.suspend(() =>
-        __S(5057, __c158, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSitesAppConfigurationResponse" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          siteId: S.String.pipe(T.Label("site_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/magic/sites/{site_id}/wans",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListSiteWansRequest" });
-  }
-}
-function __c160(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          accountAppId: S.String.pipe(T.Label("account_app_id")),
-          hostnames: S.optional(__S(896, __c28, 0)),
-          ipSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("ip_subnets"))),
-          name: S.optional(S.String),
-          sourceSubnets: S.optional(__S(896, __c28, 0).pipe(T.Body("source_subnets"))),
-          type: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/apps/{account_app_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchAppRequest" });
-  }
-}
-function __c161(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          cf1SiteId: S.String.pipe(T.Label("cf1_site_id")),
-          description: S.optional(S.String),
-          location: S.optional(__S(1664, __c52, 0)),
-          name: S.optional(S.String),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchCf1SiteRequest" });
+      return S.Array(__S(2944, __c184, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

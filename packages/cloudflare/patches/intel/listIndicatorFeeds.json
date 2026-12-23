@@ -2,16 +2,6 @@
   "description": "Align intel#IndicatorFeedsList with distilled cloudflare/intel listIndicatorFeeds",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.intel#ListIndicatorFeeds/input/target",
-      "value": "com.cloudflare.intel#ListIndicatorFeedsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.intel#ListIndicatorFeeds/output/target",
-      "value": "com.cloudflare.intel#ListIndicatorFeedsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.intel#ListIndicatorFeeds/traits/smithy.api#paginated",
       "value": {

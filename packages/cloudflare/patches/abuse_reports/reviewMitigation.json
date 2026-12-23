@@ -2,16 +2,6 @@
   "description": "Align abuse_reports#MitigationsReview with distilled cloudflare/abuse-reports reviewMitigation",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.abuse_reports#ReviewMitigation/input/target",
-      "value": "com.cloudflare.abuse_reports#ReviewMitigationRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.abuse_reports#ReviewMitigation/output/target",
-      "value": "com.cloudflare.abuse_reports#ReviewMitigationResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.abuse_reports#ReviewMitigation/traits/smithy.api#paginated",
       "value": {

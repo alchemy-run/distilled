@@ -122,9 +122,9 @@ export class ZoneNotEntitled
 }
 
 /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
-export type WaitingroomEventTurnstileAction = "log" | "infinite_queue";
+export type EventTurnstileAction = "log" | "infinite_queue";
 /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
-export type WaitingroomEventTurnstileMode =
+export type EventTurnstileMode =
   | "off"
   | "invisible"
   | "visible_non_interactive"
@@ -133,89 +133,129 @@ export interface CreateEventRequest {
   /** Identifier. */
   zoneId: string;
   waitingRoomId: string;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
   customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
   description?: string | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
   disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
   eventEndTime: string;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
   eventStartTime: string;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
   name: string;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
   prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
   queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
   sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
   shuffleAtEventStart?: boolean | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
   suspended?: boolean | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | (string & {}) | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | (string & {}) | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | (string & {}) | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | (string & {}) | null | undefined;
 }
 export interface CreateEventResponse {
   createdOn?: string | null | undefined;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
   customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
   description?: string | null | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
   disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
   eventEndTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
   eventStartTime?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
   prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
   queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
   sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
   shuffleAtEventStart?: boolean | null | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
   suspended?: boolean | null | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | null | undefined;
 }
 /** The action to take when the expression matches. */
-export type WaitingroomRuleAction = "bypass_waiting_room";
+export type RuleAction = "bypass_waiting_room";
 export interface CreateRuleRequest {
   /** Identifier. */
   zoneId: string;
   waitingRoomId: string;
-  action: WaitingroomRuleAction | (string & {});
+  /** The action to take when the expression matches. */
+  action: RuleAction | (string & {});
+  /** The description of the rule. */
   description?: string | undefined;
+  /** When set to true, the rule is enabled. */
   enabled?: boolean | undefined;
+  /** Criteria defining when there is a match for the current rule. */
   expression: string;
 }
-export interface WaitingroomRuleResult {
-  action?: WaitingroomRuleAction | null | undefined;
+export interface RuleResult {
+  /** The action to take when the expression matches. */
+  action?: RuleAction | null | undefined;
+  /** The description of the rule. */
   description?: string | null | undefined;
+  /** When set to true, the rule is enabled. */
   enabled?: boolean | null | undefined;
+  /** Criteria defining when there is a match for the current rule. */
   expression?: string | null | undefined;
+  /** The ID of the rule. */
   id?: string | null | undefined;
   lastUpdated?: string | null | undefined;
+  /** The version of the rule. */
   version?: string | null | undefined;
 }
-export type CreateRuleResponseBodyList = Array<WaitingroomRuleResult>;
+export type CreateRuleResponseResult = Array<RuleResult>;
 export interface CreateRuleResponse {
-  result: CreateRuleResponseBodyList;
+  result: CreateRuleResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface WaitingroomAdditionalRoutesItem {
+export interface AdditionalRoute {
   /** The hostname to which this waiting room will be applied (no wildcards). The hostname must be the primary domain, subdomain, or custom hostname (if using SSL for SaaS) of this zone. Please do not include the scheme (http:// or https://). */
   host?: string | null | undefined;
   /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
   path?: string | null | undefined;
 }
 /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
-export type WaitingroomAdditionalRoutes = Array<WaitingroomAdditionalRoutesItem>;
+export type AdditionalRoutes = Array<AdditionalRoute>;
 /** Configures the SameSite attribute on the waiting room cookie. Value `auto` will be translated to `lax` or `none` depending if **Always Use HTTPS** is enabled. Note that when using value `none`, the secure attribute cannot be set to `never`. */
-export type WaitingroomCookieAttributesSamesite = "auto" | "lax" | "none" | "strict";
+export type CookieAttributesSamesite = "auto" | "lax" | "none" | "strict";
 /** Configures the Secure attribute on the waiting room cookie. Value `always` indicates that the Secure attribute will be set in the Set-Cookie header, `never` indicates that the Secure attribute will not be set, and `auto` will set the Secure attribute depending if **Always Use HTTPS** is enabled. */
-export type WaitingroomCookieAttributesSecure = "auto" | "always" | "never";
+export type CookieAttributesSecure = "auto" | "always" | "never";
 /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
-export interface WaitingroomCookieAttributes {
+export interface CookieAttributes {
   /** Configures the SameSite attribute on the waiting room cookie. Value `auto` will be translated to `lax` or `none` depending if **Always Use HTTPS** is enabled. Note that when using value `none`, the secure attribute cannot be set to `never`. */
-  samesite?: WaitingroomCookieAttributesSamesite | (string & {}) | null | undefined;
+  samesite?: CookieAttributesSamesite | (string & {}) | null | undefined;
   /** Configures the Secure attribute on the waiting room cookie. Value `always` indicates that the Secure attribute will be set in the Set-Cookie header, `never` indicates that the Secure attribute will not be set, and `auto` will set the Secure attribute depending if **Always Use HTTPS** is enabled. */
-  secure?: WaitingroomCookieAttributesSecure | (string & {}) | null | undefined;
+  secure?: CookieAttributesSecure | (string & {}) | null | undefined;
 }
 /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
-export type WaitingroomDefaultTemplateLanguage =
+export type DefaultTemplateLanguage =
   | "en-US"
   | "es-ES"
   | "de-DE"
@@ -255,75 +295,113 @@ export type WaitingroomDefaultTemplateLanguage =
   | "th-TH"
   | "uk-UA"
   | "vi-VN";
-export type WaitingroomEnabledOriginCommandsItem = "revoke";
+export type EnabledOriginCommand = "revoke";
 /** A list of enabled origin commands. */
-export type WaitingroomEnabledOriginCommands = Array<
-  WaitingroomEnabledOriginCommandsItem | (string & {})
->;
+export type EnabledOriginCommands = Array<EnabledOriginCommand | (string & {})>;
 /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
-export type WaitingroomQueueingMethod = "fifo" | "random" | "passthrough" | "reject";
+export type QueueingMethod = "fifo" | "random" | "passthrough" | "reject";
 /** HTTP status code returned to a user while in the queue. */
-export type WaitingroomQueueingStatusCode = 200 | 202 | 429;
+export type QueueingStatusCode = 200 | 202 | 429;
 /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
-export type WaitingroomTurnstileAction = "log" | "infinite_queue";
+export type TurnstileAction = "log" | "infinite_queue";
 /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
-export type WaitingroomTurnstileMode =
-  | "off"
-  | "invisible"
-  | "visible_non_interactive"
-  | "visible_managed";
+export type TurnstileMode = "off" | "invisible" | "visible_non_interactive" | "visible_managed";
 export interface CreateWaitingRoomRequest {
   /** Identifier. */
   zoneId: string;
-  additionalRoutes?: WaitingroomAdditionalRoutes | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
   cookieSuffix?: string | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
   customPageHtml?: string | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | (string & {}) | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | (string & {}) | undefined;
+  /** A note that you can use to add more details about the waiting room. */
   description?: string | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
   disableSessionRenewal?: boolean | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
   host: string;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
   jsonResponseEnabled?: boolean | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
   name: string;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
   newUsersPerMinute: number;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
   path?: string | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
   queueAll?: boolean | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | (string & {}) | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | (number & {}) | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | (string & {}) | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | (number & {}) | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
   sessionDuration?: number | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
   suspended?: boolean | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
   totalActiveUsers: number;
-  turnstileAction?: WaitingroomTurnstileAction | (string & {}) | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | (string & {}) | undefined;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | (string & {}) | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | (string & {}) | undefined;
 }
 export interface CreateWaitingRoomResponse {
-  additionalRoutes?: WaitingroomAdditionalRoutes | null | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | null | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | null | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
   cookieSuffix?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
   customPageHtml?: string | null | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | null | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | null | undefined;
+  /** A note that you can use to add more details about the waiting room. */
   description?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
   disableSessionRenewal?: boolean | null | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | null | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | null | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
   host?: string | null | undefined;
   id?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
   jsonResponseEnabled?: boolean | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will begin queueing. */
   nextEventPrequeueStartTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will start. */
   nextEventStartTime?: string | null | undefined;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
   path?: string | null | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
   queueAll?: boolean | null | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | null | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | null | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | null | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | null | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
   sessionDuration?: number | null | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
   suspended?: boolean | null | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | null | undefined;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | null | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | null | undefined;
 }
 export interface DeleteEventRequest {
   /** Identifier. */
@@ -341,9 +419,9 @@ export interface DeleteRuleRequest {
   /** The ID of the rule. */
   ruleId: string;
 }
-export type DeleteRuleResponseBodyList = Array<WaitingroomRuleResult>;
+export type DeleteRuleResponseResult = Array<RuleResult>;
 export interface DeleteRuleResponse {
-  result: DeleteRuleResponseBodyList;
+  result: DeleteRuleResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -355,6 +433,222 @@ export interface DeleteWaitingRoomRequest {
 export interface DeleteWaitingRoomResponse {
   id?: string | null | undefined;
 }
+export interface EditEventRequest {
+  /** Identifier. */
+  zoneId: string;
+  waitingRoomId: string;
+  eventId: string;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
+  customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
+  description?: string | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
+  disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
+  eventEndTime: string;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
+  eventStartTime: string;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
+  name: string;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
+  newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
+  prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
+  queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
+  sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
+  shuffleAtEventStart?: boolean | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
+  suspended?: boolean | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
+  totalActiveUsers?: number | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | (string & {}) | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | (string & {}) | null | undefined;
+}
+export interface EditEventResponse {
+  createdOn?: string | null | undefined;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
+  customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
+  description?: string | null | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
+  disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
+  eventEndTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
+  eventStartTime?: string | null | undefined;
+  id?: string | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
+  name?: string | null | undefined;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
+  newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
+  prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
+  queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
+  sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
+  shuffleAtEventStart?: boolean | null | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
+  suspended?: boolean | null | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
+  totalActiveUsers?: number | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | null | undefined;
+}
+export interface RulePositionIndex {
+  /** Places the rule in the exact position specified by the integer number <POSITION_NUMBER>. Position numbers start with 1. Existing rules in the ruleset from the specified position number onward are shifted one position (no rule is overwritten). */
+  index?: number | undefined;
+}
+export interface RulePositionBefore {
+  /** Places the rule before rule <RULE_ID>. Use this argument with an empty rule ID value ("") to set the rule as the first rule in the ruleset. */
+  before?: string | undefined;
+}
+export interface RulePositionAfter {
+  /** Places the rule after rule <RULE_ID>. Use this argument with an empty rule ID value ("") to set the rule as the last rule in the ruleset. */
+  after?: string | undefined;
+}
+/** Reorder the position of a rule */
+export type RulePosition = RulePositionIndex | RulePositionBefore | RulePositionAfter;
+export interface EditRuleRequest {
+  /** Identifier. */
+  zoneId: string;
+  waitingRoomId: string;
+  /** The ID of the rule. */
+  ruleId: string;
+  /** The action to take when the expression matches. */
+  action: RuleAction | (string & {});
+  /** The description of the rule. */
+  description?: string | undefined;
+  /** When set to true, the rule is enabled. */
+  enabled?: boolean | undefined;
+  /** Criteria defining when there is a match for the current rule. */
+  expression: string;
+  /** Reorder the position of a rule */
+  position?: RulePosition | undefined;
+}
+export type EditRuleResponseResult = Array<RuleResult>;
+export interface EditRuleResponse {
+  result: EditRuleResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface EditSettingsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone. Verified search engine crawlers will not be tracked or counted by the waiting room system, and will not appear in waiting room analytics. */
+  searchEngineCrawlerBypass?: boolean | undefined;
+}
+export interface EditSettingsResponse {
+  /** Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone. Verified search engine crawlers will not be tracked or counted by the waiting room system, and will not appear in waiting room analytics. */
+  searchEngineCrawlerBypass: boolean;
+}
+export interface EditWaitingRoomRequest {
+  /** Identifier. */
+  zoneId: string;
+  waitingRoomId: string;
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
+  cookieSuffix?: string | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
+  customPageHtml?: string | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | (string & {}) | undefined;
+  /** A note that you can use to add more details about the waiting room. */
+  description?: string | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
+  disableSessionRenewal?: boolean | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
+  host: string;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
+  jsonResponseEnabled?: boolean | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
+  name: string;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
+  newUsersPerMinute: number;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
+  path?: string | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
+  queueAll?: boolean | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | (string & {}) | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | (number & {}) | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
+  sessionDuration?: number | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
+  suspended?: boolean | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
+  totalActiveUsers: number;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | (string & {}) | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | (string & {}) | undefined;
+}
+export interface EditWaitingRoomResponse {
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | null | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | null | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
+  cookieSuffix?: string | null | undefined;
+  createdOn?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
+  customPageHtml?: string | null | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | null | undefined;
+  /** A note that you can use to add more details about the waiting room. */
+  description?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
+  disableSessionRenewal?: boolean | null | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | null | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
+  host?: string | null | undefined;
+  id?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
+  jsonResponseEnabled?: boolean | null | undefined;
+  modifiedOn?: string | null | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
+  name?: string | null | undefined;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
+  newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will begin queueing. */
+  nextEventPrequeueStartTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will start. */
+  nextEventStartTime?: string | null | undefined;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
+  path?: string | null | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
+  queueAll?: boolean | null | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | null | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | null | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
+  sessionDuration?: number | null | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
+  suspended?: boolean | null | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
+  totalActiveUsers?: number | null | undefined;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | null | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | null | undefined;
+}
 export interface GetEventRequest {
   /** Identifier. */
   zoneId: string;
@@ -363,23 +657,38 @@ export interface GetEventRequest {
 }
 export interface GetEventResponse {
   createdOn?: string | null | undefined;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
   customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
   description?: string | null | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
   disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
   eventEndTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
   eventStartTime?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
   prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
   queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
   sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
   shuffleAtEventStart?: boolean | null | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
   suspended?: boolean | null | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | null | undefined;
 }
 export interface GetEventDetailRequest {
   /** Identifier. */
@@ -390,37 +699,34 @@ export interface GetEventDetailRequest {
 export interface GetEventDetailResponse {
   createdOn?: string | null | undefined;
   customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
   description?: string | null | undefined;
   disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
   eventEndTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
   eventStartTime?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
   prequeueStartTime?: string | null | undefined;
   queueingMethod?: string | null | undefined;
   sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
   shuffleAtEventStart?: boolean | null | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
   suspended?: boolean | null | undefined;
   totalActiveUsers?: number | null | undefined;
 }
-export interface GetRuleRequest {
-  /** Identifier. */
-  zoneId: string;
-  waitingRoomId: string;
-}
-export type GetRuleResponseBodyList = Array<WaitingroomRuleResult>;
-export interface GetRuleResponse {
-  result: GetRuleResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface GetSettingRequest {
+export interface GetSettingsRequest {
   /** Identifier. */
   zoneId: string;
 }
-export interface GetSettingResponse {
+export interface GetSettingsResponse {
+  /** Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone. Verified search engine crawlers will not be tracked or counted by the waiting room system, and will not appear in waiting room analytics. */
   searchEngineCrawlerBypass: boolean;
 }
 export interface GetStatusRequest {
@@ -442,32 +748,55 @@ export interface GetWaitingRoomRequest {
   waitingRoomId: string;
 }
 export interface GetWaitingRoomResponse {
-  additionalRoutes?: WaitingroomAdditionalRoutes | null | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | null | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | null | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
   cookieSuffix?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
   customPageHtml?: string | null | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | null | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | null | undefined;
+  /** A note that you can use to add more details about the waiting room. */
   description?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
   disableSessionRenewal?: boolean | null | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | null | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | null | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
   host?: string | null | undefined;
   id?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
   jsonResponseEnabled?: boolean | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will begin queueing. */
   nextEventPrequeueStartTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will start. */
   nextEventStartTime?: string | null | undefined;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
   path?: string | null | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
   queueAll?: boolean | null | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | null | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | null | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | null | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | null | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
   sessionDuration?: number | null | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
   suspended?: boolean | null | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | null | undefined;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | null | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | null | undefined;
 }
 export interface ListEventsRequest {
   /** Identifier. */
@@ -478,29 +807,55 @@ export interface ListEventsRequest {
   /** Maximum number of results per page. Must be a multiple of 5. */
   perPage?: number | undefined;
 }
-export interface WaitingroomEventResult {
+export interface EventResult {
   createdOn?: string | null | undefined;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
   customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
   description?: string | null | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
   disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
   eventEndTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
   eventStartTime?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
   prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
   queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
   sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
   shuffleAtEventStart?: boolean | null | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
   suspended?: boolean | null | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | null | undefined;
 }
-export type ListEventsResponseBodyList = Array<WaitingroomEventResult>;
+export type ListEventsResponseResult = Array<EventResult>;
 export interface ListEventsResponse {
-  result: ListEventsResponseBodyList;
+  result: ListEventsResponseResult;
+  /** Pagination info from the envelope's `result_info`. */
+  resultInfo?: ResultInfo | null | undefined;
+}
+export interface ListRulesRequest {
+  /** Identifier. */
+  zoneId: string;
+  waitingRoomId: string;
+}
+export type ListRulesResponseResult = Array<RuleResult>;
+export interface ListRulesResponse {
+  result: ListRulesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -512,37 +867,60 @@ export interface ListWaitingRoomsForAccountRequest {
   /** Maximum number of results per page. Must be a multiple of 5. */
   perPage?: number | undefined;
 }
-export interface WaitingroomWaitingroom {
-  additionalRoutes?: WaitingroomAdditionalRoutes | null | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | null | undefined;
+export interface Waitingroom {
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | null | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | null | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
   cookieSuffix?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
   customPageHtml?: string | null | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | null | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | null | undefined;
+  /** A note that you can use to add more details about the waiting room. */
   description?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
   disableSessionRenewal?: boolean | null | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | null | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | null | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
   host?: string | null | undefined;
   id?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
   jsonResponseEnabled?: boolean | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will begin queueing. */
   nextEventPrequeueStartTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will start. */
   nextEventStartTime?: string | null | undefined;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
   path?: string | null | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
   queueAll?: boolean | null | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | null | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | null | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | null | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | null | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
   sessionDuration?: number | null | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
   suspended?: boolean | null | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | null | undefined;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | null | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | null | undefined;
 }
-export type ListWaitingRoomsForAccountResponseBodyList = Array<WaitingroomWaitingroom>;
+export type ListWaitingRoomsForAccountResponseResult = Array<Waitingroom>;
 export interface ListWaitingRoomsForAccountResponse {
-  result: ListWaitingRoomsForAccountResponseBodyList;
+  result: ListWaitingRoomsForAccountResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -554,279 +932,223 @@ export interface ListWaitingRoomsForZoneRequest {
   /** Maximum number of results per page. Must be a multiple of 5. */
   perPage?: number | undefined;
 }
-export type ListWaitingRoomsForZoneResponseBodyList = Array<WaitingroomWaitingroom>;
+export type ListWaitingRoomsForZoneResponseResult = Array<Waitingroom>;
 export interface ListWaitingRoomsForZoneResponse {
-  result: ListWaitingRoomsForZoneResponseBodyList;
+  result: ListWaitingRoomsForZoneResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
-}
-export interface PatchEventRequest {
-  /** Identifier. */
-  zoneId: string;
-  waitingRoomId: string;
-  eventId: string;
-  customPageHtml?: string | null | undefined;
-  description?: string | undefined;
-  disableSessionRenewal?: boolean | null | undefined;
-  eventEndTime: string;
-  eventStartTime: string;
-  name: string;
-  newUsersPerMinute?: number | null | undefined;
-  prequeueStartTime?: string | null | undefined;
-  queueingMethod?: string | null | undefined;
-  sessionDuration?: number | null | undefined;
-  shuffleAtEventStart?: boolean | undefined;
-  suspended?: boolean | undefined;
-  totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | (string & {}) | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | (string & {}) | null | undefined;
-}
-export interface PatchEventResponse {
-  createdOn?: string | null | undefined;
-  customPageHtml?: string | null | undefined;
-  description?: string | null | undefined;
-  disableSessionRenewal?: boolean | null | undefined;
-  eventEndTime?: string | null | undefined;
-  eventStartTime?: string | null | undefined;
-  id?: string | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  newUsersPerMinute?: number | null | undefined;
-  prequeueStartTime?: string | null | undefined;
-  queueingMethod?: string | null | undefined;
-  sessionDuration?: number | null | undefined;
-  shuffleAtEventStart?: boolean | null | undefined;
-  suspended?: boolean | null | undefined;
-  totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | null | undefined;
-}
-export interface WaitingroomRulePositionCase0 {
-  /** Places the rule in the exact position specified by the integer number <POSITION_NUMBER>. Position numbers start with 1. Existing rules in the ruleset from the specified position number onward are shifted one position (no rule is overwritten). */
-  index?: number | undefined;
-}
-export interface WaitingroomRulePositionCase1 {
-  /** Places the rule before rule <RULE_ID>. Use this argument with an empty rule ID value ("") to set the rule as the first rule in the ruleset. */
-  before?: string | undefined;
-}
-export interface WaitingroomRulePositionCase2 {
-  /** Places the rule after rule <RULE_ID>. Use this argument with an empty rule ID value ("") to set the rule as the last rule in the ruleset. */
-  after?: string | undefined;
-}
-/** Reorder the position of a rule */
-export type WaitingroomRulePosition =
-  | WaitingroomRulePositionCase0
-  | WaitingroomRulePositionCase1
-  | WaitingroomRulePositionCase2;
-export interface PatchRuleRequest {
-  /** Identifier. */
-  zoneId: string;
-  waitingRoomId: string;
-  /** The ID of the rule. */
-  ruleId: string;
-  action: WaitingroomRuleAction | (string & {});
-  description?: string | undefined;
-  enabled?: boolean | undefined;
-  expression: string;
-  position?: WaitingroomRulePosition | undefined;
-}
-export type PatchRuleResponseBodyList = Array<WaitingroomRuleResult>;
-export interface PatchRuleResponse {
-  result: PatchRuleResponseBodyList;
-  /** Pagination info from the envelope's `result_info`. */
-  resultInfo?: ResultInfo | null | undefined;
-}
-export interface PatchSettingRequest {
-  /** Identifier. */
-  zoneId: string;
-  searchEngineCrawlerBypass?: boolean | undefined;
-}
-export interface PatchSettingResponse {
-  searchEngineCrawlerBypass: boolean;
-}
-export interface PatchWaitingRoomRequest {
-  /** Identifier. */
-  zoneId: string;
-  waitingRoomId: string;
-  additionalRoutes?: WaitingroomAdditionalRoutes | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | undefined;
-  cookieSuffix?: string | undefined;
-  customPageHtml?: string | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | (string & {}) | undefined;
-  description?: string | undefined;
-  disableSessionRenewal?: boolean | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | undefined;
-  host: string;
-  jsonResponseEnabled?: boolean | undefined;
-  name: string;
-  newUsersPerMinute: number;
-  path?: string | undefined;
-  queueAll?: boolean | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | (string & {}) | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | (number & {}) | undefined;
-  sessionDuration?: number | undefined;
-  suspended?: boolean | undefined;
-  totalActiveUsers: number;
-  turnstileAction?: WaitingroomTurnstileAction | (string & {}) | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | (string & {}) | undefined;
-}
-export interface PatchWaitingRoomResponse {
-  additionalRoutes?: WaitingroomAdditionalRoutes | null | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | null | undefined;
-  cookieSuffix?: string | null | undefined;
-  createdOn?: string | null | undefined;
-  customPageHtml?: string | null | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | null | undefined;
-  description?: string | null | undefined;
-  disableSessionRenewal?: boolean | null | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | null | undefined;
-  host?: string | null | undefined;
-  id?: string | null | undefined;
-  jsonResponseEnabled?: boolean | null | undefined;
-  modifiedOn?: string | null | undefined;
-  name?: string | null | undefined;
-  newUsersPerMinute?: number | null | undefined;
-  nextEventPrequeueStartTime?: string | null | undefined;
-  nextEventStartTime?: string | null | undefined;
-  path?: string | null | undefined;
-  queueAll?: boolean | null | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | null | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | null | undefined;
-  sessionDuration?: number | null | undefined;
-  suspended?: boolean | null | undefined;
-  totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | null | undefined;
 }
 export interface PreviewPageRequest {
   /** Identifier. */
   zoneId: string;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
   customHtml: string;
 }
 export interface PreviewPageResponse {
+  /** URL where the custom waiting room page can temporarily be previewed. */
   previewUrl?: string | null | undefined;
-}
-export interface PutSettingRequest {
-  /** Identifier. */
-  zoneId: string;
-  searchEngineCrawlerBypass?: boolean | undefined;
-}
-export interface PutSettingResponse {
-  searchEngineCrawlerBypass: boolean;
 }
 export interface UpdateEventRequest {
   /** Identifier. */
   zoneId: string;
   waitingRoomId: string;
   eventId: string;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
   customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
   description?: string | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
   disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
   eventEndTime: string;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
   eventStartTime: string;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
   name: string;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
   prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
   queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
   sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
   shuffleAtEventStart?: boolean | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
   suspended?: boolean | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | (string & {}) | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | (string & {}) | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | (string & {}) | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | (string & {}) | null | undefined;
 }
 export interface UpdateEventResponse {
   createdOn?: string | null | undefined;
+  /** If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it. */
   customPageHtml?: string | null | undefined;
+  /** A note that you can use to add more details about the event. */
   description?: string | null | undefined;
+  /** If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it. */
   disableSessionRenewal?: boolean | null | undefined;
+  /** An ISO 8601 timestamp that marks the end of the event. */
   eventEndTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`. */
   eventStartTime?: string | null | undefined;
   id?: string | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`. */
   prequeueStartTime?: string | null | undefined;
+  /** If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it. */
   queueingMethod?: string | null | undefined;
+  /** If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it. */
   sessionDuration?: number | null | undefined;
+  /** If enabled, users in the prequeue will be shuffled randomly at the `event_start_time`. Requires that `prequeue_start_time` is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the `queueing_method` during the event respects ordering such as **fifo**, or else the shuffling may be unnecessary. */
   shuffleAtEventStart?: boolean | null | undefined;
+  /** Suspends or allows an event. If set to `true`, the event is ignored and traffic will be handled based on the waiting room configuration. */
   suspended?: boolean | null | undefined;
+  /** If set, the event will override the waiting room's `total_active_users` property while it is active. If null, the event will inherit it. This can only be set if the event's `new_users_per_minute` property is also set. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomEventTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomEventTurnstileMode | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_action` property while it is active. If null, the event will inherit it. */
+  turnstileAction?: EventTurnstileAction | null | undefined;
+  /** If set, the event will override the waiting room's `turnstile_mode` property while it is active. If null, the event will inherit it. */
+  turnstileMode?: EventTurnstileMode | null | undefined;
 }
 export interface WaitingroomCreateRule {
-  action: WaitingroomRuleAction | (string & {});
+  /** The action to take when the expression matches. */
+  action: RuleAction | (string & {});
+  /** The description of the rule. */
   description?: string | undefined;
+  /** When set to true, the rule is enabled. */
   enabled?: boolean | undefined;
+  /** Criteria defining when there is a match for the current rule. */
   expression: string;
 }
-export type WaitingroomUpdateRules = Array<WaitingroomCreateRule>;
+export type UpdateRules = Array<WaitingroomCreateRule>;
 export interface UpdateRuleRequest {
   /** Identifier. */
   zoneId: string;
   waitingRoomId: string;
-  body: WaitingroomUpdateRules;
+  body: UpdateRules;
 }
-export type UpdateRuleResponseBodyList = Array<WaitingroomRuleResult>;
+export type UpdateRuleResponseResult = Array<RuleResult>;
 export interface UpdateRuleResponse {
-  result: UpdateRuleResponseBodyList;
+  result: UpdateRuleResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
+}
+export interface UpdateSettingsRequest {
+  /** Identifier. */
+  zoneId: string;
+  /** Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone. Verified search engine crawlers will not be tracked or counted by the waiting room system, and will not appear in waiting room analytics. */
+  searchEngineCrawlerBypass?: boolean | undefined;
+}
+export interface UpdateSettingsResponse {
+  /** Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone. Verified search engine crawlers will not be tracked or counted by the waiting room system, and will not appear in waiting room analytics. */
+  searchEngineCrawlerBypass: boolean;
 }
 export interface UpdateWaitingRoomRequest {
   /** Identifier. */
   zoneId: string;
   waitingRoomId: string;
-  additionalRoutes?: WaitingroomAdditionalRoutes | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
   cookieSuffix?: string | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
   customPageHtml?: string | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | (string & {}) | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | (string & {}) | undefined;
+  /** A note that you can use to add more details about the waiting room. */
   description?: string | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
   disableSessionRenewal?: boolean | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
   host: string;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
   jsonResponseEnabled?: boolean | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
   name: string;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
   newUsersPerMinute: number;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
   path?: string | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
   queueAll?: boolean | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | (string & {}) | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | (number & {}) | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | (string & {}) | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | (number & {}) | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
   sessionDuration?: number | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
   suspended?: boolean | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
   totalActiveUsers: number;
-  turnstileAction?: WaitingroomTurnstileAction | (string & {}) | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | (string & {}) | undefined;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | (string & {}) | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | (string & {}) | undefined;
 }
 export interface UpdateWaitingRoomResponse {
-  additionalRoutes?: WaitingroomAdditionalRoutes | null | undefined;
-  cookieAttributes?: WaitingroomCookieAttributes | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms. */
+  additionalRoutes?: AdditionalRoutes | null | undefined;
+  /** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. */
+  cookieAttributes?: CookieAttributes | null | undefined;
+  /** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If `cookie_suffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additional_routes`. */
   cookieSuffix?: string | null | undefined;
   createdOn?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge: 1. {{`waitTimeKnown`}} Acts like a boolean value that indicates the behavior to take when wait time is not available, for instance when queue_all is **true**. 2. {{`waitTimeFormatted`}} Estimated wait time for the user. For example, five minutes. Alternatively, you can use: 3. {{`waitTime`}} Number of minutes of estimated wait for a user. 4. {{`waitTimeHours`}} Number of hours of estimated wait for a user (`Math.floor(waitTime/60)`). 5. {{`waitTimeHourMinutes`}} Number of minutes above the `waitTimeHours` value (`waitTime%60`). 6. {{`queueIsFull`}} Changes to **true** when no more people can be added to the queue. To view the full list of variables, look at the `cfWaitingRoom` object described under the `json_response_enabled` property in other Waiting Room API calls. */
   customPageHtml?: string | null | undefined;
-  defaultTemplateLanguage?: WaitingroomDefaultTemplateLanguage | null | undefined;
+  /** The language of the default page template. If no default_template_language is provided, then `en-US` (English) will be used. */
+  defaultTemplateLanguage?: DefaultTemplateLanguage | null | undefined;
+  /** A note that you can use to add more details about the waiting room. */
   description?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have session_duration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request. */
   disableSessionRenewal?: boolean | null | undefined;
-  enabledOriginCommands?: WaitingroomEnabledOriginCommands | null | undefined;
+  /** A list of enabled origin commands. */
+  enabledOriginCommands?: EnabledOriginCommands | null | undefined;
+  /** The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique. */
   host?: string | null | undefined;
   id?: string | null | undefined;
+  /** Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields: 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**). 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available. 3. `waitTime`: Valid only when `waitTimeKnown` is **true**. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When `queueingMethod` is **random**, this is set to `waitTime50Percentile`. 4. `waitTime25Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile). 5. `waitTime50Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before `waitTime50Percentile` and half are expected to be let in after it. 6. `waitTime75Percentile`: Valid only when `queueingMethod` is **random** and `waitTimeKnown` is **true**. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile). 7. `waitTimeFormatted`: String displaying the `waitTime` formatted in English for users. If `waitTimeKnown` is **false**, `waitTimeFormatted` will display **unavailable**. 8. `queueIsFull`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 9. `queueAll`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website. 10. `lastUpdated`: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after `refreshIntervalSeconds` past this time. If the user makes a request too soon, it will be ignored and `lastUpdated` will not change. 11. `refreshIntervalSeconds`: Integer indicating the number of seconds after `lastUpdated` until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the `queueingMethod` is `reject`, there is no specified refresh time --\_it will always be **zero**. 12. `queueingMethod`: The queueing method currently used by the waiting room. It is either **fifo**, **random**, **passthrough**, or **reject**. 13. `isFIFOQueue`: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue. 14. `isRandomQueue`: Boolean indicating if the waiting room uses a Random queue where users gain access randomly. 15. `isPassthroughQueue`: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when `queueAll` is **true** or `isEventPrequeueing` is **true** because in all other cases requests will go directly to the origin. 16. `isRejectQueue`: Boolean indicating if the waiting room uses a reject queue. 17. `isEventActive`: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties `prequeue_start_time`, `event_start_time`, and `event_end_time` in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists. 18. `isEventPrequeueing`: Valid only when `isEventActive` is **true**. Boolean indicating if an event is currently prequeueing users before it starts. 19. `timeUntilEventStart`: Valid only when `isEventPrequeueing` is **true**. Integer indicating the number of minutes until the event starts. 20. `timeUntilEventStartFormatted`: String displaying the `timeUntilEventStart` formatted in English for users. If `isEventPrequeueing` is **false**, `timeUntilEventStartFormatted` will display **unavailable**. 21. `timeUntilEventEnd`: Valid only when `isEventActive` is **true**. Integer indicating the number of minutes until the event ends. 22. `timeUntilEventEndFormatted`: String displaying the `timeUntilEventEnd` formatted in English for users. If `isEventActive` is **false**, `timeUntilEventEndFormatted` will display **unavailable**. 23. `shuffleAtEventStart`: Valid only when `isEventActive` is **true**. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts. 24. `turnstile`: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the `{{{turnstile}}}` tag to the `custom_html` template to ensure the Turnstile widget appears. 25. `infiniteQueue`: Boolean indicating whether the response is for a user in the infinite queue. An example cURL to a waiting room could be: curl -X GET "https://example.com/waitingroom" \ -H "Accept: application/json" If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **fifo** and no event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 0, "waitTime50Percentile": 0, "waitTime75Percentile": 0, "waitTimeFormatted": "10 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "fifo", "isFIFOQueue": true, "isRandomQueue": false, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": false, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 0, "timeUntilEventEndFormatted": "unavailable", "shuffleAtEventStart": false } } If `json_response_enabled` is **true** and the request hits the waiting room, an example JSON response when `queueingMethod` is **random** and an event is active could be: { "cfWaitingRoom": { "inWaitingRoom": true, "waitTimeKnown": true, "waitTime": 10, "waitTime25Percentile": 5, "waitTime50Percentile": 10, "waitTime75Percentile": 15, "waitTimeFormatted": "5 minutes to 15 minutes", "queueIsFull": false, "queueAll": false, "lastUpdated": "2020-08-03T23:46:00.000Z", "refreshIntervalSeconds": 20, "queueingMethod": "random", "isFIFOQueue": false, "isRandomQueue": true, "isPassthroughQueue": false, "isRejectQueue": false, "isEventActive": true, "isEventPrequeueing": false, "timeUntilEventStart": 0, "timeUntilEventStartFormatted": "unavailable", "timeUntilEventEnd": 15, "timeUntilEventEndFormatted": "15 minutes", "shuffleAtEventStart": true } } */
   jsonResponseEnabled?: boolean | null | undefined;
   modifiedOn?: string | null | undefined;
+  /** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed. */
   name?: string | null | undefined;
+  /** Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world. */
   newUsersPerMinute?: number | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will begin queueing. */
   nextEventPrequeueStartTime?: string | null | undefined;
+  /** An ISO 8601 timestamp that marks when the next event will start. */
   nextEventStartTime?: string | null | undefined;
+  /** Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported. */
   path?: string | null | undefined;
+  /** If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable. */
   queueAll?: boolean | null | undefined;
-  queueingMethod?: WaitingroomQueueingMethod | null | undefined;
-  queueingStatusCode?: WaitingroomQueueingStatusCode | null | undefined;
+  /** Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queue_all` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are: 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived. 2. `random`: Random queue where customers gain access randomly, regardless of arrival time. 3. `passthrough`: Users will pass directly through the waiting room and into the origin website. As a result, any configured limits will not be respected while this is enabled. This method can be used as an alternative to disabling a waiting room (with `suspended`) so that analytics are still reported. This can be used if you wish to allow all traffic normally, but want to restrict traffic during a waiting room event, or vice versa. 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**. */
+  queueingMethod?: QueueingMethod | null | undefined;
+  /** HTTP status code returned to a user while in the queue. */
+  queueingStatusCode?: QueueingStatusCode | null | undefined;
+  /** Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route. */
   sessionDuration?: number | null | undefined;
+  /** Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room. */
   suspended?: boolean | null | undefined;
+  /** Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world. */
   totalActiveUsers?: number | null | undefined;
-  turnstileAction?: WaitingroomTurnstileAction | null | undefined;
-  turnstileMode?: WaitingroomTurnstileMode | null | undefined;
+  /** Which action to take when a bot is detected using Turnstile. `log` will have no impact on queueing behavior, simply keeping track of how many bots are detected in Waiting Room Analytics. `infinite_queue` will send bots to a false queueing state, where they will never reach your origin. `infinite_queue` requires Advanced Waiting Room. */
+  turnstileAction?: TurnstileAction | null | undefined;
+  /** Which Turnstile widget type to use for detecting bot traffic. See [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types) for the definitions of these widget types. Set to `off` to disable the Turnstile integration entirely. Setting this to anything other than `off` or `invisible` requires Advanced Waiting Room. */
+  turnstileMode?: TurnstileMode | null | undefined;
 }
 export type CreateEventError = CloudflareOpError;
 /** Create event Only available for the Waiting Room Advanced subscription. Creates an event for a waiting room. An event takes place during a specified period of time, temporarily changing the behavior of a waiting room. While the event is active, some of the properties in the event's configuration may either override or inherit from the waiting room's configuration. Note that events cannot overlap with each other, so only one event can be active at a time. */
@@ -853,7 +1175,7 @@ export const createRule: API.PaginatedOperationMethod<
   CreateRuleResponse,
   CreateRuleError,
   CloudflareOpContext,
-  WaitingroomRuleResult
+  RuleResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(168, __c21, 0) as any as S.Schema<CreateRuleRequest>,
@@ -912,7 +1234,7 @@ export const deleteRule: API.PaginatedOperationMethod<
   DeleteRuleResponse,
   DeleteRuleError,
   CloudflareOpContext,
-  WaitingroomRuleResult
+  RuleResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(224, __c28, 0) as any as S.Schema<DeleteRuleRequest>,
@@ -946,6 +1268,83 @@ export const deleteWaitingRoom: API.OperationMethod<
   span: "DeleteWaitingRoom",
 }));
 
+export type EditEventError = CloudflareOpError;
+/** Patch event Patches a configured event for a waiting room. */
+export const editEvent: API.OperationMethod<
+  EditEventRequest,
+  EditEventResponse,
+  EditEventError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(240, __c30, 0) as any as S.Schema<EditEventRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<EditEventResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditEvent",
+}));
+
+export type EditRuleError = CloudflareOpError;
+/** Patch Waiting Room Rule Patches a rule for a waiting room. */
+export const editRule: API.PaginatedOperationMethod<
+  EditRuleRequest,
+  EditRuleResponse,
+  EditRuleError,
+  CloudflareOpContext,
+  RuleResult
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(4, __c0, 4) as any as S.Schema<EditRuleRequest>,
+    output: __S(178, __c22, 2) as any as S.Schema<EditRuleResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "EditRule",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
+export type EditSettingsError = CloudflareOpError;
+/** Patch zone-level Waiting Room settings Patch zone-level Waiting Room settings. */
+export const editSettings: API.OperationMethod<
+  EditSettingsRequest,
+  EditSettingsResponse,
+  EditSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(8, __c1, 0) as any as S.Schema<EditSettingsRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<EditSettingsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditSettings",
+}));
+
+export type EditWaitingRoomError = CloudflareOpError;
+/** Patch waiting room Patches a configured waiting room. */
+export const editWaitingRoom: API.OperationMethod<
+  EditWaitingRoomRequest,
+  EditWaitingRoomResponse,
+  EditWaitingRoomError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<EditWaitingRoomRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<EditWaitingRoomResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EditWaitingRoom",
+}));
+
 export type GetEventError = CloudflareOpError;
 /** Event details Fetches a single configured event for a waiting room. */
 export const getEvent: API.OperationMethod<
@@ -954,7 +1353,7 @@ export const getEvent: API.OperationMethod<
   GetEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<GetEventRequest>,
+  input: __S(32, __c4, 0) as any as S.Schema<GetEventRequest>,
   output: __S(160, __c20, 0) as any as S.Schema<GetEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -972,8 +1371,8 @@ export const getEventDetail: API.OperationMethod<
   GetEventDetailError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetEventDetailRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<GetEventDetailResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetEventDetailRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<GetEventDetailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -982,45 +1381,22 @@ export const getEventDetail: API.OperationMethod<
   span: "GetEventDetail",
 }));
 
-export type GetRuleError = CloudflareOpError;
-/** List Waiting Room Rules Lists rules for a waiting room. */
-export const getRule: API.PaginatedOperationMethod<
-  GetRuleRequest,
-  GetRuleResponse,
-  GetRuleError,
-  CloudflareOpContext,
-  WaitingroomRuleResult
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(8, __c1, 0) as any as S.Schema<GetRuleRequest>,
-    output: __S(178, __c22, 2) as any as S.Schema<GetRuleResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetRule",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type GetSettingError = Forbidden | CloudflareOpError;
+export type GetSettingsError = Forbidden | CloudflareOpError;
 /** Get zone-level Waiting Room settings Get zone-level Waiting Room settings. */
-export const getSetting: API.OperationMethod<
-  GetSettingRequest,
-  GetSettingResponse,
-  GetSettingError,
+export const getSettings: API.OperationMethod<
+  GetSettingsRequest,
+  GetSettingsResponse,
+  GetSettingsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<GetSettingRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<GetSettingResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetSettingsRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<GetSettingsResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "GetSetting",
+  span: "GetSettings",
 }));
 
 export type GetStatusError = CloudflareOpError;
@@ -1031,8 +1407,8 @@ export const getStatus: API.OperationMethod<
   GetStatusError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetStatusRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<GetStatusResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<GetStatusRequest>,
+  output: __S(57, __c7, 1) as any as S.Schema<GetStatusResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1049,7 +1425,7 @@ export const getWaitingRoom: API.OperationMethod<
   GetWaitingRoomError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetWaitingRoomRequest>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetWaitingRoomRequest>,
   output: __S(200, __c25, 0) as any as S.Schema<GetWaitingRoomResponse>,
   errors: [WaitingRoomNotFound, Forbidden],
   serviceErrors: CloudflareServiceErrors,
@@ -1066,11 +1442,11 @@ export const listEvents: API.PaginatedOperationMethod<
   ListEventsResponse,
   ListEventsError,
   CloudflareOpContext,
-  WaitingroomEventResult
+  EventResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c6, 0) as any as S.Schema<ListEventsRequest>,
-    output: __S(51, __c6, 3) as any as S.Schema<ListEventsResponse>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListEventsRequest>,
+    output: __S(75, __c9, 3) as any as S.Schema<ListEventsResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1088,6 +1464,29 @@ export const listEvents: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
+export type ListRulesError = CloudflareOpError;
+/** List Waiting Room Rules Lists rules for a waiting room. */
+export const listRules: API.PaginatedOperationMethod<
+  ListRulesRequest,
+  ListRulesResponse,
+  ListRulesError,
+  CloudflareOpContext,
+  RuleResult
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(80, __c10, 0) as any as S.Schema<ListRulesRequest>,
+    output: __S(178, __c22, 2) as any as S.Schema<ListRulesResponse>,
+    errors: [],
+    serviceErrors: CloudflareServiceErrors,
+    protocol: CloudflarePaginatedProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListRules",
+    pagination: { mode: "single", items: "result" } as const,
+  }),
+  cloudflarePaginate,
+) as any;
+
 export type ListWaitingRoomsForAccountError = Forbidden | CloudflareOpError;
 /** List waiting rooms for account Lists waiting rooms for account. */
 export const listWaitingRoomsForAccount: API.PaginatedOperationMethod<
@@ -1095,11 +1494,11 @@ export const listWaitingRoomsForAccount: API.PaginatedOperationMethod<
   ListWaitingRoomsForAccountResponse,
   ListWaitingRoomsForAccountError,
   CloudflareOpContext,
-  WaitingroomWaitingroom
+  Waitingroom
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListWaitingRoomsForAccountRequest>,
-    output: __S(66, __c8, 2) as any as S.Schema<ListWaitingRoomsForAccountResponse>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListWaitingRoomsForAccountRequest>,
+    output: __S(98, __c12, 2) as any as S.Schema<ListWaitingRoomsForAccountResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1124,11 +1523,11 @@ export const listWaitingRoomsForZone: API.PaginatedOperationMethod<
   ListWaitingRoomsForZoneResponse,
   ListWaitingRoomsForZoneError,
   CloudflareOpContext,
-  WaitingroomWaitingroom
+  Waitingroom
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListWaitingRoomsForZoneRequest>,
-    output: __S(66, __c8, 2) as any as S.Schema<ListWaitingRoomsForZoneResponse>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListWaitingRoomsForZoneRequest>,
+    output: __S(98, __c12, 2) as any as S.Schema<ListWaitingRoomsForZoneResponse>,
     errors: [Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -1145,83 +1544,6 @@ export const listWaitingRoomsForZone: API.PaginatedOperationMethod<
   }),
   cloudflarePaginate,
 ) as any;
-
-export type PatchEventError = CloudflareOpError;
-/** Patch event Patches a configured event for a waiting room. */
-export const patchEvent: API.OperationMethod<
-  PatchEventRequest,
-  PatchEventResponse,
-  PatchEventError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<PatchEventRequest>,
-  output: __S(160, __c20, 0) as any as S.Schema<PatchEventResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchEvent",
-}));
-
-export type PatchRuleError = CloudflareOpError;
-/** Patch Waiting Room Rule Patches a rule for a waiting room. */
-export const patchRule: API.PaginatedOperationMethod<
-  PatchRuleRequest,
-  PatchRuleResponse,
-  PatchRuleError,
-  CloudflareOpContext,
-  WaitingroomRuleResult
-> = /*@__PURE__*/ API.makePaginated(
-  () => ({
-    input: __S(92, __c11, 4) as any as S.Schema<PatchRuleRequest>,
-    output: __S(178, __c22, 2) as any as S.Schema<PatchRuleResponse>,
-    errors: [],
-    serviceErrors: CloudflareServiceErrors,
-    protocol: CloudflarePaginatedProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "PatchRule",
-    pagination: { mode: "single", items: "result" } as const,
-  }),
-  cloudflarePaginate,
-) as any;
-
-export type PatchSettingError = CloudflareOpError;
-/** Patch zone-level Waiting Room settings Patch zone-level Waiting Room settings. */
-export const patchSetting: API.OperationMethod<
-  PatchSettingRequest,
-  PatchSettingResponse,
-  PatchSettingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<PatchSettingRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<PatchSettingResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchSetting",
-}));
-
-export type PatchWaitingRoomError = CloudflareOpError;
-/** Patch waiting room Patches a configured waiting room. */
-export const patchWaitingRoom: API.OperationMethod<
-  PatchWaitingRoomRequest,
-  PatchWaitingRoomResponse,
-  PatchWaitingRoomError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<PatchWaitingRoomRequest>,
-  output: __S(200, __c25, 0) as any as S.Schema<PatchWaitingRoomResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PatchWaitingRoom",
-}));
 
 export type PreviewPageError = CloudflareOpError;
 /** Create a custom waiting room page preview Creates a waiting room page preview. Upload a custom waiting room page for preview. You will receive a preview URL in the form `http://waitingrooms.dev/preview/<uuid>`. You can use the following query parameters to change the state of the preview: 1. `force_queue`: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website (also known as queueAll). 2. `queue_is_full`: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment. 3. `queueing_method`: The queueing method currently used by the waiting room. - **fifo** indicates a FIFO queue. - **random** indicates a Random queue. - **passthrough** indicates a Passthrough queue. Keep in mind that the waiting room page will only be displayed if `force_queue=true` or `event=prequeueing` -- for other cases the request will pass through to the origin. For our preview, this will be a fake origin website returning \"Welcome\". - **reject** indicates a Reject queue. 4. `event`: Used to preview a waiting room event. - **none** indicates no event is occurring. - **prequeueing** indicates that an event is prequeueing (between `prequeue_start_time` and `event_start_time`). - **started** indicates that an event has started (between `event_start_time` and `event_end_time`). 5. `shuffle_at_event_start`: Boolean indicating if the event will shuffle users in the prequeue when it starts. This can only be set to **true** if an event is active (`event` is not **none**). For example, you can make a request to `http://waitingrooms.dev/preview/<uuid>?force_queue=false&queue_is_full=false&queueing_method=random&event=started&shuffle_at_event_start=true` 6. `waitTime`: Non-zero, positive integer indicating the estimated wait time in minutes. The default value is 10 minutes. For example, you can make a request to `http://waitingrooms.dev/preview/<uuid>?waitTime=50` to configure the estimated wait time as 50 minutes. */
@@ -1241,24 +1563,6 @@ export const previewPage: API.OperationMethod<
   span: "PreviewPage",
 }));
 
-export type PutSettingError = ZoneNotEntitled | Forbidden | CloudflareOpError;
-/** Update zone-level Waiting Room settings Replace zone-level Waiting Room settings. */
-export const putSetting: API.OperationMethod<
-  PutSettingRequest,
-  PutSettingResponse,
-  PutSettingError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<PutSettingRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<PutSettingResponse>,
-  errors: [ZoneNotEntitled, Forbidden],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PutSetting",
-}));
-
 export type UpdateEventError = CloudflareOpError;
 /** Update event Updates a configured event for a waiting room. */
 export const updateEvent: API.OperationMethod<
@@ -1267,7 +1571,7 @@ export const updateEvent: API.OperationMethod<
   UpdateEventError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<UpdateEventRequest>,
+  input: __S(120, __c15, 0) as any as S.Schema<UpdateEventRequest>,
   output: __S(160, __c20, 0) as any as S.Schema<UpdateEventResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
@@ -1284,10 +1588,10 @@ export const updateRule: API.PaginatedOperationMethod<
   UpdateRuleResponse,
   UpdateRuleError,
   CloudflareOpContext,
-  WaitingroomRuleResult
+  RuleResult
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(138, __c17, 2) as any as S.Schema<UpdateRuleRequest>,
+    input: __S(130, __c16, 2) as any as S.Schema<UpdateRuleRequest>,
     output: __S(178, __c22, 2) as any as S.Schema<UpdateRuleResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
@@ -1299,6 +1603,24 @@ export const updateRule: API.PaginatedOperationMethod<
   }),
   cloudflarePaginate,
 ) as any;
+
+export type UpdateSettingsError = ZoneNotEntitled | Forbidden | CloudflareOpError;
+/** Update zone-level Waiting Room settings Replace zone-level Waiting Room settings. */
+export const updateSettings: API.OperationMethod<
+  UpdateSettingsRequest,
+  UpdateSettingsResponse,
+  UpdateSettingsError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(136, __c17, 0) as any as S.Schema<UpdateSettingsRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<UpdateSettingsResponse>,
+  errors: [ZoneNotEntitled, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateSettings",
+}));
 
 export type UpdateWaitingRoomError =
   | WaitingRoomNotFound
@@ -1324,6 +1646,140 @@ export const updateWaitingRoom: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          index: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RulePositionIndex" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          before: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulePositionBefore" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          after: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "RulePositionAfter" });
+    case 3:
+      return S.Union([__S(0, __c0, 0), __S(1, __c0, 1), __S(2, __c0, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
+          ruleId: S.String.pipe(T.Label("rule_id")),
+          action: S.String,
+          description: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          expression: S.String,
+          position: S.optional(__S(3, __c0, 3)),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules/{rule_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditRuleRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          searchEngineCrawlerBypass: S.optional(
+            S.Boolean.pipe(T.Body("search_engine_crawler_bypass")),
+          ),
+        })
+          .pipe(
+            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/waiting_rooms/settings", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          searchEngineCrawlerBypass: S.Boolean.pipe(T.Body("search_engine_crawler_bypass")),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditSettingsResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
+          additionalRoutes: S.optional(__S(193, __c24, 1).pipe(T.Body("additional_routes"))),
+          cookieAttributes: S.optional(__S(194, __c24, 2).pipe(T.Body("cookie_attributes"))),
+          cookieSuffix: S.optional(S.String.pipe(T.Body("cookie_suffix"))),
+          customPageHtml: S.optional(S.String.pipe(T.Body("custom_page_html"))),
+          defaultTemplateLanguage: S.optional(S.String.pipe(T.Body("default_template_language"))),
+          description: S.optional(S.String),
+          disableSessionRenewal: S.optional(S.Boolean.pipe(T.Body("disable_session_renewal"))),
+          enabledOriginCommands: S.optional(
+            __S(195, __c24, 3).pipe(T.Body("enabled_origin_commands")),
+          ),
+          host: S.String,
+          jsonResponseEnabled: S.optional(S.Boolean.pipe(T.Body("json_response_enabled"))),
+          name: S.String,
+          newUsersPerMinute: S.Number.pipe(T.Body("new_users_per_minute")),
+          path: S.optional(S.String),
+          queueAll: S.optional(S.Boolean.pipe(T.Body("queue_all"))),
+          queueingMethod: S.optional(S.String.pipe(T.Body("queueing_method"))),
+          queueingStatusCode: S.optional(S.Number.pipe(T.Body("queueing_status_code"))),
+          sessionDuration: S.optional(S.Number.pipe(T.Body("session_duration"))),
+          suspended: S.optional(S.Boolean),
+          totalActiveUsers: S.Number.pipe(T.Body("total_active_users")),
+          turnstileAction: S.optional(S.String.pipe(T.Body("turnstile_action"))),
+          turnstileMode: S.optional(S.String.pipe(T.Body("turnstile_mode"))),
+        })
+          .pipe(
+            T.Http({
+              method: "PATCH",
+              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "EditWaitingRoomRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
+          eventId: S.String.pipe(T.Label("event_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetEventRequest" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1368,26 +1824,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GetEventDetailResponse" });
   }
 }
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetRuleRequest" });
-  }
-}
-function __c2(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1398,20 +1835,10 @@ function __c2(j: number): any {
             T.Http({ method: "GET", uri: "/zones/{zone_id}/waiting_rooms/settings", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingRequest" });
+      ).annotate({ identifier: "GetSettingsRequest" });
   }
 }
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          searchEngineCrawlerBypass: S.Boolean.pipe(T.Body("search_engine_crawler_bypass")),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetSettingResponse" });
-  }
-}
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1446,7 +1873,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetStatusResponse" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1465,7 +1892,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetWaitingRoomRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1510,19 +1937,38 @@ function __c6(j: number): any {
           turnstileAction: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_action"))),
           turnstileMode: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_mode"))),
         }),
-      ).annotate({ identifier: "WaitingroomEventResult" });
+      ).annotate({ identifier: "EventResult" });
     case 2:
-      return S.Array(__S(49, __c6, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(50, __c6, 2).pipe(T.EnvelopePayload()),
+          result: __S(74, __c9, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListEventsResponse" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "ListRulesRequest" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1536,7 +1982,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListWaitingRoomsForAccountRequest" });
   }
 }
-function __c8(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1582,19 +2028,19 @@ function __c8(j: number): any {
           turnstileAction: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_action"))),
           turnstileMode: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_mode"))),
         }),
-      ).annotate({ identifier: "WaitingroomWaitingroom" });
+      ).annotate({ identifier: "Waitingroom" });
     case 1:
-      return S.Array(__S(64, __c8, 0));
+      return S.Array(__S(96, __c12, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(65, __c8, 1).pipe(T.EnvelopePayload()),
+          result: __S(97, __c12, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWaitingRoomsForAccountResponse" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1606,147 +2052,6 @@ function __c9(j: number): any {
           .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/waiting_rooms", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListWaitingRoomsForZoneRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
-          eventId: S.String.pipe(T.Label("event_id")),
-          customPageHtml: S.optional(S.NullOr(S.String).pipe(T.Body("custom_page_html"))),
-          description: S.optional(S.String),
-          disableSessionRenewal: S.optional(
-            S.NullOr(S.Boolean).pipe(T.Body("disable_session_renewal")),
-          ),
-          eventEndTime: S.String.pipe(T.Body("event_end_time")),
-          eventStartTime: S.String.pipe(T.Body("event_start_time")),
-          name: S.String,
-          newUsersPerMinute: S.optional(S.NullOr(S.Number).pipe(T.Body("new_users_per_minute"))),
-          prequeueStartTime: S.optional(S.NullOr(S.String).pipe(T.Body("prequeue_start_time"))),
-          queueingMethod: S.optional(S.NullOr(S.String).pipe(T.Body("queueing_method"))),
-          sessionDuration: S.optional(S.NullOr(S.Number).pipe(T.Body("session_duration"))),
-          shuffleAtEventStart: S.optional(S.Boolean.pipe(T.Body("shuffle_at_event_start"))),
-          suspended: S.optional(S.Boolean),
-          totalActiveUsers: S.optional(S.NullOr(S.Number).pipe(T.Body("total_active_users"))),
-          turnstileAction: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_action"))),
-          turnstileMode: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_mode"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchEventRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          index: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "WaitingroomRulePositionCase0" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          before: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WaitingroomRulePositionCase1" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          after: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "WaitingroomRulePositionCase2" });
-    case 3:
-      return S.Union([__S(88, __c11, 0), __S(89, __c11, 1), __S(90, __c11, 2)]);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
-          ruleId: S.String.pipe(T.Label("rule_id")),
-          action: S.String,
-          description: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          expression: S.String,
-          position: S.optional(__S(91, __c11, 3)),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/rules/{rule_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchRuleRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          searchEngineCrawlerBypass: S.optional(
-            S.Boolean.pipe(T.Body("search_engine_crawler_bypass")),
-          ),
-        })
-          .pipe(
-            T.Http({ method: "PATCH", uri: "/zones/{zone_id}/waiting_rooms/settings", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchSettingRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
-          additionalRoutes: S.optional(__S(193, __c24, 1).pipe(T.Body("additional_routes"))),
-          cookieAttributes: S.optional(__S(194, __c24, 2).pipe(T.Body("cookie_attributes"))),
-          cookieSuffix: S.optional(S.String.pipe(T.Body("cookie_suffix"))),
-          customPageHtml: S.optional(S.String.pipe(T.Body("custom_page_html"))),
-          defaultTemplateLanguage: S.optional(S.String.pipe(T.Body("default_template_language"))),
-          description: S.optional(S.String),
-          disableSessionRenewal: S.optional(S.Boolean.pipe(T.Body("disable_session_renewal"))),
-          enabledOriginCommands: S.optional(
-            __S(195, __c24, 3).pipe(T.Body("enabled_origin_commands")),
-          ),
-          host: S.String,
-          jsonResponseEnabled: S.optional(S.Boolean.pipe(T.Body("json_response_enabled"))),
-          name: S.String,
-          newUsersPerMinute: S.Number.pipe(T.Body("new_users_per_minute")),
-          path: S.optional(S.String),
-          queueAll: S.optional(S.Boolean.pipe(T.Body("queue_all"))),
-          queueingMethod: S.optional(S.String.pipe(T.Body("queueing_method"))),
-          queueingStatusCode: S.optional(S.Number.pipe(T.Body("queueing_status_code"))),
-          sessionDuration: S.optional(S.Number.pipe(T.Body("session_duration"))),
-          suspended: S.optional(S.Boolean),
-          totalActiveUsers: S.Number.pipe(T.Body("total_active_users")),
-          turnstileAction: S.optional(S.String.pipe(T.Body("turnstile_action"))),
-          turnstileMode: S.optional(S.String.pipe(T.Body("turnstile_mode"))),
-        })
-          .pipe(
-            T.Http({
-              method: "PATCH",
-              uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PatchWaitingRoomRequest" });
   }
 }
 function __c14(j: number): any {
@@ -1771,23 +2076,6 @@ function __c14(j: number): any {
   }
 }
 function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zoneId: S.String.pipe(T.Label("zone_id")),
-          searchEngineCrawlerBypass: S.optional(
-            S.Boolean.pipe(T.Body("search_engine_crawler_bypass")),
-          ),
-        })
-          .pipe(
-            T.Http({ method: "PUT", uri: "/zones/{zone_id}/waiting_rooms/settings", code: 200 }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutSettingRequest" });
-  }
-}
-function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1824,7 +2112,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "UpdateEventRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1836,13 +2124,13 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "WaitingroomCreateRule" });
     case 1:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zoneId: S.String.pipe(T.Label("zone_id")),
           waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
-          body: __S(137, __c17, 1).pipe(T.HttpBody()),
+          body: __S(129, __c16, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -1853,6 +2141,23 @@ function __c17(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "UpdateRuleRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+          searchEngineCrawlerBypass: S.optional(
+            S.Boolean.pipe(T.Body("search_engine_crawler_bypass")),
+          ),
+        })
+          .pipe(
+            T.Http({ method: "PUT", uri: "/zones/{zone_id}/waiting_rooms/settings", code: 200 }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "UpdateSettingsRequest" });
   }
 }
 function __c18(j: number): any {
@@ -2000,7 +2305,7 @@ function __c22(j: number): any {
           lastUpdated: S.optional(S.NullOr(S.String).pipe(T.Body("last_updated"))),
           version: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WaitingroomRuleResult" });
+      ).annotate({ identifier: "RuleResult" });
     case 1:
       return S.Array(__S(176, __c22, 0));
     case 2:
@@ -2055,7 +2360,7 @@ function __c24(j: number): any {
           host: S.optional(S.NullOr(S.String)),
           path: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WaitingroomAdditionalRoutesItem" });
+      ).annotate({ identifier: "AdditionalRoute" });
     case 1:
       return S.Array(__S(192, __c24, 0));
     case 2:
@@ -2064,7 +2369,7 @@ function __c24(j: number): any {
           samesite: S.optional(S.NullOr(S.String)),
           secure: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WaitingroomCookieAttributes" });
+      ).annotate({ identifier: "CookieAttributes" });
     case 3:
       return S.Array(S.String);
   }
@@ -2195,16 +2500,33 @@ function __c30(j: number): any {
           zoneId: S.String.pipe(T.Label("zone_id")),
           waitingRoomId: S.String.pipe(T.Label("waiting_room_id")),
           eventId: S.String.pipe(T.Label("event_id")),
+          customPageHtml: S.optional(S.NullOr(S.String).pipe(T.Body("custom_page_html"))),
+          description: S.optional(S.String),
+          disableSessionRenewal: S.optional(
+            S.NullOr(S.Boolean).pipe(T.Body("disable_session_renewal")),
+          ),
+          eventEndTime: S.String.pipe(T.Body("event_end_time")),
+          eventStartTime: S.String.pipe(T.Body("event_start_time")),
+          name: S.String,
+          newUsersPerMinute: S.optional(S.NullOr(S.Number).pipe(T.Body("new_users_per_minute"))),
+          prequeueStartTime: S.optional(S.NullOr(S.String).pipe(T.Body("prequeue_start_time"))),
+          queueingMethod: S.optional(S.NullOr(S.String).pipe(T.Body("queueing_method"))),
+          sessionDuration: S.optional(S.NullOr(S.Number).pipe(T.Body("session_duration"))),
+          shuffleAtEventStart: S.optional(S.Boolean.pipe(T.Body("shuffle_at_event_start"))),
+          suspended: S.optional(S.Boolean),
+          totalActiveUsers: S.optional(S.NullOr(S.Number).pipe(T.Body("total_active_users"))),
+          turnstileAction: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_action"))),
+          turnstileMode: S.optional(S.NullOr(S.String).pipe(T.Body("turnstile_mode"))),
         })
           .pipe(
             T.Http({
-              method: "GET",
+              method: "PATCH",
               uri: "/zones/{zone_id}/waiting_rooms/{waiting_room_id}/events/{event_id}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetEventRequest" });
+      ).annotate({ identifier: "EditEventRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

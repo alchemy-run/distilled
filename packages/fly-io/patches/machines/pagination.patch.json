@@ -1,0 +1,38 @@
+{
+  "description": "Add cursor pagination traits to the three Machines list operations that return wrapper objects with a next_cursor field (AppsList, AppCertificatesList, VolumesOrgList). Verified live 2026-12-18 on GET /v1/apps?limit=1 and GET /v1/apps/{app}/certificates?limit=1 (and declared identically on GET /v1/orgs/{org_slug}/volumes). MachinesList and VolumesList return bare arrays with fly-next-cursor headers and are intentionally excluded.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AppsList/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "apps",
+        "pageSize": "limit",
+        "mode": "cursor"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AppCertificatesList/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "certificates",
+        "pageSize": "limit",
+        "mode": "cursor"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#VolumesOrgList/traits/smithy.api#paginated",
+      "value": {
+        "inputToken": "cursor",
+        "outputToken": "next_cursor",
+        "items": "volumes",
+        "pageSize": "limit",
+        "mode": "cursor"
+      }
+    }
+  ]
+}

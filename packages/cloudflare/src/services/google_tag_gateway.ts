@@ -64,7 +64,7 @@ export interface GetConfigResponse {
   /** Set up the associated Google Tag on the zone automatically when enabled. */
   setUpTag?: boolean | null | undefined;
 }
-export interface PutConfigRequest {
+export interface UpdateConfigRequest {
   /** Identifier. */
   zoneId: string;
   /** Enables or disables Google Tag Gateway for this zone. */
@@ -80,7 +80,7 @@ export interface PutConfigRequest {
   /** Set up the associated Google Tag on the zone automatically when enabled. */
   setUpTag?: boolean | null | undefined;
 }
-export interface PutConfigResponse {
+export interface UpdateConfigResponse {
   /** Enables or disables Google Tag Gateway for this zone. */
   enabled: boolean;
   /** Specifies the endpoint path for proxying Google Tag Manager requests. Use an absolute path starting with '/', with no nested paths and alphanumeric characters only (e.g. /metrics). */
@@ -112,22 +112,22 @@ export const getConfig: API.OperationMethod<
   span: "GetConfig",
 }));
 
-export type PutConfigError = Forbidden | CloudflareOpError;
+export type UpdateConfigError = Forbidden | CloudflareOpError;
 /** Update Google Tag Gateway configuration Updates the Google Tag Gateway configuration for a zone. */
-export const putConfig: API.OperationMethod<
-  PutConfigRequest,
-  PutConfigResponse,
-  PutConfigError,
+export const updateConfig: API.OperationMethod<
+  UpdateConfigRequest,
+  UpdateConfigResponse,
+  UpdateConfigError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c2, 0) as any as S.Schema<PutConfigRequest>,
-  output: __S(2, __c1, 0) as any as S.Schema<PutConfigResponse>,
+  input: __S(4, __c2, 0) as any as S.Schema<UpdateConfigRequest>,
+  output: __S(2, __c1, 0) as any as S.Schema<UpdateConfigResponse>,
   errors: [Forbidden],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutConfig",
+  span: "UpdateConfig",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -181,7 +181,7 @@ function __c2(j: number): any {
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "PutConfigRequest" });
+      ).annotate({ identifier: "UpdateConfigRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

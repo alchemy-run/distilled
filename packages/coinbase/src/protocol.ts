@@ -65,7 +65,7 @@ import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   COINBASE_HTTP_STATUS_MAP,
   CoinbaseParseError,
@@ -83,10 +83,15 @@ import { sign, type SigningKey } from "./signing.ts";
  * `API.OperationMethod<I, O, CoinbaseOpError, CoinbaseOpContext>` explicitly
  * so the compiler never infers these back out of the schema generics.
  */
-export type CoinbaseOpError = CoinbaseServiceError | ErrorOf<typeof CoinbaseProtocol>;
+export type CoinbaseOpError =
+  | CoinbaseServiceError
+  | ErrorOf<typeof CoinbaseProtocol | typeof CoinbasePublicProtocol>;
 
-/** Context (requirements) shared by every generated Coinbase operation. */
+/** Context (requirements) of every Coinbase operation that sends CDP credentials. */
 export type CoinbaseOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no CDP credentials. */
+export type CoinbasePublicOpContext = HttpClient.HttpClient;
 
 /**
  * `cls`, a class of the service's errors, as the operation lists it:
@@ -285,8 +290,8 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
     const resolveCredentials = yield* Credentials;
     const creds = yield* resolveCredentials;
 
-    // Sensitive input members accept string | Redacted<string>; the wire
-    // wants the raw string.
+    // Sensitive input members are Redacted<string>; the wire wants the raw
+    // string.
     const request = yield* buildRequest({
       input: unwrapRedactedDeep(input),
       inputAst,
@@ -307,6 +312,12 @@ const encode = ({ input, inputAst }: EncodeArgs) =>
       `${url.host}${url.pathname}`,
     );
     return request.pipe(HttpClientRequest.setHeader("Authorization", `Bearer ${jwt}`));
+  });
+
+const encodePublic = ({ input, inputAst }: EncodeArgs) =>
+  Effect.gen(function* () {
+    const baseUrl = yield* Effect.flatten(ApiBaseUrl);
+    return yield* buildRequest({ input: unwrapRedactedDeep(input), inputAst, baseUrl });
   });
 
 const decode = ({ response, outputAst, errors }: DecodeArgs) =>
@@ -360,3 +371,15 @@ const coinbaseProtocolMethods = {
  * Key Secret.
  */
 export const CoinbaseProtocol: ProtocolOf<typeof coinbaseProtocolMethods> = coinbaseProtocolMethods;
+
+const coinbasePublicProtocolMethods = {
+  encode: encodePublic,
+  decode,
+} satisfies Protocol<unknown, unknown>;
+
+/**
+ * Coinbase CDP protocol for operations that send no CDP JWT. Any
+ * `Authorization` header comes from the operation's input.
+ */
+export const CoinbasePublicProtocol: ProtocolOf<typeof coinbasePublicProtocolMethods> =
+  coinbasePublicProtocolMethods;

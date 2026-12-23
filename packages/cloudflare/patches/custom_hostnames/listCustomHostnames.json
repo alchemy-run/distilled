@@ -2,27 +2,6 @@
   "description": "Align custom_hostnames#List with distilled cloudflare/custom-hostnames listCustomHostnames",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#ListCustomHostnames/input/target",
-      "value": "com.cloudflare.custom_hostnames#ListCustomHostnamesRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.custom_hostnames#ListCustomHostnames/output/target",
-      "value": "com.cloudflare.custom_hostnames#ListCustomHostnamesResponse"
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.cloudflare.custom_hostnames#ListCustomHostnames/traits/smithy.api#paginated",
-      "value": {
-        "mode": "page",
-        "inputToken": "page",
-        "outputToken": "resultInfo.page",
-        "items": "result",
-        "pageSize": "perPage"
-      }
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.custom_hostnames#ListCustomHostnames/errors",
       "value": [

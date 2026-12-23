@@ -2,16 +2,6 @@
   "description": "Align secrets_store#StoresCreate with distilled cloudflare/secrets-store createStore",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.secrets_store#CreateStore/input/target",
-      "value": "com.cloudflare.secrets_store#CreateStoreRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.secrets_store#CreateStore/output/target",
-      "value": "com.cloudflare.secrets_store#CreateStoreResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.secrets_store#CreateStore/errors",
       "value": [

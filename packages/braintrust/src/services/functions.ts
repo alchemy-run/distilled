@@ -1079,7 +1079,7 @@ export type FunctionDataCase9ConfigCase0AgentCase1Authentication = "none" | "bas
 export interface FunctionDataCase9ConfigCase0AgentCase1 {
   type: FunctionDataCase9ConfigCase0AgentCase1Type;
   authentication?: FunctionDataCase9ConfigCase0AgentCase1Authentication | (string & {}) | undefined;
-  credentials_secret?: string | Redacted.Redacted<string> | undefined;
+  credentials_secret?: Redacted.Redacted<string> | undefined;
   server_url: string;
 }
 export type FunctionDataCase9ConfigCase0AgentCase2Type = "phone";
@@ -1288,7 +1288,7 @@ export type InvokeParent = InvokeParentCase0 | string;
 export type StreamingMode = "auto" | "parallel" | "json" | "text";
 export interface CreateFunctionInvokeRequestMcpAuthValue {
   /** The OAuth token to use */
-  oauth_token?: string | Redacted.Redacted<string> | undefined;
+  oauth_token?: Redacted.Redacted<string> | undefined;
 }
 /** Map of MCP server URL to auth credentials */
 export type CreateFunctionInvokeRequestMcpAuthMap = {
@@ -1619,7 +1619,7 @@ export interface FunctionDataNullishCase9ConfigCase0AgentCase1 {
     | FunctionDataNullishCase9ConfigCase0AgentCase1Authentication
     | (string & {})
     | undefined;
-  credentials_secret?: string | Redacted.Redacted<string> | undefined;
+  credentials_secret?: Redacted.Redacted<string> | undefined;
   server_url: string;
 }
 export type FunctionDataNullishCase9ConfigCase0AgentCase2Type = "phone";

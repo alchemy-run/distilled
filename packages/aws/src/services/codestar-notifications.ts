@@ -145,15 +145,15 @@ export class ValidationException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
-export type NotificationRuleName = string | redacted.Redacted<string>;
+export type NotificationRuleName = redacted.Redacted<string>;
 export type EventTypeId = string;
 export type EventTypeIds = string[];
 export type NotificationRuleResource = string;
 export type TargetType = string;
-export type TargetAddress = string | redacted.Redacted<string>;
+export type TargetAddress = redacted.Redacted<string>;
 export interface Target {
   TargetType?: string | undefined;
-  TargetAddress?: string | redacted.Redacted<string> | undefined;
+  TargetAddress?: redacted.Redacted<string> | undefined;
 }
 export type Targets = Target[];
 export type DetailType = "BASIC" | "FULL" | (string & {});
@@ -163,7 +163,7 @@ export type TagValue = string;
 export type Tags = { [key: string]: string | undefined };
 export type NotificationRuleStatus = "ENABLED" | "DISABLED" | (string & {});
 export interface CreateNotificationRuleRequest {
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   EventTypeIds: string[];
   Resource: string;
   Targets: Target[];
@@ -184,7 +184,7 @@ export interface DeleteNotificationRuleResult {
 }
 export type ForceUnsubscribeAll = boolean;
 export interface DeleteTargetRequest {
-  TargetAddress: string | redacted.Redacted<string>;
+  TargetAddress: redacted.Redacted<string>;
   ForceUnsubscribeAll?: boolean | undefined;
 }
 export interface DeleteTargetResult {}
@@ -209,7 +209,7 @@ export type TargetStatus =
   | "DEACTIVATED"
   | (string & {});
 export interface TargetSummary {
-  TargetAddress?: string | redacted.Redacted<string> | undefined;
+  TargetAddress?: redacted.Redacted<string> | undefined;
   TargetType?: string | undefined;
   TargetStatus?: TargetStatus | undefined;
 }
@@ -219,7 +219,7 @@ export type CreatedTimestamp = Date;
 export type LastModifiedTimestamp = Date;
 export interface DescribeNotificationRuleResult {
   Arn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   EventTypes?: EventTypeSummary[] | undefined;
   Resource?: string | undefined;
   Targets?: TargetSummary[] | undefined;
@@ -318,7 +318,7 @@ export interface TagResourceResult {
 }
 export interface UnsubscribeRequest {
   Arn: string;
-  TargetAddress: string | redacted.Redacted<string>;
+  TargetAddress: redacted.Redacted<string>;
 }
 export interface UnsubscribeResult {
   Arn: string;
@@ -331,7 +331,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResult {}
 export interface UpdateNotificationRuleRequest {
   Arn: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   Status?: NotificationRuleStatus | undefined;
   EventTypeIds?: string[] | undefined;
   Targets?: Target[] | undefined;

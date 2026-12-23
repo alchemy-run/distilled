@@ -38,7 +38,7 @@ export interface ConnectPluginTemplateRequest {
   /** The permissions validate returned, as the user was shown them, as resource:access. A list that no longer matches answers 409. Omitted accepts them as they stand */
   accepted_permissions?: ConnectPluginTemplateRequestAcceptedPermissionsList | undefined;
   /** The connect token the consent page showed */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
   /** Entire project that owns the instance and installs it */
   project_id: string;
   /** Public repository ids (repo_<ULID>) when repository_selection is selected */
@@ -141,7 +141,7 @@ export interface PluginAccessTokenOutputBody {
   _schema?: string | undefined;
   expires_at: string;
   permissions: PluginAccessTokenOutputBodyPermissionsMap;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   username: string;
   [key: string]: unknown;
 }
@@ -463,6 +463,16 @@ export interface ListPluginInstallationRepositoriesRequest {
   /** Literal case-insensitive substring match on the full name (owner/repo). */
   q?: string | undefined;
 }
+/** account when a personal account owns the project, org when an organization owns it. Tolerate values you do not know. */
+export type PluginInstallationProjectOwnerType = "account" | "org";
+export interface PluginInstallationProject {
+  id: string;
+  /** The project's public name. Absent when the project has no public name. */
+  name?: string | undefined;
+  /** account when a personal account owns the project, org when an organization owns it. Tolerate values you do not know. */
+  owner_type: PluginInstallationProjectOwnerType;
+  [key: string]: unknown;
+}
 export interface PluginRepoPlacement {
   /** Origin of this copy's API. Absent when the server cannot derive it. */
   api_base_url?: string | undefined;
@@ -494,6 +504,8 @@ export interface PluginRepositoriesOutputBody {
   _schema?: string | undefined;
   /** A cursor string, or null on the last page. Tolerate this field being omitted on the last page. */
   next_cursor?: unknown | undefined;
+  /** The installation's project. Every repository belongs to it. */
+  project: PluginInstallationProject;
   repositories: PluginRepositoriesOutputBodyRepositoriesList;
   [key: string]: unknown;
 }
@@ -509,6 +521,8 @@ export interface ListPluginInstallationsRequest {
 export type PluginInstallationSummaryLifecycleState = "active" | "suspended" | "deleting";
 /** Accepted permissions, as a map of resource to access level. */
 export type PluginInstallationSummaryPermissionsMap = { [key: string]: string | undefined };
+/** account when a personal account owns the project, org when an organization owns it. Tolerate values you do not know. */
+export type PluginInstallationSummaryProjectOwnerType = "account" | "org";
 export interface PluginInstallationSummary {
   id: string;
   /** active, suspended, or deleting */
@@ -516,6 +530,8 @@ export interface PluginInstallationSummary {
   /** Accepted permissions, as a map of resource to access level. */
   permissions: PluginInstallationSummaryPermissionsMap;
   project_id: string;
+  /** account when a personal account owns the project, org when an organization owns it. Tolerate values you do not know. */
+  project_owner_type: PluginInstallationSummaryProjectOwnerType;
   [key: string]: unknown;
 }
 export type PluginInstallationsOutputBodyInstallationsList = Array<PluginInstallationSummary>;
@@ -636,11 +652,40 @@ export interface ListPluginUserInstallationRepositoriesRequest {
   /** Literal case-insensitive substring match on the full name (owner/repo). */
   q?: string | undefined;
 }
+export interface PluginUserRepository {
+  full_name: string;
+  id: string;
+  [key: string]: unknown;
+}
+export type PluginUserRepositoriesOutputBodyRepositoriesList = Array<PluginUserRepository>;
+export interface PluginUserRepositoriesOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Absent on the last page. */
+  next_cursor?: string | undefined;
+  /** The installation's project. Every repository belongs to it. */
+  project: PluginInstallationProject;
+  repositories: PluginUserRepositoriesOutputBodyRepositoriesList;
+  [key: string]: unknown;
+}
+export interface ListPluginUserInstallationsRequest {
+  /** Plugin slug */
+  plugin: string;
+  /** next_cursor of the previous page */
+  cursor?: string | undefined;
+  /** Page size, 1 to 100. The default is 30. */
+  per_page?: string | undefined;
+}
+/** account when a personal account owns the project, org when an organization owns it. Tolerate values you do not know. */
+export type PluginUserInstallationProjectOwnerType = "account" | "org";
 export interface PluginUserInstallation {
   created_at: string;
   id: string;
   project_id: string;
+  /** The project's public name. Empty when the project has no public name. */
   project_name: string;
+  /** account when a personal account owns the project, org when an organization owns it. Tolerate values you do not know. */
+  project_owner_type: PluginUserInstallationProjectOwnerType;
   repository_selection: string;
   [key: string]: unknown;
 }
@@ -652,14 +697,6 @@ export interface PluginUserInstallationsOutputBody {
   /** Absent on the last page. */
   next_cursor?: string | undefined;
   [key: string]: unknown;
-}
-export interface ListPluginUserInstallationsRequest {
-  /** Plugin slug */
-  plugin: string;
-  /** next_cursor of the previous page */
-  cursor?: string | undefined;
-  /** Page size, 1 to 100. The default is 30. */
-  per_page?: string | undefined;
 }
 export interface ListProjectPluginInstallationsRequest {
   /** Entire project */
@@ -850,7 +887,7 @@ export interface ValidatePluginTemplateConnectRequest {
   /** The template's slug */
   template: string;
   /** The connect token: a JWT that the server signed with its new key */
-  connect_token: string | Redacted.Redacted<string>;
+  connect_token: Redacted.Redacted<string>;
 }
 /** The permissions the consent grants: the template's. Send them back as accepted_permissions */
 export type ValidatePluginTemplateConnectOutputBodyPermissionsList = Array<PluginPermission>;
@@ -1005,7 +1042,7 @@ export const getPluginInstallation: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c32, 0) as any as S.Schema<GetPluginInstallationRequest>,
-  output: __S(259, __c32, 3) as any as S.Schema<GetPluginInstallationOutputBody>,
+  output: __S(257, __c32, 1) as any as S.Schema<GetPluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1022,7 +1059,7 @@ export const getPluginRegistration: API.OperationMethod<
   GetPluginRegistrationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetPluginRegistrationRequest>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetPluginRegistrationRequest>,
   output: __S(216, __c27, 0) as any as S.Schema<PluginRegistration>,
   errors: [],
   serviceErrors: EntireServiceErrors,
@@ -1040,8 +1077,8 @@ export const getProjectPluginInstallation: API.OperationMethod<
   GetProjectPluginInstallationError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetProjectPluginInstallationRequest>,
-  output: __S(273, __c34, 1) as any as S.Schema<GetProjectPluginInstallationOutputBody>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetProjectPluginInstallationRequest>,
+  output: __S(281, __c35, 1) as any as S.Schema<GetProjectPluginInstallationOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1116,8 +1153,8 @@ export const listPluginInstallations: API.PaginatedOperationMethod<
   PluginInstallationSummary
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListPluginInstallationsRequest>,
-    output: __S(67, __c8, 3) as any as S.Schema<PluginInstallationsOutputBody>,
+    input: __S(72, __c9, 0) as any as S.Schema<ListPluginInstallationsRequest>,
+    output: __S(75, __c9, 3) as any as S.Schema<PluginInstallationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1142,8 +1179,8 @@ export const listPluginPermissions: API.OperationMethod<
   ListPluginPermissionsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ListPluginPermissionsRequest>,
-  output: __S(79, __c9, 7) as any as S.Schema<ListPluginPermissionsOutputBody>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListPluginPermissionsRequest>,
+  output: __S(87, __c10, 7) as any as S.Schema<ListPluginPermissionsOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCoreProtocol,
@@ -1162,8 +1199,8 @@ export const listPluginRegistrations: API.PaginatedOperationMethod<
   PluginRegistration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(80, __c10, 0) as any as S.Schema<ListPluginRegistrationsRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<ListPluginRegistrationsOutputBody>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListPluginRegistrationsRequest>,
+    output: __S(90, __c11, 2) as any as S.Schema<ListPluginRegistrationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1190,8 +1227,8 @@ export const listPlugins: API.PaginatedOperationMethod<
   Plugin
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(88, __c11, 0) as any as S.Schema<ListPluginsRequest>,
-    output: __S(90, __c11, 2) as any as S.Schema<ListPluginsOutputBody>,
+    input: __S(96, __c12, 0) as any as S.Schema<ListPluginsRequest>,
+    output: __S(98, __c12, 2) as any as S.Schema<ListPluginsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1209,17 +1246,17 @@ export const listPlugins: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPluginUserInstallationRepositoriesError = EntireOpError;
-/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. */
+/** List an installation's repositories the user can pull **Accepted credentials:** Plugin OAuth user token. Called by the plugin with a user's plugin access token. Lists the repositories the installation covers that the user can pull. The installation must be active and in a project the user belongs to. */
 export const listPluginUserInstallationRepositories: API.PaginatedOperationMethod<
   ListPluginUserInstallationRepositoriesRequest,
-  PluginUserInstallationsOutputBody,
+  PluginUserRepositoriesOutputBody,
   ListPluginUserInstallationRepositoriesError,
   EntireOpContext,
-  PluginUserInstallation
+  PluginUserRepository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListPluginUserInstallationRepositoriesRequest>,
-    output: __S(106, __c13, 2) as any as S.Schema<PluginUserInstallationsOutputBody>,
+    input: __S(104, __c13, 0) as any as S.Schema<ListPluginUserInstallationRepositoriesRequest>,
+    output: __S(105, __c13, 1) as any as S.Schema<PluginUserRepositoriesOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1229,7 +1266,7 @@ export const listPluginUserInstallationRepositories: API.PaginatedOperationMetho
     pagination: {
       inputToken: "cursor",
       outputToken: "next_cursor",
-      items: "installations",
+      items: "repositories",
       pageSize: "per_page",
     } as const,
   }),
@@ -1247,7 +1284,7 @@ export const listPluginUserInstallations: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(112, __c14, 0) as any as S.Schema<ListPluginUserInstallationsRequest>,
-    output: __S(106, __c13, 2) as any as S.Schema<PluginUserInstallationsOutputBody>,
+    output: __S(115, __c14, 3) as any as S.Schema<PluginUserInstallationsOutputBody>,
     errors: [],
     serviceErrors: EntireServiceErrors,
     protocol: EntireCoreProtocol,
@@ -1612,6 +1649,7 @@ function __c7(j: number): any {
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             next_cursor: S.optional(S.Unknown),
+            project: __S(64, __c8, 0),
             repositories: __S(60, __c7, 4),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1620,6 +1658,21 @@ function __c7(j: number): any {
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            id: S.String,
+            name: S.optional(S.String),
+            owner_type: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PluginInstallationProject" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1639,18 +1692,19 @@ function __c8(j: number): any {
             lifecycle_state: S.String,
             permissions: __S(144, __c18, 0),
             project_id: S.String,
+            project_owner_type: S.String,
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "PluginInstallationSummary" });
     case 2:
-      return S.Array(__S(65, __c8, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            installations: __S(66, __c8, 2),
+            installations: __S(74, __c9, 2),
             next_cursor: S.optional(S.String),
           }),
           [S.Record(S.String, S.Unknown)],
@@ -1658,7 +1712,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PluginInstallationsOutputBody" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1677,7 +1731,7 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "PluginEventGroup" });
     case 2:
-      return S.Array(__S(73, __c9, 1));
+      return S.Array(__S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.StructWithRest(
@@ -1690,12 +1744,12 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "PluginPermissionAccess" });
     case 4:
-      return S.Array(__S(75, __c9, 3));
+      return S.Array(__S(83, __c10, 3));
     case 5:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            accesses: __S(76, __c9, 4),
+            accesses: __S(84, __c10, 4),
             description: S.String,
             name: S.String,
             resource: S.String,
@@ -1705,21 +1759,21 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "PluginPermissionResource" });
     case 6:
-      return S.Array(__S(77, __c9, 5));
+      return S.Array(__S(85, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            event_groups: __S(74, __c9, 2),
-            resources: __S(78, __c9, 6),
+            event_groups: __S(82, __c10, 2),
+            resources: __S(86, __c10, 6),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListPluginPermissionsOutputBody" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1738,14 +1792,14 @@ function __c10(j: number): any {
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             next_cursor: S.optional(S.String),
-            plugins: __S(81, __c10, 1),
+            plugins: __S(89, __c11, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListPluginRegistrationsOutputBody" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1765,14 +1819,14 @@ function __c11(j: number): any {
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             next_cursor: S.optional(S.String),
-            plugins: __S(89, __c11, 1),
+            plugins: __S(97, __c12, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
       ).annotate({ identifier: "ListPluginsOutputBody" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1790,36 +1844,18 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListPluginUserInstallationRepositoriesRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            created_at: S.String,
-            id: S.String,
-            project_id: S.String,
-            project_name: S.String,
-            repository_selection: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PluginUserInstallation" });
     case 1:
-      return S.Array(__S(104, __c13, 0));
-    case 2:
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-            installations: __S(105, __c13, 1),
             next_cursor: S.optional(S.String),
+            project: __S(64, __c8, 0),
+            repositories: __S(265, __c33, 1),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
-      ).annotate({ identifier: "PluginUserInstallationsOutputBody" });
+      ).annotate({ identifier: "PluginUserRepositoriesOutputBody" });
   }
 }
 function __c14(j: number): any {
@@ -1834,6 +1870,33 @@ function __c14(j: number): any {
           T.Http({ method: "GET", uri: "/api/v1/plugins/{plugin}/user/installations", code: 200 }),
         ),
       ).annotate({ identifier: "ListPluginUserInstallationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            created_at: S.String,
+            id: S.String,
+            project_id: S.String,
+            project_name: S.String,
+            project_owner_type: S.String,
+            repository_selection: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PluginUserInstallation" });
+    case 2:
+      return S.Array(__S(113, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+            installations: __S(114, __c14, 2),
+            next_cursor: S.optional(S.String),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PluginUserInstallationsOutputBody" });
   }
 }
 function __c15(j: number): any {
@@ -2247,18 +2310,6 @@ function __c32(j: number): any {
       return S.suspend(() =>
         S.StructWithRest(
           S.Struct({
-            full_name: S.String,
-            id: S.String,
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "PluginInstallationRepository" });
-    case 2:
-      return S.Array(__S(257, __c32, 1));
-    case 3:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
             _schema: S.optional(S.String.pipe(T.Body("$schema"))),
             account: S.String,
             automation_id: S.optional(S.String),
@@ -2273,7 +2324,7 @@ function __c32(j: number): any {
             plugin_id: S.String,
             project: S.optional(__S(16, __c2, 0)),
             project_id: S.optional(S.String),
-            repositories: __S(258, __c32, 2),
+            repositories: __S(265, __c33, 1),
             repository_selection: S.optional(S.String),
             revision: S.Number,
             suspended_at: S.optional(S.String),
@@ -2288,6 +2339,22 @@ function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            full_name: S.String,
+            id: S.String,
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "PluginInstallationRepository" });
+    case 1:
+      return S.Array(__S(264, __c33, 0));
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           plugin_id: S.String.pipe(T.Label()),
         }).pipe(
@@ -2296,7 +2363,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetPluginRegistrationRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

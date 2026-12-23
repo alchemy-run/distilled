@@ -28,7 +28,7 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export interface DatasetsRequest {
+export interface GetSqlDatasetsRequest {
   /** Account whose available analytics datasets are returned. */
   accountTag: string;
   /** Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise. */
@@ -51,8 +51,8 @@ export interface AnalyticsSqlAttribute {
   name: string;
 }
 /** Present when `include_attributes` is true and the dataset supports attributes. Replaces `custom_attributes`, which is deprecated; while both exist, the two fields carry identical data. */
-export type AnalyticsSqlIntrospectionDatasetAttributesList = Array<AnalyticsSqlAttribute>;
-export interface AnalyticsSqlIntrospectionColumn {
+export type IntrospectionDatasetAttributes = Array<AnalyticsSqlAttribute>;
+export interface IntrospectionColumn {
   /** SQL data type of the column. */
   dataType: string;
   /** Human-readable description of the column. */
@@ -63,110 +63,112 @@ export interface AnalyticsSqlIntrospectionColumn {
   name: string;
 }
 /** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
-export type AnalyticsSqlIntrospectionDatasetColumnsList = Array<AnalyticsSqlIntrospectionColumn>;
-export type AnalyticsSqlCustomAttribute = AnalyticsSqlAttribute;
+export type IntrospectionDatasetColumns = Array<IntrospectionColumn>;
+export type CustomAttribute = AnalyticsSqlAttribute;
 /** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
-export type AnalyticsSqlIntrospectionDatasetCustomAttributesList = Array<AnalyticsSqlAttribute>;
+export type IntrospectionDatasetCustomAttributes = Array<AnalyticsSqlAttribute>;
 /** Whether the dataset is enabled for the whole account or for a single zone. */
-export type AnalyticsSqlDatasetAvailabilityScope = "account" | "zone";
-export interface AnalyticsSqlDatasetAvailability {
+export type DatasetAvailabilityScope = "account" | "zone";
+export interface DatasetAvailability {
   /** Whether the dataset is enabled for the whole account or for a single zone. */
-  scope: AnalyticsSqlDatasetAvailabilityScope;
+  scope: DatasetAvailabilityScope;
   /** Zone tag. Present only when `scope` is `zone`. */
   zone?: string | null | undefined;
 }
 /** Scopes the dataset is enabled for, as reported by the service that owns it. Absent when availability is not applicable to the dataset. */
-export type AnalyticsSqlIntrospectionDatasetKindAvailabilityList =
-  Array<AnalyticsSqlDatasetAvailability>;
+export type IntrospectionDatasetKindAvailability = Array<DatasetAvailability>;
 /** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
-export type AnalyticsSqlIntrospectionSampling = "unsampled" | "adaptive";
+export type IntrospectionSampling = "unsampled" | "adaptive";
 /** Row-per-event analytics dataset. Aggregations describe the cumulative effect of those events. */
-export interface AnalyticsSqlIntrospectionDatasetKindEvents {
-  sampling: AnalyticsSqlIntrospectionSampling;
+export interface IntrospectionDatasetKindEvents {
+  /** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
+  sampling: IntrospectionSampling;
 }
 /** Row-per-log dataset intended for record retrieval. */
-export type AnalyticsSqlIntrospectionDatasetKindLogs = AnalyticsSqlIntrospectionDatasetKindEvents;
+export type IntrospectionDatasetKindLogs = IntrospectionDatasetKindEvents;
 /** Which aggregation function names are allowed for this dataset. */
-export type AnalyticsSqlIntrospectionDatasetKindStatesValidAggregationsList = Array<string>;
+export type IntrospectionDatasetKindStatesValidAggregations = Array<string>;
 /** Snapshot/state dataset. Only `valid_aggregations` are valid aggregations for this dataset. */
-export interface AnalyticsSqlIntrospectionDatasetKindStates {
-  sampling: AnalyticsSqlIntrospectionSampling;
+export interface IntrospectionDatasetKindStates {
+  /** Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes. */
+  sampling: IntrospectionSampling;
   /** Which aggregation function names are allowed for this dataset. */
-  validAggregations: AnalyticsSqlIntrospectionDatasetKindStatesValidAggregationsList;
+  validAggregations: IntrospectionDatasetKindStatesValidAggregations;
 }
 /** What kind of dataset this is. Determines aggregation rules and sampling behavior. Exactly one of `events`, `states`, or `logs` is present. */
-export interface AnalyticsSqlIntrospectionDatasetKind {
+export interface IntrospectionDatasetKind {
   /** Scopes the dataset is enabled for, as reported by the service that owns it. Absent when availability is not applicable to the dataset. */
-  availability?: AnalyticsSqlIntrospectionDatasetKindAvailabilityList | null | undefined;
+  availability?: IntrospectionDatasetKindAvailability | null | undefined;
   /** Row-per-event analytics dataset. Aggregations describe the cumulative effect of those events. */
-  events?: AnalyticsSqlIntrospectionDatasetKindEvents | null | undefined;
+  events?: IntrospectionDatasetKindEvents | null | undefined;
   /** Row-per-log dataset intended for record retrieval. */
-  logs?: AnalyticsSqlIntrospectionDatasetKindEvents | null | undefined;
+  logs?: IntrospectionDatasetKindEvents | null | undefined;
   /** Snapshot/state dataset. Only `valid_aggregations` are valid aggregations for this dataset. */
-  states?: AnalyticsSqlIntrospectionDatasetKindStates | null | undefined;
+  states?: IntrospectionDatasetKindStates | null | undefined;
 }
-export interface AnalyticsSqlIntrospectionDataset {
+export interface IntrospectionDataset {
   /** Present when `include_attributes` is true and the dataset supports attributes. Replaces `custom_attributes`, which is deprecated; while both exist, the two fields carry identical data. */
-  attributes?: AnalyticsSqlIntrospectionDatasetAttributesList | null | undefined;
+  attributes?: IntrospectionDatasetAttributes | null | undefined;
   /** Human-readable dataset category from the catalogue metadata. */
   category: string;
   /** Present when `include_columns` is true, which also defaults to true when `dataset_name` is supplied. */
-  columns?: AnalyticsSqlIntrospectionDatasetColumnsList | null | undefined;
+  columns?: IntrospectionDatasetColumns | null | undefined;
   /** Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`. */
-  customAttributes?: AnalyticsSqlIntrospectionDatasetCustomAttributesList | null | undefined;
+  customAttributes?: IntrospectionDatasetCustomAttributes | null | undefined;
   /** Human-readable description of the dataset. */
   description: string;
   /** Whether the dataset is de-emphasised in catalogue listings. A presentation hint only: a hidden dataset is still returned here and is just as queryable as any other. */
   hidden: boolean;
-  kind: AnalyticsSqlIntrospectionDatasetKind;
+  /** What kind of dataset this is. Determines aggregation rules and sampling behavior. Exactly one of `events`, `states`, or `logs` is present. */
+  kind: IntrospectionDatasetKind;
   /** Dataset name used in SQL queries. */
   name: string;
   /** Human-readable title of the dataset. */
   title: string;
 }
 /** Datasets visible through the Analytics SQL API. */
-export type AnalyticsSqlIntrospectionResponseDatasetsList = Array<AnalyticsSqlIntrospectionDataset>;
-export interface AnalyticsSqlIntrospectionResponse {
+export type GetSqlDatasetsResponseDatasets = Array<IntrospectionDataset>;
+export interface GetSqlDatasetsResponse {
   /** Datasets visible through the Analytics SQL API. */
-  datasets: AnalyticsSqlIntrospectionResponseDatasetsList;
+  datasets: GetSqlDatasetsResponseDatasets;
 }
-export type QueryRequestParamsCase0Item = string | number | boolean;
-export type QueryRequestParamsCase0List = Array<QueryRequestParamsCase0Item>;
-export type QueryRequestParamsCase1Map = { [key: string]: unknown | undefined };
+export type QuerySqlRequestParamsListItem = string | number | boolean;
+export type QuerySqlRequestParamsList = Array<QuerySqlRequestParamsListItem>;
+export type QuerySqlRequestParamsMap = { [key: string]: unknown | undefined };
 /** Positional array values for `$1`, `$2`, and similar placeholders, or named object values for placeholders such as `$status`. */
-export type QueryRequestParams = QueryRequestParamsCase0List | QueryRequestParamsCase1Map;
-export interface AnalyticsSqlSqlQueryAccountScope {
+export type QuerySqlRequestParams = QuerySqlRequestParamsList | QuerySqlRequestParamsMap;
+export interface SqlQueryAccountScope {
   /** Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string. */
   accountTag: string;
 }
-export interface AnalyticsSqlSqlQueryZoneScope {
+export interface SqlQueryZoneScope {
   /** Zone tag used to authorize and scope the query. Must be a 32-character lowercase hex string. */
   zoneTag: string;
 }
 /** Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present. */
-export type AnalyticsSqlSqlQueryScope =
-  | AnalyticsSqlSqlQueryAccountScope
-  | AnalyticsSqlSqlQueryZoneScope;
+export type SqlQueryScope = SqlQueryAccountScope | SqlQueryZoneScope;
 /** Time bounds applied to the dataset's timestamp column. Do not include timestamp predicates in the SQL query when this field is present. */
-export interface AnalyticsSqlSqlQueryTimeRange {
+export interface SqlQueryTimeRange {
   /** Inclusive upper bound for the dataset's timestamp column. */
   end?: string | undefined;
   /** Inclusive lower bound for the dataset's timestamp column. */
   start: string;
 }
-export interface QueryRequest {
+export interface QuerySqlRequest {
   /** Positional array values for `$1`, `$2`, and similar placeholders, or named object values for placeholders such as `$status`. */
-  params?: QueryRequestParams | undefined;
+  params?: QuerySqlRequestParams | undefined;
   /** SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. */
   query: string;
-  scope?: AnalyticsSqlSqlQueryScope | undefined;
-  timeRange?: AnalyticsSqlSqlQueryTimeRange | undefined;
+  /** Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present. */
+  scope?: SqlQueryScope | undefined;
+  /** Time bounds applied to the dataset's timestamp column. Do not include timestamp predicates in the SQL query when this field is present. */
+  timeRange?: SqlQueryTimeRange | undefined;
 }
-export type AnalyticsSqlSqlQueryResponseDataItemMap = { [key: string]: unknown | undefined };
+export type SqlQueryResponseDataItem = { [key: string]: unknown | undefined };
 /** Query result rows keyed by the selected column names. */
-export type AnalyticsSqlSqlQueryResponseDataList = Array<AnalyticsSqlSqlQueryResponseDataItemMap>;
+export type SqlQueryResponseData = Array<SqlQueryResponseDataItem>;
 /** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
-export interface AnalyticsSqlSqlQueryStatistics {
+export interface SqlQueryStatistics {
   /** Sampling interval of the ABR tier that answered the query on the ClickHouse backend -- the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution -- an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope. */
   abrMultiplier: number;
   /** Number of source bytes read while executing the query. */
@@ -176,83 +178,78 @@ export interface AnalyticsSqlSqlQueryStatistics {
   /** Number of source rows read while executing the query. */
   rowsRead: number;
 }
-export interface AnalyticsSqlSqlQueryResponse {
+export interface SqlQueryResponse {
   /** Query result rows keyed by the selected column names. */
-  data: AnalyticsSqlSqlQueryResponseDataList;
+  data: SqlQueryResponseData;
   /** Number of rows in `data`. */
   rows: number;
-  statistics: AnalyticsSqlSqlQueryStatistics;
+  /** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
+  statistics: SqlQueryStatistics;
 }
-export type AnalyticsSqlClickHouseJsonQueryResponseDataItemMap = {
-  [key: string]: unknown | undefined;
-};
-export type AnalyticsSqlClickHouseJsonQueryResponseDataList =
-  Array<AnalyticsSqlClickHouseJsonQueryResponseDataItemMap>;
-export interface AnalyticsSqlClickHouseJsonQueryResponseMetaItem {
+export type ClickHouseJsonQueryResponseDataItem = { [key: string]: unknown | undefined };
+export type ClickHouseJsonQueryResponseData = Array<ClickHouseJsonQueryResponseDataItem>;
+export interface ClickHouseJsonQueryResponseMetaItem {
   name: string;
   type: string;
 }
-export type AnalyticsSqlClickHouseJsonQueryResponseMetaList =
-  Array<AnalyticsSqlClickHouseJsonQueryResponseMetaItem>;
-export interface AnalyticsSqlClickHouseJsonQueryResponse {
-  data: AnalyticsSqlClickHouseJsonQueryResponseDataList;
-  meta: AnalyticsSqlClickHouseJsonQueryResponseMetaList;
+export type ClickHouseJsonQueryResponseMeta = Array<ClickHouseJsonQueryResponseMetaItem>;
+export interface ClickHouseJsonQueryResponse {
+  data: ClickHouseJsonQueryResponseData;
+  meta: ClickHouseJsonQueryResponseMeta;
   rows: number;
   /** ClickHouse pre-limit count, or rows when unavailable. */
   rowsBeforeLimitAtLeast: number;
-  statistics: AnalyticsSqlSqlQueryStatistics;
+  /** Execution statistics. All counters are zero for queries authorized through Worker script grants. */
+  statistics: SqlQueryStatistics;
 }
-export type AnalyticsSqlLogExplorerQueryResponseDataItemMap = {
-  [key: string]: unknown | undefined;
-};
+export type LogExplorerQueryResponseDataItem = { [key: string]: unknown | undefined };
 /** Log Explorer query rows keyed by selected column names. */
-export type AnalyticsSqlLogExplorerQueryResponseDataList =
-  Array<AnalyticsSqlLogExplorerQueryResponseDataItemMap>;
-export interface AnalyticsSqlLogExplorerQueryResponse {
+export type LogExplorerQueryResponseData = Array<LogExplorerQueryResponseDataItem>;
+export interface LogExplorerQueryResponse {
   /** Log Explorer query rows keyed by selected column names. */
-  data: AnalyticsSqlLogExplorerQueryResponseDataList;
+  data: LogExplorerQueryResponseData;
   /** Number of rows in data. */
   rows: number;
 }
-export type QueryResponseBody =
-  | AnalyticsSqlSqlQueryResponse
-  | AnalyticsSqlClickHouseJsonQueryResponse
-  | AnalyticsSqlLogExplorerQueryResponse;
-export type QueryResponse = QueryResponseBody;
-export type DatasetsError = CloudflareOpError;
+export type QuerySqlResponseResult =
+  | SqlQueryResponse
+  | ClickHouseJsonQueryResponse
+  | LogExplorerQueryResponse;
+export type QuerySqlResponse = QuerySqlResponseResult;
+export type GetSqlDatasetsError = CloudflareOpError;
 /** List available analytics datasets Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Each dataset's column names, descriptions, data types, and hidden flags are included by default when `dataset_name` is supplied; set `include_columns=true` to include them in an unfiltered listing, or `include_columns=false` to omit them for a named dataset. The caller must have Account Analytics Read permission on the account identified by `account_tag`. Dataset names, descriptions, and columns are the same for every authorized account, except that datasets not available in the region serving the account (its region pin or a cluster cutover) are omitted. When `include_custom_attributes` or `include_attributes` is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. `attributes` is a replacement for `custom_attributes` that will eventually be removed; until then, set either flag independently to receive the corresponding field. `hidden` marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable. The catalogue lists the datasets this deployment is able to describe, which is not a fixed list. Some datasets are described by the service that owns them and are listed only where that service is available, so the same account may see a different catalogue in different environments, and datasets may appear or disappear without a change to this API. Clients should query the catalogue rather than hard-coding it, and should not treat a dataset's absence as proof that it does not exist. Workers Analytics Engine datasets are named by the account that writes them, so they are discovered from that account's own data rather than from a fixed list. They appear as `events.analyticsEngine.<dataset_name>` and differ per account. A dataset is listed for as long as any of its data is retained, so it does not disappear from the catalogue merely because writes have stopped. An account with a very large number of datasets may receive a truncated list. Set `include_wae=false` to omit them. Log Explorer datasets are listed only where the account has them, so they differ per account and are not part of the static catalogue. Set `include_lex=false` to omit them. */
-export const datasets: API.OperationMethod<
-  DatasetsRequest,
-  AnalyticsSqlIntrospectionResponse,
-  DatasetsError,
+export const getSqlDatasets: API.OperationMethod<
+  GetSqlDatasetsRequest,
+  GetSqlDatasetsResponse,
+  GetSqlDatasetsError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<DatasetsRequest>,
-  output: __S(13, __c0, 13) as any as S.Schema<AnalyticsSqlIntrospectionResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetSqlDatasetsRequest>,
+  output: __S(13, __c0, 13) as any as S.Schema<GetSqlDatasetsResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Datasets",
+  span: "GetSqlDatasets",
 }));
 
-export type QueryError = CloudflareOpError;
+export type QuerySqlError = CloudflareOpError;
 /** Query analytics datasets Executes a SQL query against the analytics datasets available to the caller. Send either raw SQL or a JSON object containing the query and optional positional or named parameters, time range, and account or zone scope. Raw SQL placeholders can also be bound with query parameters named `param_<name>`. A trailing `FORMAT JSON`, `FORMAT JSONEachRow`, `FORMAT TabSeparated`, or `FORMAT TSV` is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response. */
-export const query: API.OperationMethod<
-  QueryRequest,
-  QueryResponse,
-  QueryError,
+export const querySql: API.OperationMethod<
+  QuerySqlRequest,
+  QuerySqlResponse,
+  QuerySqlError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c1, 8) as any as S.Schema<QueryRequest>,
-  output: __S(49, __c1, 17) as any as S.Schema<QueryResponse>,
+  input: __S(40, __c1, 8) as any as S.Schema<QuerySqlRequest>,
+  output: __S(49, __c1, 17) as any as S.Schema<QuerySqlResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "Query",
+  span: "QuerySql",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -269,7 +266,7 @@ function __c0(j: number): any {
           includeLex: S.optional(S.Boolean.pipe(T.Query("include_lex"))),
           datasetName: S.optional(S.String.pipe(T.Query("dataset_name"))),
         }).pipe(T.Http({ method: "GET", uri: "/analytics/sql/introspection", code: 200 })),
-      ).annotate({ identifier: "DatasetsRequest" });
+      ).annotate({ identifier: "GetSqlDatasetsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -287,7 +284,7 @@ function __c0(j: number): any {
           hidden: S.Boolean,
           name: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsSqlIntrospectionColumn" });
+      ).annotate({ identifier: "IntrospectionColumn" });
     case 4:
       return S.Array(__S(3, __c0, 3));
     case 5:
@@ -296,7 +293,7 @@ function __c0(j: number): any {
           scope: S.String,
           zone: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AnalyticsSqlDatasetAvailability" });
+      ).annotate({ identifier: "DatasetAvailability" });
     case 6:
       return S.Array(__S(5, __c0, 5));
     case 7:
@@ -304,7 +301,7 @@ function __c0(j: number): any {
         S.Struct({
           sampling: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsSqlIntrospectionDatasetKindEvents" });
+      ).annotate({ identifier: "IntrospectionDatasetKindEvents" });
     case 8:
       return S.Array(S.String);
     case 9:
@@ -313,7 +310,7 @@ function __c0(j: number): any {
           sampling: S.String,
           validAggregations: __S(8, __c0, 8).pipe(T.Body("valid_aggregations")),
         }),
-      ).annotate({ identifier: "AnalyticsSqlIntrospectionDatasetKindStates" });
+      ).annotate({ identifier: "IntrospectionDatasetKindStates" });
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -322,7 +319,7 @@ function __c0(j: number): any {
           logs: S.optional(S.NullOr(__S(7, __c0, 7))),
           states: S.optional(S.NullOr(__S(9, __c0, 9))),
         }),
-      ).annotate({ identifier: "AnalyticsSqlIntrospectionDatasetKind" });
+      ).annotate({ identifier: "IntrospectionDatasetKind" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -336,7 +333,7 @@ function __c0(j: number): any {
           name: S.String,
           title: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsSqlIntrospectionDataset" });
+      ).annotate({ identifier: "IntrospectionDataset" });
     case 12:
       return S.Array(__S(11, __c0, 11));
     case 13:
@@ -344,7 +341,7 @@ function __c0(j: number): any {
         S.Struct({
           datasets: __S(12, __c0, 12),
         }),
-      ).annotate({ identifier: "AnalyticsSqlIntrospectionResponse" });
+      ).annotate({ identifier: "GetSqlDatasetsResponse" });
   }
 }
 function __c1(j: number): any {
@@ -362,13 +359,13 @@ function __c1(j: number): any {
         S.Struct({
           accountTag: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsSqlSqlQueryAccountScope" });
+      ).annotate({ identifier: "SqlQueryAccountScope" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           zoneTag: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsSqlSqlQueryZoneScope" });
+      ).annotate({ identifier: "SqlQueryZoneScope" });
     case 6:
       return S.Union([__S(36, __c1, 4), __S(37, __c1, 5)]);
     case 7:
@@ -377,7 +374,7 @@ function __c1(j: number): any {
           end: S.optional(S.String),
           start: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsSqlSqlQueryTimeRange" });
+      ).annotate({ identifier: "SqlQueryTimeRange" });
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -386,7 +383,7 @@ function __c1(j: number): any {
           scope: S.optional(__S(38, __c1, 6)),
           timeRange: S.optional(__S(39, __c1, 7).pipe(T.Body("time_range"))),
         }).pipe(T.Http({ method: "POST", uri: "/analytics/sql", code: 200 })),
-      ).annotate({ identifier: "QueryRequest" });
+      ).annotate({ identifier: "QuerySqlRequest" });
     case 9:
       return S.Array(__S(34, __c1, 2));
     case 10:
@@ -397,7 +394,7 @@ function __c1(j: number): any {
           elapsedMs: S.Number.pipe(T.Body("elapsed_ms")),
           rowsRead: S.Number.pipe(T.Body("rows_read")),
         }),
-      ).annotate({ identifier: "AnalyticsSqlSqlQueryStatistics" });
+      ).annotate({ identifier: "SqlQueryStatistics" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -405,14 +402,14 @@ function __c1(j: number): any {
           rows: S.Number,
           statistics: __S(42, __c1, 10),
         }),
-      ).annotate({ identifier: "AnalyticsSqlSqlQueryResponse" });
+      ).annotate({ identifier: "SqlQueryResponse" });
     case 12:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           type: S.String,
         }),
-      ).annotate({ identifier: "AnalyticsSqlClickHouseJsonQueryResponseMetaItem" });
+      ).annotate({ identifier: "ClickHouseJsonQueryResponseMetaItem" });
     case 13:
       return S.Array(__S(44, __c1, 12));
     case 14:
@@ -424,19 +421,19 @@ function __c1(j: number): any {
           rowsBeforeLimitAtLeast: S.Number.pipe(T.Body("rows_before_limit_at_least")),
           statistics: __S(42, __c1, 10),
         }),
-      ).annotate({ identifier: "AnalyticsSqlClickHouseJsonQueryResponse" });
+      ).annotate({ identifier: "ClickHouseJsonQueryResponse" });
     case 15:
       return S.suspend(() =>
         S.Struct({
           data: __S(41, __c1, 9),
           rows: S.Number,
         }),
-      ).annotate({ identifier: "AnalyticsSqlLogExplorerQueryResponse" });
+      ).annotate({ identifier: "LogExplorerQueryResponse" });
     case 16:
       return S.Union([__S(43, __c1, 11), __S(46, __c1, 14), __S(47, __c1, 15)]);
     case 17:
       return S.suspend(() => __S(48, __c1, 16).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "QueryResponse",
+        identifier: "QuerySqlResponse",
       });
   }
 }

@@ -59,7 +59,8 @@ export type RejectedUsageRecordReason =
   | "INVALID_SKU_ID"
   | "INVALID_PRODUCT_ID"
   | "INVALID_QUANTITY"
-  | "INVALID_ID";
+  | "INVALID_ID"
+  | (string & {});
 export interface RejectedUsageRecord {
   /** Unique identifier of the usage record (UUID format). */
   uuid: string;
@@ -123,7 +124,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.String,
+          uuid: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AcceptedUsageRecord" });
     case 4:
@@ -131,8 +132,8 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.String,
-          reason: S.String,
+          uuid: S.String.pipe(S.withDecodingDefaultKey("")),
+          reason: S.String.pipe(S.withDecodingDefaultKey("REASON_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "RejectedUsageRecord" });
     case 6:
@@ -140,8 +141,8 @@ function __c0(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          accepted: __S(4, __c0, 4),
-          rejected: __S(6, __c0, 6),
+          accepted: __S(4, __c0, 4).pipe(S.withDecodingDefaultKey([])),
+          rejected: __S(6, __c0, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WriteImageProductUsageResponse" });
   }

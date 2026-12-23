@@ -14,6 +14,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamsSseEvents } from "@distilled.cloud/dev/codegen/members";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -49,15 +50,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (secret values): Redacted on the way out,
-  // `string | Redacted` accepted on the way in.
+  // Sensitive strings (secret values): Redacted both ways: decoded values
+  // arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // A `oneOf` in the spec is a plain value alternative — the TS type is the
   // case union, the schema stays opaque.
@@ -68,11 +65,14 @@ const spec: SdkSpec = {
 
   sourceNote: ".generated-specs (specs/spec-mirror-sproutboat/specs/openapi.yaml)",
 
+  streams: true,
   operationDecl: {
+    extraConfig: (ctx) => (streamsSseEvents(ctx.op.def.traits) ? ["framing: T.sseEvents"] : []),
     contextType: "SproutboatOpContext",
     commonErrorType: "SproutboatOpError",
     serviceErrors: "SproutboatServiceErrors",
     protocol: "SproutboatProtocol",
+    noAuth: { protocol: "SproutboatPublicProtocol", contextType: "SproutboatPublicOpContext" },
     retry: "Retry.Retry",
   },
 

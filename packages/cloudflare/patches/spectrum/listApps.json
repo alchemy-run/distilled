@@ -2,16 +2,6 @@
   "description": "Align spectrum#AppsList with distilled cloudflare/spectrum listApps",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#ListApps/input/target",
-      "value": "com.cloudflare.spectrum#ListAppsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.spectrum#ListApps/output/target",
-      "value": "com.cloudflare.spectrum#ListAppsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.spectrum#ListApps/traits/smithy.api#paginated",
       "value": {

@@ -106,7 +106,11 @@ export interface BackupClusterResponse {
   response?: unknown | undefined;
 }
 export type StringMap = { [key: string]: string | undefined };
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export type MysqlConfig5_7SQLMode =
   | "SQLMODE_UNSPECIFIED"
   | "ALLOW_INVALID_DATES"
@@ -139,30 +143,39 @@ export type MysqlConfig5_7SQLMode =
   | "ORACLE"
   | "POSTGRESQL"
   | "NO_AUTO_CREATE_USER"
-  | "NO_DIR_IN_CREATE";
-export type MysqlConfig5_7SQLModeList = Array<MysqlConfig5_7SQLMode | (string & {})>;
+  | "NO_DIR_IN_CREATE"
+  | (string & {});
+export type MysqlConfig5_7SQLModeList = Array<MysqlConfig5_7SQLMode>;
 export type MysqlConfig5_7AuthPlugin =
   | "AUTH_PLUGIN_UNSPECIFIED"
   | "MYSQL_NATIVE_PASSWORD"
   | "CACHING_SHA2_PASSWORD"
   | "SHA256_PASSWORD"
   | "MYSQL_NO_LOGIN"
-  | "MDB_IAMPROXY_AUTH";
+  | "MDB_IAMPROXY_AUTH"
+  | (string & {});
 export type MysqlConfig5_7TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "READ_COMMITTED"
   | "REPEATABLE_READ"
-  | "SERIALIZABLE";
+  | "SERIALIZABLE"
+  | (string & {});
 export type MysqlConfig5_7BinlogRowImage =
   | "BINLOG_ROW_IMAGE_UNSPECIFIED"
   | "FULL"
   | "MINIMAL"
-  | "NOBLOB";
+  | "NOBLOB"
+  | (string & {});
 export type MysqlConfig5_7SlaveParallelType =
   | "SLAVE_PARALLEL_TYPE_UNSPECIFIED"
   | "DATABASE"
-  | "LOGICAL_CLOCK";
-export type MysqlConfig5_7LogSlowRateType = "LOG_SLOW_RATE_TYPE_UNSPECIFIED" | "SESSION" | "QUERY";
+  | "LOGICAL_CLOCK"
+  | (string & {});
+export type MysqlConfig5_7LogSlowRateType =
+  | "LOG_SLOW_RATE_TYPE_UNSPECIFIED"
+  | "SESSION"
+  | "QUERY"
+  | (string & {});
 export type MysqlConfig5_7LogSlowFilterType =
   | "LOG_SLOW_FILTER_TYPE_UNSPECIFIED"
   | "FULL_SCAN"
@@ -170,21 +183,22 @@ export type MysqlConfig5_7LogSlowFilterType =
   | "TMP_TABLE"
   | "TMP_TABLE_ON_DISK"
   | "FILESORT"
-  | "FILESORT_ON_DISK";
-export type MysqlConfig5_7LogSlowFilterTypeList = Array<
-  MysqlConfig5_7LogSlowFilterType | (string & {})
->;
+  | "FILESORT_ON_DISK"
+  | (string & {});
+export type MysqlConfig5_7LogSlowFilterTypeList = Array<MysqlConfig5_7LogSlowFilterType>;
 export type MysqlConfig5_7BinlogTransactionDependencyTracking =
   | "BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"
   | "COMMIT_ORDER"
   | "WRITESET"
-  | "WRITESET_SESSION";
+  | "WRITESET_SESSION"
+  | (string & {});
 export type MysqlConfig5_7AuditLogPolicy =
   | "AUDIT_LOG_POLICY_UNSPECIFIED"
   | "ALL"
   | "LOGINS"
   | "QUERIES"
-  | "NONE";
+  | "NONE"
+  | (string & {});
 export type MysqlConfig5_7InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_UNSPECIFIED"
   | "INNODB_CHANGE_BUFFERING_NONE"
@@ -192,7 +206,8 @@ export type MysqlConfig5_7InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_DELETES"
   | "INNODB_CHANGE_BUFFERING_CHANGES"
   | "INNODB_CHANGE_BUFFERING_PURGES"
-  | "INNODB_CHANGE_BUFFERING_ALL";
+  | "INNODB_CHANGE_BUFFERING_ALL"
+  | (string & {});
 /** Options and structure of `MysqlConfig5_7` reflects MySQL 5.7 configuration file. */
 export interface MysqlConfig5_7 {
   /** Size of the InnoDB buffer pool used for caching table and index data. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size) for details. */
@@ -210,13 +225,13 @@ export interface MysqlConfig5_7 {
   /** The maximum size in bytes of one packet. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_allowed_packet) for details. */
   maxAllowedPacket?: string | undefined;
   /** Authentication plugin used in the managed MySQL cluster. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_default_authentication_plugin) for details. */
-  defaultAuthenticationPlugin?: MysqlConfig5_7AuthPlugin | (string & {}) | undefined;
+  defaultAuthenticationPlugin?: MysqlConfig5_7AuthPlugin | undefined;
   /** Transaction log flush behaviour. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit) for details. */
   innodbFlushLogAtTrxCommit?: string | undefined;
   /** Max time in seconds for a transaction to wait for a row lock. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) for details. */
   innodbLockWaitTimeout?: string | undefined;
   /** Default transaction isolation level. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_transaction_isolation) for details. */
-  transactionIsolation?: MysqlConfig5_7TransactionIsolation | (string & {}) | undefined;
+  transactionIsolation?: MysqlConfig5_7TransactionIsolation | undefined;
   /** Print information about deadlocks in error log. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) for details. */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_net_read_timeout) for details. */
@@ -284,13 +299,13 @@ export interface MysqlConfig5_7 {
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. See [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay) for details. */
   binlogGroupCommitSyncDelay?: string | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_row_image) for details. */
-  binlogRowImage?: MysqlConfig5_7BinlogRowImage | (string & {}) | undefined;
+  binlogRowImage?: MysqlConfig5_7BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events) for details. */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-source.html#sysvar_rpl_semi_sync_master_wait_for_slave_count) for details. */
   rplSemiSyncMasterWaitForSlaveCount?: string | undefined;
   /** When using a multi-threaded replica, this variable specifies the policy used to decide which transactions are allowed to execute in parallel on the replica. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-replica.html#sysvar_slave_parallel_type) for details. */
-  slaveParallelType?: MysqlConfig5_7SlaveParallelType | (string & {}) | undefined;
+  slaveParallelType?: MysqlConfig5_7SlaveParallelType | undefined;
   /** Sets the number of applier threads for executing replication transactions in parallel. See [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/replication-options-replica.html#sysvar_slave_parallel_workers) for details. */
   slaveParallelWorkers?: string | undefined;
   /** The size of the binary log to hold. */
@@ -320,7 +335,7 @@ export interface MysqlConfig5_7 {
   /** Query execution time, after which query to be logged unconditionally, that is, `log_slow_rate_limit`` will not apply to it. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#slow_query_log_always_write_time) for details. */
   slowQueryLogAlwaysWriteTime?: number | undefined;
   /** Specifies slow log granularity for `log_slow_rate_limit` values QUERY or SESSION. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_type) for details. */
-  logSlowRateType?: MysqlConfig5_7LogSlowRateType | (string & {}) | undefined;
+  logSlowRateType?: MysqlConfig5_7LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_limit) for details. */
   logSlowRateLimit?: string | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_sp_statements) for details. */
@@ -338,7 +353,6 @@ export interface MysqlConfig5_7 {
   /** Specifies how the source mysqld generates the dependency information that it writes in the binary log to help replicas determine which transactions can be executed in parallel. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/replication-options-binary-log.html#sysvar_binlog_transaction_dependency_tracking). */
   binlogTransactionDependencyTracking?:
     | MysqlConfig5_7BinlogTransactionDependencyTracking
-    | (string & {})
     | undefined;
   /** Config specific will be all changes to a table take effect immediately or you must use COMMIT to accept a transaction or ROLLBACK to cancel it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_autocommit). */
   autocommit?: boolean | undefined;
@@ -373,13 +387,13 @@ export interface MysqlConfig5_7 {
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_execution_time) */
   maxExecutionTime?: string | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/audit-log-reference.html#sysvar_audit_log_policy) */
-  auditLogPolicy?: MysqlConfig5_7AuditLogPolicy | (string & {}) | undefined;
+  auditLogPolicy?: MysqlConfig5_7AuditLogPolicy | undefined;
   /** A parameter that influences the algorithms and heuristics for the flush operation for the InnoDB buffer pool For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_lru_scan_depth) */
   innodbLruScanDepth?: string | undefined;
   /** Force ssl on all hosts (require_secure_transport) */
   mdbForceSsl?: boolean | undefined;
   /** An optimization for change buffering For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
-  innodbChangeBuffering?: MysqlConfig5_7InnodbChangeBuffering | (string & {}) | undefined;
+  innodbChangeBuffering?: MysqlConfig5_7InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_max_write_lock_count). */
   maxWriteLockCount?: string | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/5.7/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
@@ -407,30 +421,39 @@ export type MysqlConfig8_0SQLMode =
   | "TIME_TRUNCATE_FRACTIONAL"
   | "ANSI"
   | "TRADITIONAL"
-  | "NO_DIR_IN_CREATE";
-export type MysqlConfig8_0SQLModeList = Array<MysqlConfig8_0SQLMode | (string & {})>;
+  | "NO_DIR_IN_CREATE"
+  | (string & {});
+export type MysqlConfig8_0SQLModeList = Array<MysqlConfig8_0SQLMode>;
 export type MysqlConfig8_0AuthPlugin =
   | "AUTH_PLUGIN_UNSPECIFIED"
   | "MYSQL_NATIVE_PASSWORD"
   | "CACHING_SHA2_PASSWORD"
   | "SHA256_PASSWORD"
   | "MYSQL_NO_LOGIN"
-  | "MDB_IAMPROXY_AUTH";
+  | "MDB_IAMPROXY_AUTH"
+  | (string & {});
 export type MysqlConfig8_0TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "READ_COMMITTED"
   | "REPEATABLE_READ"
-  | "SERIALIZABLE";
+  | "SERIALIZABLE"
+  | (string & {});
 export type MysqlConfig8_0BinlogRowImage =
   | "BINLOG_ROW_IMAGE_UNSPECIFIED"
   | "FULL"
   | "MINIMAL"
-  | "NOBLOB";
+  | "NOBLOB"
+  | (string & {});
 export type MysqlConfig8_0SlaveParallelType =
   | "SLAVE_PARALLEL_TYPE_UNSPECIFIED"
   | "DATABASE"
-  | "LOGICAL_CLOCK";
-export type MysqlConfig8_0LogSlowRateType = "LOG_SLOW_RATE_TYPE_UNSPECIFIED" | "SESSION" | "QUERY";
+  | "LOGICAL_CLOCK"
+  | (string & {});
+export type MysqlConfig8_0LogSlowRateType =
+  | "LOG_SLOW_RATE_TYPE_UNSPECIFIED"
+  | "SESSION"
+  | "QUERY"
+  | (string & {});
 export type MysqlConfig8_0LogSlowFilterType =
   | "LOG_SLOW_FILTER_TYPE_UNSPECIFIED"
   | "FULL_SCAN"
@@ -438,21 +461,22 @@ export type MysqlConfig8_0LogSlowFilterType =
   | "TMP_TABLE"
   | "TMP_TABLE_ON_DISK"
   | "FILESORT"
-  | "FILESORT_ON_DISK";
-export type MysqlConfig8_0LogSlowFilterTypeList = Array<
-  MysqlConfig8_0LogSlowFilterType | (string & {})
->;
+  | "FILESORT_ON_DISK"
+  | (string & {});
+export type MysqlConfig8_0LogSlowFilterTypeList = Array<MysqlConfig8_0LogSlowFilterType>;
 export type MysqlConfig8_0BinlogTransactionDependencyTracking =
   | "BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"
   | "COMMIT_ORDER"
   | "WRITESET"
-  | "WRITESET_SESSION";
+  | "WRITESET_SESSION"
+  | (string & {});
 export type MysqlConfig8_0AuditLogPolicy =
   | "AUDIT_LOG_POLICY_UNSPECIFIED"
   | "ALL"
   | "LOGINS"
   | "QUERIES"
-  | "NONE";
+  | "NONE"
+  | (string & {});
 export type MysqlConfig8_0InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_UNSPECIFIED"
   | "INNODB_CHANGE_BUFFERING_NONE"
@@ -460,7 +484,8 @@ export type MysqlConfig8_0InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_DELETES"
   | "INNODB_CHANGE_BUFFERING_CHANGES"
   | "INNODB_CHANGE_BUFFERING_PURGES"
-  | "INNODB_CHANGE_BUFFERING_ALL";
+  | "INNODB_CHANGE_BUFFERING_ALL"
+  | (string & {});
 /** Options and structure of `MysqlConfig8_0` reflects MySQL 8.0 configuration file. */
 export interface MysqlConfig8_0 {
   /** Size of the InnoDB buffer pool used for caching table and index data. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size) for details. */
@@ -478,13 +503,13 @@ export interface MysqlConfig8_0 {
   /** The maximum size in bytes of one packet. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_allowed_packet) for details. */
   maxAllowedPacket?: string | undefined;
   /** Authentication plugin used in the managed MySQL cluster. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_default_authentication_plugin) for details. */
-  defaultAuthenticationPlugin?: MysqlConfig8_0AuthPlugin | (string & {}) | undefined;
+  defaultAuthenticationPlugin?: MysqlConfig8_0AuthPlugin | undefined;
   /** Transaction log flush behaviour. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit) for details. */
   innodbFlushLogAtTrxCommit?: string | undefined;
   /** Max time in seconds for a transaction to wait for a row lock. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) for details. */
   innodbLockWaitTimeout?: string | undefined;
   /** Default transaction isolation level. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_transaction_isolation) for details. */
-  transactionIsolation?: MysqlConfig8_0TransactionIsolation | (string & {}) | undefined;
+  transactionIsolation?: MysqlConfig8_0TransactionIsolation | undefined;
   /** Print information about deadlocks in error log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) for details. */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_net_read_timeout) for details. */
@@ -552,13 +577,13 @@ export interface MysqlConfig8_0 {
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay) for details. */
   binlogGroupCommitSyncDelay?: string | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_row_image) for details. */
-  binlogRowImage?: MysqlConfig8_0BinlogRowImage | (string & {}) | undefined;
+  binlogRowImage?: MysqlConfig8_0BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events) for details. */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-source.html#sysvar_rpl_semi_sync_master_wait_for_slave_count) for details. */
   rplSemiSyncMasterWaitForSlaveCount?: string | undefined;
   /** When using a multi-threaded replica, this variable specifies the policy used to decide which transactions are allowed to execute in parallel on the replica. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_slave_parallel_type) for details. */
-  slaveParallelType?: MysqlConfig8_0SlaveParallelType | (string & {}) | undefined;
+  slaveParallelType?: MysqlConfig8_0SlaveParallelType | undefined;
   /** Sets the number of applier threads for executing replication transactions in parallel. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_slave_parallel_workers) for details. */
   slaveParallelWorkers?: string | undefined;
   /** The time limit for regular expression matching operations performed by REGEXP_LIKE and similar functions. See [MySQL documentation](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_regexp_time_limit) for details. */
@@ -588,7 +613,7 @@ export interface MysqlConfig8_0 {
   /** Query execution time, after which query to be logged unconditionally, that is, `log_slow_rate_limit` will not apply to it. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#slow_query_log_always_write_time) for details. */
   slowQueryLogAlwaysWriteTime?: number | undefined;
   /** Specifies slow log granularity for `log_slow_rate_limit` QUERY or SESSION value. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_type) for details. */
-  logSlowRateType?: MysqlConfig8_0LogSlowRateType | (string & {}) | undefined;
+  logSlowRateType?: MysqlConfig8_0LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_rate_limit) for details. */
   logSlowRateLimit?: string | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log. See [Percona documentation](https://www.percona.com/doc/percona-server/8.0/diagnostics/slow_extended.html#log_slow_sp_statements) for details. */
@@ -606,7 +631,6 @@ export interface MysqlConfig8_0 {
   /** Specifies how the source mysqld generates the dependency information that it writes in the binary log to help replicas determine which transactions can be executed in parallel. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/replication-options-binary-log.html#sysvar_binlog_transaction_dependency_tracking). */
   binlogTransactionDependencyTracking?:
     | MysqlConfig8_0BinlogTransactionDependencyTracking
-    | (string & {})
     | undefined;
   /** Config specific will be all changes to a table take effect immediately or you must use COMMIT to accept a transaction or ROLLBACK to cancel it. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_autocommit). */
   autocommit?: boolean | undefined;
@@ -633,7 +657,7 @@ export interface MysqlConfig8_0 {
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_execution_time) */
   maxExecutionTime?: string | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/audit-log-reference.html#sysvar_audit_log_policy) */
-  auditLogPolicy?: MysqlConfig8_0AuditLogPolicy | (string & {}) | undefined;
+  auditLogPolicy?: MysqlConfig8_0AuditLogPolicy | undefined;
   /** Limit callbacks to improve performance for semisynchronous replication For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_replication_sender_observe_commit_only). */
   replicationSenderObserveCommitOnly?: boolean | undefined;
   /** Use shared locks, and avoid unnecessary lock acquisitions, to improve performance for semisynchronous replication For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/replication-options-replica.html#sysvar_replication_optimize_for_static_plugin_config). */
@@ -645,7 +669,7 @@ export interface MysqlConfig8_0 {
   /** Force ssl on all hosts (require_secure_transport) */
   mdbForceSsl?: boolean | undefined;
   /** An optimization for change buffering For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
-  innodbChangeBuffering?: MysqlConfig8_0InnodbChangeBuffering | (string & {}) | undefined;
+  innodbChangeBuffering?: MysqlConfig8_0InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_max_write_lock_count). */
   maxWriteLockCount?: string | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.0/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
@@ -673,23 +697,31 @@ export type MysqlConfig8_4SQLMode =
   | "TIME_TRUNCATE_FRACTIONAL"
   | "ANSI"
   | "TRADITIONAL"
-  | "NO_DIR_IN_CREATE";
-export type MysqlConfig8_4SQLModeList = Array<MysqlConfig8_4SQLMode | (string & {})>;
+  | "NO_DIR_IN_CREATE"
+  | (string & {});
+export type MysqlConfig8_4SQLModeList = Array<MysqlConfig8_4SQLMode>;
 export type MysqlConfig8_4TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "READ_COMMITTED"
   | "REPEATABLE_READ"
-  | "SERIALIZABLE";
+  | "SERIALIZABLE"
+  | (string & {});
 export type MysqlConfig8_4BinlogRowImage =
   | "BINLOG_ROW_IMAGE_UNSPECIFIED"
   | "FULL"
   | "MINIMAL"
-  | "NOBLOB";
+  | "NOBLOB"
+  | (string & {});
 export type MysqlConfig8_4SlaveParallelType =
   | "SLAVE_PARALLEL_TYPE_UNSPECIFIED"
   | "DATABASE"
-  | "LOGICAL_CLOCK";
-export type MysqlConfig8_4LogSlowRateType = "LOG_SLOW_RATE_TYPE_UNSPECIFIED" | "SESSION" | "QUERY";
+  | "LOGICAL_CLOCK"
+  | (string & {});
+export type MysqlConfig8_4LogSlowRateType =
+  | "LOG_SLOW_RATE_TYPE_UNSPECIFIED"
+  | "SESSION"
+  | "QUERY"
+  | (string & {});
 export type MysqlConfig8_4LogSlowFilterType =
   | "LOG_SLOW_FILTER_TYPE_UNSPECIFIED"
   | "FULL_SCAN"
@@ -697,16 +729,16 @@ export type MysqlConfig8_4LogSlowFilterType =
   | "TMP_TABLE"
   | "TMP_TABLE_ON_DISK"
   | "FILESORT"
-  | "FILESORT_ON_DISK";
-export type MysqlConfig8_4LogSlowFilterTypeList = Array<
-  MysqlConfig8_4LogSlowFilterType | (string & {})
->;
+  | "FILESORT_ON_DISK"
+  | (string & {});
+export type MysqlConfig8_4LogSlowFilterTypeList = Array<MysqlConfig8_4LogSlowFilterType>;
 export type MysqlConfig8_4AuditLogPolicy =
   | "AUDIT_LOG_POLICY_UNSPECIFIED"
   | "ALL"
   | "LOGINS"
   | "QUERIES"
-  | "NONE";
+  | "NONE"
+  | (string & {});
 export type MysqlConfig8_4InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_UNSPECIFIED"
   | "INNODB_CHANGE_BUFFERING_NONE"
@@ -714,7 +746,8 @@ export type MysqlConfig8_4InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_DELETES"
   | "INNODB_CHANGE_BUFFERING_CHANGES"
   | "INNODB_CHANGE_BUFFERING_PURGES"
-  | "INNODB_CHANGE_BUFFERING_ALL";
+  | "INNODB_CHANGE_BUFFERING_ALL"
+  | (string & {});
 /** Options and structure of `MysqlConfig8_4` reflects MySQL 8.4 configuration file */
 export interface MysqlConfig8_4 {
   /** Size of the InnoDB buffer pool used for caching table and index data. For details, see [MySQL documentation for the parameter](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size). */
@@ -734,7 +767,7 @@ export interface MysqlConfig8_4 {
   /** Max time in seconds for a transaction to wait for a row lock For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) */
   innodbLockWaitTimeout?: string | undefined;
   /** Default transaction isolation level. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_transaction_isolation) */
-  transactionIsolation?: MysqlConfig8_4TransactionIsolation | (string & {}) | undefined;
+  transactionIsolation?: MysqlConfig8_4TransactionIsolation | undefined;
   /** Print information about deadlocks in error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_net_read_timeout) */
@@ -802,13 +835,13 @@ export interface MysqlConfig8_4 {
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay). */
   binlogGroupCommitSyncDelay?: string | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_row_image). */
-  binlogRowImage?: MysqlConfig8_4BinlogRowImage | (string & {}) | undefined;
+  binlogRowImage?: MysqlConfig8_4BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events). */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-master.html#sysvar_rpl_semi_sync_master_wait_for_slave_count). */
   rplSemiSyncMasterWaitForSlaveCount?: string | undefined;
   /** When using a multithreaded replica, this variable specifies the policy used to decide which transactions are allowed to execute in parallel on the replica. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_slave_parallel_type). */
-  slaveParallelType?: MysqlConfig8_4SlaveParallelType | (string & {}) | undefined;
+  slaveParallelType?: MysqlConfig8_4SlaveParallelType | undefined;
   /** Sets the number of applier threads for executing replication transactions in parallel. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_slave_parallel_workers). */
   slaveParallelWorkers?: string | undefined;
   /** The time limit for regular expression matching operations performed by REGEXP_LIKE and similar functions For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_regexp_time_limit). */
@@ -838,7 +871,7 @@ export interface MysqlConfig8_4 {
   /** Query execution time, after which query to be logged unconditionally, that is, log_slow_rate_limit will not apply to it For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#slow_query_log_always_write_time). */
   slowQueryLogAlwaysWriteTime?: number | undefined;
   /** Specifies slow log granularity for log_slow_rate_limit: QUERY or SESSION For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#log_slow_rate_type). */
-  logSlowRateType?: MysqlConfig8_4LogSlowRateType | (string & {}) | undefined;
+  logSlowRateType?: MysqlConfig8_4LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#log_slow_rate_limit). */
   logSlowRateLimit?: string | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/8.4/diagnostics/slow_extended.html#log_slow_sp_statements). */
@@ -878,7 +911,7 @@ export interface MysqlConfig8_4 {
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_execution_time) */
   maxExecutionTime?: string | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/audit-log-reference.html#sysvar_audit_log_policy) */
-  auditLogPolicy?: MysqlConfig8_4AuditLogPolicy | (string & {}) | undefined;
+  auditLogPolicy?: MysqlConfig8_4AuditLogPolicy | undefined;
   /** Limit callbacks to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_replication_sender_observe_commit_only). */
   replicationSenderObserveCommitOnly?: boolean | undefined;
   /** Use shared locks, and avoid unnecessary lock acquisitions, to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html#sysvar_replication_optimize_for_static_plugin_config). */
@@ -894,7 +927,7 @@ export interface MysqlConfig8_4 {
   /** Force ssl on all hosts (require_secure_transport) */
   mdbForceSsl?: boolean | undefined;
   /** An optimization for change buffering For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
-  innodbChangeBuffering?: MysqlConfig8_4InnodbChangeBuffering | (string & {}) | undefined;
+  innodbChangeBuffering?: MysqlConfig8_4InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_max_write_lock_count). */
   maxWriteLockCount?: string | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
@@ -923,19 +956,26 @@ export type MysqlConfig9_7SQLMode =
   | "ANSI"
   | "TRADITIONAL"
   | "NO_DIR_IN_CREATE"
-  | "INTERPRET_UTF8_AS_UTF8MB4";
-export type MysqlConfig9_7SQLModeList = Array<MysqlConfig9_7SQLMode | (string & {})>;
+  | "INTERPRET_UTF8_AS_UTF8MB4"
+  | (string & {});
+export type MysqlConfig9_7SQLModeList = Array<MysqlConfig9_7SQLMode>;
 export type MysqlConfig9_7TransactionIsolation =
   | "TRANSACTION_ISOLATION_UNSPECIFIED"
   | "READ_COMMITTED"
   | "REPEATABLE_READ"
-  | "SERIALIZABLE";
+  | "SERIALIZABLE"
+  | (string & {});
 export type MysqlConfig9_7BinlogRowImage =
   | "BINLOG_ROW_IMAGE_UNSPECIFIED"
   | "FULL"
   | "MINIMAL"
-  | "NOBLOB";
-export type MysqlConfig9_7LogSlowRateType = "LOG_SLOW_RATE_TYPE_UNSPECIFIED" | "SESSION" | "QUERY";
+  | "NOBLOB"
+  | (string & {});
+export type MysqlConfig9_7LogSlowRateType =
+  | "LOG_SLOW_RATE_TYPE_UNSPECIFIED"
+  | "SESSION"
+  | "QUERY"
+  | (string & {});
 export type MysqlConfig9_7LogSlowFilterType =
   | "LOG_SLOW_FILTER_TYPE_UNSPECIFIED"
   | "FULL_SCAN"
@@ -943,16 +983,16 @@ export type MysqlConfig9_7LogSlowFilterType =
   | "TMP_TABLE"
   | "TMP_TABLE_ON_DISK"
   | "FILESORT"
-  | "FILESORT_ON_DISK";
-export type MysqlConfig9_7LogSlowFilterTypeList = Array<
-  MysqlConfig9_7LogSlowFilterType | (string & {})
->;
+  | "FILESORT_ON_DISK"
+  | (string & {});
+export type MysqlConfig9_7LogSlowFilterTypeList = Array<MysqlConfig9_7LogSlowFilterType>;
 export type MysqlConfig9_7AuditLogPolicy =
   | "AUDIT_LOG_POLICY_UNSPECIFIED"
   | "ALL"
   | "LOGINS"
   | "QUERIES"
-  | "NONE";
+  | "NONE"
+  | (string & {});
 export type MysqlConfig9_7InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_UNSPECIFIED"
   | "INNODB_CHANGE_BUFFERING_NONE"
@@ -960,7 +1000,8 @@ export type MysqlConfig9_7InnodbChangeBuffering =
   | "INNODB_CHANGE_BUFFERING_DELETES"
   | "INNODB_CHANGE_BUFFERING_CHANGES"
   | "INNODB_CHANGE_BUFFERING_PURGES"
-  | "INNODB_CHANGE_BUFFERING_ALL";
+  | "INNODB_CHANGE_BUFFERING_ALL"
+  | (string & {});
 /** Options and structure of `MysqlConfig9_7` reflects MySQL 9.7 configuration file */
 export interface MysqlConfig9_7 {
   /** Size of the InnoDB buffer pool used for caching table and index data. For details, see [MySQL documentation for the parameter](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_buffer_pool_size). */
@@ -980,7 +1021,7 @@ export interface MysqlConfig9_7 {
   /** Max time in seconds for a transaction to wait for a row lock For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_lock_wait_timeout) */
   innodbLockWaitTimeout?: string | undefined;
   /** Default transaction isolation level. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_transaction_isolation) */
-  transactionIsolation?: MysqlConfig9_7TransactionIsolation | (string & {}) | undefined;
+  transactionIsolation?: MysqlConfig9_7TransactionIsolation | undefined;
   /** Print information about deadlocks in error log For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_print_all_deadlocks) */
   innodbPrintAllDeadlocks?: boolean | undefined;
   /** The number of seconds to wait for more data from a connection before aborting the read. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_net_read_timeout) */
@@ -1046,7 +1087,7 @@ export interface MysqlConfig9_7 {
   /** Controls how many microseconds the binary log commit waits before synchronizing the binary log file to disk. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_binlog_group_commit_sync_delay). */
   binlogGroupCommitSyncDelay?: string | undefined;
   /** For MySQL row-based replication, this variable determines how row images are written to the binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_binlog_row_image). */
-  binlogRowImage?: MysqlConfig9_7BinlogRowImage | (string & {}) | undefined;
+  binlogRowImage?: MysqlConfig9_7BinlogRowImage | undefined;
   /** When enabled, it causes the server to write informational log events such as row query log events into its binary log. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-binary-log.html#sysvar_binlog_rows_query_log_events). */
   binlogRowsQueryLogEvents?: boolean | undefined;
   /** The number of replica acknowledgments the source must receive per transaction before proceeding. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-source.html#sysvar_rpl_semi_sync_source_wait_for_replica_count). */
@@ -1080,7 +1121,7 @@ export interface MysqlConfig9_7 {
   /** Query execution time, after which query to be logged unconditionally, that is, log_slow_rate_limit will not apply to it For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#slow_query_log_always_write_time). */
   slowQueryLogAlwaysWriteTime?: number | undefined;
   /** Specifies slow log granularity for log_slow_rate_limit: QUERY or SESSION For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#log_slow_rate_type). */
-  logSlowRateType?: MysqlConfig9_7LogSlowRateType | (string & {}) | undefined;
+  logSlowRateType?: MysqlConfig9_7LogSlowRateType | undefined;
   /** Specifies what fraction of session/query should be logged. Logging is enabled for every nth session/query. For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#log_slow_rate_limit). */
   logSlowRateLimit?: string | undefined;
   /** When TRUE, statements executed by stored procedures are logged to the slow log For details, see [Percona documentation for the variable](https://www.percona.com/doc/percona-server/9.7/diagnostics/slow_extended.html#log_slow_sp_statements). */
@@ -1120,7 +1161,7 @@ export interface MysqlConfig9_7 {
   /** The execution timeout for SELECT statements, in milliseconds. If the value is 0, timeouts are not enabled. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_execution_time) */
   maxExecutionTime?: string | undefined;
   /** The policy controlling how the audit log plugin writes events to its log file For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/audit-log-reference.html#sysvar_audit_log_policy) */
-  auditLogPolicy?: MysqlConfig9_7AuditLogPolicy | (string & {}) | undefined;
+  auditLogPolicy?: MysqlConfig9_7AuditLogPolicy | undefined;
   /** Limit callbacks to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-replica.html#sysvar_replication_sender_observe_commit_only). */
   replicationSenderObserveCommitOnly?: boolean | undefined;
   /** Use shared locks, and avoid unnecessary lock acquisitions, to improve performance for semisynchronous replication For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/replication-options-replica.html#sysvar_replication_optimize_for_static_plugin_config). */
@@ -1136,7 +1177,7 @@ export interface MysqlConfig9_7 {
   /** Force ssl on all hosts (require_secure_transport) */
   mdbForceSsl?: boolean | undefined;
   /** An optimization for change buffering For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_change_buffering). */
-  innodbChangeBuffering?: MysqlConfig9_7InnodbChangeBuffering | (string & {}) | undefined;
+  innodbChangeBuffering?: MysqlConfig9_7InnodbChangeBuffering | undefined;
   /** Permit some pending read lock requests interval P.S. Should be UInt64, but java fails to handle UInt64 limits For details, see [Percona documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_write_lock_count). */
   maxWriteLockCount?: string | undefined;
   /** Partitions the adaptive hash index search system. For details, see [MySQL documentation for the variable](https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index_parts) */
@@ -1229,12 +1270,13 @@ export type DeletionProtectionMode =
   | "DELETION_PROTECTION_MODE_UNSPECIFIED"
   | "DELETION_PROTECTION_MODE_DISABLED"
   | "DELETION_PROTECTION_MODE_ENABLED"
-  | "DELETION_PROTECTION_MODE_INHERITED";
+  | "DELETION_PROTECTION_MODE_INHERITED"
+  | (string & {});
 export interface DatabaseSpec {
   /** Name of the database. */
   name?: string | undefined;
   /** Deletion Protection inhibits deletion of the database Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
 }
 export type DatabaseSpecList = Array<DatabaseSpec>;
 export type PermissionPrivilege =
@@ -1257,8 +1299,9 @@ export type PermissionPrivilege =
   | "SHOW_VIEW"
   | "TRIGGER"
   | "UPDATE"
-  | "REFERENCES";
-export type PermissionPrivilegeList = Array<PermissionPrivilege | (string & {})>;
+  | "REFERENCES"
+  | (string & {});
+export type PermissionPrivilegeList = Array<PermissionPrivilege>;
 export interface Permission {
   /** Name of the database that the permission grants access to. */
   databaseName?: string | undefined;
@@ -1273,8 +1316,9 @@ export type GlobalPermission =
   | "PROCESS"
   | "FLUSH_OPTIMIZER_COSTS"
   | "SHOW_ROUTINE"
-  | "MDB_ADMIN";
-export type GlobalPermissionList = Array<GlobalPermission | (string & {})>;
+  | "MDB_ADMIN"
+  | (string & {});
+export type GlobalPermissionList = Array<GlobalPermission>;
 export interface ConnectionLimits {
   /** The maximum permitted number of user questions per hour. */
   maxQuestionsPerHour?: string | undefined;
@@ -1291,7 +1335,8 @@ export type AuthPlugin =
   | "CACHING_SHA2_PASSWORD"
   | "SHA256_PASSWORD"
   | "MYSQL_NO_LOGIN"
-  | "MDB_IAMPROXY_AUTH";
+  | "MDB_IAMPROXY_AUTH"
+  | (string & {});
 /** A message representing Connection Manager integration details and settings for a user in a cluster. */
 export interface UserConnectionManager {
   /** ID of the Connection Manager connection corresponding to the user. Ignored if specified in update requests. */
@@ -1305,7 +1350,7 @@ export interface UserSpec {
   /** Name of the user. */
   name?: string | undefined;
   /** Password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions granted to the user to access specific databases. One permission per database. When a permission for a database is set, the user will have access to the database. */
   permissions?: PermissionList | undefined;
   /** Set of global permissions to grant to the user. */
@@ -1313,11 +1358,11 @@ export interface UserSpec {
   /** Set of user connection limits. */
   connectionLimits?: ConnectionLimits | undefined;
   /** User authentication plugin. */
-  authenticationPlugin?: AuthPlugin | (string & {}) | undefined;
+  authenticationPlugin?: AuthPlugin | undefined;
   /** Generate password using Connection Manager. */
-  generatePassword?: string | Redacted.Redacted<string> | undefined;
+  generatePassword?: boolean | undefined;
   /** Deletion Protection inhibits deletion of the user Default value: `DELETION_PROTECTION_MODE_DISABLED` (protection is disabled) */
-  deletionProtectionMode?: DeletionProtectionMode | (string & {}) | undefined;
+  deletionProtectionMode?: DeletionProtectionMode | undefined;
   /** Connection Manager Connection and settings associated with user */
   userConnectionManager?: UserConnectionManager | undefined;
 }
@@ -1332,11 +1377,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weelky maintenance window settings. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
   hour?: string | undefined;
 }
@@ -1382,10 +1428,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -1415,7 +1462,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the cluster as `key:value` pairs. */
   labels?: StringMap | undefined;
   /** Deployment environment of the MySQL cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration of the cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Configuration of databases in the cluster. */
@@ -1585,7 +1632,7 @@ export interface ClusterConfig {
   /** Cluster-wide Connection Manager integration configuration */
   connectionManager?: ClusterConnectionManager | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -1594,7 +1641,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 /** A planned maintenance operation. */
 export interface MaintenanceOperation {
   /** Information about this maintenance operation. */
@@ -1682,8 +1730,12 @@ export interface ListBackupsRequest {
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous [ClusterService.ListBackups] request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupCreationType = "BACKUP_CREATION_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
-export type BackupBackupStatus = "BACKUP_STATUS_UNSPECIFIED" | "DONE" | "CREATING";
+export type BackupBackupCreationType =
+  | "BACKUP_CREATION_TYPE_UNSPECIFIED"
+  | "AUTOMATED"
+  | "MANUAL"
+  | (string & {});
+export type BackupBackupStatus = "BACKUP_STATUS_UNSPECIFIED" | "DONE" | "CREATING" | (string & {});
 /** An object that represents MySQL backup. See [the documentation](/docs/managed-mysql/concepts/backup) for details. */
 export interface Backup {
   /** ID of the backup. */
@@ -1780,10 +1832,16 @@ export interface ListHostsRequest {
   /** Page token that can be used to iterate through multiple pages of results. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous [ClusterService.ListHosts] request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA";
-export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | "READONLY";
-export type ServiceType = "TYPE_UNSPECIFIED" | "MYSQL";
-export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "READONLY";
+export type HostRole = "ROLE_UNKNOWN" | "MASTER" | "REPLICA" | (string & {});
+export type HostHealth =
+  | "HEALTH_UNKNOWN"
+  | "ALIVE"
+  | "DEAD"
+  | "DEGRADED"
+  | "READONLY"
+  | (string & {});
+export type ServiceType = "TYPE_UNSPECIFIED" | "MYSQL" | (string & {});
+export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "READONLY" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. If the field has default value, it is not returned in the response. */
   type: ServiceType;
@@ -1829,14 +1887,15 @@ export type ListClusterLogsRequestServiceType =
   | "MYSQL_ERROR"
   | "MYSQL_GENERAL"
   | "MYSQL_SLOW_QUERY"
-  | "MYSQL_AUDIT";
+  | "MYSQL_AUDIT"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the cluster to request logs for. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from the logs table to request. If no columns are specified, complete log records are returned. */
   columnFilter?: StringList | undefined;
   /** The log type. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request. The logs in the response will be within [from_time] to [to_time] range. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request. The logs in the response will be within [from_time] to [to_time] range. */
@@ -1932,12 +1991,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the cluster to reschedule the maintenance operation for. To get this ID, make a [ClusterService.List] request. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if `IMMEDIATE` reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -1973,7 +2033,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the new cluster as `key:value` pairs. */
   labels?: StringMap | undefined;
   /** Deployment environment of the new cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration of the new cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Configuration of hosts in the new cluster. */
@@ -2117,10 +2177,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -2718,20 +2782,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -2801,7 +2865,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(544, __c17, 0),
+          message: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2809,8 +2873,8 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(130, __c4, 2),
-          nextPageToken: S.String,
+          logs: __S(130, __c4, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2837,8 +2901,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(161, __c5, 1),
-          nextPageToken: S.String,
+          operations: __S(161, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3160,21 +3224,25 @@ function __c18(j: number): any {
           longQueryTime: S.optional(S.Number),
           generalLog: S.optional(S.Boolean),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
-          defaultAuthenticationPlugin: S.optional(S.String),
+          defaultAuthenticationPlugin: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED"),
+          ),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3199,10 +3267,14 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
-          slaveParallelType: S.optional(S.String),
+          slaveParallelType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
+          ),
           slaveParallelWorkers: S.optional(S.String),
           mdbPreserveBinlogBytes: S.optional(S.String),
           interactiveTimeout: S.optional(S.String),
@@ -3217,15 +3289,19 @@ function __c18(j: number): any {
           showCompatibility56: S.optional(S.Boolean.pipe(T.Body("showCompatibility_56"))),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
           innodbCompressionLevel: S.optional(S.String),
-          binlogTransactionDependencyTracking: S.optional(S.String),
+          binlogTransactionDependencyTracking: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"),
+          ),
           autocommit: S.optional(S.Boolean),
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
@@ -3237,15 +3313,19 @@ function __c18(j: number): any {
           queryCacheType: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           queryResponseTimeStats: S.optional(S.Boolean),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           innodbLruScanDepth: S.optional(S.String),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
         }),
@@ -3258,21 +3338,25 @@ function __c18(j: number): any {
           longQueryTime: S.optional(S.Number),
           generalLog: S.optional(S.Boolean),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
-          defaultAuthenticationPlugin: S.optional(S.String),
+          defaultAuthenticationPlugin: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED"),
+          ),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3297,10 +3381,14 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
-          slaveParallelType: S.optional(S.String),
+          slaveParallelType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
+          ),
           slaveParallelWorkers: S.optional(S.String),
           regexpTimeLimit: S.optional(S.String),
           mdbPreserveBinlogBytes: S.optional(S.String),
@@ -3315,15 +3403,19 @@ function __c18(j: number): any {
           lowerCaseTableNames: S.optional(S.String),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
           innodbCompressionLevel: S.optional(S.String),
-          binlogTransactionDependencyTracking: S.optional(S.String),
+          binlogTransactionDependencyTracking: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"),
+          ),
           autocommit: S.optional(S.Boolean),
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
@@ -3332,17 +3424,21 @@ function __c18(j: number): any {
           maxDigestLength: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
           innodbLruScanDepth: S.optional(S.String),
           sqlRequirePrimaryKey: S.optional(S.Boolean),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
         }),
@@ -3354,20 +3450,22 @@ function __c18(j: number): any {
           maxConnections: S.optional(S.String),
           longQueryTime: S.optional(S.Number),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3392,10 +3490,14 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
-          slaveParallelType: S.optional(S.String),
+          slaveParallelType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
+          ),
           slaveParallelWorkers: S.optional(S.String),
           regexpTimeLimit: S.optional(S.String),
           mdbPreserveBinlogBytes: S.optional(S.String),
@@ -3410,10 +3512,12 @@ function __c18(j: number): any {
           lowerCaseTableNames: S.optional(S.String),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
@@ -3426,11 +3530,13 @@ function __c18(j: number): any {
           maxDigestLength: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
           innodbLruScanDepth: S.optional(S.String),
@@ -3438,7 +3544,9 @@ function __c18(j: number): any {
           mdbUseAsyncReplication: S.optional(S.Boolean),
           mdbAsyncAllowedLag: S.optional(S.String),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
         }),
@@ -3450,20 +3558,22 @@ function __c18(j: number): any {
           maxConnections: S.optional(S.String),
           longQueryTime: S.optional(S.Number),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3487,7 +3597,9 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncSourceWaitForReplicaCount: S.optional(S.String),
           replicaParallelWorkers: S.optional(S.String),
@@ -3504,10 +3616,12 @@ function __c18(j: number): any {
           lowerCaseTableNames: S.optional(S.String),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
@@ -3520,11 +3634,13 @@ function __c18(j: number): any {
           maxDigestLength: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
           innodbLruScanDepth: S.optional(S.String),
@@ -3532,7 +3648,9 @@ function __c18(j: number): any {
           mdbUseAsyncReplication: S.optional(S.Boolean),
           mdbAsyncAllowedLag: S.optional(S.String),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
           innodbRedoLogCapacity: S.optional(S.String),
@@ -3541,43 +3659,43 @@ function __c18(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
-          dataTransfer: S.optional(S.Boolean),
-          yandexQuery: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          yandexQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          sessionsSamplingInterval: S.optional(S.String),
-          statementsSamplingInterval: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          sessionsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          statementsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PerformanceDiagnostics" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          emergencyUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          connectionsFolderId: S.optional(S.String),
-          secretsFolderId: S.optional(S.String),
+          connectionsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClusterConnectionManager" });
     case 10:
@@ -3585,8 +3703,8 @@ function __c18(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 12:
@@ -3599,10 +3717,10 @@ function __c18(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(581, __c18, 5)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 14:
@@ -3610,7 +3728,7 @@ function __c18(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(590, __c18, 14)),
+          slots: S.optional(__S(590, __c18, 14)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 16:
@@ -3627,9 +3745,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -3749,9 +3867,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -3791,7 +3909,7 @@ function __c25(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           mysqlConfig57: S.optional(__S(802, __c25, 2).pipe(T.Body("mysqlConfig_5_7"))),
           mysqlConfig80: S.optional(__S(803, __c25, 3).pipe(T.Body("mysqlConfig_8_0"))),
           mysqlConfig84: S.optional(__S(804, __c25, 4).pipe(T.Body("mysqlConfig_8_4"))),
@@ -3802,39 +3920,39 @@ function __c25(j: number): any {
           performanceDiagnostics: S.optional(__S(583, __c18, 7)),
           backupRetainPeriodDays: S.optional(S.String),
           diskSizeAutoscaling: S.optional(__S(584, __c18, 8)),
-          fullVersion: S.String,
+          fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(585, __c18, 9)),
         }),
       ).annotate({ identifier: "ClusterConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(544, __c17, 0),
-          environment: S.String,
-          monitoring: __S(801, __c25, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(801, __c25, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(806, __c25, 6)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           maintenanceWindow: S.optional(__S(588, __c18, 12)),
           plannedOperation: S.optional(__S(807, __c25, 7)),
-          securityGroupIds: __S(512, __c16, 0),
-          deletionProtection: S.Boolean,
-          hostGroupIds: __S(512, __c16, 0),
+          securityGroupIds: __S(512, __c16, 0).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          hostGroupIds: __S(512, __c16, 0).pipe(S.withDecodingDefaultKey([])),
           diskEncryptionKeyId: S.optional(S.String),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindows: S.optional(__S(592, __c18, 16)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
@@ -3860,8 +3978,8 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(864, __c27, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(864, __c27, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -3877,16 +3995,16 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(896, __c28, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -3911,15 +4029,15 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String,
-          type: S.String,
-          status: S.String,
-          journalSize: S.String,
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("BACKUP_STATUS_UNSPECIFIED")),
+          journalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -3927,8 +4045,8 @@ function __c29(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(930, __c29, 2),
-          nextPageToken: S.String,
+          backups: __S(930, __c29, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -3956,8 +4074,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(961, __c30, 1),
-          nextPageToken: S.String,
+          clusters: __S(961, __c30, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -3982,8 +4100,8 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          health: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -3991,18 +4109,18 @@ function __c31(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(608, __c19, 0)),
-          role: S.String,
-          health: S.String,
-          services: __S(994, __c31, 2),
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
-          replicationSource: S.String,
-          backupPriority: S.String,
-          priority: S.String,
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNKNOWN")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          services: __S(994, __c31, 2).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          replicationSource: S.String.pipe(S.withDecodingDefaultKey("")),
+          backupPriority: S.String.pipe(S.withDecodingDefaultKey("0")),
+          priority: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Host" });
     case 4:
@@ -4010,8 +4128,8 @@ function __c31(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(996, __c31, 4),
-          nextPageToken: S.String,
+          hosts: __S(996, __c31, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }

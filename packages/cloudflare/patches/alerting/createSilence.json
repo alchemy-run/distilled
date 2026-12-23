@@ -2,11 +2,6 @@
   "description": "Align alerting#SilencesCreate with distilled cloudflare/alerting createSilence",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.alerting#CreateSilence/input/target",
-      "value": "com.cloudflare.alerting#CreateSilenceRequest"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.alerting#CreateSilence/errors",
       "value": [

@@ -2,16 +2,6 @@
   "description": "Align magic_transit#RoutesUpdate with distilled cloudflare/magic-transit updateRoute",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#UpdateRoute/input/target",
-      "value": "com.cloudflare.magic_transit#UpdateRouteRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.magic_transit#UpdateRoute/output/target",
-      "value": "com.cloudflare.magic_transit#UpdateRouteResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.magic_transit#UpdateRoute/errors",
       "value": [

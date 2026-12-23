@@ -2,16 +2,6 @@
   "description": "Align zero_trust#AccessUsersActiveSessionsList with distilled cloudflare/zero-trust listAccessUserActiveSessions",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessUserActiveSessions/input/target",
-      "value": "com.cloudflare.zero_trust#ListAccessUserActiveSessionsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#ListAccessUserActiveSessions/output/target",
-      "value": "com.cloudflare.zero_trust#ListAccessUserActiveSessionsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.zero_trust#ListAccessUserActiveSessions/traits/smithy.api#paginated",
       "value": {

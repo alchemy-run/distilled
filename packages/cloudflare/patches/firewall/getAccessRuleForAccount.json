@@ -2,18 +2,8 @@
   "description": "Align firewall#AccessRulesGetForAccount with distilled cloudflare/firewall getAccessRuleForAccount",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#GetAccessRuleForAccount/input/target",
-      "value": "com.cloudflare.firewall#GetAccessRuleForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.firewall#GetAccessRuleForAccount/output/target",
-      "value": "com.cloudflare.firewall#GetAccessRuleForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.firewall#GetAccessRuleForAccount/errors",
+      "path": "/shapes/com.cloudflare.firewall#IpAccessRulesForAnAccountGetAnIpAccessRule/errors",
       "value": [
         {
           "target": "com.cloudflare.firewall#AccessRuleNotFound"

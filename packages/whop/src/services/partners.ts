@@ -117,7 +117,7 @@ export interface AcceptPartnerBusinessCommissionAdvanceRequest {
   /** Reviewed payment amount in USD. */
   expected_amount_usd: string;
   /** Signed offer token returned by the partner business response. Requires partner:commission_advance:accept permission to retrieve. */
-  offer_token: string | Redacted.Redacted<string>;
+  offer_token: Redacted.Redacted<string>;
   /** Reviewed CPA terms version. */
   terms_version: string;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
@@ -161,7 +161,7 @@ export interface PartnerAdvance {
   /** When the CPA payment was funded. */
   funded_at: string | null;
   /** Signed offer valid for 15 minutes. Submit unchanged when accepting. Null unless the caller may accept this offer. */
-  offer_token: string | Redacted.Redacted<string> | null;
+  offer_token: Redacted.Redacted<string> | null;
   /** Processing required in a rolling 30-day period to qualify, in USD. */
   processing_target: Money;
   /** Projected payment volume (cards and BNPL) over 60 days, in USD. */
@@ -412,7 +412,10 @@ export type AccountRequiredActionAction =
   | "confirm_tax_details"
   | "accept_payout_terms"
   | "enable_two_factor_authentication"
-  | "respond_to_abuse_report";
+  | "respond_to_abuse_report"
+  | "update_external_account"
+  | "negative_balance_repayment"
+  | "review_sales_tax_thresholds";
 export type AccountRequiredActionBlockedCapabilitiesList = Array<string>;
 /** required (act now) or pending (under review) */
 export type AccountRequiredActionStatus = "required" | "pending";

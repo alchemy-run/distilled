@@ -2,18 +2,8 @@
   "description": "Align getAccessApplicationForAccount rename and type Forbidden (403) — Cloudflare returns 403 as transient token back-pressure",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationForAccount/input/target",
-      "value": "com.cloudflare.zero_trust#GetAccessApplicationForAccountRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationForAccount/output/target",
-      "value": "com.cloudflare.zero_trust#GetAccessApplicationForAccountResponse"
-    },
-    {
       "op": "add",
-      "path": "/shapes/com.cloudflare.zero_trust#GetAccessApplicationForAccount/errors",
+      "path": "/shapes/com.cloudflare.zero_trust#AccessApplicationsGetAnAccessApplication/errors",
       "value": [
         {
           "target": "com.cloudflare.zero_trust#Forbidden"

@@ -235,7 +235,7 @@ export interface ConfirmDedicatedServerTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmDedicatedServerTerminationResponse = string;
 export interface CreateDedicatedServerAuthenticationSecretRequest {
@@ -254,7 +254,7 @@ export type DedicatedServerAccessTypeEnum =
 /** A structure describing the server's access */
 export interface DedicatedServerAccess {
   /** Password */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Application access type */
   type?: DedicatedServerAccessTypeEnum | undefined;
   /** Url */
@@ -342,7 +342,7 @@ export interface DedicatedServerBackupBackupQuota {
 /** A structure describing the SFTP access to a container */
 export interface DedicatedServerBackupBackupSftp {
   /** Sftp password. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Url */
   url?: string | null | undefined;
   /** Username */
@@ -353,7 +353,7 @@ export interface DedicatedServerBackupBackupSwift {
   /** Auth url. */
   authUrl?: string | null | undefined;
   /** Openstack password. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Openstack username to use swift. */
   username?: string | null | undefined;
 }
@@ -408,13 +408,13 @@ export interface CreateDedicatedServerFeatureBackupCloudPasswordRequest {
 /** A structure describing regenerated passwords */
 export interface DedicatedServerBackupBackupPassword {
   /** Password to reach the archive container through the sftp gw. */
-  sftpArchive?: string | Redacted.Redacted<string> | null | undefined;
+  sftpArchive?: Redacted.Redacted<string> | null | undefined;
   /** Password to reach the storage container through the sftp gw. */
-  sftpStorage?: string | Redacted.Redacted<string> | null | undefined;
+  sftpStorage?: Redacted.Redacted<string> | null | undefined;
   /** Password to reach the archive container through swift. */
-  swiftArchive?: string | Redacted.Redacted<string> | null | undefined;
+  swiftArchive?: Redacted.Redacted<string> | null | undefined;
   /** Password to reach the storage container through swift. */
-  swiftStorage?: string | Redacted.Redacted<string> | null | undefined;
+  swiftStorage?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateDedicatedServerFeatureBackupFTPRequest {
   /** The internal name of your dedicated server */
@@ -9934,7 +9934,7 @@ function __c154(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2465, __c154, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2465, __c154, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/dedicated/server", code: 200 })),
       ).annotate({ identifier: "ListDedicatedServerRequest" });
   }

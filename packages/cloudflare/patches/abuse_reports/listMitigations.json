@@ -2,16 +2,6 @@
   "description": "Align abuse_reports#MitigationsList with distilled cloudflare/abuse-reports listMitigations",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.abuse_reports#ListMitigations/input/target",
-      "value": "com.cloudflare.abuse_reports#ListMitigationsRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.abuse_reports#ListMitigations/output/target",
-      "value": "com.cloudflare.abuse_reports#ListMitigationsResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.abuse_reports#ListMitigations/traits/smithy.api#paginated",
       "value": {

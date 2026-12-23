@@ -15,9 +15,9 @@
  * be a host label is a `ConfigError` at setup, and no call fails for it.
  */
 
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { invalidHostLabelConfig } from "@distilled.cloud/core/protocol-http";
-import * as EffectConfig from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -49,11 +49,11 @@ export const apiBaseUrlFor = (serverPrefix: string): string =>
 const trimSlash = (url: string): string => url.replace(/\/+$/, "");
 
 const resolve = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly serverPrefix?: string | undefined;
   readonly apiBaseUrl?: string | undefined;
 }): Effect.Effect<Config, ConfigError> => {
-  const apiKey = Redacted.isRedacted(config.apiKey) ? config.apiKey : Redacted.make(config.apiKey);
+  const apiKey = config.apiKey;
   if (config.apiBaseUrl !== undefined) {
     return Effect.succeed({ apiKey, apiBaseUrl: trimSlash(config.apiBaseUrl) });
   }
@@ -85,14 +85,14 @@ const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credenti
  * checked when the layer is built.
  */
 export const fromApiKey = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly serverPrefix?: string;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials, ConfigError> => layer(resolve(config));
 
 /**
  * Reads `MAILCHIMP_API_KEY` (required) and the optional
- * `MAILCHIMP_SERVER_PREFIX` through Effect `Config`, so it follows whatever
+ * `MAILCHIMP_SERVER_PREFIX` through `@distilled.cloud/core/config`, so it follows whatever
  * `ConfigProvider` is installed -- in a Worker, one built from `env`. They
  * are read, and checked, once: when the layer is built.
  */
@@ -144,23 +144,23 @@ export type TransactionalCredentialsError = Effect.Error<
 >;
 
 const resolveTransactional = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string | undefined;
 }): TransactionalConfig => ({
-  apiKey: Redacted.isRedacted(config.apiKey) ? config.apiKey : Redacted.make(config.apiKey),
+  apiKey: config.apiKey,
   apiBaseUrl: trimSlash(config.apiBaseUrl ?? DEFAULT_TRANSACTIONAL_API_BASE_URL),
 });
 
 /** Layer from a Transactional API key. */
 export const fromTransactionalApiKey = (config: {
-  readonly apiKey: string | Redacted.Redacted<string>;
+  readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<TransactionalCredentials> =>
   Layer.succeed(TransactionalCredentials, Effect.succeed(resolveTransactional(config)));
 
 /**
  * Reads `MAILCHIMP_TRANSACTIONAL_API_KEY` (or the older `MANDRILL_API_KEY`)
- * through Effect `Config`, once: when the layer is built.
+ * through `@distilled.cloud/core/config`, once: when the layer is built.
  */
 export const TransactionalCredentialsFromEnv: Layer.Layer<TransactionalCredentials, ConfigError> =
   /*@__PURE__*/ Layer.effect(

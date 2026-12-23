@@ -98,22 +98,34 @@ defaults to `https://dash.sproutboat.com`. To pass the key directly, use
 
 ## Coverage
 
-35 of the spec's 36 operations, in one module on the package root: apps, source and asset uploads,
+All 40 of the spec's operations, in one module on the package root: apps, source and asset uploads,
 builds, secrets, routes, custom domains, D1 queries, R2 objects, metrics, events, notices and
-limits. `GET /v1/builds/{id}/events` is left out: it answers only Server-Sent Events, which the
-SDK's REST protocol does not read. Poll `getBuild` instead, as the example does.
+limits. `streamBuildEvents` returns a stream of the build's Server-Sent Events, each one
+`{ event, data, id? }` and typed by its `event`. The server ends it after `done`; the stream also
+ends after an `error` event:
+
+```ts
+yield* Sproutboat.streamBuildEvents({ id: build.id }).pipe(
+  Stream.runForEach((e) => (e.event === "log" ? Effect.log(e.data.text) : Effect.void)),
+);
+```
 
 Uploads (`putSource`, `putAssetBlob`, `putR2Object`) take a `Uint8Array`, `ArrayBuffer`, `Blob`, string
 or `Stream<Uint8Array>` body (a stream is sent as it is pulled, and never retried); `getR2Object` returns `{ body, contentType }`: the object's bytes as a `Stream<Uint8Array>` read as they arrive (`Stream.mkUint8Array` collects them) and the response's `Content-Type`. An R2 key may contain `/`.
 
 ## Errors
 
-Each operation's declared statuses are typed errors (`BadRequest`, `NotFound`, `Conflict`,
-`Forbidden`, `PayloadTooLarge`); `message` is Sproutboat's `error` text and `body.reason` its
-machine-readable cause. The causes a provider branches on have their own classes: `RouteTaken`,
-`HostNotYours`, `SourceMissing`, `BlobsMissing`, `DomainInUse` and `ModuleUploadDisabled`.
-Throttling (429) and 5xx responses are retried by the default policy; `Sproutboat.Retry.none` turns
-retries off.
+Each operation's declared errors are typed. Sproutboat gives every refusal a stable cause, the
+`reason` of the error body, and the spec has a schema for each, so each cause is a class of its own:
+the PascalCase of the `reason`, for example `RouteTaken`, `HostNotYours`, `SourceMissing`,
+`BlobsMissing`, `DomainInUse`, `ModuleUploadDisabled`, `QuotaApps`, `QuotaBuilds`, `TeamQueueFull`,
+`KeyRateLimited`, `Invalid` or `TooLarge`. This includes the 429s (`QuotaBuilds`, `TeamHourlyLimit`,
+`TeamQueueFull`, `QueueFull`, `KeyRateLimited`, `QuotaUpload`, ...). A refusal the spec gives no
+cause (and a status class the spec leaves untyped) is `BadRequest`, `NotFound`, `Forbidden`,
+`PayloadTooLarge` or `TooManyRequests`, with `message` as Sproutboat's `error` text and `body` as
+the body. Throttling (429) and 5xx responses are retried by the default policy, the typed 429s
+included (they are throttling errors like `TooManyRequests`); `Sproutboat.Retry.none` turns retries
+off.
 
 Secret values (`putSecret`, `patchSecrets`, `putApp`'s `secrets`) accept `Redacted` values, so they
 never print in logs or errors.

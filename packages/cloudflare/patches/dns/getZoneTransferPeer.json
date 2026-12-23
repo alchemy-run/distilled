@@ -2,16 +2,6 @@
   "description": "Align dns#ZoneTransfersPeersGet with distilled cloudflare/dns getZoneTransferPeer",
   "patches": [
     {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#GetZoneTransferPeer/input/target",
-      "value": "com.cloudflare.dns#GetZoneTransferPeerRequest"
-    },
-    {
-      "op": "replace",
-      "path": "/shapes/com.cloudflare.dns#GetZoneTransferPeer/output/target",
-      "value": "com.cloudflare.dns#GetZoneTransferPeerResponse"
-    },
-    {
       "op": "add",
       "path": "/shapes/com.cloudflare.dns#GetZoneTransferPeer/errors",
       "value": [

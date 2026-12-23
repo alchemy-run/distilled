@@ -1,0 +1,19 @@
+{
+  "description": "GET accounts/:account_id/ad-export/api/v1/exports/:export_id/download returns the exported leads file (https://docs.x.com/x-ads-api/lead-generation/reference.md: \"Download the exported file.\"). Stream it as bytes.",
+  "patches": [
+    {
+      "op": "test",
+      "path": "/shapes/com.x.ads#DownloadLeadExportResponse/members/body/target",
+      "value": "com.x.ads#DownloadLeadExportResponseBodyMap"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.x.ads#DownloadLeadExportResponse/members/body/target",
+      "value": "smithy.api#Blob"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.x.ads#DownloadLeadExportResponseBodyMap"
+    }
+  ]
+}

@@ -190,7 +190,7 @@ export interface CreateUserResponse {
   default_database: string;
   host: string;
   id: number;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port: number;
   roles: CreateUserResponseRolesList;
   status: string;
@@ -723,7 +723,7 @@ export interface ResetUserRequest {
   userId: number;
 }
 export interface ResetUserResponse {
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   status: string;
   uri: string;
   username: string;
@@ -747,7 +747,7 @@ export interface ExternalS3 {
   /** The s3 access key id */
   s3_access_key: string;
   /** The s3 access secret */
-  s3_access_secret: string | Redacted.Redacted<string>;
+  s3_access_secret: Redacted.Redacted<string>;
   /** The s3 bucket address */
   s3_bucket: string;
   /** The backup files from which the database should be restored */

@@ -11,9 +11,9 @@
  *
  * - {@link fromBearerToken}: a token the caller already holds.
  * - {@link fromClientSecret}: a service principal's client secret. The
- *   effect mints a token with the OAuth2 client-credentials grant over the
- *   calling fiber's `HttpClient`, caches it, and mints a new one 5 minutes
- *   before it expires.
+ *   effect mints a token with the OAuth2 client-credentials grant (the
+ *   `requestAccessToken` operation) over the calling fiber's `HttpClient`,
+ *   caches it, and mints a new one 5 minutes before it expires.
  *
  * {@link CredentialsFromEnv} picks one of the two from the environment.
  *
@@ -25,14 +25,16 @@
 
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
+import { encodeLabel } from "@distilled.cloud/core/protocol-http";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
@@ -56,6 +58,12 @@ export interface Config {
   /** Base URL for Graph requests (defaults to https://graph.microsoft.com/v1.0). */
   readonly apiBaseUrl: string;
 }
+
+/** The Entra ID authority host `requestAccessToken` is sent to (default https://login.microsoftonline.com). */
+export const AuthorityHost = /*@__PURE__*/ Context.Reference<string | undefined>(
+  "@distilled.cloud/microsoft-graph/AuthorityHost",
+  { defaultValue: () => undefined },
+);
 
 /** Errors resolving credentials can raise: the token request's. */
 export type CredentialsError = TokenAcquisitionFailed | HttpClientError.HttpClientError;
@@ -92,19 +100,6 @@ export interface ClientSecretConfig {
   readonly apiBaseUrl?: string;
 }
 
-/** `text` parsed as a JSON object, or `undefined` when it is not one. */
-const parseJsonObject = (text: string): Record<string, unknown> | undefined => {
-  try {
-    const value: unknown = JSON.parse(text);
-    return value !== null && typeof value === "object"
-      ? (value as Record<string, unknown>)
-      : undefined;
-  } catch {
-    // Not JSON (a gateway error page): the status reports the failure.
-    return undefined;
-  }
-};
-
 /**
  * An effect that returns a Graph token for `config`, minted with the
  * client-credentials grant and cached (AGENTS.md rule 16) until 5 minutes
@@ -118,45 +113,41 @@ const clientSecretCredentials = (
 ): Effect.Effect<Effect.Effect<Config, CredentialsError, HttpClient.HttpClient>, ConfigError> => {
   const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
   const authority = (config.authorityHost ?? DEFAULT_AUTHORITY_HOST).replace(/\/+$/, "");
-  // A tenant that can't be a path segment (`""`, `.`, `..`, a lone UTF-16
-  // surrogate) is a ConfigError: the value comes from the credentials.
+  const notASegment = `The configured tenantId ${JSON.stringify(String(config.tenantId))} cannot be a URL path segment`;
   const tenant = encodeLabel("tenantId", config.tenantId);
-  if (tenant instanceof InvalidInput) {
-    return Effect.fail(
-      new ConfigError({
-        message: `The configured tenantId ${JSON.stringify(String(config.tenantId))} cannot be a URL path segment`,
-      }),
-    );
-  }
-  const tokenUrl = `${authority}/${tenant}/oauth2/v2.0/token`;
 
   const mint = Effect.gen(function* () {
-    const client = yield* HttpClient.HttpClient;
-    const request = HttpClientRequest.post(tokenUrl).pipe(
-      HttpClientRequest.bodyUrlParams({
-        grant_type: "client_credentials",
-        client_id: config.clientId,
-        client_secret: Redacted.value(config.clientSecret),
-        scope: GRAPH_SCOPE,
-      }),
+    const { requestAccessToken } = yield* loadModule(() => import("./token-operation.ts")).pipe(
+      Effect.mapError((cause) => new TokenAcquisitionFailed({ message: cause.message })),
     );
     const issuedAt = yield* Clock.currentTimeMillis;
-    const response = yield* client.execute(request);
-    const body = parseJsonObject(yield* response.text);
-    const accessToken = body?.access_token;
-    if (response.status !== 200 || typeof accessToken !== "string") {
-      return yield* new TokenAcquisitionFailed({
-        status: response.status,
-        code: typeof body?.error === "string" ? body.error : undefined,
-        message:
-          typeof body?.error_description === "string"
-            ? body.error_description
-            : `token endpoint returned HTTP ${response.status}`,
-      });
+    const issued = yield* requestAccessToken({
+      tenantId: config.tenantId,
+      grant_type: "client_credentials",
+      client_id: config.clientId,
+      client_secret: config.clientSecret,
+      scope: GRAPH_SCOPE,
+    }).pipe(
+      Effect.provide(lenient),
+      Effect.provideService(AuthorityHost, authority),
+      Effect.catch((cause) =>
+        cause._tag === "TokenAcquisitionFailed" || HttpClientError.isHttpClientError(cause)
+          ? Effect.fail(cause)
+          : Effect.fail(
+              new TokenAcquisitionFailed({
+                status: responseStatusOf(cause),
+                message: cause.message || cause._tag,
+              }),
+            ),
+      ),
+    );
+    const accessToken = issued.access_token;
+    if (accessToken === undefined || Redacted.value(accessToken) === "") {
+      return yield* new TokenAcquisitionFailed({ message: "the response has no access_token" });
     }
-    const expiresIn = Number(body?.expires_in);
+    const expiresIn = Number(issued.expires_in);
     return {
-      value: Redacted.make(accessToken),
+      value: accessToken,
       expiresAt: issuedAt + (Number.isFinite(expiresIn) && expiresIn > 0 ? expiresIn : 3600) * 1000,
     };
   });
@@ -169,7 +160,12 @@ const clientSecretCredentials = (
         message: `Microsoft Entra ID token request timed out after ${timeoutMs / 1000} s`,
       }),
   });
-  return Effect.succeed(Effect.map(token, (minted) => ({ bearerToken: minted.value, apiBaseUrl })));
+  // A tenant that can't be a path segment (`""`, `.`, `..`, a lone UTF-16
+  // surrogate) is a ConfigError: the value comes from the credentials.
+  return tenant.pipe(
+    Effect.mapError(() => new ConfigError({ message: notASegment })),
+    Effect.as(Effect.map(token, (minted) => ({ bearerToken: minted.value, apiBaseUrl }))),
+  );
 };
 
 /**
